@@ -92,6 +92,10 @@ def test_examples_exact_multi_verification_and_workspace(tmp_path: Path) -> None
         assert "Unrelated requirement title" not in html
         assert "Published geometry report result" in html
         assert "Volume (mm³)" in html
+        assert "<td>ObservedBox</td>" in html
+        assert "<td>96000</td>" in html
+        assert "Min: [-30,-20,0]" in html
+        assert "Max: [30,20,40]" in html
         assert "Published technical drawing of Demo Box" in html
         assert "SamplePlate.pdf" in html
         assert "Declared parameters from the expected model IR" in html
@@ -112,6 +116,9 @@ def test_examples_exact_multi_verification_and_workspace(tmp_path: Path) -> None
     assert "data-forge-record-picker" not in normal
     assert "data-forge-primary-picker" not in normal
     assert "Open normal example page" in workspace
+    unlinked = (public / "dev/examples/unlinked/index.html").read_text()
+    assert "No body measurements are available in this report" in unlinked
+    assert 'class="forge-geometry-evidence"' not in unlinked
     for route in ("dev/examples/unlinked", "candidate/workspace/demo-box"):
         html = (public / route / "index.html").read_text()
         assert "No explicit example-to-verification evidence link" in html
@@ -168,9 +175,18 @@ def _payload() -> dict:
         },
         "geometry_verification": {
             "result": "passed",
-            "bodies": [
-                {"name": "Box", "closed": True, "volume_mm3": 6, "minimum": [0, 0, 0]}
-            ],
+            "observed": {
+                "bodies": [
+                    {
+                        "name": "ObservedBox",
+                        "closed": True,
+                        "volume_mm3": 96000,
+                        "minimum": [-30, -20, 0],
+                        "maximum": [30, 20, 40],
+                    }
+                ],
+                "history": {"marker": 2},
+            },
         },
     }
     operations = [
@@ -195,6 +211,10 @@ def _payload() -> dict:
                     "file": "examples/unlinked/model.py",
                     "name": "Unlinked",
                     "code": "Box(2, 3, 4)",
+                    "geometry_verification": {
+                        "result": "passed",
+                        "observed": {"history": {"marker": 1}},
+                    },
                 },
             ],
         },

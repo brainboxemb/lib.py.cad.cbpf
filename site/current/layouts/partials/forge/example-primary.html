@@ -108,10 +108,23 @@
       This is a model report, not a claim that every formal requirement is verified.</p>
     {{ $bodies := default (slice) .bodies }}
     {{ if not $bodies }}
-      {{ if reflect.IsMap .observed }}{{ $bodies = slice .observed }}
+      {{ if reflect.IsMap .observed }}
+        {{ if isset .observed "bodies" }}
+          {{ if reflect.IsSlice .observed.bodies }}{{ $bodies = .observed.bodies }}{{ end }}
+        {{ else }}
+          {{ $bodies = slice .observed }}
+        {{ end }}
       {{ else if reflect.IsSlice .observed }}{{ $bodies = .observed }}{{ end }}
     {{ end }}
-    {{ with $bodies }}
+    {{ $bodyRows := slice }}
+    {{ range $bodies }}
+      {{ if reflect.IsMap . }}
+        {{ if or (isset . "closed") (isset . "volume_mm3") (isset . "minimum") (isset . "maximum") }}
+          {{ $bodyRows = $bodyRows | append . }}
+        {{ end }}
+      {{ end }}
+    {{ end }}
+    {{ with $bodyRows }}
       <table class="forge-geometry-evidence">
         <thead><tr><th>Body</th><th>Closed</th><th>Volume (mm³)</th><th>Bounds (mm)</th></tr></thead>
         <tbody>
@@ -125,6 +138,8 @@
         {{ end }}
         </tbody>
       </table>
+    {{ else }}
+      <p>No body measurements are available in this report; see the complete report below.</p>
     {{ end }}
     <details class="forge-details"><summary>Complete published geometry report</summary>
       <pre>{{ jsonify (dict "indent" "  ") . }}</pre>
