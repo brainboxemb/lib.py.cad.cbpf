@@ -108,6 +108,8 @@ def compose_documents(
             manifest = json.loads(reader.read(revision, "manifest.json"))
             _validate_manifest(manifest, repository, lane, expected)
             _copy_lane(repo, revision, lane, temporary, staged)
+            if lane == "dev":
+                _agent_links(reader, revision, repository, manifest, staged)
         for path in (
             "content/_index.md",
             "content/dev/_index.md",
@@ -122,6 +124,50 @@ def compose_documents(
         if output.exists() or output.is_symlink():
             raise ValueError("Pages destination appeared during composition")
         shutil.move(str(staged), str(output))
+
+
+def _agent_links(
+    reader: GitSource,
+    revision: str,
+    repository: str,
+    manifest: dict[str, Any],
+    staged: Path,
+) -> None:
+    """Relocate only copied reader records, retaining immutable raw evidence."""
+    data_path = staged / "data/forge/developer/dev.json"
+    if not data_path.is_file():
+        return
+    agent = manifest.get("agent")
+    if agent is None:
+        return
+    data = json.loads(data_path.read_text(encoding="utf-8"))
+    copied = json.loads(reader.read(revision, "agent/manifest.json"))
+    build = manifest["inputs"]["build/dev"]
+    if (
+        agent.get("build_sha") != build
+        or agent.get("source_sha") != copied.get("source_sha")
+        or agent.get("source_sha") != data.get("source_sha")
+        or agent.get("stale") != (data.get("source_sha") != manifest["inputs"]["dev"])
+    ):
+        raise ValueError("Copied agent identity differs from developer data")
+    files = set(reader.files(revision))
+    old = f"https://github.com/{repository}/blob/{build}/"
+    new = f"https://github.com/{repository}/blob/{revision}/"
+    links = [(data, "bundle_link", "agent/index.md")]
+    baseline = data.get("accepted_baseline")
+    if isinstance(baseline, dict) and "index_link" in baseline:
+        links.append((baseline, "index_link", "agent/evidence/index.json"))
+    for record, key, path in links:
+        if path not in files or record.get(key) != old + path:
+            raise ValueError(f"Invalid copied agent reader link: {path}")
+        record[key] = new + path
+    data["projection_link"] = new + "manifest.json"
+    if isinstance(baseline, dict) and "index_link" in baseline:
+        baseline["evidence_root_link"] = f"https://github.com/{repository}/tree/{build}"
+    data_path.write_text(
+        json.dumps(data, ensure_ascii=False, separators=(",", ":")) + "\n",
+        encoding="utf-8",
+    )
 
 
 def _validate_manifest(

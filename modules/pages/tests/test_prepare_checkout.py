@@ -24,7 +24,7 @@ def test_exact_refs_and_historical_sources(tmp_path: Path) -> None:
     assert reader.revision("refs/remotes/origin/dev") == _git(repo, "rev-parse", "dev")
     assert reader.revision("refs/remotes/origin/build/main") is not None
     assert reader.revision("refs/remotes/origin/gh-pages") is not None
-    assert reader.revision("refs/remotes/origin/build/pr") is None
+    assert reader.revision("refs/remotes/origin/build/test") is None
     assert reader.revision("refs/tags/snapshot/step0001") == snapshot
     assert reader.revision(qualified) == qualified
     assert reader.read(qualified, "step.txt") == "step0001"
@@ -52,14 +52,14 @@ def test_optional_published_candidate_resolves_only_exact_commit(
     tmp_path: Path,
 ) -> None:
     repo, checkout, _, _, candidate = _repositories(tmp_path)
-    _git(repo, "checkout", "-qb", "build/pr", "main")
+    _git(repo, "checkout", "-qb", "build/test", "main")
     _commit(
         repo, "owner.json", json.dumps({"status": "published", "merge_sha": candidate})
     )
-    _git(repo, "push", "-q", "origin", "build/pr")
+    _git(repo, "push", "-q", "origin", "build/test")
     prepare_checkout(checkout)
     reader = GitSource(checkout)
-    assert reader.revision("refs/remotes/origin/build/pr") is not None
+    assert reader.revision("refs/remotes/origin/build/test") is not None
     assert reader.revision(candidate) == candidate
     assert reader.revision("refs/remotes/origin/unrelated") is None
 

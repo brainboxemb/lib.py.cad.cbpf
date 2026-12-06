@@ -11,7 +11,7 @@ from time import perf_counter
 
 from forge_dev_tools.pages.doc_compose import REFS as _DOCUMENT_REFS
 
-_INPUT_REFS = ("main", "dev", "build/main", "build/dev", "build/pr")
+_INPUT_REFS = ("main", "dev", "build/main", "build/dev", "build/test")
 
 
 def main() -> None:

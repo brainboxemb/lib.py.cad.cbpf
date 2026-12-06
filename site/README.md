@@ -5,11 +5,12 @@ template. The generator reads exact Git refs and stages normalized evidence data
 legacy Markdown. Hugo owns new website page composition; it does not
 execute Forge models or tests.
 
-With the relevant origin refs fetched, from the repository root:
+For an exact current document-only render, use a shallow checkout of the
+current trusted main revision:
 
 ```sh
 python -m pip install ./modules/common ./modules/verification ./modules/documentation ./modules/archive ./modules/pages
-python -m forge_dev_tools.pages --root . --out build/site/content --history-out build/site/history-content --data-out build/site/data
+python -m forge_dev_tools.pages.doc_compose --root . --out build/site --repository brainboxemb/lib.py.cad.cbpf
 python -m forge_dev_tools.pages.site_build --site site --build build/site
 ```
 
@@ -30,7 +31,8 @@ available if that hosting request is rejected.
 
 ## Shared PR preview
 
-There is one shared /pr/ lane backed by build/pr. Apply the pr-output label
+There is one shared /pr/ lane backed by doc/test and build/test.
+The old build/pr ref is retired from active publication. Apply the pr-output label
 to one open same-repository PR targeting main or dev. Remove it or close
 the PR to release the slot. Two claims cause a conflict rather than
 choosing a winner. The trusted Shared PR output workflow publishes the
@@ -79,16 +81,29 @@ render. Current is always rebuilt, redirects regenerated, and the publication
 freshness guard remains authoritative. A new accepted evidence revision can
 invalidate the entire history lane; no per-step cache is assumed.
 
-## Exact-ref shallow checkout (Change 0199)
+## Publication inputs (Changes 0226, 0228–0231)
 
-The Pages workflow checks out the executable renderer at depth 1 and fetches
-only the main/dev source tips, available build/main/dev/pr evidence tips,
-gh-pages tip, immutable snapshot tags and missing exact commits referenced
-by retained manifests and snapshot indices. No unrelated branches or full
-history are necessary. Run `python -m forge_dev_tools.pages.prepare_checkout --repo .`
-on a fresh shallow checkout to obtain the same data. The publisher refreshes
-only the gh-pages tip and preserves its non-force update and source freshness
-checks. Historical snapshot renderers retain their original bootstrap. The active workflow executes the exact checked-out workflow revision.
+Trusted main refreshes doc/main and doc/dev from the exact source and build
+identities only when their manifests are stale or missing. The existing
+shared PR publisher refreshes build/test and doc/test in one Git transaction.
+Pages then fetches just the three doc branches and the previous gh-pages
+snapshot for history reuse. The source/build branch identities are checked
+without downloading their trees into the renderer. The same Hugo action
+renders current and history roots. A stale input aborts publication rather
+than overwriting the current website with mixed revisions.
+
+The agent reading surface lives at `doc/dev:agent/index.json`; source_sha
+must still match the active checkout. Raw qualification and source links
+stay pinned to their original immutable commits. The copied agent baseline
+records are unchanged: resolve their relative raw paths against the original
+`agent.build_sha` in the same doc/dev projection manifest, not the doc branch.
+The composed developer page exposes both the projection and raw evidence root.
+
+Read-only PR previews retain the source/evidence preparation command
+`python -m forge_dev_tools.pages.prepare_checkout --repo .` followed by
+`python -m forge_dev_tools.pages --root . --out build/site/content --history-out build/site/history-content --data-out build/site/data`.
+The active production workflow always renders doc/*. Historical snapshots
+retain their original bootstrap.
 
 ## Native current presentation (Change 0201)
 
