@@ -77,3 +77,10 @@ The separate read-only module run 47645237652 passed, including Pages
 111 passed / 8 skipped. The focused primary run 47645237693 passed.
 Remove the temporary live measurement step before final exact-head
 qualification. Do not equate this evidence with durable doc/dev publication.
+
+The pilot workflow step was removed at e8d2951f. Full ready-state primary
+run 47645807850 and independent module run 47645807765 passed. GitHub
+returned stale PR base metadata (17936c58) although the tested synthetic
+merge parent was c63d4242. The PR base was refreshed to the current dev
+tip; repeat exact-head/base qualification before issuing /merge. Do not
+bypass the repository merge policy.
