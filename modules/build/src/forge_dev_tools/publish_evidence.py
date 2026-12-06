@@ -152,6 +152,7 @@ def _verify_frozen_maintenance(
         "test-migration.md",
         "build.yml",
         ".github/workflows/ci.yml",
+        ".github/workflows/build-request.yml",
         ".github/workflows/merge-policy.yml",
         ".github/merge-policy/merge.py",
         ".github/merge-policy/test_merge.py",
