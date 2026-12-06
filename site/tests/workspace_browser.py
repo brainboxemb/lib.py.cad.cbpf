@@ -95,6 +95,7 @@ def _check_browser(url: str, origin: str, profile: Path, output: Path) -> None:
             assert len(options) >= 2, options
             left.evaluate("(pane) => { pane.scrollTop = 80; }")
             left_scroll = left.evaluate("(pane) => pane.scrollTop")
+            assert left_scroll > 0, "Selected model must exercise actual scrolling"
             select.select_option(options[0])
             assert page.evaluate("location.hash") == "#" + options[0]
             select.select_option(options[-1])

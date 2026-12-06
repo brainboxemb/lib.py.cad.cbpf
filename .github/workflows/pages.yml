@@ -114,7 +114,8 @@ jobs:
 
   render-preview:
     if: github.event_name == 'pull_request'
-    runs-on: ubuntu-latest
+    # Playwright 1.56 supports Ubuntu 24.04, not the current ubuntu-latest 26.04.
+    runs-on: ubuntu-24.04
     permissions:
       contents: read
       actions: read

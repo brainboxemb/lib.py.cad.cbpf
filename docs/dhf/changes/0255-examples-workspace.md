@@ -57,6 +57,15 @@ browser or third pane is introduced in this slice. Verify the actual rendered
 lane in Chromium, including resize, persistence, history and mobile fallback.
 Use existing Pages output without CAD execution or changes to evidence semantics.
 
+## Second-slice qualification checkpoint
+
+At `75262750`, source-only templates, independent Python modules and primary
+qualification passed. Actual lane rendering and reader audits passed: main
+141 canonical examples (48 exact VER links), dev 142 (49 exact VER links),
+and candidate 142 (zero links to stale evidence). Chromium did not launch:
+ubuntu-latest moved to 26.04, unsupported by pinned Playwright 1.56.0.
+Pin only the preview job to Ubuntu 24.04; preserve all browser assertions.
+
 ## Implementation checkpoint
 
 The first slice is on PR #576. It includes a dedicated optional workspace,
