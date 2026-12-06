@@ -91,6 +91,74 @@ def project_lane(
     return manifest
 
 
+def project_test(
+    reader: GitSource, repository: str, build: str, output: Path
+) -> dict[str, object]:
+    """Stage a test projection of an unpublished, exact evidence commit.
+
+    The trusted slot publisher prepares the current base ref and commits
+    the evidence and documentation trees atomically after freshness checks.
+    """
+    if not output.is_dir() or output.is_symlink() or any(output.iterdir()):
+        raise ValueError("Test documentation destination must be empty")
+    if not re.fullmatch(r"[a-f0-9]{40}", build) or reader.revision(build) != build:
+        raise ValueError("Invalid staged test evidence revision")
+    renderer = reader.revision("HEAD")
+    if renderer is None:
+        raise ValueError("Missing test renderer identity")
+    owner = json.loads(reader.read(build, "owner.json"))
+    if not isinstance(owner, dict) or owner.get("status") not in {
+        "unclaimed",
+        "conflict",
+        "ineligible",
+        "waiting",
+        "published",
+    }:
+        raise ValueError("Invalid shared test owner")
+    inputs = {"build/test": build, "renderer": renderer}
+    if "base" in owner:
+        base = owner["base"]
+        if base not in {"main", "dev"}:
+            raise ValueError("Invalid test base lane")
+        base_sha = reader.revision(f"refs/remotes/origin/{base}")
+        if base_sha is None:
+            raise ValueError("Missing current test base identity")
+        inputs[base] = base_sha
+    elif owner["status"] in {"published", "waiting"}:
+        raise ValueError("Missing test base lane")
+
+    SiteGenerator(reader, repository).generate_lane(
+        "test",
+        output / "content",
+        output / "history-content",
+        test_build=build,
+    )
+    source_available = False
+    if owner["status"] == "published":
+        source = owner.get("merge_sha")
+        if not isinstance(source, str) or not re.fullmatch(r"[a-f0-9]{40}", source):
+            raise ValueError("Invalid tested source identity")
+        source_available = reader.revision(source) == source
+        if source_available:
+            for path in sorted(reader.files(source)):
+                if _controlled(path):
+                    _copy_text(reader, source, path, output / "source")
+    manifest = {
+        "schema": 1,
+        "kind": "documentation-projection",
+        "repository": repository,
+        "lane": "test",
+        "inputs": inputs,
+        "agent": None,
+        "owner": owner,
+        "source_available": source_available,
+    }
+    (output / "manifest.json").write_text(
+        json.dumps(manifest, indent=2, sort_keys=True) + "\n", encoding="utf-8"
+    )
+    return manifest
+
+
 def _inputs(reader: GitSource, lane: str) -> dict[str, str | None]:
     names = {lane, "dev", f"build/{lane}"}
     refs = {

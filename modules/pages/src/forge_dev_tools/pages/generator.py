@@ -50,11 +50,14 @@ class SiteGenerator:
         history: Path,
         *,
         data_root: Path | None = None,
+        test_build: str | None = None,
     ) -> None:
         """Stage a single lane at its normal Pages-relative paths."""
         if lane == "test":
-            self._pr_lane(output / "pr")
+            self._pr_lane(output / "pr", build=test_build)
             return
+        if test_build is not None:
+            raise ValueError("Explicit test evidence is only valid for the test lane")
         if lane not in {"main", "dev"}:
             raise ValueError(f"Unknown documentation lane: {lane}")
         if data_root is not None:
@@ -64,8 +67,8 @@ class SiteGenerator:
         folder = output if lane == "main" else output / lane
         self._lane(lane, folder, history / lane, data_root=data_root)
 
-    def _pr_lane(self, folder: Path) -> None:
-        build = self._source.revision("refs/remotes/origin/build/pr")
+    def _pr_lane(self, folder: Path, *, build: str | None = None) -> None:
+        build = build or self._source.revision("refs/remotes/origin/build/pr")
         evidence = set(self._source.files(build)) if build else set()
         lines = [
             "# Shared PR preview",
