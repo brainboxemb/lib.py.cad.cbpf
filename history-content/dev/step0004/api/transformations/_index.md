@@ -48,6 +48,6 @@ model = Box(20, 20, 8).move(z=6.5)
 | SolidCraft | unsupported |
 | Stub | unsupported |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f395b81195ef7b191d8b3ed72b0868869b1b9fa2/step0004/examples/join/ir.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f395b81195ef7b191d8b3ed72b0868869b1b9fa2/step0004/api-examples/transformations.move/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/950e170ae11ebf0d97a1ac055aa0d60a13fa9aee/step0004/examples/join/ir.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/950e170ae11ebf0d97a1ac055aa0d60a13fa9aee/step0004/api-examples/transformations.move/1.json)
 

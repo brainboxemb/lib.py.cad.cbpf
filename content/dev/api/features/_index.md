@@ -13,54 +13,6 @@ Qualification: **passed (stale)**
 
 ### Features
 
-#### Boss {#features-boss}
-
-Target-dependent native feature. Apply a placed feature with + to one receiving body. Absolute support position is literal; dimensions may be symbolic. Use on() for a Boss on the explicit shell inner bottom with literal owner XY coordinates.
-
-
-```python
-Boss(*, d, h, hole_d=None, direction=None)
-```
-
-**Usage**
-
-Create a native screw boss.
-
-```python
-from cbpf import BOTTOM, Box, Boss
-
-model = Box(50, 40, 8, anchor=BOTTOM) + Boss(d=10, h=8, hole_d=3).at(0, 0, 8)
-```
-
-| Parameter | Type | Unit | Default | Description |
-| --- | --- | --- | --- | --- |
-| d | Scalar | — | Required | d.  |
-| h | Scalar | — | Required | h.  |
-| hole_d | Scalar &#124; None | — | None | hole d.  |
-| direction | XYZ &#124; None | — | None | direction.  |
-
-**Returns:** PlasticFeature. Feature awaiting placement.
-
-**Complete examples**
-
-**Create a native screw boss.**
-
-```python
-from cbpf import BOTTOM, Box, Boss
-
-model = Box(50, 40, 8, anchor=BOTTOM) + Boss(d=10, h=8, hole_d=3).at(0, 0, 8)
-```
-
-**Support**
-
-| Layer | Status |
-| --- | --- |
-| Frontend | available |
-| SolidCraft | not verified |
-| Stub | not verified |
-
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f395b81195ef7b191d8b3ed72b0868869b1b9fa2/step0113/api-examples/features.boss/1.json)
-
 #### chamfer {#features-chamfer}
 
 Uses the same semantic owner-local selection as fillet. distance2 specifies a second adjacent-face setback. The neutral flip intent is retained but SolidCraft 0.50.0 rejects flip=True pending native orientation qualification (#184). Exact edges by default; opt in to native tangent propagation with tangent_chain=True.
@@ -132,89 +84,11 @@ model = plate.chamfer(distance_mm, distance2=distance2_mm, edges=FRONT + LEFT)
 | SolidCraft | observed |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f395b81195ef7b191d8b3ed72b0868869b1b9fa2/step0113/examples/chamfer_vertical/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f395b81195ef7b191d8b3ed72b0868869b1b9fa2/step0113/examples/chamfer_vertical/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f395b81195ef7b191d8b3ed72b0868869b1b9fa2/step0113/examples/chamfer_vertical/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f395b81195ef7b191d8b3ed72b0868869b1b9fa2/step0113/api-examples/features.chamfer/1.json)
-- [Example 2 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f395b81195ef7b191d8b3ed72b0868869b1b9fa2/step0113/api-examples/features.chamfer/2.json)
-
-#### contour_flange {#features-contour-flange}
-
-Consume the exact completed open chain after leaving the Sketch context. One standalone sheet root; explicit named rule. No ordinary extrusion fallback.
-
-
-```python
-contour.contour_flange(*, distance, thickness, bend_radius, k_factor=0.5, rule_name='Forge Sheet', flip=False, reverse=False)
-```
-
-**Usage**
-
-Create an open contour flange.
-
-```python
-from cbpf import Plane, Sketch
-
-end_height_mm = 30
-
-with Sketch("Contour", plane=Plane.XZ) as sketch:
-    chain = sketch.chain(start=(0, 0))
-    chain.line_to((35, 0))
-    chain.tangent_arc_to((40, 5))
-    chain.line_to((40, end_height_mm))
-    contour = chain.finish()
-
-model = contour.contour_flange(
-    distance=50, thickness=2.5, bend_radius=2.5, k_factor=0.44
-)
-```
-
-| Parameter | Type | Unit | Default | Description |
-| --- | --- | --- | --- | --- |
-| distance | Scalar | mm | Required | Positive sweep distance.  |
-| thickness | Scalar | mm | Required | Positive sheet thickness.  |
-| bend_radius | Scalar | mm | Required | Positive default inside bend radius.  |
-| k_factor | Scalar | — | 0.5 | Unitless neutral-axis ratio.  |
-| rule_name | str | — | Forge Sheet | Explicit sheet rule name.  |
-| flip | bool | — | False | Put sheet material on the other side of the chain.  |
-| reverse | bool | — | False | Reverse the sweep direction.  |
-
-**Returns:** Shape. The authored Shape result.
-
-**Complete examples**
-
-**Contour flange**
-
-```python
-from cbpf import Plane, Sketch
-
-end_height_mm = 30
-
-with Sketch("Contour", plane=Plane.XZ) as sketch:
-    chain = sketch.chain(start=(0, 0))
-    chain.line_to((35, 0))
-    chain.tangent_arc_to((40, 5))
-    chain.line_to((40, end_height_mm))
-    contour = chain.finish()
-
-model = contour.contour_flange(
-    distance=50, thickness=2.5, bend_radius=2.5, k_factor=0.44
-)
-```
-
-{{< forge-example-link "dev" "examples/sheet_contour/model.py" >}}
-
-**Support**
-
-| Layer | Status |
-| --- | --- |
-| Frontend | available |
-| SolidCraft | observed |
-| Stub | not verified |
-
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f395b81195ef7b191d8b3ed72b0868869b1b9fa2/step0113/examples/sheet_contour/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f395b81195ef7b191d8b3ed72b0868869b1b9fa2/step0113/examples/sheet_contour/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f395b81195ef7b191d8b3ed72b0868869b1b9fa2/step0113/examples/sheet_contour/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f395b81195ef7b191d8b3ed72b0868869b1b9fa2/step0113/api-examples/features.contour-flange/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/950e170ae11ebf0d97a1ac055aa0d60a13fa9aee/step0113/examples/chamfer_vertical/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/950e170ae11ebf0d97a1ac055aa0d60a13fa9aee/step0113/examples/chamfer_vertical/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/950e170ae11ebf0d97a1ac055aa0d60a13fa9aee/step0113/examples/chamfer_vertical/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/950e170ae11ebf0d97a1ac055aa0d60a13fa9aee/step0113/api-examples/features.chamfer/1.json)
+- [Example 2 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/950e170ae11ebf0d97a1ac055aa0d60a13fa9aee/step0113/api-examples/features.chamfer/2.json)
 
 #### extrude {#features-extrude}
 
@@ -346,18 +220,18 @@ profile.extrude(10)
 | SolidCraft | observed |
 | Stub | simulated |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f395b81195ef7b191d8b3ed72b0868869b1b9fa2/step0113/examples/extrude_positive/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f395b81195ef7b191d8b3ed72b0868869b1b9fa2/step0113/examples/extrude_positive/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f395b81195ef7b191d8b3ed72b0868869b1b9fa2/step0113/examples/extrude_positive/verification.json)
-- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f395b81195ef7b191d8b3ed72b0868869b1b9fa2/step0113/examples/stub_extrude_positive/execution.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f395b81195ef7b191d8b3ed72b0868869b1b9fa2/step0113/api-examples/features.extrude/1.json)
-- [Example 2 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f395b81195ef7b191d8b3ed72b0868869b1b9fa2/step0113/api-examples/features.extrude/2.json)
-- [Example 3 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f395b81195ef7b191d8b3ed72b0868869b1b9fa2/step0113/api-examples/features.extrude/3.json)
-- [Example 4 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f395b81195ef7b191d8b3ed72b0868869b1b9fa2/step0113/api-examples/features.extrude/4.json)
-- [Example 5 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f395b81195ef7b191d8b3ed72b0868869b1b9fa2/step0113/api-examples/features.extrude/5.json)
-- [Example 6 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f395b81195ef7b191d8b3ed72b0868869b1b9fa2/step0113/api-examples/features.extrude/6.json)
-- [Example 7 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f395b81195ef7b191d8b3ed72b0868869b1b9fa2/step0113/api-examples/features.extrude/7.json)
-- [Example 8 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f395b81195ef7b191d8b3ed72b0868869b1b9fa2/step0113/api-examples/features.extrude/8.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/950e170ae11ebf0d97a1ac055aa0d60a13fa9aee/step0113/examples/extrude_positive/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/950e170ae11ebf0d97a1ac055aa0d60a13fa9aee/step0113/examples/extrude_positive/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/950e170ae11ebf0d97a1ac055aa0d60a13fa9aee/step0113/examples/extrude_positive/verification.json)
+- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/950e170ae11ebf0d97a1ac055aa0d60a13fa9aee/step0113/examples/stub_extrude_positive/execution.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/950e170ae11ebf0d97a1ac055aa0d60a13fa9aee/step0113/api-examples/features.extrude/1.json)
+- [Example 2 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/950e170ae11ebf0d97a1ac055aa0d60a13fa9aee/step0113/api-examples/features.extrude/2.json)
+- [Example 3 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/950e170ae11ebf0d97a1ac055aa0d60a13fa9aee/step0113/api-examples/features.extrude/3.json)
+- [Example 4 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/950e170ae11ebf0d97a1ac055aa0d60a13fa9aee/step0113/api-examples/features.extrude/4.json)
+- [Example 5 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/950e170ae11ebf0d97a1ac055aa0d60a13fa9aee/step0113/api-examples/features.extrude/5.json)
+- [Example 6 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/950e170ae11ebf0d97a1ac055aa0d60a13fa9aee/step0113/api-examples/features.extrude/6.json)
+- [Example 7 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/950e170ae11ebf0d97a1ac055aa0d60a13fa9aee/step0113/api-examples/features.extrude/7.json)
+- [Example 8 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/950e170ae11ebf0d97a1ac055aa0d60a13fa9aee/step0113/api-examples/features.extrude/8.json)
 
 #### extrude {#features-extrude-sketch}
 
@@ -554,17 +428,17 @@ model = sketch.extrude(10, profiles=[(-20, 0), (0, 0)])
 | SolidCraft | not verified |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f395b81195ef7b191d8b3ed72b0868869b1b9fa2/step0113/examples/face_through/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f395b81195ef7b191d8b3ed72b0868869b1b9fa2/step0113/examples/face_through/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f395b81195ef7b191d8b3ed72b0868869b1b9fa2/step0113/examples/face_through/verification.json)
-- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f395b81195ef7b191d8b3ed72b0868869b1b9fa2/step0113/examples/stub_face_through/execution.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f395b81195ef7b191d8b3ed72b0868869b1b9fa2/step0113/api-examples/features.extrude-sketch/1.json)
-- [Example 2 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f395b81195ef7b191d8b3ed72b0868869b1b9fa2/step0113/api-examples/features.extrude-sketch/2.json)
-- [Example 3 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f395b81195ef7b191d8b3ed72b0868869b1b9fa2/step0113/api-examples/features.extrude-sketch/3.json)
-- [Example 4 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f395b81195ef7b191d8b3ed72b0868869b1b9fa2/step0113/api-examples/features.extrude-sketch/4.json)
-- [Example 5 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f395b81195ef7b191d8b3ed72b0868869b1b9fa2/step0113/api-examples/features.extrude-sketch/5.json)
-- [Example 6 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f395b81195ef7b191d8b3ed72b0868869b1b9fa2/step0113/api-examples/features.extrude-sketch/6.json)
-- [Example 7 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f395b81195ef7b191d8b3ed72b0868869b1b9fa2/step0113/api-examples/features.extrude-sketch/7.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/950e170ae11ebf0d97a1ac055aa0d60a13fa9aee/step0113/examples/face_through/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/950e170ae11ebf0d97a1ac055aa0d60a13fa9aee/step0113/examples/face_through/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/950e170ae11ebf0d97a1ac055aa0d60a13fa9aee/step0113/examples/face_through/verification.json)
+- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/950e170ae11ebf0d97a1ac055aa0d60a13fa9aee/step0113/examples/stub_face_through/execution.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/950e170ae11ebf0d97a1ac055aa0d60a13fa9aee/step0113/api-examples/features.extrude-sketch/1.json)
+- [Example 2 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/950e170ae11ebf0d97a1ac055aa0d60a13fa9aee/step0113/api-examples/features.extrude-sketch/2.json)
+- [Example 3 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/950e170ae11ebf0d97a1ac055aa0d60a13fa9aee/step0113/api-examples/features.extrude-sketch/3.json)
+- [Example 4 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/950e170ae11ebf0d97a1ac055aa0d60a13fa9aee/step0113/api-examples/features.extrude-sketch/4.json)
+- [Example 5 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/950e170ae11ebf0d97a1ac055aa0d60a13fa9aee/step0113/api-examples/features.extrude-sketch/5.json)
+- [Example 6 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/950e170ae11ebf0d97a1ac055aa0d60a13fa9aee/step0113/api-examples/features.extrude-sketch/6.json)
+- [Example 7 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/950e170ae11ebf0d97a1ac055aa0d60a13fa9aee/step0113/api-examples/features.extrude-sketch/7.json)
 
 #### feature {#features-feature}
 
@@ -625,10 +499,10 @@ model = plate.linear_pattern(
 | SolidCraft | observed |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f395b81195ef7b191d8b3ed72b0868869b1b9fa2/step0113/examples/shape_pattern_feature/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f395b81195ef7b191d8b3ed72b0868869b1b9fa2/step0113/examples/shape_pattern_feature/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f395b81195ef7b191d8b3ed72b0868869b1b9fa2/step0113/examples/shape_pattern_feature/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f395b81195ef7b191d8b3ed72b0868869b1b9fa2/step0113/api-examples/features.feature/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/950e170ae11ebf0d97a1ac055aa0d60a13fa9aee/step0113/examples/shape_pattern_feature/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/950e170ae11ebf0d97a1ac055aa0d60a13fa9aee/step0113/examples/shape_pattern_feature/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/950e170ae11ebf0d97a1ac055aa0d60a13fa9aee/step0113/examples/shape_pattern_feature/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/950e170ae11ebf0d97a1ac055aa0d60a13fa9aee/step0113/api-examples/features.feature/1.json)
 
 #### fillet {#features-fillet}
 
@@ -712,258 +586,12 @@ model = plate.fillet(radius_mm, edges=[(6, 0, 7.5)])
 | SolidCraft | observed |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f395b81195ef7b191d8b3ed72b0868869b1b9fa2/step0113/examples/fillet_vertical/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f395b81195ef7b191d8b3ed72b0868869b1b9fa2/step0113/examples/fillet_vertical/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f395b81195ef7b191d8b3ed72b0868869b1b9fa2/step0113/examples/fillet_vertical/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f395b81195ef7b191d8b3ed72b0868869b1b9fa2/step0113/api-examples/features.fillet/1.json)
-- [Example 2 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f395b81195ef7b191d8b3ed72b0868869b1b9fa2/step0113/api-examples/features.fillet/2.json)
-- [Example 3 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f395b81195ef7b191d8b3ed72b0868869b1b9fa2/step0113/api-examples/features.fillet/3.json)
-
-#### flange {#features-flange}
-
-Use fixed XYZ picks on the sheet edges and positive height. Native edge angles must be positive in this qualified backend slice; signed production parity remains under investigation. Unprovided options retain native defaults.
-
-
-```python
-shape.flange(*, edges, height, angle=90, height_from=None, position=None, flip=False)
-```
-
-**Usage**
-
-Add an edge flange.
-
-```python
-from cbpf import Rectangle2D, Sketch
-
-height_mm = 20
-
-with Sketch("Blank") as blank:
-    Rectangle2D(80, 40)
-sheet = blank.sheet_metal(thickness=2, bend_radius=2)
-model = sheet.flange(edges=[(40, 0, 2)], height=height_mm)
-```
-
-| Parameter | Type | Unit | Default | Description |
-| --- | --- | --- | --- | --- |
-| edges | list&#91;XYZ&#93; &#124; tuple&#91;XYZ, ...&#93; | — | Required | Fixed XYZ edge picks.  |
-| height | Scalar | mm | Required | Positive flange height.  |
-| angle | Scalar | deg | 90 | Bend angle.  |
-| height_from | str &#124; None | — | None | Outer, inner or tangent.  |
-| position | str &#124; None | — | None | Inside, outside, middle, material_outside or tangent.  |
-| flip | bool | — | False | Reverse bend direction.  |
-
-**Returns:** Shape. The sheet with its native edge flange history.
-
-**Complete examples**
-
-**Edge flange**
-
-```python
-from cbpf import Rectangle2D, Sketch
-
-height_mm = 20
-
-with Sketch("Blank") as blank:
-    Rectangle2D(80, 40)
-sheet = blank.sheet_metal(thickness=2, bend_radius=2)
-model = sheet.flange(edges=[(40, 0, 2)], height=height_mm)
-```
-
-{{< forge-example-link "dev" "examples/sheet_edge_flange/model.py" >}}
-
-**Support**
-
-| Layer | Status |
-| --- | --- |
-| Frontend | available |
-| SolidCraft | observed |
-| Stub | not verified |
-
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f395b81195ef7b191d8b3ed72b0868869b1b9fa2/step0113/examples/sheet_edge_flange/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f395b81195ef7b191d8b3ed72b0868869b1b9fa2/step0113/examples/sheet_edge_flange/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f395b81195ef7b191d8b3ed72b0868869b1b9fa2/step0113/examples/sheet_edge_flange/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f395b81195ef7b191d8b3ed72b0868869b1b9fa2/step0113/api-examples/features.flange/1.json)
-
-#### fold {#features-fold}
-
-Consume a completed standalone Sketch.line or two fixed XY/XYZ points. Retain the native sheet rule and exact source body; angle is editable. One standalone linear sheet history, including a direct flat multi-profile cut and its rectangular feature pattern before folds. General solid compositions remain deferred.
-
-
-```python
-shape.fold(*, line, angle=90, fixed=None, position='centerline', flip=False)
-```
-
-**Usage**
-
-Fold a rectangular sheet.
-
-```python
-from cbpf import Rectangle2D, Sketch
-
-angle_deg = 90
-
-with Sketch("Blank") as blank:
-    Rectangle2D(80, 40)
-sheet = blank.sheet_metal(thickness=2, bend_radius=2)
-
-with Sketch("Fold line") as sketch:
-    line = sketch.line(start=(20, -20), end=(20, 20))
-model = sheet.fold(line=line, angle=angle_deg, fixed=(-30, 0, 0))
-```
-
-| Parameter | Type | Unit | Default | Description |
-| --- | --- | --- | --- | --- |
-| line | OpenSketchChain &#124; tuple&#91;FixedPoint, FixedPoint&#93; &#124; list&#91;FixedPoint&#93; | — | Required | Exact sketch line or two fixed points.  |
-| angle | Scalar | deg | 90 | Nonzero signed bend angle below 180 degrees.  |
-| fixed | FixedPoint &#124; None | — | None | Fixed-side XY or XYZ point.  |
-| position | str | — | centerline | Centerline, start, end or mould.  |
-| flip | bool | — | False | Reverse bend direction.  |
-
-**Returns:** Shape. The sheet with its native fold history.
-
-**Complete examples**
-
-**Native fold**
-
-```python
-from cbpf import Rectangle2D, Sketch
-
-angle_deg = 90
-
-with Sketch("Blank") as blank:
-    Rectangle2D(80, 40)
-sheet = blank.sheet_metal(thickness=2, bend_radius=2)
-
-with Sketch("Fold line") as sketch:
-    line = sketch.line(start=(20, -20), end=(20, 20))
-model = sheet.fold(line=line, angle=angle_deg, fixed=(-30, 0, 0))
-```
-
-{{< forge-example-link "dev" "examples/sheet_fold/model.py" >}}
-
-**Support**
-
-| Layer | Status |
-| --- | --- |
-| Frontend | available |
-| SolidCraft | observed |
-| Stub | not verified |
-
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f395b81195ef7b191d8b3ed72b0868869b1b9fa2/step0113/examples/sheet_fold/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f395b81195ef7b191d8b3ed72b0868869b1b9fa2/step0113/examples/sheet_fold/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f395b81195ef7b191d8b3ed72b0868869b1b9fa2/step0113/examples/sheet_fold/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f395b81195ef7b191d8b3ed72b0868869b1b9fa2/step0113/api-examples/features.fold/1.json)
-
-#### hem {#features-hem}
-
-Use fixed XYZ edge picks and positive length. The optional gap is twice the inner bend radius; omitted gap retains the native sheet rule default.
-
-
-```python
-shape.hem(*, edges, length, gap=None, flip=False)
-```
-
-**Usage**
-
-Hem a native sheet.
-
-```python
-from cbpf import Rectangle2D, Sketch
-
-length_mm = 12
-
-with Sketch("Blank") as blank:
-    Rectangle2D(80, 40)
-sheet = blank.sheet_metal(thickness=2, bend_radius=2)
-model = sheet.hem(edges=[(40, 0, 2)], length=length_mm, gap=4)
-```
-
-| Parameter | Type | Unit | Default | Description |
-| --- | --- | --- | --- | --- |
-| edges | list&#91;XYZ&#93; &#124; tuple&#91;XYZ, ...&#93; | — | Required | Fixed XYZ edge picks.  |
-| length | Scalar | mm | Required | Positive hem length.  |
-| gap | Scalar &#124; None | mm | None | Optional positive gap.  |
-| flip | bool | — | False | Reverse hem direction.  |
-
-**Returns:** Shape. The sheet with its native hem history.
-
-**Complete examples**
-
-**Hem**
-
-```python
-from cbpf import Rectangle2D, Sketch
-
-length_mm = 12
-
-with Sketch("Blank") as blank:
-    Rectangle2D(80, 40)
-sheet = blank.sheet_metal(thickness=2, bend_radius=2)
-model = sheet.hem(edges=[(40, 0, 2)], length=length_mm, gap=4)
-```
-
-{{< forge-example-link "dev" "examples/sheet_hem/model.py" >}}
-
-**Support**
-
-| Layer | Status |
-| --- | --- |
-| Frontend | available |
-| SolidCraft | observed |
-| Stub | not verified |
-
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f395b81195ef7b191d8b3ed72b0868869b1b9fa2/step0113/examples/sheet_hem/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f395b81195ef7b191d8b3ed72b0868869b1b9fa2/step0113/examples/sheet_hem/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f395b81195ef7b191d8b3ed72b0868869b1b9fa2/step0113/examples/sheet_hem/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f395b81195ef7b191d8b3ed72b0868869b1b9fa2/step0113/api-examples/features.hem/1.json)
-
-#### Lip {#features-lip}
-
-Target-dependent native feature. Apply a placed feature with + to one receiving body. The absolute support position is literal; dimensions may be symbolic.
-
-
-```python
-Lip(*, width, height)
-```
-
-**Usage**
-
-Create a native shell rim lip.
-
-```python
-from cbpf import BOTTOM, Box, Lip, Faces
-
-body = Box(50, 40, 20, anchor=BOTTOM).shell(3, open=Faces.TOP)
-model = body + Lip(width=2, height=3).at(0, -18.5, 20)
-```
-
-| Parameter | Type | Unit | Default | Description |
-| --- | --- | --- | --- | --- |
-| width | Scalar | — | Required | width.  |
-| height | Scalar | — | Required | height.  |
-
-**Returns:** PlasticFeature. Feature awaiting placement.
-
-**Complete examples**
-
-**Create a native shell rim lip.**
-
-```python
-from cbpf import BOTTOM, Box, Lip, Faces
-
-body = Box(50, 40, 20, anchor=BOTTOM).shell(3, open=Faces.TOP)
-model = body + Lip(width=2, height=3).at(0, -18.5, 20)
-```
-
-**Support**
-
-| Layer | Status |
-| --- | --- |
-| Frontend | available |
-| SolidCraft | not verified |
-| Stub | not verified |
-
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f395b81195ef7b191d8b3ed72b0868869b1b9fa2/step0113/api-examples/features.lip/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/950e170ae11ebf0d97a1ac055aa0d60a13fa9aee/step0113/examples/fillet_vertical/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/950e170ae11ebf0d97a1ac055aa0d60a13fa9aee/step0113/examples/fillet_vertical/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/950e170ae11ebf0d97a1ac055aa0d60a13fa9aee/step0113/examples/fillet_vertical/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/950e170ae11ebf0d97a1ac055aa0d60a13fa9aee/step0113/api-examples/features.fillet/1.json)
+- [Example 2 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/950e170ae11ebf0d97a1ac055aa0d60a13fa9aee/step0113/api-examples/features.fillet/2.json)
+- [Example 3 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/950e170ae11ebf0d97a1ac055aa0d60a13fa9aee/step0113/api-examples/features.fillet/3.json)
 
 #### Loft {#features-loft}
 
@@ -1019,284 +647,10 @@ model = Loft([foot, tip], name="Frustum")
 | SolidCraft | observed |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f395b81195ef7b191d8b3ed72b0868869b1b9fa2/step0113/examples/loft_frustum/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f395b81195ef7b191d8b3ed72b0868869b1b9fa2/step0113/examples/loft_frustum/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f395b81195ef7b191d8b3ed72b0868869b1b9fa2/step0113/examples/loft_frustum/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f395b81195ef7b191d8b3ed72b0868869b1b9fa2/step0113/api-examples/features.loft/1.json)
-
-#### path_flange {#features-path-flange}
-
-Consume the exact completed owned line-only open Sketch chain. The native backend supports 1 to 64 connected straight lines; arcs are not supported. Omitted radius uses the native sheet rule.
-
-
-```python
-shape.path_flange(*, edge, path, radius=None)
-```
-
-**Usage**
-
-Path flange a native sheet.
-
-```python
-from cbpf import Plane, Rectangle2D, Sketch
-
-radius_mm = 3
-
-with Sketch("Blank") as blank:
-    Rectangle2D(80, 40)
-sheet = blank.sheet_metal(thickness=2, bend_radius=2)
-
-with Sketch("Path", plane=Plane.XZ) as sketch:
-    path = sketch.chain(start=(40, 2)).line_to((40, 14)).finish()
-model = sheet.path_flange(edge=(40, 0, 2), path=path, radius=radius_mm)
-```
-
-| Parameter | Type | Unit | Default | Description |
-| --- | --- | --- | --- | --- |
-| edge | XYZ | — | Required | Fixed XYZ edge pick.  |
-| path | OpenSketchChain | — | Required | Completed owned line-only chain.  |
-| radius | Scalar &#124; None | mm | None | Optional positive bend radius.  |
-
-**Returns:** Shape. The sheet with its native path flange history.
-
-**Complete examples**
-
-**Path flange**
-
-```python
-from cbpf import Plane, Rectangle2D, Sketch
-
-radius_mm = 3
-
-with Sketch("Blank") as blank:
-    Rectangle2D(80, 40)
-sheet = blank.sheet_metal(thickness=2, bend_radius=2)
-
-with Sketch("Path", plane=Plane.XZ) as sketch:
-    path = sketch.chain(start=(40, 2)).line_to((40, 14)).finish()
-model = sheet.path_flange(edge=(40, 0, 2), path=path, radius=radius_mm)
-```
-
-{{< forge-example-link "dev" "examples/sheet_path_flange/model.py" >}}
-
-**Support**
-
-| Layer | Status |
-| --- | --- |
-| Frontend | available |
-| SolidCraft | observed |
-| Stub | not verified |
-
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f395b81195ef7b191d8b3ed72b0868869b1b9fa2/step0113/examples/sheet_path_flange/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f395b81195ef7b191d8b3ed72b0868869b1b9fa2/step0113/examples/sheet_path_flange/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f395b81195ef7b191d8b3ed72b0868869b1b9fa2/step0113/examples/sheet_path_flange/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f395b81195ef7b191d8b3ed72b0868869b1b9fa2/step0113/api-examples/features.path-flange/1.json)
-
-#### perforate {#features-perforate}
-
-The production default annotate operation affects the flat pattern, DXF and reported net material volume, not the physical 3D boundary representation. Native pitch must exceed diameter. Physical model cuts are not exposed by this parity API.
-
-
-```python
-shape.perforate(*, diameter, pitch, margin=None, pattern='staggered')
-```
-
-**Usage**
-
-Perforate a native sheet.
-
-```python
-from cbpf import Rectangle2D, Sketch
-
-diameter_mm = 5
-
-with Sketch("Blank") as blank:
-    Rectangle2D(60, 40)
-sheet = blank.sheet_metal(thickness=2, bend_radius=2)
-model = sheet.perforate(diameter=diameter_mm, pitch=10, margin=5, pattern="square")
-```
-
-| Parameter | Type | Unit | Default | Description |
-| --- | --- | --- | --- | --- |
-| diameter | Scalar | mm | Required | Positive perforation diameter.  |
-| pitch | Scalar | mm | Required | Positive center spacing.  |
-| margin | Scalar &#124; None | mm | None | Optional positive edge clearance.  |
-| pattern | str | — | staggered | Staggered or square pattern.  |
-
-**Returns:** Shape. The sheet with its native perforate history.
-
-**Complete examples**
-
-**Perforate**
-
-```python
-from cbpf import Rectangle2D, Sketch
-
-diameter_mm = 5
-
-with Sketch("Blank") as blank:
-    Rectangle2D(60, 40)
-sheet = blank.sheet_metal(thickness=2, bend_radius=2)
-model = sheet.perforate(diameter=diameter_mm, pitch=10, margin=5, pattern="square")
-```
-
-{{< forge-example-link "dev" "examples/sheet_perforate/model.py" >}}
-
-**Support**
-
-| Layer | Status |
-| --- | --- |
-| Frontend | available |
-| SolidCraft | observed |
-| Stub | not verified |
-
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f395b81195ef7b191d8b3ed72b0868869b1b9fa2/step0113/examples/sheet_perforate/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f395b81195ef7b191d8b3ed72b0868869b1b9fa2/step0113/examples/sheet_perforate/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f395b81195ef7b191d8b3ed72b0868869b1b9fa2/step0113/examples/sheet_perforate/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f395b81195ef7b191d8b3ed72b0868869b1b9fa2/step0113/api-examples/features.perforate/1.json)
-
-#### at {#features-plastic-at}
-
-Literal XYZ point on the actual receiver surface; dimensions remain editable. For the shell inner-bottom Boss placement, use on().
-
-
-```python
-plasticfeature.at(x, y, z)
-```
-
-**Usage**
-
-Add a boss.
-
-```python
-from cbpf import BOTTOM, Boss, Box
-model = Box(50, 40, 8, anchor=BOTTOM) + Boss(d=10, h=8).at(0, 0, 8)
-```
-
-| Parameter | Type | Unit | Default | Description |
-| --- | --- | --- | --- | --- |
-| x | float | — | Required | Support X coordinate in mm.  |
-| y | float | — | Required | Support Y coordinate in mm.  |
-| z | float | — | Required | Support Z coordinate in mm.  |
-
-**Returns:** PlacedPlasticFeature. Placed feature to apply with +.
-
-**Complete examples**
-
-**Add a boss.**
-
-```python
-from cbpf import BOTTOM, Boss, Box
-model = Box(50, 40, 8, anchor=BOTTOM) + Boss(d=10, h=8).at(0, 0, 8)
-```
-
-**Support**
-
-| Layer | Status |
-| --- | --- |
-| Frontend | available |
-| SolidCraft | not verified |
-| Stub | not verified |
-
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f395b81195ef7b191d8b3ed72b0868869b1b9fa2/step0113/api-examples/features.plastic-at/1.json)
-
-#### on {#features-plastic-on}
-
-Select the exact receiving shell's Faces.INNER_BOTTOM. Literal X and Y are owner XY coordinates; the native floor height and unique face membership are observed at execution. The native support follows saved shell wall edits. Other faces, features and symbolic position coordinates are outside this contract.
-
-
-```python
-plasticfeature.on(target, *, x=0, y=0)
-```
-
-**Usage**
-
-Place a screw boss on an enclosure floor.
-
-```python
-from cbpf import Boss, Box, Faces
-
-tray = Box(80, 50, 30, name="Tray").shell(2, open=Faces.TOP)
-model = tray + Boss(d=6, h=4).on(tray.face(Faces.INNER_BOTTOM), x=10, y=-5)
-```
-
-| Parameter | Type | Unit | Default | Description |
-| --- | --- | --- | --- | --- |
-| target | Face | — | Required | Exact current receiver's inner-bottom Face.  |
-| x | float | — | 0 | Literal owner X in mm.  |
-| y | float | — | 0 | Literal owner Y in mm.  |
-
-**Returns:** PlacedPlasticFeature. Placed Boss; apply with + to its exact receiver.
-
-**Complete examples**
-
-**Face-relative boss**
-
-```python
-from cbpf import Boss, Box, Faces
-
-tray = Box(80, 50, 30, name="Tray").shell(2, open=Faces.TOP)
-model = tray + Boss(d=6, h=4).on(tray.face(Faces.INNER_BOTTOM), x=10, y=-5)
-```
-
-**Support**
-
-| Layer | Status |
-| --- | --- |
-| Frontend | available |
-| SolidCraft | not verified |
-| Stub | not verified |
-
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f395b81195ef7b191d8b3ed72b0868869b1b9fa2/step0113/api-examples/features.plastic-on/1.json)
-
-#### Rest {#features-rest}
-
-Target-dependent native feature. Apply a placed feature with + to one receiving body. The absolute support position is literal; dimensions may be symbolic.
-
-
-```python
-Rest(*, width, height, length=None, along=None, direction=None)
-```
-
-**Usage**
-
-Create a native support pad.
-
-```python
-from cbpf import BOTTOM, Box, Rest
-
-model = Box(60, 60, 3, anchor=BOTTOM) + Rest(width=10, height=4, length=20, along=(1, 0, 0)).at(0, 0, 3)
-```
-
-| Parameter | Type | Unit | Default | Description |
-| --- | --- | --- | --- | --- |
-| width | Scalar | — | Required | width.  |
-| height | Scalar | — | Required | height.  |
-| length | Scalar &#124; None | — | None | length.  |
-| along | XYZ &#124; None | — | None | along.  |
-| direction | XYZ &#124; None | — | None | direction.  |
-
-**Returns:** PlasticFeature. Feature awaiting placement.
-
-**Complete examples**
-
-**Create a native support pad.**
-
-```python
-from cbpf import BOTTOM, Box, Rest
-
-model = Box(60, 60, 3, anchor=BOTTOM) + Rest(width=10, height=4, length=20, along=(1, 0, 0)).at(0, 0, 3)
-```
-
-**Support**
-
-| Layer | Status |
-| --- | --- |
-| Frontend | available |
-| SolidCraft | not verified |
-| Stub | not verified |
-
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f395b81195ef7b191d8b3ed72b0868869b1b9fa2/step0113/api-examples/features.rest/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/950e170ae11ebf0d97a1ac055aa0d60a13fa9aee/step0113/examples/loft_frustum/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/950e170ae11ebf0d97a1ac055aa0d60a13fa9aee/step0113/examples/loft_frustum/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/950e170ae11ebf0d97a1ac055aa0d60a13fa9aee/step0113/examples/loft_frustum/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/950e170ae11ebf0d97a1ac055aa0d60a13fa9aee/step0113/api-examples/features.loft/1.json)
 
 #### revolve {#features-revolve}
 
@@ -1351,10 +705,10 @@ model = profile.revolve(axis=Axis.X, name="Turned")
 | SolidCraft | observed |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f395b81195ef7b191d8b3ed72b0868869b1b9fa2/step0113/examples/revolve_cylinder/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f395b81195ef7b191d8b3ed72b0868869b1b9fa2/step0113/examples/revolve_cylinder/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f395b81195ef7b191d8b3ed72b0868869b1b9fa2/step0113/examples/revolve_cylinder/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f395b81195ef7b191d8b3ed72b0868869b1b9fa2/step0113/api-examples/features.revolve/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/950e170ae11ebf0d97a1ac055aa0d60a13fa9aee/step0113/examples/revolve_cylinder/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/950e170ae11ebf0d97a1ac055aa0d60a13fa9aee/step0113/examples/revolve_cylinder/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/950e170ae11ebf0d97a1ac055aa0d60a13fa9aee/step0113/examples/revolve_cylinder/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/950e170ae11ebf0d97a1ac055aa0d60a13fa9aee/step0113/api-examples/features.revolve/1.json)
 
 #### circular_pattern {#features-shape-circular-pattern}
 
@@ -1415,10 +769,10 @@ model = seed.circular_pattern(count=count_count, angle=angle_deg, axis=Axis.Z)
 | SolidCraft | observed |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f395b81195ef7b191d8b3ed72b0868869b1b9fa2/step0113/examples/shape_pattern_circular/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f395b81195ef7b191d8b3ed72b0868869b1b9fa2/step0113/examples/shape_pattern_circular/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f395b81195ef7b191d8b3ed72b0868869b1b9fa2/step0113/examples/shape_pattern_circular/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f395b81195ef7b191d8b3ed72b0868869b1b9fa2/step0113/api-examples/features.shape-circular-pattern/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/950e170ae11ebf0d97a1ac055aa0d60a13fa9aee/step0113/examples/shape_pattern_circular/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/950e170ae11ebf0d97a1ac055aa0d60a13fa9aee/step0113/examples/shape_pattern_circular/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/950e170ae11ebf0d97a1ac055aa0d60a13fa9aee/step0113/examples/shape_pattern_circular/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/950e170ae11ebf0d97a1ac055aa0d60a13fa9aee/step0113/api-examples/features.shape-circular-pattern/1.json)
 
 #### linear_pattern {#features-shape-linear-pattern}
 
@@ -1510,11 +864,11 @@ model = plate.linear_pattern(
 | SolidCraft | observed |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f395b81195ef7b191d8b3ed72b0868869b1b9fa2/step0113/examples/shape_pattern_linear/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f395b81195ef7b191d8b3ed72b0868869b1b9fa2/step0113/examples/shape_pattern_linear/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f395b81195ef7b191d8b3ed72b0868869b1b9fa2/step0113/examples/shape_pattern_linear/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f395b81195ef7b191d8b3ed72b0868869b1b9fa2/step0113/api-examples/features.shape-linear-pattern/1.json)
-- [Example 2 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f395b81195ef7b191d8b3ed72b0868869b1b9fa2/step0113/api-examples/features.shape-linear-pattern/2.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/950e170ae11ebf0d97a1ac055aa0d60a13fa9aee/step0113/examples/shape_pattern_linear/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/950e170ae11ebf0d97a1ac055aa0d60a13fa9aee/step0113/examples/shape_pattern_linear/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/950e170ae11ebf0d97a1ac055aa0d60a13fa9aee/step0113/examples/shape_pattern_linear/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/950e170ae11ebf0d97a1ac055aa0d60a13fa9aee/step0113/api-examples/features.shape-linear-pattern/1.json)
+- [Example 2 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/950e170ae11ebf0d97a1ac055aa0d60a13fa9aee/step0113/api-examples/features.shape-linear-pattern/2.json)
 
 #### path_pattern {#features-shape-path-pattern}
 
@@ -1579,10 +933,10 @@ model = seed.path_pattern(path=path, count=count_count, spacing=pitch_mm)
 | SolidCraft | observed |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f395b81195ef7b191d8b3ed72b0868869b1b9fa2/step0113/examples/shape_pattern_path/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f395b81195ef7b191d8b3ed72b0868869b1b9fa2/step0113/examples/shape_pattern_path/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f395b81195ef7b191d8b3ed72b0868869b1b9fa2/step0113/examples/shape_pattern_path/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f395b81195ef7b191d8b3ed72b0868869b1b9fa2/step0113/api-examples/features.shape-path-pattern/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/950e170ae11ebf0d97a1ac055aa0d60a13fa9aee/step0113/examples/shape_pattern_path/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/950e170ae11ebf0d97a1ac055aa0d60a13fa9aee/step0113/examples/shape_pattern_path/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/950e170ae11ebf0d97a1ac055aa0d60a13fa9aee/step0113/examples/shape_pattern_path/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/950e170ae11ebf0d97a1ac055aa0d60a13fa9aee/step0113/api-examples/features.shape-path-pattern/1.json)
 
 #### rectangular_pattern {#features-shape-rectangular-pattern}
 
@@ -1720,72 +1074,11 @@ body = body.rectangular_pattern(
 | SolidCraft | observed |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f395b81195ef7b191d8b3ed72b0868869b1b9fa2/step0113/examples/consumer_plate/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f395b81195ef7b191d8b3ed72b0868869b1b9fa2/step0113/examples/consumer_plate/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f395b81195ef7b191d8b3ed72b0868869b1b9fa2/step0113/examples/consumer_plate/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f395b81195ef7b191d8b3ed72b0868869b1b9fa2/step0113/api-examples/features.shape-rectangular-pattern/1.json)
-- [Example 2 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f395b81195ef7b191d8b3ed72b0868869b1b9fa2/step0113/api-examples/features.shape-rectangular-pattern/2.json)
-
-#### sheet_metal {#features-sheet-metal}
-
-Create a sheet body with its explicit native sheet rule, not an ordinary solid extrusion. Use a completed unrotated and unshifted XY Sketch with one closed profile and no patterns, as a standalone sheet root or the sole local sheet root of a component. Thickness and bend radius are positive lengths; K-factor is a unitless ratio strictly between zero and one. Rule dimensions preserve editable parameters. Fold and other continuation features are separate capabilities. Standard Hole and CounterboreHole operations and direct finite sketch and cylinder cuts can be applied in the qualified linear sheet history; the native sheet is retained.
-
-
-```python
-sketch.sheet_metal(*, thickness, bend_radius, k_factor=0.5, rule_name='Forge Sheet')
-```
-
-**Usage**
-
-Create a rectangular sheet blank.
-
-```python
-from cbpf import Rectangle2D, Sketch
-
-thickness_mm = 2
-with Sketch("Blank") as blank:
-    Rectangle2D(80, 40)
-model = blank.sheet_metal(thickness=thickness_mm, bend_radius=2)
-```
-
-| Parameter | Type | Unit | Default | Description |
-| --- | --- | --- | --- | --- |
-| thickness | Scalar | mm | Required | Positive sheet thickness.  |
-| bend_radius | Scalar | mm | Required | Positive default inside bend radius.  |
-| k_factor | Scalar | — | 0.5 | Unitless neutral-axis ratio.  |
-| rule_name | str | — | Forge Sheet | Explicit sheet rule name.  |
-
-**Returns:** Shape. The authored sheet blank.
-
-**Complete examples**
-
-**Editable sheet blank**
-
-```python
-from cbpf import Rectangle2D, Sketch
-
-thickness_mm = 2
-
-with Sketch("Blank") as blank:
-    Rectangle2D(80, 40)
-
-model = blank.sheet_metal(thickness=thickness_mm, bend_radius=2, k_factor=0.44)
-```
-
-{{< forge-example-link "dev" "examples/sheet_blank/model.py" >}}
-
-**Support**
-
-| Layer | Status |
-| --- | --- |
-| Frontend | available |
-| SolidCraft | observed |
-| Stub | not verified |
-
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f395b81195ef7b191d8b3ed72b0868869b1b9fa2/step0113/examples/sheet_blank/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f395b81195ef7b191d8b3ed72b0868869b1b9fa2/step0113/examples/sheet_blank/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f395b81195ef7b191d8b3ed72b0868869b1b9fa2/step0113/examples/sheet_blank/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f395b81195ef7b191d8b3ed72b0868869b1b9fa2/step0113/api-examples/features.sheet-metal/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/950e170ae11ebf0d97a1ac055aa0d60a13fa9aee/step0113/examples/consumer_plate/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/950e170ae11ebf0d97a1ac055aa0d60a13fa9aee/step0113/examples/consumer_plate/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/950e170ae11ebf0d97a1ac055aa0d60a13fa9aee/step0113/examples/consumer_plate/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/950e170ae11ebf0d97a1ac055aa0d60a13fa9aee/step0113/api-examples/features.shape-rectangular-pattern/1.json)
+- [Example 2 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/950e170ae11ebf0d97a1ac055aa0d60a13fa9aee/step0113/api-examples/features.shape-rectangular-pattern/2.json)
 
 #### shell {#features-shell}
 
@@ -1833,59 +1126,24 @@ model = Box(80, 50, 30, name="Tray").shell(2, open=Faces.TOP)
 | SolidCraft | observed |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f395b81195ef7b191d8b3ed72b0868869b1b9fa2/step0113/examples/shell_box/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f395b81195ef7b191d8b3ed72b0868869b1b9fa2/step0113/examples/shell_box/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f395b81195ef7b191d8b3ed72b0868869b1b9fa2/step0113/examples/shell_box/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f395b81195ef7b191d8b3ed72b0868869b1b9fa2/step0113/api-examples/features.shell/1.json)
-
-#### SnapFit {#features-snap-fit}
-
-Target-dependent native feature. Apply a placed feature with + to one receiving body. The absolute support position is literal; dimensions may be symbolic.
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/950e170ae11ebf0d97a1ac055aa0d60a13fa9aee/step0113/examples/shell_box/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/950e170ae11ebf0d97a1ac055aa0d60a13fa9aee/step0113/examples/shell_box/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/950e170ae11ebf0d97a1ac055aa0d60a13fa9aee/step0113/examples/shell_box/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/950e170ae11ebf0d97a1ac055aa0d60a13fa9aee/step0113/api-examples/features.shell/1.json)
 
 
-```python
-SnapFit(*, length, thickness, width, catch_depth, catch_length, hook, direction=None)
-```
+## Material-specific features
 
-**Usage**
-
-Create a native cantilever snap fit.
-
-```python
-from cbpf import BOTTOM, Box, SnapFit
-
-model = Box(40, 40, 4, anchor=BOTTOM) + SnapFit(length=15, thickness=1.5, width=6, catch_depth=1, catch_length=3, hook=(1, 0, 0)).at(0, 0, 4)
-```
-
-| Parameter | Type | Unit | Default | Description |
-| --- | --- | --- | --- | --- |
-| length | Scalar | — | Required | length.  |
-| thickness | Scalar | — | Required | thickness.  |
-| width | Scalar | — | Required | width.  |
-| catch_depth | Scalar | — | Required | catch depth.  |
-| catch_length | Scalar | — | Required | catch length.  |
-| hook | XYZ | — | Required | hook.  |
-| direction | XYZ &#124; None | — | None | direction.  |
-
-**Returns:** PlasticFeature. Feature awaiting placement.
-
-**Complete examples**
-
-**Create a native cantilever snap fit.**
-
-```python
-from cbpf import BOTTOM, Box, SnapFit
-
-model = Box(40, 40, 4, anchor=BOTTOM) + SnapFit(length=15, thickness=1.5, width=6, catch_depth=1, catch_length=3, hook=(1, 0, 0)).at(0, 0, 4)
-```
-
-**Support**
-
-| Layer | Status |
-| --- | --- |
-| Frontend | available |
-| SolidCraft | not verified |
-| Stub | not verified |
-
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f395b81195ef7b191d8b3ed72b0868869b1b9fa2/step0113/api-examples/features.snap-fit/1.json)
-
+- {{< forge-anchor "features-contour-flange" "" >}} [contour_flange](../sheet-metal/#features-contour-flange)
+- {{< forge-anchor "features-flange" "" >}} [flange](../sheet-metal/#features-flange)
+- {{< forge-anchor "features-fold" "" >}} [fold](../sheet-metal/#features-fold)
+- {{< forge-anchor "features-hem" "" >}} [hem](../sheet-metal/#features-hem)
+- {{< forge-anchor "features-path-flange" "" >}} [path_flange](../sheet-metal/#features-path-flange)
+- {{< forge-anchor "features-perforate" "" >}} [perforate](../sheet-metal/#features-perforate)
+- {{< forge-anchor "features-sheet-metal" "" >}} [sheet_metal](../sheet-metal/#features-sheet-metal)
+- {{< forge-anchor "features-boss" "" >}} [Boss](../plastic/#features-boss)
+- {{< forge-anchor "features-lip" "" >}} [Lip](../plastic/#features-lip)
+- {{< forge-anchor "features-plastic-at" "" >}} [at](../plastic/#features-plastic-at)
+- {{< forge-anchor "features-plastic-on" "" >}} [on](../plastic/#features-plastic-on)
+- {{< forge-anchor "features-rest" "" >}} [Rest](../plastic/#features-rest)
+- {{< forge-anchor "features-snap-fit" "" >}} [SnapFit](../plastic/#features-snap-fit)

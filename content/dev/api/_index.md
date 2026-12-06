@@ -11,6 +11,8 @@ title: "API Reference"
 - [Sketch](sketch/)
 - [Components](components/)
 - [Features](features/)
+- [Sheet Metal](sheet-metal/)
+- [Plastic](plastic/)
 - [Transformations](transformations/)
 - [Body operations](body/)
 - [Booleans](booleans/)
@@ -145,31 +147,37 @@ Qualification: **passed (stale)**
 
 ### Features
 
-- {{< forge-anchor "features-boss" "" >}} [Boss](features/#features-boss)
 - {{< forge-anchor "features-chamfer" "" >}} [chamfer](features/#features-chamfer)
-- {{< forge-anchor "features-contour-flange" "" >}} [contour_flange](features/#features-contour-flange)
 - {{< forge-anchor "features-extrude" "" >}} [extrude](features/#features-extrude)
 - {{< forge-anchor "features-extrude-sketch" "" >}} [extrude](features/#features-extrude-sketch)
 - {{< forge-anchor "features-feature" "" >}} [feature](features/#features-feature)
 - {{< forge-anchor "features-fillet" "" >}} [fillet](features/#features-fillet)
-- {{< forge-anchor "features-flange" "" >}} [flange](features/#features-flange)
-- {{< forge-anchor "features-fold" "" >}} [fold](features/#features-fold)
-- {{< forge-anchor "features-hem" "" >}} [hem](features/#features-hem)
-- {{< forge-anchor "features-lip" "" >}} [Lip](features/#features-lip)
 - {{< forge-anchor "features-loft" "" >}} [Loft](features/#features-loft)
-- {{< forge-anchor "features-path-flange" "" >}} [path_flange](features/#features-path-flange)
-- {{< forge-anchor "features-perforate" "" >}} [perforate](features/#features-perforate)
-- {{< forge-anchor "features-plastic-at" "" >}} [at](features/#features-plastic-at)
-- {{< forge-anchor "features-plastic-on" "" >}} [on](features/#features-plastic-on)
-- {{< forge-anchor "features-rest" "" >}} [Rest](features/#features-rest)
 - {{< forge-anchor "features-revolve" "" >}} [revolve](features/#features-revolve)
 - {{< forge-anchor "features-shape-circular-pattern" "" >}} [circular_pattern](features/#features-shape-circular-pattern)
 - {{< forge-anchor "features-shape-linear-pattern" "" >}} [linear_pattern](features/#features-shape-linear-pattern)
 - {{< forge-anchor "features-shape-path-pattern" "" >}} [path_pattern](features/#features-shape-path-pattern)
 - {{< forge-anchor "features-shape-rectangular-pattern" "" >}} [rectangular_pattern](features/#features-shape-rectangular-pattern)
-- {{< forge-anchor "features-sheet-metal" "" >}} [sheet_metal](features/#features-sheet-metal)
 - {{< forge-anchor "features-shell" "" >}} [shell](features/#features-shell)
-- {{< forge-anchor "features-snap-fit" "" >}} [SnapFit](features/#features-snap-fit)
+
+### Sheet Metal
+
+- {{< forge-anchor "features-contour-flange" "" >}} [contour_flange](sheet-metal/#features-contour-flange)
+- {{< forge-anchor "features-flange" "" >}} [flange](sheet-metal/#features-flange)
+- {{< forge-anchor "features-fold" "" >}} [fold](sheet-metal/#features-fold)
+- {{< forge-anchor "features-hem" "" >}} [hem](sheet-metal/#features-hem)
+- {{< forge-anchor "features-path-flange" "" >}} [path_flange](sheet-metal/#features-path-flange)
+- {{< forge-anchor "features-perforate" "" >}} [perforate](sheet-metal/#features-perforate)
+- {{< forge-anchor "features-sheet-metal" "" >}} [sheet_metal](sheet-metal/#features-sheet-metal)
+
+### Plastic
+
+- {{< forge-anchor "features-boss" "" >}} [Boss](plastic/#features-boss)
+- {{< forge-anchor "features-lip" "" >}} [Lip](plastic/#features-lip)
+- {{< forge-anchor "features-plastic-at" "" >}} [at](plastic/#features-plastic-at)
+- {{< forge-anchor "features-plastic-on" "" >}} [on](plastic/#features-plastic-on)
+- {{< forge-anchor "features-rest" "" >}} [Rest](plastic/#features-rest)
+- {{< forge-anchor "features-snap-fit" "" >}} [SnapFit](plastic/#features-snap-fit)
 
 ### Transformations
 

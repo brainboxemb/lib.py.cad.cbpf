@@ -1,0 +1,483 @@
+---
+title: "Sheet Metal"
+---
+
+
+## Reference {#modeling-api}
+
+Snapshot: **step0113**
+
+Qualified source: `da542ecdb8bf229dcaa35ea695b9ebb6873f2e4e`
+
+Qualification: **passed (stale)**
+
+### Sheet Metal
+
+#### contour_flange {#features-contour-flange}
+
+Consume the exact completed open chain after leaving the Sketch context. One standalone sheet root; explicit named rule. No ordinary extrusion fallback.
+
+
+```python
+contour.contour_flange(*, distance, thickness, bend_radius, k_factor=0.5, rule_name='Forge Sheet', flip=False, reverse=False)
+```
+
+**Usage**
+
+Create an open contour flange.
+
+```python
+from cbpf import Plane, Sketch
+
+end_height_mm = 30
+
+with Sketch("Contour", plane=Plane.XZ) as sketch:
+    chain = sketch.chain(start=(0, 0))
+    chain.line_to((35, 0))
+    chain.tangent_arc_to((40, 5))
+    chain.line_to((40, end_height_mm))
+    contour = chain.finish()
+
+model = contour.contour_flange(
+    distance=50, thickness=2.5, bend_radius=2.5, k_factor=0.44
+)
+```
+
+| Parameter | Type | Unit | Default | Description |
+| --- | --- | --- | --- | --- |
+| distance | Scalar | mm | Required | Positive sweep distance.  |
+| thickness | Scalar | mm | Required | Positive sheet thickness.  |
+| bend_radius | Scalar | mm | Required | Positive default inside bend radius.  |
+| k_factor | Scalar | — | 0.5 | Unitless neutral-axis ratio.  |
+| rule_name | str | — | Forge Sheet | Explicit sheet rule name.  |
+| flip | bool | — | False | Put sheet material on the other side of the chain.  |
+| reverse | bool | — | False | Reverse the sweep direction.  |
+
+**Returns:** Shape. The authored Shape result.
+
+**Complete examples**
+
+**Contour flange**
+
+```python
+from cbpf import Plane, Sketch
+
+end_height_mm = 30
+
+with Sketch("Contour", plane=Plane.XZ) as sketch:
+    chain = sketch.chain(start=(0, 0))
+    chain.line_to((35, 0))
+    chain.tangent_arc_to((40, 5))
+    chain.line_to((40, end_height_mm))
+    contour = chain.finish()
+
+model = contour.contour_flange(
+    distance=50, thickness=2.5, bend_radius=2.5, k_factor=0.44
+)
+```
+
+{{< forge-example-link "dev" "examples/sheet_contour/model.py" >}}
+
+**Support**
+
+| Layer | Status |
+| --- | --- |
+| Frontend | available |
+| SolidCraft | observed |
+| Stub | not verified |
+
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/950e170ae11ebf0d97a1ac055aa0d60a13fa9aee/step0113/examples/sheet_contour/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/950e170ae11ebf0d97a1ac055aa0d60a13fa9aee/step0113/examples/sheet_contour/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/950e170ae11ebf0d97a1ac055aa0d60a13fa9aee/step0113/examples/sheet_contour/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/950e170ae11ebf0d97a1ac055aa0d60a13fa9aee/step0113/api-examples/features.contour-flange/1.json)
+
+#### flange {#features-flange}
+
+Use fixed XYZ picks on the sheet edges and positive height. Native edge angles must be positive in this qualified backend slice; signed production parity remains under investigation. Unprovided options retain native defaults.
+
+
+```python
+shape.flange(*, edges, height, angle=90, height_from=None, position=None, flip=False)
+```
+
+**Usage**
+
+Add an edge flange.
+
+```python
+from cbpf import Rectangle2D, Sketch
+
+height_mm = 20
+
+with Sketch("Blank") as blank:
+    Rectangle2D(80, 40)
+sheet = blank.sheet_metal(thickness=2, bend_radius=2)
+model = sheet.flange(edges=[(40, 0, 2)], height=height_mm)
+```
+
+| Parameter | Type | Unit | Default | Description |
+| --- | --- | --- | --- | --- |
+| edges | list&#91;XYZ&#93; &#124; tuple&#91;XYZ, ...&#93; | — | Required | Fixed XYZ edge picks.  |
+| height | Scalar | mm | Required | Positive flange height.  |
+| angle | Scalar | deg | 90 | Bend angle.  |
+| height_from | str &#124; None | — | None | Outer, inner or tangent.  |
+| position | str &#124; None | — | None | Inside, outside, middle, material_outside or tangent.  |
+| flip | bool | — | False | Reverse bend direction.  |
+
+**Returns:** Shape. The sheet with its native edge flange history.
+
+**Complete examples**
+
+**Edge flange**
+
+```python
+from cbpf import Rectangle2D, Sketch
+
+height_mm = 20
+
+with Sketch("Blank") as blank:
+    Rectangle2D(80, 40)
+sheet = blank.sheet_metal(thickness=2, bend_radius=2)
+model = sheet.flange(edges=[(40, 0, 2)], height=height_mm)
+```
+
+{{< forge-example-link "dev" "examples/sheet_edge_flange/model.py" >}}
+
+**Support**
+
+| Layer | Status |
+| --- | --- |
+| Frontend | available |
+| SolidCraft | observed |
+| Stub | not verified |
+
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/950e170ae11ebf0d97a1ac055aa0d60a13fa9aee/step0113/examples/sheet_edge_flange/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/950e170ae11ebf0d97a1ac055aa0d60a13fa9aee/step0113/examples/sheet_edge_flange/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/950e170ae11ebf0d97a1ac055aa0d60a13fa9aee/step0113/examples/sheet_edge_flange/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/950e170ae11ebf0d97a1ac055aa0d60a13fa9aee/step0113/api-examples/features.flange/1.json)
+
+#### fold {#features-fold}
+
+Consume a completed standalone Sketch.line or two fixed XY/XYZ points. Retain the native sheet rule and exact source body; angle is editable. One standalone linear sheet history, including a direct flat multi-profile cut and its rectangular feature pattern before folds. General solid compositions remain deferred.
+
+
+```python
+shape.fold(*, line, angle=90, fixed=None, position='centerline', flip=False)
+```
+
+**Usage**
+
+Fold a rectangular sheet.
+
+```python
+from cbpf import Rectangle2D, Sketch
+
+angle_deg = 90
+
+with Sketch("Blank") as blank:
+    Rectangle2D(80, 40)
+sheet = blank.sheet_metal(thickness=2, bend_radius=2)
+
+with Sketch("Fold line") as sketch:
+    line = sketch.line(start=(20, -20), end=(20, 20))
+model = sheet.fold(line=line, angle=angle_deg, fixed=(-30, 0, 0))
+```
+
+| Parameter | Type | Unit | Default | Description |
+| --- | --- | --- | --- | --- |
+| line | OpenSketchChain &#124; tuple&#91;FixedPoint, FixedPoint&#93; &#124; list&#91;FixedPoint&#93; | — | Required | Exact sketch line or two fixed points.  |
+| angle | Scalar | deg | 90 | Nonzero signed bend angle below 180 degrees.  |
+| fixed | FixedPoint &#124; None | — | None | Fixed-side XY or XYZ point.  |
+| position | str | — | centerline | Centerline, start, end or mould.  |
+| flip | bool | — | False | Reverse bend direction.  |
+
+**Returns:** Shape. The sheet with its native fold history.
+
+**Complete examples**
+
+**Native fold**
+
+```python
+from cbpf import Rectangle2D, Sketch
+
+angle_deg = 90
+
+with Sketch("Blank") as blank:
+    Rectangle2D(80, 40)
+sheet = blank.sheet_metal(thickness=2, bend_radius=2)
+
+with Sketch("Fold line") as sketch:
+    line = sketch.line(start=(20, -20), end=(20, 20))
+model = sheet.fold(line=line, angle=angle_deg, fixed=(-30, 0, 0))
+```
+
+{{< forge-example-link "dev" "examples/sheet_fold/model.py" >}}
+
+**Support**
+
+| Layer | Status |
+| --- | --- |
+| Frontend | available |
+| SolidCraft | observed |
+| Stub | not verified |
+
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/950e170ae11ebf0d97a1ac055aa0d60a13fa9aee/step0113/examples/sheet_fold/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/950e170ae11ebf0d97a1ac055aa0d60a13fa9aee/step0113/examples/sheet_fold/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/950e170ae11ebf0d97a1ac055aa0d60a13fa9aee/step0113/examples/sheet_fold/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/950e170ae11ebf0d97a1ac055aa0d60a13fa9aee/step0113/api-examples/features.fold/1.json)
+
+#### hem {#features-hem}
+
+Use fixed XYZ edge picks and positive length. The optional gap is twice the inner bend radius; omitted gap retains the native sheet rule default.
+
+
+```python
+shape.hem(*, edges, length, gap=None, flip=False)
+```
+
+**Usage**
+
+Hem a native sheet.
+
+```python
+from cbpf import Rectangle2D, Sketch
+
+length_mm = 12
+
+with Sketch("Blank") as blank:
+    Rectangle2D(80, 40)
+sheet = blank.sheet_metal(thickness=2, bend_radius=2)
+model = sheet.hem(edges=[(40, 0, 2)], length=length_mm, gap=4)
+```
+
+| Parameter | Type | Unit | Default | Description |
+| --- | --- | --- | --- | --- |
+| edges | list&#91;XYZ&#93; &#124; tuple&#91;XYZ, ...&#93; | — | Required | Fixed XYZ edge picks.  |
+| length | Scalar | mm | Required | Positive hem length.  |
+| gap | Scalar &#124; None | mm | None | Optional positive gap.  |
+| flip | bool | — | False | Reverse hem direction.  |
+
+**Returns:** Shape. The sheet with its native hem history.
+
+**Complete examples**
+
+**Hem**
+
+```python
+from cbpf import Rectangle2D, Sketch
+
+length_mm = 12
+
+with Sketch("Blank") as blank:
+    Rectangle2D(80, 40)
+sheet = blank.sheet_metal(thickness=2, bend_radius=2)
+model = sheet.hem(edges=[(40, 0, 2)], length=length_mm, gap=4)
+```
+
+{{< forge-example-link "dev" "examples/sheet_hem/model.py" >}}
+
+**Support**
+
+| Layer | Status |
+| --- | --- |
+| Frontend | available |
+| SolidCraft | observed |
+| Stub | not verified |
+
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/950e170ae11ebf0d97a1ac055aa0d60a13fa9aee/step0113/examples/sheet_hem/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/950e170ae11ebf0d97a1ac055aa0d60a13fa9aee/step0113/examples/sheet_hem/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/950e170ae11ebf0d97a1ac055aa0d60a13fa9aee/step0113/examples/sheet_hem/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/950e170ae11ebf0d97a1ac055aa0d60a13fa9aee/step0113/api-examples/features.hem/1.json)
+
+#### path_flange {#features-path-flange}
+
+Consume the exact completed owned line-only open Sketch chain. The native backend supports 1 to 64 connected straight lines; arcs are not supported. Omitted radius uses the native sheet rule.
+
+
+```python
+shape.path_flange(*, edge, path, radius=None)
+```
+
+**Usage**
+
+Path flange a native sheet.
+
+```python
+from cbpf import Plane, Rectangle2D, Sketch
+
+radius_mm = 3
+
+with Sketch("Blank") as blank:
+    Rectangle2D(80, 40)
+sheet = blank.sheet_metal(thickness=2, bend_radius=2)
+
+with Sketch("Path", plane=Plane.XZ) as sketch:
+    path = sketch.chain(start=(40, 2)).line_to((40, 14)).finish()
+model = sheet.path_flange(edge=(40, 0, 2), path=path, radius=radius_mm)
+```
+
+| Parameter | Type | Unit | Default | Description |
+| --- | --- | --- | --- | --- |
+| edge | XYZ | — | Required | Fixed XYZ edge pick.  |
+| path | OpenSketchChain | — | Required | Completed owned line-only chain.  |
+| radius | Scalar &#124; None | mm | None | Optional positive bend radius.  |
+
+**Returns:** Shape. The sheet with its native path flange history.
+
+**Complete examples**
+
+**Path flange**
+
+```python
+from cbpf import Plane, Rectangle2D, Sketch
+
+radius_mm = 3
+
+with Sketch("Blank") as blank:
+    Rectangle2D(80, 40)
+sheet = blank.sheet_metal(thickness=2, bend_radius=2)
+
+with Sketch("Path", plane=Plane.XZ) as sketch:
+    path = sketch.chain(start=(40, 2)).line_to((40, 14)).finish()
+model = sheet.path_flange(edge=(40, 0, 2), path=path, radius=radius_mm)
+```
+
+{{< forge-example-link "dev" "examples/sheet_path_flange/model.py" >}}
+
+**Support**
+
+| Layer | Status |
+| --- | --- |
+| Frontend | available |
+| SolidCraft | observed |
+| Stub | not verified |
+
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/950e170ae11ebf0d97a1ac055aa0d60a13fa9aee/step0113/examples/sheet_path_flange/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/950e170ae11ebf0d97a1ac055aa0d60a13fa9aee/step0113/examples/sheet_path_flange/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/950e170ae11ebf0d97a1ac055aa0d60a13fa9aee/step0113/examples/sheet_path_flange/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/950e170ae11ebf0d97a1ac055aa0d60a13fa9aee/step0113/api-examples/features.path-flange/1.json)
+
+#### perforate {#features-perforate}
+
+The production default annotate operation affects the flat pattern, DXF and reported net material volume, not the physical 3D boundary representation. Native pitch must exceed diameter. Physical model cuts are not exposed by this parity API.
+
+
+```python
+shape.perforate(*, diameter, pitch, margin=None, pattern='staggered')
+```
+
+**Usage**
+
+Perforate a native sheet.
+
+```python
+from cbpf import Rectangle2D, Sketch
+
+diameter_mm = 5
+
+with Sketch("Blank") as blank:
+    Rectangle2D(60, 40)
+sheet = blank.sheet_metal(thickness=2, bend_radius=2)
+model = sheet.perforate(diameter=diameter_mm, pitch=10, margin=5, pattern="square")
+```
+
+| Parameter | Type | Unit | Default | Description |
+| --- | --- | --- | --- | --- |
+| diameter | Scalar | mm | Required | Positive perforation diameter.  |
+| pitch | Scalar | mm | Required | Positive center spacing.  |
+| margin | Scalar &#124; None | mm | None | Optional positive edge clearance.  |
+| pattern | str | — | staggered | Staggered or square pattern.  |
+
+**Returns:** Shape. The sheet with its native perforate history.
+
+**Complete examples**
+
+**Perforate**
+
+```python
+from cbpf import Rectangle2D, Sketch
+
+diameter_mm = 5
+
+with Sketch("Blank") as blank:
+    Rectangle2D(60, 40)
+sheet = blank.sheet_metal(thickness=2, bend_radius=2)
+model = sheet.perforate(diameter=diameter_mm, pitch=10, margin=5, pattern="square")
+```
+
+{{< forge-example-link "dev" "examples/sheet_perforate/model.py" >}}
+
+**Support**
+
+| Layer | Status |
+| --- | --- |
+| Frontend | available |
+| SolidCraft | observed |
+| Stub | not verified |
+
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/950e170ae11ebf0d97a1ac055aa0d60a13fa9aee/step0113/examples/sheet_perforate/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/950e170ae11ebf0d97a1ac055aa0d60a13fa9aee/step0113/examples/sheet_perforate/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/950e170ae11ebf0d97a1ac055aa0d60a13fa9aee/step0113/examples/sheet_perforate/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/950e170ae11ebf0d97a1ac055aa0d60a13fa9aee/step0113/api-examples/features.perforate/1.json)
+
+#### sheet_metal {#features-sheet-metal}
+
+Create a sheet body with its explicit native sheet rule, not an ordinary solid extrusion. Use a completed unrotated and unshifted XY Sketch with one closed profile and no patterns, as a standalone sheet root or the sole local sheet root of a component. Thickness and bend radius are positive lengths; K-factor is a unitless ratio strictly between zero and one. Rule dimensions preserve editable parameters. Fold and other continuation features are separate capabilities. Standard Hole and CounterboreHole operations and direct finite sketch and cylinder cuts can be applied in the qualified linear sheet history; the native sheet is retained.
+
+
+```python
+sketch.sheet_metal(*, thickness, bend_radius, k_factor=0.5, rule_name='Forge Sheet')
+```
+
+**Usage**
+
+Create a rectangular sheet blank.
+
+```python
+from cbpf import Rectangle2D, Sketch
+
+thickness_mm = 2
+with Sketch("Blank") as blank:
+    Rectangle2D(80, 40)
+model = blank.sheet_metal(thickness=thickness_mm, bend_radius=2)
+```
+
+| Parameter | Type | Unit | Default | Description |
+| --- | --- | --- | --- | --- |
+| thickness | Scalar | mm | Required | Positive sheet thickness.  |
+| bend_radius | Scalar | mm | Required | Positive default inside bend radius.  |
+| k_factor | Scalar | — | 0.5 | Unitless neutral-axis ratio.  |
+| rule_name | str | — | Forge Sheet | Explicit sheet rule name.  |
+
+**Returns:** Shape. The authored sheet blank.
+
+**Complete examples**
+
+**Editable sheet blank**
+
+```python
+from cbpf import Rectangle2D, Sketch
+
+thickness_mm = 2
+
+with Sketch("Blank") as blank:
+    Rectangle2D(80, 40)
+
+model = blank.sheet_metal(thickness=thickness_mm, bend_radius=2, k_factor=0.44)
+```
+
+{{< forge-example-link "dev" "examples/sheet_blank/model.py" >}}
+
+**Support**
+
+| Layer | Status |
+| --- | --- |
+| Frontend | available |
+| SolidCraft | observed |
+| Stub | not verified |
+
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/950e170ae11ebf0d97a1ac055aa0d60a13fa9aee/step0113/examples/sheet_blank/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/950e170ae11ebf0d97a1ac055aa0d60a13fa9aee/step0113/examples/sheet_blank/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/950e170ae11ebf0d97a1ac055aa0d60a13fa9aee/step0113/examples/sheet_blank/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/950e170ae11ebf0d97a1ac055aa0d60a13fa9aee/step0113/api-examples/features.sheet-metal/1.json)
+

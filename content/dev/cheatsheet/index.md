@@ -142,31 +142,41 @@ Qualification: **passed (stale)**
 
 | Operation | Syntax | Description |
 | --- | --- | --- |
-| [Boss](../api/features/#features-boss) | `Boss(*, d, h, hole_d=None, direction=None)` | Create a native screw boss. |
 | [chamfer](../api/features/#features-chamfer) | `shape.chamfer(distance, *, distance2=None, flip=False, edges=Edges.VERTICAL, tangent_chain=False, name=None)` | Bevel selected edges with native equal or unequal setbacks. |
-| [contour_flange](../api/features/#features-contour-flange) | `contour.contour_flange(*, distance, thickness, bend_radius, k_factor=0.5, rule_name='Forge Sheet', flip=False, reverse=False)` | Create a native sheet contour flange. |
 | [extrude](../api/features/#features-extrude) | `profile.extrude(distance, *, dir=None, name=None, taper_deg=0)` | Extrude an authored planar source into a solid. |
 | [extrude](../api/features/#features-extrude-sketch) | `sketch.extrude(distance=None, *, through_all=False, dir=None, name=None, profiles=None, taper_deg=0)` | Extrude an authored planar source into a solid. |
 | [feature](../api/features/#features-feature) | `feature(name, *, suppressed=False)` | Explicitly name one authored cut in the body history. |
 | [fillet](../api/features/#features-fillet) | `shape.fillet(radius, *, edges=Edges.VERTICAL, tangent_chain=False, name=None)` | Round selected edges with a native exact constant radius. |
-| [flange](../api/features/#features-flange) | `shape.flange(*, edges, height, angle=90, height_from=None, position=None, flip=False)` | Add native edge flanges to existing sheet material. |
-| [fold](../api/features/#features-fold) | `shape.fold(*, line, angle=90, fixed=None, position='centerline', flip=False)` | Fold existing sheet material along a straight line. |
-| [hem](../api/features/#features-hem) | `shape.hem(*, edges, length, gap=None, flip=False)` | Fold native sheet edges back through 180 degrees. |
-| [Lip](../api/features/#features-lip) | `Lip(*, width, height)` | Create a native shell rim lip. |
 | [Loft](../api/features/#features-loft) | `Loft(sections, *, name=None)` | Connect two completed closed sketch sections with one native solid loft. |
-| [path_flange](../api/features/#features-path-flange) | `shape.path_flange(*, edge, path, radius=None)` | Add a native flange along a completed straight-segment path. |
-| [perforate](../api/features/#features-perforate) | `shape.perforate(*, diameter, pitch, margin=None, pattern='staggered')` | Add native sheet manufacturing perforation metadata. |
-| [at](../api/features/#features-plastic-at) | `plasticfeature.at(x, y, z)` | Place a plastic feature on its receiver. |
-| [on](../api/features/#features-plastic-on) | `plasticfeature.on(target, *, x=0, y=0)` | Place a native Boss on the exact shell inner bottom. |
-| [Rest](../api/features/#features-rest) | `Rest(*, width, height, length=None, along=None, direction=None)` | Create a native support pad. |
 | [revolve](../api/features/#features-revolve) | `sketch.revolve(*, axis, angle=360, sym=False, name=None)` | Revolve one closed sketch profile around a coplanar axis. |
 | [circular_pattern](../api/features/#features-shape-circular-pattern) | `shape.circular_pattern(source=None, *, count, angle=360, axis=Axis.Z, alignment='start', reversed=False, feature=None)` | Create a native circular body or feature pattern. |
 | [linear_pattern](../api/features/#features-shape-linear-pattern) | `shape.linear_pattern(source=None, *, count, spacing, direction=Axis.X, alignment='start', reversed=False, feature=None)` | Create a native linear body or feature pattern. |
 | [path_pattern](../api/features/#features-shape-path-pattern) | `shape.path_pattern(source=None, *, path, count, spacing, feature=None)` | Create native copies along an authored contour sketch. |
 | [rectangular_pattern](../api/features/#features-shape-rectangular-pattern) | `shape.rectangular_pattern(source=None, *, count, spacing, plane=Plane.XY, alignment='start', reversed=False, feature=None)` | Create a native rectangular body or feature pattern. |
-| [sheet_metal](../api/features/#features-sheet-metal) | `sketch.sheet_metal(*, thickness, bend_radius, k_factor=0.5, rule_name='Forge Sheet')` | Create native sheet material from one closed blank. |
 | [shell](../api/features/#features-shell) | `shape.shell(thickness, *, open=Faces.TOP)` | Create an inward shell with exact selected open faces. |
-| [SnapFit](../api/features/#features-snap-fit) | `SnapFit(*, length, thickness, width, catch_depth, catch_length, hook, direction=None)` | Create a native cantilever snap fit. |
+
+## Sheet Metal
+
+| Operation | Syntax | Description |
+| --- | --- | --- |
+| [contour_flange](../api/sheet-metal/#features-contour-flange) | `contour.contour_flange(*, distance, thickness, bend_radius, k_factor=0.5, rule_name='Forge Sheet', flip=False, reverse=False)` | Create a native sheet contour flange. |
+| [flange](../api/sheet-metal/#features-flange) | `shape.flange(*, edges, height, angle=90, height_from=None, position=None, flip=False)` | Add native edge flanges to existing sheet material. |
+| [fold](../api/sheet-metal/#features-fold) | `shape.fold(*, line, angle=90, fixed=None, position='centerline', flip=False)` | Fold existing sheet material along a straight line. |
+| [hem](../api/sheet-metal/#features-hem) | `shape.hem(*, edges, length, gap=None, flip=False)` | Fold native sheet edges back through 180 degrees. |
+| [path_flange](../api/sheet-metal/#features-path-flange) | `shape.path_flange(*, edge, path, radius=None)` | Add a native flange along a completed straight-segment path. |
+| [perforate](../api/sheet-metal/#features-perforate) | `shape.perforate(*, diameter, pitch, margin=None, pattern='staggered')` | Add native sheet manufacturing perforation metadata. |
+| [sheet_metal](../api/sheet-metal/#features-sheet-metal) | `sketch.sheet_metal(*, thickness, bend_radius, k_factor=0.5, rule_name='Forge Sheet')` | Create native sheet material from one closed blank. |
+
+## Plastic
+
+| Operation | Syntax | Description |
+| --- | --- | --- |
+| [Boss](../api/plastic/#features-boss) | `Boss(*, d, h, hole_d=None, direction=None)` | Create a native screw boss. |
+| [Lip](../api/plastic/#features-lip) | `Lip(*, width, height)` | Create a native shell rim lip. |
+| [at](../api/plastic/#features-plastic-at) | `plasticfeature.at(x, y, z)` | Place a plastic feature on its receiver. |
+| [on](../api/plastic/#features-plastic-on) | `plasticfeature.on(target, *, x=0, y=0)` | Place a native Boss on the exact shell inner bottom. |
+| [Rest](../api/plastic/#features-rest) | `Rest(*, width, height, length=None, along=None, direction=None)` | Create a native support pad. |
+| [SnapFit](../api/plastic/#features-snap-fit) | `SnapFit(*, length, thickness, width, catch_depth, catch_length, hook, direction=None)` | Create a native cantilever snap fit. |
 
 ## Transformations
 

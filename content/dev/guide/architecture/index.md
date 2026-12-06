@@ -2,7 +2,7 @@
 title: "Architecture"
 ---
 
-[Controlled source](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1674db7ab7c2766f6ca99fb41b3a9e4cf37d2af9/docs/dhf/architecture/README.md)
+[Controlled source](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3ca29dcf0ecde4964a5988f96aeb2d260dc9bc5d/docs/dhf/architecture/README.md)
 
 # Architecture
 
@@ -129,8 +129,8 @@ concrete use case. No frontend geometry evaluation is required.
 
 ## S5 Shape composition (approved direction)
 
-See [three end-to-end use cases](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1674db7ab7c2766f6ca99fb41b3a9e4cf37d2af9/docs/dhf/history/design/shape-ir-backend.md) and
-[change 0016](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1674db7ab7c2766f6ca99fb41b3a9e4cf37d2af9/docs/dhf/changes/0016-shape-composition.md). The latest snapshot
+See [three end-to-end use cases](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3ca29dcf0ecde4964a5988f96aeb2d260dc9bc5d/docs/dhf/history/design/shape-ir-backend.md) and
+[change 0016](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3ca29dcf0ecde4964a5988f96aeb2d260dc9bc5d/docs/dhf/changes/0016-shape-composition.md). The latest snapshot
 will use common immutable ShapeIR with geometry and position, with
 Boolean payloads retaining the operand tree. The S4 section above
 records the earlier snapshot, not the S5 architecture.
@@ -139,12 +139,12 @@ records the earlier snapshot, not the S5 architecture.
 
 The SolidCraft backend and its protocol session run unchanged in both
 native and scripted tests. Only the line-oriented Connector is injected.
-See [change 0018](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1674db7ab7c2766f6ca99fb41b3a9e4cf37d2af9/docs/dhf/changes/0018-connector-substitution.md). S3's separate
+See [change 0018](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3ca29dcf0ecde4964a5988f96aeb2d260dc9bc5d/docs/dhf/changes/0018-connector-substitution.md). S3's separate
 StubBackend is historical, not the current testing architecture.
 
 ## S6 ordered Boolean execution
 
-See [change 0020](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1674db7ab7c2766f6ca99fb41b3a9e4cf37d2af9/docs/dhf/changes/0020-ordered-booleans.md). Extend BooleanIR
+See [change 0020](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3ca29dcf0ecde4964a5988f96aeb2d260dc9bc5d/docs/dhf/changes/0020-ordered-booleans.md). Extend BooleanIR
 with cut/intersect, preserve the dependency tree, and bind typed native
 commands to earlier observed results. Composite tools can be realized
 before native combine; no new public geometry layer.
@@ -159,7 +159,7 @@ must not silently become a permanent API or IR invariant.
 
 ## Next modeling cases and catalog-scale decision
 
-See [next modeling use cases and implementation strategy](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1674db7ab7c2766f6ca99fb41b3a9e4cf37d2af9/docs/notes/proposals/modeling-next-use-cases.md).
+See [next modeling use cases and implementation strategy](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3ca29dcf0ecde4964a5988f96aeb2d260dc9bc5d/docs/notes/proposals/modeling-next-use-cases.md).
 Keep the current typed path while proving heterogeneous primitives,
 anchors, topology-dependent faces and component ownership/reuse.
 Code generation and interpreted mappings remain deferred alternatives,
@@ -168,7 +168,7 @@ not current implementation tasks.
 
 ## Proposed S7 heterogeneous primitives
 
-See [change 0023](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1674db7ab7c2766f6ca99fb41b3a9e4cf37d2af9/docs/dhf/changes/0023-heterogeneous-primitives.md) for the next
+See [change 0023](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3ca29dcf0ecde4964a5988f96aeb2d260dc9bc5d/docs/dhf/changes/0023-heterogeneous-primitives.md) for the next
 use-case design. Common ShapeIR and ordered Boolean execution remain;
 primitive-specific typed payloads and native commands are extended only.
 This section records a proposal, not accepted API signatures.
@@ -183,11 +183,11 @@ The adapter plans observed feature spans and binds actual runtime identities;
 capability checks remain backend-owned. Generic backend contracts and services
 live in backend/core; stable compatibility imports re-export the same objects.
 No adapter-specific state enters frontend or IR, and no new public feature class
-or CAD command framework is introduced. See [Change 0198](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1674db7ab7c2766f6ca99fb41b3a9e4cf37d2af9/docs/dhf/changes/0198-generic-operations-and-backend-core.md).
+or CAD command framework is introduced. See [Change 0198](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3ca29dcf0ecde4964a5988f96aeb2d260dc9bc5d/docs/dhf/changes/0198-generic-operations-and-backend-core.md).
 
 ## S99 assembly realization order
 
-The backend-neutral assembly planner folds authored owner-local poses and copy dependencies without native handles. SolidCraft realizes the full document in three phases: definitions (including geometry), linked occurrences in source-dependency order, then captured placements. Logical copy-time placement survives the reordered realization. Observed component tree membership is checked before and after placement when linked occurrences exist. The existing public construction/copy API and IR serialization are unchanged; explicit definition instancing is a separate change (#489). See [Change 0202](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1674db7ab7c2766f6ca99fb41b3a9e4cf37d2af9/docs/dhf/changes/0202-assembly-execution-planning.md).
+The backend-neutral assembly planner folds authored owner-local poses and copy dependencies without native handles. SolidCraft realizes the full document in three phases: definitions (including geometry), linked occurrences in source-dependency order, then captured placements. Logical copy-time placement survives the reordered realization. Observed component tree membership is checked before and after placement when linked occurrences exist. The existing public construction/copy API and IR serialization are unchanged; explicit definition instancing is a separate change (#489). See [Change 0202](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3ca29dcf0ecde4964a5988f96aeb2d260dc9bc5d/docs/dhf/changes/0202-assembly-execution-planning.md).
 
 ## S101 backend operation ownership (M2)
 
@@ -208,5 +208,5 @@ Existing dataclass fields declare exceptional dimension roles; generic parameter
 
 Change 0213 keeps existing Path elements responsible for their segment intent, with one internal normalized record and unchanged contour/native batching. Symbolic coincident closure now uses the same exact declaration-identity comparison as relative snapshots. The backend shares text-sketch capability checks while retaining caller diagnostics and extrusion-specific restrictions.
 
-Plastic spec fields own dimension/vector role and optionality; the adapter owns explicit native kind mapping. Existing Hole options own receiver applicability without a new public feature class. Component placement and selected-root compilation share ordered occurrence conversion, and function/component root binding shares the existing parameter-publication rule. No new public modeling API, serialized field, native capability or global state. See [Change 0213](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1674db7ab7c2766f6ca99fb41b3a9e4cf37d2af9/docs/dhf/changes/0213-residual-family-and-component-ownership.md); qualification pending.
+Plastic spec fields own dimension/vector role and optionality; the adapter owns explicit native kind mapping. Existing Hole options own receiver applicability without a new public feature class. Component placement and selected-root compilation share ordered occurrence conversion, and function/component root binding shares the existing parameter-publication rule. No new public modeling API, serialized field, native capability or global state. See [Change 0213](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3ca29dcf0ecde4964a5988f96aeb2d260dc9bc5d/docs/dhf/changes/0213-residual-family-and-component-ownership.md); qualification pending.
 
