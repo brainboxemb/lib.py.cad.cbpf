@@ -34,7 +34,9 @@ def main() -> None:
     args = parser.parse_args()
     expected = prepare_documents(args.root)
     compose_documents(args.root, args.repository, expected, args.out)
-    print(json.dumps(expected, sort_keys=True))
+    print(
+        json.dumps({name: sha or "" for name, sha in expected.items()}, sort_keys=True)
+    )
 
 
 def prepare_documents(repo: Path) -> dict[str, str | None]:
