@@ -244,7 +244,11 @@ class Component:
                 raise invalid_drawing("Drawing metadata must be a mapping.")
         drawing = DrawingIR(
             target=intent,
-            name=f"{label_of(intent)} drawing" if name is None else name,
+            name=(
+                f"{label_of(intent) or definition_of(intent).name} drawing"
+                if name is None
+                else name
+            ),
             template=template, sheet_name=sheet_name, scale=scale, gap_mm=gap_mm,
             views=tuple((views or {}).items()),
             properties=tuple((properties or {}).items()),

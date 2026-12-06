@@ -4,10 +4,12 @@ from __future__ import annotations
 
 from abc import ABC, abstractmethod
 from dataclasses import dataclass
+from typing import TypeAlias
 from typing import TYPE_CHECKING
 
 from cbpf.ir.model import ModelIR
 from cbpf.ir.pose import Matrix4
+from cbpf.shared.diagnostics import ForgeError
 from cbpf.shared.logging import Logger
 
 if TYPE_CHECKING:
@@ -72,6 +74,18 @@ class ExecutionResult:
     placements: tuple[PlacementResult, ...] = ()
 
 
+@dataclass(frozen=True)
+class DrawingResult:
+    """Session-owned drawing handle without native transport identifiers."""
+
+    execution_id: str
+    name: str
+    artifact_stem: str
+
+
+ExportSource: TypeAlias = ExecutionResult | DrawingResult
+
+
 class Backend(ABC):
     """Provide independent operations on an active CAD session."""
 
@@ -92,6 +106,26 @@ class Backend(ABC):
     @abstractmethod
     def execute(self, model: ModelIR) -> ExecutionResult:
         """Execute model intent without implicit queries or file output."""
+
+    def create_drawings(
+        self, model: ModelIR, *, name: str | None = None
+    ) -> tuple[DrawingResult, ...]:
+        """Realize explicitly selected drawing declarations."""
+        raise ForgeError(
+            "BACKEND_UNSUPPORTED_OPERATION", "Drawing creation.", "backend_execution"
+        )
+
+    def inspect_drawing(self, drawing: DrawingResult) -> dict[str, object]:
+        """Read the actual native drawing state."""
+        raise ForgeError(
+            "BACKEND_UNSUPPORTED_OPERATION", "Drawing inspection.", "backend_execution"
+        )
+
+    def export(self, source: ExportSource, path: Path) -> None:
+        """Synchronously export an observed result to the specified file."""
+        raise ForgeError(
+            "BACKEND_UNSUPPORTED_OPERATION", "Result export.", "backend_execution"
+        )
 
     @abstractmethod
     def measure(self) -> tuple[BodyMeasurement, ...]:

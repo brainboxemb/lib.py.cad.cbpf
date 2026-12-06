@@ -97,6 +97,7 @@ def _compile(data: str | bytes, filename: str, logger: WarningSink | None) -> Mo
         result = ModelIR(
             ordered_occurrence_roots(roots.values(), selected=model._members),
             configuration=configuration,
+            drawings=_drawings(model._members),
         )
         if logger is not None:
             loaded.report_parameters(result, logger)

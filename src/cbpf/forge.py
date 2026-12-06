@@ -15,7 +15,9 @@ from cbpf.shared.logging import Logger, get_logger
 if TYPE_CHECKING:
     from pathlib import Path
 
-    from cbpf.backend import Backend, BodyMeasurement, ExecutionResult
+    from cbpf.backend import (
+        Backend, BodyMeasurement, DrawingResult, ExecutionResult, ExportSource,
+    )
     from cbpf.run_log import RunLog
 
 
@@ -175,6 +177,29 @@ class Forge:
                 raise
             self._logger.info("Execution completed: %s", result.execution_id)
             return result
+
+    def create_drawings(self, model: ModelIR) -> tuple[DrawingResult, ...]:
+        """Create all declared drawings after successful geometry execution."""
+        with self._operation("Create drawings"):
+            return self._require_backend().create_drawings(model)
+
+    def create_drawing(self, model: ModelIR, *, name: str) -> DrawingResult:
+        """Create one explicitly named drawing of the executed model."""
+        with self._operation(f"Create drawing {name}"):
+            (drawing,) = self._require_backend().create_drawings(model, name=name)
+            return drawing
+
+    def inspect_drawing(self, drawing: DrawingResult) -> dict[str, object]:
+        """Inspect one drawing without exporting it."""
+        with self._operation(f"Inspect drawing {drawing.name}"):
+            return self._require_backend().inspect_drawing(drawing)
+
+    def export(self, source: ExportSource, path: Path | str) -> None:
+        """Export a realized model or drawing, selecting format by suffix."""
+        from pathlib import Path
+
+        with self._operation(f"Export {path}"):
+            self._require_backend().export(source, Path(path))
 
     def measure(self) -> tuple[BodyMeasurement, ...]:
         """Measure geometry in the active design."""

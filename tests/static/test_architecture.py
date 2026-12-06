@@ -1300,6 +1300,7 @@ def test_layer_dependencies() -> None:
         "backend/__init__.py": {"cbpf.backend.core.contracts"},
         "backend/core/__init__.py": set(),
         "backend/core/contracts.py": {
+            "cbpf.shared.diagnostics",
             "__future__",
             "typing",
             "cbpf.shared.logging",
