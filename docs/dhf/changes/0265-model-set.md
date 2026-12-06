@@ -38,3 +38,13 @@ S114 optional group research and rail qualification remain independent.
    baseline and run cheap then full qualification. No acceptance on the
    exploratory branch. Production SCPF is unchanged; compare its pinned
    contract and decide compatibility in the eventual step design log.
+
+## Production compatibility review
+
+Reviewed SCPF at `538faa7e999b5b40c111d1a7c105bbceb15c7ce5`:
+`frontend/shape.py`, `frontend/configuration.py`, and the parameters and
+configurations agent topics. SCPF preserves symbolic parameter dependencies,
+uses `pv()` for explicit numeric extraction, and attaches configuration metadata
+to the final model. No corresponding final-root `set()` operation was found in
+that reviewed public Shape interface. This is a CBPF extension, not a claim
+of SCPF feature parity; no production SCPF changes are needed.
