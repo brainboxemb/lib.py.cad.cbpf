@@ -112,9 +112,7 @@ def test_mounting_rail_model_set_preserves_history():
                 {"name": "length_mm", "expression": length},
             )
             assert response["errors"] == []
-            observations[str(length)] = _verify(
-                fresh, reopened, sketch, length, counts
-            )
+            observations[str(length)] = _verify(fresh, reopened, sketch, length, counts)
             fresh.save(output / f"length-{length}.sc")
     (output / "reopen-session.json").write_text(json.dumps(reopened.trace, indent=2))
     (output / "ir.json").write_text(json.dumps(model.to_dict(), indent=2))
