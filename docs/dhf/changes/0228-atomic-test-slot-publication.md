@@ -39,3 +39,17 @@ fetch only the previous commit/tree metadata (blob:none), reuse duplicate
 tip fetches, and use a non-thin atomic push as in the existing Pages
 publisher. A fresh shallow-checkout regression must prove a removed old
 artifact blob is not downloaded. No change to claim or activation policy.
+
+## Integration after #534
+
+The accepted generator is now available on dev at 00b3e485. Consolidate
+#537's exact reader/publisher payload into this review to avoid redundant
+full qualification. Bind SiteGenerator's test lane to the staged evidence
+commit, not an already published ref. The test projection manifest records
+the exact owner.json, build/test identity, trusted renderer and actual
+current base (if claimed). Copy controlled candidate source only from the
+exact tested merge when available; absence is explicit. Recheck renderer,
+base, claim and target identities before the atomic push. The existing
+workflow remains in legacy mode until reviewed trusted main activation.
+A real local Git transaction must exercise the actual generator, not only
+a fake projection callback, including stale base and release.
