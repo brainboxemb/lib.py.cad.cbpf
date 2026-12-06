@@ -94,7 +94,10 @@ than overwriting the current website with mixed revisions.
 
 The agent reading surface lives at `doc/dev:agent/index.json`; source_sha
 must still match the active checkout. Raw qualification and source links
-stay pinned to their original immutable commits.
+stay pinned to their original immutable commits. The copied agent baseline
+records are unchanged: resolve their relative raw paths against the original
+`agent.build_sha` in the same doc/dev projection manifest, not the doc branch.
+The composed developer page exposes both the projection and raw evidence root.
 
 Read-only PR previews retain the source/evidence preparation command
 `python -m forge_dev_tools.pages.prepare_checkout --repo .` followed by

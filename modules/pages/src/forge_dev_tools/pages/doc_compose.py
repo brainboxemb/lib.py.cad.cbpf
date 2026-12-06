@@ -161,6 +161,11 @@ def _agent_links(
         if path not in files or record.get(key) != old + path:
             raise ValueError(f"Invalid copied agent reader link: {path}")
         record[key] = new + path
+    data["projection_link"] = new + "manifest.json"
+    if isinstance(baseline, dict) and "index_link" in baseline:
+        baseline["evidence_root_link"] = (
+            f"https://github.com/{repository}/tree/{build}"
+        )
     data_path.write_text(
         json.dumps(data, ensure_ascii=False, separators=(",", ":")) + "\n",
         encoding="utf-8",

@@ -20,6 +20,9 @@ live issues/PRs; resume only the assigned workstream.
   [plan](docs/notes/plan.md), and [handoff](docs/notes/handoff.md) as needed.
 - For a user-visible feature or specific test, use the generated
   [developer context](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/doc/dev/agent/index.json).
+  Read the [projection manifest](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/doc/dev/manifest.json)
+  at the same doc revision. Relative raw evidence paths in copied agent
+  records refer to `agent.build_sha` in that manifest, not doc/dev.
   Match source_sha to your checkout; if missing or stale, read current
   authoritative sources. Do not edit generated document or build branches or install a context
   tool just to read it.

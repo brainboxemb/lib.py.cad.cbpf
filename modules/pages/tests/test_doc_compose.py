@@ -96,6 +96,10 @@ def test_agent_links_pin_copied_reader_records_only(tmp_path: Path):
     data = json.loads((out / "data/forge/developer/dev.json").read_text())
     prefix = f"https://github.com/{REPO}/blob/{expected['doc/dev']}/"
     assert data["bundle_link"] == prefix + "agent/index.md"
+    assert data["projection_link"] == prefix + "manifest.json"
+    assert data["accepted_baseline"]["evidence_root_link"] == (
+        f"https://github.com/{REPO}/tree/{refs['build/dev']}"
+    )
     assert (
         data["accepted_baseline"]["index_link"] == prefix + "agent/evidence/index.json"
     )

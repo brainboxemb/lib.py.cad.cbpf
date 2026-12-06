@@ -20,3 +20,13 @@ that branch exists; retain the explicit source_sha freshness rule. Update
 site/README.md to describe the actual trusted refresh and document-only
 rendering workflow, the temporary legacy fallback and atomic test slot.
 No new generator, no changes to historical evidence, no product changes.
+
+## Live record provenance review
+
+The actual copied agent baseline index and TEST-ID records retain the
+original path_base (root of the same build revision). They are byte-identical
+and must not silently resolve step*/ paths against doc/dev. The composed
+reader data additionally exposes the exact projection manifest and the
+original raw evidence root when relocating the selective index link. The
+site explains this split and AGENTS points to the doc manifest's build_sha
+before following raw evidence paths. No raw record is rewritten.
