@@ -5,7 +5,7 @@ import math
 
 import pytest
 
-from forge import (
+from cbpf import (
     ArcTo,
     Axis,
     Close,
@@ -17,7 +17,7 @@ from forge import (
     Start,
     cadmath,
 )
-from forge.ir.model import ModelIR
+from cbpf.ir.model import ModelIR
 
 _ROWS = ((80, 4, 3), (60, 2, 2), (100, 6, 4), (80, 4, 3))
 

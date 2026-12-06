@@ -17,12 +17,12 @@ Python model -> Frontend -> Neutral IR -> Forge execution -> Adapter -> CAD runt
 
 | Responsibility | Entry / source | First feedback |
 | --- | --- | --- |
-| Public modeling intent | [frontend](../../../src/forge/frontend/) and [public API](../../../api/) | [frontend unit tests](../../../tests/unit/frontend/) |
-| Typed geometry, expressions, parameters and authored dependencies | [IR](../../../src/forge/ir/) | [IR unit tests](../../../tests/unit/ir/) |
-| Load, execute and coordinate the backend lifecycle | [Forge entry point](../../../src/forge/forge.py) | [engine unit tests](../../../tests/unit/engine/) |
-| Neutral planning and native realization | [backend](../../../src/forge/backend/) | [backend unit tests](../../../tests/unit/backend/), then [native adapter tests](../../../tests/integration/backend/) |
+| Public modeling intent | [frontend](../../../src/cbpf/frontend/) and [public API](../../../api/) | [frontend unit tests](../../../tests/unit/frontend/) |
+| Typed geometry, expressions, parameters and authored dependencies | [IR](../../../src/cbpf/ir/) | [IR unit tests](../../../tests/unit/ir/) |
+| Load, execute and coordinate the backend lifecycle | [Forge entry point](../../../src/cbpf/forge.py) | [engine unit tests](../../../tests/unit/engine/) |
+| Neutral planning and native realization | [backend](../../../src/cbpf/backend/) | [backend unit tests](../../../tests/unit/backend/), then [native adapter tests](../../../tests/integration/backend/) |
 | Complete user-to-CAD behavior | [model authoring guide](../../../model-authoring.md) and [examples](../../../examples/) | [Forge integration](../../../tests/integration/forge/) |
-| Shared value types and diagnostics | [shared](../../../src/forge/shared/) | [shared unit tests](../../../tests/unit/shared/) |
+| Shared value types and diagnostics | [shared](../../../src/cbpf/shared/) | [shared unit tests](../../../tests/unit/shared/) |
 | Development tooling and evidence | [infrastructure modules](../../../modules/README.md) | independently owned module tests, no CAD by default |
 
 Frontend may construct IR; neither owns native execution state. The

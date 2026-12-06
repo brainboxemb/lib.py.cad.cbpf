@@ -1,4 +1,4 @@
-from forge import Circle2D, Loft, Sketch
+from cbpf import Circle2D, Loft, Sketch
 
 with Sketch("Foot") as foot:
     Circle2D(r=8)

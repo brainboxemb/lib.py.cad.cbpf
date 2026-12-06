@@ -1,4 +1,4 @@
-from forge import Box, Component, Cylinder, Parameter, feature
+from cbpf import Box, Component, Cylinder, Parameter, feature
 
 size_mm = Parameter("size_mm", 80)
 with Component("Assembly") as model:

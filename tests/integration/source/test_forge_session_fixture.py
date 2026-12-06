@@ -4,8 +4,8 @@ import json
 
 import pytest
 
-from forge.backend import solidcraft
-from forge.forge import Forge
+from cbpf.backend import solidcraft
+from cbpf.forge import Forge
 
 
 @pytest.fixture

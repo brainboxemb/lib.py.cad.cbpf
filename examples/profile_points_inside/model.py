@@ -1,4 +1,4 @@
-from forge import Circle2D, Rectangle2D, Sketch
+from cbpf import Circle2D, Rectangle2D, Sketch
 
 hole_mm = 8
 

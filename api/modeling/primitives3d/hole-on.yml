@@ -23,13 +23,13 @@ description: |
 usage:
   - description: Drill a plate using a face-relative entry.
     code: |
-      from forge import Box, Hole
+      from cbpf import Box, Hole
       plate = Box(60, 40, 10)
       hole = Hole(d=6).on(plate.top, x=10, y=5)
       plate = plate + hole
   - description: Countersink the underside of an independent extruded plate.
     code: |
-      from forge import CountersinkHole, Plane, Rectangle2D, Sketch
+      from cbpf import CountersinkHole, Plane, Rectangle2D, Sketch
 
       with Sketch("Profile", plane=Plane.XY) as sketch:
           Rectangle2D(60, 40)

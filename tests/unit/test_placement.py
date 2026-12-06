@@ -2,10 +2,10 @@ from pathlib import Path
 
 import pytest
 
-from forge import Box, Component, ForgeError, Parameter
-from forge.forge import Forge
-from forge.ir import ModelIR, PlacementIR
-from forge.ir.pose import Pose
+from cbpf import Box, Component, ForgeError, Parameter
+from cbpf.forge import Forge
+from cbpf.ir import ModelIR, PlacementIR
+from cbpf.ir.pose import Pose
 
 
 def test_pose_order_and_absolute_position():
@@ -29,7 +29,7 @@ def test_pose_order_and_absolute_position():
 def test_explicit_component_selection(tmp_path: Path):
     path = tmp_path / "model.py"
     path.write_text(
-        "from forge import Box, Component\n"
+        "from cbpf import Box, Component\n"
         "with Component('Part') as model:\n    Box(1, 2, 3)\n"
         "copy = model.copy()\ncopy.move(x=20)\nmodel.move(x=10)\n"
     )
@@ -56,7 +56,7 @@ def test_explicit_component_selection(tmp_path: Path):
 def test_invalid_placement(tmp_path: Path, tail: str):
     path = tmp_path / "model.py"
     path.write_text(
-        "from forge import Box, Component, Sketch\n"
+        "from cbpf import Box, Component, Sketch\n"
         "with Component('Part') as part:\n    Box(1, 2, 3)\n"
         + tail.replace("\\n", "\n")
         + "\n"
@@ -80,7 +80,7 @@ def test_outside_scope_and_forward_target():
 def test_equivalent_placement_rotation_forms(tmp_path: Path, target, axis):
     path = tmp_path / "model.py"
     prefix = (
-        "from forge import Axis, Box, Component\n"
+        "from cbpf import Axis, Box, Component\n"
         "with Component('Part') as part:\n    Box(1, 2, 3)\n"
         "copy = part.copy()\n"
     )
@@ -115,7 +115,7 @@ def test_equivalent_placement_rotation_forms(tmp_path: Path, target, axis):
 def test_invalid_placement_rotation_forms(tmp_path: Path, target, arguments):
     path = tmp_path / "model.py"
     path.write_text(
-        "from forge import Axis, Box, Component\n"
+        "from cbpf import Axis, Box, Component\n"
         "with Component('Part') as part:\n    Box(1, 2, 3)\n"
         "copy = part.copy()\n"
         f"{target}.rotate({arguments})\n"

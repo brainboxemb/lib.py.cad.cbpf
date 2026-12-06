@@ -2,13 +2,13 @@
 
 import pytest
 
-from forge.backend.core.assembly import plan_assembly
-from forge.ir.component import ComponentIR, OccurrenceIR, PlacementIR
-from forge.ir.parameter import ParameterIR
-from forge.ir.pose import Pose
-from forge.ir.primitives3d import BoxIR
-from forge.ir.scalar import LiteralIR
-from forge.ir.shape import ShapeIR
+from cbpf.backend.core.assembly import plan_assembly
+from cbpf.ir.component import ComponentIR, OccurrenceIR, PlacementIR
+from cbpf.ir.parameter import ParameterIR
+from cbpf.ir.pose import Pose
+from cbpf.ir.primitives3d import BoxIR
+from cbpf.ir.scalar import LiteralIR
+from cbpf.ir.shape import ShapeIR
 
 
 @pytest.mark.verifies("VER-OCCURRENCE-COPY-POSE", id="TEST-OCCURRENCE-COPY-POSE")

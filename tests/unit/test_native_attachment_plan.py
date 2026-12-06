@@ -1,7 +1,7 @@
-from forge import Anchor, Box, Parameter
-from forge.backend.solidcraft.commands.align import AlignCommand
-from forge.backend.solidcraft.translators import ShapeTranslator
-from forge.ir.model import ModelIR
+from cbpf import Anchor, Box, Parameter
+from cbpf.backend.solidcraft.commands.align import AlignCommand
+from cbpf.backend.solidcraft.translators import ShapeTranslator
+from cbpf.ir.model import ModelIR
 
 
 def test_native_attachment_keeps_nonconsuming_support_and_symbolic_offset():

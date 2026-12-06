@@ -5,9 +5,9 @@ from pathlib import Path
 
 import pytest
 
-from forge.forge import Forge
-from forge.model_compiler import compile_model_source
-from forge.shared.diagnostics import ForgeError
+from cbpf.forge import Forge
+from cbpf.model_compiler import compile_model_source
+from cbpf.shared.diagnostics import ForgeError
 
 EXAMPLES = Path(__file__).resolve().parents[2] / "examples"
 
@@ -43,7 +43,7 @@ def test_file_and_memory_sources_match(name: str):
 def test_logical_source_name_and_encoding():
     data = (
         b"# coding: latin-1\n"
-        b"from forge import Box\n"
+        b"from cbpf import Box\n"
         b"assert __file__ == '<memory:model>'\n"
         b"model = Box(1, 2, 3, name='caf\xe9')\n"
     )
@@ -53,7 +53,7 @@ def test_logical_source_name_and_encoding():
 
 def test_memory_parameter_diagnostic_preserves_source_name():
     data = (
-        b"from forge import Box\n"
+        b"from cbpf import Box\n"
         b"width_mm = 60\n"
         b"width_mm = 40\n"
         b"model = Box(width_mm, 40, 10)\n"
@@ -67,7 +67,7 @@ def test_memory_parameter_diagnostic_preserves_source_name():
 def test_memory_warnings_use_injected_logger(caplog: pytest.LogCaptureFixture):
     import logging
 
-    data = b"from forge import Box\nunused_mm = 7\nmodel = Box(1, 2, 3)\n"
+    data = b"from cbpf import Box\nunused_mm = 7\nmodel = Box(1, 2, 3)\n"
     compile_model_source(data, "<memory:model>", logger=logging.getLogger(__name__))
     assert "Unused parameter unused_mm" in caplog.text
 
@@ -75,10 +75,10 @@ def test_memory_warnings_use_injected_logger(caplog: pytest.LogCaptureFixture):
 @pytest.mark.parametrize(
     "data, code, line",
     [
-        (b"from forge import Box\nmodel = Box(\n", "MODEL_SYNTAX_ERROR", 2),
-        (b"from forge import MissingSymbol\n", "API_SYMBOL_UNAVAILABLE", 1),
+        (b"from cbpf import Box\nmodel = Box(\n", "MODEL_SYNTAX_ERROR", 2),
+        (b"from cbpf import MissingSymbol\n", "API_SYMBOL_UNAVAILABLE", 1),
         (b"raise RuntimeError('failed')\n", "MODEL_EXECUTION_ERROR", 1),
-        (b"from forge import Box\nmodel = Box(0, 2, 3)\n", "INVALID_DIMENSION", 2),
+        (b"from cbpf import Box\nmodel = Box(0, 2, 3)\n", "INVALID_DIMENSION", 2),
     ],
 )
 def test_memory_errors_have_logical_location(data, code, line):
@@ -104,7 +104,7 @@ def test_memory_compile_needs_no_application_io(monkeypatch):
     monkeypatch.setattr(Path, "read_bytes", forbidden)
     monkeypatch.setattr(subprocess, "Popen", forbidden)
     result = compile_model_source(
-        b"from forge import Box\nmodel = Box(1, 2, 3)\n",
+        b"from cbpf import Box\nmodel = Box(1, 2, 3)\n",
         "document://test/model.py",
     )
     assert result.objects[0].to_dict()["geometry"]["length"] == 1
@@ -120,7 +120,7 @@ def test_minimal_warning_sink():
 
     sink = Sink()
     compile_model_source(
-        b"from forge import Box\nunused_mm = 7\nmodel = Box(1, 2, 3)\n",
+        b"from cbpf import Box\nunused_mm = 7\nmodel = Box(1, 2, 3)\n",
         "document://test/model.py",
         logger=sink,
     )
@@ -128,7 +128,7 @@ def test_minimal_warning_sink():
 
 
 def test_public_source_loader_text_and_bytes():
-    source = "from forge import Box\nmodel = Box(1, 2, 3)\n"
+    source = "from cbpf import Box\nmodel = Box(1, 2, 3)\n"
     forge = Forge()
     assert (
         forge.load_model(source).to_dict()
@@ -138,7 +138,7 @@ def test_public_source_loader_text_and_bytes():
 
 def test_source_string_is_never_a_path(tmp_path):
     path = tmp_path / "model.py"
-    path.write_text("from forge import Box\nmodel = Box(1, 2, 3)")
+    path.write_text("from cbpf import Box\nmodel = Box(1, 2, 3)")
     forge = Forge()
     with pytest.raises(ForgeError):
         forge.load_model(str(path))
@@ -163,8 +163,8 @@ def restricted(name, *args, **kwargs):
         raise AssertionError('Standalone import: ' + name)
     return original_import(name, *args, **kwargs)
 builtins.__import__ = restricted
-from forge.forge import Forge
-ir = Forge().load_model('from forge import Box\\nmodel = Box(1, 2, 3)')
+from cbpf.forge import Forge
+ir = Forge().load_model('from cbpf import Box\\nmodel = Box(1, 2, 3)')
 assert ir.objects[0].to_dict()['geometry']['length'] == 1
 """
     subprocess.run([sys.executable, "-c", script], check=True)

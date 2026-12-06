@@ -1,4 +1,4 @@
-from forge import Box, Edges, Faces
+from cbpf import Box, Edges, Faces
 
 radius_mm = 2
 plate = Box(80, 50, 15, name="Plate")

@@ -1,4 +1,4 @@
-from forge import Box, Component, Material, Parameter
+from cbpf import Box, Component, Material, Parameter
 
 PETG = Material("PETG prototype", density_g_cm3=1.27, color="#30343B")
 WOOD = Material("Wood prototype", density_g_cm3=0.7, color="#B08040")

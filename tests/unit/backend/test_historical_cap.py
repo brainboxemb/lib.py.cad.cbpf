@@ -2,8 +2,8 @@
 
 import pytest
 
-from forge.backend.solidcraft.translators.shape import ShapeTranslator
-from forge.ir import (
+from cbpf.backend.solidcraft.translators.shape import ShapeTranslator
+from cbpf.ir import (
     BooleanIR,
     Circle2DIR,
     ExtrudeIR,
@@ -11,11 +11,11 @@ from forge.ir import (
     ShapeIR,
     SketchIR,
 )
-from forge.ir.parameter import ParameterIR
-from forge.ir.scalar import LiteralIR
-from forge.ir.shape import Reference
-from forge.shared.diagnostics import ForgeError
-from forge.shared.geometry import Direction, Plane
+from cbpf.ir.parameter import ParameterIR
+from cbpf.ir.scalar import LiteralIR
+from cbpf.ir.shape import Reference
+from cbpf.shared.diagnostics import ForgeError
+from cbpf.shared.geometry import Direction, Plane
 
 
 def test_historical_cap_targets_current_receiver():

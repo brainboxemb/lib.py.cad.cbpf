@@ -14,7 +14,7 @@ description: |
 usage:
   - description: Read the current numeric value explicitly.
     code: |
-      from forge import num, Parameter
+      from cbpf import num, Parameter
 
       width_mm = Parameter("width_mm", 60)
       _value = num(width_mm)

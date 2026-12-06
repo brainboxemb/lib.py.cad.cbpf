@@ -2,9 +2,9 @@
 
 import pytest
 
-from forge.shared.geometry import Plane
-from forge.shared.geometry.frame import cross
-from forge.shared.geometry.plane import standard_frame
+from cbpf.shared.geometry import Plane
+from cbpf.shared.geometry.frame import cross
+from cbpf.shared.geometry.plane import standard_frame
 
 
 @pytest.mark.parametrize(

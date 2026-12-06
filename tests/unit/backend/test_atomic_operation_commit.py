@@ -2,8 +2,8 @@
 
 import pytest
 
-from forge.backend.core.execution import BodyExecution
-from forge.shared.diagnostics import ForgeError
+from cbpf.backend.core.execution import BodyExecution
+from cbpf.shared.diagnostics import ForgeError
 
 
 def test_rejected_body_transition_leaves_no_feature_binding():

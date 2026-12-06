@@ -1,4 +1,4 @@
-from forge import CountersinkHole, Plane, Rectangle2D, Sketch
+from cbpf import CountersinkHole, Plane, Rectangle2D, Sketch
 
 with Sketch("Profile", plane=Plane.XY) as sketch:
     Rectangle2D(60, 40)

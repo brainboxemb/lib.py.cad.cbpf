@@ -1,4 +1,4 @@
-from forge import Box, Circle2D, Faces, Sketch
+from cbpf import Box, Circle2D, Faces, Sketch
 
 count_count = 4
 angle_deg = 360

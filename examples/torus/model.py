@@ -1,3 +1,3 @@
-from forge import Torus
+from cbpf import Torus
 
 Torus(major=30, minor=5)

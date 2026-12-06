@@ -1,4 +1,4 @@
-from forge import Box, Cylinder
+from cbpf import Box, Cylinder
 
 radius_mm = 2
 plate = Box(80, 50, 15, name="Plate")

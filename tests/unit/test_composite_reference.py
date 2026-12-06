@@ -2,14 +2,14 @@
 
 import pytest
 
-from forge import Axis, Box, Cylinder, Faces, ForgeError, Hole, Parameter
-from forge.backend.mitcad.plan import Plan
-from forge.backend.references import ObservedFace, select_planar_face
-from forge.backend.solidcraft.commands.align import AlignCommand
-from forge.backend.solidcraft.commands.combine import CombineCommand
-from forge.backend.solidcraft.translators import ShapeTranslator
-from forge.ir.model import ModelIR
-from forge.ir.shape import AttachmentIR
+from cbpf import Axis, Box, Cylinder, Faces, ForgeError, Hole, Parameter
+from cbpf.backend.mitcad.plan import Plan
+from cbpf.backend.references import ObservedFace, select_planar_face
+from cbpf.backend.solidcraft.commands.align import AlignCommand
+from cbpf.backend.solidcraft.commands.combine import CombineCommand
+from cbpf.backend.solidcraft.translators import ShapeTranslator
+from cbpf.ir.model import ModelIR
+from cbpf.ir.shape import AttachmentIR
 
 
 def test_composite_join_preserves_exact_symbolic_support():

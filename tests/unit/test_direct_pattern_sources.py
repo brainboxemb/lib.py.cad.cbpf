@@ -2,9 +2,9 @@
 
 import pytest
 
-from forge import Box, Cylinder, Faces, ForgeError, Hole, Polygon2D, Rectangle2D, Sketch
-from forge.backend.solidcraft.translators.shape import ShapeTranslator
-from forge.forge import Forge
+from cbpf import Box, Cylinder, Faces, ForgeError, Hole, Polygon2D, Rectangle2D, Sketch
+from cbpf.backend.solidcraft.translators.shape import ShapeTranslator
+from cbpf.forge import Forge
 
 
 @pytest.mark.verifies("VER-SOLPAT-EXACT-HOLE", id="TEST-SOLPAT-EXACT-HOLE")
@@ -96,7 +96,7 @@ def test_unapplied_unrelated_and_multiply_applied_source_are_rejected():
 def test_model_authoring_csg_root_does_not_require_model_variable():
     model = Forge().load_model(
         """
-from forge import Axis, Box, Cylinder, Sphere
+from cbpf import Axis, Box, Cylinder, Sphere
 
 size_mm = 50
 sphere_radius_mm = size_mm / 1.5

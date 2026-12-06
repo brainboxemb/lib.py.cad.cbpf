@@ -20,7 +20,7 @@ def test_public_configuration_saved_rows_and_drive(
     """
     output, command = native_case("public_configuration")
     source = """
-from forge import BOTTOM, Box, Cylinder, Parameter, feature
+from cbpf import BOTTOM, Box, Cylinder, Parameter, feature
 size_mm = Parameter("size_mm", 80)
 installed = Parameter("installed", 0, unit="")
 body = Box(size_mm, 20, 4 + installed * 2, anchor=BOTTOM, name="Plate")
@@ -83,7 +83,7 @@ def test_public_initial_suppression_of_native_hole(
     """
     output, command = native_case("public_initial_suppression")
     source = """
-from forge import BOTTOM, Box, Hole, feature
+from cbpf import BOTTOM, Box, Hole, feature
 body = Box(80, 20, 4, anchor=BOTTOM, name="Plate")
 with feature("panel_pin", suppressed=True):
     body = body + Hole(d=5, through_all=True).on(body.top)
@@ -124,7 +124,7 @@ def test_component_configuration_targets_independent_child_definition(
     """
     output, command = native_case("component_configuration")
     source = """
-from forge import BOTTOM, Box, Component, Cylinder, Parameter, feature
+from cbpf import BOTTOM, Box, Component, Cylinder, Parameter, feature
 size_mm = Parameter("size_mm", 80)
 with Component("Assembly") as model:
     with Component("Left") as left:
@@ -187,7 +187,7 @@ def test_public_free_installed_clamp_ring(
     output, command = native_case("public_installed_clamp")
     source = """
 from math import cos, radians, sin
-from forge import ArcTo, Close, Parameter, Path2D, Start
+from cbpf import ArcTo, Close, Parameter, Path2D, Start
 
 installed = Parameter("installed", 0, unit="")
 bore_mm = Parameter("bore_mm", 9.6 + installed * 0.4)

@@ -1,8 +1,8 @@
 import pytest
 
-from forge import Anchor, Axis, Box, Cylinder, Edges, Face, Faces, ForgeError, Hole
-from forge.backend.solidcraft.faces import select_face
-from forge.frontend.authoring import collect_roots
+from cbpf import Anchor, Axis, Box, Cylinder, Edges, Face, Faces, ForgeError, Hole
+from cbpf.backend.solidcraft.faces import select_face
+from cbpf.frontend.authoring import collect_roots
 
 
 def test_face_is_neutral_and_does_not_consume_root():

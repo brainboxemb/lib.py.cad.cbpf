@@ -1,4 +1,4 @@
-from forge import Box, Parameter, cadmath
+from cbpf import Box, Parameter, cadmath
 
 width_mm = 60
 signed_mm = -8

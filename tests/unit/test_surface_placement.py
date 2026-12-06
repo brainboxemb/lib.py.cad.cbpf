@@ -1,7 +1,7 @@
 import pytest
 
-from forge import Anchor, Axis, Box, Cylinder, ForgeError
-from forge.ir import AlignmentIR, AttachmentIR
+from cbpf import Anchor, Axis, Box, Cylinder, ForgeError
+from cbpf.ir import AlignmentIR, AttachmentIR
 
 
 def test_on_uses_local_bottom_and_surface_offsets() -> None:

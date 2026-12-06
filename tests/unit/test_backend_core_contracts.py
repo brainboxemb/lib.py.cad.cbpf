@@ -1,15 +1,15 @@
 """Stable backend contract identities after separating shared services."""
 
-from forge import backend
-from forge.backend import execution, mcp_session, references, stub_connector, transport
-from forge.backend.core import contracts
-from forge.backend.core import execution as core_execution
-from forge.backend.core import mcp_session as core_session
-from forge.backend.core import references as core_references
-from forge.backend.core import stub_connector as core_stub
-from forge.backend.core import transport as core_transport
-from forge.backend.mitcad import MitcadBackend
-from forge.backend.solidcraft import SolidCraftBackend
+from cbpf import backend
+from cbpf.backend import execution, mcp_session, references, stub_connector, transport
+from cbpf.backend.core import contracts
+from cbpf.backend.core import execution as core_execution
+from cbpf.backend.core import mcp_session as core_session
+from cbpf.backend.core import references as core_references
+from cbpf.backend.core import stub_connector as core_stub
+from cbpf.backend.core import transport as core_transport
+from cbpf.backend.mitcad import MitcadBackend
+from cbpf.backend.solidcraft import SolidCraftBackend
 
 
 def test_backend_contract_identity() -> None:

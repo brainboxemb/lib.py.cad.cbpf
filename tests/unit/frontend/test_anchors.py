@@ -5,7 +5,7 @@ import math
 
 import pytest
 
-from forge import Anchor, Axis, Box, Cylinder, ForgeError, Sphere, Vector
+from cbpf import Anchor, Axis, Box, Cylinder, ForgeError, Sphere, Vector
 
 
 def test_all_named_anchors_and_compositions() -> None:

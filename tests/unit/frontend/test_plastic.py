@@ -2,8 +2,8 @@
 
 import pytest
 
-from forge import Boss, Box, Faces, ForgeError, Lip, Parameter, Rest, SnapFit
-from forge.ir.primitives3d.plastic import BossIR, PlasticIR
+from cbpf import Boss, Box, Faces, ForgeError, Lip, Parameter, Rest, SnapFit
+from cbpf.ir.primitives3d.plastic import BossIR, PlasticIR
 
 
 @pytest.mark.parametrize(

@@ -1,4 +1,4 @@
-from forge import Polygon2D, Sketch
+from cbpf import Polygon2D, Sketch
 
 with Sketch("Outline") as sketch:
     Polygon2D(

@@ -5,8 +5,8 @@ import os
 from dataclasses import asdict
 from pathlib import Path
 
-from forge.backend.solidcraft import SolidCraftBackend, StubConnector
-from forge.forge import Forge
+from cbpf.backend.solidcraft import SolidCraftBackend, StubConnector
+from cbpf.forge import Forge
 
 STEP = Path(__file__).resolve().parents[3]
 

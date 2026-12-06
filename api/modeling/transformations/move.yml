@@ -17,17 +17,17 @@ description: |
 usage:
   - description: Move a box 6.5 mm upwards along Z.
     code: |
-      from forge import Box
+      from cbpf import Box
 
       model = Box(20, 20, 8).move(z=6.5)
   - description: Move in all three axes, including a negative Y offset.
     code: |
-      from forge import Box
+      from cbpf import Box
 
       model = Box(10, 10, 5).move(x=3, y=-2, z=6.5)
   - description: Translate a joined body after the Boolean operation.
     code: |
-      from forge import Box
+      from cbpf import Box
 
       a = Box(60, 40, 10)
       b = Box(20, 20, 10).move(z=10)

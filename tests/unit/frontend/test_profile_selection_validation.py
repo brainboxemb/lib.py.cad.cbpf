@@ -2,7 +2,7 @@
 
 import pytest
 
-from forge import Circle2D, ForgeError, Sketch
+from cbpf import Circle2D, ForgeError, Sketch
 
 
 @pytest.mark.parametrize(

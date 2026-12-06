@@ -25,19 +25,19 @@ ROOT = Path(__file__).resolve().parents[3]
             "primitives3d.box",
             "primitives3d/box",
             (3, 1, 4, 4),
-            "src/forge/frontend/primitives3d/box.py",
+            "src/cbpf/frontend/primitives3d/box.py",
         ),
         (
             "features.shell",
             "features/shell",
             (6, 3, 13, 13),
-            "src/forge/frontend/primitives3d/shape.py",
+            "src/cbpf/frontend/primitives3d/shape.py",
         ),
         (
             "components.at-occurrence",
             "transformations/occurrence-placement",
             (4, 4, 10, 10),
-            "src/forge/frontend/components/component.py",
+            "src/cbpf/frontend/components/component.py",
         ),
     ],
 )
@@ -149,7 +149,7 @@ def test_source_and_parameterized_case_queries() -> None:
     source = "api/modeling/primitives3d/box.yml"
     context = source_context(ROOT, source)
     assert context["seeds"] == ["primitives3d.box"]
-    assert source_context(ROOT, "src/forge/frontend/primitives3d/box.py")["api"]
+    assert source_context(ROOT, "src/cbpf/frontend/primitives3d/box.py")["api"]
     node = (
         "tests/integration/backend/solidcraft/test_adapter_shell.py"
         "::test_adapter_shell_saved_edits[rect]"
@@ -157,8 +157,8 @@ def test_source_and_parameterized_case_queries() -> None:
     from_case = source_context(ROOT, node)
     assert "TEST-SC-SHELL-NATIVE-WALL-EDIT" in from_case["seeds"]
     assert from_case["evidence"]["state"] == "unavailable"
-    unmapped = source_context(ROOT, "src/forge/ir/__init__.py")
-    assert unmapped["unmapped_source"] == "src/forge/ir/__init__.py"
+    unmapped = source_context(ROOT, "src/cbpf/ir/__init__.py")
+    assert unmapped["unmapped_source"] == "src/cbpf/ir/__init__.py"
     assert unmapped["seeds"] == []
     assert any("unknown" in warning for warning in unmapped["warnings"])
 

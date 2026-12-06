@@ -2,8 +2,8 @@
 
 import pytest
 
-from forge.ir.sketch import SketchIR
-from forge.shared.geometry.plane import Plane
+from cbpf.ir.sketch import SketchIR
+from cbpf.shared.geometry.plane import Plane
 
 # Independent columns of Rz(60) * Ry(45) * Rx(30), calculated from the
 # standard right-handed axis rotations, not the implementation helper.

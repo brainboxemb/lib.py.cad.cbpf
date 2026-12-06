@@ -2,7 +2,7 @@
 
 import pytest
 
-from forge import Axis, Box, Faces, ForgeError, Loft, Polygon2D, Sketch
+from cbpf import Axis, Box, Faces, ForgeError, Loft, Polygon2D, Sketch
 
 
 @pytest.mark.parametrize("target", ["face", "reference", "revolve", "loft", "path"])

@@ -1,5 +1,5 @@
 id: geometry.direction
-symbol: forge.Direction
+symbol: cbpf.Direction
 group: Geometric values
 value_type: enum
 description: Direction of an extrusion relative to the authored sketch normal.
@@ -16,6 +16,6 @@ values:
 usage:
   - description: Extrude a rectangle symmetrically to total thickness 40 mm.
     code: |
-      from forge import Direction, Rectangle2D
+      from cbpf import Direction, Rectangle2D
 
       model = Rectangle2D(60, 40).extrude(40, dir=Direction.BOTH)

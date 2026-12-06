@@ -8,10 +8,10 @@ from pathlib import Path
 import pytest
 from test_parameters_native import _query, _runtime
 
-from forge import Box, Cylinder, ForgeError, Parameter
-from forge.backend.solidcraft import SolidCraftBackend
-from forge.forge import Forge
-from forge.ir.model import ModelIR
+from cbpf import Box, Cylinder, ForgeError, Parameter
+from cbpf.backend.solidcraft import SolidCraftBackend
+from cbpf.forge import Forge
+from cbpf.ir.model import ModelIR
 
 
 @pytest.mark.parametrize("appearance_first", [False, True])
@@ -155,7 +155,7 @@ def test_public_linked_component_presentation():
     backend = SolidCraftBackend(command, workspace=output)
     forge.configure_backend(backend)
     source = (
-        "from forge import Box, Component\n"
+        "from cbpf import Box, Component\n"
         'with Component("Plate") as plate:\n'
         '    Box(20, 10, 5, name="Part").with_material(\n'
         '        "PETG prototype", density_g_cm3=1.27, color="#30343B"\n'

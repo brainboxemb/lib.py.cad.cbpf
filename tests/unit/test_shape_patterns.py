@@ -2,8 +2,8 @@
 
 import pytest
 
-from forge import Axis, Box, Cylinder, ForgeError, Plane, feature
-from forge.backend.solidcraft.translators.shape import ShapeTranslator
+from cbpf import Axis, Box, Cylinder, ForgeError, Plane, feature
+from cbpf.backend.solidcraft.translators.shape import ShapeTranslator
 
 
 @pytest.mark.verifies("VER-SOLPAT-GRID-PLANE", id="TEST-SOLPAT-GRID-PLANE")

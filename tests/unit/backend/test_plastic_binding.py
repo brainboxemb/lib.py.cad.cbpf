@@ -2,16 +2,16 @@
 
 import pytest
 
-from forge.backend.solidcraft.faces import select_face, shell_descendants
-from forge.backend.solidcraft.hole_entry import validate_entry
-from forge.backend.solidcraft.translators.plastic import translate_plastic
-from forge.ir import BoxIR, ShapeIR, ShellIR
-from forge.ir.parameter import ParameterIR
-from forge.ir.primitives3d.plastic import BossIR, LipIR, PlasticIR, RestIR, SnapFitIR
-from forge.ir.scalar import LiteralIR
-from forge.ir.shape import Face
-from forge.shared.diagnostics import ForgeError
-from forge.shared.geometry import Faces
+from cbpf.backend.solidcraft.faces import select_face, shell_descendants
+from cbpf.backend.solidcraft.hole_entry import validate_entry
+from cbpf.backend.solidcraft.translators.plastic import translate_plastic
+from cbpf.ir import BoxIR, ShapeIR, ShellIR
+from cbpf.ir.parameter import ParameterIR
+from cbpf.ir.primitives3d.plastic import BossIR, LipIR, PlasticIR, RestIR, SnapFitIR
+from cbpf.ir.scalar import LiteralIR
+from cbpf.ir.shape import Face
+from cbpf.shared.diagnostics import ForgeError
+from cbpf.shared.geometry import Faces
 
 
 @pytest.mark.verifies(

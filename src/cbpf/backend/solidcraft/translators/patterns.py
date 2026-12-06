@@ -1,0 +1,114 @@
+"""Lower exact body and applied-feature patterns into native command plans."""
+
+import math
+
+from cbpf.backend.solidcraft.commands import CylinderCommand
+from cbpf.backend.solidcraft.commands.extrude import ExtrudeCommand
+from cbpf.backend.solidcraft.commands.pattern import PatternCommand
+from cbpf.backend.solidcraft.pattern_alignment import native_alignment
+from cbpf.backend.solidcraft.pattern_sources import is_immediate_additive_pattern
+from cbpf.backend.solidcraft.translators.parameters import native_scalar
+from cbpf.backend.solidcraft.translators.plan import (
+    PlanContext,
+    PlannedCommand,
+    planning_error,
+)
+from cbpf.ir.scalar import scalar_value
+from cbpf.ir.shape import BodyPatternIR, ShapeIR
+from cbpf.shared.diagnostics import ForgeError
+
+
+def plan_pattern(
+    shape: ShapeIR,
+    geometry: BodyPatternIR,
+    parent: tuple[float, float, float],
+    context: PlanContext,
+) -> int:
+    """Emit one native pattern with its exact qualified feature-source span."""
+    if geometry.operation_ref is not None:
+        _validate_additive_pattern(geometry)
+    if parent != (0, 0, 0) or shape.position != (0, 0, 0):
+        raise planning_error("Pattern requires an unshifted owner-local source.")
+    source = context.realize(geometry.source, parent)
+    feature_indices: tuple[int, ...] = ()
+    if geometry.has_feature_source:
+        feature_indices = context.feature_indices(geometry.feature_source())
+        ancestors: set[int] = set()
+        ancestor: int | None = source
+        while ancestor is not None:
+            ancestors.add(ancestor)
+            ancestor = context.step(ancestor).target
+        if not feature_indices or not set(feature_indices) <= ancestors:
+            if geometry.feature is not None:
+                raise planning_error("Missing named feature in source history.")
+            raise planning_error("Missing exact applied operation in native history.")
+        if geometry.operation_ref is not None:
+            if len(feature_indices) != 1:
+                raise _unqualified_pattern()
+            seed = context.step(feature_indices[0])
+            if (
+                feature_indices[0] != source
+                or seed.tool is not None
+                or seed.target is None
+                or not isinstance(seed.command, (CylinderCommand, ExtrudeCommand))
+                or seed.command.operation != "join"
+            ):
+                raise _unqualified_pattern()
+        if len(feature_indices) > 1 and geometry.kind != "rectangular":
+            raise planning_error("Composed cut patterns require a rectangular pattern.")
+    params: dict[str, object] = {
+        "alignment": native_alignment(geometry.alignment[0]),
+        "reversed": geometry.reversed[0],
+    }
+    if geometry.kind == "path":
+        params = {
+            "count": native_scalar(geometry.counts[0], ""),
+            "spacing": native_scalar(geometry.spacing[0]),
+            "orientation": "identical",
+        }
+        kind = "path"
+    elif geometry.kind == "circular":
+        params.update(
+            count=native_scalar(geometry.counts[0], ""),
+            angle=native_scalar(geometry.angle, "deg"),
+            axis={"dir": list(geometry.direction)},
+        )
+        kind = "circular"
+    else:
+        params.update(
+            count1=native_scalar(geometry.counts[0], ""),
+            spacing1=native_scalar(geometry.spacing[0]),
+            dir1=list(geometry.direction),
+        )
+        kind = "rectangular"
+        if geometry.kind == "rectangular":
+            assert geometry.direction2 is not None
+            params.update(
+                count2=native_scalar(geometry.counts[1], ""),
+                spacing2=native_scalar(geometry.spacing[1]),
+                dir2=list(geometry.direction2),
+                alignment2=native_alignment(geometry.alignment[1]),
+                reversed2=geometry.reversed[1],
+            )
+    count = math.prod(int(scalar_value(v)) for v in geometry.counts)
+    return context.emit(
+        PlannedCommand(
+            PatternCommand(kind, params, count, feature_indices),
+            source,
+            pattern_path=geometry.path,
+        )
+    )
+
+
+def _unqualified_pattern() -> ForgeError:
+    return ForgeError(
+        "BACKEND_UNSUPPORTED_OPERATION",
+        "Native lowering for this applied pattern source is not qualified.",
+        "backend_translation",
+    )
+
+
+def _validate_additive_pattern(pattern: BodyPatternIR) -> None:
+    """Bound new selectors to immediate native rectangular additive features."""
+    if not is_immediate_additive_pattern(pattern):
+        raise _unqualified_pattern()

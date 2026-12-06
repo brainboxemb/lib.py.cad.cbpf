@@ -1,6 +1,6 @@
 """Native face names may themselves contain history separators."""
 
-from forge.backend.solidcraft.edges import adjacent_faces
+from cbpf.backend.solidcraft.edges import adjacent_faces
 
 
 def test_nested_face_history_separator():

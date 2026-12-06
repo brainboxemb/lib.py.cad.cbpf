@@ -68,7 +68,7 @@ def test_nested_assembly_saved_placement(native_case, forge_session, native_quer
     Then: Both plates move together and retain their local positions.
     """
     source = """
-from forge import Box, component, assembly
+from cbpf import Box, component, assembly
 @component
 class Plate:
     def build(self):
@@ -185,7 +185,7 @@ def test_editable_relative_placement(native_case, forge_session, native_query, k
     Then: Native expression dependencies update the receiver without a joint.
     """
     source = """
-from forge import Anchor, Box, Component, Parameter
+from cbpf import Anchor, Box, Component, Parameter
 size = Parameter("size_mm", 60)
 with Component("Base") as base:
     Box(size, 40, 10)

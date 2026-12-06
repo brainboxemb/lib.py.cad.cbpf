@@ -9,7 +9,7 @@ description: |
 usage:
   - description: Inspect named geometry.
     code: |
-      from forge import Polygon2D
+      from cbpf import Polygon2D
       profile = Polygon2D([("a", (0, 0)), ("b", (60, 0)), ("c", (0, 40))])
       body = profile.extrude(15)
       print(body.segments.names)

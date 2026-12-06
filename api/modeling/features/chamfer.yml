@@ -10,11 +10,11 @@ description: |
 usage:
   - description: Bevel all vertical edges.
     code: |
-      from forge import Box, Edges
+      from cbpf import Box, Edges
       model = Box(80, 50, 15).chamfer(1, edges=Edges.VERTICAL)
   - description: Specify asymmetric setbacks for one cardinal edge.
     code: |
-      from forge import Box, FRONT, LEFT
+      from cbpf import Box, FRONT, LEFT
       model = Box(80, 50, 15).chamfer(2, distance2=4, edges=FRONT + LEFT)
 parameters:
   - {name: distance, type: Scalar, description: Positive setback in mm.}

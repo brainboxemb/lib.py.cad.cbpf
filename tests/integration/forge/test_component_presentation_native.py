@@ -6,8 +6,8 @@ from dataclasses import asdict
 
 import pytest
 
-from forge import Box, ForgeError
-from forge.ir.model import ModelIR
+from cbpf import Box, ForgeError
+from cbpf.ir.model import ModelIR
 
 
 @pytest.mark.verifies("VER-PRES-COMPONENT-NATIVE", id="TEST-PRES-COMPONENT-NATIVE")
@@ -81,7 +81,7 @@ def test_component_material_conflict_before_native_edits(native_case, forge_sess
     """
     output, command = native_case("component_material_conflict")
     source = """
-from forge import Box, Component, Material
+from cbpf import Box, Component, Material
 with Component("A", material=Material("PETG", density_g_cm3=1.27)):
     Box(10, 10, 5)
 with Component("B", material=Material("petg", density_g_cm3=2)):
@@ -103,7 +103,7 @@ def test_component_copy_default_override(native_case, forge_session, native_quer
     """
     output, command = native_case("component_presentation_copy")
     source = """
-from forge import Box, Component, Material
+from cbpf import Box, Component, Material
 petg = Material("PETG prototype", density_g_cm3=1.27, color="#30343B")
 with Component("Part", material=petg, appearance="#202020"):
     seed = Box(10, 10, 5, name="Seed").with_material(

@@ -37,13 +37,13 @@
   "usage": [
     {
       "description": "Create a native screw boss.",
-      "code": "from forge import BOTTOM, Box, Boss\n\nmodel = Box(50, 40, 8, anchor=BOTTOM) + Boss(d=10, h=8, hole_d=3).at(0, 0, 8)\n"
+      "code": "from cbpf import BOTTOM, Box, Boss\n\nmodel = Box(50, 40, 8, anchor=BOTTOM) + Boss(d=10, h=8, hole_d=3).at(0, 0, 8)\n"
     }
   ],
   "examples": [
     {
       "name": "Create a native screw boss.",
-      "code": "from forge import BOTTOM, Box, Boss\n\nmodel = Box(50, 40, 8, anchor=BOTTOM) + Boss(d=10, h=8, hole_d=3).at(0, 0, 8)\n",
+      "code": "from cbpf import BOTTOM, Box, Boss\n\nmodel = Box(50, 40, 8, anchor=BOTTOM) + Boss(d=10, h=8, hole_d=3).at(0, 0, 8)\n",
       "expected": {
         "type": "model",
         "objects": [

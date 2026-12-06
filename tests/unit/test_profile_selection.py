@@ -1,7 +1,7 @@
 import pytest
 
-from forge import Circle2D, ForgeError, Rectangle2D, Sketch
-from forge.backend.solidcraft.translators.extrude import ExtrudeTranslator
+from cbpf import Circle2D, ForgeError, Rectangle2D, Sketch
+from cbpf.backend.solidcraft.translators.extrude import ExtrudeTranslator
 
 
 @pytest.mark.verifies("VER-PROFSEL-POINT-WIRE", id="TEST-PROFSEL-POINT-WIRE")

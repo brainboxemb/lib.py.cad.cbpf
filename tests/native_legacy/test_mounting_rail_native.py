@@ -8,8 +8,8 @@ from pathlib import Path
 import pytest
 from test_parameters_native import _query, _runtime, _table
 
-from forge.backend.solidcraft import SolidCraftBackend
-from forge.forge import Forge
+from cbpf.backend.solidcraft import SolidCraftBackend
+from cbpf.forge import Forge
 
 
 def test_mounting_rail_length_drives_all_openings():

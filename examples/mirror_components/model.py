@@ -1,4 +1,4 @@
-from forge import Box, Component, Plane
+from cbpf import Box, Component, Plane
 
 with Component("Frame") as frame:
     with Component("Left"):

@@ -20,7 +20,7 @@ return_description: An unresolved native topology reference.
 usage:
   - description: Select the top of a moved plate.
     code: |
-      from forge import Box, Faces
+      from cbpf import Box, Faces
 
       plate = Box(60, 40, 10).move(x=20)
       face = plate.face(Faces.TOP)

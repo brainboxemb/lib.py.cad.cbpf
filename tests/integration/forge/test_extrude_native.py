@@ -7,8 +7,8 @@ from pathlib import Path
 
 import pytest
 
-from forge.backend.solidcraft import SolidCraftBackend
-from forge.forge import Forge
+from cbpf.backend.solidcraft import SolidCraftBackend
+from cbpf.forge import Forge
 
 STEP = Path(__file__).resolve().parents[3]
 

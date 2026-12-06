@@ -2,13 +2,13 @@
 
 import pytest
 
-from forge.backend.solidcraft.commands import BoxCommand, MoveCommand
-from forge.backend.solidcraft.commands.mirror import MirrorCommand, RemoveCommand
-from forge.backend.solidcraft.commands.naming import RenameBodyCommand
-from forge.backend.solidcraft.translators import plan, shape
-from forge.ir.primitives3d import BoxIR
-from forge.ir.shape import BodyMirrorIR, BodyMoveIR, ShapeIR
-from forge.shared.geometry import Plane
+from cbpf.backend.solidcraft.commands import BoxCommand, MoveCommand
+from cbpf.backend.solidcraft.commands.mirror import MirrorCommand, RemoveCommand
+from cbpf.backend.solidcraft.commands.naming import RenameBodyCommand
+from cbpf.backend.solidcraft.translators import plan, shape
+from cbpf.ir.primitives3d import BoxIR
+from cbpf.ir.shape import BodyMirrorIR, BodyMoveIR, ShapeIR
+from cbpf.shared.geometry import Plane
 
 
 def test_moved_plan_values_preserve_class_identity():

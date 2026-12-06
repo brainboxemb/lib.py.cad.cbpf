@@ -7,7 +7,7 @@ description: |
 usage:
   - description: Return the arithmetic mean of two scalars.
     code: |
-      from forge import midpoint, Parameter
+      from cbpf import midpoint, Parameter
 
       width_mm = Parameter("width_mm", 60)
       _value = midpoint(width_mm, 40)

@@ -75,8 +75,8 @@ to use their original test layout and assertions.
 
 import pytest
 
-from forge.backend.solidcraft import SolidCraftBackend
-from forge.ir import BoxIR, ModelIR, ShapeIR
+from cbpf.backend.solidcraft import SolidCraftBackend
+from cbpf.ir import BoxIR, ModelIR, ShapeIR
 
 
 def test_box_adapter_realizes_expected_geometry(native_backend):

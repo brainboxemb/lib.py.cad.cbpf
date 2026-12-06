@@ -7,10 +7,10 @@ from pathlib import Path
 import pytest
 from test_parameters_native import _query, _runtime
 
-from forge import Box, Loft, Parameter, Plane, RoundedRectangle2D, Sketch, cadmath
-from forge.backend.solidcraft import SolidCraftBackend
-from forge.forge import Forge
-from forge.ir.model import ModelIR
+from cbpf import Box, Loft, Parameter, Plane, RoundedRectangle2D, Sketch, cadmath
+from cbpf.backend.solidcraft import SolidCraftBackend
+from cbpf.forge import Forge
+from cbpf.ir.model import ModelIR
 
 FIXTURE = Path(__file__).parent / "fixtures" / "hub75_seam_sections.json"
 

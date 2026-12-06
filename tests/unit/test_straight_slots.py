@@ -4,7 +4,7 @@ import math
 
 import pytest
 
-from forge import (
+from cbpf import (
     ForgeError,
     Parameter,
     Sketch,
@@ -12,10 +12,10 @@ from forge import (
     SlotCenterToCenter2D,
     SlotOverall2D,
 )
-from forge.backend.solidcraft.translators.primitives2d.slot import (
+from cbpf.backend.solidcraft.translators.primitives2d.slot import (
     StraightSlotTranslator,
 )
-from forge.ir.model import ModelIR
+from cbpf.ir.model import ModelIR
 
 
 @pytest.mark.parametrize(

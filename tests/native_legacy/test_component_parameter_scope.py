@@ -8,15 +8,15 @@ import pytest
 from test_component_native import _tree
 from test_parameters_native import _query, _runtime, _table
 
-from forge.backend.solidcraft import SolidCraftBackend
-from forge.forge import Forge
+from cbpf.backend.solidcraft import SolidCraftBackend
+from cbpf.forge import Forge
 
 
 def test_native_component_parameter_scope():
     output, command = _runtime("component_parameter_scope_probe")
     script = output / "model.py"
     script.write_text(
-        "from forge import Box, Component, Parameter\n"
+        "from cbpf import Box, Component, Parameter\n"
         "shared_mm = 60\n"
         "with Component('Left') as left:\n"
         "    Box(shared_mm, Parameter('left__depth_mm', 40), 10)\n"

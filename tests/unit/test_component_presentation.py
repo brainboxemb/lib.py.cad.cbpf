@@ -2,10 +2,10 @@
 
 import pytest
 
-from forge import Box, Component, ForgeError, Material, Parameter, component
-from forge.backend.solidcraft.translators.shape import ShapeTranslator
-from forge.frontend.authoring import collect_roots
-from forge.ir.model import ModelIR
+from cbpf import Box, Component, ForgeError, Material, Parameter, component
+from cbpf.backend.solidcraft.translators.shape import ShapeTranslator
+from cbpf.frontend.authoring import collect_roots
+from cbpf.ir.model import ModelIR
 
 
 @pytest.mark.verifies("VER-PRES-CONTEXT", id="TEST-PRES-CONTEXT")

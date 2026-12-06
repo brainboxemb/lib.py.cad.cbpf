@@ -2,9 +2,9 @@ import math
 
 import pytest
 
-from forge import Box, Parameter, num
-from forge.backend.solidcraft.translators.parameters import translate_parameters
-from forge.ir.model import ModelIR
+from cbpf import Box, Parameter, num
+from cbpf.backend.solidcraft.translators.parameters import translate_parameters
+from cbpf.ir.model import ModelIR
 
 
 @pytest.mark.parametrize(

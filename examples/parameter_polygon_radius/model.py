@@ -1,4 +1,4 @@
-from forge import Polygon2D
+from cbpf import Polygon2D
 
 width_mm = 60
 radius_mm = 5

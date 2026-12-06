@@ -4,11 +4,11 @@ from dataclasses import replace
 
 import pytest
 
-from forge.backend.solidcraft.commands.combine import CombineCommand
-from forge.backend.solidcraft.commands.extrude import ExtrudeCommand
-from forge.backend.solidcraft.translators.shape import ShapeTranslator
-from forge.backend.solidcraft.translators.sketch import SketchTranslator
-from forge.ir import (
+from cbpf.backend.solidcraft.commands.combine import CombineCommand
+from cbpf.backend.solidcraft.commands.extrude import ExtrudeCommand
+from cbpf.backend.solidcraft.translators.shape import ShapeTranslator
+from cbpf.backend.solidcraft.translators.sketch import SketchTranslator
+from cbpf.ir import (
     BodyCopyIR,
     BooleanIR,
     BoxIR,
@@ -18,10 +18,10 @@ from forge.ir import (
     ShapeIR,
     SketchIR,
 )
-from forge.ir.parameter import ParameterIR
-from forge.ir.profile_selection import PointProfileSelectionIR
-from forge.ir.scalar import LiteralIR
-from forge.shared.geometry import Anchor, Direction, Plane
+from cbpf.ir.parameter import ParameterIR
+from cbpf.ir.profile_selection import PointProfileSelectionIR
+from cbpf.ir.scalar import LiteralIR
+from cbpf.shared.geometry import Anchor, Direction, Plane
 
 
 @pytest.mark.verifies("VER-EXTRUDE-DETACHED-PLAN", id="TEST-EXTRUDE-DETACHED-PLAN")

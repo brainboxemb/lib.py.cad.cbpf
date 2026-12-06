@@ -6,7 +6,7 @@ from dataclasses import asdict
 
 import pytest
 
-from forge import (
+from cbpf import (
     Anchor,
     Circle2D,
     Direction,
@@ -15,7 +15,7 @@ from forge import (
     Sketch,
     TaperedBox,
 )
-from forge.ir import ModelIR
+from cbpf.ir import ModelIR
 
 
 @pytest.mark.verifies("VER-EXTRUDE-TAPER-NATIVE", id="TEST-EXTRUDE-TAPER-NATIVE")

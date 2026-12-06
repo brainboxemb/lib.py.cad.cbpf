@@ -2,7 +2,7 @@
 
 import pytest
 
-from forge import Edges, Faces, ForgeError, Plane, Rectangle2D
+from cbpf import Edges, Faces, ForgeError, Plane, Rectangle2D
 
 
 @pytest.mark.verifies("VER-JOINEDGE-INTENT", id="TEST-JOINEDGE-INTENT")

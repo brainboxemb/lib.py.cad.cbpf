@@ -1,7 +1,7 @@
 import pytest
 
-from forge import ForgeError
-from forge.backend.execution import BodyExecution
+from cbpf import ForgeError
+from cbpf.backend.execution import BodyExecution
 
 
 def test_opaque_identity_lifecycle_and_owner_scope():

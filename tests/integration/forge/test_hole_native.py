@@ -7,10 +7,10 @@ from pathlib import Path
 
 import pytest
 
-from forge import Box, Faces, Hole, Parameter, Vector, feature
-from forge.backend.solidcraft import SolidCraftBackend
-from forge.forge import Forge
-from forge.ir.model import ModelIR
+from cbpf import Box, Faces, Hole, Parameter, Vector, feature
+from cbpf.backend.solidcraft import SolidCraftBackend
+from cbpf.forge import Forge
+from cbpf.ir.model import ModelIR
 
 
 @pytest.mark.parametrize("depth", [None, 4])

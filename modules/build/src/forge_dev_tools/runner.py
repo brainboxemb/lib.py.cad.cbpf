@@ -14,7 +14,12 @@ from pathlib import Path
 from typing import Any
 
 from forge_dev_tools.checks import Check, CheckResult, CheckRunner
-from forge_dev_tools.layout import documentation_root, step_name, step_path
+from forge_dev_tools.layout import (
+    documentation_root,
+    package_name,
+    step_name,
+    step_path,
+)
 from forge_dev_tools.model_collections import plan_models
 from forge_dev_tools.modeling_api import load_contract, specification_api_ids
 from forge_dev_tools.qualification_scope import load_scope
@@ -493,7 +498,7 @@ def _checks(
                     "-p",
                     "forge_dev_tools.verification_collection",
                     str(step / "tests/unit"),
-                    "--cov=forge",
+                    f"--cov={package_name(step)}",
                     f"--cov-report=xml:{tests / 'coverage.xml'}",
                     f"--junitxml={tests / 'unit.xml'}",
                 ),

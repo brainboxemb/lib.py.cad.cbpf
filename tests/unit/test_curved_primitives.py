@@ -3,9 +3,9 @@ from dataclasses import FrozenInstanceError
 
 import pytest
 
-from forge import Axis, Cylinder, ForgeError, Sphere, Vector
-from forge.backend.solidcraft.translators.shape import ShapeTranslator
-from forge.ir import CylinderIR, ShapeIR, SphereIR
+from cbpf import Axis, Cylinder, ForgeError, Sphere, Vector
+from cbpf.backend.solidcraft.translators.shape import ShapeTranslator
+from cbpf.ir import CylinderIR, ShapeIR, SphereIR
 
 
 def test_neutral_primitives() -> None:

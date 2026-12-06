@@ -2,9 +2,9 @@
 
 import pytest
 
-from forge import Box, Cylinder, Parameter, feature
-from forge.ir.model import ModelIR
-from forge.shared.diagnostics import ForgeError
+from cbpf import Box, Cylinder, Parameter, feature
+from cbpf.ir.model import ModelIR
+from cbpf.shared.diagnostics import ForgeError
 
 
 @pytest.mark.verifies(

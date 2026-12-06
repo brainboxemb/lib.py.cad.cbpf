@@ -1,6 +1,6 @@
 import pytest
 
-from forge import (
+from cbpf import (
     ArcBy,
     ArcTo,
     Close,
@@ -17,7 +17,7 @@ from forge import (
     Start,
     Up,
 )
-from forge.backend.solidcraft.translators.sketch import SketchTranslator
+from cbpf.backend.solidcraft.translators.sketch import SketchTranslator
 
 
 def test_equivalent_absolute_relative_and_polygon():

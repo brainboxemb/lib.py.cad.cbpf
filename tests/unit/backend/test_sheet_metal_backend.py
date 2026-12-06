@@ -2,22 +2,22 @@
 
 import pytest
 
-from forge.backend.solidcraft.results import (
+from cbpf.backend.solidcraft.results import (
     validate_new_sheet_rule,
     validate_sheet_perforation,
     validate_sheet_rule,
     validate_transition,
 )
-from forge.backend.solidcraft.translators.shape import ShapeTranslator
-from forge.backend.solidcraft.translators.sketch import SketchTranslator
-from forge.ir.model import ModelIR
-from forge.ir.parameter import ParameterIR
-from forge.ir.primitives2d.contour import LineSegmentIR
-from forge.ir.primitives2d.open_chain import OpenChainIR, TangentArcSegmentIR
-from forge.ir.primitives3d import BoxIR
-from forge.ir.scalar import LiteralIR
-from forge.ir.shape import ShapeIR
-from forge.ir.sheet_metal import (
+from cbpf.backend.solidcraft.translators.shape import ShapeTranslator
+from cbpf.backend.solidcraft.translators.sketch import SketchTranslator
+from cbpf.ir.model import ModelIR
+from cbpf.ir.parameter import ParameterIR
+from cbpf.ir.primitives2d.contour import LineSegmentIR
+from cbpf.ir.primitives2d.open_chain import OpenChainIR, TangentArcSegmentIR
+from cbpf.ir.primitives3d import BoxIR
+from cbpf.ir.scalar import LiteralIR
+from cbpf.ir.shape import ShapeIR
+from cbpf.ir.sheet_metal import (
     SheetBaseIR,
     SheetContourFlangeIR,
     SheetEdgeFlangeIR,
@@ -27,9 +27,9 @@ from forge.ir.sheet_metal import (
     SheetPerforateIR,
     SheetRuleIR,
 )
-from forge.ir.sketch import Rectangle2DIR, SketchIR
-from forge.shared.diagnostics import ForgeError
-from forge.shared.geometry import Plane
+from cbpf.ir.sketch import Rectangle2DIR, SketchIR
+from cbpf.shared.diagnostics import ForgeError
+from cbpf.shared.geometry import Plane
 
 
 def test_sheet_plan_binds_observed_sketch_and_explicit_rule():

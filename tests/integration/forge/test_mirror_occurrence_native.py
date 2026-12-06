@@ -14,7 +14,7 @@ def test_mirror_inside_independently_placed_occurrences(
     Then: Both world bounds reflect only local geometry, not placement.
     """
     source = """
-from forge import Box, Component, Plane
+from cbpf import Box, Component, Plane
 with Component("Part") as part:
     Box(10, 6, 4, name="Plate").move(x=8).mirror(Plane.YZ)
 part.at(x=50, y=20, z=10, rotation=(0, 0, 90))
@@ -72,7 +72,7 @@ def test_dependent_mirror_removal_with_appearance(
     Then: The exact mirror and independent body survive with correct geometry.
     """
     source = """
-from forge import Box, Component, Parameter, Plane
+from cbpf import Box, Component, Parameter, Plane
 height = Parameter("height_mm", 4)
 with Component("Assembly"):
     with Component("Part"):
@@ -121,7 +121,7 @@ def test_first_editable_occurrence_placement(native_case, forge_session, native_
     Then: Only the editable occurrence moves while both share the definition.
     """
     source = """
-from forge import Box, Component, Parameter
+from cbpf import Box, Component, Parameter
 spacing = Parameter("spacing_mm", 30)
 with Component("Part") as part:
     Box(10, 6, 4)
@@ -175,7 +175,7 @@ def test_interleaved_nested_mirror_copy(native_case, forge_session, native_query
     Then: Keep both definitions and all three occurrences with exact geometry.
     """
     source = """
-from forge import Assembly, Component, Parameter, Plane, Rectangle2D, Sketch
+from cbpf import Assembly, Component, Parameter, Plane, Rectangle2D, Sketch
 
 height = Parameter("height_mm", 4)
 with Assembly("Display"):
@@ -286,7 +286,7 @@ def test_untouched_linked_copy_keeps_earlier_pose(
     Then: Materialize the untouched copy's inherited pose and preserve all others.
     """
     source = """
-from forge import Box, Component, Plane
+from cbpf import Box, Component, Plane
 
 with Component("Part") as part:
     Box(10, 6, 4, name="Plate").move(x=8).mirror(Plane.YZ)
@@ -357,7 +357,7 @@ def test_unrelated_copy_order_preserves_mirrored_definition(
     Then: Keep exact owners and four independent physical occurrences.
     """
     source = f"""
-from forge import Assembly, Box, Component, Plane
+from cbpf import Assembly, Box, Component, Plane
 
 with Assembly("Display"):
     with Component("First") as first:

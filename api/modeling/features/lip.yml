@@ -23,13 +23,13 @@
   "usage": [
     {
       "description": "Create a native shell rim lip.",
-      "code": "from forge import BOTTOM, Box, Lip, Faces\n\nbody = Box(50, 40, 20, anchor=BOTTOM).shell(3, open=Faces.TOP)\nmodel = body + Lip(width=2, height=3).at(0, -18.5, 20)\n"
+      "code": "from cbpf import BOTTOM, Box, Lip, Faces\n\nbody = Box(50, 40, 20, anchor=BOTTOM).shell(3, open=Faces.TOP)\nmodel = body + Lip(width=2, height=3).at(0, -18.5, 20)\n"
     }
   ],
   "examples": [
     {
       "name": "Create a native shell rim lip.",
-      "code": "from forge import BOTTOM, Box, Lip, Faces\n\nbody = Box(50, 40, 20, anchor=BOTTOM).shell(3, open=Faces.TOP)\nmodel = body + Lip(width=2, height=3).at(0, -18.5, 20)\n",
+      "code": "from cbpf import BOTTOM, Box, Lip, Faces\n\nbody = Box(50, 40, 20, anchor=BOTTOM).shell(3, open=Faces.TOP)\nmodel = body + Lip(width=2, height=3).at(0, -18.5, 20)\n",
       "expected": {
         "type": "model",
         "objects": [

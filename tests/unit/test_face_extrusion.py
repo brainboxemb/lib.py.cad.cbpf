@@ -1,10 +1,10 @@
 import pytest
 
-from forge import Anchor, Box, Circle2D, Direction, Faces, ForgeError, Parameter, Sketch
-from forge.backend.solidcraft.faces import NativeFace
-from forge.backend.solidcraft.translators.datum import plan_cardinal_datum
-from forge.backend.solidcraft.translators.shape import ShapeTranslator
-from forge.ir.shape import BooleanIR, Reference
+from cbpf import Anchor, Box, Circle2D, Direction, Faces, ForgeError, Parameter, Sketch
+from cbpf.backend.solidcraft.faces import NativeFace
+from cbpf.backend.solidcraft.translators.datum import plan_cardinal_datum
+from cbpf.backend.solidcraft.translators.shape import ShapeTranslator
+from cbpf.ir.shape import BooleanIR, Reference
 
 
 def test_explicit_through_subtraction():

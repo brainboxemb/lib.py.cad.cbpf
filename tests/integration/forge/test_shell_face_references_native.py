@@ -5,12 +5,12 @@ import math
 
 import pytest
 
-from forge import Face, Faces, ForgeError
-from forge.backend.solidcraft import SolidCraftBackend
-from forge.forge import Forge
+from cbpf import Face, Faces, ForgeError
+from cbpf.backend.solidcraft import SolidCraftBackend
+from cbpf.forge import Forge
 
 _BASE = """
-from forge import BOTTOM, Box, Circle2D, Edges, Faces, Sketch, Text2D
+from cbpf import BOTTOM, Box, Circle2D, Edges, Faces, Sketch, Text2D
 
 width_mm = 95
 depth_mm = 66

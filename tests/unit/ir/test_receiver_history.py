@@ -2,8 +2,8 @@
 
 import pytest
 
-from forge.ir.configuration import local_features
-from forge.ir.operations.history import (
+from cbpf.ir.configuration import local_features
+from cbpf.ir.operations.history import (
     Continuity,
     Relation,
     at_history_offset,
@@ -15,10 +15,10 @@ from forge.ir.operations.history import (
     receiver_history,
     resolve_applied,
 )
-from forge.ir.primitives3d import BoxIR
-from forge.ir.primitives3d.hole import HoleIR
-from forge.ir.primitives3d.plastic import BossIR, PlasticIR
-from forge.ir.shape import (
+from cbpf.ir.primitives3d import BoxIR
+from cbpf.ir.primitives3d.hole import HoleIR
+from cbpf.ir.primitives3d.plastic import BossIR, PlasticIR
+from cbpf.ir.shape import (
     AlignmentIR,
     AttachmentIR,
     BodyCopyIR,
@@ -32,8 +32,8 @@ from forge.ir.shape import (
     ShapeIR,
     ShellIR,
 )
-from forge.shared.diagnostics import ForgeError
-from forge.shared.geometry import Edges, Faces, Plane
+from cbpf.shared.diagnostics import ForgeError
+from cbpf.shared.geometry import Edges, Faces, Plane
 
 
 def test_receiver_spine_excludes_tool_history():

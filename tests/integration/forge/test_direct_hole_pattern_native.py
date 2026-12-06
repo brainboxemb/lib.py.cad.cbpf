@@ -4,8 +4,8 @@ import math
 
 import pytest
 
-from forge import Box, Hole, Polygon2D, Sketch
-from forge.ir.model import ModelIR
+from cbpf import Box, Hole, Polygon2D, Sketch
+from cbpf.ir.model import ModelIR
 
 
 @pytest.mark.parametrize("kind", ["linear", "circular", "path"])

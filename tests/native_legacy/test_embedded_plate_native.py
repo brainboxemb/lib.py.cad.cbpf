@@ -10,10 +10,10 @@ from pathlib import Path
 from test_consumer_plate_native import _verify
 from test_parameters_native import _query, _runtime
 
-from forge.backend.solidcraft import EmbeddedConnector, SolidCraftBackend
-from forge.backend.solidcraft.connector import SolidCraftConnector
-from forge.backend.solidcraft.session import SolidCraftSession
-from forge.forge import Forge
+from cbpf.backend.solidcraft import EmbeddedConnector, SolidCraftBackend
+from cbpf.backend.solidcraft.connector import SolidCraftConnector
+from cbpf.backend.solidcraft.session import SolidCraftSession
+from cbpf.forge import Forge
 
 
 def test_native_plate_through_embedded_callback():

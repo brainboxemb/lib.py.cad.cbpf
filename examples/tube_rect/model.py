@@ -1,3 +1,3 @@
-from forge import RectTube
+from cbpf import RectTube
 
 model = RectTube(80, 50, 2, 30)

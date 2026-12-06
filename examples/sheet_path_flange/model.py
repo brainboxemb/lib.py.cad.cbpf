@@ -1,4 +1,4 @@
-from forge import Plane, Rectangle2D, Sketch
+from cbpf import Plane, Rectangle2D, Sketch
 
 radius_mm = 3
 

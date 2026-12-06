@@ -1,4 +1,4 @@
-from forge import Circle2D, Rectangle2D, Sketch
+from cbpf import Circle2D, Rectangle2D, Sketch
 
 
 def plate(width_mm=60, depth_mm=40, height_mm=10, hole_mm=8, offset_mm=-10):

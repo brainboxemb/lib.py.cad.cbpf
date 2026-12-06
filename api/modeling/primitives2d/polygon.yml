@@ -13,7 +13,7 @@ description: |
 usage:
   - description: Create a polygon and extrude it.
     code: |
-      from forge import Polygon2D
+      from cbpf import Polygon2D
       model = Polygon2D([("bottom", (0, 0)), (60, 0), (60, 20), (0, 20)]).extrude(10)
 parameters:
   - name: points

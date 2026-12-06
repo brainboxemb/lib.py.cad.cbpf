@@ -2,7 +2,7 @@ from pathlib import Path
 
 import pytest
 
-from forge import (
+from cbpf import (
     Circle2D,
     Close,
     Direction,
@@ -15,20 +15,20 @@ from forge import (
     Start,
     Up,
 )
-from forge.backend.solidcraft.translators.extrude import ExtrudeTranslator
-from forge.backend.solidcraft.translators.primitives2d.contour import ContourTranslator
-from forge.backend.solidcraft.translators.sketch import SketchTranslator
-from forge.forge import Forge
-from forge.ir.extrude import ExtrudeIR
-from forge.ir.model import ModelIR
-from forge.ir.shape import ShapeIR
-from forge.ir.sketch import ContourIR
+from cbpf.backend.solidcraft.translators.extrude import ExtrudeTranslator
+from cbpf.backend.solidcraft.translators.primitives2d.contour import ContourTranslator
+from cbpf.backend.solidcraft.translators.sketch import SketchTranslator
+from cbpf.forge import Forge
+from cbpf.ir.extrude import ExtrudeIR
+from cbpf.ir.model import ModelIR
+from cbpf.ir.shape import ShapeIR
+from cbpf.ir.sketch import ContourIR
 
 
 def test_script_retains_planar_dimensions_and_extrusion(tmp_path: Path):
     script = tmp_path / "model.py"
     script.write_text(
-        "from forge import Rectangle2D, Sketch, Circle2D\n"
+        "from cbpf import Rectangle2D, Sketch, Circle2D\n"
         "width_mm = 60\n"
         "depth_mm = 40\n"
         "hole_mm = 8\n"

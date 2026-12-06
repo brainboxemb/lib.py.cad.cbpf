@@ -7,7 +7,7 @@ description: |
 usage:
   - description: Return half without flattening a dependency.
     code: |
-      from forge import half, Parameter
+      from cbpf import half, Parameter
 
       width_mm = Parameter("width_mm", 60)
       _value = half(width_mm)

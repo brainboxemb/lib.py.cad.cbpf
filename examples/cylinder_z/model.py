@@ -1,3 +1,3 @@
-from forge import Cylinder
+from cbpf import Cylinder
 
 model = Cylinder(d=10, h=20)

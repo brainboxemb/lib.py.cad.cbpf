@@ -1,4 +1,4 @@
-from forge import Box, Circle2D, Faces, Sketch, cadmath
+from cbpf import Box, Circle2D, Faces, Sketch, cadmath
 
 width_cm = 70
 margin_mm = 40

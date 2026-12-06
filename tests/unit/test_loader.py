@@ -2,15 +2,15 @@ from pathlib import Path
 
 import pytest
 
-from forge import ForgeError
-from forge.forge import Forge
-from forge.ir import BoxIR, ModelIR, ShapeIR
+from cbpf import ForgeError
+from cbpf.forge import Forge
+from cbpf.ir import BoxIR, ModelIR, ShapeIR
 
 
 def test_load_user_dimensions(tmp_path: Path) -> None:
     script = tmp_path / "model.py"
     script.write_text(
-        "from forge import Box\nmodel = Box(7 * 2, 4, 3)\n",
+        "from cbpf import Box\nmodel = Box(7 * 2, 4, 3)\n",
         encoding="utf-8",
     )
     assert Forge().load_file_model(script) == ModelIR((ShapeIR(BoxIR(14, 4, 3)),))
@@ -22,11 +22,11 @@ def test_load_user_dimensions(tmp_path: Path) -> None:
         ("other = 1", "MODEL_MISSING"),
         ("model = 1", "MODEL_INVALID_TYPE"),
         ("model = (", "MODEL_SYNTAX_ERROR"),
-        ("from forge import Shell", "API_SYMBOL_UNAVAILABLE"),
-        ("from forge import Model", "API_SYMBOL_UNAVAILABLE"),
+        ("from cbpf import Shell", "API_SYMBOL_UNAVAILABLE"),
+        ("from cbpf import Model", "API_SYMBOL_UNAVAILABLE"),
         ("raise NameError('custom')", "MODEL_EXECUTION_ERROR"),
         ("import nonexistent_forge_test_dependency", "MODEL_EXECUTION_ERROR"),
-        ("from forge import Box\nmodel = Box(0, 1, 2)", "INVALID_DIMENSION"),
+        ("from cbpf import Box\nmodel = Box(0, 1, 2)", "INVALID_DIMENSION"),
     ],
 )
 def test_invalid_result(tmp_path: Path, source: str, code: str) -> None:
@@ -49,9 +49,9 @@ def test_missing_file(tmp_path: Path) -> None:
 def test_shape_substitution(tmp_path: Path) -> None:
     script = tmp_path / "model.py"
     script.write_text(
-        "from forge.frontend.primitives3d.shape import Shape\n"
-        "from forge.ir.shape import ShapeIR\n"
-        "from forge.ir import BoxIR\n"
+        "from cbpf.frontend.primitives3d.shape import Shape\n"
+        "from cbpf.ir.shape import ShapeIR\n"
+        "from cbpf.ir import BoxIR\n"
         "class Other(Shape):\n"
         "    pass\n"
         "model = Other(ShapeIR(BoxIR(2, 3, 4)))\n",
@@ -71,7 +71,7 @@ def test_shape_substitution(tmp_path: Path) -> None:
 def test_loader_preserves_helpers_and_python_control_flow(tmp_path: Path):
     script = tmp_path / "model.py"
     script.write_text(
-        "from forge import Box, num\n"
+        "from cbpf import Box, num\n"
         "width_mm = 60\n"
         "hole_count = 3\n"
         "def helper(value):\n"
@@ -92,7 +92,7 @@ def test_loader_preserves_helpers_and_python_control_flow(tmp_path: Path):
 def test_loader_rejects_parameter_reassignment(tmp_path: Path, change: str):
     script = tmp_path / "model.py"
     script.write_text(
-        "from forge import Box\nwidth_mm = 60\n" + change + "\nmodel = Box(1, 2, 3)\n",
+        "from cbpf import Box\nwidth_mm = 60\n" + change + "\nmodel = Box(1, 2, 3)\n",
         encoding="utf-8",
     )
     with pytest.raises(ForgeError) as caught:
@@ -106,7 +106,7 @@ def test_num_diagnostics_and_dependency(
 ):
     script = tmp_path / "model.py"
     script.write_text(
-        "from forge import Box, num\n"
+        "from cbpf import Box, num\n"
         "width_mm = 60\n"
         "depth_mm = 40\n"
         "_snapshot = num(width_mm)\n"

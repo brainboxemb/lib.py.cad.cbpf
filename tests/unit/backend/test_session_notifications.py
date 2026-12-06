@@ -5,9 +5,9 @@ from pathlib import Path
 
 import pytest
 
-from forge.backend.solidcraft import SolidCraftBackend, StubConnector
-from forge.ir import BoxIR, ModelIR, ShapeIR
-from forge.shared.diagnostics import ForgeError
+from cbpf.backend.solidcraft import SolidCraftBackend, StubConnector
+from cbpf.ir import BoxIR, ModelIR, ShapeIR
+from cbpf.shared.diagnostics import ForgeError
 
 STEP = Path(__file__).resolve().parents[3]
 NOTE = {"jsonrpc": "2.0", "method": "notifications/resources/list_changed"}

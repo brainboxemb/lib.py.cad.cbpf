@@ -1,4 +1,4 @@
-from forge import Box, Faces, Sketch, Text2D
+from cbpf import Box, Faces, Sketch, Text2D
 
 plate = Box(60, 40, 10, name="Plate")
 with Sketch("Label", plane=plate.face(Faces.TOP)) as sketch:

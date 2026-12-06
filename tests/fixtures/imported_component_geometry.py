@@ -1,6 +1,6 @@
 """Reusable decorated components without model-source preprocessing."""
 
-from forge import Box, assembly, component
+from cbpf import Box, assembly, component
 
 
 @component

@@ -1,5 +1,5 @@
 id: geometry.faces
-symbol: forge.Faces
+symbol: cbpf.Faces
 group: Geometric values
 value_type: enum
 description: Select a planar cardinal surface or an explicit source-face lineage after native Shell.
@@ -31,7 +31,7 @@ values:
 usage:
   - description: Select the top face of a plate.
     code: |
-      from forge import Box, Faces
+      from cbpf import Box, Faces
 
       plate = Box(60, 40, 10)
       face = plate.face(Faces.TOP)

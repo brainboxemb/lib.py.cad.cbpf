@@ -1,4 +1,4 @@
-from forge import Box, Hole, Vector
+from cbpf import Box, Hole, Vector
 
 seat = Hole(d=6, direction=Vector(0, 0, -1)).at(0, 0, 0) + Hole(
     d=6, direction=Vector(0, 0, -1)
