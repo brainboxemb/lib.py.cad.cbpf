@@ -1,4 +1,4 @@
-# Change 0244 — Compact API Reference and Cheatsheet
+# Change 0245 — Compact API Reference and Cheatsheet
 
 Maintainer approved continuation 2026-12-06. Issue #563; follows #558/#561.
 The current API landing duplicates all operation bodies, and Cheatsheet
@@ -42,3 +42,16 @@ as do the category pages and Cheatsheet. The full API root is approximately
    separate from HTML validation.
 
 Status: approved design, implementation not yet qualified.
+
+## First candidate evidence
+
+At `a43d2977`, independent modules run 47675357053 passed.
+The complete rendered Pages run 47675357114 passed: main 158 destinations
+and dev/candidate 166 destinations each, across 21 detailed pages; all
+audited operation and geometry compatibility anchors and direct links
+were retained. Both independent lane renders also passed. Primary run
+47675357113 rejected two exact Ruff format differences; downstream native
+evidence validation therefore did not have native results. Apply only
+the reported formatter corrections and rerun required qualification.
+Renumber this record to 0245 to avoid the parallel Shell test workstream's
+0244 reservation (#564). No merge or publication yet.

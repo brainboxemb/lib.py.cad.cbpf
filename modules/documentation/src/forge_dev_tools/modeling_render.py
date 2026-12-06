@@ -156,7 +156,9 @@ def render_cheatsheet(
             lines.append(f"| [{name}]({link}) | `{syntax}` |")
     lines.extend(["", "## Examples", ""])
     if compact_destinations is not None:
-        lines.append("Open an operation in the API Reference for its complete examples.")
+        lines.append(
+            "Open an operation in the API Reference for its complete examples."
+        )
         return "\n".join(lines)
     for op in data["operations"]:
         if op.get("usage"):

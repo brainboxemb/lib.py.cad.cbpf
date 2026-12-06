@@ -1029,9 +1029,7 @@ def _modeling_pages(
     destinations = None
     if compact_reference:
         destinations = {
-            op["id"]: (
-                f"{op['categories'][-1]['id']}/#{operation_anchor(op['id'])}"
-            )
+            op["id"]: (f"{op['categories'][-1]['id']}/#{operation_anchor(op['id'])}")
             for op in data["operations"]
         }
         destinations.update(
