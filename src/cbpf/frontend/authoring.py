@@ -135,6 +135,17 @@ def require_final_configuration(target: object) -> None:
         )
 
 
+def require_final_parameter_edit(target: object) -> None:
+    """Edit only a completed root, not geometry still being constructed."""
+    scope = _SCOPE.get()
+    if scope is not None and (
+        scope.component or scope.roots.get(id(target)) is not target
+    ):
+        raise ForgeError(
+            "INVALID_PARAMETER_EDIT", "Set the final model.", "model_definition"
+        )
+
+
 def require_final_drawing(target: object) -> None:
     """Allow drawing declarations only on a completed final-design root."""
     scope = _SCOPE.get()
@@ -158,6 +169,12 @@ def require_application(*operands: object) -> None:
             raise ForgeError(
                 "INVALID_CONFIGURATION",
                 "Configure after geometry is complete.",
+                "model_definition",
+            )
+        if any(getattr(operand, "_parameter_edits", ()) for operand in operands):
+            raise ForgeError(
+                "INVALID_PARAMETER_EDIT",
+                "Set parameters after geometry is complete.",
                 "model_definition",
             )
 

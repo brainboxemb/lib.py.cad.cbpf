@@ -9,7 +9,10 @@ from cbpf.shared.diagnostics import ForgeError
 
 
 def resolve_parameters(
-    objects: object, *, sources: dict[str, ParameterIR] | None = None
+    objects: object,
+    *,
+    sources: dict[str, ParameterIR] | None = None,
+    extra_scalars: tuple[tuple[ScalarIR, str], ...] = (),
 ) -> tuple[ParameterIR, ...]:
     """Return geometry-reachable declarations, dependencies before consumers.
 
@@ -63,6 +66,8 @@ def resolve_parameters(
             )
 
     for scalar, unit in _geometry_scalars(objects, set(), set()):
+        visit(scalar, unit)
+    for scalar, unit in extra_scalars:
         visit(scalar, unit)
     if sources is not None:
         sources.update(definitions)

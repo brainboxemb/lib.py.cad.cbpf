@@ -31,6 +31,7 @@ from cbpf.frontend.components.parameters import (
 )
 from cbpf.frontend.configuration import configuration
 from cbpf.frontend.features.feature import Feature, feature_reference
+from cbpf.frontend.parameter_edits import parameter_edit
 from cbpf.frontend.parameters import Parameter, Scalar, dimension_value
 from cbpf.frontend.primitives3d.shape import Shape
 from cbpf.frontend.sketch import active_sketch
@@ -55,6 +56,7 @@ from cbpf.ir.drawing import (
     DrawingView,
     invalid_drawing,
 )
+from cbpf.ir.parameter_edits import ParameterEditIR
 from cbpf.ir.presentation import MaterialIR, rgb_color
 from cbpf.ir.shape import ShapeIR
 from cbpf.shared.diagnostics import ForgeError
@@ -100,6 +102,7 @@ class Component:
         self._roots: dict[int, object] = {}
         self._intent: ComponentIR | None = None
         self._configuration: ConfigurationIR | None = None
+        self._parameter_edits: tuple[ParameterEditIR, ...] = ()
         self._drawings: tuple[DrawingIR, ...] = ()
         self._used = False
 
@@ -179,6 +182,19 @@ class Component:
         """
         intent = self._mutable_intent()
         self._intent = replace(intent, appearance=rgb_color(color))
+        return self
+
+    def set(self, **changes: Scalar) -> Component:
+        """Change existing model parameters after native construction.
+
+        Args:
+            **changes: Named numeric or symbolic parameter values.
+
+        Returns:
+            The same completed component.
+        """
+        self.to_ir()
+        self._parameter_edits += (parameter_edit(self, changes),)
         return self
 
     def configure(

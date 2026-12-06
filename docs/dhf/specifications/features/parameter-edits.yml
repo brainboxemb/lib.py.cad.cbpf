@@ -1,0 +1,20 @@
+title: Post-construction parameter changes
+api: [body.set, components.set]
+specifications:
+  - id: SPEC-PARAM-SET
+    title: Author final-model parameter edits
+    refines: [REQ-001, REQ-002, REQ-013, REQ-014]
+    statement: >
+      Declare a valid initial model and ordered atomic parameter edit batches
+      on its completed final body or component using set. Preserve original
+      parameter identities, units, symbolic dependencies and construction
+      values. Publish eligible inputs used only by the edit. Reject invalid,
+      unrelated, derived or cyclic changes before execution.
+  - id: SPEC-PARAM-SET-RESULT
+    title: Preserve native history and fail safely
+    refines: [REQ-013, REQ-014, REQ-026]
+    statement: >
+      Apply edits to the same native design after construction, before output.
+      Preserve native editability after save and reopen. Report rebuild errors
+      without successful output. Verified rollback, combined configuration
+      rows and child-specific edit targeting are not qualified in this slice.
