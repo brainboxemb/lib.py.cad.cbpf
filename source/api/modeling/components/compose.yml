@@ -1,0 +1,36 @@
+id: components.compose
+name: Composition
+form: binary
+operators: ["+"]
+summary: Compose independent sibling occurrences without a Boolean or joint.
+description: |
+  Component, Occurrence and named Assembly members may be composed in their
+  common owner. A chain of unnamed sums stays flat; named assembly boundaries
+  remain nested. Authored copy and placement order is preserved.
+  Raw Shapes use the separate Boolean addition operation.
+usage:
+  - description: Compose two linked plates.
+    code: |
+      from cbpf import Box, assembly, component
+
+      @component
+      class Plate:
+          def build(self):
+              return Box(60, 40, 10)
+
+      @assembly
+      class Frame:
+          def build(self):
+              first = Plate()
+              return first + first.copy(name="Right").at(x=80)
+
+      model = Frame()
+parameters:
+  - {name: a, type: "Component | Occurrence", description: First independent occurrence or composition.}
+  - {name: b, type: "Component | Occurrence", description: Another sibling occurrence or composition.}
+returns: Assembly
+return_description: Unnamed assembly selection, not a native group or joint.
+examples:
+  - name: Static assembly decorator
+    file: examples/assembly_decorator/model.py
+    expected_file: examples/assembly_decorator/expected-ir.yml

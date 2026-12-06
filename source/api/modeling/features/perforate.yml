@@ -1,0 +1,28 @@
+id: features.perforate
+name: perforate
+form: method
+summary: Add native sheet manufacturing perforation metadata.
+description: |
+  The production default annotate operation affects the flat pattern, DXF and reported net material volume, not the physical 3D boundary representation. Native pitch must exceed diameter. Physical model cuts are not exposed by this parity API.
+usage:
+  - description: Perforate a native sheet.
+    code: |
+      from cbpf import Rectangle2D, Sketch
+      
+      diameter_mm = 5
+      
+      with Sketch("Blank") as blank:
+          Rectangle2D(60, 40)
+      sheet = blank.sheet_metal(thickness=2, bend_radius=2)
+      model = sheet.perforate(diameter=diameter_mm, pitch=10, margin=5, pattern="square")
+parameters:
+  - {name: diameter, type: Scalar, kind: keyword-only, unit: mm, description: "Positive perforation diameter."}
+  - {name: pitch, type: Scalar, kind: keyword-only, unit: mm, description: "Positive center spacing."}
+  - {name: margin, type: "Scalar | None", kind: keyword-only, default: null, unit: mm, description: "Optional positive edge clearance."}
+  - {name: pattern, type: str, kind: keyword-only, default: staggered, description: "Staggered or square pattern."}
+returns: Shape
+return_description: The sheet with its native perforate history.
+examples:
+  - name: Perforate
+    file: examples/sheet_perforate/model.py
+    expected_file: examples/sheet_perforate/expected-ir.yml

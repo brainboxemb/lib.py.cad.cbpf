@@ -1,0 +1,38 @@
+id: features.contour-flange
+name: contour_flange
+form: method
+receiver: contour
+summary: Create a native sheet contour flange.
+description: |
+  Consume the exact completed open chain after leaving the Sketch context. One standalone sheet root; explicit named rule. No ordinary extrusion fallback.
+usage:
+  - description: Create an open contour flange.
+    code: |
+      from cbpf import Plane, Sketch
+      
+      end_height_mm = 30
+      
+      with Sketch("Contour", plane=Plane.XZ) as sketch:
+          chain = sketch.chain(start=(0, 0))
+          chain.line_to((35, 0))
+          chain.tangent_arc_to((40, 5))
+          chain.line_to((40, end_height_mm))
+          contour = chain.finish()
+      
+      model = contour.contour_flange(
+          distance=50, thickness=2.5, bend_radius=2.5, k_factor=0.44
+      )
+parameters:
+  - {name: distance, type: Scalar, kind: keyword-only, unit: mm, description: Positive sweep distance.}
+  - {name: thickness, type: Scalar, kind: keyword-only, unit: mm, description: Positive sheet thickness.}
+  - {name: bend_radius, type: Scalar, kind: keyword-only, unit: mm, description: Positive default inside bend radius.}
+  - {name: k_factor, type: Scalar, kind: keyword-only, default: 0.5, description: Unitless neutral-axis ratio.}
+  - {name: rule_name, type: str, kind: keyword-only, default: Forge Sheet, description: Explicit sheet rule name.}
+  - {name: flip, type: bool, kind: keyword-only, default: false, description: Put sheet material on the other side of the chain.}
+  - {name: reverse, type: bool, kind: keyword-only, default: false, description: Reverse the sweep direction.}
+returns: Shape
+return_description: The authored Shape result.
+examples:
+  - name: Contour flange
+    file: examples/sheet_contour/model.py
+    expected_file: examples/sheet_contour/expected-ir.yml

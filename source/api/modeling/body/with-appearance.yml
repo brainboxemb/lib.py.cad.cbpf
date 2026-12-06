@@ -1,0 +1,21 @@
+id: body.with-appearance
+name: with_appearance
+form: method
+summary: Set an independent final-body display color.
+description: |
+  Apply an opaque RGB hex color without modifying physical material or geometry.
+  Apply after geometry; explicit appearance wins over the material default.
+usage:
+  - description: Color a body red.
+    code: |
+      from cbpf import Box
+
+      body = Box(20, 10, 5).with_appearance("#B80D0A")
+parameters:
+  - {name: color, type: str, description: Opaque RGB hex color.}
+returns: Shape
+return_description: A new shape with unchanged geometry.
+examples:
+  - name: Material and independent appearance
+    file: examples/presentation/model.py
+    expected_file: examples/presentation/expected-ir.yml

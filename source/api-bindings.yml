@@ -1,0 +1,913 @@
+explicit_enum_values: true
+shape: cbpf.frontend.primitives3d.shape.Shape
+method_owners: [cbpf.OccurrenceDatum, cbpf.frontend.primitives2d.contour.Contour2D, cbpf.frontend.primitives2d.shape.Shape2D, cbpf.Sketch, cbpf.SketchChain, cbpf.OpenSketchChain, cbpf.Component, cbpf.Occurrence, cbpf.ChildReference, cbpf.Face, cbpf.SketchPattern, cbpf.SketchProfileSelection, cbpf.Feature, cbpf.Hole, cbpf.PlacedHole, cbpf.PlasticFeature, cbpf.PlacedPlasticFeature]
+result_types: [cbpf.SketchChain, cbpf.OpenSketchChain, cbpf.OccurrenceDatum, cbpf.Occurrence, cbpf.ChildReference, cbpf.Face, cbpf.SketchPattern, cbpf.SketchProfileSelection, cbpf.Feature, cbpf.PlacedHole, cbpf.PlasticFeature, cbpf.PlacedPlasticFeature]
+decorators: [cbpf.component, cbpf.assembly]
+function_modules: [cbpf.cadmath]
+functions: [cbpf.Material, cbpf.Boss, cbpf.Lip, cbpf.Rest, cbpf.SnapFit, cbpf.Loft, cbpf.Tube, cbpf.RectTube, cbpf.OvalTube, cbpf.TaperedBox, cbpf.feature, cbpf.half, cbpf.midpoint, cbpf.num, cbpf.cadmath.min, cbpf.cadmath.max, cbpf.cadmath.sqrt, cbpf.cadmath.abs, cbpf.cadmath.round, cbpf.cadmath.floor, cbpf.cadmath.atan]
+constructors:
+  - cbpf.Text2D
+  - cbpf.SlotArcCenter2D
+  - cbpf.SlotArcThreePoint2D
+  - cbpf.SlotCenterToCenter2D
+  - cbpf.SlotOverall2D
+  - cbpf.SlotCenterPoint2D
+  - cbpf.Cone
+  - cbpf.Torus
+  - cbpf.RegularPolygon2D
+  - cbpf.Ellipse2D
+  - cbpf.RoundedRectangle2D
+  - cbpf.Hole
+  - cbpf.CounterboreHole
+  - cbpf.CountersinkHole
+  - cbpf.ThreadedHole
+  - cbpf.Parameter
+  - cbpf.ArcBy
+  - cbpf.ArcTo
+  - cbpf.Close
+  - cbpf.Down
+  - cbpf.Left
+  - cbpf.LineBy
+  - cbpf.LineTo
+  - cbpf.Path2D
+  - cbpf.Right
+  - cbpf.Start
+  - cbpf.Up
+  - cbpf.Component
+  - cbpf.Assembly
+  - cbpf.Sketch
+  - cbpf.Circle2D
+  - cbpf.Polygon2D
+  - cbpf.Rectangle2D
+  - cbpf.Box
+  - cbpf.Cylinder
+  - cbpf.Sphere
+auxiliary_types: [cbpf.Anchor, cbpf.Axis, cbpf.AxisLine, cbpf.Vector, cbpf.Reference, cbpf.Plane, cbpf.Direction, cbpf.Faces, cbpf.Edges]
+value_aliases:
+  cbpf.TOP: cbpf.Anchor.TOP
+  cbpf.BOTTOM: cbpf.Anchor.BOTTOM
+  cbpf.LEFT: cbpf.Anchor.LEFT
+  cbpf.RIGHT: cbpf.Anchor.RIGHT
+  cbpf.FRONT: cbpf.Anchor.FRONT
+  cbpf.BACK: cbpf.Anchor.BACK
+properties: [cbpf.frontend.primitives3d.shape.Shape.name, cbpf.frontend.primitives2d.contour.Contour2D.vertices, cbpf.frontend.primitives2d.contour.Contour2D.segments, cbpf.frontend.primitives3d.shape.Shape.vertices, cbpf.frontend.primitives3d.shape.Shape.segments]
+operations:
+  primitives3d.tube:
+    symbols: [cbpf.Tube]
+    value_return: Shape
+    evidence: cbpf.Tube
+    evidence_case: tube_round
+    stub: not verified
+  primitives3d.rect-tube:
+    symbols: [cbpf.RectTube]
+    value_return: Shape
+    evidence: cbpf.RectTube
+    evidence_case: tube_rect
+    stub: not verified
+  primitives3d.oval-tube:
+    symbols: [cbpf.OvalTube]
+    value_return: Shape
+    evidence: cbpf.OvalTube
+    evidence_case: tube_oval
+    stub: not verified
+  primitives3d.tapered-box:
+    symbols: [cbpf.TaperedBox]
+    value_return: Shape
+    evidence: cbpf.TaperedBox
+    evidence_case: tapered_box
+    stub: not verified
+  primitives3d.box:
+    symbols: [cbpf.Box.__init__]
+    evidence: cbpf.Box
+  primitives3d.cone:
+    symbols: [cbpf.Cone.__init__]
+    evidence: cbpf.Cone
+    stub: not verified
+  primitives3d.torus:
+    symbols: [cbpf.Torus.__init__]
+    evidence: cbpf.Torus
+    stub: not verified
+  primitives3d.cylinder:
+    symbols: [cbpf.Cylinder.__init__]
+    evidence: cbpf.Cylinder
+  primitives3d.sphere:
+    symbols: [cbpf.Sphere.__init__]
+    evidence: cbpf.Sphere
+  transformations.align:
+    symbols: [cbpf.frontend.primitives3d.shape.Shape.align]
+    evidence: cbpf.ir.AlignmentIR
+    evidence_case: align_top
+  transformations.on:
+    symbols: [cbpf.frontend.primitives3d.shape.Shape.on]
+    evidence: cbpf.ir.AttachmentIR
+    evidence_case: on_top
+  transformations.attach:
+    symbols: [cbpf.frontend.primitives3d.shape.Shape.attach]
+    evidence: cbpf.ir.AttachmentIR
+    evidence_case: attach_side
+  transformations.at:
+    symbols: [cbpf.frontend.primitives3d.shape.Shape.at]
+    evidence: cbpf.ir.ShapeIR
+    evidence_case: absolute_composite
+  transformations.mirror:
+    symbols: [cbpf.frontend.primitives3d.shape.Shape.mirror]
+    evidence: cbpf.ir.BodyMirrorIR
+    evidence_case: mirror_shape
+  transformations.move:
+    symbols: [cbpf.frontend.primitives3d.shape.Shape.move]
+    evidence: cbpf.ir.BodyMoveIR
+    evidence_case: moved_join
+  booleans.add:
+    symbols: [cbpf.frontend.primitives3d.shape.Shape.__add__]
+    evidence: cbpf.frontend.primitives3d.shape.Shape
+  booleans.union:
+    symbols: [cbpf.frontend.primitives3d.shape.Shape.__or__]
+    evidence: cbpf.frontend.primitives3d.shape.Shape
+  booleans.cut:
+    symbols: [cbpf.frontend.primitives3d.shape.Shape.__sub__]
+    evidence: cbpf.ir.BooleanIR
+    evidence_case: cut
+  booleans.intersect:
+    symbols: [cbpf.frontend.primitives3d.shape.Shape.__and__]
+    evidence: cbpf.ir.BooleanIR
+    evidence_case: intersect
+  primitives2d.slot-center-to-center:
+    symbols: [cbpf.SlotCenterToCenter2D.__init__]
+    return_type: cbpf.SlotCenterToCenter2D
+    evidence: cbpf.SlotCenterToCenter2D
+    stub: not verified
+  primitives2d.slot-overall:
+    symbols: [cbpf.SlotOverall2D.__init__]
+    return_type: cbpf.SlotOverall2D
+    evidence: cbpf.SlotOverall2D
+    stub: not verified
+  primitives2d.slot-arc-center:
+    symbols: [cbpf.SlotArcCenter2D.__init__]
+    return_type: cbpf.SlotArcCenter2D
+    evidence: cbpf.SlotArcCenter2D
+    stub: not verified
+  primitives2d.slot-arc-three-point:
+    symbols: [cbpf.SlotArcThreePoint2D.__init__]
+    return_type: cbpf.SlotArcThreePoint2D
+    evidence: cbpf.SlotArcThreePoint2D
+    stub: not verified
+  primitives2d.slot-center-point:
+    symbols: [cbpf.SlotCenterPoint2D.__init__]
+    return_type: cbpf.SlotCenterPoint2D
+    evidence: cbpf.SlotCenterPoint2D
+    stub: not verified
+  primitives2d.circle:
+    symbols: [cbpf.Circle2D.__init__]
+    return_type: cbpf.Circle2D
+    evidence: cbpf.Sketch
+    evidence_case: sketch_plate
+  primitives2d.rectangle:
+    symbols: [cbpf.Rectangle2D.__init__]
+    return_type: cbpf.Rectangle2D
+    evidence: cbpf.Sketch
+    evidence_case: sketch_plate
+  transformations.move2d:
+    symbols: [cbpf.frontend.primitives2d.shape.Shape2D.move]
+    return_type: cbpf.frontend.primitives2d.shape.Shape2D
+    owner: cbpf.frontend.primitives2d.shape.Shape2D
+    evidence: cbpf.Sketch
+    evidence_case: sketch_plate
+  sketch.sketch:
+    symbols: [cbpf.Sketch.__init__]
+    return_type: cbpf.Sketch
+    evidence: cbpf.Sketch
+    evidence_case: sketch_plate
+  booleans.cut2d:
+    symbols: [cbpf.frontend.primitives2d.shape.Shape2D.__sub__]
+    owner: cbpf.frontend.primitives2d.shape.Shape2D
+    return_type: cbpf.frontend.primitives2d.shape.Shape2D
+    evidence: cbpf.Sketch
+    evidence_case: cut2d
+    native: not verified
+    stub: not verified
+  booleans.intersect2d:
+    symbols: [cbpf.frontend.primitives2d.shape.Shape2D.__and__]
+    owner: cbpf.frontend.primitives2d.shape.Shape2D
+    return_type: cbpf.frontend.primitives2d.shape.Shape2D
+    evidence: cbpf.Sketch
+    evidence_case: intersect2d
+    native: not verified
+    stub: not verified
+  booleans.union2d:
+    symbols: [cbpf.frontend.primitives2d.shape.Shape2D.__add__, cbpf.frontend.primitives2d.shape.Shape2D.__or__]
+    owner: cbpf.frontend.primitives2d.shape.Shape2D
+    return_type: cbpf.frontend.primitives2d.shape.Shape2D
+    evidence: cbpf.Sketch
+    evidence_case: union2d
+    native: not verified
+    stub: not verified
+  features.extrude:
+    symbols: [cbpf.frontend.primitives2d.shape.Shape2D.extrude]
+    owner: cbpf.frontend.primitives2d.shape.Shape2D
+    evidence: cbpf.Sketch
+    evidence_case: extrude_positive
+  features.loft:
+    symbols: [cbpf.Loft]
+    value_return: Shape
+    evidence: cbpf.Loft
+    evidence_case: loft_frustum
+  features.revolve:
+    symbols: [cbpf.Sketch.revolve]
+    owner: cbpf.Sketch
+    evidence: cbpf.Sketch
+    evidence_case: revolve_cylinder
+  sketch.line:
+    symbols: [cbpf.Sketch.line]
+    owner: cbpf.Sketch
+    return_type: cbpf.OpenSketchChain
+    evidence: cbpf.Sketch
+    evidence_case: sheet_fold
+    stub: not verified
+  features.fold:
+    symbols: [cbpf.frontend.primitives3d.shape.Shape.fold]
+    evidence: cbpf.Sketch
+    evidence_case: sheet_fold
+    stub: not verified
+  features.flange:
+    symbols: [cbpf.frontend.primitives3d.shape.Shape.flange]
+    evidence: cbpf.Sketch
+    evidence_case: sheet_edge_flange
+    stub: not verified
+  features.hem:
+    symbols: [cbpf.frontend.primitives3d.shape.Shape.hem]
+    evidence: cbpf.Sketch
+    evidence_case: sheet_hem
+    stub: not verified
+  features.path-flange:
+    symbols: [cbpf.frontend.primitives3d.shape.Shape.path_flange]
+    evidence: cbpf.Sketch
+    evidence_case: sheet_path_flange
+    stub: not verified
+  features.perforate:
+    symbols: [cbpf.frontend.primitives3d.shape.Shape.perforate]
+    evidence: cbpf.Sketch
+    evidence_case: sheet_perforate
+    stub: not verified
+  sketch.chain:
+    symbols: [cbpf.Sketch.chain]
+    owner: cbpf.Sketch
+    return_type: cbpf.SketchChain
+    evidence: cbpf.Sketch
+    evidence_case: sheet_contour
+    stub: not verified
+  sketch.chain-line-to:
+    symbols: [cbpf.SketchChain.line_to]
+    owner: cbpf.SketchChain
+    return_type: cbpf.SketchChain
+    evidence: cbpf.Sketch
+    evidence_case: sheet_contour
+    stub: not verified
+  sketch.chain-tangent-arc-to:
+    symbols: [cbpf.SketchChain.tangent_arc_to]
+    owner: cbpf.SketchChain
+    return_type: cbpf.SketchChain
+    evidence: cbpf.Sketch
+    evidence_case: sheet_contour
+    stub: not verified
+  sketch.chain-finish:
+    symbols: [cbpf.SketchChain.finish]
+    owner: cbpf.SketchChain
+    return_type: cbpf.OpenSketchChain
+    evidence: cbpf.Sketch
+    evidence_case: sheet_contour
+    stub: not verified
+  features.contour-flange:
+    symbols: [cbpf.OpenSketchChain.contour_flange]
+    owner: cbpf.OpenSketchChain
+    evidence: cbpf.Sketch
+    evidence_case: sheet_contour
+    stub: not verified
+  features.sheet-metal:
+    symbols: [cbpf.Sketch.sheet_metal]
+    owner: cbpf.Sketch
+    evidence: cbpf.Sketch
+    evidence_case: sheet_blank
+    stub: not verified
+  features.extrude-sketch:
+    symbols: [cbpf.Sketch.extrude]
+    owner: cbpf.Sketch
+    evidence: cbpf.Sketch
+    evidence_case: face_through
+  components.material:
+    symbols: [cbpf.Material]
+    value_return: MaterialIR
+    evidence: cbpf.Component
+    evidence_case: component_presentation
+    stub: not verified
+  components.with-material:
+    symbols: [cbpf.Component.with_material]
+    owner: cbpf.Component
+    return_type: cbpf.Component
+    evidence: cbpf.Component
+    evidence_case: component_presentation
+    stub: not verified
+  components.with-appearance:
+    symbols: [cbpf.Component.with_appearance]
+    owner: cbpf.Component
+    return_type: cbpf.Component
+    evidence: cbpf.Component
+    evidence_case: component_presentation
+    stub: not verified
+  components.component:
+    symbols: [cbpf.Component.__init__]
+    return_type: cbpf.Component
+    evidence: cbpf.Component
+    evidence_case: component_context
+  components.decorator:
+    decorator_factory: true
+    decorator_factory_protocol: true
+    symbols: [cbpf.component]
+    return_type: cbpf.Component
+    evidence: cbpf.component
+    evidence_case: component_decorator
+  components.datum-component:
+    symbols: [cbpf.Component.datum]
+    owner: cbpf.Component
+    return_type: cbpf.OccurrenceDatum
+    evidence: cbpf.OccurrenceDatum
+    evidence_case: assembly_alignment
+  components.align-component:
+    symbols: [cbpf.Component.align]
+    owner: cbpf.Component
+    return_type: cbpf.Component
+    evidence: cbpf.OccurrenceDatum
+    evidence_case: assembly_alignment
+  components.on-component:
+    symbols: [cbpf.Component.on]
+    owner: cbpf.Component
+    return_type: cbpf.Component
+    evidence: cbpf.OccurrenceDatum
+    evidence_case: assembly_alignment
+  components.datum-occurrence:
+    symbols: [cbpf.Occurrence.datum]
+    owner: cbpf.Occurrence
+    return_type: cbpf.OccurrenceDatum
+    evidence: cbpf.OccurrenceDatum
+    evidence_case: assembly_alignment
+  components.align-occurrence:
+    symbols: [cbpf.Occurrence.align]
+    owner: cbpf.Occurrence
+    return_type: cbpf.Occurrence
+    evidence: cbpf.OccurrenceDatum
+    evidence_case: assembly_alignment
+  components.on-occurrence:
+    symbols: [cbpf.Occurrence.on]
+    owner: cbpf.Occurrence
+    return_type: cbpf.Occurrence
+    evidence: cbpf.OccurrenceDatum
+    evidence_case: assembly_alignment
+  components.datum-child:
+    symbols: [cbpf.ChildReference.datum]
+    owner: cbpf.ChildReference
+    return_type: cbpf.OccurrenceDatum
+    evidence: cbpf.OccurrenceDatum
+    evidence_case: assembly_alignment
+  components.compose:
+    symbols: [cbpf.Component.__add__, cbpf.Occurrence.__add__]
+    owner: cbpf.Component
+    return_type: cbpf.Assembly
+    evidence: cbpf.assembly
+    evidence_case: assembly_decorator
+  components.assembly:
+    symbols: [cbpf.Assembly.__init__]
+    return_type: cbpf.Assembly
+    evidence: cbpf.Assembly
+    evidence_case: assembly_context
+  components.assembly-decorator:
+    decorator_factory: true
+    decorator_factory_protocol: true
+    symbols: [cbpf.assembly]
+    return_type: cbpf.Assembly
+    evidence: cbpf.assembly
+    evidence_case: assembly_decorator
+  components.copy:
+    symbols: [cbpf.Component.copy]
+    owner: cbpf.Component
+    return_type: cbpf.Occurrence
+    evidence: cbpf.Occurrence
+    evidence_case: linked_copy
+  components.copy-occurrence:
+    symbols: [cbpf.Occurrence.copy]
+    owner: cbpf.Occurrence
+    return_type: cbpf.Occurrence
+    evidence: cbpf.Occurrence
+    evidence_case: linked_copy
+  components.move-component:
+    symbols: [cbpf.Component.move]
+    owner: cbpf.Component
+    return_type: cbpf.Component
+    evidence: cbpf.ir.PlacementIR
+    evidence_case: occurrence_placement
+  components.rotate-component:
+    symbols: [cbpf.Component.rotate]
+    owner: cbpf.Component
+    return_type: cbpf.Component
+    evidence: cbpf.ir.PlacementIR
+    evidence_case: occurrence_placement
+  components.at-component:
+    symbols: [cbpf.Component.at]
+    owner: cbpf.Component
+    return_type: cbpf.Component
+    evidence: cbpf.ir.PlacementIR
+    evidence_case: occurrence_placement
+  components.move-occurrence:
+    symbols: [cbpf.Occurrence.move]
+    owner: cbpf.Occurrence
+    return_type: cbpf.Occurrence
+    evidence: cbpf.ir.PlacementIR
+    evidence_case: occurrence_placement
+  components.rotate-occurrence:
+    symbols: [cbpf.Occurrence.rotate]
+    owner: cbpf.Occurrence
+    return_type: cbpf.Occurrence
+    evidence: cbpf.ir.PlacementIR
+    evidence_case: occurrence_placement
+  components.at-occurrence:
+    symbols: [cbpf.Occurrence.at]
+    owner: cbpf.Occurrence
+    return_type: cbpf.Occurrence
+    evidence: cbpf.ir.PlacementIR
+    evidence_case: occurrence_placement
+  components.child-component:
+    symbols: [cbpf.Component.child]
+    owner: cbpf.Component
+    return_type: cbpf.ChildReference
+    evidence: cbpf.ChildReference
+    evidence_case: nested_components
+    native: not verified
+    stub: not verified
+  components.child-occurrence:
+    symbols: [cbpf.Occurrence.child]
+    owner: cbpf.Occurrence
+    return_type: cbpf.ChildReference
+    evidence: cbpf.ChildReference
+    evidence_case: nested_components
+    native: not verified
+    stub: not verified
+  components.child-reference:
+    symbols: [cbpf.ChildReference.child]
+    owner: cbpf.ChildReference
+    return_type: cbpf.ChildReference
+    evidence: cbpf.ChildReference
+    evidence_case: nested_components
+    native: not verified
+    stub: not verified
+  body.with-material:
+    symbols: [cbpf.frontend.primitives3d.shape.Shape.with_material]
+    evidence: cbpf.ir.ShapeIR
+    evidence_case: presentation
+    stub: not verified
+  body.with-appearance:
+    symbols: [cbpf.frontend.primitives3d.shape.Shape.with_appearance]
+    evidence: cbpf.ir.ShapeIR
+    evidence_case: presentation
+    stub: not verified
+  body.configure:
+    symbols: [cbpf.frontend.primitives3d.shape.Shape.configure]
+    evidence: cbpf.ir.ShapeIR
+    evidence_case: configured_body
+    stub: not verified
+  body.copy:
+    symbols: [cbpf.frontend.primitives3d.shape.Shape.copy]
+    evidence: cbpf.ir.BodyCopyIR
+    evidence_case: body_copy
+  body.rename:
+    symbols: [cbpf.frontend.primitives3d.shape.Shape.rename]
+    evidence: cbpf.ir.BodyRenameIR
+    evidence_case: body_copy
+  body.name:
+    symbols: [cbpf.frontend.primitives3d.shape.Shape.name]
+    evidence: cbpf.ir.ShapeIR
+    evidence_case: body_copy
+  transformations.rotate:
+    symbols: [cbpf.frontend.primitives3d.shape.Shape.rotate]
+    evidence: cbpf.ir.BodyRotateIR
+    evidence_case: rotate_shape
+  body.face:
+    symbols: [cbpf.frontend.primitives3d.shape.Shape.face]
+    return_type: cbpf.Face
+    evidence: cbpf.Face
+    evidence_case: face_through
+  primitives2d.polygon:
+    symbols: [cbpf.Polygon2D.__init__]
+    return_type: cbpf.Polygon2D
+    evidence: cbpf.Polygon2D
+    evidence_case: polygon
+  primitives2d.arc-by:
+    symbols: [cbpf.ArcBy.__init__]
+    return_type: cbpf.ArcBy
+    evidence: cbpf.ArcBy
+    evidence_case: path_mixed
+  primitives2d.arc-to:
+    symbols: [cbpf.ArcTo.__init__]
+    return_type: cbpf.ArcTo
+    evidence: cbpf.ArcTo
+    evidence_case: path_absolute
+  primitives2d.close:
+    symbols: [cbpf.Close.__init__]
+    return_type: cbpf.Close
+    evidence: cbpf.Close
+    evidence_case: path_mixed
+  primitives2d.down:
+    symbols: [cbpf.Down.__init__]
+    return_type: cbpf.Down
+    evidence: cbpf.Down
+    evidence_case: path_absolute
+  primitives2d.left:
+    symbols: [cbpf.Left.__init__]
+    return_type: cbpf.Left
+    evidence: cbpf.Left
+    evidence_case: path_mixed
+  primitives2d.line-by:
+    symbols: [cbpf.LineBy.__init__]
+    return_type: cbpf.LineBy
+    evidence: cbpf.LineBy
+    evidence_case: path_absolute
+  primitives2d.line-to:
+    symbols: [cbpf.LineTo.__init__]
+    return_type: cbpf.LineTo
+    evidence: cbpf.LineTo
+    evidence_case: path_absolute
+  primitives2d.path:
+    symbols: [cbpf.Path2D.__init__]
+    return_type: cbpf.Path2D
+    evidence: cbpf.Path2D
+    evidence_case: path_mixed
+  primitives2d.right:
+    symbols: [cbpf.Right.__init__]
+    return_type: cbpf.Right
+    evidence: cbpf.Right
+    evidence_case: path_mixed
+  primitives2d.start:
+    symbols: [cbpf.Start.__init__]
+    return_type: cbpf.Start
+    evidence: cbpf.Start
+    evidence_case: path_mixed
+  primitives2d.up:
+    symbols: [cbpf.Up.__init__]
+    return_type: cbpf.Up
+    evidence: cbpf.Up
+    evidence_case: path_mixed
+  parameters.parameter:
+    symbols: [cbpf.Parameter.__init__]
+    return_type: cbpf.Parameter
+    evidence: cbpf.Parameter
+    evidence_case: parameter_box
+  parameters.half:
+    symbols: [cbpf.half]
+    value_return: Scalar
+    evidence: cbpf.half
+    evidence_case: parameter_box
+  parameters.midpoint:
+    symbols: [cbpf.midpoint]
+    value_return: Scalar
+    evidence: cbpf.midpoint
+    evidence_case: parameter_box
+  parameters.num:
+    symbols: [cbpf.num]
+    value_return: int | float
+    evidence: cbpf.num
+    evidence_case: parameter_box
+  cadmath.min:
+    symbols: [cbpf.cadmath.min]
+    value_return: Scalar
+    evidence: cbpf.cadmath.min
+    evidence_case: parameter_math
+  cadmath.max:
+    symbols: [cbpf.cadmath.max]
+    value_return: Scalar
+    evidence: cbpf.cadmath.max
+    evidence_case: parameter_math
+  cadmath.sqrt:
+    symbols: [cbpf.cadmath.sqrt]
+    value_return: Scalar
+    evidence: cbpf.cadmath.sqrt
+    evidence_case: parameter_math
+  cadmath.abs:
+    symbols: [cbpf.cadmath.abs]
+    value_return: Scalar
+    evidence: cbpf.cadmath.abs
+    evidence_case: parameter_math
+  cadmath.round:
+    symbols: [cbpf.cadmath.round]
+    value_return: Scalar
+    evidence: cbpf.cadmath.round
+    evidence_case: parameter_math
+  cadmath.floor:
+    symbols: [cbpf.cadmath.floor]
+    value_return: Scalar
+    evidence: cbpf.cadmath.floor
+    evidence_case: parameter_math
+  cadmath.atan:
+    symbols: [cbpf.cadmath.atan]
+    value_return: Scalar
+    evidence: cbpf.cadmath.atan
+    evidence_case: parameter_math
+
+  sketch.rectangular-pattern:
+    symbols: [cbpf.Sketch.rectangular_pattern]
+    owner: cbpf.Sketch
+    return_type: cbpf.SketchPattern
+    evidence: cbpf.Sketch
+    evidence_case: sketch_pattern_rectangular
+    stub: not verified
+
+  sketch.circular-pattern:
+    symbols: [cbpf.Sketch.circular_pattern]
+    owner: cbpf.Sketch
+    return_type: cbpf.SketchPattern
+    evidence: cbpf.Sketch
+    evidence_case: sketch_pattern_circular
+    stub: not verified
+
+  sketch.mirror:
+    symbols: [cbpf.Sketch.mirror]
+    owner: cbpf.Sketch
+    return_type: cbpf.SketchPattern
+    evidence: cbpf.Sketch
+    evidence_case: sketch_pattern_mirror
+    stub: not verified
+
+  sketch.select:
+    symbols: [cbpf.SketchPattern.select]
+    owner: cbpf.SketchPattern
+    return_type: cbpf.SketchProfileSelection
+    evidence: cbpf.SketchProfileSelection
+    evidence_case: profile_grid_select
+    stub: not verified
+
+  sketch.exclude:
+    symbols: [cbpf.SketchPattern.exclude]
+    owner: cbpf.SketchPattern
+    return_type: cbpf.SketchProfileSelection
+    evidence: cbpf.SketchProfileSelection
+    evidence_case: profile_grid_exclude
+    stub: not verified
+
+  sketch.linear-pattern:
+    symbols: [cbpf.Sketch.linear_pattern]
+    owner: cbpf.Sketch
+    return_type: cbpf.SketchPattern
+    evidence: cbpf.Sketch
+    evidence_case: sketch_pattern_linear
+    stub: not verified
+
+  features.shape-linear-pattern:
+    symbols: [cbpf.frontend.primitives3d.shape.Shape.linear_pattern]
+    evidence: cbpf.ir.BodyPatternIR
+    evidence_case: shape_pattern_linear
+    stub: not verified
+
+  features.shape-rectangular-pattern:
+    symbols: [cbpf.frontend.primitives3d.shape.Shape.rectangular_pattern]
+    evidence: cbpf.ir.BodyPatternIR
+    evidence_case: consumer_plate
+    stub: not verified
+
+  features.shape-circular-pattern:
+    symbols: [cbpf.frontend.primitives3d.shape.Shape.circular_pattern]
+    evidence: cbpf.ir.BodyPatternIR
+    evidence_case: shape_pattern_circular
+    stub: not verified
+
+  features.feature:
+    symbols: [cbpf.feature]
+    value_return: Feature
+    evidence: cbpf.Feature
+    evidence_case: shape_pattern_feature
+    stub: not verified
+  features.shape-path-pattern:
+    symbols: [cbpf.frontend.primitives3d.shape.Shape.path_pattern]
+    evidence: cbpf.ir.BodyPatternIR
+    evidence_case: shape_pattern_path
+    stub: not verified
+
+  features.shell:
+    symbols: [cbpf.frontend.primitives3d.shape.Shape.shell]
+    evidence: cbpf.ir.ShellIR
+    evidence_case: shell_box
+    stub: not verified
+
+  features.fillet:
+    symbols: [cbpf.frontend.primitives3d.shape.Shape.fillet]
+    evidence: cbpf.ir.EdgeModifierIR
+    evidence_case: fillet_vertical
+    stub: not verified
+
+  features.chamfer:
+    symbols: [cbpf.frontend.primitives3d.shape.Shape.chamfer]
+    evidence: cbpf.ir.EdgeModifierIR
+    evidence_case: chamfer_vertical
+    stub: not verified
+  shape2d.copy:
+    symbols: [cbpf.frontend.primitives2d.contour.Contour2D.copy]
+    owner: cbpf.frontend.primitives2d.contour.Contour2D
+    return_type: cbpf.frontend.primitives2d.contour.Contour2D
+    evidence: cbpf.Sketch
+    evidence_case: contour_copy_mirror
+    stub: not verified
+  shape2d.mirror:
+    symbols: [cbpf.frontend.primitives2d.contour.Contour2D.mirror]
+    owner: cbpf.frontend.primitives2d.contour.Contour2D
+    return_type: cbpf.frontend.primitives2d.contour.Contour2D
+    evidence: cbpf.Sketch
+    evidence_case: contour_copy_mirror
+    stub: not verified
+  shape2d.named-geometry.vertices:
+    symbols: [cbpf.frontend.primitives2d.contour.Contour2D.vertices]
+    owner: cbpf.frontend.primitives2d.contour.Contour2D
+    evidence: cbpf.Polygon2D
+    evidence_case: polygon
+    native: not verified
+    stub: not verified
+  shape2d.named-geometry.segments:
+    symbols: [cbpf.frontend.primitives2d.contour.Contour2D.segments]
+    owner: cbpf.frontend.primitives2d.contour.Contour2D
+    evidence: cbpf.Polygon2D
+    evidence_case: polygon
+    native: not verified
+    stub: not verified
+  body.vertices:
+    symbols: [cbpf.frontend.primitives3d.shape.Shape.vertices]
+    owner: cbpf.frontend.primitives3d.shape.Shape
+    evidence: cbpf.Polygon2D
+    evidence_case: polygon
+    native: not verified
+    stub: not verified
+  body.segments:
+    symbols: [cbpf.frontend.primitives3d.shape.Shape.segments]
+    owner: cbpf.frontend.primitives3d.shape.Shape
+    evidence: cbpf.Polygon2D
+    evidence_case: polygon
+    native: not verified
+    stub: not verified
+
+  primitives3d.hole:
+    symbols: [cbpf.Hole.__init__]
+    return_type: cbpf.Hole
+    evidence: cbpf.Hole
+    evidence_case: hole_simple
+  primitives3d.counterbore-hole:
+    symbols: [cbpf.CounterboreHole.__init__]
+    return_type: cbpf.Hole
+    evidence: cbpf.CounterboreHole
+    evidence_case: hole_counterbore
+  primitives3d.countersink-hole:
+    symbols: [cbpf.CountersinkHole.__init__]
+    return_type: cbpf.Hole
+    evidence: cbpf.CountersinkHole
+    evidence_case: hole_countersink
+  primitives3d.threaded-hole:
+    symbols: [cbpf.ThreadedHole.__init__]
+    return_type: cbpf.Hole
+    evidence: cbpf.ThreadedHole
+    evidence_case: hole_threaded
+  primitives3d.hole-at:
+    symbols: [cbpf.Hole.at]
+    owner: cbpf.Hole
+    return_type: cbpf.PlacedHole
+    evidence: cbpf.Hole
+    evidence_case: hole_simple
+  primitives3d.hole-on:
+    symbols: [cbpf.Hole.on]
+    owner: cbpf.Hole
+    return_type: cbpf.PlacedHole
+    evidence: cbpf.Hole
+    evidence_case: hole_face
+
+  primitives3d.hole-compose:
+    symbols: [cbpf.PlacedHole.__add__]
+    owner: cbpf.PlacedHole
+    return_type: cbpf.PlacedHole
+    evidence: cbpf.PlacedHole
+    evidence_case: hole_composition
+  primitives3d.hole-copy:
+    symbols: [cbpf.PlacedHole.copy]
+    owner: cbpf.PlacedHole
+    return_type: cbpf.PlacedHole
+    evidence: cbpf.PlacedHole
+    evidence_case: hole_composition
+  primitives3d.hole-move:
+    symbols: [cbpf.PlacedHole.move]
+    owner: cbpf.PlacedHole
+    return_type: cbpf.PlacedHole
+    evidence: cbpf.PlacedHole
+    evidence_case: hole_composition
+  primitives3d.hole-placed-at:
+    symbols: [cbpf.PlacedHole.at]
+    owner: cbpf.PlacedHole
+    return_type: cbpf.PlacedHole
+    evidence: cbpf.PlacedHole
+    evidence_case: hole_composition
+  primitives3d.hole-rotate:
+    symbols: [cbpf.PlacedHole.rotate]
+    owner: cbpf.PlacedHole
+    return_type: cbpf.PlacedHole
+    evidence: cbpf.PlacedHole
+    evidence_case: hole_composition
+
+  primitives2d.rounded-rectangle:
+    symbols: [cbpf.RoundedRectangle2D.__init__]
+    return_type: cbpf.RoundedRectangle2D
+    evidence: cbpf.RoundedRectangle2D
+    evidence_case: rounded_rectangle2d
+
+  primitives2d.text:
+    symbols: [cbpf.Text2D.__init__]
+    return_type: cbpf.Text2D
+    evidence: cbpf.Text2D
+    evidence_case: text2d
+    stub: not verified
+
+  primitives2d.ellipse:
+    symbols: [cbpf.Ellipse2D.__init__]
+    return_type: cbpf.Ellipse2D
+    evidence: cbpf.Ellipse2D
+    evidence_case: ellipse2d
+
+  primitives2d.regular-polygon:
+    symbols: [cbpf.RegularPolygon2D.__init__]
+    return_type: cbpf.RegularPolygon2D
+    evidence: cbpf.RegularPolygon2D
+    evidence_case: regular_polygon2d
+
+  features.boss:
+    symbols: [cbpf.Boss]
+    value_return: PlasticFeature
+    evidence: cbpf.Boss
+    native: not verified
+    stub: not verified
+
+  features.lip:
+    symbols: [cbpf.Lip]
+    value_return: PlasticFeature
+    evidence: cbpf.Lip
+    native: not verified
+    stub: not verified
+
+  features.rest:
+    symbols: [cbpf.Rest]
+    value_return: PlasticFeature
+    evidence: cbpf.Rest
+    native: not verified
+    stub: not verified
+
+  features.snap-fit:
+    symbols: [cbpf.SnapFit]
+    value_return: PlasticFeature
+    evidence: cbpf.SnapFit
+    native: not verified
+    stub: not verified
+
+  features.plastic-at:
+    symbols: [cbpf.PlasticFeature.at]
+    owner: cbpf.PlasticFeature
+    return_type: cbpf.PlacedPlasticFeature
+    evidence: cbpf.PlasticFeature
+    native: not verified
+    stub: not verified
+
+  features.plastic-on:
+    symbols: [cbpf.PlasticFeature.on]
+    owner: cbpf.PlasticFeature
+    return_type: cbpf.PlacedPlasticFeature
+    evidence: cbpf.PlasticFeature
+    native: not verified
+    stub: not verified
+
+  components.configure:
+    symbols: [cbpf.Component.configure]
+    owner: cbpf.Component
+    return_type: cbpf.Component
+    evidence: cbpf.Component
+    evidence_case: configured_component
+    stub: not verified
+
+  components.feature-component:
+    symbols: [cbpf.Component.feature]
+    owner: cbpf.Component
+    return_type: cbpf.Feature
+    evidence: cbpf.Component
+    evidence_case: configured_component
+    stub: not verified
+
+  components.feature-occurrence:
+    symbols: [cbpf.Occurrence.feature]
+    owner: cbpf.Occurrence
+    return_type: cbpf.Feature
+    evidence: cbpf.Occurrence
+    evidence_case: configured_component
+    stub: not verified
+
+  components.feature-reference:
+    symbols: [cbpf.ChildReference.feature]
+    owner: cbpf.ChildReference
+    return_type: cbpf.Feature
+    evidence: cbpf.ChildReference
+    evidence_case: configured_component
+    stub: not verified
