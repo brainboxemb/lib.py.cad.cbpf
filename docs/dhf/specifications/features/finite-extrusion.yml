@@ -24,3 +24,6 @@ specifications:
   - id: SPEC-LOFT-COMPOSITE-DATUM
     refines: [REQ-002, REQ-010, REQ-014]
     statement: "A current joined body with Box and finite extrusion or two-section loft operands may use an authored cardinal datum. Loft support is bounded to its two axial caps. Resolve the support from both operands and preserve symbolic extrema, not arbitrary native face selection."
+  - id: SPEC-EXTRUDE-OVERLAP-CUT
+    refines: [REQ-002, REQ-014]
+    statement: "A finite cut of overlapping closed rounded sketch strokes shall remove their union once, leaving regions enclosed by but outside the strokes uncut. Explicit strokes and equivalent native circular sketch patterns shall preserve one editable cut on the receiver."
