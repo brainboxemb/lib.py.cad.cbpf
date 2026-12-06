@@ -137,13 +137,18 @@ to bypass the policy.
 
 The S94/S95 development ancestry was repaired without changing source trees,
 qualified evidence or immutable snapshots. See
-[history repair record](../history/development-history-repair-20261205.md).
+[history repair record](../../notes/archive/migrations/development-history-repair-20261205.md).
 Do not merge the pre-repair backup branches into dev. Rebase any old work onto
 the repaired dev ancestry, preserving its changes and original backup.
 
 ## Step completion retrospective
 
-Maintainer requirement 2026-12-04: report each accepted step's actual scope,
+Maintainer requirement 2026-12-04, refined 2026-12-06 (#547): record working
+checkpoints in the issue/PR during implementation. Only after permanent
+primary qualification and immutable archive are verified, write one final
+review at `docs/dhf/history/reviews/stepNNNN-topic.md` on a Markdown-only
+follow-up. Do not write a premature final report, republish qualified software,
+or alter its snapshot. Report each accepted step's actual scope,
 public/architecture changes, reuse, exact revision and snapshot, verified
 qualification and remaining blockers. Separately report execution efficiency:
 measured elapsed and CI times where available, failed/repeated runs and causes,

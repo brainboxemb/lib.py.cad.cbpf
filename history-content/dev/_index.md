@@ -6,11 +6,11 @@ title: "Development history"
 
 Lane: **Development**
 
-Evidence revision: `67e2a448c802b4ca3f6487b75364c94e565156bf`
+Evidence revision: `54a8d0aaaf6962954ef2a45db92034a7a57e2568`
 
 | Step | Scope | Qualification | Passed | Failed/errors | Skipped |
 | --- | --- | --- | ---: | ---: | ---: |
-| [step0108](step0108/) | Native drawing parity | passed | 2411 | 0 | 10 |
+| [step0108](step0108/) | Native drawing parity | passed (stale) | 2411 | 0 | 10 |
 | [step0107](step0107/) | CBPF identity migration | passed | 2372 | 0 | 10 |
 | [step0106](step0106/) | native hem, path flange and perforate parity | passed | 2370 | 0 | 10 |
 | [step0105](step0105/) | native fold and edge flange parity | passed | 2354 | 0 | 10 |
