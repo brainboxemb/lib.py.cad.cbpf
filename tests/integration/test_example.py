@@ -20,7 +20,7 @@ def test_real_user_script() -> None:
     python = os.environ["FORGE_CLEAN_PYTHON"]
     example = STEP / "examples/model.py"
     result = subprocess.run(
-        [python, "-I", "-m", "forge", str(example)],
+        [python, "-I", "-m", "cbpf", str(example)],
         check=True,
         capture_output=True,
         text=True,
@@ -51,7 +51,7 @@ def test_frontend_import_is_independent() -> None:
         "from importlib.metadata import requires; "
         "import sys; "
         "from cbpf import Anchor, Axis, Box, Cylinder, Sphere, Vector; "
-        "assert not requires('forge-dev'); "
+        "assert not requires('cbpf'); "
         "assert 'cbpf.forge' not in sys.modules; "
         "assert 'cbpf.backend' not in sys.modules; "
         "assert Box(1, 2, 3).to_ir().geometry.length == 1; assert Cylinder(d=2, h=3, axis=Vector(1,1,0)).to_ir().geometry.height == 3"
@@ -63,7 +63,7 @@ def test_unsupported_shell() -> None:
     python = os.environ["FORGE_CLEAN_PYTHON"]
     example = STEP / "examples/unsupported_shell/model.py"
     result = subprocess.run(
-        [python, "-I", "-m", "forge", str(example), "--error-format", "json"],
+        [python, "-I", "-m", "cbpf", str(example), "--error-format", "json"],
         capture_output=True,
         text=True,
     )
@@ -80,7 +80,7 @@ def test_unsupported_shell() -> None:
         json.dumps({"exit_status": result.returncode}) + "\n", encoding="utf-8"
     )
     human = subprocess.run(
-        [python, "-I", "-m", "forge", str(example)], capture_output=True, text=True
+        [python, "-I", "-m", "cbpf", str(example)], capture_output=True, text=True
     )
     assert human.returncode == 1
     assert "API_SYMBOL_UNAVAILABLE" in human.stderr
@@ -94,7 +94,7 @@ def test_conflicting_anchor_is_compile_error() -> None:
             os.environ["FORGE_CLEAN_PYTHON"],
             "-I",
             "-m",
-            "forge",
+            "cbpf",
             str(STEP / "examples/invalid_anchor/model.py"),
             "--error-format",
             "json",
@@ -121,7 +121,7 @@ def test_cli_logging_on_load_failure(tmp_path):
             os.environ["FORGE_CLEAN_PYTHON"],
             "-I",
             "-m",
-            "forge",
+            "cbpf",
             str(STEP / "examples/unsupported_shell/model.py"),
             "--error-format",
             "json",
@@ -146,7 +146,7 @@ def test_connector_cli_uses_same_backend() -> None:
             os.environ["FORGE_CLEAN_PYTHON"],
             "-I",
             "-m",
-            "forge",
+            "cbpf",
             str(STEP / "examples/model.py"),
             "--backend",
             "solidcraft",
