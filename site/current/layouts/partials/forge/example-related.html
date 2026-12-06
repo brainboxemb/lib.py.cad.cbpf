@@ -57,7 +57,7 @@
             {{ end }}
             <p>Direct verification targets: {{ delimit $record.verifies ", " }}</p>
             {{ with $requirements }}
-              <p>Parent requirements (refines): {{ delimit . ", " }}. These are traceability links, not claims of complete requirement satisfaction.</p>
+              <p>Parent requirements (refines): {{ delimit . ", " }}. These are traceability links, not claims of complete requirement satisfaction.{{ with $data.requirements_source }} <a href="{{ . }}">Read the pinned requirement definitions</a>.{{ end }}</p>
             {{ else }}
               <p>No parent requirement link in the projected specifications.</p>
             {{ end }}

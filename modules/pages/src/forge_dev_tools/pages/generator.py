@@ -768,6 +768,12 @@ class SiteGenerator:
                     data["verification"] = observed
         source_ref = self._source.revision(revision) if catalog and revision else None
         source_files = set(self._source.files(source_ref)) if source_ref else set()
+        if source_ref:
+            requirements_path = (
+                _source_prefix(step, source_files) + "docs/dhf/requirements/README.md"
+            )
+            if requirements_path in source_files:
+                data["requirements_source"] = self._link(source_ref, requirements_path)
         geometry_reports: dict[str, Any] = {}
         for op in data["operations"]:
             links = {}

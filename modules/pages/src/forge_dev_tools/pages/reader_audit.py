@@ -7,6 +7,8 @@ from pathlib import Path
 from typing import Any
 from urllib.parse import urlsplit
 
+from forge_dev_tools.pages.link_audit import audit as audit_links
+
 
 def audit_readers(
     data: Path, public: Path, base_path: str | None = None, *, lane: str | None = None
@@ -49,7 +51,16 @@ def audit_readers(
             raise ValueError("Candidate matrix must not claim qualified source")
         if matrix.rows != expected_matrix(payload):
             raise ValueError(f"Verification matrix rows differ: {lane}")
-        audit_examples(root, payload)
+        audit_examples(
+            root,
+            payload,
+            base_path=base_path + prefix if base_path is not None else None,
+        )
+        if base_path is not None and expected_examples(payload):
+            for route in ("examples", "workspace"):
+                errors = audit_links(public, prefix + route, base_path)
+                if errors:
+                    raise ValueError("\n".join(errors))
         cards = expected_guide(payload)
         guide = root / "modeling-guide/index.html"
         if cards:
@@ -240,21 +251,16 @@ def expected_examples(data: dict[str, Any]) -> dict[str, tuple[str, set[str]]]:
         for example in operation.get("examples", []):
             if not (file := example.get("file")):
                 continue
-            slug = (
-                "root-model"
-                if file == "examples/model.py"
-                else file.removeprefix("examples/")
-                .removesuffix("/model.py")
-                .replace("/", "-")
-                .replace("_", "-")
-            )
+            slug = _example_slug(file)
             _, ids = examples.setdefault(slug, (example["name"], set()))
             for link in example.get("artifacts", {}).values():
                 ids.update(by_link.get(link, set()))
     return examples
 
 
-def audit_examples(public: Path, data: dict[str, Any]) -> None:
+def audit_examples(
+    public: Path, data: dict[str, Any], *, base_path: str | None = None
+) -> None:
     """Check all canonical examples and workspace entry points in rendered HTML."""
     examples = expected_examples(data)
     if not examples:
@@ -277,6 +283,34 @@ def audit_examples(public: Path, data: dict[str, Any]) -> None:
                 target = f"../../workspace/{slug}/"
             if target not in detail.links:
                 raise ValueError(f"Missing alternate reading route: {route}/{slug}")
+    if base_path is None:
+        return
+    pages: dict[str, _Reader] = {}
+    for operation in data["operations"]:
+        category = operation["categories"][-1]["id"]
+        if operation["id"] == "primitives2d.move":
+            category = "transformations"
+        for example in operation.get("examples", []):
+            if not (file := example.get("file")):
+                continue
+            if category not in pages:
+                pages[category] = _read(public / "api" / category / "index.html")
+            slug = _example_slug(file)
+            for route in ("examples", "workspace"):
+                if f"{base_path}{route}/{slug}/" not in pages[category].links:
+                    raise ValueError(f"Missing API example link: {category}/{slug}")
+
+
+def _example_slug(file: str) -> str:
+    """Derive a stable route independently from the canonical file path."""
+    if file == "examples/model.py":
+        return "root-model"
+    return (
+        file.removeprefix("examples/")
+        .removesuffix("/model.py")
+        .replace("/", "-")
+        .replace("_", "-")
+    )
 
 
 def expected_guide(data: dict[str, Any]) -> list[tuple[str, str, str]]:

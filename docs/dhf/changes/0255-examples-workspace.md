@@ -16,8 +16,7 @@ and not arbitrary test artifacts. It does not claim to cover every native
 test model. Native previews and artifact links already exist in the
 revision-bound modeling projection.
 
-An example is identified by its exact canonical source path. Choose its
-first declared top-level API category for the index, preserve all API links,
+An example is identified by its exact canonical source path. Classify it through presentation-only modeling topic rules, preserve all API links,
 and keep one detail page per file. Use existing data and Hugo partials; no
 duplicate authoring schema, CAD jobs, or historical mutation. Shared artifact
 URLs explicitly join example evidence to observed TEST cases; only those
@@ -48,4 +47,27 @@ from claims of requirement satisfaction.
    requirements or run additional CAD. No product, test-contract or
    qualification-policy change.
 
-Status: approved design, implementation and qualification pending.
+## Implementation checkpoint
+
+The first slice is on PR #576. It includes a dedicated optional workspace,
+normal categorized visual catalog, pinned geometry reports, source and
+artifact links, bidirectional API/matrix navigation, and persisted split.
+Hugo uses one canonical file identity and existing data, not a second
+catalog. No model or test contract changes.
+
+The original 31 exact artifact joins are limited by the previous API
+projection omitting native session traces. A read-only audit found 18
+additional examples whose exact case-owned session trace is present in
+the matching build. Enriching current publication with existing
+`session.json` links should expose 49 explicit joins in that S111 baseline;
+actual rendered-lane verification is required. No multi-VER example was
+found in that baseline; the synthetic Hugo regression proves all VER
+records are retained when one model has several mapped obligations.
+
+The first candidate's source-only Hugo and independent Pages module
+checks passed. Two initial primary attempts failed formatter checks;
+the next found an inferred fixed-length tuple typing issue. These were
+corrected. At `302d8c67`, the focused draft qualification passed (1,501
+unit tests; 90.1 seconds), and all four selected independent modules
+passed. Full exact-head rendered lane and browser review remain required.
+This is not a permanent qualification or publication claim.
