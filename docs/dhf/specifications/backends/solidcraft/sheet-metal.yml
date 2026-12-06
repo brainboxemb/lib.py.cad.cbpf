@@ -15,3 +15,17 @@ specifications:
       receiver and observed fold sketch curve if applicable. Retain the
       original rule and require exactly one changed receiver with valid
       native feature identity; no created or removed body.
+  - id: BKS-SC-SHEET-ADDITIONAL-CONTINUATION
+    realizes: [SPEC-SHEET-HEM, SPEC-SHEET-PATH-FLANGE]
+    statement: >
+      Use native sheet.hem and sheet.path_flange on the exact receiver,
+      retaining the original rule. Path flange binds the observed sketch
+      and 1 to 64 distinct straight curves. Validate exactly one changed
+      receiver and native feature identity, without created or removed bodies.
+  - id: BKS-SC-SHEET-PERFORATION
+    realizes: [SPEC-SHEET-PERFORATE]
+    statement: >
+      Use native sheet.perforate in default annotate mode. Reject pitch
+      not greater than diameter before execution. Require retained body
+      inventory, no geometric effects, and one new flat-pattern field with
+      exact feature identity and dimensions before recording the transition.

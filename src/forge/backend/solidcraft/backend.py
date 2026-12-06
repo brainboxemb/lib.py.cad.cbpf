@@ -40,6 +40,8 @@ from forge.backend.solidcraft.commands.revolve import RevolveCommand
 from forge.backend.solidcraft.commands.sheet_metal import (
     SheetFlangeCommand,
     SheetFoldCommand,
+    SheetPathFlangeCommand,
+    SheetPerforateCommand,
 )
 from forge.backend.solidcraft.commands.shell import ShellCommand
 from forge.backend.solidcraft.commands.sketch import (
@@ -87,6 +89,7 @@ from forge.backend.solidcraft.results import (
     feature_identity,
     result_bodies,
     validate_new_sheet_rule,
+    validate_sheet_perforation,
     validate_sheet_rule,
     validate_transition,
     verify_body_owner,
@@ -852,14 +855,28 @@ class SolidCraftBackend(Backend):
                         raise self._invalid("Invalid observed open chain.")
                     sheet_curves = boundaries[0]
                 command = command.bind_sketch(sketch_id, sheet_curves)
-            if step.fold_sketch is not None:
-                if not isinstance(command, SheetFoldCommand) or target is None:
-                    raise self._invalid("Expected one observed fold receiver.")
-                sketch_id, boundaries, _, _ = self._create_sketch(step.fold_sketch)
-                if len(boundaries) != 1 or len(boundaries[0]) != 1:
-                    raise self._invalid("Expected one observed straight fold curve.")
+            if step.sheet_continuation_sketch is not None:
+                sketch = step.sheet_continuation_sketch
+                if (
+                    not isinstance(command, (SheetFoldCommand, SheetPathFlangeCommand))
+                    or target is None
+                    or sketch.open_chain is None
+                ):
+                    raise self._invalid("Expected one observed sheet continuation.")
+                sketch_id, boundaries, _, _ = self._create_sketch(sketch)
+                if len(boundaries) != 1 or len(boundaries[0]) != len(
+                    sketch.open_chain.segments
+                ):
+                    raise self._invalid("Invalid observed sheet continuation curves.")
                 sketches.append(sketch_id)
-                command = command.bind_sketch(sketch_id, boundaries[0][0])
+                if isinstance(command, SheetFoldCommand):
+                    if len(boundaries[0]) != 1:
+                        raise self._invalid(
+                            "Expected one observed straight fold curve."
+                        )
+                    command = command.bind_sketch(sketch_id, boundaries[0][0])
+                else:
+                    command = command.bind_sketch(sketch_id, boundaries[0])
             if step.extrusion is not None:
                 if not isinstance(command, ExtrudeCommand):
                     raise self._invalid("Expected an extrusion command.")
@@ -1044,6 +1061,19 @@ class SolidCraftBackend(Backend):
                         {"command": "model.faces", "params": {"body": target}},
                     )
                 )["faces"]
+            perforation_before = None
+            if isinstance(command, SheetPerforateCommand):
+                if target is None:
+                    raise self._invalid("Missing perforation target.")
+                perforation_before = self._payload(
+                    session.call(
+                        "execute",
+                        {
+                            "command": "sheet.flat_pattern",
+                            "params": {"body": target, "summary": True},
+                        },
+                    )
+                )
             self._last_commands += (command,)
             response = self._payload(session.call("execute", command.to_dict()))
             shell_observation: tuple[int, ShellFaceNames] | None = None
@@ -1140,6 +1170,21 @@ class SolidCraftBackend(Backend):
                 join_required=bool(join_requests),
             )
             identities = transition.identities
+            if isinstance(command, SheetPerforateCommand):
+                if perforation_before is None or transition.feature is None:
+                    raise self._invalid("Missing perforation transition evidence.")
+                perforation_after = self._payload(
+                    session.call(
+                        "execute",
+                        {
+                            "command": "sheet.flat_pattern",
+                            "params": {"body": target, "summary": True},
+                        },
+                    )
+                )
+                validate_sheet_perforation(
+                    command, transition.feature, perforation_before, perforation_after
+                )
             if transition.owner_check is not None:
                 assert native_owner is not None
                 self._verify_native_body_owner(native_owner, transition.owner_check)

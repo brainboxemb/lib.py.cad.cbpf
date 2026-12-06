@@ -13,6 +13,9 @@ from forge.backend.solidcraft.commands.pattern import PatternCommand
 from forge.backend.solidcraft.commands.sheet_metal import (
     SheetEdgeFlangeCommand,
     SheetFoldCommand,
+    SheetHemCommand,
+    SheetPathFlangeCommand,
+    SheetPerforateCommand,
 )
 from forge.backend.solidcraft.presentation import presentation_owners
 from forge.backend.solidcraft.translators.booleans import plan_boolean
@@ -75,6 +78,9 @@ from forge.ir.sheet_metal import (
     SheetContourFlangeIR,
     SheetEdgeFlangeIR,
     SheetFoldIR,
+    SheetHemIR,
+    SheetPathFlangeIR,
+    SheetPerforateIR,
 )
 from forge.ir.sketch import SketchIR
 from forge.shared.diagnostics import ForgeError
@@ -191,7 +197,14 @@ class ShapeTranslator:
             or any(
                 step.sheet is not None
                 or not isinstance(
-                    step.command, (SheetFoldCommand, SheetEdgeFlangeCommand)
+                    step.command,
+                    (
+                        SheetFoldCommand,
+                        SheetEdgeFlangeCommand,
+                        SheetHemCommand,
+                        SheetPathFlangeCommand,
+                        SheetPerforateCommand,
+                    ),
                 )
                 or step.target != index - 1
                 or step.tool is not None
@@ -478,14 +491,26 @@ class ShapeTranslator:
                 _PlanContext(self, commands, copies),
                 self._extrude.translate,
             )
-        if isinstance(geometry, (SheetFoldIR, SheetEdgeFlangeIR)):
+        if isinstance(
+            geometry,
+            (
+                SheetFoldIR,
+                SheetEdgeFlangeIR,
+                SheetHemIR,
+                SheetPathFlangeIR,
+                SheetPerforateIR,
+            ),
+        ):
             if position != (0, 0, 0):
                 raise _copy_error("Sheet continuation requires unshifted geometry.")
-            command, fold_sketch = translate_sheet_continuation(geometry)
+            command, sheet_continuation_sketch = translate_sheet_continuation(geometry)
             source = self._realize(geometry.source, position, commands, copies)
             commands.append(
                 PlannedCommand(
-                    command, source, expected_name=shape.name, fold_sketch=fold_sketch
+                    command,
+                    source,
+                    expected_name=shape.name,
+                    sheet_continuation_sketch=sheet_continuation_sketch,
                 )
             )
             return len(commands) - 1
@@ -686,7 +711,16 @@ def _valid_sheet_history(root: ShapeIR) -> bool:
         geometry = current.geometry
         if isinstance(geometry, (SheetBaseIR, SheetContourFlangeIR)):
             return True
-        if not isinstance(geometry, (SheetFoldIR, SheetEdgeFlangeIR)):
+        if not isinstance(
+            geometry,
+            (
+                SheetFoldIR,
+                SheetEdgeFlangeIR,
+                SheetHemIR,
+                SheetPathFlangeIR,
+                SheetPerforateIR,
+            ),
+        ):
             return False
         current = geometry.source
 
@@ -698,7 +732,15 @@ def _contains_sheet(value: object, seen: set[int]) -> bool:
     if isinstance(value, ShapeIR):
         if isinstance(
             value.geometry,
-            (SheetBaseIR, SheetContourFlangeIR, SheetFoldIR, SheetEdgeFlangeIR),
+            (
+                SheetBaseIR,
+                SheetContourFlangeIR,
+                SheetFoldIR,
+                SheetEdgeFlangeIR,
+                SheetHemIR,
+                SheetPathFlangeIR,
+                SheetPerforateIR,
+            ),
         ):
             return True
         return any(_contains_sheet(node, seen) for node in material_dependencies(value))

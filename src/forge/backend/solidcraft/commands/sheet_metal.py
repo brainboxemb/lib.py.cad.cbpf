@@ -162,3 +162,113 @@ class SheetEdgeFlangeCommand(Command):
         if self.flip:
             params["flip"] = True
         return {"command": "sheet.flange", "params": params}
+
+
+@dataclass(frozen=True)
+class SheetHemCommand(Command):
+    """Fold back edges of an exact observed sheet."""
+
+    edges: tuple[tuple[float, float, float], ...]
+    length: float | str
+    gap: float | str | None = None
+    flip: bool = False
+    body: str | None = None
+
+    def bind(self, target: str | None, tool: str | None) -> "SheetHemCommand":
+        """Bind exactly one live sheet receiver."""
+        if target is None or tool is not None:
+            raise ValueError("Expected one hem target.")
+        return replace(self, body=target)
+
+    def to_dict(self) -> dict[str, object]:
+        """Emit native hem and preserve omitted defaults."""
+        if self.body is None:
+            raise ValueError("Missing hem target.")
+        params: dict[str, object] = {
+            "body": self.body,
+            "edges": [list(point) for point in self.edges],
+            "length": self.length,
+        }
+        if self.gap is not None:
+            params["gap"] = self.gap
+        if self.flip:
+            params["flip"] = True
+        return {"command": "sheet.hem", "params": params}
+
+
+@dataclass(frozen=True)
+class SheetPathFlangeCommand(Command):
+    """Apply a path flange to observed sheet and sketch identities."""
+
+    edge: tuple[float, float, float]
+    radius: float | str | None = None
+    body: str | None = None
+    sketch: int | None = None
+    curves: tuple[str, ...] = ()
+
+    def bind(self, target: str | None, tool: str | None) -> "SheetPathFlangeCommand":
+        """Bind exactly one live sheet receiver."""
+        if target is None or tool is not None:
+            raise ValueError("Expected one path flange target.")
+        return replace(self, body=target)
+
+    def bind_sketch(
+        self, sketch: int, curves: tuple[str, ...]
+    ) -> "SheetPathFlangeCommand":
+        """Bind only the actual completed sketch and its unique curves."""
+        if (
+            type(sketch) is not int
+            or sketch < 0
+            or not 1 <= len(curves) <= 64
+            or any(not isinstance(curve, str) or not curve for curve in curves)
+            or len(set(curves)) != len(curves)
+        ):
+            raise ValueError("Invalid observed path flange curves.")
+        return replace(self, sketch=sketch, curves=curves)
+
+    def to_dict(self) -> dict[str, object]:
+        """Emit native path flange with no predicted sketch or curve IDs."""
+        if self.body is None or self.sketch is None or not self.curves:
+            raise ValueError("Missing path flange target or observed path.")
+        params: dict[str, object] = {
+            "body": self.body,
+            "edge": list(self.edge),
+            "sketch": self.sketch,
+            "curves": list(self.curves),
+        }
+        if self.radius is not None:
+            params["radius"] = self.radius
+        return {"command": "sheet.path_flange", "params": params}
+
+
+@dataclass(frozen=True)
+class SheetPerforateCommand(Command):
+    """Annotate manufacturing perforations without cutting the solid."""
+
+    diameter: float | str
+    pitch: float | str
+    expected: tuple[float, float, float]
+    margin: float | str | None = None
+    pattern: str = "staggered"
+    body: str | None = None
+
+    def bind(self, target: str | None, tool: str | None) -> "SheetPerforateCommand":
+        """Bind exactly one live sheet receiver."""
+        if target is None or tool is not None:
+            raise ValueError("Expected one perforation target.")
+        return replace(self, body=target)
+
+    def to_dict(self) -> dict[str, object]:
+        """Preserve production's native default annotate mode."""
+        if self.body is None:
+            raise ValueError("Missing perforation target.")
+        params: dict[str, object] = {
+            "body": self.body,
+            "diameter": self.diameter,
+            "pitch": self.pitch,
+        }
+        if self.margin is not None:
+            params["margin"] = self.margin
+        if self.pattern != "staggered":
+            params["pattern"] = self.pattern
+        return {"command": "sheet.perforate", "params": params}

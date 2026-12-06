@@ -47,3 +47,34 @@ verifications:
       - Authored IR matches the independently committed expected intent.
       - Native closed body and independent geometric reference agree.
       - Retain model, execution, verification, saved design and preview.
+  - id: VER-SC-SHEET-HEM-EDIT
+    verifies: [SPEC-SHEET-HEM, BKS-SC-SHEET-ADDITIONAL-CONTINUATION]
+    owner: integration.backend
+    method: Native hem with saved length and gap edits.
+    criteria:
+      - Preserve receiver, one rule and closed geometry.
+      - Formed bounds, net volume, flat size and 180 degree bend agree.
+      - Gap changes inner radius and developed length independently.
+  - id: VER-SC-SHEET-PATH-EDIT
+    verifies: [SPEC-SHEET-PATH-FLANGE, BKS-SC-SHEET-ADDITIONAL-CONTINUATION]
+    owner: integration.backend
+    method: Native path flange with saved endpoint and radius edits.
+    criteria:
+      - Exact observed sketch and curve IDs bind to the existing receiver.
+      - Formed bounds, volume, flat size, radius and bend allowance agree.
+  - id: VER-SC-SHEET-PERFORATE-EDIT
+    verifies: [SPEC-SHEET-PERFORATE, BKS-SC-SHEET-PERFORATION]
+    owner: integration.backend
+    method: Native manufacturing annotation with saved hole-field edits.
+    criteria:
+      - Physical body identity, bounds and six B-rep faces are retained.
+      - Perforation field count, diameter and independent open area agree.
+      - Net material volume follows saved diameter, pitch and margin edits.
+  - id: VER-SC-SHEET-ADDITIONAL-EXAMPLE
+    verifies: [features.hem, features.path-flange, features.perforate, SPEC-SHEET-HEM, SPEC-SHEET-PATH-FLANGE, SPEC-SHEET-PERFORATE]
+    owner: integration.forge
+    method: Execute the three canonical public native sheet examples.
+    criteria:
+      - Authored IR matches the independently committed expected intent.
+      - Native body and manufacturing measurements match independent geometry.
+      - Retain model, execution, verification, saved design and preview.
