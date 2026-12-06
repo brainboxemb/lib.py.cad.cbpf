@@ -25,12 +25,14 @@ from cbpf.frontend.named_references import (
     vertices,
 )
 from cbpf.frontend.operations import Application, Operand
+from cbpf.frontend.parameter_edits import parameter_edit
 from cbpf.frontend.parameters import Parameter, Scalar, dimension_value
 from cbpf.frontend.primitives3d.hole import Hole, PlacedHole
 from cbpf.frontend.primitives3d.plastic import PlacedPlasticFeature, PlasticFeature
 from cbpf.frontend.provenance import contours
 from cbpf.frontend.transformations.rotation import rotation_arguments
 from cbpf.ir.configuration import Cell, ConfigurationIR, invalid_configuration
+from cbpf.ir.parameter_edits import ParameterEditIR
 from cbpf.ir.operations.history import Relation, history_offset, resolve_applied
 from cbpf.ir.operations.origin import SourceOperationIR
 from cbpf.ir.presentation import MaterialIR, rgb_color
@@ -74,8 +76,21 @@ class Shape:
     def __init__(self, intent: ShapeIR) -> None:
         """Own one immutable backend-neutral shape definition."""
         self._configuration: ConfigurationIR | None = None
+        self._parameter_edits: tuple[ParameterEditIR, ...] = ()
         self._intent = capture_feature(intent)
         register(self, intent=self._intent)
+
+    def set(self, **changes: Scalar) -> Shape:
+        """Change existing model parameters after native construction.
+
+        Args:
+            **changes: Named numeric or symbolic parameter values.
+
+        Returns:
+            The same completed shape.
+        """
+        self._parameter_edits += (parameter_edit(self, changes),)
+        return self
 
     def configure(
         self,
