@@ -24,3 +24,10 @@ pattern cannot represent zero. The native sheet group switch has passed
 in isolation (47702058277), but the public authored rule and rail
 composition are still needed. Do not equate the 150–2000 witness with a
 qualified 50–2000 or folded component contract.
+
+The first nominal rail witness passed in run 47707762225, including 150 mm
+final geometry and reopened 2000 mm and restored 150 mm geometry. The same
+run passed 1517 unit and 87 source integration tests and native backend
+qualification; the generated public API inventory required updating for
+new set methods. The separate optional-cut model is the next 50–2000 mm
+candidate, not yet qualified. It leaves the original proof intact.

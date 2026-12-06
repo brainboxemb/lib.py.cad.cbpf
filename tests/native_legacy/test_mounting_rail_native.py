@@ -132,6 +132,80 @@ def test_mounting_rail_model_set_preserves_history():
     )
 
 
+def test_mounting_rail_optional_cut_set_full_range():
+    """Author at 250 mm, set 50, and restore the same optional physical cut."""
+    output, command = _runtime("mounting_rail_m8_optional_set")
+    folder = Path(__file__).resolve().parents[2] / "examples"
+    forge = Forge()
+    model = forge.load_file_model(folder / "mounting_rail_m8_optional_set/model.py")
+    assert [p.name for p in model.parameters] == ["length_mm"]
+    assert model.parameters[0].evaluate() == 250
+    assert model.parameter_edit_values == ((("length_mm", 50),),)
+    backend = SolidCraftBackend(command, workspace=output)
+    forge.configure_backend(backend)
+    design = output / "model.sc"
+    evidence = {}
+    with forge:
+        result = forge.execute(model)
+        sketches = result.created_sketches
+        assert len(sketches) == 2
+        feature = _query(backend, "timeline.inspect", {"feature": "Transverse cut"})
+        identity = feature["id"]
+        assert feature["suppressed"] and feature["error"] is None
+        evidence["50"] = _verify(forge, backend, sketches[:1], 50, (1, 1, 0))
+        forge.save(design)
+        forge.screenshot(output / "preview.png")
+    (output / "session.json").write_text(json.dumps(backend.trace, indent=2))
+    fresh = Forge()
+    reopened = SolidCraftBackend(command, workspace=output)
+    fresh.configure_backend(reopened)
+    with fresh:
+        _query(reopened, "doc.open", {"path": str(design)})
+        _verify(fresh, reopened, sketches[:1], 50, (1, 1, 0))
+        for length, counts in (
+            (68.74, (1, 1, 0)),
+            (68.76, (2, 1, 0)),
+            (91.69, (2, 1, 0)),
+            (91.71, (2, 1, 1)),
+            (142.49, (3, 1, 1)),
+            (142.51, (3, 2, 1)),
+            (150, (3, 2, 1)),
+            (250, (5, 3, 2)),
+            (1000, (20, 10, 10)),
+            (2000, (40, 20, 20)),
+            (50, (1, 1, 0)),
+        ):
+            response = _query(
+                reopened,
+                "parameters.change",
+                {"name": "length_mm", "expression": length},
+            )
+            assert response["errors"] == []
+            feature = _query(reopened, "timeline.inspect", {"feature": identity})
+            assert feature["id"] == identity and feature["error"] is None
+            assert feature["suppressed"] is (counts[2] == 0)
+            active = sketches if counts[2] else sketches[:1]
+            evidence[str(length)] = _verify(fresh, reopened, active, length, counts)
+            if length in (50, 2000):
+                fresh.save(output / f"length-{length}.sc")
+    (output / "reopen-session.json").write_text(json.dumps(reopened.trace, indent=2))
+    (output / "ir.json").write_text(json.dumps(model.to_dict(), indent=2))
+    (output / "execution.json").write_text(
+        json.dumps({**asdict(result), "status": "passed"}, indent=2)
+    )
+    (output / "verification.json").write_text(
+        json.dumps(
+            {
+                "result": "passed",
+                "execution_id": result.execution_id,
+                "bodies": [evidence["50"]["body"]],
+                "lengths": evidence,
+            },
+            indent=2,
+        )
+    )
+
+
 def _verify(forge, backend, sketch, length, counts):
     nr, nl, nt = counts
     table = _table(backend)
@@ -148,8 +222,17 @@ def _verify(forge, backend, sketch, length, counts):
         27 * length - nr * round_area - nl * long_area - nt * transverse_area
     ) * 1.25
     assert body.volume_mm3 == pytest.approx(expected, rel=0, abs=1e-4)
-    observed = _query(backend, "sketch.inspect", {"sketch": sketch})
-    boundary = [c for c in observed["curves"] if not c.get("construction")]
+    sketches = sketch if isinstance(sketch, tuple) else (sketch,)
+    observations = [
+        _query(backend, "sketch.inspect", {"sketch": identity}) for identity in sketches
+    ]
+    observed = observations if isinstance(sketch, tuple) else observations[0]
+    boundary = [
+        curve
+        for item in observations
+        for curve in item["curves"]
+        if not curve.get("construction")
+    ]
     circles = [c for c in boundary if c["type"] == "circle"]
     assert sorted(tuple(round(v, 6) for v in c["center_at"]) for c in circles) == [
         (0, 12.5 + i * 50) for i in range(nr)

@@ -101,6 +101,7 @@ def test_public_api_and_qualified_evidence() -> None:
         "components.on-occurrence",
         "components.rotate-component",
         "components.rotate-occurrence",
+        "components.set",
         "components.with-appearance",
         "components.with-drawing",
         "components.with-material",
@@ -143,6 +144,8 @@ def test_public_api_and_qualified_evidence() -> None:
         "body.name",
         "body.rename",
         "body.segments",
+        "body.set",
+        "body.suppress-when",
         "body.vertices",
         "body.with-appearance",
         "body.with-material",
@@ -221,6 +224,8 @@ def test_public_api_and_qualified_evidence() -> None:
     )
     assert "entity.move(x=0, y=0)" in reference
     assert "shape.face(selector)" in reference
+    assert "shape.set(**changes)" in reference
+    assert "shape.suppress_when(feature, parameter, *, below)" in reference
     assert "shape.copy(*, name=None)" in reference
     assert "shape.rename(name)" in reference
     assert "shape.with_material(name, *, density_g_cm3, color=None)" in reference

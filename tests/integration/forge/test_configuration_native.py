@@ -391,3 +391,54 @@ def _verify_size_table(backend, size):
     assert body.minimum == pytest.approx((-size / 2, -10, -2))
     assert body.maximum == pytest.approx((size / 2, 10, 2))
     assert body.volume_mm3 == pytest.approx(size * 80)
+
+
+@pytest.mark.verifies("VER-PARAM-SET-SWITCH", id="TEST-PARAM-SET-SWITCH")
+def test_public_optional_cut_set(
+    native_case,
+    forge_session,
+    native_session,
+    native_query,
+    snapshot_examples,
+    write_model_evidence,
+):
+    """Given: A nominal cut and an explicit parameter threshold.
+    When: Set below the threshold and edit the saved native input back and forth.
+    Then: The exact feature changes suppression with the physical volume.
+    """
+    output, command = native_case("optional_cut_set")
+    source = snapshot_examples / "optional_cut_set" / "model.py"
+    with forge_session(output, command) as (forge, backend):
+        model = forge.load_file_model(source)
+        result = forge.execute(model)
+        body = _verify_optional_cut(backend, native_query, 50, True)
+        identity = native_query(
+            backend, "timeline.inspect", {"feature": "panel_pin"}
+        )["id"]
+        forge.save(output / "model.sc")
+        write_model_evidence(output, model, result, body, backend)
+    with native_session(output, command, "reopen-session.json") as backend:
+        native_query(backend, "doc.open", {"path": str(output / "model.sc")})
+        for size, suppressed in ((80, False), (50, True)):
+            response = native_query(
+                backend, "parameters.change", {"name": "size_mm", "expression": size}
+            )
+            assert response["errors"] == []
+            _verify_optional_cut(backend, native_query, size, suppressed)
+            assert (
+                native_query(backend, "timeline.inspect", {"feature": "panel_pin"})["id"]
+                == identity
+            )
+
+
+def _verify_optional_cut(backend, query, size, suppressed):
+    (body,) = backend.measure()
+    assert body.closed
+    assert body.minimum == pytest.approx((-size / 2, -10, -2))
+    assert body.maximum == pytest.approx((size / 2, 10, 2))
+    area = size * 20 - (0 if suppressed else math.pi * 2.5**2)
+    assert body.volume_mm3 == pytest.approx(area * 4)
+    feature = query(backend, "timeline.inspect", {"feature": "panel_pin"})
+    assert feature["suppressed"] is suppressed
+    assert feature["error"] is None
+    return body
