@@ -124,9 +124,10 @@ class GitSource:
 
     def read(self, revision: str, path: str) -> str:
         """Read a text file from the exact revision."""
+        return self.read_bytes(revision, path).decode("utf-8")
+
+    def read_bytes(self, revision: str, path: str) -> bytes:
+        """Read exact blob bytes without platform newline translation."""
         return subprocess.check_output(
-            ["git", "show", f"{revision}:{path}"],
-            cwd=self._root,
-            text=True,
-            encoding="utf-8",
+            ["git", "show", f"{revision}:{path}"], cwd=self._root
         )
