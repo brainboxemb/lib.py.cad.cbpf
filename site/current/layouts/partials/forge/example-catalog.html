@@ -62,7 +62,24 @@
       {{- $verifications = union $verifications .test.verifies -}}
     {{- end -}}
   {{- end -}}
-  {{- $result.SetInMap "entries" $slug (merge (dict "cases" ($cases.Get "items") "verifications" (sort $verifications)) $entry) -}}
-  {{- $result.SetInMap "categories" $entry.category.id $entry.category -}}
+  {{- $category := $entry.category -}}
+  {{- $classified := false -}}
+  {{- with hugo.Data.forge.example_categories -}}
+    {{- range $rule := .categories -}}
+      {{- if not $classified -}}
+        {{- $matches := false -}}
+        {{- with $rule.files -}}{{- if findRE . $entry.file -}}{{- $matches = true -}}{{- end -}}{{- end -}}
+        {{- with $rule.operations -}}
+          {{- $pattern := . -}}
+          {{- range $entry.operations -}}
+            {{- if findRE $pattern . -}}{{- $matches = true -}}{{- end -}}
+          {{- end -}}
+        {{- end -}}
+        {{- if $matches -}}{{- $category = $rule -}}{{- $classified = true -}}{{- end -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+  {{- $result.SetInMap "entries" $slug (dict "slug" $slug "file" $entry.file "example" $entry.example "category" $category "operations" $entry.operations "artifacts" $entry.artifacts "cases" ($cases.Get "items") "verifications" (sort $verifications)) -}}
+  {{- $result.SetInMap "categories" $category.id $category -}}
 {{- end -}}
 {{- return (dict "entries" ($result.Get "entries") "categories" ($result.Get "categories")) -}}

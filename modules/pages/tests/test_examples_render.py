@@ -72,6 +72,8 @@ def test_examples_exact_multi_verification_and_workspace(tmp_path: Path) -> None
             assert html.count(f'data-example-verification="{identifier}"') == 1
         assert "SPEC-FIRST" in html and "SPEC-SECOND" in html
         assert "REQ-001" in html and "REQ-002" in html
+        assert "Published geometry report result" in html
+        assert "Volume (mm³)" in html
         assert "test_matching" in html
         assert "test_unrelated" not in html
         assert "VER-UNRELATED" not in html
@@ -92,6 +94,12 @@ def _payload() -> dict:
         "name": "Demo Box",
         "code": "Box(1, 2, 3)",
         "artifacts": {"Native model": ARTIFACT},
+        "geometry_verification": {
+            "result": "passed",
+            "bodies": [
+                {"name": "Box", "closed": True, "volume_mm3": 6, "minimum": [0, 0, 0]}
+            ],
+        },
     }
     operations = [
         {

@@ -226,6 +226,7 @@ class SiteGenerator:
                     data,
                     native_specifications=data_root is not None,
                     compact_reference=True,
+                    example_lane=lane if data_root is not None else None,
                 )
                 revision = data.get("source_sha", "")
                 guide_source = self._source.revision(revision) if revision else None
@@ -1007,12 +1008,22 @@ def _modeling_pages(
     *,
     native_specifications: bool = False,
     compact_reference: bool = False,
+    example_lane: str | None = None,
 ) -> bool:
     data = _modeling_presentation(data)
     walkthroughs = False
     if data.get("specifications"):
         _specification_pages(folder, data, native=native_specifications)
         walkthroughs = _modeling_guide(folder, data, native=native_specifications)
+    example_links = {}
+    if example_lane is not None and data.get("specifications"):
+        for operation in data["operations"]:
+            for example in operation["examples"]:
+                if filename := example.get("file"):
+                    args = " ".join(
+                        json.dumps(value) for value in (example_lane, filename)
+                    )
+                    example_links[filename] = f"{{{{< forge-example-link {args} >}}}}"
     categories: dict[str, list[dict[str, Any]]] = {}
     titles = {}
     for op in data["operations"]:
@@ -1093,6 +1104,7 @@ def _modeling_pages(
                     geometry_path=geometry_path,
                     include_geometry=False,
                     section_heading=section_heading,
+                    example_links=example_links,
                 ),
             ]
         )

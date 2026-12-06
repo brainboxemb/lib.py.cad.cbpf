@@ -205,7 +205,7 @@ def expected_matrix(
             if linked
             else "Unmapped"
         )
-        cells = (
+        cells: tuple[str, ...] = (
             identifier,
             ", ".join(record["verifies"]),
             ", ".join(names) or "—",
