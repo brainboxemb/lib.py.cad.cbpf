@@ -18,6 +18,10 @@ def test_stage_distinct_hugo_roots(tmp_path: Path) -> None:
     history_config = tomllib.loads((history / "hugo.toml").read_text())
     assert "JSON" in current_config["outputs"]["home"]
     assert "JSON" not in history_config["outputs"]["home"]
+    assert current_config["cascade"]["params"]["breadcrumbs"] is True
+    assert "cascade" not in history_config
+    assert (current / "layouts/_partials/breadcrumb.html").is_file()
+    assert not (history / "layouts/_partials/breadcrumb.html").exists()
     assert history_config["params"]["search"]["enable"] is False
     assert current_config["module"] == history_config["module"]
     for path in (
@@ -123,8 +127,8 @@ def test_lane_configuration_has_independent_assets_and_navigation(tmp_path, lane
     assert menu["Test"]["url"] == root + "test/"
     assert "PR preview" not in menu
     if lane != "test":
-        assert menu["API Reference"]["pageRef"] == "/api"
-        assert menu["Cheatsheet"]["pageRef"] == "/cheatsheet"
+        assert menu["API Reference"]["pageRef"] == "/api/"
+        assert menu["Cheatsheet"]["pageRef"] == "/cheatsheet/"
         assert menu["API Reference"]["weight"] < menu["Cheatsheet"]["weight"]
         assert menu["Cheatsheet"]["weight"] < menu["Stable"]["weight"]
     else:

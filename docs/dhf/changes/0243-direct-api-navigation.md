@@ -33,3 +33,22 @@ names and reachable in one click.
    Stable follows normal promotion; do not mutate a historical snapshot.
 
 Status: implementation in progress; no qualification or publication claimed.
+
+## Consolidated P0 breadcrumb correction — #561
+
+The maintainer also reported missing breadcrumb navigation. Inspection of the
+published HTML confirmed that the generic Hextra list and single layouts
+disable breadcrumbs by default. The native Hextra breadcrumb also omits the
+home page. Enable the existing page parameter through the current site's
+Hugo cascade. Override only the theme breadcrumb partial to render the
+actual clickable ancestors, including the lane root, with the current page
+identified separately. Use the existing shared palette and wrapping layout;
+do not change the history project's configuration or renderer.
+
+The first candidate's independent Pages module tests passed. Static
+qualification rejected one import formatting issue, and actual lane
+rendering rejected the missing canonical trailing slash on the menu links.
+Correct both issues and batch the independently approved breadcrumb fix
+into the same qualification retry instead of a separate full CAD run.
+The actual lane audit additionally checks the root, API category and Box
+specification hierarchy. No gates are waived and no model evidence changed.

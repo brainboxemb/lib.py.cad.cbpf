@@ -109,17 +109,48 @@ def test_rendered_reference_navigation(tmp_path):
     )
     landing = tmp_path / "index.html"
     landing.write_text(nav + cards, encoding="utf-8")
-    for route in ("api", "cheatsheet"):
+    root = [(base, "Development")]
+    trails = (
+        ("api", root, "API Reference"),
+        ("cheatsheet", root, "Cheatsheet"),
+        ("api/primitives3d", root + [(base + "api/", "API Reference")], "Primitives 3D"),
+        (
+            "specifications/primitives3d/box",
+            root
+            + [
+                (base + "specifications/", "Specifications"),
+                (base + "specifications/primitives3d/", "Primitives 3D"),
+            ],
+            "Box",
+        ),
+    )
+    for route, ancestors, title in trails:
         page = tmp_path / route / "index.html"
-        page.parent.mkdir()
-        page.write_text(nav, encoding="utf-8")
-    audit_navigation(tmp_path, base)
+        page.parent.mkdir(parents=True, exist_ok=True)
+        page.write_text(nav + _breadcrumb(ancestors, title), encoding="utf-8")
+    audit_navigation(tmp_path, base, "dev")
 
     landing.write_text(nav + cards.replace("API Reference →", "Look up a signature →"))
     with pytest.raises(ValueError, match="first landing cards"):
-        audit_navigation(tmp_path, base)
+        audit_navigation(tmp_path, base, "dev")
 
     landing.write_text(nav + cards, encoding="utf-8")
-    (tmp_path / "api/index.html").write_text(nav.replace("/dev/", "/"))
+    api = tmp_path / "api/index.html"
+    correct = api.read_text()
+    api.write_text(correct.replace(nav, nav.replace("/dev/", "/")))
     with pytest.raises(ValueError, match="Missing direct reference navigation"):
-        audit_navigation(tmp_path, base)
+        audit_navigation(tmp_path, base, "dev")
+
+    api.write_text(correct)
+    box = tmp_path / "specifications/primitives3d/box/index.html"
+    box.write_text(nav + _breadcrumb(root, "Box"), encoding="utf-8")
+    with pytest.raises(ValueError, match="Incorrect breadcrumb hierarchy"):
+        audit_navigation(tmp_path, base, "dev")
+
+
+def _breadcrumb(ancestors, title):
+    links = "".join(f'<li><a href="{href}">{name}</a></li>' for href, name in ancestors)
+    return (
+        f'<nav aria-label="Breadcrumb"><ol>{links}'
+        f'<li aria-current="page">{title}</li></ol></nav>'
+    )

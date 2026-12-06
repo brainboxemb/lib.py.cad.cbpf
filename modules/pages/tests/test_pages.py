@@ -3,7 +3,11 @@ import subprocess
 from pathlib import Path
 
 from forge_dev_tools.modeling_render import render_cheatsheet, render_reference
-from forge_dev_tools.pages.generator import SiteGenerator, _modeling_pages, _reader_routes
+from forge_dev_tools.pages.generator import (
+    SiteGenerator,
+    _modeling_pages,
+    _reader_routes,
+)
 from forge_dev_tools.pages.git_source import GitSource
 from forge_dev_tools.pages.test_reports import TestReport as JUnitReport
 from forge_dev_tools.pages.test_reports import coverage_percent

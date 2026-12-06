@@ -150,7 +150,7 @@ def render_lane(site: Path, projection: Path, build: Path, lane: str) -> None:
         _require_history_pages(output / "history", source_history)
         _legacy_redirects(output, "history")
         base_path = urlsplit(base).path
-        audit_navigation(output, base_path)
+        audit_navigation(output, base_path, lane)
         audit_chapters(
             data,
             output,
@@ -185,7 +185,7 @@ def _lane_configuration(project: Path, lane: str, content: Path) -> str:
         if (content / page).is_file():
             text += (
                 f'\n[[menu.main]]\n  name = "{title}"\n'
-                f'  pageRef = "/{route}"\n  weight = {weight}\n'
+                f'  pageRef = "/{route}/"\n  weight = {weight}\n'
             )
     if lane == "test":
         text = text.replace('home = ["HTML", "RSS", "JSON"]', 'home = ["HTML"]')
