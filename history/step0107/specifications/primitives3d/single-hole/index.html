@@ -278,8 +278,8 @@ hole_simple from cbpf import Box, Hole, Vector model = Box(60, 40, 10, name=&#34
   </button>
 </div>
 </div>
-<p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d9d503a05281b7ac4a011c5f49c17fc66fbb4ec4/step0107/examples/hole_simple/model.sc" target="_blank" rel="noopener">Native model</a> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d9d503a05281b7ac4a011c5f49c17fc66fbb4ec4/step0107/examples/hole_simple/verification.json" target="_blank" rel="noopener">Geometry verification</a></p>
-<p><img src="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/d9d503a05281b7ac4a011c5f49c17fc66fbb4ec4/step0107/examples/hole_simple/preview.png" alt="Native model preview"  loading="lazy" /></p>
+<p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a2d64f44c582ef466edc5e461bf0bf82b2f1a344/step0107/examples/hole_simple/model.sc" target="_blank" rel="noopener">Native model</a> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a2d64f44c582ef466edc5e461bf0bf82b2f1a344/step0107/examples/hole_simple/verification.json" target="_blank" rel="noopener">Geometry verification</a></p>
+<p><img src="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/a2d64f44c582ef466edc5e461bf0bf82b2f1a344/step0107/examples/hole_simple/preview.png" alt="Native model preview"  loading="lazy" /></p>
 <h2 data-hextra-search-id="expected-behavior">Expected behavior<span class="hx:absolute hx:-mt-20" id="expected-behavior"></span>
     <a href="#expected-behavior" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><table>
 	<thead>
@@ -325,7 +325,7 @@ hole_simple from cbpf import Box, Hole, Vector model = Box(60, 40, 10, name=&#34
     <p><a href="../../../api/">Standalone API Reference</a></p>
 <h2 data-hextra-search-id="api-definition">API definition<span class="hx:absolute hx:-mt-20" id="api-definition"></span>
     <a href="#api-definition" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>Snapshot: <strong>step0107</strong></p>
-<p>Qualified source: <code>47cf4a836464a4d84a43a7142f562cfa38b67a5d</code></p>
+<p>Qualified source: <code>a333080c69ab2d7494b94ed2b002dc193010d5c9</code></p>
 <p>Qualification: <strong>passed</strong></p>
 <h3 data-hextra-search-id="primitives-3d">Primitives 3D<span class="hx:absolute hx:-mt-20" id="primitives-3d"></span>
     <a href="#primitives-3d" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><h4 data-hextra-search-id="primitives3d-hole">Hole<span class="hx:absolute hx:-mt-20" id="primitives3d-hole"></span>
@@ -457,10 +457,10 @@ hole_simple from cbpf import Box, Hole, Vector model = Box(60, 40, 10, name=&#34
 	</tbody>
 </table>
 <ul>
-<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d9d503a05281b7ac4a011c5f49c17fc66fbb4ec4/step0107/examples/hole_simple/ir.json" target="_blank" rel="noopener">Ir Evidence</a></li>
-<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d9d503a05281b7ac4a011c5f49c17fc66fbb4ec4/step0107/examples/hole_simple/execution.json" target="_blank" rel="noopener">Execution Evidence</a></li>
-<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d9d503a05281b7ac4a011c5f49c17fc66fbb4ec4/step0107/examples/hole_simple/verification.json" target="_blank" rel="noopener">Verification Evidence</a></li>
-<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d9d503a05281b7ac4a011c5f49c17fc66fbb4ec4/step0107/api-examples/primitives3d.hole/1.json" target="_blank" rel="noopener">Example 1 Ir</a></li>
+<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a2d64f44c582ef466edc5e461bf0bf82b2f1a344/step0107/examples/hole_simple/ir.json" target="_blank" rel="noopener">Ir Evidence</a></li>
+<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a2d64f44c582ef466edc5e461bf0bf82b2f1a344/step0107/examples/hole_simple/execution.json" target="_blank" rel="noopener">Execution Evidence</a></li>
+<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a2d64f44c582ef466edc5e461bf0bf82b2f1a344/step0107/examples/hole_simple/verification.json" target="_blank" rel="noopener">Verification Evidence</a></li>
+<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a2d64f44c582ef466edc5e461bf0bf82b2f1a344/step0107/api-examples/primitives3d.hole/1.json" target="_blank" rel="noopener">Example 1 Ir</a></li>
 </ul>
 <h4 data-hextra-search-id="primitives3d-counterbore-hole">CounterboreHole<span class="hx:absolute hx:-mt-20" id="primitives3d-counterbore-hole"></span>
     <a href="#primitives3d-counterbore-hole" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p>Create a cylindrical head recess above the drill. A hole is a target-dependent operation, not a standalone solid. Place the entry and apply using + to the receiving body. Absolute entry must lie on its actual surface. Specify exactly one of each radius/diameter pair. Omit depth and through_all for a through-all hole, or specify through_all=True. A blind hole needs a positive depth.</p>
@@ -612,10 +612,10 @@ hole_simple from cbpf import Box, Hole, Vector model = Box(60, 40, 10, name=&#34
 	</tbody>
 </table>
 <ul>
-<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d9d503a05281b7ac4a011c5f49c17fc66fbb4ec4/step0107/examples/hole_counterbore/ir.json" target="_blank" rel="noopener">Ir Evidence</a></li>
-<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d9d503a05281b7ac4a011c5f49c17fc66fbb4ec4/step0107/examples/hole_counterbore/execution.json" target="_blank" rel="noopener">Execution Evidence</a></li>
-<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d9d503a05281b7ac4a011c5f49c17fc66fbb4ec4/step0107/examples/hole_counterbore/verification.json" target="_blank" rel="noopener">Verification Evidence</a></li>
-<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d9d503a05281b7ac4a011c5f49c17fc66fbb4ec4/step0107/api-examples/primitives3d.counterbore-hole/1.json" target="_blank" rel="noopener">Example 1 Ir</a></li>
+<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a2d64f44c582ef466edc5e461bf0bf82b2f1a344/step0107/examples/hole_counterbore/ir.json" target="_blank" rel="noopener">Ir Evidence</a></li>
+<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a2d64f44c582ef466edc5e461bf0bf82b2f1a344/step0107/examples/hole_counterbore/execution.json" target="_blank" rel="noopener">Execution Evidence</a></li>
+<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a2d64f44c582ef466edc5e461bf0bf82b2f1a344/step0107/examples/hole_counterbore/verification.json" target="_blank" rel="noopener">Verification Evidence</a></li>
+<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a2d64f44c582ef466edc5e461bf0bf82b2f1a344/step0107/api-examples/primitives3d.counterbore-hole/1.json" target="_blank" rel="noopener">Example 1 Ir</a></li>
 </ul>
 <h4 data-hextra-search-id="primitives3d-countersink-hole">CountersinkHole<span class="hx:absolute hx:-mt-20" id="primitives3d-countersink-hole"></span>
     <a href="#primitives3d-countersink-hole" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p>Create a conical head recess above the drill. A hole is a target-dependent operation, not a standalone solid. Place the entry and apply using + to the receiving body. Absolute entry must lie on its actual surface. Specify exactly one of each radius/diameter pair. Omit depth and through_all for a through-all hole, or specify through_all=True. A blind hole needs a positive depth.</p>
@@ -767,10 +767,10 @@ hole_simple from cbpf import Box, Hole, Vector model = Box(60, 40, 10, name=&#34
 	</tbody>
 </table>
 <ul>
-<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d9d503a05281b7ac4a011c5f49c17fc66fbb4ec4/step0107/examples/hole_countersink/ir.json" target="_blank" rel="noopener">Ir Evidence</a></li>
-<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d9d503a05281b7ac4a011c5f49c17fc66fbb4ec4/step0107/examples/hole_countersink/execution.json" target="_blank" rel="noopener">Execution Evidence</a></li>
-<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d9d503a05281b7ac4a011c5f49c17fc66fbb4ec4/step0107/examples/hole_countersink/verification.json" target="_blank" rel="noopener">Verification Evidence</a></li>
-<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d9d503a05281b7ac4a011c5f49c17fc66fbb4ec4/step0107/api-examples/primitives3d.countersink-hole/1.json" target="_blank" rel="noopener">Example 1 Ir</a></li>
+<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a2d64f44c582ef466edc5e461bf0bf82b2f1a344/step0107/examples/hole_countersink/ir.json" target="_blank" rel="noopener">Ir Evidence</a></li>
+<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a2d64f44c582ef466edc5e461bf0bf82b2f1a344/step0107/examples/hole_countersink/execution.json" target="_blank" rel="noopener">Execution Evidence</a></li>
+<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a2d64f44c582ef466edc5e461bf0bf82b2f1a344/step0107/examples/hole_countersink/verification.json" target="_blank" rel="noopener">Verification Evidence</a></li>
+<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a2d64f44c582ef466edc5e461bf0bf82b2f1a344/step0107/api-examples/primitives3d.countersink-hole/1.json" target="_blank" rel="noopener">Example 1 Ir</a></li>
 </ul>
 <h4 data-hextra-search-id="primitives3d-threaded-hole">ThreadedHole<span class="hx:absolute hx:-mt-20" id="primitives3d-threaded-hole"></span>
     <a href="#primitives3d-threaded-hole" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p>Create a native tapped hole; cosmetic unless modeled. A hole is a target-dependent operation, not a standalone solid. Place the entry and apply using + to the receiving body. Absolute entry must lie on its actual surface. Specify exactly one of each radius/diameter pair, or omit both for the standard drill. Omit depth and through_all for a through-all hole, or specify through_all=True. A blind hole needs a positive depth.</p>
@@ -936,10 +936,10 @@ hole_simple from cbpf import Box, Hole, Vector model = Box(60, 40, 10, name=&#34
 	</tbody>
 </table>
 <ul>
-<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d9d503a05281b7ac4a011c5f49c17fc66fbb4ec4/step0107/examples/hole_threaded/ir.json" target="_blank" rel="noopener">Ir Evidence</a></li>
-<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d9d503a05281b7ac4a011c5f49c17fc66fbb4ec4/step0107/examples/hole_threaded/execution.json" target="_blank" rel="noopener">Execution Evidence</a></li>
-<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d9d503a05281b7ac4a011c5f49c17fc66fbb4ec4/step0107/examples/hole_threaded/verification.json" target="_blank" rel="noopener">Verification Evidence</a></li>
-<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d9d503a05281b7ac4a011c5f49c17fc66fbb4ec4/step0107/api-examples/primitives3d.threaded-hole/1.json" target="_blank" rel="noopener">Example 1 Ir</a></li>
+<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a2d64f44c582ef466edc5e461bf0bf82b2f1a344/step0107/examples/hole_threaded/ir.json" target="_blank" rel="noopener">Ir Evidence</a></li>
+<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a2d64f44c582ef466edc5e461bf0bf82b2f1a344/step0107/examples/hole_threaded/execution.json" target="_blank" rel="noopener">Execution Evidence</a></li>
+<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a2d64f44c582ef466edc5e461bf0bf82b2f1a344/step0107/examples/hole_threaded/verification.json" target="_blank" rel="noopener">Verification Evidence</a></li>
+<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a2d64f44c582ef466edc5e461bf0bf82b2f1a344/step0107/api-examples/primitives3d.threaded-hole/1.json" target="_blank" rel="noopener">Example 1 Ir</a></li>
 </ul>
 <h4 data-hextra-search-id="primitives3d-hole-at">at<span class="hx:absolute hx:-mt-20" id="primitives3d-hole-at"></span>
     <a href="#primitives3d-hole-at" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p>Return a placed hole operation at the XYZ point in receiver-owner coordinates. The point must lie on the actual receiving surface. When direction is omitted, the CAD backend resolves the inward surface normal. Native through-all depth starts at this entry. Initial inferred-direction execution requires one actual planar face interior. Missing or ambiguous edge/corner entries fail explicitly. Native saved-design edits retain original coordinate expressions; Forge&rsquo;s initial query guard is not rerun by independent CAD edits.</p>
@@ -1054,10 +1054,10 @@ hole_simple from cbpf import Box, Hole, Vector model = Box(60, 40, 10, name=&#34
 	</tbody>
 </table>
 <ul>
-<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d9d503a05281b7ac4a011c5f49c17fc66fbb4ec4/step0107/examples/hole_simple/ir.json" target="_blank" rel="noopener">Ir Evidence</a></li>
-<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d9d503a05281b7ac4a011c5f49c17fc66fbb4ec4/step0107/examples/hole_simple/execution.json" target="_blank" rel="noopener">Execution Evidence</a></li>
-<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d9d503a05281b7ac4a011c5f49c17fc66fbb4ec4/step0107/examples/hole_simple/verification.json" target="_blank" rel="noopener">Verification Evidence</a></li>
-<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d9d503a05281b7ac4a011c5f49c17fc66fbb4ec4/step0107/api-examples/primitives3d.hole-at/1.json" target="_blank" rel="noopener">Example 1 Ir</a></li>
+<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a2d64f44c582ef466edc5e461bf0bf82b2f1a344/step0107/examples/hole_simple/ir.json" target="_blank" rel="noopener">Ir Evidence</a></li>
+<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a2d64f44c582ef466edc5e461bf0bf82b2f1a344/step0107/examples/hole_simple/execution.json" target="_blank" rel="noopener">Execution Evidence</a></li>
+<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a2d64f44c582ef466edc5e461bf0bf82b2f1a344/step0107/examples/hole_simple/verification.json" target="_blank" rel="noopener">Verification Evidence</a></li>
+<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a2d64f44c582ef466edc5e461bf0bf82b2f1a344/step0107/api-examples/primitives3d.hole-at/1.json" target="_blank" rel="noopener">Example 1 Ir</a></li>
 </ul>
 <h4 data-hextra-search-id="primitives3d-hole-on">on<span class="hx:absolute hx:-mt-20" id="primitives3d-hole-on"></span>
     <a href="#primitives3d-hole-on" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p>Select the exact receiver&rsquo;s Face, or its unambiguous cardinal datum. Offsets x and y are local to the attached native face sketch. By default drill into the face; an explicit direction is passed to the native single hole. The sketch point follows upstream face and parameter changes. A local TOP datum on a composed receiver selects the unique highest outward planar support in its authored local direction, as observed by the backend. Explicit Face selection still requires a unique normal match. Equal-height highest faces, missing support and different receiver snapshots are rejected. Independent sketches on Plane.XY support local top and bottom after positive or negative extrusion. The selected outward cap determines the inward drilling direction, not the sign of the extrusion. A bottom face has reversed local Y relative to XY; use y=-world_y for a matching point on an unshifted XY extrusion. Other extrusion planes and general rotated local references remain unqualified. Keep the placed Hole in a variable to use it directly as a pattern source.</p>
@@ -1218,11 +1218,11 @@ hole_simple from cbpf import Box, Hole, Vector model = Box(60, 40, 10, name=&#34
 	</tbody>
 </table>
 <ul>
-<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d9d503a05281b7ac4a011c5f49c17fc66fbb4ec4/step0107/examples/hole_face/ir.json" target="_blank" rel="noopener">Ir Evidence</a></li>
-<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d9d503a05281b7ac4a011c5f49c17fc66fbb4ec4/step0107/examples/hole_face/execution.json" target="_blank" rel="noopener">Execution Evidence</a></li>
-<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d9d503a05281b7ac4a011c5f49c17fc66fbb4ec4/step0107/examples/hole_face/verification.json" target="_blank" rel="noopener">Verification Evidence</a></li>
-<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d9d503a05281b7ac4a011c5f49c17fc66fbb4ec4/step0107/api-examples/primitives3d.hole-on/1.json" target="_blank" rel="noopener">Example 1 Ir</a></li>
-<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d9d503a05281b7ac4a011c5f49c17fc66fbb4ec4/step0107/api-examples/primitives3d.hole-on/2.json" target="_blank" rel="noopener">Example 2 Ir</a></li>
+<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a2d64f44c582ef466edc5e461bf0bf82b2f1a344/step0107/examples/hole_face/ir.json" target="_blank" rel="noopener">Ir Evidence</a></li>
+<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a2d64f44c582ef466edc5e461bf0bf82b2f1a344/step0107/examples/hole_face/execution.json" target="_blank" rel="noopener">Execution Evidence</a></li>
+<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a2d64f44c582ef466edc5e461bf0bf82b2f1a344/step0107/examples/hole_face/verification.json" target="_blank" rel="noopener">Verification Evidence</a></li>
+<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a2d64f44c582ef466edc5e461bf0bf82b2f1a344/step0107/api-examples/primitives3d.hole-on/1.json" target="_blank" rel="noopener">Example 1 Ir</a></li>
+<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a2d64f44c582ef466edc5e461bf0bf82b2f1a344/step0107/api-examples/primitives3d.hole-on/2.json" target="_blank" rel="noopener">Example 2 Ir</a></li>
 </ul>
 
   </div>
@@ -1253,7 +1253,7 @@ hole_simple from cbpf import Box, Hole, Vector model = Box(60, 40, 10, name=&#34
 <h2 data-hextra-search-id="verification-evidence">Verification evidence<span class="hx:absolute hx:-mt-20" id="verification-evidence"></span>
     <a href="#verification-evidence" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p><strong>22 verification obligations</strong> · 7 functional specifications · 5 backend specifications</p>
 <p>Snapshot: <strong>step0107</strong> · Qualification: <strong>passed</strong></p>
-<p>Qualified source: <code>47cf4a836464a4d84a43a7142f562cfa38b67a5d</code></p>
+<p>Qualified source: <code>a333080c69ab2d7494b94ed2b002dc193010d5c9</code></p>
 <p>Expand a check to see its acceptance criteria, test implementation and observed cases. A declared test is not evidence that it passed or that its assertions are sufficient.</p>
 <p>Native runtime: solidcraft-cli 0.54.1.</p>
 <p><a href="../../verification-matrix/">Full verification matrix</a></p>
@@ -1272,7 +1272,7 @@ hole_simple from cbpf import Box, Hole, Vector model = Box(60, 40, 10, name=&#34
 <p>Verification ID: <code>VER-DRILL-PLAN</code></p>
 <p>Verifies: <a href="#spec-drill-apply"><code>SPEC-DRILL-APPLY</code></a>, <a href="#spec-drill-extent"><code>SPEC-DRILL-EXTENT</code></a>, <a href="#bks-sc-drill-wire"><code>BKS-SC-DRILL-WIRE</code></a></p>
 <p>Owner: unit.legacy</p>
-<p>Test: <strong><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/47cf4a836464a4d84a43a7142f562cfa38b67a5d/tests/unit/test_hole.py#L31" target="_blank" rel="noopener">TEST-DRILL-PLAN</a></strong></p>
+<p>Test: <strong><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a333080c69ab2d7494b94ed2b002dc193010d5c9/tests/unit/test_hole.py#L31" target="_blank" rel="noopener">TEST-DRILL-PLAN</a></strong></p>
 <table>
 	<thead>
 			<tr>
@@ -1283,11 +1283,11 @@ hole_simple from cbpf import Box, Hole, Vector model = Box(60, 40, 10, name=&#34
 	<tbody>
 			<tr>
 					<td>tests/unit/test_hole.py::test_native_hole_plan[4]</td>
-					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d9d503a05281b7ac4a011c5f49c17fc66fbb4ec4/step0107/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a2d64f44c582ef466edc5e461bf0bf82b2f1a344/step0107/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
 			</tr>
 			<tr>
 					<td>tests/unit/test_hole.py::test_native_hole_plan[None]</td>
-					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d9d503a05281b7ac4a011c5f49c17fc66fbb4ec4/step0107/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a2d64f44c582ef466edc5e461bf0bf82b2f1a344/step0107/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
 			</tr>
 	</tbody>
 </table>
@@ -1310,7 +1310,7 @@ hole_simple from cbpf import Box, Hole, Vector model = Box(60, 40, 10, name=&#34
 <p>Verification ID: <code>VER-DRILL-PARAMETER</code></p>
 <p>Verifies: <a href="#spec-drill-edit"><code>SPEC-DRILL-EDIT</code></a>, <a href="#bks-sc-drill-pattern"><code>BKS-SC-DRILL-PATTERN</code></a></p>
 <p>Owner: unit.legacy</p>
-<p>Test: <strong><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/47cf4a836464a4d84a43a7142f562cfa38b67a5d/tests/unit/test_hole.py#L53" target="_blank" rel="noopener">TEST-DRILL-PARAMETER</a></strong></p>
+<p>Test: <strong><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a333080c69ab2d7494b94ed2b002dc193010d5c9/tests/unit/test_hole.py#L53" target="_blank" rel="noopener">TEST-DRILL-PARAMETER</a></strong></p>
 <table>
 	<thead>
 			<tr>
@@ -1321,7 +1321,7 @@ hole_simple from cbpf import Box, Hole, Vector model = Box(60, 40, 10, name=&#34
 	<tbody>
 			<tr>
 					<td>tests/unit/test_hole.py::test_parameter_and_named_hole</td>
-					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d9d503a05281b7ac4a011c5f49c17fc66fbb4ec4/step0107/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a2d64f44c582ef466edc5e461bf0bf82b2f1a344/step0107/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
 			</tr>
 	</tbody>
 </table>
@@ -1344,7 +1344,7 @@ hole_simple from cbpf import Box, Hole, Vector model = Box(60, 40, 10, name=&#34
 <p>Verification ID: <code>VER-DRILL-BAD-DIAMETER</code></p>
 <p>Verifies: <a href="#spec-drill-size"><code>SPEC-DRILL-SIZE</code></a></p>
 <p>Owner: unit.legacy</p>
-<p>Test: <strong><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/47cf4a836464a4d84a43a7142f562cfa38b67a5d/tests/unit/test_hole.py#L69" target="_blank" rel="noopener">TEST-DRILL-BAD-DIAMETER</a></strong></p>
+<p>Test: <strong><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a333080c69ab2d7494b94ed2b002dc193010d5c9/tests/unit/test_hole.py#L69" target="_blank" rel="noopener">TEST-DRILL-BAD-DIAMETER</a></strong></p>
 <table>
 	<thead>
 			<tr>
@@ -1355,15 +1355,15 @@ hole_simple from cbpf import Box, Hole, Vector model = Box(60, 40, 10, name=&#34
 	<tbody>
 			<tr>
 					<td>tests/unit/test_hole.py::test_invalid_hole_diameter[-1]</td>
-					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d9d503a05281b7ac4a011c5f49c17fc66fbb4ec4/step0107/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a2d64f44c582ef466edc5e461bf0bf82b2f1a344/step0107/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
 			</tr>
 			<tr>
 					<td>tests/unit/test_hole.py::test_invalid_hole_diameter[0]</td>
-					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d9d503a05281b7ac4a011c5f49c17fc66fbb4ec4/step0107/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a2d64f44c582ef466edc5e461bf0bf82b2f1a344/step0107/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
 			</tr>
 			<tr>
 					<td>tests/unit/test_hole.py::test_invalid_hole_diameter[True]</td>
-					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d9d503a05281b7ac4a011c5f49c17fc66fbb4ec4/step0107/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a2d64f44c582ef466edc5e461bf0bf82b2f1a344/step0107/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
 			</tr>
 	</tbody>
 </table>
@@ -1386,7 +1386,7 @@ hole_simple from cbpf import Box, Hole, Vector model = Box(60, 40, 10, name=&#34
 <p>Verification ID: <code>VER-DRILL-PLACEMENT</code></p>
 <p>Verifies: <a href="#spec-drill-apply"><code>SPEC-DRILL-APPLY</code></a>, <a href="#spec-drill-entry"><code>SPEC-DRILL-ENTRY</code></a>, <a href="#bks-sc-drill-wire"><code>BKS-SC-DRILL-WIRE</code></a></p>
 <p>Owner: unit.legacy</p>
-<p>Test: <strong><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/47cf4a836464a4d84a43a7142f562cfa38b67a5d/tests/unit/test_hole.py#L75" target="_blank" rel="noopener">TEST-DRILL-PLACEMENT</a></strong></p>
+<p>Test: <strong><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a333080c69ab2d7494b94ed2b002dc193010d5c9/tests/unit/test_hole.py#L75" target="_blank" rel="noopener">TEST-DRILL-PLACEMENT</a></strong></p>
 <table>
 	<thead>
 			<tr>
@@ -1397,7 +1397,7 @@ hole_simple from cbpf import Box, Hole, Vector model = Box(60, 40, 10, name=&#34
 	<tbody>
 			<tr>
 					<td>tests/unit/test_hole.py::test_hole_requires_placement_but_direction_can_be_unresolved</td>
-					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d9d503a05281b7ac4a011c5f49c17fc66fbb4ec4/step0107/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a2d64f44c582ef466edc5e461bf0bf82b2f1a344/step0107/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
 			</tr>
 	</tbody>
 </table>
@@ -1420,7 +1420,7 @@ hole_simple from cbpf import Box, Hole, Vector model = Box(60, 40, 10, name=&#34
 <p>Verification ID: <code>VER-DRILL-OPTIONS</code></p>
 <p>Verifies: <a href="#spec-drill-options"><code>SPEC-DRILL-OPTIONS</code></a>, <a href="#bks-sc-drill-wire"><code>BKS-SC-DRILL-WIRE</code></a></p>
 <p>Owner: unit.legacy</p>
-<p>Test: <strong><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/47cf4a836464a4d84a43a7142f562cfa38b67a5d/tests/unit/test_hole.py#L108" target="_blank" rel="noopener">TEST-DRILL-OPTIONS</a></strong></p>
+<p>Test: <strong><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a333080c69ab2d7494b94ed2b002dc193010d5c9/tests/unit/test_hole.py#L108" target="_blank" rel="noopener">TEST-DRILL-OPTIONS</a></strong></p>
 <table>
 	<thead>
 			<tr>
@@ -1431,15 +1431,15 @@ hole_simple from cbpf import Box, Hole, Vector model = Box(60, 40, 10, name=&#34
 	<tbody>
 			<tr>
 					<td>tests/unit/test_hole.py::test_native_hole_options[hole0-expected0]</td>
-					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d9d503a05281b7ac4a011c5f49c17fc66fbb4ec4/step0107/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a2d64f44c582ef466edc5e461bf0bf82b2f1a344/step0107/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
 			</tr>
 			<tr>
 					<td>tests/unit/test_hole.py::test_native_hole_options[hole1-expected1]</td>
-					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d9d503a05281b7ac4a011c5f49c17fc66fbb4ec4/step0107/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a2d64f44c582ef466edc5e461bf0bf82b2f1a344/step0107/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
 			</tr>
 			<tr>
 					<td>tests/unit/test_hole.py::test_native_hole_options[hole2-expected2]</td>
-					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d9d503a05281b7ac4a011c5f49c17fc66fbb4ec4/step0107/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a2d64f44c582ef466edc5e461bf0bf82b2f1a344/step0107/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
 			</tr>
 	</tbody>
 </table>
@@ -1462,7 +1462,7 @@ hole_simple from cbpf import Box, Hole, Vector model = Box(60, 40, 10, name=&#34
 <p>Verification ID: <code>VER-DRILL-FACE-OWNER</code></p>
 <p>Verifies: <a href="#spec-drill-face"><code>SPEC-DRILL-FACE</code></a></p>
 <p>Owner: unit.legacy</p>
-<p>Test: <strong><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/47cf4a836464a4d84a43a7142f562cfa38b67a5d/tests/unit/test_hole.py#L118" target="_blank" rel="noopener">TEST-DRILL-FACE-OWNER</a></strong></p>
+<p>Test: <strong><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a333080c69ab2d7494b94ed2b002dc193010d5c9/tests/unit/test_hole.py#L118" target="_blank" rel="noopener">TEST-DRILL-FACE-OWNER</a></strong></p>
 <table>
 	<thead>
 			<tr>
@@ -1473,7 +1473,7 @@ hole_simple from cbpf import Box, Hole, Vector model = Box(60, 40, 10, name=&#34
 	<tbody>
 			<tr>
 					<td>tests/unit/test_hole.py::test_face_hole_receiver_identity</td>
-					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d9d503a05281b7ac4a011c5f49c17fc66fbb4ec4/step0107/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a2d64f44c582ef466edc5e461bf0bf82b2f1a344/step0107/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
 			</tr>
 	</tbody>
 </table>
@@ -1496,7 +1496,7 @@ hole_simple from cbpf import Box, Hole, Vector model = Box(60, 40, 10, name=&#34
 <p>Verification ID: <code>VER-DRILL-RADIUS</code></p>
 <p>Verifies: <a href="#spec-drill-size"><code>SPEC-DRILL-SIZE</code></a>, <a href="#spec-drill-edit"><code>SPEC-DRILL-EDIT</code></a></p>
 <p>Owner: unit.legacy</p>
-<p>Test: <strong><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/47cf4a836464a4d84a43a7142f562cfa38b67a5d/tests/unit/test_hole.py#L129" target="_blank" rel="noopener">TEST-DRILL-RADIUS</a></strong></p>
+<p>Test: <strong><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a333080c69ab2d7494b94ed2b002dc193010d5c9/tests/unit/test_hole.py#L129" target="_blank" rel="noopener">TEST-DRILL-RADIUS</a></strong></p>
 <table>
 	<thead>
 			<tr>
@@ -1507,7 +1507,7 @@ hole_simple from cbpf import Box, Hole, Vector model = Box(60, 40, 10, name=&#34
 	<tbody>
 			<tr>
 					<td>tests/unit/test_hole.py::test_radius_alternatives_and_symbolic_identity</td>
-					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d9d503a05281b7ac4a011c5f49c17fc66fbb4ec4/step0107/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a2d64f44c582ef466edc5e461bf0bf82b2f1a344/step0107/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
 			</tr>
 	</tbody>
 </table>
@@ -1530,7 +1530,7 @@ hole_simple from cbpf import Box, Hole, Vector model = Box(60, 40, 10, name=&#34
 <p>Verification ID: <code>VER-DRILL-BAD-SIZE</code></p>
 <p>Verifies: <a href="#spec-drill-size"><code>SPEC-DRILL-SIZE</code></a></p>
 <p>Owner: unit.legacy</p>
-<p>Test: <strong><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/47cf4a836464a4d84a43a7142f562cfa38b67a5d/tests/unit/test_hole.py#L167" target="_blank" rel="noopener">TEST-DRILL-BAD-SIZE</a></strong></p>
+<p>Test: <strong><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a333080c69ab2d7494b94ed2b002dc193010d5c9/tests/unit/test_hole.py#L167" target="_blank" rel="noopener">TEST-DRILL-BAD-SIZE</a></strong></p>
 <table>
 	<thead>
 			<tr>
@@ -1541,31 +1541,31 @@ hole_simple from cbpf import Box, Hole, Vector model = Box(60, 40, 10, name=&#34
 	<tbody>
 			<tr>
 					<td>tests/unit/test_hole.py::test_invalid_radius_alternatives[CounterboreHole-kwargs3]</td>
-					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d9d503a05281b7ac4a011c5f49c17fc66fbb4ec4/step0107/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a2d64f44c582ef466edc5e461bf0bf82b2f1a344/step0107/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
 			</tr>
 			<tr>
 					<td>tests/unit/test_hole.py::test_invalid_radius_alternatives[CounterboreHole-kwargs4]</td>
-					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d9d503a05281b7ac4a011c5f49c17fc66fbb4ec4/step0107/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a2d64f44c582ef466edc5e461bf0bf82b2f1a344/step0107/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
 			</tr>
 			<tr>
 					<td>tests/unit/test_hole.py::test_invalid_radius_alternatives[CountersinkHole-kwargs5]</td>
-					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d9d503a05281b7ac4a011c5f49c17fc66fbb4ec4/step0107/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a2d64f44c582ef466edc5e461bf0bf82b2f1a344/step0107/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
 			</tr>
 			<tr>
 					<td>tests/unit/test_hole.py::test_invalid_radius_alternatives[Hole-kwargs0]</td>
-					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d9d503a05281b7ac4a011c5f49c17fc66fbb4ec4/step0107/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a2d64f44c582ef466edc5e461bf0bf82b2f1a344/step0107/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
 			</tr>
 			<tr>
 					<td>tests/unit/test_hole.py::test_invalid_radius_alternatives[Hole-kwargs1]</td>
-					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d9d503a05281b7ac4a011c5f49c17fc66fbb4ec4/step0107/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a2d64f44c582ef466edc5e461bf0bf82b2f1a344/step0107/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
 			</tr>
 			<tr>
 					<td>tests/unit/test_hole.py::test_invalid_radius_alternatives[Hole-kwargs2]</td>
-					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d9d503a05281b7ac4a011c5f49c17fc66fbb4ec4/step0107/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a2d64f44c582ef466edc5e461bf0bf82b2f1a344/step0107/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
 			</tr>
 			<tr>
 					<td>tests/unit/test_hole.py::test_invalid_radius_alternatives[ThreadedHole-kwargs6]</td>
-					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d9d503a05281b7ac4a011c5f49c17fc66fbb4ec4/step0107/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a2d64f44c582ef466edc5e461bf0bf82b2f1a344/step0107/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
 			</tr>
 	</tbody>
 </table>
@@ -1588,7 +1588,7 @@ hole_simple from cbpf import Box, Hole, Vector model = Box(60, 40, 10, name=&#34
 <p>Verification ID: <code>VER-DRILL-AFTER-FILLET</code></p>
 <p>Verifies: <a href="#spec-drill-apply"><code>SPEC-DRILL-APPLY</code></a>, <a href="#spec-drill-face"><code>SPEC-DRILL-FACE</code></a></p>
 <p>Owner: unit.legacy</p>
-<p>Test: <strong><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/47cf4a836464a4d84a43a7142f562cfa38b67a5d/tests/unit/test_hole.py#L173" target="_blank" rel="noopener">TEST-DRILL-AFTER-FILLET</a></strong></p>
+<p>Test: <strong><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a333080c69ab2d7494b94ed2b002dc193010d5c9/tests/unit/test_hole.py#L173" target="_blank" rel="noopener">TEST-DRILL-AFTER-FILLET</a></strong></p>
 <table>
 	<thead>
 			<tr>
@@ -1599,7 +1599,7 @@ hole_simple from cbpf import Box, Hole, Vector model = Box(60, 40, 10, name=&#34
 	<tbody>
 			<tr>
 					<td>tests/unit/test_hole.py::test_hole_application_after_fillet_preserves_exact_receiver</td>
-					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d9d503a05281b7ac4a011c5f49c17fc66fbb4ec4/step0107/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a2d64f44c582ef466edc5e461bf0bf82b2f1a344/step0107/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
 			</tr>
 	</tbody>
 </table>
@@ -1622,7 +1622,7 @@ hole_simple from cbpf import Box, Hole, Vector model = Box(60, 40, 10, name=&#34
 <p>Verification ID: <code>VER-DRILL-API-OWNER</code></p>
 <p>Verifies: <a href="#spec-drill-apply"><code>SPEC-DRILL-APPLY</code></a></p>
 <p>Owner: unit.legacy</p>
-<p>Test: <strong><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/47cf4a836464a4d84a43a7142f562cfa38b67a5d/tests/unit/test_hole.py#L189" target="_blank" rel="noopener">TEST-DRILL-API-OWNER</a></strong></p>
+<p>Test: <strong><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a333080c69ab2d7494b94ed2b002dc193010d5c9/tests/unit/test_hole.py#L189" target="_blank" rel="noopener">TEST-DRILL-API-OWNER</a></strong></p>
 <table>
 	<thead>
 			<tr>
@@ -1633,7 +1633,7 @@ hole_simple from cbpf import Box, Hole, Vector model = Box(60, 40, 10, name=&#34
 	<tbody>
 			<tr>
 					<td>tests/unit/test_hole.py::test_hole_family_is_owned_by_primitives3d</td>
-					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d9d503a05281b7ac4a011c5f49c17fc66fbb4ec4/step0107/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a2d64f44c582ef466edc5e461bf0bf82b2f1a344/step0107/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
 			</tr>
 	</tbody>
 </table>
@@ -1656,7 +1656,7 @@ hole_simple from cbpf import Box, Hole, Vector model = Box(60, 40, 10, name=&#34
 <p>Verification ID: <code>VER-DRILL-EXTENT</code></p>
 <p>Verifies: <a href="#spec-drill-extent"><code>SPEC-DRILL-EXTENT</code></a></p>
 <p>Owner: unit.legacy</p>
-<p>Test: <strong><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/47cf4a836464a4d84a43a7142f562cfa38b67a5d/tests/unit/test_hole.py#L207" target="_blank" rel="noopener">TEST-DRILL-EXTENT</a></strong></p>
+<p>Test: <strong><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a333080c69ab2d7494b94ed2b002dc193010d5c9/tests/unit/test_hole.py#L207" target="_blank" rel="noopener">TEST-DRILL-EXTENT</a></strong></p>
 <table>
 	<thead>
 			<tr>
@@ -1667,19 +1667,19 @@ hole_simple from cbpf import Box, Hole, Vector model = Box(60, 40, 10, name=&#34
 	<tbody>
 			<tr>
 					<td>tests/unit/test_hole.py::test_extent_contract_across_hole_family[CounterboreHole-options1]</td>
-					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d9d503a05281b7ac4a011c5f49c17fc66fbb4ec4/step0107/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a2d64f44c582ef466edc5e461bf0bf82b2f1a344/step0107/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
 			</tr>
 			<tr>
 					<td>tests/unit/test_hole.py::test_extent_contract_across_hole_family[CountersinkHole-options2]</td>
-					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d9d503a05281b7ac4a011c5f49c17fc66fbb4ec4/step0107/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a2d64f44c582ef466edc5e461bf0bf82b2f1a344/step0107/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
 			</tr>
 			<tr>
 					<td>tests/unit/test_hole.py::test_extent_contract_across_hole_family[Hole-options0]</td>
-					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d9d503a05281b7ac4a011c5f49c17fc66fbb4ec4/step0107/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a2d64f44c582ef466edc5e461bf0bf82b2f1a344/step0107/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
 			</tr>
 			<tr>
 					<td>tests/unit/test_hole.py::test_extent_contract_across_hole_family[ThreadedHole-options3]</td>
-					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d9d503a05281b7ac4a011c5f49c17fc66fbb4ec4/step0107/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a2d64f44c582ef466edc5e461bf0bf82b2f1a344/step0107/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
 			</tr>
 	</tbody>
 </table>
@@ -1702,7 +1702,7 @@ hole_simple from cbpf import Box, Hole, Vector model = Box(60, 40, 10, name=&#34
 <p>Verification ID: <code>VER-DRILL-ENTRY-INTERIOR</code></p>
 <p>Verifies: <a href="#bks-sc-drill-guard"><code>BKS-SC-DRILL-GUARD</code></a></p>
 <p>Owner: unit.backend</p>
-<p>Test: <strong><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/47cf4a836464a4d84a43a7142f562cfa38b67a5d/tests/unit/backend/test_hole_entry.py#L10" target="_blank" rel="noopener">TEST-DRILL-ENTRY-INTERIOR</a></strong></p>
+<p>Test: <strong><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a333080c69ab2d7494b94ed2b002dc193010d5c9/tests/unit/backend/test_hole_entry.py#L10" target="_blank" rel="noopener">TEST-DRILL-ENTRY-INTERIOR</a></strong></p>
 <table>
 	<thead>
 			<tr>
@@ -1713,7 +1713,7 @@ hole_simple from cbpf import Box, Hole, Vector model = Box(60, 40, 10, name=&#34
 	<tbody>
 			<tr>
 					<td>tests/unit/backend/test_hole_entry.py::test_native_entry_requires_observed_face_interior</td>
-					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d9d503a05281b7ac4a011c5f49c17fc66fbb4ec4/step0107/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a2d64f44c582ef466edc5e461bf0bf82b2f1a344/step0107/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
 			</tr>
 	</tbody>
 </table>
@@ -1736,7 +1736,7 @@ hole_simple from cbpf import Box, Hole, Vector model = Box(60, 40, 10, name=&#34
 <p>Verification ID: <code>VER-DRILL-ENTRY-MISSING</code></p>
 <p>Verifies: <a href="#bks-sc-drill-guard"><code>BKS-SC-DRILL-GUARD</code></a></p>
 <p>Owner: unit.backend</p>
-<p>Test: <strong><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/47cf4a836464a4d84a43a7142f562cfa38b67a5d/tests/unit/backend/test_hole_entry.py#L33" target="_blank" rel="noopener">TEST-DRILL-ENTRY-MISSING</a></strong></p>
+<p>Test: <strong><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a333080c69ab2d7494b94ed2b002dc193010d5c9/tests/unit/backend/test_hole_entry.py#L33" target="_blank" rel="noopener">TEST-DRILL-ENTRY-MISSING</a></strong></p>
 <table>
 	<thead>
 			<tr>
@@ -1747,7 +1747,7 @@ hole_simple from cbpf import Box, Hole, Vector model = Box(60, 40, 10, name=&#34
 	<tbody>
 			<tr>
 					<td>tests/unit/backend/test_hole_entry.py::test_native_entry_rejects_missing_actual_intersection</td>
-					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d9d503a05281b7ac4a011c5f49c17fc66fbb4ec4/step0107/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a2d64f44c582ef466edc5e461bf0bf82b2f1a344/step0107/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
 			</tr>
 	</tbody>
 </table>
@@ -1770,7 +1770,7 @@ hole_simple from cbpf import Box, Hole, Vector model = Box(60, 40, 10, name=&#34
 <p>Verification ID: <code>VER-DRILL-ENTRY-RAYS</code></p>
 <p>Verifies: <a href="#bks-sc-drill-guard"><code>BKS-SC-DRILL-GUARD</code></a></p>
 <p>Owner: unit.backend</p>
-<p>Test: <strong><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/47cf4a836464a4d84a43a7142f562cfa38b67a5d/tests/unit/backend/test_hole_entry.py#L50" target="_blank" rel="noopener">TEST-DRILL-ENTRY-RAYS</a></strong></p>
+<p>Test: <strong><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a333080c69ab2d7494b94ed2b002dc193010d5c9/tests/unit/backend/test_hole_entry.py#L50" target="_blank" rel="noopener">TEST-DRILL-ENTRY-RAYS</a></strong></p>
 <table>
 	<thead>
 			<tr>
@@ -1781,7 +1781,7 @@ hole_simple from cbpf import Box, Hole, Vector model = Box(60, 40, 10, name=&#34
 	<tbody>
 			<tr>
 					<td>tests/unit/backend/test_hole_entry.py::test_entry_rays_only_use_observed_planes_at_requested_point</td>
-					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d9d503a05281b7ac4a011c5f49c17fc66fbb4ec4/step0107/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a2d64f44c582ef466edc5e461bf0bf82b2f1a344/step0107/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
 			</tr>
 	</tbody>
 </table>
@@ -1804,7 +1804,7 @@ hole_simple from cbpf import Box, Hole, Vector model = Box(60, 40, 10, name=&#34
 <p>Verification ID: <code>VER-DRILL-NORMAL-NATIVE</code></p>
 <p>Verifies: <a href="#spec-drill-entry"><code>SPEC-DRILL-ENTRY</code></a>, <a href="#bks-sc-drill-guard"><code>BKS-SC-DRILL-GUARD</code></a>, <a href="#bks-sc-drill-wire"><code>BKS-SC-DRILL-WIRE</code></a></p>
 <p>Owner: integration.forge</p>
-<p>Test: <strong><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/47cf4a836464a4d84a43a7142f562cfa38b67a5d/tests/integration/forge/test_hole_inferred_direction_native.py#L16" target="_blank" rel="noopener">TEST-DRILL-NORMAL-NATIVE</a></strong></p>
+<p>Test: <strong><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a333080c69ab2d7494b94ed2b002dc193010d5c9/tests/integration/forge/test_hole_inferred_direction_native.py#L16" target="_blank" rel="noopener">TEST-DRILL-NORMAL-NATIVE</a></strong></p>
 <table>
 	<thead>
 			<tr>
@@ -1815,19 +1815,19 @@ hole_simple from cbpf import Box, Hole, Vector model = Box(60, 40, 10, name=&#34
 	<tbody>
 			<tr>
 					<td>tests/integration/forge/test_hole_inferred_direction_native.py::test_inward_native_normal[0-entry0]</td>
-					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d9d503a05281b7ac4a011c5f49c17fc66fbb4ec4/step0107/native-workers/worker-3/tests/backend.xml" target="_blank" rel="noopener">passed</a></td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a2d64f44c582ef466edc5e461bf0bf82b2f1a344/step0107/native-workers/worker-3/tests/backend.xml" target="_blank" rel="noopener">passed</a></td>
 			</tr>
 			<tr>
 					<td>tests/integration/forge/test_hole_inferred_direction_native.py::test_inward_native_normal[0-entry1]</td>
-					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d9d503a05281b7ac4a011c5f49c17fc66fbb4ec4/step0107/native-workers/worker-3/tests/backend.xml" target="_blank" rel="noopener">passed</a></td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a2d64f44c582ef466edc5e461bf0bf82b2f1a344/step0107/native-workers/worker-3/tests/backend.xml" target="_blank" rel="noopener">passed</a></td>
 			</tr>
 			<tr>
 					<td>tests/integration/forge/test_hole_inferred_direction_native.py::test_inward_native_normal[90-entry2]</td>
-					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d9d503a05281b7ac4a011c5f49c17fc66fbb4ec4/step0107/native-workers/worker-3/tests/backend.xml" target="_blank" rel="noopener">passed</a></td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a2d64f44c582ef466edc5e461bf0bf82b2f1a344/step0107/native-workers/worker-3/tests/backend.xml" target="_blank" rel="noopener">passed</a></td>
 			</tr>
 			<tr>
 					<td>tests/integration/forge/test_hole_inferred_direction_native.py::test_inward_native_normal[90-entry3]</td>
-					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d9d503a05281b7ac4a011c5f49c17fc66fbb4ec4/step0107/native-workers/worker-3/tests/backend.xml" target="_blank" rel="noopener">passed</a></td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a2d64f44c582ef466edc5e461bf0bf82b2f1a344/step0107/native-workers/worker-3/tests/backend.xml" target="_blank" rel="noopener">passed</a></td>
 			</tr>
 	</tbody>
 </table>
@@ -1850,7 +1850,7 @@ hole_simple from cbpf import Box, Hole, Vector model = Box(60, 40, 10, name=&#34
 <p>Verification ID: <code>VER-DRILL-BAD-ENTRY-NATIVE</code></p>
 <p>Verifies: <a href="#spec-drill-entry"><code>SPEC-DRILL-ENTRY</code></a>, <a href="#bks-sc-drill-guard"><code>BKS-SC-DRILL-GUARD</code></a></p>
 <p>Owner: integration.forge</p>
-<p>Test: <strong><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/47cf4a836464a4d84a43a7142f562cfa38b67a5d/tests/integration/forge/test_hole_inferred_direction_native.py#L39" target="_blank" rel="noopener">TEST-DRILL-BAD-ENTRY-NATIVE</a></strong></p>
+<p>Test: <strong><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a333080c69ab2d7494b94ed2b002dc193010d5c9/tests/integration/forge/test_hole_inferred_direction_native.py#L39" target="_blank" rel="noopener">TEST-DRILL-BAD-ENTRY-NATIVE</a></strong></p>
 <table>
 	<thead>
 			<tr>
@@ -1861,15 +1861,15 @@ hole_simple from cbpf import Box, Hole, Vector model = Box(60, 40, 10, name=&#34
 	<tbody>
 			<tr>
 					<td>tests/integration/forge/test_hole_inferred_direction_native.py::test_undefined_or_ambiguous_native_normal_fails_closed[entry0]</td>
-					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d9d503a05281b7ac4a011c5f49c17fc66fbb4ec4/step0107/native-workers/worker-3/tests/backend.xml" target="_blank" rel="noopener">passed</a></td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a2d64f44c582ef466edc5e461bf0bf82b2f1a344/step0107/native-workers/worker-3/tests/backend.xml" target="_blank" rel="noopener">passed</a></td>
 			</tr>
 			<tr>
 					<td>tests/integration/forge/test_hole_inferred_direction_native.py::test_undefined_or_ambiguous_native_normal_fails_closed[entry1]</td>
-					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d9d503a05281b7ac4a011c5f49c17fc66fbb4ec4/step0107/native-workers/worker-3/tests/backend.xml" target="_blank" rel="noopener">passed</a></td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a2d64f44c582ef466edc5e461bf0bf82b2f1a344/step0107/native-workers/worker-3/tests/backend.xml" target="_blank" rel="noopener">passed</a></td>
 			</tr>
 			<tr>
 					<td>tests/integration/forge/test_hole_inferred_direction_native.py::test_undefined_or_ambiguous_native_normal_fails_closed[entry2]</td>
-					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d9d503a05281b7ac4a011c5f49c17fc66fbb4ec4/step0107/native-workers/worker-3/tests/backend.xml" target="_blank" rel="noopener">passed</a></td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a2d64f44c582ef466edc5e461bf0bf82b2f1a344/step0107/native-workers/worker-3/tests/backend.xml" target="_blank" rel="noopener">passed</a></td>
 			</tr>
 	</tbody>
 </table>
@@ -1892,7 +1892,7 @@ hole_simple from cbpf import Box, Hole, Vector model = Box(60, 40, 10, name=&#34
 <p>Verification ID: <code>VER-DRILL-ABSOLUTE-EDIT</code></p>
 <p>Verifies: <a href="#spec-drill-edit"><code>SPEC-DRILL-EDIT</code></a>, <a href="#bks-sc-drill-edit"><code>BKS-SC-DRILL-EDIT</code></a></p>
 <p>Owner: integration.forge</p>
-<p>Test: <strong><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/47cf4a836464a4d84a43a7142f562cfa38b67a5d/tests/integration/forge/test_hole_inferred_direction_native.py#L58" target="_blank" rel="noopener">TEST-DRILL-ABSOLUTE-EDIT</a></strong></p>
+<p>Test: <strong><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a333080c69ab2d7494b94ed2b002dc193010d5c9/tests/integration/forge/test_hole_inferred_direction_native.py#L58" target="_blank" rel="noopener">TEST-DRILL-ABSOLUTE-EDIT</a></strong></p>
 <table>
 	<thead>
 			<tr>
@@ -1903,7 +1903,7 @@ hole_simple from cbpf import Box, Hole, Vector model = Box(60, 40, 10, name=&#34
 	<tbody>
 			<tr>
 					<td>tests/integration/forge/test_hole_inferred_direction_native.py::test_symbolic_absolute_entry_keeps_native_expression_after_reopen</td>
-					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d9d503a05281b7ac4a011c5f49c17fc66fbb4ec4/step0107/native-workers/worker-3/tests/backend.xml" target="_blank" rel="noopener">passed</a></td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a2d64f44c582ef466edc5e461bf0bf82b2f1a344/step0107/native-workers/worker-3/tests/backend.xml" target="_blank" rel="noopener">passed</a></td>
 			</tr>
 	</tbody>
 </table>
@@ -1926,7 +1926,7 @@ hole_simple from cbpf import Box, Hole, Vector model = Box(60, 40, 10, name=&#34
 <p>Verification ID: <code>VER-DRILL-DEPTH-EDIT</code></p>
 <p>Verifies: <a href="#spec-drill-extent"><code>SPEC-DRILL-EXTENT</code></a>, <a href="#spec-drill-edit"><code>SPEC-DRILL-EDIT</code></a>, <a href="#bks-sc-drill-edit"><code>BKS-SC-DRILL-EDIT</code></a></p>
 <p>Owner: integration.forge</p>
-<p>Test: <strong><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/47cf4a836464a4d84a43a7142f562cfa38b67a5d/tests/integration/forge/test_hole_native.py#L18" target="_blank" rel="noopener">TEST-DRILL-DEPTH-EDIT</a></strong></p>
+<p>Test: <strong><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a333080c69ab2d7494b94ed2b002dc193010d5c9/tests/integration/forge/test_hole_native.py#L18" target="_blank" rel="noopener">TEST-DRILL-DEPTH-EDIT</a></strong></p>
 <table>
 	<thead>
 			<tr>
@@ -1937,11 +1937,11 @@ hole_simple from cbpf import Box, Hole, Vector model = Box(60, 40, 10, name=&#34
 	<tbody>
 			<tr>
 					<td>tests/integration/forge/test_hole_native.py::test_native_hole[4]</td>
-					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d9d503a05281b7ac4a011c5f49c17fc66fbb4ec4/step0107/native-workers/worker-1/tests/backend.xml" target="_blank" rel="noopener">passed</a></td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a2d64f44c582ef466edc5e461bf0bf82b2f1a344/step0107/native-workers/worker-1/tests/backend.xml" target="_blank" rel="noopener">passed</a></td>
 			</tr>
 			<tr>
 					<td>tests/integration/forge/test_hole_native.py::test_native_hole[None]</td>
-					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d9d503a05281b7ac4a011c5f49c17fc66fbb4ec4/step0107/native-workers/worker-1/tests/backend.xml" target="_blank" rel="noopener">passed</a></td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a2d64f44c582ef466edc5e461bf0bf82b2f1a344/step0107/native-workers/worker-1/tests/backend.xml" target="_blank" rel="noopener">passed</a></td>
 			</tr>
 	</tbody>
 </table>
@@ -1964,7 +1964,7 @@ hole_simple from cbpf import Box, Hole, Vector model = Box(60, 40, 10, name=&#34
 <p>Verification ID: <code>VER-DRILL-VARIANTS</code></p>
 <p>Verifies: <a href="#spec-drill-options"><code>SPEC-DRILL-OPTIONS</code></a>, <a href="#bks-sc-drill-geometry"><code>BKS-SC-DRILL-GEOMETRY</code></a></p>
 <p>Owner: integration.forge</p>
-<p>Test: <strong><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/47cf4a836464a4d84a43a7142f562cfa38b67a5d/tests/integration/forge/test_hole_native.py#L58" target="_blank" rel="noopener">TEST-DRILL-VARIANTS</a></strong></p>
+<p>Test: <strong><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a333080c69ab2d7494b94ed2b002dc193010d5c9/tests/integration/forge/test_hole_native.py#L58" target="_blank" rel="noopener">TEST-DRILL-VARIANTS</a></strong></p>
 <table>
 	<thead>
 			<tr>
@@ -1975,23 +1975,23 @@ hole_simple from cbpf import Box, Hole, Vector model = Box(60, 40, 10, name=&#34
 	<tbody>
 			<tr>
 					<td>tests/integration/forge/test_hole_native.py::test_native_hole_variants[counterbore]</td>
-					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d9d503a05281b7ac4a011c5f49c17fc66fbb4ec4/step0107/native-workers/worker-1/tests/backend.xml" target="_blank" rel="noopener">passed</a></td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a2d64f44c582ef466edc5e461bf0bf82b2f1a344/step0107/native-workers/worker-1/tests/backend.xml" target="_blank" rel="noopener">passed</a></td>
 			</tr>
 			<tr>
 					<td>tests/integration/forge/test_hole_native.py::test_native_hole_variants[countersink]</td>
-					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d9d503a05281b7ac4a011c5f49c17fc66fbb4ec4/step0107/native-workers/worker-1/tests/backend.xml" target="_blank" rel="noopener">passed</a></td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a2d64f44c582ef466edc5e461bf0bf82b2f1a344/step0107/native-workers/worker-1/tests/backend.xml" target="_blank" rel="noopener">passed</a></td>
 			</tr>
 			<tr>
 					<td>tests/integration/forge/test_hole_native.py::test_native_hole_variants[face]</td>
-					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d9d503a05281b7ac4a011c5f49c17fc66fbb4ec4/step0107/native-workers/worker-1/tests/backend.xml" target="_blank" rel="noopener">passed</a></td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a2d64f44c582ef466edc5e461bf0bf82b2f1a344/step0107/native-workers/worker-1/tests/backend.xml" target="_blank" rel="noopener">passed</a></td>
 			</tr>
 			<tr>
 					<td>tests/integration/forge/test_hole_native.py::test_native_hole_variants[simple]</td>
-					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d9d503a05281b7ac4a011c5f49c17fc66fbb4ec4/step0107/native-workers/worker-1/tests/backend.xml" target="_blank" rel="noopener">passed</a></td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a2d64f44c582ef466edc5e461bf0bf82b2f1a344/step0107/native-workers/worker-1/tests/backend.xml" target="_blank" rel="noopener">passed</a></td>
 			</tr>
 			<tr>
 					<td>tests/integration/forge/test_hole_native.py::test_native_hole_variants[threaded]</td>
-					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d9d503a05281b7ac4a011c5f49c17fc66fbb4ec4/step0107/native-workers/worker-1/tests/backend.xml" target="_blank" rel="noopener">passed</a></td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a2d64f44c582ef466edc5e461bf0bf82b2f1a344/step0107/native-workers/worker-1/tests/backend.xml" target="_blank" rel="noopener">passed</a></td>
 			</tr>
 	</tbody>
 </table>
@@ -2014,7 +2014,7 @@ hole_simple from cbpf import Box, Hole, Vector model = Box(60, 40, 10, name=&#34
 <p>Verification ID: <code>VER-DRILL-FACE-EDIT</code></p>
 <p>Verifies: <a href="#spec-drill-face"><code>SPEC-DRILL-FACE</code></a>, <a href="#spec-drill-edit"><code>SPEC-DRILL-EDIT</code></a>, <a href="#bks-sc-drill-edit"><code>BKS-SC-DRILL-EDIT</code></a></p>
 <p>Owner: integration.forge</p>
-<p>Test: <strong><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/47cf4a836464a4d84a43a7142f562cfa38b67a5d/tests/integration/forge/test_hole_native.py#L105" target="_blank" rel="noopener">TEST-DRILL-FACE-EDIT</a></strong></p>
+<p>Test: <strong><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a333080c69ab2d7494b94ed2b002dc193010d5c9/tests/integration/forge/test_hole_native.py#L105" target="_blank" rel="noopener">TEST-DRILL-FACE-EDIT</a></strong></p>
 <table>
 	<thead>
 			<tr>
@@ -2025,7 +2025,7 @@ hole_simple from cbpf import Box, Hole, Vector model = Box(60, 40, 10, name=&#34
 	<tbody>
 			<tr>
 					<td>tests/integration/forge/test_hole_native.py::test_face_hole_follows_upstream_height</td>
-					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d9d503a05281b7ac4a011c5f49c17fc66fbb4ec4/step0107/native-workers/worker-1/tests/backend.xml" target="_blank" rel="noopener">passed</a></td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a2d64f44c582ef466edc5e461bf0bf82b2f1a344/step0107/native-workers/worker-1/tests/backend.xml" target="_blank" rel="noopener">passed</a></td>
 			</tr>
 	</tbody>
 </table>
@@ -2048,7 +2048,7 @@ hole_simple from cbpf import Box, Hole, Vector model = Box(60, 40, 10, name=&#34
 <p>Verification ID: <code>VER-DRILL-PATTERN</code></p>
 <p>Verifies: <a href="#bks-sc-drill-pattern"><code>BKS-SC-DRILL-PATTERN</code></a></p>
 <p>Owner: integration.forge</p>
-<p>Test: <strong><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/47cf4a836464a4d84a43a7142f562cfa38b67a5d/tests/integration/forge/test_hole_native.py#L130" target="_blank" rel="noopener">TEST-DRILL-PATTERN</a></strong></p>
+<p>Test: <strong><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a333080c69ab2d7494b94ed2b002dc193010d5c9/tests/integration/forge/test_hole_native.py#L130" target="_blank" rel="noopener">TEST-DRILL-PATTERN</a></strong></p>
 <table>
 	<thead>
 			<tr>
@@ -2059,11 +2059,11 @@ hole_simple from cbpf import Box, Hole, Vector model = Box(60, 40, 10, name=&#34
 	<tbody>
 			<tr>
 					<td>tests/integration/forge/test_hole_native.py::test_named_hole_pattern[absolute]</td>
-					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d9d503a05281b7ac4a011c5f49c17fc66fbb4ec4/step0107/native-workers/worker-1/tests/backend.xml" target="_blank" rel="noopener">passed</a></td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a2d64f44c582ef466edc5e461bf0bf82b2f1a344/step0107/native-workers/worker-1/tests/backend.xml" target="_blank" rel="noopener">passed</a></td>
 			</tr>
 			<tr>
 					<td>tests/integration/forge/test_hole_native.py::test_named_hole_pattern[face]</td>
-					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d9d503a05281b7ac4a011c5f49c17fc66fbb4ec4/step0107/native-workers/worker-1/tests/backend.xml" target="_blank" rel="noopener">passed</a></td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a2d64f44c582ef466edc5e461bf0bf82b2f1a344/step0107/native-workers/worker-1/tests/backend.xml" target="_blank" rel="noopener">passed</a></td>
 			</tr>
 	</tbody>
 </table>
@@ -2086,7 +2086,7 @@ hole_simple from cbpf import Box, Hole, Vector model = Box(60, 40, 10, name=&#34
 <p>Verification ID: <code>VER-DRILL-TARGET-NATIVE</code></p>
 <p>Verifies: <a href="#spec-drill-face"><code>SPEC-DRILL-FACE</code></a>, <a href="#bks-sc-drill-geometry"><code>BKS-SC-DRILL-GEOMETRY</code></a></p>
 <p>Owner: integration.forge</p>
-<p>Test: <strong><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/47cf4a836464a4d84a43a7142f562cfa38b67a5d/tests/integration/forge/test_hole_native.py#L165" target="_blank" rel="noopener">TEST-DRILL-TARGET-NATIVE</a></strong></p>
+<p>Test: <strong><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a333080c69ab2d7494b94ed2b002dc193010d5c9/tests/integration/forge/test_hole_native.py#L165" target="_blank" rel="noopener">TEST-DRILL-TARGET-NATIVE</a></strong></p>
 <table>
 	<thead>
 			<tr>
@@ -2097,7 +2097,7 @@ hole_simple from cbpf import Box, Hole, Vector model = Box(60, 40, 10, name=&#34
 	<tbody>
 			<tr>
 					<td>tests/integration/forge/test_hole_native.py::test_rotated_face_hole_and_independent_target</td>
-					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d9d503a05281b7ac4a011c5f49c17fc66fbb4ec4/step0107/native-workers/worker-1/tests/backend.xml" target="_blank" rel="noopener">passed</a></td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a2d64f44c582ef466edc5e461bf0bf82b2f1a344/step0107/native-workers/worker-1/tests/backend.xml" target="_blank" rel="noopener">passed</a></td>
 			</tr>
 	</tbody>
 </table>

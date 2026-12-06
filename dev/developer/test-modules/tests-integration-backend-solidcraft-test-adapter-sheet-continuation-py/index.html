@@ -9,60 +9,35 @@
 <link rel="apple-touch-icon" href="/lib.py.cad.cbpf/apple-touch-icon.png" sizes="180x180" />
 <link fetchpriority="low" href="/lib.py.cad.cbpf/site.webmanifest" rel="manifest" />
 <title>tests/integration/backend/solidcraft/test_adapter_sheet_continuation.py – CBPF</title>
-  <meta name="description" content="Source-only developer context — b29278723014aaa49770007cd24e77b1e1189d6d (step0107). Declarations are not test results.
+  <meta name="description" content="Source-only developer context — e000430ca2d09bab4a9fbc8486f034812392b6e0 (step0107). Declarations are not test results.
+Exact documentation projection manifest.
 Published qualification baseline — step0107 · bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0. Historical evidence only; not qualification of the developer source above. Manifest · Observed verification · Selective test evidence index.
+Relative raw paths in the copied evidence records resolve against the exact original build revision, not the documentation branch.
 Test catalog
 Authoritative test module
-Native sheet history from neutral intent with independent saved-edit geometry.
-Static source definitions only; fixtures, helper assertions, generated cases and runtime results require inspection of the original source or reports.
-test_adapter_fold_saved_edits backend · primary · documented · Source
-TEST-SC-SHEET-FOLD-EDIT
-Given: A rectangular sheet, a fixed left side and an exact fold line. When: Fold, reopen, edit angle and (for the sketch) line location and depth. Then: The formed body and independent flat and bend geometry follow the edits. Arguments: line_kind, native_case, native_session, native_query
-Decorators pytest.mark.parametrize(&#39;line_kind&#39;, [&#39;fixed&#39;, &#39;sketch&#39;]) pytest.mark.verifies(&#39;VER-SC-SHEET-FOLD-EDIT&#39;, id=&#39;TEST-SC-SHEET-FOLD-EDIT&#39;) Direct assertion expressions Line 55: sum((c[&#39;command&#39;] == &#39;sheet.manage_rules&#39; for c in commands)) == 1 Line 56: not any((c[&#39;command&#39;] == &#39;solid.extrude&#39; for c in commands)) Line 58: fold[&#39;body&#39;] == &#39;Sheet&#39; Line 59: fold[&#39;angle&#39;] == &#39;angle_deg&#39; Line 61: fold[&#39;points&#39;] == [[20, -20, 0], [20, 20, 0]] Line 63: isinstance(fold[&#39;sketch&#39;], int) and fold[&#39;curve&#39;] Line 64: &#39;points&#39; not in fold VER-SC-SHEET-FOLD-EDIT — Native fixed and associative fold with independent saved edits. One exact receiver and one rule, no synthetic solid. Formed bounds, volume, flat size and bend allowance match independent geometry. Saved angle and sketch-line edits remain associative. Observed execution No matching observed cases for this source revision and test identity." /><link rel="canonical" href="https://brainboxemb.github.io/lib.py.cad.cbpf/dev/developer/test-modules/tests-integration-backend-solidcraft-test-adapter-sheet-continuation-py/" itemprop="url" />
+Native sheet history from neutral intent with independent saved-edit geometry." /><link rel="canonical" href="https://brainboxemb.github.io/lib.py.cad.cbpf/dev/developer/test-modules/tests-integration-backend-solidcraft-test-adapter-sheet-continuation-py/" itemprop="url" />
 
 <meta property="og:title" content="tests/integration/backend/solidcraft/test_adapter_sheet_continuation.py">
 <meta
   property="og:description"
   content="
     
-      Source-only developer context — b29278723014aaa49770007cd24e77b1e1189d6d (step0107). Declarations are not test results.
+      Source-only developer context — e000430ca2d09bab4a9fbc8486f034812392b6e0 (step0107). Declarations are not test results.
 
 
+Exact documentation projection manifest.
 
 
 Published qualification baseline — step0107 · bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0.
 Historical evidence only; not qualification of the developer source above.
 Manifest · Observed verification · Selective test evidence index.
+Relative raw paths in the copied evidence records resolve against the exact original build revision, not the documentation branch.
 
 
 Test catalog
 
 Authoritative test module
 Native sheet history from neutral intent with independent saved-edit geometry.
-Static source definitions only; fixtures, helper assertions, generated cases and runtime results require inspection of the original source or reports.
-
-
-test_adapter_fold_saved_edits
-backend · primary · documented · Source
-TEST-SC-SHEET-FOLD-EDIT
-Given: A rectangular sheet, a fixed left side and an exact fold line.
-When: Fold, reopen, edit angle and (for the sketch) line location and depth.
-Then: The formed body and independent flat and bend geometry follow the edits.
-Arguments: line_kind, native_case, native_session, native_query
-Decoratorspytest.mark.parametrize(&#39;line_kind&#39;, [&#39;fixed&#39;, &#39;sketch&#39;])
-pytest.mark.verifies(&#39;VER-SC-SHEET-FOLD-EDIT&#39;, id=&#39;TEST-SC-SHEET-FOLD-EDIT&#39;)
-
-Direct assertion expressionsLine 55: sum((c[&#39;command&#39;] == &#39;sheet.manage_rules&#39; for c in commands)) == 1Line 56: not any((c[&#39;command&#39;] == &#39;solid.extrude&#39; for c in commands))Line 58: fold[&#39;body&#39;] == &#39;Sheet&#39;Line 59: fold[&#39;angle&#39;] == &#39;angle_deg&#39;Line 61: fold[&#39;points&#39;] == [[20, -20, 0], [20, 20, 0]]Line 63: isinstance(fold[&#39;sketch&#39;], int) and fold[&#39;curve&#39;]Line 64: &#39;points&#39; not in fold
-VER-SC-SHEET-FOLD-EDIT — Native fixed and associative fold with independent saved edits.One exact receiver and one rule, no synthetic solid.Formed bounds, volume, flat size and bend allowance match independent geometry.Saved angle and sketch-line edits remain associative.
-
-
-
-  
-  
-
-Observed execution
-No matching observed cases for this source revision and test identity.
-
     
   ">
 <meta
@@ -76,29 +51,23 @@ No matching observed cases for this source revision and test identity.
 
 
 	<meta itemprop="name" content="tests/integration/backend/solidcraft/test_adapter_sheet_continuation.py">
-	<meta itemprop="description" content="Source-only developer context — b29278723014aaa49770007cd24e77b1e1189d6d (step0107). Declarations are not test results.
+	<meta itemprop="description" content="Source-only developer context — e000430ca2d09bab4a9fbc8486f034812392b6e0 (step0107). Declarations are not test results.
+Exact documentation projection manifest.
 Published qualification baseline — step0107 · bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0. Historical evidence only; not qualification of the developer source above. Manifest · Observed verification · Selective test evidence index.
+Relative raw paths in the copied evidence records resolve against the exact original build revision, not the documentation branch.
 Test catalog
 Authoritative test module
-Native sheet history from neutral intent with independent saved-edit geometry.
-Static source definitions only; fixtures, helper assertions, generated cases and runtime results require inspection of the original source or reports.
-test_adapter_fold_saved_edits backend · primary · documented · Source
-TEST-SC-SHEET-FOLD-EDIT
-Given: A rectangular sheet, a fixed left side and an exact fold line. When: Fold, reopen, edit angle and (for the sketch) line location and depth. Then: The formed body and independent flat and bend geometry follow the edits. Arguments: line_kind, native_case, native_session, native_query
-Decorators pytest.mark.parametrize(&#39;line_kind&#39;, [&#39;fixed&#39;, &#39;sketch&#39;]) pytest.mark.verifies(&#39;VER-SC-SHEET-FOLD-EDIT&#39;, id=&#39;TEST-SC-SHEET-FOLD-EDIT&#39;) Direct assertion expressions Line 55: sum((c[&#39;command&#39;] == &#39;sheet.manage_rules&#39; for c in commands)) == 1 Line 56: not any((c[&#39;command&#39;] == &#39;solid.extrude&#39; for c in commands)) Line 58: fold[&#39;body&#39;] == &#39;Sheet&#39; Line 59: fold[&#39;angle&#39;] == &#39;angle_deg&#39; Line 61: fold[&#39;points&#39;] == [[20, -20, 0], [20, 20, 0]] Line 63: isinstance(fold[&#39;sketch&#39;], int) and fold[&#39;curve&#39;] Line 64: &#39;points&#39; not in fold VER-SC-SHEET-FOLD-EDIT — Native fixed and associative fold with independent saved edits. One exact receiver and one rule, no synthetic solid. Formed bounds, volume, flat size and bend allowance match independent geometry. Saved angle and sketch-line edits remain associative. Observed execution No matching observed cases for this source revision and test identity.">
-	<meta itemprop="wordCount" content="752">
+Native sheet history from neutral intent with independent saved-edit geometry.">
+	<meta itemprop="wordCount" content="775">
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="tests/integration/backend/solidcraft/test_adapter_sheet_continuation.py">
-	<meta name="twitter:description" content="Source-only developer context — b29278723014aaa49770007cd24e77b1e1189d6d (step0107). Declarations are not test results.
+	<meta name="twitter:description" content="Source-only developer context — e000430ca2d09bab4a9fbc8486f034812392b6e0 (step0107). Declarations are not test results.
+Exact documentation projection manifest.
 Published qualification baseline — step0107 · bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0. Historical evidence only; not qualification of the developer source above. Manifest · Observed verification · Selective test evidence index.
+Relative raw paths in the copied evidence records resolve against the exact original build revision, not the documentation branch.
 Test catalog
 Authoritative test module
-Native sheet history from neutral intent with independent saved-edit geometry.
-Static source definitions only; fixtures, helper assertions, generated cases and runtime results require inspection of the original source or reports.
-test_adapter_fold_saved_edits backend · primary · documented · Source
-TEST-SC-SHEET-FOLD-EDIT
-Given: A rectangular sheet, a fixed left side and an exact fold line. When: Fold, reopen, edit angle and (for the sketch) line location and depth. Then: The formed body and independent flat and bend geometry follow the edits. Arguments: line_kind, native_case, native_session, native_query
-Decorators pytest.mark.parametrize(&#39;line_kind&#39;, [&#39;fixed&#39;, &#39;sketch&#39;]) pytest.mark.verifies(&#39;VER-SC-SHEET-FOLD-EDIT&#39;, id=&#39;TEST-SC-SHEET-FOLD-EDIT&#39;) Direct assertion expressions Line 55: sum((c[&#39;command&#39;] == &#39;sheet.manage_rules&#39; for c in commands)) == 1 Line 56: not any((c[&#39;command&#39;] == &#39;solid.extrude&#39; for c in commands)) Line 58: fold[&#39;body&#39;] == &#39;Sheet&#39; Line 59: fold[&#39;angle&#39;] == &#39;angle_deg&#39; Line 61: fold[&#39;points&#39;] == [[20, -20, 0], [20, 20, 0]] Line 63: isinstance(fold[&#39;sketch&#39;], int) and fold[&#39;curve&#39;] Line 64: &#39;points&#39; not in fold VER-SC-SHEET-FOLD-EDIT — Native fixed and associative fold with independent saved edits. One exact receiver and one rule, no synthetic solid. Formed bounds, volume, flat size and bend allowance match independent geometry. Saved angle and sketch-line edits remain associative. Observed execution No matching observed cases for this source revision and test identity.">
+Native sheet history from neutral intent with independent saved-edit geometry.">
 
     <link rel="preload" href="/lib.py.cad.cbpf/css/compiled/main.min.e7254c4c7bdb5dc78f04bda93c50a415b87e56653403b18a2ce7211b0df20d8c.css" as="style" integrity="sha256-5yVMTHvbXcePBL2pPFCkFbh&#43;VmU0A7GKLOchGw3yDYw=" />
     <link href="/lib.py.cad.cbpf/css/compiled/main.min.e7254c4c7bdb5dc78f04bda93c50a415b87e56653403b18a2ce7211b0df20d8c.css" rel="stylesheet" integrity="sha256-5yVMTHvbXcePBL2pPFCkFbh&#43;VmU0A7GKLOchGw3yDYw=" />
@@ -888,28 +857,14 @@ Decorators pytest.mark.parametrize(&#39;line_kind&#39;, [&#39;fixed&#39;, &#39;s
               <div class="hextra-sidebar-children hx:ltr:pr-0 hx:rtl:pl-0 hx:overflow-hidden">
         <ul class='hx:relative hx:flex hx:flex-col hx:gap-1 hx:before:absolute hx:before:inset-y-1 hx:before:w-px hx:before:bg-gray-200 hx:before:content-[""] hx:ltr:ml-3 hx:ltr:pl-3 hx:ltr:before:left-0 hx:rtl:mr-3 hx:rtl:pr-3 hx:rtl:before:right-0 hx:dark:before:bg-neutral-800'><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
     <a
-      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:ltr:pr-8 hx:rtl:pl-8 hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
       href="/lib.py.cad.cbpf/pr/steps/"
       
     >
       <span class="hx:min-w-0 [word-break:break-word]">PR steps</span>
     </a>
-      <button type="button" class="hextra-sidebar-collapsible-button hx:absolute hx:top-1/2 hx:-translate-y-1/2 hx:ltr:right-2 hx:rtl:left-2 hx:shrink-0 hx:cursor-pointer hx:p-0 hx:text-gray-500 hx:dark:text-neutral-400 hx:group-hover:text-gray-900 hx:dark:group-hover:text-gray-50 hx:group-data-[active=true]:text-primary-800 hx:group-data-[active=true]:dark:text-primary-600 hx:hextra-focus-visible-inset" aria-label="Toggle section" aria-expanded="false"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true" focusable="false" class="hx:h-[18px] hx:min-w-[18px] hx:rounded-xs hx:p-0.5 hx:hover:bg-gray-800/5 hx:dark:hover:bg-gray-100/5"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" class="hx:origin-center hx:transition-transform hx:rtl:-rotate-180"></path></svg></button>
-  </div>
-              <div class="hextra-sidebar-children hx:ltr:pr-0 hx:rtl:pl-0 hx:overflow-hidden">
-        <ul class='hx:relative hx:flex hx:flex-col hx:gap-1 hx:before:absolute hx:before:inset-y-1 hx:before:w-px hx:before:bg-gray-200 hx:before:content-[""] hx:ltr:ml-3 hx:ltr:pl-3 hx:ltr:before:left-0 hx:rtl:mr-3 hx:rtl:pr-3 hx:rtl:before:right-0 hx:dark:before:bg-neutral-800'><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
-    <a
-      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:ltr:pr-8 hx:rtl:pl-8 hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
-      href="/lib.py.cad.cbpf/pr/steps/step0107/"
-      
-    >
-      <span class="hx:min-w-0 [word-break:break-word]">step0107</span>
-    </a>
-      <button type="button" class="hextra-sidebar-collapsible-button hx:absolute hx:top-1/2 hx:-translate-y-1/2 hx:ltr:right-2 hx:rtl:left-2 hx:shrink-0 hx:cursor-pointer hx:p-0 hx:text-gray-500 hx:dark:text-neutral-400 hx:group-hover:text-gray-900 hx:dark:group-hover:text-gray-50 hx:group-data-[active=true]:text-primary-800 hx:group-data-[active=true]:dark:text-primary-600 hx:hextra-focus-visible-inset" aria-label="Toggle section" aria-expanded="false"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true" focusable="false" class="hx:h-[18px] hx:min-w-[18px] hx:rounded-xs hx:p-0.5 hx:hover:bg-gray-800/5 hx:dark:hover:bg-gray-100/5"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" class="hx:origin-center hx:transition-transform hx:rtl:-rotate-180"></path></svg></button>
   </div>
               
-            </li></ul>
-      </div>
             </li></ul>
       </div>
             </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
@@ -1467,92 +1422,14 @@ Decorators pytest.mark.parametrize(&#39;line_kind&#39;, [&#39;fixed&#39;, &#39;s
   </div><div class="hextra-sidebar-children hx:ltr:pr-0 hx:rtl:pl-0 hx:overflow-hidden">
         <ul class='hx:relative hx:flex hx:flex-col hx:gap-1 hx:before:absolute hx:before:inset-y-1 hx:before:w-px hx:before:bg-gray-200 hx:before:content-[""] hx:ltr:ml-3 hx:ltr:pl-3 hx:ltr:before:left-0 hx:rtl:mr-3 hx:rtl:pr-3 hx:rtl:before:right-0 hx:dark:before:bg-neutral-800'><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
     <a
-      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:ltr:pr-8 hx:rtl:pl-8 hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
       href="/lib.py.cad.cbpf/pr/steps/"
       
     >
       <span class="hx:min-w-0 [word-break:break-word]">PR steps</span>
     </a>
-      <button type="button" class="hextra-sidebar-collapsible-button hx:absolute hx:top-1/2 hx:-translate-y-1/2 hx:ltr:right-2 hx:rtl:left-2 hx:shrink-0 hx:cursor-pointer hx:p-0 hx:text-gray-500 hx:dark:text-neutral-400 hx:group-hover:text-gray-900 hx:dark:group-hover:text-gray-50 hx:group-data-[active=true]:text-primary-800 hx:group-data-[active=true]:dark:text-primary-600 hx:hextra-focus-visible-inset" aria-label="Toggle section" aria-expanded="false"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true" focusable="false" class="hx:h-[18px] hx:min-w-[18px] hx:rounded-xs hx:p-0.5 hx:hover:bg-gray-800/5 hx:dark:hover:bg-gray-100/5"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" class="hx:origin-center hx:transition-transform hx:rtl:-rotate-180"></path></svg></button>
-  </div>
-              <div class="hextra-sidebar-children hx:ltr:pr-0 hx:rtl:pl-0 hx:overflow-hidden">
-        <ul class='hx:relative hx:flex hx:flex-col hx:gap-1 hx:before:absolute hx:before:inset-y-1 hx:before:w-px hx:before:bg-gray-200 hx:before:content-[""] hx:ltr:ml-3 hx:ltr:pl-3 hx:ltr:before:left-0 hx:rtl:mr-3 hx:rtl:pr-3 hx:rtl:before:right-0 hx:dark:before:bg-neutral-800'><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
-    <a
-      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:ltr:pr-8 hx:rtl:pl-8 hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
-      href="/lib.py.cad.cbpf/pr/steps/step0107/"
-      
-    >
-      <span class="hx:min-w-0 [word-break:break-word]">step0107</span>
-    </a>
-      <button type="button" class="hextra-sidebar-collapsible-button hx:absolute hx:top-1/2 hx:-translate-y-1/2 hx:ltr:right-2 hx:rtl:left-2 hx:shrink-0 hx:cursor-pointer hx:p-0 hx:text-gray-500 hx:dark:text-neutral-400 hx:group-hover:text-gray-900 hx:dark:group-hover:text-gray-50 hx:group-data-[active=true]:text-primary-800 hx:group-data-[active=true]:dark:text-primary-600 hx:hextra-focus-visible-inset" aria-label="Toggle section" aria-expanded="false"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true" focusable="false" class="hx:h-[18px] hx:min-w-[18px] hx:rounded-xs hx:p-0.5 hx:hover:bg-gray-800/5 hx:dark:hover:bg-gray-100/5"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" class="hx:origin-center hx:transition-transform hx:rtl:-rotate-180"></path></svg></button>
-  </div>
-              <div class="hextra-sidebar-children hx:ltr:pr-0 hx:rtl:pl-0 hx:overflow-hidden">
-        <ul class='hx:relative hx:flex hx:flex-col hx:gap-1 hx:before:absolute hx:before:inset-y-1 hx:before:w-px hx:before:bg-gray-200 hx:before:content-[""] hx:ltr:ml-3 hx:ltr:pl-3 hx:ltr:before:left-0 hx:rtl:mr-3 hx:rtl:pr-3 hx:rtl:before:right-0 hx:dark:before:bg-neutral-800'><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
-    <a
-      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:ltr:pr-8 hx:rtl:pl-8 hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
-      href="/lib.py.cad.cbpf/pr/steps/step0107/api/"
-      
-    >
-      <span class="hx:min-w-0 [word-break:break-word]">API Reference</span>
-    </a>
-      <button type="button" class="hextra-sidebar-collapsible-button hx:absolute hx:top-1/2 hx:-translate-y-1/2 hx:ltr:right-2 hx:rtl:left-2 hx:shrink-0 hx:cursor-pointer hx:p-0 hx:text-gray-500 hx:dark:text-neutral-400 hx:group-hover:text-gray-900 hx:dark:group-hover:text-gray-50 hx:group-data-[active=true]:text-primary-800 hx:group-data-[active=true]:dark:text-primary-600 hx:hextra-focus-visible-inset" aria-label="Toggle section" aria-expanded="false"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true" focusable="false" class="hx:h-[18px] hx:min-w-[18px] hx:rounded-xs hx:p-0.5 hx:hover:bg-gray-800/5 hx:dark:hover:bg-gray-100/5"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" class="hx:origin-center hx:transition-transform hx:rtl:-rotate-180"></path></svg></button>
   </div>
               
-            </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
-    <a
-      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
-      href="/lib.py.cad.cbpf/pr/steps/step0107/cheatsheet/"
-      
-    >
-      <span class="hx:min-w-0 [word-break:break-word]">Cheatsheet</span>
-    </a>
-  </div>
-              
-            </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
-    <a
-      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
-      href="/lib.py.cad.cbpf/pr/steps/step0107/concepts/"
-      
-    >
-      <span class="hx:min-w-0 [word-break:break-word]">Developer Concepts</span>
-    </a>
-  </div>
-              
-            </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
-    <a
-      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
-      href="/lib.py.cad.cbpf/pr/steps/step0107/reference/"
-      
-    >
-      <span class="hx:min-w-0 [word-break:break-word]">Developer Reference</span>
-    </a>
-  </div>
-              
-            </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
-    <a
-      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
-      href="/lib.py.cad.cbpf/pr/steps/step0107/modeling-guide/"
-      
-    >
-      <span class="hx:min-w-0 [word-break:break-word]">Modeling Guide</span>
-    </a>
-  </div>
-              
-            </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
-    <a
-      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:ltr:pr-8 hx:rtl:pl-8 hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
-      href="/lib.py.cad.cbpf/pr/steps/step0107/specifications/"
-      
-    >
-      <span class="hx:min-w-0 [word-break:break-word]">Specifications</span>
-    </a>
-      <button type="button" class="hextra-sidebar-collapsible-button hx:absolute hx:top-1/2 hx:-translate-y-1/2 hx:ltr:right-2 hx:rtl:left-2 hx:shrink-0 hx:cursor-pointer hx:p-0 hx:text-gray-500 hx:dark:text-neutral-400 hx:group-hover:text-gray-900 hx:dark:group-hover:text-gray-50 hx:group-data-[active=true]:text-primary-800 hx:group-data-[active=true]:dark:text-primary-600 hx:hextra-focus-visible-inset" aria-label="Toggle section" aria-expanded="false"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true" focusable="false" class="hx:h-[18px] hx:min-w-[18px] hx:rounded-xs hx:p-0.5 hx:hover:bg-gray-800/5 hx:dark:hover:bg-gray-100/5"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" class="hx:origin-center hx:transition-transform hx:rtl:-rotate-180"></path></svg></button>
-  </div>
-              
-            </li></ul>
-      </div>
-            </li></ul>
-      </div>
             </li></ul>
       </div></li><li><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
     <a
@@ -1661,25 +1538,27 @@ Decorators pytest.mark.parametrize(&#39;line_kind&#39;, [&#39;fixed&#39;, &#39;s
 
 
 
-<p><strong>Source-only developer context</strong> — <code>b29278723014aaa49770007cd24e77b1e1189d6d</code> (step0107). Declarations are not test results.</p>
+<p><strong>Source-only developer context</strong> — <code>e000430ca2d09bab4a9fbc8486f034812392b6e0</code> (step0107). Declarations are not test results.</p>
 
 
+<p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e249c38f20d0413a173e75ea5f25939aad262ec3/manifest.json">Exact documentation projection manifest</a>.</p>
 
 
 <p><strong>Published qualification baseline</strong> — step0107 · <code>bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0</code>.
 Historical evidence only; not qualification of the developer source above.
-<a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0107/manifest.json">Manifest</a> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0107/tests/verification.json">Observed verification</a> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/agent/evidence/index.json">Selective test evidence index</a>.</p>
+<a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a407141e04ab200fd7ee5ce1dba27f178a04d04e/step0107/manifest.json">Manifest</a> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a407141e04ab200fd7ee5ce1dba27f178a04d04e/step0107/tests/verification.json">Observed verification</a> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e249c38f20d0413a173e75ea5f25939aad262ec3/agent/evidence/index.json">Selective test evidence index</a>.</p>
+<p>Relative raw paths in the copied evidence records resolve against the <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/tree/a407141e04ab200fd7ee5ce1dba27f178a04d04e">exact original build revision</a>, not the documentation branch.</p>
 
 
 <p><a href="../../tests/">Test catalog</a></p>
 
-<p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b29278723014aaa49770007cd24e77b1e1189d6d/tests/integration/backend/solidcraft/test_adapter_sheet_continuation.py">Authoritative test module</a></p>
+<p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e000430ca2d09bab4a9fbc8486f034812392b6e0/tests/integration/backend/solidcraft/test_adapter_sheet_continuation.py">Authoritative test module</a></p>
 <p>Native sheet history from neutral intent with independent saved-edit geometry.</p>
 <p>Static source definitions only; fixtures, helper assertions, generated cases and runtime results require inspection of the original source or reports.</p>
 
 <section>
 <h2>test_adapter_fold_saved_edits</h2>
-<p>backend · primary · documented · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b29278723014aaa49770007cd24e77b1e1189d6d/tests/integration/backend/solidcraft/test_adapter_sheet_continuation.py#L27">Source</a></p>
+<p>backend · primary · documented · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e000430ca2d09bab4a9fbc8486f034812392b6e0/tests/integration/backend/solidcraft/test_adapter_sheet_continuation.py#L27">Source</a></p>
 <p><a href="../../tests/#test-sc-sheet-fold-edit">TEST-SC-SHEET-FOLD-EDIT</a></p>
 <pre>Given: A rectangular sheet, a fixed left side and an exact fold line.
 When: Fold, reopen, edit angle and (for the sketch) line location and depth.
@@ -1688,7 +1567,7 @@ Then: The formed body and independent flat and bend geometry follow the edits.</
 <details><summary>Decorators</summary><pre>pytest.mark.parametrize(&#39;line_kind&#39;, [&#39;fixed&#39;, &#39;sketch&#39;])
 pytest.mark.verifies(&#39;VER-SC-SHEET-FOLD-EDIT&#39;, id=&#39;TEST-SC-SHEET-FOLD-EDIT&#39;)</pre></details>
 
-<h3>Direct assertion expressions</h3><ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b29278723014aaa49770007cd24e77b1e1189d6d/tests/integration/backend/solidcraft/test_adapter_sheet_continuation.py#L55">Line 55</a>: <code>sum((c[&#39;command&#39;] == &#39;sheet.manage_rules&#39; for c in commands)) == 1</code></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b29278723014aaa49770007cd24e77b1e1189d6d/tests/integration/backend/solidcraft/test_adapter_sheet_continuation.py#L56">Line 56</a>: <code>not any((c[&#39;command&#39;] == &#39;solid.extrude&#39; for c in commands))</code></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b29278723014aaa49770007cd24e77b1e1189d6d/tests/integration/backend/solidcraft/test_adapter_sheet_continuation.py#L58">Line 58</a>: <code>fold[&#39;body&#39;] == &#39;Sheet&#39;</code></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b29278723014aaa49770007cd24e77b1e1189d6d/tests/integration/backend/solidcraft/test_adapter_sheet_continuation.py#L59">Line 59</a>: <code>fold[&#39;angle&#39;] == &#39;angle_deg&#39;</code></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b29278723014aaa49770007cd24e77b1e1189d6d/tests/integration/backend/solidcraft/test_adapter_sheet_continuation.py#L61">Line 61</a>: <code>fold[&#39;points&#39;] == [[20, -20, 0], [20, 20, 0]]</code></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b29278723014aaa49770007cd24e77b1e1189d6d/tests/integration/backend/solidcraft/test_adapter_sheet_continuation.py#L63">Line 63</a>: <code>isinstance(fold[&#39;sketch&#39;], int) and fold[&#39;curve&#39;]</code></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b29278723014aaa49770007cd24e77b1e1189d6d/tests/integration/backend/solidcraft/test_adapter_sheet_continuation.py#L64">Line 64</a>: <code>&#39;points&#39; not in fold</code></li></ul>
+<h3>Direct assertion expressions</h3><ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e000430ca2d09bab4a9fbc8486f034812392b6e0/tests/integration/backend/solidcraft/test_adapter_sheet_continuation.py#L55">Line 55</a>: <code>sum((c[&#39;command&#39;] == &#39;sheet.manage_rules&#39; for c in commands)) == 1</code></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e000430ca2d09bab4a9fbc8486f034812392b6e0/tests/integration/backend/solidcraft/test_adapter_sheet_continuation.py#L56">Line 56</a>: <code>not any((c[&#39;command&#39;] == &#39;solid.extrude&#39; for c in commands))</code></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e000430ca2d09bab4a9fbc8486f034812392b6e0/tests/integration/backend/solidcraft/test_adapter_sheet_continuation.py#L58">Line 58</a>: <code>fold[&#39;body&#39;] == &#39;Sheet&#39;</code></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e000430ca2d09bab4a9fbc8486f034812392b6e0/tests/integration/backend/solidcraft/test_adapter_sheet_continuation.py#L59">Line 59</a>: <code>fold[&#39;angle&#39;] == &#39;angle_deg&#39;</code></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e000430ca2d09bab4a9fbc8486f034812392b6e0/tests/integration/backend/solidcraft/test_adapter_sheet_continuation.py#L61">Line 61</a>: <code>fold[&#39;points&#39;] == [[20, -20, 0], [20, 20, 0]]</code></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e000430ca2d09bab4a9fbc8486f034812392b6e0/tests/integration/backend/solidcraft/test_adapter_sheet_continuation.py#L63">Line 63</a>: <code>isinstance(fold[&#39;sketch&#39;], int) and fold[&#39;curve&#39;]</code></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e000430ca2d09bab4a9fbc8486f034812392b6e0/tests/integration/backend/solidcraft/test_adapter_sheet_continuation.py#L64">Line 64</a>: <code>&#39;points&#39; not in fold</code></li></ul>
 <details class="forge-record"><summary>VER-SC-SHEET-FOLD-EDIT — Native fixed and associative fold with independent saved edits.</summary><ul><li>One exact receiver and one rule, no synthetic solid.</li><li>Formed bounds, volume, flat size and bend allowance match independent geometry.</li><li>Saved angle and sketch-line edits remain associative.</li></ul></details>
 
 
@@ -1702,7 +1581,7 @@ pytest.mark.verifies(&#39;VER-SC-SHEET-FOLD-EDIT&#39;, id=&#39;TEST-SC-SHEET-FOL
 
 <section>
 <h2>test_adapter_edge_flange_saved_edits</h2>
-<p>backend · primary · documented · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b29278723014aaa49770007cd24e77b1e1189d6d/tests/integration/backend/solidcraft/test_adapter_sheet_continuation.py#L85">Source</a></p>
+<p>backend · primary · documented · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e000430ca2d09bab4a9fbc8486f034812392b6e0/tests/integration/backend/solidcraft/test_adapter_sheet_continuation.py#L85">Source</a></p>
 <p><a href="../../tests/#test-sc-sheet-edge-edit">TEST-SC-SHEET-EDGE-EDIT</a></p>
 <pre>Given: A rectangular sheet and its full-width right edge.
 When: Add an edge flange, save, reopen, and edit height and angle.
@@ -1710,7 +1589,7 @@ Then: Independent developed length, volume, formed bounds and bend agree.</pre>
 <p>Arguments: native_case, native_session, native_query</p>
 <details><summary>Decorators</summary><pre>pytest.mark.verifies(&#39;VER-SC-SHEET-EDGE-EDIT&#39;, id=&#39;TEST-SC-SHEET-EDGE-EDIT&#39;)</pre></details>
 
-<h3>Direct assertion expressions</h3><ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b29278723014aaa49770007cd24e77b1e1189d6d/tests/integration/backend/solidcraft/test_adapter_sheet_continuation.py#L105">Line 105</a>: <code>sum((c[&#39;command&#39;] == &#39;sheet.manage_rules&#39; for c in commands)) == 1</code></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b29278723014aaa49770007cd24e77b1e1189d6d/tests/integration/backend/solidcraft/test_adapter_sheet_continuation.py#L106">Line 106</a>: <code>not any((c[&#39;command&#39;] == &#39;solid.extrude&#39; for c in commands))</code></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b29278723014aaa49770007cd24e77b1e1189d6d/tests/integration/backend/solidcraft/test_adapter_sheet_continuation.py#L108">Line 108</a>: <code>base[&#39;rule&#39;] == &#39;Sheet Rule&#39;</code></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b29278723014aaa49770007cd24e77b1e1189d6d/tests/integration/backend/solidcraft/test_adapter_sheet_continuation.py#L109">Line 109</a>: <code>edge == {&#39;type&#39;: &#39;edge&#39;, &#39;edges&#39;: [[40, 0, 2]], &#39;height&#39;: &#39;height_mm&#39;, &#39;angle&#39;: &#39;angle_deg&#39;, &#39;body&#39;: &#39;Sheet&#39;}</code></li></ul>
+<h3>Direct assertion expressions</h3><ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e000430ca2d09bab4a9fbc8486f034812392b6e0/tests/integration/backend/solidcraft/test_adapter_sheet_continuation.py#L105">Line 105</a>: <code>sum((c[&#39;command&#39;] == &#39;sheet.manage_rules&#39; for c in commands)) == 1</code></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e000430ca2d09bab4a9fbc8486f034812392b6e0/tests/integration/backend/solidcraft/test_adapter_sheet_continuation.py#L106">Line 106</a>: <code>not any((c[&#39;command&#39;] == &#39;solid.extrude&#39; for c in commands))</code></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e000430ca2d09bab4a9fbc8486f034812392b6e0/tests/integration/backend/solidcraft/test_adapter_sheet_continuation.py#L108">Line 108</a>: <code>base[&#39;rule&#39;] == &#39;Sheet Rule&#39;</code></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e000430ca2d09bab4a9fbc8486f034812392b6e0/tests/integration/backend/solidcraft/test_adapter_sheet_continuation.py#L109">Line 109</a>: <code>edge == {&#39;type&#39;: &#39;edge&#39;, &#39;edges&#39;: [[40, 0, 2]], &#39;height&#39;: &#39;height_mm&#39;, &#39;angle&#39;: &#39;angle_deg&#39;, &#39;body&#39;: &#39;Sheet&#39;}</code></li></ul>
 <details class="forge-record"><summary>VER-SC-SHEET-EDGE-EDIT — Native full-width edge flange with saved height and angle edits.</summary><ul><li>Preserve the receiver and explicit original rule.</li><li>Formed bounds, volume, flat size, radius and bend allowance match independent geometry.</li></ul></details>
 
 
@@ -1724,7 +1603,7 @@ Then: Independent developed length, volume, formed bounds and bend agree.</pre>
 
 <section>
 <h2>test_adapter_hem_saved_edits</h2>
-<p>backend · primary · documented · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b29278723014aaa49770007cd24e77b1e1189d6d/tests/integration/backend/solidcraft/test_adapter_sheet_continuation.py#L219">Source</a></p>
+<p>backend · primary · documented · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e000430ca2d09bab4a9fbc8486f034812392b6e0/tests/integration/backend/solidcraft/test_adapter_sheet_continuation.py#L219">Source</a></p>
 <p><a href="../../tests/#test-sc-sheet-hem-edit">TEST-SC-SHEET-HEM-EDIT</a></p>
 <pre>Given: A rectangular sheet and a full-width fixed edge pick.
 When: Form a hem, save, reopen, edit length and gap, then restore.
@@ -1732,7 +1611,7 @@ Then: The formed geometry and flat development follow the actual radii.</pre>
 <p>Arguments: native_case, native_session, native_query</p>
 <details><summary>Decorators</summary><pre>pytest.mark.verifies(&#39;VER-SC-SHEET-HEM-EDIT&#39;, id=&#39;TEST-SC-SHEET-HEM-EDIT&#39;)</pre></details>
 
-<h3>Direct assertion expressions</h3><ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b29278723014aaa49770007cd24e77b1e1189d6d/tests/integration/backend/solidcraft/test_adapter_sheet_continuation.py#L234">Line 234</a>: <code>sum((c[&#39;command&#39;] == &#39;sheet.manage_rules&#39; for c in commands)) == 1</code></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b29278723014aaa49770007cd24e77b1e1189d6d/tests/integration/backend/solidcraft/test_adapter_sheet_continuation.py#L236">Line 236</a>: <code>hem == {&#39;body&#39;: &#39;Sheet&#39;, &#39;edges&#39;: [[40, 0, 2]], &#39;length&#39;: &#39;length_mm&#39;, &#39;gap&#39;: &#39;gap_mm&#39;}</code></li></ul>
+<h3>Direct assertion expressions</h3><ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e000430ca2d09bab4a9fbc8486f034812392b6e0/tests/integration/backend/solidcraft/test_adapter_sheet_continuation.py#L234">Line 234</a>: <code>sum((c[&#39;command&#39;] == &#39;sheet.manage_rules&#39; for c in commands)) == 1</code></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e000430ca2d09bab4a9fbc8486f034812392b6e0/tests/integration/backend/solidcraft/test_adapter_sheet_continuation.py#L236">Line 236</a>: <code>hem == {&#39;body&#39;: &#39;Sheet&#39;, &#39;edges&#39;: [[40, 0, 2]], &#39;length&#39;: &#39;length_mm&#39;, &#39;gap&#39;: &#39;gap_mm&#39;}</code></li></ul>
 <details class="forge-record"><summary>VER-SC-SHEET-HEM-EDIT — Native hem with saved length and gap edits.</summary><ul><li>Preserve receiver, one rule and closed geometry.</li><li>Formed bounds, net volume, flat size and 180 degree bend agree.</li><li>Gap changes inner radius and developed length independently.</li></ul></details>
 
 
@@ -1746,7 +1625,7 @@ Then: The formed geometry and flat development follow the actual radii.</pre>
 
 <section>
 <h2>test_adapter_path_flange_saved_edits</h2>
-<p>backend · primary · documented · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b29278723014aaa49770007cd24e77b1e1189d6d/tests/integration/backend/solidcraft/test_adapter_sheet_continuation.py#L256">Source</a></p>
+<p>backend · primary · documented · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e000430ca2d09bab4a9fbc8486f034812392b6e0/tests/integration/backend/solidcraft/test_adapter_sheet_continuation.py#L256">Source</a></p>
 <p><a href="../../tests/#test-sc-sheet-path-edit">TEST-SC-SHEET-PATH-EDIT</a></p>
 <pre>Given: An existing sheet and a symbolic XZ straight path.
 When: Form a path flange, save, reopen and edit endpoint and radius.
@@ -1754,7 +1633,7 @@ Then: The same body follows independent developed and formed geometry.</pre>
 <p>Arguments: native_case, native_session, native_query</p>
 <details><summary>Decorators</summary><pre>pytest.mark.verifies(&#39;VER-SC-SHEET-PATH-EDIT&#39;, id=&#39;TEST-SC-SHEET-PATH-EDIT&#39;)</pre></details>
 
-<h3>Direct assertion expressions</h3><ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b29278723014aaa49770007cd24e77b1e1189d6d/tests/integration/backend/solidcraft/test_adapter_sheet_continuation.py#L281">Line 281</a>: <code>sum((c[&#39;command&#39;] == &#39;sheet.manage_rules&#39; for c in commands)) == 1</code></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b29278723014aaa49770007cd24e77b1e1189d6d/tests/integration/backend/solidcraft/test_adapter_sheet_continuation.py#L285">Line 285</a>: <code>flange[&#39;body&#39;] == &#39;Sheet&#39;</code></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b29278723014aaa49770007cd24e77b1e1189d6d/tests/integration/backend/solidcraft/test_adapter_sheet_continuation.py#L286">Line 286</a>: <code>flange[&#39;edge&#39;] == [40, 0, 2]</code></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b29278723014aaa49770007cd24e77b1e1189d6d/tests/integration/backend/solidcraft/test_adapter_sheet_continuation.py#L287">Line 287</a>: <code>flange[&#39;radius&#39;] == &#39;radius_mm&#39;</code></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b29278723014aaa49770007cd24e77b1e1189d6d/tests/integration/backend/solidcraft/test_adapter_sheet_continuation.py#L288">Line 288</a>: <code>type(flange[&#39;sketch&#39;]) is int and len(flange[&#39;curves&#39;]) == 1</code></li></ul>
+<h3>Direct assertion expressions</h3><ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e000430ca2d09bab4a9fbc8486f034812392b6e0/tests/integration/backend/solidcraft/test_adapter_sheet_continuation.py#L281">Line 281</a>: <code>sum((c[&#39;command&#39;] == &#39;sheet.manage_rules&#39; for c in commands)) == 1</code></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e000430ca2d09bab4a9fbc8486f034812392b6e0/tests/integration/backend/solidcraft/test_adapter_sheet_continuation.py#L285">Line 285</a>: <code>flange[&#39;body&#39;] == &#39;Sheet&#39;</code></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e000430ca2d09bab4a9fbc8486f034812392b6e0/tests/integration/backend/solidcraft/test_adapter_sheet_continuation.py#L286">Line 286</a>: <code>flange[&#39;edge&#39;] == [40, 0, 2]</code></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e000430ca2d09bab4a9fbc8486f034812392b6e0/tests/integration/backend/solidcraft/test_adapter_sheet_continuation.py#L287">Line 287</a>: <code>flange[&#39;radius&#39;] == &#39;radius_mm&#39;</code></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e000430ca2d09bab4a9fbc8486f034812392b6e0/tests/integration/backend/solidcraft/test_adapter_sheet_continuation.py#L288">Line 288</a>: <code>type(flange[&#39;sketch&#39;]) is int and len(flange[&#39;curves&#39;]) == 1</code></li></ul>
 <details class="forge-record"><summary>VER-SC-SHEET-PATH-EDIT — Native path flange with saved endpoint and radius edits.</summary><ul><li>Exact observed sketch and curve IDs bind to the existing receiver.</li><li>Formed bounds, volume, flat size, radius and bend allowance agree.</li></ul></details>
 
 
@@ -1768,7 +1647,7 @@ Then: The same body follows independent developed and formed geometry.</pre>
 
 <section>
 <h2>test_adapter_perforate_saved_edits</h2>
-<p>backend · primary · documented · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b29278723014aaa49770007cd24e77b1e1189d6d/tests/integration/backend/solidcraft/test_adapter_sheet_continuation.py#L303">Source</a></p>
+<p>backend · primary · documented · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e000430ca2d09bab4a9fbc8486f034812392b6e0/tests/integration/backend/solidcraft/test_adapter_sheet_continuation.py#L303">Source</a></p>
 <p><a href="../../tests/#test-sc-sheet-perforate-edit">TEST-SC-SHEET-PERFORATE-EDIT</a></p>
 <pre>Given: A flat rectangular sheet and an editable round-hole field.
 When: Annotate perforation and change saved diameter, pitch and margin.
@@ -1776,7 +1655,7 @@ Then: The 3D boundary stays intact while the flat field and net mass change.</pr
 <p>Arguments: native_case, native_session, native_query</p>
 <details><summary>Decorators</summary><pre>pytest.mark.verifies(&#39;VER-SC-SHEET-PERFORATE-EDIT&#39;, id=&#39;TEST-SC-SHEET-PERFORATE-EDIT&#39;)</pre></details>
 
-<h3>Direct assertion expressions</h3><ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b29278723014aaa49770007cd24e77b1e1189d6d/tests/integration/backend/solidcraft/test_adapter_sheet_continuation.py#L332">Line 332</a>: <code>field == {&#39;body&#39;: &#39;Sheet&#39;, &#39;diameter&#39;: &#39;diameter_mm&#39;, &#39;pitch&#39;: &#39;pitch_mm&#39;, &#39;margin&#39;: &#39;margin_mm&#39;, &#39;pattern&#39;: &#39;square&#39;}</code></li></ul>
+<h3>Direct assertion expressions</h3><ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e000430ca2d09bab4a9fbc8486f034812392b6e0/tests/integration/backend/solidcraft/test_adapter_sheet_continuation.py#L332">Line 332</a>: <code>field == {&#39;body&#39;: &#39;Sheet&#39;, &#39;diameter&#39;: &#39;diameter_mm&#39;, &#39;pitch&#39;: &#39;pitch_mm&#39;, &#39;margin&#39;: &#39;margin_mm&#39;, &#39;pattern&#39;: &#39;square&#39;}</code></li></ul>
 <details class="forge-record"><summary>VER-SC-SHEET-PERFORATE-EDIT — Native manufacturing annotation with saved hole-field edits.</summary><ul><li>Physical body identity, bounds and six B-rep faces are retained.</li><li>Perforation field count, diameter and independent open area agree.</li><li>Net material volume follows saved diameter, pitch and margin edits.</li></ul></details>
 
 
@@ -1904,7 +1783,7 @@ Then: The 3D boundary stays intact while the flat field and net mass change.</pr
     </div>
   </dialog>
     <script defer src="/lib.py.cad.cbpf/js/main.min.40434b07eab5db30ae4e4949dcb5d12798407999e73cb86ef67c2f4ce4849a2e.js" integrity="sha256-QENLB&#43;q12zCuTklJ3LXRJ5hAeZnnPLhu9nwvTOSEmi4="></script>
-<script defer src="/lib.py.cad.cbpf/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/en.search.min.b26c19ba0246c8b232ad66c3293ee8e6c535bda0117f8040ad3fad58a83665c6.js" integrity="sha256-smwZugJGyLIyrWbDKT7o5sU1vaARf4BArT&#43;tWKg2ZcY="></script>
+<script defer src="/lib.py.cad.cbpf/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/en.search.min.eaffacbade6e072eefb9fb92e87f6d3e6a2f50fbdf597ea39800c8afbbb74972.js" integrity="sha256-6v&#43;sut5uBy7vufuS6H9tPmovUPvfWX6jmADIr7u3SXI="></script>
     <script defer src="/lib.py.cad.cbpf/en.search-dialog.min.fda123910557b5b3a328696105af51f85abc3cfc6784387c49b11b5b857b256f.js" integrity="sha256-/aEjkQVXtbOjKGlhBa9R&#43;Fq8PPxnhDh8SbEbW4V7JW8="></script>
   </body>
 </html>
