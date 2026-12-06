@@ -13,8 +13,16 @@ from typing import Any
 from forge_dev_tools.pages.git_source import GitSource
 
 LANES = ("main", "dev", "test")
-REFS = ("main", "dev", "build/main", "build/dev", "build/test",
-        "doc/main", "doc/dev", "doc/test")
+REFS = (
+    "main",
+    "dev",
+    "build/main",
+    "build/dev",
+    "build/test",
+    "doc/main",
+    "doc/dev",
+    "doc/test",
+)
 
 
 def main() -> None:
@@ -53,8 +61,9 @@ def prepare_documents(repo: Path) -> dict[str, str | None]:
 def remote_refs(repo: Path) -> dict[str, str | None]:
     """Read the exact branch tips required by the document-based renderer."""
     result: dict[str, str | None] = dict.fromkeys(REFS)
-    output = _git(repo, "ls-remote", "--refs", "origin",
-                  *(f"refs/heads/{ref}" for ref in REFS))
+    output = _git(
+        repo, "ls-remote", "--refs", "origin", *(f"refs/heads/{ref}" for ref in REFS)
+    )
     for line in output.splitlines():
         sha, ref = line.split()
         name = ref.removeprefix("refs/heads/")
@@ -127,7 +136,11 @@ def _validate_manifest(
     if lane == "test":
         owner = manifest.get("owner")
         if not isinstance(owner, dict) or owner.get("status") not in {
-            "unclaimed", "conflict", "ineligible", "waiting", "published"
+            "unclaimed",
+            "conflict",
+            "ineligible",
+            "waiting",
+            "published",
         }:
             raise ValueError("Missing or invalid test owner identity")
         names = {"build/test"}
@@ -152,23 +165,36 @@ def _copy_lane(
     """Archive only published content/data paths, never agent or source trees."""
     roots = set(_git(repo, "ls-tree", "--name-only", revision).splitlines())
     if not roots <= {
-        "manifest.json", "content", "history-content", "data", "source", "agent"
+        "manifest.json",
+        "content",
+        "history-content",
+        "data",
+        "source",
+        "agent",
     }:
         raise ValueError(f"Unexpected document root in {lane}")
     selected = sorted(roots & {"content", "history-content", "data"})
     if "content" not in selected:
         raise ValueError(f"Missing document content: {lane}")
     archive = temporary / f"{lane}.tar"
-    _git(repo, "archive", "--format=tar", f"--output={archive.resolve()}",
-         revision, "--", *selected)
+    _git(
+        repo,
+        "archive",
+        "--format=tar",
+        f"--output={archive.resolve()}",
+        revision,
+        "--",
+        *selected,
+    )
     with tarfile.open(archive, "r:") as bundle:
         for member in bundle:
             path = PurePosixPath(member.name)
             if (
                 path.is_absolute()
                 or "\\" in member.name
-                or any(part in {"..", ".git"} or part.startswith(".")
-                       for part in path.parts)
+                or any(
+                    part in {"..", ".git"} or part.startswith(".") for part in path.parts
+                )
             ):
                 raise ValueError(f"Unsafe documentation path: {member.name}")
             if member.isdir():
