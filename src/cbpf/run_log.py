@@ -14,8 +14,8 @@ class RunLog:
     def __init__(self, base: Path, level: int) -> None:
         """Reserve a directory and initialize the user-facing evidence."""
         self.directory = self._reserve(base)
-        self.logger = logging.Logger("forge.session", level)
-        self.logger.parent = logging.getLogger("forge")
+        self.logger = logging.Logger("cbpf.session", level)
+        self.logger.parent = logging.getLogger("cbpf")
         self._diagnostics: list[dict[str, object]] = []
         self._handler = _FileHandler(
             self.directory / "forge.log", mode="x", encoding="utf-8"

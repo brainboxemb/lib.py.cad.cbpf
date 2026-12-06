@@ -34,9 +34,9 @@ def main() -> None:
         parser.error("Backend options require --backend")
     if args.connector_fixture and (args.save or args.screenshot):
         parser.error("Scripted connector cannot produce native artifacts")
-    logging.getLogger("forge").addHandler(logging.NullHandler())
+    logging.getLogger("cbpf").addHandler(logging.NullHandler())
     if args.error_format == "text":
-        logger = logging.getLogger("forge")
+        logger = logging.getLogger("cbpf")
         logger.setLevel(args.log_level)
         handler = logging.StreamHandler(sys.stderr)
         handler.setLevel(args.log_level)

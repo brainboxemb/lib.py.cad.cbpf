@@ -151,8 +151,8 @@ def _diagnostic(filename: str, error: Exception) -> ForgeError:
         if error.filename == filename:
             line = error.lineno
             column = error.offset
-    elif isinstance(error, ImportError) and error.name == "forge":
-        match = re.match(r"cannot import name '([^']+)' from 'forge'", str(error))
+    elif isinstance(error, ImportError) and error.name == "cbpf":
+        match = re.match(r"cannot import name '([^']+)' from 'cbpf'", str(error))
         if match and line is not None:
             symbol = match.group(1)
             code = "API_SYMBOL_UNAVAILABLE"

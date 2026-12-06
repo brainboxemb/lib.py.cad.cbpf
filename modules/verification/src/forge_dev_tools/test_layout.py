@@ -182,6 +182,11 @@ def _validate_imports(tree: ast.AST, path: Path, owner: str) -> None:
             names.append(module)
             names.extend(f"{module}.{alias.name}" for alias in node.names)
 
+    # Apply the same ownership policy to the current and historical namespaces.
+    names = [
+        "forge" + name[4:] if name == "cbpf" or name.startswith("cbpf.") else name
+        for name in names
+    ]
     engine = ("forge.forge", "forge.model_", "forge.engine")
     frontend = ("forge.frontend", "forge.cadmath")
     if owner in {"backend", "unit.backend"}:

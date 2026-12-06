@@ -343,7 +343,7 @@ def test_layer_dependencies() -> None:
             "cbpf.frontend.sketch",
             "cbpf.ir.component",
             "cbpf.ir.model",
-            "forge.model_loader",
+            "cbpf.model_loader",
             "cbpf.shared.diagnostics",
         },
         "model_loader.py": {
@@ -351,14 +351,14 @@ def test_layer_dependencies() -> None:
             "typing",
             "logging",
             "collections.abc",
-            "forge.root_parameter_binding",
+            "cbpf.root_parameter_binding",
             "cbpf.frontend.components.parameters",
             "dataclasses",
             "pathlib",
             "cbpf.frontend.parameters",
             "cbpf.ir.model",
-            "forge.model_parser",
-            "forge.model_preprocessor",
+            "cbpf.model_parser",
+            "cbpf.model_preprocessor",
             "cbpf.shared.diagnostics",
         },
         "model_parser.py": {
@@ -376,7 +376,7 @@ def test_layer_dependencies() -> None:
             "cbpf.ir.parameter",
             "cbpf.shared.diagnostics",
         },
-        "model_preprocessor.py": {"ast", "forge.model_parser"},
+        "model_preprocessor.py": {"ast", "cbpf.model_parser"},
         "frontend/parameters.py": {
             "enum",
             "__future__",
@@ -445,7 +445,7 @@ def test_layer_dependencies() -> None:
             "cbpf.frontend.axis_line",
             "cbpf.frontend.primitives3d",
             "cbpf.frontend.features.feature",
-            "forge",
+            "cbpf",
             "cbpf.frontend",
             "cbpf.frontend.components.component",
             "cbpf.frontend.parameters",
@@ -479,7 +479,7 @@ def test_layer_dependencies() -> None:
             "cbpf.frontend.authoring",
             "cbpf.frontend.components.component",
             "re",
-            "forge.model_loader",
+            "cbpf.model_loader",
             "traceback",
             "types",
             "pathlib",
@@ -1679,14 +1679,14 @@ def test_layer_dependencies() -> None:
         },
         **{
             f"backend/solidcraft/translators/primitives3d/{name}.py": {
-                f"forge.backend.solidcraft.commands.{name}",
+                f"cbpf.backend.solidcraft.commands.{name}",
                 "cbpf.ir.shape",
                 "cbpf.backend.solidcraft.translators.primitives3d.primitive",
                 "cbpf.backend.solidcraft.translators.parameters",
                 "cbpf.ir.scalar",
                 "cbpf.shared.geometry.frame",
                 "cbpf.shared.geometry",
-                f"forge.ir.primitives3d.{name}",
+                f"cbpf.ir.primitives3d.{name}",
             }
             for name in ("box", "cone", "cylinder", "sphere", "torus")
         },
@@ -1759,7 +1759,7 @@ def test_engine_has_no_concrete_geometry_dependency() -> None:
 
 def test_package_dependency_boundaries() -> None:
     for path in SOURCE.rglob("*.py"):
-        module = ".".join(("forge", *path.relative_to(SOURCE).with_suffix("").parts))
+        module = ".".join(("cbpf", *path.relative_to(SOURCE).with_suffix("").parts))
         tree = ast.parse(path.read_text(encoding="utf-8"))
         for node in ast.walk(tree):
             imports: list[str] = []
@@ -1782,7 +1782,7 @@ def test_boundary_policy_examples() -> None:
     assert _allowed_boundary("cbpf.frontend.body.shape", "cbpf.ir.shape")
     assert not _allowed_boundary("cbpf.backend.core.execution", "cbpf.backend.mitcad")
     assert not _allowed_boundary("cbpf.backend.core.transport", "cbpf.ir.shape")
-    assert not _allowed_boundary("cbpf.backend.core.contracts", "forge")
+    assert not _allowed_boundary("cbpf.backend.core.contracts", "cbpf")
     assert not _allowed_boundary(
         "cbpf.backend.solidcraft.backend", "cbpf.backend.mitcad"
     )
@@ -1804,12 +1804,12 @@ def _allowed_boundary(module: str, imported: str) -> bool:
         return any(belongs(imported, package) for package in packages)
 
     if belongs(module, "cbpf.backend.core"):
-        if imported == "forge" or imports_any(
+        if imported == "cbpf" or imports_any(
             "cbpf.frontend",
             "cbpf.forge",
             "cbpf.model_compiler",
-            "forge.model_parser",
-            "forge.model_loader",
+            "cbpf.model_parser",
+            "cbpf.model_loader",
             "cbpf.backend.solidcraft",
             "cbpf.backend.mitcad",
         ):
@@ -1823,23 +1823,23 @@ def _allowed_boundary(module: str, imported: str) -> bool:
         }:
             return not imports_any("cbpf.ir")
     for adapter, other in (("solidcraft", "mitcad"), ("mitcad", "solidcraft")):
-        if belongs(module, f"forge.backend.{adapter}"):
-            return imported != "forge" and not imports_any(
-                f"forge.backend.{other}",
+        if belongs(module, f"cbpf.backend.{adapter}"):
+            return imported != "cbpf" and not imports_any(
+                f"cbpf.backend.{other}",
                 "cbpf.frontend",
                 "cbpf.forge",
                 "cbpf.model_compiler",
-                "forge.model_parser",
-                "forge.model_loader",
+                "cbpf.model_parser",
+                "cbpf.model_loader",
             )
     if belongs(module, "cbpf.ir"):
-        return imported != "forge" and not imports_any(
+        return imported != "cbpf" and not imports_any(
             "cbpf.frontend", "cbpf.backend"
         )
     if belongs(module, "cbpf.frontend"):
         return not imports_any("cbpf.backend", "cbpf.forge", "cbpf.model_compiler")
     if belongs(module, "cbpf.shared"):
-        return imported != "forge" and not imports_any(
+        return imported != "cbpf" and not imports_any(
             "cbpf.ir",
             "cbpf.frontend",
             "cbpf.backend",
