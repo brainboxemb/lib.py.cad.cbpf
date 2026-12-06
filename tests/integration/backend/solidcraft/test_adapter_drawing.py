@@ -10,6 +10,7 @@ from cbpf.ir.drawing import DrawingDimension, DrawingIR, DrawingNote, DrawingRev
 from cbpf.shared.diagnostics import ForgeError
 
 
+@pytest.mark.verifies("VER-DRAWING-SC-EXPORT", id="TEST-DRAWING-SC-EXPORT")
 def test_native_drawing_and_export(native_case, native_session, native_query):
     """Given: Two components, one drawing target and two sheet declarations.
     When: Execute only geometry; create, inspect, export and save explicitly.

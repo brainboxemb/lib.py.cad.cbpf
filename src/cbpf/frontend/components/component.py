@@ -221,8 +221,8 @@ class Component:
         title_block: dict[str, str | None] | None = None,
         title_block_style: str | None = None,
         revision: DrawingRevision | None = None,
-        notes: Iterable[DrawingNote] = (),
-        dimensions: Iterable[DrawingDimension] = (),
+        notes: Iterable[DrawingNote] | None = None,
+        dimensions: Iterable[DrawingDimension] | None = None,
     ) -> Component:
         """Declare a technical drawing of a final occurrence without creating it.
 
@@ -254,7 +254,7 @@ class Component:
             properties=tuple((properties or {}).items()),
             title_block=tuple((title_block or {}).items()),
             title_block_style=title_block_style, revision=revision,
-            notes=tuple(notes), dimensions=tuple(dimensions),
+            notes=tuple(notes or ()), dimensions=tuple(dimensions or ()),
         )
         if any(
             old.name == drawing.name or old.artifact_stem == drawing.artifact_stem

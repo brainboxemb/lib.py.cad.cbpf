@@ -15,6 +15,7 @@ class Plate:
 """
 
 
+@pytest.mark.verifies("VER-DRAWING-SOURCE-TARGET", id="TEST-DRAWING-SOURCE-TARGET")
 def test_final_drawing_declaration():
     """Implicit and explicit final roots preserve the same drawing declaration."""
     declaration = '''

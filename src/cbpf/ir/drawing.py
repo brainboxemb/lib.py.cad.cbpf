@@ -19,13 +19,25 @@ PROPERTIES = (
 )
 
 
-@dataclass(frozen=True)
+@dataclass(frozen=True, init=False)
 class DrawingView:
     """Paper position, scale and display override for one standard view."""
 
     at: XY | None = None
     scale: str | None = None
     visual_style: str | None = None
+
+    def __init__(
+        self,
+        at: XY | None = None,
+        scale: str | None = None,
+        visual_style: str | None = None,
+    ) -> None:
+        """Initialize and validate the immutable drawing value."""
+        object.__setattr__(self, "at", at)
+        object.__setattr__(self, "scale", scale)
+        object.__setattr__(self, "visual_style", visual_style)
+        self.__post_init__()
 
     def __post_init__(self) -> None:
         """Validate the production-supported view settings."""
@@ -37,7 +49,7 @@ class DrawingView:
             raise invalid_drawing("The supported explicit view style is shaded.")
 
 
-@dataclass(frozen=True)
+@dataclass(frozen=True, init=False)
 class DrawingNote:
     """Native sheet note positioned in paper millimeters."""
 
@@ -45,6 +57,20 @@ class DrawingNote:
     at: XY
     cap_mm: float = 3.5
     align: str = "left"
+
+    def __init__(
+        self,
+        content: str,
+        at: XY,
+        cap_mm: float = 3.5,
+        align: str = "left",
+    ) -> None:
+        """Initialize and validate the immutable drawing value."""
+        object.__setattr__(self, "content", content)
+        object.__setattr__(self, "at", at)
+        object.__setattr__(self, "cap_mm", cap_mm)
+        object.__setattr__(self, "align", align)
+        self.__post_init__()
 
     def __post_init__(self) -> None:
         """Normalize and validate a note."""
@@ -56,7 +82,7 @@ class DrawingNote:
         object.__setattr__(self, "cap_mm", cap)
 
 
-@dataclass(frozen=True)
+@dataclass(frozen=True, init=False)
 class DrawingRevision:
     """One native revision row, optionally hidden on the sheet."""
 
@@ -66,6 +92,24 @@ class DrawingRevision:
     checker: str | None = None
     date: str | None = None
     hidden: bool = False
+
+    def __init__(
+        self,
+        revision: str | None = None,
+        description: str | None = None,
+        designer: str | None = None,
+        checker: str | None = None,
+        date: str | None = None,
+        hidden: bool = False,
+    ) -> None:
+        """Initialize and validate the immutable drawing value."""
+        object.__setattr__(self, "revision", revision)
+        object.__setattr__(self, "description", description)
+        object.__setattr__(self, "designer", designer)
+        object.__setattr__(self, "checker", checker)
+        object.__setattr__(self, "date", date)
+        object.__setattr__(self, "hidden", hidden)
+        self.__post_init__()
 
     def __post_init__(self) -> None:
         """Require at least one nonempty revision field."""
@@ -80,7 +124,7 @@ class DrawingRevision:
             raise invalid_drawing("Revision hidden must be a bool.")
 
 
-@dataclass(frozen=True)
+@dataclass(frozen=True, init=False)
 class DrawingDimension:
     """Associative native dimension selected by model-space picks."""
 
@@ -96,36 +140,64 @@ class DrawingDimension:
     decimals: int = 2
     line_through_mm: XY | None = None
 
-    @classmethod
+    def __init__(
+        self,
+        view: str,
+        kind: str,
+        a: XYZ | None = None,
+        b: XYZ | None = None,
+        edge: XYZ | None = None,
+        direction: str = "aligned",
+        diameter: bool | None = None,
+        offset_mm: float = 10.0,
+        override_text: str | None = None,
+        decimals: int = 2,
+        line_through_mm: XY | None = None,
+    ) -> None:
+        """Initialize and validate the immutable drawing value."""
+        object.__setattr__(self, "view", view)
+        object.__setattr__(self, "kind", kind)
+        object.__setattr__(self, "a", a)
+        object.__setattr__(self, "b", b)
+        object.__setattr__(self, "edge", edge)
+        object.__setattr__(self, "direction", direction)
+        object.__setattr__(self, "diameter", diameter)
+        object.__setattr__(self, "offset_mm", offset_mm)
+        object.__setattr__(self, "override_text", override_text)
+        object.__setattr__(self, "decimals", decimals)
+        object.__setattr__(self, "line_through_mm", line_through_mm)
+        self.__post_init__()
+
+    @staticmethod
     def linear(
-        cls, view: str, a: XYZ, b: XYZ, *, direction: str = "aligned",
+        view: str, a: XYZ, b: XYZ, *, direction: str = "aligned",
         offset_mm: float = 10, override_text: str | None = None,
         decimals: int = 2, line_through_mm: XY | None = None,
     ) -> DrawingDimension:
         """Dimension two model points in the selected drawing view."""
-        return cls(view, "linear", a, b, direction=direction,
+        return DrawingDimension(view, "linear", a, b, direction=direction,
                    offset_mm=offset_mm, override_text=override_text,
                    decimals=decimals, line_through_mm=line_through_mm)
 
-    @classmethod
+    @staticmethod
     def faces(
-        cls, view: str, a: XYZ, b: XYZ, *, direction: str = "aligned",
+        view: str, a: XYZ, b: XYZ, *, direction: str = "aligned",
         offset_mm: float = 10, override_text: str | None = None,
         decimals: int = 2, line_through_mm: XY | None = None,
     ) -> DrawingDimension:
         """Dimension two parallel planar faces selected by model picks."""
-        return cls(view, "faces", a, b, direction=direction,
+        return DrawingDimension(view, "faces", a, b, direction=direction,
                    offset_mm=offset_mm, override_text=override_text,
                    decimals=decimals, line_through_mm=line_through_mm)
 
-    @classmethod
+    @staticmethod
     def radial(
-        cls, view: str, edge: XYZ, *, diameter: bool | None = None,
+        view: str, edge: XYZ, *, diameter: bool | None = None,
         offset_mm: float = 10, override_text: str | None = None,
         decimals: int = 2, line_through_mm: XY | None = None,
     ) -> DrawingDimension:
         """Dimension a circular edge seen face-on."""
-        return cls(view, "radial", edge=edge, diameter=diameter,
+        return DrawingDimension(view, "radial", edge=edge, diameter=diameter,
                    offset_mm=offset_mm, override_text=override_text,
                    decimals=decimals, line_through_mm=line_through_mm)
 
@@ -229,18 +301,25 @@ class DrawingIR:
         return {
             "target": target_index, "name": self.name, "template": self.template,
             "sheet_name": self.sheet_name, "scale": self.scale, "gap_mm": self.gap_mm,
-            "views": {key: asdict(value) for key, value in self.views},
+            "views": {key: _value_dict(asdict(value)) for key, value in self.views},
             "properties": dict(self.properties), "title_block": dict(self.title_block),
             "title_block_style": self.title_block_style,
             "revision": asdict(self.revision) if self.revision is not None else None,
-            "notes": [asdict(note) for note in self.notes],
-            "dimensions": [asdict(dim) for dim in self.dimensions],
+            "notes": [_value_dict(asdict(note)) for note in self.notes],
+            "dimensions": [_value_dict(asdict(dim)) for dim in self.dimensions],
         }
 
 
 def invalid_drawing(message: str) -> ForgeError:
     """Return a consistent authoring diagnostic for invalid drawing intent."""
     return ForgeError("INVALID_DRAWING", message, "model_definition")
+
+
+def _value_dict(fields: dict[str, object]) -> dict[str, object]:
+    return {
+        key: list(value) if isinstance(value, tuple) else value
+        for key, value in fields.items()
+    }
 
 
 def _text(value: str, field: str) -> str:

@@ -7,6 +7,7 @@ import pytest
 from cbpf.shared.diagnostics import ForgeError
 
 
+@pytest.mark.verifies("VER-DRAWING-SC-SAVED-DIMENSION", id="TEST-DRAWING-SC-SAVED-DIMENSION")
 def test_public_drawing_saved_dimension(native_case, forge_session, native_query):
     """Given: A public drawing with a face dimension on an editable plate.
     When: Create it explicitly, save and reopen, then change the width.

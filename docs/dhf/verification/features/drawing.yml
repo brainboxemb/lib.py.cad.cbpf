@@ -1,0 +1,23 @@
+verifications:
+  - id: VER-DRAWING-SOURCE-TARGET
+    title: Preserve final occurrence declaration
+    verifies: [SPEC-DRAWING-FINAL-TARGET]
+    owner: integration.source
+    method: Compile explicit and implicit public drawing declarations.
+    criteria:
+      - Exact target identity is retained without modifying reusable definitions.
+  - id: VER-DRAWING-SC-EXPORT
+    title: Native drawing and model export
+    verifies: [BKS-SC-DRAWING-OCCURRENCE, SPEC-DRAWING-EXPLICIT]
+    owner: integration.backend.solidcraft
+    method: Execute neutral IR with two components and two drawing declarations.
+    criteria:
+      - Explicit creation and actual PDF, PNG, STEP and STL outputs preserve measured geometry.
+      - Foreign handles, stale handles and incompatible formats fail.
+  - id: VER-DRAWING-SC-SAVED-DIMENSION
+    title: Native associative dimensions
+    verifies: [BKS-SC-DRAWING-DIMENSIONS]
+    owner: integration.forge
+    method: Create a dimension of a public editable plate and reopen the saved document.
+    criteria:
+      - The same dimension follows native width edits from 60 to 80 to 60 mm.
