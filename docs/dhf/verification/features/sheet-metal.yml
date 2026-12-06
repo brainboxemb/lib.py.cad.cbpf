@@ -78,3 +78,11 @@ verifications:
       - Authored IR matches the independently committed expected intent.
       - Native body and manufacturing measurements match independent geometry.
       - Retain model, execution, verification, saved design and preview.
+  - id: VER-SC-SHEET-CUT-PATTERN-EDIT
+    verifies: [SPEC-SHEET-CUT-PATTERN, BKS-SC-SHEET-CUT-PATTERN]
+    owner: integration.backend
+    method: Native physical mixed openings, rectangular feature pattern, fold and saved count/pitch edits.
+    criteria:
+      - One exact sheet receiver, one direct cut and one observed feature source; no annotation or tool bodies.
+      - Independent mixed-profile volume and every round/slot cylinder station agree.
+      - Native thickness, rule, bend and developed dimensions remain valid through saved edits.

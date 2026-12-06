@@ -2,9 +2,10 @@
 
 import pytest
 
-from cbpf import Box, ForgeError, Parameter, Plane, Rectangle2D, Sketch
+from cbpf import Box, Circle2D, ForgeError, Parameter, Plane, Rectangle2D, Sketch
 from cbpf.frontend.authoring import collect_roots
 from cbpf.ir.model import ModelIR
+from cbpf.ir.shape import BodyPatternIR, BooleanIR
 from cbpf.ir.sheet_metal import (
     SheetBaseIR,
     SheetContourFlangeIR,
@@ -210,3 +211,31 @@ def test_path_flange_rejects_arc_without_consuming_roots():
         with pytest.raises(ForgeError, match="line-only"):
             sheet.path_flange(edge=(40, 0, 2), path=path)
         assert tuple(roots.values()) == (sheet, sketch)
+
+
+def test_sheet_public_cut_pattern_fold_keeps_exact_source():
+    """Given: One sheet and an owned multi-profile sketch.
+    When: Cut, pattern the applied tool and fold using ordinary Shape methods.
+    Then: The final root retains the original native sheet and pattern source.
+    """
+    count = Parameter("repeat_count", 2)
+    with collect_roots() as roots:
+        with Sketch("Blank") as blank:
+            Rectangle2D(80, 120)
+        sheet = blank.sheet_metal(thickness=2, bend_radius=2)
+        with Sketch("Openings", offset=2) as sketch:
+            Circle2D(d=4).move(x=-15, y=-40)
+            Rectangle2D(4, 2).move(x=-15, y=-30)
+        cutter = sketch.extrude(-4)
+        cut = sheet - cutter
+        repeated = cut.rectangular_pattern(cutter, count=(1, count), spacing=(10, 40))
+        result = repeated.fold(line=((20, -60), (20, 60)), fixed=(-30, 0, 0))
+        assert tuple(roots.values()) == (result,)
+    fold = result.to_ir().geometry
+    assert isinstance(fold, SheetFoldIR)
+    pattern = fold.source.geometry
+    assert isinstance(pattern, BodyPatternIR)
+    assert pattern.counts[1] is count.ir
+    assert pattern.feature_source() is cut.to_ir()
+    assert isinstance(pattern.source.geometry, BooleanIR)
+    assert pattern.source.geometry.left is sheet.to_ir()

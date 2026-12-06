@@ -29,3 +29,18 @@ Preserve the approved #525/#543 contract and do not weaken that policy:
 No product/API/step changes, security policy exceptions, secrets, or changes
 to accepted historical evidence. Sync the narrow workflow repair to dev
 through normal maintenance qualification.
+
+## Follow-up: frozen milestone publication
+
+Permanent S107 run 47659688133 passed qualification and uploaded evidence, but
+`publish_evidence._verify_frozen_maintenance` rejected the new exact path
+`.github/workflows/pr-claim-change.yml`. Treat only this additional workflow as
+approved read-only infrastructure under Change 0196; do not broaden the workflow
+allowlist or relax source, manifest, archive or qualification checks.
+
+Work plan: extend the existing frozen-maintenance integration test to accept the
+notification path and reject both an arbitrary workflow and a product change;
+run the build module checks before primary acceptance. Verify frozen evidence
+and snapshot refs remain unchanged. S108 publication and archival take precedence
+before this maintenance PR can be integrated. No new CAD step and no replay of
+the obsolete S107 qualification are required.

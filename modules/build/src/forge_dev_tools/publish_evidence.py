@@ -170,6 +170,7 @@ def _verify_frozen_maintenance(
         ".github/workflows/extended-models.yml",
         ".github/workflows/maintenance.yml",
         ".github/workflows/pr-output.yml",
+        ".github/workflows/pr-claim-change.yml",
     }
     rejected = [
         path
