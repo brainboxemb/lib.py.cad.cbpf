@@ -998,7 +998,7 @@ Boss(*, d, h, hole_d=None, direction=None) Usage">
 	</tbody>
 </table>
 <ul>
-<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b1aee7808796fbf602da3729ca31174027cfc582/step0096/api-examples/features.boss/1.json" target="_blank" rel="noopener">Example 1 Ir</a></li>
+<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4dd1f16a31ca8152e53e0938e3dca1e8b2fad8c/step0096/api-examples/features.boss/1.json" target="_blank" rel="noopener">Example 1 Ir</a></li>
 </ul>
 <h3 data-hextra-search-id="features-chamfer">chamfer<span class="hx:absolute hx:-mt-20" id="features-chamfer"></span>
     <a href="#features-chamfer" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p>Uses the same semantic owner-local selection as fillet. distance2 specifies a second adjacent-face setback. The neutral flip intent is retained but SolidCraft 0.50.0 rejects flip=True pending native orientation qualification (#184). Exact edges by default; opt in to native tangent propagation with tangent_chain=True.</p>
@@ -1169,11 +1169,11 @@ Boss(*, d, h, hole_d=None, direction=None) Usage">
 	</tbody>
 </table>
 <ul>
-<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b1aee7808796fbf602da3729ca31174027cfc582/step0096/examples/chamfer_vertical/ir.json" target="_blank" rel="noopener">Ir Evidence</a></li>
-<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b1aee7808796fbf602da3729ca31174027cfc582/step0096/examples/chamfer_vertical/execution.json" target="_blank" rel="noopener">Execution Evidence</a></li>
-<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b1aee7808796fbf602da3729ca31174027cfc582/step0096/examples/chamfer_vertical/verification.json" target="_blank" rel="noopener">Verification Evidence</a></li>
-<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b1aee7808796fbf602da3729ca31174027cfc582/step0096/api-examples/features.chamfer/1.json" target="_blank" rel="noopener">Example 1 Ir</a></li>
-<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b1aee7808796fbf602da3729ca31174027cfc582/step0096/api-examples/features.chamfer/2.json" target="_blank" rel="noopener">Example 2 Ir</a></li>
+<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4dd1f16a31ca8152e53e0938e3dca1e8b2fad8c/step0096/examples/chamfer_vertical/ir.json" target="_blank" rel="noopener">Ir Evidence</a></li>
+<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4dd1f16a31ca8152e53e0938e3dca1e8b2fad8c/step0096/examples/chamfer_vertical/execution.json" target="_blank" rel="noopener">Execution Evidence</a></li>
+<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4dd1f16a31ca8152e53e0938e3dca1e8b2fad8c/step0096/examples/chamfer_vertical/verification.json" target="_blank" rel="noopener">Verification Evidence</a></li>
+<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4dd1f16a31ca8152e53e0938e3dca1e8b2fad8c/step0096/api-examples/features.chamfer/1.json" target="_blank" rel="noopener">Example 1 Ir</a></li>
+<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4dd1f16a31ca8152e53e0938e3dca1e8b2fad8c/step0096/api-examples/features.chamfer/2.json" target="_blank" rel="noopener">Example 2 Ir</a></li>
 </ul>
 <h3 data-hextra-search-id="features-extrude">extrude<span class="hx:absolute hx:-mt-20" id="features-extrude"></span>
     <a href="#features-extrude" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p>Create a solid Shape from the original planar intent. A scalar distance follows the sketch normal (negative reverses it). Direction.BOTH splits total thickness equally. A tuple defines independent signed extent bounds spanning zero. No public coordinate-based region pick. Independent profiles use XY. Explicit Sketch preserves the authored plane. Native support is restricted to simple closed sketch regions and strictly nested pairs of rectangles/circles until general planar regions are proven. Scalar extrusion distance may retain a parameter expression; tuple bounds currently remain literal. Nonzero or symbolic taper_deg supports one finite one-sided rectangle or circle; positive expands, negative contracts. The initial scope excludes through-all, symmetric/interval, explicit region selection and patterned taper. Zero preserves straight extrusion.</p>
@@ -1424,18 +1424,18 @@ Boss(*, d, h, hole_d=None, direction=None) Usage">
 	</tbody>
 </table>
 <ul>
-<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b1aee7808796fbf602da3729ca31174027cfc582/step0096/examples/extrude_positive/ir.json" target="_blank" rel="noopener">Ir Evidence</a></li>
-<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b1aee7808796fbf602da3729ca31174027cfc582/step0096/examples/extrude_positive/execution.json" target="_blank" rel="noopener">Execution Evidence</a></li>
-<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b1aee7808796fbf602da3729ca31174027cfc582/step0096/examples/extrude_positive/verification.json" target="_blank" rel="noopener">Verification Evidence</a></li>
-<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b1aee7808796fbf602da3729ca31174027cfc582/step0096/examples/stub_extrude_positive/execution.json" target="_blank" rel="noopener">Stub Evidence</a></li>
-<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b1aee7808796fbf602da3729ca31174027cfc582/step0096/api-examples/features.extrude/1.json" target="_blank" rel="noopener">Example 1 Ir</a></li>
-<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b1aee7808796fbf602da3729ca31174027cfc582/step0096/api-examples/features.extrude/2.json" target="_blank" rel="noopener">Example 2 Ir</a></li>
-<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b1aee7808796fbf602da3729ca31174027cfc582/step0096/api-examples/features.extrude/3.json" target="_blank" rel="noopener">Example 3 Ir</a></li>
-<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b1aee7808796fbf602da3729ca31174027cfc582/step0096/api-examples/features.extrude/4.json" target="_blank" rel="noopener">Example 4 Ir</a></li>
-<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b1aee7808796fbf602da3729ca31174027cfc582/step0096/api-examples/features.extrude/5.json" target="_blank" rel="noopener">Example 5 Ir</a></li>
-<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b1aee7808796fbf602da3729ca31174027cfc582/step0096/api-examples/features.extrude/6.json" target="_blank" rel="noopener">Example 6 Ir</a></li>
-<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b1aee7808796fbf602da3729ca31174027cfc582/step0096/api-examples/features.extrude/7.json" target="_blank" rel="noopener">Example 7 Ir</a></li>
-<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b1aee7808796fbf602da3729ca31174027cfc582/step0096/api-examples/features.extrude/8.json" target="_blank" rel="noopener">Example 8 Ir</a></li>
+<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4dd1f16a31ca8152e53e0938e3dca1e8b2fad8c/step0096/examples/extrude_positive/ir.json" target="_blank" rel="noopener">Ir Evidence</a></li>
+<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4dd1f16a31ca8152e53e0938e3dca1e8b2fad8c/step0096/examples/extrude_positive/execution.json" target="_blank" rel="noopener">Execution Evidence</a></li>
+<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4dd1f16a31ca8152e53e0938e3dca1e8b2fad8c/step0096/examples/extrude_positive/verification.json" target="_blank" rel="noopener">Verification Evidence</a></li>
+<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4dd1f16a31ca8152e53e0938e3dca1e8b2fad8c/step0096/examples/stub_extrude_positive/execution.json" target="_blank" rel="noopener">Stub Evidence</a></li>
+<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4dd1f16a31ca8152e53e0938e3dca1e8b2fad8c/step0096/api-examples/features.extrude/1.json" target="_blank" rel="noopener">Example 1 Ir</a></li>
+<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4dd1f16a31ca8152e53e0938e3dca1e8b2fad8c/step0096/api-examples/features.extrude/2.json" target="_blank" rel="noopener">Example 2 Ir</a></li>
+<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4dd1f16a31ca8152e53e0938e3dca1e8b2fad8c/step0096/api-examples/features.extrude/3.json" target="_blank" rel="noopener">Example 3 Ir</a></li>
+<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4dd1f16a31ca8152e53e0938e3dca1e8b2fad8c/step0096/api-examples/features.extrude/4.json" target="_blank" rel="noopener">Example 4 Ir</a></li>
+<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4dd1f16a31ca8152e53e0938e3dca1e8b2fad8c/step0096/api-examples/features.extrude/5.json" target="_blank" rel="noopener">Example 5 Ir</a></li>
+<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4dd1f16a31ca8152e53e0938e3dca1e8b2fad8c/step0096/api-examples/features.extrude/6.json" target="_blank" rel="noopener">Example 6 Ir</a></li>
+<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4dd1f16a31ca8152e53e0938e3dca1e8b2fad8c/step0096/api-examples/features.extrude/7.json" target="_blank" rel="noopener">Example 7 Ir</a></li>
+<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4dd1f16a31ca8152e53e0938e3dca1e8b2fad8c/step0096/api-examples/features.extrude/8.json" target="_blank" rel="noopener">Example 8 Ir</a></li>
 </ul>
 <h3 data-hextra-search-id="features-extrude-sketch">extrude<span class="hx:absolute hx:-mt-20" id="features-extrude-sketch"></span>
     <a href="#features-extrude-sketch" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p>Create a solid Shape from the original planar intent. Explicit + or - selects the geometric operation. For through_all=True, subtract from the exact support body; no independent infinite solid. Explicit Face support remains unchanged. The bounded cardinal datum path preserves its authored frame, with native face history when equivalent or an associative explicit datum plane when qualified. See the Step0073 design log. Finite joins and cuts on a supported extrusion&rsquo;s historical datum use its original associative frame and the current exact material receiver. Exact simple-profile side datums, literal rotation and bounded union supports follow the Sketch contract. This is distinct from through-all. General cut/intersection extrema and arbitrary contour-side support are not inferred from initial native geometry. A scalar distance follows the sketch normal (negative reverses it). Direction.BOTH splits total thickness equally. A tuple defines independent signed extent bounds spanning zero. Explicit profiles select the closed material region containing each local XY point; a point is not a radius or a selection area. Nested boundaries divide the sketch into distinct regions. In a centered 60 x 40 rectangle with a centered diameter-8 circle, (-20, 0) selects the outer region (plate with hole), (0, 0) selects the disk, and both points select the entire rectangle. Pattern handles select fixed initial grid identities; unlike suppress, they do not change the sketch. Independent profiles use XY. Explicit Sketch preserves the authored plane. Native support is restricted to simple closed sketch regions and strictly nested pairs of rectangles/circles until general planar regions are proven. Keep a through-all cut extrusion in a variable, subtract it from its receiver, then pass that exact variable to the body pattern to repeat the native cut. A finite cut can apply multiple independent closed regions from one detached explicit standard-plane sketch directly to the receiver, when the tool is unnamed, unshifted, not copied and has no sketch patterns. Standalone multi-body extrusion, named/copied tools, and split receiver results are not implied by this contract. Scalar extrusion distance may retain a parameter expression; tuple bounds currently remain literal. Nonzero or symbolic taper_deg supports one finite one-sided rectangle or circle; positive expands, negative contracts. The initial scope excludes through-all, symmetric/interval, explicit region selection and patterned taper. Zero preserves straight extrusion.</p>
@@ -1783,17 +1783,17 @@ Boss(*, d, h, hole_d=None, direction=None) Usage">
 	</tbody>
 </table>
 <ul>
-<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b1aee7808796fbf602da3729ca31174027cfc582/step0096/examples/face_through/ir.json" target="_blank" rel="noopener">Ir Evidence</a></li>
-<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b1aee7808796fbf602da3729ca31174027cfc582/step0096/examples/face_through/execution.json" target="_blank" rel="noopener">Execution Evidence</a></li>
-<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b1aee7808796fbf602da3729ca31174027cfc582/step0096/examples/face_through/verification.json" target="_blank" rel="noopener">Verification Evidence</a></li>
-<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b1aee7808796fbf602da3729ca31174027cfc582/step0096/examples/stub_face_through/execution.json" target="_blank" rel="noopener">Stub Evidence</a></li>
-<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b1aee7808796fbf602da3729ca31174027cfc582/step0096/api-examples/features.extrude-sketch/1.json" target="_blank" rel="noopener">Example 1 Ir</a></li>
-<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b1aee7808796fbf602da3729ca31174027cfc582/step0096/api-examples/features.extrude-sketch/2.json" target="_blank" rel="noopener">Example 2 Ir</a></li>
-<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b1aee7808796fbf602da3729ca31174027cfc582/step0096/api-examples/features.extrude-sketch/3.json" target="_blank" rel="noopener">Example 3 Ir</a></li>
-<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b1aee7808796fbf602da3729ca31174027cfc582/step0096/api-examples/features.extrude-sketch/4.json" target="_blank" rel="noopener">Example 4 Ir</a></li>
-<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b1aee7808796fbf602da3729ca31174027cfc582/step0096/api-examples/features.extrude-sketch/5.json" target="_blank" rel="noopener">Example 5 Ir</a></li>
-<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b1aee7808796fbf602da3729ca31174027cfc582/step0096/api-examples/features.extrude-sketch/6.json" target="_blank" rel="noopener">Example 6 Ir</a></li>
-<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b1aee7808796fbf602da3729ca31174027cfc582/step0096/api-examples/features.extrude-sketch/7.json" target="_blank" rel="noopener">Example 7 Ir</a></li>
+<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4dd1f16a31ca8152e53e0938e3dca1e8b2fad8c/step0096/examples/face_through/ir.json" target="_blank" rel="noopener">Ir Evidence</a></li>
+<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4dd1f16a31ca8152e53e0938e3dca1e8b2fad8c/step0096/examples/face_through/execution.json" target="_blank" rel="noopener">Execution Evidence</a></li>
+<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4dd1f16a31ca8152e53e0938e3dca1e8b2fad8c/step0096/examples/face_through/verification.json" target="_blank" rel="noopener">Verification Evidence</a></li>
+<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4dd1f16a31ca8152e53e0938e3dca1e8b2fad8c/step0096/examples/stub_face_through/execution.json" target="_blank" rel="noopener">Stub Evidence</a></li>
+<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4dd1f16a31ca8152e53e0938e3dca1e8b2fad8c/step0096/api-examples/features.extrude-sketch/1.json" target="_blank" rel="noopener">Example 1 Ir</a></li>
+<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4dd1f16a31ca8152e53e0938e3dca1e8b2fad8c/step0096/api-examples/features.extrude-sketch/2.json" target="_blank" rel="noopener">Example 2 Ir</a></li>
+<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4dd1f16a31ca8152e53e0938e3dca1e8b2fad8c/step0096/api-examples/features.extrude-sketch/3.json" target="_blank" rel="noopener">Example 3 Ir</a></li>
+<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4dd1f16a31ca8152e53e0938e3dca1e8b2fad8c/step0096/api-examples/features.extrude-sketch/4.json" target="_blank" rel="noopener">Example 4 Ir</a></li>
+<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4dd1f16a31ca8152e53e0938e3dca1e8b2fad8c/step0096/api-examples/features.extrude-sketch/5.json" target="_blank" rel="noopener">Example 5 Ir</a></li>
+<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4dd1f16a31ca8152e53e0938e3dca1e8b2fad8c/step0096/api-examples/features.extrude-sketch/6.json" target="_blank" rel="noopener">Example 6 Ir</a></li>
+<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4dd1f16a31ca8152e53e0938e3dca1e8b2fad8c/step0096/api-examples/features.extrude-sketch/7.json" target="_blank" rel="noopener">Example 7 Ir</a></li>
 </ul>
 <h3 data-hextra-search-id="features-feature">feature<span class="hx:absolute hx:-mt-20" id="features-feature"></span>
     <a href="#features-feature" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p>A Feature is an optional semantic history label, not a body or a requirement for patterns. Prefer direct applied Hole/cutter references for patterns. This context retains explicit naming for configuration columns. A cut may start suppressed via suppressed=True; native history remains available to restore it. Completed component definitions expose exact named cuts with feature(name). Exactly one cut is permitted.</p>
@@ -1912,10 +1912,10 @@ Boss(*, d, h, hole_d=None, direction=None) Usage">
 	</tbody>
 </table>
 <ul>
-<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b1aee7808796fbf602da3729ca31174027cfc582/step0096/examples/shape_pattern_feature/ir.json" target="_blank" rel="noopener">Ir Evidence</a></li>
-<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b1aee7808796fbf602da3729ca31174027cfc582/step0096/examples/shape_pattern_feature/execution.json" target="_blank" rel="noopener">Execution Evidence</a></li>
-<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b1aee7808796fbf602da3729ca31174027cfc582/step0096/examples/shape_pattern_feature/verification.json" target="_blank" rel="noopener">Verification Evidence</a></li>
-<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b1aee7808796fbf602da3729ca31174027cfc582/step0096/api-examples/features.feature/1.json" target="_blank" rel="noopener">Example 1 Ir</a></li>
+<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4dd1f16a31ca8152e53e0938e3dca1e8b2fad8c/step0096/examples/shape_pattern_feature/ir.json" target="_blank" rel="noopener">Ir Evidence</a></li>
+<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4dd1f16a31ca8152e53e0938e3dca1e8b2fad8c/step0096/examples/shape_pattern_feature/execution.json" target="_blank" rel="noopener">Execution Evidence</a></li>
+<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4dd1f16a31ca8152e53e0938e3dca1e8b2fad8c/step0096/examples/shape_pattern_feature/verification.json" target="_blank" rel="noopener">Verification Evidence</a></li>
+<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4dd1f16a31ca8152e53e0938e3dca1e8b2fad8c/step0096/api-examples/features.feature/1.json" target="_blank" rel="noopener">Example 1 Ir</a></li>
 </ul>
 <h3 data-hextra-search-id="features-fillet">fillet<span class="hx:absolute hx:-mt-20" id="features-fillet"></span>
     <a href="#features-fillet" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p>Select owner-relative vertical, horizontal, parallel or all edges, a cardinal pair, face boundaries or explicit XYZ picks. Curved horizontal membership requires exact native planar evidence. Exact edges by default; opt in to native tangent propagation with tangent_chain=True.</p>
@@ -2092,12 +2092,12 @@ Boss(*, d, h, hole_d=None, direction=None) Usage">
 	</tbody>
 </table>
 <ul>
-<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b1aee7808796fbf602da3729ca31174027cfc582/step0096/examples/fillet_vertical/ir.json" target="_blank" rel="noopener">Ir Evidence</a></li>
-<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b1aee7808796fbf602da3729ca31174027cfc582/step0096/examples/fillet_vertical/execution.json" target="_blank" rel="noopener">Execution Evidence</a></li>
-<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b1aee7808796fbf602da3729ca31174027cfc582/step0096/examples/fillet_vertical/verification.json" target="_blank" rel="noopener">Verification Evidence</a></li>
-<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b1aee7808796fbf602da3729ca31174027cfc582/step0096/api-examples/features.fillet/1.json" target="_blank" rel="noopener">Example 1 Ir</a></li>
-<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b1aee7808796fbf602da3729ca31174027cfc582/step0096/api-examples/features.fillet/2.json" target="_blank" rel="noopener">Example 2 Ir</a></li>
-<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b1aee7808796fbf602da3729ca31174027cfc582/step0096/api-examples/features.fillet/3.json" target="_blank" rel="noopener">Example 3 Ir</a></li>
+<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4dd1f16a31ca8152e53e0938e3dca1e8b2fad8c/step0096/examples/fillet_vertical/ir.json" target="_blank" rel="noopener">Ir Evidence</a></li>
+<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4dd1f16a31ca8152e53e0938e3dca1e8b2fad8c/step0096/examples/fillet_vertical/execution.json" target="_blank" rel="noopener">Execution Evidence</a></li>
+<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4dd1f16a31ca8152e53e0938e3dca1e8b2fad8c/step0096/examples/fillet_vertical/verification.json" target="_blank" rel="noopener">Verification Evidence</a></li>
+<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4dd1f16a31ca8152e53e0938e3dca1e8b2fad8c/step0096/api-examples/features.fillet/1.json" target="_blank" rel="noopener">Example 1 Ir</a></li>
+<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4dd1f16a31ca8152e53e0938e3dca1e8b2fad8c/step0096/api-examples/features.fillet/2.json" target="_blank" rel="noopener">Example 2 Ir</a></li>
+<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4dd1f16a31ca8152e53e0938e3dca1e8b2fad8c/step0096/api-examples/features.fillet/3.json" target="_blank" rel="noopener">Example 3 Ir</a></li>
 </ul>
 <h3 data-hextra-search-id="features-lip">Lip<span class="hx:absolute hx:-mt-20" id="features-lip"></span>
     <a href="#features-lip" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p>Target-dependent native feature. Apply a placed feature with + to one receiving body. The absolute support position is literal; dimensions may be symbolic.</p>
@@ -2205,7 +2205,7 @@ Boss(*, d, h, hole_d=None, direction=None) Usage">
 	</tbody>
 </table>
 <ul>
-<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b1aee7808796fbf602da3729ca31174027cfc582/step0096/api-examples/features.lip/1.json" target="_blank" rel="noopener">Example 1 Ir</a></li>
+<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4dd1f16a31ca8152e53e0938e3dca1e8b2fad8c/step0096/api-examples/features.lip/1.json" target="_blank" rel="noopener">Example 1 Ir</a></li>
 </ul>
 <h3 data-hextra-search-id="features-loft">Loft<span class="hx:absolute hx:-mt-20" id="features-loft"></span>
     <a href="#features-loft" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p>Pass two distinct completed sketches from the same owner, on parallel principal planes at distinct signed normal offsets. Each must define a single closed region. Authored section order and symbolic offsets remain editable. An unnamed untransformed tool can join or cut an exact receiver using + or -. No rails, open sections or sampled extrusions.</p>
@@ -2319,10 +2319,10 @@ Boss(*, d, h, hole_d=None, direction=None) Usage">
 	</tbody>
 </table>
 <ul>
-<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b1aee7808796fbf602da3729ca31174027cfc582/step0096/examples/loft_frustum/ir.json" target="_blank" rel="noopener">Ir Evidence</a></li>
-<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b1aee7808796fbf602da3729ca31174027cfc582/step0096/examples/loft_frustum/execution.json" target="_blank" rel="noopener">Execution Evidence</a></li>
-<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b1aee7808796fbf602da3729ca31174027cfc582/step0096/examples/loft_frustum/verification.json" target="_blank" rel="noopener">Verification Evidence</a></li>
-<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b1aee7808796fbf602da3729ca31174027cfc582/step0096/api-examples/features.loft/1.json" target="_blank" rel="noopener">Example 1 Ir</a></li>
+<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4dd1f16a31ca8152e53e0938e3dca1e8b2fad8c/step0096/examples/loft_frustum/ir.json" target="_blank" rel="noopener">Ir Evidence</a></li>
+<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4dd1f16a31ca8152e53e0938e3dca1e8b2fad8c/step0096/examples/loft_frustum/execution.json" target="_blank" rel="noopener">Execution Evidence</a></li>
+<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4dd1f16a31ca8152e53e0938e3dca1e8b2fad8c/step0096/examples/loft_frustum/verification.json" target="_blank" rel="noopener">Verification Evidence</a></li>
+<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4dd1f16a31ca8152e53e0938e3dca1e8b2fad8c/step0096/api-examples/features.loft/1.json" target="_blank" rel="noopener">Example 1 Ir</a></li>
 </ul>
 <h3 data-hextra-search-id="features-plastic-at">at<span class="hx:absolute hx:-mt-20" id="features-plastic-at"></span>
     <a href="#features-plastic-at" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p>Literal XYZ point on the actual receiver surface; dimensions remain editable. For the shell inner-bottom Boss placement, use on().</p>
@@ -2433,7 +2433,7 @@ Boss(*, d, h, hole_d=None, direction=None) Usage">
 	</tbody>
 </table>
 <ul>
-<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b1aee7808796fbf602da3729ca31174027cfc582/step0096/api-examples/features.plastic-at/1.json" target="_blank" rel="noopener">Example 1 Ir</a></li>
+<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4dd1f16a31ca8152e53e0938e3dca1e8b2fad8c/step0096/api-examples/features.plastic-at/1.json" target="_blank" rel="noopener">Example 1 Ir</a></li>
 </ul>
 <h3 data-hextra-search-id="features-plastic-on">on<span class="hx:absolute hx:-mt-20" id="features-plastic-on"></span>
     <a href="#features-plastic-on" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p>Select the exact receiving shell&rsquo;s Faces.INNER_BOTTOM. Literal X and Y are owner XY coordinates; the native floor height and unique face membership are observed at execution. The native support follows saved shell wall edits. Other faces, features and symbolic position coordinates are outside this contract.</p>
@@ -2548,7 +2548,7 @@ Boss(*, d, h, hole_d=None, direction=None) Usage">
 	</tbody>
 </table>
 <ul>
-<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b1aee7808796fbf602da3729ca31174027cfc582/step0096/api-examples/features.plastic-on/1.json" target="_blank" rel="noopener">Example 1 Ir</a></li>
+<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4dd1f16a31ca8152e53e0938e3dca1e8b2fad8c/step0096/api-examples/features.plastic-on/1.json" target="_blank" rel="noopener">Example 1 Ir</a></li>
 </ul>
 <h3 data-hextra-search-id="features-rest">Rest<span class="hx:absolute hx:-mt-20" id="features-rest"></span>
     <a href="#features-rest" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p>Target-dependent native feature. Apply a placed feature with + to one receiving body. The absolute support position is literal; dimensions may be symbolic.</p>
@@ -2675,7 +2675,7 @@ Boss(*, d, h, hole_d=None, direction=None) Usage">
 	</tbody>
 </table>
 <ul>
-<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b1aee7808796fbf602da3729ca31174027cfc582/step0096/api-examples/features.rest/1.json" target="_blank" rel="noopener">Example 1 Ir</a></li>
+<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4dd1f16a31ca8152e53e0938e3dca1e8b2fad8c/step0096/api-examples/features.rest/1.json" target="_blank" rel="noopener">Example 1 Ir</a></li>
 </ul>
 <h3 data-hextra-search-id="features-revolve">revolve<span class="hx:absolute hx:-mt-20" id="features-revolve"></span>
     <a href="#features-revolve" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p>Create an exact native editable solid. A completed standalone Sketch must contain one closed profile. A shifted plane requires an explicit AxisLine with matching symbolic normal coordinate. Positive angle up to 360 degrees; sym splits the total sweep. Apply an unnamed untransformed tool with + or - for one native join or cut on the receiver. The existing pattern source can select a direct applied revolve cut or join.</p>
@@ -2800,10 +2800,10 @@ Boss(*, d, h, hole_d=None, direction=None) Usage">
 	</tbody>
 </table>
 <ul>
-<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b1aee7808796fbf602da3729ca31174027cfc582/step0096/examples/revolve_cylinder/ir.json" target="_blank" rel="noopener">Ir Evidence</a></li>
-<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b1aee7808796fbf602da3729ca31174027cfc582/step0096/examples/revolve_cylinder/execution.json" target="_blank" rel="noopener">Execution Evidence</a></li>
-<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b1aee7808796fbf602da3729ca31174027cfc582/step0096/examples/revolve_cylinder/verification.json" target="_blank" rel="noopener">Verification Evidence</a></li>
-<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b1aee7808796fbf602da3729ca31174027cfc582/step0096/api-examples/features.revolve/1.json" target="_blank" rel="noopener">Example 1 Ir</a></li>
+<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4dd1f16a31ca8152e53e0938e3dca1e8b2fad8c/step0096/examples/revolve_cylinder/ir.json" target="_blank" rel="noopener">Ir Evidence</a></li>
+<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4dd1f16a31ca8152e53e0938e3dca1e8b2fad8c/step0096/examples/revolve_cylinder/execution.json" target="_blank" rel="noopener">Execution Evidence</a></li>
+<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4dd1f16a31ca8152e53e0938e3dca1e8b2fad8c/step0096/examples/revolve_cylinder/verification.json" target="_blank" rel="noopener">Verification Evidence</a></li>
+<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4dd1f16a31ca8152e53e0938e3dca1e8b2fad8c/step0096/api-examples/features.revolve/1.json" target="_blank" rel="noopener">Example 1 Ir</a></li>
 </ul>
 <h3 data-hextra-search-id="features-shape-circular-pattern">circular_pattern<span class="hx:absolute hx:-mt-20" id="features-shape-circular-pattern"></span>
     <a href="#features-shape-circular-pattern" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p>Alignment is start, center or end; the original stays fixed. Reversal flips placement and the extra side of an even centered count. Counts include the original. Omit the source to copy the whole body (distinct terminal bodies). Pass the exact previously applied Hole or cut tool as the first argument to repeat that native operation. A named feature context is not required. The source must be in the current Hole/Boolean history; arbitrary modifier, copied-body or multiple-source histories and per-instance suppression are not qualified.</p>
@@ -2952,10 +2952,10 @@ Boss(*, d, h, hole_d=None, direction=None) Usage">
 	</tbody>
 </table>
 <ul>
-<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b1aee7808796fbf602da3729ca31174027cfc582/step0096/examples/shape_pattern_circular/ir.json" target="_blank" rel="noopener">Ir Evidence</a></li>
-<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b1aee7808796fbf602da3729ca31174027cfc582/step0096/examples/shape_pattern_circular/execution.json" target="_blank" rel="noopener">Execution Evidence</a></li>
-<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b1aee7808796fbf602da3729ca31174027cfc582/step0096/examples/shape_pattern_circular/verification.json" target="_blank" rel="noopener">Verification Evidence</a></li>
-<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b1aee7808796fbf602da3729ca31174027cfc582/step0096/api-examples/features.shape-circular-pattern/1.json" target="_blank" rel="noopener">Example 1 Ir</a></li>
+<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4dd1f16a31ca8152e53e0938e3dca1e8b2fad8c/step0096/examples/shape_pattern_circular/ir.json" target="_blank" rel="noopener">Ir Evidence</a></li>
+<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4dd1f16a31ca8152e53e0938e3dca1e8b2fad8c/step0096/examples/shape_pattern_circular/execution.json" target="_blank" rel="noopener">Execution Evidence</a></li>
+<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4dd1f16a31ca8152e53e0938e3dca1e8b2fad8c/step0096/examples/shape_pattern_circular/verification.json" target="_blank" rel="noopener">Verification Evidence</a></li>
+<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4dd1f16a31ca8152e53e0938e3dca1e8b2fad8c/step0096/api-examples/features.shape-circular-pattern/1.json" target="_blank" rel="noopener">Example 1 Ir</a></li>
 </ul>
 <h3 data-hextra-search-id="features-shape-linear-pattern">linear_pattern<span class="hx:absolute hx:-mt-20" id="features-shape-linear-pattern"></span>
     <a href="#features-shape-linear-pattern" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p>Alignment is start, center or end; the original stays fixed. Reversal flips placement and the extra side of an even centered count. Counts include the original. Omit the source to copy the whole body (distinct terminal bodies). Pass the exact previously applied Hole or cut tool as the first argument to repeat that native operation. A named feature context is not required. The source must be in the current Hole/Boolean history; arbitrary modifier, copied-body or multiple-source histories and per-instance suppression are not qualified.</p>
@@ -3151,11 +3151,11 @@ Boss(*, d, h, hole_d=None, direction=None) Usage">
 	</tbody>
 </table>
 <ul>
-<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b1aee7808796fbf602da3729ca31174027cfc582/step0096/examples/shape_pattern_linear/ir.json" target="_blank" rel="noopener">Ir Evidence</a></li>
-<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b1aee7808796fbf602da3729ca31174027cfc582/step0096/examples/shape_pattern_linear/execution.json" target="_blank" rel="noopener">Execution Evidence</a></li>
-<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b1aee7808796fbf602da3729ca31174027cfc582/step0096/examples/shape_pattern_linear/verification.json" target="_blank" rel="noopener">Verification Evidence</a></li>
-<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b1aee7808796fbf602da3729ca31174027cfc582/step0096/api-examples/features.shape-linear-pattern/1.json" target="_blank" rel="noopener">Example 1 Ir</a></li>
-<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b1aee7808796fbf602da3729ca31174027cfc582/step0096/api-examples/features.shape-linear-pattern/2.json" target="_blank" rel="noopener">Example 2 Ir</a></li>
+<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4dd1f16a31ca8152e53e0938e3dca1e8b2fad8c/step0096/examples/shape_pattern_linear/ir.json" target="_blank" rel="noopener">Ir Evidence</a></li>
+<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4dd1f16a31ca8152e53e0938e3dca1e8b2fad8c/step0096/examples/shape_pattern_linear/execution.json" target="_blank" rel="noopener">Execution Evidence</a></li>
+<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4dd1f16a31ca8152e53e0938e3dca1e8b2fad8c/step0096/examples/shape_pattern_linear/verification.json" target="_blank" rel="noopener">Verification Evidence</a></li>
+<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4dd1f16a31ca8152e53e0938e3dca1e8b2fad8c/step0096/api-examples/features.shape-linear-pattern/1.json" target="_blank" rel="noopener">Example 1 Ir</a></li>
+<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4dd1f16a31ca8152e53e0938e3dca1e8b2fad8c/step0096/api-examples/features.shape-linear-pattern/2.json" target="_blank" rel="noopener">Example 2 Ir</a></li>
 </ul>
 <h3 data-hextra-search-id="features-shape-path-pattern">path_pattern<span class="hx:absolute hx:-mt-20" id="features-shape-path-pattern"></span>
     <a href="#features-shape-path-pattern" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p>Path must be a completed principal-plane Sketch with one unrounded closed Polygon2D or Path2D contour. Native curves are bound in authored order. Copies keep identical orientation. Count includes the original. Omit source for whole-body copies; pass an exact applied cut in the current Hole/Boolean history to repeat that operation. Arbitrary modifier and multiple-source histories are deferred. Open paths and other orientation modes are deferred.</p>
@@ -3296,10 +3296,10 @@ Boss(*, d, h, hole_d=None, direction=None) Usage">
 	</tbody>
 </table>
 <ul>
-<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b1aee7808796fbf602da3729ca31174027cfc582/step0096/examples/shape_pattern_path/ir.json" target="_blank" rel="noopener">Ir Evidence</a></li>
-<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b1aee7808796fbf602da3729ca31174027cfc582/step0096/examples/shape_pattern_path/execution.json" target="_blank" rel="noopener">Execution Evidence</a></li>
-<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b1aee7808796fbf602da3729ca31174027cfc582/step0096/examples/shape_pattern_path/verification.json" target="_blank" rel="noopener">Verification Evidence</a></li>
-<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b1aee7808796fbf602da3729ca31174027cfc582/step0096/api-examples/features.shape-path-pattern/1.json" target="_blank" rel="noopener">Example 1 Ir</a></li>
+<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4dd1f16a31ca8152e53e0938e3dca1e8b2fad8c/step0096/examples/shape_pattern_path/ir.json" target="_blank" rel="noopener">Ir Evidence</a></li>
+<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4dd1f16a31ca8152e53e0938e3dca1e8b2fad8c/step0096/examples/shape_pattern_path/execution.json" target="_blank" rel="noopener">Execution Evidence</a></li>
+<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4dd1f16a31ca8152e53e0938e3dca1e8b2fad8c/step0096/examples/shape_pattern_path/verification.json" target="_blank" rel="noopener">Verification Evidence</a></li>
+<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4dd1f16a31ca8152e53e0938e3dca1e8b2fad8c/step0096/api-examples/features.shape-path-pattern/1.json" target="_blank" rel="noopener">Example 1 Ir</a></li>
 </ul>
 <h3 data-hextra-search-id="features-shape-rectangular-pattern">rectangular_pattern<span class="hx:absolute hx:-mt-20" id="features-shape-rectangular-pattern"></span>
     <a href="#features-shape-rectangular-pattern" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p>Alignment is start, center or end; the original stays fixed. Reversal flips placement and the extra side of an even centered count. Counts include the original. Omit the source to copy the whole body (distinct terminal bodies). Pass the exact previously applied Hole or cut tool as the first argument to repeat that native operation. A named feature context is not required. A selected unnamed union of Cylinder and Cone cutters with relative moves is lowered as ordered direct cuts and patterned together, preserving symbolic placement, dimensions, count and pitch. Other composed tools are not qualified. The source must be in the current Hole/Boolean history; arbitrary modifier, copied-body or independently selected multiple-source histories and per-instance suppression are not qualified.</p>
@@ -3536,11 +3536,11 @@ Boss(*, d, h, hole_d=None, direction=None) Usage">
 	</tbody>
 </table>
 <ul>
-<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b1aee7808796fbf602da3729ca31174027cfc582/step0096/examples/consumer_plate/ir.json" target="_blank" rel="noopener">Ir Evidence</a></li>
-<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b1aee7808796fbf602da3729ca31174027cfc582/step0096/examples/consumer_plate/execution.json" target="_blank" rel="noopener">Execution Evidence</a></li>
-<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b1aee7808796fbf602da3729ca31174027cfc582/step0096/examples/consumer_plate/verification.json" target="_blank" rel="noopener">Verification Evidence</a></li>
-<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b1aee7808796fbf602da3729ca31174027cfc582/step0096/api-examples/features.shape-rectangular-pattern/1.json" target="_blank" rel="noopener">Example 1 Ir</a></li>
-<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b1aee7808796fbf602da3729ca31174027cfc582/step0096/api-examples/features.shape-rectangular-pattern/2.json" target="_blank" rel="noopener">Example 2 Ir</a></li>
+<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4dd1f16a31ca8152e53e0938e3dca1e8b2fad8c/step0096/examples/consumer_plate/ir.json" target="_blank" rel="noopener">Ir Evidence</a></li>
+<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4dd1f16a31ca8152e53e0938e3dca1e8b2fad8c/step0096/examples/consumer_plate/execution.json" target="_blank" rel="noopener">Execution Evidence</a></li>
+<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4dd1f16a31ca8152e53e0938e3dca1e8b2fad8c/step0096/examples/consumer_plate/verification.json" target="_blank" rel="noopener">Verification Evidence</a></li>
+<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4dd1f16a31ca8152e53e0938e3dca1e8b2fad8c/step0096/api-examples/features.shape-rectangular-pattern/1.json" target="_blank" rel="noopener">Example 1 Ir</a></li>
+<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4dd1f16a31ca8152e53e0938e3dca1e8b2fad8c/step0096/api-examples/features.shape-rectangular-pattern/2.json" target="_blank" rel="noopener">Example 2 Ir</a></li>
 </ul>
 <h3 data-hextra-search-id="features-shell">shell<span class="hx:absolute hx:-mt-20" id="features-shell"></span>
     <a href="#features-shell" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p>Remove one or more distinct cardinal faces and retain a constant native inward wall thickness. Openings must resolve to unique actual planar faces.</p>
@@ -3646,10 +3646,10 @@ Boss(*, d, h, hole_d=None, direction=None) Usage">
 	</tbody>
 </table>
 <ul>
-<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b1aee7808796fbf602da3729ca31174027cfc582/step0096/examples/shell_box/ir.json" target="_blank" rel="noopener">Ir Evidence</a></li>
-<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b1aee7808796fbf602da3729ca31174027cfc582/step0096/examples/shell_box/execution.json" target="_blank" rel="noopener">Execution Evidence</a></li>
-<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b1aee7808796fbf602da3729ca31174027cfc582/step0096/examples/shell_box/verification.json" target="_blank" rel="noopener">Verification Evidence</a></li>
-<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b1aee7808796fbf602da3729ca31174027cfc582/step0096/api-examples/features.shell/1.json" target="_blank" rel="noopener">Example 1 Ir</a></li>
+<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4dd1f16a31ca8152e53e0938e3dca1e8b2fad8c/step0096/examples/shell_box/ir.json" target="_blank" rel="noopener">Ir Evidence</a></li>
+<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4dd1f16a31ca8152e53e0938e3dca1e8b2fad8c/step0096/examples/shell_box/execution.json" target="_blank" rel="noopener">Execution Evidence</a></li>
+<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4dd1f16a31ca8152e53e0938e3dca1e8b2fad8c/step0096/examples/shell_box/verification.json" target="_blank" rel="noopener">Verification Evidence</a></li>
+<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4dd1f16a31ca8152e53e0938e3dca1e8b2fad8c/step0096/api-examples/features.shell/1.json" target="_blank" rel="noopener">Example 1 Ir</a></li>
 </ul>
 <h3 data-hextra-search-id="features-snap-fit">SnapFit<span class="hx:absolute hx:-mt-20" id="features-snap-fit"></span>
     <a href="#features-snap-fit" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p>Target-dependent native feature. Apply a placed feature with + to one receiving body. The absolute support position is literal; dimensions may be symbolic.</p>
@@ -3790,7 +3790,7 @@ Boss(*, d, h, hole_d=None, direction=None) Usage">
 	</tbody>
 </table>
 <ul>
-<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b1aee7808796fbf602da3729ca31174027cfc582/step0096/api-examples/features.snap-fit/1.json" target="_blank" rel="noopener">Example 1 Ir</a></li>
+<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4dd1f16a31ca8152e53e0938e3dca1e8b2fad8c/step0096/api-examples/features.snap-fit/1.json" target="_blank" rel="noopener">Example 1 Ir</a></li>
 </ul>
 
           
