@@ -90,6 +90,7 @@ verifications:
     criteria:
       - "Each example matches expected IR, yields correct closed cut volume, profile count and radius; reopened centers are unchanged and each saved edit has the expected count and volume."
       - "Rectangular retains surviving IDs and positions, linear retains expected positions, mirror retains both IDs and moves symmetrically, and circular edited centers retain expected radius."
+      - "Exact initial and edited centers match the 9 by 7 to 11 by 7 grid at 76 mm pitch, four to six equally spaced points on a 30 mm radius, and mirror pairs at Y = ±20 mm and ±25 mm."
   - id: VER-SKPAT-NATIVE-SUPPRESSION
     verifies: [SPEC-SKPAT-SUPPRESSION, BKS-SC-SKPAT-SUPPRESSION]
     owner: native.legacy

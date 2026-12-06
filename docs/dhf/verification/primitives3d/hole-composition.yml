@@ -43,7 +43,7 @@ verifications:
       - The unsupported pattern request is rejected explicitly.
   - id: VER-SC-HOLE-NATIVE-SEATS
     verifies: [BKS-SC-HOLE-ORDERED-NATIVE]
-    owner: native.legacy
+    owner: integration.forge
     method: Execute four reusable seats on perpendicular arms and reopen the saved model.
     criteria:
       - Sixteen native hole commands target one receiver with ordered directions and no solid.combine.
@@ -51,7 +51,7 @@ verifications:
       - Geometry remains correct after eight sequential saved parameter changes.
   - id: VER-SC-HOLE-PUBLIC-EXAMPLE
     verifies: [BKS-SC-HOLE-ORDERED-NATIVE]
-    owner: native.legacy
+    owner: integration.forge
     method: Execute the documented reusable pair example.
     criteria:
       - IR equals the committed expected IR.
