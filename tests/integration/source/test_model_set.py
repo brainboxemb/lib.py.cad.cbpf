@@ -6,7 +6,6 @@ from types import ModuleType
 import pytest
 
 from cbpf import Parameter
-
 from cbpf.model_compiler import compile_model_source
 from cbpf.shared.diagnostics import ForgeError
 
@@ -120,6 +119,28 @@ def test_model_set_on_completed_component():
     )
     assert model.objects[0].name == "Rail"
     assert model.parameters[0].evaluate() == 250
+    assert model.parameter_edit_values == ((("length_mm", 50),),)
+
+
+@pytest.mark.verifies("VER-PARAM-SET-SOURCE", id="TEST-PARAM-SET-FACTORY")
+def test_model_set_on_decorated_component_root():
+    """Given: A class-based reusable root with an automatic input.
+    When: Author the root at nominal size and request a final edit.
+    Then: Resolve the existing factory input, not a second parameter.
+    """
+    model = compile_model_source(
+        "from cbpf import Box, component\n"
+        "@component\n"
+        "class Rail:\n"
+        "    length_mm = 250\n"
+        "    def build(self):\n"
+        "        return Box(self.length_mm, 27, 4)\n"
+        "model = Rail()\n"
+        "model.set(length_mm=50)\n",
+        "model.py",
+    )
+    assert model.objects[0].name == "Rail"
+    assert [(p.name, p.evaluate()) for p in model.parameters] == [("length_mm", 250)]
     assert model.parameter_edit_values == ((("length_mm", 50),),)
 
 
