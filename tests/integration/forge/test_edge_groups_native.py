@@ -201,8 +201,7 @@ def _matches_selection(edge, case):
     if case in ("horizontal", "cylinder", "drilled"):
         return any(all(_near(point[2], z) for point in points) for z in (-7.5, 7.5))
     dx, dy, dz = (
-        abs(end - start)
-        for start, end in zip(edge["start"], edge["end"], strict=True)
+        abs(end - start) for start, end in zip(edge["start"], edge["end"], strict=True)
     )
     if case in ("vertical", "rotated"):
         return _near(dx, 0) and _near(dy, 0) and not _near(dz, 0)
@@ -213,8 +212,7 @@ def _matches_selection(edge, case):
         not _near(dx, 0)
         and _near(dx, dy)
         and _near(dz, 0)
-        and (edge["end"][0] - edge["start"][0])
-        * (edge["end"][1] - edge["start"][1])
+        and (edge["end"][0] - edge["start"][0]) * (edge["end"][1] - edge["start"][1])
         > 0
     )
 
