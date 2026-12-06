@@ -7,7 +7,7 @@ excludeSearch: true
 
 Create a rectangular solid with a selectable local origin.
 
-Snapshot **step0113** · passed
+Snapshot **step0113** · passed (stale)
 
 [API reference](../../../api/) · [Expected behavior](#expected-behavior) · [Verification evidence](#verification-evidence)
 
@@ -18,6 +18,10 @@ from cbpf import Box
 
 model = Box(60, 40, 10)
 ```
+
+[Native model](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f395b81195ef7b191d8b3ed72b0868869b1b9fa2/step0113/examples/single_box/model.sc) · [Geometry verification](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f395b81195ef7b191d8b3ed72b0868869b1b9fa2/step0113/examples/single_box/verification.json) · [Native session trace](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f395b81195ef7b191d8b3ed72b0868869b1b9fa2/step0113/examples/single_box/session.json) · [IR](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f395b81195ef7b191d8b3ed72b0868869b1b9fa2/step0113/examples/single_box/ir.json) · [Execution evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f395b81195ef7b191d8b3ed72b0868869b1b9fa2/step0113/examples/single_box/execution.json)
+
+![Native model preview](https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/f395b81195ef7b191d8b3ed72b0868869b1b9fa2/step0113/examples/single_box/preview.png)
 
 ## Expected behavior
 
@@ -37,7 +41,7 @@ Snapshot: **step0113**
 
 Qualified source: `da542ecdb8bf229dcaa35ea695b9ebb6873f2e4e`
 
-Qualification: **passed**
+Qualification: **passed (stale)**
 
 ### Primitives 3D
 
@@ -109,13 +113,13 @@ Box(length_mm, width_mm, height_mm, anchor=BOTTOM)
 | SolidCraft | observed |
 | Stub | simulated |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/23bc4e46c5f207f779f69a0185b5bc87d1de3f2f/step0113/examples/single_box/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/23bc4e46c5f207f779f69a0185b5bc87d1de3f2f/step0113/examples/single_box/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/23bc4e46c5f207f779f69a0185b5bc87d1de3f2f/step0113/examples/single_box/verification.json)
-- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/23bc4e46c5f207f779f69a0185b5bc87d1de3f2f/step0113/examples/stub_single_box/execution.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/23bc4e46c5f207f779f69a0185b5bc87d1de3f2f/step0113/api-examples/primitives3d.box/1.json)
-- [Example 2 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/23bc4e46c5f207f779f69a0185b5bc87d1de3f2f/step0113/api-examples/primitives3d.box/2.json)
-- [Example 3 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/23bc4e46c5f207f779f69a0185b5bc87d1de3f2f/step0113/api-examples/primitives3d.box/3.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f395b81195ef7b191d8b3ed72b0868869b1b9fa2/step0113/examples/single_box/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f395b81195ef7b191d8b3ed72b0868869b1b9fa2/step0113/examples/single_box/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f395b81195ef7b191d8b3ed72b0868869b1b9fa2/step0113/examples/single_box/verification.json)
+- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f395b81195ef7b191d8b3ed72b0868869b1b9fa2/step0113/examples/stub_single_box/execution.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f395b81195ef7b191d8b3ed72b0868869b1b9fa2/step0113/api-examples/primitives3d.box/1.json)
+- [Example 2 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f395b81195ef7b191d8b3ed72b0868869b1b9fa2/step0113/api-examples/primitives3d.box/2.json)
+- [Example 3 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f395b81195ef7b191d8b3ed72b0868869b1b9fa2/step0113/api-examples/primitives3d.box/3.json)
 
 
 {{< /forge-details >}}
@@ -134,7 +138,7 @@ Realizes: [`SPEC-BOX-GEOMETRY`](#spec-box-geometry), [`SPEC-BOX-ANCHOR`](#spec-b
 
 **4 verification obligations** · 3 functional specifications · 1 backend specifications
 
-Snapshot: **step0113** · Qualification: **passed**
+Snapshot: **step0113** · Qualification: **passed (stale)**
 
 Qualified source: `da542ecdb8bf229dcaa35ea695b9ebb6873f2e4e`
 
@@ -164,7 +168,7 @@ Test: **[TEST-BOX-NATIVE-GEOMETRY](https://github.com/brainboxemb/lib.py.cad.cbp
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/integration/backend/solidcraft/test_adapter_box.py::test_adapter_box_geometry | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/23bc4e46c5f207f779f69a0185b5bc87d1de3f2f/step0113/native-workers/worker-3/tests/backend.xml) |
+| tests/integration/backend/solidcraft/test_adapter_box.py::test_adapter_box_geometry | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f395b81195ef7b191d8b3ed72b0868869b1b9fa2/step0113/native-workers/worker-3/tests/backend.xml) |
 
 {{< /forge-record >}}
 
@@ -186,54 +190,54 @@ Test: **[TEST-BOX-API-DIMENSIONS](https://github.com/brainboxemb/lib.py.cad.cbpf
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/test_box.py::test_invalid_dimensions&#91;-1-0-BoxIR&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/23bc4e46c5f207f779f69a0185b5bc87d1de3f2f/step0113/tests/unit.xml) |
-| tests/unit/test_box.py::test_invalid_dimensions&#91;-1-0-Box&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/23bc4e46c5f207f779f69a0185b5bc87d1de3f2f/step0113/tests/unit.xml) |
-| tests/unit/test_box.py::test_invalid_dimensions&#91;-1-1-BoxIR&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/23bc4e46c5f207f779f69a0185b5bc87d1de3f2f/step0113/tests/unit.xml) |
-| tests/unit/test_box.py::test_invalid_dimensions&#91;-1-1-Box&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/23bc4e46c5f207f779f69a0185b5bc87d1de3f2f/step0113/tests/unit.xml) |
-| tests/unit/test_box.py::test_invalid_dimensions&#91;-1-2-BoxIR&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/23bc4e46c5f207f779f69a0185b5bc87d1de3f2f/step0113/tests/unit.xml) |
-| tests/unit/test_box.py::test_invalid_dimensions&#91;-1-2-Box&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/23bc4e46c5f207f779f69a0185b5bc87d1de3f2f/step0113/tests/unit.xml) |
-| tests/unit/test_box.py::test_invalid_dimensions&#91;0-0-BoxIR&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/23bc4e46c5f207f779f69a0185b5bc87d1de3f2f/step0113/tests/unit.xml) |
-| tests/unit/test_box.py::test_invalid_dimensions&#91;0-0-Box&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/23bc4e46c5f207f779f69a0185b5bc87d1de3f2f/step0113/tests/unit.xml) |
-| tests/unit/test_box.py::test_invalid_dimensions&#91;0-1-BoxIR&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/23bc4e46c5f207f779f69a0185b5bc87d1de3f2f/step0113/tests/unit.xml) |
-| tests/unit/test_box.py::test_invalid_dimensions&#91;0-1-Box&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/23bc4e46c5f207f779f69a0185b5bc87d1de3f2f/step0113/tests/unit.xml) |
-| tests/unit/test_box.py::test_invalid_dimensions&#91;0-2-BoxIR&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/23bc4e46c5f207f779f69a0185b5bc87d1de3f2f/step0113/tests/unit.xml) |
-| tests/unit/test_box.py::test_invalid_dimensions&#91;0-2-Box&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/23bc4e46c5f207f779f69a0185b5bc87d1de3f2f/step0113/tests/unit.xml) |
-| tests/unit/test_box.py::test_invalid_dimensions&#91;10-0-BoxIR&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/23bc4e46c5f207f779f69a0185b5bc87d1de3f2f/step0113/tests/unit.xml) |
-| tests/unit/test_box.py::test_invalid_dimensions&#91;10-0-Box&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/23bc4e46c5f207f779f69a0185b5bc87d1de3f2f/step0113/tests/unit.xml) |
-| tests/unit/test_box.py::test_invalid_dimensions&#91;10-1-BoxIR&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/23bc4e46c5f207f779f69a0185b5bc87d1de3f2f/step0113/tests/unit.xml) |
-| tests/unit/test_box.py::test_invalid_dimensions&#91;10-1-Box&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/23bc4e46c5f207f779f69a0185b5bc87d1de3f2f/step0113/tests/unit.xml) |
-| tests/unit/test_box.py::test_invalid_dimensions&#91;10-2-BoxIR&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/23bc4e46c5f207f779f69a0185b5bc87d1de3f2f/step0113/tests/unit.xml) |
-| tests/unit/test_box.py::test_invalid_dimensions&#91;10-2-Box&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/23bc4e46c5f207f779f69a0185b5bc87d1de3f2f/step0113/tests/unit.xml) |
-| tests/unit/test_box.py::test_invalid_dimensions&#91;10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000-0-BoxIR&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/23bc4e46c5f207f779f69a0185b5bc87d1de3f2f/step0113/tests/unit.xml) |
-| tests/unit/test_box.py::test_invalid_dimensions&#91;10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000-0-Box&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/23bc4e46c5f207f779f69a0185b5bc87d1de3f2f/step0113/tests/unit.xml) |
-| tests/unit/test_box.py::test_invalid_dimensions&#91;10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000-1-BoxIR&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/23bc4e46c5f207f779f69a0185b5bc87d1de3f2f/step0113/tests/unit.xml) |
-| tests/unit/test_box.py::test_invalid_dimensions&#91;10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000-1-Box&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/23bc4e46c5f207f779f69a0185b5bc87d1de3f2f/step0113/tests/unit.xml) |
-| tests/unit/test_box.py::test_invalid_dimensions&#91;10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000-2-BoxIR&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/23bc4e46c5f207f779f69a0185b5bc87d1de3f2f/step0113/tests/unit.xml) |
-| tests/unit/test_box.py::test_invalid_dimensions&#91;10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000-2-Box&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/23bc4e46c5f207f779f69a0185b5bc87d1de3f2f/step0113/tests/unit.xml) |
-| tests/unit/test_box.py::test_invalid_dimensions&#91;None-0-BoxIR&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/23bc4e46c5f207f779f69a0185b5bc87d1de3f2f/step0113/tests/unit.xml) |
-| tests/unit/test_box.py::test_invalid_dimensions&#91;None-0-Box&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/23bc4e46c5f207f779f69a0185b5bc87d1de3f2f/step0113/tests/unit.xml) |
-| tests/unit/test_box.py::test_invalid_dimensions&#91;None-1-BoxIR&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/23bc4e46c5f207f779f69a0185b5bc87d1de3f2f/step0113/tests/unit.xml) |
-| tests/unit/test_box.py::test_invalid_dimensions&#91;None-1-Box&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/23bc4e46c5f207f779f69a0185b5bc87d1de3f2f/step0113/tests/unit.xml) |
-| tests/unit/test_box.py::test_invalid_dimensions&#91;None-2-BoxIR&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/23bc4e46c5f207f779f69a0185b5bc87d1de3f2f/step0113/tests/unit.xml) |
-| tests/unit/test_box.py::test_invalid_dimensions&#91;None-2-Box&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/23bc4e46c5f207f779f69a0185b5bc87d1de3f2f/step0113/tests/unit.xml) |
-| tests/unit/test_box.py::test_invalid_dimensions&#91;True-0-BoxIR&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/23bc4e46c5f207f779f69a0185b5bc87d1de3f2f/step0113/tests/unit.xml) |
-| tests/unit/test_box.py::test_invalid_dimensions&#91;True-0-Box&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/23bc4e46c5f207f779f69a0185b5bc87d1de3f2f/step0113/tests/unit.xml) |
-| tests/unit/test_box.py::test_invalid_dimensions&#91;True-1-BoxIR&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/23bc4e46c5f207f779f69a0185b5bc87d1de3f2f/step0113/tests/unit.xml) |
-| tests/unit/test_box.py::test_invalid_dimensions&#91;True-1-Box&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/23bc4e46c5f207f779f69a0185b5bc87d1de3f2f/step0113/tests/unit.xml) |
-| tests/unit/test_box.py::test_invalid_dimensions&#91;True-2-BoxIR&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/23bc4e46c5f207f779f69a0185b5bc87d1de3f2f/step0113/tests/unit.xml) |
-| tests/unit/test_box.py::test_invalid_dimensions&#91;True-2-Box&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/23bc4e46c5f207f779f69a0185b5bc87d1de3f2f/step0113/tests/unit.xml) |
-| tests/unit/test_box.py::test_invalid_dimensions&#91;inf-0-BoxIR&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/23bc4e46c5f207f779f69a0185b5bc87d1de3f2f/step0113/tests/unit.xml) |
-| tests/unit/test_box.py::test_invalid_dimensions&#91;inf-0-Box&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/23bc4e46c5f207f779f69a0185b5bc87d1de3f2f/step0113/tests/unit.xml) |
-| tests/unit/test_box.py::test_invalid_dimensions&#91;inf-1-BoxIR&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/23bc4e46c5f207f779f69a0185b5bc87d1de3f2f/step0113/tests/unit.xml) |
-| tests/unit/test_box.py::test_invalid_dimensions&#91;inf-1-Box&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/23bc4e46c5f207f779f69a0185b5bc87d1de3f2f/step0113/tests/unit.xml) |
-| tests/unit/test_box.py::test_invalid_dimensions&#91;inf-2-BoxIR&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/23bc4e46c5f207f779f69a0185b5bc87d1de3f2f/step0113/tests/unit.xml) |
-| tests/unit/test_box.py::test_invalid_dimensions&#91;inf-2-Box&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/23bc4e46c5f207f779f69a0185b5bc87d1de3f2f/step0113/tests/unit.xml) |
-| tests/unit/test_box.py::test_invalid_dimensions&#91;nan-0-BoxIR&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/23bc4e46c5f207f779f69a0185b5bc87d1de3f2f/step0113/tests/unit.xml) |
-| tests/unit/test_box.py::test_invalid_dimensions&#91;nan-0-Box&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/23bc4e46c5f207f779f69a0185b5bc87d1de3f2f/step0113/tests/unit.xml) |
-| tests/unit/test_box.py::test_invalid_dimensions&#91;nan-1-BoxIR&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/23bc4e46c5f207f779f69a0185b5bc87d1de3f2f/step0113/tests/unit.xml) |
-| tests/unit/test_box.py::test_invalid_dimensions&#91;nan-1-Box&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/23bc4e46c5f207f779f69a0185b5bc87d1de3f2f/step0113/tests/unit.xml) |
-| tests/unit/test_box.py::test_invalid_dimensions&#91;nan-2-BoxIR&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/23bc4e46c5f207f779f69a0185b5bc87d1de3f2f/step0113/tests/unit.xml) |
-| tests/unit/test_box.py::test_invalid_dimensions&#91;nan-2-Box&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/23bc4e46c5f207f779f69a0185b5bc87d1de3f2f/step0113/tests/unit.xml) |
+| tests/unit/test_box.py::test_invalid_dimensions&#91;-1-0-BoxIR&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f395b81195ef7b191d8b3ed72b0868869b1b9fa2/step0113/tests/unit.xml) |
+| tests/unit/test_box.py::test_invalid_dimensions&#91;-1-0-Box&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f395b81195ef7b191d8b3ed72b0868869b1b9fa2/step0113/tests/unit.xml) |
+| tests/unit/test_box.py::test_invalid_dimensions&#91;-1-1-BoxIR&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f395b81195ef7b191d8b3ed72b0868869b1b9fa2/step0113/tests/unit.xml) |
+| tests/unit/test_box.py::test_invalid_dimensions&#91;-1-1-Box&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f395b81195ef7b191d8b3ed72b0868869b1b9fa2/step0113/tests/unit.xml) |
+| tests/unit/test_box.py::test_invalid_dimensions&#91;-1-2-BoxIR&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f395b81195ef7b191d8b3ed72b0868869b1b9fa2/step0113/tests/unit.xml) |
+| tests/unit/test_box.py::test_invalid_dimensions&#91;-1-2-Box&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f395b81195ef7b191d8b3ed72b0868869b1b9fa2/step0113/tests/unit.xml) |
+| tests/unit/test_box.py::test_invalid_dimensions&#91;0-0-BoxIR&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f395b81195ef7b191d8b3ed72b0868869b1b9fa2/step0113/tests/unit.xml) |
+| tests/unit/test_box.py::test_invalid_dimensions&#91;0-0-Box&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f395b81195ef7b191d8b3ed72b0868869b1b9fa2/step0113/tests/unit.xml) |
+| tests/unit/test_box.py::test_invalid_dimensions&#91;0-1-BoxIR&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f395b81195ef7b191d8b3ed72b0868869b1b9fa2/step0113/tests/unit.xml) |
+| tests/unit/test_box.py::test_invalid_dimensions&#91;0-1-Box&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f395b81195ef7b191d8b3ed72b0868869b1b9fa2/step0113/tests/unit.xml) |
+| tests/unit/test_box.py::test_invalid_dimensions&#91;0-2-BoxIR&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f395b81195ef7b191d8b3ed72b0868869b1b9fa2/step0113/tests/unit.xml) |
+| tests/unit/test_box.py::test_invalid_dimensions&#91;0-2-Box&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f395b81195ef7b191d8b3ed72b0868869b1b9fa2/step0113/tests/unit.xml) |
+| tests/unit/test_box.py::test_invalid_dimensions&#91;10-0-BoxIR&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f395b81195ef7b191d8b3ed72b0868869b1b9fa2/step0113/tests/unit.xml) |
+| tests/unit/test_box.py::test_invalid_dimensions&#91;10-0-Box&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f395b81195ef7b191d8b3ed72b0868869b1b9fa2/step0113/tests/unit.xml) |
+| tests/unit/test_box.py::test_invalid_dimensions&#91;10-1-BoxIR&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f395b81195ef7b191d8b3ed72b0868869b1b9fa2/step0113/tests/unit.xml) |
+| tests/unit/test_box.py::test_invalid_dimensions&#91;10-1-Box&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f395b81195ef7b191d8b3ed72b0868869b1b9fa2/step0113/tests/unit.xml) |
+| tests/unit/test_box.py::test_invalid_dimensions&#91;10-2-BoxIR&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f395b81195ef7b191d8b3ed72b0868869b1b9fa2/step0113/tests/unit.xml) |
+| tests/unit/test_box.py::test_invalid_dimensions&#91;10-2-Box&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f395b81195ef7b191d8b3ed72b0868869b1b9fa2/step0113/tests/unit.xml) |
+| tests/unit/test_box.py::test_invalid_dimensions&#91;10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000-0-BoxIR&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f395b81195ef7b191d8b3ed72b0868869b1b9fa2/step0113/tests/unit.xml) |
+| tests/unit/test_box.py::test_invalid_dimensions&#91;10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000-0-Box&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f395b81195ef7b191d8b3ed72b0868869b1b9fa2/step0113/tests/unit.xml) |
+| tests/unit/test_box.py::test_invalid_dimensions&#91;10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000-1-BoxIR&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f395b81195ef7b191d8b3ed72b0868869b1b9fa2/step0113/tests/unit.xml) |
+| tests/unit/test_box.py::test_invalid_dimensions&#91;10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000-1-Box&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f395b81195ef7b191d8b3ed72b0868869b1b9fa2/step0113/tests/unit.xml) |
+| tests/unit/test_box.py::test_invalid_dimensions&#91;10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000-2-BoxIR&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f395b81195ef7b191d8b3ed72b0868869b1b9fa2/step0113/tests/unit.xml) |
+| tests/unit/test_box.py::test_invalid_dimensions&#91;10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000-2-Box&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f395b81195ef7b191d8b3ed72b0868869b1b9fa2/step0113/tests/unit.xml) |
+| tests/unit/test_box.py::test_invalid_dimensions&#91;None-0-BoxIR&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f395b81195ef7b191d8b3ed72b0868869b1b9fa2/step0113/tests/unit.xml) |
+| tests/unit/test_box.py::test_invalid_dimensions&#91;None-0-Box&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f395b81195ef7b191d8b3ed72b0868869b1b9fa2/step0113/tests/unit.xml) |
+| tests/unit/test_box.py::test_invalid_dimensions&#91;None-1-BoxIR&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f395b81195ef7b191d8b3ed72b0868869b1b9fa2/step0113/tests/unit.xml) |
+| tests/unit/test_box.py::test_invalid_dimensions&#91;None-1-Box&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f395b81195ef7b191d8b3ed72b0868869b1b9fa2/step0113/tests/unit.xml) |
+| tests/unit/test_box.py::test_invalid_dimensions&#91;None-2-BoxIR&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f395b81195ef7b191d8b3ed72b0868869b1b9fa2/step0113/tests/unit.xml) |
+| tests/unit/test_box.py::test_invalid_dimensions&#91;None-2-Box&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f395b81195ef7b191d8b3ed72b0868869b1b9fa2/step0113/tests/unit.xml) |
+| tests/unit/test_box.py::test_invalid_dimensions&#91;True-0-BoxIR&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f395b81195ef7b191d8b3ed72b0868869b1b9fa2/step0113/tests/unit.xml) |
+| tests/unit/test_box.py::test_invalid_dimensions&#91;True-0-Box&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f395b81195ef7b191d8b3ed72b0868869b1b9fa2/step0113/tests/unit.xml) |
+| tests/unit/test_box.py::test_invalid_dimensions&#91;True-1-BoxIR&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f395b81195ef7b191d8b3ed72b0868869b1b9fa2/step0113/tests/unit.xml) |
+| tests/unit/test_box.py::test_invalid_dimensions&#91;True-1-Box&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f395b81195ef7b191d8b3ed72b0868869b1b9fa2/step0113/tests/unit.xml) |
+| tests/unit/test_box.py::test_invalid_dimensions&#91;True-2-BoxIR&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f395b81195ef7b191d8b3ed72b0868869b1b9fa2/step0113/tests/unit.xml) |
+| tests/unit/test_box.py::test_invalid_dimensions&#91;True-2-Box&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f395b81195ef7b191d8b3ed72b0868869b1b9fa2/step0113/tests/unit.xml) |
+| tests/unit/test_box.py::test_invalid_dimensions&#91;inf-0-BoxIR&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f395b81195ef7b191d8b3ed72b0868869b1b9fa2/step0113/tests/unit.xml) |
+| tests/unit/test_box.py::test_invalid_dimensions&#91;inf-0-Box&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f395b81195ef7b191d8b3ed72b0868869b1b9fa2/step0113/tests/unit.xml) |
+| tests/unit/test_box.py::test_invalid_dimensions&#91;inf-1-BoxIR&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f395b81195ef7b191d8b3ed72b0868869b1b9fa2/step0113/tests/unit.xml) |
+| tests/unit/test_box.py::test_invalid_dimensions&#91;inf-1-Box&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f395b81195ef7b191d8b3ed72b0868869b1b9fa2/step0113/tests/unit.xml) |
+| tests/unit/test_box.py::test_invalid_dimensions&#91;inf-2-BoxIR&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f395b81195ef7b191d8b3ed72b0868869b1b9fa2/step0113/tests/unit.xml) |
+| tests/unit/test_box.py::test_invalid_dimensions&#91;inf-2-Box&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f395b81195ef7b191d8b3ed72b0868869b1b9fa2/step0113/tests/unit.xml) |
+| tests/unit/test_box.py::test_invalid_dimensions&#91;nan-0-BoxIR&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f395b81195ef7b191d8b3ed72b0868869b1b9fa2/step0113/tests/unit.xml) |
+| tests/unit/test_box.py::test_invalid_dimensions&#91;nan-0-Box&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f395b81195ef7b191d8b3ed72b0868869b1b9fa2/step0113/tests/unit.xml) |
+| tests/unit/test_box.py::test_invalid_dimensions&#91;nan-1-BoxIR&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f395b81195ef7b191d8b3ed72b0868869b1b9fa2/step0113/tests/unit.xml) |
+| tests/unit/test_box.py::test_invalid_dimensions&#91;nan-1-Box&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f395b81195ef7b191d8b3ed72b0868869b1b9fa2/step0113/tests/unit.xml) |
+| tests/unit/test_box.py::test_invalid_dimensions&#91;nan-2-BoxIR&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f395b81195ef7b191d8b3ed72b0868869b1b9fa2/step0113/tests/unit.xml) |
+| tests/unit/test_box.py::test_invalid_dimensions&#91;nan-2-Box&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f395b81195ef7b191d8b3ed72b0868869b1b9fa2/step0113/tests/unit.xml) |
 
 {{< /forge-record >}}
 
@@ -256,7 +260,7 @@ Test: **[TEST-SC-BOX-ANCHOR-EDIT](https://github.com/brainboxemb/lib.py.cad.cbpf
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/native_legacy/test_parametric_placement_native.py::test_unmodified_consumer_bottom_box | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/23bc4e46c5f207f779f69a0185b5bc87d1de3f2f/step0113/native-workers/worker-2/tests/backend.xml) |
+| tests/native_legacy/test_parametric_placement_native.py::test_unmodified_consumer_bottom_box | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f395b81195ef7b191d8b3ed72b0868869b1b9fa2/step0113/native-workers/worker-2/tests/backend.xml) |
 
 {{< /forge-record >}}
 
@@ -279,7 +283,7 @@ Test: **[TEST-BOX-API-INTENT](https://github.com/brainboxemb/lib.py.cad.cbpf/blo
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/test_box.py::test_box_intent | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/23bc4e46c5f207f779f69a0185b5bc87d1de3f2f/step0113/tests/unit.xml) |
+| tests/unit/test_box.py::test_box_intent | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f395b81195ef7b191d8b3ed72b0868869b1b9fa2/step0113/tests/unit.xml) |
 
 {{< /forge-record >}}
 

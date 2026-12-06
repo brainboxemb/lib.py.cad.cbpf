@@ -14,6 +14,10 @@ Modeling documentation for the published qualification of this lane.
 
 {{< forge-route "cheatsheet/" "Cheatsheet" "Browse the compact syntax and examples." >}}
 
+{{< forge-route "examples/" "Examples" "Browse published modeling examples." >}}
+
+{{< forge-route "workspace/" "Workspace" "Inspect related records side by side." >}}
+
 {{< forge-route "modeling-guide/" "Learn by example" "Start with a practical modeling task." >}}
 
 {{< forge-route "specifications/" "Understand expected behavior" "Read the modeling contracts and their limitations." >}}
@@ -32,9 +36,9 @@ Qualified source: `da542ecdb8bf229dcaa35ea695b9ebb6873f2e4e`
 
 Lane: **Development**
 
-Source revision: `da542ecdb8bf229dcaa35ea695b9ebb6873f2e4e`
+Source revision: `1674db7ab7c2766f6ca99fb41b3a9e4cf37d2af9`
 
-Evidence revision: `23bc4e46c5f207f779f69a0185b5bc87d1de3f2f`
+Evidence revision: `f395b81195ef7b191d8b3ed72b0868869b1b9fa2`
 
 Only published qualification evidence is shown here. Failed candidate runs remain in GitHub Actions.
 

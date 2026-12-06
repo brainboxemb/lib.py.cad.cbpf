@@ -8,7 +8,7 @@ Snapshot: **step0113**
 
 Qualified source: `da542ecdb8bf229dcaa35ea695b9ebb6873f2e4e`
 
-Qualification: **passed**
+Qualification: **passed (stale)**
 
 A declaration is not proof of completeness or assertion adequacy.
 Counts are concrete pytest cases, not unique logical tests or requirements.

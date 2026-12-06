@@ -6,11 +6,11 @@ title: "Development history"
 
 Lane: **Development**
 
-Evidence revision: `23bc4e46c5f207f779f69a0185b5bc87d1de3f2f`
+Evidence revision: `f395b81195ef7b191d8b3ed72b0868869b1b9fa2`
 
 | Step | Scope | Qualification | Passed | Failed/errors | Skipped |
 | --- | --- | --- | ---: | ---: | ---: |
-| [step0113](step0113/) | Standard physical operations on sheet metal | passed | 2462 | 0 | 10 |
+| [step0113](step0113/) | Standard physical operations on sheet metal | passed (stale) | 2462 | 0 | 10 |
 | [step0112](step0112/) | Native sheet-metal components | passed | 2456 | 0 | 10 |
 | [step0111](step0111/) | Test infrastructure and verification improvement | passed | 2450 | 0 | 10 |
 | [step0110](step0110/) | Configurable model import paths | passed | 2446 | 0 | 10 |
