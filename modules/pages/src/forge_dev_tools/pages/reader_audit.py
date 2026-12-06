@@ -426,10 +426,10 @@ class _Reader(HTMLParser):
                 )
             self.workspace_records.add(record_id)
         if "data-forge-record-link" in values:
-            href = values.get("href") or ""
-            if not href.startswith("#"):
-                raise ValueError(f"Invalid related record fragment: {href}")
-            self.workspace_record_links.add(href[1:])
+            fragment = values.get("href") or ""
+            if not fragment.startswith("#"):
+                raise ValueError(f"Invalid related record fragment: {fragment}")
+            self.workspace_record_links.add(fragment[1:])
         if "forge-workspace-pane" in (values.get("class") or "").split():
             self.workspace_panes += 1
         if tag == "nav":
