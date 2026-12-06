@@ -117,6 +117,21 @@ not native geometry. Inspect dimensions, parameter dependencies, anchor
 and root identity before starting the runtime. Never execute an untrusted
 Python model as part of this workflow.
 
+## Load reusable model files
+
+Use the host Forge import directory configuration rather than editing
+PYTHONPATH or introducing packages for a flat model library:
+
+~~~sh
+python -m cbpf models/assemblies/hub75-display2/cbpf/model.py --import-path "models/**/cbpf"
+~~~
+
+The model must use the actual reusable module filenames. The corresponding
+Python API is `Forge.set_import_paths([...])` before `load_model` or
+`load_file_model`. For loader-only changes, use the existing unit loader
+and source integration tests first; native CAD is not needed to prove
+Python import resolution.
+
 ## Probe an arbitrary trusted model
 
 Use the existing model CLI for a quick IR-only read. To retain exact input,
