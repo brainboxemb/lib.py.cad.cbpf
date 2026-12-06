@@ -6,15 +6,15 @@ Modeling documentation for the published qualification of this lane.
 
 [Developer workflow](developer/) — change, review and debug the library.
 
-## What do you want to do?
+## Documentation
 
 {{< forge-routes >}}
 
+{{< forge-route "api/" "API Reference" "Exact parameters, types, defaults and usage." >}}
+
+{{< forge-route "cheatsheet/" "Cheatsheet" "Browse the compact syntax and examples." >}}
+
 {{< forge-route "modeling-guide/" "Learn by example" "Start with a practical modeling task." >}}
-
-{{< forge-route "cheatsheet/" "Find an operation" "Browse the compact syntax and examples." >}}
-
-{{< forge-route "api/" "Look up a signature" "Exact parameters, types, defaults and usage." >}}
 
 {{< forge-route "specifications/" "Understand expected behavior" "Read the modeling contracts and their limitations." >}}
 
@@ -32,9 +32,9 @@ Qualified source: `a77105bfe7f81c0ecb9ad80f1365255fe07bf8d1`
 
 Lane: **Development**
 
-Source revision: `a77105bfe7f81c0ecb9ad80f1365255fe07bf8d1`
+Source revision: `dfc89d118a2f9bffea280d67b688de22d078f67d`
 
-Evidence revision: `3428bcbe74c5ea97e72257cc3a0b42f885c81bf5`
+Evidence revision: `b1aee7808796fbf602da3729ca31174027cfc582`
 
 Only published qualification evidence is shown here. Failed candidate runs remain in GitHub Actions.
 

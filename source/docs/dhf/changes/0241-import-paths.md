@@ -47,3 +47,11 @@ Reuse ordinary Python resolution rather than extending IR or preprocessor.
 Non-scope: automatic package generation, recursive module resolution
 beyond configured glob paths, custom import syntax, project TOML,
 new package installation, native geometry or runtime protocol changes.
+
+## Acceptance
+
+Accepted #557 at `a77105bf`, permanent primary 47671542558 and extended
+47672018921 passed. Immutable `snapshot/step0110` at `d17d63ae` matches
+accepted tree. [Completion review](../history/reviews/step0110-import-paths.md).
+The configured host paths are qualified on CPython; catalog adoption,
+Remote and RustPython/WASM import configuration remain independent.
