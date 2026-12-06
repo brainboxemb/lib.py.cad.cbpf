@@ -105,6 +105,7 @@ def restricted(name, *args, **kwargs):
         raise AssertionError('Standalone import: ' + name)
     return original(name, *args, **kwargs)
 builtins.__import__ = restricted
+from cbpf import ForgeError
 from cbpf.forge import Forge
 from cbpf.backend.solidcraft import EmbeddedConnector, SolidCraftBackend
 def host(command, args):
@@ -115,7 +116,15 @@ f = Forge()
 f.configure_backend(SolidCraftBackend(connector=EmbeddedConnector(host)))
 ir = f.load_model('from cbpf import Box\\nmodel = Box(60,40,10)')
 with f:
-    assert f.execute(ir).created_bodies == ('HostBody',)
+    design = f.execute(ir)
+    assert design.created_bodies == ('HostBody',)
+    for format in ('sc', 'step', 'stl', 'png'):
+        try:
+            f.export(design, format=format)
+        except ForgeError as error:
+            assert error.code == 'BACKEND_UNSUPPORTED_OPERATION'
+        else:
+            raise AssertionError('Host-owned export was not rejected')
 """
     subprocess.run([sys.executable, "-c", script], check=True)
 

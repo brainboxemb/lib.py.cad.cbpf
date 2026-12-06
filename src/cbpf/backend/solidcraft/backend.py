@@ -7,7 +7,6 @@ import json
 import math
 from collections.abc import Set
 from dataclasses import replace
-from tempfile import TemporaryDirectory
 from typing import TYPE_CHECKING, Any
 
 from cbpf.backend import (
@@ -152,15 +151,11 @@ class SolidCraftBackend(Backend):
         connector: Connector | EmbeddedConnector | None = None,
     ) -> None:
         """Configure the executable and native filesystem permission boundary."""
-        from pathlib import Path
-
-        self._workspace = (
-            (workspace or Path.cwd()).resolve()
-            if connector is None or workspace is not None
-            else None
-        )
+        self._workspace = workspace.resolve() if workspace is not None else None
         if connector is None:
-            assert self._workspace is not None
+            from pathlib import Path
+
+            self._workspace = self._workspace or Path.cwd().resolve()
             connector = SolidCraftConnector(command, self._workspace)
         self._connector = connector
         self._shape_translator = ShapeTranslator()
@@ -365,8 +360,6 @@ class SolidCraftBackend(Backend):
         axes: bool = False,
     ) -> bytes | None:
         """Export an observed handle without starting another CAD session."""
-        from pathlib import Path
-
         suffix = path.suffix.lower().removeprefix(".") if path is not None else None
         kind = format.lower().removeprefix(".") if format is not None else suffix
         if not kind or (path is not None and kind != suffix):
@@ -425,6 +418,9 @@ class SolidCraftBackend(Backend):
                     "File-backed memory export requires an authorized shared workspace.",
                     "backend_execution",
                 )
+            from pathlib import Path
+            from tempfile import TemporaryDirectory
+
             with TemporaryDirectory(
                 prefix=".cbpf-export-", dir=self._workspace
             ) as temp:

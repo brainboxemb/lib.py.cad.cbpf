@@ -222,10 +222,10 @@ class Forge:
         A filename selects the format by its extension. Without a filename,
         format is required. Render options apply to design PNG only.
         """
-        from pathlib import Path
-
         destination = None
         if path is not None:
+            from pathlib import Path
+
             destination = ((self._export_dir or Path.cwd()) / Path(path)).resolve()
         with self._operation(f"Export {destination or format}"):
             data = self._require_backend().export(

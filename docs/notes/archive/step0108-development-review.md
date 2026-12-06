@@ -19,12 +19,18 @@ unless explicitly identified as a job/test duration.
 | 12:46–12:50 | Maintainer simplified output API: one export, directory, bytes, Design/Drawing. |
 | 12:50–13:22 | No new code commit; user had to ask again. No basis to claim active engineering time. |
 | 13:24 | Resume actual work: collection mapping, canonical handles, file/memory output and tests. |
+| 13:28 | Run 47655126283 stopped at Ruff format (backend.py); no native tests. |
+| 13:31 | 6760b9dc applied exact format diff. |
+| 13:32 | Run 47655480941: lint, format, preflight, types passed; Stepdown architecture check failed. |
+| 13:33 | 2ec78060 moved private export helper below public backend methods. |
+| 13:35:46 | Run 47655659442: static, tooling (75.4 s), API and composition contracts passed; unit (8.4 s) failed on embedded standalone tempfile import. No native run. |
+| 13:45 | Resume: fix eager filesystem imports in embedded mode; preserve restricted host test and extend it to memory-export rejection. No host ABI expansion. |
 
 Earlier failed primary runs: 47649836799 (step ownership), 47650068964
 (native module registration), 47650310786 (lint), 47650431766 (format),
 47650574643 (API evidence link), 47650732291 (format). The agent preview
-also initially failed on missing Given/When/Then test descriptions. The
-latest independent build job failed on the same collection mapping.
+also initially failed on missing Given/When/Then test descriptions. The earlier independent build job failed on the same collection mapping;
+later independent Python module and agent-preview jobs passed.
 The separate Shared PR output startup failure is publication-owned.
 
 ## Interim review
