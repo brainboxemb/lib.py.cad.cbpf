@@ -353,7 +353,9 @@ def test_adapter_perforate_saved_edits(native_case, native_session, native_query
         _verify_perforation(backend, native_query, 5, 10, 5, 15)
 
 
-@pytest.mark.verifies("VER-SC-SHEET-CUT-PATTERN-EDIT", id="TEST-SC-SHEET-CUT-PATTERN-EDIT")
+@pytest.mark.verifies(
+    "VER-SC-SHEET-CUT-PATTERN-EDIT", id="TEST-SC-SHEET-CUT-PATTERN-EDIT"
+)
 def test_adapter_sheet_cut_pattern_fold_saved_edits(
     native_case, native_session, native_query
 ):
@@ -398,7 +400,9 @@ def test_adapter_sheet_cut_pattern_fold_saved_edits(
     with native_session(output, command) as backend:
         backend.execute(ModelIR((root,)))
         commands = [c.to_dict() for c in backend.last_commands]
-        (cut_command,) = [c["params"] for c in commands if c["command"] == "solid.extrude"]
+        (cut_command,) = [
+            c["params"] for c in commands if c["command"] == "solid.extrude"
+        ]
         (pattern,) = [
             c["params"] for c in commands if c["command"] == "solid.pattern.rectangular"
         ]
@@ -426,7 +430,9 @@ def test_adapter_sheet_cut_pattern_fold_saved_edits(
                 backend, "parameters.change", {"name": field, "expression": value}
             )
             assert edit["errors"] == []
-            _verify_sheet_openings(backend, native_query, expected_count, expected_pitch)
+            _verify_sheet_openings(
+                backend, native_query, expected_count, expected_pitch
+            )
         backend.save(output / "edited.sc")
 
 
