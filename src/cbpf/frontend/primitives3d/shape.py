@@ -15,7 +15,7 @@ from cbpf.frontend.authoring import (
     require_owned,
     track_owned,
 )
-from cbpf.frontend.configuration import configuration
+from cbpf.frontend.configuration import configuration, suppression_configuration
 from cbpf.frontend.features.feature import Feature, capture_feature, prepare_capture
 from cbpf.frontend.named_references import (
     NamedReferences,
@@ -90,6 +90,25 @@ class Shape:
             The same completed shape.
         """
         self._parameter_edits += (parameter_edit(self, changes),)
+        return self
+
+    def suppress_when(
+        self, feature: Feature, parameter: Parameter, *, below: float
+    ) -> Shape:
+        """Switch one named cut below an existing parameter threshold.
+
+        Args:
+            feature: Exact completed named cut in this final body's history.
+            parameter: Existing editable input.
+            below: Threshold in the declared input unit.
+
+        Returns:
+            The same final shape with its automatic native switch.
+        """
+        require_final_configuration(self)
+        if self._configuration is not None:
+            raise invalid_configuration("Final model already has a configuration.")
+        self._configuration = suppression_configuration(feature, parameter, below)
         return self
 
     def configure(

@@ -24,6 +24,15 @@ class DriveIR:
 
 
 @dataclass(frozen=True)
+class SuppressionSwitchIR:
+    """A named cut switches off below one existing input threshold."""
+
+    feature: ShapeIR
+    parameter: ParameterIR
+    below: float
+
+
+@dataclass(frozen=True)
 class ConfigurationIR:
     """Ordered final-document rows and independent drives."""
 
@@ -31,6 +40,7 @@ class ConfigurationIR:
     columns: tuple[Column, ...]
     rows: tuple[tuple[str, tuple[Cell, ...]], ...]
     drives: tuple[DriveIR, ...] = ()
+    switches: tuple[SuppressionSwitchIR, ...] = ()
 
     def __post_init__(self) -> None:
         """Validate table structure before any backend interaction."""
@@ -80,6 +90,29 @@ class ConfigurationIR:
             driven.add(drive.parameter.name)
             drive_names.add(drive.name)
 
+        if self.switches:
+            if len(self.switches) != 1 or self.drives or len(self.rows) != 1:
+                raise invalid_configuration("Expected one nominal suppression switch.")
+            switch = self.switches[0]
+            if (
+                not isinstance(switch, SuppressionSwitchIR)
+                or not isinstance(switch.parameter, ParameterIR)
+                or not isinstance(switch.parameter.expression, LiteralIR)
+                or not isinstance(switch.feature, ShapeIR)
+                or not can_suppress(switch.feature)
+                or switch.feature.feature_suppressed
+                or type(switch.below) not in (int, float)
+                or not math.isfinite(switch.below)
+                or switch.parameter.expression.value < switch.below
+                or len(self.columns) != 2
+                or self.columns[0] is not switch.parameter
+                or self.columns[1] is not switch.feature
+                or self.rows[0][1] != (switch.parameter.expression.value, False)
+            ):
+                raise invalid_configuration(
+                    "Expected an active nominal named cut and input."
+                )
+
     def validate(
         self, objects: tuple[object, ...], sources: dict[str, ParameterIR]
     ) -> None:
@@ -100,7 +133,7 @@ class ConfigurationIR:
     def to_dict(self, objects: tuple[object, ...] = ()) -> dict[str, object]:
         """Serialize authored owner paths and cells, never native identities."""
         features = feature_paths(objects)
-        return {
+        result: dict[str, object] = {
             "active": self.active,
             "columns": [
                 features.get(id(column), column_key(column)) for column in self.columns
@@ -115,6 +148,16 @@ class ConfigurationIR:
                 for drive in self.drives
             ],
         }
+        if self.switches:
+            result["switches"] = [
+                {
+                    "feature": features[id(switch.feature)],
+                    "parameter": switch.parameter.name,
+                    "below": switch.below,
+                }
+                for switch in self.switches
+            ]
+        return result
 
 
 def local_features(objects: tuple[object, ...]) -> tuple[ShapeIR, ...]:

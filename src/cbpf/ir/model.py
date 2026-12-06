@@ -55,7 +55,7 @@ class ModelIR:
             )
             if len(roots) != 1 or not isinstance(roots[0], (ShapeIR, ComponentIR)):
                 raise invalid_edit("Set parameters on one final body or component.")
-            if self.configuration is not None:
+            if self.configuration is not None and not self.configuration.switches:
                 raise invalid_edit("Combining configuration rows and set is deferred.")
             parameters, values = resolve_parameter_edits(
                 self.objects, self.parameter_edits
