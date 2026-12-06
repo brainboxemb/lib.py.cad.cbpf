@@ -151,3 +151,19 @@ def _files(root: Path) -> dict[str, bytes]:
         for path in root.rglob("*")
         if path.is_file()
     }
+
+
+def test_independent_main_projection_has_no_development_ref(tmp_path):
+    repo = tmp_path / "repo"
+    repo.mkdir()
+    git = _init(repo)
+    head = git("rev-parse", "HEAD")
+    git("update-ref", "-d", "refs/remotes/origin/dev")
+    out = tmp_path / "doc"
+    manifest = project_lane(
+        GitSource(repo), "owner/repo", "main", out, independent=True
+    )
+    assert manifest["inputs"] == {"main": head, "build/main": None, "renderer": head}
+    assert (out / "content/_index.md").is_file()
+    assert "dev/guide/plan/" in (out / "content/_index.md").read_text()
+    assert not (out / "content/guide/plan/index.md").exists()

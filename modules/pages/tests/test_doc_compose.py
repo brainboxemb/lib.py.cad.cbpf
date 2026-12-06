@@ -6,7 +6,11 @@ from pathlib import Path
 
 import pytest
 
-from forge_dev_tools.pages.doc_compose import compose_documents, prepare_documents
+from forge_dev_tools.pages.doc_compose import (
+    compose_documents,
+    compose_lane,
+    prepare_documents,
+)
 
 REPO = "owner/repo"
 
@@ -252,3 +256,20 @@ def _commit(repo: Path, message: str) -> None:
 
 def _git(repo: Path, *args: str) -> str:
     return subprocess.check_output(["git", *args], cwd=repo, text=True).strip()
+
+
+def test_test_lane_ignores_main_and_stale_other_documents(tmp_path):
+    origin, _, checkout, refs = _repository(tmp_path)
+    _git(origin, "update-ref", "-d", "refs/heads/doc/main")
+    _git(origin, "update-ref", "-d", "refs/heads/doc/dev")
+    out = tmp_path / "test-output"
+    expected = compose_lane(checkout, REPO, "test", out)
+    assert expected == {
+        "build/test": refs["build/test"],
+        "dev": refs["dev"],
+        "doc/test": refs["doc/test"],
+    }
+    assert (out / "content/pr/_index.md").read_text() == "test landing"
+    _git(origin, "update-ref", "refs/heads/dev", refs["main"])
+    with pytest.raises(RuntimeError, match="Stale documentation lane"):
+        compose_lane(checkout, REPO, "test", tmp_path / "stale")

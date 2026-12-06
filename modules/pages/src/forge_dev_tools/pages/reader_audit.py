@@ -8,7 +8,9 @@ from typing import Any
 from urllib.parse import urlsplit
 
 
-def audit_readers(data: Path, public: Path, base_path: str | None = None) -> None:
+def audit_readers(
+    data: Path, public: Path, base_path: str | None = None, *, lane: str | None = None
+) -> None:
     """Compare rendered matrix and guide with the same revision's data."""
     search: set[str] = set()
     if base_path is not None:
@@ -17,11 +19,16 @@ def audit_readers(data: Path, public: Path, base_path: str | None = None) -> Non
                 urlsplit(key).path
                 for key in json.loads(index.read_text(encoding="utf-8"))
             )
-    for lane, prefix in (
-        ("main", ""),
-        ("dev", "dev/"),
-        ("candidate", "candidate-specification-preview/"),
-    ):
+    routes = (
+        (
+            ("main", ""),
+            ("dev", "dev/"),
+            ("candidate", "candidate-specification-preview/"),
+        )
+        if lane is None
+        else ((lane, ""),)
+    )
+    for lane, prefix in routes:
         source = data / "forge/modeling" / f"{lane}.json"
         if not source.is_file():
             continue

@@ -375,7 +375,7 @@ def test_actual_test_projection_preserves_owner_source_and_stale_base(
     assert manifest["owner"] == owner
     assert manifest["source_available"] is True
     assert _git(origin, "show", "doc/test:source/README.md") == "exact candidate source"
-    page = _git(origin, "show", "doc/test:content/pr/_index.md")
+    page = _git(origin, "show", "doc/test:content/test/_index.md")
     assert build in page
     assert "Stale: the target branch has changed" in page
     assert "Candidate evidence only" in page
@@ -402,15 +402,15 @@ def test_actual_test_projection_preserves_owner_source_and_stale_base(
     assert manifest["owner"] == claim
     assert manifest["source_available"] is False
     assert manifest["inputs"] == {"build/test": build, "renderer": main_sha}
-    assert "unclaimed" in _git(origin, "show", "doc/test:content/pr/_index.md")
+    assert "unclaimed" in _git(origin, "show", "doc/test:content/test/_index.md")
     assert "source" not in _git(origin, "ls-tree", "--name-only", "doc/test")
     assert _git(origin, "ls-tree", "--name-only", "build/test") == "owner.json"
 
 
-def test_real_three_lane_projection_composes_existing_pages_inputs(
+def test_real_three_lane_projection_composes_independent_pages_inputs(
     monkeypatch, tmp_path: Path
 ):
-    from forge_dev_tools.pages.doc_compose import compose_documents, prepare_documents
+    from forge_dev_tools.pages.doc_compose import compose_lane
     from forge_dev_tools.pages.doc_projection import project_lane
     from forge_dev_tools.pages.generator import SiteGenerator
     from forge_dev_tools.pages.git_source import GitSource
@@ -425,22 +425,26 @@ def test_real_three_lane_projection_composes_existing_pages_inputs(
     reader = GitSource(root)
     for lane in ("main", "dev"):
         projection = tmp_path / f"doc-{lane}"
-        project_lane(reader, REPO, lane, projection)
+        project_lane(reader, REPO, lane, projection, independent=True)
         commit = publisher._stage(projection, None, f"doc {lane}")
         _git(root, "push", "origin", f"{commit}:refs/heads/doc/{lane}")
-    expected = prepare_documents(root)
     composed = tmp_path / "composed"
-    compose_documents(root, REPO, expected, composed)
+    expected = {}
+    for lane in ("main", "dev", "test"):
+        expected.update(compose_lane(root, REPO, lane, composed / lane))
 
     _git(
         root, "fetch", "origin", "+refs/heads/build/test:refs/remotes/origin/build/test"
     )
     combined = tmp_path / "combined"
-    SiteGenerator(reader, REPO).generate(
-        combined / "content",
-        combined / "history-content",
-        data_root=combined / "data",
-    )
+    for lane in ("main", "dev", "test"):
+        SiteGenerator(reader, REPO).generate_lane(
+            lane,
+            combined / "content",
+            combined / "history-content",
+            data_root=combined / "data",
+            independent=True,
+        )
 
     def files(directory):
         return {
@@ -449,7 +453,12 @@ def test_real_three_lane_projection_composes_existing_pages_inputs(
             if path.is_file()
         }
 
-    assert files(composed) == files(combined)
+    actual = {}
+    for lane in ("main", "dev", "test"):
+        for path, content in files(composed / lane).items():
+            assert path not in actual
+            actual[path] = content
+    assert actual == files(combined)
     assert expected["build/test"] == _git(origin, "rev-parse", "build/test")
     assert expected["doc/test"] == _git(origin, "rev-parse", "doc/test")
 

@@ -138,3 +138,14 @@ def _commit(repo: Path, path: str, text: str) -> str:
 
 def _git(repo: Path, *args: str) -> str:
     return subprocess.check_output(["git", *args], cwd=repo, text=True).strip()
+
+
+def test_selected_dev_lane_does_not_fetch_broken_main_evidence(tmp_path):
+    repo, checkout, _, snapshot, _ = _repositories(tmp_path)
+    _git(repo, "checkout", "-q", "build/main")
+    _commit(repo, "step0001/manifest.json", json.dumps({"source_sha": "f" * 40}))
+    _git(repo, "push", "origin", "build/main")
+    prepare_checkout(checkout, lane="dev")
+    reader = GitSource(checkout)
+    assert reader.revision("refs/remotes/origin/build/main") is None
+    assert reader.revision("refs/tags/snapshot/step0001") == snapshot

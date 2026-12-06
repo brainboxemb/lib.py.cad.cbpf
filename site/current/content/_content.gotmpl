@@ -1,5 +1,7 @@
 {{/* Own current specification routes in native Hugo; historical detail stays unchanged. */}}
 {{ $chapters := hugo.Data.forge.specification_chapters.chapters }}
+{{ $localLane := "" }}
+{{ with hugo.Data.forge.publication }}{{ $localLane = .lane }}{{ end }}
 {{ $seen := newScratch }}
 {{ $seen.Set "ids" (slice) }}
 {{ $seen.Set "families" (slice) }}
@@ -17,7 +19,7 @@
 {{ end }}
 {{ range $lane, $data := hugo.Data.forge.modeling }}
   {{ $prefix := "" }}
-  {{ if eq $lane "dev" }}{{ $prefix = "dev/" }}
+  {{ if eq $lane "dev" }}{{ if ne $localLane "dev" }}{{ $prefix = "dev/" }}{{ end }}
   {{ else if eq $lane "candidate" }}{{ $prefix = "candidate-specification-preview/" }}
   {{ else if ne $lane "main" }}{{ errorf "Unknown modeling lane %s" $lane }}
   {{ end }}
@@ -75,7 +77,7 @@
 {{/* Developer source context is a separate current-only, native Hugo view. */}}
 {{ range $lane, $data := hugo.Data.forge.developer }}
   {{ $prefix := "" }}
-  {{ if eq $lane "dev" }}{{ $prefix = "dev/" }}
+  {{ if eq $lane "dev" }}{{ if ne $localLane "dev" }}{{ $prefix = "dev/" }}{{ end }}
   {{ else if eq $lane "candidate" }}{{ $prefix = "candidate-specification-preview/" }}
   {{ else }}{{ errorf "Unknown developer lane %s" $lane }}{{ end }}
   {{ $root := printf "%sdeveloper" $prefix }}
