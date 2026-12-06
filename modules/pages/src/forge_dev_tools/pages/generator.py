@@ -51,8 +51,9 @@ class SiteGenerator:
         *,
         data_root: Path | None = None,
         test_build: str | None = None,
+        independent: bool = False,
     ) -> None:
-        """Stage a single lane at its normal Pages-relative paths."""
+        """Stage one lane; independent output never reads another source lane."""
         if lane == "test":
             self._pr_lane(output / "pr", build=test_build)
             return
@@ -65,7 +66,9 @@ class SiteGenerator:
             if lane == "dev":
                 write_developer_data(data_root, lane, {})
         folder = output if lane == "main" else output / lane
-        self._lane(lane, folder, history / lane, data_root=data_root)
+        self._lane(
+            lane, folder, history / lane, data_root=data_root, independent=independent
+        )
 
     def _pr_lane(self, folder: Path, *, build: str | None = None) -> None:
         build = build or self._source.revision("refs/remotes/origin/build/test")
@@ -146,7 +149,13 @@ class SiteGenerator:
         )
 
     def _lane(
-        self, lane: str, folder: Path, history: Path, *, data_root: Path | None = None
+        self,
+        lane: str,
+        folder: Path,
+        history: Path,
+        *,
+        data_root: Path | None = None,
+        independent: bool = False,
     ) -> None:
         head = self._source.revision(f"refs/remotes/origin/{lane}")
         build = self._source.revision(f"refs/remotes/origin/build/{lane}")
@@ -285,9 +294,13 @@ class SiteGenerator:
             for name in ("requirements", "architecture", "design-impact", "plan"):
                 revision = (
                     self._source.revision("refs/remotes/origin/dev")
-                    if name == "plan"
+                    if name == "plan" and not independent
                     else head
                 )
+                if independent and name == "plan" and lane == "main":
+                    # Stable output links to the live development landing, not its source.
+                    lines.append("- [Development plan](dev/guide/plan/)")
+                    continue
                 if not revision:
                     continue
                 files = set(self._source.files(revision))
