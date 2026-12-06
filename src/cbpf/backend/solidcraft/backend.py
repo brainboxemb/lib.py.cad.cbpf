@@ -343,9 +343,7 @@ class SolidCraftBackend(Backend):
             except Exception:
                 self._clear_drawing_state()
                 raise
-            handle = Drawing(
-                result.execution_id, intent.name, intent.artifact_stem
-            )
+            handle = Drawing(result.execution_id, intent.name, intent.artifact_stem)
             self._native_drawings[intent.name] = (handle, native)
             handles.append(handle)
         return tuple(handles)
@@ -419,7 +417,9 @@ class SolidCraftBackend(Backend):
             return None
 
         if path is None:
-            if self._workspace is None or isinstance(self._connector, EmbeddedConnector):
+            if self._workspace is None or isinstance(
+                self._connector, EmbeddedConnector
+            ):
                 raise ForgeError(
                     "BACKEND_UNSUPPORTED_OPERATION",
                     "File-backed memory export requires an authorized shared workspace.",
@@ -437,9 +437,7 @@ class SolidCraftBackend(Backend):
         self._export_file(kind, path, native)
         return None
 
-    def _export_file(
-        self, kind: str, path: Path, native: NativeDrawing | None
-    ) -> None:
+    def _export_file(self, kind: str, path: Path, native: NativeDrawing | None) -> None:
         if native is not None:
             export_native_drawing(native, str(path), kind, self._drawing_call)
         elif kind == "sc":
@@ -512,9 +510,7 @@ class SolidCraftBackend(Backend):
         self._drawing_instances.clear()
         self._native_drawings.clear()
 
-    def _remember_execution(
-        self, model: ModelIR, result: Design
-    ) -> Design:
+    def _remember_execution(self, model: ModelIR, result: Design) -> Design:
         self._executed_model = model
         self._execution_result = result
         self._document_generation = self._require_session().document_generation
