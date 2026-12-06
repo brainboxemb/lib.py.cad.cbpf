@@ -1,6 +1,8 @@
 # Change 0227 — S108 native drawing parity
 
-Status: implementation started on maintainer direction 2026-12-06. Issue #522.
+Status: accepted 2026-12-06. Issue #522; merged PR #539 at b1e856fa.
+Permanent primary 47661322825 and extended 47661887362 passed; immutable
+snapshot/step0108 at 8beff013, exact source tree verified.
 S107 is accepted and promoted to main; immutable snapshot/step0107 is
 dc18a8448bc26abc7b377490ef59a676cc71464c. Development starts from
 c63d4242e59439a083ebd3fb648fb578d1390be4 (including #533). Production
@@ -115,4 +117,5 @@ Completion includes chronological history and retrospective, with measured
 CI durations, elapsed checkpoints, source pins, retries and failure causes,
 review of correctness/efficiency and explicit unresolved limitations.
 Working chronology and failures are retained in PR #539, comment 7458919538.
-Write the final DHF review only after permanent qualification and archiving.
+Final [Step0108 development review](../history/reviews/step0108-native-drawing.md)
+was written after permanent qualification and archive verification.

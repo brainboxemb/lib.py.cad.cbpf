@@ -3,7 +3,7 @@
 Status: approved specification-led architecture, 2026-12-04; first Box
 pilot accepted in S88. Historical design examples below are retained for
 review context, not authoritative copies of current contracts. Tracking #374. See
-[parallel program](test-infrastructure-program.md).
+[parallel program](../../../notes/planning/test-infrastructure-program.md).
 This replaces the earlier API-YAML behavior-metadata proposal. Do not add
 verification obligations to API YAML.
 
@@ -18,14 +18,14 @@ Box/BoxIR negative cases remain correctly labeled legacy rather than
 frontend-only. Candidate #397 proves the last unmapped pattern obligation
 but its marker must be joined with #391 before claiming closure.
 
-See [authoring and evidence guide](specification-authoring.md) for the actual
+See [authoring and evidence guide](../../verification/authoring.md) for the actual
 working contract and commands. The trusted main Pages renderer backport
 #393 has passed stable S1 and rendered real accepted S88 Box evidence; live
 publication requires reviewed stable merge. T05 #392 and T07 #398 are
 qualified advisory tools, not automatic test selection or gate enforcement.
-[Backend implementation links](backend-implementation-traceability.md) are
+[Backend implementation links](../../../notes/proposals/backend-implementation-traceability.md) are
 a separate proposed schema decision, not part of the accepted pilot.
-The [Pages publication boundary](specification-pages-publication.md)
+The [Pages publication boundary](../../../notes/archive/infrastructure/specification-pages-publication.md)
 records the stable-lane deployment dependency.
 
 ## Ownership and direction
@@ -228,7 +228,7 @@ and existing acceptance; do not create an alternate Pages deployment.
 T08 is not an excuse to defer readability: ship the first combined Box
 page and index as part of the T03 pilot, even while test-result links are
 explicitly unmapped/not-run; extend full reporting later. Review the
-[Box combined-page design example](test-traceability-box-example.md) before
+[Box combined-page design example](../../../notes/archive/test-traceability-box-example.md) before
 broad rollout. Check generated Markdown and rendered Hugo pages, links,
 HTML escaping, stable anchors, same-revision data and missing historical
 data behavior. Changes to API signature must automatically flow to the
