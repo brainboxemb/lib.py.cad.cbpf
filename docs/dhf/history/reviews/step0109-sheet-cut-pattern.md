@@ -36,9 +36,9 @@ No main promotion or stable release claimed.
 | 15:23:32 | Maintainer directs continuation; explicitly identifies agent instruction deviation. |
 | 15:24:11 | PR made ready; full native qualification starts. |
 | 15:24:13–15:28:33 | Full candidate qualification passes with three workers. |
+| 15:34:35 | #210 reprioritized: original production Point3 positions are literal; additional in-plane association not a migration blocker. |
 | Before 15:34:37 | Agent stops again before merge/acceptance; maintainer requests continuation. |
 | 15:35:13 | Maintainer reports only 1m21s of active work in preceding work block; requests this be recorded. |
-| 15:34:35 | #210 reprioritized: original production Point3 positions are literal; additional in-plane association not a migration blocker. |
 | 15:35–15:36 | Read changed #210 contract, verify exact green head/base, request merge via existing policy. |
 | 15:36:27–15:43:03 | Permanent qualification/publication/archive workflow succeeds. |
 | 15:42:17 | Immutable archive commit timestamp; tree matches candidate and merged source. |
@@ -116,3 +116,15 @@ No continuous work duration claim.
 
 Conclusion: S109 is accepted on dev. Technical execution improved over
 S108, but follow-through and instruction adherence were still inadequate.
+
+## Additional raw evidence inspection (2026-12-06, after acceptance)
+
+Focused artifact 15995025771 was independently read from the ZIP. Actual
+native history: direct negative 4 mm extrude on Sheet, rectangular pattern
+of Extrude1 with symbolic repeat_count/pitch_mm, then fold of Sheet.
+Five reopened states (2,35), (3,35), (3,36), (2,36), (2,35) retain a single
+closed body and flat dimensions 80 x 120 x 2 mm. Native flat cutout counts
+8,12,12,8,8. Analytic volume maximum absolute discrepancy 4.01e-11 mm3;
+final restored volume 19010.33629385641 mm3. First three edits rebuilt two
+features each, final pitch restore reused two. Catalog actual rail remains
+separate. No new CAD run or accepted snapshot change.
