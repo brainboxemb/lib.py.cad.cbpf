@@ -30,6 +30,7 @@ from cbpf.backend.solidcraft.commands.component import (
     CreateComponentCommand,
     PlaceOccurrenceCommand,
 )
+from cbpf.backend.solidcraft.commands.cylinder import CylinderCommand
 from cbpf.backend.solidcraft.commands.edge_modifier import EdgeModifierCommand
 from cbpf.backend.solidcraft.commands.extrude import ExtrudeCommand
 from cbpf.backend.solidcraft.commands.hole import HoleCommand, HolePointCommand
@@ -954,6 +955,7 @@ class SolidCraftBackend(Backend):
         """Execute one local solid plan using existing body identity binding."""
         session = self._require_session()
         plan, roots = self._shape_translator.plan_model(model, owner=owner)
+        sheet_history = any(step.sheet is not None for step in plan)
         self._shell_faces.clear()
         if self._component_feature_names is not None:
             self._component_feature_names.clear()
@@ -1413,6 +1415,14 @@ class SolidCraftBackend(Backend):
                 dependent=dependent,
                 named_feature=step.named_feature is not None,
                 join_required=bool(join_requests),
+                sheet_cut=sheet_history
+                and (
+                    isinstance(command, HoleCommand)
+                    or (
+                        isinstance(command, (CylinderCommand, ExtrudeCommand))
+                        and command.operation == "cut"
+                    )
+                ),
             )
             identities = transition.identities
             if isinstance(command, SheetPerforateCommand):

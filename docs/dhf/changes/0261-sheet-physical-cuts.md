@@ -98,3 +98,19 @@ when a later fold is constructed.
 
 No implementation or verification outcome is asserted in this design
 record. The S112 accepted snapshot is a required prerequisite.
+
+## Accepted predecessor and clarification
+
+S112 permanent run 47693331559 and extended run 47693936146 passed.
+Snapshot 4bc0de06b12c03ae2c8dc15ee38dc4fbb94b1bd7 has exactly the
+same tree 8b216f85d5c498b335907d66f64be741b4ef3b4e as accepted source
+33de6e39. Actual catalog rail and keeper components passed 47694150645
+and 47694164464. The implementation gate is satisfied.
+
+The updated #413 description (2026-12-06 19:54 UTC) explicitly calls
+for existing ordinary CounterboreHole (Ø3.2 through, Ø4 x 0.4 mm
+seat on underside of 2 mm stock) and ordinary Hole on a native
+contour flange, not a new sheet-specific interface. Qualify those
+first alongside direct standard cut operations. Preserve native
+history and rule, physical pocket depth, and saved recomputation.
+No separate sheet-specific public hole or pocket API.

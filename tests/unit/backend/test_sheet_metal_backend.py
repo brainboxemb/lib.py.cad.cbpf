@@ -17,7 +17,8 @@ from cbpf.ir.model import ModelIR
 from cbpf.ir.parameter import ParameterIR
 from cbpf.ir.primitives2d.contour import LineSegmentIR
 from cbpf.ir.primitives2d.open_chain import OpenChainIR, TangentArcSegmentIR
-from cbpf.ir.primitives3d import BoxIR
+from cbpf.ir.primitives3d import BoxIR, CylinderIR
+from cbpf.ir.primitives3d.hole import CounterboreIR, Depth, HoleIR
 from cbpf.ir.scalar import LiteralIR
 from cbpf.ir.shape import BodyPatternIR, BooleanIR, ShapeIR
 from cbpf.ir.sheet_metal import (
@@ -552,3 +553,38 @@ def test_component_sheet_creation_checks_owner_even_with_exact_name():
         native_owner=7,
     )
     assert transition.owner_check == "Sheet"
+
+
+def test_standard_sheet_cuts_keep_one_receiver_before_and_after_fold():
+    """Given: A sheet with an underside counterbore and later ordinary cuts.
+    When: Plan the existing hole, fold, extrusion and cylinder operations.
+    Then: Every feature binds to the same native material lineage.
+    """
+    blank = ShapeIR(
+        SheetBaseIR(
+            SketchIR("Blank", Plane.XY, (Rectangle2DIR(80, 40),)),
+            SheetRuleIR("Rule", 2, 2),
+        )
+    )
+    bore = ShapeIR(
+        HoleIR(
+            blank, 3.2, Depth.THROUGH_ALL, (-20, 0, 0), (0, 0, 1),
+            CounterboreIR(4, 0.4),
+        )
+    )
+    folded = ShapeIR(SheetFoldIR(bore, ((20, -20), (20, 20)), 90, (-30, 0, 0)))
+    sketch = SketchIR("Trim", Plane.XY, (Circle2DIR(4, (0, 0)),), offset=2)
+    cut = ShapeIR(BooleanIR(folded, ShapeIR(ExtrudeIR(sketch, -4)), "cut"))
+    result = ShapeIR(
+        BooleanIR(cut, ShapeIR(CylinderIR(3, 4), position=(-10, 0, 1)), "cut")
+    )
+    steps, roots = ShapeTranslator().plan_model(ModelIR((result,)))
+    assert roots == (4,)
+    assert [step.target for step in steps] == [None, 0, 1, 2, 3]
+    assert all(step.tool is None for step in steps)
+    assert steps[1].command.bind("Sheet", None).to_dict()["command"] == "solid.hole"
+    assert steps[3].command.operation == "cut"
+    assert steps[4].command.operation == "cut"
+    assert steps[4].command.bind("Sheet", None).to_dict()["params"]["targets"] == [
+        "Sheet"
+    ]

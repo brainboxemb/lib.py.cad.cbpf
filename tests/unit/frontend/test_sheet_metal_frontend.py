@@ -2,7 +2,10 @@
 
 import pytest
 
-from cbpf import Box, Circle2D, ForgeError, Parameter, Plane, Rectangle2D, Sketch
+from cbpf import (
+    Box, Circle2D, CounterboreHole, ForgeError, Hole, Parameter, Plane,
+    Rectangle2D, Sketch, Vector,
+)
 from cbpf.frontend.authoring import collect_roots
 from cbpf.ir.model import ModelIR
 from cbpf.ir.shape import BodyPatternIR, BooleanIR
@@ -239,3 +242,25 @@ def test_sheet_public_cut_pattern_fold_keeps_exact_source():
     assert pattern.feature_source() is cut.to_ir()
     assert isinstance(pattern.source.geometry, BooleanIR)
     assert pattern.source.geometry.left is sheet.to_ir()
+
+
+def test_ordinary_counterbore_and_hole_on_native_sheet():
+    """Given: A sheet blank and the ordinary public counterbore and hole API.
+    When: Drill before forming, fold and drill again.
+    Then: Retain the exact source chain without a new sheet API.
+    """
+    with collect_roots() as roots:
+        with Sketch("Blank") as blank:
+            Rectangle2D(80, 40)
+        sheet = blank.sheet_metal(thickness=2, bend_radius=2)
+        bored = sheet + CounterboreHole(
+            d=3.2, counterbore_d=4, counterbore_depth=0.4,
+            through_all=True, direction=Vector(0, 0, 1),
+        ).at(-20, 0, 0)
+        folded = bored.fold(
+            line=((20, -20), (20, 20)), angle=90, fixed=(-30, 0)
+        )
+        result = folded + Hole(d=3.2, direction=Vector(0, 0, -1)).at(0, 0, 2)
+        assert tuple(roots.values()) == (result,)
+    assert result.to_ir().geometry.source is folded.to_ir()
+    assert folded.to_ir().geometry.source is bored.to_ir()

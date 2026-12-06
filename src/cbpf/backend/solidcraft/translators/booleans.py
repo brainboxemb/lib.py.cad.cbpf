@@ -34,6 +34,7 @@ from cbpf.ir.shape import (
     ShapeIR,
     ShellIR,
 )
+from cbpf.ir.sheet_metal import is_direct_sheet_cut, valid_sheet_history
 from cbpf.ir.sketch import SketchIR
 from cbpf.shared.diagnostics import ForgeError
 from cbpf.shared.geometry import Plane
@@ -172,7 +173,13 @@ def plan_boolean(
         and isinstance(right_geometry, ExtrudeIR)
         and isinstance(right_geometry.source, SketchIR)
         and isinstance(right_geometry.source.plane, Plane)
-        and len(right_geometry.source.entities) > 1
+        and (
+            len(right_geometry.source.entities) > 1
+            or (
+                is_direct_sheet_cut(geometry)
+                and valid_sheet_history(geometry.left)
+            )
+        )
         and not right_geometry.source.patterns
         and not right_geometry.through_all
         and position == (0, 0, 0)
