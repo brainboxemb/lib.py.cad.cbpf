@@ -12,3 +12,15 @@ prioritize mounting rail, defer additional generic capabilities.
 These are follow-up candidates, not claimed supported. The original #175
 rail range/zero-group requirement remains tracked separately until native
 geometry proves it; a smaller proven range is not full 50–2000 mm coverage.
+
+## Immediate S114 consumer witness
+
+`examples/mounting_rail_m8_set/model.py` retains the existing proven flat
+rail source and sets 150 mm after nominal 250 mm construction. The native
+regression checks all opening centers/radii/counts, physical volume,
+parameter identity and reopen edits to 2000 and back to 150 mm. The
+50 mm case needs the transverse group to disappear; the existing sketch
+pattern cannot represent zero. The native sheet group switch has passed
+in isolation (47702058277), but the public authored rule and rail
+composition are still needed. Do not equate the 150–2000 witness with a
+qualified 50–2000 or folded component contract.

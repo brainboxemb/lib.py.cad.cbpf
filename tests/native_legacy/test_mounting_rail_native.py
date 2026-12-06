@@ -74,6 +74,66 @@ def test_mounting_rail_length_drives_all_openings():
     )
 
 
+def test_mounting_rail_model_set_preserves_history():
+    """Build the public nominal rail, set final length, then edit saved history."""
+    output, command = _runtime("mounting_rail_m8_set")
+    folder = Path(__file__).resolve().parents[2] / "examples/mounting_rail_m8_set"
+    forge = Forge()
+    model = forge.load_file_model(folder / "model.py")
+    assert [p.name for p in model.parameters] == ["length_mm"]
+    assert model.parameters[0].evaluate() == 250
+    assert model.parameter_edit_values == ((("length_mm", 150),),)
+    backend = SolidCraftBackend(command, workspace=output)
+    forge.configure_backend(backend)
+    observations = {}
+    design = output / "model.sc"
+    with forge:
+        result = forge.execute(model)
+        (sketch,) = result.created_sketches
+        calls = [item.to_dict() for item in backend.last_commands]
+        names = [item["command"] for item in calls]
+        assert names.count("solid.box") == names.count("parameters.change") == 1
+        assert names.index("solid.box") < names.index("parameters.change")
+        assert names.index("solid.extrude") < names.index("parameters.change")
+        observations["150"] = _verify(forge, backend, sketch, 150, (3, 2, 1))
+        forge.save(design)
+        forge.screenshot(output / "preview.png")
+    (output / "session.json").write_text(json.dumps(backend.trace, indent=2))
+    reopened = SolidCraftBackend(command, workspace=output)
+    fresh = Forge()
+    fresh.configure_backend(reopened)
+    with fresh:
+        _query(reopened, "doc.open", {"path": str(design)})
+        _verify(fresh, reopened, sketch, 150, (3, 2, 1))
+        for length, counts in ((2000, (40, 20, 20)), (150, (3, 2, 1))):
+            response = _query(
+                reopened,
+                "parameters.change",
+                {"name": "length_mm", "expression": length},
+            )
+            assert response["errors"] == []
+            observations[str(length)] = _verify(
+                fresh, reopened, sketch, length, counts
+            )
+            fresh.save(output / f"length-{length}.sc")
+    (output / "reopen-session.json").write_text(json.dumps(reopened.trace, indent=2))
+    (output / "ir.json").write_text(json.dumps(model.to_dict(), indent=2))
+    (output / "execution.json").write_text(
+        json.dumps({**asdict(result), "status": "passed"}, indent=2)
+    )
+    (output / "verification.json").write_text(
+        json.dumps(
+            {
+                "result": "passed",
+                "execution_id": result.execution_id,
+                "bodies": [observations["150"]["body"]],
+                "lengths": observations,
+            },
+            indent=2,
+        )
+    )
+
+
 def _verify(forge, backend, sketch, length, counts):
     nr, nl, nt = counts
     table = _table(backend)
