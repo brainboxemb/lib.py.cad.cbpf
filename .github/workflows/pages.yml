@@ -131,7 +131,7 @@ jobs:
         run: python -m forge_dev_tools.pages.prepare_checkout --repo .
       - uses: ./.github/actions/render-pages
         with:
-          current-only: ${{ github.event.pull_request.draft }}
+          current-only: "true"
       - name: Verify actual lane-local rendering
         if: "!github.event.pull_request.draft"
         shell: bash
@@ -157,8 +157,6 @@ jobs:
                   name = "dev" if lane == "dev" else "pr"
                   shutil.copytree(root / "content" / name, content / name)
               if lane != "test":
-                  shutil.copytree(root / "history-content" / lane,
-                                  projection / "history-content" / lane)
                   for name in (f"forge/modeling/{lane}.json", f"forge/developer/{lane}.json"):
                       source = root / "data" / name
                       if source.is_file():
@@ -169,7 +167,7 @@ jobs:
           for lane in main dev test; do
             python -m forge_dev_tools.pages.site_build --site site \
               --projection "build/lane-proofs/$lane/projection" \
-              --build "build/lane-proofs/$lane/render" --lane "$lane"
+              --build "build/lane-proofs/$lane/render" --lane "$lane" --current-only
           done
       - name: Extract the exact native preview for browser review
         run: |

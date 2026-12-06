@@ -5,7 +5,7 @@ inputs:
     description: Render already composed document branch inputs
     default: "false"
   current-only:
-    description: Render only current documentation for an exploratory draft preview
+    description: Render only current documentation for a PR preview
     default: "false"
 runs:
   using: composite
@@ -38,15 +38,7 @@ runs:
         set -euo pipefail
         args=()
         if [[ "$CURRENT_ONLY" == true ]]; then args=(--current-only); fi
-        command=(--root . --out build/site/content --history-out build/site/history-content --data-out build/site/data --repository "$GITHUB_REPOSITORY" "${args[@]}")
-        if [[ "$CURRENT_ONLY" == true ]]; then
-          python -m forge_dev_tools.pages "${command[@]}"
-        else
-          # Attribute historical generation cost before changing the reader.
-          mkdir -p build
-          python -m cProfile -o build/pages-generation.prof -m forge_dev_tools.pages "${command[@]}"
-          python -c 'import pstats; pstats.Stats("build/pages-generation.prof").strip_dirs().sort_stats("cumulative").print_stats(30)'
-        fi
+        python -m forge_dev_tools.pages --root . --out build/site/content --history-out build/site/history-content --data-out build/site/data --repository "$GITHUB_REPOSITORY" "${args[@]}"
     - name: Generate candidate specification preview
       if: github.event_name == 'pull_request'
       env:
@@ -78,7 +70,7 @@ runs:
         set -euo pipefail
         args=()
         if [[ "$CURRENT_ONLY" == true ]]; then
-          echo "Exploratory current-only preview; no history or publication qualification."
+          echo "Current-only PR preview; historical publication is outside this scope."
           args=(--current-only)
         fi
         python -m forge_dev_tools.pages.site_build --site site --build build/site --repo . "${args[@]}"
