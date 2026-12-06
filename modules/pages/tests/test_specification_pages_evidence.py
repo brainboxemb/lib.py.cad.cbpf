@@ -167,6 +167,9 @@ def test_current_catalog_reuses_exact_root_model_reports(
     artifacts[prefix + "session.json"] = "{}"
     artifacts[prefix + "preview.png"] = ""
     artifacts[prefix + "model.sc"] = ""
+    artifacts["docs/dhf/requirements/README.md"] = (
+        "| REQ-001 | Public CAD API | S1 | Run without backend. |\n"
+    )
     reader = GitSource(tmp_path)
     monkeypatch.setattr(reader, "read", lambda ref, path: artifacts[path])
     monkeypatch.setattr(reader, "revision", lambda ref: ref)
@@ -188,6 +191,11 @@ def test_current_catalog_reuses_exact_root_model_reports(
     assert example["preview"].endswith(prefix + "preview.png")
     assert example["source_link"].endswith(f"{SOURCE}/examples/model.py")
     assert data["requirements_source"].endswith("docs/dhf/requirements/README.md")
+    assert data["requirements"]["REQ-001"] == {
+        "title": "Public CAD API",
+        "first_proof": "S1",
+        "criterion": "Run without backend.",
+    }
     _modeling_pages(
         tmp_path,
         data,

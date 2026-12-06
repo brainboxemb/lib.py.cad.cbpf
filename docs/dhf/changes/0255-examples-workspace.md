@@ -57,6 +57,17 @@ browser or third pane is introduced in this slice. Verify the actual rendered
 lane in Chromium, including resize, persistence, history and mobile fallback.
 Use existing Pages output without CAD execution or changes to evidence semantics.
 
+## Third slice: inspect linked requirements and specifications in context
+
+The existing right pane will expose each distinct explicitly linked SPEC,
+BKS and parent REQ as a selectable record, with reverse links from VER.
+Use the pinned requirements source already read by the generator; do not
+invent a mapping or infer complete satisfaction. Missing definitions are
+explicit. The current reader-only projection may include the authoritative
+requirement title, first-proof phase and acceptance criterion for display;
+no historical or qualification schema is changed. Add fixture checks for
+exact text, deduplication and absence of unrelated requirements.
+
 ## Second-slice qualification checkpoint
 
 At `75262750`, source-only templates, independent Python modules and primary

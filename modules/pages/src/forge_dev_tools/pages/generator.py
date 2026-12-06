@@ -774,6 +774,9 @@ class SiteGenerator:
             )
             if requirements_path in source_files:
                 data["requirements_source"] = self._link(source_ref, requirements_path)
+                data["requirements"] = _requirement_rows(
+                    self._source.read(source_ref, requirements_path)
+                )
         geometry_reports: dict[str, Any] = {}
         for op in data["operations"]:
             links = {}
@@ -987,6 +990,26 @@ class SiteGenerator:
 
     def _link(self, revision: str, path: str) -> str:
         return f"{self._repo}/{revision}/{quote(path, safe='/')}"
+
+
+def _requirement_rows(markdown: str) -> dict[str, dict[str, str]]:
+    """Project the existing controlled requirement table without inventing links."""
+    rows: dict[str, dict[str, str]] = {}
+    for line in markdown.splitlines():
+        if not re.match(r"^\|\s*REQ-[0-9]+\s*\|", line):
+            continue
+        fields = [field.strip() for field in line.strip().strip("|").split("|")]
+        if len(fields) != 4:
+            raise ValueError(f"Unexpected controlled requirement row: {line}")
+        identifier, title, first_proof, criterion = fields
+        if identifier in rows:
+            raise ValueError(f"Duplicate controlled requirement: {identifier}")
+        rows[identifier] = {
+            "title": title,
+            "first_proof": first_proof,
+            "criterion": criterion,
+        }
+    return rows
 
 
 def _project_document(name: str, files: set[str]) -> str | None:
