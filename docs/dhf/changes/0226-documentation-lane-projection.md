@@ -26,3 +26,22 @@ Work order:
 This first package is a read-only projection only. No public doc branches,
 new publication workflow, branch rename, product/API change or historical
 rewrite. Accept through the current module and primary qualification gates.
+
+## Stable/development projection pilot
+
+After #531 and #533, stage a self-contained doc/main or doc/dev candidate
+tree with content/, history-content/, data/, source/ and (on dev) agent/.
+Reuse SiteGenerator unchanged. The manifest records exact source and build
+tips, the dev plan dependency, renderer identity, and copied agent source
+identity separately. The source/ tree is controlled text at the source tip,
+not a claim of qualification. Copy existing agent text records verbatim
+from the selected build commit; report stale identity explicitly rather
+than relabeling them. Do not copy native binaries, screenshots or raw
+qualification output. Existing links remain pinned to their build commits.
+
+A fresh destination is required; reject moved local input refs and unsafe
+paths. Compare staged content against normal generation, including source-only
+and stale-agent cases. This is a read-only candidate for size and content
+verification; it neither activates branches nor changes the trusted publisher.
+The exclusive test slot still requires a separate atomic claim-aware
+integration; do not activate doc/test independently of its build owner.
