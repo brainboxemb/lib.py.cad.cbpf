@@ -87,6 +87,74 @@ def test_moved_refs_abort_composition(tmp_path: Path):
     assert not out.exists()
 
 
+def test_agent_links_pin_copied_reader_records_only(tmp_path: Path):
+    origin, source, checkout, refs = _repository(tmp_path)
+    old = _add_agent_data(source, refs)
+    expected = prepare_documents(checkout)
+    out = tmp_path / "site"
+    compose_documents(checkout, REPO, expected, out)
+    data = json.loads((out / "data/forge/developer/dev.json").read_text())
+    prefix = f"https://github.com/{REPO}/blob/{expected['doc/dev']}/"
+    assert data["bundle_link"] == prefix + "agent/index.md"
+    assert (
+        data["accepted_baseline"]["index_link"] == prefix + "agent/evidence/index.json"
+    )
+    assert (
+        data["accepted_baseline"]["manifest_link"]
+        == old["accepted_baseline"]["manifest_link"]
+    )
+    assert (
+        data["accepted_baseline"]["verification_link"]
+        == old["accepted_baseline"]["verification_link"]
+    )
+    assert data["stale"] is True
+    assert data["source_sha"] == old["source_sha"]
+    assert json.loads(_git(origin, "show", "doc/dev:data/forge/developer/dev.json")) == old
+
+
+def test_agent_reader_missing_copy_fails_closed(tmp_path: Path):
+    _, source, checkout, refs = _repository(tmp_path)
+    _add_agent_data(source, refs)
+    (source / "agent/evidence/index.json").unlink()
+    _git(source, "add", "-A")
+    _git(source, "commit", "-m", "incomplete agent projection")
+    _git(source, "push", "origin", "HEAD:doc/dev")
+    expected = prepare_documents(checkout)
+    out = tmp_path / "site"
+    with pytest.raises(ValueError, match="Invalid copied agent reader link"):
+        compose_documents(checkout, REPO, expected, out)
+    assert not out.exists()
+
+
+def _add_agent_data(source, refs):
+    _git(source, "switch", "doc-dev")
+    manifest = json.loads((source / "manifest.json").read_text())
+    manifest["agent"] = {
+        "source_sha": refs["main"],
+        "build_sha": refs["build/dev"],
+        "stale": True,
+    }
+    prefix = f"https://github.com/{REPO}/blob/{refs['build/dev']}/"
+    data = {
+        "source_sha": refs["main"],
+        "stale": True,
+        "bundle_link": prefix + "agent/index.md",
+        "accepted_baseline": {
+            "index_link": prefix + "agent/evidence/index.json",
+            "manifest_link": prefix + "step0107/manifest.json",
+            "verification_link": prefix + "step0107/tests/verification.json",
+        },
+    }
+    _write(source, "manifest.json", json.dumps(manifest))
+    _write(source, "agent/manifest.json", json.dumps({"source_sha": refs["main"]}))
+    _write(source, "agent/evidence/index.json", "{}")
+    _write(source, "data/forge/developer/dev.json", json.dumps(data))
+    _git(source, "add", ".")
+    _git(source, "commit", "-m", "copy agent data and reader records")
+    _git(source, "push", "origin", "HEAD:doc/dev")
+    return data
+
+
 def _repository(tmp_path):
     origin = tmp_path / "origin.git"
     source = tmp_path / "source"
