@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from collections.abc import Iterator
+from collections.abc import Iterator, Sequence
 from contextlib import contextmanager
 from types import TracebackType
 from typing import TYPE_CHECKING
@@ -38,6 +38,7 @@ class Forge:
         self._run_log: RunLog | None = None
         self._session_directory: Path | None = None
         self._export_dir: Path | None = None
+        self._import_paths: tuple[Path, ...] = ()
 
     def __enter__(self) -> "Forge":
         """Open the configured backend for the lifetime of the context."""
@@ -134,10 +135,55 @@ class Forge:
         else:
             self._finish_log()
 
+    def set_import_paths(self, paths: Sequence[Path | str]) -> None:
+        """Configure ordered directories and glob patterns for model imports.
+
+        Resolve relative paths against the current directory at configuration
+        time. Each pattern must match at least one directory. Sort matches
+        within a pattern, preserve pattern order, and remove duplicates.
+        An empty sequence clears the configuration.
+        """
+        from glob import glob
+        from pathlib import Path
+
+        if isinstance(paths, (str, bytes)) or not isinstance(paths, Sequence):
+            raise ForgeError(
+                "INVALID_IMPORT_PATH", "Expected a sequence of paths.", "model_load"
+            )
+        resolved: list[Path] = []
+        for pattern in paths:
+            if not isinstance(pattern, (str, Path)) or not str(pattern):
+                raise ForgeError(
+                    "INVALID_IMPORT_PATH", "Expected a directory pattern.", "model_load"
+                )
+            try:
+                matches = sorted(glob(str(Path(pattern).expanduser()), recursive=True))
+                directories = [
+                    Path(match).resolve() for match in matches if Path(match).is_dir()
+                ]
+            except (OSError, RuntimeError, ValueError) as error:
+                raise ForgeError(
+                    "INVALID_IMPORT_PATH", str(error), "model_load"
+                ) from error
+            if not directories:
+                raise ForgeError(
+                    "INVALID_IMPORT_PATH",
+                    f"No directories match {pattern!s}.",
+                    "model_load",
+                )
+            for directory in directories:
+                if directory not in resolved:
+                    resolved.append(directory)
+        self._import_paths = tuple(resolved)
+
+    def get_import_paths(self) -> tuple[Path, ...]:
+        """Return the resolved search directories in Python lookup order."""
+        return self._import_paths
+
     def load_model(
         self, source: str | bytes, *, filename: str | None = None
     ) -> ModelIR:
-        """Compile trusted Python source without accessing the filesystem."""
+        """Compile trusted source bytes, using configured imports if present."""
         name = "<model>" if filename is None else filename
         if not isinstance(source, (str, bytes)):
             raise ForgeError(
@@ -147,7 +193,7 @@ class Forge:
             )
         self._start_log()
         try:
-            with self._operation(f"Load model {name}"):
+            with self._operation(f"Load model {name}"), self._model_imports():
                 return compile_model_source(source, name, logger=self._logger)
         except Exception as error:
             if not self._active:
@@ -288,6 +334,54 @@ class Forge:
                 raise ForgeError(
                     "OUTPUT_WRITE_ERROR", str(error), "screenshot"
                 ) from error
+
+    @contextmanager
+    def _model_imports(self) -> Iterator[None]:
+        """Temporarily use the configured flat-file namespace of a trusted model."""
+        if not self._import_paths:
+            yield
+            return
+
+        import sys
+        from importlib import invalidate_caches
+
+        names = {
+            entry.stem
+            for directory in self._import_paths
+            for entry in directory.glob("*.py")
+            if entry.is_file()
+            and entry.stem.isidentifier()
+            and entry.stem != "__init__"
+        }
+        reserved = {"cbpf", *sys.builtin_module_names}
+        reserved.update(getattr(sys, "stdlib_module_names", ()))
+        if conflict := names.intersection(reserved):
+            raise ForgeError(
+                "INVALID_IMPORT_PATH",
+                f"Reserved Python module name: {', '.join(sorted(conflict))}.",
+                "model_load",
+            )
+        previous_path = sys.path[:]
+        previous_bytecode = sys.dont_write_bytecode
+        previous_modules = {
+            name: module
+            for name, module in tuple(sys.modules.items())
+            if name.partition(".")[0] in names
+        }
+        try:
+            for name in previous_modules:
+                sys.modules.pop(name, None)
+            sys.path[:0] = [str(directory) for directory in self._import_paths]
+            sys.dont_write_bytecode = True
+            invalidate_caches()
+            yield
+        finally:
+            for name in tuple(sys.modules):
+                if name.partition(".")[0] in names:
+                    sys.modules.pop(name, None)
+            sys.modules.update(previous_modules)
+            sys.path[:] = previous_path
+            sys.dont_write_bytecode = previous_bytecode
 
     def _read_model_file(self, path: Path) -> bytes:
         try:

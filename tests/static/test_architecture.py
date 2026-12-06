@@ -469,6 +469,8 @@ def test_layer_dependencies() -> None:
             "cbpf.shared.diagnostics",
         },
         "forge.py": {
+            "glob",
+            "importlib",
             "cbpf.shared.logging",
             "__future__",
             "sys",

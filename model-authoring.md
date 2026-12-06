@@ -55,6 +55,50 @@ def plate(width_mm=60, thickness_mm=10):
 model = plate()
 ```
 
+### Configured reusable files (S110)
+
+A reusable model library can be a single Python file. Keep the existing
+catalog directories, for example
+`models/components/hub75_panel/cbpf/HubPanel.py` and
+`models/assemblies/hub75_wood_frame/cbpf/HubMaterials.py`.
+No package layout, installation step or `__init__.py` is required.
+
+Configure the host before loading a model:
+
+~~~python
+from cbpf.forge import Forge
+
+forge = Forge()
+forge.set_import_paths(["models/**/cbpf"])
+model = forge.load_file_model("model.py")
+~~~
+
+The model uses ordinary module imports:
+
+~~~python
+import HubPanel
+
+model = HubPanel.Hub75Panel()
+~~~
+
+Both source and file loading honor configured paths. Patterns such as
+`models/components/*/cbpf` and recursive `models/**/cbpf` expand to
+directories relative to the working directory at configuration time;
+absolute paths also work. A pattern must match a directory. Lookup
+follows supplied pattern order, sorted matches within each pattern, and
+deduplicated resolved paths. `get_import_paths()` returns the effective
+directories; an empty sequence clears them. Give reusable flat files
+distinct module names: if names collide, the first directory wins.
+Python core names and cbpf are reserved. Search paths and configured
+module-cache names are scoped to one load, including failure cleanup.
+This is trusted host-side Python, not sandboxing or concurrent project
+isolation. Embedded source-only compilation does not gain filesystem
+access. CLI equivalent:
+
+~~~sh
+python -m cbpf model.py --import-path "models/**/cbpf"
+~~~
+
 A plain Python function explicitly selected by `model = plate(...)` has automatic argument binding, including defaults and overrides. Local functions, direct imports, aliases and qualified module calls share this contract. Forge primitives retain their own argument semantics. Helpers and local assignments are ordinary Python; passed expressions retain dependencies. Imported module assignments and programmatic construction outside the selected root require explicit Parameter for independent editable inputs. No special import syntax is needed. Plain fixed numbers in imported modules need no wrapper: a known length divided by a fixed number in a unitless count context treats the divisor as a canonical length, while division in a length context is scaling. Imported numbers have ordinary Python semantics (canonical mm/degrees in geometry); suffix-based conversion of noncanonical units only applies to declarations in the selected source. Explicit units and dimension conflicts remain checked.
 
 ```python
