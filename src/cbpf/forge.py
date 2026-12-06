@@ -16,7 +16,11 @@ if TYPE_CHECKING:
     from pathlib import Path
 
     from cbpf.backend import (
-        Backend, BodyMeasurement, DrawingResult, ExecutionResult, ExportSource,
+        Backend,
+        BodyMeasurement,
+        DrawingResult,
+        ExecutionResult,
+        ExportSource,
     )
     from cbpf.run_log import RunLog
 

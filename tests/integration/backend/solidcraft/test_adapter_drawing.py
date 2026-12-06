@@ -6,7 +6,13 @@ from dataclasses import replace
 import pytest
 
 from cbpf.ir import BoxIR, ComponentIR, ModelIR, ShapeIR
-from cbpf.ir.drawing import DrawingDimension, DrawingIR, DrawingNote, DrawingRevision, DrawingView
+from cbpf.ir.drawing import (
+    DrawingDimension,
+    DrawingIR,
+    DrawingNote,
+    DrawingRevision,
+    DrawingView,
+)
 from cbpf.shared.diagnostics import ForgeError
 
 

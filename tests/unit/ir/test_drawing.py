@@ -8,7 +8,10 @@ from cbpf.shared.diagnostics import ForgeError
 
 
 def test_drawing_exact_root_identity():
-    """Equal geometry cannot substitute for the declared occurrence identity."""
+    """Given: Two equal but distinct component definitions.
+    When: Attach a drawing to the first, then select the second.
+    Then: Reject the different identity, not merely compare geometry.
+    """
     first = ComponentIR("Plate", (ShapeIR(BoxIR(80, 50, 8)),))
     other = ComponentIR("Plate", (ShapeIR(BoxIR(80, 50, 8)),))
     drawing = DrawingIR(first, "Plate drawing")
@@ -18,6 +21,10 @@ def test_drawing_exact_root_identity():
 
 
 def test_drawing_duplicate_artifact_paths():
+    """Given: Two names normalizing to the same output basename.
+    When: Construct the final model.
+    Then: Reject the duplicate artifact path.
+    """
     first = ComponentIR("Plate", (ShapeIR(BoxIR(80, 50, 8)),))
     with pytest.raises(ForgeError, match="Duplicate drawing"):
         ModelIR((first,), drawings=(DrawingIR(first, "A B"), DrawingIR(first, "A-B")))
@@ -34,5 +41,9 @@ def test_drawing_duplicate_artifact_paths():
     ],
 )
 def test_invalid_drawing_value(construct):
+    """Given: One invalid native drawing presentation value.
+    When: Construct the neutral value.
+    Then: Reject it before backend execution.
+    """
     with pytest.raises(ForgeError, match="."):
         construct()

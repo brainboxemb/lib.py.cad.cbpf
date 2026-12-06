@@ -1,4 +1,11 @@
-from cbpf import Box, Component, DrawingDimension, DrawingNote, DrawingRevision, DrawingView
+from cbpf import (
+    Box,
+    Component,
+    DrawingDimension,
+    DrawingNote,
+    DrawingRevision,
+    DrawingView,
+)
 
 with Component("SamplePlate") as model:
     Box(80, 50, 8, name="Plate")

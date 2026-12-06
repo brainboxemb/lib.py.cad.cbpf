@@ -6,7 +6,7 @@ from dataclasses import asdict, dataclass
 from typing import Any
 
 from cbpf.backend.solidcraft.commands.command import Command
-from cbpf.ir.drawing import DrawingIR, XYZ
+from cbpf.ir.drawing import XYZ, DrawingIR
 from cbpf.shared.diagnostics import ForgeError
 
 

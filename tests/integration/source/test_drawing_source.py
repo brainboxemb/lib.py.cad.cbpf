@@ -17,7 +17,10 @@ class Plate:
 
 @pytest.mark.verifies("VER-DRAWING-SOURCE-TARGET", id="TEST-DRAWING-SOURCE-TARGET")
 def test_final_drawing_declaration():
-    """Implicit and explicit final roots preserve the same drawing declaration."""
+    """Given: A component with a final drawing declaration.
+    When: Compile implicit and explicit final roots.
+    Then: Both preserve the same exact drawing target without altering geometry.
+    """
     declaration = '''
 Plate().with_drawing(
     name="SamplePlate",
@@ -37,6 +40,10 @@ Plate().with_drawing(
 
 
 def test_assembly_drawing_targets_exact_occurrence():
+    """Given: Two occurrences sharing a component definition.
+    When: Declare a drawing of the second occurrence.
+    Then: The IR retains its exact root identity rather than its definition.
+    """
     model = Forge().load_model(
         _SOURCE + """
 first = Plate()
@@ -49,6 +56,10 @@ model = (first + other).with_drawing(other, name="Other drawing")
 
 
 def test_drawing_in_component_build_rejected():
+    """Given: A drawing declaration inside a reusable assembly build.
+    When: Compile the final model.
+    Then: Reject presentation in a reusable definition.
+    """
     with pytest.raises(ForgeError, match="final document"):
         Forge().load_model(
             _SOURCE + """
