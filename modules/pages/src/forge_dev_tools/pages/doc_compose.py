@@ -376,8 +376,15 @@ def _owned(lane: str, path: PurePosixPath, *, independent: bool = False) -> bool
         return False
     if parts[0] == "content":
         if lane == "main":
-            return parts[1] not in {"dev", "pr", "test", "candidate-specification-preview"}
-        allowed = {"dev"} if lane == "dev" else {"pr", "test"} if independent else {"pr"}
+            return parts[1] not in {
+                "dev",
+                "pr",
+                "test",
+                "candidate-specification-preview",
+            }
+        allowed = (
+            {"dev"} if lane == "dev" else {"pr", "test"} if independent else {"pr"}
+        )
         return len(parts) >= 3 and parts[1] in allowed
     if parts[0] == "history-content":
         return lane != "test" and len(parts) >= 3 and parts[1] == lane

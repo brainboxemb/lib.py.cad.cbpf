@@ -160,7 +160,9 @@ def test_independent_main_projection_has_no_development_ref(tmp_path):
     head = git("rev-parse", "HEAD")
     git("update-ref", "-d", "refs/remotes/origin/dev")
     out = tmp_path / "doc"
-    manifest = project_lane(GitSource(repo), "owner/repo", "main", out, independent=True)
+    manifest = project_lane(
+        GitSource(repo), "owner/repo", "main", out, independent=True
+    )
     assert manifest["inputs"] == {"main": head, "build/main": None, "renderer": head}
     assert (out / "content/_index.md").is_file()
     assert "dev/guide/plan/" in (out / "content/_index.md").read_text()

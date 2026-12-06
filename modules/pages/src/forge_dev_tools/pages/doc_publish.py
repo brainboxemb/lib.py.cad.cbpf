@@ -154,9 +154,10 @@ def accept_projection(
     folder = projection / "content"
     if lane == "dev":
         folder /= "dev"
-    if not (folder / "_index.md").is_file() or not (
-        projection / "history-content" / lane / "_index.md"
-    ).is_file():
+    if (
+        not (folder / "_index.md").is_file()
+        or not (projection / "history-content" / lane / "_index.md").is_file()
+    ):
         raise ValueError("Missing documentation lane output")
     source_refs = {
         f"refs/heads/{name}": inputs[name] for name in (lane, f"build/{lane}")
