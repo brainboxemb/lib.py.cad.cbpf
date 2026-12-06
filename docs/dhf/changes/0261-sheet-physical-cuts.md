@@ -1,0 +1,69 @@
+# Change 0261 — Physical cuts on native sheet history (#413)
+
+Maintainer approval 2026-12-06 19:20 UTC, continuation 19:44 UTC.
+S112 merged source 33de6e39fa31696ad0fc1ae236025e3d97a11382;
+permanent qualification/archive 47693331559 pending at document creation.
+This is design preparation only until S112 permanent primary and exact
+snapshot are verified.
+
+## Parity evidence and scope
+
+Production SCPF baseline 538faa7e999b5b40c111d1a7c105bbceb15c7ce5:
+`cadlib/src/scpf/ir/sheet_metal.py` SheetFeatureIR retains HoleIR on
+SheetBodyIR; `backends/solidcraft/operations.py` _boolean_commands and
+_boolean_tool_commands reuse primitive and sketch-extrude operations on the
+existing target. The original Latch model in catalog
+`models/components/latch/scpf/model.py` uses pre-fold holes, post-fold
+XZ trim and Y-axis bore, late rivet-seat cut, and a cylinder cut on a
+contour flange. The S92/S95 audits identified the sheet family but omitted
+these compositions; this is parity restoration, not a new public API.
+
+CBPF's valid_sheet_history/_is_flat_sheet_cut accepts only one direct
+multi-profile through cut of the original flat base. Its native linear
+plan gate similarly excludes HoleCommand and CylinderCommand. Generic
+detached direct sketch cut requires more than one profile; single-profile
+tools can fall back to separate body/combine. Preserve the already
+qualified S109 cut/pattern/fold and S112 component ownership.
+
+Consumer #86 independently verified eight diagnostic parts: six fully
+authored; foot's seven holes before four folds plus a diagnostic-only
+0.4 mm deep Ø4 underside seat; spring's two native contour rolls already
+work, diagnostic-only Ø3.2 cut in the fixed leg. See #413 comment history,
+catalog runs 47691597209 and 47692364317. Author actual physical cuts,
+not verification-only corrections. Prefer fabrication order where the
+independent reference agrees; do not force historical feature chronology.
+
+## Ordered implementation and acceptance
+
+1. Reproduce current rejections in neutral IR tests. Check source/receiver
+   shape restrictions separately from operation kind. Keep unshifted
+   linear receiver history, no arbitrary joins/intersections or detached
+   tool bodies; no changes to public signatures or serialized IR.
+2. Reuse existing HoleIR -> HoleCommand, cylinder primitive direct cut,
+   and ExtrudeTranslator direct native cut on the exact receiver. Extend
+   sketch cut eligibility to single closed profiles and finite cuts on
+   supported standard planes, including partial-depth flat-stock pockets.
+   Permit supported cuts before/after forming and further folds where
+   validated. Do not equate sheet.perforate metadata with physical holes.
+3. Validate exact body retention and native rule/history, no new or removed
+   body and correct applied feature identity; fail closed on unsupported
+   cases. Preserve preexisting standalone and component behavior and
+   pattern semantics. Reuse generic lowering rather than a parallel
+   sheet-specific CAD engine. Through-all/face-reference and other
+   combinations must be qualified rather than assumed; document any
+   remaining limits explicitly.
+4. Cheap tests first; native neutral witnesses: flat blank with through
+   openings and 0.4 mm pocket then fold; folded sheet with direct single
+   profile trim and cylindrical bore across formed walls; contour flange
+   with physical hole on fixed leg. Include HoleIR, distinct component
+   ownership, independent volume/bounds/face or bore measurements, rule
+   and flat pattern, save/edit/restore/reopen. Actual latch foot/spring
+   independent STEP comparison belongs to consumer qualification; no
+   tolerance relaxation. Reuse existing native test collection and gates.
+5. Update current API/verification contracts and parity register with
+   qualified compositions and remaining gaps. Full current-head/current-
+   base qualification, owner-authorized merge, permanent accepted evidence
+   and immutable S113 archive. Separate retrospective after acceptance.
+
+Non-scope: new roll primitive, API redesign, general sheet Booleans,
+configuration, DXF, test infrastructure, #574 or production Forge changes.
