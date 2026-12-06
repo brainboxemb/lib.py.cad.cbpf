@@ -61,5 +61,8 @@ runs:
       if: always()
       with:
         name: step-evidence
-        path: build/
+        # Only qualification evidence: pip/setuptools may create build/lib.
+        path: |
+          build/summary.json
+          build/step*/**
         if-no-files-found: warn

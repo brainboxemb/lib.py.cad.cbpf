@@ -65,6 +65,12 @@ def test_evidence_revision_and_path_validation(tmp_path: Path) -> None:
         extract_evidence(_archive(entries), tmp_path, "b" * 40)
     with pytest.raises(ValueError, match="Unexpected evidence path"):
         extract_evidence(
+            _archive({**entries, "lib/cbpf/__init__.py": "not evidence"}),
+            tmp_path,
+            SHA,
+        )
+    with pytest.raises(ValueError, match="Unexpected evidence path"):
+        extract_evidence(
             _archive({**entries, "step0001/../../outside": "unsafe"}), tmp_path, SHA
         )
     with pytest.raises(ValueError, match="Unexpected evidence path"):
@@ -115,23 +121,25 @@ def test_replacement_isolated_and_claim_guard(monkeypatch, tmp_path: Path) -> No
     publisher = PROutput(REPO, root)
     claim = {"status": "claimed", "pr": 1}
     monkeypatch.setattr(publisher, "claim", lambda: claim)
-    assert publisher.replace(output, claim) is True
-    assert _git(origin, "show", "build/pr:owner.json") == "first"
-    first = _git(origin, "rev-parse", "build/pr")
-    assert publisher.replace(output, claim) is False
-    assert _git(origin, "rev-parse", "build/pr") == first
+    assert publisher.replace(output, claim, project=_project) is True
+    assert _git(origin, "show", "build/test:owner.json") == "first"
+    first = _git(origin, "rev-parse", "build/test")
+    assert _doc_identity(origin) == first
+    assert publisher.replace(output, claim, project=_project) is False
+    assert _git(origin, "rev-parse", "build/test") == first
     (output / "old.json").unlink()
     (output / "owner.json").write_text("second", encoding="utf-8")
-    assert publisher.replace(output, claim) is True
-    assert _git(origin, "show", "build/pr:owner.json") == "second"
-    assert "old.json" not in _git(origin, "ls-tree", "--name-only", "build/pr")
+    assert publisher.replace(output, claim, project=_project) is True
+    assert _git(origin, "show", "build/test:owner.json") == "second"
+    assert _doc_identity(origin) == _git(origin, "rev-parse", "build/test")
+    assert "old.json" not in _git(origin, "ls-tree", "--name-only", "build/test")
     for lane in ("main", "dev"):
         assert _git(origin, "show", f"build/{lane}:source.txt") == "source"
     monkeypatch.setattr(publisher, "claim", lambda: {"status": "unclaimed"})
     (output / "owner.json").write_text("rejected", encoding="utf-8")
     with pytest.raises(RuntimeError, match="claim changed"):
-        publisher.replace(output, claim)
-    assert _git(origin, "show", "build/pr:owner.json") == "second"
+        publisher.replace(output, claim, project=_project)
+    assert _git(origin, "show", "build/test:owner.json") == "second"
 
 
 def test_publish_from_shallow_trusted_checkout(monkeypatch, tmp_path: Path) -> None:
@@ -159,12 +167,14 @@ def test_publish_from_shallow_trusted_checkout(monkeypatch, tmp_path: Path) -> N
     claim = {"status": "unclaimed", "claims": []}
     monkeypatch.setattr(publisher, "claim", lambda: claim)
     assert publisher.publish() is True
-    first = _git(origin, "rev-parse", "build/pr")
+    first = _git(origin, "rev-parse", "build/test")
+    first_doc = _git(origin, "rev-parse", "doc/test")
     assert publisher.publish() is False
-    assert _git(origin, "rev-parse", "build/pr") == first
+    assert _git(origin, "rev-parse", "build/test") == first
+    assert _git(origin, "rev-parse", "doc/test") == first_doc
     claim = {"status": "conflict", "claims": [1, 2]}
     assert publisher.publish() is True
-    assert json.loads(_git(origin, "show", "build/pr:owner.json")) == claim
+    assert json.loads(_git(origin, "show", "build/test:owner.json")) == claim
     assert _git(origin, "show", "build/dev:source.txt") == "second"
     assert _git(checkout, "rev-parse", "HEAD") == _git(origin, "rev-parse", "main")
 
@@ -188,12 +198,11 @@ def test_atomic_test_slot_bootstrap_refresh_release(monkeypatch, tmp_path: Path)
     (output / "owner.json").write_text(json.dumps(claim))
     (output / "old.json").write_text("candidate result")
 
-    # Existing build/pr is the compatibility ancestor.
-    assert publisher.replace(output, claim)
-    legacy = _git(origin, "rev-parse", "build/pr")
+    # Bootstrap the new pair; a previously retained compatibility ref is
+    # frozen and must not be changed by later publications.
     assert publisher.replace(output, claim, project=_project)
-    assert _git(origin, "rev-parse", "build/test") == legacy
-    assert _git(origin, "rev-parse", "build/pr") == legacy
+    legacy = _git(origin, "rev-parse", "build/test")
+    _git(origin, "update-ref", "refs/heads/build/pr", legacy)
     first_doc = _git(origin, "rev-parse", "doc/test")
     assert _doc_identity(origin) == legacy
     assert not publisher.replace(output, claim, project=_project)
@@ -206,7 +215,7 @@ def test_atomic_test_slot_bootstrap_refresh_release(monkeypatch, tmp_path: Path)
     assert publisher.replace(output, claim, project=_project)
     build = _git(origin, "rev-parse", "build/test")
     assert build != legacy
-    assert _git(origin, "rev-parse", "build/pr") == build
+    assert _git(origin, "rev-parse", "build/pr") == legacy
     assert _git(origin, "rev-parse", "build/test^") == legacy
     assert _git(origin, "rev-parse", "doc/test^") == first_doc
     assert _doc_identity(origin) == build
@@ -244,7 +253,7 @@ def test_atomic_test_slot_rejects_projection_failure_and_claim_loss(
     assert _slot_refs(origin) == before
 
 
-def test_atomic_test_slot_rejects_moved_and_divergent_tips(monkeypatch, tmp_path):
+def test_atomic_test_slot_rejects_moved_target_tips(monkeypatch, tmp_path):
     origin, _, output, publisher = _slot(tmp_path)
     claim = {"status": "waiting", "pr": 7}
     monkeypatch.setattr(publisher, "claim", lambda: claim)
@@ -259,12 +268,16 @@ def test_atomic_test_slot_rejects_moved_and_divergent_tips(monkeypatch, tmp_path
 
     with pytest.raises(RuntimeError, match="target moved"):
         publisher.replace(output, claim, project=moved)
-    assert _slot_refs(origin)[:2] == before[:2]
-    _git(origin, "update-ref", "refs/heads/build/pr", "main")
-    diverged = _slot_refs(origin)
-    with pytest.raises(RuntimeError, match="tips diverged"):
-        publisher.replace(output, claim, project=_project)
-    assert _slot_refs(origin) == diverged
+    assert _slot_refs(origin)[0] == before[0]
+    _git(origin, "update-ref", "refs/heads/doc/test", before[1])
+
+    def moved_build(evidence, projection):
+        _project(evidence, projection)
+        _git(origin, "update-ref", "refs/heads/build/test", "main")
+
+    with pytest.raises(RuntimeError, match="target moved"):
+        publisher.replace(output, claim, project=moved_build)
+    assert _slot_refs(origin)[1] == before[1]
 
 
 def test_atomic_test_slot_rejects_all_refs_if_doc_push_denied(monkeypatch, tmp_path):
@@ -366,7 +379,6 @@ def test_actual_test_projection_preserves_owner_source_and_stale_base(
     assert build in page
     assert "Stale: the target branch has changed" in page
     assert "Candidate evidence only" in page
-    assert _git(origin, "rev-parse", "build/pr") == build
     assert not publisher.replace(output, claim, project=publisher._project)
 
     # The current base tip must remain unchanged after projection, even if
@@ -384,7 +396,7 @@ def test_actual_test_projection_preserves_owner_source_and_stale_base(
 
     # Release through the actual public publisher, not a synthetic callback.
     claim = {"status": "unclaimed", "claims": []}
-    assert publisher.publish(documentation=True)
+    assert publisher.publish()
     build = _git(origin, "rev-parse", "build/test")
     manifest = json.loads(_git(origin, "show", "doc/test:manifest.json"))
     assert manifest["owner"] == claim
@@ -409,7 +421,7 @@ def test_real_three_lane_projection_composes_existing_pages_inputs(
         _git(root, "fetch", "origin", f"+refs/heads/{ref}:refs/remotes/origin/{ref}")
     claim = {"status": "unclaimed", "claims": []}
     monkeypatch.setattr(publisher, "claim", lambda: claim)
-    assert publisher.publish(documentation=True)
+    assert publisher.publish()
     reader = GitSource(root)
     for lane in ("main", "dev"):
         projection = tmp_path / f"doc-{lane}"
@@ -420,7 +432,9 @@ def test_real_three_lane_projection_composes_existing_pages_inputs(
     composed = tmp_path / "composed"
     compose_documents(root, REPO, expected, composed)
 
-    _git(root, "fetch", "origin", "+refs/heads/build/pr:refs/remotes/origin/build/pr")
+    _git(
+        root, "fetch", "origin", "+refs/heads/build/test:refs/remotes/origin/build/test"
+    )
     combined = tmp_path / "combined"
     SiteGenerator(reader, REPO).generate(
         combined / "content",
@@ -436,7 +450,7 @@ def test_real_three_lane_projection_composes_existing_pages_inputs(
         }
 
     assert files(composed) == files(combined)
-    assert expected["build/test"] == _git(origin, "rev-parse", "build/pr")
+    assert expected["build/test"] == _git(origin, "rev-parse", "build/test")
     assert expected["doc/test"] == _git(origin, "rev-parse", "doc/test")
 
 
@@ -466,9 +480,7 @@ def _doc_identity(origin: Path) -> str:
 
 
 def _slot_refs(origin: Path) -> tuple[str, ...]:
-    return tuple(
-        _git(origin, "rev-parse", ref) for ref in ("build/pr", "build/test", "doc/test")
-    )
+    return tuple(_git(origin, "rev-parse", ref) for ref in ("build/test", "doc/test"))
 
 
 def _archive(entries: dict[str, str]) -> bytes:
