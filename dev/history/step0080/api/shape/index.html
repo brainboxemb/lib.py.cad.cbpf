@@ -2,16 +2,16 @@
 <html lang="en" dir="ltr"><head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="robots" content="index, follow" />
-  <link rel="icon shortcut" href="/lib.py.cad.forge.DEV/dev/history/favicon.ico" sizes="32x32" />
-<link rel="icon" href="/lib.py.cad.forge.DEV/dev/history/favicon.svg" type="image/svg+xml" id="favicon-svg" />
-<link rel="icon" href="/lib.py.cad.forge.DEV/dev/history/favicon-16x16.png" type="image/png" sizes="16x16" />
-<link rel="icon" href="/lib.py.cad.forge.DEV/dev/history/favicon-32x32.png" type="image/png" sizes="32x32" />
-<link rel="apple-touch-icon" href="/lib.py.cad.forge.DEV/dev/history/apple-touch-icon.png" sizes="180x180" />
-<link fetchpriority="low" href="/lib.py.cad.forge.DEV/dev/history/site.webmanifest" rel="manifest" />
-<title>Shape – Forge history</title>
+  <link rel="icon shortcut" href="/lib.py.cad.cbpf/dev/history/favicon.ico" sizes="32x32" />
+<link rel="icon" href="/lib.py.cad.cbpf/dev/history/favicon.svg" type="image/svg+xml" id="favicon-svg" />
+<link rel="icon" href="/lib.py.cad.cbpf/dev/history/favicon-16x16.png" type="image/png" sizes="16x16" />
+<link rel="icon" href="/lib.py.cad.cbpf/dev/history/favicon-32x32.png" type="image/png" sizes="32x32" />
+<link rel="apple-touch-icon" href="/lib.py.cad.cbpf/dev/history/apple-touch-icon.png" sizes="180x180" />
+<link fetchpriority="low" href="/lib.py.cad.cbpf/dev/history/site.webmanifest" rel="manifest" />
+<title>Shape – CBPF history</title>
   <meta name="description" content="Common 3D geometry interface. Primitives and the results of solid modeling operations are shapes.
 Creating geometry See primitives for constructors.
-Available operations Operation Syntax Description chamfer shape.chamfer(distance, *, distance2=None, flip=False, edges=Edges.VERTICAL, tangent_chain=False, name=None) Bevel selected edges with native equal or unequal setbacks. fillet shape.fillet(radius, *, edges=Edges.VERTICAL, tangent_chain=False, name=None) Round selected edges with a native exact constant radius. circular_pattern shape.circular_pattern(source=None, *, count, angle=360, axis=Axis.Z, alignment=&#39;start&#39;, reversed=False, feature=None) Create a native circular body or feature pattern. linear_pattern shape.linear_pattern(source=None, *, count, spacing, direction=Axis.X, alignment=&#39;start&#39;, reversed=False, feature=None) Create a native linear body or feature pattern. path_pattern shape.path_pattern(source=None, *, path, count, spacing, feature=None) Create native copies along an authored contour sketch. rectangular_pattern shape.rectangular_pattern(source=None, *, count, spacing, plane=Plane.XY, alignment=&#39;start&#39;, reversed=False, feature=None) Create a native rectangular body or feature pattern. shell shape.shell(thickness, *, open=Faces.TOP) Create an inward shell with exact selected open faces. align shape.align(target, child) Make two parallel datum planes coincide. at shape.at(x=0, y=0, z=0, *, anchor=None) Place a shape at absolute XYZ coordinates. attach shape.attach(target, child) Mate two object-owned reference frames. mirror shape.mirror(plane) Reflect a shape across a named plane. move shape.move(x=0, y=0, z=0) Move a shape by relative XYZ offsets. on shape.on(target, *, x=0, y=0) Place the local bottom on a target datum. rotate shape.rotate(axis, angle) / shape.rotate(*, x=0, y=0, z=0) Rotate a body around its authored origin in degrees. copy shape.copy(*, name=None) Create an independent native copy without rebuilding the source. face shape.face(selector) Select an actual planar surface by cardinal normal. name shape.name Read the authored name without consulting a backend. rename shape.rename(name) Change the authored and native body name. segments shape.segments Read authored named segments without a backend. vertices shape.vertices Read authored named vertices without a backend. with_appearance shape.with_appearance(color) Set an independent final-body display color. with_material shape.with_material(name, *, density_g_cm3, color=None) Assign a physical material to the final body. Addition a &#43; b Join solid shapes or apply a placed Hole primitive. Cut a - b Subtract the right solid shape from the left shape. Intersect a &amp;amp; b Keep only the geometry shared by both shapes. Union a &amp;#124; b Combine shapes into a single geometry. " /><link rel="canonical" href="https://brainboxemb.github.io/lib.py.cad.forge.DEV/dev/history/step0080/api/shape/" itemprop="url" />
+Available operations Operation Syntax Description chamfer shape.chamfer(distance, *, distance2=None, flip=False, edges=Edges.VERTICAL, tangent_chain=False, name=None) Bevel selected edges with native equal or unequal setbacks. fillet shape.fillet(radius, *, edges=Edges.VERTICAL, tangent_chain=False, name=None) Round selected edges with a native exact constant radius. circular_pattern shape.circular_pattern(source=None, *, count, angle=360, axis=Axis.Z, alignment=&#39;start&#39;, reversed=False, feature=None) Create a native circular body or feature pattern. linear_pattern shape.linear_pattern(source=None, *, count, spacing, direction=Axis.X, alignment=&#39;start&#39;, reversed=False, feature=None) Create a native linear body or feature pattern. path_pattern shape.path_pattern(source=None, *, path, count, spacing, feature=None) Create native copies along an authored contour sketch. rectangular_pattern shape.rectangular_pattern(source=None, *, count, spacing, plane=Plane.XY, alignment=&#39;start&#39;, reversed=False, feature=None) Create a native rectangular body or feature pattern. shell shape.shell(thickness, *, open=Faces.TOP) Create an inward shell with exact selected open faces. align shape.align(target, child) Make two parallel datum planes coincide. at shape.at(x=0, y=0, z=0, *, anchor=None) Place a shape at absolute XYZ coordinates. attach shape.attach(target, child) Mate two object-owned reference frames. mirror shape.mirror(plane) Reflect a shape across a named plane. move shape.move(x=0, y=0, z=0) Move a shape by relative XYZ offsets. on shape.on(target, *, x=0, y=0) Place the local bottom on a target datum. rotate shape.rotate(axis, angle) / shape.rotate(*, x=0, y=0, z=0) Rotate a body around its authored origin in degrees. copy shape.copy(*, name=None) Create an independent native copy without rebuilding the source. face shape.face(selector) Select an actual planar surface by cardinal normal. name shape.name Read the authored name without consulting a backend. rename shape.rename(name) Change the authored and native body name. segments shape.segments Read authored named segments without a backend. vertices shape.vertices Read authored named vertices without a backend. with_appearance shape.with_appearance(color) Set an independent final-body display color. with_material shape.with_material(name, *, density_g_cm3, color=None) Assign a physical material to the final body. Addition a &#43; b Join solid shapes or apply a placed Hole primitive. Cut a - b Subtract the right solid shape from the left shape. Intersect a &amp;amp; b Keep only the geometry shared by both shapes. Union a &amp;#124; b Combine shapes into a single geometry. " /><link rel="canonical" href="https://brainboxemb.github.io/lib.py.cad.cbpf/dev/history/step0080/api/shape/" itemprop="url" />
 
 <meta property="og:title" content="Shape">
 <meta
@@ -26,7 +26,7 @@ Available operations Operation Syntax Description chamfer shape.chamfer(distance
   content="
     website
   ">
-<meta property="og:url" content="https://brainboxemb.github.io/lib.py.cad.forge.DEV/dev/history/step0080/api/shape/">
+<meta property="og:url" content="https://brainboxemb.github.io/lib.py.cad.cbpf/dev/history/step0080/api/shape/">
 
 
 	<meta itemprop="name" content="Shape">
@@ -40,8 +40,8 @@ Available operations Operation Syntax Description chamfer shape.chamfer(distance
 Creating geometry See primitives for constructors.
 Available operations Operation Syntax Description chamfer shape.chamfer(distance, *, distance2=None, flip=False, edges=Edges.VERTICAL, tangent_chain=False, name=None) Bevel selected edges with native equal or unequal setbacks. fillet shape.fillet(radius, *, edges=Edges.VERTICAL, tangent_chain=False, name=None) Round selected edges with a native exact constant radius. circular_pattern shape.circular_pattern(source=None, *, count, angle=360, axis=Axis.Z, alignment=&#39;start&#39;, reversed=False, feature=None) Create a native circular body or feature pattern. linear_pattern shape.linear_pattern(source=None, *, count, spacing, direction=Axis.X, alignment=&#39;start&#39;, reversed=False, feature=None) Create a native linear body or feature pattern. path_pattern shape.path_pattern(source=None, *, path, count, spacing, feature=None) Create native copies along an authored contour sketch. rectangular_pattern shape.rectangular_pattern(source=None, *, count, spacing, plane=Plane.XY, alignment=&#39;start&#39;, reversed=False, feature=None) Create a native rectangular body or feature pattern. shell shape.shell(thickness, *, open=Faces.TOP) Create an inward shell with exact selected open faces. align shape.align(target, child) Make two parallel datum planes coincide. at shape.at(x=0, y=0, z=0, *, anchor=None) Place a shape at absolute XYZ coordinates. attach shape.attach(target, child) Mate two object-owned reference frames. mirror shape.mirror(plane) Reflect a shape across a named plane. move shape.move(x=0, y=0, z=0) Move a shape by relative XYZ offsets. on shape.on(target, *, x=0, y=0) Place the local bottom on a target datum. rotate shape.rotate(axis, angle) / shape.rotate(*, x=0, y=0, z=0) Rotate a body around its authored origin in degrees. copy shape.copy(*, name=None) Create an independent native copy without rebuilding the source. face shape.face(selector) Select an actual planar surface by cardinal normal. name shape.name Read the authored name without consulting a backend. rename shape.rename(name) Change the authored and native body name. segments shape.segments Read authored named segments without a backend. vertices shape.vertices Read authored named vertices without a backend. with_appearance shape.with_appearance(color) Set an independent final-body display color. with_material shape.with_material(name, *, density_g_cm3, color=None) Assign a physical material to the final body. Addition a &#43; b Join solid shapes or apply a placed Hole primitive. Cut a - b Subtract the right solid shape from the left shape. Intersect a &amp;amp; b Keep only the geometry shared by both shapes. Union a &amp;#124; b Combine shapes into a single geometry.">
 
-    <link rel="preload" href="/lib.py.cad.forge.DEV/dev/history/css/compiled/main.min.e7254c4c7bdb5dc78f04bda93c50a415b87e56653403b18a2ce7211b0df20d8c.css" as="style" integrity="sha256-5yVMTHvbXcePBL2pPFCkFbh&#43;VmU0A7GKLOchGw3yDYw=" />
-    <link href="/lib.py.cad.forge.DEV/dev/history/css/compiled/main.min.e7254c4c7bdb5dc78f04bda93c50a415b87e56653403b18a2ce7211b0df20d8c.css" rel="stylesheet" integrity="sha256-5yVMTHvbXcePBL2pPFCkFbh&#43;VmU0A7GKLOchGw3yDYw=" />
+    <link rel="preload" href="/lib.py.cad.cbpf/dev/history/css/compiled/main.min.e7254c4c7bdb5dc78f04bda93c50a415b87e56653403b18a2ce7211b0df20d8c.css" as="style" integrity="sha256-5yVMTHvbXcePBL2pPFCkFbh&#43;VmU0A7GKLOchGw3yDYw=" />
+    <link href="/lib.py.cad.cbpf/dev/history/css/compiled/main.min.e7254c4c7bdb5dc78f04bda93c50a415b87e56653403b18a2ce7211b0df20d8c.css" rel="stylesheet" integrity="sha256-5yVMTHvbXcePBL2pPFCkFbh&#43;VmU0A7GKLOchGw3yDYw=" />
 
   
 
@@ -50,7 +50,7 @@ Available operations Operation Syntax Description chamfer shape.chamfer(distance
 
 
 
-<script src="/lib.py.cad.forge.DEV/dev/history/js/main-head.min.2af169268bdbd71475da0b4c30f443604e43a5b3abd3fa24691aada97fab46cf.js" integrity="sha256-KvFpJovb1xR12gtMMPRDYE5DpbOr0/okaRqtqX&#43;rRs8="></script>
+<script src="/lib.py.cad.cbpf/dev/history/js/main-head.min.2af169268bdbd71475da0b4c30f443604e43a5b3abd3fa24691aada97fab46cf.js" integrity="sha256-KvFpJovb1xR12gtMMPRDYE5DpbOr0/okaRqtqX&#43;rRs8="></script>
 
   
   
@@ -62,24 +62,24 @@ Available operations Operation Syntax Description chamfer shape.chamfer(distance
   ></div>
 
   <nav class="hextra-max-navbar-width hx:mx-auto hx:flex hx:items-center hx:justify-end hx:gap-1 hx:md:gap-2 hx:h-[var(--hextra-navbar-height)] hx:px-6">
-    <a class="hx:flex hx:items-center hx:hover:opacity-75 hx:ltr:mr-auto hx:rtl:ml-auto" href="/lib.py.cad.forge.DEV/dev/history/">
-    <span class="hx:mr-2 hx:font-extrabold hx:inline hx:select-none">Forge history</span>
+    <a class="hx:flex hx:items-center hx:hover:opacity-75 hx:ltr:mr-auto hx:rtl:ml-auto" href="/lib.py.cad.cbpf/dev/history/">
+    <span class="hx:mr-2 hx:font-extrabold hx:inline hx:select-none">CBPF history</span>
 </a>
 <a
   title=""
-  href="/lib.py.cad.forge.DEV/dev/history/"
+  href="/lib.py.cad.cbpf/dev/history/"
   
   class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:text-gray-600 hx:hover:text-gray-800 hx:dark:text-gray-400 hx:dark:hover:text-gray-200"
 ><span class="hx:text-center">History overview</span>
 </a><a
   title=""
-  href="https://brainboxemb.github.io/lib.py.cad.forge.DEV/"
+  href="https://brainboxemb.github.io/lib.py.cad.cbpf/"
   target="_blank" rel="noreferrer"
   class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:text-gray-600 hx:hover:text-gray-800 hx:dark:text-gray-400 hx:dark:hover:text-gray-200"
 ><span class="hx:text-center">Current stable documentation</span>
 </a><a
   title=""
-  href="https://brainboxemb.github.io/lib.py.cad.forge.DEV/dev/"
+  href="https://brainboxemb.github.io/lib.py.cad.cbpf/dev/"
   target="_blank" rel="noreferrer"
   class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:text-gray-600 hx:hover:text-gray-800 hx:dark:text-gray-400 hx:dark:hover:text-gray-200"
 ><span class="hx:text-center">Current development documentation</span>
@@ -96,7 +96,7 @@ Available operations Operation Syntax Description chamfer shape.chamfer(distance
               <li class="open"><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
     <a
       class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:ltr:pr-8 hx:rtl:pl-8 hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
-      href="/lib.py.cad.forge.DEV/dev/history/"
+      href="/lib.py.cad.cbpf/dev/history/"
       
     >
       <span class="hx:min-w-0 [word-break:break-word]">History overview</span>
@@ -105,7 +105,7 @@ Available operations Operation Syntax Description chamfer shape.chamfer(distance
   </div></li><li><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
     <a
       class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
-      href="https://brainboxemb.github.io/lib.py.cad.forge.DEV/"
+      href="https://brainboxemb.github.io/lib.py.cad.cbpf/"
       target="_blank" rel="noreferrer"
     >
       <span class="hx:min-w-0 [word-break:break-word]">Current stable documentation</span>
@@ -113,7 +113,7 @@ Available operations Operation Syntax Description chamfer shape.chamfer(distance
   </div></li><li><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
     <a
       class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
-      href="https://brainboxemb.github.io/lib.py.cad.forge.DEV/dev/"
+      href="https://brainboxemb.github.io/lib.py.cad.cbpf/dev/"
       target="_blank" rel="noreferrer"
     >
       <span class="hx:min-w-0 [word-break:break-word]">Current development documentation</span>
@@ -126,7 +126,7 @@ Available operations Operation Syntax Description chamfer shape.chamfer(distance
             <li class="open"><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
     <a
       class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:ltr:pr-8 hx:rtl:pl-8 hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
-      href="/lib.py.cad.forge.DEV/dev/history/step0080/api/"
+      href="/lib.py.cad.cbpf/dev/history/step0080/api/"
       
     >
       <span class="hx:min-w-0 [word-break:break-word]">API Reference</span>
@@ -136,7 +136,7 @@ Available operations Operation Syntax Description chamfer shape.chamfer(distance
         <ul class='hx:relative hx:flex hx:flex-col hx:gap-1 hx:before:absolute hx:before:inset-y-1 hx:before:w-px hx:before:bg-gray-200 hx:before:content-[""] hx:ltr:ml-3 hx:ltr:pl-3 hx:ltr:before:left-0 hx:rtl:mr-3 hx:rtl:pr-3 hx:rtl:before:right-0 hx:dark:before:bg-neutral-800'><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
     <a
       class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
-      href="/lib.py.cad.forge.DEV/dev/history/step0080/api/body/"
+      href="/lib.py.cad.cbpf/dev/history/step0080/api/body/"
       
     >
       <span class="hx:min-w-0 [word-break:break-word]">Body operations</span>
@@ -146,7 +146,7 @@ Available operations Operation Syntax Description chamfer shape.chamfer(distance
             </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
     <a
       class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
-      href="/lib.py.cad.forge.DEV/dev/history/step0080/api/booleans/"
+      href="/lib.py.cad.cbpf/dev/history/step0080/api/booleans/"
       
     >
       <span class="hx:min-w-0 [word-break:break-word]">Booleans</span>
@@ -156,7 +156,7 @@ Available operations Operation Syntax Description chamfer shape.chamfer(distance
             </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
     <a
       class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
-      href="/lib.py.cad.forge.DEV/dev/history/step0080/api/cadmath/"
+      href="/lib.py.cad.cbpf/dev/history/step0080/api/cadmath/"
       
     >
       <span class="hx:min-w-0 [word-break:break-word]">CADMath</span>
@@ -166,7 +166,7 @@ Available operations Operation Syntax Description chamfer shape.chamfer(distance
             </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
     <a
       class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
-      href="/lib.py.cad.forge.DEV/dev/history/step0080/api/components/"
+      href="/lib.py.cad.cbpf/dev/history/step0080/api/components/"
       
     >
       <span class="hx:min-w-0 [word-break:break-word]">Components</span>
@@ -176,7 +176,7 @@ Available operations Operation Syntax Description chamfer shape.chamfer(distance
             </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
     <a
       class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
-      href="/lib.py.cad.forge.DEV/dev/history/step0080/api/features/"
+      href="/lib.py.cad.cbpf/dev/history/step0080/api/features/"
       
     >
       <span class="hx:min-w-0 [word-break:break-word]">Features</span>
@@ -186,7 +186,7 @@ Available operations Operation Syntax Description chamfer shape.chamfer(distance
             </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
     <a
       class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:ltr:pr-8 hx:rtl:pl-8 hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
-      href="/lib.py.cad.forge.DEV/dev/history/step0080/api/geometry/"
+      href="/lib.py.cad.cbpf/dev/history/step0080/api/geometry/"
       
     >
       <span class="hx:min-w-0 [word-break:break-word]">Geometry</span>
@@ -197,7 +197,7 @@ Available operations Operation Syntax Description chamfer shape.chamfer(distance
         <ul class='hx:relative hx:flex hx:flex-col hx:gap-1 hx:before:absolute hx:before:inset-y-1 hx:before:w-px hx:before:bg-gray-200 hx:before:content-[""] hx:ltr:ml-3 hx:ltr:pl-3 hx:ltr:before:left-0 hx:rtl:mr-3 hx:rtl:pr-3 hx:rtl:before:right-0 hx:dark:before:bg-neutral-800'><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
     <a
       class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
-      href="/lib.py.cad.forge.DEV/dev/history/step0080/api/geometry/anchor/"
+      href="/lib.py.cad.cbpf/dev/history/step0080/api/geometry/anchor/"
       
     >
       <span class="hx:min-w-0 [word-break:break-word]">Anchor</span>
@@ -207,7 +207,7 @@ Available operations Operation Syntax Description chamfer shape.chamfer(distance
             </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
     <a
       class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
-      href="/lib.py.cad.forge.DEV/dev/history/step0080/api/geometry/axis/"
+      href="/lib.py.cad.cbpf/dev/history/step0080/api/geometry/axis/"
       
     >
       <span class="hx:min-w-0 [word-break:break-word]">Axis</span>
@@ -217,7 +217,7 @@ Available operations Operation Syntax Description chamfer shape.chamfer(distance
             </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
     <a
       class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
-      href="/lib.py.cad.forge.DEV/dev/history/step0080/api/geometry/axisline/"
+      href="/lib.py.cad.cbpf/dev/history/step0080/api/geometry/axisline/"
       
     >
       <span class="hx:min-w-0 [word-break:break-word]">AxisLine</span>
@@ -227,7 +227,7 @@ Available operations Operation Syntax Description chamfer shape.chamfer(distance
             </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
     <a
       class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
-      href="/lib.py.cad.forge.DEV/dev/history/step0080/api/geometry/direction/"
+      href="/lib.py.cad.cbpf/dev/history/step0080/api/geometry/direction/"
       
     >
       <span class="hx:min-w-0 [word-break:break-word]">Direction</span>
@@ -237,7 +237,7 @@ Available operations Operation Syntax Description chamfer shape.chamfer(distance
             </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
     <a
       class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
-      href="/lib.py.cad.forge.DEV/dev/history/step0080/api/geometry/edges/"
+      href="/lib.py.cad.cbpf/dev/history/step0080/api/geometry/edges/"
       
     >
       <span class="hx:min-w-0 [word-break:break-word]">Edges</span>
@@ -247,7 +247,7 @@ Available operations Operation Syntax Description chamfer shape.chamfer(distance
             </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
     <a
       class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
-      href="/lib.py.cad.forge.DEV/dev/history/step0080/api/geometry/faces/"
+      href="/lib.py.cad.cbpf/dev/history/step0080/api/geometry/faces/"
       
     >
       <span class="hx:min-w-0 [word-break:break-word]">Faces</span>
@@ -257,7 +257,7 @@ Available operations Operation Syntax Description chamfer shape.chamfer(distance
             </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
     <a
       class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
-      href="/lib.py.cad.forge.DEV/dev/history/step0080/api/geometry/plane/"
+      href="/lib.py.cad.cbpf/dev/history/step0080/api/geometry/plane/"
       
     >
       <span class="hx:min-w-0 [word-break:break-word]">Plane</span>
@@ -267,7 +267,7 @@ Available operations Operation Syntax Description chamfer shape.chamfer(distance
             </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
     <a
       class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
-      href="/lib.py.cad.forge.DEV/dev/history/step0080/api/geometry/reference/"
+      href="/lib.py.cad.cbpf/dev/history/step0080/api/geometry/reference/"
       
     >
       <span class="hx:min-w-0 [word-break:break-word]">Reference</span>
@@ -277,7 +277,7 @@ Available operations Operation Syntax Description chamfer shape.chamfer(distance
             </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
     <a
       class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
-      href="/lib.py.cad.forge.DEV/dev/history/step0080/api/geometry/vector/"
+      href="/lib.py.cad.cbpf/dev/history/step0080/api/geometry/vector/"
       
     >
       <span class="hx:min-w-0 [word-break:break-word]">Vector</span>
@@ -289,7 +289,7 @@ Available operations Operation Syntax Description chamfer shape.chamfer(distance
             </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
     <a
       class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
-      href="/lib.py.cad.forge.DEV/dev/history/step0080/api/parameters/"
+      href="/lib.py.cad.cbpf/dev/history/step0080/api/parameters/"
       
     >
       <span class="hx:min-w-0 [word-break:break-word]">Parameters</span>
@@ -299,7 +299,7 @@ Available operations Operation Syntax Description chamfer shape.chamfer(distance
             </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
     <a
       class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
-      href="/lib.py.cad.forge.DEV/dev/history/step0080/api/primitives2d/"
+      href="/lib.py.cad.cbpf/dev/history/step0080/api/primitives2d/"
       
     >
       <span class="hx:min-w-0 [word-break:break-word]">Primitives 2D</span>
@@ -309,7 +309,7 @@ Available operations Operation Syntax Description chamfer shape.chamfer(distance
             </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
     <a
       class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
-      href="/lib.py.cad.forge.DEV/dev/history/step0080/api/primitives3d/"
+      href="/lib.py.cad.cbpf/dev/history/step0080/api/primitives3d/"
       
     >
       <span class="hx:min-w-0 [word-break:break-word]">Primitives 3D</span>
@@ -319,7 +319,7 @@ Available operations Operation Syntax Description chamfer shape.chamfer(distance
             </li><li class="hx:flex hx:flex-col open"><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="true">
     <a
       class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hextra-sidebar-active-item hx:bg-primary-100 hx:font-semibold hx:text-primary-800 hx:contrast-more:border hx:contrast-more:border-primary-500 hx:dark:bg-primary-400/10 hx:dark:text-primary-600 hx:contrast-more:dark:border-primary-500"
-      href="/lib.py.cad.forge.DEV/dev/history/step0080/api/shape/"
+      href="/lib.py.cad.cbpf/dev/history/step0080/api/shape/"
       
     >
       <span class="hx:min-w-0 [word-break:break-word]">Shape</span>
@@ -329,7 +329,7 @@ Available operations Operation Syntax Description chamfer shape.chamfer(distance
             </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
     <a
       class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:ltr:pr-8 hx:rtl:pl-8 hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
-      href="/lib.py.cad.forge.DEV/dev/history/step0080/api/shape2d/"
+      href="/lib.py.cad.cbpf/dev/history/step0080/api/shape2d/"
       
     >
       <span class="hx:min-w-0 [word-break:break-word]">Shape 2D</span>
@@ -340,7 +340,7 @@ Available operations Operation Syntax Description chamfer shape.chamfer(distance
         <ul class='hx:relative hx:flex hx:flex-col hx:gap-1 hx:before:absolute hx:before:inset-y-1 hx:before:w-px hx:before:bg-gray-200 hx:before:content-[""] hx:ltr:ml-3 hx:ltr:pl-3 hx:ltr:before:left-0 hx:rtl:mr-3 hx:rtl:pr-3 hx:rtl:before:right-0 hx:dark:before:bg-neutral-800'><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
     <a
       class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
-      href="/lib.py.cad.forge.DEV/dev/history/step0080/api/shape2d/named-geometry/"
+      href="/lib.py.cad.cbpf/dev/history/step0080/api/shape2d/named-geometry/"
       
     >
       <span class="hx:min-w-0 [word-break:break-word]">Named Geometry</span>
@@ -352,7 +352,7 @@ Available operations Operation Syntax Description chamfer shape.chamfer(distance
             </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
     <a
       class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
-      href="/lib.py.cad.forge.DEV/dev/history/step0080/api/sketch/"
+      href="/lib.py.cad.cbpf/dev/history/step0080/api/sketch/"
       
     >
       <span class="hx:min-w-0 [word-break:break-word]">Sketch</span>
@@ -362,7 +362,7 @@ Available operations Operation Syntax Description chamfer shape.chamfer(distance
             </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
     <a
       class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
-      href="/lib.py.cad.forge.DEV/dev/history/step0080/api/transformations/"
+      href="/lib.py.cad.cbpf/dev/history/step0080/api/transformations/"
       
     >
       <span class="hx:min-w-0 [word-break:break-word]">Transformations</span>
@@ -374,7 +374,7 @@ Available operations Operation Syntax Description chamfer shape.chamfer(distance
             <li class=""><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
     <a
       class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
-      href="/lib.py.cad.forge.DEV/dev/history/step0080/cheatsheet/"
+      href="/lib.py.cad.cbpf/dev/history/step0080/cheatsheet/"
       
     >
       <span class="hx:min-w-0 [word-break:break-word]">Cheatsheet</span>
@@ -383,7 +383,7 @@ Available operations Operation Syntax Description chamfer shape.chamfer(distance
             <li class=""><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
     <a
       class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
-      href="/lib.py.cad.forge.DEV/dev/history/step0080/concepts/"
+      href="/lib.py.cad.cbpf/dev/history/step0080/concepts/"
       
     >
       <span class="hx:min-w-0 [word-break:break-word]">Developer Concepts</span>
@@ -392,7 +392,7 @@ Available operations Operation Syntax Description chamfer shape.chamfer(distance
             <li class=""><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
     <a
       class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
-      href="/lib.py.cad.forge.DEV/dev/history/step0080/reference/"
+      href="/lib.py.cad.cbpf/dev/history/step0080/reference/"
       
     >
       <span class="hx:min-w-0 [word-break:break-word]">Developer Reference</span>
@@ -401,7 +401,7 @@ Available operations Operation Syntax Description chamfer shape.chamfer(distance
             <li class=""><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
     <a
       class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
-      href="/lib.py.cad.forge.DEV/dev/history/step0080/model-authoring/"
+      href="/lib.py.cad.cbpf/dev/history/step0080/model-authoring/"
       
     >
       <span class="hx:min-w-0 [word-break:break-word]">Model Authoring Guide</span>
@@ -506,13 +506,13 @@ Available operations Operation Syntax Description chamfer shape.chamfer(distance
         <div class="content">
           <h1>Shape</h1>
           <nav class="forge-history-nav" aria-label="Step documentation">
-      <a href="/lib.py.cad.forge.DEV/dev/history/">History overview</a>
-      <a href="/lib.py.cad.forge.DEV/dev/history/step0080/">step0080 overview</a>
-        <a href="/lib.py.cad.forge.DEV/dev/history/step0080/api/">API Reference</a>
-        <a href="/lib.py.cad.forge.DEV/dev/history/step0080/cheatsheet/">Cheatsheet</a>
-        <a href="/lib.py.cad.forge.DEV/dev/history/step0080/concepts/">Developer Concepts</a>
-        <a href="/lib.py.cad.forge.DEV/dev/history/step0080/reference/">Developer Reference</a>
-        <a href="/lib.py.cad.forge.DEV/dev/history/step0080/model-authoring/">Model Authoring Guide</a>
+      <a href="/lib.py.cad.cbpf/dev/history/">History overview</a>
+      <a href="/lib.py.cad.cbpf/dev/history/step0080/">step0080 overview</a>
+        <a href="/lib.py.cad.cbpf/dev/history/step0080/api/">API Reference</a>
+        <a href="/lib.py.cad.cbpf/dev/history/step0080/cheatsheet/">Cheatsheet</a>
+        <a href="/lib.py.cad.cbpf/dev/history/step0080/concepts/">Developer Concepts</a>
+        <a href="/lib.py.cad.cbpf/dev/history/step0080/reference/">Developer Reference</a>
+        <a href="/lib.py.cad.cbpf/dev/history/step0080/model-authoring/">Model Authoring Guide</a>
     </nav>
           <p>Common 3D geometry interface. Primitives and the results of solid modeling operations are shapes.</p>
 <h2 data-hextra-search-id="creating-geometry">Creating geometry<span class="hx:absolute hx:-mt-20" id="creating-geometry"></span>
@@ -673,7 +673,7 @@ Available operations Operation Syntax Description chamfer shape.chamfer(distance
       <footer class="hextra-footer hx:bg-gray-100 hx:pb-[env(safe-area-inset-bottom)] hx:dark:bg-neutral-900 hx:print:bg-transparent"><div class="hextra-custom-footer hextra-max-footer-width hx:mx-auto hx:pl-[max(env(safe-area-inset-left),1.5rem)] hx:pr-[max(env(safe-area-inset-right),1.5rem)] hx:text-gray-600 hx:dark:text-gray-400"></div></footer>
     
     
-    <script defer src="/lib.py.cad.forge.DEV/dev/history/js/main.min.5bb3a7b630ad49bd5daca7023a61a07309effbea9b837a04e6860ba7ca34546c.js" integrity="sha256-W7OntjCtSb1drKcCOmGgcwnv&#43;&#43;qbg3oE5oYLp8o0VGw="></script>
+    <script defer src="/lib.py.cad.cbpf/dev/history/js/main.min.242b7f7c54e85fa407fd319256a2776da69234c4cf27cde3876528992a10e2a9.js" integrity="sha256-JCt/fFToX6QH/TGSVqJ3baaSNMTPJ83jh2UomSoQ4qk="></script>
 
   </body>
 </html>

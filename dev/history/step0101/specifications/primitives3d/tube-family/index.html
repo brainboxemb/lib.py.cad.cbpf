@@ -1,0 +1,1509 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr"><head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="robots" content="index, follow" />
+  <link rel="icon shortcut" href="/lib.py.cad.cbpf/dev/history/favicon.ico" sizes="32x32" />
+<link rel="icon" href="/lib.py.cad.cbpf/dev/history/favicon.svg" type="image/svg+xml" id="favicon-svg" />
+<link rel="icon" href="/lib.py.cad.cbpf/dev/history/favicon-16x16.png" type="image/png" sizes="16x16" />
+<link rel="icon" href="/lib.py.cad.cbpf/dev/history/favicon-32x32.png" type="image/png" sizes="32x32" />
+<link rel="apple-touch-icon" href="/lib.py.cad.cbpf/dev/history/apple-touch-icon.png" sizes="180x180" />
+<link fetchpriority="low" href="/lib.py.cad.cbpf/dev/history/site.webmanifest" rel="manifest" />
+<title>Tube family – CBPF history</title>
+  <meta name="description" content="Create a native round hollow section.
+Snapshot step0101 · passed
+API reference · Expected behavior · Verification evidence
+Tube example from forge import Tube model = Tube(d=40, wall=2, h=30) Expected behavior Behavior What Forge must do Round Round Tube composes a cylinder with an inward shell, opens both axial ends along the chosen principal axis and retains the authored outer bounds datum and symbolic dimensions. Rect RectTube composes a sharp-corner box with an inward shell opening both Z ends, preserving the outer dimensions, symbolic wall and selected datum. Oval OvalTube composes a true ellipse extrusion with a constant inward wall. The selected bounds datum remains at the authored origin and the signed extrusion and profile placement follow that datum. Validation Outer dimensions, height and wall must be positive. Round and rectangular wall thickness is below half the smallest outer section dimension. Oval width exceeds depth and wall is below the minimum radius of curvature. Saved geometry The closed material of a hollow section retains its outer bounds datum and correct wall geometry after supported saved parameter edits. API definition — signatures, parameters and examples Standalone API Reference
+API definition Snapshot: step0101
+Qualified source: af9402ea81987678212012d894c1e9bece3f2a6f
+Qualification: passed
+Primitives 3D Tube Compose one existing solid primitive with a native inward shell, opening both axial ends. Keep the original bounds datum.
+Tube(*, d, wall, h, axis=Axis.Z, anchor=Anchor.CENTER) Usage
+Create a hollow section.
+from forge import Tube model = Tube(d=40, wall=2, h=30) Parameter Type Unit Default Description d Scalar mm Required Outer diameter. wall Scalar mm Required Radial wall thickness. h Scalar mm Required Axial length. axis Axis — Axis.Z Principal cylinder axis. anchor Anchor | str — Anchor.CENTER Outer bounds datum at the authored origin. Returns: Shape. One hollow solid with editable native history.
+Complete examples
+Tube example
+from forge import Tube model = Tube(d=40, wall=2, h=30) Support
+Layer Status Frontend available SolidCraft not verified Stub not verified Example 1 Ir RectTube Compose one existing solid primitive with a native inward shell, opening both axial ends. Keep the original bounds datum.
+RectTube(width, depth, wall, h, *, anchor=Anchor.CENTER) Usage
+Create a hollow section.
+from forge import RectTube model = RectTube(80, 50, 2, 30) Parameter Type Unit Default Description width Scalar mm Required Outer X dimension. depth Scalar mm Required Outer Y dimension. wall Scalar mm Required Positive wall thickness. h Scalar mm Required Axial length. anchor Anchor | str — Anchor.CENTER Outer bounds datum at the authored origin. Returns: Shape. One hollow solid with editable native history.
+Complete examples
+RectTube example
+from forge import RectTube model = RectTube(80, 50, 2, 30) Support
+Layer Status Frontend available SolidCraft not verified Stub not verified Example 1 Ir OvalTube Compose an exact ellipse extrusion with an inward native shell. Width must exceed depth, and wall must be below the minimum radius of curvature. Use Tube for equal diameters.
+OvalTube(width, depth, wall, h, *, anchor=Anchor.CENTER) Usage
+Create a hollow section.
+from forge import OvalTube model = OvalTube(60, 40, 2, 30) Parameter Type Unit Default Description width Scalar mm Required Outer X dimension. depth Scalar mm Required Outer Y dimension. wall Scalar mm Required Positive wall thickness. h Scalar mm Required Axial length. anchor Anchor | str — Anchor.CENTER Outer bounds datum at the authored origin. Returns: Shape. One hollow solid with editable native history.
+Complete examples
+OvalTube example
+from forge import OvalTube model = OvalTube(60, 40, 2, 30) Support
+Layer Status Frontend available SolidCraft not verified Stub not verified Example 1 Ir " /><link rel="canonical" href="https://brainboxemb.github.io/lib.py.cad.cbpf/dev/history/step0101/specifications/primitives3d/tube-family/" itemprop="url" />
+
+<meta property="og:title" content="Tube family">
+<meta
+  property="og:description"
+  content="
+    
+      Create a native round hollow section.
+Snapshot step0101 · passed
+API reference · Expected behavior · Verification evidence
+Tube example
+    
+
+from forge import Tube
+
+model = Tube(d=40, wall=2, h=30)
+  
+    
+
+  
+
+
+Expected behavior
+    
+	
+			
+					Behavior
+					What Forge must do
+			
+	
+	
+			
+					Round
+					Round Tube composes a cylinder with an inward shell, opens both axial ends along the chosen principal axis and retains the authored outer bounds datum and symbolic dimensions.
+			
+			
+					Rect
+					RectTube composes a sharp-corner box with an inward shell opening both Z ends, preserving the outer dimensions, symbolic wall and selected datum.
+			
+			
+					Oval
+					OvalTube composes a true ellipse extrusion with a constant inward wall. The selected bounds datum remains at the authored origin and the signed extrusion and profile placement follow that datum.
+			
+			
+					Validation
+					Outer dimensions, height and wall must be positive. Round and rectangular wall thickness is below half the smallest outer section dimension. Oval width exceeds depth and wall is below the minimum radius of curvature.
+			
+			
+					Saved geometry
+					The closed material of a hollow section retains its outer bounds datum and correct wall geometry after supported saved parameter edits.
+			
+	
+
+
+  API definition — signatures, parameters and examples
+  
+    Standalone API Reference
+API definition
+    Snapshot: step0101
+Qualified source: af9402ea81987678212012d894c1e9bece3f2a6f
+Qualification: passed
+Primitives 3D
+    Tube
+    Compose one existing solid primitive with a native inward shell, opening both axial ends. Keep the original bounds datum.
+
+
+Tube(*, d, wall, h, axis=Axis.Z, anchor=Anchor.CENTER)
+  
+    
+
+  
+
+
+Usage
+Create a hollow section.
+
+
+from forge import Tube
+
+model = Tube(d=40, wall=2, h=30)
+  
+    
+
+  
+
+
+
+	
+			
+					Parameter
+					Type
+					Unit
+					Default
+					Description
+			
+	
+	
+			
+					d
+					Scalar
+					mm
+					Required
+					Outer diameter.
+			
+			
+					wall
+					Scalar
+					mm
+					Required
+					Radial wall thickness.
+			
+			
+					h
+					Scalar
+					mm
+					Required
+					Axial length.
+			
+			
+					axis
+					Axis
+					—
+					Axis.Z
+					Principal cylinder axis.
+			
+			
+					anchor
+					Anchor | str
+					—
+					Anchor.CENTER
+					Outer bounds datum at the authored origin.
+			
+	
+
+Returns: Shape. One hollow solid with editable native history.
+Complete examples
+Tube example
+
+
+from forge import Tube
+
+model = Tube(d=40, wall=2, h=30)
+  
+    
+
+  
+
+
+Support
+
+	
+			
+					Layer
+					Status
+			
+	
+	
+			
+					Frontend
+					available
+			
+			
+					SolidCraft
+					not verified
+			
+			
+					Stub
+					not verified
+			
+	
+
+
+Example 1 Ir
+
+RectTube
+    Compose one existing solid primitive with a native inward shell, opening both axial ends. Keep the original bounds datum.
+
+
+RectTube(width, depth, wall, h, *, anchor=Anchor.CENTER)
+  
+    
+
+  
+
+
+Usage
+Create a hollow section.
+
+
+from forge import RectTube
+
+model = RectTube(80, 50, 2, 30)
+  
+    
+
+  
+
+
+
+	
+			
+					Parameter
+					Type
+					Unit
+					Default
+					Description
+			
+	
+	
+			
+					width
+					Scalar
+					mm
+					Required
+					Outer X dimension.
+			
+			
+					depth
+					Scalar
+					mm
+					Required
+					Outer Y dimension.
+			
+			
+					wall
+					Scalar
+					mm
+					Required
+					Positive wall thickness.
+			
+			
+					h
+					Scalar
+					mm
+					Required
+					Axial length.
+			
+			
+					anchor
+					Anchor | str
+					—
+					Anchor.CENTER
+					Outer bounds datum at the authored origin.
+			
+	
+
+Returns: Shape. One hollow solid with editable native history.
+Complete examples
+RectTube example
+
+
+from forge import RectTube
+
+model = RectTube(80, 50, 2, 30)
+  
+    
+
+  
+
+
+Support
+
+	
+			
+					Layer
+					Status
+			
+	
+	
+			
+					Frontend
+					available
+			
+			
+					SolidCraft
+					not verified
+			
+			
+					Stub
+					not verified
+			
+	
+
+
+Example 1 Ir
+
+OvalTube
+    Compose an exact ellipse extrusion with an inward native shell. Width must exceed depth, and wall must be below the minimum radius of curvature. Use Tube for equal diameters.
+
+
+OvalTube(width, depth, wall, h, *, anchor=Anchor.CENTER)
+  
+    
+
+  
+
+
+Usage
+Create a hollow section.
+
+
+from forge import OvalTube
+
+model = OvalTube(60, 40, 2, 30)
+  
+    
+
+  
+
+
+
+	
+			
+					Parameter
+					Type
+					Unit
+					Default
+					Description
+			
+	
+	
+			
+					width
+					Scalar
+					mm
+					Required
+					Outer X dimension.
+			
+			
+					depth
+					Scalar
+					mm
+					Required
+					Outer Y dimension.
+			
+			
+					wall
+					Scalar
+					mm
+					Required
+					Positive wall thickness.
+			
+			
+					h
+					Scalar
+					mm
+					Required
+					Axial length.
+			
+			
+					anchor
+					Anchor | str
+					—
+					Anchor.CENTER
+					Outer bounds datum at the authored origin.
+			
+	
+
+Returns: Shape. One hollow solid with editable native history.
+Complete examples
+OvalTube example
+
+
+from forge import OvalTube
+
+model = OvalTube(60, 40, 2, 30)
+  
+    
+
+  
+
+
+Support
+
+	
+			
+					Layer
+					Status
+			
+	
+	
+			
+					Frontend
+					available
+			
+			
+					SolidCraft
+					not verified
+			
+			
+					Stub
+					not verified
+			
+	
+
+
+Example 1 Ir
+
+
+  
+
+    
+  ">
+<meta
+  property="og:type"
+  content="
+    article
+  ">
+<meta property="og:url" content="https://brainboxemb.github.io/lib.py.cad.cbpf/dev/history/step0101/specifications/primitives3d/tube-family/"><meta property="article:section" content="step0101">
+
+
+
+
+	<meta itemprop="name" content="Tube family">
+	<meta itemprop="description" content="Create a native round hollow section.
+Snapshot step0101 · passed
+API reference · Expected behavior · Verification evidence
+Tube example from forge import Tube model = Tube(d=40, wall=2, h=30) Expected behavior Behavior What Forge must do Round Round Tube composes a cylinder with an inward shell, opens both axial ends along the chosen principal axis and retains the authored outer bounds datum and symbolic dimensions. Rect RectTube composes a sharp-corner box with an inward shell opening both Z ends, preserving the outer dimensions, symbolic wall and selected datum. Oval OvalTube composes a true ellipse extrusion with a constant inward wall. The selected bounds datum remains at the authored origin and the signed extrusion and profile placement follow that datum. Validation Outer dimensions, height and wall must be positive. Round and rectangular wall thickness is below half the smallest outer section dimension. Oval width exceeds depth and wall is below the minimum radius of curvature. Saved geometry The closed material of a hollow section retains its outer bounds datum and correct wall geometry after supported saved parameter edits. API definition — signatures, parameters and examples Standalone API Reference
+API definition Snapshot: step0101
+Qualified source: af9402ea81987678212012d894c1e9bece3f2a6f
+Qualification: passed
+Primitives 3D Tube Compose one existing solid primitive with a native inward shell, opening both axial ends. Keep the original bounds datum.
+Tube(*, d, wall, h, axis=Axis.Z, anchor=Anchor.CENTER) Usage
+Create a hollow section.
+from forge import Tube model = Tube(d=40, wall=2, h=30) Parameter Type Unit Default Description d Scalar mm Required Outer diameter. wall Scalar mm Required Radial wall thickness. h Scalar mm Required Axial length. axis Axis — Axis.Z Principal cylinder axis. anchor Anchor | str — Anchor.CENTER Outer bounds datum at the authored origin. Returns: Shape. One hollow solid with editable native history.
+Complete examples
+Tube example
+from forge import Tube model = Tube(d=40, wall=2, h=30) Support
+Layer Status Frontend available SolidCraft not verified Stub not verified Example 1 Ir RectTube Compose one existing solid primitive with a native inward shell, opening both axial ends. Keep the original bounds datum.
+RectTube(width, depth, wall, h, *, anchor=Anchor.CENTER) Usage
+Create a hollow section.
+from forge import RectTube model = RectTube(80, 50, 2, 30) Parameter Type Unit Default Description width Scalar mm Required Outer X dimension. depth Scalar mm Required Outer Y dimension. wall Scalar mm Required Positive wall thickness. h Scalar mm Required Axial length. anchor Anchor | str — Anchor.CENTER Outer bounds datum at the authored origin. Returns: Shape. One hollow solid with editable native history.
+Complete examples
+RectTube example
+from forge import RectTube model = RectTube(80, 50, 2, 30) Support
+Layer Status Frontend available SolidCraft not verified Stub not verified Example 1 Ir OvalTube Compose an exact ellipse extrusion with an inward native shell. Width must exceed depth, and wall must be below the minimum radius of curvature. Use Tube for equal diameters.
+OvalTube(width, depth, wall, h, *, anchor=Anchor.CENTER) Usage
+Create a hollow section.
+from forge import OvalTube model = OvalTube(60, 40, 2, 30) Parameter Type Unit Default Description width Scalar mm Required Outer X dimension. depth Scalar mm Required Outer Y dimension. wall Scalar mm Required Positive wall thickness. h Scalar mm Required Axial length. anchor Anchor | str — Anchor.CENTER Outer bounds datum at the authored origin. Returns: Shape. One hollow solid with editable native history.
+Complete examples
+OvalTube example
+from forge import OvalTube model = OvalTube(60, 40, 2, 30) Support
+Layer Status Frontend available SolidCraft not verified Stub not verified Example 1 Ir">
+	<meta itemprop="wordCount" content="1070">
+	<meta name="twitter:card" content="summary">
+	<meta name="twitter:title" content="Tube family">
+	<meta name="twitter:description" content="Create a native round hollow section.
+Snapshot step0101 · passed
+API reference · Expected behavior · Verification evidence
+Tube example from forge import Tube model = Tube(d=40, wall=2, h=30) Expected behavior Behavior What Forge must do Round Round Tube composes a cylinder with an inward shell, opens both axial ends along the chosen principal axis and retains the authored outer bounds datum and symbolic dimensions. Rect RectTube composes a sharp-corner box with an inward shell opening both Z ends, preserving the outer dimensions, symbolic wall and selected datum. Oval OvalTube composes a true ellipse extrusion with a constant inward wall. The selected bounds datum remains at the authored origin and the signed extrusion and profile placement follow that datum. Validation Outer dimensions, height and wall must be positive. Round and rectangular wall thickness is below half the smallest outer section dimension. Oval width exceeds depth and wall is below the minimum radius of curvature. Saved geometry The closed material of a hollow section retains its outer bounds datum and correct wall geometry after supported saved parameter edits. API definition — signatures, parameters and examples Standalone API Reference
+API definition Snapshot: step0101
+Qualified source: af9402ea81987678212012d894c1e9bece3f2a6f
+Qualification: passed
+Primitives 3D Tube Compose one existing solid primitive with a native inward shell, opening both axial ends. Keep the original bounds datum.
+Tube(*, d, wall, h, axis=Axis.Z, anchor=Anchor.CENTER) Usage
+Create a hollow section.
+from forge import Tube model = Tube(d=40, wall=2, h=30) Parameter Type Unit Default Description d Scalar mm Required Outer diameter. wall Scalar mm Required Radial wall thickness. h Scalar mm Required Axial length. axis Axis — Axis.Z Principal cylinder axis. anchor Anchor | str — Anchor.CENTER Outer bounds datum at the authored origin. Returns: Shape. One hollow solid with editable native history.
+Complete examples
+Tube example
+from forge import Tube model = Tube(d=40, wall=2, h=30) Support
+Layer Status Frontend available SolidCraft not verified Stub not verified Example 1 Ir RectTube Compose one existing solid primitive with a native inward shell, opening both axial ends. Keep the original bounds datum.
+RectTube(width, depth, wall, h, *, anchor=Anchor.CENTER) Usage
+Create a hollow section.
+from forge import RectTube model = RectTube(80, 50, 2, 30) Parameter Type Unit Default Description width Scalar mm Required Outer X dimension. depth Scalar mm Required Outer Y dimension. wall Scalar mm Required Positive wall thickness. h Scalar mm Required Axial length. anchor Anchor | str — Anchor.CENTER Outer bounds datum at the authored origin. Returns: Shape. One hollow solid with editable native history.
+Complete examples
+RectTube example
+from forge import RectTube model = RectTube(80, 50, 2, 30) Support
+Layer Status Frontend available SolidCraft not verified Stub not verified Example 1 Ir OvalTube Compose an exact ellipse extrusion with an inward native shell. Width must exceed depth, and wall must be below the minimum radius of curvature. Use Tube for equal diameters.
+OvalTube(width, depth, wall, h, *, anchor=Anchor.CENTER) Usage
+Create a hollow section.
+from forge import OvalTube model = OvalTube(60, 40, 2, 30) Parameter Type Unit Default Description width Scalar mm Required Outer X dimension. depth Scalar mm Required Outer Y dimension. wall Scalar mm Required Positive wall thickness. h Scalar mm Required Axial length. anchor Anchor | str — Anchor.CENTER Outer bounds datum at the authored origin. Returns: Shape. One hollow solid with editable native history.
+Complete examples
+OvalTube example
+from forge import OvalTube model = OvalTube(60, 40, 2, 30) Support
+Layer Status Frontend available SolidCraft not verified Stub not verified Example 1 Ir">
+
+    <link rel="preload" href="/lib.py.cad.cbpf/dev/history/css/compiled/main.min.e7254c4c7bdb5dc78f04bda93c50a415b87e56653403b18a2ce7211b0df20d8c.css" as="style" integrity="sha256-5yVMTHvbXcePBL2pPFCkFbh&#43;VmU0A7GKLOchGw3yDYw=" />
+    <link href="/lib.py.cad.cbpf/dev/history/css/compiled/main.min.e7254c4c7bdb5dc78f04bda93c50a415b87e56653403b18a2ce7211b0df20d8c.css" rel="stylesheet" integrity="sha256-5yVMTHvbXcePBL2pPFCkFbh&#43;VmU0A7GKLOchGw3yDYw=" />
+
+  
+
+
+
+
+
+
+<script src="/lib.py.cad.cbpf/dev/history/js/main-head.min.2af169268bdbd71475da0b4c30f443604e43a5b3abd3fa24691aada97fab46cf.js" integrity="sha256-KvFpJovb1xR12gtMMPRDYE5DpbOr0/okaRqtqX&#43;rRs8="></script>
+
+  
+  
+  </head>
+<body>
+    <a href="#content" class="hx:sr-only hx:focus-visible:not-sr-only hx:focus-visible:fixed hx:focus-visible:z-50 hx:focus-visible:top-2 hx:focus-visible:left-2 hx:focus-visible:bg-primary-500 hx:focus-visible:text-white hx:focus-visible:px-4 hx:focus-visible:py-2 hx:focus-visible:rounded-md hx:focus-visible:text-sm hx:focus-visible:font-medium">Skip to content</a><div class="hextra-nav-container hx:sticky hx:top-0 hx:z-20 hx:w-full hx:bg-transparent hx:print:hidden">
+  <div
+    class="hextra-nav-container-blur hx:pointer-events-none hx:absolute hx:z-[-1] hx:h-full hx:w-full hx:bg-white hx:dark:bg-dark hx:shadow-[0_2px_4px_rgba(0,0,0,.02),0_1px_0_rgba(0,0,0,.06)] hx:contrast-more:shadow-[0_0_0_1px_#000] hx:dark:shadow-[0_-1px_0_rgba(255,255,255,.1)_inset] hx:contrast-more:dark:shadow-[0_0_0_1px_#fff]"
+  ></div>
+
+  <nav class="hextra-max-navbar-width hx:mx-auto hx:flex hx:items-center hx:justify-end hx:gap-1 hx:md:gap-2 hx:h-[var(--hextra-navbar-height)] hx:px-6">
+    <a class="hx:flex hx:items-center hx:hover:opacity-75 hx:ltr:mr-auto hx:rtl:ml-auto" href="/lib.py.cad.cbpf/dev/history/">
+    <span class="hx:mr-2 hx:font-extrabold hx:inline hx:select-none">CBPF history</span>
+</a>
+<a
+  title=""
+  href="/lib.py.cad.cbpf/dev/history/"
+  
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:text-gray-600 hx:hover:text-gray-800 hx:dark:text-gray-400 hx:dark:hover:text-gray-200"
+><span class="hx:text-center">History overview</span>
+</a><a
+  title=""
+  href="https://brainboxemb.github.io/lib.py.cad.cbpf/"
+  target="_blank" rel="noreferrer"
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:text-gray-600 hx:hover:text-gray-800 hx:dark:text-gray-400 hx:dark:hover:text-gray-200"
+><span class="hx:text-center">Current stable documentation</span>
+</a><a
+  title=""
+  href="https://brainboxemb.github.io/lib.py.cad.cbpf/dev/"
+  target="_blank" rel="noreferrer"
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:text-gray-600 hx:hover:text-gray-800 hx:dark:text-gray-400 hx:dark:hover:text-gray-200"
+><span class="hx:text-center">Current development documentation</span>
+</a><button type="button" aria-label="Menu" aria-expanded="false" class="hextra-hamburger-menu hx:cursor-pointer hx:-mr-1 hx:rounded-sm hx:p-1 hx:active:bg-gray-400/20 hx:md:hidden hx:hextra-focus-visible-inset"><svg height=24 fill="none" viewBox="0 0 24 24" stroke="currentColor"><g><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8H20"></path></g><g><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16H20"></path></g></svg></button>
+  </nav>
+</div>
+
+  <div class="hx:mx-auto hx:flex hextra-max-page-width">
+    <aside class="hextra-sidebar-container hx:flex hx:flex-col hx:print:hidden hx:md:top-[var(--hextra-navbar-height)] hx:md:shrink-0 hx:md:w-64 hx:md:self-start hx:max-md:[transform:translate3d(0,-100%,0)] hx:md:hidden hx:xl:block">
+  <div class="hextra-scrollbar hx:overflow-y-auto hx:overflow-x-hidden hx:p-4 hx:grow hx:md:h-[calc(100vh-var(--hextra-navbar-height)-var(--menu-height))]">
+    <ul class="hx:flex hx:flex-col hx:gap-1 hx:md:hidden">
+      
+      
+              <li class="open"><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:ltr:pr-8 hx:rtl:pl-8 hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/lib.py.cad.cbpf/dev/history/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">History overview</span>
+    </a>
+      <button type="button" class="hextra-sidebar-collapsible-button hx:absolute hx:top-1/2 hx:-translate-y-1/2 hx:ltr:right-2 hx:rtl:left-2 hx:shrink-0 hx:cursor-pointer hx:p-0 hx:text-gray-500 hx:dark:text-neutral-400 hx:group-hover:text-gray-900 hx:dark:group-hover:text-gray-50 hx:group-data-[active=true]:text-primary-800 hx:group-data-[active=true]:dark:text-primary-600 hx:hextra-focus-visible-inset" aria-label="Toggle section" aria-expanded="true"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true" focusable="false" class="hx:h-[18px] hx:min-w-[18px] hx:rounded-xs hx:p-0.5 hx:hover:bg-gray-800/5 hx:dark:hover:bg-gray-100/5"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" class="hx:origin-center hx:transition-transform hx:rtl:-rotate-180"></path></svg></button>
+  </div></li><li><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="https://brainboxemb.github.io/lib.py.cad.cbpf/"
+      target="_blank" rel="noreferrer"
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">Current stable documentation</span>
+    </a>
+  </div></li><li><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="https://brainboxemb.github.io/lib.py.cad.cbpf/dev/"
+      target="_blank" rel="noreferrer"
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">Current development documentation</span>
+    </a>
+  </div></li>
+    </ul>
+
+    <div class="hx:max-xl:hidden hx:h-0 hx:w-64 hx:shrink-0"></div></div>
+  
+  
+    <div class="hx:md:hidden  hx:sticky hx:bottom-0 hx:max-h-(--menu-height) hx:bg-white hx:dark:bg-dark hx:mx-4 hx:py-4 hx:shadow-[0_-12px_16px_#fff] hx:flex hx:items-center hx:gap-2 hx:border-gray-200 hx:dark:border-neutral-800 hx:dark:shadow-[0_-12px_16px_#111] hx:contrast-more:border-neutral-400 hx:contrast-more:shadow-none hx:contrast-more:dark:shadow-none hx:border-t" data-toggle-animation="show"><div class="hx:flex hx:grow hx:flex-col"><div class="hx:flex hx:justify-items-start hx:group" data-theme="light">
+  <button
+    title="Change theme"
+    data-state="closed"
+    data-location="bottom"
+    class="hextra-theme-toggle hx:cursor-pointer hx:rounded-md hx:text-left hx:font-medium hx:h-7 hx:px-2 hx:text-xs hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:font-medium hx:text-gray-600 hx:transition-colors hx:dark:text-gray-400 hx:grow"
+    type="button"
+    aria-label="Change theme"
+    aria-expanded="false"
+    aria-haspopup="menu"
+  >
+    <div class="hx:flex hx:items-center hx:gap-2 hx:capitalize"><svg height=12 class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=system]:hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg><span class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=system]:hidden">Light</span><svg height=12 class="hx:group-data-[theme=light]:hidden hx:group-data-[theme=system]:hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg><span class="hx:group-data-[theme=light]:hidden hx:group-data-[theme=system]:hidden">Dark</span><svg height=12 class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=light]:hidden" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"  fill="currentColor">
+  <path d="M 11.996094,2 C 6.4986225,2.0192368 2.03125,6.5024993 2.03125,12 c 0,5.497501 4.4673725,9.980763 9.964844,10 H 12 12.0039 c 5.497471,-0.01924 9.964844,-4.502499 9.964844,-10 0,-5.4975007 -4.467373,-9.9807632 -9.964844,-10 H 12 Z M 12,4 c 4.417218,0.017598 7.96875,3.5822356 7.96875,8 0,4.417764 -3.551532,7.982402 -7.96875,8 z" />
+</svg>
+<span class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=light]:hidden">System</span></div>
+  </button>
+  <ul
+    class="hextra-theme-toggle-options hx:hidden hx:z-20 hx:max-h-64 hx:overflow-auto hx:rounded-lg hx:border hx:border-gray-200 hx:bg-white hx:p-1 hx:text-sm hx:shadow-lg hx:dark:border-neutral-700 hx:dark:bg-neutral-900"
+    style="position: fixed; inset: auto auto 0px 0px; margin: 0px; min-width: 100px;"
+    data-theme="light"
+    role="menu"
+  >
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="true"
+        tabindex="-1"
+        data-item="light"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        Light
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=dark]:hidden hx:group-data-[theme=system]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="false"
+        tabindex="-1"
+        data-item="dark"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        Dark
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=light]:hidden hx:group-data-[theme=system]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="false"
+        tabindex="-1"
+        data-item="system"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        System
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=dark]:hidden hx:group-data-[theme=light]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+  </ul>
+</div>
+</div></div></aside>
+    
+<nav class="hextra-toc hx:order-last hx:hidden hx:w-64 hx:shrink-0 hx:xl:block hx:print:hidden hx:px-4" aria-label="Table of contents">
+    <div class="hextra-scrollbar hx:sticky hx:top-[var(--hextra-navbar-height)] hx:overflow-y-auto hx:pr-4 hx:pt-6 hx:text-sm [hyphens:auto] hx:max-h-[calc(100vh-var(--hextra-navbar-height)-env(safe-area-inset-bottom))] hx:ltr:-mr-4 hx:rtl:-ml-4"><p class="hx:mb-4 hx:font-semibold hx:tracking-tight">On this page</p><ul>
+      <li class="hx:my-2 hx:scroll-my-6 hx:scroll-py-6">
+        <a class="hx:font-medium hx:inline-block hx:rounded-sm hx:text-gray-500 hx:hover:text-gray-900 hx:dark:text-gray-400 hx:dark:hover:text-gray-300 hx:contrast-more:text-gray-900 hx:contrast-more:underline hx:contrast-more:dark:text-gray-50 hx:w-full hx:wrap-break-word hx:hextra-focus-visible-inset" href="#tube-example">Tube example
+        </a>
+      </li>
+      <li class="hx:my-2 hx:scroll-my-6 hx:scroll-py-6">
+        <a class="hx:font-medium hx:inline-block hx:rounded-sm hx:text-gray-500 hx:hover:text-gray-900 hx:dark:text-gray-400 hx:dark:hover:text-gray-300 hx:contrast-more:text-gray-900 hx:contrast-more:underline hx:contrast-more:dark:text-gray-50 hx:w-full hx:wrap-break-word hx:hextra-focus-visible-inset" href="#expected-behavior">Expected behavior
+        </a>
+      </li>
+      <li class="hx:my-2 hx:scroll-my-6 hx:scroll-py-6">
+        <a class="hx:font-medium hx:inline-block hx:rounded-sm hx:text-gray-500 hx:hover:text-gray-900 hx:dark:text-gray-400 hx:dark:hover:text-gray-300 hx:contrast-more:text-gray-900 hx:contrast-more:underline hx:contrast-more:dark:text-gray-50 hx:w-full hx:wrap-break-word hx:hextra-focus-visible-inset" href="#verification-evidence">Verification evidence
+        </a>
+      </li></ul>
+      <div class="hx:mt-8 hx:border-t hx:bg-white hx:pt-8 hx:shadow-[0_-12px_16px_white] hx:dark:bg-dark hx:dark:shadow-[0_-12px_16px_#111] hx:sticky hx:bottom-0 hx:flex hx:flex-col hx:items-start hx:gap-2 hx:pb-8 hx:border-gray-200 hx:dark:border-neutral-800 hx:contrast-more:border-t hx:contrast-more:border-neutral-400 hx:contrast-more:shadow-none hx:contrast-more:dark:border-neutral-400">
+        <button id="backToTop" tabindex="-1" class="hx:cursor-pointer hx:transition-all hx:duration-75 hx:opacity-0 hx:text-xs hx:font-medium hx:text-gray-500 hx:hover:text-gray-900 hx:dark:text-gray-400 hx:dark:hover:text-gray-100 hx:contrast-more:text-gray-800 hx:contrast-more:dark:text-gray-50">
+          <span>Scroll to top</span>
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" focusable="false" class="hx:inline hx:ltr:ml-1 hx:rtl:mr-1 hx:h-3.5 hx:w-3.5 hx:rounded-full hx:border hx:border-gray-500 hx:hover:border-gray-900 hx:dark:border-gray-400 hx:dark:hover:border-gray-100 hx:contrast-more:border-gray-800 hx:contrast-more:dark:border-gray-50">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 15.75l7.5-7.5 7.5 7.5" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+
+    <article class="hx:w-full hx:break-words hx:flex hx:min-h-[calc(100vh-var(--hextra-navbar-height))] hx:min-w-0 hx:justify-center hx:pb-8 hx:pr-[calc(env(safe-area-inset-right)-1.5rem)]">
+      <main id="content" class="hx:w-full hx:min-w-0 hextra-max-content-width hx:px-6 hx:pt-4 hx:md:px-12">
+        
+        
+        <br class="hx:mt-1.5 hx:text-sm" />
+        <h1 class="hx:text-center hx:mt-2 hx:text-4xl hx:font-bold hx:tracking-tight hx:text-slate-900 hx:dark:text-slate-100">Tube family</h1>
+        <div class="hx:mb-16"></div>
+        <div class="content">
+          <nav class="forge-history-nav" aria-label="Step documentation">
+      <a href="/lib.py.cad.cbpf/dev/history/">History overview</a>
+      <a href="/lib.py.cad.cbpf/dev/history/step0101/">step0101 overview</a>
+        <a href="/lib.py.cad.cbpf/dev/history/step0101/api/">API Reference</a>
+        <a href="/lib.py.cad.cbpf/dev/history/step0101/cheatsheet/">Cheatsheet</a>
+        <a href="/lib.py.cad.cbpf/dev/history/step0101/concepts/">Developer Concepts</a>
+        <a href="/lib.py.cad.cbpf/dev/history/step0101/reference/">Developer Reference</a>
+        <a href="/lib.py.cad.cbpf/dev/history/step0101/model-authoring/">Model Authoring Guide</a>
+        <a href="/lib.py.cad.cbpf/dev/history/step0101/modeling-guide/">Modeling Guide</a>
+        <a href="/lib.py.cad.cbpf/dev/history/step0101/specifications/">Specifications</a>
+    </nav>
+          <p>Create a native round hollow section.</p>
+<p>Snapshot <strong>step0101</strong> · passed</p>
+<p><a href="../../../api/">API reference</a> · <a href="#expected-behavior">Expected behavior</a> · <a href="#verification-evidence">Verification evidence</a></p>
+<h2 data-hextra-search-id="tube-example">Tube example<span class="hx:absolute hx:-mt-20" id="tube-example"></span>
+    <a href="#tube-example" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">forge</span> <span class="kn">import</span> <span class="n">Tube</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">model</span> <span class="o">=</span> <span class="n">Tube</span><span class="p">(</span><span class="n">d</span><span class="o">=</span><span class="mi">40</span><span class="p">,</span> <span class="n">wall</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">h</span><span class="o">=</span><span class="mi">30</span><span class="p">)</span></span></span></code></pre></div></div><div class="hextra-code-copy-btn-container  hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<h2 data-hextra-search-id="expected-behavior">Expected behavior<span class="hx:absolute hx:-mt-20" id="expected-behavior"></span>
+    <a href="#expected-behavior" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><table>
+	<thead>
+			<tr>
+					<th>Behavior</th>
+					<th>What Forge must do</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><span id="spec-tube-round" class="forge-contract-anchor">Round</span></td>
+					<td>Round Tube composes a cylinder with an inward shell, opens both axial ends along the chosen principal axis and retains the authored outer bounds datum and symbolic dimensions.</td>
+			</tr>
+			<tr>
+					<td><span id="spec-tube-rect" class="forge-contract-anchor">Rect</span></td>
+					<td>RectTube composes a sharp-corner box with an inward shell opening both Z ends, preserving the outer dimensions, symbolic wall and selected datum.</td>
+			</tr>
+			<tr>
+					<td><span id="spec-tube-oval" class="forge-contract-anchor">Oval</span></td>
+					<td>OvalTube composes a true ellipse extrusion with a constant inward wall. The selected bounds datum remains at the authored origin and the signed extrusion and profile placement follow that datum.</td>
+			</tr>
+			<tr>
+					<td><span id="spec-tube-validation" class="forge-contract-anchor">Validation</span></td>
+					<td>Outer dimensions, height and wall must be positive. Round and rectangular wall thickness is below half the smallest outer section dimension. Oval width exceeds depth and wall is below the minimum radius of curvature.</td>
+			</tr>
+			<tr>
+					<td><span id="spec-tube-saved-geometry" class="forge-contract-anchor">Saved geometry</span></td>
+					<td>The closed material of a hollow section retains its outer bounds datum and correct wall geometry after supported saved parameter edits.</td>
+			</tr>
+	</tbody>
+</table>
+<details class="forge-details">
+  <summary>API definition — signatures, parameters and examples</summary>
+  <div class="forge-details-body">
+    <p><a href="../../../api/">Standalone API Reference</a></p>
+<h2 data-hextra-search-id="api-definition">API definition<span class="hx:absolute hx:-mt-20" id="api-definition"></span>
+    <a href="#api-definition" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>Snapshot: <strong>step0101</strong></p>
+<p>Qualified source: <code>af9402ea81987678212012d894c1e9bece3f2a6f</code></p>
+<p>Qualification: <strong>passed</strong></p>
+<h3 data-hextra-search-id="primitives-3d">Primitives 3D<span class="hx:absolute hx:-mt-20" id="primitives-3d"></span>
+    <a href="#primitives-3d" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><h4 data-hextra-search-id="primitives3d-tube">Tube<span class="hx:absolute hx:-mt-20" id="primitives3d-tube"></span>
+    <a href="#primitives3d-tube" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p>Compose one existing solid primitive with a native inward shell, opening both axial ends. Keep the original bounds datum.</p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="n">Tube</span><span class="p">(</span><span class="o">*</span><span class="p">,</span> <span class="n">d</span><span class="p">,</span> <span class="n">wall</span><span class="p">,</span> <span class="n">h</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="n">Axis</span><span class="o">.</span><span class="n">Z</span><span class="p">,</span> <span class="n">anchor</span><span class="o">=</span><span class="n">Anchor</span><span class="o">.</span><span class="n">CENTER</span><span class="p">)</span></span></span></code></pre></div></div><div class="hextra-code-copy-btn-container  hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p><strong>Usage</strong></p>
+<p>Create a hollow section.</p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">forge</span> <span class="kn">import</span> <span class="n">Tube</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">model</span> <span class="o">=</span> <span class="n">Tube</span><span class="p">(</span><span class="n">d</span><span class="o">=</span><span class="mi">40</span><span class="p">,</span> <span class="n">wall</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">h</span><span class="o">=</span><span class="mi">30</span><span class="p">)</span></span></span></code></pre></div></div><div class="hextra-code-copy-btn-container  hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<table>
+	<thead>
+			<tr>
+					<th>Parameter</th>
+					<th>Type</th>
+					<th>Unit</th>
+					<th>Default</th>
+					<th>Description</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>d</td>
+					<td>Scalar</td>
+					<td>mm</td>
+					<td>Required</td>
+					<td>Outer diameter.</td>
+			</tr>
+			<tr>
+					<td>wall</td>
+					<td>Scalar</td>
+					<td>mm</td>
+					<td>Required</td>
+					<td>Radial wall thickness.</td>
+			</tr>
+			<tr>
+					<td>h</td>
+					<td>Scalar</td>
+					<td>mm</td>
+					<td>Required</td>
+					<td>Axial length.</td>
+			</tr>
+			<tr>
+					<td>axis</td>
+					<td><a href="../../../api/geometry/#geometry-axis">Axis</a></td>
+					<td>—</td>
+					<td>Axis.Z</td>
+					<td>Principal cylinder axis.</td>
+			</tr>
+			<tr>
+					<td>anchor</td>
+					<td><a href="../../../api/geometry/#geometry-anchor">Anchor</a> | str</td>
+					<td>—</td>
+					<td>Anchor.CENTER</td>
+					<td>Outer bounds datum at the authored origin.</td>
+			</tr>
+	</tbody>
+</table>
+<p><strong>Returns:</strong> Shape. One hollow solid with editable native history.</p>
+<p><strong>Complete examples</strong></p>
+<p><strong>Tube example</strong></p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">forge</span> <span class="kn">import</span> <span class="n">Tube</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">model</span> <span class="o">=</span> <span class="n">Tube</span><span class="p">(</span><span class="n">d</span><span class="o">=</span><span class="mi">40</span><span class="p">,</span> <span class="n">wall</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">h</span><span class="o">=</span><span class="mi">30</span><span class="p">)</span></span></span></code></pre></div></div><div class="hextra-code-copy-btn-container  hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p><strong>Support</strong></p>
+<table>
+	<thead>
+			<tr>
+					<th>Layer</th>
+					<th>Status</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>Frontend</td>
+					<td>available</td>
+			</tr>
+			<tr>
+					<td>SolidCraft</td>
+					<td>not verified</td>
+			</tr>
+			<tr>
+					<td>Stub</td>
+					<td>not verified</td>
+			</tr>
+	</tbody>
+</table>
+<ul>
+<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ee59001423c8d385e40e33a90fedcde33b41d64d/step0101/api-examples/primitives3d.tube/1.json" target="_blank" rel="noopener">Example 1 Ir</a></li>
+</ul>
+<h4 data-hextra-search-id="primitives3d-rect-tube">RectTube<span class="hx:absolute hx:-mt-20" id="primitives3d-rect-tube"></span>
+    <a href="#primitives3d-rect-tube" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p>Compose one existing solid primitive with a native inward shell, opening both axial ends. Keep the original bounds datum.</p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="n">RectTube</span><span class="p">(</span><span class="n">width</span><span class="p">,</span> <span class="n">depth</span><span class="p">,</span> <span class="n">wall</span><span class="p">,</span> <span class="n">h</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">anchor</span><span class="o">=</span><span class="n">Anchor</span><span class="o">.</span><span class="n">CENTER</span><span class="p">)</span></span></span></code></pre></div></div><div class="hextra-code-copy-btn-container  hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p><strong>Usage</strong></p>
+<p>Create a hollow section.</p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">forge</span> <span class="kn">import</span> <span class="n">RectTube</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">model</span> <span class="o">=</span> <span class="n">RectTube</span><span class="p">(</span><span class="mi">80</span><span class="p">,</span> <span class="mi">50</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">30</span><span class="p">)</span></span></span></code></pre></div></div><div class="hextra-code-copy-btn-container  hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<table>
+	<thead>
+			<tr>
+					<th>Parameter</th>
+					<th>Type</th>
+					<th>Unit</th>
+					<th>Default</th>
+					<th>Description</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>width</td>
+					<td>Scalar</td>
+					<td>mm</td>
+					<td>Required</td>
+					<td>Outer X dimension.</td>
+			</tr>
+			<tr>
+					<td>depth</td>
+					<td>Scalar</td>
+					<td>mm</td>
+					<td>Required</td>
+					<td>Outer Y dimension.</td>
+			</tr>
+			<tr>
+					<td>wall</td>
+					<td>Scalar</td>
+					<td>mm</td>
+					<td>Required</td>
+					<td>Positive wall thickness.</td>
+			</tr>
+			<tr>
+					<td>h</td>
+					<td>Scalar</td>
+					<td>mm</td>
+					<td>Required</td>
+					<td>Axial length.</td>
+			</tr>
+			<tr>
+					<td>anchor</td>
+					<td><a href="../../../api/geometry/#geometry-anchor">Anchor</a> | str</td>
+					<td>—</td>
+					<td>Anchor.CENTER</td>
+					<td>Outer bounds datum at the authored origin.</td>
+			</tr>
+	</tbody>
+</table>
+<p><strong>Returns:</strong> Shape. One hollow solid with editable native history.</p>
+<p><strong>Complete examples</strong></p>
+<p><strong>RectTube example</strong></p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">forge</span> <span class="kn">import</span> <span class="n">RectTube</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">model</span> <span class="o">=</span> <span class="n">RectTube</span><span class="p">(</span><span class="mi">80</span><span class="p">,</span> <span class="mi">50</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">30</span><span class="p">)</span></span></span></code></pre></div></div><div class="hextra-code-copy-btn-container  hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p><strong>Support</strong></p>
+<table>
+	<thead>
+			<tr>
+					<th>Layer</th>
+					<th>Status</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>Frontend</td>
+					<td>available</td>
+			</tr>
+			<tr>
+					<td>SolidCraft</td>
+					<td>not verified</td>
+			</tr>
+			<tr>
+					<td>Stub</td>
+					<td>not verified</td>
+			</tr>
+	</tbody>
+</table>
+<ul>
+<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ee59001423c8d385e40e33a90fedcde33b41d64d/step0101/api-examples/primitives3d.rect-tube/1.json" target="_blank" rel="noopener">Example 1 Ir</a></li>
+</ul>
+<h4 data-hextra-search-id="primitives3d-oval-tube">OvalTube<span class="hx:absolute hx:-mt-20" id="primitives3d-oval-tube"></span>
+    <a href="#primitives3d-oval-tube" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p>Compose an exact ellipse extrusion with an inward native shell. Width must exceed depth, and wall must be below the minimum radius of curvature. Use Tube for equal diameters.</p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="n">OvalTube</span><span class="p">(</span><span class="n">width</span><span class="p">,</span> <span class="n">depth</span><span class="p">,</span> <span class="n">wall</span><span class="p">,</span> <span class="n">h</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">anchor</span><span class="o">=</span><span class="n">Anchor</span><span class="o">.</span><span class="n">CENTER</span><span class="p">)</span></span></span></code></pre></div></div><div class="hextra-code-copy-btn-container  hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p><strong>Usage</strong></p>
+<p>Create a hollow section.</p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">forge</span> <span class="kn">import</span> <span class="n">OvalTube</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">model</span> <span class="o">=</span> <span class="n">OvalTube</span><span class="p">(</span><span class="mi">60</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">30</span><span class="p">)</span></span></span></code></pre></div></div><div class="hextra-code-copy-btn-container  hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<table>
+	<thead>
+			<tr>
+					<th>Parameter</th>
+					<th>Type</th>
+					<th>Unit</th>
+					<th>Default</th>
+					<th>Description</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>width</td>
+					<td>Scalar</td>
+					<td>mm</td>
+					<td>Required</td>
+					<td>Outer X dimension.</td>
+			</tr>
+			<tr>
+					<td>depth</td>
+					<td>Scalar</td>
+					<td>mm</td>
+					<td>Required</td>
+					<td>Outer Y dimension.</td>
+			</tr>
+			<tr>
+					<td>wall</td>
+					<td>Scalar</td>
+					<td>mm</td>
+					<td>Required</td>
+					<td>Positive wall thickness.</td>
+			</tr>
+			<tr>
+					<td>h</td>
+					<td>Scalar</td>
+					<td>mm</td>
+					<td>Required</td>
+					<td>Axial length.</td>
+			</tr>
+			<tr>
+					<td>anchor</td>
+					<td><a href="../../../api/geometry/#geometry-anchor">Anchor</a> | str</td>
+					<td>—</td>
+					<td>Anchor.CENTER</td>
+					<td>Outer bounds datum at the authored origin.</td>
+			</tr>
+	</tbody>
+</table>
+<p><strong>Returns:</strong> Shape. One hollow solid with editable native history.</p>
+<p><strong>Complete examples</strong></p>
+<p><strong>OvalTube example</strong></p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">forge</span> <span class="kn">import</span> <span class="n">OvalTube</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">model</span> <span class="o">=</span> <span class="n">OvalTube</span><span class="p">(</span><span class="mi">60</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">30</span><span class="p">)</span></span></span></code></pre></div></div><div class="hextra-code-copy-btn-container  hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p><strong>Support</strong></p>
+<table>
+	<thead>
+			<tr>
+					<th>Layer</th>
+					<th>Status</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>Frontend</td>
+					<td>available</td>
+			</tr>
+			<tr>
+					<td>SolidCraft</td>
+					<td>not verified</td>
+			</tr>
+			<tr>
+					<td>Stub</td>
+					<td>not verified</td>
+			</tr>
+	</tbody>
+</table>
+<ul>
+<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ee59001423c8d385e40e33a90fedcde33b41d64d/step0101/api-examples/primitives3d.oval-tube/1.json" target="_blank" rel="noopener">Example 1 Ir</a></li>
+</ul>
+
+  </div>
+</details>
+
+<details class="forge-details">
+  <summary>Backend specification — how the contract is realized</summary>
+  <div class="forge-details-body">
+    <h4 data-hextra-search-id="bks-sc-tube-shell">solidcraft · Shell<span class="hx:absolute hx:-mt-20" id="bks-sc-tube-shell"></span>
+    <a href="#bks-sc-tube-shell" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p>Use the existing exact primitive or ellipse extrusion followed by native inward solid.shell, not an approximate scaled inner ellipse or sampled polygon. Preserve the parameterized source and axial opening identities.</p>
+<p>Realizes: <a href="#spec-tube-round"><code>SPEC-TUBE-ROUND</code></a>, <a href="#spec-tube-rect"><code>SPEC-TUBE-RECT</code></a>, <a href="#spec-tube-oval"><code>SPEC-TUBE-OVAL</code></a>, <a href="#spec-tube-saved-geometry"><code>SPEC-TUBE-SAVED-GEOMETRY</code></a></p>
+
+  </div>
+</details>
+
+<h2 data-hextra-search-id="verification-evidence">Verification evidence<span class="hx:absolute hx:-mt-20" id="verification-evidence"></span>
+    <a href="#verification-evidence" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p><strong>6 verification obligations</strong> · 5 functional specifications · 1 backend specifications</p>
+<p>Snapshot: <strong>step0101</strong> · Qualification: <strong>passed</strong></p>
+<p>Qualified source: <code>af9402ea81987678212012d894c1e9bece3f2a6f</code></p>
+<p>Expand a check to see its acceptance criteria, test implementation and observed cases. A declared test is not evidence that it passed or that its assertions are sufficient.</p>
+<p>Native runtime: solidcraft-cli 0.54.1.</p>
+<p><a href="../../verification-matrix/">Full verification matrix</a></p>
+<details class="forge-record">
+  <summary>
+    <span class="forge-record-title">Round intent</span>
+    <span class="forge-record-owner">Frontend unit</span>
+    <span class="forge-status forge-status-ok">3 passed</span>
+  </summary>
+  <div class="forge-record-body" id="ver-tube-round-intent">
+    <p>Construct round tube on each principal axis with named dimensions and bottom datum.</p>
+<p><strong>Acceptance criteria</strong></p>
+<ul>
+<li>ShellIR retains the correct pair of axial openings and source anchor.</li>
+<li>All three driving parameter names are retained.</li>
+</ul>
+<p>Verification ID: <code>VER-TUBE-ROUND-INTENT</code></p>
+<p>Verifies: <a href="#spec-tube-round"><code>SPEC-TUBE-ROUND</code></a></p>
+<p>Owner: unit.frontend</p>
+<p>Test: <strong><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/af9402ea81987678212012d894c1e9bece3f2a6f/tests/unit/frontend/test_tube_family.py#L20" target="_blank" rel="noopener">TEST-TUBE-ROUND-INTENT</a></strong></p>
+<table>
+	<thead>
+			<tr>
+					<th>Exact pytest case</th>
+					<th>Outcome</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>tests/unit/frontend/test_tube_family.py::test_round_tube_axis_and_parameter_dependencies[X-faces0]</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ee59001423c8d385e40e33a90fedcde33b41d64d/step0101/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+			<tr>
+					<td>tests/unit/frontend/test_tube_family.py::test_round_tube_axis_and_parameter_dependencies[Y-faces1]</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ee59001423c8d385e40e33a90fedcde33b41d64d/step0101/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+			<tr>
+					<td>tests/unit/frontend/test_tube_family.py::test_round_tube_axis_and_parameter_dependencies[Z-faces2]</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ee59001423c8d385e40e33a90fedcde33b41d64d/step0101/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+	</tbody>
+</table>
+
+  </div>
+</details>
+
+<details class="forge-record">
+  <summary>
+    <span class="forge-record-title">Rect intent</span>
+    <span class="forge-record-owner">Frontend unit</span>
+    <span class="forge-status forge-status-ok">1 passed</span>
+  </summary>
+  <div class="forge-record-body" id="ver-tube-rect-intent">
+    <p>Inspect one rectangular tube with symbolic dimensions and noncentral datum.</p>
+<p><strong>Acceptance criteria</strong></p>
+<ul>
+<li>ShellIR opens the two Z ends on a BoxIR retaining the exact source datum.</li>
+<li>Independent outer dimensions, wall and all four parameter names are retained.</li>
+</ul>
+<p>Verification ID: <code>VER-TUBE-RECT-INTENT</code></p>
+<p>Verifies: <a href="#spec-tube-rect"><code>SPEC-TUBE-RECT</code></a></p>
+<p>Owner: unit.frontend</p>
+<p>Test: <strong><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/af9402ea81987678212012d894c1e9bece3f2a6f/tests/unit/frontend/test_tube_family.py#L105" target="_blank" rel="noopener">TEST-TUBE-RECT-INTENT</a></strong></p>
+<table>
+	<thead>
+			<tr>
+					<th>Exact pytest case</th>
+					<th>Outcome</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>tests/unit/frontend/test_tube_family.py::test_rect_tube_keeps_box_anchor_and_parameters</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ee59001423c8d385e40e33a90fedcde33b41d64d/step0101/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+	</tbody>
+</table>
+
+  </div>
+</details>
+
+<details class="forge-record">
+  <summary>
+    <span class="forge-record-title">Oval anchor</span>
+    <span class="forge-record-owner">Frontend unit</span>
+    <span class="forge-status forge-status-ok">1 passed</span>
+  </summary>
+  <div class="forge-record-body" id="ver-tube-oval-anchor">
+    <p>Inspect one symbolic oval tube with FRONT_TOP_RIGHT datum.</p>
+<p><strong>Acceptance criteria</strong></p>
+<ul>
+<li>The origin stays at zero and the extrusion direction is negative.</li>
+<li>The profile has independent expected signed X and Y offsets.</li>
+</ul>
+<p>Verification ID: <code>VER-TUBE-OVAL-ANCHOR</code></p>
+<p>Verifies: <a href="#spec-tube-oval"><code>SPEC-TUBE-OVAL</code></a></p>
+<p>Owner: unit.frontend</p>
+<p>Test: <strong><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/af9402ea81987678212012d894c1e9bece3f2a6f/tests/unit/frontend/test_tube_family.py#L81" target="_blank" rel="noopener">TEST-TUBE-OVAL-ANCHOR</a></strong></p>
+<table>
+	<thead>
+			<tr>
+					<th>Exact pytest case</th>
+					<th>Outcome</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>tests/unit/frontend/test_tube_family.py::test_oval_keeps_own_origin_and_symbolic_anchor</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ee59001423c8d385e40e33a90fedcde33b41d64d/step0101/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+	</tbody>
+</table>
+
+  </div>
+</details>
+
+<details class="forge-record">
+  <summary>
+    <span class="forge-record-title">Invalid</span>
+    <span class="forge-record-owner">Frontend unit</span>
+    <span class="forge-status forge-status-ok">6 passed</span>
+  </summary>
+  <div class="forge-record-body" id="ver-tube-invalid">
+    <p>Exercise six invalid hollow-section requests.</p>
+<p><strong>Acceptance criteria</strong></p>
+<ul>
+<li>Round and rectangular wall limits, oval curvature and axis limits, and zero height raise ForgeError.</li>
+</ul>
+<p>Verification ID: <code>VER-TUBE-INVALID</code></p>
+<p>Verifies: <a href="#spec-tube-validation"><code>SPEC-TUBE-VALIDATION</code></a></p>
+<p>Owner: unit.frontend</p>
+<p>Test: <strong><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/af9402ea81987678212012d894c1e9bece3f2a6f/tests/unit/frontend/test_tube_family.py#L69" target="_blank" rel="noopener">TEST-TUBE-INVALID</a></strong></p>
+<table>
+	<thead>
+			<tr>
+					<th>Exact pytest case</th>
+					<th>Outcome</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>tests/unit/frontend/test_tube_family.py::test_invalid_tube_dimensions[circular-ellipse]</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ee59001423c8d385e40e33a90fedcde33b41d64d/step0101/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+			<tr>
+					<td>tests/unit/frontend/test_tube_family.py::test_invalid_tube_dimensions[oval-curvature-limit]</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ee59001423c8d385e40e33a90fedcde33b41d64d/step0101/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+			<tr>
+					<td>tests/unit/frontend/test_tube_family.py::test_invalid_tube_dimensions[rect-wall-limit]</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ee59001423c8d385e40e33a90fedcde33b41d64d/step0101/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+			<tr>
+					<td>tests/unit/frontend/test_tube_family.py::test_invalid_tube_dimensions[round-wall-limit]</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ee59001423c8d385e40e33a90fedcde33b41d64d/step0101/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+			<tr>
+					<td>tests/unit/frontend/test_tube_family.py::test_invalid_tube_dimensions[swapped-ellipse-axes]</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ee59001423c8d385e40e33a90fedcde33b41d64d/step0101/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+			<tr>
+					<td>tests/unit/frontend/test_tube_family.py::test_invalid_tube_dimensions[zero-height]</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ee59001423c8d385e40e33a90fedcde33b41d64d/step0101/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+	</tbody>
+</table>
+
+  </div>
+</details>
+
+<details class="forge-record">
+  <summary>
+    <span class="forge-record-title">Tube factory examples</span>
+    <span class="forge-record-owner">Forge native</span>
+    <span class="forge-status forge-status-unknown">Unmapped</span>
+  </summary>
+  <div class="forge-record-body" id="ver-sc-tube-factory-examples">
+    <p>Execute each documented public factory example and measure its native result.</p>
+<p><strong>Acceptance criteria</strong></p>
+<ul>
+<li>Each example matches its expected IR, yields one closed body and executes one native shell.</li>
+<li>Independent initial bounds and wall volumes agree for round, rectangular and true elliptical sections.</li>
+<li>Current public factory native tests are held for performance diagnosis and are not mapped as current passed evidence.</li>
+</ul>
+<p>Verification ID: <code>VER-SC-TUBE-FACTORY-EXAMPLES</code></p>
+<p>Verifies: <a href="#bks-sc-tube-shell"><code>BKS-SC-TUBE-SHELL</code></a>, <a href="#spec-tube-round"><code>SPEC-TUBE-ROUND</code></a>, <a href="#spec-tube-rect"><code>SPEC-TUBE-RECT</code></a>, <a href="#spec-tube-oval"><code>SPEC-TUBE-OVAL</code></a></p>
+<p>Owner: integration.forge</p>
+<p>Evidence: <strong>Unmapped</strong>.</p>
+
+  </div>
+</details>
+
+<details class="forge-record">
+  <summary>
+    <span class="forge-record-title">Tube factory saved edits</span>
+    <span class="forge-record-owner">Forge native</span>
+    <span class="forge-status forge-status-unknown">Unmapped</span>
+  </summary>
+  <div class="forge-record-body" id="ver-sc-tube-factory-saved-edits">
+    <p>Inspect noncentral bounds and independent wall volumes across saved public factory edits.</p>
+<p><strong>Acceptance criteria</strong></p>
+<ul>
+<li>Round tubes on all three axes and rectangular and oval tubes retain their intended datum and geometry.</li>
+<li>Current public factory native tests are held for performance diagnosis and are not mapped as current passed evidence.</li>
+</ul>
+<p>Verification ID: <code>VER-SC-TUBE-FACTORY-SAVED-EDITS</code></p>
+<p>Verifies: <a href="#bks-sc-tube-shell"><code>BKS-SC-TUBE-SHELL</code></a>, <a href="#spec-tube-saved-geometry"><code>SPEC-TUBE-SAVED-GEOMETRY</code></a></p>
+<p>Owner: integration.forge</p>
+<p>Evidence: <strong>Unmapped</strong>.</p>
+
+  </div>
+</details>
+
+<details class="forge-details">
+  <summary>Controlled specification references</summary>
+  <div class="forge-details-body">
+    <table>
+	<thead>
+			<tr>
+					<th>Identity</th>
+					<th>Contract</th>
+					<th>Refines / realizes</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><a href="#spec-tube-round"><code>SPEC-TUBE-ROUND</code></a></td>
+					<td>Round</td>
+					<td><code>REQ-013</code></td>
+			</tr>
+			<tr>
+					<td><a href="#spec-tube-rect"><code>SPEC-TUBE-RECT</code></a></td>
+					<td>Rect</td>
+					<td><code>REQ-013</code></td>
+			</tr>
+			<tr>
+					<td><a href="#spec-tube-oval"><code>SPEC-TUBE-OVAL</code></a></td>
+					<td>Oval</td>
+					<td><code>REQ-013</code></td>
+			</tr>
+			<tr>
+					<td><a href="#spec-tube-validation"><code>SPEC-TUBE-VALIDATION</code></a></td>
+					<td>Validation</td>
+					<td>—</td>
+			</tr>
+			<tr>
+					<td><a href="#spec-tube-saved-geometry"><code>SPEC-TUBE-SAVED-GEOMETRY</code></a></td>
+					<td>Saved geometry</td>
+					<td><code>REQ-013</code></td>
+			</tr>
+			<tr>
+					<td><a href="#bks-sc-tube-shell"><code>BKS-SC-TUBE-SHELL</code></a></td>
+					<td>Shell</td>
+					<td><a href="#spec-tube-round"><code>SPEC-TUBE-ROUND</code></a>, <a href="#spec-tube-rect"><code>SPEC-TUBE-RECT</code></a>, <a href="#spec-tube-oval"><code>SPEC-TUBE-OVAL</code></a>, <a href="#spec-tube-saved-geometry"><code>SPEC-TUBE-SAVED-GEOMETRY</code></a></td>
+			</tr>
+	</tbody>
+</table>
+
+  </div>
+</details>
+
+
+          
+        </div>
+        <div class="hx:mt-16"></div>
+        
+        
+      </main>
+    </article>
+  </div>
+
+      <footer class="hextra-footer hx:bg-gray-100 hx:pb-[env(safe-area-inset-bottom)] hx:dark:bg-neutral-900 hx:print:bg-transparent"><div class="hx:mx-auto hx:flex hx:gap-2 hx:py-2 hx:px-4 hextra-max-footer-width"><div class="hx:flex hx:justify-items-start hx:group" data-theme="light">
+  <button
+    title="Change theme"
+    data-state="closed"
+    data-location="bottom"
+    class="hextra-theme-toggle hx:cursor-pointer hx:rounded-md hx:text-left hx:font-medium hx:h-7 hx:px-2 hx:text-xs hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:font-medium hx:text-gray-600 hx:transition-colors hx:dark:text-gray-400 hx:grow"
+    type="button"
+    aria-label="Change theme"
+    aria-expanded="false"
+    aria-haspopup="menu"
+  >
+    <div class="hx:flex hx:items-center hx:gap-2 hx:capitalize"><svg height=12 class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=system]:hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg><span class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=system]:hidden">Light</span><svg height=12 class="hx:group-data-[theme=light]:hidden hx:group-data-[theme=system]:hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg><span class="hx:group-data-[theme=light]:hidden hx:group-data-[theme=system]:hidden">Dark</span><svg height=12 class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=light]:hidden" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"  fill="currentColor">
+  <path d="M 11.996094,2 C 6.4986225,2.0192368 2.03125,6.5024993 2.03125,12 c 0,5.497501 4.4673725,9.980763 9.964844,10 H 12 12.0039 c 5.497471,-0.01924 9.964844,-4.502499 9.964844,-10 0,-5.4975007 -4.467373,-9.9807632 -9.964844,-10 H 12 Z M 12,4 c 4.417218,0.017598 7.96875,3.5822356 7.96875,8 0,4.417764 -3.551532,7.982402 -7.96875,8 z" />
+</svg>
+<span class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=light]:hidden">System</span></div>
+  </button>
+  <ul
+    class="hextra-theme-toggle-options hx:hidden hx:z-20 hx:max-h-64 hx:overflow-auto hx:rounded-lg hx:border hx:border-gray-200 hx:bg-white hx:p-1 hx:text-sm hx:shadow-lg hx:dark:border-neutral-700 hx:dark:bg-neutral-900"
+    style="position: fixed; inset: auto auto 0px 0px; margin: 0px; min-width: 100px;"
+    data-theme="light"
+    role="menu"
+  >
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="true"
+        tabindex="-1"
+        data-item="light"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        Light
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=dark]:hidden hx:group-data-[theme=system]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="false"
+        tabindex="-1"
+        data-item="dark"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        Dark
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=light]:hidden hx:group-data-[theme=system]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="false"
+        tabindex="-1"
+        data-item="system"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        System
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=dark]:hidden hx:group-data-[theme=light]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+  </ul>
+</div>
+</div><hr class="hx:border-gray-200 hx:dark:border-neutral-800" /><div class="hextra-custom-footer hextra-max-footer-width hx:mx-auto hx:pl-[max(env(safe-area-inset-left),1.5rem)] hx:pr-[max(env(safe-area-inset-right),1.5rem)] hx:text-gray-600 hx:dark:text-gray-400"></div></footer>
+    
+    
+    <script defer src="/lib.py.cad.cbpf/dev/history/js/main.min.242b7f7c54e85fa407fd319256a2776da69234c4cf27cde3876528992a10e2a9.js" integrity="sha256-JCt/fFToX6QH/TGSVqJ3baaSNMTPJ83jh2UomSoQ4qk="></script>
+
+  </body>
+</html>
