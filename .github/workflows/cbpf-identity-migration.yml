@@ -1,0 +1,32 @@
+name: Temporary CBPF namespace migration
+on:
+  push:
+    branches: [issue/526-cbpf-identity]
+    paths: [.github/workflows/cbpf-identity-migration.yml]
+permissions:
+  contents: write
+jobs:
+  migrate:
+    if: github.repository == 'brainboxemb/lib.py.cad.cbpf' && github.ref == 'refs/heads/issue/526-cbpf-identity'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Apply reviewed mechanical migration on issue branch only
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git branch --show-current)" = "issue/526-cbpf-identity"
+          python .github/cbpf_identity_migration.py
+          git add -A
+          git diff --cached --stat
+          git diff --cached --check
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "refactor: migrate active CBPF namespace and contracts (#526)"
+          git push origin HEAD:refs/heads/issue/526-cbpf-identity
