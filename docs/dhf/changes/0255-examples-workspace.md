@@ -160,6 +160,31 @@ was blocked by the execution environment, so no additional browser pass is
 claimed. Dev advanced three commits without touching any of this PR's
 22 files; combine the two trees on the issue branch, not on dev.
 
+## Fourth/fifth-slice evidence
+
+At `fec6a648` (current dev base `cfef6bf5`), all five PR workflows passed.
+Primary focused qualification included 1,504 unit tests. The separated
+Chromium job passed real-Hugo tests for both independent pane selections,
+left/right scroll, mouse/keyboard sizing, restart persistence, local record
+links, browser back/forward and reload, mobile stacking and no-JavaScript
+fallback. The downloaded full preview was independently inspected: 142
+development examples and 142 workspace pages, 309 formal record
+occurrences on each route, no duplicate record anchors, no broken local
+record links, and no missing linked requirement definition. A separate
+inventory derived directly from S112 observed case paths and controlled
+specification links matched the rendered inventories.
+
+At `cc05f946`, source-only actual Hugo rendering and independent modules
+passed. Inspection of the rendered artifact confirmed 58 exact authored
+usage descriptions, 40 parameter tables (97 rows), two configuration
+tables, and zero links to observed formal evidence in the source-only
+candidate. The primary type check found a local variable collision in
+the reader's fragment parser; corrected in `caeccf90` without changing
+the audit assertions. The exact native preview fixture was also checked
+locally against a synthetic immutable Git blob, including a changed
+working tree, unrelated case and foreign URL. The real browser/PNG
+qualification and final exact-head checks remain required.
+
 ## Implementation checkpoint
 
 The first slice is on PR #576. It includes a dedicated optional workspace,
