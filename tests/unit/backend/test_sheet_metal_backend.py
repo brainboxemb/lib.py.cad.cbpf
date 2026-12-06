@@ -3,6 +3,7 @@
 import pytest
 
 from cbpf.backend.solidcraft.results import (
+    allocate_component_sheet_rule,
     validate_new_sheet_rule,
     validate_sheet_perforation,
     validate_sheet_rule,
@@ -10,6 +11,7 @@ from cbpf.backend.solidcraft.results import (
 )
 from cbpf.backend.solidcraft.translators.shape import ShapeTranslator
 from cbpf.backend.solidcraft.translators.sketch import SketchTranslator
+from cbpf.ir.component import ComponentIR, OccurrenceIR
 from cbpf.ir.extrude import ExtrudeIR
 from cbpf.ir.model import ModelIR
 from cbpf.ir.parameter import ParameterIR
@@ -478,3 +480,75 @@ def test_sheet_rejects_unqualified_solid_boolean(operation):
         SheetFoldIR(result, ((20, -20), (20, 20)))
     with pytest.raises(ForgeError, match="one standalone sheet root"):
         ShapeTranslator().translate(ModelIR((result,)))
+
+
+def test_component_sheet_scope_preserves_linear_local_history():
+    """Given: A sheet component, a linked copy and a separate solid component.
+    When: Preflight the assembly and plan the sheet definition locally.
+    Then: Preserve the native receiver and reject mixed raw sheet roots.
+    """
+    blank = SketchIR("Blank", Plane.XY, (Rectangle2DIR(80, 40),))
+    sheet = ShapeIR(SheetBaseIR(blank, SheetRuleIR("Rule", 2, 2)))
+    folded = ShapeIR(SheetFoldIR(sheet, ((20, -20), (20, 20))))
+    part = ComponentIR("Sheet part", (folded,))
+    copy = OccurrenceIR(part)
+    other = ComponentIR("Solid part", (ShapeIR(BoxIR(5, 5, 5)),))
+    translator = ShapeTranslator()
+    translator.validate_sheet_scope(
+        ModelIR((ComponentIR("Assembly", (part, copy, other), assembly=True),))
+    )
+    plan, roots = translator.plan_model(ModelIR(part.objects), owner=part)
+    assert roots == (1,)
+    assert plan[0].sheet is not None
+    assert plan[1].target == 0
+    mixed = ComponentIR("Mixed", (sheet, other))
+    with pytest.raises(ForgeError, match="one local sheet root"):
+        translator.validate_sheet_scope(ModelIR((mixed,)))
+
+
+def test_component_sheet_rule_collision_preserves_independent_expressions():
+    """Given: An existing rule with the same authored name in another owner.
+    When: Allocate a physical rule for a separate component.
+    Then: Preserve the source expression and avoid editing the existing rule.
+    """
+    thickness = ParameterIR("thickness_mm", LiteralIR(2))
+    blank = SketchIR("Blank", Plane.XY, (Rectangle2DIR(80, 40),))
+    sheet = ShapeIR(SheetBaseIR(blank, SheetRuleIR("Rule", thickness, 2)))
+    (step,) = ShapeTranslator().translate(ModelIR((sheet,)))
+    assert step.sheet is not None
+    rule = step.sheet.rule
+    existing = {"rules": [{"rule": {"name": "Rule"}}]}
+    allocated = allocate_component_sheet_rule(rule, existing, 7)
+    assert allocated.name == "Rule (component 7)"
+    assert allocated.thickness == rule.thickness == "thickness_mm"
+    assert allocated.expected == rule.expected
+    assert rule.name == "Rule"
+    validate_new_sheet_rule(allocated, existing)
+    assert allocate_component_sheet_rule(rule, {"rules": []}, 7) is rule
+
+
+def test_component_sheet_creation_checks_owner_even_with_exact_name():
+    """Given: A native sheet flange returns the requested physical name.
+    When: Validate creation inside an observed component.
+    Then: Require an independent check of actual body ownership.
+    """
+    blank = SketchIR("Blank", Plane.XY, (Rectangle2DIR(80, 40),))
+    sheet = ShapeIR(SheetBaseIR(blank, SheetRuleIR("Rule", 2, 2)), name="Sheet")
+    (step,) = ShapeTranslator().translate(ModelIR((sheet,)))
+    transition = validate_transition(
+        step.command.bind_sketch(17),
+        {
+            "bodies": ["Sheet"],
+            "created_bodies": ["Sheet"],
+            "changed_bodies": [],
+            "removed_bodies": [],
+            "feature": 11,
+        },
+        target=None,
+        tool=None,
+        live=set(),
+        completed=set(),
+        expected_name="Sheet",
+        native_owner=7,
+    )
+    assert transition.owner_check == "Sheet"

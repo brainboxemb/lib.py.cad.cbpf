@@ -99,6 +99,13 @@ qualification passed. Actual lane rendering and reader audits passed: main
 and candidate 142 (zero links to stale evidence). Chromium did not launch:
 ubuntu-latest moved to 26.04, unsupported by pinned Playwright 1.56.0.
 Pin only the preview job to Ubuntu 24.04; preserve all browser assertions.
+At `cfd07688`, all five PR workflows passed, including the actual Chromium
+check and the desktop/mobile screenshot artifact (Pages run 47694702479,
+artifact 16007535153). The third/fourth slices require fresh qualification.
+The local JS syntax check matched blob `a35781a6`; local browser navigation
+was blocked by the execution environment, so no additional browser pass is
+claimed. Dev advanced three commits without touching any of this PR's
+22 files; combine the two trees on the issue branch, not on dev.
 
 ## Implementation checkpoint
 
