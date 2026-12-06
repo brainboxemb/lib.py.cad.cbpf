@@ -115,8 +115,31 @@ def _check_browser(url: str, origin: str, profile: Path, output: Path) -> None:
             expect(select).to_have_value(target)
             assert left.evaluate("(pane) => pane.scrollTop") == left_scroll
             select.select_option(options[-1])
-            page.reload(wait_until="domcontentloaded")
+            primary = page.locator("#forge-primary-select")
+            expect(primary).to_be_visible()
+            right_scroll = right.evaluate("(pane) => pane.scrollTop")
+            primary.select_option(options[0])
+            expect(primary).to_have_value(options[0])
             expect(select).to_have_value(options[-1])
+            assert right.evaluate("(pane) => pane.scrollTop") == right_scroll
+            expect(left.locator("[data-forge-model-content]")).not_to_be_visible()
+            expect(left.locator("[data-forge-primary-record]")).to_be_visible()
+            assert page.evaluate(
+                "new URL(location.href).searchParams.get('left')"
+            ) == options[0]
+            assert page.locator(f'[id="{options[0]}"]').count() == 1
+            primary.select_option("")
+            assert left.evaluate("(pane) => pane.scrollTop") == left_scroll
+            assert right.evaluate("(pane) => pane.scrollTop") == right_scroll
+            page.go_back()
+            expect(primary).to_have_value(options[0])
+            page.go_forward()
+            expect(primary).to_have_value("")
+            primary.select_option(options[0])
+            page.reload(wait_until="domcontentloaded")
+            expect(primary).to_have_value(options[0])
+            expect(select).to_have_value(options[-1])
+            primary.select_option("")
             page.screenshot(path=str(output / "desktop.png"))
 
         # Reopening the browser with the same profile exercises real storage.
@@ -149,6 +172,8 @@ def _check_browser(url: str, origin: str, profile: Path, output: Path) -> None:
             assert page.locator("[data-example-verification]").count() > 0
             expect(page.get_by_role("link", name="Open normal example page")).to_be_visible()
             expect(page.locator("[data-forge-record-picker]")).not_to_be_visible()
+            expect(page.locator("[data-forge-primary-picker]")).not_to_be_visible()
+            expect(page.locator("[data-forge-model-content]")).to_be_visible()
         finally:
             browser.close()
 

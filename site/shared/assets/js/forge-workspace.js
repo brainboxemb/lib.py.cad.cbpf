@@ -91,6 +91,9 @@
     let leftId = "";
     let rightId = "";
     let modelScroll = 0;
+    const previousRestoration = history.scrollRestoration;
+    history.scrollRestoration = "manual";
+    window.addEventListener("pagehide", () => { history.scrollRestoration = previousRestoration; });
     const valid = (id) => records.has(id) ? id : "";
 
     function selectRight(id) {
