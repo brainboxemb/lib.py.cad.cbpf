@@ -1,0 +1,281 @@
+---
+title: "Parameters"
+---
+
+
+# Modeling API
+
+Snapshot: **step0084**
+
+Qualified source: `3cc6140db2d1a081589ebbca554921af7098b913`
+
+Qualification: **passed**
+
+## Parameters
+
+### half {#parameters-half}
+
+This helper preserves symbolic parameter relationships when the input is symbolic.
+
+
+```python
+half(value)
+```
+
+**Usage**
+
+Return half without flattening a dependency.
+
+```python
+from forge import half, Parameter
+
+width_mm = Parameter("width_mm", 60)
+_value = half(width_mm)
+```
+
+| Parameter | Type | Unit | Default | Description |
+| --- | --- | --- | --- | --- |
+| value | Scalar | — | Required | Numeric or symbolic scalar.  |
+
+**Returns:** Scalar. Numeric value or symbolic expression.
+
+**Complete examples**
+
+**Editable centered box**
+
+```python
+from forge import Box, Parameter, half, midpoint, num
+
+width_mm = 60
+wall_mm = 3
+inner_mm = Parameter("inner_mm", width_mm - 2 * wall_mm)
+height_mm = Parameter("height_mm", 10)
+scale_ratio = 2
+unused_mm = 99
+_count = num(scale_ratio)
+
+Box(inner_mm, midpoint(width_mm, inner_mm), half(height_mm) * scale_ratio)
+```
+
+**Support**
+
+| Layer | Status |
+| --- | --- |
+| Frontend | available |
+| SolidCraft | observed |
+| Stub | simulated |
+
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0084/examples/parameter_box/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0084/examples/parameter_box/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0084/examples/parameter_box/verification.json)
+- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0084/examples/stub_parameter_box/execution.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0084/api-examples/parameters.half/1.json)
+
+### midpoint {#parameters-midpoint}
+
+This helper preserves symbolic parameter relationships when the input is symbolic.
+
+
+```python
+midpoint(a, b)
+```
+
+**Usage**
+
+Return the arithmetic mean of two scalars.
+
+```python
+from forge import midpoint, Parameter
+
+width_mm = Parameter("width_mm", 60)
+_value = midpoint(width_mm, 40)
+```
+
+| Parameter | Type | Unit | Default | Description |
+| --- | --- | --- | --- | --- |
+| a | Scalar | — | Required | First numeric or symbolic scalar.  |
+| b | Scalar | — | Required | Second numeric or symbolic scalar.  |
+
+**Returns:** Scalar. Numeric value or symbolic expression.
+
+**Complete examples**
+
+**Editable centered box**
+
+```python
+from forge import Box, Parameter, half, midpoint, num
+
+width_mm = 60
+wall_mm = 3
+inner_mm = Parameter("inner_mm", width_mm - 2 * wall_mm)
+height_mm = Parameter("height_mm", 10)
+scale_ratio = 2
+unused_mm = 99
+_count = num(scale_ratio)
+
+Box(inner_mm, midpoint(width_mm, inner_mm), half(height_mm) * scale_ratio)
+```
+
+**Support**
+
+| Layer | Status |
+| --- | --- |
+| Frontend | available |
+| SolidCraft | observed |
+| Stub | simulated |
+
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0084/examples/parameter_box/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0084/examples/parameter_box/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0084/examples/parameter_box/verification.json)
+- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0084/examples/stub_parameter_box/execution.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0084/api-examples/parameters.midpoint/1.json)
+
+### num {#parameters-num}
+
+Use num() for Python control flow or an intentional concrete snapshot. The result is a plain Python number in canonical mm/degrees; it has no symbolic dependency. The input parameter is not modified. A native CAD edit never reruns Python. Forge reports concrete-only or mixed uses. Assign to a leading-underscore or uppercase name to avoid declaring a new, independent automatic parameter. Use an unsuffixed uppercase name or a leading underscore for a plain snapshot; an uppercase name with a dimension suffix binds a new non-editable dimensioned literal in module scope.
+
+
+```python
+num(value)
+```
+
+**Usage**
+
+Read the current numeric value explicitly.
+
+```python
+from forge import num, Parameter
+
+width_mm = Parameter("width_mm", 60)
+_value = num(width_mm)
+print(_value)
+```
+
+| Parameter | Type | Unit | Default | Description |
+| --- | --- | --- | --- | --- |
+| value | Scalar | — | Required | Numeric or symbolic scalar.  |
+
+**Returns:** int &#124; float. Concrete Python numeric value.
+
+**Complete examples**
+
+**Editable centered box**
+
+```python
+from forge import Box, Parameter, half, midpoint, num
+
+width_mm = 60
+wall_mm = 3
+inner_mm = Parameter("inner_mm", width_mm - 2 * wall_mm)
+height_mm = Parameter("height_mm", 10)
+scale_ratio = 2
+unused_mm = 99
+_count = num(scale_ratio)
+
+Box(inner_mm, midpoint(width_mm, inner_mm), half(height_mm) * scale_ratio)
+```
+
+**Support**
+
+| Layer | Status |
+| --- | --- |
+| Frontend | available |
+| SolidCraft | observed |
+| Stub | simulated |
+
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0084/examples/parameter_box/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0084/examples/parameter_box/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0084/examples/parameter_box/verification.json)
+- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0084/examples/stub_parameter_box/execution.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0084/api-examples/parameters.num/1.json)
+
+### Parameter {#parameters-parameter}
+
+Direct public numeric assignments in a model script loaded by Forge become named input parameters. A symbolic right-hand side remains an unnamed expression; assigning an existing Parameter does not create an alias in the native table. Use Parameter explicitly to publish a named dependent expression, or for programmatic construction. Leading underscores suppress automatic publication, not symbolic dependencies. A lowercase name is public; uppercase constants and leading underscores are not automatically published. Only geometry-reachable declarations become native parameters. Direct uppercase numeric module assignments with a recognized length or angle suffix (for example PITCH_MM = 100) retain their unit as non-editable literals, never as native parameters. Suffix matching ignores case; unsuffixed or unitless uppercase constants remain plain Python values. Module constants can be used inside functions and classes; automatic wrapping of local variables and class attributes is not part of this contract. Geometry uses canonical mm and degrees; an explicit display unit or suffix (mm, cm, m, in, ft, deg, rad) is retained in the native parameter table. A numeric declaration uses its declared unit, whereas arithmetic literals in dimensional expressions are canonical mm or degrees. num() returns the canonical value. Unitless scaling factors use an empty unit. A local plain function explicitly selected by model = function(...) has its public numeric arguments bound once, including defaults and overrides. Symbolic arguments retain their existing identity or expression rather than creating named dependent declarations. Ordinary helper calls, local assignments and bare calls stay Python. An explicitly selected local @component class also exposes its public numeric constructor inputs or class fields. Ordinary child calls retain literal defaults and passed symbolic inputs; use an explicit named Parameter for an independent child-local dimension.
+
+
+```python
+Parameter(name, value, *, unit=None)
+```
+
+**Usage**
+
+Declare an editable length explicitly.
+
+```python
+from forge import Box, Parameter
+
+width_mm = Parameter("width_mm", 60)
+Box(width_mm, 40, 10)
+```
+
+| Parameter | Type | Unit | Default | Description |
+| --- | --- | --- | --- | --- |
+| name | str | — | Required | Public identifier.  |
+| value | Scalar | — | Required | Numeric default or symbolic dependency.  |
+| unit | str &#124; None | — | None | Explicit unit or infer from suffix and use.  |
+
+**Returns:** Parameter. Named symbolic scalar, not a native geometry object.
+
+**Complete examples**
+
+**Editable centered box**
+
+```python
+from forge import Box, Parameter, half, midpoint, num
+
+width_mm = 60
+wall_mm = 3
+inner_mm = Parameter("inner_mm", width_mm - 2 * wall_mm)
+height_mm = Parameter("height_mm", 10)
+scale_ratio = 2
+unused_mm = 99
+_count = num(scale_ratio)
+
+Box(inner_mm, midpoint(width_mm, inner_mm), half(height_mm) * scale_ratio)
+```
+
+**Function-based editable plate**
+
+```python
+from forge import Circle2D, Rectangle2D, Sketch
+
+
+def plate(width_mm=60, depth_mm=40, height_mm=10, hole_mm=8, offset_mm=-10):
+    with Sketch("Plate") as sketch:
+        Rectangle2D(width_mm, depth_mm)
+        Circle2D(d=hole_mm).move(x=offset_mm)
+    return sketch.extrude(height_mm)
+
+
+model = plate()
+```
+
+**Dimensioned constant in native pattern count and spacing**
+
+```python
+from forge import Axis, Box, Parameter, cadmath
+
+PITCH_MM = 100
+length_mm = 250
+count = Parameter("count", cadmath.floor(length_mm / PITCH_MM))
+
+model = Box(10, 6, 4).linear_pattern(count=count, spacing=PITCH_MM, direction=Axis.X)
+```
+
+**Support**
+
+| Layer | Status |
+| --- | --- |
+| Frontend | available |
+| SolidCraft | observed |
+| Stub | simulated |
+
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0084/examples/parameter_box/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0084/examples/parameter_box/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0084/examples/parameter_box/verification.json)
+- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0084/examples/stub_parameter_box/execution.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0084/api-examples/parameters.parameter/1.json)
+- [Example 2 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0084/api-examples/parameters.parameter/2.json)
+- [Example 3 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0084/api-examples/parameters.parameter/3.json)
+

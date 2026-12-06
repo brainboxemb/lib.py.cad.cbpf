@@ -1,0 +1,1166 @@
+---
+title: "Native sheet creation"
+---
+
+Create native sheet material from one closed blank.
+
+Snapshot **step0107** · passed (stale)
+
+[API reference](../../../api/) · [Expected behavior](#expected-behavior) · [Verification evidence](#verification-evidence)
+
+## Editable sheet blank
+
+```python
+from cbpf import Rectangle2D, Sketch
+
+thickness_mm = 2
+
+with Sketch("Blank") as blank:
+    Rectangle2D(80, 40)
+
+model = blank.sheet_metal(thickness=thickness_mm, bend_radius=2, k_factor=0.44)
+```
+
+[Native model](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0107/examples/sheet_blank/model.sc) · [Geometry verification](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0107/examples/sheet_blank/verification.json)
+
+![Native model preview](https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0107/examples/sheet_blank/preview.png)
+
+## Expected behavior
+
+| Behavior | What Forge must do |
+| --- | --- |
+| {{< forge-anchor "spec-sheet-blank" "Blank" >}} | Consume one completed standalone closed XY sketch as a sheet blank. The thickness and default inside radius are positive length expressions; the K-factor is a unitless expression strictly between zero and one.  |
+| {{< forge-anchor "spec-sheet-contour" "Contour" >}} | Author one open connected chain with straight segments and tangent arcs after a straight segment. A tangent arc endpoint is fixed numeric. Create a contour flange along the completed chain with positive distance, explicit rule and optional flip or reverse. Do not close the chain or replace the sheet with an ordinary solid extrusion.  |
+| {{< forge-anchor "spec-sheet-fold" "Fold" >}} | Fold existing sheet material along a completed one-line sketch or two fixed points, with an editable angle and exact fixed-side intent. Preserve the sheet receiver and native rule.  |
+| {{< forge-anchor "spec-sheet-edge-flange" "Edge flange" >}} | Add an edge flange to existing sheet material using fixed XYZ edge picks, positive height and authored angle. Preserve native defaults for omitted options and the exact receiver.  |
+| {{< forge-anchor "spec-sheet-hem" "Hem" >}} | Fold existing sheet edges back through 180 degrees with fixed XYZ picks, positive length, optional gap and flip. Retain the receiver.  |
+| {{< forge-anchor "spec-sheet-path-flange" "Path flange" >}} | Consume an exact completed line-only open sketch chain and fixed XYZ edge pick, with optional positive bend radius. Retain the receiver.  |
+| {{< forge-anchor "spec-sheet-perforate" "Perforate" >}} | Annotate manufacturing perforations with positive diameter, pitch, optional margin and staggered or square pattern. Preserve the physical boundary representation; report the net material and flat hole field.  |
+
+{{< forge-details "API definition — signatures, parameters and examples" >}}
+
+[Standalone API Reference](../../../api/)
+
+## API definition
+
+Snapshot: **step0107**
+
+Qualified source: `bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0`
+
+Qualification: **passed (stale)**
+
+### Features
+
+#### sheet_metal {#features-sheet-metal}
+
+Create a sheet body with its explicit native sheet rule, not an ordinary solid extrusion. The first parity slice requires a completed standalone unrotated and unshifted XY Sketch with one closed profile, no patterns, and one standalone sheet root. Thickness and bend radius are positive lengths; K-factor is a unitless ratio strictly between zero and one. Rule dimensions preserve editable parameters. Fold and other continuation features are separate capabilities.
+
+
+```python
+sketch.sheet_metal(*, thickness, bend_radius, k_factor=0.5, rule_name='Forge Sheet')
+```
+
+**Usage**
+
+Create a rectangular sheet blank.
+
+```python
+from cbpf import Rectangle2D, Sketch
+
+thickness_mm = 2
+with Sketch("Blank") as blank:
+    Rectangle2D(80, 40)
+model = blank.sheet_metal(thickness=thickness_mm, bend_radius=2)
+```
+
+| Parameter | Type | Unit | Default | Description |
+| --- | --- | --- | --- | --- |
+| thickness | Scalar | mm | Required | Positive sheet thickness.  |
+| bend_radius | Scalar | mm | Required | Positive default inside bend radius.  |
+| k_factor | Scalar | — | 0.5 | Unitless neutral-axis ratio.  |
+| rule_name | str | — | Forge Sheet | Explicit sheet rule name.  |
+
+**Returns:** Shape. The authored sheet blank.
+
+**Complete examples**
+
+**Editable sheet blank**
+
+```python
+from cbpf import Rectangle2D, Sketch
+
+thickness_mm = 2
+
+with Sketch("Blank") as blank:
+    Rectangle2D(80, 40)
+
+model = blank.sheet_metal(thickness=thickness_mm, bend_radius=2, k_factor=0.44)
+```
+
+**Support**
+
+| Layer | Status |
+| --- | --- |
+| Frontend | available |
+| SolidCraft | observed |
+| Stub | not verified |
+
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0107/examples/sheet_blank/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0107/examples/sheet_blank/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0107/examples/sheet_blank/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0107/api-examples/features.sheet-metal/1.json)
+
+### Sketch
+
+#### chain {#sketch-chain}
+
+Only one standalone unmixed sketch chain; no explicit origin or rotation. Start inside the Sketch context.
+
+
+```python
+sketch.chain(*, start)
+```
+
+**Usage**
+
+Create an open contour flange.
+
+```python
+from cbpf import Plane, Sketch
+
+end_height_mm = 30
+
+with Sketch("Contour", plane=Plane.XZ) as sketch:
+    chain = sketch.chain(start=(0, 0))
+    chain.line_to((35, 0))
+    chain.tangent_arc_to((40, 5))
+    chain.line_to((40, end_height_mm))
+    contour = chain.finish()
+
+model = contour.contour_flange(
+    distance=50, thickness=2.5, bend_radius=2.5, k_factor=0.44
+)
+```
+
+| Parameter | Type | Unit | Default | Description |
+| --- | --- | --- | --- | --- |
+| start | tuple&#91;Scalar, Scalar&#93; | — | Required | Initial local XY point in mm.  |
+
+**Returns:** SketchChain. The authored SketchChain result.
+
+**Complete examples**
+
+**Contour flange**
+
+```python
+from cbpf import Plane, Sketch
+
+end_height_mm = 30
+
+with Sketch("Contour", plane=Plane.XZ) as sketch:
+    chain = sketch.chain(start=(0, 0))
+    chain.line_to((35, 0))
+    chain.tangent_arc_to((40, 5))
+    chain.line_to((40, end_height_mm))
+    contour = chain.finish()
+
+model = contour.contour_flange(
+    distance=50, thickness=2.5, bend_radius=2.5, k_factor=0.44
+)
+```
+
+**Support**
+
+| Layer | Status |
+| --- | --- |
+| Frontend | available |
+| SolidCraft | observed |
+| Stub | not verified |
+
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0107/examples/sheet_contour/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0107/examples/sheet_contour/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0107/examples/sheet_contour/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0107/api-examples/sketch.chain/1.json)
+
+#### line_to {#sketch-chain-line-to}
+
+Preserve the authored absolute endpoint. The segment begins at the preceding endpoint.
+
+
+```python
+chain.line_to(end)
+```
+
+**Usage**
+
+Create an open contour flange.
+
+```python
+from cbpf import Plane, Sketch
+
+end_height_mm = 30
+
+with Sketch("Contour", plane=Plane.XZ) as sketch:
+    chain = sketch.chain(start=(0, 0))
+    chain.line_to((35, 0))
+    chain.tangent_arc_to((40, 5))
+    chain.line_to((40, end_height_mm))
+    contour = chain.finish()
+
+model = contour.contour_flange(
+    distance=50, thickness=2.5, bend_radius=2.5, k_factor=0.44
+)
+```
+
+| Parameter | Type | Unit | Default | Description |
+| --- | --- | --- | --- | --- |
+| end | tuple&#91;Scalar, Scalar&#93; | — | Required | Absolute local XY endpoint in mm.  |
+
+**Returns:** SketchChain. The authored SketchChain result.
+
+**Complete examples**
+
+**Contour flange**
+
+```python
+from cbpf import Plane, Sketch
+
+end_height_mm = 30
+
+with Sketch("Contour", plane=Plane.XZ) as sketch:
+    chain = sketch.chain(start=(0, 0))
+    chain.line_to((35, 0))
+    chain.tangent_arc_to((40, 5))
+    chain.line_to((40, end_height_mm))
+    contour = chain.finish()
+
+model = contour.contour_flange(
+    distance=50, thickness=2.5, bend_radius=2.5, k_factor=0.44
+)
+```
+
+**Support**
+
+| Layer | Status |
+| --- | --- |
+| Frontend | available |
+| SolidCraft | observed |
+| Stub | not verified |
+
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0107/examples/sheet_contour/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0107/examples/sheet_contour/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0107/examples/sheet_contour/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0107/api-examples/sketch.chain-line-to/1.json)
+
+#### tangent_arc_to {#sketch-chain-tangent-arc-to}
+
+The preceding segment must be straight. The endpoint must be fixed numeric geometry; the arc starts at the preceding line endpoint.
+
+
+```python
+chain.tangent_arc_to(end)
+```
+
+**Usage**
+
+Create an open contour flange.
+
+```python
+from cbpf import Plane, Sketch
+
+end_height_mm = 30
+
+with Sketch("Contour", plane=Plane.XZ) as sketch:
+    chain = sketch.chain(start=(0, 0))
+    chain.line_to((35, 0))
+    chain.tangent_arc_to((40, 5))
+    chain.line_to((40, end_height_mm))
+    contour = chain.finish()
+
+model = contour.contour_flange(
+    distance=50, thickness=2.5, bend_radius=2.5, k_factor=0.44
+)
+```
+
+| Parameter | Type | Unit | Default | Description |
+| --- | --- | --- | --- | --- |
+| end | tuple&#91;Scalar, Scalar&#93; | — | Required | Fixed local XY endpoint in mm.  |
+
+**Returns:** SketchChain. The authored SketchChain result.
+
+**Complete examples**
+
+**Contour flange**
+
+```python
+from cbpf import Plane, Sketch
+
+end_height_mm = 30
+
+with Sketch("Contour", plane=Plane.XZ) as sketch:
+    chain = sketch.chain(start=(0, 0))
+    chain.line_to((35, 0))
+    chain.tangent_arc_to((40, 5))
+    chain.line_to((40, end_height_mm))
+    contour = chain.finish()
+
+model = contour.contour_flange(
+    distance=50, thickness=2.5, bend_radius=2.5, k_factor=0.44
+)
+```
+
+**Support**
+
+| Layer | Status |
+| --- | --- |
+| Frontend | available |
+| SolidCraft | observed |
+| Stub | not verified |
+
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0107/examples/sheet_contour/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0107/examples/sheet_contour/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0107/examples/sheet_contour/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0107/api-examples/sketch.chain-tangent-arc-to/1.json)
+
+#### finish {#sketch-chain-finish}
+
+Complete inside the active Sketch context. The first and last points must differ; no closing segment is inserted.
+
+
+```python
+chain.finish()
+```
+
+**Usage**
+
+Create an open contour flange.
+
+```python
+from cbpf import Plane, Sketch
+
+end_height_mm = 30
+
+with Sketch("Contour", plane=Plane.XZ) as sketch:
+    chain = sketch.chain(start=(0, 0))
+    chain.line_to((35, 0))
+    chain.tangent_arc_to((40, 5))
+    chain.line_to((40, end_height_mm))
+    contour = chain.finish()
+
+model = contour.contour_flange(
+    distance=50, thickness=2.5, bend_radius=2.5, k_factor=0.44
+)
+```
+
+| Parameter | Type | Unit | Default | Description |
+| --- | --- | --- | --- | --- |
+
+**Returns:** OpenSketchChain. The authored OpenSketchChain result.
+
+**Complete examples**
+
+**Contour flange**
+
+```python
+from cbpf import Plane, Sketch
+
+end_height_mm = 30
+
+with Sketch("Contour", plane=Plane.XZ) as sketch:
+    chain = sketch.chain(start=(0, 0))
+    chain.line_to((35, 0))
+    chain.tangent_arc_to((40, 5))
+    chain.line_to((40, end_height_mm))
+    contour = chain.finish()
+
+model = contour.contour_flange(
+    distance=50, thickness=2.5, bend_radius=2.5, k_factor=0.44
+)
+```
+
+**Support**
+
+| Layer | Status |
+| --- | --- |
+| Frontend | available |
+| SolidCraft | observed |
+| Stub | not verified |
+
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0107/examples/sheet_contour/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0107/examples/sheet_contour/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0107/examples/sheet_contour/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0107/api-examples/sketch.chain-finish/1.json)
+
+### Features
+
+#### contour_flange {#features-contour-flange}
+
+Consume the exact completed open chain after leaving the Sketch context. One standalone sheet root; explicit named rule. No ordinary extrusion fallback.
+
+
+```python
+contour.contour_flange(*, distance, thickness, bend_radius, k_factor=0.5, rule_name='Forge Sheet', flip=False, reverse=False)
+```
+
+**Usage**
+
+Create an open contour flange.
+
+```python
+from cbpf import Plane, Sketch
+
+end_height_mm = 30
+
+with Sketch("Contour", plane=Plane.XZ) as sketch:
+    chain = sketch.chain(start=(0, 0))
+    chain.line_to((35, 0))
+    chain.tangent_arc_to((40, 5))
+    chain.line_to((40, end_height_mm))
+    contour = chain.finish()
+
+model = contour.contour_flange(
+    distance=50, thickness=2.5, bend_radius=2.5, k_factor=0.44
+)
+```
+
+| Parameter | Type | Unit | Default | Description |
+| --- | --- | --- | --- | --- |
+| distance | Scalar | mm | Required | Positive sweep distance.  |
+| thickness | Scalar | mm | Required | Positive sheet thickness.  |
+| bend_radius | Scalar | mm | Required | Positive default inside bend radius.  |
+| k_factor | Scalar | — | 0.5 | Unitless neutral-axis ratio.  |
+| rule_name | str | — | Forge Sheet | Explicit sheet rule name.  |
+| flip | bool | — | False | Put sheet material on the other side of the chain.  |
+| reverse | bool | — | False | Reverse the sweep direction.  |
+
+**Returns:** Shape. The authored Shape result.
+
+**Complete examples**
+
+**Contour flange**
+
+```python
+from cbpf import Plane, Sketch
+
+end_height_mm = 30
+
+with Sketch("Contour", plane=Plane.XZ) as sketch:
+    chain = sketch.chain(start=(0, 0))
+    chain.line_to((35, 0))
+    chain.tangent_arc_to((40, 5))
+    chain.line_to((40, end_height_mm))
+    contour = chain.finish()
+
+model = contour.contour_flange(
+    distance=50, thickness=2.5, bend_radius=2.5, k_factor=0.44
+)
+```
+
+**Support**
+
+| Layer | Status |
+| --- | --- |
+| Frontend | available |
+| SolidCraft | observed |
+| Stub | not verified |
+
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0107/examples/sheet_contour/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0107/examples/sheet_contour/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0107/examples/sheet_contour/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0107/api-examples/features.contour-flange/1.json)
+
+### Sketch
+
+#### line {#sketch-line}
+
+Reuse the open chain lifecycle. Finish inside the standalone Sketch context and consume the exact completed sketch in a native fold.
+
+
+```python
+sketch.line(*, start, end)
+```
+
+**Usage**
+
+Create a sheet with a sketch-defined fold.
+
+```python
+from cbpf import Rectangle2D, Sketch
+
+angle_deg = 90
+
+with Sketch("Blank") as blank:
+    Rectangle2D(80, 40)
+sheet = blank.sheet_metal(thickness=2, bend_radius=2)
+
+with Sketch("Fold line") as sketch:
+    line = sketch.line(start=(20, -20), end=(20, 20))
+model = sheet.fold(line=line, angle=angle_deg, fixed=(-30, 0, 0))
+```
+
+| Parameter | Type | Unit | Default | Description |
+| --- | --- | --- | --- | --- |
+| start | tuple&#91;Scalar, Scalar&#93; | — | Required | Initial local XY point in mm.  |
+| end | tuple&#91;Scalar, Scalar&#93; | — | Required | Final local XY point in mm.  |
+
+**Returns:** OpenSketchChain. The exact finished owner-local line.
+
+**Complete examples**
+
+**Native fold**
+
+```python
+from cbpf import Rectangle2D, Sketch
+
+angle_deg = 90
+
+with Sketch("Blank") as blank:
+    Rectangle2D(80, 40)
+sheet = blank.sheet_metal(thickness=2, bend_radius=2)
+
+with Sketch("Fold line") as sketch:
+    line = sketch.line(start=(20, -20), end=(20, 20))
+model = sheet.fold(line=line, angle=angle_deg, fixed=(-30, 0, 0))
+```
+
+**Support**
+
+| Layer | Status |
+| --- | --- |
+| Frontend | available |
+| SolidCraft | observed |
+| Stub | not verified |
+
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0107/examples/sheet_fold/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0107/examples/sheet_fold/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0107/examples/sheet_fold/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0107/api-examples/sketch.line/1.json)
+
+### Features
+
+#### fold {#features-fold}
+
+Consume a completed standalone Sketch.line or two fixed XY/XYZ points. Retain the native sheet rule and exact source body; angle is editable. One standalone linear sheet history; general solid compositions are deferred.
+
+
+```python
+shape.fold(*, line, angle=90, fixed=None, position='centerline', flip=False)
+```
+
+**Usage**
+
+Fold a rectangular sheet.
+
+```python
+from cbpf import Rectangle2D, Sketch
+
+angle_deg = 90
+
+with Sketch("Blank") as blank:
+    Rectangle2D(80, 40)
+sheet = blank.sheet_metal(thickness=2, bend_radius=2)
+
+with Sketch("Fold line") as sketch:
+    line = sketch.line(start=(20, -20), end=(20, 20))
+model = sheet.fold(line=line, angle=angle_deg, fixed=(-30, 0, 0))
+```
+
+| Parameter | Type | Unit | Default | Description |
+| --- | --- | --- | --- | --- |
+| line | OpenSketchChain &#124; tuple&#91;FixedPoint, FixedPoint&#93; &#124; list&#91;FixedPoint&#93; | — | Required | Exact sketch line or two fixed points.  |
+| angle | Scalar | deg | 90 | Nonzero signed bend angle below 180 degrees.  |
+| fixed | FixedPoint &#124; None | — | None | Fixed-side XY or XYZ point.  |
+| position | str | — | centerline | Centerline, start, end or mould.  |
+| flip | bool | — | False | Reverse bend direction.  |
+
+**Returns:** Shape. The sheet with its native fold history.
+
+**Complete examples**
+
+**Native fold**
+
+```python
+from cbpf import Rectangle2D, Sketch
+
+angle_deg = 90
+
+with Sketch("Blank") as blank:
+    Rectangle2D(80, 40)
+sheet = blank.sheet_metal(thickness=2, bend_radius=2)
+
+with Sketch("Fold line") as sketch:
+    line = sketch.line(start=(20, -20), end=(20, 20))
+model = sheet.fold(line=line, angle=angle_deg, fixed=(-30, 0, 0))
+```
+
+**Support**
+
+| Layer | Status |
+| --- | --- |
+| Frontend | available |
+| SolidCraft | observed |
+| Stub | not verified |
+
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0107/examples/sheet_fold/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0107/examples/sheet_fold/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0107/examples/sheet_fold/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0107/api-examples/features.fold/1.json)
+
+#### flange {#features-flange}
+
+Use fixed XYZ picks on the sheet edges and positive height. Native edge angles must be positive in this qualified backend slice; signed production parity remains under investigation. Unprovided options retain native defaults.
+
+
+```python
+shape.flange(*, edges, height, angle=90, height_from=None, position=None, flip=False)
+```
+
+**Usage**
+
+Add an edge flange.
+
+```python
+from cbpf import Rectangle2D, Sketch
+
+height_mm = 20
+
+with Sketch("Blank") as blank:
+    Rectangle2D(80, 40)
+sheet = blank.sheet_metal(thickness=2, bend_radius=2)
+model = sheet.flange(edges=[(40, 0, 2)], height=height_mm)
+```
+
+| Parameter | Type | Unit | Default | Description |
+| --- | --- | --- | --- | --- |
+| edges | list&#91;XYZ&#93; &#124; tuple&#91;XYZ, ...&#93; | — | Required | Fixed XYZ edge picks.  |
+| height | Scalar | mm | Required | Positive flange height.  |
+| angle | Scalar | deg | 90 | Bend angle.  |
+| height_from | str &#124; None | — | None | Outer, inner or tangent.  |
+| position | str &#124; None | — | None | Inside, outside, middle, material_outside or tangent.  |
+| flip | bool | — | False | Reverse bend direction.  |
+
+**Returns:** Shape. The sheet with its native edge flange history.
+
+**Complete examples**
+
+**Edge flange**
+
+```python
+from cbpf import Rectangle2D, Sketch
+
+height_mm = 20
+
+with Sketch("Blank") as blank:
+    Rectangle2D(80, 40)
+sheet = blank.sheet_metal(thickness=2, bend_radius=2)
+model = sheet.flange(edges=[(40, 0, 2)], height=height_mm)
+```
+
+**Support**
+
+| Layer | Status |
+| --- | --- |
+| Frontend | available |
+| SolidCraft | observed |
+| Stub | not verified |
+
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0107/examples/sheet_edge_flange/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0107/examples/sheet_edge_flange/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0107/examples/sheet_edge_flange/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0107/api-examples/features.flange/1.json)
+
+#### hem {#features-hem}
+
+Use fixed XYZ edge picks and positive length. The optional gap is twice the inner bend radius; omitted gap retains the native sheet rule default.
+
+
+```python
+shape.hem(*, edges, length, gap=None, flip=False)
+```
+
+**Usage**
+
+Hem a native sheet.
+
+```python
+from cbpf import Rectangle2D, Sketch
+
+length_mm = 12
+
+with Sketch("Blank") as blank:
+    Rectangle2D(80, 40)
+sheet = blank.sheet_metal(thickness=2, bend_radius=2)
+model = sheet.hem(edges=[(40, 0, 2)], length=length_mm, gap=4)
+```
+
+| Parameter | Type | Unit | Default | Description |
+| --- | --- | --- | --- | --- |
+| edges | list&#91;XYZ&#93; &#124; tuple&#91;XYZ, ...&#93; | — | Required | Fixed XYZ edge picks.  |
+| length | Scalar | mm | Required | Positive hem length.  |
+| gap | Scalar &#124; None | mm | None | Optional positive gap.  |
+| flip | bool | — | False | Reverse hem direction.  |
+
+**Returns:** Shape. The sheet with its native hem history.
+
+**Complete examples**
+
+**Hem**
+
+```python
+from cbpf import Rectangle2D, Sketch
+
+length_mm = 12
+
+with Sketch("Blank") as blank:
+    Rectangle2D(80, 40)
+sheet = blank.sheet_metal(thickness=2, bend_radius=2)
+model = sheet.hem(edges=[(40, 0, 2)], length=length_mm, gap=4)
+```
+
+**Support**
+
+| Layer | Status |
+| --- | --- |
+| Frontend | available |
+| SolidCraft | observed |
+| Stub | not verified |
+
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0107/examples/sheet_hem/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0107/examples/sheet_hem/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0107/examples/sheet_hem/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0107/api-examples/features.hem/1.json)
+
+#### path_flange {#features-path-flange}
+
+Consume the exact completed owned line-only open Sketch chain. The native backend supports 1 to 64 connected straight lines; arcs are not supported. Omitted radius uses the native sheet rule.
+
+
+```python
+shape.path_flange(*, edge, path, radius=None)
+```
+
+**Usage**
+
+Path flange a native sheet.
+
+```python
+from cbpf import Plane, Rectangle2D, Sketch
+
+radius_mm = 3
+
+with Sketch("Blank") as blank:
+    Rectangle2D(80, 40)
+sheet = blank.sheet_metal(thickness=2, bend_radius=2)
+
+with Sketch("Path", plane=Plane.XZ) as sketch:
+    path = sketch.chain(start=(40, 2)).line_to((40, 14)).finish()
+model = sheet.path_flange(edge=(40, 0, 2), path=path, radius=radius_mm)
+```
+
+| Parameter | Type | Unit | Default | Description |
+| --- | --- | --- | --- | --- |
+| edge | XYZ | — | Required | Fixed XYZ edge pick.  |
+| path | OpenSketchChain | — | Required | Completed owned line-only chain.  |
+| radius | Scalar &#124; None | mm | None | Optional positive bend radius.  |
+
+**Returns:** Shape. The sheet with its native path flange history.
+
+**Complete examples**
+
+**Path flange**
+
+```python
+from cbpf import Plane, Rectangle2D, Sketch
+
+radius_mm = 3
+
+with Sketch("Blank") as blank:
+    Rectangle2D(80, 40)
+sheet = blank.sheet_metal(thickness=2, bend_radius=2)
+
+with Sketch("Path", plane=Plane.XZ) as sketch:
+    path = sketch.chain(start=(40, 2)).line_to((40, 14)).finish()
+model = sheet.path_flange(edge=(40, 0, 2), path=path, radius=radius_mm)
+```
+
+**Support**
+
+| Layer | Status |
+| --- | --- |
+| Frontend | available |
+| SolidCraft | observed |
+| Stub | not verified |
+
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0107/examples/sheet_path_flange/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0107/examples/sheet_path_flange/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0107/examples/sheet_path_flange/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0107/api-examples/features.path-flange/1.json)
+
+#### perforate {#features-perforate}
+
+The production default annotate operation affects the flat pattern, DXF and reported net material volume, not the physical 3D boundary representation. Native pitch must exceed diameter. Physical model cuts are not exposed by this parity API.
+
+
+```python
+shape.perforate(*, diameter, pitch, margin=None, pattern='staggered')
+```
+
+**Usage**
+
+Perforate a native sheet.
+
+```python
+from cbpf import Rectangle2D, Sketch
+
+diameter_mm = 5
+
+with Sketch("Blank") as blank:
+    Rectangle2D(60, 40)
+sheet = blank.sheet_metal(thickness=2, bend_radius=2)
+model = sheet.perforate(diameter=diameter_mm, pitch=10, margin=5, pattern="square")
+```
+
+| Parameter | Type | Unit | Default | Description |
+| --- | --- | --- | --- | --- |
+| diameter | Scalar | mm | Required | Positive perforation diameter.  |
+| pitch | Scalar | mm | Required | Positive center spacing.  |
+| margin | Scalar &#124; None | mm | None | Optional positive edge clearance.  |
+| pattern | str | — | staggered | Staggered or square pattern.  |
+
+**Returns:** Shape. The sheet with its native perforate history.
+
+**Complete examples**
+
+**Perforate**
+
+```python
+from cbpf import Rectangle2D, Sketch
+
+diameter_mm = 5
+
+with Sketch("Blank") as blank:
+    Rectangle2D(60, 40)
+sheet = blank.sheet_metal(thickness=2, bend_radius=2)
+model = sheet.perforate(diameter=diameter_mm, pitch=10, margin=5, pattern="square")
+```
+
+**Support**
+
+| Layer | Status |
+| --- | --- |
+| Frontend | available |
+| SolidCraft | observed |
+| Stub | not verified |
+
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0107/examples/sheet_perforate/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0107/examples/sheet_perforate/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0107/examples/sheet_perforate/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0107/api-examples/features.perforate/1.json)
+
+
+{{< /forge-details >}}
+
+{{< forge-details "Backend specification — how the contract is realized" >}}
+
+#### solidcraft · Native {#bks-sc-sheet-native}
+
+Use native sheet.manage_rules and sheet.flange, with explicit rule and observed sketch identity. For a contour, bind the ordered observed curve IDs and resolve tangent arcs from the observed preceding line. Validate the rule and exact new-body transition. Qualify standalone single-sheet roots first; shared document rule ownership remains deferred. 
+
+Realizes: [`SPEC-SHEET-BLANK`](#spec-sheet-blank), [`SPEC-SHEET-CONTOUR`](#spec-sheet-contour)
+
+#### solidcraft · Continuation {#bks-sc-sheet-continuation}
+
+Use native sheet.fold or sheet.flange(type=edge) with the observed receiver and observed fold sketch curve if applicable. Retain the original rule and require exactly one changed receiver with valid native feature identity; no created or removed body. 
+
+Realizes: [`SPEC-SHEET-FOLD`](#spec-sheet-fold), [`SPEC-SHEET-EDGE-FLANGE`](#spec-sheet-edge-flange)
+
+#### solidcraft · Additional continuation {#bks-sc-sheet-additional-continuation}
+
+Use native sheet.hem and sheet.path_flange on the exact receiver, retaining the original rule. Path flange binds the observed sketch and 1 to 64 distinct straight curves. Validate exactly one changed receiver and native feature identity, without created or removed bodies. 
+
+Realizes: [`SPEC-SHEET-HEM`](#spec-sheet-hem), [`SPEC-SHEET-PATH-FLANGE`](#spec-sheet-path-flange)
+
+#### solidcraft · Perforation {#bks-sc-sheet-perforation}
+
+Use native sheet.perforate in default annotate mode. Reject pitch not greater than diameter before execution. Require retained body inventory, no geometric effects, and one new flat-pattern field with exact feature identity and dimensions before recording the transition. 
+
+Realizes: [`SPEC-SHEET-PERFORATE`](#spec-sheet-perforate)
+
+{{< /forge-details >}}
+
+## Verification evidence
+
+**10 verification obligations** · 7 functional specifications · 4 backend specifications
+
+Snapshot: **step0107** · Qualification: **passed (stale)**
+
+Qualified source: `bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0`
+
+Expand a check to see its acceptance criteria, test implementation and observed cases. A declared test is not evidence that it passed or that its assertions are sufficient.
+
+Native runtime: solidcraft-cli 0.54.1.
+
+[Full verification matrix](../../verification-matrix/)
+
+{{< forge-record "ver-sc-sheet-blank-edit" "Sheet blank edit" "Forge native" "ok" "1 passed" >}}
+
+Save, reopen, edit and restore one rectangular sheet blank.
+
+**Acceptance criteria**
+
+- Native rule and base flange are used rather than solid extrusion.
+- Actual thickness, closed body volume, independent bounds and flat size match.
+- Flat pattern reports the explicit rule and K-factor and no bends.
+
+Verification ID: `VER-SC-SHEET-BLANK-EDIT`
+
+Verifies: [`SPEC-SHEET-BLANK`](#spec-sheet-blank), [`BKS-SC-SHEET-NATIVE`](#bks-sc-sheet-native)
+
+Owner: integration.forge
+
+Test: **[TEST-SC-SHEET-BLANK-EDIT](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0/tests/integration/forge/test_sheet_metal_native.py#L11)**
+
+| Exact pytest case | Outcome |
+| --- | --- |
+| tests/integration/forge/test_sheet_metal_native.py::test_sheet_blank_saved_edit | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0107/native-workers/worker-2/tests/backend.xml) |
+
+{{< /forge-record >}}
+
+{{< forge-record "ver-sc-sheet-contour-edit" "Sheet contour edit" "Forge native" "ok" "1 passed" >}}
+
+Save and reopen the production line, tangent arc and line contour.
+
+**Acceptance criteria**
+
+- The exact three observed curves and explicit named rule are consumed.
+- Width and height edits give independent geometric volume changes.
+- Actual thickness and measured inside bend radius agree with authored geometry.
+- Flat inspection confirms rule and thickness; bend allowance remains unqualified.
+
+Verification ID: `VER-SC-SHEET-CONTOUR-EDIT`
+
+Verifies: [`SPEC-SHEET-CONTOUR`](#spec-sheet-contour), [`BKS-SC-SHEET-NATIVE`](#bks-sc-sheet-native)
+
+Owner: integration.forge
+
+Test: **[TEST-SC-SHEET-CONTOUR-EDIT](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0/tests/integration/forge/test_sheet_metal_native.py#L51)**
+
+| Exact pytest case | Outcome |
+| --- | --- |
+| tests/integration/forge/test_sheet_metal_native.py::test_sheet_contour_saved_edit | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0107/native-workers/worker-2/tests/backend.xml) |
+
+{{< /forge-record >}}
+
+{{< forge-record "ver-sc-sheet-example" "Sheet example" "Forge native" "ok" "2 passed" >}}
+
+Execute each canonical public sheet example against the native runtime.
+
+**Acceptance criteria**
+
+- Actual neutral intent equals committed expected IR.
+- Native sheet geometry and rule observations satisfy the same independent measurements.
+- Retain the example source, IR, execution ID, measured verification and preview evidence.
+
+Verification ID: `VER-SC-SHEET-EXAMPLE`
+
+Verifies: `features.sheet-metal`, `features.contour-flange`, [`SPEC-SHEET-BLANK`](#spec-sheet-blank), [`SPEC-SHEET-CONTOUR`](#spec-sheet-contour)
+
+Owner: integration.forge
+
+Test: **[TEST-SC-SHEET-EXAMPLE](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0/tests/integration/forge/test_sheet_metal_native.py#L103)**
+
+| Exact pytest case | Outcome |
+| --- | --- |
+| tests/integration/forge/test_sheet_metal_native.py::test_documented_sheet_example&#91;sheet_blank&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0107/native-workers/worker-2/tests/backend.xml) |
+| tests/integration/forge/test_sheet_metal_native.py::test_documented_sheet_example&#91;sheet_contour&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0107/native-workers/worker-2/tests/backend.xml) |
+
+{{< /forge-record >}}
+
+{{< forge-record "ver-sc-sheet-fold-edit" "Sheet fold edit" "integration.backend" "ok" "2 passed" >}}
+
+Native fixed and associative fold with independent saved edits.
+
+**Acceptance criteria**
+
+- One exact receiver and one rule, no synthetic solid.
+- Formed bounds, volume, flat size and bend allowance match independent geometry.
+- Saved angle and sketch-line edits remain associative.
+
+Verification ID: `VER-SC-SHEET-FOLD-EDIT`
+
+Verifies: [`SPEC-SHEET-FOLD`](#spec-sheet-fold), [`BKS-SC-SHEET-CONTINUATION`](#bks-sc-sheet-continuation)
+
+Owner: integration.backend
+
+Test: **[TEST-SC-SHEET-FOLD-EDIT](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0/tests/integration/backend/solidcraft/test_adapter_sheet_continuation.py#L27)**
+
+| Exact pytest case | Outcome |
+| --- | --- |
+| tests/integration/backend/solidcraft/test_adapter_sheet_continuation.py::test_adapter_fold_saved_edits&#91;fixed&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0107/native-workers/worker-1/tests/backend.xml) |
+| tests/integration/backend/solidcraft/test_adapter_sheet_continuation.py::test_adapter_fold_saved_edits&#91;sketch&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0107/native-workers/worker-1/tests/backend.xml) |
+
+{{< /forge-record >}}
+
+{{< forge-record "ver-sc-sheet-edge-edit" "Sheet edge edit" "integration.backend" "ok" "1 passed" >}}
+
+Native full-width edge flange with saved height and angle edits.
+
+**Acceptance criteria**
+
+- Preserve the receiver and explicit original rule.
+- Formed bounds, volume, flat size, radius and bend allowance match independent geometry.
+
+Verification ID: `VER-SC-SHEET-EDGE-EDIT`
+
+Verifies: [`SPEC-SHEET-EDGE-FLANGE`](#spec-sheet-edge-flange), [`BKS-SC-SHEET-CONTINUATION`](#bks-sc-sheet-continuation)
+
+Owner: integration.backend
+
+Test: **[TEST-SC-SHEET-EDGE-EDIT](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0/tests/integration/backend/solidcraft/test_adapter_sheet_continuation.py#L85)**
+
+| Exact pytest case | Outcome |
+| --- | --- |
+| tests/integration/backend/solidcraft/test_adapter_sheet_continuation.py::test_adapter_edge_flange_saved_edits | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0107/native-workers/worker-1/tests/backend.xml) |
+
+{{< /forge-record >}}
+
+{{< forge-record "ver-sc-sheet-continuation-example" "Sheet continuation example" "Forge native" "ok" "2 passed" >}}
+
+Execute canonical public fold and edge-flange examples.
+
+**Acceptance criteria**
+
+- Authored IR matches the independently committed expected intent.
+- Native closed body and independent geometric reference agree.
+- Retain model, execution, verification, saved design and preview.
+
+Verification ID: `VER-SC-SHEET-CONTINUATION-EXAMPLE`
+
+Verifies: `sketch.line`, `features.fold`, `features.flange`, [`SPEC-SHEET-FOLD`](#spec-sheet-fold), [`SPEC-SHEET-EDGE-FLANGE`](#spec-sheet-edge-flange)
+
+Owner: integration.forge
+
+Test: **[TEST-SC-SHEET-CONTINUATION-EXAMPLE](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0/tests/integration/forge/test_public_sheet_continuation.py#L13)**
+
+| Exact pytest case | Outcome |
+| --- | --- |
+| tests/integration/forge/test_public_sheet_continuation.py::test_documented_sheet_continuation&#91;sheet_edge_flange&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0107/native-workers/worker-3/tests/backend.xml) |
+| tests/integration/forge/test_public_sheet_continuation.py::test_documented_sheet_continuation&#91;sheet_fold&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0107/native-workers/worker-3/tests/backend.xml) |
+
+{{< /forge-record >}}
+
+{{< forge-record "ver-sc-sheet-hem-edit" "Sheet hem edit" "integration.backend" "ok" "1 passed" >}}
+
+Native hem with saved length and gap edits.
+
+**Acceptance criteria**
+
+- Preserve receiver, one rule and closed geometry.
+- Formed bounds, net volume, flat size and 180 degree bend agree.
+- Gap changes inner radius and developed length independently.
+
+Verification ID: `VER-SC-SHEET-HEM-EDIT`
+
+Verifies: [`SPEC-SHEET-HEM`](#spec-sheet-hem), [`BKS-SC-SHEET-ADDITIONAL-CONTINUATION`](#bks-sc-sheet-additional-continuation)
+
+Owner: integration.backend
+
+Test: **[TEST-SC-SHEET-HEM-EDIT](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0/tests/integration/backend/solidcraft/test_adapter_sheet_continuation.py#L219)**
+
+| Exact pytest case | Outcome |
+| --- | --- |
+| tests/integration/backend/solidcraft/test_adapter_sheet_continuation.py::test_adapter_hem_saved_edits | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0107/native-workers/worker-1/tests/backend.xml) |
+
+{{< /forge-record >}}
+
+{{< forge-record "ver-sc-sheet-path-edit" "Sheet path edit" "integration.backend" "ok" "1 passed" >}}
+
+Native path flange with saved endpoint and radius edits.
+
+**Acceptance criteria**
+
+- Exact observed sketch and curve IDs bind to the existing receiver.
+- Formed bounds, volume, flat size, radius and bend allowance agree.
+
+Verification ID: `VER-SC-SHEET-PATH-EDIT`
+
+Verifies: [`SPEC-SHEET-PATH-FLANGE`](#spec-sheet-path-flange), [`BKS-SC-SHEET-ADDITIONAL-CONTINUATION`](#bks-sc-sheet-additional-continuation)
+
+Owner: integration.backend
+
+Test: **[TEST-SC-SHEET-PATH-EDIT](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0/tests/integration/backend/solidcraft/test_adapter_sheet_continuation.py#L256)**
+
+| Exact pytest case | Outcome |
+| --- | --- |
+| tests/integration/backend/solidcraft/test_adapter_sheet_continuation.py::test_adapter_path_flange_saved_edits | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0107/native-workers/worker-1/tests/backend.xml) |
+
+{{< /forge-record >}}
+
+{{< forge-record "ver-sc-sheet-perforate-edit" "Sheet perforate edit" "integration.backend" "ok" "1 passed" >}}
+
+Native manufacturing annotation with saved hole-field edits.
+
+**Acceptance criteria**
+
+- Physical body identity, bounds and six B-rep faces are retained.
+- Perforation field count, diameter and independent open area agree.
+- Net material volume follows saved diameter, pitch and margin edits.
+
+Verification ID: `VER-SC-SHEET-PERFORATE-EDIT`
+
+Verifies: [`SPEC-SHEET-PERFORATE`](#spec-sheet-perforate), [`BKS-SC-SHEET-PERFORATION`](#bks-sc-sheet-perforation)
+
+Owner: integration.backend
+
+Test: **[TEST-SC-SHEET-PERFORATE-EDIT](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0/tests/integration/backend/solidcraft/test_adapter_sheet_continuation.py#L303)**
+
+| Exact pytest case | Outcome |
+| --- | --- |
+| tests/integration/backend/solidcraft/test_adapter_sheet_continuation.py::test_adapter_perforate_saved_edits | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0107/native-workers/worker-1/tests/backend.xml) |
+
+{{< /forge-record >}}
+
+{{< forge-record "ver-sc-sheet-additional-example" "Sheet additional example" "Forge native" "ok" "3 passed" >}}
+
+Execute the three canonical public native sheet examples.
+
+**Acceptance criteria**
+
+- Authored IR matches the independently committed expected intent.
+- Native body and manufacturing measurements match independent geometry.
+- Retain model, execution, verification, saved design and preview.
+
+Verification ID: `VER-SC-SHEET-ADDITIONAL-EXAMPLE`
+
+Verifies: `features.hem`, `features.path-flange`, `features.perforate`, [`SPEC-SHEET-HEM`](#spec-sheet-hem), [`SPEC-SHEET-PATH-FLANGE`](#spec-sheet-path-flange), [`SPEC-SHEET-PERFORATE`](#spec-sheet-perforate)
+
+Owner: integration.forge
+
+Test: **[TEST-SC-SHEET-ADDITIONAL-EXAMPLE](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0/tests/integration/forge/test_public_sheet_continuation.py#L58)**
+
+| Exact pytest case | Outcome |
+| --- | --- |
+| tests/integration/forge/test_public_sheet_continuation.py::test_documented_additional_sheet_continuation&#91;sheet_hem&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0107/native-workers/worker-3/tests/backend.xml) |
+| tests/integration/forge/test_public_sheet_continuation.py::test_documented_additional_sheet_continuation&#91;sheet_path_flange&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0107/native-workers/worker-3/tests/backend.xml) |
+| tests/integration/forge/test_public_sheet_continuation.py::test_documented_additional_sheet_continuation&#91;sheet_perforate&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0107/native-workers/worker-3/tests/backend.xml) |
+
+{{< /forge-record >}}
+
+{{< forge-details "Controlled specification references" >}}
+
+| Identity | Contract | Refines / realizes |
+| --- | --- | --- |
+| [`SPEC-SHEET-BLANK`](#spec-sheet-blank) | Blank | `REQ-013`, `REQ-014` |
+| [`SPEC-SHEET-CONTOUR`](#spec-sheet-contour) | Contour | `REQ-013`, `REQ-014` |
+| [`SPEC-SHEET-FOLD`](#spec-sheet-fold) | Fold | `REQ-013`, `REQ-014` |
+| [`SPEC-SHEET-EDGE-FLANGE`](#spec-sheet-edge-flange) | Edge flange | `REQ-013`, `REQ-014` |
+| [`SPEC-SHEET-HEM`](#spec-sheet-hem) | Hem | `REQ-013`, `REQ-014` |
+| [`SPEC-SHEET-PATH-FLANGE`](#spec-sheet-path-flange) | Path flange | `REQ-013`, `REQ-014` |
+| [`SPEC-SHEET-PERFORATE`](#spec-sheet-perforate) | Perforate | `REQ-013`, `REQ-014` |
+| [`BKS-SC-SHEET-NATIVE`](#bks-sc-sheet-native) | Native | [`SPEC-SHEET-BLANK`](#spec-sheet-blank), [`SPEC-SHEET-CONTOUR`](#spec-sheet-contour) |
+| [`BKS-SC-SHEET-CONTINUATION`](#bks-sc-sheet-continuation) | Continuation | [`SPEC-SHEET-FOLD`](#spec-sheet-fold), [`SPEC-SHEET-EDGE-FLANGE`](#spec-sheet-edge-flange) |
+| [`BKS-SC-SHEET-ADDITIONAL-CONTINUATION`](#bks-sc-sheet-additional-continuation) | Additional continuation | [`SPEC-SHEET-HEM`](#spec-sheet-hem), [`SPEC-SHEET-PATH-FLANGE`](#spec-sheet-path-flange) |
+| [`BKS-SC-SHEET-PERFORATION`](#bks-sc-sheet-perforation) | Perforation | [`SPEC-SHEET-PERFORATE`](#spec-sheet-perforate) |
+
+{{< /forge-details >}}
+

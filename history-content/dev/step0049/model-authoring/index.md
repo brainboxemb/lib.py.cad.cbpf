@@ -1,0 +1,84 @@
+---
+title: "Model Authoring Guide"
+---
+
+# Model authoring — for people and agents
+
+**Version:** S49 (change 0072). Use this contract only with matching qualified S49 or later evidence. S29–S48 automatically name public derived assignments; do not assume S49 behavior on older snapshots. Select the actual qualified snapshot before generating code.
+
+## Structure of a Forge model file
+
+1. Import the public Forge API for the selected snapshot.
+2. Declare independent dimensions and fixed constants.
+3. Calculate derived geometry using symbolic arithmetic or supported cadmath.
+4. Construct shapes, sketches and features, then compose them.
+5. Assign the intended root to model. Use an explicit root to avoid ambiguity.
+
+```python
+from forge import Axis, Box, Cylinder, Sphere
+
+size_mm = 50
+sphere_radius_mm = size_mm / 1.5
+bore_radius_mm = size_mm / 3
+
+body = Sphere(r=sphere_radius_mm, name="CsgCube") & Box(
+    size_mm, size_mm, size_mm
+)
+hole_x = Cylinder(r=bore_radius_mm, h=size_mm, axis=Axis.X)
+hole_y = Cylinder(r=bore_radius_mm, h=size_mm, axis=Axis.Y)
+hole_z = Cylinder(r=bore_radius_mm, h=size_mm, axis=Axis.Z)
+model = body - (hole_x + hole_y + hole_z)
+```
+
+Only size_mm is intended to be published in S49. The radius expressions are associative, not separately named inputs.
+
+## Parameter and Python rules (S49)
+
+| Form | Meaning |
+| --- | --- |
+| size_mm = 50 | Automatic input if reachable from geometry |
+| radius_mm = size_mm / 2 | Symbolic derived expression, no new name |
+| radius_mm = Parameter("radius_mm", size_mm / 2) | Explicit named dependent parameter |
+| PITCH_MM = 100 | Fixed unit-bearing literal, not a native input |
+| CLEARANCE = 2 | Ordinary fixed Python constant |
+| _count = 3 | Ordinary internal Python variable |
+| _radius = size_mm / 2 | Internal symbolic expression, still associative |
+| _count = num(size_mm / 2) | Concrete Python snapshot; not associative at that use |
+
+Use suffixes mm/cm/m/in/ft and deg/rad for explicit unit intent, count/ratio for unitless intent; unsuffixed parameters infer units from use. Geometry uses canonical mm and degrees. Do not call float/int or use symbolic values directly in Python control flow; num() is explicit and may make geometry non-associative. A public assignment of a plain numeric result (including num()) creates an independent input, so keep build-only results local/private. Native parameter changes do not rerun Python loops or branches; use qualified native patterns for variable instance counts.
+
+## Function and component roots
+
+```python
+from forge import Box
+
+def plate(width_mm=60, thickness_mm=10):
+    depth_mm = width_mm / 2
+    return Box(width_mm, depth_mm, thickness_mm)
+
+model = plate()
+```
+
+Only a directly selected local plain function has automatic argument binding. Helpers and local assignments are ordinary Python; passed expressions retain dependencies. Ordinary imports/programmatic construction require explicit Parameter.
+
+```python
+from forge import Box, component
+
+@component
+class Plate:
+    def __init__(self, width_mm=60, thickness_mm=10):
+        self.width_mm = width_mm
+        self.thickness_mm = thickness_mm
+
+    def build(self):
+        return Box(self.width_mm, self.width_mm / 2, self.thickness_mm)
+
+model = Plate()
+```
+
+Selected standalone component public numeric inputs may publish; nested defaults stay fixed unless explicitly published, while passed parent expressions remain linked. Do not invent automatic child publication.
+
+## Before selecting API commands
+
+Forge loads trusted Python source, parses and preprocesses eligible declarations, executes once to build frontend objects and a backend-neutral IR, resolves reachable parameters and units, then the Forge engine translates to backend commands and executes them. The backend owns native topology and command vocabulary. Author Forge calls, not raw SolidCraft JSON or guessed native IDs. Inspect the selected snapshot's API reference/cheatsheet for signatures, placement, supported operations and native evidence; do not infer support from a newer snapshot. Keep booleans explicit with parentheses; distinguish relative move from absolute at; use the qualified sketch/extrusion and reference contracts. Validate the generated model by compiling/loading, examining IR and parameter names, then running native geometry and save/reopen/edit checks where available. Do not claim qualification from schema or stub alone.
+

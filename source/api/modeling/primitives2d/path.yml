@@ -1,0 +1,33 @@
+id: primitives2d.path
+name: Path2D
+form: constructor
+summary: Create a closed contour from an ordered list of connected Start, line/arc and Close elements.
+description: Create a closed contour from an ordered list of connected Start, line/arc and Close elements.
+usage:
+  - description: Author a connected contour.
+    code: |
+      from cbpf import ArcBy, Close, Left, Path2D, Right, Start, Up
+      
+      profile = Path2D([
+          Start(0, 0),
+          Right(60, name="bottom"),
+          ArcBy(through=(5, 10), end=(0, 20), name="curve"),
+          Left(40, name="shoulder"),
+          Up(20, radius=2, name="inner"),
+          Left(20, radius=5, name="top"),
+          Close(name="left"),
+      ])
+      model = profile.extrude(10)
+parameters:
+  - name: elements
+    type: "Sequence[PathElement]"
+    description: Ordered path authoring elements.
+returns: Path2D
+return_description: The authored closed contour.
+examples:
+  - name: Connected profile
+    file: examples/path_mixed/model.py
+    expected_file: examples/path_mixed/expected-ir.yml
+  - name: Editable path width and corner radius
+    file: examples/parameter_path_radius/model.py
+    expected_file: examples/parameter_path_radius/expected-ir.yml

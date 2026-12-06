@@ -1,0 +1,42 @@
+# Forge fundamentals
+
+Forge describes **CAD intent in Python**. A modeling script is not a
+sequence of backend API calls. The frontend creates neutral geometry
+and operation intent; the engine executes it only when requested.
+Native topology, documents and runtime handles belong to the backend.
+
+## Learn from one executable example
+
+Read [parametric bottom box](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b29278723014aaa49770007cd24e77b1e1189d6d/examples/parametric_bottom_box/model.py).
+It declares three independent dimensions, constructs a Box, and places
+its bottom datum at the origin. A script need not assign a variable
+called model: the loader collects the final unconsumed roots.
+The [model authoring guide](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b29278723014aaa49770007cd24e77b1e1189d6d/model-authoring.md) explains
+selection of explicit roots, functions, components and instances.
+
+| Concept | Meaning for a developer |
+| --- | --- |
+| Shape / sketch | Author geometry and operations; construction is not native execution. |
+| Component / instance / assembly | Reusable geometry definition, placed occurrence and grouped occurrences. Do not confuse definition identity with placement. |
+| Parameter | An independent editable input, or an explicitly named dependent expression. Derived arithmetic normally stays associative without a new input name. |
+| Units | Canonical geometry is mm and degrees; declared unit intent and dimensional consistency are validated. |
+| Datum / anchor | Select the geometric reference that remains fixed under placement and supported parameter edits. |
+| IR | Immutable backend-neutral intent and typed dependencies; JSON is an inspection representation, not the native protocol. |
+| Measurement | An independent observed result, not a second copy of the input or an assumed success. |
+
+## Development implications
+
+- Preserve user-facing modeling semantics and the public contract.
+- Keep symbolic dependency intent until the responsible layer resolves it;
+  an explicit numeric snapshot is not a native associative edit.
+- Prefer local shape operations before positioning and combining when
+  modeling intent allows; do not infer native topology from frontend names.
+- Test the public intent, neutral representation and native realization at
+  their respective boundaries. Avoid proving the translator with its own
+  output as the expected value.
+
+Next read the [architecture orientation](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b29278723014aaa49770007cd24e77b1e1189d6d/docs/dhf/architecture/orientation.md) for ownership and
+dependency direction, then the [developer workflow](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b29278723014aaa49770007cd24e77b1e1189d6d/docs/dhf/architecture/development.md).
+This orientation is not a second public API specification; use the
+current [model authoring guide](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b29278723014aaa49770007cd24e77b1e1189d6d/model-authoring.md),
+[API](https://github.com/brainboxemb/lib.py.cad.cbpf/tree/b29278723014aaa49770007cd24e77b1e1189d6d/api) and relevant formal contracts for exact behavior.

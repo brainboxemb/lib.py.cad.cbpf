@@ -1,0 +1,157 @@
+---
+title: "Model Authoring Guide"
+---
+
+# Model authoring — for people and agents
+
+**Version:** S58 (change 0082). Use this guide with the matching qualified snapshot. S29–S48 automatically name public derived assignments; S49 and later use independent input declarations. Direct applied-source patterns require S58 or later.
+
+## Structure of a Forge model file
+
+1. Import the public Forge API for the selected snapshot.
+2. Declare independent dimensions and fixed constants.
+3. Calculate derived geometry using symbolic arithmetic or supported cadmath.
+4. Construct shapes, sketches and features, then compose them.
+5. Keep composing the same body variable. Forge automatically collects the final unconsumed geometry roots; a variable called `model` is not required. Use an explicit selected `model` only when intentionally choosing a root or a function/component entry point.
+
+```python
+from forge import Axis, Box, Cylinder, Sphere
+
+size_mm = 50
+sphere_radius_mm = size_mm / 1.5
+bore_radius_mm = size_mm / 3
+
+body = Sphere(r=sphere_radius_mm, name="CsgCube") & Box(
+    size_mm, size_mm, size_mm
+)
+hole_x = Cylinder(r=bore_radius_mm, h=size_mm, axis=Axis.X)
+hole_y = Cylinder(r=bore_radius_mm, h=size_mm, axis=Axis.Y)
+hole_z = Cylinder(r=bore_radius_mm, h=size_mm, axis=Axis.Z)
+body = body - (hole_x + hole_y + hole_z)
+```
+
+Only size_mm is published. The radius expressions are associative, not separately named inputs.
+
+## Parameter and Python rules
+
+| Form | Meaning |
+| --- | --- |
+| size_mm = 50 | Automatic input if reachable from geometry |
+| radius_mm = size_mm / 2 | Symbolic derived expression, no new name |
+| radius_mm = Parameter("radius_mm", size_mm / 2) | Explicit named dependent parameter |
+| PITCH_MM = 100 | Fixed unit-bearing literal, not a native input |
+| CLEARANCE = 2 | Ordinary fixed Python constant |
+| _count = 3 | Ordinary internal Python variable |
+| _radius = size_mm / 2 | Internal symbolic expression, still associative |
+| _count = num(size_mm / 2) | Concrete Python snapshot; not associative at that use |
+
+Use suffixes mm/cm/m/in/ft and deg/rad for explicit unit intent, count/ratio for unitless intent; unsuffixed parameters infer units from use. Geometry uses canonical mm and degrees. Do not call float/int or use symbolic values directly in Python control flow; num() is explicit and may make geometry non-associative. A public assignment of a plain numeric result (including num()) creates an independent input, so keep build-only results local/private. Native parameter changes do not rerun Python loops or branches; use qualified native patterns for variable instance counts.
+
+## Function and component roots
+
+```python
+from forge import Box
+
+def plate(width_mm=60, thickness_mm=10):
+    depth_mm = width_mm / 2
+    return Box(width_mm, depth_mm, thickness_mm)
+
+model = plate()
+```
+
+Only a directly selected local plain function has automatic argument binding. Helpers and local assignments are ordinary Python; passed expressions retain dependencies. Ordinary imports/programmatic construction require explicit Parameter.
+
+```python
+from forge import Box, component
+
+@component
+class Plate:
+    def __init__(self, width_mm=60, thickness_mm=10):
+        self.width_mm = width_mm
+        self.thickness_mm = thickness_mm
+
+    def build(self):
+        return Box(self.width_mm, self.width_mm / 2, self.thickness_mm)
+
+model = Plate()
+```
+
+Selected standalone component public numeric inputs may publish; nested defaults stay fixed unless explicitly published, while passed parent expressions remain linked. Do not invent automatic child publication.
+
+## Before selecting API commands
+
+Forge loads trusted Python source, parses and preprocesses eligible declarations, executes once to build frontend objects and a backend-neutral IR, resolves reachable parameters and units, then the Forge engine translates to backend commands and executes them. The backend owns native topology and command vocabulary. Author Forge calls, not raw SolidCraft JSON or guessed native IDs. Inspect the selected snapshot's API reference/cheatsheet for signatures, placement, supported operations and native evidence; do not infer support from a newer snapshot. Keep booleans explicit with parentheses; distinguish relative move from absolute at; use the qualified sketch/extrusion and reference contracts. Validate the generated model by compiling/loading, examining IR and parameter names, then running native geometry and save/reopen/edit checks where available. Do not claim qualification from schema or stub alone.
+
+## Profiles versus material operations
+
+A slot is a closed planar profile, not an automatic subtractive feature. To make a physical slot, use a sketch on an existing body and subtract the extrusion. A standalone positive extrusion is valid for a matching key or an independent Boolean tool, so it is not an error or warning. Through-all requires a target. Public slot examples use real cutouts; standalone extrusions are retained as analytic verification fixtures.
+
+## Parametric mounting rail (S51)
+
+The mounting rail uses a fixed start anchor, a single length_mm input and three native sketch patterns. Count expressions derive from the last complete opening, not from the number of complete repeat units. See the mounting_rail_m8 example. No Python loop creates hole copies.
+
+## Native Hole primitives
+
+Apply a placed Hole using +, not -. For example `body = body + Hole(r=4).on(body.top)`. The Hole family is target-dependent, not a standalone solid. Use d or r, not both; recesses also accept diameter or radius. Keep the placed Hole in a variable when you want to repeat it. Pass it directly to the body pattern after application; no named feature context is required. Cardinal face intent is resolved on the actual receiver by the backend; ambiguous or unsupported local frames fail explicitly. Use solid subtraction for cutting with a Cylinder or extruded tool.
+
+## Repeat an applied operation, not a body
+
+```python
+from forge import Anchor, Box, Hole, half
+
+length_mm = 100
+width_mm = 60
+thickness_mm = 10
+hole_diameter_mm = 8
+hole_spacing_x_mm = 70
+hole_spacing_y_mm = 30
+
+plate = Box(length_mm, width_mm, thickness_mm, anchor=Anchor.BOTTOM)
+hole = Hole(d=hole_diameter_mm, through_all=True).on(
+    plate.top,
+    x=-half(hole_spacing_x_mm),
+    y=-half(hole_spacing_y_mm),
+)
+plate = plate + hole
+plate = plate.rectangular_pattern(
+    hole,
+    count=(2, 2),
+    spacing=(hole_spacing_x_mm, hole_spacing_y_mm),
+)
+```
+
+The original is included in the counts. Use the same exact placed Hole or previously
+applied cut tool, not a newly created equal object. For a sketch cut, keep the
+extrusion in a variable, subtract it, then pass that variable to the pattern.
+Without a source argument, the pattern copies the entire body. A pattern must
+resolve to exactly one applied cut of the receiver's current Hole/Boolean history.
+References across other modifiers or copied bodies and multiple source groups
+are not qualified by this step. The native backend owns the
+actual feature identity. The optional feature() context is for explicit named
+history; future suppression/configuration and component export are separate
+capabilities, not prerequisites for a pattern.
+
+
+For a vent, author one rectangle in the exact receiver's face sketch, not a
+grid of duplicate rectangles when a native history pattern is desired:
+
+```python
+from forge import Anchor, Box, Faces, Rectangle2D, Sketch
+
+plate = Box(120, 80, 4, anchor=Anchor.BOTTOM + Anchor.LEFT + Anchor.FRONT)
+with Sketch("Vent", plane=plate.face(Faces.TOP)) as sketch:
+    Rectangle2D(6, 14).move(x=21, y=19)
+
+vent_cut = sketch.extrude(through_all=True)
+plate = plate - vent_cut
+plate = plate.rectangular_pattern(vent_cut, count=(6, 3), spacing=(16, 22))
+```
+
+This is one source cut followed by one native pattern. The face sketch uses
+the native attachment frame, not an automatically centered face origin.
+For this corner-anchored, unrotated plate on SolidCraft, the top sketch uses
+the XY origin at the plate corner. Use positive offsets from that origin;
+do not subtract half the plate dimensions. Other face orientations and
+backend frames must be verified independently. A sketch pattern is a
+separate useful operation when repeating planar geometry is actually intended.
+

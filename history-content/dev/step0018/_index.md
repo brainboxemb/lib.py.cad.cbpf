@@ -1,0 +1,2130 @@
+---
+title: "step0018"
+sidebar:
+  exclude: true
+---
+
+[History overview](../)
+
+Qualification: **passed**
+
+Qualified source: `08685dfe9014e1661b47fbc77018fd8606fd74ae`
+
+[Step design and README](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/08685dfe9014e1661b47fbc77018fd8606fd74ae/step0018/README.md)
+
+[Design log](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/08685dfe9014e1661b47fbc77018fd8606fd74ae/step0018/design-log.md)
+
+## Model results
+
+### Single box
+
+[![Single box — native preview](https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/single_box/preview.png)](https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/single_box/preview.png)
+
+Geometry verification: **passed**. Volume: 24000.0 mm³. Bodies: 1.
+
+[Model source](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/08685dfe9014e1661b47fbc77018fd8606fd74ae/step0018/examples/model.py) · [Native model](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/single_box/model.sc) · [Verification](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/single_box/verification.json) · [IR](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/single_box/ir.json) · [Execution](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/single_box/execution.json) · [Session log](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/single_box/session.md) · [Session JSON](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/single_box/session.json) · [Simulated execution](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/stub_single_box/execution.json)
+
+```python
+from forge import Box
+
+model = Box(60, 40, 10)
+```
+
+### Absolute box
+
+[![Absolute box — native preview](https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/absolute_box/preview.png)](https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/absolute_box/preview.png)
+
+Geometry verification: **passed**. Volume: 24000.0 mm³. Bodies: 1.
+
+[Model source](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/08685dfe9014e1661b47fbc77018fd8606fd74ae/step0018/examples/absolute_box/model.py) · [Native model](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/absolute_box/model.sc) · [Verification](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/absolute_box/verification.json) · [IR](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/absolute_box/ir.json) · [Execution](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/absolute_box/execution.json) · [Session log](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/absolute_box/session.md) · [Session JSON](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/absolute_box/session.json) · [Simulated execution](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/stub_absolute_box/execution.json)
+
+```python
+from forge import Anchor, Box
+
+model = Box(60, 40, 10, anchor=Anchor.BOTTOM).move(z=5).at(z=20)
+```
+
+### Absolute composite
+
+[![Absolute composite — native preview](https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/absolute_composite/preview.png)](https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/absolute_composite/preview.png)
+
+Geometry verification: **passed**. Volume: 8200.0 mm³. Bodies: 1.
+
+[Model source](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/08685dfe9014e1661b47fbc77018fd8606fd74ae/step0018/examples/absolute_composite/model.py) · [Native model](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/absolute_composite/model.sc) · [Verification](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/absolute_composite/verification.json) · [IR](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/absolute_composite/ir.json) · [Execution](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/absolute_composite/execution.json) · [Session log](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/absolute_composite/session.md) · [Session JSON](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/absolute_composite/session.json) · [Simulated execution](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/stub_absolute_composite/execution.json)
+
+```python
+from forge import Anchor, Box
+
+a = Box(30, 30, 5, anchor=Anchor.BOTTOM).at(z=-2.5)
+b = Box(20, 20, 8).move(z=6.5)
+c = Box(10, 10, 5).move(z=13)
+model = (a + (b + c)).at(x=12, z=20)
+```
+
+### Absolute sphere
+
+[![Absolute sphere — native preview](https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/absolute_sphere/preview.png)](https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/absolute_sphere/preview.png)
+
+Geometry verification: **passed**. Volume: 4188.790204786391 mm³. Bodies: 1.
+
+[Model source](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/08685dfe9014e1661b47fbc77018fd8606fd74ae/step0018/examples/absolute_sphere/model.py) · [Native model](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/absolute_sphere/model.sc) · [Verification](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/absolute_sphere/verification.json) · [IR](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/absolute_sphere/ir.json) · [Execution](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/absolute_sphere/execution.json) · [Session log](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/absolute_sphere/session.md) · [Session JSON](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/absolute_sphere/session.json) · [Simulated execution](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/stub_absolute_sphere/execution.json)
+
+```python
+from forge import Anchor, Sphere
+
+model = Sphere(10, anchor=Anchor.BOTTOM).at(5, 6, 20, anchor=Anchor.TOP)
+```
+
+### Align top
+
+[![Align top — native preview](https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/align_top/preview.png)](https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/align_top/preview.png)
+
+Geometry verification: **passed**. Volume: 16000.0 mm³. Bodies: 1.
+
+[Model source](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/08685dfe9014e1661b47fbc77018fd8606fd74ae/step0018/examples/align_top/model.py) · [Native model](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/align_top/model.sc) · [Verification](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/align_top/verification.json) · [IR](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/align_top/ir.json) · [Execution](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/align_top/execution.json) · [Session log](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/align_top/session.md) · [Session JSON](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/align_top/session.json) · [Simulated execution](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/stub_align_top/execution.json)
+
+```python
+from forge import Box
+
+a = Box(60, 40, 10)
+b = Box(20, 40, 20).move(x=40, y=5)
+model = b.align(a.top, b.top)
+```
+
+### Anchor corner
+
+[![Anchor corner — native preview](https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/anchor_corner/preview.png)](https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/anchor_corner/preview.png)
+
+Geometry verification: **passed**. Volume: 24000.0 mm³. Bodies: 1.
+
+[Model source](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/08685dfe9014e1661b47fbc77018fd8606fd74ae/step0018/examples/anchor_corner/model.py) · [Native model](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/anchor_corner/model.sc) · [Verification](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/anchor_corner/verification.json) · [IR](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/anchor_corner/ir.json) · [Execution](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/anchor_corner/execution.json) · [Session log](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/anchor_corner/session.md) · [Session JSON](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/anchor_corner/session.json) · [Simulated execution](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/stub_anchor_corner/execution.json)
+
+```python
+from forge import Anchor, Box
+
+model = Box(60, 40, 10, anchor=Anchor.FRONT_BOTTOM_LEFT)
+```
+
+### Anchored cylinder
+
+[![Anchored cylinder — native preview](https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/anchored_cylinder/preview.png)](https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/anchored_cylinder/preview.png)
+
+Geometry verification: **passed**. Volume: 1570.7963267948965 mm³. Bodies: 1.
+
+[Model source](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/08685dfe9014e1661b47fbc77018fd8606fd74ae/step0018/examples/anchored_cylinder/model.py) · [Native model](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/anchored_cylinder/model.sc) · [Verification](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/anchored_cylinder/verification.json) · [IR](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/anchored_cylinder/ir.json) · [Execution](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/anchored_cylinder/execution.json) · [Session log](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/anchored_cylinder/session.md) · [Session JSON](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/anchored_cylinder/session.json) · [Simulated execution](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/stub_anchored_cylinder/execution.json)
+
+```python
+from forge import Anchor, Axis, Cylinder
+
+model = Cylinder(d=10, h=20, axis=Axis.X, anchor=Anchor.BOTTOM)
+```
+
+### Attach cut
+
+[![Attach cut — native preview](https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/attach_cut/preview.png)](https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/attach_cut/preview.png)
+
+Geometry verification: **passed**. Volume: 23497.34517542563 mm³. Bodies: 1.
+
+[Model source](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/08685dfe9014e1661b47fbc77018fd8606fd74ae/step0018/examples/attach_cut/model.py) · [Native model](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/attach_cut/model.sc) · [Verification](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/attach_cut/verification.json) · [IR](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/attach_cut/ir.json) · [Execution](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/attach_cut/execution.json) · [Session log](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/attach_cut/session.md) · [Session JSON](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/attach_cut/session.json) · [Simulated execution](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/stub_attach_cut/execution.json)
+
+```python
+from forge import Box, Cylinder
+
+box = Box(60, 40, 10)
+cutter = Cylinder(d=8, h=30)
+model = box - cutter.attach(box.top, cutter.center)
+```
+
+### Attach side
+
+[![Attach side — native preview](https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/attach_side/preview.png)](https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/attach_side/preview.png)
+
+Geometry verification: **passed**. Volume: 25005.309649148734 mm³. Bodies: 1.
+
+[Model source](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/08685dfe9014e1661b47fbc77018fd8606fd74ae/step0018/examples/attach_side/model.py) · [Native model](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/attach_side/model.sc) · [Verification](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/attach_side/verification.json) · [IR](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/attach_side/ir.json) · [Execution](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/attach_side/execution.json) · [Session log](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/attach_side/session.md) · [Session JSON](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/attach_side/session.json) · [Simulated execution](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/stub_attach_side/execution.json)
+
+```python
+from forge import Box, Cylinder
+
+box = Box(60, 40, 10)
+cyl = Cylinder(d=8, h=20)
+model = box + cyl.attach(box.right, cyl.bottom)
+```
+
+### Attach top
+
+[![Attach top — native preview](https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/attach_top/preview.png)](https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/attach_top/preview.png)
+
+Geometry verification: **passed**. Volume: 25570.796326794894 mm³. Bodies: 1.
+
+[Model source](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/08685dfe9014e1661b47fbc77018fd8606fd74ae/step0018/examples/attach_top/model.py) · [Native model](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/attach_top/model.sc) · [Verification](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/attach_top/verification.json) · [IR](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/attach_top/ir.json) · [Execution](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/attach_top/execution.json) · [Session log](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/attach_top/session.md) · [Session JSON](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/attach_top/session.json) · [Simulated execution](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/stub_attach_top/execution.json)
+
+```python
+from forge import Anchor, Axis, Box, Cylinder
+
+box = Box(60, 40, 10, anchor=Anchor.BOTTOM).at(x=3, y=4)
+cyl = Cylinder(d=10, h=20, axis=Axis.X)
+model = box + cyl.attach(box.top, cyl.bottom)
+```
+
+### Component context
+
+[![Component context — native preview](https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/component_context/preview.png)](https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/component_context/preview.png)
+
+Geometry verification: **passed**. Bodies: 3.
+
+[Model source](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/08685dfe9014e1661b47fbc77018fd8606fd74ae/step0018/examples/component_context/model.py) · [Native model](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/component_context/model.sc) · [Verification](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/component_context/verification.json) · [IR](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/component_context/ir.json) · [Execution](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/component_context/execution.json) · [Session JSON](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/component_context/session.json) · [Simulated execution](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/stub_component_context/execution.json)
+
+```python
+from forge import Box, Component, Cylinder
+
+with Component("Bracket"):
+    Box(60, 40, 10)
+    Cylinder(d=10, h=20).move(x=45)
+
+Box(10, 10, 10).move(x=-50)
+```
+
+#### Logging
+
+- [20261201-122318/diagnostics.json](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/component_context/logs/20261201-122318/diagnostics.json)
+- [20261201-122318/forge.log](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/component_context/logs/20261201-122318/forge.log)
+- [20261201-122318/solidcraft/backend.json](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/component_context/logs/20261201-122318/solidcraft/backend.json)
+- [20261201-122318/solidcraft/session.json](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/component_context/logs/20261201-122318/solidcraft/session.json)
+- [20261201-122318/solidcraft/stderr.log](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/component_context/logs/20261201-122318/solidcraft/stderr.log)
+
+### Component decorator
+
+[![Component decorator — native preview](https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/component_decorator/preview.png)](https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/component_decorator/preview.png)
+
+Geometry verification: **passed**. Bodies: 3.
+
+[Model source](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/08685dfe9014e1661b47fbc77018fd8606fd74ae/step0018/examples/component_decorator/model.py) · [Native model](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/component_decorator/model.sc) · [Verification](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/component_decorator/verification.json) · [IR](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/component_decorator/ir.json) · [Execution](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/component_decorator/execution.json) · [Session JSON](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/component_decorator/session.json) · [Simulated execution](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/stub_component_decorator/execution.json)
+
+```python
+from forge import Box, Cylinder, component
+
+
+@component
+class Bracket:
+    def build(self):
+        Box(60, 40, 10)
+        Cylinder(d=10, h=20).move(x=45)
+
+
+Bracket()
+Box(10, 10, 10).move(x=-50)
+```
+
+#### Logging
+
+- [20261201-122319/diagnostics.json](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/component_decorator/logs/20261201-122319/diagnostics.json)
+- [20261201-122319/forge.log](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/component_decorator/logs/20261201-122319/forge.log)
+- [20261201-122319/solidcraft/backend.json](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/component_decorator/logs/20261201-122319/solidcraft/backend.json)
+- [20261201-122319/solidcraft/session.json](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/component_decorator/logs/20261201-122319/solidcraft/session.json)
+- [20261201-122319/solidcraft/stderr.log](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/component_decorator/logs/20261201-122319/solidcraft/stderr.log)
+
+### Component siblings
+
+[![Component siblings — native preview](https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/component_siblings/preview.png)](https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/component_siblings/preview.png)
+
+Geometry verification: **passed**. Bodies: 2.
+
+[Model source](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/08685dfe9014e1661b47fbc77018fd8606fd74ae/step0018/examples/component_siblings/model.py) · [Native model](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/component_siblings/model.sc) · [Verification](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/component_siblings/verification.json) · [IR](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/component_siblings/ir.json) · [Execution](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/component_siblings/execution.json) · [Session JSON](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/component_siblings/session.json)
+
+```python
+from forge import Box, Component, Cylinder, Rectangle2D
+
+with Component("Plate"):
+    Box(40, 20, 10) - Cylinder(d=10, h=20)
+
+with Component("Pad"):
+    Rectangle2D(10, 10).extrude(6)
+```
+
+#### Logging
+
+- [20261201-122319/diagnostics.json](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/component_siblings/logs/20261201-122319/diagnostics.json)
+- [20261201-122319/forge.log](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/component_siblings/logs/20261201-122319/forge.log)
+- [20261201-122319/solidcraft/backend.json](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/component_siblings/logs/20261201-122319/solidcraft/backend.json)
+- [20261201-122319/solidcraft/session.json](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/component_siblings/logs/20261201-122319/solidcraft/session.json)
+- [20261201-122319/solidcraft/stderr.log](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/component_siblings/logs/20261201-122319/solidcraft/stderr.log)
+
+### Composite intersect
+
+[![Composite intersect — native preview](https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/composite_intersect/preview.png)](https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/composite_intersect/preview.png)
+
+Geometry verification: **passed**. Volume: 6000.0 mm³. Bodies: 1.
+
+[Model source](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/08685dfe9014e1661b47fbc77018fd8606fd74ae/step0018/examples/composite_intersect/model.py) · [Native model](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/composite_intersect/model.sc) · [Verification](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/composite_intersect/verification.json) · [IR](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/composite_intersect/ir.json) · [Execution](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/composite_intersect/execution.json) · [Session log](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/composite_intersect/session.md) · [Session JSON](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/composite_intersect/session.json) · [Simulated execution](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/stub_composite_intersect/execution.json)
+
+```python
+from forge import Box
+
+a = Box(60, 40, 10)
+b = Box(20, 20, 20).move(x=-5)
+c = Box(20, 20, 20).move(x=5)
+model = a & (b + c)
+```
+
+### Containing intersect
+
+[![Containing intersect — native preview](https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/containing_intersect/preview.png)](https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/containing_intersect/preview.png)
+
+Geometry verification: **passed**. Volume: 24000.0 mm³. Bodies: 1.
+
+[Model source](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/08685dfe9014e1661b47fbc77018fd8606fd74ae/step0018/examples/containing_intersect/model.py) · [Native model](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/containing_intersect/model.sc) · [Verification](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/containing_intersect/verification.json) · [IR](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/containing_intersect/ir.json) · [Execution](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/containing_intersect/execution.json) · [Session log](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/containing_intersect/session.md) · [Session JSON](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/containing_intersect/session.json) · [Simulated execution](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/stub_containing_intersect/execution.json)
+
+```python
+from forge import Box
+
+a = Box(60, 40, 10)
+b = Box(100, 100, 100)
+model = a & b
+```
+
+### Curved intersect
+
+[![Curved intersect — native preview](https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/curved_intersect/preview.png)](https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/curved_intersect/preview.png)
+
+Geometry verification: **passed**. Volume: 2879.7932657906445 mm³. Bodies: 1.
+
+[Model source](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/08685dfe9014e1661b47fbc77018fd8606fd74ae/step0018/examples/curved_intersect/model.py) · [Native model](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/curved_intersect/model.sc) · [Verification](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/curved_intersect/verification.json) · [IR](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/curved_intersect/ir.json) · [Execution](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/curved_intersect/execution.json) · [Session log](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/curved_intersect/session.md) · [Session JSON](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/curved_intersect/session.json) · [Simulated execution](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/stub_curved_intersect/execution.json)
+
+```python
+from forge import Cylinder, Sphere
+
+model = Cylinder(d=30, h=10) & Sphere(10)
+```
+
+### Cut
+
+[![Cut — native preview](https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/cut/preview.png)](https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/cut/preview.png)
+
+Geometry verification: **passed**. Volume: 22000.0 mm³. Bodies: 1.
+
+[Model source](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/08685dfe9014e1661b47fbc77018fd8606fd74ae/step0018/examples/cut/model.py) · [Native model](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/cut/model.sc) · [Verification](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/cut/verification.json) · [IR](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/cut/ir.json) · [Execution](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/cut/execution.json) · [Session log](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/cut/session.md) · [Session JSON](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/cut/session.json) · [Simulated execution](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/stub_cut/execution.json)
+
+```python
+from forge import Box
+
+a = Box(60, 40, 10)
+b = Box(20, 10, 20)
+model = a - b
+```
+
+### Cylinder arbitrary
+
+[![Cylinder arbitrary — native preview](https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/cylinder_arbitrary/preview.png)](https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/cylinder_arbitrary/preview.png)
+
+Geometry verification: **passed**. Volume: 1570.796326794897 mm³. Bodies: 1.
+
+[Model source](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/08685dfe9014e1661b47fbc77018fd8606fd74ae/step0018/examples/cylinder_arbitrary/model.py) · [Native model](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/cylinder_arbitrary/model.sc) · [Verification](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/cylinder_arbitrary/verification.json) · [IR](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/cylinder_arbitrary/ir.json) · [Execution](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/cylinder_arbitrary/execution.json) · [Session log](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/cylinder_arbitrary/session.md) · [Session JSON](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/cylinder_arbitrary/session.json) · [Simulated execution](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/stub_cylinder_arbitrary/execution.json)
+
+```python
+from forge import Cylinder, Vector
+
+model = Cylinder(d=10, h=20, axis=Vector(1, 2, 3))
+```
+
+### Cylinder diagonal
+
+[![Cylinder diagonal — native preview](https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/cylinder_diagonal/preview.png)](https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/cylinder_diagonal/preview.png)
+
+Geometry verification: **passed**. Volume: 1570.796326794897 mm³. Bodies: 1.
+
+[Model source](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/08685dfe9014e1661b47fbc77018fd8606fd74ae/step0018/examples/cylinder_diagonal/model.py) · [Native model](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/cylinder_diagonal/model.sc) · [Verification](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/cylinder_diagonal/verification.json) · [IR](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/cylinder_diagonal/ir.json) · [Execution](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/cylinder_diagonal/execution.json) · [Session log](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/cylinder_diagonal/session.md) · [Session JSON](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/cylinder_diagonal/session.json) · [Simulated execution](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/stub_cylinder_diagonal/execution.json)
+
+```python
+from forge import Cylinder, Vector
+
+model = Cylinder(d=10, h=20, axis=Vector(1, 1, 0))
+```
+
+### Cylinder negative
+
+[![Cylinder negative — native preview](https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/cylinder_negative/preview.png)](https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/cylinder_negative/preview.png)
+
+Geometry verification: **passed**. Volume: 1570.7963267948962 mm³. Bodies: 1.
+
+[Model source](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/08685dfe9014e1661b47fbc77018fd8606fd74ae/step0018/examples/cylinder_negative/model.py) · [Native model](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/cylinder_negative/model.sc) · [Verification](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/cylinder_negative/verification.json) · [IR](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/cylinder_negative/ir.json) · [Execution](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/cylinder_negative/execution.json) · [Session log](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/cylinder_negative/session.md) · [Session JSON](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/cylinder_negative/session.json) · [Simulated execution](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/stub_cylinder_negative/execution.json)
+
+```python
+from forge import Cylinder, Vector
+
+model = Cylinder(d=10, h=20, axis=Vector(0, 0, -1))
+```
+
+### Cylinder scaled
+
+[![Cylinder scaled — native preview](https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/cylinder_scaled/preview.png)](https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/cylinder_scaled/preview.png)
+
+Geometry verification: **passed**. Volume: 1570.796326794897 mm³. Bodies: 1.
+
+[Model source](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/08685dfe9014e1661b47fbc77018fd8606fd74ae/step0018/examples/cylinder_scaled/model.py) · [Native model](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/cylinder_scaled/model.sc) · [Verification](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/cylinder_scaled/verification.json) · [IR](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/cylinder_scaled/ir.json) · [Execution](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/cylinder_scaled/execution.json) · [Session log](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/cylinder_scaled/session.md) · [Session JSON](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/cylinder_scaled/session.json) · [Simulated execution](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/stub_cylinder_scaled/execution.json)
+
+```python
+from forge import Cylinder, Vector
+
+model = Cylinder(d=10, h=20, axis=Vector(2, 2, 0))
+```
+
+### Cylinder x
+
+[![Cylinder x — native preview](https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/cylinder_x/preview.png)](https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/cylinder_x/preview.png)
+
+Geometry verification: **passed**. Volume: 1570.7963267948962 mm³. Bodies: 1.
+
+[Model source](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/08685dfe9014e1661b47fbc77018fd8606fd74ae/step0018/examples/cylinder_x/model.py) · [Native model](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/cylinder_x/model.sc) · [Verification](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/cylinder_x/verification.json) · [IR](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/cylinder_x/ir.json) · [Execution](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/cylinder_x/execution.json) · [Session log](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/cylinder_x/session.md) · [Session JSON](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/cylinder_x/session.json) · [Simulated execution](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/stub_cylinder_x/execution.json)
+
+```python
+from forge import Axis, Cylinder
+
+model = Cylinder(d=10, h=20, axis=Axis.X)
+```
+
+### Cylinder y
+
+[![Cylinder y — native preview](https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/cylinder_y/preview.png)](https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/cylinder_y/preview.png)
+
+Geometry verification: **passed**. Volume: 1570.7963267948962 mm³. Bodies: 1.
+
+[Model source](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/08685dfe9014e1661b47fbc77018fd8606fd74ae/step0018/examples/cylinder_y/model.py) · [Native model](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/cylinder_y/model.sc) · [Verification](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/cylinder_y/verification.json) · [IR](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/cylinder_y/ir.json) · [Execution](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/cylinder_y/execution.json) · [Session log](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/cylinder_y/session.md) · [Session JSON](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/cylinder_y/session.json) · [Simulated execution](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/stub_cylinder_y/execution.json)
+
+```python
+from forge import Axis, Cylinder
+
+model = Cylinder(d=10, h=20, axis=Axis.Y)
+```
+
+### Cylinder z
+
+[![Cylinder z — native preview](https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/cylinder_z/preview.png)](https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/cylinder_z/preview.png)
+
+Geometry verification: **passed**. Volume: 1570.7963267948958 mm³. Bodies: 1.
+
+[Model source](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/08685dfe9014e1661b47fbc77018fd8606fd74ae/step0018/examples/cylinder_z/model.py) · [Native model](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/cylinder_z/model.sc) · [Verification](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/cylinder_z/verification.json) · [IR](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/cylinder_z/ir.json) · [Execution](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/cylinder_z/execution.json) · [Session log](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/cylinder_z/session.md) · [Session JSON](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/cylinder_z/session.json) · [Simulated execution](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/stub_cylinder_z/execution.json)
+
+```python
+from forge import Cylinder
+
+model = Cylinder(d=10, h=20)
+```
+
+### Extrude cut
+
+[![Extrude cut — native preview](https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/extrude_cut/preview.png)](https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/extrude_cut/preview.png)
+
+Geometry verification: **passed**.
+
+[Model source](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/08685dfe9014e1661b47fbc77018fd8606fd74ae/step0018/examples/extrude_cut/model.py) · [Native model](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/extrude_cut/model.sc) · [Verification](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/extrude_cut/verification.json) · [IR](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/extrude_cut/ir.json) · [Execution](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/extrude_cut/execution.json) · [Session JSON](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/extrude_cut/session.json) · [Simulated execution](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/stub_extrude_cut/execution.json)
+
+```python
+from forge import Circle2D, Rectangle2D
+
+model = (Rectangle2D(60, 40) - Circle2D(d=20)).extrude(40)
+```
+
+### Extrude intersection
+
+[![Extrude intersection — native preview](https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/extrude_intersection/preview.png)](https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/extrude_intersection/preview.png)
+
+Geometry verification: **passed**.
+
+[Model source](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/08685dfe9014e1661b47fbc77018fd8606fd74ae/step0018/examples/extrude_intersection/model.py) · [Native model](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/extrude_intersection/model.sc) · [Verification](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/extrude_intersection/verification.json) · [IR](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/extrude_intersection/ir.json) · [Execution](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/extrude_intersection/execution.json) · [Session JSON](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/extrude_intersection/session.json) · [Simulated execution](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/stub_extrude_intersection/execution.json)
+
+```python
+from forge import Circle2D, Rectangle2D
+
+model = (Rectangle2D(60, 40) & Circle2D(d=20)).extrude(40)
+```
+
+### Extrude interval
+
+[![Extrude interval — native preview](https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/extrude_interval/preview.png)](https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/extrude_interval/preview.png)
+
+Geometry verification: **passed**.
+
+[Model source](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/08685dfe9014e1661b47fbc77018fd8606fd74ae/step0018/examples/extrude_interval/model.py) · [Native model](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/extrude_interval/model.sc) · [Verification](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/extrude_interval/verification.json) · [IR](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/extrude_interval/ir.json) · [Execution](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/extrude_interval/execution.json) · [Session JSON](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/extrude_interval/session.json) · [Simulated execution](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/stub_extrude_interval/execution.json)
+
+```python
+from forge import Rectangle2D
+
+model = Rectangle2D(60, 40).extrude((-10, 30))
+```
+
+### Extrude negative
+
+[![Extrude negative — native preview](https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/extrude_negative/preview.png)](https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/extrude_negative/preview.png)
+
+Geometry verification: **passed**.
+
+[Model source](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/08685dfe9014e1661b47fbc77018fd8606fd74ae/step0018/examples/extrude_negative/model.py) · [Native model](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/extrude_negative/model.sc) · [Verification](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/extrude_negative/verification.json) · [IR](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/extrude_negative/ir.json) · [Execution](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/extrude_negative/execution.json) · [Session JSON](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/extrude_negative/session.json) · [Simulated execution](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/stub_extrude_negative/execution.json)
+
+```python
+from forge import Rectangle2D
+
+model = Rectangle2D(60, 40).extrude(-40)
+```
+
+### Extrude positive
+
+[![Extrude positive — native preview](https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/extrude_positive/preview.png)](https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/extrude_positive/preview.png)
+
+Geometry verification: **passed**.
+
+[Model source](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/08685dfe9014e1661b47fbc77018fd8606fd74ae/step0018/examples/extrude_positive/model.py) · [Native model](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/extrude_positive/model.sc) · [Verification](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/extrude_positive/verification.json) · [IR](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/extrude_positive/ir.json) · [Execution](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/extrude_positive/execution.json) · [Session JSON](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/extrude_positive/session.json) · [Simulated execution](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/stub_extrude_positive/execution.json)
+
+```python
+from forge import Rectangle2D
+
+model = Rectangle2D(60, 40).extrude(40)
+```
+
+### Extrude symmetric
+
+[![Extrude symmetric — native preview](https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/extrude_symmetric/preview.png)](https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/extrude_symmetric/preview.png)
+
+Geometry verification: **passed**.
+
+[Model source](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/08685dfe9014e1661b47fbc77018fd8606fd74ae/step0018/examples/extrude_symmetric/model.py) · [Native model](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/extrude_symmetric/model.sc) · [Verification](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/extrude_symmetric/verification.json) · [IR](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/extrude_symmetric/ir.json) · [Execution](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/extrude_symmetric/execution.json) · [Session JSON](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/extrude_symmetric/session.json) · [Simulated execution](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/stub_extrude_symmetric/execution.json)
+
+```python
+from forge import Direction, Rectangle2D
+
+model = Rectangle2D(60, 40).extrude(40, dir=Direction.BOTH)
+```
+
+### Extrude tube
+
+[![Extrude tube — native preview](https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/extrude_tube/preview.png)](https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/extrude_tube/preview.png)
+
+Geometry verification: **passed**.
+
+[Model source](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/08685dfe9014e1661b47fbc77018fd8606fd74ae/step0018/examples/extrude_tube/model.py) · [Native model](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/extrude_tube/model.sc) · [Verification](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/extrude_tube/verification.json) · [IR](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/extrude_tube/ir.json) · [Execution](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/extrude_tube/execution.json) · [Session JSON](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/extrude_tube/session.json) · [Simulated execution](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/stub_extrude_tube/execution.json)
+
+```python
+from forge import Circle2D, Sketch
+
+with Sketch(name="Tube") as sketch:
+    Circle2D(d=10)
+    Circle2D(d=8)
+
+model = sketch.extrude(40)
+```
+
+### Extrude union
+
+[![Extrude union — native preview](https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/extrude_union/preview.png)](https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/extrude_union/preview.png)
+
+Geometry verification: **passed**.
+
+[Model source](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/08685dfe9014e1661b47fbc77018fd8606fd74ae/step0018/examples/extrude_union/model.py) · [Native model](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/extrude_union/model.sc) · [Verification](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/extrude_union/verification.json) · [IR](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/extrude_union/ir.json) · [Execution](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/extrude_union/execution.json) · [Session JSON](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/extrude_union/session.json) · [Simulated execution](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/stub_extrude_union/execution.json)
+
+```python
+from forge import Circle2D, Rectangle2D
+
+model = (Rectangle2D(60, 40) + Circle2D(d=20)).extrude(40)
+```
+
+### Extrude xz
+
+[![Extrude xz — native preview](https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/extrude_xz/preview.png)](https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/extrude_xz/preview.png)
+
+Geometry verification: **passed**.
+
+[Model source](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/08685dfe9014e1661b47fbc77018fd8606fd74ae/step0018/examples/extrude_xz/model.py) · [Native model](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/extrude_xz/model.sc) · [Verification](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/extrude_xz/verification.json) · [IR](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/extrude_xz/ir.json) · [Execution](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/extrude_xz/execution.json) · [Session JSON](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/extrude_xz/session.json) · [Simulated execution](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/stub_extrude_xz/execution.json)
+
+```python
+from forge import Plane, Rectangle2D, Sketch
+
+with Sketch(name="Side", plane=Plane.XZ) as sketch:
+    Rectangle2D(60, 40)
+
+model = sketch.extrude(40)
+```
+
+### Independent bodies
+
+[![Independent bodies — native preview](https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/independent_bodies/preview.png)](https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/independent_bodies/preview.png)
+
+Geometry verification: **passed**. Bodies: 2.
+
+[Model source](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/08685dfe9014e1661b47fbc77018fd8606fd74ae/step0018/examples/independent_bodies/model.py) · [Native model](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/independent_bodies/model.sc) · [Verification](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/independent_bodies/verification.json) · [IR](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/independent_bodies/ir.json) · [Execution](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/independent_bodies/execution.json) · [Session JSON](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/independent_bodies/session.json) · [Simulated execution](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/stub_independent_bodies/execution.json)
+
+```python
+from forge import Box
+
+base = Box(60, 40, 10)
+pin = Box(10, 10, 30).move(x=40)
+```
+
+#### Logging
+
+- [20261201-122324/diagnostics.json](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/independent_bodies/logs/20261201-122324/diagnostics.json)
+- [20261201-122324/forge.log](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/independent_bodies/logs/20261201-122324/forge.log)
+- [20261201-122324/solidcraft/backend.json](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/independent_bodies/logs/20261201-122324/solidcraft/backend.json)
+- [20261201-122324/solidcraft/session.json](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/independent_bodies/logs/20261201-122324/solidcraft/session.json)
+- [20261201-122324/solidcraft/stderr.log](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/independent_bodies/logs/20261201-122324/solidcraft/stderr.log)
+
+### Intersect
+
+[![Intersect — native preview](https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/intersect/preview.png)](https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/intersect/preview.png)
+
+Geometry verification: **passed**. Volume: 2000.0 mm³. Bodies: 1.
+
+[Model source](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/08685dfe9014e1661b47fbc77018fd8606fd74ae/step0018/examples/intersect/model.py) · [Native model](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/intersect/model.sc) · [Verification](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/intersect/verification.json) · [IR](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/intersect/ir.json) · [Execution](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/intersect/execution.json) · [Session log](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/intersect/session.md) · [Session JSON](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/intersect/session.json) · [Simulated execution](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/stub_intersect/execution.json)
+
+```python
+from forge import Box
+
+a = Box(60, 40, 10)
+b = Box(20, 10, 20)
+model = a & b
+```
+
+### Join
+
+[![Join — native preview](https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/join/preview.png)](https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/join/preview.png)
+
+Geometry verification: **passed**. Volume: 3700.0 mm³. Bodies: 1.
+
+[Model source](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/08685dfe9014e1661b47fbc77018fd8606fd74ae/step0018/examples/join/model.py) · [Native model](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/join/model.sc) · [Verification](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/join/verification.json) · [IR](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/join/ir.json) · [Execution](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/join/execution.json) · [Session log](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/join/session.md) · [Session JSON](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/join/session.json) · [Simulated execution](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/stub_join/execution.json)
+
+```python
+from forge import Box
+
+lower = Box(10, 10, 5)
+upper = Box(20, 20, 8).move(z=6.5)
+model = lower | upper
+```
+
+### Linked copy
+
+[![Linked copy — native preview](https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/linked_copy/preview.png)](https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/linked_copy/preview.png)
+
+Geometry verification: **passed**. Bodies: 3.
+
+[Model source](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/08685dfe9014e1661b47fbc77018fd8606fd74ae/step0018/examples/linked_copy/model.py) · [Native model](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/linked_copy/model.sc) · [Verification](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/linked_copy/verification.json) · [IR](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/linked_copy/ir.json) · [Execution](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/linked_copy/execution.json) · [Session JSON](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/linked_copy/session.json) · [Simulated execution](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/stub_linked_copy/execution.json)
+
+```python
+from forge import Box, Component
+
+with Component("Plate") as plate:
+    Box(60, 40, 10)
+
+second = plate.copy()
+third = second.copy()
+```
+
+#### Logging
+
+- [20261201-122320/diagnostics.json](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/linked_copy/logs/20261201-122320/diagnostics.json)
+- [20261201-122320/forge.log](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/linked_copy/logs/20261201-122320/forge.log)
+- [20261201-122320/solidcraft/backend.json](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/linked_copy/logs/20261201-122320/solidcraft/backend.json)
+- [20261201-122320/solidcraft/session.json](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/linked_copy/logs/20261201-122320/solidcraft/session.json)
+- [20261201-122320/solidcraft/stderr.log](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/linked_copy/logs/20261201-122320/solidcraft/stderr.log)
+
+### Move
+
+[![Move — native preview](https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/move/preview.png)](https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/move/preview.png)
+
+Geometry verification: **passed**. Volume: 500.0 mm³. Bodies: 1.
+
+[Model source](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/08685dfe9014e1661b47fbc77018fd8606fd74ae/step0018/examples/move/model.py) · [Native model](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/move/model.sc) · [Verification](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/move/verification.json) · [IR](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/move/ir.json) · [Execution](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/move/execution.json) · [Session log](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/move/session.md) · [Session JSON](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/move/session.json) · [Simulated execution](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/stub_move/execution.json)
+
+```python
+from forge import Box
+
+model = Box(10, 10, 5).move(x=3, y=-2, z=6.5)
+```
+
+### Move cut move
+
+[![Move cut move — native preview](https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/move_cut_move/preview.png)](https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/move_cut_move/preview.png)
+
+Geometry verification: **passed**. Volume: 24500.0 mm³. Bodies: 1.
+
+[Model source](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/08685dfe9014e1661b47fbc77018fd8606fd74ae/step0018/examples/move_cut_move/model.py) · [Native model](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/move_cut_move/model.sc) · [Verification](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/move_cut_move/verification.json) · [IR](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/move_cut_move/ir.json) · [Execution](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/move_cut_move/execution.json) · [Session log](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/move_cut_move/session.md) · [Session JSON](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/move_cut_move/session.json) · [Simulated execution](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/stub_move_cut_move/execution.json)
+
+```python
+from forge import Box
+
+a = Box(60, 40, 10)
+b = Box(20, 20, 5).move(z=7.5)
+body = (a + b).move(x=10)
+cutter = Box(10, 10, 30).at(x=10)
+model = (body - cutter).move(y=4)
+```
+
+### Moved composite tool
+
+[![Moved composite tool — native preview](https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/moved_composite_tool/preview.png)](https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/moved_composite_tool/preview.png)
+
+Geometry verification: **passed**. Volume: 6000.0 mm³. Bodies: 1.
+
+[Model source](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/08685dfe9014e1661b47fbc77018fd8606fd74ae/step0018/examples/moved_composite_tool/model.py) · [Native model](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/moved_composite_tool/model.sc) · [Verification](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/moved_composite_tool/verification.json) · [IR](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/moved_composite_tool/ir.json) · [Execution](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/moved_composite_tool/execution.json) · [Session log](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/moved_composite_tool/session.md) · [Session JSON](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/moved_composite_tool/session.json) · [Simulated execution](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/stub_moved_composite_tool/execution.json)
+
+```python
+from forge import Box
+
+a = Box(60, 40, 10)
+b = Box(20, 20, 20).move(x=-5)
+c = Box(20, 20, 20).move(x=5)
+model = a & (b + c).move(x=5)
+```
+
+### Moved cut
+
+[![Moved cut — native preview](https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/moved_cut/preview.png)](https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/moved_cut/preview.png)
+
+Geometry verification: **passed**. Volume: 22000.0 mm³. Bodies: 1.
+
+[Model source](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/08685dfe9014e1661b47fbc77018fd8606fd74ae/step0018/examples/moved_cut/model.py) · [Native model](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/moved_cut/model.sc) · [Verification](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/moved_cut/verification.json) · [IR](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/moved_cut/ir.json) · [Execution](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/moved_cut/execution.json) · [Session log](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/moved_cut/session.md) · [Session JSON](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/moved_cut/session.json) · [Simulated execution](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/stub_moved_cut/execution.json)
+
+```python
+from forge import Box
+
+a = Box(60, 40, 10)
+b = Box(20, 10, 20).move(x=15)
+model = a - b
+```
+
+### Moved join
+
+[![Moved join — native preview](https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/moved_join/preview.png)](https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/moved_join/preview.png)
+
+Geometry verification: **passed**. Volume: 8200.0 mm³. Bodies: 1.
+
+[Model source](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/08685dfe9014e1661b47fbc77018fd8606fd74ae/step0018/examples/moved_join/model.py) · [Native model](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/moved_join/model.sc) · [Verification](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/moved_join/verification.json) · [IR](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/moved_join/ir.json) · [Execution](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/moved_join/execution.json) · [Session log](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/moved_join/session.md) · [Session JSON](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/moved_join/session.json) · [Simulated execution](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/stub_moved_join/execution.json)
+
+```python
+from forge import Box
+
+a = Box(30, 30, 5)
+b = Box(20, 20, 8).move(z=6.5)
+c = Box(10, 10, 5).move(z=13)
+model = (a + (b + c)).move(x=2)
+```
+
+### Moved sphere
+
+[![Moved sphere — native preview](https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/moved_sphere/preview.png)](https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/moved_sphere/preview.png)
+
+Geometry verification: **passed**. Volume: 4188.790204786391 mm³. Bodies: 1.
+
+[Model source](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/08685dfe9014e1661b47fbc77018fd8606fd74ae/step0018/examples/moved_sphere/model.py) · [Native model](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/moved_sphere/model.sc) · [Verification](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/moved_sphere/verification.json) · [IR](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/moved_sphere/ir.json) · [Execution](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/moved_sphere/execution.json) · [Session log](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/moved_sphere/session.md) · [Session JSON](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/moved_sphere/session.json) · [Simulated execution](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/stub_moved_sphere/execution.json)
+
+```python
+from forge import Sphere
+
+model = Sphere(10).move(x=3, y=-2, z=6)
+```
+
+### Nested cut
+
+[![Nested cut — native preview](https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/nested_cut/preview.png)](https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/nested_cut/preview.png)
+
+Geometry verification: **passed**. Volume: 24500.0 mm³. Bodies: 1.
+
+[Model source](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/08685dfe9014e1661b47fbc77018fd8606fd74ae/step0018/examples/nested_cut/model.py) · [Native model](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/nested_cut/model.sc) · [Verification](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/nested_cut/verification.json) · [IR](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/nested_cut/ir.json) · [Execution](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/nested_cut/execution.json) · [Session log](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/nested_cut/session.md) · [Session JSON](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/nested_cut/session.json) · [Simulated execution](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/stub_nested_cut/execution.json)
+
+```python
+from forge import Box
+
+a = Box(60, 40, 10)
+b = Box(20, 20, 5).move(z=7.5)
+c = Box(10, 10, 30)
+model = (a + b) - c
+```
+
+### Occurrence placement
+
+[![Occurrence placement — native preview](https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/occurrence_placement/preview.png)](https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/occurrence_placement/preview.png)
+
+Geometry verification: **passed**. Bodies: 3.
+
+[Model source](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/08685dfe9014e1661b47fbc77018fd8606fd74ae/step0018/examples/occurrence_placement/model.py) · [Native model](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/occurrence_placement/model.sc) · [Verification](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/occurrence_placement/verification.json) · [IR](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/occurrence_placement/ir.json) · [Execution](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/occurrence_placement/execution.json) · [Session JSON](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/occurrence_placement/session.json) · [Simulated execution](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/stub_occurrence_placement/execution.json)
+
+```python
+from forge import Box, Component
+
+with Component("Bracket") as bracket:
+    Box(60, 40, 10).move(x=10)
+
+early = bracket.copy()
+bracket.move(x=-100).rotate(z=90)
+right = bracket.copy()
+right.move(x=200)
+right.rotate(x=90)
+right.at(x=120, rotation=(0, 0, 0))
+bracket.at(x=-120)
+```
+
+#### Logging
+
+- [20261201-122320/diagnostics.json](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/occurrence_placement/logs/20261201-122320/diagnostics.json)
+- [20261201-122320/forge.log](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/occurrence_placement/logs/20261201-122320/forge.log)
+- [20261201-122320/solidcraft/backend.json](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/occurrence_placement/logs/20261201-122320/solidcraft/backend.json)
+- [20261201-122320/solidcraft/session.json](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/occurrence_placement/logs/20261201-122320/solidcraft/session.json)
+- [20261201-122320/solidcraft/stderr.log](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/occurrence_placement/logs/20261201-122320/solidcraft/stderr.log)
+
+### On center
+
+[![On center — native preview](https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/on_center/preview.png)](https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/on_center/preview.png)
+
+Geometry verification: **passed**. Volume: 25005.309649148738 mm³. Bodies: 1.
+
+[Model source](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/08685dfe9014e1661b47fbc77018fd8606fd74ae/step0018/examples/on_center/model.py) · [Native model](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/on_center/model.sc) · [Verification](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/on_center/verification.json) · [IR](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/on_center/ir.json) · [Execution](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/on_center/execution.json) · [Session log](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/on_center/session.md) · [Session JSON](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/on_center/session.json) · [Simulated execution](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/stub_on_center/execution.json)
+
+```python
+from forge import Box, Cylinder
+
+plate = Box(60, 40, 10)
+pin = Cylinder(d=8, h=20)
+model = plate + pin.on(plate.top)
+```
+
+### On side
+
+[![On side — native preview](https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/on_side/preview.png)](https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/on_side/preview.png)
+
+Geometry verification: **passed**. Volume: 25005.309649148734 mm³. Bodies: 1.
+
+[Model source](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/08685dfe9014e1661b47fbc77018fd8606fd74ae/step0018/examples/on_side/model.py) · [Native model](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/on_side/model.sc) · [Verification](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/on_side/verification.json) · [IR](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/on_side/ir.json) · [Execution](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/on_side/execution.json) · [Session log](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/on_side/session.md) · [Session JSON](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/on_side/session.json) · [Simulated execution](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/stub_on_side/execution.json)
+
+```python
+from forge import Box, Cylinder
+
+plate = Box(60, 40, 10)
+pin = Cylinder(d=8, h=20)
+model = plate + pin.on(plate.right, x=4, y=1)
+```
+
+### On top
+
+[![On top — native preview](https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/on_top/preview.png)](https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/on_top/preview.png)
+
+Geometry verification: **passed**. Volume: 25005.309649148738 mm³. Bodies: 1.
+
+[Model source](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/08685dfe9014e1661b47fbc77018fd8606fd74ae/step0018/examples/on_top/model.py) · [Native model](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/on_top/model.sc) · [Verification](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/on_top/verification.json) · [IR](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/on_top/ir.json) · [Execution](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/on_top/execution.json) · [Session log](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/on_top/session.md) · [Session JSON](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/on_top/session.json) · [Simulated execution](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/stub_on_top/execution.json)
+
+```python
+from forge import Box, Cylinder
+
+plate = Box(60, 40, 10)
+pin = Cylinder(d=8, h=20)
+model = plate + pin.on(plate.top, x=10, y=5)
+```
+
+### Overlapping bodies
+
+[![Overlapping bodies — native preview](https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/overlapping_bodies/preview.png)](https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/overlapping_bodies/preview.png)
+
+Geometry verification: **passed**. Bodies: 2.
+
+[Model source](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/08685dfe9014e1661b47fbc77018fd8606fd74ae/step0018/examples/overlapping_bodies/model.py) · [Native model](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/overlapping_bodies/model.sc) · [Verification](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/overlapping_bodies/verification.json) · [IR](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/overlapping_bodies/ir.json) · [Execution](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/overlapping_bodies/execution.json) · [Session JSON](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/overlapping_bodies/session.json)
+
+```python
+from forge import Box
+
+base = Box(60, 40, 10)
+pin = Box(10, 10, 30)
+```
+
+#### Logging
+
+- [20261201-122325/diagnostics.json](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/overlapping_bodies/logs/20261201-122325/diagnostics.json)
+- [20261201-122325/forge.log](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/overlapping_bodies/logs/20261201-122325/forge.log)
+- [20261201-122325/solidcraft/backend.json](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/overlapping_bodies/logs/20261201-122325/solidcraft/backend.json)
+- [20261201-122325/solidcraft/session.json](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/overlapping_bodies/logs/20261201-122325/solidcraft/session.json)
+- [20261201-122325/solidcraft/stderr.log](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/overlapping_bodies/logs/20261201-122325/solidcraft/stderr.log)
+
+### Overlapping join
+
+[![Overlapping join — native preview](https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/overlapping_join/preview.png)](https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/overlapping_join/preview.png)
+
+Geometry verification: **passed**. Volume: 25000.0 mm³. Bodies: 1.
+
+[Model source](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/08685dfe9014e1661b47fbc77018fd8606fd74ae/step0018/examples/overlapping_join/model.py) · [Native model](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/overlapping_join/model.sc) · [Verification](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/overlapping_join/verification.json) · [IR](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/overlapping_join/ir.json) · [Execution](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/overlapping_join/execution.json) · [Session log](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/overlapping_join/session.md) · [Session JSON](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/overlapping_join/session.json) · [Simulated execution](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/stub_overlapping_join/execution.json)
+
+```python
+from forge import Box
+
+model = Box(60, 40, 10) + Box(20, 10, 15)
+```
+
+### Round boss
+
+[![Round boss — native preview](https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/round_boss/preview.png)](https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/round_boss/preview.png)
+
+Geometry verification: **passed**. Volume: 25178.09724509617 mm³. Bodies: 1.
+
+[Model source](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/08685dfe9014e1661b47fbc77018fd8606fd74ae/step0018/examples/round_boss/model.py) · [Native model](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/round_boss/model.sc) · [Verification](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/round_boss/verification.json) · [IR](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/round_boss/ir.json) · [Execution](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/round_boss/execution.json) · [Session log](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/round_boss/session.md) · [Session JSON](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/round_boss/session.json) · [Simulated execution](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/stub_round_boss/execution.json)
+
+```python
+from forge import Box, Cylinder
+
+model = Box(60, 40, 10) + Cylinder(d=10, h=20).move(z=10)
+```
+
+### Round through hole
+
+[![Round through hole — native preview](https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/round_through_hole/preview.png)](https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/round_through_hole/preview.png)
+
+Geometry verification: **passed**. Volume: 23214.601836602553 mm³. Bodies: 1.
+
+[Model source](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/08685dfe9014e1661b47fbc77018fd8606fd74ae/step0018/examples/round_through_hole/model.py) · [Native model](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/round_through_hole/model.sc) · [Verification](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/round_through_hole/verification.json) · [IR](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/round_through_hole/ir.json) · [Execution](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/round_through_hole/execution.json) · [Session log](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/round_through_hole/session.md) · [Session JSON](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/round_through_hole/session.json) · [Simulated execution](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/stub_round_through_hole/execution.json)
+
+```python
+from forge import Box, Cylinder
+
+model = Box(60, 40, 10) - Cylinder(d=10, h=20)
+```
+
+### Sketch plate
+
+[![Sketch plate — native preview](https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/sketch_plate/preview.png)](https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/sketch_plate/preview.png)
+
+Geometry verification: **passed**.
+
+[Model source](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/08685dfe9014e1661b47fbc77018fd8606fd74ae/step0018/examples/sketch_plate/model.py) · [Native model](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/sketch_plate/model.sc) · [Verification](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/sketch_plate/verification.json) · [IR](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/sketch_plate/ir.json) · [Execution](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/sketch_plate/execution.json) · [Session JSON](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/sketch_plate/session.json) · [Simulated execution](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/stub_sketch_plate/execution.json)
+
+```python
+from forge import Circle2D, Plane, Rectangle2D, Sketch
+
+with Sketch(name="Plate", plane=Plane.XY) as sketch:
+    Rectangle2D(60, 40)
+    Circle2D(d=8).move(x=-20)
+    Circle2D(d=8).move(x=20)
+
+model = sketch
+```
+
+### Sphere
+
+[![Sphere — native preview](https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/sphere/preview.png)](https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/sphere/preview.png)
+
+Geometry verification: **passed**. Volume: 4188.790204786391 mm³. Bodies: 1.
+
+[Model source](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/08685dfe9014e1661b47fbc77018fd8606fd74ae/step0018/examples/sphere/model.py) · [Native model](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/sphere/model.sc) · [Verification](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/sphere/verification.json) · [IR](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/sphere/ir.json) · [Execution](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/sphere/execution.json) · [Session log](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/sphere/session.md) · [Session JSON](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/sphere/session.json) · [Simulated execution](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/stub_sphere/execution.json)
+
+```python
+from forge import Sphere
+
+model = Sphere(10)
+```
+
+### Triple join
+
+[![Triple join — native preview](https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/triple_join/preview.png)](https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/triple_join/preview.png)
+
+Geometry verification: **passed**. Volume: 8200.0 mm³. Bodies: 1.
+
+[Model source](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/08685dfe9014e1661b47fbc77018fd8606fd74ae/step0018/examples/triple_join/model.py) · [Native model](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/triple_join/model.sc) · [Verification](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/triple_join/verification.json) · [IR](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/triple_join/ir.json) · [Execution](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/triple_join/execution.json) · [Session log](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/triple_join/session.md) · [Session JSON](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/triple_join/session.json) · [Simulated execution](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/stub_triple_join/execution.json)
+
+```python
+from forge import Box
+
+a = Box(30, 30, 5)
+b = Box(20, 20, 8).move(z=6.5)
+c = Box(10, 10, 5).move(z=13)
+model = a + b + c
+```
+
+### Unchanged cut
+
+[![Unchanged cut — native preview](https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/unchanged_cut/preview.png)](https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/unchanged_cut/preview.png)
+
+Geometry verification: **passed**. Volume: 24000.0 mm³. Bodies: 1.
+
+[Model source](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/08685dfe9014e1661b47fbc77018fd8606fd74ae/step0018/examples/unchanged_cut/model.py) · [Native model](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/unchanged_cut/model.sc) · [Verification](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/unchanged_cut/verification.json) · [IR](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/unchanged_cut/ir.json) · [Execution](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/unchanged_cut/execution.json) · [Session log](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/unchanged_cut/session.md) · [Session JSON](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/unchanged_cut/session.json) · [Simulated execution](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/stub_unchanged_cut/execution.json)
+
+```python
+from forge import Box
+
+a = Box(60, 40, 10)
+b = Box(20, 10, 20).move(x=100)
+model = a - b
+```
+
+### Cut2d
+
+No native geometry verification available.
+
+[Model source](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/08685dfe9014e1661b47fbc77018fd8606fd74ae/step0018/examples/cut2d/model.py)
+
+```python
+from forge import Circle2D, Rectangle2D
+
+rectangle = Rectangle2D(60, 40)
+circle = Circle2D(d=20)
+model = rectangle - circle
+```
+
+### Empty intersection
+
+Geometry verification: **not_qualified**.
+
+[Verification](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/empty_intersection/verification.json) · [IR](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/empty_intersection/ir.json) · [Session JSON](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/empty_intersection/session.json)
+
+#### Logging
+
+- [20261201-122325/diagnostics.json](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/empty_intersection/logs/20261201-122325/diagnostics.json)
+- [20261201-122325/forge.log](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/empty_intersection/logs/20261201-122325/forge.log)
+- [20261201-122325/solidcraft/backend.json](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/empty_intersection/logs/20261201-122325/solidcraft/backend.json)
+- [20261201-122325/solidcraft/session.json](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/empty_intersection/logs/20261201-122325/solidcraft/session.json)
+- [20261201-122325/solidcraft/stderr.log](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/empty_intersection/logs/20261201-122325/solidcraft/stderr.log)
+
+### Intersect2d
+
+No native geometry verification available.
+
+[Model source](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/08685dfe9014e1661b47fbc77018fd8606fd74ae/step0018/examples/intersect2d/model.py)
+
+```python
+from forge import Circle2D, Rectangle2D
+
+rectangle = Rectangle2D(60, 40)
+circle = Circle2D(d=20)
+model = rectangle & circle
+```
+
+### Invalid anchor
+
+No native geometry verification available.
+
+[Model source](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/08685dfe9014e1661b47fbc77018fd8606fd74ae/step0018/examples/invalid_anchor/model.py) · [Diagnostic](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/invalid_anchor/diagnostic.json) · [Exit status](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/invalid_anchor/exit_status.json)
+
+```python
+from forge import Anchor, Box
+
+model = Box(60, 40, 10, anchor=Anchor.TOP + Anchor.BOTTOM)
+```
+
+### Split cut
+
+Geometry verification: **passed**. Bodies: 2.
+
+[Native model](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/split_cut/model.sc) · [Verification](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/split_cut/verification.json) · [IR](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/split_cut/ir.json) · [Execution](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/split_cut/execution.json) · [Session JSON](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/split_cut/session.json)
+
+#### Logging
+
+- [20261201-122325/diagnostics.json](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/split_cut/logs/20261201-122325/diagnostics.json)
+- [20261201-122325/forge.log](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/split_cut/logs/20261201-122325/forge.log)
+- [20261201-122325/solidcraft/backend.json](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/split_cut/logs/20261201-122325/solidcraft/backend.json)
+- [20261201-122325/solidcraft/session.json](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/split_cut/logs/20261201-122325/solidcraft/session.json)
+- [20261201-122325/solidcraft/stderr.log](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/split_cut/logs/20261201-122325/solidcraft/stderr.log)
+
+### Union2d
+
+No native geometry verification available.
+
+[Model source](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/08685dfe9014e1661b47fbc77018fd8606fd74ae/step0018/examples/union2d/model.py)
+
+```python
+from forge import Circle2D, Rectangle2D
+
+rectangle = Rectangle2D(60, 40)
+circle = Circle2D(d=20)
+model = rectangle + circle
+```
+
+### Unsupported cone
+
+No native geometry verification available.
+
+[Model source](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/08685dfe9014e1661b47fbc77018fd8606fd74ae/step0018/examples/unsupported_cone/model.py) · [Diagnostic](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/unsupported_cone/diagnostic.json) · [Exit status](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/unsupported_cone/exit_status.json)
+
+```python
+from forge import Cone
+
+model = Cone(d=10, h=20)
+```
+
+## Qualification checks
+
+| Gate | Status |
+| --- | --- |
+| static | passed |
+| unit | passed |
+| integration | passed |
+| docs | passed |
+| backend | passed |
+| lint | passed  |
+| format | passed  |
+| dev_env | passed  |
+| dev_install | passed  |
+| versions | passed  |
+| types | passed  |
+| architecture | passed  |
+| unit | passed  |
+| clean_env | passed  |
+| clean_install | passed  |
+| integration | passed  |
+| api_examples | passed  |
+| runtime_health | passed  |
+| backend | passed  |
+| api_generate | passed  |
+| api_validate | passed  |
+## API documentation
+
+- [API Reference](api/)
+- [Cheatsheet](cheatsheet/)
+- Specification not yet available for this revision.
+- [Developer Reference](reference/)
+- [Developer Concepts](concepts/)
+
+## Test results
+
+| Suite | Passed | Failed | Errors | Skipped | Seconds |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| [backend](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/tests/backend.xml) | 58 | 0 | 0 | 0 | 17.756 |
+| [docs](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/tests/docs.xml) | 1 | 0 | 0 | 0 | 0.021 |
+| [integration](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/tests/integration.xml) | 40 | 0 | 0 | 0 | 0.539 |
+| [static](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/tests/static.xml) | 41 | 0 | 0 | 0 | 2.542 |
+| [unit](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/tests/unit.xml) | 219 | 0 | 0 | 0 | 1.076 |
+
+### backend cases
+
+| Test | Status | Seconds |
+| --- | --- | ---: |
+| tests.backend.test_component_native.test_native_component_ownership&#91;component_context&#93; | passed | 0.548 |
+| tests.backend.test_component_native.test_native_component_ownership&#91;component_decorator&#93; | passed | 0.464 |
+| tests.backend.test_component_native.test_native_sibling_components | passed | 0.313 |
+| tests.backend.test_component_native.test_native_linked_copy | passed | 0.442 |
+| tests.backend.test_component_native.test_native_occurrence_placement | passed | 0.377 |
+| tests.backend.test_extrude_native.test_native_extrusion&#91;extrude_positive-96000-minimum0-maximum0&#93; | passed | 0.401 |
+| tests.backend.test_extrude_native.test_native_extrusion&#91;extrude_negative-96000-minimum1-maximum1&#93; | passed | 0.408 |
+| tests.backend.test_extrude_native.test_native_extrusion&#91;extrude_symmetric-96000-minimum2-maximum2&#93; | passed | 0.404 |
+| tests.backend.test_extrude_native.test_native_extrusion&#91;extrude_interval-96000-minimum3-maximum3&#93; | passed | 0.393 |
+| tests.backend.test_extrude_native.test_native_extrusion&#91;extrude_xz-96000-minimum4-maximum4&#93; | passed | 0.444 |
+| tests.backend.test_extrude_native.test_native_extrusion&#91;extrude_tube-1130.9733552923256-minimum5-maximum5&#93; | passed | 0.504 |
+| tests.backend.test_extrude_native.test_native_extrusion&#91;extrude_cut-83433.62938564083-minimum6-maximum6&#93; | passed | 0.446 |
+| tests.backend.test_extrude_native.test_native_extrusion&#91;extrude_union-96000-minimum7-maximum7&#93; | passed | 0.407 |
+| tests.backend.test_extrude_native.test_native_extrusion&#91;extrude_intersection-12566.370614359172-minimum8-maximum8&#93; | passed | 0.438 |
+| tests.backend.test_independent_bodies.test_independent_native_bodies&#91;independent_bodies-40&#93; | passed | 0.411 |
+| tests.backend.test_independent_bodies.test_independent_native_bodies&#91;overlapping_bodies-0&#93; | passed | 0.416 |
+| tests.backend.test_independent_bodies.test_native_boolean_cardinality&#91;empty_intersection&#93; | passed | 0.171 |
+| tests.backend.test_independent_bodies.test_native_boolean_cardinality&#91;split_cut&#93; | passed | 0.354 |
+| tests.backend.test_sketch_native.test_standalone_sketch_native_history | passed | 0.345 |
+| tests.backend.test_solidcraft.test_real_solidcraft_shape&#91;single_box-model.py-24000-minimum0-maximum0-1&#93; | passed | 0.217 |
+| tests.backend.test_solidcraft.test_real_solidcraft_shape&#91;move-move/model.py-500-minimum1-maximum1-1&#93; | passed | 0.239 |
+| tests.backend.test_solidcraft.test_real_solidcraft_shape&#91;join-join/model.py-3700-minimum2-maximum2-2&#93; | passed | 0.249 |
+| tests.backend.test_solidcraft.test_real_solidcraft_shape&#91;overlapping_join-overlapping_join/model.py-25000-minimum3-maximum3-2&#93; | passed | 0.251 |
+| tests.backend.test_solidcraft.test_real_solidcraft_shape&#91;triple_join-triple_join/model.py-8200-minimum4-maximum4-3&#93; | passed | 0.257 |
+| tests.backend.test_solidcraft.test_real_solidcraft_shape&#91;moved_join-moved_join/model.py-8200-minimum5-maximum5-4&#93; | passed | 0.258 |
+| tests.backend.test_solidcraft.test_real_solidcraft_shape&#91;absolute_composite-absolute_composite/model.py-8200-minimum6-maximum6-4&#93; | passed | 0.253 |
+| tests.backend.test_solidcraft.test_real_solidcraft_shape&#91;move_cut_move-move_cut_move/model.py-24500-minimum7-maximum7-5&#93; | passed | 0.255 |
+| tests.backend.test_solidcraft.test_real_solidcraft_shape&#91;moved_composite_tool-moved_composite_tool/model.py-6000-minimum8-maximum8-5&#93; | passed | 0.273 |
+| tests.backend.test_solidcraft.test_real_solidcraft_shape&#91;on_top-on_top/model.py-25005.309649148734-minimum9-maximum9-2&#93; | passed | 0.272 |
+| tests.backend.test_solidcraft.test_real_solidcraft_shape&#91;on_center-on_center/model.py-25005.309649148734-minimum10-maximum10-2&#93; | passed | 0.265 |
+| tests.backend.test_solidcraft.test_real_solidcraft_shape&#91;on_side-on_side/model.py-25005.309649148734-minimum11-maximum11-2&#93; | passed | 0.250 |
+| tests.backend.test_solidcraft.test_real_solidcraft_shape&#91;align_top-align_top/model.py-16000-minimum12-maximum12-1&#93; | passed | 0.243 |
+| tests.backend.test_solidcraft.test_real_solidcraft_shape&#91;attach_side-attach_side/model.py-25005.309649148734-minimum13-maximum13-2&#93; | passed | 0.239 |
+| tests.backend.test_solidcraft.test_real_solidcraft_shape&#91;attach_top-attach_top/model.py-25570.796326794898-minimum14-maximum14-2&#93; | passed | 0.280 |
+| tests.backend.test_solidcraft.test_real_solidcraft_shape&#91;attach_cut-attach_cut/model.py-23497.345175425635-minimum15-maximum15-2&#93; | passed | 0.274 |
+| tests.backend.test_solidcraft.test_real_solidcraft_shape&#91;cut-cut/model.py-22000-minimum16-maximum16-2&#93; | passed | 0.249 |
+| tests.backend.test_solidcraft.test_real_solidcraft_shape&#91;intersect-intersect/model.py-2000-minimum17-maximum17-2&#93; | passed | 0.250 |
+| tests.backend.test_solidcraft.test_real_solidcraft_shape&#91;moved_cut-moved_cut/model.py-22000-minimum18-maximum18-2&#93; | passed | 0.230 |
+| tests.backend.test_solidcraft.test_real_solidcraft_shape&#91;nested_cut-nested_cut/model.py-24500-minimum19-maximum19-3&#93; | passed | 0.272 |
+| tests.backend.test_solidcraft.test_real_solidcraft_shape&#91;composite_intersect-composite_intersect/model.py-6000-minimum20-maximum20-4&#93; | passed | 0.257 |
+| tests.backend.test_solidcraft.test_real_solidcraft_shape&#91;unchanged_cut-unchanged_cut/model.py-24000-minimum21-maximum21-2&#93; | passed | 0.228 |
+| tests.backend.test_solidcraft.test_real_solidcraft_shape&#91;containing_intersect-containing_intersect/model.py-24000-minimum22-maximum22-2&#93; | passed | 0.230 |
+| tests.backend.test_solidcraft.test_real_solidcraft_shape&#91;cylinder_z-cylinder_z/model.py-1570.7963267948965-minimum23-maximum23-1&#93; | passed | 0.268 |
+| tests.backend.test_solidcraft.test_real_solidcraft_shape&#91;cylinder_x-cylinder_x/model.py-1570.7963267948965-minimum24-maximum24-1&#93; | passed | 0.254 |
+| tests.backend.test_solidcraft.test_real_solidcraft_shape&#91;cylinder_y-cylinder_y/model.py-1570.7963267948965-minimum25-maximum25-1&#93; | passed | 0.268 |
+| tests.backend.test_solidcraft.test_real_solidcraft_shape&#91;cylinder_diagonal-cylinder_diagonal/model.py-1570.7963267948965-minimum26-maximum26-1&#93; | passed | 0.231 |
+| tests.backend.test_solidcraft.test_real_solidcraft_shape&#91;cylinder_scaled-cylinder_scaled/model.py-1570.7963267948965-minimum27-maximum27-1&#93; | passed | 0.231 |
+| tests.backend.test_solidcraft.test_real_solidcraft_shape&#91;cylinder_arbitrary-cylinder_arbitrary/model.py-1570.7963267948965-minimum28-maximum28-1&#93; | passed | 0.254 |
+| tests.backend.test_solidcraft.test_real_solidcraft_shape&#91;cylinder_negative-cylinder_negative/model.py-1570.7963267948965-minimum29-maximum29-1&#93; | passed | 0.305 |
+| tests.backend.test_solidcraft.test_real_solidcraft_shape&#91;sphere-sphere/model.py-4188.790204786391-minimum30-maximum30-1&#93; | passed | 0.264 |
+| tests.backend.test_solidcraft.test_real_solidcraft_shape&#91;moved_sphere-moved_sphere/model.py-4188.790204786391-minimum31-maximum31-1&#93; | passed | 0.265 |
+| tests.backend.test_solidcraft.test_real_solidcraft_shape&#91;round_through_hole-round_through_hole/model.py-23214.601836602553-minimum32-maximum32-2&#93; | passed | 0.274 |
+| tests.backend.test_solidcraft.test_real_solidcraft_shape&#91;round_boss-round_boss/model.py-25178.09724509617-minimum33-maximum33-2&#93; | passed | 0.264 |
+| tests.backend.test_solidcraft.test_real_solidcraft_shape&#91;curved_intersect-curved_intersect/model.py-2879.7932657906435-minimum34-maximum34-2&#93; | passed | 0.321 |
+| tests.backend.test_solidcraft.test_real_solidcraft_shape&#91;anchor_corner-anchor_corner/model.py-24000-minimum35-maximum35-1&#93; | passed | 0.218 |
+| tests.backend.test_solidcraft.test_real_solidcraft_shape&#91;anchored_cylinder-anchored_cylinder/model.py-1570.7963267948965-minimum36-maximum36-1&#93; | passed | 0.246 |
+| tests.backend.test_solidcraft.test_real_solidcraft_shape&#91;absolute_box-absolute_box/model.py-24000-minimum37-maximum37-1&#93; | passed | 0.220 |
+| tests.backend.test_solidcraft.test_real_solidcraft_shape&#91;absolute_sphere-absolute_sphere/model.py-4188.790204786391-minimum38-maximum38-1&#93; | passed | 0.266 |
+
+### docs cases
+
+| Test | Status | Seconds |
+| --- | --- | ---: |
+| tests.integration.test_docs.test_public_api_and_qualified_evidence | passed | 0.003 |
+
+### integration cases
+
+| Test | Status | Seconds |
+| --- | --- | ---: |
+| tests.integration.test_example.test_real_user_script | passed | 0.054 |
+| tests.integration.test_example.test_frontend_import_is_independent | passed | 0.058 |
+| tests.integration.test_example.test_unsupported_cone | passed | 0.109 |
+| tests.integration.test_example.test_conflicting_anchor_is_compile_error | passed | 0.056 |
+| tests.integration.test_example.test_cli_logging_on_load_failure | passed | 0.055 |
+| tests.integration.test_example.test_connector_cli_uses_same_backend | passed | 0.073 |
+| tests.integration.test_example.test_scripted_connector_evidence | passed | 0.028 |
+| tests.integration.test_example.test_sketch_ir_and_scripted_connector | passed | 0.001 |
+| tests.integration.test_example.test_extrusion_connector&#91;extrude_positive-Profile1-XY-40-positive-None-selection0&#93; | passed | 0.001 |
+| tests.integration.test_example.test_extrusion_connector&#91;extrude_negative-Profile1-XY-40-negative-None-selection1&#93; | passed | 0.001 |
+| tests.integration.test_example.test_extrusion_connector&#91;extrude_symmetric-Profile1-XY-40-symmetric-None-selection2&#93; | passed | 0.001 |
+| tests.integration.test_example.test_extrusion_connector&#91;extrude_interval-Profile1-XY-30-positive-10-selection3&#93; | passed | 0.001 |
+| tests.integration.test_example.test_extrusion_connector&#91;extrude_xz-Side-XZ-40-positive-None-selection4&#93; | passed | 0.001 |
+| tests.integration.test_example.test_extrusion_connector&#91;extrude_tube-Tube-XY-40-positive-None-selection5&#93; | passed | 0.001 |
+| tests.integration.test_example.test_extrusion_connector&#91;extrude_cut-Profile1-XY-40-positive-None-selection6&#93; | passed | 0.001 |
+| tests.integration.test_example.test_extrusion_connector&#91;extrude_union-Profile1-XY-40-positive-None-selection7&#93; | passed | 0.001 |
+| tests.integration.test_example.test_extrusion_connector&#91;extrude_intersection-Profile1-XY-40-positive-None-selection8&#93; | passed | 0.001 |
+| tests.integration.test_example.test_missing_or_ambiguous_native_identity&#91;2-payload0-Invalid sketch identity&#93; | passed | 0.001 |
+| tests.integration.test_example.test_missing_or_ambiguous_native_identity&#91;3-payload1-curve identities&#93; | passed | 0.001 |
+| tests.integration.test_example.test_missing_or_ambiguous_native_identity&#91;4-payload2-finished sketch&#93; | passed | 0.001 |
+| tests.integration.test_example.test_missing_or_ambiguous_native_identity&#91;5-payload3-feature identity&#93; | passed | 0.001 |
+| tests.integration.test_example.test_unqualified_planar_regions_fail_before_native_commands&#91;20&#93; | passed | 0.000 |
+| tests.integration.test_example.test_unqualified_planar_regions_fail_before_native_commands&#91;25&#93; | passed | 0.000 |
+| tests.integration.test_example.test_unqualified_planar_regions_fail_before_native_commands&#91;30&#93; | passed | 0.000 |
+| tests.integration.test_example.test_unqualified_planar_regions_fail_before_native_commands&#91;50&#93; | passed | 0.000 |
+| tests.integration.test_example.test_independent_roots_connector | passed | 0.001 |
+| tests.integration.test_example.test_component_example&#91;component_context&#93; | passed | 0.001 |
+| tests.integration.test_example.test_component_example&#91;component_decorator&#93; | passed | 0.001 |
+| tests.integration.test_example.test_invalid_component_identity&#91;component-None&#93; | passed | 0.001 |
+| tests.integration.test_example.test_invalid_component_identity&#91;occurrence-True&#93; | passed | 0.001 |
+| tests.integration.test_example.test_invalid_component_identity&#91;parent-2&#93; | passed | 0.001 |
+| tests.integration.test_example.test_invalid_component_identity&#91;grounded-yes&#93; | passed | 0.001 |
+| tests.integration.test_example.test_linked_copy | passed | 0.001 |
+| tests.integration.test_example.test_bad_copy_identity&#91;payload0&#93; | passed | 0.001 |
+| tests.integration.test_example.test_bad_copy_identity&#91;payload1&#93; | passed | 0.001 |
+| tests.integration.test_example.test_occurrence_placement_connector | passed | 0.002 |
+| tests.integration.test_example.test_invalid_placement_response&#91;pending-True&#93; | passed | 0.001 |
+| tests.integration.test_example.test_invalid_placement_response&#91;reverted-True&#93; | passed | 0.001 |
+| tests.integration.test_example.test_invalid_placement_response&#91;occurrence-99&#93; | passed | 0.001 |
+| tests.integration.test_example.test_invalid_placement_response&#91;transform-value3&#93; | passed | 0.001 |
+
+### static cases
+
+| Test | Status | Seconds |
+| --- | --- | ---: |
+| step0018.tests.static.test_architecture.test_layer_dependencies | passed | 0.036 |
+| step0018.tests.static.test_architecture.test_public_definitions_precede_private_helpers | passed | 0.021 |
+| step0018.tests.static.test_architecture.test_engine_has_no_concrete_geometry_dependency | passed | 0.008 |
+| tools.tests.test_checks.test_check_failure_strategy&#91;fail-fast&#93; | passed | 0.011 |
+| tools.tests.test_checks.test_check_failure_strategy&#91;continue-on-error&#93; | passed | 0.017 |
+| tools.tests.test_checks.test_step_failure_strategy&#91;fail-fast&#93; | passed | 0.001 |
+| tools.tests.test_checks.test_step_failure_strategy&#91;continue-on-error&#93; | passed | 0.001 |
+| tools.tests.test_documentation.test_backend_evidence_before_docs_directory_exists&#91;execution-1-execution-1-passed-observed&#93; | passed | 0.002 |
+| tools.tests.test_documentation.test_backend_evidence_before_docs_directory_exists&#91;execution-1-execution-2-passed-not verified&#93; | passed | 0.002 |
+| tools.tests.test_documentation.test_backend_evidence_before_docs_directory_exists&#91;execution-1-execution-1-failed-not verified&#93; | passed | 0.002 |
+| tools.tests.test_documentation.test_backend_evidence_before_docs_directory_exists&#91;None-None-passed-not verified&#93; | passed | 0.002 |
+| tools.tests.test_documentation.test_stub_evidence_is_not_geometry_verification&#91;stub-1-True-simulated&#93; | passed | 0.002 |
+| tools.tests.test_documentation.test_stub_evidence_is_not_geometry_verification&#91;other-True-not verified&#93; | passed | 0.002 |
+| tools.tests.test_documentation.test_stub_evidence_is_not_geometry_verification&#91;stub-1-False-not verified&#93; | passed | 0.002 |
+| tools.tests.test_modeling_api.test_real_contracts_and_bindings | passed | 1.662 |
+| tools.tests.test_modeling_api.test_s4_contract_outputs | passed | 0.007 |
+| tools.tests.test_modeling_api.test_contract_signature_mismatch | passed | 0.019 |
+| tools.tests.test_modeling_api.test_s5_readable_contract | passed | 0.010 |
+| tools.tests.test_modeling_api.test_invalid_expected_fixture&#91;expected_file: ../outside.yml-Expected IR outside examples&#93; | passed | 0.002 |
+| tools.tests.test_modeling_api.test_invalid_expected_fixture&#91;expected: {type: model, objects: &#91;&#93;}\n    expected_file: examples/expected-ir.yml-Expected exactly one IR fixture&#93; | passed | 0.001 |
+| tools.tests.test_modeling_api.test_s7_geometry_reference | passed | 0.068 |
+| tools.tests.test_modeling_api.test_s8_geometry_reference | passed | 0.086 |
+| tools.tests.test_pages.test_junit_totals | passed | 0.000 |
+| tools.tests.test_pages.test_coverage | passed | 0.000 |
+| tools.tests.test_pages.test_step_model_results_image_first | passed | 0.001 |
+| tools.tests.test_pages.test_candidate_model_results_use_candidate_evidence | passed | 0.000 |
+| tools.tests.test_pages.test_candidate_model_source_matches_tested_merge | passed | 0.002 |
+| tools.tests.test_pages.test_candidate_fetch_does_not_change_checkout | passed | 0.049 |
+| tools.tests.test_pages.test_keyword_only_signature_with_enum_default | passed | 0.000 |
+| tools.tests.test_pages.test_geometry_pages_from_dev_evidence | passed | 0.001 |
+| tools.tests.test_pages.test_historical_tree_qualification | passed | 0.035 |
+| tools.tests.test_pages.test_cheatsheet_sketch_quoted_name | passed | 0.000 |
+| tools.tests.test_pages.test_nested_logging_stays_with_own_model | passed | 0.000 |
+| tools.tests.test_pages_publish.test_publish_generated_branch | passed | 0.192 |
+| tools.tests.test_pr_output.test_claim_validation | passed | 0.000 |
+| tools.tests.test_pr_output.test_exclusive_claim | passed | 0.001 |
+| tools.tests.test_pr_output.test_evidence_revision_and_path_validation | passed | 0.002 |
+| tools.tests.test_pr_output.test_replacement_isolated_and_claim_guard | passed | 0.139 |
+| tools.tests.test_selection.test_selection | passed | 0.005 |
+| tools.tests.test_selection.test_explicit_and_missing_focus | passed | 0.003 |
+| tools.tests.test_selection.test_active_step_is_complete_qualification | passed | 0.009 |
+
+### unit cases
+
+| Test | Status | Seconds |
+| --- | --- | ---: |
+| tests.unit.test_anchors.test_all_named_anchors_and_compositions | passed | 0.011 |
+| tests.unit.test_anchors.test_conflicting_anchors&#91;bottom-top&#93; | passed | 0.001 |
+| tests.unit.test_anchors.test_conflicting_anchors&#91;bottom-bottom&#93; | passed | 0.000 |
+| tests.unit.test_anchors.test_conflicting_anchors&#91;left-right&#93; | passed | 0.000 |
+| tests.unit.test_anchors.test_conflicting_anchors&#91;front-back&#93; | passed | 0.000 |
+| tests.unit.test_anchors.test_conflicting_anchors&#91;front_bottom_left-left&#93; | passed | 0.000 |
+| tests.unit.test_anchors.test_absolute_placement_and_relative_move | passed | 0.000 |
+| tests.unit.test_anchors.test_curved_bounds_after_orientation | passed | 0.000 |
+| tests.unit.test_anchors.test_invalid_anchor&#91;not_an_anchor&#93; | passed | 0.001 |
+| tests.unit.test_anchors.test_invalid_anchor&#91;inner_bottom&#93; | passed | 0.000 |
+| tests.unit.test_anchors.test_invalid_anchor&#91;value2&#93; | passed | 0.000 |
+| tests.unit.test_anchors.test_invalid_absolute_placement | passed | 0.001 |
+| tests.unit.test_anchors.test_composite_inherits_authored_left_origin | passed | 0.001 |
+| tests.unit.test_attachment.test_named_references_follow_original_cylinder_axis | passed | 0.000 |
+| tests.unit.test_attachment.test_attachment_preserves_owner_and_rotates_references | passed | 0.001 |
+| tests.unit.test_attachment.test_attachment_maps_noncenter_constructor_origin | passed | 0.001 |
+| tests.unit.test_attachment.test_attachment_axis_and_native_binding | passed | 0.001 |
+| tests.unit.test_attachment.test_cartesian_box_mating_and_sphere | passed | 0.001 |
+| tests.unit.test_attachment.test_diagonal_frame_mating | passed | 0.001 |
+| tests.unit.test_attachment.test_reference_ownership_and_explicit_scope | passed | 0.002 |
+| tests.unit.test_authoring.test_implicit_roots&#91;a = Box(1, 2, 3); b = Box(1, 2, 3)-2&#93; | passed | 0.003 |
+| tests.unit.test_authoring.test_implicit_roots&#91;a = Box(1, 2, 3); b = a.move(x=4)-1&#93; | passed | 0.001 |
+| tests.unit.test_authoring.test_implicit_roots&#91;a = Box(1, 2, 3); b = Box(2, 3, 4); c = a + b-1&#93; | passed | 0.001 |
+| tests.unit.test_authoring.test_implicit_roots&#91;a = Box(1, 2, 3); b = a; c = a.move(x=4)-1&#93; | passed | 0.001 |
+| tests.unit.test_authoring.test_implicit_roots&#91;a = Box(1, 2, 3); b = Box(2, 3, 4).on(a.top)-2&#93; | passed | 0.001 |
+| tests.unit.test_authoring.test_implicit_roots&#91;Rectangle2D(4, 4).extrude(2)-1&#93; | passed | 0.001 |
+| tests.unit.test_authoring.test_implicit_roots&#91;(Rectangle2D(4, 4) - Circle2D(d=2)).extrude(2)-1&#93; | passed | 0.001 |
+| tests.unit.test_authoring.test_implicit_roots&#91;with Sketch() as sketch:\n    Rectangle2D(4, 4)-1&#93; | passed | 0.001 |
+| tests.unit.test_authoring.test_implicit_roots&#91;with Sketch() as sketch:\n    Rectangle2D(4, 4)\nsketch.extrude(2)-1&#93; | passed | 0.001 |
+| tests.unit.test_authoring.test_implicit_roots&#91;Box(1, 2, 3); model = Box(2, 3, 4)-1&#93; | passed | 0.001 |
+| tests.unit.test_authoring.test_collection_resets_on_error | passed | 0.004 |
+| tests.unit.test_backend.test_composite_binds_observed_target | passed | 0.001 |
+| tests.unit.test_backend.test_invalid_join_result | passed | 0.001 |
+| tests.unit.test_backend.test_lifecycle_and_reopen | passed | 0.001 |
+| tests.unit.test_backend.test_unsupported_geometry_does_not_send_commands | passed | 0.001 |
+| tests.unit.test_backend.test_missing_runtime | passed | 0.001 |
+| tests.unit.test_backend.test_real_session_validates_scripted_responses&#91;not JSON-BACKEND_INVALID_RESPONSE&#93; | passed | 0.001 |
+| tests.unit.test_backend.test_real_session_validates_scripted_responses&#91;response1-BACKEND_INVALID_RESPONSE&#93; | passed | 0.001 |
+| tests.unit.test_backend.test_real_session_validates_scripted_responses&#91;response2-BACKEND_COMMAND_FAILED&#93; | passed | 0.001 |
+| tests.unit.test_backend.test_connector_rejects_unexpected_and_unused_messages | passed | 0.001 |
+| tests.unit.test_backend.test_original_error_survives_unused_fixture | passed | 0.001 |
+| tests.unit.test_backend.test_invalid_fixture | passed | 0.000 |
+| tests.unit.test_backend.test_split_boolean_body_changes | passed | 0.001 |
+| tests.unit.test_backend.test_composite_tool_consumes_only_observed_tool | passed | 0.002 |
+| tests.unit.test_boolean.test_composite_preserves_order | passed | 0.000 |
+| tests.unit.test_boolean.test_invalid_operand_and_direct_ir | passed | 0.001 |
+| tests.unit.test_boolean.test_ordered_cut_and_intersection | passed | 0.000 |
+| tests.unit.test_box.test_box_intent | passed | 0.000 |
+| tests.unit.test_box.test_invalid_dimensions&#91;True-0-Box&#93; | passed | 0.000 |
+| tests.unit.test_box.test_invalid_dimensions&#91;True-0-BoxIR&#93; | passed | 0.000 |
+| tests.unit.test_box.test_invalid_dimensions&#91;True-1-Box&#93; | passed | 0.000 |
+| tests.unit.test_box.test_invalid_dimensions&#91;True-1-BoxIR&#93; | passed | 0.000 |
+| tests.unit.test_box.test_invalid_dimensions&#91;True-2-Box&#93; | passed | 0.000 |
+| tests.unit.test_box.test_invalid_dimensions&#91;True-2-BoxIR&#93; | passed | 0.000 |
+| tests.unit.test_box.test_invalid_dimensions&#91;10-0-Box&#93; | passed | 0.000 |
+| tests.unit.test_box.test_invalid_dimensions&#91;10-0-BoxIR&#93; | passed | 0.000 |
+| tests.unit.test_box.test_invalid_dimensions&#91;10-1-Box&#93; | passed | 0.000 |
+| tests.unit.test_box.test_invalid_dimensions&#91;10-1-BoxIR&#93; | passed | 0.000 |
+| tests.unit.test_box.test_invalid_dimensions&#91;10-2-Box&#93; | passed | 0.000 |
+| tests.unit.test_box.test_invalid_dimensions&#91;10-2-BoxIR&#93; | passed | 0.000 |
+| tests.unit.test_box.test_invalid_dimensions&#91;None-0-Box&#93; | passed | 0.000 |
+| tests.unit.test_box.test_invalid_dimensions&#91;None-0-BoxIR&#93; | passed | 0.000 |
+| tests.unit.test_box.test_invalid_dimensions&#91;None-1-Box&#93; | passed | 0.000 |
+| tests.unit.test_box.test_invalid_dimensions&#91;None-1-BoxIR&#93; | passed | 0.000 |
+| tests.unit.test_box.test_invalid_dimensions&#91;None-2-Box&#93; | passed | 0.000 |
+| tests.unit.test_box.test_invalid_dimensions&#91;None-2-BoxIR&#93; | passed | 0.000 |
+| tests.unit.test_box.test_invalid_dimensions&#91;0-0-Box&#93; | passed | 0.000 |
+| tests.unit.test_box.test_invalid_dimensions&#91;0-0-BoxIR&#93; | passed | 0.000 |
+| tests.unit.test_box.test_invalid_dimensions&#91;0-1-Box&#93; | passed | 0.000 |
+| tests.unit.test_box.test_invalid_dimensions&#91;0-1-BoxIR&#93; | passed | 0.000 |
+| tests.unit.test_box.test_invalid_dimensions&#91;0-2-Box&#93; | passed | 0.000 |
+| tests.unit.test_box.test_invalid_dimensions&#91;0-2-BoxIR&#93; | passed | 0.000 |
+| tests.unit.test_box.test_invalid_dimensions&#91;-1-0-Box&#93; | passed | 0.001 |
+| tests.unit.test_box.test_invalid_dimensions&#91;-1-0-BoxIR&#93; | passed | 0.000 |
+| tests.unit.test_box.test_invalid_dimensions&#91;-1-1-Box&#93; | passed | 0.000 |
+| tests.unit.test_box.test_invalid_dimensions&#91;-1-1-BoxIR&#93; | passed | 0.000 |
+| tests.unit.test_box.test_invalid_dimensions&#91;-1-2-Box&#93; | passed | 0.000 |
+| tests.unit.test_box.test_invalid_dimensions&#91;-1-2-BoxIR&#93; | passed | 0.000 |
+| tests.unit.test_box.test_invalid_dimensions&#91;nan-0-Box&#93; | passed | 0.000 |
+| tests.unit.test_box.test_invalid_dimensions&#91;nan-0-BoxIR&#93; | passed | 0.000 |
+| tests.unit.test_box.test_invalid_dimensions&#91;nan-1-Box&#93; | passed | 0.000 |
+| tests.unit.test_box.test_invalid_dimensions&#91;nan-1-BoxIR&#93; | passed | 0.000 |
+| tests.unit.test_box.test_invalid_dimensions&#91;nan-2-Box&#93; | passed | 0.000 |
+| tests.unit.test_box.test_invalid_dimensions&#91;nan-2-BoxIR&#93; | passed | 0.000 |
+| tests.unit.test_box.test_invalid_dimensions&#91;inf-0-Box&#93; | passed | 0.000 |
+| tests.unit.test_box.test_invalid_dimensions&#91;inf-0-BoxIR&#93; | passed | 0.000 |
+| tests.unit.test_box.test_invalid_dimensions&#91;inf-1-Box&#93; | passed | 0.000 |
+| tests.unit.test_box.test_invalid_dimensions&#91;inf-1-BoxIR&#93; | passed | 0.000 |
+| tests.unit.test_box.test_invalid_dimensions&#91;inf-2-Box&#93; | passed | 0.000 |
+| tests.unit.test_box.test_invalid_dimensions&#91;inf-2-BoxIR&#93; | passed | 0.000 |
+| tests.unit.test_box.test_invalid_dimensions&#91;10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000-0-Box&#93; | passed | 0.000 |
+| tests.unit.test_box.test_invalid_dimensions&#91;10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000-0-BoxIR&#93; | passed | 0.000 |
+| tests.unit.test_box.test_invalid_dimensions&#91;10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000-1-Box&#93; | passed | 0.000 |
+| tests.unit.test_box.test_invalid_dimensions&#91;10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000-1-BoxIR&#93; | passed | 0.000 |
+| tests.unit.test_box.test_invalid_dimensions&#91;10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000-2-Box&#93; | passed | 0.000 |
+| tests.unit.test_box.test_invalid_dimensions&#91;10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000-2-BoxIR&#93; | passed | 0.000 |
+| tests.unit.test_commands.test_native_box_command | passed | 0.000 |
+| tests.unit.test_component.test_component_direct_context | passed | 0.000 |
+| tests.unit.test_component.test_invalid_component_context&#91;with Component("A"):\n    pass&#93; | passed | 0.002 |
+| tests.unit.test_component.test_invalid_component_context&#91;with Component("A"):\n    with Component("B"):\n        Box(1, 2, 3)&#93; | passed | 0.006 |
+| tests.unit.test_component.test_invalid_component_context&#91;with Component("A") as c:\n    Box(1, 2, 3)\nwith c:\n    Box(1, 2, 3)&#93; | passed | 0.001 |
+| tests.unit.test_component.test_invalid_component_context&#91;a = Box(1, 2, 3)\nwith Component("A"):\n    a.move(x=3)&#93; | passed | 0.001 |
+| tests.unit.test_component.test_invalid_component_context&#91;with Component("A"):\n    a = Box(1, 2, 3)\na.move(x=3)&#93; | passed | 0.001 |
+| tests.unit.test_component.test_invalid_component_context&#91;a = Box(1, 2, 3)\nwith Component("A"):\n    Box(1, 2, 3).on(a.top)&#93; | passed | 0.001 |
+| tests.unit.test_component.test_invalid_component_context&#91;with Component("A"):\n    Rectangle2D(1, 2)&#93; | passed | 0.001 |
+| tests.unit.test_component.test_invalid_component_context&#91;with Component(""):\n    Box(1, 2, 3)&#93; | passed | 0.001 |
+| tests.unit.test_component.test_invalid_component_context&#91;with Component("A") as c:\n    Box(1, 2, 3)\nBox(1, 2, 3) + c&#93; | passed | 0.001 |
+| tests.unit.test_component.test_failed_scope_restores_root | passed | 0.001 |
+| tests.unit.test_component.test_explicit_component_selection | passed | 0.001 |
+| tests.unit.test_component_decorator.test_constructor_and_single_shape | passed | 0.000 |
+| tests.unit.test_component_decorator.test_declaration_does_not_author_geometry | passed | 0.001 |
+| tests.unit.test_component_decorator.test_invalid_build_restores_root&#91;return 123&#93; | passed | 0.001 |
+| tests.unit.test_component_decorator.test_invalid_build_restores_root&#91;return foreign&#93; | passed | 0.001 |
+| tests.unit.test_component_decorator.test_invalid_build_restores_root&#91;a = Box(1, 2, 3); Box(2, 3, 4); return a&#93; | passed | 0.001 |
+| tests.unit.test_component_decorator.test_invalid_build_restores_root&#91;pass&#93; | passed | 0.001 |
+| tests.unit.test_component_decorator.test_failed_build_restores_root | passed | 0.001 |
+| tests.unit.test_component_decorator.test_invalid_class | passed | 0.001 |
+| tests.unit.test_curved_primitives.test_neutral_primitives | passed | 0.001 |
+| tests.unit.test_curved_primitives.test_vector_direction_scaling&#91;1e-300&#93; | passed | 0.000 |
+| tests.unit.test_curved_primitives.test_vector_direction_scaling&#91;1.0&#93; | passed | 0.000 |
+| tests.unit.test_curved_primitives.test_vector_direction_scaling&#91;1e+300&#93; | passed | 0.000 |
+| tests.unit.test_curved_primitives.test_invalid_vector&#91;True&#93; | passed | 0.001 |
+| tests.unit.test_curved_primitives.test_invalid_vector&#91;1&#93; | passed | 0.000 |
+| tests.unit.test_curved_primitives.test_invalid_vector&#91;None&#93; | passed | 0.000 |
+| tests.unit.test_curved_primitives.test_invalid_vector&#91;inf&#93; | passed | 0.000 |
+| tests.unit.test_curved_primitives.test_invalid_vector&#91;nan&#93; | passed | 0.000 |
+| tests.unit.test_curved_primitives.test_invalid_vector&#91;10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000&#93; | passed | 0.000 |
+| tests.unit.test_curved_primitives.test_invalid_axis&#91;axis0&#93; | passed | 0.000 |
+| tests.unit.test_curved_primitives.test_invalid_axis&#91;x&#93; | passed | 0.000 |
+| tests.unit.test_curved_primitives.test_invalid_axis&#91;bad&#93; | passed | 0.000 |
+| tests.unit.test_curved_primitives.test_invalid_axis&#91;axis3&#93; | passed | 0.000 |
+| tests.unit.test_curved_primitives.test_invalid_axis&#91;None&#93; | passed | 0.000 |
+| tests.unit.test_curved_primitives.test_invalid_primitive_dimensions&#91;0&#93; | passed | 0.000 |
+| tests.unit.test_curved_primitives.test_invalid_primitive_dimensions&#91;-1&#93; | passed | 0.000 |
+| tests.unit.test_curved_primitives.test_invalid_primitive_dimensions&#91;True&#93; | passed | 0.000 |
+| tests.unit.test_curved_primitives.test_invalid_primitive_dimensions&#91;None&#93; | passed | 0.000 |
+| tests.unit.test_curved_primitives.test_invalid_primitive_dimensions&#91;10&#93; | passed | 0.000 |
+| tests.unit.test_curved_primitives.test_invalid_primitive_dimensions&#91;inf&#93; | passed | 0.000 |
+| tests.unit.test_curved_primitives.test_invalid_primitive_dimensions&#91;nan&#93; | passed | 0.000 |
+| tests.unit.test_curved_primitives.test_diagonal_cylinder_center_and_direction | passed | 0.000 |
+| tests.unit.test_extrude.test_extent_intent&#91;40-None-bounds0&#93; | passed | 0.000 |
+| tests.unit.test_extrude.test_extent_intent&#91;-40-None-bounds1&#93; | passed | 0.000 |
+| tests.unit.test_extrude.test_extent_intent&#91;40-negative-bounds2&#93; | passed | 0.000 |
+| tests.unit.test_extrude.test_extent_intent&#91;40-both-bounds3&#93; | passed | 0.000 |
+| tests.unit.test_extrude.test_extent_intent&#91;distance4-None-bounds4&#93; | passed | 0.000 |
+| tests.unit.test_extrude.test_preserve_source_and_symmetry | passed | 0.000 |
+| tests.unit.test_extrude.test_explicit_sketch | passed | 0.000 |
+| tests.unit.test_extrude.test_invalid_extent&#91;0-None&#93; | passed | 0.001 |
+| tests.unit.test_extrude.test_invalid_extent&#91;True-None&#93; | passed | 0.000 |
+| tests.unit.test_extrude.test_invalid_extent&#91;nan-None&#93; | passed | 0.000 |
+| tests.unit.test_extrude.test_invalid_extent&#91;distance3-None&#93; | passed | 0.000 |
+| tests.unit.test_extrude.test_invalid_extent&#91;distance4-None&#93; | passed | 0.000 |
+| tests.unit.test_extrude.test_invalid_extent&#91;distance5-both&#93; | passed | 0.000 |
+| tests.unit.test_extrude.test_invalid_extent&#91;-40-negative&#93; | passed | 0.000 |
+| tests.unit.test_loader.test_load_user_dimensions | passed | 0.001 |
+| tests.unit.test_loader.test_invalid_result&#91;other = 1-MODEL_MISSING&#93; | passed | 0.001 |
+| tests.unit.test_loader.test_invalid_result&#91;model = 1-MODEL_INVALID_TYPE&#93; | passed | 0.001 |
+| tests.unit.test_loader.test_invalid_result&#91;model = (-MODEL_SYNTAX_ERROR&#93; | passed | 0.001 |
+| tests.unit.test_loader.test_invalid_result&#91;from forge import Cone-API_SYMBOL_UNAVAILABLE&#93; | passed | 0.002 |
+| tests.unit.test_loader.test_invalid_result&#91;from forge import Model-API_SYMBOL_UNAVAILABLE&#93; | passed | 0.001 |
+| tests.unit.test_loader.test_invalid_result&#91;raise NameError('custom')-MODEL_EXECUTION_ERROR&#93; | passed | 0.001 |
+| tests.unit.test_loader.test_invalid_result&#91;import nonexistent_forge_test_dependency-MODEL_EXECUTION_ERROR&#93; | passed | 0.001 |
+| tests.unit.test_loader.test_invalid_result&#91;from forge import Box\nmodel = Box(0, 1, 2)-INVALID_DIMENSION&#93; | passed | 0.002 |
+| tests.unit.test_loader.test_missing_file | passed | 0.001 |
+| tests.unit.test_loader.test_shape_substitution | passed | 0.001 |
+| tests.unit.test_logging.test_opt_in_and_collision | passed | 0.003 |
+| tests.unit.test_logging.test_load_failure_keeps_diagnostic | passed | 0.038 |
+| tests.unit.test_logging.test_native_protocol_evidence_from_scripted_connector&#91;False&#93; | passed | 0.046 |
+| tests.unit.test_logging.test_native_protocol_evidence_from_scripted_connector&#91;True&#93; | passed | 0.020 |
+| tests.unit.test_logging.test_repeated_sessions_and_invalid_level | passed | 0.002 |
+| tests.unit.test_logging.test_malformed_response_and_cleanup_preserve_primary_error | passed | 0.101 |
+| tests.unit.test_logging.test_failed_native_session_cannot_continue | passed | 0.060 |
+| tests.unit.test_occurrence.test_linked_identity | passed | 0.001 |
+| tests.unit.test_occurrence.test_equal_definitions_not_deduplicated | passed | 0.000 |
+| tests.unit.test_occurrence.test_incomplete_and_unresolved_source | passed | 0.000 |
+| tests.unit.test_occurrence.test_invalid_copy_context&#91;with Component('Other'):\\n    part.copy()&#93; | passed | 0.002 |
+| tests.unit.test_occurrence.test_invalid_copy_context&#91;with Sketch():\\n    part.copy()&#93; | passed | 0.001 |
+| tests.unit.test_occurrence.test_invalid_copy_context&#91;model = part.copy()&#93; | passed | 0.001 |
+| tests.unit.test_occurrence.test_invalid_copy_context&#91;Box(1, 2, 3) + part.copy()&#93; | passed | 0.001 |
+| tests.unit.test_placement.test_pose_order_and_absolute_position | passed | 0.001 |
+| tests.unit.test_placement.test_explicit_component_selection | passed | 0.001 |
+| tests.unit.test_placement.test_invalid_placement&#91;part.move(x=float('inf'))&#93; | passed | 0.002 |
+| tests.unit.test_placement.test_invalid_placement&#91;part.rotate(z=True)&#93; | passed | 0.002 |
+| tests.unit.test_placement.test_invalid_placement&#91;part.at(rotation=(0, 1))&#93; | passed | 0.002 |
+| tests.unit.test_placement.test_invalid_placement&#91;with Component('Other'):\\n    part.move(x=5)&#93; | passed | 0.002 |
+| tests.unit.test_placement.test_invalid_placement&#91;with Sketch():\\n    part.rotate(z=90)&#93; | passed | 0.001 |
+| tests.unit.test_placement.test_outside_scope_and_forward_target | passed | 0.000 |
+| tests.unit.test_profiles.test_independent_planar_values_and_operators | passed | 0.000 |
+| tests.unit.test_profiles.test_independent_move_returns_new_value | passed | 0.000 |
+| tests.unit.test_profiles.test_boolean_is_not_contour_collection | passed | 0.001 |
+| tests.unit.test_profiles.test_reject_mixed_dimensions | passed | 0.000 |
+| tests.unit.test_profiles.test_load_profile_expression | passed | 0.002 |
+| tests.unit.test_sketch_context.test_sketch_collects_each_entity_once | passed | 0.001 |
+| tests.unit.test_sketch_context.test_context_restored_on_error | passed | 0.001 |
+| tests.unit.test_sketch_context.test_invalid_entity_does_not_register | passed | 0.000 |
+| tests.unit.test_sketch_context.test_loader_accepts_sketch | passed | 0.001 |
+| tests.unit.test_specialized_translators.test_specialized_box_coordinate_convention | passed | 0.000 |
+| tests.unit.test_specialized_translators.test_sketch_translation_is_an_ordered_command_list | passed | 0.000 |
+| tests.unit.test_surface_placement.test_on_uses_local_bottom_and_surface_offsets | passed | 0.001 |
+| tests.unit.test_surface_placement.test_on_moved_and_rotated_target | passed | 0.001 |
+| tests.unit.test_surface_placement.test_align_preserves_tangents_and_orientation | passed | 0.001 |
+| tests.unit.test_surface_placement.test_align_opposed_normals_and_noop | passed | 0.000 |
+| tests.unit.test_surface_placement.test_invalid_placement_rejected | passed | 0.001 |
+| tests.unit.test_translation.test_box_translation&#91;dimensions0-corner0&#93; | passed | 0.000 |
+| tests.unit.test_translation.test_box_translation&#91;dimensions1-corner1&#93; | passed | 0.000 |
+| tests.unit.test_translation.test_nested_placement | passed | 0.000 |
+| tests.unit.test_translation.test_repeated_body_moves_preserve_history | passed | 0.000 |
+| tests.unit.test_translation.test_two_composite_unions_are_not_flattened | passed | 0.000 |
+| tests.unit.test_translation.test_plan_multiple_objects | passed | 0.000 |
+| tests.unit.test_translation.test_composite_tool_is_not_flattened | passed | 0.000 |
+| tests.unit.test_translation_intent.test_relative_move_is_immutable&#91;offsets0&#93; | passed | 0.000 |
+| tests.unit.test_translation_intent.test_relative_move_is_immutable&#91;offsets1&#93; | passed | 0.000 |
+| tests.unit.test_translation_intent.test_relative_move_is_immutable&#91;offsets2&#93; | passed | 0.000 |
+| tests.unit.test_translation_intent.test_move_preserves_composition_order | passed | 0.000 |
+| tests.unit.test_translation_intent.test_invalid_move&#91;inf&#93; | passed | 0.000 |
+| tests.unit.test_translation_intent.test_invalid_move&#91;nan&#93; | passed | 0.000 |
+| tests.unit.test_translation_intent.test_invalid_move&#91;True&#93; | passed | 0.000 |
+| tests.unit.test_translation_intent.test_invalid_move&#91;2&#93; | passed | 0.000 |
+| tests.unit.test_translation_intent.test_invalid_move&#91;10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000&#93; | passed | 0.001 |
+
+Line coverage: **81.2%**
+
+## Raw evidence
+
+- [api-examples/booleans.cut/1.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/api-examples/booleans.cut/1.json)
+- [api-examples/booleans.cut/2.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/api-examples/booleans.cut/2.json)
+- [api-examples/booleans.cut/3.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/api-examples/booleans.cut/3.json)
+- [api-examples/booleans.cut/4.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/api-examples/booleans.cut/4.json)
+- [api-examples/booleans.cut/5.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/api-examples/booleans.cut/5.json)
+- [api-examples/booleans.cut2d/1.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/api-examples/booleans.cut2d/1.json)
+- [api-examples/booleans.intersect/1.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/api-examples/booleans.intersect/1.json)
+- [api-examples/booleans.intersect/2.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/api-examples/booleans.intersect/2.json)
+- [api-examples/booleans.intersect/3.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/api-examples/booleans.intersect/3.json)
+- [api-examples/booleans.intersect/4.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/api-examples/booleans.intersect/4.json)
+- [api-examples/booleans.intersect2d/1.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/api-examples/booleans.intersect2d/1.json)
+- [api-examples/booleans.union/1.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/api-examples/booleans.union/1.json)
+- [api-examples/booleans.union/2.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/api-examples/booleans.union/2.json)
+- [api-examples/booleans.union/3.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/api-examples/booleans.union/3.json)
+- [api-examples/booleans.union/4.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/api-examples/booleans.union/4.json)
+- [api-examples/booleans.union/5.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/api-examples/booleans.union/5.json)
+- [api-examples/booleans.union2d/1.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/api-examples/booleans.union2d/1.json)
+- [api-examples/components.at-component/1.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/api-examples/components.at-component/1.json)
+- [api-examples/components.at-occurrence/1.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/api-examples/components.at-occurrence/1.json)
+- [api-examples/components.component/1.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/api-examples/components.component/1.json)
+- [api-examples/components.copy-occurrence/1.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/api-examples/components.copy-occurrence/1.json)
+- [api-examples/components.copy/1.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/api-examples/components.copy/1.json)
+- [api-examples/components.decorator/1.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/api-examples/components.decorator/1.json)
+- [api-examples/components.move-component/1.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/api-examples/components.move-component/1.json)
+- [api-examples/components.move-occurrence/1.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/api-examples/components.move-occurrence/1.json)
+- [api-examples/components.rotate-component/1.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/api-examples/components.rotate-component/1.json)
+- [api-examples/components.rotate-occurrence/1.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/api-examples/components.rotate-occurrence/1.json)
+- [api-examples/features.extrude-sketch/1.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/api-examples/features.extrude-sketch/1.json)
+- [api-examples/features.extrude-sketch/2.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/api-examples/features.extrude-sketch/2.json)
+- [api-examples/features.extrude/1.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/api-examples/features.extrude/1.json)
+- [api-examples/features.extrude/2.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/api-examples/features.extrude/2.json)
+- [api-examples/features.extrude/3.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/api-examples/features.extrude/3.json)
+- [api-examples/features.extrude/4.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/api-examples/features.extrude/4.json)
+- [api-examples/features.extrude/5.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/api-examples/features.extrude/5.json)
+- [api-examples/features.extrude/6.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/api-examples/features.extrude/6.json)
+- [api-examples/features.extrude/7.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/api-examples/features.extrude/7.json)
+- [api-examples/primitives2d.circle/1.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/api-examples/primitives2d.circle/1.json)
+- [api-examples/primitives2d.move/1.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/api-examples/primitives2d.move/1.json)
+- [api-examples/primitives2d.rectangle/1.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/api-examples/primitives2d.rectangle/1.json)
+- [api-examples/primitives3d.box/1.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/api-examples/primitives3d.box/1.json)
+- [api-examples/primitives3d.box/2.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/api-examples/primitives3d.box/2.json)
+- [api-examples/primitives3d.cylinder/1.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/api-examples/primitives3d.cylinder/1.json)
+- [api-examples/primitives3d.cylinder/2.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/api-examples/primitives3d.cylinder/2.json)
+- [api-examples/primitives3d.cylinder/3.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/api-examples/primitives3d.cylinder/3.json)
+- [api-examples/primitives3d.cylinder/4.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/api-examples/primitives3d.cylinder/4.json)
+- [api-examples/primitives3d.cylinder/5.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/api-examples/primitives3d.cylinder/5.json)
+- [api-examples/primitives3d.cylinder/6.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/api-examples/primitives3d.cylinder/6.json)
+- [api-examples/primitives3d.cylinder/7.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/api-examples/primitives3d.cylinder/7.json)
+- [api-examples/primitives3d.cylinder/8.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/api-examples/primitives3d.cylinder/8.json)
+- [api-examples/primitives3d.sphere/1.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/api-examples/primitives3d.sphere/1.json)
+- [api-examples/primitives3d.sphere/2.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/api-examples/primitives3d.sphere/2.json)
+- [api-examples/primitives3d.sphere/3.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/api-examples/primitives3d.sphere/3.json)
+- [api-examples/sketch.sketch/1.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/api-examples/sketch.sketch/1.json)
+- [api-examples/transformations.align/1.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/api-examples/transformations.align/1.json)
+- [api-examples/transformations.at/1.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/api-examples/transformations.at/1.json)
+- [api-examples/transformations.at/2.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/api-examples/transformations.at/2.json)
+- [api-examples/transformations.at/3.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/api-examples/transformations.at/3.json)
+- [api-examples/transformations.attach/1.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/api-examples/transformations.attach/1.json)
+- [api-examples/transformations.attach/2.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/api-examples/transformations.attach/2.json)
+- [api-examples/transformations.attach/3.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/api-examples/transformations.attach/3.json)
+- [api-examples/transformations.move/1.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/api-examples/transformations.move/1.json)
+- [api-examples/transformations.move/2.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/api-examples/transformations.move/2.json)
+- [api-examples/transformations.move/3.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/api-examples/transformations.move/3.json)
+- [api-examples/transformations.move/4.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/api-examples/transformations.move/4.json)
+- [api-examples/transformations.on/1.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/api-examples/transformations.on/1.json)
+- [api-examples/transformations.on/2.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/api-examples/transformations.on/2.json)
+- [api-examples/transformations.on/3.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/api-examples/transformations.on/3.json)
+- [docs/api.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/docs/api.json)
+- [docs/cheatsheet.md ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/docs/cheatsheet.md)
+- [docs/concepts.md ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/docs/concepts.md)
+- [docs/modeling.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/docs/modeling.json)
+- [docs/modeling.md ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/docs/modeling.md)
+- [docs/reference.md ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/docs/reference.md)
+- [examples/absolute_box/execution.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/absolute_box/execution.json)
+- [examples/absolute_box/ir.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/absolute_box/ir.json)
+- [examples/absolute_box/model.sc ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/absolute_box/model.sc)
+- [examples/absolute_box/preview.png ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/absolute_box/preview.png)
+- [examples/absolute_box/session.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/absolute_box/session.json)
+- [examples/absolute_box/session.md ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/absolute_box/session.md)
+- [examples/absolute_box/solidcraft.stderr.log ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/absolute_box/solidcraft.stderr.log)
+- [examples/absolute_box/verification.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/absolute_box/verification.json)
+- [examples/absolute_composite/execution.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/absolute_composite/execution.json)
+- [examples/absolute_composite/ir.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/absolute_composite/ir.json)
+- [examples/absolute_composite/model.sc ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/absolute_composite/model.sc)
+- [examples/absolute_composite/preview.png ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/absolute_composite/preview.png)
+- [examples/absolute_composite/session.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/absolute_composite/session.json)
+- [examples/absolute_composite/session.md ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/absolute_composite/session.md)
+- [examples/absolute_composite/solidcraft.stderr.log ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/absolute_composite/solidcraft.stderr.log)
+- [examples/absolute_composite/verification.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/absolute_composite/verification.json)
+- [examples/absolute_sphere/execution.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/absolute_sphere/execution.json)
+- [examples/absolute_sphere/ir.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/absolute_sphere/ir.json)
+- [examples/absolute_sphere/model.sc ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/absolute_sphere/model.sc)
+- [examples/absolute_sphere/preview.png ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/absolute_sphere/preview.png)
+- [examples/absolute_sphere/session.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/absolute_sphere/session.json)
+- [examples/absolute_sphere/session.md ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/absolute_sphere/session.md)
+- [examples/absolute_sphere/solidcraft.stderr.log ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/absolute_sphere/solidcraft.stderr.log)
+- [examples/absolute_sphere/verification.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/absolute_sphere/verification.json)
+- [examples/align_top/execution.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/align_top/execution.json)
+- [examples/align_top/ir.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/align_top/ir.json)
+- [examples/align_top/model.sc ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/align_top/model.sc)
+- [examples/align_top/preview.png ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/align_top/preview.png)
+- [examples/align_top/session.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/align_top/session.json)
+- [examples/align_top/session.md ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/align_top/session.md)
+- [examples/align_top/solidcraft.stderr.log ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/align_top/solidcraft.stderr.log)
+- [examples/align_top/verification.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/align_top/verification.json)
+- [examples/anchor_corner/execution.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/anchor_corner/execution.json)
+- [examples/anchor_corner/ir.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/anchor_corner/ir.json)
+- [examples/anchor_corner/model.sc ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/anchor_corner/model.sc)
+- [examples/anchor_corner/preview.png ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/anchor_corner/preview.png)
+- [examples/anchor_corner/session.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/anchor_corner/session.json)
+- [examples/anchor_corner/session.md ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/anchor_corner/session.md)
+- [examples/anchor_corner/solidcraft.stderr.log ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/anchor_corner/solidcraft.stderr.log)
+- [examples/anchor_corner/verification.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/anchor_corner/verification.json)
+- [examples/anchored_cylinder/execution.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/anchored_cylinder/execution.json)
+- [examples/anchored_cylinder/ir.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/anchored_cylinder/ir.json)
+- [examples/anchored_cylinder/model.sc ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/anchored_cylinder/model.sc)
+- [examples/anchored_cylinder/preview.png ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/anchored_cylinder/preview.png)
+- [examples/anchored_cylinder/session.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/anchored_cylinder/session.json)
+- [examples/anchored_cylinder/session.md ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/anchored_cylinder/session.md)
+- [examples/anchored_cylinder/solidcraft.stderr.log ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/anchored_cylinder/solidcraft.stderr.log)
+- [examples/anchored_cylinder/verification.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/anchored_cylinder/verification.json)
+- [examples/attach_cut/execution.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/attach_cut/execution.json)
+- [examples/attach_cut/ir.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/attach_cut/ir.json)
+- [examples/attach_cut/model.sc ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/attach_cut/model.sc)
+- [examples/attach_cut/preview.png ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/attach_cut/preview.png)
+- [examples/attach_cut/session.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/attach_cut/session.json)
+- [examples/attach_cut/session.md ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/attach_cut/session.md)
+- [examples/attach_cut/solidcraft.stderr.log ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/attach_cut/solidcraft.stderr.log)
+- [examples/attach_cut/verification.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/attach_cut/verification.json)
+- [examples/attach_side/execution.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/attach_side/execution.json)
+- [examples/attach_side/ir.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/attach_side/ir.json)
+- [examples/attach_side/model.sc ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/attach_side/model.sc)
+- [examples/attach_side/preview.png ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/attach_side/preview.png)
+- [examples/attach_side/session.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/attach_side/session.json)
+- [examples/attach_side/session.md ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/attach_side/session.md)
+- [examples/attach_side/solidcraft.stderr.log ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/attach_side/solidcraft.stderr.log)
+- [examples/attach_side/verification.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/attach_side/verification.json)
+- [examples/attach_top/execution.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/attach_top/execution.json)
+- [examples/attach_top/ir.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/attach_top/ir.json)
+- [examples/attach_top/model.sc ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/attach_top/model.sc)
+- [examples/attach_top/preview.png ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/attach_top/preview.png)
+- [examples/attach_top/session.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/attach_top/session.json)
+- [examples/attach_top/session.md ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/attach_top/session.md)
+- [examples/attach_top/solidcraft.stderr.log ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/attach_top/solidcraft.stderr.log)
+- [examples/attach_top/verification.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/attach_top/verification.json)
+- [examples/component_context/components.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/component_context/components.json)
+- [examples/component_context/execution.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/component_context/execution.json)
+- [examples/component_context/ir.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/component_context/ir.json)
+- [examples/component_context/logs/20261201-122318/diagnostics.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/component_context/logs/20261201-122318/diagnostics.json)
+- [examples/component_context/logs/20261201-122318/forge.log ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/component_context/logs/20261201-122318/forge.log)
+- [examples/component_context/logs/20261201-122318/solidcraft/backend.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/component_context/logs/20261201-122318/solidcraft/backend.json)
+- [examples/component_context/logs/20261201-122318/solidcraft/session.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/component_context/logs/20261201-122318/solidcraft/session.json)
+- [examples/component_context/logs/20261201-122318/solidcraft/stderr.log ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/component_context/logs/20261201-122318/solidcraft/stderr.log)
+- [examples/component_context/model.sc ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/component_context/model.sc)
+- [examples/component_context/preview.png ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/component_context/preview.png)
+- [examples/component_context/reopen-session.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/component_context/reopen-session.json)
+- [examples/component_context/session.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/component_context/session.json)
+- [examples/component_context/verification.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/component_context/verification.json)
+- [examples/component_decorator/components.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/component_decorator/components.json)
+- [examples/component_decorator/execution.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/component_decorator/execution.json)
+- [examples/component_decorator/ir.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/component_decorator/ir.json)
+- [examples/component_decorator/logs/20261201-122319/diagnostics.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/component_decorator/logs/20261201-122319/diagnostics.json)
+- [examples/component_decorator/logs/20261201-122319/forge.log ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/component_decorator/logs/20261201-122319/forge.log)
+- [examples/component_decorator/logs/20261201-122319/solidcraft/backend.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/component_decorator/logs/20261201-122319/solidcraft/backend.json)
+- [examples/component_decorator/logs/20261201-122319/solidcraft/session.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/component_decorator/logs/20261201-122319/solidcraft/session.json)
+- [examples/component_decorator/logs/20261201-122319/solidcraft/stderr.log ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/component_decorator/logs/20261201-122319/solidcraft/stderr.log)
+- [examples/component_decorator/model.sc ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/component_decorator/model.sc)
+- [examples/component_decorator/preview.png ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/component_decorator/preview.png)
+- [examples/component_decorator/reopen-session.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/component_decorator/reopen-session.json)
+- [examples/component_decorator/session.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/component_decorator/session.json)
+- [examples/component_decorator/verification.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/component_decorator/verification.json)
+- [examples/component_siblings/components.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/component_siblings/components.json)
+- [examples/component_siblings/execution.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/component_siblings/execution.json)
+- [examples/component_siblings/ir.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/component_siblings/ir.json)
+- [examples/component_siblings/logs/20261201-122319/diagnostics.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/component_siblings/logs/20261201-122319/diagnostics.json)
+- [examples/component_siblings/logs/20261201-122319/forge.log ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/component_siblings/logs/20261201-122319/forge.log)
+- [examples/component_siblings/logs/20261201-122319/solidcraft/backend.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/component_siblings/logs/20261201-122319/solidcraft/backend.json)
+- [examples/component_siblings/logs/20261201-122319/solidcraft/session.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/component_siblings/logs/20261201-122319/solidcraft/session.json)
+- [examples/component_siblings/logs/20261201-122319/solidcraft/stderr.log ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/component_siblings/logs/20261201-122319/solidcraft/stderr.log)
+- [examples/component_siblings/model.sc ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/component_siblings/model.sc)
+- [examples/component_siblings/preview.png ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/component_siblings/preview.png)
+- [examples/component_siblings/session.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/component_siblings/session.json)
+- [examples/component_siblings/verification.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/component_siblings/verification.json)
+- [examples/composite_intersect/execution.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/composite_intersect/execution.json)
+- [examples/composite_intersect/ir.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/composite_intersect/ir.json)
+- [examples/composite_intersect/model.sc ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/composite_intersect/model.sc)
+- [examples/composite_intersect/preview.png ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/composite_intersect/preview.png)
+- [examples/composite_intersect/session.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/composite_intersect/session.json)
+- [examples/composite_intersect/session.md ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/composite_intersect/session.md)
+- [examples/composite_intersect/solidcraft.stderr.log ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/composite_intersect/solidcraft.stderr.log)
+- [examples/composite_intersect/verification.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/composite_intersect/verification.json)
+- [examples/containing_intersect/execution.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/containing_intersect/execution.json)
+- [examples/containing_intersect/ir.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/containing_intersect/ir.json)
+- [examples/containing_intersect/model.sc ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/containing_intersect/model.sc)
+- [examples/containing_intersect/preview.png ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/containing_intersect/preview.png)
+- [examples/containing_intersect/session.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/containing_intersect/session.json)
+- [examples/containing_intersect/session.md ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/containing_intersect/session.md)
+- [examples/containing_intersect/solidcraft.stderr.log ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/containing_intersect/solidcraft.stderr.log)
+- [examples/containing_intersect/verification.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/containing_intersect/verification.json)
+- [examples/curved_intersect/execution.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/curved_intersect/execution.json)
+- [examples/curved_intersect/ir.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/curved_intersect/ir.json)
+- [examples/curved_intersect/model.sc ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/curved_intersect/model.sc)
+- [examples/curved_intersect/preview.png ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/curved_intersect/preview.png)
+- [examples/curved_intersect/session.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/curved_intersect/session.json)
+- [examples/curved_intersect/session.md ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/curved_intersect/session.md)
+- [examples/curved_intersect/solidcraft.stderr.log ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/curved_intersect/solidcraft.stderr.log)
+- [examples/curved_intersect/verification.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/curved_intersect/verification.json)
+- [examples/cut/execution.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/cut/execution.json)
+- [examples/cut/ir.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/cut/ir.json)
+- [examples/cut/model.sc ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/cut/model.sc)
+- [examples/cut/preview.png ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/cut/preview.png)
+- [examples/cut/session.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/cut/session.json)
+- [examples/cut/session.md ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/cut/session.md)
+- [examples/cut/solidcraft.stderr.log ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/cut/solidcraft.stderr.log)
+- [examples/cut/verification.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/cut/verification.json)
+- [examples/cylinder_arbitrary/execution.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/cylinder_arbitrary/execution.json)
+- [examples/cylinder_arbitrary/ir.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/cylinder_arbitrary/ir.json)
+- [examples/cylinder_arbitrary/model.sc ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/cylinder_arbitrary/model.sc)
+- [examples/cylinder_arbitrary/preview.png ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/cylinder_arbitrary/preview.png)
+- [examples/cylinder_arbitrary/session.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/cylinder_arbitrary/session.json)
+- [examples/cylinder_arbitrary/session.md ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/cylinder_arbitrary/session.md)
+- [examples/cylinder_arbitrary/solidcraft.stderr.log ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/cylinder_arbitrary/solidcraft.stderr.log)
+- [examples/cylinder_arbitrary/verification.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/cylinder_arbitrary/verification.json)
+- [examples/cylinder_diagonal/execution.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/cylinder_diagonal/execution.json)
+- [examples/cylinder_diagonal/ir.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/cylinder_diagonal/ir.json)
+- [examples/cylinder_diagonal/model.sc ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/cylinder_diagonal/model.sc)
+- [examples/cylinder_diagonal/preview.png ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/cylinder_diagonal/preview.png)
+- [examples/cylinder_diagonal/session.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/cylinder_diagonal/session.json)
+- [examples/cylinder_diagonal/session.md ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/cylinder_diagonal/session.md)
+- [examples/cylinder_diagonal/solidcraft.stderr.log ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/cylinder_diagonal/solidcraft.stderr.log)
+- [examples/cylinder_diagonal/verification.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/cylinder_diagonal/verification.json)
+- [examples/cylinder_negative/execution.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/cylinder_negative/execution.json)
+- [examples/cylinder_negative/ir.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/cylinder_negative/ir.json)
+- [examples/cylinder_negative/model.sc ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/cylinder_negative/model.sc)
+- [examples/cylinder_negative/preview.png ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/cylinder_negative/preview.png)
+- [examples/cylinder_negative/session.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/cylinder_negative/session.json)
+- [examples/cylinder_negative/session.md ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/cylinder_negative/session.md)
+- [examples/cylinder_negative/solidcraft.stderr.log ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/cylinder_negative/solidcraft.stderr.log)
+- [examples/cylinder_negative/verification.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/cylinder_negative/verification.json)
+- [examples/cylinder_scaled/execution.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/cylinder_scaled/execution.json)
+- [examples/cylinder_scaled/ir.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/cylinder_scaled/ir.json)
+- [examples/cylinder_scaled/model.sc ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/cylinder_scaled/model.sc)
+- [examples/cylinder_scaled/preview.png ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/cylinder_scaled/preview.png)
+- [examples/cylinder_scaled/session.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/cylinder_scaled/session.json)
+- [examples/cylinder_scaled/session.md ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/cylinder_scaled/session.md)
+- [examples/cylinder_scaled/solidcraft.stderr.log ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/cylinder_scaled/solidcraft.stderr.log)
+- [examples/cylinder_scaled/verification.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/cylinder_scaled/verification.json)
+- [examples/cylinder_x/execution.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/cylinder_x/execution.json)
+- [examples/cylinder_x/ir.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/cylinder_x/ir.json)
+- [examples/cylinder_x/model.sc ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/cylinder_x/model.sc)
+- [examples/cylinder_x/preview.png ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/cylinder_x/preview.png)
+- [examples/cylinder_x/session.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/cylinder_x/session.json)
+- [examples/cylinder_x/session.md ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/cylinder_x/session.md)
+- [examples/cylinder_x/solidcraft.stderr.log ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/cylinder_x/solidcraft.stderr.log)
+- [examples/cylinder_x/verification.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/cylinder_x/verification.json)
+- [examples/cylinder_y/execution.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/cylinder_y/execution.json)
+- [examples/cylinder_y/ir.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/cylinder_y/ir.json)
+- [examples/cylinder_y/model.sc ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/cylinder_y/model.sc)
+- [examples/cylinder_y/preview.png ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/cylinder_y/preview.png)
+- [examples/cylinder_y/session.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/cylinder_y/session.json)
+- [examples/cylinder_y/session.md ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/cylinder_y/session.md)
+- [examples/cylinder_y/solidcraft.stderr.log ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/cylinder_y/solidcraft.stderr.log)
+- [examples/cylinder_y/verification.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/cylinder_y/verification.json)
+- [examples/cylinder_z/execution.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/cylinder_z/execution.json)
+- [examples/cylinder_z/ir.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/cylinder_z/ir.json)
+- [examples/cylinder_z/model.sc ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/cylinder_z/model.sc)
+- [examples/cylinder_z/preview.png ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/cylinder_z/preview.png)
+- [examples/cylinder_z/session.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/cylinder_z/session.json)
+- [examples/cylinder_z/session.md ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/cylinder_z/session.md)
+- [examples/cylinder_z/solidcraft.stderr.log ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/cylinder_z/solidcraft.stderr.log)
+- [examples/cylinder_z/verification.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/cylinder_z/verification.json)
+- [examples/empty_intersection/ir.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/empty_intersection/ir.json)
+- [examples/empty_intersection/logs/20261201-122325/diagnostics.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/empty_intersection/logs/20261201-122325/diagnostics.json)
+- [examples/empty_intersection/logs/20261201-122325/forge.log ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/empty_intersection/logs/20261201-122325/forge.log)
+- [examples/empty_intersection/logs/20261201-122325/solidcraft/backend.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/empty_intersection/logs/20261201-122325/solidcraft/backend.json)
+- [examples/empty_intersection/logs/20261201-122325/solidcraft/session.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/empty_intersection/logs/20261201-122325/solidcraft/session.json)
+- [examples/empty_intersection/logs/20261201-122325/solidcraft/stderr.log ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/empty_intersection/logs/20261201-122325/solidcraft/stderr.log)
+- [examples/empty_intersection/session.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/empty_intersection/session.json)
+- [examples/empty_intersection/verification.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/empty_intersection/verification.json)
+- [examples/extrude_cut/execution.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/extrude_cut/execution.json)
+- [examples/extrude_cut/ir.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/extrude_cut/ir.json)
+- [examples/extrude_cut/model.sc ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/extrude_cut/model.sc)
+- [examples/extrude_cut/preview.png ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/extrude_cut/preview.png)
+- [examples/extrude_cut/reopen-session.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/extrude_cut/reopen-session.json)
+- [examples/extrude_cut/session.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/extrude_cut/session.json)
+- [examples/extrude_cut/solidcraft.stderr.log ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/extrude_cut/solidcraft.stderr.log)
+- [examples/extrude_cut/verification.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/extrude_cut/verification.json)
+- [examples/extrude_intersection/execution.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/extrude_intersection/execution.json)
+- [examples/extrude_intersection/ir.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/extrude_intersection/ir.json)
+- [examples/extrude_intersection/model.sc ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/extrude_intersection/model.sc)
+- [examples/extrude_intersection/preview.png ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/extrude_intersection/preview.png)
+- [examples/extrude_intersection/reopen-session.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/extrude_intersection/reopen-session.json)
+- [examples/extrude_intersection/session.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/extrude_intersection/session.json)
+- [examples/extrude_intersection/solidcraft.stderr.log ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/extrude_intersection/solidcraft.stderr.log)
+- [examples/extrude_intersection/verification.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/extrude_intersection/verification.json)
+- [examples/extrude_interval/execution.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/extrude_interval/execution.json)
+- [examples/extrude_interval/ir.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/extrude_interval/ir.json)
+- [examples/extrude_interval/model.sc ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/extrude_interval/model.sc)
+- [examples/extrude_interval/preview.png ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/extrude_interval/preview.png)
+- [examples/extrude_interval/reopen-session.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/extrude_interval/reopen-session.json)
+- [examples/extrude_interval/session.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/extrude_interval/session.json)
+- [examples/extrude_interval/solidcraft.stderr.log ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/extrude_interval/solidcraft.stderr.log)
+- [examples/extrude_interval/verification.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/extrude_interval/verification.json)
+- [examples/extrude_negative/execution.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/extrude_negative/execution.json)
+- [examples/extrude_negative/ir.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/extrude_negative/ir.json)
+- [examples/extrude_negative/model.sc ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/extrude_negative/model.sc)
+- [examples/extrude_negative/preview.png ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/extrude_negative/preview.png)
+- [examples/extrude_negative/reopen-session.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/extrude_negative/reopen-session.json)
+- [examples/extrude_negative/session.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/extrude_negative/session.json)
+- [examples/extrude_negative/solidcraft.stderr.log ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/extrude_negative/solidcraft.stderr.log)
+- [examples/extrude_negative/verification.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/extrude_negative/verification.json)
+- [examples/extrude_positive/execution.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/extrude_positive/execution.json)
+- [examples/extrude_positive/ir.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/extrude_positive/ir.json)
+- [examples/extrude_positive/model.sc ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/extrude_positive/model.sc)
+- [examples/extrude_positive/preview.png ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/extrude_positive/preview.png)
+- [examples/extrude_positive/reopen-session.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/extrude_positive/reopen-session.json)
+- [examples/extrude_positive/session.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/extrude_positive/session.json)
+- [examples/extrude_positive/solidcraft.stderr.log ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/extrude_positive/solidcraft.stderr.log)
+- [examples/extrude_positive/verification.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/extrude_positive/verification.json)
+- [examples/extrude_symmetric/execution.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/extrude_symmetric/execution.json)
+- [examples/extrude_symmetric/ir.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/extrude_symmetric/ir.json)
+- [examples/extrude_symmetric/model.sc ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/extrude_symmetric/model.sc)
+- [examples/extrude_symmetric/preview.png ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/extrude_symmetric/preview.png)
+- [examples/extrude_symmetric/reopen-session.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/extrude_symmetric/reopen-session.json)
+- [examples/extrude_symmetric/session.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/extrude_symmetric/session.json)
+- [examples/extrude_symmetric/solidcraft.stderr.log ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/extrude_symmetric/solidcraft.stderr.log)
+- [examples/extrude_symmetric/verification.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/extrude_symmetric/verification.json)
+- [examples/extrude_tube/execution.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/extrude_tube/execution.json)
+- [examples/extrude_tube/ir.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/extrude_tube/ir.json)
+- [examples/extrude_tube/model.sc ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/extrude_tube/model.sc)
+- [examples/extrude_tube/preview.png ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/extrude_tube/preview.png)
+- [examples/extrude_tube/reopen-session.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/extrude_tube/reopen-session.json)
+- [examples/extrude_tube/session.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/extrude_tube/session.json)
+- [examples/extrude_tube/solidcraft.stderr.log ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/extrude_tube/solidcraft.stderr.log)
+- [examples/extrude_tube/verification.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/extrude_tube/verification.json)
+- [examples/extrude_union/execution.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/extrude_union/execution.json)
+- [examples/extrude_union/ir.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/extrude_union/ir.json)
+- [examples/extrude_union/model.sc ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/extrude_union/model.sc)
+- [examples/extrude_union/preview.png ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/extrude_union/preview.png)
+- [examples/extrude_union/reopen-session.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/extrude_union/reopen-session.json)
+- [examples/extrude_union/session.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/extrude_union/session.json)
+- [examples/extrude_union/solidcraft.stderr.log ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/extrude_union/solidcraft.stderr.log)
+- [examples/extrude_union/verification.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/extrude_union/verification.json)
+- [examples/extrude_xz/execution.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/extrude_xz/execution.json)
+- [examples/extrude_xz/ir.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/extrude_xz/ir.json)
+- [examples/extrude_xz/model.sc ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/extrude_xz/model.sc)
+- [examples/extrude_xz/preview.png ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/extrude_xz/preview.png)
+- [examples/extrude_xz/reopen-session.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/extrude_xz/reopen-session.json)
+- [examples/extrude_xz/session.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/extrude_xz/session.json)
+- [examples/extrude_xz/solidcraft.stderr.log ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/extrude_xz/solidcraft.stderr.log)
+- [examples/extrude_xz/verification.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/extrude_xz/verification.json)
+- [examples/independent_bodies/execution.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/independent_bodies/execution.json)
+- [examples/independent_bodies/ir.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/independent_bodies/ir.json)
+- [examples/independent_bodies/logs/20261201-122324/diagnostics.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/independent_bodies/logs/20261201-122324/diagnostics.json)
+- [examples/independent_bodies/logs/20261201-122324/forge.log ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/independent_bodies/logs/20261201-122324/forge.log)
+- [examples/independent_bodies/logs/20261201-122324/solidcraft/backend.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/independent_bodies/logs/20261201-122324/solidcraft/backend.json)
+- [examples/independent_bodies/logs/20261201-122324/solidcraft/session.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/independent_bodies/logs/20261201-122324/solidcraft/session.json)
+- [examples/independent_bodies/logs/20261201-122324/solidcraft/stderr.log ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/independent_bodies/logs/20261201-122324/solidcraft/stderr.log)
+- [examples/independent_bodies/model.sc ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/independent_bodies/model.sc)
+- [examples/independent_bodies/preview.png ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/independent_bodies/preview.png)
+- [examples/independent_bodies/reopen-session.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/independent_bodies/reopen-session.json)
+- [examples/independent_bodies/session.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/independent_bodies/session.json)
+- [examples/independent_bodies/verification.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/independent_bodies/verification.json)
+- [examples/intersect/execution.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/intersect/execution.json)
+- [examples/intersect/ir.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/intersect/ir.json)
+- [examples/intersect/model.sc ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/intersect/model.sc)
+- [examples/intersect/preview.png ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/intersect/preview.png)
+- [examples/intersect/session.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/intersect/session.json)
+- [examples/intersect/session.md ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/intersect/session.md)
+- [examples/intersect/solidcraft.stderr.log ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/intersect/solidcraft.stderr.log)
+- [examples/intersect/verification.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/intersect/verification.json)
+- [examples/invalid_anchor/diagnostic.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/invalid_anchor/diagnostic.json)
+- [examples/invalid_anchor/exit_status.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/invalid_anchor/exit_status.json)
+- [examples/join/execution.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/join/execution.json)
+- [examples/join/ir.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/join/ir.json)
+- [examples/join/model.sc ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/join/model.sc)
+- [examples/join/preview.png ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/join/preview.png)
+- [examples/join/session.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/join/session.json)
+- [examples/join/session.md ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/join/session.md)
+- [examples/join/solidcraft.stderr.log ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/join/solidcraft.stderr.log)
+- [examples/join/verification.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/join/verification.json)
+- [examples/linked_copy/components.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/linked_copy/components.json)
+- [examples/linked_copy/execution.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/linked_copy/execution.json)
+- [examples/linked_copy/ir.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/linked_copy/ir.json)
+- [examples/linked_copy/logs/20261201-122320/diagnostics.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/linked_copy/logs/20261201-122320/diagnostics.json)
+- [examples/linked_copy/logs/20261201-122320/forge.log ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/linked_copy/logs/20261201-122320/forge.log)
+- [examples/linked_copy/logs/20261201-122320/solidcraft/backend.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/linked_copy/logs/20261201-122320/solidcraft/backend.json)
+- [examples/linked_copy/logs/20261201-122320/solidcraft/session.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/linked_copy/logs/20261201-122320/solidcraft/session.json)
+- [examples/linked_copy/logs/20261201-122320/solidcraft/stderr.log ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/linked_copy/logs/20261201-122320/solidcraft/stderr.log)
+- [examples/linked_copy/model.sc ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/linked_copy/model.sc)
+- [examples/linked_copy/preview.png ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/linked_copy/preview.png)
+- [examples/linked_copy/reopen-session.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/linked_copy/reopen-session.json)
+- [examples/linked_copy/session.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/linked_copy/session.json)
+- [examples/linked_copy/verification.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/linked_copy/verification.json)
+- [examples/move/execution.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/move/execution.json)
+- [examples/move/ir.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/move/ir.json)
+- [examples/move/model.sc ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/move/model.sc)
+- [examples/move/preview.png ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/move/preview.png)
+- [examples/move/session.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/move/session.json)
+- [examples/move/session.md ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/move/session.md)
+- [examples/move/solidcraft.stderr.log ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/move/solidcraft.stderr.log)
+- [examples/move/verification.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/move/verification.json)
+- [examples/move_cut_move/execution.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/move_cut_move/execution.json)
+- [examples/move_cut_move/ir.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/move_cut_move/ir.json)
+- [examples/move_cut_move/model.sc ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/move_cut_move/model.sc)
+- [examples/move_cut_move/preview.png ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/move_cut_move/preview.png)
+- [examples/move_cut_move/session.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/move_cut_move/session.json)
+- [examples/move_cut_move/session.md ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/move_cut_move/session.md)
+- [examples/move_cut_move/solidcraft.stderr.log ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/move_cut_move/solidcraft.stderr.log)
+- [examples/move_cut_move/verification.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/move_cut_move/verification.json)
+- [examples/moved_composite_tool/execution.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/moved_composite_tool/execution.json)
+- [examples/moved_composite_tool/ir.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/moved_composite_tool/ir.json)
+- [examples/moved_composite_tool/model.sc ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/moved_composite_tool/model.sc)
+- [examples/moved_composite_tool/preview.png ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/moved_composite_tool/preview.png)
+- [examples/moved_composite_tool/session.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/moved_composite_tool/session.json)
+- [examples/moved_composite_tool/session.md ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/moved_composite_tool/session.md)
+- [examples/moved_composite_tool/solidcraft.stderr.log ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/moved_composite_tool/solidcraft.stderr.log)
+- [examples/moved_composite_tool/verification.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/moved_composite_tool/verification.json)
+- [examples/moved_cut/execution.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/moved_cut/execution.json)
+- [examples/moved_cut/ir.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/moved_cut/ir.json)
+- [examples/moved_cut/model.sc ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/moved_cut/model.sc)
+- [examples/moved_cut/preview.png ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/moved_cut/preview.png)
+- [examples/moved_cut/session.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/moved_cut/session.json)
+- [examples/moved_cut/session.md ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/moved_cut/session.md)
+- [examples/moved_cut/solidcraft.stderr.log ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/moved_cut/solidcraft.stderr.log)
+- [examples/moved_cut/verification.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/moved_cut/verification.json)
+- [examples/moved_join/execution.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/moved_join/execution.json)
+- [examples/moved_join/ir.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/moved_join/ir.json)
+- [examples/moved_join/model.sc ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/moved_join/model.sc)
+- [examples/moved_join/preview.png ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/moved_join/preview.png)
+- [examples/moved_join/session.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/moved_join/session.json)
+- [examples/moved_join/session.md ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/moved_join/session.md)
+- [examples/moved_join/solidcraft.stderr.log ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/moved_join/solidcraft.stderr.log)
+- [examples/moved_join/verification.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/moved_join/verification.json)
+- [examples/moved_sphere/execution.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/moved_sphere/execution.json)
+- [examples/moved_sphere/ir.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/moved_sphere/ir.json)
+- [examples/moved_sphere/model.sc ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/moved_sphere/model.sc)
+- [examples/moved_sphere/preview.png ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/moved_sphere/preview.png)
+- [examples/moved_sphere/session.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/moved_sphere/session.json)
+- [examples/moved_sphere/session.md ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/moved_sphere/session.md)
+- [examples/moved_sphere/solidcraft.stderr.log ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/moved_sphere/solidcraft.stderr.log)
+- [examples/moved_sphere/verification.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/moved_sphere/verification.json)
+- [examples/nested_cut/execution.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/nested_cut/execution.json)
+- [examples/nested_cut/ir.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/nested_cut/ir.json)
+- [examples/nested_cut/model.sc ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/nested_cut/model.sc)
+- [examples/nested_cut/preview.png ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/nested_cut/preview.png)
+- [examples/nested_cut/session.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/nested_cut/session.json)
+- [examples/nested_cut/session.md ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/nested_cut/session.md)
+- [examples/nested_cut/solidcraft.stderr.log ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/nested_cut/solidcraft.stderr.log)
+- [examples/nested_cut/verification.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/nested_cut/verification.json)
+- [examples/occurrence_placement/components.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/occurrence_placement/components.json)
+- [examples/occurrence_placement/execution.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/occurrence_placement/execution.json)
+- [examples/occurrence_placement/ir.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/occurrence_placement/ir.json)
+- [examples/occurrence_placement/logs/20261201-122320/diagnostics.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/occurrence_placement/logs/20261201-122320/diagnostics.json)
+- [examples/occurrence_placement/logs/20261201-122320/forge.log ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/occurrence_placement/logs/20261201-122320/forge.log)
+- [examples/occurrence_placement/logs/20261201-122320/solidcraft/backend.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/occurrence_placement/logs/20261201-122320/solidcraft/backend.json)
+- [examples/occurrence_placement/logs/20261201-122320/solidcraft/session.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/occurrence_placement/logs/20261201-122320/solidcraft/session.json)
+- [examples/occurrence_placement/logs/20261201-122320/solidcraft/stderr.log ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/occurrence_placement/logs/20261201-122320/solidcraft/stderr.log)
+- [examples/occurrence_placement/model.sc ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/occurrence_placement/model.sc)
+- [examples/occurrence_placement/preview.png ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/occurrence_placement/preview.png)
+- [examples/occurrence_placement/reopen-session.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/occurrence_placement/reopen-session.json)
+- [examples/occurrence_placement/session.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/occurrence_placement/session.json)
+- [examples/occurrence_placement/verification.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/occurrence_placement/verification.json)
+- [examples/on_center/execution.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/on_center/execution.json)
+- [examples/on_center/ir.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/on_center/ir.json)
+- [examples/on_center/model.sc ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/on_center/model.sc)
+- [examples/on_center/preview.png ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/on_center/preview.png)
+- [examples/on_center/session.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/on_center/session.json)
+- [examples/on_center/session.md ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/on_center/session.md)
+- [examples/on_center/solidcraft.stderr.log ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/on_center/solidcraft.stderr.log)
+- [examples/on_center/verification.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/on_center/verification.json)
+- [examples/on_side/execution.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/on_side/execution.json)
+- [examples/on_side/ir.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/on_side/ir.json)
+- [examples/on_side/model.sc ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/on_side/model.sc)
+- [examples/on_side/preview.png ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/on_side/preview.png)
+- [examples/on_side/session.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/on_side/session.json)
+- [examples/on_side/session.md ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/on_side/session.md)
+- [examples/on_side/solidcraft.stderr.log ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/on_side/solidcraft.stderr.log)
+- [examples/on_side/verification.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/on_side/verification.json)
+- [examples/on_top/execution.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/on_top/execution.json)
+- [examples/on_top/ir.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/on_top/ir.json)
+- [examples/on_top/model.sc ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/on_top/model.sc)
+- [examples/on_top/preview.png ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/on_top/preview.png)
+- [examples/on_top/session.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/on_top/session.json)
+- [examples/on_top/session.md ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/on_top/session.md)
+- [examples/on_top/solidcraft.stderr.log ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/on_top/solidcraft.stderr.log)
+- [examples/on_top/verification.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/on_top/verification.json)
+- [examples/overlapping_bodies/execution.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/overlapping_bodies/execution.json)
+- [examples/overlapping_bodies/ir.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/overlapping_bodies/ir.json)
+- [examples/overlapping_bodies/logs/20261201-122325/diagnostics.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/overlapping_bodies/logs/20261201-122325/diagnostics.json)
+- [examples/overlapping_bodies/logs/20261201-122325/forge.log ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/overlapping_bodies/logs/20261201-122325/forge.log)
+- [examples/overlapping_bodies/logs/20261201-122325/solidcraft/backend.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/overlapping_bodies/logs/20261201-122325/solidcraft/backend.json)
+- [examples/overlapping_bodies/logs/20261201-122325/solidcraft/session.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/overlapping_bodies/logs/20261201-122325/solidcraft/session.json)
+- [examples/overlapping_bodies/logs/20261201-122325/solidcraft/stderr.log ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/overlapping_bodies/logs/20261201-122325/solidcraft/stderr.log)
+- [examples/overlapping_bodies/model.sc ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/overlapping_bodies/model.sc)
+- [examples/overlapping_bodies/preview.png ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/overlapping_bodies/preview.png)
+- [examples/overlapping_bodies/reopen-session.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/overlapping_bodies/reopen-session.json)
+- [examples/overlapping_bodies/session.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/overlapping_bodies/session.json)
+- [examples/overlapping_bodies/verification.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/overlapping_bodies/verification.json)
+- [examples/overlapping_join/execution.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/overlapping_join/execution.json)
+- [examples/overlapping_join/ir.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/overlapping_join/ir.json)
+- [examples/overlapping_join/model.sc ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/overlapping_join/model.sc)
+- [examples/overlapping_join/preview.png ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/overlapping_join/preview.png)
+- [examples/overlapping_join/session.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/overlapping_join/session.json)
+- [examples/overlapping_join/session.md ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/overlapping_join/session.md)
+- [examples/overlapping_join/solidcraft.stderr.log ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/overlapping_join/solidcraft.stderr.log)
+- [examples/overlapping_join/verification.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/overlapping_join/verification.json)
+- [examples/round_boss/execution.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/round_boss/execution.json)
+- [examples/round_boss/ir.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/round_boss/ir.json)
+- [examples/round_boss/model.sc ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/round_boss/model.sc)
+- [examples/round_boss/preview.png ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/round_boss/preview.png)
+- [examples/round_boss/session.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/round_boss/session.json)
+- [examples/round_boss/session.md ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/round_boss/session.md)
+- [examples/round_boss/solidcraft.stderr.log ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/round_boss/solidcraft.stderr.log)
+- [examples/round_boss/verification.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/round_boss/verification.json)
+- [examples/round_through_hole/execution.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/round_through_hole/execution.json)
+- [examples/round_through_hole/ir.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/round_through_hole/ir.json)
+- [examples/round_through_hole/model.sc ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/round_through_hole/model.sc)
+- [examples/round_through_hole/preview.png ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/round_through_hole/preview.png)
+- [examples/round_through_hole/session.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/round_through_hole/session.json)
+- [examples/round_through_hole/session.md ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/round_through_hole/session.md)
+- [examples/round_through_hole/solidcraft.stderr.log ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/round_through_hole/solidcraft.stderr.log)
+- [examples/round_through_hole/verification.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/round_through_hole/verification.json)
+- [examples/single_box/execution.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/single_box/execution.json)
+- [examples/single_box/ir.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/single_box/ir.json)
+- [examples/single_box/model.sc ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/single_box/model.sc)
+- [examples/single_box/preview.png ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/single_box/preview.png)
+- [examples/single_box/session.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/single_box/session.json)
+- [examples/single_box/session.md ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/single_box/session.md)
+- [examples/single_box/solidcraft.stderr.log ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/single_box/solidcraft.stderr.log)
+- [examples/single_box/verification.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/single_box/verification.json)
+- [examples/sketch_plate/execution.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/sketch_plate/execution.json)
+- [examples/sketch_plate/ir.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/sketch_plate/ir.json)
+- [examples/sketch_plate/model.sc ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/sketch_plate/model.sc)
+- [examples/sketch_plate/preview.png ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/sketch_plate/preview.png)
+- [examples/sketch_plate/reopen-session.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/sketch_plate/reopen-session.json)
+- [examples/sketch_plate/session.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/sketch_plate/session.json)
+- [examples/sketch_plate/solidcraft.stderr.log ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/sketch_plate/solidcraft.stderr.log)
+- [examples/sketch_plate/verification.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/sketch_plate/verification.json)
+- [examples/sphere/execution.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/sphere/execution.json)
+- [examples/sphere/ir.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/sphere/ir.json)
+- [examples/sphere/model.sc ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/sphere/model.sc)
+- [examples/sphere/preview.png ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/sphere/preview.png)
+- [examples/sphere/session.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/sphere/session.json)
+- [examples/sphere/session.md ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/sphere/session.md)
+- [examples/sphere/solidcraft.stderr.log ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/sphere/solidcraft.stderr.log)
+- [examples/sphere/verification.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/sphere/verification.json)
+- [examples/split_cut/execution.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/split_cut/execution.json)
+- [examples/split_cut/ir.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/split_cut/ir.json)
+- [examples/split_cut/logs/20261201-122325/diagnostics.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/split_cut/logs/20261201-122325/diagnostics.json)
+- [examples/split_cut/logs/20261201-122325/forge.log ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/split_cut/logs/20261201-122325/forge.log)
+- [examples/split_cut/logs/20261201-122325/solidcraft/backend.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/split_cut/logs/20261201-122325/solidcraft/backend.json)
+- [examples/split_cut/logs/20261201-122325/solidcraft/session.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/split_cut/logs/20261201-122325/solidcraft/session.json)
+- [examples/split_cut/logs/20261201-122325/solidcraft/stderr.log ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/split_cut/logs/20261201-122325/solidcraft/stderr.log)
+- [examples/split_cut/model.sc ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/split_cut/model.sc)
+- [examples/split_cut/reopen-session.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/split_cut/reopen-session.json)
+- [examples/split_cut/session.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/split_cut/session.json)
+- [examples/split_cut/verification.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/split_cut/verification.json)
+- [examples/stub_absolute_box/execution.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/stub_absolute_box/execution.json)
+- [examples/stub_absolute_composite/execution.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/stub_absolute_composite/execution.json)
+- [examples/stub_absolute_sphere/execution.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/stub_absolute_sphere/execution.json)
+- [examples/stub_align_top/execution.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/stub_align_top/execution.json)
+- [examples/stub_anchor_corner/execution.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/stub_anchor_corner/execution.json)
+- [examples/stub_anchored_cylinder/execution.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/stub_anchored_cylinder/execution.json)
+- [examples/stub_attach_cut/execution.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/stub_attach_cut/execution.json)
+- [examples/stub_attach_side/execution.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/stub_attach_side/execution.json)
+- [examples/stub_attach_top/execution.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/stub_attach_top/execution.json)
+- [examples/stub_component_context/execution.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/stub_component_context/execution.json)
+- [examples/stub_component_decorator/execution.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/stub_component_decorator/execution.json)
+- [examples/stub_composite_intersect/execution.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/stub_composite_intersect/execution.json)
+- [examples/stub_containing_intersect/execution.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/stub_containing_intersect/execution.json)
+- [examples/stub_curved_intersect/execution.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/stub_curved_intersect/execution.json)
+- [examples/stub_cut/execution.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/stub_cut/execution.json)
+- [examples/stub_cylinder_arbitrary/execution.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/stub_cylinder_arbitrary/execution.json)
+- [examples/stub_cylinder_diagonal/execution.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/stub_cylinder_diagonal/execution.json)
+- [examples/stub_cylinder_negative/execution.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/stub_cylinder_negative/execution.json)
+- [examples/stub_cylinder_scaled/execution.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/stub_cylinder_scaled/execution.json)
+- [examples/stub_cylinder_x/execution.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/stub_cylinder_x/execution.json)
+- [examples/stub_cylinder_y/execution.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/stub_cylinder_y/execution.json)
+- [examples/stub_cylinder_z/execution.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/stub_cylinder_z/execution.json)
+- [examples/stub_extrude_cut/execution.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/stub_extrude_cut/execution.json)
+- [examples/stub_extrude_intersection/execution.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/stub_extrude_intersection/execution.json)
+- [examples/stub_extrude_interval/execution.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/stub_extrude_interval/execution.json)
+- [examples/stub_extrude_negative/execution.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/stub_extrude_negative/execution.json)
+- [examples/stub_extrude_positive/execution.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/stub_extrude_positive/execution.json)
+- [examples/stub_extrude_symmetric/execution.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/stub_extrude_symmetric/execution.json)
+- [examples/stub_extrude_tube/execution.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/stub_extrude_tube/execution.json)
+- [examples/stub_extrude_union/execution.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/stub_extrude_union/execution.json)
+- [examples/stub_extrude_xz/execution.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/stub_extrude_xz/execution.json)
+- [examples/stub_independent_bodies/execution.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/stub_independent_bodies/execution.json)
+- [examples/stub_independent_bodies/session.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/stub_independent_bodies/session.json)
+- [examples/stub_intersect/execution.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/stub_intersect/execution.json)
+- [examples/stub_join/execution.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/stub_join/execution.json)
+- [examples/stub_linked_copy/execution.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/stub_linked_copy/execution.json)
+- [examples/stub_move/execution.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/stub_move/execution.json)
+- [examples/stub_move_cut_move/execution.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/stub_move_cut_move/execution.json)
+- [examples/stub_moved_composite_tool/execution.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/stub_moved_composite_tool/execution.json)
+- [examples/stub_moved_cut/execution.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/stub_moved_cut/execution.json)
+- [examples/stub_moved_join/execution.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/stub_moved_join/execution.json)
+- [examples/stub_moved_sphere/execution.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/stub_moved_sphere/execution.json)
+- [examples/stub_nested_cut/execution.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/stub_nested_cut/execution.json)
+- [examples/stub_occurrence_placement/execution.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/stub_occurrence_placement/execution.json)
+- [examples/stub_on_center/execution.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/stub_on_center/execution.json)
+- [examples/stub_on_side/execution.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/stub_on_side/execution.json)
+- [examples/stub_on_top/execution.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/stub_on_top/execution.json)
+- [examples/stub_overlapping_join/execution.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/stub_overlapping_join/execution.json)
+- [examples/stub_round_boss/execution.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/stub_round_boss/execution.json)
+- [examples/stub_round_through_hole/execution.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/stub_round_through_hole/execution.json)
+- [examples/stub_single_box/execution.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/stub_single_box/execution.json)
+- [examples/stub_sketch_plate/execution.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/stub_sketch_plate/execution.json)
+- [examples/stub_sphere/execution.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/stub_sphere/execution.json)
+- [examples/stub_triple_join/execution.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/stub_triple_join/execution.json)
+- [examples/stub_unchanged_cut/execution.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/stub_unchanged_cut/execution.json)
+- [examples/triple_join/execution.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/triple_join/execution.json)
+- [examples/triple_join/ir.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/triple_join/ir.json)
+- [examples/triple_join/model.sc ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/triple_join/model.sc)
+- [examples/triple_join/preview.png ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/triple_join/preview.png)
+- [examples/triple_join/session.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/triple_join/session.json)
+- [examples/triple_join/session.md ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/triple_join/session.md)
+- [examples/triple_join/solidcraft.stderr.log ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/triple_join/solidcraft.stderr.log)
+- [examples/triple_join/verification.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/triple_join/verification.json)
+- [examples/unchanged_cut/execution.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/unchanged_cut/execution.json)
+- [examples/unchanged_cut/ir.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/unchanged_cut/ir.json)
+- [examples/unchanged_cut/model.sc ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/unchanged_cut/model.sc)
+- [examples/unchanged_cut/preview.png ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/unchanged_cut/preview.png)
+- [examples/unchanged_cut/session.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/unchanged_cut/session.json)
+- [examples/unchanged_cut/session.md ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/unchanged_cut/session.md)
+- [examples/unchanged_cut/solidcraft.stderr.log ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/unchanged_cut/solidcraft.stderr.log)
+- [examples/unchanged_cut/verification.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/unchanged_cut/verification.json)
+- [examples/unsupported_cone/diagnostic.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/unsupported_cone/diagnostic.json)
+- [examples/unsupported_cone/exit_status.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/examples/unsupported_cone/exit_status.json)
+- [logs/api_examples.log ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/logs/api_examples.log)
+- [logs/api_generate.log ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/logs/api_generate.log)
+- [logs/api_validate.log ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/logs/api_validate.log)
+- [logs/architecture.log ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/logs/architecture.log)
+- [logs/backend.log ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/logs/backend.log)
+- [logs/clean_env.log ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/logs/clean_env.log)
+- [logs/clean_install.log ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/logs/clean_install.log)
+- [logs/dev_env.log ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/logs/dev_env.log)
+- [logs/dev_install.log ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/logs/dev_install.log)
+- [logs/format.log ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/logs/format.log)
+- [logs/integration.log ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/logs/integration.log)
+- [logs/lint.log ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/logs/lint.log)
+- [logs/runtime_health.log ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/logs/runtime_health.log)
+- [logs/types.log ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/logs/types.log)
+- [logs/unit.log ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/logs/unit.log)
+- [logs/versions.log ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/logs/versions.log)
+- [manifest.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/manifest.json)
+- [runtime.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/runtime.json)
+- [tests/backend.xml ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/tests/backend.xml)
+- [tests/coverage.xml ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/tests/coverage.xml)
+- [tests/docs.xml ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/tests/docs.xml)
+- [tests/integration.xml ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/tests/integration.xml)
+- [tests/static.xml ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/tests/static.xml)
+- [tests/unit.xml ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0018/tests/unit.xml)

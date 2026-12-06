@@ -1,0 +1,521 @@
+---
+title: "Geometry"
+---
+
+# Modeling API
+
+Snapshot: **step0105**
+
+Qualified source: `c06504385e6d474b3f7a582571847193ea3c0574`
+
+Qualification: **passed**
+
+## Geometry
+
+### Anchor {#geometry-anchor}
+
+**Type:** Enum
+
+Select the minimum, midpoint or maximum of the oriented bounds on each axis. Primitive placement preserves this datum for literal and symbolic dimensions. Associative shape-to-shape references are a separate contract.
+
+| Member | Value | Meaning |
+| --- | --- | --- |
+| `Anchor.CENTER` | center | X midpoint, Y midpoint, Z midpoint. |
+| `Anchor.LEFT` | left | X minimum, Y midpoint, Z midpoint. |
+| `Anchor.RIGHT` | right | X maximum, Y midpoint, Z midpoint. |
+| `Anchor.BOTTOM` | bottom | X midpoint, Y midpoint, Z minimum. |
+| `Anchor.BOTTOM_LEFT` | bottom_left | X minimum, Y midpoint, Z minimum. |
+| `Anchor.BOTTOM_RIGHT` | bottom_right | X maximum, Y midpoint, Z minimum. |
+| `Anchor.TOP` | top | X midpoint, Y midpoint, Z maximum. |
+| `Anchor.TOP_LEFT` | top_left | X minimum, Y midpoint, Z maximum. |
+| `Anchor.TOP_RIGHT` | top_right | X maximum, Y midpoint, Z maximum. |
+| `Anchor.FRONT` | front | X midpoint, Y minimum, Z midpoint. |
+| `Anchor.FRONT_LEFT` | front_left | X minimum, Y minimum, Z midpoint. |
+| `Anchor.FRONT_RIGHT` | front_right | X maximum, Y minimum, Z midpoint. |
+| `Anchor.FRONT_BOTTOM` | front_bottom | X midpoint, Y minimum, Z minimum. |
+| `Anchor.FRONT_BOTTOM_LEFT` | front_bottom_left | X minimum, Y minimum, Z minimum. |
+| `Anchor.FRONT_BOTTOM_RIGHT` | front_bottom_right | X maximum, Y minimum, Z minimum. |
+| `Anchor.FRONT_TOP` | front_top | X midpoint, Y minimum, Z maximum. |
+| `Anchor.FRONT_TOP_LEFT` | front_top_left | X minimum, Y minimum, Z maximum. |
+| `Anchor.FRONT_TOP_RIGHT` | front_top_right | X maximum, Y minimum, Z maximum. |
+| `Anchor.BACK` | back | X midpoint, Y maximum, Z midpoint. |
+| `Anchor.BACK_LEFT` | back_left | X minimum, Y maximum, Z midpoint. |
+| `Anchor.BACK_RIGHT` | back_right | X maximum, Y maximum, Z midpoint. |
+| `Anchor.BACK_BOTTOM` | back_bottom | X midpoint, Y maximum, Z minimum. |
+| `Anchor.BACK_BOTTOM_LEFT` | back_bottom_left | X minimum, Y maximum, Z minimum. |
+| `Anchor.BACK_BOTTOM_RIGHT` | back_bottom_right | X maximum, Y maximum, Z minimum. |
+| `Anchor.BACK_TOP` | back_top | X midpoint, Y maximum, Z maximum. |
+| `Anchor.BACK_TOP_LEFT` | back_top_left | X minimum, Y maximum, Z maximum. |
+| `Anchor.BACK_TOP_RIGHT` | back_top_right | X maximum, Y maximum, Z maximum. |
+| `Anchor.UP` | top | X midpoint, Y midpoint, Z maximum. Alias of Anchor.TOP. |
+| `Anchor.DOWN` | bottom | X midpoint, Y midpoint, Z minimum. Alias of Anchor.BOTTOM. |
+
+| Field | Type |
+| --- | --- |
+| `vector` | tuple&#91;int, int, int&#93; |
+
+Select the minimum of all three axes.
+
+```python
+from forge import Anchor, Box
+
+model = Box(60, 40, 10, anchor=Anchor.FRONT_BOTTOM_LEFT)
+```
+
+Cardinal constants are aliases for the corresponding Anchor values.
+
+```python
+from forge import Box, FRONT, LEFT
+
+model = Box(60, 40, 10).fillet(1, edges=FRONT + LEFT)
+```
+
+### Axis {#geometry-axis}
+
+**Type:** Enum
+
+Select the positive Cartesian direction in the applicable frame.
+
+| Member | Value | Meaning |
+| --- | --- | --- |
+| `Axis.X` | X | Positive X direction. |
+| `Axis.Y` | Y | Positive Y direction. |
+| `Axis.Z` | Z | Positive Z direction. |
+
+```python
+Axis.unit_vector() -> tuple[float, float, float]
+```
+
+Return the unit Cartesian direction.
+
+Orient a cylinder along X.
+
+```python
+from forge import Axis, Cylinder
+
+model = Cylinder(d=10, h=20, axis=Axis.X)
+```
+
+### AxisLine {#geometry-axisline}
+
+**Type:** Value object
+
+A fixed direction through a possibly parametric owner-local point.
+
+```python
+AxisLine(direction: Axis | Vector, origin: tuple[Scalar, Scalar, Scalar])
+```
+
+| Field | Type |
+| --- | --- |
+| `direction` | Axis &#124; Vector |
+| `origin` | tuple&#91;Scalar, Scalar, Scalar&#93; |
+
+Revolve around a shifted coplanar axis.
+
+```python
+from forge import Axis, AxisLine, Plane, Rectangle2D, Sketch
+
+with Sketch("Turned", plane=Plane.XY, offset=5) as profile:
+    Rectangle2D(10, 4).move(x=5, y=2)
+model = profile.revolve(axis=AxisLine(Axis.X, origin=(0, 0, 5)))
+```
+
+### Direction {#geometry-direction}
+
+**Type:** Enum
+
+Direction of an extrusion relative to the authored sketch normal.
+
+| Member | Value | Meaning |
+| --- | --- | --- |
+| `Direction.POSITIVE` | positive | Extend from the sketch along its positive normal. |
+| `Direction.NEGATIVE` | negative | Extend from the sketch against its normal. |
+| `Direction.BOTH` | both | Split the specified total thickness equally on both sides. |
+
+Extrude a rectangle symmetrically to total thickness 40 mm.
+
+```python
+from forge import Direction, Rectangle2D
+
+model = Rectangle2D(60, 40).extrude(40, dir=Direction.BOTH)
+```
+
+### Edges {#geometry-edges}
+
+**Type:** Value object
+
+Semantic edge selection in the owning component's coordinates.
+
+```python
+Edges(kind: Literal['vertical', 'horizontal', 'all', 'parallel', 'faces', 'pair', 'points', 'vertices', 'profile', 'between', 'join_between', 'at_start', 'at_end', 'union', 'operation'], faces: tuple[Faces, ...], points: tuple[tuple[float, float, float], ...], direction: tuple[float, float, float] | None, names: tuple[str | VertexReference | SegmentReference, ...], sides: Literal['both'], members: tuple[Edges, ...], VERTICAL: Edges, HORIZONTAL: Edges, ALL: Edges)
+```
+
+| Field | Type |
+| --- | --- |
+| `kind` | Literal&#91;'vertical', 'horizontal', 'all', 'parallel', 'faces', 'pair', 'points', 'vertices', 'profile', 'between', 'join_between', 'at_start', 'at_end', 'union', 'operation'&#93; |
+| `faces` | tuple&#91;Faces, ...&#93; |
+| `points` | tuple&#91;tuple&#91;float, float, float&#93;, ...&#93; |
+| `direction` | tuple&#91;float, float, float&#93; &#124; None |
+| `names` | tuple&#91;str &#124; VertexReference &#124; SegmentReference, ...&#93; |
+| `sides` | Literal&#91;'both'&#93; |
+| `members` | tuple&#91;Edges, ...&#93; |
+| `VERTICAL` | Edges |
+| `HORIZONTAL` | Edges |
+| `ALL` | Edges |
+
+```python
+Edges.from_faces(cls, faces: Faces) -> Edges
+```
+
+Select all boundary edges of unique planar faces.
+
+```python
+Edges.parallel(cls, direction: Axis | Vector) -> Edges
+```
+
+Select straight edges parallel or antiparallel to a direction.
+
+```python
+Edges.from_anchor(cls, anchor: Anchor) -> Edges
+```
+
+Normalize an orthogonal two-direction edge selector.
+
+```python
+Edges.from_vertices(cls, names: str | VertexReference) -> Edges
+```
+
+Select extrusion edges from named theoretical vertices.
+
+```python
+Edges.from_profile(cls, names: str | SegmentReference, sides: Literal['both']) -> Edges
+```
+
+Select profile boundary edges at the extrusion's extent ends.
+
+```python
+Edges.between(cls, first: str | Faces, second: str | Faces, faces: tuple[Faces, Faces] | None) -> Edges
+```
+
+Select an exact boundary between named or explicit planar faces.
+
+With faces, the names identify the original receiver and one separately realized join tool. Each cardinal is scoped to its operand in component coordinates, before the tool is consumed.
+
+```python
+Edges.at_start(cls, segment: str) -> Edges
+```
+
+Select the extrusion edge at the authored segment start vertex.
+
+```python
+Edges.at_end(cls, segment: str) -> Edges
+```
+
+Select the extrusion edge at the authored segment end vertex.
+
+```python
+Edges.from_operation(cls, name: str, faces: tuple[Faces, ...]) -> Edges
+```
+
+Select current generated-face boundaries of a named operation.
+
+```python
+Edges.constituents() -> tuple[Edges, ...]
+```
+
+Return the flat ordered selectors composing this selection.
+
+```python
+Edges.to_dict() -> dict[str, object]
+```
+
+Retain the semantic selection for inspection.
+
+Select groups relative to the owning component.
+
+```python
+from forge import Axis, Box, Edges, Faces
+model = Box(80, 50, 15).fillet(2, edges=Edges.VERTICAL)
+model = Box(80, 50, 15).fillet(2, edges=Edges.HORIZONTAL)
+model = Box(80, 50, 15).fillet(2, edges=Edges.ALL)
+model = Box(80, 50, 15).fillet(2, edges=Edges.parallel(Axis.X))
+model = Box(80, 50, 15).fillet(2, edges=Edges.from_faces(Faces.TOP))
+```
+
+Select the single shared boundary of two cardinal faces.
+
+```python
+from forge import Box, FRONT, LEFT
+model = Box(80, 50, 15).fillet(2, edges=FRONT + LEFT)
+```
+
+Select authored extrusion edges by names or typed references.
+
+```python
+from forge import Edges, Polygon2D
+body = Polygon2D([("a", (0, 0)), ("b", (60, 0)), ("c", (60, 40)), ("d", (0, 40))]).extrude(15)
+vertex = body.vertices["b"]
+model = body.fillet(2, edges=Edges.from_vertices(vertex))
+```
+
+Select matching profile boundary edges on both extrusion ends.
+
+```python
+from forge import Edges, Polygon2D
+body = Polygon2D([("a", (0, 0)), ("b", (60, 0)), ("c", (60, 40)), ("d", (0, 40))]).extrude(15)
+model = body.chamfer(1, edges=Edges.from_profile("a", sides="both"))
+```
+
+Named selections follow qualified surviving material edges, not arbitrary 3D topology. Unknown or removed names and ambiguous native lineage fail explicitly.
+
+```python
+from forge import Cylinder, Edges, Polygon2D
+body = Polygon2D([("a", (0, 0)), ("b", (60, 0)), ("c", (60, 40)), ("d", (0, 40))]).extrude(15)
+body = body - Cylinder(d=8, h=30).move(30, 20, 7.5)
+model = body.fillet(2, edges=Edges.from_vertices("b"))
+```
+
+Select the extrusion edge generated by the unique shared vertex of two named profile segments. Segment order is irrelevant; neither name is a wildcard. Actual surviving edge identity is resolved by the backend.
+
+```python
+from forge import Edges, Polygon2D
+body = Polygon2D([("a", (0, 0)), ("b", (60, 0)), ("c", (60, 40)), ("d", (0, 40))]).extrude(15)
+model = body.fillet(2, edges=Edges.between("a", "b"))
+```
+
+Select the extrusion edge at a directed segment endpoint. Combine selectors with + for one native feature; overlapping selections resolve to one native edge. Exact names only. Fixed point lists are not composable.
+
+```python
+from forge import Edges, Polygon2D
+body = Polygon2D([("a", (0, 0)), ("b", (60, 0)), ("c", (60, 40)), ("d", (0, 40))]).extrude(15)
+model = body.fillet(2, edges=Edges.at_start("a") + Edges.at_end("b"))
+```
+
+Select generated cap boundaries of a named modifier operation. The body name stays unchanged.
+
+```python
+from forge import Box, Edges, Faces, FRONT, RIGHT
+body = Box(60, 40, 24).chamfer(4, edges=FRONT + RIGHT, name="outer_corner")
+model = body.chamfer(0.5, edges=Edges.from_operation("outer_corner", faces=(Faces.TOP,)))
+```
+
+Select actual shared edges between a named modifier's generated faces and the surviving side face of an original profile segment. Both operands must resolve on the same material history; stale, colliding or nonadjacent names fail explicitly.
+
+```python
+from forge import Edges, Polygon2D
+body = Polygon2D([("a", (0, 0)), ("b", (60, 0)), ("c", (60, 40)), ("d", (0, 40))]).extrude(15)
+body = body.chamfer(2, edges=Edges.between("a", "b"), name="bevel")
+model = body.chamfer(0.5, edges=Edges.between("bevel", "a"))
+```
+
+Select the single outer rear rim edge of an open shell by exact source-face lineage. Both selectors are Faces values; mixing names and Faces is invalid.
+
+```python
+from forge import Box, Edges, Faces
+tray = Box(95, 66, 24).shell(2, open=Faces.TOP)
+model = tray.fillet(1, edges=Edges.between(Faces.OUTER_BACK, Faces.RIM_TOP))
+```
+
+Select one exact new join edge using the original named receiver and independently realized named tool. The ordered cardinal directions are scoped to the two operands in component coordinates, not to the final composite. Only an uninterrupted ordered join history of separately realized operands is supported; missing, ambiguous or split lineage fails explicitly.
+
+```python
+from forge import Edges, Faces, Rectangle2D
+base = Rectangle2D(10, 10).move(-5, -5).extrude(20, name="Base")
+lip = Rectangle2D(6, 3).move(2, -6.5).extrude(16, name="Lip").move(z=2)
+model = (base + lip).fillet(0.8, edges=Edges.between("Base", "Lip", faces=(Faces.RIGHT, Faces.BACK)))
+```
+
+### Faces {#geometry-faces}
+
+**Type:** Enum
+
+Select a planar cardinal surface or an explicit source-face lineage after native Shell.
+
+| Member | Value | Meaning |
+| --- | --- | --- |
+| `Faces.TOP` | top | Positive Z. |
+| `Faces.BOTTOM` | bottom | Negative Z. |
+| `Faces.LEFT` | left | Negative X. |
+| `Faces.RIGHT` | right | Positive X. |
+| `Faces.FRONT` | front | Negative Y. |
+| `Faces.BACK` | back | Positive Y. |
+| `Faces.INNER_TOP` | inner_top | Inward offset of the source top face. |
+| `Faces.INNER_BOTTOM` | inner_bottom | Inward offset of the source bottom face. |
+| `Faces.INNER_LEFT` | inner_left | Inward offset of the source left face. |
+| `Faces.INNER_RIGHT` | inner_right | Inward offset of the source right face. |
+| `Faces.INNER_FRONT` | inner_front | Inward offset of the source front face. |
+| `Faces.INNER_BACK` | inner_back | Inward offset of the source back face. |
+| `Faces.OUTER_TOP` | outer_top | Surviving exterior of the source top face. |
+| `Faces.OUTER_BOTTOM` | outer_bottom | Surviving exterior of the source bottom face. |
+| `Faces.OUTER_LEFT` | outer_left | Surviving exterior of the source left face. |
+| `Faces.OUTER_RIGHT` | outer_right | Surviving exterior of the source right face. |
+| `Faces.OUTER_FRONT` | outer_front | Surviving exterior of the source front face. |
+| `Faces.OUTER_BACK` | outer_back | Surviving exterior of the source back face. |
+| `Faces.RIM_TOP` | rim_top | Rim at the removed source top face. |
+| `Faces.RIM_BOTTOM` | rim_bottom | Rim at the removed source bottom face. |
+| `Faces.RIM_LEFT` | rim_left | Rim at the removed source left face. |
+| `Faces.RIM_RIGHT` | rim_right | Rim at the removed source right face. |
+| `Faces.RIM_FRONT` | rim_front | Rim at the removed source front face. |
+| `Faces.RIM_BACK` | rim_back | Rim at the removed source back face. |
+
+Select the top face of a plate.
+
+```python
+from forge import Box, Faces
+
+plate = Box(60, 40, 10)
+face = plate.face(Faces.TOP)
+```
+
+### Plane {#geometry-plane}
+
+**Type:** Enum
+
+Select a right-handed standard sketch frame. Sketch coordinates are local to the plane.
+
+| Member | Value | Meaning |
+| --- | --- | --- |
+| `Plane.XY` | XY | Local X = world +X; local Y = world +Y; normal = world +Z. |
+| `Plane.XZ` | XZ | Local X = world +X; local Y = world +Z; normal = world -Y. |
+| `Plane.YZ` | YZ | Local X = world +Y; local Y = world +Z; normal = world +X. |
+
+Use a standard right-handed sketch plane.
+
+```python
+from forge import Plane, Sketch
+
+with Sketch(plane=Plane.XZ) as sketch:
+    pass
+```
+
+Right and Up follow the positive named axes, not camera orientation. Positive XZ extrusion runs toward world -Y; use BOTH for symmetric width.
+
+```python
+from forge import Close, Direction, Path2D, Plane, Right, Sketch, Start, Up
+with Sketch(plane=Plane.XZ) as sketch:
+    Path2D([Start(0, 0), Right(20), Up(10), Close()])
+model = sketch.extrude(8, dir=Direction.BOTH)
+```
+
+### Reference {#geometry-reference}
+
+**Type:** Value object
+
+An object-owned named datum; its frame follows the owner snapshot.
+
+```python
+Reference(owner: ShapeIR, name: Literal['origin', 'center', 'top', 'bottom', 'left', 'right', 'front', 'back'], is_extrusion_datum: bool)
+```
+
+| Field | Type |
+| --- | --- |
+| `owner` | ShapeIR |
+| `name` | Literal&#91;'origin', 'center', 'top', 'bottom', 'left', 'right', 'front', 'back'&#93; |
+| `is_extrusion_datum` | bool |
+
+```python
+Reference.extrusion_datum() -> tuple[ScalarXYZ, Frame]
+```
+
+Resolve an authored extrusion datum with its scalar dependencies.
+
+```python
+Reference.orientation_frame() -> Frame
+```
+
+Resolve only the orientation of a named datum.
+
+```python
+Reference.primitive_datum() -> tuple[ScalarXYZ, Frame] | None
+```
+
+Resolve a qualified bare primitive's symbolic cardinal support.
+
+```python
+Reference.frame() -> Frame
+```
+
+Resolve the point and outward-facing frame from the owner.
+
+```python
+Reference.to_dict() -> dict[str, object]
+```
+
+Serialize the semantic reference and its immutable owner.
+
+Use object-owned named references without manually constructing them.
+
+```python
+from forge import Box, Cylinder
+
+box = Box(60, 40, 10)
+cyl = Cylinder(d=8, h=20)
+model = box + cyl.attach(box.right, cyl.bottom)
+```
+
+Keep a historical base cap for a finite cut after a later join.
+
+```python
+from forge import Circle2D, Direction, Plane, Rectangle2D, Sketch
+
+depth_mm = 10
+with Sketch("Base", plane=Plane.XZ) as sketch:
+    Rectangle2D(60, 40)
+base = sketch.extrude(depth_mm)
+with Sketch("Guide", plane=base.back) as sketch:
+    Rectangle2D(20, 10)
+body = base + sketch.extrude(3)
+with Sketch("Marks", plane=base.front) as sketch:
+    Circle2D(d=4).move(x=15)
+model = body - sketch.extrude(2, dir=Direction.NEGATIVE)
+```
+
+Use the current axial cap of a box joined to a two-section loft.
+
+```python
+from forge import Box, Circle2D, Direction, Loft, Rectangle2D, Sketch
+
+body = Box(60, 40, 5, anchor="bottom")
+with Sketch("Lower section", offset=5) as lower:
+    Rectangle2D(60, 40)
+with Sketch("Upper section", offset=15) as upper:
+    Rectangle2D(40, 20)
+body = body + Loft([lower, upper])
+with Sketch("Current top", plane=body.top) as cut:
+    Circle2D(d=4)
+model = body - cut.extrude(2, dir=Direction.NEGATIVE)
+```
+
+### Vector {#geometry-vector}
+
+**Type:** Value object
+
+A finite Cartesian vector retaining its original magnitude.
+
+Components are not angles. A zero vector is valid, but not a direction.
+
+```python
+Vector(x: float, y: float, z: float)
+```
+
+| Field | Type |
+| --- | --- |
+| `x` | float |
+| `y` | float |
+| `z` | float |
+
+```python
+Vector.unit_vector() -> tuple[float, float, float]
+```
+
+Return the unit direction without changing this vector.
+
+Orient a cylinder diagonally.
+
+```python
+from forge import Cylinder, Vector
+
+model = Cylinder(d=10, h=20, axis=Vector(1, 1, 0))
+```
+

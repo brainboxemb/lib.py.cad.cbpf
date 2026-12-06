@@ -1,0 +1,1156 @@
+---
+title: "Cheatsheet"
+---
+
+# Modeling cheatsheet
+
+Snapshot: **step0036**
+
+Qualified source: `a7fc5eae0d12bd0664a14f72ed15bbfda114fe4a`
+
+Qualification: **passed**
+
+
+## Primitives 2D
+
+| Operation | Syntax | Description |
+| --- | --- | --- |
+| [ArcBy](../api/#primitives2d-arc-by) | `ArcBy(*, through, end, name=None)` | Define an exact three-point arc with through and end points relative to the arc start. |
+| [ArcTo](../api/#primitives2d-arc-to) | `ArcTo(*, through, end, name=None)` | Define an exact three-point arc with through and end points absolute in sketch coordinates. |
+| [Circle2D](../api/#primitives2d-circle) | `Circle2D(*, d)` | Create a centered circle independently or in the active sketch. |
+| [Close](../api/#primitives2d-close) | `Close(*, radius=None, name=None)` | Close the path with one straight line if needed. An already closed path adds no line and rejects a closing name or radius. |
+| [Down](../api/#primitives2d-down) | `Down(distance, *, radius=None, name=None)` | Draw a positive-length line down along a local sketch axis. |
+| [Left](../api/#primitives2d-left) | `Left(distance, *, radius=None, name=None)` | Draw a positive-length line left along a local sketch axis. |
+| [LineBy](../api/#primitives2d-line-by) | `LineBy(dx, dy, *, radius=None, name=None)` | Draw a straight line by relative displacement. |
+| [LineTo](../api/#primitives2d-line-to) | `LineTo(x, y, *, radius=None, name=None)` | Draw a straight line to an absolute sketch-local endpoint. |
+| [Path2D](../api/#primitives2d-path) | `Path2D(elements)` | Create a closed contour from an ordered list of connected Start, line/arc and Close elements. |
+| [Polygon2D](../api/#primitives2d-polygon) | `Polygon2D(points)` | Create a closed ordered straight-sided profile. |
+| [Rectangle2D](../api/#primitives2d-rectangle) | `Rectangle2D(length, width)` | Create a centered rectangle independently or in the active sketch. |
+| [Right](../api/#primitives2d-right) | `Right(distance, *, radius=None, name=None)` | Draw a positive-length line right along a local sketch axis. |
+| [segment_names](../api/#primitives2d-segment-names) | `profile.segment_names()` | Read contour-local segment names. |
+| [Start](../api/#primitives2d-start) | `Start(x, y, *, radius=None, name=None)` | Set the initial point; its radius rounds the final-to-first transition. |
+| [Up](../api/#primitives2d-up) | `Up(distance, *, radius=None, name=None)` | Draw a positive-length line up along a local sketch axis. |
+| [vertex_names](../api/#primitives2d-vertex-names) | `profile.vertex_names()` | Read contour-local vertex names. |
+
+## Primitives 3D
+
+| Operation | Syntax | Description |
+| --- | --- | --- |
+| [Box](../api/#primitives3d-box) | `Box(length, width, height, *, anchor=Anchor.CENTER, name=None)` | Create a rectangular solid with a selectable local origin. |
+| [Cylinder](../api/#primitives3d-cylinder) | `Cylinder(*, d, h, axis=Axis.Z, anchor=Anchor.CENTER, name=None)` | Create an oriented cylindrical solid with a selectable origin. |
+| [Sphere](../api/#primitives3d-sphere) | `Sphere(radius, *, anchor=Anchor.CENTER, name=None)` | Create a spherical solid with a selectable origin. |
+
+## Sketch
+
+| Operation | Syntax | Description |
+| --- | --- | --- |
+| [circular_pattern](../api/#sketch-circular-pattern) | `sketch.circular_pattern(source, *, count, center=None, angle=360, alignment='right', reversed=False)` | Create an associative circular sketch pattern. |
+| [exclude](../api/#sketch-exclude) | `grid.exclude(indices)` | Select the complement of initial grid positions. |
+| [linear_pattern](../api/#sketch-linear-pattern) | `sketch.linear_pattern(source, *, count, spacing, direction=Axis.X, alignment='right', reversed=False)` | Create an associative row of sketch geometry. |
+| [mirror](../api/#sketch-mirror) | `sketch.mirror(source, axis)` | Mirror sketch curves with native symmetry constraints. |
+| [rectangular_pattern](../api/#sketch-rectangular-pattern) | `sketch.rectangular_pattern(source, *, count, spacing, alignment='right', reversed=False, suppress=None)` | Create an associative rectangular sketch pattern. |
+| [select](../api/#sketch-select) | `grid.select(indices)` | Select initial grid positions. |
+| [Sketch](../api/#sketch-sketch) | `Sketch(name='Sketch', plane=Plane.XY)` | Collect ordered 2D geometry on a plane, datum or native face. |
+
+## Components
+
+| Operation | Syntax | Description |
+| --- | --- | --- |
+| [at](../api/#components-at-component) | `component.at(x=0, y=0, z=0, *, rotation=None)` | Set the absolute origin; preserve orientation unless explicitly supplied. |
+| [at](../api/#components-at-occurrence) | `occurrence.at(x=0, y=0, z=0, *, rotation=None)` | Set the absolute origin; preserve orientation unless explicitly supplied. |
+| [child](../api/#components-child-component) | `component.child(name)` | Select one direct child occurrence by semantic name. |
+| [child](../api/#components-child-occurrence) | `occurrence.child(name)` | Select one direct child occurrence by semantic name. |
+| [child](../api/#components-child-reference) | `child_reference.child(name)` | Select one direct child occurrence by semantic name. |
+| [Component](../api/#components-component) | `Component(name, *, occurrence_name=None)` | Author independent solids in a named component. |
+| [copy](../api/#components-copy) | `component.copy(*, name=None)` | Create a linked occurrence of the same definition. |
+| [copy](../api/#components-copy-occurrence) | `occurrence.copy(*, name=None)` | Create a linked occurrence of the same definition. |
+| [component](../api/#components-decorator) | `component(cls=None, *, name=None)` | Declare a class as a component factory. |
+| [move](../api/#components-move-component) | `component.move(x=0, y=0, z=0)` | Translate the same occurrence in parent axes, in mm. |
+| [move](../api/#components-move-occurrence) | `occurrence.move(x=0, y=0, z=0)` | Translate the same occurrence in parent axes, in mm. |
+| [rotate](../api/#components-rotate-component) | `component.rotate(axis, angle) / component.rotate(*, x=0, y=0, z=0)` | Rotate about its own origin in parent X, Y, Z order, in degrees. |
+| [rotate](../api/#components-rotate-occurrence) | `occurrence.rotate(axis, angle) / occurrence.rotate(*, x=0, y=0, z=0)` | Rotate about its own origin in parent X, Y, Z order, in degrees. |
+
+## Features
+
+| Operation | Syntax | Description |
+| --- | --- | --- |
+| [extrude](../api/#features-extrude) | `profile.extrude(distance, *, dir=None, name=None)` | Extrude an authored planar source into a solid. |
+| [extrude](../api/#features-extrude-sketch) | `sketch.extrude(distance=None, *, through_all=False, dir=None, name=None, profiles=None)` | Extrude an authored planar source into a solid. |
+| [feature](../api/#features-feature) | `feature(name)` | Name one authored cut for a later feature pattern. |
+| [fillet](../api/#features-fillet) | `shape.fillet(radius, *, edges=Edges.VERTICAL)` | Round selected edges with a native exact constant radius. |
+| [circular_pattern](../api/#features-shape-circular-pattern) | `shape.circular_pattern(*, count, angle=360, axis=Axis.Z, alignment='right', reversed=False, feature=None)` | Create a native circular body or feature pattern. |
+| [linear_pattern](../api/#features-shape-linear-pattern) | `shape.linear_pattern(*, count, spacing, direction=Axis.X, alignment='right', reversed=False, feature=None)` | Create a native linear body or feature pattern. |
+| [path_pattern](../api/#features-shape-path-pattern) | `shape.path_pattern(*, path, count, spacing, feature=None)` | Create native copies along an authored contour sketch. |
+| [rectangular_pattern](../api/#features-shape-rectangular-pattern) | `shape.rectangular_pattern(*, count, spacing, plane=Plane.XY, alignment='right', reversed=False, feature=None)` | Create a native rectangular body or feature pattern. |
+
+## Transformations
+
+| Operation | Syntax | Description |
+| --- | --- | --- |
+| [align](../api/#transformations-align) | `shape.align(target, child)` | Make two parallel datum planes coincide. |
+| [at](../api/#transformations-at) | `shape.at(x=0, y=0, z=0, *, anchor=None)` | Place a shape at absolute XYZ coordinates. |
+| [attach](../api/#transformations-attach) | `shape.attach(target, child)` | Mate two object-owned reference frames. |
+| [mirror](../api/#transformations-mirror) | `shape.mirror(plane)` | Reflect a shape across a named plane. |
+| [move (3D)](../api/#transformations-move) | `shape.move(x=0, y=0, z=0)` | Move a shape by relative XYZ offsets. |
+| [move (2D)](../api/#primitives2d-move) | `entity.move(x=0, y=0)` | Move a planar value or an entity inside its owning sketch. |
+| [on](../api/#transformations-on) | `shape.on(target, *, x=0, y=0)` | Place the local bottom on a target datum. |
+| [rotate](../api/#transformations-rotate) | `shape.rotate(axis, angle) / shape.rotate(*, x=0, y=0, z=0)` | Rotate a body around its authored origin in degrees. |
+
+## Body operations
+
+| Operation | Syntax | Description |
+| --- | --- | --- |
+| [copy](../api/#body-copy) | `shape.copy(*, name=None)` | Create an independent native copy without rebuilding the source. |
+| [face](../api/#body-face) | `shape.face(selector)` | Select an actual planar surface by cardinal normal. |
+| [name](../api/#body-name) | `shape.name` | Read the authored name without consulting a backend. |
+| [rename](../api/#body-rename) | `shape.rename(name)` | Change the authored and native body name. |
+
+## Booleans
+
+| Operation | Syntax | Description |
+| --- | --- | --- |
+| [Cut](../api/#booleans-cut) | `a - b` | Subtract the right shape from the left shape. |
+| [Cut 2D](../api/#booleans-cut2d) | `a - b` | Remove the right planar material from the left. |
+| [Intersect](../api/#booleans-intersect) | `a & b` | Keep only the geometry shared by both shapes. |
+| [Intersect 2D](../api/#booleans-intersect2d) | `a & b` | Retain the planar material shared by both operands. |
+| [Union](../api/#booleans-union) | `a + b / a \| b` | Combine shapes into a single geometry. |
+| [Union 2D](../api/#booleans-union2d) | `a + b / a \| b` | Combine both planar material areas. A contained circle does not create a hole. |
+
+## Parameters
+
+| Operation | Syntax | Description |
+| --- | --- | --- |
+| [half](../api/#parameters-half) | `half(value)` | Return half without flattening a dependency. |
+| [midpoint](../api/#parameters-midpoint) | `midpoint(a, b)` | Return the arithmetic mean of two scalars. |
+| [num](../api/#parameters-num) | `num(value)` | Read the current numeric value explicitly. |
+| [Parameter](../api/#parameters-parameter) | `Parameter(name, value, *, unit=None)` | Declare an explicit named scalar. |
+
+## CADMath
+
+| Operation | Syntax | Description |
+| --- | --- | --- |
+| [cadmath.abs](../api/#cadmath-abs) | `cadmath.abs(value)` | Return the magnitude, preserving the dimensional role. |
+| [cadmath.atan](../api/#cadmath-atan) | `cadmath.atan(value)` | Return the inverse tangent of a unitless value in degrees. |
+| [cadmath.floor](../api/#cadmath-floor) | `cadmath.floor(value)` | Round a unitless value down to an integer. |
+| [cadmath.max](../api/#cadmath-max) | `cadmath.max(*values)` | Return the largest of at least two compatible values. |
+| [cadmath.min](../api/#cadmath-min) | `cadmath.min(*values)` | Return the smallest of at least two compatible values. |
+| [cadmath.round](../api/#cadmath-round) | `cadmath.round(value)` | Round a unitless value to the nearest integer, with ties away from zero. |
+| [cadmath.sqrt](../api/#cadmath-sqrt) | `cadmath.sqrt(value)` | Return the square root of a unitless value. |
+
+## Geometry
+
+| Type | Usage |
+| --- | --- |
+| [Anchor](../api/#geometry-anchor) | `Anchor.CENTER` |
+| [Axis](../api/#geometry-axis) | `Axis.X` |
+| [Direction](../api/#geometry-direction) | `Direction.POSITIVE` |
+| [Edges](../api/#geometry-edges) | `Edges(kind: Literal['vertical', 'horizontal', 'all', 'parallel', 'faces', 'pair', 'points'], faces: tuple[Faces, ...], points: tuple[tuple[float, float, float], ...], direction: tuple[float, float, float] | None, VERTICAL: Edges, HORIZONTAL: Edges, ALL: Edges)` |
+| [Faces](../api/#geometry-faces) | `Faces.TOP` |
+| [Plane](../api/#geometry-plane) | `Plane.XY` |
+| [Reference](../api/#geometry-reference) | `Reference(owner: ShapeIR, name: Literal['origin', 'center', 'top', 'bottom', 'left', 'right', 'front', 'back'])` |
+| [Vector](../api/#geometry-vector) | `Vector(x: float, y: float, z: float)` |
+
+## Examples
+
+**ArcBy**
+
+```python
+from forge import ArcBy, Close, Left, Path2D, Right, Start, Up
+
+profile = Path2D([
+    Start(0, 0),
+    Right(60, name="bottom"),
+    ArcBy(through=(5, 10), end=(0, 20), name="curve"),
+    Left(40, name="shoulder"),
+    Up(20, radius=2, name="inner"),
+    Left(20, radius=5, name="top"),
+    Close(name="left"),
+])
+model = profile.extrude(10)
+```
+
+**ArcTo**
+
+```python
+from forge import ArcTo, Close, Down, LineBy, LineTo, Path2D, Start
+
+profile = Path2D([
+    Start(0, 0),
+    LineTo(40, 0),
+    ArcTo(through=(50, 10), end=(40, 20)),
+    LineBy(-40, 0),
+    Down(20),
+    Close(),
+])
+model = profile.extrude(10)
+```
+
+**Circle2D**
+
+```python
+from forge import Circle2D, Plane, Rectangle2D, Sketch
+
+with Sketch(name="Plate", plane=Plane.XY) as sketch:
+    Rectangle2D(60, 40)
+    Circle2D(d=8).move(x=-20)
+    Circle2D(d=8).move(x=20)
+
+model = sketch
+```
+
+**Close**
+
+```python
+from forge import ArcBy, Close, Left, Path2D, Right, Start, Up
+
+profile = Path2D([
+    Start(0, 0),
+    Right(60, name="bottom"),
+    ArcBy(through=(5, 10), end=(0, 20), name="curve"),
+    Left(40, name="shoulder"),
+    Up(20, radius=2, name="inner"),
+    Left(20, radius=5, name="top"),
+    Close(name="left"),
+])
+model = profile.extrude(10)
+```
+
+**Down**
+
+```python
+from forge import ArcTo, Close, Down, LineBy, LineTo, Path2D, Start
+
+profile = Path2D([
+    Start(0, 0),
+    LineTo(40, 0),
+    ArcTo(through=(50, 10), end=(40, 20)),
+    LineBy(-40, 0),
+    Down(20),
+    Close(),
+])
+model = profile.extrude(10)
+```
+
+**Left**
+
+```python
+from forge import ArcBy, Close, Left, Path2D, Right, Start, Up
+
+profile = Path2D([
+    Start(0, 0),
+    Right(60, name="bottom"),
+    ArcBy(through=(5, 10), end=(0, 20), name="curve"),
+    Left(40, name="shoulder"),
+    Up(20, radius=2, name="inner"),
+    Left(20, radius=5, name="top"),
+    Close(name="left"),
+])
+model = profile.extrude(10)
+```
+
+**LineBy**
+
+```python
+from forge import ArcTo, Close, Down, LineBy, LineTo, Path2D, Start
+
+profile = Path2D([
+    Start(0, 0),
+    LineTo(40, 0),
+    ArcTo(through=(50, 10), end=(40, 20)),
+    LineBy(-40, 0),
+    Down(20),
+    Close(),
+])
+model = profile.extrude(10)
+```
+
+**LineTo**
+
+```python
+from forge import ArcTo, Close, Down, LineBy, LineTo, Path2D, Start
+
+profile = Path2D([
+    Start(0, 0),
+    LineTo(40, 0),
+    ArcTo(through=(50, 10), end=(40, 20)),
+    LineBy(-40, 0),
+    Down(20),
+    Close(),
+])
+model = profile.extrude(10)
+```
+
+**Path2D**
+
+```python
+from forge import ArcBy, Close, Left, Path2D, Right, Start, Up
+
+profile = Path2D([
+    Start(0, 0),
+    Right(60, name="bottom"),
+    ArcBy(through=(5, 10), end=(0, 20), name="curve"),
+    Left(40, name="shoulder"),
+    Up(20, radius=2, name="inner"),
+    Left(20, radius=5, name="top"),
+    Close(name="left"),
+])
+model = profile.extrude(10)
+```
+
+**Polygon2D**
+
+```python
+from forge import Polygon2D
+model = Polygon2D([("bottom", (0, 0)), (60, 0), (60, 20), (0, 20)]).extrude(10)
+```
+
+**Rectangle2D**
+
+```python
+from forge import Circle2D, Plane, Rectangle2D, Sketch
+
+with Sketch(name="Plate", plane=Plane.XY) as sketch:
+    Rectangle2D(60, 40)
+    Circle2D(d=8).move(x=-20)
+    Circle2D(d=8).move(x=20)
+
+model = sketch
+```
+
+**Right**
+
+```python
+from forge import ArcBy, Close, Left, Path2D, Right, Start, Up
+
+profile = Path2D([
+    Start(0, 0),
+    Right(60, name="bottom"),
+    ArcBy(through=(5, 10), end=(0, 20), name="curve"),
+    Left(40, name="shoulder"),
+    Up(20, radius=2, name="inner"),
+    Left(20, radius=5, name="top"),
+    Close(name="left"),
+])
+model = profile.extrude(10)
+```
+
+**segment_names**
+
+```python
+from forge import Polygon2D
+profile = Polygon2D([(0, 0), (10, 0), (0, 10)])
+print(profile.segment_names())
+model = profile.extrude(5)
+```
+
+**Start**
+
+```python
+from forge import ArcBy, Close, Left, Path2D, Right, Start, Up
+
+profile = Path2D([
+    Start(0, 0),
+    Right(60, name="bottom"),
+    ArcBy(through=(5, 10), end=(0, 20), name="curve"),
+    Left(40, name="shoulder"),
+    Up(20, radius=2, name="inner"),
+    Left(20, radius=5, name="top"),
+    Close(name="left"),
+])
+model = profile.extrude(10)
+```
+
+**Up**
+
+```python
+from forge import ArcBy, Close, Left, Path2D, Right, Start, Up
+
+profile = Path2D([
+    Start(0, 0),
+    Right(60, name="bottom"),
+    ArcBy(through=(5, 10), end=(0, 20), name="curve"),
+    Left(40, name="shoulder"),
+    Up(20, radius=2, name="inner"),
+    Left(20, radius=5, name="top"),
+    Close(name="left"),
+])
+model = profile.extrude(10)
+```
+
+**vertex_names**
+
+```python
+from forge import Polygon2D
+profile = Polygon2D([(0, 0), (10, 0), (0, 10)])
+print(profile.vertex_names())
+model = profile.extrude(5)
+```
+
+**Box**
+
+```python
+from forge import Box
+
+model = Box(60, 40, 10)
+```
+
+**Cylinder**
+
+```python
+from forge import Cylinder
+
+model = Cylinder(d=10, h=20)
+```
+
+**Sphere**
+
+```python
+from forge import Sphere
+
+model = Sphere(10)
+```
+
+**circular_pattern**
+
+```python
+from forge import Box, Circle2D, Faces, Sketch
+
+count_count = 4
+angle_deg = 360
+radius_mm = 30
+
+plate = Box(120, 120, 10)
+with Sketch("Circular holes", plane=plate.face(Faces.TOP)) as sketch:
+    seed = Circle2D(d=8).move(x=radius_mm)
+    sketch.circular_pattern(seed, count=count_count, angle=angle_deg)
+
+model = plate - sketch.extrude(through_all=True)
+```
+
+**exclude**
+
+```python
+from forge import Box, Circle2D, Faces, Sketch, cadmath
+
+width_cm = 70
+margin_mm = 40
+pitch_mm = 76
+ny_count = 7
+nx_count = cadmath.floor((width_cm - 2 * margin_mm) / pitch_mm) + 1
+hole_mm = 20
+
+plate = Box(width_cm, 540, 15)
+with Sketch("Hole grid", plane=plate.face(Faces.TOP)) as sketch:
+    seed = Circle2D(d=hole_mm)
+    grid = sketch.rectangular_pattern(
+        seed,
+        count=(nx_count, ny_count),
+        spacing=pitch_mm,
+        alignment="center",
+    )
+
+model = plate - sketch.extrude(through_all=True, profiles=grid.exclude([(0, 0), (8, 6)]))
+```
+
+**linear_pattern**
+
+```python
+from forge import Axis, Box, Circle2D, Faces, Sketch
+
+count_count = 5
+pitch_mm = 20
+
+plate = Box(120, 200, 10)
+with Sketch("Linear holes", plane=plate.face(Faces.TOP)) as sketch:
+    seed = Circle2D(d=8)
+    sketch.linear_pattern(
+        seed,
+        count=count_count,
+        spacing=pitch_mm,
+        direction=Axis.Y,
+        alignment="center",
+    )
+
+model = plate - sketch.extrude(through_all=True)
+```
+
+**mirror**
+
+```python
+from forge import Axis, Box, Circle2D, Faces, Sketch
+
+position_mm = 20
+hole_mm = 8
+
+plate = Box(100, 80, 10)
+with Sketch("Mirrored holes", plane=plate.face(Faces.TOP)) as sketch:
+    seed = Circle2D(d=hole_mm).move(y=position_mm)
+    sketch.mirror(seed, Axis.X)
+
+model = plate - sketch.extrude(through_all=True)
+```
+
+**rectangular_pattern**
+
+```python
+from forge import Box, Circle2D, Faces, Sketch, cadmath
+
+width_cm = 70
+margin_mm = 40
+pitch_mm = 76
+ny_count = 7
+nx_count = cadmath.floor((width_cm - 2 * margin_mm) / pitch_mm) + 1
+hole_mm = 20
+
+plate = Box(width_cm, 540, 15)
+with Sketch("Hole grid", plane=plate.face(Faces.TOP)) as sketch:
+    seed = Circle2D(d=hole_mm)
+    sketch.rectangular_pattern(
+        seed,
+        count=(nx_count, ny_count),
+        spacing=pitch_mm,
+        alignment="center",
+    )
+
+model = plate - sketch.extrude(through_all=True)
+```
+
+**select**
+
+```python
+from forge import Box, Circle2D, Faces, Sketch, cadmath
+
+width_cm = 70
+margin_mm = 40
+pitch_mm = 76
+ny_count = 7
+nx_count = cadmath.floor((width_cm - 2 * margin_mm) / pitch_mm) + 1
+hole_mm = 20
+
+plate = Box(width_cm, 540, 15)
+with Sketch("Hole grid", plane=plate.face(Faces.TOP)) as sketch:
+    seed = Circle2D(d=hole_mm)
+    grid = sketch.rectangular_pattern(
+        seed,
+        count=(nx_count, ny_count),
+        spacing=pitch_mm,
+        alignment="center",
+    )
+
+model = plate - sketch.extrude(through_all=True, profiles=grid.select([(0, 0), (8, 6)]))
+```
+
+**Sketch**
+
+```python
+from forge import Circle2D, Plane, Rectangle2D, Sketch
+
+with Sketch(name="Plate", plane=Plane.XY) as sketch:
+    Rectangle2D(60, 40)
+    Circle2D(d=8).move(x=-20)
+    Circle2D(d=8).move(x=20)
+
+model = sketch
+```
+
+**at**
+
+```python
+from forge import Box, Component
+
+with Component("Bracket") as bracket:
+    Box(60, 40, 10).move(x=10)
+
+early = bracket.copy()
+bracket.move(x=-100).rotate(z=90)
+right = bracket.copy()
+right.move(x=200)
+right.rotate(x=90)
+right.at(x=120, rotation=(0, 0, 0))
+bracket.at(x=-120)
+```
+
+**at**
+
+```python
+from forge import Box, Component
+
+with Component("Bracket") as bracket:
+    Box(60, 40, 10).move(x=10)
+
+early = bracket.copy()
+bracket.move(x=-100).rotate(z=90)
+right = bracket.copy()
+right.move(x=200)
+right.rotate(x=90)
+right.at(x=120, rotation=(0, 0, 0))
+bracket.at(x=-120)
+```
+
+**child**
+
+```python
+from forge import Box, Component, component
+
+
+@component(name="Bracket")
+class Mount:
+    def __init__(self, width=20):
+        self.width = width
+
+    def build(self):
+        Box(self.width, 10, 6)
+
+
+with Component("Frame", occurrence_name="First") as frame:
+    Box(80, 40, 4)
+    left = Mount(name="Left", width=20)
+    left.at(x=-25, z=5)
+    right = left.copy(name="Right")
+    right.at(x=25, z=5)
+
+frame.at(x=100).rotate(z=90)
+second = frame.copy(name="Second")
+second.at(x=-100, rotation=(0, 0, 0))
+assert frame.child("Left").name == "Left"
+assert second.child("Right").name == "Right"
+```
+
+**child**
+
+```python
+from forge import Box, Component, component
+
+
+@component(name="Bracket")
+class Mount:
+    def __init__(self, width=20):
+        self.width = width
+
+    def build(self):
+        Box(self.width, 10, 6)
+
+
+with Component("Frame", occurrence_name="First") as frame:
+    Box(80, 40, 4)
+    left = Mount(name="Left", width=20)
+    left.at(x=-25, z=5)
+    right = left.copy(name="Right")
+    right.at(x=25, z=5)
+
+frame.at(x=100).rotate(z=90)
+second = frame.copy(name="Second")
+second.at(x=-100, rotation=(0, 0, 0))
+assert frame.child("Left").name == "Left"
+assert second.child("Right").name == "Right"
+```
+
+**child**
+
+```python
+from forge import Box, Component, component
+
+
+@component(name="Bracket")
+class Mount:
+    def __init__(self, width=20):
+        self.width = width
+
+    def build(self):
+        Box(self.width, 10, 6)
+
+
+with Component("Frame", occurrence_name="First") as frame:
+    Box(80, 40, 4)
+    left = Mount(name="Left", width=20)
+    left.at(x=-25, z=5)
+    right = left.copy(name="Right")
+    right.at(x=25, z=5)
+
+frame.at(x=100).rotate(z=90)
+second = frame.copy(name="Second")
+second.at(x=-100, rotation=(0, 0, 0))
+assert frame.child("Left").name == "Left"
+assert second.child("Right").name == "Right"
+```
+
+**Component**
+
+```python
+from forge import Box, Component, Cylinder
+
+with Component("Bracket"):
+    Box(60, 40, 10)
+    Cylinder(d=10, h=20).move(x=45)
+```
+
+**copy**
+
+```python
+from forge import Box, Component
+
+with Component("Plate") as plate:
+    Box(60, 40, 10)
+
+second = plate.copy()
+third = second.copy()
+```
+
+**copy**
+
+```python
+from forge import Box, Component
+
+with Component("Plate") as plate:
+    Box(60, 40, 10)
+
+second = plate.copy()
+third = second.copy()
+```
+
+**component**
+
+```python
+from forge import Box, component
+
+@component
+class Bracket:
+    def build(self):
+        return Box(60, 40, 10)
+
+Bracket()
+```
+
+**move**
+
+```python
+from forge import Box, Component
+
+with Component("Bracket") as bracket:
+    Box(60, 40, 10).move(x=10)
+
+early = bracket.copy()
+bracket.move(x=-100).rotate(z=90)
+right = bracket.copy()
+right.move(x=200)
+right.rotate(x=90)
+right.at(x=120, rotation=(0, 0, 0))
+bracket.at(x=-120)
+```
+
+**move**
+
+```python
+from forge import Box, Component
+
+with Component("Bracket") as bracket:
+    Box(60, 40, 10).move(x=10)
+
+early = bracket.copy()
+bracket.move(x=-100).rotate(z=90)
+right = bracket.copy()
+right.move(x=200)
+right.rotate(x=90)
+right.at(x=120, rotation=(0, 0, 0))
+bracket.at(x=-120)
+```
+
+**rotate**
+
+```python
+from forge import Axis, Box, Component
+
+with Component("Bracket") as bracket:
+    Box(60, 40, 10).move(x=10)
+
+early = bracket.copy()
+bracket.move(x=-100).rotate(Axis.Z, 90)
+right = bracket.copy()
+right.move(x=200)
+right.rotate(axis=Axis.X, angle=90)
+right.at(x=120, rotation=(0, 0, 0))
+bracket.at(x=-120)
+```
+
+**rotate**
+
+```python
+from forge import Axis, Box, Component
+
+with Component("Bracket") as bracket:
+    Box(60, 40, 10).move(x=10)
+
+early = bracket.copy()
+bracket.move(x=-100).rotate(Axis.Z, 90)
+right = bracket.copy()
+right.move(x=200)
+right.rotate(axis=Axis.X, angle=90)
+right.at(x=120, rotation=(0, 0, 0))
+bracket.at(x=-120)
+```
+
+**extrude**
+
+```python
+from forge import Rectangle2D
+
+model = Rectangle2D(60, 40).extrude(40)
+```
+
+**extrude**
+
+```python
+from forge import Circle2D, Sketch
+
+with Sketch(name="Tube") as sketch:
+    Circle2D(d=10)
+    Circle2D(d=8)
+
+model = sketch.extrude(40)
+```
+
+**feature**
+
+```python
+from forge import Box, Cylinder, feature
+
+count_count = 4
+pitch_mm = 30
+
+plate = Box(200, 80, 10)
+cutter = Cylinder(d=8, h=20).move(x=-60)
+with feature("hole") as hole:
+    plate = plate - cutter
+
+model = plate.linear_pattern(feature=hole, count=count_count, spacing=pitch_mm)
+```
+
+**fillet**
+
+```python
+from forge import Box, Edges
+model = Box(80, 50, 15).fillet(2, edges=Edges.VERTICAL)
+```
+
+**circular_pattern**
+
+```python
+from forge import Axis, Box
+
+count_count = 4
+angle_deg = 360
+
+seed = Box(10, 6, 4).move(x=30)
+model = seed.circular_pattern(count=count_count, angle=angle_deg, axis=Axis.Z)
+```
+
+**linear_pattern**
+
+```python
+from forge import Axis, Box
+
+count_count = 4
+pitch_mm = 30
+
+seed = Box(10, 6, 4)
+model = seed.linear_pattern(count=count_count, spacing=pitch_mm, direction=Axis.X)
+```
+
+**path_pattern**
+
+```python
+from forge import Box, Polygon2D, Sketch
+
+count_count = 4
+pitch_mm = 30
+
+with Sketch("Path") as path:
+    Polygon2D([(0, 0), (120, 0), (120, 60), (0, 60)])
+
+seed = Box(10, 6, 4)
+model = seed.path_pattern(path=path, count=count_count, spacing=pitch_mm)
+```
+
+**rectangular_pattern**
+
+```python
+from forge import Box, Plane
+
+count_count = 4
+pitch_mm = 30
+
+seed = Box(10, 6, 4)
+model = seed.rectangular_pattern(
+    count=(count_count, 2), spacing=(pitch_mm, 20), plane=Plane.XY
+)
+```
+
+**align**
+
+```python
+from forge import Box
+
+a = Box(60, 40, 10)
+b = Box(20, 40, 20).move(x=40, y=5)
+model = b.align(a.top, b.top)
+```
+
+**at**
+
+```python
+from forge import Anchor, Box
+
+model = Box(60, 40, 10, anchor=Anchor.BOTTOM).move(z=5).at(z=20)
+```
+
+**attach**
+
+```python
+from forge import Box, Cylinder
+
+box = Box(60, 40, 10)
+cyl = Cylinder(d=8, h=20)
+model = box + cyl.attach(box.right, cyl.bottom)
+```
+
+**mirror**
+
+```python
+from forge import Box, Cylinder, Plane
+
+model = (Box(60, 40, 10) - Cylinder(d=8, h=20).move(x=15, y=8)).mirror(Plane.YZ)
+```
+
+**move (3D)**
+
+```python
+from forge import Box
+
+model = Box(20, 20, 8).move(z=6.5)
+```
+
+**move (2D)**
+
+```python
+from forge import Circle2D, Plane, Rectangle2D, Sketch
+
+with Sketch(name="Plate", plane=Plane.XY) as sketch:
+    Rectangle2D(60, 40)
+    Circle2D(d=8).move(x=-20)
+    Circle2D(d=8).move(x=20)
+
+model = sketch
+```
+
+**on**
+
+```python
+from forge import Box, Cylinder
+
+plate = Box(60, 40, 10)
+pin = Cylinder(d=8, h=20)
+model = plate + pin.on(plate.top, x=10, y=5)
+```
+
+**rotate**
+
+```python
+from forge import Box
+
+model = Box(60, 40, 10).move(x=100).rotate(z=90)
+```
+
+**copy**
+
+```python
+from forge import Box
+
+left = Box(60, 40, 10, name="Left")
+right = left.copy(name="Right").move(x=100)
+```
+
+**face**
+
+```python
+from forge import Box, Faces
+
+plate = Box(60, 40, 10).move(x=20)
+face = plate.face(Faces.TOP)
+```
+
+**name**
+
+```python
+from forge import Box
+
+plate = Box(60, 40, 10, name="BasePlate")
+assert plate.name == "BasePlate"
+```
+
+**rename**
+
+```python
+from forge import Box
+
+plate = Box(60, 40, 10)
+plate = plate.rename("BasePlate")
+```
+
+**Cut**
+
+```python
+from forge import Box
+
+a = Box(60, 40, 10)
+b = Box(20, 10, 20)
+model = a - b
+```
+
+**Cut 2D**
+
+```python
+from forge import Circle2D, Rectangle2D
+
+rectangle = Rectangle2D(60, 40)
+circle = Circle2D(d=20)
+model = rectangle - circle
+```
+
+**Intersect**
+
+```python
+from forge import Box
+
+a = Box(60, 40, 10)
+b = Box(20, 10, 20)
+model = a & b
+```
+
+**Intersect 2D**
+
+```python
+from forge import Circle2D, Rectangle2D
+
+rectangle = Rectangle2D(60, 40)
+circle = Circle2D(d=20)
+model = rectangle & circle
+```
+
+**Union**
+
+```python
+from forge import Box
+
+model = Box(20, 20, 10) + Box(10, 10, 20)
+```
+
+**Union 2D**
+
+```python
+from forge import Circle2D, Rectangle2D
+
+rectangle = Rectangle2D(60, 40)
+circle = Circle2D(d=20)
+model = rectangle + circle
+```
+
+**half**
+
+```python
+from forge import half, Parameter
+
+width_mm = Parameter("width_mm", 60)
+_value = half(width_mm)
+```
+
+**midpoint**
+
+```python
+from forge import midpoint, Parameter
+
+width_mm = Parameter("width_mm", 60)
+_value = midpoint(width_mm, 40)
+```
+
+**num**
+
+```python
+from forge import num, Parameter
+
+width_mm = Parameter("width_mm", 60)
+_value = num(width_mm)
+print(_value)
+```
+
+**Parameter**
+
+```python
+from forge import Box, Parameter
+
+width_mm = Parameter("width_mm", 60)
+Box(width_mm, 40, 10)
+```
+
+**cadmath.abs**
+
+```python
+from forge import Parameter, cadmath
+
+value = Parameter("value", -4)
+_result = cadmath.abs(value)
+```
+
+**cadmath.atan**
+
+```python
+from forge import Parameter, cadmath
+
+value = Parameter("value", 4)
+_result = cadmath.atan(value)
+```
+
+**cadmath.floor**
+
+```python
+from forge import Parameter, cadmath
+
+value = Parameter("value", 4)
+_result = cadmath.floor(value)
+```
+
+**cadmath.max**
+
+```python
+from forge import Parameter, cadmath
+
+value = Parameter("value", 4)
+_result = cadmath.max(value, 8)
+```
+
+**cadmath.min**
+
+```python
+from forge import Parameter, cadmath
+
+value = Parameter("value", 4)
+_result = cadmath.min(value, 8)
+```
+
+**cadmath.round**
+
+```python
+from forge import Parameter, cadmath
+
+value = Parameter("value", 4)
+_result = cadmath.round(value)
+```
+
+**cadmath.sqrt**
+
+```python
+from forge import Parameter, cadmath
+
+value = Parameter("value", 4)
+_result = cadmath.sqrt(value)
+```
+

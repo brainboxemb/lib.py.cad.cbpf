@@ -1,0 +1,58 @@
+id: primitives3d.box
+name: Box
+form: constructor
+summary: Create a rectangular solid with a selectable local origin.
+description: |
+  Create a rectangular solid with length along X, width along Y
+  and height along Z. All dimensions are in millimeters.
+
+  The default origin is the center; Anchor selects min/mid/max on each axis. Dimensions must
+  be finite and strictly positive.
+  Dimensions may be literal or symbolic with any constructor anchor.
+  The selected bounds datum remains invariant when editable dimensions
+  change; native coordinates preserve the dimension dependencies.
+usage:
+  - description: Create a 60 by 40 mm plate, 10 mm thick.
+    code: |
+      from cbpf import Box
+
+      model = Box(60, 40, 10)
+parameters:
+  - name: length
+    type: Scalar
+    unit: mm
+    description: Dimension along X.
+    constraint: Finite and positive.
+  - name: width
+    type: Scalar
+    unit: mm
+    description: Dimension along Y.
+    constraint: Finite and positive.
+  - name: height
+    type: Scalar
+    unit: mm
+    description: Dimension along Z.
+    constraint: Finite and positive.
+  - name: anchor
+    type: Anchor | str
+    kind: keyword-only
+    default: Anchor.CENTER
+    default_kind: symbol
+    description: Bounds datum placed at the local origin.
+  - name: name
+    type: str | None
+    kind: keyword-only
+    default: null
+    description: Optional authored body name.
+returns: Shape
+return_description: A new solid shape; no backend is executed during construction.
+examples:
+  - name: Simple box
+    file: examples/model.py
+    expected_file: examples/expected-ir.yml
+  - name: Box with corner origin
+    file: examples/anchor_corner/model.py
+    expected_file: examples/anchor_corner/expected-ir.yml
+  - name: Parametric bottom anchor (consumer regression)
+    file: examples/parametric_bottom_box/model.py
+    expected_file: examples/parametric_bottom_box/expected-ir.yml

@@ -1,0 +1,637 @@
+---
+title: "Transformations"
+---
+
+
+# Modeling API
+
+Snapshot: **step0043**
+
+Qualified source: `70ebed8baeab222313a353a370acbbe6e4d709f2`
+
+Qualification: **passed**
+
+## Transformations
+
+### align {#transformations-align}
+
+Translate only along the target normal. Retain the child's orientation and tangential coordinates. Parallel and antiparallel normals are supported; nonparallel normals and noncardinal references are rejected. The target need not be realized as a body.
+
+
+```python
+shape.align(target, child)
+```
+
+**Usage**
+
+Make two parallel datum planes coincide.
+
+```python
+from forge import Box
+
+a = Box(60, 40, 10)
+b = Box(20, 40, 20).move(x=40, y=5)
+model = b.align(a.top, b.top)
+```
+
+| Parameter | Type | Unit | Default | Description |
+| --- | --- | --- | --- | --- |
+| target | [Reference](../geometry/#geometry-reference) | — | Required | Cardinal reference on the target primitive.  |
+| child | [Reference](../geometry/#geometry-reference) | — | Required | Cardinal reference on this exact child shape.  |
+
+**Returns:** Shape. A newly positioned child, without an implicit Boolean.
+
+**Complete examples**
+
+**align top**
+
+```python
+from forge import Box
+
+a = Box(60, 40, 10)
+b = Box(20, 40, 20).move(x=40, y=5)
+model = b.align(a.top, b.top)
+```
+
+**Support**
+
+| Layer | Status |
+| --- | --- |
+| Frontend | available |
+| SolidCraft | observed |
+| Stub | simulated |
+
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0043/examples/align_top/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0043/examples/align_top/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0043/examples/align_top/verification.json)
+- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0043/examples/stub_align_top/execution.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0043/api-examples/transformations.align/1.json)
+
+### at {#transformations-at}
+
+Place the local origin at the requested XYZ position. For a primitive an explicit anchor selects another bounds datum without changing the local origin. A Boolean result inherits the authored left operand's origin, regardless of the native target body. Composite at emits a body move from that origin; explicit composite anchors are deferred. Unspecified coordinates are zero. Shape-to-shape alignment is deferred. Symbolic coordinates or angles retain native parameter dependencies. Absolute placement and rotation currently require a literal source origin.
+
+
+```python
+shape.at(x=0, y=0, z=0, *, anchor=None)
+```
+
+**Usage**
+
+Put the bottom origin at Z=20, ignoring the previous move.
+
+```python
+from forge import Anchor, Box
+
+model = Box(60, 40, 10, anchor=Anchor.BOTTOM).move(z=5).at(z=20)
+```
+
+Place the inherited origin of a joined body at Z=20.
+
+```python
+from forge import Anchor, Box
+
+a = Box(60, 40, 10, anchor=Anchor.BOTTOM)
+b = Box(20, 20, 10).at(z=15)
+model = (a + b).at(z=20)
+```
+
+| Parameter | Type | Unit | Default | Description |
+| --- | --- | --- | --- | --- |
+| x | Scalar | mm | 0 | Absolute X coordinate.  |
+| y | Scalar | mm | 0 | Absolute Y coordinate.  |
+| z | Scalar | mm | 0 | Absolute Z coordinate.  |
+| anchor | [Anchor](../geometry/#geometry-anchor) &#124; str &#124; None | — | None | Primitive datum; None uses the inherited local origin.  |
+
+**Returns:** Shape. A positioned shape preserving its local datum.
+
+**Complete examples**
+
+**Absolute box**
+
+```python
+from forge import Anchor, Box
+
+model = Box(60, 40, 10, anchor=Anchor.BOTTOM).move(z=5).at(z=20)
+```
+
+**Explicit sphere datum**
+
+```python
+from forge import Anchor, Sphere
+
+model = Sphere(10, anchor=Anchor.BOTTOM).at(5, 6, 20, anchor=Anchor.TOP)
+```
+
+**Absolute placement of a right-nested union**
+
+```python
+from forge import Anchor, Box
+
+a = Box(30, 30, 5, anchor=Anchor.BOTTOM).at(z=-2.5)
+b = Box(20, 20, 8).move(z=6.5)
+c = Box(10, 10, 5).move(z=13)
+model = (a + (b + c)).at(x=12, z=20)
+```
+
+**Support**
+
+| Layer | Status |
+| --- | --- |
+| Frontend | available |
+| SolidCraft | observed |
+| Stub | simulated |
+
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0043/examples/absolute_composite/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0043/examples/absolute_composite/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0043/examples/absolute_composite/verification.json)
+- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0043/examples/stub_absolute_composite/execution.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0043/api-examples/transformations.at/1.json)
+- [Example 2 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0043/api-examples/transformations.at/2.json)
+- [Example 3 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0043/api-examples/transformations.at/3.json)
+
+### attach {#transformations-attach}
+
+A primitive supplies named local references: origin, center, top, bottom, left, right, front and back. They follow the object's authored orientation and position. Unlike Anchor.BOTTOM, cylinder.bottom remains the original cylinder end when its axis changes.
+
+Attach returns the child with its selected point coincident with the target point, outward normals opposed and X tangents aligned. The inputs are unchanged. Use Boolean operators separately to join or cut. A cutter can use its center to straddle the target surface.
+
+Current proof covers primitives and Cartesian box rotations. References retain immutable owner snapshots in IR. SolidCraft resolves the placement and axis at command generation; persistent native reference constraints, composite references, custom handles and offsets are not established.
+
+
+```python
+shape.attach(target, child)
+```
+
+**Usage**
+
+Automatically orient a cylinder against a box side.
+
+```python
+from forge import Box, Cylinder
+
+box = Box(60, 40, 10)
+cyl = Cylinder(d=8, h=20)
+model = box + cyl.attach(box.right, cyl.bottom)
+```
+
+Use an attached cylinder as a cutter.
+
+```python
+from forge import Box, Cylinder
+
+box = Box(60, 40, 10)
+cutter = Cylinder(d=8, h=30)
+model = box - cutter.attach(box.top, cutter.center)
+```
+
+| Parameter | Type | Unit | Default | Description |
+| --- | --- | --- | --- | --- |
+| target | [Reference](../geometry/#geometry-reference) | — | Required | Named reference on the target primitive.  |
+| child | [Reference](../geometry/#geometry-reference) | — | Required | Named reference on this exact child shape.  |
+
+**Returns:** Shape. A new oriented and positioned child; no implicit Boolean operation.
+
+**Complete examples**
+
+**Side attachment**
+
+```python
+from forge import Box, Cylinder
+
+box = Box(60, 40, 10)
+cyl = Cylinder(d=8, h=20)
+model = box + cyl.attach(box.right, cyl.bottom)
+```
+
+**Top attachment of an oriented cylinder**
+
+```python
+from forge import Anchor, Axis, Box, Cylinder
+
+box = Box(60, 40, 10, anchor=Anchor.BOTTOM).at(x=3, y=4)
+cyl = Cylinder(d=10, h=20, axis=Axis.X)
+model = box + cyl.attach(box.top, cyl.bottom)
+```
+
+**Attached cutter**
+
+```python
+from forge import Box, Cylinder
+
+box = Box(60, 40, 10)
+cutter = Cylinder(d=8, h=30)
+model = box - cutter.attach(box.top, cutter.center)
+```
+
+**Support**
+
+| Layer | Status |
+| --- | --- |
+| Frontend | available |
+| SolidCraft | observed |
+| Stub | simulated |
+
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0043/examples/attach_side/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0043/examples/attach_side/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0043/examples/attach_side/verification.json)
+- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0043/examples/stub_attach_side/execution.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0043/api-examples/transformations.attach/1.json)
+- [Example 2 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0043/api-examples/transformations.attach/2.json)
+- [Example 3 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0043/api-examples/transformations.attach/3.json)
+
+### mirror {#transformations-mirror}
+
+Reflect one body across a plane through its owning component's origin. The source remains in native feature history but not in final geometry. Component and occurrence placements are not reflected.
+
+
+```python
+shape.mirror(plane)
+```
+
+**Usage**
+
+Reflect an asymmetric shape across YZ.
+
+```python
+from forge import Box, Cylinder, Plane
+
+model = (Box(60, 40, 10) - Cylinder(d=8, h=20).move(x=15, y=8)).mirror(Plane.YZ)
+```
+
+| Parameter | Type | Unit | Default | Description |
+| --- | --- | --- | --- | --- |
+| plane | [Plane](../geometry/#geometry-plane) | — | Required | Owner-local reflection plane. XY XZ or YZ. |
+
+**Returns:** Shape. The reflected shape with source history preserved.
+
+**Complete examples**
+
+**Mirror an asymmetric body**
+
+```python
+from forge import Box, Cylinder, Plane
+
+model = (Box(60, 40, 10) - Cylinder(d=8, h=20).move(x=15, y=8)).mirror(Plane.YZ)
+```
+
+**Support**
+
+| Layer | Status |
+| --- | --- |
+| Frontend | available |
+| SolidCraft | observed |
+| Stub | simulated |
+
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0043/examples/mirror_shape/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0043/examples/mirror_shape/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0043/examples/mirror_shape/verification.json)
+- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0043/examples/stub_mirror_shape/execution.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0043/api-examples/transformations.mirror/1.json)
+
+### move (3D) {#transformations-move}
+
+Translate any primitive or composite shape in millimeters. Each offset defaults to zero. The original shape is unchanged.
+
+A primitive move changes initial placement. A nonzero move of a composite preserves an ordered body translation in IR and creates a SolidCraft Move feature after the source operations. Repeated body moves remain separate. A zero move is a no-op. No earlier geometry is rewritten. Symbolic coordinates or angles retain native parameter dependencies. Absolute placement and rotation currently require a literal source origin.
+
+
+```python
+shape.move(x=0, y=0, z=0)
+```
+
+**Usage**
+
+Move a box 6.5 mm upwards along Z.
+
+```python
+from forge import Box
+
+model = Box(20, 20, 8).move(z=6.5)
+```
+
+Move in all three axes, including a negative Y offset.
+
+```python
+from forge import Box
+
+model = Box(10, 10, 5).move(x=3, y=-2, z=6.5)
+```
+
+Translate a joined body after the Boolean operation.
+
+```python
+from forge import Box
+
+a = Box(60, 40, 10)
+b = Box(20, 20, 10).move(z=10)
+model = (a + b).move(x=20)
+```
+
+| Parameter | Type | Unit | Default | Description |
+| --- | --- | --- | --- | --- |
+| x | Scalar | mm | 0 | Relative X displacement. Finite. |
+| y | Scalar | mm | 0 | Relative Y displacement. Finite. |
+| z | Scalar | mm | 0 | Relative Z displacement. Finite. |
+
+**Returns:** Shape. A translated shape preserving the original geometry intent.
+
+**Complete examples**
+
+**Move a box**
+
+```python
+from forge import Box
+
+model = Box(10, 10, 5).move(x=3, y=-2, z=6.5)
+```
+
+**Move the result of a nested union**
+
+```python
+from forge import Box
+
+a = Box(30, 30, 5)
+b = Box(20, 20, 8).move(z=6.5)
+c = Box(10, 10, 5).move(z=13)
+model = (a + (b + c)).move(x=2)
+```
+
+**Move, cut, then move again**
+
+```python
+from forge import Box
+
+a = Box(60, 40, 10)
+b = Box(20, 20, 5).move(z=7.5)
+body = (a + b).move(x=10)
+cutter = Box(10, 10, 30).at(x=10)
+model = (body - cutter).move(y=4)
+```
+
+**Move a composite Boolean tool**
+
+```python
+from forge import Box
+
+a = Box(60, 40, 10)
+b = Box(20, 20, 20).move(x=-5)
+c = Box(20, 20, 20).move(x=5)
+model = a & (b + c).move(x=5)
+```
+
+**Support**
+
+| Layer | Status |
+| --- | --- |
+| Frontend | available |
+| SolidCraft | observed |
+| Stub | simulated |
+
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0043/examples/moved_join/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0043/examples/moved_join/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0043/examples/moved_join/verification.json)
+- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0043/examples/stub_moved_join/execution.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0043/api-examples/transformations.move/1.json)
+- [Example 2 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0043/api-examples/transformations.move/2.json)
+- [Example 3 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0043/api-examples/transformations.move/3.json)
+- [Example 4 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0043/api-examples/transformations.move/4.json)
+
+### move (2D) {#primitives2d-move}
+
+Move a planar value or an entity inside its owning sketch. Sketch coordinates are local to the selected plane. Independent objects are reusable values. Sketch-owned entities can be changed only inside their active owner; the sketch freezes on exit. Symbolic offsets retain their parameter dependencies in sketch coordinates. No solid is produced.
+
+
+```python
+entity.move(x=0, y=0)
+```
+
+**Usage**
+
+Author one plate sketch.
+
+```python
+from forge import Circle2D, Plane, Rectangle2D, Sketch
+
+with Sketch(name="Plate", plane=Plane.XY) as sketch:
+    Rectangle2D(60, 40)
+    Circle2D(d=8).move(x=-20)
+    Circle2D(d=8).move(x=20)
+
+model = sketch
+```
+
+| Parameter | Type | Unit | Default | Description |
+| --- | --- | --- | --- | --- |
+| x | Scalar | mm | 0 | Relative local X offset.  |
+| y | Scalar | mm | 0 | Relative local Y offset.  |
+
+**Returns:** Shape2D. A new independent value, or the same active sketch entity handle.
+
+**Complete examples**
+
+**Plate sketch**
+
+```python
+from forge import Circle2D, Plane, Rectangle2D, Sketch
+
+with Sketch(name="Plate", plane=Plane.XY) as sketch:
+    Rectangle2D(60, 40)
+    Circle2D(d=8).move(x=-20)
+    Circle2D(d=8).move(x=20)
+
+model = sketch
+```
+
+**Editable plate with movable hole**
+
+```python
+from forge import Circle2D, Rectangle2D, Sketch
+
+width_mm = 60
+depth_mm = 40
+height_mm = 10
+hole_mm = 8
+offset_mm = -10
+
+with Sketch("Plate") as sketch:
+    Rectangle2D(width_mm, depth_mm)
+    Circle2D(d=hole_mm).move(x=offset_mm)
+
+sketch.extrude(height_mm)
+```
+
+**Support**
+
+| Layer | Status |
+| --- | --- |
+| Frontend | available |
+| SolidCraft | observed |
+| Stub | simulated |
+
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0043/examples/sketch_plate/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0043/examples/sketch_plate/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0043/examples/sketch_plate/verification.json)
+- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0043/examples/stub_sketch_plate/execution.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0043/api-examples/primitives2d.move/1.json)
+- [Example 2 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0043/api-examples/primitives2d.move/2.json)
+
+### on {#transformations-on}
+
+Mate the child's local bottom to the target cardinal datum. Apply x and y along the target's local tangent axes. The child rotates as with attach; no implicit Boolean. Origin and center targets and composite references are unsupported.
+
+
+```python
+shape.on(target, *, x=0, y=0)
+```
+
+**Usage**
+
+Place the local bottom on a target datum.
+
+```python
+from forge import Box, Cylinder
+
+plate = Box(60, 40, 10)
+pin = Cylinder(d=8, h=20)
+model = plate + pin.on(plate.top, x=10, y=5)
+```
+
+| Parameter | Type | Unit | Default | Description |
+| --- | --- | --- | --- | --- |
+| target | [Reference](../geometry/#geometry-reference) | — | Required | Cardinal reference on the target primitive.  |
+| x | float | mm | 0 | Local X offset.  |
+| y | float | mm | 0 | Local Y offset.  |
+
+**Returns:** Shape. A newly positioned child, without an implicit Boolean.
+
+**Complete examples**
+
+**on top**
+
+```python
+from forge import Box, Cylinder
+
+plate = Box(60, 40, 10)
+pin = Cylinder(d=8, h=20)
+model = plate + pin.on(plate.top, x=10, y=5)
+```
+
+**on side**
+
+```python
+from forge import Box, Cylinder
+
+plate = Box(60, 40, 10)
+pin = Cylinder(d=8, h=20)
+model = plate + pin.on(plate.right, x=4, y=1)
+```
+
+**on center**
+
+```python
+from forge import Box, Cylinder
+
+plate = Box(60, 40, 10)
+pin = Cylinder(d=8, h=20)
+model = plate + pin.on(plate.top)
+```
+
+**Support**
+
+| Layer | Status |
+| --- | --- |
+| Frontend | available |
+| SolidCraft | observed |
+| Stub | simulated |
+
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0043/examples/on_top/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0043/examples/on_top/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0043/examples/on_top/verification.json)
+- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0043/examples/stub_on_top/execution.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0043/api-examples/transformations.on/1.json)
+- [Example 2 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0043/api-examples/transformations.on/2.json)
+- [Example 3 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0043/api-examples/transformations.on/3.json)
+
+### rotate {#transformations-rotate}
+
+Rotate about the Shape's own origin (including its constructor anchor and previous placement), using the owner's X, Y and Z axes in that order. The pivot stays fixed. The returned shape retains its name and native body identity; source history remains intact. Within authoring contexts the new shape replaces the source among final roots. Use either one principal Axis and its angle, or keyword-only XYZ degrees. The two forms are equivalent; do not combine them. Zero angles are a no-op. Chained calls preserve their order. Unlike Component.rotate and Occurrence.rotate, this changes geometry, not occurrence placement. Explicit pivot and rotated face references are deferred. Production Forge uses a different transform API. Symbolic coordinates or angles retain native parameter dependencies. Absolute placement and rotation currently require a literal source origin.
+
+
+```python
+shape.rotate(axis, angle)
+shape.rotate(*, x=0, y=0, z=0)
+```
+
+**Usage**
+
+Rotate a moved body without orbiting the component origin.
+
+```python
+from forge import Box
+
+model = Box(60, 40, 10).move(x=100).rotate(z=90)
+```
+
+Equivalent single-axis forms.
+
+```python
+from forge import Axis, Box
+
+model = Box(60, 40, 10).rotate(Axis.Z, 45)
+# Equivalently: .rotate(axis=Axis.Z, angle=45) or .rotate(z=45)
+```
+
+Multiple owner axes in X, Y, Z order.
+
+```python
+from forge import Box
+
+model = Box(60, 40, 10).rotate(x=30, y=45, z=90)
+```
+
+| Parameter | Type | Unit | Default | Description |
+| --- | --- | --- | --- | --- |
+| axis | [Axis](../geometry/#geometry-axis) &#124; None | — | None | Principal owner axis for the axis-angle form.  |
+| angle | Scalar &#124; None | degrees | None | Required with axis.  |
+| x | Scalar &#124; None | degrees | None | Rotation about owner X; omitted means zero.  |
+| y | Scalar &#124; None | degrees | None | Rotation about owner Y; omitted means zero.  |
+| z | Scalar &#124; None | degrees | None | Rotation about owner Z; omitted means zero.  |
+
+**Returns:** Shape. The rotated shape, with its authored origin unchanged.
+
+**Complete examples**
+
+**Rotate an asymmetric body**
+
+```python
+from forge import Box, Cylinder
+
+plate = Box(60, 40, 10) - Cylinder(d=8, h=20).move(x=15, y=8)
+model = plate.rotate(z=90)
+```
+
+**Rotate the same body using axis and angle**
+
+```python
+from forge import Axis, Box, Cylinder
+
+plate = Box(60, 40, 10) - Cylinder(d=8, h=20).move(x=15, y=8)
+model = plate.rotate(Axis.Z, 90)
+```
+
+**Support**
+
+| Layer | Status |
+| --- | --- |
+| Frontend | available |
+| SolidCraft | observed |
+| Stub | simulated |
+
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0043/examples/rotate_shape/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0043/examples/rotate_shape/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0043/examples/rotate_shape/verification.json)
+- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0043/examples/stub_rotate_shape/execution.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0043/api-examples/transformations.rotate/1.json)
+- [Example 2 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0043/api-examples/transformations.rotate/2.json)
+

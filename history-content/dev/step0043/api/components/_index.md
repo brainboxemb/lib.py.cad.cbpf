@@ -1,0 +1,964 @@
+---
+title: "Components"
+---
+
+
+# Modeling API
+
+Snapshot: **step0043**
+
+Qualified source: `70ebed8baeab222313a353a370acbbe6e4d709f2`
+
+Qualification: **passed**
+
+## Components
+
+### at {#components-at-component}
+
+Set the absolute origin; preserve orientation unless explicitly supplied. The component definition remains unchanged; returns the same handle.
+
+
+```python
+component.at(x=0, y=0, z=0, *, rotation=None)
+```
+
+**Usage**
+
+Place linked occurrences independently.
+
+```python
+from forge import Box, Component
+
+with Component("Bracket") as bracket:
+    Box(60, 40, 10).move(x=10)
+
+early = bracket.copy()
+bracket.move(x=-100).rotate(z=90)
+right = bracket.copy()
+right.move(x=200)
+right.rotate(x=90)
+right.at(x=120, rotation=(0, 0, 0))
+bracket.at(x=-120)
+```
+
+| Parameter | Type | Unit | Default | Description |
+| --- | --- | --- | --- | --- |
+| x | float | mm | 0 | X coordinate.  |
+| y | float | mm | 0 | Y coordinate.  |
+| z | float | mm | 0 | Z coordinate.  |
+| rotation | tuple&#91;float, float, float&#93; &#124; None | — | None | Absolute XYZ degrees or preserve orientation.  |
+
+**Returns:** Component. The same placement handle.
+
+**Complete examples**
+
+**Ordered occurrence placement**
+
+```python
+from forge import Axis, Box, Component
+
+with Component("Bracket") as bracket:
+    Box(60, 40, 10).move(x=10)
+
+early = bracket.copy()
+bracket.move(x=-100).rotate(Axis.Z, 90)
+right = bracket.copy()
+right.move(x=200)
+right.rotate(axis=Axis.X, angle=90)
+right.at(x=120, rotation=(0, 0, 0))
+bracket.at(x=-120)
+```
+
+**Support**
+
+| Layer | Status |
+| --- | --- |
+| Frontend | available |
+| SolidCraft | observed |
+| Stub | simulated |
+
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0043/examples/occurrence_placement/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0043/examples/occurrence_placement/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0043/examples/occurrence_placement/verification.json)
+- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0043/examples/stub_occurrence_placement/execution.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0043/api-examples/components.at-component/1.json)
+
+### at {#components-at-occurrence}
+
+Set the absolute origin; preserve orientation unless explicitly supplied. The component definition remains unchanged; returns the same handle.
+
+
+```python
+occurrence.at(x=0, y=0, z=0, *, rotation=None)
+```
+
+**Usage**
+
+Place linked occurrences independently.
+
+```python
+from forge import Box, Component
+
+with Component("Bracket") as bracket:
+    Box(60, 40, 10).move(x=10)
+
+early = bracket.copy()
+bracket.move(x=-100).rotate(z=90)
+right = bracket.copy()
+right.move(x=200)
+right.rotate(x=90)
+right.at(x=120, rotation=(0, 0, 0))
+bracket.at(x=-120)
+```
+
+| Parameter | Type | Unit | Default | Description |
+| --- | --- | --- | --- | --- |
+| x | float | mm | 0 | X coordinate.  |
+| y | float | mm | 0 | Y coordinate.  |
+| z | float | mm | 0 | Z coordinate.  |
+| rotation | tuple&#91;float, float, float&#93; &#124; None | — | None | Absolute XYZ degrees or preserve orientation.  |
+
+**Returns:** Occurrence. The same placement handle.
+
+**Complete examples**
+
+**Ordered occurrence placement**
+
+```python
+from forge import Axis, Box, Component
+
+with Component("Bracket") as bracket:
+    Box(60, 40, 10).move(x=10)
+
+early = bracket.copy()
+bracket.move(x=-100).rotate(Axis.Z, 90)
+right = bracket.copy()
+right.move(x=200)
+right.rotate(axis=Axis.X, angle=90)
+right.at(x=120, rotation=(0, 0, 0))
+bracket.at(x=-120)
+```
+
+**Support**
+
+| Layer | Status |
+| --- | --- |
+| Frontend | available |
+| SolidCraft | observed |
+| Stub | simulated |
+
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0043/examples/occurrence_placement/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0043/examples/occurrence_placement/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0043/examples/occurrence_placement/verification.json)
+- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0043/examples/stub_occurrence_placement/execution.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0043/api-examples/components.at-occurrence/1.json)
+
+### child {#components-child-component}
+
+Return a read-only child path reference. Ambiguous or absent names fail. Native names and IDs are not used; no model mutation is performed.
+
+
+```python
+component.child(name)
+```
+
+**Usage**
+
+Find a child in a named parent.
+
+```python
+from forge import Box, Component, component
+
+
+@component(name="Bracket")
+class Mount:
+    def __init__(self, width=20):
+        self.width = width
+
+    def build(self):
+        Box(self.width, 10, 6)
+
+
+with Component("Frame", occurrence_name="First") as frame:
+    Box(80, 40, 4)
+    left = Mount(name="Left", width=20)
+    left.at(x=-25, z=5)
+    right = left.copy(name="Right")
+    right.at(x=25, z=5)
+
+frame.at(x=100).rotate(z=90)
+second = frame.copy(name="Second")
+second.at(x=-100, rotation=(0, 0, 0))
+assert frame.child("Left").name == "Left"
+assert second.child("Right").name == "Right"
+```
+
+| Parameter | Type | Unit | Default | Description |
+| --- | --- | --- | --- | --- |
+| name | str | — | Required | Explicit occurrence label or unique unnamed definition name.  |
+
+**Returns:** ChildReference. The read-only path to the selected child.
+
+**Complete examples**
+
+**Nested named components**
+
+```python
+from forge import Box, Component, component
+
+
+@component(name="Bracket")
+class Mount:
+    def __init__(self, width=20):
+        self.width = width
+
+    def build(self):
+        Box(self.width, 10, 6)
+
+
+with Component("Frame", occurrence_name="First") as frame:
+    Box(80, 40, 4)
+    left = Mount(name="Left", width=20)
+    left.at(x=-25, z=5)
+    right = left.copy(name="Right")
+    right.at(x=25, z=5)
+
+frame.at(x=100).rotate(z=90)
+second = frame.copy(name="Second")
+second.at(x=-100, rotation=(0, 0, 0))
+assert frame.child("Left").name == "Left"
+assert second.child("Right").name == "Right"
+```
+
+**Support**
+
+| Layer | Status |
+| --- | --- |
+| Frontend | available |
+| SolidCraft | not verified |
+| Stub | not verified |
+
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0043/examples/nested_components/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0043/examples/nested_components/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0043/examples/nested_components/verification.json)
+- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0043/examples/stub_nested_components/execution.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0043/api-examples/components.child-component/1.json)
+
+### child {#components-child-occurrence}
+
+Return a read-only child path reference. Ambiguous or absent names fail. Native names and IDs are not used; no model mutation is performed.
+
+
+```python
+occurrence.child(name)
+```
+
+**Usage**
+
+Find a child in a named parent.
+
+```python
+from forge import Box, Component, component
+
+
+@component(name="Bracket")
+class Mount:
+    def __init__(self, width=20):
+        self.width = width
+
+    def build(self):
+        Box(self.width, 10, 6)
+
+
+with Component("Frame", occurrence_name="First") as frame:
+    Box(80, 40, 4)
+    left = Mount(name="Left", width=20)
+    left.at(x=-25, z=5)
+    right = left.copy(name="Right")
+    right.at(x=25, z=5)
+
+frame.at(x=100).rotate(z=90)
+second = frame.copy(name="Second")
+second.at(x=-100, rotation=(0, 0, 0))
+assert frame.child("Left").name == "Left"
+assert second.child("Right").name == "Right"
+```
+
+| Parameter | Type | Unit | Default | Description |
+| --- | --- | --- | --- | --- |
+| name | str | — | Required | Explicit occurrence label or unique unnamed definition name.  |
+
+**Returns:** ChildReference. The read-only path to the selected child.
+
+**Complete examples**
+
+**Nested named components**
+
+```python
+from forge import Box, Component, component
+
+
+@component(name="Bracket")
+class Mount:
+    def __init__(self, width=20):
+        self.width = width
+
+    def build(self):
+        Box(self.width, 10, 6)
+
+
+with Component("Frame", occurrence_name="First") as frame:
+    Box(80, 40, 4)
+    left = Mount(name="Left", width=20)
+    left.at(x=-25, z=5)
+    right = left.copy(name="Right")
+    right.at(x=25, z=5)
+
+frame.at(x=100).rotate(z=90)
+second = frame.copy(name="Second")
+second.at(x=-100, rotation=(0, 0, 0))
+assert frame.child("Left").name == "Left"
+assert second.child("Right").name == "Right"
+```
+
+**Support**
+
+| Layer | Status |
+| --- | --- |
+| Frontend | available |
+| SolidCraft | not verified |
+| Stub | not verified |
+
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0043/examples/nested_components/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0043/examples/nested_components/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0043/examples/nested_components/verification.json)
+- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0043/examples/stub_nested_components/execution.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0043/api-examples/components.child-occurrence/1.json)
+
+### child {#components-child-reference}
+
+Return a read-only child path reference. Ambiguous or absent names fail. Native names and IDs are not used; no model mutation is performed.
+
+
+```python
+child_reference.child(name)
+```
+
+**Usage**
+
+Find a child in a named parent.
+
+```python
+from forge import Box, Component, component
+
+
+@component(name="Bracket")
+class Mount:
+    def __init__(self, width=20):
+        self.width = width
+
+    def build(self):
+        Box(self.width, 10, 6)
+
+
+with Component("Frame", occurrence_name="First") as frame:
+    Box(80, 40, 4)
+    left = Mount(name="Left", width=20)
+    left.at(x=-25, z=5)
+    right = left.copy(name="Right")
+    right.at(x=25, z=5)
+
+frame.at(x=100).rotate(z=90)
+second = frame.copy(name="Second")
+second.at(x=-100, rotation=(0, 0, 0))
+assert frame.child("Left").name == "Left"
+assert second.child("Right").name == "Right"
+```
+
+| Parameter | Type | Unit | Default | Description |
+| --- | --- | --- | --- | --- |
+| name | str | — | Required | Explicit occurrence label or unique unnamed definition name.  |
+
+**Returns:** ChildReference. The read-only path to the selected child.
+
+**Complete examples**
+
+**Nested named components**
+
+```python
+from forge import Box, Component, component
+
+
+@component(name="Bracket")
+class Mount:
+    def __init__(self, width=20):
+        self.width = width
+
+    def build(self):
+        Box(self.width, 10, 6)
+
+
+with Component("Frame", occurrence_name="First") as frame:
+    Box(80, 40, 4)
+    left = Mount(name="Left", width=20)
+    left.at(x=-25, z=5)
+    right = left.copy(name="Right")
+    right.at(x=25, z=5)
+
+frame.at(x=100).rotate(z=90)
+second = frame.copy(name="Second")
+second.at(x=-100, rotation=(0, 0, 0))
+assert frame.child("Left").name == "Left"
+assert second.child("Right").name == "Right"
+```
+
+**Support**
+
+| Layer | Status |
+| --- | --- |
+| Frontend | available |
+| SolidCraft | not verified |
+| Stub | not verified |
+
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0043/examples/nested_components/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0043/examples/nested_components/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0043/examples/nested_components/verification.json)
+- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0043/examples/stub_nested_components/execution.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0043/api-examples/components.child-reference/1.json)
+
+### Component {#components-component}
+
+Collect local solids and child components without implicit Boolean union. One initial occurrence is created at identity placement. The optional occurrence_name is a semantic label; grounding is deferred.
+
+
+```python
+Component(name, *, occurrence_name=None)
+```
+
+**Usage**
+
+Author a bracket with two independent solids.
+
+```python
+from forge import Box, Component, Cylinder
+
+with Component("Bracket"):
+    Box(60, 40, 10)
+    Cylinder(d=10, h=20).move(x=45)
+```
+
+| Parameter | Type | Unit | Default | Description |
+| --- | --- | --- | --- | --- |
+| name | str | — | Required | User-facing component name.  |
+| occurrence_name | str &#124; None | — | None | Optional first occurrence label.  |
+
+**Returns:** Component. The authored component definition.
+
+**Complete examples**
+
+**Component context**
+
+```python
+from forge import Box, Component, Cylinder
+
+with Component("Bracket"):
+    Box(60, 40, 10)
+    Cylinder(d=10, h=20).move(x=45)
+
+Box(10, 10, 10).move(x=-50)
+```
+
+**Support**
+
+| Layer | Status |
+| --- | --- |
+| Frontend | available |
+| SolidCraft | observed |
+| Stub | simulated |
+
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0043/examples/component_context/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0043/examples/component_context/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0043/examples/component_context/verification.json)
+- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0043/examples/stub_component_context/execution.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0043/api-examples/components.component/1.json)
+
+### copy {#components-copy}
+
+Create a separate placement sharing the existing component definition. The source occurrence pose is inherited; no geometry is rebuilt. Subsequent placement changes are independent. The label is not a native rename.
+
+
+```python
+component.copy(*, name=None)
+```
+
+**Usage**
+
+Create linked copies.
+
+```python
+from forge import Box, Component
+
+with Component("Plate") as plate:
+    Box(60, 40, 10)
+
+second = plate.copy()
+third = second.copy()
+```
+
+| Parameter | Type | Unit | Default | Description |
+| --- | --- | --- | --- | --- |
+| name | str &#124; None | — | None | Optional unique semantic occurrence name.  |
+
+**Returns:** Occurrence. The new linked placement.
+
+**Complete examples**
+
+**Linked component copy**
+
+```python
+from forge import Box, Component
+
+with Component("Plate") as plate:
+    Box(60, 40, 10)
+
+second = plate.copy()
+third = second.copy()
+```
+
+**Support**
+
+| Layer | Status |
+| --- | --- |
+| Frontend | available |
+| SolidCraft | observed |
+| Stub | simulated |
+
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0043/examples/linked_copy/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0043/examples/linked_copy/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0043/examples/linked_copy/verification.json)
+- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0043/examples/stub_linked_copy/execution.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0043/api-examples/components.copy/1.json)
+
+### copy {#components-copy-occurrence}
+
+Create a separate placement sharing the existing component definition. The source occurrence pose is inherited; no geometry is rebuilt. Subsequent placement changes are independent. The label is not a native rename.
+
+
+```python
+occurrence.copy(*, name=None)
+```
+
+**Usage**
+
+Create linked copies.
+
+```python
+from forge import Box, Component
+
+with Component("Plate") as plate:
+    Box(60, 40, 10)
+
+second = plate.copy()
+third = second.copy()
+```
+
+| Parameter | Type | Unit | Default | Description |
+| --- | --- | --- | --- | --- |
+| name | str &#124; None | — | None | Optional unique semantic occurrence name.  |
+
+**Returns:** Occurrence. The new linked placement.
+
+**Complete examples**
+
+**Linked component copy**
+
+```python
+from forge import Box, Component
+
+with Component("Plate") as plate:
+    Box(60, 40, 10)
+
+second = plate.copy()
+third = second.copy()
+```
+
+**Support**
+
+| Layer | Status |
+| --- | --- |
+| Frontend | available |
+| SolidCraft | observed |
+| Stub | simulated |
+
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0043/examples/linked_copy/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0043/examples/linked_copy/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0043/examples/linked_copy/verification.json)
+- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0043/examples/stub_linked_copy/execution.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0043/api-examples/components.copy-occurrence/1.json)
+
+### component {#components-decorator}
+
+Decorate a class with build(). Calling the decorated class authors a fresh Component. Return None for independent roots or the single locally authored final Shape. An explicitly selected local model = Plate(...) root exposes reachable public numeric constructor arguments or plain class fields. Ordinary child calls keep numeric inputs fixed; existing symbolic inputs stay symbolic. Inherited class fields are resolved without changing the class. Explicit Parameter inputs can publish independent child dimensions. Optional decorator name sets the definition name; invocation name sets the occurrence label.
+
+
+```python
+component(cls=None, *, name=None)
+```
+
+**Usage**
+
+Declare and author a bracket.
+
+```python
+from forge import Box, component
+
+@component
+class Bracket:
+    def build(self):
+        return Box(60, 40, 10)
+
+Bracket()
+```
+
+| Parameter | Type | Unit | Default | Description |
+| --- | --- | --- | --- | --- |
+| cls | type &#124; None | — | None | Model class with build().  |
+| name | str &#124; None | — | None | Optional definition name.  |
+
+**Returns:** Component. The decorator returns a factory; calling it returns a completed Component.
+
+**Complete examples**
+
+**Component decorator**
+
+```python
+from forge import Box, Cylinder, component
+
+
+@component
+class Bracket:
+    def build(self):
+        Box(60, 40, 10)
+        Cylinder(d=10, h=20).move(x=45)
+
+
+Bracket()
+Box(10, 10, 10).move(x=-50)
+```
+
+**Editable class-based plate**
+
+```python
+from forge import Box, component
+
+
+@component
+class Plate:
+    width_mm = 60
+    depth_mm = 40
+    height_mm = 10
+
+    def build(self):
+        return Box(self.width_mm, self.depth_mm, self.height_mm)
+
+
+model = Plate(width_mm=80)
+```
+
+**Support**
+
+| Layer | Status |
+| --- | --- |
+| Frontend | available |
+| SolidCraft | observed |
+| Stub | simulated |
+
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0043/examples/component_decorator/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0043/examples/component_decorator/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0043/examples/component_decorator/verification.json)
+- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0043/examples/stub_component_decorator/execution.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0043/api-examples/components.decorator/1.json)
+- [Example 2 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0043/api-examples/components.decorator/2.json)
+
+### move {#components-move-component}
+
+Translate the same occurrence in parent axes, in mm. The component definition remains unchanged; returns the same handle.
+
+
+```python
+component.move(x=0, y=0, z=0)
+```
+
+**Usage**
+
+Place linked occurrences independently.
+
+```python
+from forge import Box, Component
+
+with Component("Bracket") as bracket:
+    Box(60, 40, 10).move(x=10)
+
+early = bracket.copy()
+bracket.move(x=-100).rotate(z=90)
+right = bracket.copy()
+right.move(x=200)
+right.rotate(x=90)
+right.at(x=120, rotation=(0, 0, 0))
+bracket.at(x=-120)
+```
+
+| Parameter | Type | Unit | Default | Description |
+| --- | --- | --- | --- | --- |
+| x | float | mm | 0 | X coordinate.  |
+| y | float | mm | 0 | Y coordinate.  |
+| z | float | mm | 0 | Z coordinate.  |
+
+**Returns:** Component. The same placement handle.
+
+**Complete examples**
+
+**Ordered occurrence placement**
+
+```python
+from forge import Axis, Box, Component
+
+with Component("Bracket") as bracket:
+    Box(60, 40, 10).move(x=10)
+
+early = bracket.copy()
+bracket.move(x=-100).rotate(Axis.Z, 90)
+right = bracket.copy()
+right.move(x=200)
+right.rotate(axis=Axis.X, angle=90)
+right.at(x=120, rotation=(0, 0, 0))
+bracket.at(x=-120)
+```
+
+**Support**
+
+| Layer | Status |
+| --- | --- |
+| Frontend | available |
+| SolidCraft | observed |
+| Stub | simulated |
+
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0043/examples/occurrence_placement/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0043/examples/occurrence_placement/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0043/examples/occurrence_placement/verification.json)
+- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0043/examples/stub_occurrence_placement/execution.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0043/api-examples/components.move-component/1.json)
+
+### move {#components-move-occurrence}
+
+Translate the same occurrence in parent axes, in mm. The component definition remains unchanged; returns the same handle.
+
+
+```python
+occurrence.move(x=0, y=0, z=0)
+```
+
+**Usage**
+
+Place linked occurrences independently.
+
+```python
+from forge import Box, Component
+
+with Component("Bracket") as bracket:
+    Box(60, 40, 10).move(x=10)
+
+early = bracket.copy()
+bracket.move(x=-100).rotate(z=90)
+right = bracket.copy()
+right.move(x=200)
+right.rotate(x=90)
+right.at(x=120, rotation=(0, 0, 0))
+bracket.at(x=-120)
+```
+
+| Parameter | Type | Unit | Default | Description |
+| --- | --- | --- | --- | --- |
+| x | float | mm | 0 | X coordinate.  |
+| y | float | mm | 0 | Y coordinate.  |
+| z | float | mm | 0 | Z coordinate.  |
+
+**Returns:** Occurrence. The same placement handle.
+
+**Complete examples**
+
+**Ordered occurrence placement**
+
+```python
+from forge import Axis, Box, Component
+
+with Component("Bracket") as bracket:
+    Box(60, 40, 10).move(x=10)
+
+early = bracket.copy()
+bracket.move(x=-100).rotate(Axis.Z, 90)
+right = bracket.copy()
+right.move(x=200)
+right.rotate(axis=Axis.X, angle=90)
+right.at(x=120, rotation=(0, 0, 0))
+bracket.at(x=-120)
+```
+
+**Support**
+
+| Layer | Status |
+| --- | --- |
+| Frontend | available |
+| SolidCraft | observed |
+| Stub | simulated |
+
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0043/examples/occurrence_placement/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0043/examples/occurrence_placement/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0043/examples/occurrence_placement/verification.json)
+- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0043/examples/stub_occurrence_placement/execution.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0043/api-examples/components.move-occurrence/1.json)
+
+### rotate {#components-rotate-component}
+
+Rotate about its own origin in parent X, Y, Z order, in degrees. Use either a principal Axis and its angle, or keyword-only XYZ degrees. The two forms are equivalent; do not combine them. The component definition remains unchanged; returns the same handle. Unlike Shape.rotate, this changes placement, not body geometry.
+
+
+```python
+component.rotate(axis, angle)
+component.rotate(*, x=0, y=0, z=0)
+```
+
+**Usage**
+
+Place linked occurrences independently.
+
+```python
+from forge import Axis, Box, Component
+
+with Component("Bracket") as bracket:
+    Box(60, 40, 10).move(x=10)
+
+early = bracket.copy()
+bracket.move(x=-100).rotate(Axis.Z, 90)
+right = bracket.copy()
+right.move(x=200)
+right.rotate(axis=Axis.X, angle=90)
+right.at(x=120, rotation=(0, 0, 0))
+bracket.at(x=-120)
+```
+
+| Parameter | Type | Unit | Default | Description |
+| --- | --- | --- | --- | --- |
+| axis | [Axis](../geometry/#geometry-axis) &#124; None | — | None | Principal parent axis for the axis-angle form.  |
+| angle | float &#124; None | degrees | None | Required with axis.  |
+| x | float &#124; None | degrees | None | Rotation about parent X; omitted means zero.  |
+| y | float &#124; None | degrees | None | Rotation about parent Y; omitted means zero.  |
+| z | float &#124; None | degrees | None | Rotation about parent Z; omitted means zero.  |
+
+**Returns:** Component. The same placement handle.
+
+**Complete examples**
+
+**Ordered occurrence placement**
+
+```python
+from forge import Axis, Box, Component
+
+with Component("Bracket") as bracket:
+    Box(60, 40, 10).move(x=10)
+
+early = bracket.copy()
+bracket.move(x=-100).rotate(Axis.Z, 90)
+right = bracket.copy()
+right.move(x=200)
+right.rotate(axis=Axis.X, angle=90)
+right.at(x=120, rotation=(0, 0, 0))
+bracket.at(x=-120)
+```
+
+**Support**
+
+| Layer | Status |
+| --- | --- |
+| Frontend | available |
+| SolidCraft | observed |
+| Stub | simulated |
+
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0043/examples/occurrence_placement/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0043/examples/occurrence_placement/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0043/examples/occurrence_placement/verification.json)
+- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0043/examples/stub_occurrence_placement/execution.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0043/api-examples/components.rotate-component/1.json)
+
+### rotate {#components-rotate-occurrence}
+
+Rotate about its own origin in parent X, Y, Z order, in degrees. Use either a principal Axis and its angle, or keyword-only XYZ degrees. The two forms are equivalent; do not combine them. The component definition remains unchanged; returns the same handle. Unlike Shape.rotate, this changes placement, not body geometry.
+
+
+```python
+occurrence.rotate(axis, angle)
+occurrence.rotate(*, x=0, y=0, z=0)
+```
+
+**Usage**
+
+Place linked occurrences independently.
+
+```python
+from forge import Axis, Box, Component
+
+with Component("Bracket") as bracket:
+    Box(60, 40, 10).move(x=10)
+
+early = bracket.copy()
+bracket.move(x=-100).rotate(Axis.Z, 90)
+right = bracket.copy()
+right.move(x=200)
+right.rotate(axis=Axis.X, angle=90)
+right.at(x=120, rotation=(0, 0, 0))
+bracket.at(x=-120)
+```
+
+| Parameter | Type | Unit | Default | Description |
+| --- | --- | --- | --- | --- |
+| axis | [Axis](../geometry/#geometry-axis) &#124; None | — | None | Principal parent axis for the axis-angle form.  |
+| angle | float &#124; None | degrees | None | Required with axis.  |
+| x | float &#124; None | degrees | None | Rotation about parent X; omitted means zero.  |
+| y | float &#124; None | degrees | None | Rotation about parent Y; omitted means zero.  |
+| z | float &#124; None | degrees | None | Rotation about parent Z; omitted means zero.  |
+
+**Returns:** Occurrence. The same placement handle.
+
+**Complete examples**
+
+**Ordered occurrence placement**
+
+```python
+from forge import Axis, Box, Component
+
+with Component("Bracket") as bracket:
+    Box(60, 40, 10).move(x=10)
+
+early = bracket.copy()
+bracket.move(x=-100).rotate(Axis.Z, 90)
+right = bracket.copy()
+right.move(x=200)
+right.rotate(axis=Axis.X, angle=90)
+right.at(x=120, rotation=(0, 0, 0))
+bracket.at(x=-120)
+```
+
+**Support**
+
+| Layer | Status |
+| --- | --- |
+| Frontend | available |
+| SolidCraft | observed |
+| Stub | simulated |
+
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0043/examples/occurrence_placement/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0043/examples/occurrence_placement/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0043/examples/occurrence_placement/verification.json)
+- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0043/examples/stub_occurrence_placement/execution.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4863b3270e2b104033fbca416cad7b7a2996dc8/step0043/api-examples/components.rotate-occurrence/1.json)
+
