@@ -70,9 +70,7 @@ def _advertised_refs(
     if lane not in (None, "main", "dev"):
         raise ValueError("Invalid source publication lane")
     branches = (
-        (lane, f"build/{lane}")
-        if lane
-        else _BRANCHES[:4] if stable_only else _BRANCHES
+        (lane, f"build/{lane}") if lane else _BRANCHES[:4] if stable_only else _BRANCHES
     )
     patterns = [f"refs/heads/{name}" for name in branches]
     output = _git(

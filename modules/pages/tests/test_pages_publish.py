@@ -233,9 +233,7 @@ def _lane_output(root, name):
 
 def test_each_lane_replaces_only_its_own_tree(tmp_path, lane_repository):
     origin, repo, refs = lane_repository
-    main, dev, test = (
-        _lane_output(tmp_path, lane) for lane in ("main", "dev", "test")
-    )
+    main, dev, test = (_lane_output(tmp_path, lane) for lane in ("main", "dev", "test"))
     for lane, site in (("dev", dev), ("test", test), ("main", main)):
         assert publish_lane(repo, site, lane, _lane_refs(refs, lane))
     assert _git(origin, "show", "gh-pages:test/index.html") == "test"
@@ -306,7 +304,9 @@ def test_disjoint_concurrent_lane_updates_retry_without_lost_output(
     assert _git(origin, "show", "gh-pages:test/index.html") == "test"
 
 
-def test_concurrent_same_lane_is_not_overwritten(tmp_path, lane_repository, monkeypatch):
+def test_concurrent_same_lane_is_not_overwritten(
+    tmp_path, lane_repository, monkeypatch
+):
     origin, repo, refs = lane_repository
     main = _lane_output(tmp_path, "main")
     dev = _lane_output(tmp_path, "dev")

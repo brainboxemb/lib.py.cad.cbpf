@@ -178,11 +178,15 @@ def publish_lane(
             raise RuntimeError("The same Pages lane moved during publication")
 
         entries = _replace_lane_entries(repo, previous, tree, lane)
-        combined = subprocess.check_output(
-            ["git", "mktree", "-z", "--missing"],
-            cwd=repo,
-            input=b"".join(entries.values()),
-        ).decode().strip()
+        combined = (
+            subprocess.check_output(
+                ["git", "mktree", "-z", "--missing"],
+                cwd=repo,
+                input=b"".join(entries.values()),
+            )
+            .decode()
+            .strip()
+        )
         if parent and combined == _git(repo, "rev-parse", f"{parent}^{{tree}}"):
             _require_fresh(repo, expected_refs)
             if remote_refs(repo, (target,)) == observed:
@@ -239,9 +243,7 @@ def _tree_entries(repo: Path, revision: str | None) -> dict[bytes, bytes]:
         return {}
     raw = subprocess.check_output(["git", "ls-tree", "-z", revision], cwd=repo)
     return {
-        entry.split(b"\t", 1)[1]: entry + b"\0"
-        for entry in raw.split(b"\0")
-        if entry
+        entry.split(b"\t", 1)[1]: entry + b"\0" for entry in raw.split(b"\0") if entry
     }
 
 

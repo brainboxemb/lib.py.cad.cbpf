@@ -20,7 +20,11 @@ def audit_readers(
                 for key in json.loads(index.read_text(encoding="utf-8"))
             )
     routes = (
-        (("main", ""), ("dev", "dev/"), ("candidate", "candidate-specification-preview/"))
+        (
+            ("main", ""),
+            ("dev", "dev/"),
+            ("candidate", "candidate-specification-preview/"),
+        )
         if lane is None
         else ((lane, ""),)
     )

@@ -27,9 +27,14 @@ def main() -> None:
     args = parser.parse_args()
     if args.lane:
         if args.projection is None or args.repo or args.current_only:
-            parser.error("--lane requires --projection, without --repo or --current-only")
+            parser.error(
+                "--lane requires --projection, without --repo or --current-only"
+            )
         render_lane(
-            args.site.resolve(), args.projection.resolve(), args.build.resolve(), args.lane
+            args.site.resolve(),
+            args.projection.resolve(),
+            args.build.resolve(),
+            args.lane,
         )
         return
     if args.projection is not None:
@@ -113,9 +118,7 @@ def render_lane(site: Path, projection: Path, build: Path, lane: str) -> None:
     if lane == "dev":
         source /= "dev"
     elif lane == "test":
-        choices = [
-            source / name for name in ("test", "pr") if (source / name).is_dir()
-        ]
+        choices = [source / name for name in ("test", "pr") if (source / name).is_dir()]
         if len(choices) != 1:
             raise ValueError("Expected one test projection content root")
         source = choices[0]
@@ -164,7 +167,11 @@ def _lane_configuration(project: Path, lane: str) -> str:
     text = config.read_text(encoding="utf-8")
     root = tomllib.loads(text)["baseURL"].rstrip("/") + "/"
     base = root if lane == "main" else root + lane + "/"
-    for route, target in (("/", root), ("/dev", root + "dev/"), ("/pr", root + "test/")):
+    for route, target in (
+        ("/", root),
+        ("/dev", root + "dev/"),
+        ("/pr", root + "test/"),
+    ):
         old = f'pageRef = "{route}"'
         if text.count(old) != 1:
             raise ValueError(f"Missing current navigation entry: {route}")
@@ -201,9 +208,18 @@ def _audit_independent_lane(output: Path, base_path: str, lane: str) -> None:
             if not route.startswith(base_path):
                 raise ValueError(f"Search route outside lane: {key}")
             relative = route.removeprefix(base_path)
-            if set(relative.strip("/").split("/")).intersection(
-                {"history", "steps", "pr", "test", "candidate-specification-preview"}
-            ) or not (output / relative / "index.html").is_file():
+            if (
+                set(relative.strip("/").split("/")).intersection(
+                    {
+                        "history",
+                        "steps",
+                        "pr",
+                        "test",
+                        "candidate-specification-preview",
+                    }
+                )
+                or not (output / relative / "index.html").is_file()
+            ):
                 raise ValueError(f"Invalid current lane search route: {key}")
 
 
