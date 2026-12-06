@@ -437,7 +437,10 @@ def _validate_parameters(
         raise ValueError(f"Parameter count mismatch: {symbol}")
     for param, spec in zip(params, declared, strict=True):
         default = param.default
-        if param.kind.value == "variadic positional" and str(default) == "()":
+        if (
+            (param.kind.value == "variadic positional" and str(default) == "()")
+            or (param.kind.value == "variadic keyword" and str(default) == "{}")
+        ):
             default = None
         if (
             (not binary and param.name != spec["name"])
@@ -485,7 +488,9 @@ def _syntax(op: dict[str, Any]) -> str:
             default = (
                 f"={value}" if p.get("default_kind") == "symbol" else f"={value!r}"
             )
-        star = "*" if p.get("kind") == "variadic positional" else ""
+        star = {"variadic positional": "*", "variadic keyword": "**"}.get(
+            p.get("kind"), ""
+        )
         params.append(star + p["name"] + default)
     prefix = f"{op.get('receiver', 'shape')}." if op["form"] == "method" else ""
     return f"{prefix}{op['name']}({', '.join(params)})"

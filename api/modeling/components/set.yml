@@ -1,0 +1,83 @@
+{
+  "id": "components.set",
+  "name": "set",
+  "form": "method",
+  "receiver": "component",
+  "summary": "Change existing parameters after native construction.",
+  "description": "Apply one final-model batch after geometry has been constructed. Numeric values use declared units; symbolic values retain native dependencies. The source construction values remain intact.",
+  "usage": [
+    {
+      "description": "Construct at 250 mm, then change the same native input.",
+      "code": "from cbpf import Box, Component\n\nlength_mm = 250\nwith Component(\"Rail\") as model:\n    Box(length_mm, 27, 4)\nmodel.set(length_mm=50)\n"
+    }
+  ],
+  "parameters": [
+    {
+      "name": "changes",
+      "type": "Scalar",
+      "kind": "variadic keyword",
+      "description": "Named numeric or symbolic parameter values."
+    }
+  ],
+  "returns": "Component",
+  "return_description": "The same completed model.",
+  "examples": [
+    {
+      "name": "Post-construction length",
+      "code": "from cbpf import Box, Component\n\nlength_mm = 250\nwith Component(\"Rail\") as model:\n    Box(length_mm, 27, 4)\nmodel.set(length_mm=50)\n",
+      "expected": {
+        "type": "model",
+        "objects": [
+          {
+            "type": "component",
+            "name": "Rail",
+            "objects": [
+              {
+                "geometry": {
+                  "type": "box",
+                  "length": {
+                    "type": "parameter",
+                    "name": "length_mm",
+                    "unit": "mm",
+                    "expression": {
+                      "type": "literal",
+                      "value": 250
+                    }
+                  },
+                  "width": 27,
+                  "height": 4
+                },
+                "position": [
+                  0,
+                  0,
+                  0
+                ]
+              }
+            ]
+          }
+        ],
+        "parameters": [
+          {
+            "type": "parameter",
+            "name": "length_mm",
+            "unit": "mm",
+            "expression": {
+              "type": "literal",
+              "value": 250
+            }
+          }
+        ],
+        "parameter_edits": [
+          {
+            "changes": {
+              "length_mm": {
+                "type": "literal",
+                "value": 50
+              }
+            }
+          }
+        ]
+      }
+    }
+  ]
+}
