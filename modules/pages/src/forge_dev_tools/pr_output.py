@@ -170,7 +170,7 @@ class PROutput:
         return True
 
     def _refs(self, targets: tuple[str, ...]) -> dict[str, str | None]:
-        result = dict.fromkeys(targets)
+        result: dict[str, str | None] = dict.fromkeys(targets)
         for line in self._git(
             self.root, "ls-remote", "--refs", "origin", *targets
         ).splitlines():
@@ -197,7 +197,9 @@ class PROutput:
                 **os.environ,
                 "GIT_INDEX_FILE": str(Path(directory) / "index"),
                 "GIT_AUTHOR_NAME": "github-actions[bot]",
-                "GIT_AUTHOR_EMAIL": "41898282+github-actions[bot]@users.noreply.github.com",
+                "GIT_AUTHOR_EMAIL": (
+                    "41898282+github-actions[bot]@users.noreply.github.com"
+                ),
                 "GIT_COMMITTER_NAME": "github-actions[bot]",
                 "GIT_COMMITTER_EMAIL": (
                     "41898282+github-actions[bot]@users.noreply.github.com"
@@ -206,7 +208,12 @@ class PROutput:
 
             def git(*args: str) -> str:
                 return subprocess.check_output(
-                    ["git", f"--git-dir={git_dir}", f"--work-tree={output.resolve()}", *args],
+                    [
+                        "git",
+                        f"--git-dir={git_dir}",
+                        f"--work-tree={output.resolve()}",
+                        *args,
+                    ],
                     cwd=output,
                     env=env,
                     text=True,
