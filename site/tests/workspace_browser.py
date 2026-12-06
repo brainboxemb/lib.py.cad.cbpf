@@ -2,7 +2,9 @@
 
 import contextlib
 import functools
+import hashlib
 import http.server
+import json
 import sys
 import tempfile
 import threading
@@ -11,16 +13,14 @@ from pathlib import Path
 from playwright.sync_api import expect, sync_playwright
 
 
-def main(public: Path, output: Path) -> None:
+def main(public: Path, output: Path, fixture: Path) -> None:
     """Check desktop/mobile navigation, persistence and static fallback."""
     output.mkdir(parents=True, exist_ok=True)
-    candidates = [
-        path
-        for path in (public / "dev/workspace").glob("*/index.html")
-        if "data-example-verification=" in path.read_text(encoding="utf-8")
-    ]
-    assert candidates, "No development workspace with explicit verification"
-    example = max(candidates, key=lambda path: path.stat().st_size)
+    manifest = json.loads((fixture / "manifest.json").read_text(encoding="utf-8"))
+    preview = (fixture / "preview.png").read_bytes()
+    assert hashlib.sha256(preview).hexdigest() == manifest["preview_sha256"]
+    relative = manifest["example"]
+    assert (public / relative / "index.html").is_file()
     with tempfile.TemporaryDirectory() as temporary:
         root = Path(temporary)
         # Match the GitHub project Pages base path without a remote server.
@@ -32,28 +32,34 @@ def main(public: Path, output: Path) -> None:
             thread = threading.Thread(target=server.serve_forever, daemon=True)
             thread.start()
             origin = f"http://127.0.0.1:{server.server_port}"
-            relative = example.parent.relative_to(public).as_posix()
-            url = f"{origin}/lib.py.cad.cbpf/{relative}/"
+            url = f"{origin}/lib.py.cad.cbpf/{relative}"
             try:
-                _check_browser(url, origin, root / "profile", output)
+                _check_browser(
+                    url, origin, root / "profile", output, manifest["preview_url"], preview
+                )
             finally:
                 server.shutdown()
                 thread.join()
 
 
-def _check_browser(url: str, origin: str, profile: Path, output: Path) -> None:
+def _check_browser(
+    url: str, origin: str, profile: Path, output: Path, preview_url: str, preview: bytes
+) -> None:
+    def route_request(route):
+        if route.request.url == preview_url:
+            route.fulfill(status=200, content_type="image/png", body=preview)
+        elif route.request.url.startswith(origin + "/"):
+            route.continue_()
+        else:
+            route.abort()
+
     with sync_playwright() as playwright:
         def launch():
             context = playwright.chromium.launch_persistent_context(
                 profile, viewport={"width": 1600, "height": 1000}
             )
-            # External artifact availability is not a layout prerequisite.
-            context.route(
-                "**/*",
-                lambda route: route.continue_()
-                if route.request.url.startswith(origin + "/")
-                else route.abort(),
-            )
+            # Serve the exact pinned native image from the render job, not a mock.
+            context.route("**/*", route_request)
             return context
 
         with contextlib.closing(launch()) as context:
@@ -61,6 +67,10 @@ def _check_browser(url: str, origin: str, profile: Path, output: Path) -> None:
             page.goto(url, wait_until="domcontentloaded")
             divider = page.locator("[data-forge-divider]")
             expect(divider).to_be_visible()
+            page.wait_for_function(
+                "() => document.querySelector('.forge-example-preview img').naturalWidth > 0"
+            )
+            page.screenshot(path=str(output / "desktop-model.png"))
             panes = page.locator(".forge-workspace-pane")
             left, right = panes.nth(0), panes.nth(1)
             assert left.bounding_box()["x"] < right.bounding_box()["x"]
@@ -93,6 +103,8 @@ def _check_browser(url: str, origin: str, profile: Path, output: Path) -> None:
                 "(options) => options.map(option => option.value).filter(Boolean)"
             )
             assert len(options) >= 2, options
+            spec = next(value for value in options if value.startswith("example-spec-"))
+            req = next(value for value in options if value.startswith("example-req-"))
             left.evaluate("(pane) => { pane.scrollTop = 80; }")
             left_scroll = left.evaluate("(pane) => pane.scrollTop")
             assert left_scroll > 0, "Selected model must exercise actual scrolling"
@@ -141,6 +153,9 @@ def _check_browser(url: str, origin: str, profile: Path, output: Path) -> None:
             expect(select).to_have_value(options[-1])
             primary.select_option("")
             page.screenshot(path=str(output / "desktop.png"))
+            primary.select_option(spec)
+            select.select_option(req)
+            page.screenshot(path=str(output / "desktop-records.png"))
 
         # Reopening the browser with the same profile exercises real storage.
         with contextlib.closing(launch()) as context:
@@ -161,12 +176,7 @@ def _check_browser(url: str, origin: str, profile: Path, output: Path) -> None:
         browser = playwright.chromium.launch()
         try:
             page = browser.new_page(java_script_enabled=False)
-            page.route(
-                "**/*",
-                lambda route: route.continue_()
-                if route.request.url.startswith(origin + "/")
-                else route.abort(),
-            )
+            page.route("**/*", route_request)
             page.goto(url, wait_until="domcontentloaded")
             assert page.locator(".forge-workspace-pane").count() == 2
             assert page.locator("[data-example-verification]").count() > 0
@@ -179,4 +189,4 @@ def _check_browser(url: str, origin: str, profile: Path, output: Path) -> None:
 
 
 if __name__ == "__main__":
-    main(Path(sys.argv[1]), Path(sys.argv[2]))
+    main(Path(sys.argv[1]), Path(sys.argv[2]), Path(sys.argv[3]))
