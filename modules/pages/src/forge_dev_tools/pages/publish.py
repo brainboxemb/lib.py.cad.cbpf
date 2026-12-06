@@ -2,6 +2,7 @@
 
 import argparse
 import json
+import os
 import re
 import shutil
 import subprocess
@@ -10,6 +11,12 @@ from pathlib import Path
 from time import perf_counter
 
 from forge_dev_tools.pages.doc_compose import REFS as _DOCUMENT_REFS
+from forge_dev_tools.pages.git_snapshot import (
+    fetch_tips,
+    push_snapshots,
+    remote_refs,
+    stage,
+)
 
 _INPUT_REFS = ("main", "dev", "build/main", "build/dev", "build/test")
 
@@ -117,6 +124,149 @@ def publish(
                 check=False,
                 capture_output=True,
             )
+
+
+def publish_lane(
+    repo: Path, site: Path, lane: str, expected_refs: dict[str, str]
+) -> bool:
+    """Replace only one static lane and retain all other published Git trees."""
+    _validate_lane_refs(lane, expected_refs)
+    repo, site = repo.resolve(), site.absolute()
+    if site.is_symlink() or not (site / "index.html").is_file():
+        raise ValueError("Missing lane landing page")
+    for path in site.rglob("*"):
+        if (
+            path.is_symlink()
+            or path.name.lower() == ".git"
+            or not (path.is_file() or path.is_dir())
+        ):
+            raise ValueError(f"Unsafe generated site entry: {path}")
+    if lane == "main" and any(
+        path.name.lower() in {"dev", "test", "pr", ".nojekyll"}
+        for path in site.iterdir()
+    ):
+        raise ValueError("Stable output contains a reserved route")
+
+    target = "refs/heads/gh-pages"
+    _require_fresh(repo, expected_refs)
+    content = stage(repo, site, None, f"pages: stage {lane}")
+    tree = _git(repo, "rev-parse", f"{content}^{{tree}}")
+    original = None
+    for attempt in range(3):
+        _require_fresh(repo, expected_refs)
+        observed = remote_refs(repo, (target,))
+        parent = observed[target]
+        try:
+            fetch_tips(repo, observed)
+        except RuntimeError:
+            if remote_refs(repo, (target,)) != observed:
+                continue
+            raise
+        previous = _tree_entries(repo, parent)
+        own = _owned_entries(previous, lane)
+        if original is None:
+            original = own
+        elif own != original:
+            raise RuntimeError("The same Pages lane moved during publication")
+
+        entries = _replace_lane_entries(repo, previous, tree, lane)
+        combined = subprocess.check_output(
+            ["git", "mktree", "-z", "--missing"],
+            cwd=repo,
+            input=b"".join(entries.values()),
+        ).decode().strip()
+        if parent and combined == _git(repo, "rev-parse", f"{parent}^{{tree}}"):
+            _require_fresh(repo, expected_refs)
+            if remote_refs(repo, (target,)) == observed:
+                return False
+            continue
+        env = {
+            **os.environ,
+            "GIT_AUTHOR_NAME": "github-actions[bot]",
+            "GIT_AUTHOR_EMAIL": "41898282+github-actions[bot]@users.noreply.github.com",
+            "GIT_COMMITTER_NAME": "github-actions[bot]",
+            "GIT_COMMITTER_EMAIL": (
+                "41898282+github-actions[bot]@users.noreply.github.com"
+            ),
+        }
+        parents = ["-p", parent] if parent else []
+        commit = subprocess.check_output(
+            ["git", "commit-tree", combined, *parents, "-m", f"pages: publish {lane}"],
+            cwd=repo,
+            env=env,
+            text=True,
+        ).strip()
+        _require_fresh(repo, expected_refs)
+        try:
+            return push_snapshots(repo, observed, {target: commit})
+        except (RuntimeError, subprocess.CalledProcessError):
+            if remote_refs(repo, (target,)) == observed:
+                raise
+            if attempt == 2:
+                break
+    raise RuntimeError("Pages target moved repeatedly; retry this lane")
+
+
+def _validate_lane_refs(lane: str, expected: dict[str, str]) -> None:
+    if lane not in {"main", "dev", "test"}:
+        raise ValueError("Unknown publication lane")
+    required = {f"build/{lane}", f"doc/{lane}"}
+    if lane != "test":
+        required.add(lane)
+    allowed = [required]
+    if lane == "test":
+        allowed.extend(required | {base} for base in ("main", "dev"))
+    if set(expected) not in allowed:
+        raise ValueError("Invalid lane input refs")
+    for name, sha in expected.items():
+        if not isinstance(sha, str) or (
+            not re.fullmatch(r"[a-f0-9]{40}", sha)
+            and not (sha == "" and name == f"build/{lane}" and lane != "test")
+        ):
+            raise ValueError(f"Invalid lane input identity: {name}")
+
+
+def _tree_entries(repo: Path, revision: str | None) -> dict[bytes, bytes]:
+    if revision is None:
+        return {}
+    raw = subprocess.check_output(["git", "ls-tree", "-z", revision], cwd=repo)
+    return {
+        entry.split(b"\t", 1)[1]: entry + b"\0"
+        for entry in raw.split(b"\0")
+        if entry
+    }
+
+
+def _owned_entries(entries: dict[bytes, bytes], lane: str) -> dict[bytes, bytes]:
+    if lane == "main":
+        return {
+            name: entry
+            for name, entry in entries.items()
+            if name not in {b"dev", b"test", b"pr", b".nojekyll"}
+        }
+    name = lane.encode()
+    return {name: entries[name]} if name in entries else {}
+
+
+def _replace_lane_entries(
+    repo: Path, previous: dict[bytes, bytes], tree: str, lane: str
+) -> dict[bytes, bytes]:
+    entries = {
+        name: entry
+        for name, entry in previous.items()
+        if name not in _owned_entries(previous, lane)
+    }
+    if lane == "main":
+        entries.update(_tree_entries(repo, tree))
+    else:
+        name = lane.encode()
+        entries[name] = b"040000 tree " + tree.encode() + b"\t" + name + b"\0"
+    if b".nojekyll" not in entries:
+        blob = subprocess.check_output(
+            ["git", "hash-object", "-w", "--stdin"], cwd=repo, input=b""
+        ).strip()
+        entries[b".nojekyll"] = b"100644 blob " + blob + b"\t.nojekyll\0"
+    return entries
 
 
 def _local_refs(repo: Path) -> dict[str, str]:
