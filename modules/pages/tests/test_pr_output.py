@@ -299,6 +299,79 @@ def test_atomic_replacement_does_not_fetch_removed_evidence_blob(
     assert missing.returncode != 0, "Previous evidence blob was downloaded"
 
 
+def test_actual_test_projection_preserves_owner_source_and_stale_base(
+    monkeypatch, tmp_path: Path
+):
+    origin, root, output, publisher = _slot(tmp_path)
+    main_sha = _git(root, "rev-parse", "HEAD")
+    _git(root, "switch", "-c", "candidate")
+    (root / "README.md").write_text("exact candidate source")
+    (root / "step.txt").write_text("step0107\n")
+    _git(root, "add", ".")
+    _git(root, "commit", "-m", "candidate")
+    candidate = _git(root, "rev-parse", "HEAD")
+    _git(root, "push", "origin", "HEAD:dev")
+    _git(root, "switch", "main")
+    claim = {
+        "status": "claimed",
+        "pr": 7,
+        "head_sha": candidate,
+        "merge_sha": candidate,
+        "base": "dev",
+        "base_sha": main_sha,
+    }
+    owner = {**claim, "status": "published", "run_id": 1, "conclusion": "success"}
+    (output / "owner.json").write_text(json.dumps(owner))
+    step = output / "step0107"
+    step.mkdir()
+    (step / "manifest.json").write_text(
+        json.dumps({"source_sha": candidate, "result": "passed"})
+    )
+    monkeypatch.setattr(publisher, "claim", lambda: claim)
+    assert publisher.replace(output, claim, project=publisher._project)
+    build = _git(origin, "rev-parse", "build/test")
+    manifest = json.loads(_git(origin, "show", "doc/test:manifest.json"))
+    assert manifest["inputs"] == {
+        "build/test": build,
+        "dev": candidate,
+        "renderer": main_sha,
+    }
+    assert manifest["owner"] == owner
+    assert manifest["source_available"] is True
+    assert _git(origin, "show", "doc/test:source/README.md") == "exact candidate source"
+    page = _git(origin, "show", "doc/test:content/pr/_index.md")
+    assert build in page
+    assert "Stale: the target branch has changed" in page
+    assert "Candidate evidence only" in page
+    assert _git(origin, "rev-parse", "build/pr") == build
+    assert not publisher.replace(output, claim, project=publisher._project)
+
+    # The current base tip must remain unchanged after projection, even if
+    # a cached claim API response still describes the old base.
+    before = _slot_refs(origin)
+
+    def moved(evidence, projection):
+        guards = publisher._project(evidence, projection)
+        _git(origin, "update-ref", "refs/heads/dev", main_sha)
+        return guards
+
+    with pytest.raises(RuntimeError, match="source or renderer moved"):
+        publisher.replace(output, claim, project=moved)
+    assert _slot_refs(origin) == before
+
+    # Release through the actual public publisher, not a synthetic callback.
+    claim = {"status": "unclaimed", "claims": []}
+    assert publisher.publish(documentation=True)
+    build = _git(origin, "rev-parse", "build/test")
+    manifest = json.loads(_git(origin, "show", "doc/test:manifest.json"))
+    assert manifest["owner"] == claim
+    assert manifest["source_available"] is False
+    assert manifest["inputs"] == {"build/test": build, "renderer": main_sha}
+    assert "unclaimed" in _git(origin, "show", "doc/test:content/pr/_index.md")
+    assert "source" not in _git(origin, "ls-tree", "--name-only", "doc/test")
+    assert _git(origin, "ls-tree", "--name-only", "build/test") == "owner.json"
+
+
 def _slot(tmp_path):
     origin = tmp_path / "origin.git"
     root = tmp_path / "source"
