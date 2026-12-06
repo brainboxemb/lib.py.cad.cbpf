@@ -258,6 +258,30 @@ def expected_examples(data: dict[str, Any]) -> dict[str, tuple[str, set[str]]]:
     return examples
 
 
+def expected_related_records(
+    data: dict[str, Any], verifications: set[str]
+) -> set[str]:
+    """Independently derive only formally linked record anchors."""
+    specifications = data["specifications"]
+    targets = {
+        target
+        for record in specifications["verifications"]
+        if record["id"] in verifications
+        for target in record["verifies"]
+    }
+    records = set(verifications)
+    for backend in specifications["backends"]:
+        if backend["id"] in targets:
+            records.add(backend["id"])
+            targets.update(backend["realizes"])
+    for family in specifications["families"]:
+        for specification in family["specifications"]:
+            if specification["id"] in targets:
+                records.add(specification["id"])
+                records.update(specification.get("refines", []))
+    return {"example-" + record.lower() for record in records}
+
+
 def audit_examples(
     public: Path, data: dict[str, Any], *, base_path: str | None = None
 ) -> None:
@@ -273,6 +297,15 @@ def audit_examples(
             detail = _read(public / route / slug / "index.html")
             if detail.example_verifications != verifications:
                 raise ValueError(f"Incorrect example evidence: {route}/{slug}")
+            related = {
+                record
+                for record in detail.workspace_records
+                if not record.startswith("example-api-")
+            }
+            if related != expected_related_records(data, verifications):
+                raise ValueError(f"Incorrect related records: {route}/{slug}")
+            if not detail.workspace_record_links <= detail.workspace_records:
+                raise ValueError(f"Broken related record link: {route}/{slug}")
             if route == "workspace":
                 if detail.workspace_panes != 2:
                     raise ValueError(f"Missing workspace panes: {slug}")
@@ -356,6 +389,8 @@ class _Reader(HTMLParser):
         self.example_ids: set[str] = set()
         self.example_verifications: set[str] = set()
         self.workspace_panes = 0
+        self.workspace_records: set[str] = set()
+        self.workspace_record_links: set[str] = set()
         self.links: set[str] = set()
         self.rows: list[tuple[str, tuple[str, ...], tuple[str, ...]]] = []
         self.cards: list[tuple[str, str, str]] = []
@@ -385,6 +420,16 @@ class _Reader(HTMLParser):
             if verification in self.example_verifications:
                 raise ValueError(f"Duplicate verification record: {verification}")
             self.example_verifications.add(verification)
+        if "data-workspace-record" in values:
+            record_id = values.get("id")
+            if not record_id or record_id in self.workspace_records:
+                raise ValueError(f"Missing or duplicate workspace record ID: {record_id}")
+            self.workspace_records.add(record_id)
+        if "data-forge-record-link" in values:
+            href = values.get("href") or ""
+            if not href.startswith("#"):
+                raise ValueError(f"Invalid related record fragment: {href}")
+            self.workspace_record_links.add(href[1:])
         if "forge-workspace-pane" in (values.get("class") or "").split():
             self.workspace_panes += 1
         if tag == "nav":

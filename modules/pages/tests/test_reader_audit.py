@@ -9,6 +9,7 @@ from forge_dev_tools.pages.reader_audit import (
     expected_examples,
     expected_guide,
     expected_matrix,
+    expected_related_records,
 )
 
 
@@ -251,3 +252,25 @@ def test_example_links_join_exact_case_artifacts_and_keep_all_verifications() ->
         assert links[-1] == "../../examples/test-box/"
     data["verification"]["source_sha"] = "stale"
     assert expected_examples(data) == {"test-box": ("Box", set())}
+
+
+def test_related_records_exclude_unrelated_and_api_only_targets() -> None:
+    data = _data()
+    data["specifications"]["families"][0]["specifications"][0]["refines"] = [
+        "REQ-001"
+    ]
+    assert expected_related_records(data, {"VER-BOX"}) == {
+        "example-ver-box",
+        "example-bks-box",
+        "example-spec-box",
+        "example-req-001",
+    }
+    assert expected_related_records(data, set()) == set()
+
+
+def test_reader_rejects_duplicate_workspace_record_ids() -> None:
+    reader = _Reader()
+    record = '<details id="example-spec-box" data-workspace-record="SPEC-BOX">'
+    reader.feed(record + "</details>")
+    with pytest.raises(ValueError, match="duplicate workspace record ID"):
+        reader.feed(record + "</details>")

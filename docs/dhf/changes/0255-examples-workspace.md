@@ -91,6 +91,18 @@ unchanged without JavaScript. Switching the example still navigates to its
 canonical workspace route. Extend real-browser checks to cover both selectors,
 independent scroll, history and reload.
 
+## Fifth slice: reuse authored example intent and independently audit records
+
+The S112 pinned modeling projection contains 142 canonical examples, no
+separate example description field or module docstring, and no leading source
+comments. For 58 examples the authored API usage code exactly equals the
+entire model source; one has two distinct descriptions. Reuse those authored
+descriptions when no dedicated family guide exists, deduplicate identical
+text, and label the provenance. Do not copy generic API descriptions into
+unrelated examples or fabricate design intent. Leave missing authored
+information explicit. Add independent rendered checks for the exact related
+SPEC/BKS/REQ record inventory, unique anchors and local target resolution.
+
 ## Second-slice qualification checkpoint
 
 At `75262750`, source-only templates, independent Python modules and primary

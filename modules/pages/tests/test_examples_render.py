@@ -7,6 +7,8 @@ from pathlib import Path
 
 import pytest
 
+from forge_dev_tools.pages.reader_audit import audit_examples
+
 ROOT = Path(__file__).resolve().parents[3]
 SHA = "a" * 40
 ARTIFACT = "https://example.invalid/build/box.sc"
@@ -62,6 +64,7 @@ def test_examples_exact_multi_verification_and_workspace(tmp_path: Path) -> None
                 )
     subprocess.run(["hugo", "--source", str(tmp_path)], check=True)
     public = tmp_path / "public"
+    audit_examples(public / "dev", _payload())
     index = (public / "dev/examples/index.html").read_text()
     assert index.count('data-example-id="demo-box"') == 1
     assert index.count('data-example-id="unlinked"') == 1
@@ -81,6 +84,8 @@ def test_examples_exact_multi_verification_and_workspace(tmp_path: Path) -> None
         ):
             assert html.count(f'data-workspace-record="{identifier}"') == 1
         assert "Exact authored requirement criterion" in html
+        assert html.count("Exact authored model description") == 1
+        assert "Unrelated API usage description" not in html
         assert "Requirement definition unavailable" in html
         assert "Unrelated requirement title" not in html
         assert "Published geometry report result" in html
@@ -125,6 +130,16 @@ def _payload() -> dict:
             "id": "primitives3d.box",
             "name": "Box",
             "summary": "Box geometry",
+            "usage": [
+                {
+                    "code": "Box(1, 2, 3)",
+                    "description": "Exact authored model description",
+                },
+                {
+                    "code": "Box(100, 100, 100)",
+                    "description": "Unrelated API usage description",
+                },
+            ],
             "categories": [category],
             "examples": [
                 example,
@@ -139,6 +154,12 @@ def _payload() -> dict:
             "id": "primitives3d.other",
             "name": "Other",
             "summary": "Other operation",
+            "usage": [
+                {
+                    "code": "Box(1, 2, 3)",
+                    "description": "Exact authored model description",
+                },
+            ],
             "categories": [category],
             "examples": [example],
         },

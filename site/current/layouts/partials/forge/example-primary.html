@@ -40,7 +40,24 @@
     {{ end }}
   {{ end }}
   {{ if not $guideFound }}
-    <p>Separate authored model explanation is not available. See the linked API documentation and expected model setup.</p>
+    {{ $descriptions := slice }}
+    {{ range $operation := $data.operations }}
+      {{ if in $entry.operations $operation.id }}
+        {{ range $usage := $operation.usage }}
+          {{ if and (eq $usage.code $example.code) $usage.description }}
+            {{ $descriptions = uniq ($descriptions | append $usage.description) }}
+          {{ end }}
+        {{ end }}
+      {{ end }}
+    {{ end }}
+    {{ with $descriptions }}
+      <div data-example-intent="authored-usage">
+        <p><strong>Authored API example description</strong> (exact same model source):</p>
+        {{ range . }}<p>{{ . }}</p>{{ end }}
+      </div>
+    {{ else }}
+      <p>Separate authored model explanation is not available. See the linked API documentation and expected model setup.</p>
+    {{ end }}
   {{ end }}
   <h2>Model source</h2>
   <p>{{ with $example.source_link }}<a href="{{ . }}">{{ end }}<code>{{ $entry.file }}</code>{{ if $example.source_link }}</a>{{ end }}</p>
