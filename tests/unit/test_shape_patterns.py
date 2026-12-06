@@ -2,7 +2,7 @@
 
 import pytest
 
-from cbpf import Axis, Box, Cylinder, ForgeError, Plane, feature
+from cbpf import Axis, Box, Cylinder, ForgeError, Parameter, Plane, feature
 from cbpf.backend.solidcraft.translators.shape import ShapeTranslator
 
 
@@ -83,3 +83,36 @@ def test_solid_alignment_is_neutral_until_native_lowering(public, native):
 def test_old_solid_alignment_is_rejected(old):
     with pytest.raises(ForgeError):
         Box(10, 6, 4).linear_pattern(count=4, spacing=30, alignment=old)
+
+
+@pytest.mark.parametrize("kind", ["linear", "rectangular"])
+@pytest.mark.parametrize("symbolic", [False, True])
+def test_one_original_retains_exact_applied_pattern(kind, symbolic):
+    """Given: A cut and original-inclusive count one.
+    When: Author a linear or rectangular pattern.
+    Then: Retain the native pattern and its exact source, not a no-op.
+    """
+    count = Parameter("copies_count", 1) if symbolic else 1
+    plate = Box(60, 40, 8)
+    tool = Cylinder(d=4, h=20).move(x=-15)
+    cut = plate - tool
+    if kind == "linear":
+        result = cut.linear_pattern(tool, count=count, spacing=20)
+    else:
+        result = cut.rectangular_pattern(tool, count=(count, 1), spacing=20)
+    plan = ShapeTranslator().translate_shape(result.to_ir())
+    assert len(plan) == 3
+    assert plan[-1].target == 1
+    command = plan[-1].command
+    assert command.count == 1
+    assert command.feature_sources == (1,)
+    assert command.params["count1"] == ("copies_count" if symbolic else 1)
+
+
+@pytest.mark.parametrize("count", [0, -1, 1.5, 501])
+def test_pattern_count_one_does_not_relax_other_cardinality_checks(count):
+    """Reject invalid total cardinality in both rectangular directions."""
+    with pytest.raises(ForgeError):
+        Box(10, 6, 4).linear_pattern(count=count, spacing=20)
+    with pytest.raises(ForgeError):
+        Box(10, 6, 4).rectangular_pattern(count=(1, count), spacing=20)

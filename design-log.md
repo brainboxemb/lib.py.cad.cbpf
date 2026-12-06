@@ -1,12 +1,9 @@
-# Step0113 — Standard physical operations on sheet metal
+# Step0114 — Parametric pattern boundaries
 
-Change 0261 / #413; maintainer clarification 2026-12-06 19:54 UTC.
-Accepted predecessor S112 source 33de6e39 and immutable snapshot
-4bc0de06 (identical tree); permanent and extended checks passed.
-Reuse ordinary Hole and CounterboreHole, direct Cylinder cut and
-finite sketch extrusion cut before/after forming. Keep exact native
-sheet receiver, rule, ownership, flat pattern and parameter edits.
-No separate public API or synthetic solid geometry. Retain the S109
-exact flat through-cut feature pattern restriction. Native qualification
-will determine remaining combinations and flat-pattern representation
-limits; do not claim support for unobserved variants.
+Change 0262 / #175. Accepted S113 source da542ecdb8bf229dcaa35ea695b9ebb6873f2e4e
+and snapshot ab007c5e92d1093656e3a4df6f406f38b6b51a9e exact tree verified.
+Restore ordinary linear/rectangular original-inclusive count=1.
+Do not skip the native operation or change the source identity.
+Separate native research on parameter-driven suppression of a group
+with zero complete openings, then length-driven 50–2000 rail evidence.
+Pinned SCPF and SolidCraft source evidence in S114 research note.
