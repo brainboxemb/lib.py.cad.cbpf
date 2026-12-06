@@ -298,3 +298,13 @@ main:has(.forge-record) > h1 + div { margin-bottom: 1.25rem !important; }
   .forge-workspace-divider { display: none; }
   .forge-workspace-pane { height: auto; overflow: visible; }
 }
+
+/* Only the dedicated workspace detail uses the full reading width. */
+@media (min-width: 901px) {
+  .hextra-max-page-width:has(.forge-workspace) { max-width: none !important; width: 100%; }
+  .hextra-max-page-width:has(.forge-workspace) .hextra-sidebar-container,
+  .hextra-max-page-width:has(.forge-workspace) .hextra-toc { display: none !important; }
+  main:has(.forge-workspace) { max-width: none !important; padding-inline: clamp(1rem, 3vw, 3rem); }
+  main:has(.forge-workspace) > h1 { text-align: left !important; }
+  main:has(.forge-workspace) > h1 + div { margin-bottom: 1.25rem !important; }
+}

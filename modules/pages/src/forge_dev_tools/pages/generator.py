@@ -784,7 +784,10 @@ class SiteGenerator:
             op["evidence"] = links
             for example in op["examples"]:
                 filename = example.get("file", "")
-                if not re.fullmatch(r"examples/[a-zA-Z0-9_/-]+/model\.py", filename):
+                if not (
+                    (catalog and filename == "examples/model.py")
+                    or re.fullmatch(r"examples/[a-zA-Z0-9_/-]+/model\.py", filename)
+                ):
                     continue
                 prefix = f"{step}/{filename.removesuffix('model.py')}"
                 if catalog and filename == "examples/model.py":
