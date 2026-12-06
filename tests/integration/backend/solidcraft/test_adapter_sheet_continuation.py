@@ -590,9 +590,7 @@ def _verify_sheet_components(backend, query, formed, flat, copy, rules, count):
             assert len(circles) == 2 * count
             assert {
                 tuple(round(v, 6) for v in circle["center"]) for circle in circles
-            } == {
-                (-15, y + 35 * i) for i in range(count) for y in (-45, -35)
-            }
+            } == {(-15, y + 35 * i) for i in range(count) for y in (-45, -35)}
             assert all(circle["radius"] == pytest.approx(2) for circle in circles)
         else:
             assert pattern["bends"] == []
