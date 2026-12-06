@@ -1,0 +1,4 @@
+<code>{{ .nodeid }}</code> — {{ .status }}{{ with .report_link }} · <a href="{{ . }}">Report</a>{{ end }}
+{{ $linked := false }}
+{{ range .artifacts }}{{ with .link }}{{ $linked = true }} · <a href="{{ . }}">Wire trace</a>{{ end }}{{ end }}
+{{ if and .native (not $linked) }} · trace not linked{{ end }}

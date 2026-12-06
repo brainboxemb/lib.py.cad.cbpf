@@ -1,0 +1,68 @@
+name: Archive accepted milestone
+
+on:
+  workflow_call:
+    inputs:
+      source_sha:
+        required: true
+        type: string
+      evidence_sha:
+        required: true
+        type: string
+  workflow_dispatch:
+    inputs:
+      source_sha:
+        description: Exact accepted dev source SHA
+        required: true
+        type: string
+      evidence_sha:
+        description: Exact published primary evidence SHA
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: archive-steps
+  cancel-in-progress: false
+
+jobs:
+  archive:
+    if: github.ref_name == 'dev'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Validate immutable inputs
+        env:
+          SOURCE: ${{ inputs.source_sha }}
+          EVIDENCE: ${{ inputs.evidence_sha }}
+        run: |
+          [[ "$SOURCE" =~ ^[0-9a-f]{40}$ && "$EVIDENCE" =~ ^[0-9a-f]{40}$ ]]
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.source_sha }}
+          fetch-depth: 1
+          fetch-tags: false
+          filter: blob:none
+      - name: Fetch required archive ancestry only
+        run: |
+          git fetch --unshallow --no-tags --filter=blob:none origin \
+            +refs/heads/dev:refs/remotes/origin/dev \
+            +refs/heads/build/dev:refs/remotes/origin/build/dev \
+            +refs/heads/archive/steps:refs/remotes/origin/archive/steps
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Append verified snapshot and tags
+        env:
+          SOURCE: ${{ inputs.source_sha }}
+          EVIDENCE: ${{ inputs.evidence_sha }}
+        run: |
+          if [[ -d modules/archive ]]; then
+            export PYTHONPATH=modules/common/src:modules/archive/src
+          else
+            export PYTHONPATH=tools/src
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          python -m forge_dev_tools.archive archive --source "$SOURCE" --evidence "$EVIDENCE"

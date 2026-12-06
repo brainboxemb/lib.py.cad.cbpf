@@ -1,29 +1,45 @@
-# Agent entry point — stable main
+# Agent guidance — stable main
 
-Main is the stable release track, not the current development state.
+This branch is the reviewed stable source lane. For development, start from
+[dev AGENTS.md](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/dev/AGENTS.md)
+and the current dev plan, not this stable snapshot's working notes. Do not
+assume that unpromoted dev features are available in main.
 
-For development, read [dev:AGENTS.md](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/dev/AGENTS.md) first, followed by dev's README and its current documentation map. If the maintainer explicitly selects another working track (for example exp), read those documents there instead. Inspect live issues, PRs and the active branch's change document.
+CBPF is an independent kernel-less Python CAD library, not production
+Forge (scpf). Work on dev unless another track is explicitly selected. Inspect
+live issues/PRs; resume only the assigned workstream.
 
-Maintain current governance, planning, handoff and working state on the active development track. They reach main through reviewed stable promotion. Do not maintain a second live plan on main or synchronize main back into dev merely to copy documentation.
+## Start here
 
-For stable-release model authoring, consult the exact qualified snapshot's API and evidence. Do not assume dev capabilities exist on main.
+- New to Forge: [fundamentals](docs/dhf/architecture/fundamentals.md), then
+  [architecture orientation](docs/dhf/architecture/orientation.md).
+- Changing, testing, experimenting or debugging: start with the
+  [developer workflow](docs/dhf/architecture/development.md), not the API index.
+- For development governance read the applicable
+  [development policy](docs/dhf/architecture/development-policy.md), current
+  [plan](docs/notes/plan.md), and [handoff](docs/notes/handoff.md) as needed.
+- For a user-visible feature or specific test, use the generated
+  [developer context](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/build/dev/agent/index.json).
+  Match source_sha to your checkout; if missing or stale, read current
+  authoritative sources. Do not edit the build branch or install a context
+  tool just to read it.
 
-Ordinary Markdown-only updates, including AGENTS.md, require no software build. Preserve qualification of code changes and branch protection.
+## Non-negotiable rules
 
-## Mandatory merge policy
+- Document the intended change and design impact before implementation;
+  obtain approval for new behavior, contract or architecture changes.
+  Routine parity and internal implementation within approved scope follow
+  the detailed policy without repeated approval.
+- Keep frontend and IR backend-independent. Use independent expected
+  behavior and the cheapest reliable test layer; native backend tests
+  consume neutral IR, not public frontend constructors.
+- Preserve one active root package, immutable accepted snapshots, test
+  assertions and exact qualification gates. Never change production Forge.
+- Use issue branches/PRs and the owner-authorized merge policy; no direct
+  API merge. Do not race another track's accepted step publication.
+- Engineering text is English; report verified results, gaps and evidence
+  to the user in their language. Do not claim unattended work.
 
-All PR merges must use the owner-authorized `/merge` command on the PR, handled
-by [Merge policy](.github/workflows/merge-policy.yml). Do not use the GitHub merge
-button, direct merge APIs, or direct ref updates as an alternative. The repository-owned policy chooses squash for temporary branches and merge commits
-only for direct promotion/synchronization between configured permanent tracks.
-It requires the successful primary `ci.yml / qualify-read-only` job for the exact
-PR head and base, and rechecks freshness. Pages and Extended are independent.
-See [the policy contract](.github/merge-policy/README.md).
-
-The workflow dispatches ordinary software qualification on the actual merged
-main/dev revision, not on Markdown-only merges. For a reviewed
-`/merge-resolved` permanent-track conflict recovery, the maintainer must explicitly
-request qualification of any changed software revision. Preserve archives,
-build branches and history-repair backups. Repository-level protection is
-separate from this workflow; do not bypass the policy even where GitHub still
-offers other merge options.
+Read the applicable detailed policy sections before editing or accepting changes. It owns
+all existing approvals, completion, history, merge and parallel-track
+constraints; this entry is not a replacement for them.

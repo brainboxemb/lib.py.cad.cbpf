@@ -1,0 +1,35 @@
+id: booleans.add
+name: Addition
+form: binary
+operators: ["+"]
+summary: Join solid shapes or apply a placed native feature.
+description: |
+  For two Shapes, + forms a Boolean union, with the same solid semantics as |.
+  For a placed Hole, + applies the native drilling operation to its receiver;
+  this is not a Boolean union. The hole must be placed before application.
+  Placed Boss, Lip, Rest and SnapFit features also apply directly to the receiver.
+  The entire Hole family is documented under Primitives 3D.
+usage:
+  - description: Join two overlapping boxes.
+    code: |
+      from cbpf import Box
+
+      model = Box(20, 20, 10) + Box(10, 10, 20)
+  - description: Apply a native hole.
+    code: |
+      from cbpf import Box, Hole
+
+      plate = Box(60, 40, 10)
+      model = plate + Hole(r=3).on(plate.top)
+parameters:
+  - {name: a, type: Shape, description: Left solid receiver.}
+  - {name: b, type: 'Shape | Hole | PlacedHole | PlasticFeature | PlacedPlasticFeature', description: Right solid or placed native feature; an unplaced feature is rejected.}
+returns: Shape
+return_description: New authored shape retaining the operation history.
+examples:
+  - name: Stack two boxes
+    file: examples/join/model.py
+    expected_file: examples/join/expected-ir.yml
+  - name: Face-attached native hole
+    file: examples/hole_face/model.py
+    expected_file: examples/hole_face/expected-ir.yml

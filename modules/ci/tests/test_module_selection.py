@@ -1,0 +1,124 @@
+"""Verify the supplemental selector independently of CAD and primary CI."""
+
+import json
+import subprocess
+import tempfile
+import unittest
+from pathlib import Path
+
+from forge_dev_ci.module_selection import (
+    changed_paths,
+    execution_matrix,
+    load_modules,
+    manual_selection,
+    select_modules,
+)
+
+
+class ModuleSelectionTests(unittest.TestCase):
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temp.cleanup)
+        self.root = Path(self.temp.name)
+        self.owner("common", "full")
+        self.owner("documentation", "self", ["common"], ["api/**"])
+        self.owner("build", "full", ["documentation"])
+        self.owner("pages", "self", ["documentation"], ["site/**"])
+        self.owner("ci", "full", [], [".github/workflows/module-checks.yml"])
+
+    def owner(self, name, impact, dependencies=(), watch=()):
+        folder = self.root / "modules" / name
+        folder.mkdir(parents=True, exist_ok=True)
+        (folder / "ci.yml").write_text(json.dumps({
+            "schema": 1, "id": name, "kind": "python",
+            "impact": impact, "watch": list(watch),
+        }))
+        deps = json.dumps([f"forge-dev-{dep}==0.1.0" for dep in dependencies])
+        (folder / "pyproject.toml").write_text(
+            f'[project]\nname = "forge-dev-{name}"\ndependencies = {deps}\n'
+        )
+
+    def git(self, *args):
+        return subprocess.check_output(["git", *args], cwd=self.root, text=True).strip()
+
+    def commit(self, path, value):
+        target = self.root / path
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_text(value)
+        self.git("add", "-A")
+        self.git("commit", "-qm", path)
+        return self.git("rev-parse", "HEAD")
+
+    def test_self_and_watch_include_reverse_dependency_closure(self):
+        modules = load_modules(self.root)
+        self.assertEqual(select_modules(modules, ("modules/pages/src/a.py",)), ("pages",))
+        self.assertEqual(
+            select_modules(modules, ("api/feature/x.yml",)),
+            ("build", "documentation", "pages"),
+        )
+        self.assertEqual(select_modules(modules, ("site/layouts/index.html",)), ("pages",))
+
+    def test_markdown_and_unknown_paths_and_full_impact(self):
+        modules = load_modules(self.root)
+        all_owners = tuple(sorted(modules))
+        self.assertEqual(select_modules(modules, ("modules/pages/README.md",)), ())
+        self.assertEqual(select_modules(modules, ()), ())
+        for paths in (None, ("modules/common/src/a.py",), ("unknown.py",),
+                      (".github/workflows/module-checks.yml",)):
+            self.assertEqual(select_modules(modules, paths), all_owners)
+
+    def test_manual_install_closure_does_not_run_dependencies(self):
+        modules = load_modules(self.root)
+        selection = manual_selection(modules, "pages")
+        self.assertEqual(selection, ("pages",))
+        self.assertEqual(execution_matrix(modules, selection), [{
+            "module": "pages",
+            "packages": "./modules/common ./modules/documentation ./modules/pages",
+            "runner": "unittest",
+        }])
+        self.assertEqual(manual_selection(modules, "all"), tuple(sorted(modules)))
+        with self.assertRaises(ValueError):
+            manual_selection(modules, "missing")
+
+    def test_metadata_rejects_unknown_dependencies_and_cycles(self):
+        self.owner("pages", "self", ["missing"])
+        with self.assertRaisesRegex(ValueError, "Unknown local dependency"):
+            load_modules(self.root)
+        self.owner("pages", "self", ["documentation"])
+        self.owner("documentation", "self", ["pages"])
+        with self.assertRaisesRegex(ValueError, "Cyclic local module"):
+            load_modules(self.root)
+
+    def test_exact_merge_excludes_unrelated_base_changes_and_detects_rename(self):
+        self.git("init", "-q", "-b", "main")
+        self.git("config", "user.email", "test@example.invalid")
+        self.git("config", "user.name", "Test")
+        self.commit("guide.md", "old")
+        self.git("checkout", "-qb", "candidate")
+        self.git("mv", "guide.md", "modules/pages/source.py")
+        self.git("commit", "-qm", "rename")
+        head = self.git("rev-parse", "HEAD")
+        self.git("checkout", "-q", "main")
+        base = self.commit("unrelated.py", "base-only")
+        self.git("merge", "--no-ff", "-qm", "merge candidate", "candidate")
+        event = {"pull_request": {"base": {"sha": base}, "head": {"sha": head}}}
+        paths = changed_paths(self.root, event)
+        self.assertEqual(set(paths), {"guide.md", "modules/pages/source.py"})
+        self.assertEqual(select_modules(load_modules(self.root), paths), ("pages",))
+        event["pull_request"]["head"]["sha"] = "0" * 40
+        self.assertIsNone(changed_paths(self.root, event))
+        self.assertIsNone(changed_paths(self.root, {}))
+
+    def test_actual_repository_module_dependencies(self):
+        root = Path(__file__).resolve().parents[3]
+        modules = load_modules(root)
+        row, = execution_matrix(modules, ("pages",))
+        self.assertIn("./modules/archive", row["packages"])
+        self.assertIn("./modules/verification", row["packages"])
+        self.assertNotIn("./modules/build", row["packages"])
+        self.assertEqual(row["runner"], "pytest")
+        self.assertEqual(select_modules(modules, ("modules/pages/src/render.py",)), ("pages",))
+
+
+if __name__ == "__main__":
+    unittest.main()

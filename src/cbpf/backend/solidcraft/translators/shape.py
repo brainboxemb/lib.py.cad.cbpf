@@ -1,0 +1,796 @@
+"""Plan ordered solid Booleans and body moves without executing CAD."""
+
+from dataclasses import dataclass, field, replace
+from typing import Any
+
+from cbpf.backend.core.references import local_owner_orientation
+from cbpf.backend.solidcraft.commands import MoveCommand
+from cbpf.backend.solidcraft.commands.align import AlignCommand
+from cbpf.backend.solidcraft.commands.hole import HoleCommand
+from cbpf.backend.solidcraft.commands.mirror import MirrorCommand, RemoveCommand
+from cbpf.backend.solidcraft.commands.naming import CopyBodyCommand
+from cbpf.backend.solidcraft.commands.pattern import PatternCommand
+from cbpf.backend.solidcraft.commands.sheet_metal import (
+    SheetEdgeFlangeCommand,
+    SheetFoldCommand,
+    SheetHemCommand,
+    SheetPathFlangeCommand,
+    SheetPerforateCommand,
+)
+from cbpf.backend.solidcraft.presentation import presentation_owners
+from cbpf.backend.solidcraft.translators.booleans import plan_boolean
+from cbpf.backend.solidcraft.translators.extrude import ExtrudeTranslator
+from cbpf.backend.solidcraft.translators.modifiers import plan_modifier
+from cbpf.backend.solidcraft.translators.parameters import native_scalar
+from cbpf.backend.solidcraft.translators.patterns import plan_pattern
+from cbpf.backend.solidcraft.translators.plan import (
+    AttachmentPlan as AttachmentPlan,
+)
+from cbpf.backend.solidcraft.translators.plan import JoinEdgePlan as JoinEdgePlan
+from cbpf.backend.solidcraft.translators.plan import PlannedCommand as PlannedCommand
+from cbpf.backend.solidcraft.translators.plan import planning_error as _copy_error
+from cbpf.backend.solidcraft.translators.primitives3d.box import BoxTranslator
+from cbpf.backend.solidcraft.translators.primitives3d.cone import ConeTranslator
+from cbpf.backend.solidcraft.translators.primitives3d.cylinder import (
+    CylinderTranslator,
+)
+from cbpf.backend.solidcraft.translators.primitives3d.primitive import (
+    PrimitiveTranslator,
+)
+from cbpf.backend.solidcraft.translators.primitives3d.sphere import SphereTranslator
+from cbpf.backend.solidcraft.translators.primitives3d.torus import TorusTranslator
+from cbpf.backend.solidcraft.translators.sheet_metal import (
+    translate_sheet_continuation,
+    translate_sheet_creation,
+)
+from cbpf.backend.solidcraft.translators.sketch_features import plan_sketch_feature
+from cbpf.backend.solidcraft.translators.transforms import plan_transform
+from cbpf.ir.component import ComponentIR
+from cbpf.ir.extrude import ExtrudeIR
+from cbpf.ir.loft import LoftIR
+from cbpf.ir.model import ModelIR
+from cbpf.ir.operations.history import material_dependencies
+from cbpf.ir.presentation import MaterialIR
+from cbpf.ir.primitives3d import BoxIR, CylinderIR
+from cbpf.ir.revolve import RevolveIR
+from cbpf.ir.scalar import add_scalar
+from cbpf.ir.shape import (
+    AlignmentIR,
+    AttachmentIR,
+    BodyCopyIR,
+    BodyMirrorIR,
+    BodyMoveIR,
+    BodyPatternIR,
+    BodyRenameIR,
+    BodyRotateIR,
+    BooleanIR,
+    EdgeModifierIR,
+    Face,
+    HoleIR,
+    PlasticIR,
+    Reference,
+    ScalarXYZ,
+    ShapeIR,
+    ShellIR,
+)
+from cbpf.ir.sheet_metal import (
+    SheetBaseIR,
+    SheetContourFlangeIR,
+    SheetEdgeFlangeIR,
+    SheetFoldIR,
+    SheetHemIR,
+    SheetPathFlangeIR,
+    SheetPerforateIR,
+)
+from cbpf.ir.sketch import SketchIR
+from cbpf.shared.diagnostics import ForgeError
+from cbpf.shared.geometry import Faces
+from cbpf.shared.geometry.frame import Frame
+
+
+class ShapeTranslator:
+    """Preserve dependencies and local placements in a pure command plan."""
+
+    def __init__(self) -> None:
+        """Install supported 3D primitive translators for this instance."""
+        translators: list[PrimitiveTranslator[Any]] = [
+            BoxTranslator(),
+            ConeTranslator(),
+            CylinderTranslator(),
+            SphereTranslator(),
+            TorusTranslator(),
+        ]
+        self._extrude = ExtrudeTranslator()
+        self._translators = {item.geometry_type: item for item in translators}
+
+    def translate(self, model: ModelIR) -> list[PlannedCommand]:
+        """Plan independent solid roots in declaration order."""
+        return self.plan_model(model)[0]
+
+    def validate_sheet_scope(self, model: ModelIR) -> None:
+        """Reject unqualified sheet compositions before native side effects."""
+        if not any(_contains_sheet(obj, set()) for obj in model.objects):
+            return
+        if (
+            len(model.objects) != 1
+            or not isinstance(model.objects[0], ShapeIR)
+            or not _valid_sheet_history(model.objects[0])
+            or model.configuration is not None
+        ):
+            raise _copy_error(
+                "Sheet creation currently requires one standalone sheet root."
+            )
+
+    def plan_model(
+        self, model: ModelIR, *, owner: ComponentIR | None = None
+    ) -> tuple[list[PlannedCommand], tuple[int, ...]]:
+        """Return ordered commands and the final result index of each root."""
+        self.validate_sheet_scope(model)
+        commands: list[PlannedCommand] = []
+        roots: list[int] = []
+        copies = _CopyPlan()
+        names = set()
+        for obj in model.objects:
+            if isinstance(obj, ShapeIR):
+                if obj.name is not None:
+                    if obj.name in names:
+                        raise ForgeError(
+                            "DUPLICATE_BODY_NAME",
+                            f"Duplicate final body name: {obj.name}.",
+                            "model_definition",
+                        )
+                    names.add(obj.name)
+                copies.collect(obj)
+        if not model.objects:
+            raise ForgeError(
+                "BACKEND_UNSUPPORTED_OPERATION",
+                "Expected at least one solid root.",
+                "backend_translation",
+            )
+        realized: dict[int, int] = {}
+        root_ids = {id(obj) for obj in model.objects}
+        for obj in model.objects:
+            if not isinstance(obj, ShapeIR):
+                raise ForgeError(
+                    "BACKEND_UNSUPPORTED_OPERATION",
+                    "Mixed or multiple planar roots are not supported.",
+                    "backend_translation",
+                )
+            attached = self._native_root_attachment(
+                obj, realized, root_ids, commands, copies
+            )
+            index = (
+                self._realize(obj, (0, 0, 0), commands, copies)
+                if attached is None
+                else attached
+            )
+            if attached is not None:
+                commands[index] = _presentation(commands[index], obj)
+            roots.append(index)
+            realized[id(obj)] = index
+        for index in dict.fromkeys(copies.results.values()):
+            if index not in roots and _available(index, commands):
+                commands.append(PlannedCommand(RemoveCommand(), index))
+        for step in commands:
+            for dependency in (step.target, step.tool):
+                if dependency is None:
+                    continue
+                source = commands[dependency]
+                if source.presentation_owner is not None and not isinstance(
+                    step.command, (CopyBodyCommand, RemoveCommand)
+                ):
+                    raise _copy_error(
+                        "Apply material and appearance after geometry operations."
+                    )
+                command = source.command
+                if isinstance(command, PatternCommand) and not command.feature_sources:
+                    raise _copy_error(
+                        "Body pattern results are terminal; multi-body operations are deferred."
+                    )
+        if any(step.sheet is not None for step in commands) and (
+            owner is not None
+            or roots != [len(commands) - 1]
+            or model.configuration is not None
+            or commands[0].sheet is None
+            or commands[0].target is not None
+            or commands[0].tool is not None
+            or any(
+                step.sheet is not None
+                or not isinstance(
+                    step.command,
+                    (
+                        SheetFoldCommand,
+                        SheetEdgeFlangeCommand,
+                        SheetHemCommand,
+                        SheetPathFlangeCommand,
+                        SheetPerforateCommand,
+                    ),
+                )
+                or step.target != index - 1
+                or step.tool is not None
+                for index, step in enumerate(commands[1:], 1)
+            )
+        ):
+            raise ForgeError(
+                "BACKEND_UNSUPPORTED_OPERATION",
+                "Sheet history requires one standalone sheet root and linear native continuation.",
+                "backend_translation",
+            )
+        if any(not _available(index, commands) for index in roots):
+            raise _copy_error("A final body was consumed by a later operation.")
+        expected = {
+            id(shape)
+            for shape in presentation_owners(model)
+            if isinstance(shape, ShapeIR)
+        }
+        assigned = {
+            step.presentation_owner
+            for step in commands
+            if step.presentation_owner is not None
+        }
+        if assigned != expected:
+            raise _copy_error(
+                "Presentation must belong to an exact final body or copy source."
+            )
+        if owner is not None and (
+            owner.material is not None or owner.appearance is not None
+        ):
+            _component_presentation(commands, roots, owner)
+        return commands, tuple(roots)
+
+    def validate_copy_groups(self, groups: list[ModelIR]) -> None:
+        """Reject shared copy dependencies across separately executed groups."""
+        seen: set[int] = set()
+        tracked: set[int] = set()
+        for group in groups:
+            copies = _CopyPlan()
+            for obj in group.objects:
+                if isinstance(obj, ShapeIR):
+                    copies.collect(obj)
+            current = set(copies.dependencies)
+            current.update(
+                id(copy)
+                for dependents in copies.dependencies.values()
+                for copy in dependents
+            )
+            if current.intersection(seen) or tracked.intersection(copies.seen):
+                raise _copy_error(
+                    "Copy dependencies across component or placement boundaries "
+                    "are not supported."
+                )
+            seen.update(copies.seen)
+            tracked.update(current)
+
+    def translate_shape(self, shape: ShapeIR) -> list[PlannedCommand]:
+        """Plan one root, including any source cleanup operations."""
+        return self.translate(ModelIR((shape,)))
+
+    def _native_root_attachment(
+        self,
+        shape: ShapeIR,
+        realized: dict[int, int],
+        root_ids: set[int],
+        commands: list[PlannedCommand],
+        copies: "_CopyPlan",
+    ) -> int | None:
+        """Use native history for the qualified same-owner cardinal Box case."""
+        geometry = shape.geometry
+        if not isinstance(geometry, AttachmentIR):
+            return None
+        support, child = geometry.target.owner, geometry.child.owner
+        support_index = realized.get(id(support))
+        if geometry.requires_observed_support:
+            if support_index is None or id(child) in root_ids:
+                raise _copy_error("Composite attachment needs its exact live support.")
+            return self._native_attachment(shape, support_index, commands, copies)
+        if (
+            support_index is None
+            or not isinstance(support.geometry, BoxIR)
+            or not isinstance(child.geometry, BoxIR)
+            or geometry.target.name != "top"
+            or geometry.child.name != "bottom"
+            or shape.position != (0, 0, 0)
+            or shape.name != child.name
+            or id(child) in root_ids
+            or id(child) in copies.dependencies
+            or id(shape) in copies.dependencies
+        ):
+            return None
+        return self._native_attachment(shape, support_index, commands, copies)
+
+    def _native_attachment(
+        self,
+        shape: ShapeIR,
+        support_index: int,
+        commands: list[PlannedCommand],
+        copies: "_CopyPlan",
+    ) -> int:
+        """Schedule one child against the already realized support identity."""
+        geometry = shape.geometry
+        assert isinstance(geometry, AttachmentIR)
+        support, child = geometry.target.owner, geometry.child.owner
+        child_face = Face(child, Faces.BOTTOM, local=geometry.requires_observed_support)
+        support_face = Face(
+            support, Faces.TOP, local=geometry.requires_observed_support
+        )
+        if geometry.requires_observed_support and (
+            not isinstance(child.geometry, (BoxIR, CylinderIR))
+            or shape.position != (0, 0, 0)
+            or shape.name != child.name
+            or id(child) in copies.dependencies
+            or id(shape) in copies.dependencies
+            or not _available(support_index, commands)
+            or local_owner_orientation(support_face) != Frame()
+            or child.orientation_frame() != Frame()
+        ):
+            raise _copy_error(
+                "Composite TOP placement requires an unshifted Cartesian "
+                "Box or Cylinder child and exact live support."
+            )
+        source = self._realize(child, (0, 0, 0), commands, copies)
+        commands.append(
+            PlannedCommand(
+                AlignCommand(),
+                source,
+                attachment=AttachmentPlan(support_index, child_face, support_face),
+            )
+        )
+        offset = geometry.surface_offset
+        if offset is not None and offset != (0, 0):
+            x, y = offset
+            commands.append(
+                PlannedCommand(
+                    MoveCommand((native_scalar(x), native_scalar(y), 0), None),
+                    len(commands) - 1,
+                )
+            )
+        return len(commands) - 1
+
+    def _realize(
+        self,
+        shape: ShapeIR,
+        parent: tuple[float, float, float],
+        commands: list[PlannedCommand],
+        copies: "_CopyPlan",
+    ) -> int:
+        """Schedule native copies immediately after their exact source exists."""
+        key = id(shape)
+        tracked = key in copies.dependencies or isinstance(shape.geometry, BodyCopyIR)
+        if tracked and parent != (0, 0, 0):
+            raise _copy_error(
+                "Copy dependencies require unshifted owner-local sources."
+            )
+        if key in copies.results:
+            index = copies.results[key]
+            if not _available(index, commands):
+                raise _copy_error("A copied source handle has already been consumed.")
+            return index
+        if isinstance(shape.geometry, BodyCopyIR):
+            self._realize(shape.geometry.source, (0, 0, 0), commands, copies)
+            return copies.results[key]
+        try:
+            index = self._realize_geometry(shape, parent, commands, copies)
+        except ForgeError as error:
+            if error.code != "SYMBOLIC_GEOMETRY_UNSUPPORTED":
+                raise
+            raise ForgeError(
+                "BACKEND_UNSUPPORTED_OPERATION",
+                f"Numeric-only native lowering for {type(shape.geometry).__name__}.",
+                "backend_translation",
+                details={
+                    "cause": error.code,
+                    "operation": type(shape.geometry).__name__,
+                },
+            ) from error
+        commands[index] = _presentation(commands[index], shape)
+        if shape.feature_name is not None:
+            if shape.feature_name in copies.named_features:
+                raise _copy_error("Duplicate named feature in owner.")
+            copies.named_features.add(shape.feature_name)
+            commands[index] = replace(
+                commands[index],
+                named_feature=shape.feature_name,
+                feature_suppressed=shape.feature_suppressed,
+                feature_target=shape,
+            )
+        if key in copies.pattern_sources:
+            indices = copies.applied_results.get(key, (index,))
+            geometry = shape.geometry
+            for feature_index in indices:
+                step = commands[feature_index]
+                if step.target is None or not (
+                    (
+                        isinstance(geometry, HoleIR)
+                        and isinstance(step.command, HoleCommand)
+                    )
+                    or (
+                        isinstance(geometry, BooleanIR)
+                        and getattr(step.command, "operation", None)
+                        == geometry.operation
+                    )
+                ):
+                    raise ForgeError(
+                        "BACKEND_UNSUPPORTED_OPERATION",
+                        "Selected operation has no exact native feature realization.",
+                        "backend_translation",
+                    )
+                commands[feature_index] = replace(step, pattern_source=True)
+            copies.applied_results[key] = indices
+        if tracked:
+            copies.results[key] = index
+            self._emit_copies(shape, index, commands, copies)
+        return index
+
+    def _emit_copies(
+        self,
+        source: ShapeIR,
+        index: int,
+        commands: list[PlannedCommand],
+        copies: "_CopyPlan",
+    ) -> None:
+        for copy in copies.dependencies.get(id(source), []):
+            if copy.position != (0, 0, 0):
+                raise _copy_error(
+                    "Move a copied body using an explicit move operation."
+                )
+            commands.append(
+                _presentation(PlannedCommand(CopyBodyCommand(copy.name), index), copy)
+            )
+            result = len(commands) - 1
+            copies.results[id(copy)] = result
+            self._emit_copies(copy, result, commands, copies)
+
+    def _realize_geometry(
+        self,
+        shape: ShapeIR,
+        parent: tuple[float, float, float],
+        commands: list[PlannedCommand],
+        copies: "_CopyPlan",
+    ) -> int:
+        """Append a subtree's commands and return its final result index.
+
+        The parent offset is accumulated once. Composite moves are native
+        operations on an already realized body, not flattened transforms.
+        """
+        geometry = shape.geometry
+        if isinstance(geometry, AttachmentIR) and geometry.requires_observed_support:
+            raise _copy_error("Composite attachment needs its exact live support.")
+        if type(geometry) in self._translators or isinstance(
+            geometry, (AttachmentIR, AlignmentIR)
+        ):
+            primitive = shape.primitive_geometry()
+            translator = self._primitive_translator(primitive)
+            name = shape.name
+            if name is None:
+                name = translator.name
+                if commands:
+                    name += str(len(commands) + 1)
+            commands.append(
+                PlannedCommand(
+                    translator.translate(
+                        primitive, _primitive_position(shape, parent), "new", name
+                    ),
+                    expected_name=shape.name,
+                )
+            )
+            return len(commands) - 1
+        position = _position(shape, parent)
+        if isinstance(geometry, BodyPatternIR):
+            return plan_pattern(
+                shape, geometry, parent, _PlanContext(self, commands, copies)
+            )
+        if isinstance(geometry, (BodyMirrorIR, BodyMoveIR, BodyRenameIR, BodyRotateIR)):
+            return plan_transform(
+                shape, geometry, position, _PlanContext(self, commands, copies)
+            )
+        if isinstance(geometry, (PlasticIR, HoleIR, ShellIR, EdgeModifierIR)):
+            return plan_modifier(
+                shape,
+                geometry,
+                position,
+                _PlanContext(self, commands, copies),
+                self._extrude.translate,
+            )
+        if isinstance(
+            geometry,
+            (
+                SheetFoldIR,
+                SheetEdgeFlangeIR,
+                SheetHemIR,
+                SheetPathFlangeIR,
+                SheetPerforateIR,
+            ),
+        ):
+            if position != (0, 0, 0):
+                raise _copy_error("Sheet continuation requires unshifted geometry.")
+            command, sheet_continuation_sketch = translate_sheet_continuation(geometry)
+            source = self._realize(geometry.source, position, commands, copies)
+            commands.append(
+                PlannedCommand(
+                    command,
+                    source,
+                    expected_name=shape.name,
+                    sheet_continuation_sketch=sheet_continuation_sketch,
+                )
+            )
+            return len(commands) - 1
+        if isinstance(geometry, (SheetBaseIR, SheetContourFlangeIR)):
+            if position != (0, 0, 0):
+                raise ForgeError(
+                    "BACKEND_UNSUPPORTED_OPERATION",
+                    "Sheet creation currently requires unshifted geometry.",
+                    "backend_translation",
+                )
+            sheet = translate_sheet_creation(geometry, shape.name)
+            commands.append(
+                PlannedCommand(sheet.command, expected_name=shape.name, sheet=sheet)
+            )
+            return len(commands) - 1
+        if isinstance(geometry, (ExtrudeIR, RevolveIR, LoftIR)):
+            return plan_sketch_feature(
+                shape,
+                geometry,
+                position,
+                _PlanContext(self, commands, copies),
+                self._extrude.translate,
+            )
+        if not isinstance(geometry, BooleanIR):
+            raise ForgeError(
+                "BACKEND_UNSUPPORTED_OPERATION",
+                f"No solid translator for {type(geometry).__name__}.",
+                "backend_translation",
+            )
+        return plan_boolean(
+            shape,
+            geometry,
+            position,
+            _PlanContext(self, commands, copies),
+            self._extrude.translate,
+        )
+
+    def _primitive_translator(self, geometry: object) -> PrimitiveTranslator[Any]:
+        """Select a registered translator or fail before executing commands."""
+        translator = self._translators.get(type(geometry))
+        if translator is None:
+            raise ForgeError(
+                "BACKEND_UNSUPPORTED_OPERATION",
+                f"No solid translator for {type(geometry).__name__}.",
+                "backend_translation",
+            )
+        return translator
+
+
+@dataclass
+class _CopyPlan:
+    """Track only explicit copy dependencies by authored object identity."""
+
+    dependencies: dict[int, list[ShapeIR]] = field(default_factory=dict)
+    results: dict[int, int] = field(default_factory=dict)
+    seen: set[int] = field(default_factory=set)
+    names: set[str] = field(default_factory=set)
+    named_features: set[str] = field(default_factory=set)
+    pattern_sources: set[int] = field(default_factory=set)
+    direct_pattern_sources: set[int] = field(default_factory=set)
+    applied_results: dict[int, tuple[int, ...]] = field(default_factory=dict)
+
+    def collect(self, shape: ShapeIR) -> None:
+        if id(shape) in self.seen:
+            return
+        self.seen.add(id(shape))
+        if shape.name is not None:
+            self.names.add(shape.name)
+        geometry = shape.geometry
+        if isinstance(geometry, BodyPatternIR) and geometry.has_feature_source:
+            selected = id(geometry.feature_source())
+            self.pattern_sources.add(selected)
+            if geometry.feature is None:
+                self.direct_pattern_sources.add(selected)
+        if isinstance(geometry, BodyCopyIR):
+            self.dependencies.setdefault(id(geometry.source), []).append(shape)
+        # Relative placement has its own support scheduling; do not treat its
+        # child/support pair as independent material roots of this copy plan.
+        if not isinstance(geometry, (AttachmentIR, AlignmentIR)):
+            for dependency in material_dependencies(shape):
+                self.collect(dependency)
+
+    def mirror_source_name(self, name: str, index: int) -> str:
+        """Reserve a deterministic temporary historical source label."""
+        while True:
+            candidate = f"__forge_mirror_{index}_{name[:80]}"
+            if candidate not in self.names:
+                self.names.add(candidate)
+                return candidate
+            index += 1
+
+
+@dataclass
+class _PlanContext:
+    """Narrow operation-family access to the existing plan and copy state."""
+
+    translator: ShapeTranslator
+    commands: list[PlannedCommand]
+    copies: _CopyPlan
+
+    def realize(self, shape: ShapeIR, parent: tuple[float, float, float]) -> int:
+        return self.translator._realize(shape, parent, self.commands, self.copies)
+
+    def next_index(self) -> int:
+        return len(self.commands)
+
+    def emit(self, step: PlannedCommand) -> int:
+        self.commands.append(step)
+        return len(self.commands) - 1
+
+    def step(self, index: int) -> PlannedCommand:
+        return self.commands[index]
+
+    def feature_indices(self, node: ShapeIR) -> tuple[int, ...]:
+        return self.copies.applied_results.get(id(node), ())
+
+    def mirror_source_name(self, name: str) -> str:
+        return self.copies.mirror_source_name(name, len(self.commands))
+
+    def is_copy_dependency(self, node: ShapeIR) -> bool:
+        return id(node) in self.copies.dependencies
+
+    def is_direct_pattern_source(self, node: ShapeIR) -> bool:
+        return id(node) in self.copies.direct_pattern_sources
+
+    def record_feature_indices(self, node: ShapeIR, indices: tuple[int, ...]) -> None:
+        self.copies.applied_results[id(node)] = indices
+
+    def attach(self, shape: ShapeIR, support: int) -> int:
+        return self.translator._native_attachment(
+            shape, support, self.commands, self.copies
+        )
+
+    def apply_primitive(
+        self,
+        shape: ShapeIR,
+        parent: tuple[float, float, float],
+        operation: str,
+        target: int,
+        *,
+        center: ScalarXYZ | None = None,
+    ) -> int:
+        primitive = shape.primitive_geometry()
+        translator = self.translator._primitive_translator(primitive)
+        position = _primitive_position(shape, parent) if center is None else center
+        return self.emit(
+            PlannedCommand(
+                translator.translate(primitive, position, operation, None), target
+            )
+        )
+
+
+def _component_presentation(
+    commands: list[PlannedCommand], roots: list[int], owner: ComponentIR
+) -> None:
+    """Resolve explicit inherited annotations before applying owner defaults."""
+    explicit: list[tuple[MaterialIR | None, str | None]] = []
+    for index, step in enumerate(commands):
+        inherited = explicit[step.target] if step.target is not None else (None, None)
+        material = step.material or inherited[0]
+        appearance = step.appearance or inherited[1]
+        explicit.append((material, appearance))
+        if index not in roots:
+            continue
+        if (
+            isinstance(step.command, PatternCommand)
+            and not step.command.feature_sources
+        ):
+            raise _copy_error("Component presentation requires single-body roots.")
+        commands[index] = replace(
+            step,
+            material=material or owner.material,
+            appearance=appearance or owner.appearance,
+        )
+
+
+def _presentation(step: PlannedCommand, shape: ShapeIR) -> PlannedCommand:
+    if shape.material is None and shape.appearance is None:
+        return step
+    if isinstance(step.command, PatternCommand) and not step.command.feature_sources:
+        raise _copy_error("Presentation requires exactly one final body.")
+    return replace(
+        step,
+        material=shape.material,
+        appearance=shape.appearance,
+        presentation_owner=id(shape),
+    )
+
+
+def _valid_sheet_history(root: ShapeIR) -> bool:
+    """Accept only a single unshifted sheet creation and its linear continuations."""
+    current = root
+    seen: set[int] = set()
+    while True:
+        if id(current) in seen or current.position != (0, 0, 0):
+            return False
+        seen.add(id(current))
+        geometry = current.geometry
+        if isinstance(geometry, (SheetBaseIR, SheetContourFlangeIR)):
+            return True
+        if not isinstance(
+            geometry,
+            (
+                SheetFoldIR,
+                SheetEdgeFlangeIR,
+                SheetHemIR,
+                SheetPathFlangeIR,
+                SheetPerforateIR,
+            ),
+        ):
+            return False
+        current = geometry.source
+
+
+def _contains_sheet(value: object, seen: set[int]) -> bool:
+    if id(value) in seen:
+        return False
+    seen.add(id(value))
+    if isinstance(value, ShapeIR):
+        if isinstance(
+            value.geometry,
+            (
+                SheetBaseIR,
+                SheetContourFlangeIR,
+                SheetFoldIR,
+                SheetEdgeFlangeIR,
+                SheetHemIR,
+                SheetPathFlangeIR,
+                SheetPerforateIR,
+            ),
+        ):
+            return True
+        return any(_contains_sheet(node, seen) for node in material_dependencies(value))
+    if isinstance(value, ComponentIR):
+        return any(_contains_sheet(node, seen) for node in value.objects)
+    if isinstance(value, SketchIR) and isinstance(value.plane, (Face, Reference)):
+        return _contains_sheet(value.plane.owner, seen)
+    return False
+
+
+def _available(index: int, commands: list[PlannedCommand]) -> bool:
+    return not any(
+        step.tool == index
+        or (
+            step.target == index
+            and not isinstance(step.command, (CopyBodyCommand, MirrorCommand))
+        )
+        for step in commands[index + 1 :]
+    )
+
+
+def _position(
+    shape: ShapeIR, parent: tuple[float, float, float]
+) -> tuple[float, float, float]:
+    if not isinstance(shape, ShapeIR):
+        raise ForgeError(
+            "BACKEND_UNSUPPORTED_OPERATION",
+            "Expected a typed ShapeIR.",
+            "backend_translation",
+        )
+    x, y, z = parent
+    try:
+        px, py, pz = shape.center_position()
+    except ForgeError as error:
+        if error.code != "SYMBOLIC_GEOMETRY_UNSUPPORTED":
+            raise
+        raise ForgeError(
+            "BACKEND_UNSUPPORTED_OPERATION",
+            "Native placement requires a numeric relative reference frame.",
+            "backend_translation",
+            details={"geometry": type(shape.geometry).__name__},
+        ) from error
+    return (x + px, y + py, z + pz)
+
+
+def _primitive_position(
+    shape: ShapeIR, parent: tuple[float, float, float]
+) -> ScalarXYZ:
+    x, y, z = parent
+    if isinstance(shape.geometry, (AttachmentIR, AlignmentIR)):
+        return _position(shape, parent)
+    px, py, pz = shape.primitive_center_coordinates()
+    return (add_scalar(x, px), add_scalar(y, py), add_scalar(z, pz))

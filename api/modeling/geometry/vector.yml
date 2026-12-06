@@ -1,0 +1,10 @@
+id: geometry.vector
+symbol: cbpf.Vector
+group: Geometric values
+value_type: dataclass
+usage:
+  - description: Orient a cylinder diagonally.
+    code: |
+      from cbpf import Cylinder, Vector
+
+      model = Cylinder(d=10, h=20, axis=Vector(1, 1, 0))

@@ -18,7 +18,7 @@ jobs:
     permissions:
       actions: write
     steps:
-      - name: Validate and dispatch read-only regression
+      - name: Validate and dispatch qualification or regression
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
@@ -36,13 +36,21 @@ jobs:
             echo "Explicit historical maintenance requested." >> "$GITHUB_STEP_SUMMARY"
             exit 0
           fi
+          if [[ "$REQUEST" == "/build main qualification" ]]; then
+            gh workflow run ci.yml --repo "$GITHUB_REPOSITORY" --ref main -f mode=qualification
+            echo "Explicit stable qualification requested." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
           case "$REQUEST" in
             '/build dev all-steps')
               gh workflow run maintenance.yml --repo "$GITHUB_REPOSITORY" --ref main \
                 -f operation=qualify -f step=all
               exit 0
               ;;
-            '/build main all-steps') ref=main ;;
+            '/build main all-steps')
+              gh workflow run maintenance.yml --repo "$GITHUB_REPOSITORY" --ref main -f operation=qualify -f step=all
+              exit 0
+              ;;
             *)
               echo "::error::Unsupported request. Use /maintenance verify|qualify|publish all|stepXXXX or /maintenance contracts all."
               exit 2

@@ -1,0 +1,414 @@
+"""Pure native sheet rule, command and body response contracts."""
+
+import pytest
+
+from cbpf.backend.solidcraft.results import (
+    validate_new_sheet_rule,
+    validate_sheet_perforation,
+    validate_sheet_rule,
+    validate_transition,
+)
+from cbpf.backend.solidcraft.translators.shape import ShapeTranslator
+from cbpf.backend.solidcraft.translators.sketch import SketchTranslator
+from cbpf.ir.model import ModelIR
+from cbpf.ir.parameter import ParameterIR
+from cbpf.ir.primitives2d.contour import LineSegmentIR
+from cbpf.ir.primitives2d.open_chain import OpenChainIR, TangentArcSegmentIR
+from cbpf.ir.primitives3d import BoxIR
+from cbpf.ir.scalar import LiteralIR
+from cbpf.ir.shape import ShapeIR
+from cbpf.ir.sheet_metal import (
+    SheetBaseIR,
+    SheetContourFlangeIR,
+    SheetEdgeFlangeIR,
+    SheetFoldIR,
+    SheetHemIR,
+    SheetPathFlangeIR,
+    SheetPerforateIR,
+    SheetRuleIR,
+)
+from cbpf.ir.sketch import Rectangle2DIR, SketchIR
+from cbpf.shared.diagnostics import ForgeError
+from cbpf.shared.geometry import Plane
+
+
+def test_sheet_plan_binds_observed_sketch_and_explicit_rule():
+    """Given: A symbolic sheet rule and one named closed blank.
+    When: Plan sheet creation and bind an independently observed sketch.
+    Then: Emit native rule and flange commands with exact scalar references.
+    """
+    thickness = ParameterIR("thickness_mm", LiteralIR(2))
+    rule = SheetRuleIR("Rule", thickness, 2, 0.44)
+    blank = SketchIR("Blank", Plane.XY, (Rectangle2DIR(80, 40),))
+    root = ShapeIR(SheetBaseIR(blank, rule), name="Sheet")
+    plan = ShapeTranslator().translate(ModelIR((root,)))
+    assert len(plan) == 1
+    assert plan[0].sheet.sketch is blank
+    assert plan[0].sheet.rule.to_dict() == {
+        "command": "sheet.manage_rules",
+        "params": {
+            "name": "Rule",
+            "thickness": "thickness_mm",
+            "bend_radius": 2,
+            "k_factor": 0.44,
+            "active": True,
+        },
+    }
+    assert plan[0].command.bind_sketch(17).to_dict() == {
+        "command": "sheet.flange",
+        "params": {
+            "type": "base",
+            "sketch": 17,
+            "rule": "Rule",
+            "body_name": "Sheet",
+        },
+    }
+
+
+def test_sheet_plan_rejects_multiple_roots_before_rule_execution():
+    """Given: A sheet and another solid root with unqualified rule ownership.
+    When: Plan the model without native execution.
+    Then: Reject rather than mutate a document's implicit active rule.
+    """
+    blank = SketchIR("Blank", Plane.XY, (Rectangle2DIR(80, 40),))
+    sheet = ShapeIR(SheetBaseIR(blank, SheetRuleIR("Rule", 2, 2)))
+    with pytest.raises(ForgeError, match="one standalone sheet root"):
+        ShapeTranslator().translate(ModelIR((sheet, ShapeIR(BoxIR(5, 5, 5)))))
+
+
+def test_native_sheet_rule_and_body_contracts_reject_wrong_observations():
+    """Given: An exact native sheet creation plan and valid observed result.
+    When: Validate rule and body response, then corrupt each identity.
+    Then: Reject every inconsistent observation before ledger mutation.
+    """
+    blank = SketchIR("Blank", Plane.XY, (Rectangle2DIR(80, 40),))
+    sheet = ShapeIR(SheetBaseIR(blank, SheetRuleIR("Rule", 2, 2)), name="Sheet")
+    step = ShapeTranslator().translate(ModelIR((sheet,)))[0]
+    rule = step.sheet.rule
+    response = {
+        "rule": {"name": "Rule"},
+        "values": {"thickness": 2, "bend_radius": 2, "k_factor": 0.5},
+        "errors": [],
+    }
+    validate_sheet_rule(rule, response)
+    for wrong in (
+        {**response, "rule": {"name": "Other"}},
+        {**response, "values": {"thickness": 3}},
+        {**response, "errors": [{"feature": "Existing", "error": "failed"}]},
+    ):
+        with pytest.raises(ForgeError, match="native sheet rule"):
+            validate_sheet_rule(rule, wrong)
+    observed = {
+        "bodies": ["Sheet"],
+        "created_bodies": ["Sheet"],
+        "changed_bodies": [],
+        "removed_bodies": [],
+        "feature": 11,
+    }
+    command = step.command.bind_sketch(17)
+    args = {
+        "target": None,
+        "tool": None,
+        "live": set(),
+        "completed": set(),
+        "expected_name": "Sheet",
+        "native_owner": None,
+    }
+    transition = validate_transition(command, observed, **args)
+    assert transition.identities == ("Sheet",)
+    assert transition.feature == 11
+    with pytest.raises(ForgeError, match="sheet feature identity"):
+        validate_transition(command, {**observed, "feature": True}, **args)
+
+
+def test_contour_plan_binds_ordered_observed_native_curves():
+    """Given: A line, tangent arc and editable final straight segment.
+    When: Bind the native line and completed sketch with observed identities.
+    Then: Preserve the exact chain, distance expression and explicit rule.
+    """
+    height = ParameterIR("end_height_mm", LiteralIR(30))
+    width = ParameterIR("width_mm", LiteralIR(50))
+    chain = OpenChainIR(
+        ((0, 0), (35, 0), (40, 5), (40, height)),
+        (LineSegmentIR("a"), TangentArcSegmentIR("b"), LineSegmentIR("c")),
+    )
+    sketch = SketchIR("Contour", Plane.XZ, (), open_chain=chain)
+    sheet = SheetContourFlangeIR(sketch, SheetRuleIR("Rule", 2.5, 2.5), width)
+    (step,) = ShapeTranslator().translate(ModelIR((ShapeIR(sheet),)))
+    assert step.sheet.sketch is sketch
+    _, line, arc, end, _ = SketchTranslator().translate(sketch)
+    assert line.to_dict()["params"]["points"] == [[0, 0], [35, 0]]
+    assert arc.bind_curves({"a": "actual-line"}).to_dict() == {
+        "command": "sketch.arc.tangent",
+        "params": {
+            "start": "actual-line.end",
+            "curve": "actual-line",
+            "end": [40, 5],
+        },
+    }
+    assert end.to_dict()["params"]["points"] == [[40, 5], [40, "end_height_mm"]]
+    with pytest.raises(KeyError):
+        arc.bind_curves({})
+    with pytest.raises(ValueError):
+        step.command.bind_sketch(19, ("a", "a"))
+    assert step.command.bind_sketch(19, ("c7", "a9", "l11")).to_dict() == {
+        "command": "sheet.flange",
+        "params": {
+            "type": "contour",
+            "sketch": 19,
+            "rule": "Rule",
+            "distance": "width_mm",
+            "curves": ["c7", "a9", "l11"],
+        },
+    }
+
+
+def test_sheet_rule_collision_does_not_authorize_native_rule_edit():
+    """Given: A proposed rule name and a document's observed rule inventory.
+    When: Validate a free name, a colliding name and malformed observations.
+    Then: Permit only new rule creation, never an implicit existing-rule edit.
+    """
+    blank = SketchIR("Blank", Plane.XY, (Rectangle2DIR(80, 40),))
+    sheet = ShapeIR(SheetBaseIR(blank, SheetRuleIR("Rule", 2, 2)))
+    (step,) = ShapeTranslator().translate(ModelIR((sheet,)))
+    rule = step.sheet.rule
+    validate_new_sheet_rule(
+        rule, {"rules": [{"rule": {"name": "Other"}, "values": {}}]}
+    )
+    with pytest.raises(ForgeError, match="already exists"):
+        validate_new_sheet_rule(
+            rule, {"rules": [{"rule": {"name": "rule"}, "values": {}}]}
+        )
+    with pytest.raises(ForgeError, match="rule inventory"):
+        validate_new_sheet_rule(rule, {"rules": [{}]})
+
+
+def test_fold_plan_binds_actual_receiver_and_line():
+    """Given: A named sheet and one associative straight fold sketch.
+    When: Lower and bind the actual body, sketch and curve IDs.
+    Then: Use one sheet rule and preserve exact native receiver and angle.
+    """
+    sheet = ShapeIR(
+        SheetBaseIR(
+            SketchIR("Blank", Plane.XY, (Rectangle2DIR(80, 40),)),
+            SheetRuleIR("Rule", 2, 2),
+        ),
+        name="Sheet",
+    )
+    line = SketchIR(
+        "Fold line",
+        Plane.XY,
+        (),
+        open_chain=OpenChainIR(((20, -20), (20, 20)), (LineSegmentIR("line1"),)),
+    )
+    angle = ParameterIR("angle_deg", LiteralIR(90))
+    folded = ShapeIR(SheetFoldIR(sheet, line, angle, (-30, 0)), name="Sheet")
+    plan = ShapeTranslator().translate(ModelIR((folded,)))
+    assert len(plan) == 2
+    assert plan[0].sheet is not None
+    assert plan[1].sheet is None and plan[1].target == 0
+    assert plan[1].sheet_continuation_sketch is line
+    command = plan[1].command.bind("actual-sheet", None).bind_sketch(17, "curve9")
+    assert command.to_dict() == {
+        "command": "sheet.fold",
+        "params": {
+            "body": "actual-sheet",
+            "angle": "angle_deg",
+            "position": "centerline",
+            "flip": False,
+            "fixed": [-30, 0, 0],
+            "sketch": 17,
+            "curve": "curve9",
+        },
+    }
+
+
+def test_edge_flange_plan_preserves_exact_receiver_and_defaults():
+    """Given: A fixed-point fold and a subsequent edge flange.
+    When: Plan the complete linear sheet history.
+    Then: Bind the preceding receiver and omit unprovided native options.
+    """
+    sheet = ShapeIR(
+        SheetBaseIR(
+            SketchIR("Blank", Plane.XY, (Rectangle2DIR(80, 40),)),
+            SheetRuleIR("Rule", 2, 2),
+        )
+    )
+    folded = ShapeIR(SheetFoldIR(sheet, ((20, -20), (20, 20))))
+    height = ParameterIR("height_mm", LiteralIR(20))
+    root = ShapeIR(SheetEdgeFlangeIR(folded, ((20, 0, 20),), height))
+    plan = ShapeTranslator().translate(ModelIR((root,)))
+    assert [step.target for step in plan] == [None, 0, 1]
+    assert sum(step.sheet is not None for step in plan) == 1
+    assert plan[1].command.bind("sheet", None).to_dict()["params"]["points"] == [
+        [20, -20, 0],
+        [20, 20, 0],
+    ]
+    assert plan[2].command.bind("sheet", None).to_dict() == {
+        "command": "sheet.flange",
+        "params": {
+            "type": "edge",
+            "body": "sheet",
+            "edges": [[20, 0, 20]],
+            "height": "height_mm",
+            "angle": 90,
+        },
+    }
+    negative = ShapeIR(SheetEdgeFlangeIR(sheet, ((40, 0, 2),), 20, -90))
+    with pytest.raises(ForgeError, match="positive angle"):
+        ShapeTranslator().translate(ModelIR((negative,)))
+
+
+def test_sheet_continuation_requires_exact_changed_body():
+    """Given: A bound fold command and actual target name.
+    When: Validate valid and conflicting native transition observations.
+    Then: Accept exactly one changed receiver and valid feature identity.
+    """
+    sheet = ShapeIR(
+        SheetBaseIR(
+            SketchIR("Blank", Plane.XY, (Rectangle2DIR(80, 40),)),
+            SheetRuleIR("Rule", 2, 2),
+        )
+    )
+    folded = ShapeIR(SheetFoldIR(sheet, ((20, -20), (20, 20))))
+    command = (
+        ShapeTranslator().translate(ModelIR((folded,)))[1].command.bind("Sheet", None)
+    )
+    observed = {
+        "bodies": ["Sheet"],
+        "created_bodies": [],
+        "changed_bodies": ["Sheet"],
+        "removed_bodies": [],
+        "feature": 11,
+    }
+    args = {
+        "target": "Sheet",
+        "tool": None,
+        "live": {"Sheet"},
+        "completed": set(),
+        "expected_name": None,
+        "native_owner": None,
+    }
+    transition = validate_transition(command, observed, **args)
+    assert transition.identities == ("Sheet",)
+    assert transition.feature == 11
+    for wrong in (
+        {**observed, "changed_bodies": []},
+        {**observed, "feature": True},
+        {**observed, "bodies": ["Sheet", "Other"], "created_bodies": ["Other"]},
+    ):
+        with pytest.raises(ForgeError):
+            validate_transition(command, wrong, **args)
+
+
+def test_new_sheet_commands_preserve_receiver_and_defaults():
+    """Given: A typed sheet, hem, straight path and perforation history.
+    When: Lower and bind the actual receiver and sketch.
+    Then: Keep exact commands and omit only unprovided native defaults.
+    """
+    sheet = ShapeIR(
+        SheetBaseIR(
+            SketchIR("Blank", Plane.XY, (Rectangle2DIR(80, 40),)),
+            SheetRuleIR("Rule", 2, 2),
+        )
+    )
+    hem = ShapeIR(SheetHemIR(sheet, ((40, 0, 2),), 12, 4))
+    path = SketchIR(
+        "Path",
+        Plane.XZ,
+        (),
+        open_chain=OpenChainIR(((40, 2), (40, 14)), (LineSegmentIR("path1"),)),
+    )
+    flange = ShapeIR(SheetPathFlangeIR(hem, (40, 0, 2), path, 3))
+    final = ShapeIR(SheetPerforateIR(flange, 5, 10))
+    plan = ShapeTranslator().translate(ModelIR((final,)))
+    assert [step.target for step in plan] == [None, 0, 1, 2]
+    assert sum(step.sheet is not None for step in plan) == 1
+    assert plan[1].command.bind("Sheet", None).to_dict() == {
+        "command": "sheet.hem",
+        "params": {"body": "Sheet", "edges": [[40, 0, 2]], "length": 12, "gap": 4},
+    }
+    assert plan[2].sheet_continuation_sketch is path
+    command = plan[2].command.bind("Sheet", None)
+    with pytest.raises(ValueError):
+        command.bind_sketch(19, ("a", "a"))
+    assert command.bind_sketch(19, ("actual-line",)).to_dict() == {
+        "command": "sheet.path_flange",
+        "params": {
+            "body": "Sheet",
+            "edge": [40, 0, 2],
+            "radius": 3,
+            "sketch": 19,
+            "curves": ["actual-line"],
+        },
+    }
+    assert plan[3].command.bind("Sheet", None).to_dict() == {
+        "command": "sheet.perforate",
+        "params": {"body": "Sheet", "diameter": 5, "pitch": 10},
+    }
+    invalid = ShapeIR(SheetPerforateIR(sheet, 10, 5))
+    with pytest.raises(ForgeError, match="pitch must exceed"):
+        ShapeTranslator().translate(ModelIR((invalid,)))
+
+
+def test_perforation_requires_metadata_only_effect_and_new_field():
+    """Given: Native annotation intent and the exact existing sheet.
+    When: Validate body effects and observed flat-pattern fields.
+    Then: Require retained identity, exact feature and manufacturing metadata.
+    """
+    sheet = ShapeIR(
+        SheetBaseIR(
+            SketchIR("Blank", Plane.XY, (Rectangle2DIR(60, 40),)),
+            SheetRuleIR("Rule", 2, 2),
+        )
+    )
+    root = ShapeIR(SheetPerforateIR(sheet, 5, 10, pattern="square"))
+    command = (
+        ShapeTranslator().translate(ModelIR((root,)))[1].command.bind("Sheet", None)
+    )
+    observed = {
+        "bodies": ["Sheet"],
+        "created_bodies": [],
+        "changed_bodies": [],
+        "removed_bodies": [],
+        "feature": 11,
+    }
+    args = {
+        "target": "Sheet",
+        "tool": None,
+        "live": {"Sheet"},
+        "completed": set(),
+        "expected_name": None,
+        "native_owner": None,
+    }
+    transition = validate_transition(command, observed, **args)
+    assert transition.identities == ("Sheet",)
+    assert transition.feature == 11
+    for wrong in (
+        {**observed, "changed_bodies": ["Sheet"]},
+        {**observed, "bodies": ["Sheet", "Other"]},
+        {**observed, "feature": True},
+    ):
+        with pytest.raises(ForgeError):
+            validate_transition(command, wrong, **args)
+    before = {"body": "Sheet", "perforations": []}
+    field = {
+        "feature": 11,
+        "diameter": 5,
+        "pitch": 10,
+        "margin": 5,
+        "pattern": "square",
+        "count": 15,
+        "open_area_mm2": 294.524311274,
+    }
+    after = {"body": "Sheet", "perforations": [field]}
+    validate_sheet_perforation(command, 11, before, after)
+    for wrong in (
+        {**after, "body": "Other"},
+        before,
+        {**after, "perforations": [{**field, "feature": 12}]},
+        {**after, "perforations": [{**field, "diameter": 6}]},
+        {**after, "perforations": [{**field, "open_area_mm2": 0}]},
+    ):
+        with pytest.raises(ForgeError):
+            validate_sheet_perforation(command, 11, before, wrong)

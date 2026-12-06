@@ -1,0 +1,301 @@
+schema: 1
+collections:
+  sheet-metal:
+    - test_sheet_metal_native.py
+    - test_adapter_sheet_continuation.py
+    - test_public_sheet_continuation.py
+  s97-assemblies:
+    - test_component_instances_native.py
+    - test_static_assembly_native.py
+    - test_owner_local_body_names_native.py
+    - test_mirror_occurrence_native.py
+    - test_component_native.py
+  s96-modeling:
+    - test_historical_cap_native.py
+    - test_owner_local_feature_names_native.py
+    - test_mirror_occurrence_native.py
+    - test_tapered_extrude_native.py
+  tapered-extrude:
+    - test_tapered_extrude_native.py
+  detached-multi-profile-cut:
+    - test_detached_multi_profile_cut_native.py
+  configurations:
+    - test_configuration_native.py
+    - test_native_configuration.py
+  mirrored-corner-radius:
+    - test_mirrored_corner_radius_native.py
+  plastic:
+    - test_plastic_native.py
+  composed-cut-pattern:
+    - test_composed_cut_pattern_native.py
+  loft:
+    - test_loft_native.py
+    - test_hub75_seam_loft_native.py
+  revolve:
+    - test_revolve_native.py
+    - test_hub75_revolve_native.py
+  tube-family:
+    - test_ellipse_shell_performance_hold.py
+    - test_tube_saved_edits.py
+    - test_public_tube.py
+    - test_adapter_shell.py
+    - test_public_shell.py
+    - test_basic_3d_native.py
+  sketch-transformations:
+    - test_closed_hub75_guide_native.py
+    - test_contour_transformations_native.py
+  primary-smoke:
+    - test_solidcraft_plate_composition_native.py
+    - test_corner_bracket_face_provenance_native.py
+    - test_symbolic_diagonal_slots_native.py
+    - test_independent_bodies.py
+    - test_adapter_shell.py
+    - test_public_shell.py
+    - test_sketch_patterns_native.py
+  core:
+    - test_adapter_box.py
+    - test_solidcraft_plate_composition_native.py
+    - test_solidcraft.py
+    - test_independent_bodies.py
+    - test_session_notifications_native.py
+  primitives:
+    - test_mirror_occurrence_native.py
+    - test_solidcraft.py
+    - test_faces_native.py
+    - test_body_copy_native.py
+    - test_parameter_transforms_native.py
+    - test_component_native.py
+    - test_independent_bodies.py
+  sketch:
+    - test_closed_hub75_guide_native.py
+    - test_contour_transformations_native.py
+    - test_sketch_native.py
+    - test_contour_native.py
+    - test_extrude_native.py
+    - test_face_extrusion_native.py
+    - test_parametric_sketch_native.py
+    - test_parameter_sketch_move_native.py
+    - test_parametric_arc_native.py
+    - test_path_native.py
+    - test_rounded_contour_native.py
+    - test_radius_constraints_probe.py
+  patterns:
+    - test_applied_additive_pattern_native.py
+    - test_profile_identity_native.py
+    - test_imported_constants_native.py
+    - test_composed_cut_pattern_native.py
+    - test_direct_hole_pattern_native.py
+    - test_direct_vent_pattern_native.py
+    - test_shape_patterns_native.py
+    - test_sketch_patterns_native.py
+    - test_profile_selection_native.py
+    - test_pattern_alignment_native.py
+  edges:
+    - test_edge_groups_native.py
+    - test_fillet_native.py
+    - test_chamfer_native.py
+    - test_named_contour_native.py
+    - test_named_contour_probe_native.py
+  parameters:
+    - test_imported_constants_native.py
+    - test_composed_cut_pattern_native.py
+    - test_cadmath_native.py
+    - test_component_parameter_scope.py
+    - test_component_enum_native.py
+    - test_parameter_units_native.py
+    - test_parameters_native.py
+    - test_parameter_transforms_native.py
+  runtime:
+    - test_modeled_thread_migration_native.py
+    - test_runtime_migration.py
+    - test_session_notifications_native.py
+  hole-composition:
+    - test_hole_composition_native.py
+  holes:
+    - test_hole_composition_native.py
+    - test_embedded_plate_native.py
+    - test_hole_inferred_direction_native.py
+    - test_consumer_bracket_native.py
+    - test_hole_native.py
+    - test_consumer_plate_native.py
+  basic-2d:
+    - test_basic_2d_native.py
+  threads-heavy:
+    - test_modeled_thread_native.py
+    - test_modeled_thread_migration_native.py
+  placement-parity:
+    - test_parametric_placement_native.py
+  basic-3d:
+    - test_basic_3d_native.py
+    - test_round_dimensions_native.py
+  dimensioned-constants:
+    - test_imported_constants_native.py
+    - test_dimensioned_constants_native.py
+  straight-slots:
+    - test_straight_slots_native.py
+    - test_symbolic_diagonal_slots_native.py
+  parameter-publication:
+    - test_parameter_publication_native.py
+  curved-slots:
+    - test_curved_slots_native.py
+    - test_slot_family_native.py
+  mounting-rail:
+    - test_mounting_rail_native.py
+  native-placement-probe:
+    - test_native_placement_probe.py
+  mitcad-feasibility:
+    - test_mitcad_feasibility_native.py
+    - test_mitcad_adapter_native.py
+  composite-reference:
+    - test_composite_reference_native.py
+  consumer-geometry:
+    - test_consumer_wall_hook_native.py
+    - test_corner_bracket_named_operations_native.py
+    - test_simple_mft_consumer_native.py
+  edge-lineage:
+    - test_boolean_join_edges_native.py
+    - test_corner_bracket_face_provenance_native.py
+    - test_edge_composition_native.py
+    - test_named_operations_native.py
+    - test_tangent_chain_native.py
+  presentation:
+    - test_component_instances_native.py
+    - test_component_presentation_native.py
+    - test_presentation_native.py
+  shell:
+    - test_shell_face_references_native.py
+    - test_adapter_shell.py
+    - test_public_shell.py
+  signed-extrusion:
+    - test_construction_plane_native.py
+    - test_signed_extrusion_hole_native.py
+    - test_standard_plane_frames_native.py
+  text:
+    - test_text2d_native.py
+  datum-through-all:
+    - test_historical_cap_native.py
+    - test_cardinal_datum_through_all_native.py
+dependencies:
+  src/forge/ir/sheet_metal.py: [sheet-metal]
+  src/forge/ir/primitives2d/open_chain.py: [sheet-metal, sketch]
+  src/forge/frontend/coordinates.py: [sheet-metal, sketch]
+  src/forge/backend/solidcraft/commands/sheet_metal.py: [sheet-metal]
+  src/forge/backend/solidcraft/translators/sheet_metal.py: [sheet-metal]
+  tests/integration/forge/test_sheet_metal_native.py: [sheet-metal]
+  tests/integration/backend/solidcraft/test_adapter_sheet_continuation.py: [sheet-metal]
+  tests/integration/forge/test_public_sheet_continuation.py: [sheet-metal]
+  src/forge/backend/solidcraft/translators/sketch_features.py: [sketch, revolve, loft, tapered-extrude]
+  src/forge/backend/solidcraft/translators/booleans.py: [primitives, patterns, composed-cut-pattern, revolve, loft, tapered-extrude]
+  src/forge/backend/solidcraft/translators/transforms.py: [primitives, s97-assemblies, s96-modeling, placement-parity]
+  src/forge/backend/solidcraft/translators/modifiers.py: [holes, shell, plastic, edge-lineage, edges]
+  src/forge/backend/solidcraft/translators/patterns.py: [patterns, composed-cut-pattern, shell]
+  tests/integration/forge/test_component_instances_native.py: [s97-assemblies, presentation, parameters]
+  src/forge/backend/solidcraft/pattern_sources.py: [shell, patterns]
+  src/forge/backend/core/assembly.py: [s97-assemblies, parameters]
+  src/forge/backend/solidcraft/assembly_ownership.py: [s97-assemblies]
+  tests/integration/forge/test_applied_additive_pattern_native.py: [patterns]
+  tests/integration/forge/test_static_assembly_native.py: [s97-assemblies]
+  tests/integration/forge/test_owner_local_body_names_native.py: [s97-assemblies, primitives]
+  tests/integration/forge/test_owner_local_feature_names_native.py: [s96-modeling, sketch, edges]
+  tests/integration/forge/test_tapered_extrude_native.py: [tapered-extrude, sketch]
+  tests/integration/forge/test_detached_multi_profile_cut_native.py: [detached-multi-profile-cut, sketch]
+  tests/integration/forge/test_mirror_occurrence_native.py: [primitives]
+  tests/integration/forge/test_profile_identity_native.py: [patterns]
+  tests/integration/forge/test_boolean_join_edges_native.py: [edge-lineage, edges]
+  tests/integration/forge/test_component_presentation_native.py: [presentation]
+  tests/integration/backend/solidcraft/test_construction_plane_native.py: [signed-extrusion]
+  tests/integration/forge/test_configuration_native.py: [configurations, parameters]
+  tests/integration/backend/solidcraft/test_native_configuration.py: [configurations, parameters]
+  tests/integration/forge/test_mirrored_corner_radius_native.py: [mirrored-corner-radius, sketch, patterns]
+  tests/integration/forge/test_plastic_native.py: [plastic]
+  src/forge/backend/solidcraft/commands/plastic.py: [plastic]
+  src/forge/backend/solidcraft/translators/plastic.py: [plastic]
+  src/forge/frontend/primitives3d/plastic.py: [plastic]
+  src/forge/ir/primitives3d/plastic.py: [plastic]
+  src/forge/backend/solidcraft/shell_faces.py: [shell]
+  tests/integration/forge/test_shell_face_references_native.py: [shell]
+  tests/integration/forge/test_imported_constants_native.py: [dimensioned-constants, parameters, patterns]
+  tests/integration/forge/test_composed_cut_pattern_native.py: [composed-cut-pattern, patterns, parameters]
+  tests/integration/forge/test_historical_cap_native.py: [datum-through-all, sketch]
+  tests/integration/retired/test_ellipse_shell_performance_hold.py: [shell, tube-family]
+  tests/native_legacy/test_component_enum_native.py: [parameters, edges]
+  tests/native_legacy/test_composite_reference_native.py: [composite-reference]
+  tests/integration/backend/solidcraft/test_modeled_thread_migration_native.py: [runtime, threads-heavy]
+  tests/integration/forge/test_direct_hole_pattern_native.py: [patterns, holes]
+  tests/integration/forge/test_direct_vent_pattern_native.py: [patterns, holes]
+  tests/integration/retired/test_mitcad_adapter_native.py: [mitcad-feasibility]
+  src/forge/backend/mitcad/: [mitcad-feasibility]
+  tests/integration/retired/test_mitcad_feasibility_native.py: [mitcad-feasibility]
+  tests/native_legacy/test_embedded_plate_native.py: [holes, runtime]
+  tests/integration/forge/test_hole_inferred_direction_native.py: [holes]
+  tests/native_legacy/test_consumer_bracket_native.py: [holes, edges]
+  tests/native_legacy/test_native_placement_probe.py: [native-placement-probe]
+  tests/native_legacy/test_mounting_rail_native.py: [mounting-rail]
+  tests/native_legacy/test_curved_slots_native.py: [curved-slots]
+  tests/native_legacy/test_slot_family_native.py: [curved-slots, straight-slots]
+  tests/native_legacy/test_parameter_publication_native.py: [parameter-publication]
+  tests/native_legacy/test_straight_slots_native.py: [straight-slots]
+  tests/native_legacy/test_dimensioned_constants_native.py: [dimensioned-constants]
+  tests/integration/forge/test_round_dimensions_native.py: [basic-3d]
+  tests/native_legacy/test_basic_3d_native.py: [basic-3d]
+  tests/native_legacy/test_parametric_placement_native.py: [placement-parity]
+  tests/native_legacy/test_modeled_thread_native.py: [threads-heavy]
+  tests/native_legacy/test_basic_2d_native.py: [basic-2d]
+  src/forge/backend/solidcraft/commands/hole.py: [holes, threads-heavy]
+  tests/integration/forge/test_hole_native.py: [holes]
+  tests/native_legacy/test_consumer_plate_native.py: [holes, edges, patterns]
+  src/forge/backend/solidcraft/pattern_alignment.py: [patterns]
+  src/forge/backend/solidcraft/translators/sketch_pattern.py: [patterns]
+  src/forge/backend/solidcraft/sketch_grid.py: [patterns]
+  src/forge/backend/solidcraft/commands/sketch_pattern.py: [patterns]
+  src/forge/backend/solidcraft/commands/pattern.py: [patterns]
+  tests/native_legacy/test_pattern_alignment_native.py: [patterns]
+  tests/integration/forge/test_shape_patterns_native.py: [patterns]
+  tests/native_legacy/test_sketch_patterns_native.py: [patterns]
+  tests/native_legacy/test_profile_selection_native.py: [patterns]
+  tests/integration/extended/test_consumer_wall_hook_native.py: [consumer-geometry]
+  tests/integration/extended/test_corner_bracket_named_operations_native.py: [consumer-geometry]
+  tests/native_legacy/test_edge_composition_native.py: [edge-lineage]
+  tests/native_legacy/test_named_operations_native.py: [edge-lineage]
+  tests/native_legacy/test_tangent_chain_native.py: [edge-lineage]
+  tests/native_legacy/test_presentation_native.py: [presentation]
+  tests/integration/backend/solidcraft/test_adapter_shell.py: [shell]
+  tests/integration/forge/test_public_shell.py: [shell]
+  tests/native_legacy/test_signed_extrusion_hole_native.py: [signed-extrusion]
+  tests/native_legacy/test_standard_plane_frames_native.py: [signed-extrusion]
+  tests/native_legacy/test_text2d_native.py: [text]
+  tests/native_legacy/test_cardinal_datum_through_all_native.py: [datum-through-all]
+
+  tests/native_legacy/test_symbolic_diagonal_slots_native.py: [straight-slots, patterns]
+  tests/integration/extended/test_simple_mft_consumer_native.py: [consumer-geometry, straight-slots, patterns]
+
+  tests/native_legacy/test_corner_bracket_face_provenance_native.py: [edges, edge-lineage, consumer-geometry]
+  src/forge/backend/solidcraft/named_edges.py: [edges, edge-lineage, consumer-geometry]
+  src/forge/backend/solidcraft/edges.py: [edges, edge-lineage, consumer-geometry]
+
+  tests/native_legacy/test_solidcraft_plate_composition_native.py: [core, edges, holes]
+
+  tests/native_legacy/test_closed_hub75_guide_native.py: [sketch-transformations, sketch, patterns]
+  tests/native_legacy/fixtures/hub75_closed_guide.json: [sketch-transformations, sketch, patterns]
+
+  tests/native_legacy/test_contour_transformations_native.py: [sketch-transformations, sketch]
+
+  tests/integration/retired/test_public_tube.py: [tube-family, shell, primitives]
+  tests/integration/retired/test_tube_saved_edits.py: [tube-family, shell, primitives]
+  src/forge/frontend/primitives3d/tube.py: [tube-family, shell, primitives]
+
+  tests/native_legacy/test_hole_composition_native.py: [hole-composition, holes]
+  src/forge/frontend/primitives3d/hole.py: [hole-composition, holes, patterns]
+  tests/native_legacy/test_revolve_native.py: [revolve]
+  tests/native_legacy/test_hub75_revolve_native.py: [revolve, patterns]
+  src/forge/ir/revolve.py: [revolve]
+  src/forge/frontend/axis_line.py: [revolve]
+  src/forge/backend/solidcraft/commands/revolve.py: [revolve]
+  src/forge/backend/solidcraft/translators/revolve.py: [revolve]
+  tests/native_legacy/test_loft_native.py: [loft]
+  tests/native_legacy/test_hub75_seam_loft_native.py: [loft]
+  tests/native_legacy/fixtures/hub75_seam_sections.json: [loft]
+  src/forge/ir/loft.py: [loft]
+  src/forge/frontend/loft.py: [loft]
+  src/forge/backend/solidcraft/commands/loft.py: [loft]
+  src/forge/backend/solidcraft/translators/loft.py: [loft]

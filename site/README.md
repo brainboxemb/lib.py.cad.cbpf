@@ -1,14 +1,15 @@
 # Forge evidence site
 
 Hugo extended 0.169.0, Go 1.25 and Hextra 0.13.0 match the CAD library
-template. The generator reads Git refs and outputs Markdown. It does not
+template. The generator reads exact Git refs and stages normalized evidence data plus
+legacy Markdown. Hugo owns new website page composition; it does not
 execute Forge models or tests.
 
 With the relevant origin refs fetched, from the repository root:
 
 ```sh
-python -m pip install -e tools
-python -m forge_dev_tools.pages --root . --out build/site/content --history-out build/site/history-content
+python -m pip install ./modules/common ./modules/verification ./modules/documentation ./modules/archive ./modules/pages
+python -m forge_dev_tools.pages --root . --out build/site/content --history-out build/site/history-content --data-out build/site/data
 python -m forge_dev_tools.pages.site_build --site site --build build/site
 ```
 
@@ -77,3 +78,35 @@ manifests, incomplete HTML or output digest mismatches trigger a fresh lane
 render. Current is always rebuilt, redirects regenerated, and the publication
 freshness guard remains authoritative. A new accepted evidence revision can
 invalidate the entire history lane; no per-step cache is assumed.
+
+## Exact-ref shallow checkout (Change 0199)
+
+The Pages workflow checks out the executable renderer at depth 1 and fetches
+only the main/dev source tips, available build/main/dev/pr evidence tips,
+gh-pages tip, immutable snapshot tags and missing exact commits referenced
+by retained manifests and snapshot indices. No unrelated branches or full
+history are necessary. Run `python -m forge_dev_tools.pages.prepare_checkout --repo .`
+on a fresh shallow checkout to obtain the same data. The publisher refreshes
+only the gh-pages tip and preserves its non-force update and source freshness
+checks. Older main/snapshot renderers retain their original bootstrap until
+reviewed promotion.
+
+## Native current presentation (Change 0201)
+
+`site/current/content/_content.gotmpl` creates pages from normalized
+revision-bound modeling data. Chapter order/prose is authored in
+`site/current/data/forge/specification_chapters.yml`; current layouts and reusable
+partials render the data inside the Hextra shell. Python stages JSON, checks
+provenance and validates publication, not chapter tables or HTML. The native index and five chapters are the current reading routes; existing
+family and category pages are retained as direct compatibility references,
+excluded from current search and sidebar. The actual chapter audit checks
+search and links. History remains on
+the existing presentation during this migration.
+
+The Pages workflow has an independent current-only template job. To reproduce
+it locally in a clean checkout, install the Pages packages above and use the
+same source-only candidate command and fixture content shown in the
+[workflow](../.github/workflows/pages.yml). Run `site_build --current-only`
+to render only the current Hugo root, followed by `chapter_audit` and
+`link_audit`. This path needs no historical Git fetch and no CAD runtime.
+It is a presentation check, not qualification evidence.
