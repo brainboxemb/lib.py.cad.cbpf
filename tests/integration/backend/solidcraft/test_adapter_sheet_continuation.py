@@ -369,6 +369,8 @@ def _verify_hem(backend, query, length, gap):
 
 
 def _verify_path_flange(backend, query, length, radius):
+    # Forge XZ uses +Z upwards, unlike the raw native XZ plane in #521.
+    # The outer height is the authored path length, above the bottom face.
     allowance = math.pi / 2 * (radius + 1)
     developed = 80 + length - 2 * (radius + 2) + allowance
     _verify_additional_bend(
@@ -378,8 +380,8 @@ def _verify_path_flange(backend, query, length, radius):
         radius,
         90,
         allowance,
-        (-40, -20, 2 - length),
-        (40, 20, 2),
+        (-40, -20, 0),
+        (40, 20, length),
     )
 
 
