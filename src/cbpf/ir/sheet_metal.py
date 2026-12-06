@@ -345,6 +345,7 @@ class SheetPerforateIR(SourceOperationIR):
 
 def valid_sheet_history(root: ShapeIR) -> bool:
     """Recognize one unshifted sheet and qualified receiver-preserving history."""
+    from cbpf.ir.primitives3d.hole import CounterboreIR, HoleIR
     from cbpf.ir.shape import BodyPatternIR, BooleanIR, ShapeIR
 
     if not isinstance(root, ShapeIR):
@@ -369,9 +370,15 @@ def valid_sheet_history(root: ShapeIR) -> bool:
                 return False
             current = geometry.source
         elif isinstance(geometry, BooleanIR):
-            if not _is_flat_sheet_cut(geometry):
+            if not is_direct_sheet_cut(geometry):
                 return False
             current = geometry.left
+        elif isinstance(geometry, HoleIR):
+            if geometry.options is not None and not isinstance(
+                geometry.options, CounterboreIR
+            ):
+                return False
+            current = geometry.source
         elif isinstance(
             geometry,
             (
@@ -385,6 +392,45 @@ def valid_sheet_history(root: ShapeIR) -> bool:
             current = geometry.source
         else:
             return False
+
+
+def is_direct_sheet_cut(geometry: BooleanIR) -> bool:
+    """Recognize ordinary receiver-preserving tools, not arbitrary CSG."""
+    from cbpf.ir.extrude import ExtrudeIR
+    from cbpf.ir.primitives3d.cylinder import CylinderIR
+
+    tool = geometry.right
+    cut = tool.geometry
+    if (
+        geometry.operation != "cut"
+        or geometry.left.position != (0, 0, 0)
+        or tool.name is not None
+        or tool.feature_name is not None
+        or tool.operation_name is not None
+        or tool.material is not None
+        or tool.appearance is not None
+    ):
+        return False
+    if isinstance(cut, CylinderIR):
+        return True
+    if (
+        tool.position != (0, 0, 0)
+        or not isinstance(cut, ExtrudeIR)
+        or cut.through_all
+        or cut.taper_deg != 0
+        or cut.profiles is not None
+        or not isinstance(cut.source, SketchIR)
+    ):
+        return False
+    sketch = cut.source
+    return (
+        isinstance(sketch.plane, Plane)
+        and sketch.origin is None
+        and sketch.rotation is None
+        and not sketch.patterns
+        and bool(sketch.entities)
+        and not any(isinstance(entity, Text2DIR) for entity in sketch.entities)
+    )
 
 
 def _is_flat_sheet_cut(geometry: BooleanIR) -> bool:
