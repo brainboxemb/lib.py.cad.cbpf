@@ -199,7 +199,9 @@ def test_native_rectangular_suppression(native_case, native_query, snapshot_exam
 @pytest.mark.verifies(
     "VER-SKPAT-NATIVE-UNEQUAL-PITCH", id="TEST-SKPAT-NATIVE-UNEQUAL-PITCH"
 )
-def test_native_rectangular_unequal_pitches(native_case, native_query, snapshot_examples):
+def test_native_rectangular_unequal_pitches(
+    native_case, native_query, snapshot_examples
+):
     """Given: A 9 by 7 grid with 76 mm X pitch and 70 mm Y pitch.
     When: Execute the modified public model and measure its cut geometry.
     Then: All 63 centers and the closed material volume match expectations.
@@ -267,6 +269,7 @@ def test_mirror_result_contains_only_reflected_copies(native_case, native_query)
         (body,) = fresh.measure()
         _verify(body, 100 * 100 * 10, 4, 8, 10)
 
+
 def _verify(body, volume, count, diameter, height):
     assert body.closed
     assert body.volume_mm3 == pytest.approx(
@@ -293,4 +296,3 @@ def _suppressed(backend, native_query, sketch):
         for curve in observed["curves"]
         if curve["type"] == "circle" and curve.get("construction")
     }
-
