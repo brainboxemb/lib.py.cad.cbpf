@@ -85,7 +85,7 @@ model = target + other
             {"sheet": sheet_id, "format": "png", "path": str(output / "drawing.png"), "dpi": 100},
         )
         assert (output / "drawing.pdf").read_bytes().startswith(b"%PDF-")
-        assert (output / "drawing.png").read_bytes().startswith(b"\\x89PNG\\r\\n\\x1a\\n")
+        assert (output / "drawing.png").read_bytes().startswith(bytes.fromhex("89504e470d0a1a0a"))
         native_query(backend, "drawing.close", {})
         forge.save(output / "model.sc")
     with forge_session(output, command, "reopen-session.json") as (fresh, backend):
