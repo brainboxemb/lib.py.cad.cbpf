@@ -33,7 +33,7 @@ def test_source_probe_matches_authored_intent(tmp_path):
 
 def test_invalid_model_does_not_start_native_runtime(tmp_path):
     model = tmp_path / "bad.py"
-    model.write_text("from forge import Box\nBox(0, 2, 3)\n")
+    model.write_text("from cbpf import Box\nBox(0, 2, 3)\n")
     output = tmp_path / "invalid"
     process = _run(model, output, "--native")
     assert process.returncode != 0

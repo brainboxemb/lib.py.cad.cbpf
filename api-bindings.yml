@@ -2,9 +2,9 @@ explicit_enum_values: true
 shape: cbpf.frontend.primitives3d.shape.Shape
 method_owners: [cbpf.OccurrenceDatum, cbpf.frontend.primitives2d.contour.Contour2D, cbpf.frontend.primitives2d.shape.Shape2D, cbpf.Sketch, cbpf.SketchChain, cbpf.OpenSketchChain, cbpf.Component, cbpf.Occurrence, cbpf.ChildReference, cbpf.Face, cbpf.SketchPattern, cbpf.SketchProfileSelection, cbpf.Feature, cbpf.Hole, cbpf.PlacedHole, cbpf.PlasticFeature, cbpf.PlacedPlasticFeature]
 result_types: [cbpf.SketchChain, cbpf.OpenSketchChain, cbpf.OccurrenceDatum, cbpf.Occurrence, cbpf.ChildReference, cbpf.Face, cbpf.SketchPattern, cbpf.SketchProfileSelection, cbpf.Feature, cbpf.PlacedHole, cbpf.PlasticFeature, cbpf.PlacedPlasticFeature]
-decorators: [forge.component, forge.assembly]
+decorators: [cbpf.component, cbpf.assembly]
 function_modules: [cbpf.cadmath]
-functions: [cbpf.Material, cbpf.Boss, cbpf.Lip, cbpf.Rest, cbpf.SnapFit, cbpf.Loft, cbpf.Tube, cbpf.RectTube, cbpf.OvalTube, cbpf.TaperedBox, forge.feature, forge.half, forge.midpoint, forge.num, cbpf.cadmath.min, cbpf.cadmath.max, cbpf.cadmath.sqrt, cbpf.cadmath.abs, cbpf.cadmath.round, cbpf.cadmath.floor, cbpf.cadmath.atan]
+functions: [cbpf.Material, cbpf.Boss, cbpf.Lip, cbpf.Rest, cbpf.SnapFit, cbpf.Loft, cbpf.Tube, cbpf.RectTube, cbpf.OvalTube, cbpf.TaperedBox, cbpf.feature, cbpf.half, cbpf.midpoint, cbpf.num, cbpf.cadmath.min, cbpf.cadmath.max, cbpf.cadmath.sqrt, cbpf.cadmath.abs, cbpf.cadmath.round, cbpf.cadmath.floor, cbpf.cadmath.atan]
 constructors:
   - cbpf.Text2D
   - cbpf.SlotArcCenter2D
@@ -321,9 +321,9 @@ operations:
   components.decorator:
     decorator_factory: true
     decorator_factory_protocol: true
-    symbols: [forge.component]
+    symbols: [cbpf.component]
     return_type: cbpf.Component
-    evidence: forge.component
+    evidence: cbpf.component
     evidence_case: component_decorator
   components.datum-component:
     symbols: [cbpf.Component.datum]
@@ -371,7 +371,7 @@ operations:
     symbols: [cbpf.Component.__add__, cbpf.Occurrence.__add__]
     owner: cbpf.Component
     return_type: cbpf.Assembly
-    evidence: forge.assembly
+    evidence: cbpf.assembly
     evidence_case: assembly_decorator
   components.assembly:
     symbols: [cbpf.Assembly.__init__]
@@ -381,9 +381,9 @@ operations:
   components.assembly-decorator:
     decorator_factory: true
     decorator_factory_protocol: true
-    symbols: [forge.assembly]
+    symbols: [cbpf.assembly]
     return_type: cbpf.Assembly
-    evidence: forge.assembly
+    evidence: cbpf.assembly
     evidence_case: assembly_decorator
   components.copy:
     symbols: [cbpf.Component.copy]
@@ -559,19 +559,19 @@ operations:
     evidence: cbpf.Parameter
     evidence_case: parameter_box
   parameters.half:
-    symbols: [forge.half]
+    symbols: [cbpf.half]
     value_return: Scalar
-    evidence: forge.half
+    evidence: cbpf.half
     evidence_case: parameter_box
   parameters.midpoint:
-    symbols: [forge.midpoint]
+    symbols: [cbpf.midpoint]
     value_return: Scalar
-    evidence: forge.midpoint
+    evidence: cbpf.midpoint
     evidence_case: parameter_box
   parameters.num:
-    symbols: [forge.num]
+    symbols: [cbpf.num]
     value_return: int | float
-    evidence: forge.num
+    evidence: cbpf.num
     evidence_case: parameter_box
   cadmath.min:
     symbols: [cbpf.cadmath.min]
@@ -676,7 +676,7 @@ operations:
     stub: not verified
 
   features.feature:
-    symbols: [forge.feature]
+    symbols: [cbpf.feature]
     value_return: Feature
     evidence: cbpf.Feature
     evidence_case: shape_pattern_feature
