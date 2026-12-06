@@ -23,7 +23,7 @@ def main() -> None:
     prepare_checkout(args.repo.resolve())
 
 
-def prepare_checkout(repo: Path) -> None:
+def prepare_checkout(repo: Path, *, stable_only: bool = False) -> None:
     """Fetch exact tips, snapshot tags and missing qualified-source commits.
 
     Required historical sources must resolve. No fallback to current source.
@@ -31,7 +31,7 @@ def prepare_checkout(repo: Path) -> None:
     """
     started = time.monotonic()
     head = _git(repo, "rev-parse", "HEAD")
-    refs = _advertised_refs(repo)
+    refs = _advertised_refs(repo, stable_only=stable_only)
     destinations = {
         ref: ref.replace("refs/heads/", "refs/remotes/origin/", 1)
         if ref.startswith("refs/heads/")
@@ -51,7 +51,8 @@ def prepare_checkout(repo: Path) -> None:
     unresolved = [sha for sha in missing if reader.revision(sha) != sha]
     if unresolved:
         raise RuntimeError(f"Required Pages source commits unavailable: {unresolved}")
-    _optional_candidate(reader, repo)
+    if not stable_only:
+        _optional_candidate(reader, repo)
     if _git(repo, "rev-parse", "HEAD") != head:
         raise RuntimeError("Pages input fetch changed the renderer checkout")
     print(
@@ -60,8 +61,11 @@ def prepare_checkout(repo: Path) -> None:
     )
 
 
-def _advertised_refs(repo: Path) -> dict[str, str]:
-    patterns = [f"refs/heads/{name}" for name in _BRANCHES]
+def _advertised_refs(
+    repo: Path, *, stable_only: bool = False
+) -> dict[str, str]:
+    branches = _BRANCHES[:4] if stable_only else _BRANCHES
+    patterns = [f"refs/heads/{name}" for name in branches]
     output = _git(
         repo, "ls-remote", "--refs", "origin", *patterns, "refs/tags/snapshot/*"
     )
