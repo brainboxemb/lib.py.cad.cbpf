@@ -12,6 +12,13 @@ from collections.abc import Callable
 from pathlib import Path, PurePosixPath
 from typing import Any
 
+from forge_dev_tools.pages.git_snapshot import (
+    fetch_tips,
+    push_snapshots,
+    remote_refs,
+    stage,
+)
+
 LABEL = "pr-output"
 BRANCH = "build/pr"
 MAX_BYTES = 100 * 1024 * 1024
@@ -129,21 +136,7 @@ class PROutput:
         doc = "refs/heads/doc/test"
         targets = (legacy, test, doc) if project is not None else (legacy,)
         expected = self._refs(targets)
-        fetched: set[str] = set()
-        for ref, sha in expected.items():
-            if sha is not None and sha not in fetched:
-                self._git(
-                    self.root,
-                    "fetch",
-                    "--depth=1",
-                    "--no-tags",
-                    "--filter=blob:none",
-                    "origin",
-                    ref,
-                )
-                if self._git(self.root, "rev-parse", "FETCH_HEAD") != sha:
-                    raise RuntimeError("PR output tip moved during fetch.")
-                fetched.add(sha)
+        fetch_tips(self.root, expected)
         parent = expected[legacy]
         if project is not None:
             current = expected[test]
@@ -170,20 +163,7 @@ class PROutput:
             raise RuntimeError("PR output target moved before publication.")
         if guards and self._refs(tuple(guards)) != guards:
             raise RuntimeError("Test source or renderer moved before publication.")
-        if all(expected[ref] == sha for ref, sha in commits.items()):
-            return False
-        # The staged commits descend from the exact observed tips. Leases
-        # guard competing writers; atomic push prevents half-published lanes.
-        self._git(
-            self.root,
-            "push",
-            "--atomic",
-            "--no-thin",
-            *(f"--force-with-lease={ref}:{expected[ref] or ''}" for ref in targets),
-            "origin",
-            *(f"{commits[ref]}:{ref}" for ref in targets),
-        )
-        return True
+        return push_snapshots(self.root, expected, commits)
 
     def _project(self, evidence: str, output: Path) -> dict[str, str]:
         """Run the existing trusted generator against the staged test commit."""
@@ -227,62 +207,10 @@ class PROutput:
         return guards
 
     def _refs(self, targets: tuple[str, ...]) -> dict[str, str | None]:
-        result: dict[str, str | None] = dict.fromkeys(targets)
-        for line in self._git(
-            self.root, "ls-remote", "--refs", "origin", *targets
-        ).splitlines():
-            sha, ref = line.split()
-            if ref not in result or not re.fullmatch(r"[a-f0-9]{40}", sha):
-                raise ValueError("Unexpected PR output ref.")
-            result[ref] = sha
-        return result
+        return remote_refs(self.root, targets)
 
     def _stage(self, output: Path, parent: str | None, message: str) -> str:
-        """Write a complete independent tree without changing the checkout."""
-        if not output.is_dir() or output.is_symlink():
-            raise ValueError("Missing PR output directory.")
-        for path in output.rglob("*"):
-            if (
-                path.is_symlink()
-                or path.name.lower() == ".git"
-                or not (path.is_dir() or path.is_file())
-            ):
-                raise ValueError(f"Unsafe PR output entry: {path}")
-        git_dir = self._git(self.root, "rev-parse", "--absolute-git-dir")
-        with tempfile.TemporaryDirectory(prefix="forge-pr-index-") as directory:
-            env = {
-                **os.environ,
-                "GIT_INDEX_FILE": str(Path(directory) / "index"),
-                "GIT_AUTHOR_NAME": "github-actions[bot]",
-                "GIT_AUTHOR_EMAIL": (
-                    "41898282+github-actions[bot]@users.noreply.github.com"
-                ),
-                "GIT_COMMITTER_NAME": "github-actions[bot]",
-                "GIT_COMMITTER_EMAIL": (
-                    "41898282+github-actions[bot]@users.noreply.github.com"
-                ),
-            }
-
-            def git(*args: str) -> str:
-                return subprocess.check_output(
-                    [
-                        "git",
-                        f"--git-dir={git_dir}",
-                        f"--work-tree={output.resolve()}",
-                        *args,
-                    ],
-                    cwd=output,
-                    env=env,
-                    text=True,
-                ).strip()
-
-            git("read-tree", "--empty")
-            git("add", "-f", "-A", "--", ".")
-            tree = git("write-tree")
-            if parent and tree == git("rev-parse", f"{parent}^{{tree}}"):
-                return parent
-            parents = ("-p", parent) if parent else ()
-            return git("commit-tree", tree, *parents, "-m", message)
+        return stage(self.root, output, parent, message)
 
     def _merge_ref(self, number: int) -> str:
         value = self._git(self.root, "ls-remote", "origin", f"refs/pull/{number}/merge")

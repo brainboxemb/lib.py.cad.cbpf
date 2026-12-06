@@ -65,6 +65,12 @@ def test_evidence_revision_and_path_validation(tmp_path: Path) -> None:
         extract_evidence(_archive(entries), tmp_path, "b" * 40)
     with pytest.raises(ValueError, match="Unexpected evidence path"):
         extract_evidence(
+            _archive({**entries, "lib/cbpf/__init__.py": "not evidence"}),
+            tmp_path,
+            SHA,
+        )
+    with pytest.raises(ValueError, match="Unexpected evidence path"):
+        extract_evidence(
             _archive({**entries, "step0001/../../outside": "unsafe"}), tmp_path, SHA
         )
     with pytest.raises(ValueError, match="Unexpected evidence path"):
