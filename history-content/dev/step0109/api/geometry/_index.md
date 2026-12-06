@@ -8,7 +8,7 @@ Snapshot: **step0109**
 
 Qualified source: `6a0d6e2fd5b3b482aecf00c2a7679940732c7b64`
 
-Qualification: **passed (stale)**
+Qualification: **passed**
 
 ## Geometry
 

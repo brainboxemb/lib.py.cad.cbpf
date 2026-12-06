@@ -4,11 +4,11 @@ title: "Cheatsheet"
 
 # Modeling cheatsheet
 
-Snapshot: **step0109**
+Snapshot: **step0110**
 
-Qualified source: `6a0d6e2fd5b3b482aecf00c2a7679940732c7b64`
+Qualified source: `a77105bfe7f81c0ecb9ad80f1365255fe07bf8d1`
 
-Qualification: **passed (stale)**
+Qualification: **passed**
 
 
 ## Primitives 2D

@@ -6,11 +6,12 @@ title: "Development history"
 
 Lane: **Development**
 
-Evidence revision: `edc535a6f3f63359e24a684cbc8534080b53c54d`
+Evidence revision: `3428bcbe74c5ea97e72257cc3a0b42f885c81bf5`
 
 | Step | Scope | Qualification | Passed | Failed/errors | Skipped |
 | --- | --- | --- | ---: | ---: | ---: |
-| [step0109](step0109/) | Physical sheet cut and pattern composition | passed (stale) | 2426 | 0 | 10 |
+| [step0110](step0110/) | Configurable model import paths | passed | 2446 | 0 | 10 |
+| [step0109](step0109/) | Physical sheet cut and pattern composition | passed | 2426 | 0 | 10 |
 | [step0108](step0108/) | Native drawing parity | passed | 2411 | 0 | 10 |
 | [step0107](step0107/) | CBPF identity migration | passed | 2372 | 0 | 10 |
 | [step0106](step0106/) | native hem, path flange and perforate parity | passed | 2370 | 0 | 10 |
