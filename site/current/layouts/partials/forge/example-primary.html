@@ -62,10 +62,36 @@
   <h2>Model source</h2>
   <p>{{ with $example.source_link }}<a href="{{ . }}">{{ end }}<code>{{ $entry.file }}</code>{{ if $example.source_link }}</a>{{ end }}</p>
   {{ highlight $example.code "python" "" }}
+  <h2>Model parameters</h2>
   {{ with $example.expected }}
+    <p>Declared parameters from the expected model IR; not measured backend values.</p>
+    {{ with .parameters }}
+      <table class="forge-geometry-evidence">
+        <thead><tr><th>Name</th><th>Declared expression</th><th>Unit</th></tr></thead>
+        <tbody>{{ range . }}
+          <tr><td><code>{{ .name }}</code></td>
+            <td><code>{{ partial "forge/example-expression.html" .expression }}</code></td>
+            <td>{{ default "—" .unit }}</td></tr>
+        {{ end }}</tbody>
+      </table>
+    {{ else }}
+      <p>No named model parameters declared.</p>
+    {{ end }}
+    {{ with .configuration }}
+      <h3>Configurations</h3>
+      <p>Active configuration: <strong>{{ .active }}</strong></p>
+      <table class="forge-geometry-evidence">
+        <thead><tr><th>Configuration</th>{{ range .columns }}<th><code>{{ . }}</code></th>{{ end }}</tr></thead>
+        <tbody>{{ range $name, $values := .rows }}
+          <tr><td>{{ $name }}</td>{{ range $values }}<td>{{ . }}</td>{{ end }}</tr>
+        {{ end }}</tbody>
+      </table>
+    {{ end }}
     <details class="forge-details"><summary>Expected model setup (IR)</summary>
       <pre>{{ jsonify (dict "indent" "  ") . }}</pre>
     </details>
+  {{ else }}
+    <p>No expected model parameter information in this projection.</p>
   {{ end }}
   <h2>Geometry evidence</h2>
   {{ with $example.geometry_verification }}
