@@ -9,11 +9,14 @@ from cbpf.ir.component import ComponentIR, OccurrenceIR, PlacementIR
 from cbpf.ir.extrude import ExtrudeIR
 from cbpf.ir.parameter import ParameterIR
 from cbpf.ir.primitives2d.contour import LineSegmentIR
-from cbpf.ir.primitives2d.open_chain import OpenChainIR
+from cbpf.ir.primitives2d.open_chain import OpenChainIR, TangentArcSegmentIR
+from cbpf.ir.primitives3d import CylinderIR
+from cbpf.ir.primitives3d.hole import CounterboreIR, Depth, HoleIR
 from cbpf.ir.scalar import LiteralIR, scale_scalar
 from cbpf.ir.shape import BodyPatternIR, BooleanIR
 from cbpf.ir.sheet_metal import (
     SheetBaseIR,
+    SheetContourFlangeIR,
     SheetEdgeFlangeIR,
     SheetFoldIR,
     SheetHemIR,
@@ -22,7 +25,7 @@ from cbpf.ir.sheet_metal import (
     SheetRuleIR,
 )
 from cbpf.ir.sketch import Circle2DIR, Rectangle2DIR, SketchIR, StraightSlot2DIR
-from cbpf.shared.geometry import Plane
+from cbpf.shared.geometry import Axis, Plane
 
 
 @pytest.mark.parametrize("line_kind", ["fixed", "sketch"])
@@ -702,3 +705,173 @@ def _verify_perforation(backend, query, diameter, pitch, margin, count):
     assert field["pattern"] == "square"
     assert field["count"] == count
     assert field["open_area_mm2"] == pytest.approx(area)
+
+
+@pytest.mark.parametrize("component", [False, True])
+@pytest.mark.verifies("VER-SC-SHEET-PHYSICAL-CUT-EDIT", id="TEST-SC-SHEET-PHYSICAL-CUT-EDIT")
+def test_adapter_sheet_counterbore_and_formed_cuts(
+    component, native_case, native_session, native_query
+):
+    """Given: A flat underside counterbore, then a fold and two direct cuts.
+    When: Author ordinary operations, save, reopen and edit the seat depth.
+    Then: Preserve the sheet, true pocket depth, cuts, bend and ownership.
+    """
+    output, command = native_case(f"sheet_counterbore_and_formed_cuts_{component}")
+    seat_depth = ParameterIR("seat_depth_mm", LiteralIR(0.4), "mm")
+    bore = ShapeIR(
+        HoleIR(
+            _blank(40),
+            3.2,
+            Depth.THROUGH_ALL,
+            (-20, 0, 0),
+            (0, 0, 1),
+            CounterboreIR(4, seat_depth),
+        )
+    )
+    folded = ShapeIR(SheetFoldIR(bore, ((20, -20), (20, 20)), 90, (-30, 0, 0)))
+    opening = SketchIR("Web opening", Plane.XY, (Circle2DIR(4, (0, 10)),), offset=2)
+    cut = ShapeIR(BooleanIR(folded, ShapeIR(ExtrudeIR(opening, -4)), "cut"))
+    wall_tool = ShapeIR(CylinderIR(3, 10, Axis.X), position=(20, -10, 12))
+    result = ShapeIR(BooleanIR(cut, wall_tool, "cut"), name="Sheet")
+    owner = ComponentIR("Formed part", (result,))
+    model = ModelIR((owner if component else result,))
+    design = output / "model.sc"
+    with native_session(output, command) as backend:
+        executed = backend.execute(model)
+        (name,) = executed.created_bodies
+        if component:
+            (part,) = executed.created_components
+            assert part.bodies == (name,)
+        else:
+            assert executed.created_components == ()
+        commands = [c.to_dict() for c in backend.last_commands]
+        for kind in ("solid.hole", "solid.extrude", "solid.cylinder"):
+            (physical,) = [c["params"] for c in commands if c["command"] == kind]
+            assert physical["targets"] == [name]
+        assert not any(c["command"] == "solid.combine" for c in commands)
+        _verify_sheet_counterbore(backend, native_query, name, 0.4)
+        backend.save(design)
+    with native_session(output, command, "reopen-session.json") as backend:
+        native_query(backend, "doc.open", {"path": str(design)})
+        _verify_sheet_counterbore(backend, native_query, name, 0.4)
+        for depth in (0.6, 0.4):
+            _edit(backend, native_query, "seat_depth_mm", depth)
+            _verify_sheet_counterbore(backend, native_query, name, depth)
+        edited = output / "edited.sc"
+        backend.save(edited)
+        native_query(backend, "doc.open", {"path": str(edited)})
+        _verify_sheet_counterbore(backend, native_query, name, 0.4)
+
+
+def _verify_sheet_counterbore(backend, query, name, depth):
+    (body,) = backend.measure()
+    assert body.name == name and body.closed
+    removed = 2 * math.pi * (1.6**2 + 2**2 + 1.5**2)
+    removed += depth * math.pi * (2**2 - 1.6**2)
+    assert body.volume_mm3 == pytest.approx(80 * 40 * 2 - removed, abs=1e-4)
+    limit = 24 - 0.75 * math.pi
+    assert body.minimum == pytest.approx((-40, -20, 0), abs=1e-4)
+    assert body.maximum == pytest.approx((limit, 20, limit), abs=1e-4)
+    flat = query(backend, "sheet.flat_pattern", {"body": name, "summary": True})
+    assert flat["rule"] == "Sheet Rule"
+    assert flat["thickness"] == pytest.approx(2)
+    assert sorted(flat["flat_size_mm"][:2]) == pytest.approx([40, 80])
+    (bend,) = flat["bends"]
+    assert abs(bend["angle_deg"]) == pytest.approx(90)
+    assert bend["radius"] == pytest.approx(2)
+    assert len(flat["cutout_shapes"]) == 3
+    assert sorted(c["circle"]["radius"] for c in flat["cutout_shapes"]) == (
+        pytest.approx([1.5, 1.6, 2])
+    )
+    (pocket,) = flat["pockets"]
+    assert pocket["depth_mm"] == pytest.approx(depth)
+    assert pocket["z0_mm"] == pytest.approx(0)
+    assert pocket["z1_mm"] == pytest.approx(depth)
+    assert pocket["outline_shape"]["circle"]["radius"] == pytest.approx(2)
+    (inner,) = pocket["cutout_shapes"]
+    assert inner["circle"]["radius"] == pytest.approx(1.6)
+
+
+@pytest.mark.parametrize("component", [False, True])
+@pytest.mark.verifies("VER-SC-SHEET-CONTOUR-HOLE-EDIT", id="TEST-SC-SHEET-CONTOUR-HOLE-EDIT")
+def test_adapter_sheet_contour_ordinary_hole(
+    component, native_case, native_session, native_query
+):
+    """Given: An existing rolled contour with a straight mounting leg.
+    When: Apply ordinary through drilling, save, reopen and edit diameter.
+    Then: Keep the native rule, two rolls and developed physical opening.
+    """
+    output, command = native_case(f"sheet_contour_ordinary_hole_{component}")
+    diameter = ParameterIR("bore_mm", LiteralIR(3.2), "mm")
+    chain = OpenChainIR(
+        (
+            (43, -2),
+            (56.85, -2),
+            (58.35, -3.5),
+            (58.35, -16.3),
+            (56.41340572836789, -14.61654428313933),
+        ),
+        (
+            LineSegmentIR("leg"),
+            TangentArcSegmentIR("bend"),
+            LineSegmentIR("return"),
+            TangentArcSegmentIR("curl"),
+        ),
+    )
+    contour = SketchIR("Contour", Plane.XZ, (), open_chain=chain)
+    sheet = ShapeIR(
+        SheetContourFlangeIR(contour, SheetRuleIR("Spring Rule", 0.7, 0.8, 0.42), 8.4)
+    )
+    result = ShapeIR(
+        HoleIR(sheet, diameter, Depth.THROUGH_ALL, (45.5, -4.2, -2), None),
+        name="Spring",
+    )
+    owner = ComponentIR("Spring part", (result,))
+    model = ModelIR((owner if component else result,))
+    design = output / "model.sc"
+    with native_session(output, command) as backend:
+        executed = backend.execute(model)
+        (name,) = executed.created_bodies
+        if component:
+            (part,) = executed.created_components
+            assert part.bodies == (name,)
+        else:
+            assert executed.created_components == ()
+        commands = [c.to_dict() for c in backend.last_commands]
+        (hole,) = [c["params"] for c in commands if c["command"] == "solid.hole"]
+        assert hole["targets"] == [name]
+        assert hole["diameter"] == "bore_mm"
+        _verify_sheet_contour_hole(backend, native_query, name, 3.2)
+        backend.save(design)
+    with native_session(output, command, "reopen-session.json") as backend:
+        native_query(backend, "doc.open", {"path": str(design)})
+        _verify_sheet_contour_hole(backend, native_query, name, 3.2)
+        for diameter in (3.4, 3.2):
+            _edit(backend, native_query, "bore_mm", diameter)
+            _verify_sheet_contour_hole(backend, native_query, name, diameter)
+        edited = output / "edited.sc"
+        backend.save(edited)
+        native_query(backend, "doc.open", {"path": str(edited)})
+        _verify_sheet_contour_hole(backend, native_query, name, 3.2)
+
+
+def _verify_sheet_contour_hole(backend, query, name, diameter):
+    (body,) = backend.measure()
+    assert body.name == name and body.closed
+    length = 13.85 + 12.8 + 1.15 * math.pi / 2 + 1.35 * math.radians(262)
+    expected = (length * 8.4 - math.pi * (diameter / 2)**2) * 0.7
+    assert body.volume_mm3 == pytest.approx(expected, abs=0.01)
+    flat = query(backend, "sheet.flat_pattern", {"body": name, "summary": True})
+    assert flat["rule"] == "Spring Rule"
+    assert flat["thickness"] == pytest.approx(0.7)
+    assert flat["flat_size_mm"] == pytest.approx((length, 8.4, 0.7))
+    assert flat["rolls"] == 2
+    for roll, (angle, radius) in zip(
+        flat["roll_table"], ((90, 0.8), (262, 1.0)), strict=True
+    ):
+        assert roll["angle_deg"] == pytest.approx(angle)
+        assert roll["radius"] == pytest.approx(radius)
+    (hole,) = flat["cutout_shapes"]
+    assert hole["circle"]["radius"] == pytest.approx(diameter / 2)
+    assert hole["circle"]["center"] == pytest.approx((2.5, -4.2))
+    assert flat["pockets"] == []
