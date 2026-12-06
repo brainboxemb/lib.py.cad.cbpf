@@ -113,15 +113,27 @@ class ShapeTranslator:
         """Reject unqualified sheet compositions before native side effects."""
         if not any(_contains_sheet(obj, set()) for obj in model.objects):
             return
-        if (
-            len(model.objects) != 1
-            or not isinstance(model.objects[0], ShapeIR)
-            or not valid_sheet_history(model.objects[0])
-            or model.configuration is not None
+        if model.configuration is not None:
+            raise _copy_error("Sheet configuration is not supported.")
+        self._validate_sheet_owner(model.objects)
+
+    def _validate_sheet_owner(self, objects: tuple[object, ...]) -> None:
+        """Permit one linear sheet per definition, not mixed raw sheet roots."""
+        direct_sheet = any(
+            not isinstance(obj, ComponentIR) and _contains_sheet(obj, set())
+            for obj in objects
+        )
+        if direct_sheet and (
+            len(objects) != 1
+            or not isinstance(objects[0], ShapeIR)
+            or not valid_sheet_history(objects[0])
         ):
             raise _copy_error(
-                "Sheet creation currently requires one standalone sheet root."
+                "Sheet creation requires one standalone sheet root or one local sheet root per component."
             )
+        for obj in objects:
+            if isinstance(obj, ComponentIR):
+                self._validate_sheet_owner(obj.objects)
 
     def plan_model(
         self, model: ModelIR, *, owner: ComponentIR | None = None
@@ -190,8 +202,7 @@ class ShapeTranslator:
                         "Body pattern results are terminal; multi-body operations are deferred."
                     )
         if any(step.sheet is not None for step in commands) and (
-            owner is not None
-            or roots != [len(commands) - 1]
+            roots != [len(commands) - 1]
             or model.configuration is not None
             or commands[0].sheet is None
             or commands[0].target is not None
@@ -227,7 +238,7 @@ class ShapeTranslator:
         ):
             raise ForgeError(
                 "BACKEND_UNSUPPORTED_OPERATION",
-                "Sheet history requires one standalone sheet root and linear native continuation.",
+                "Sheet history requires one local sheet root and linear native continuation.",
                 "backend_translation",
             )
         if any(not _available(index, commands) for index in roots):

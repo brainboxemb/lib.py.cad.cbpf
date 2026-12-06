@@ -2,7 +2,7 @@
 
 import math
 from collections.abc import Set
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from typing import Any
 
 from cbpf.backend.solidcraft.commands import Command, MoveCommand
@@ -191,6 +191,8 @@ def validate_transition(
             owner_check = identities[0]
         elif identities != (target,):
             raise _invalid("Named operation lost its observed target.")
+    if isinstance(command, SheetFlangeCommand) and native_owner is not None:
+        owner_check = identities[0]
     if join_required and identities != (target,):
         raise _invalid("Join must preserve the original receiver.")
     if isinstance(command, RemoveCommand):
@@ -269,6 +271,34 @@ def validate_new_sheet_rule(
     command: SheetRuleCommand, response: dict[str, Any]
 ) -> None:
     """Reject editing an existing document rule in the standalone slice."""
+    if command.name.casefold() in _sheet_rule_names(response):
+        raise ForgeError(
+            "BACKEND_UNSUPPORTED_OPERATION",
+            "A native sheet rule with this name already exists.",
+            "backend_translation",
+        )
+
+
+def allocate_component_sheet_rule(
+    command: SheetRuleCommand, response: dict[str, Any], owner: int
+) -> SheetRuleCommand:
+    """Reserve a separate physical rule without mutating another definition."""
+    names = _sheet_rule_names(response)
+    if command.name.casefold() not in names:
+        return command
+    base = f"{command.name} (component {owner})"
+    if len(base.encode("utf-8")) > 128:
+        base = f"CBPF sheet component {owner}"
+    candidate = base
+    index = 2
+    while candidate.casefold() in names:
+        candidate = f"CBPF sheet component {owner} ({index})"
+        index += 1
+    return replace(command, name=candidate)
+
+
+def _sheet_rule_names(response: dict[str, Any]) -> set[str]:
+    """Read the actual case-insensitive document rule namespace."""
     rules = response.get("rules")
     if not isinstance(rules, list):
         raise _invalid("Invalid native sheet rule inventory.")
@@ -279,12 +309,7 @@ def validate_new_sheet_rule(
         if not isinstance(name, str) or not name or name.casefold() in names:
             raise _invalid("Invalid native sheet rule inventory.")
         names.add(name.casefold())
-    if command.name.casefold() in names:
-        raise ForgeError(
-            "BACKEND_UNSUPPORTED_OPERATION",
-            "A native sheet rule with this name already exists.",
-            "backend_translation",
-        )
+    return names
 
 
 def validate_sheet_rule(command: SheetRuleCommand, response: dict[str, Any]) -> None:

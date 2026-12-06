@@ -6,8 +6,9 @@ specifications:
       Use native sheet.manage_rules and sheet.flange, with explicit rule
       and observed sketch identity. For a contour, bind the ordered observed
       curve IDs and resolve tangent arcs from the observed preceding line.
-      Validate the rule and exact new-body transition. Qualify standalone
-      single-sheet roots first; shared document rule ownership remains deferred.
+      Validate the rule and exact new-body transition. A component-owned
+      sheet uses the observed active definition. Separate physical rules
+      on document-name collisions without changing existing rules.
   - id: BKS-SC-SHEET-CONTINUATION
     realizes: [SPEC-SHEET-FOLD, SPEC-SHEET-EDGE-FLANGE]
     statement: >
