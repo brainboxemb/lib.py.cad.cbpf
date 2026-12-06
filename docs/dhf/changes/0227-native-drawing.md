@@ -20,10 +20,17 @@ not predicted IDs. Reuse the existing neutral IR and execution boundaries.
 Production supports standard front/top/right/iso, view positions/scale/shaded
 style, sheet properties, compact title blocks, revision rows, notes and
 linear/face/radial dimensions. Preserve its defaults and validated subset.
-No new template, dimension type, export API or manufacturing operation is
-authorized here. Keep explicit export separate from authored sheet operations;
-review the production artifact shape and existing approved Forge export
-contract before changing any public execution interface.
+No new template, dimension type, export format or manufacturing operation is
+authorized beyond the approved Drawing/export contract. The maintainer already
+approved explicit `create_drawings(model)`, selective `create_drawing(model,
+name=...)`, and synchronous `export(source, filename)` in #522 comment
+7455194413. `with_drawing` declares intent; `execute(model)` creates only 3D
+geometry; creation, inspection, save and export are separate actions in the
+same persistent session. Model result STEP/STL/PNG and drawing result PDF/PNG
+use the same entry point, dispatched by source kind and suffix. Reject invalid
+formats and stale/foreign handles before native side effects; no backend IDs
+or native tool calls in consumer build code. Preserve `save` and `screenshot`.
+Flat-pattern DXF and unapproved new formats remain deferred.
 
 ## Work plan
 
@@ -38,8 +45,9 @@ contract before changing any public execution interface.
 3. Port drawing value validation and final-model intent; cheap unit/integration
    tests cover invalid targets, duplicate names/paths, defaults, views,
    dimensions, and multiple sheets without mutating geometry or definitions.
-4. Implement native sheet lifecycle after model construction, using observed
-   IDs and the same session. Preserve native error and cleanup contracts.
+4. Implement explicit native sheet creation after model construction, using
+   observed IDs and the same session; implement the approved generic export
+   dispatch and explicit inspection. Preserve native error and cleanup contracts.
    Confirm export artifacts against production and actual catalog use.
 5. Native neutral-IR acceptance: default drawing plus richer representative
    drawing of known 80×50×8 plate and known hole diameter; check native
@@ -54,8 +62,10 @@ contract before changing any public execution interface.
 
 ## Parallel work
 
-Documentation projection #525/#534, release packaging, test tooling #374
-and consumer work proceed independently. Do not edit their owned files or
+Documentation projection #525/#534, release packaging and consumer work
+proceed independently. The maintainer parked the T10 audit and further test
+infrastructure #374 until Drawing acceptance; retain recorded findings and
+all required existing qualification gates. Do not edit their owned files or
 block S108 implementation on documentation branch deployment. Coordinate
 any shared qualification or merge window, refresh against dev before final
 acceptance, and retain all previously accepted S107 evidence. Main is not
