@@ -824,7 +824,8 @@ def test_adapter_sheet_contour_ordinary_hole(
     )
     contour = SketchIR("Contour", Plane.XZ, (), open_chain=chain)
     sheet = ShapeIR(
-        SheetContourFlangeIR(contour, SheetRuleIR("Spring Rule", 0.7, 0.8, 0.42), 8.4)
+        SheetContourFlangeIR(contour, SheetRuleIR("Spring Rule", 0.7, 0.8, 0.42), 8.4),
+        name="Spring",
     )
     result = ShapeIR(
         HoleIR(sheet, diameter, Depth.THROUGH_ALL, (45.5, -4.2, -2), None),
