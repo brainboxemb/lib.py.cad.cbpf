@@ -7,11 +7,11 @@ Native topology, documents and runtime handles belong to the backend.
 
 ## Learn from one executable example
 
-Read [parametric bottom box](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/dfc89d118a2f9bffea280d67b688de22d078f67d/examples/parametric_bottom_box/model.py).
+Read [parametric bottom box](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/604cdeb187559dfc27331ba2bfb0fc314ce0e13f/examples/parametric_bottom_box/model.py).
 It declares three independent dimensions, constructs a Box, and places
 its bottom datum at the origin. A script need not assign a variable
 called model: the loader collects the final unconsumed roots.
-The [model authoring guide](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/dfc89d118a2f9bffea280d67b688de22d078f67d/model-authoring.md) explains
+The [model authoring guide](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/604cdeb187559dfc27331ba2bfb0fc314ce0e13f/model-authoring.md) explains
 selection of explicit roots, functions, components and instances.
 
 | Concept | Meaning for a developer |
@@ -35,8 +35,8 @@ selection of explicit roots, functions, components and instances.
   their respective boundaries. Avoid proving the translator with its own
   output as the expected value.
 
-Next read the [architecture orientation](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/dfc89d118a2f9bffea280d67b688de22d078f67d/docs/dhf/architecture/orientation.md) for ownership and
-dependency direction, then the [developer workflow](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/dfc89d118a2f9bffea280d67b688de22d078f67d/docs/dhf/architecture/development.md).
+Next read the [architecture orientation](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/604cdeb187559dfc27331ba2bfb0fc314ce0e13f/docs/dhf/architecture/orientation.md) for ownership and
+dependency direction, then the [developer workflow](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/604cdeb187559dfc27331ba2bfb0fc314ce0e13f/docs/dhf/architecture/development.md).
 This orientation is not a second public API specification; use the
-current [model authoring guide](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/dfc89d118a2f9bffea280d67b688de22d078f67d/model-authoring.md),
-[API](https://github.com/brainboxemb/lib.py.cad.cbpf/tree/dfc89d118a2f9bffea280d67b688de22d078f67d/api) and relevant formal contracts for exact behavior.
+current [model authoring guide](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/604cdeb187559dfc27331ba2bfb0fc314ce0e13f/model-authoring.md),
+[API](https://github.com/brainboxemb/lib.py.cad.cbpf/tree/604cdeb187559dfc27331ba2bfb0fc314ce0e13f/api) and relevant formal contracts for exact behavior.
