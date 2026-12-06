@@ -372,6 +372,51 @@ def test_actual_test_projection_preserves_owner_source_and_stale_base(
     assert _git(origin, "ls-tree", "--name-only", "build/test") == "owner.json"
 
 
+def test_real_three_lane_projection_composes_existing_pages_inputs(
+    monkeypatch, tmp_path: Path
+):
+    from forge_dev_tools.pages.doc_compose import compose_documents, prepare_documents
+    from forge_dev_tools.pages.doc_projection import project_lane
+    from forge_dev_tools.pages.generator import SiteGenerator
+    from forge_dev_tools.pages.git_source import GitSource
+
+    origin, root, _, publisher = _slot(tmp_path)
+    _git(root, "push", "origin", "HEAD:dev")
+    for ref in ("main", "dev", "build/main", "build/dev"):
+        _git(root, "fetch", "origin", f"+refs/heads/{ref}:refs/remotes/origin/{ref}")
+    claim = {"status": "unclaimed", "claims": []}
+    monkeypatch.setattr(publisher, "claim", lambda: claim)
+    assert publisher.publish(documentation=True)
+    reader = GitSource(root)
+    for lane in ("main", "dev"):
+        projection = tmp_path / f"doc-{lane}"
+        project_lane(reader, REPO, lane, projection)
+        commit = publisher._stage(projection, None, f"doc {lane}")
+        _git(root, "push", "origin", f"{commit}:refs/heads/doc/{lane}")
+    expected = prepare_documents(root)
+    composed = tmp_path / "composed"
+    compose_documents(root, REPO, expected, composed)
+
+    _git(root, "fetch", "origin", "+refs/heads/build/pr:refs/remotes/origin/build/pr")
+    combined = tmp_path / "combined"
+    SiteGenerator(reader, REPO).generate(
+        combined / "content",
+        combined / "history-content",
+        data_root=combined / "data",
+    )
+
+    def files(directory):
+        return {
+            path.relative_to(directory).as_posix(): path.read_bytes()
+            for path in directory.rglob("*")
+            if path.is_file()
+        }
+
+    assert files(composed) == files(combined)
+    assert expected["build/test"] == _git(origin, "rev-parse", "build/pr")
+    assert expected["doc/test"] == _git(origin, "rev-parse", "doc/test")
+
+
 def _slot(tmp_path):
     origin = tmp_path / "origin.git"
     root = tmp_path / "source"
