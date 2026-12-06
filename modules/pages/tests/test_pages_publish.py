@@ -237,6 +237,7 @@ def test_each_lane_replaces_only_its_own_tree(tmp_path, lane_repository):
     for lane, site in (("dev", dev), ("test", test), ("main", main)):
         assert publish_lane(repo, site, lane, _lane_refs(refs, lane))
     assert _git(origin, "show", "gh-pages:test/index.html") == "test"
+    assert 'href="../test/"' in _git(origin, "show", "gh-pages:pr/index.html")
     assert _git(origin, "show", "gh-pages:dev/index.html") == "dev"
     assert _git(origin, "show", "gh-pages:index.html") == "main"
     assert _git(origin, "show", "gh-pages:dev/assets/style.css") == "dev"

@@ -1,14 +1,17 @@
 """Publish the generated site as a dedicated gh-pages branch."""
 
 import argparse
+import html
 import json
 import os
+import posixpath
 import re
 import shutil
 import subprocess
 import tempfile
 from pathlib import Path
 from time import perf_counter
+from urllib.parse import quote
 
 from forge_dev_tools.pages.doc_compose import REFS as _DOCUMENT_REFS
 from forge_dev_tools.pages.git_snapshot import (
@@ -159,6 +162,7 @@ def publish_lane(
     _require_fresh(repo, expected_refs)
     content = stage(repo, site, None, f"pages: stage {lane}")
     tree = _git(repo, "rev-parse", f"{content}^{{tree}}")
+    alias = _test_alias_tree(repo, site) if lane == "test" else None
     original = None
     for attempt in range(3):
         _require_fresh(repo, expected_refs)
@@ -177,7 +181,7 @@ def publish_lane(
         elif own != original:
             raise RuntimeError("The same Pages lane moved during publication")
 
-        entries = _replace_lane_entries(repo, previous, tree, lane)
+        entries = _replace_lane_entries(repo, previous, tree, lane, alias=alias)
         combined = (
             subprocess.check_output(
                 ["git", "mktree", "-z", "--missing"],
@@ -254,29 +258,66 @@ def _owned_entries(entries: dict[bytes, bytes], lane: str) -> dict[bytes, bytes]
             for name, entry in entries.items()
             if name not in {b"dev", b"test", b"pr", b".nojekyll"}
         }
-    name = lane.encode()
-    return {name: entries[name]} if name in entries else {}
+    names = {b"test", b"pr"} if lane == "test" else {lane.encode()}
+    return {name: entries[name] for name in names if name in entries}
 
 
 def _replace_lane_entries(
-    repo: Path, previous: dict[bytes, bytes], tree: str, lane: str
+    repo: Path,
+    previous: dict[bytes, bytes],
+    tree: str,
+    lane: str,
+    *,
+    alias: str | None = None,
 ) -> dict[bytes, bytes]:
-    entries = {
-        name: entry
-        for name, entry in previous.items()
-        if name not in _owned_entries(previous, lane)
-    }
+    owned = _owned_entries(previous, lane)
+    entries = {name: entry for name, entry in previous.items() if name not in owned}
     if lane == "main":
         entries.update(_tree_entries(repo, tree))
     else:
         name = lane.encode()
         entries[name] = b"040000 tree " + tree.encode() + b"\t" + name + b"\0"
+    if alias is not None:
+        entries[b"pr"] = b"040000 tree " + alias.encode() + b"\tpr\0"
     if b".nojekyll" not in entries:
         blob = subprocess.check_output(
             ["git", "hash-object", "-w", "--stdin"], cwd=repo, input=b""
         ).strip()
         entries[b".nojekyll"] = b"100644 blob " + blob + b"\t.nojekyll\0"
     return entries
+
+
+def _test_alias_tree(repo: Path, site: Path) -> str:
+    """Preserve old PR HTML links as redirects, not a second output lane."""
+    with tempfile.TemporaryDirectory(prefix="forge-test-alias-") as directory:
+        root = Path(directory)
+        for page in site.rglob("*.html"):
+            relative = page.relative_to(site)
+            target = Path("test") / relative
+            if page.name == "index.html":
+                target = target.parent
+            url = quote(
+                posixpath.relpath(
+                    target.as_posix(), (Path("pr") / relative.parent).as_posix()
+                ),
+                safe="/",
+            )
+            if page.name == "index.html":
+                url += "/"
+            escaped = html.escape(url, quote=True)
+            out = root / relative
+            out.parent.mkdir(parents=True, exist_ok=True)
+            out.write_text(
+                '<!doctype html><html lang="en"><meta charset="utf-8">'
+                f'<link rel="canonical" href="{escaped}">'
+                f"<script>location.replace(new URL({json.dumps(url)}, location.href).href"
+                " + location.search + location.hash);</script>"
+                f'<meta http-equiv="refresh" content="0; url={escaped}">'
+                f'<title>Moved to test</title><a href="{escaped}">Open test output</a>\n',
+                encoding="utf-8",
+            )
+        commit = stage(repo, root, None, "pages: stage legacy test redirects")
+        return _git(repo, "rev-parse", f"{commit}^{{tree}}")
 
 
 def _local_refs(repo: Path) -> dict[str, str]:

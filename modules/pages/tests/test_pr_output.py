@@ -375,7 +375,7 @@ def test_actual_test_projection_preserves_owner_source_and_stale_base(
     assert manifest["owner"] == owner
     assert manifest["source_available"] is True
     assert _git(origin, "show", "doc/test:source/README.md") == "exact candidate source"
-    page = _git(origin, "show", "doc/test:content/pr/_index.md")
+    page = _git(origin, "show", "doc/test:content/test/_index.md")
     assert build in page
     assert "Stale: the target branch has changed" in page
     assert "Candidate evidence only" in page
@@ -402,7 +402,7 @@ def test_actual_test_projection_preserves_owner_source_and_stale_base(
     assert manifest["owner"] == claim
     assert manifest["source_available"] is False
     assert manifest["inputs"] == {"build/test": build, "renderer": main_sha}
-    assert "unclaimed" in _git(origin, "show", "doc/test:content/pr/_index.md")
+    assert "unclaimed" in _git(origin, "show", "doc/test:content/test/_index.md")
     assert "source" not in _git(origin, "ls-tree", "--name-only", "doc/test")
     assert _git(origin, "ls-tree", "--name-only", "build/test") == "owner.json"
 
