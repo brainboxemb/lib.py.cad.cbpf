@@ -708,7 +708,9 @@ def _verify_perforation(backend, query, diameter, pitch, margin, count):
 
 
 @pytest.mark.parametrize("component", [False, True])
-@pytest.mark.verifies("VER-SC-SHEET-PHYSICAL-CUT-EDIT", id="TEST-SC-SHEET-PHYSICAL-CUT-EDIT")
+@pytest.mark.verifies(
+    "VER-SC-SHEET-PHYSICAL-CUT-EDIT", id="TEST-SC-SHEET-PHYSICAL-CUT-EDIT"
+)
 def test_adapter_sheet_counterbore_and_formed_cuts(
     component, native_case, native_session, native_query
 ):
@@ -793,7 +795,9 @@ def _verify_sheet_counterbore(backend, query, name, depth):
 
 
 @pytest.mark.parametrize("component", [False, True])
-@pytest.mark.verifies("VER-SC-SHEET-CONTOUR-HOLE-EDIT", id="TEST-SC-SHEET-CONTOUR-HOLE-EDIT")
+@pytest.mark.verifies(
+    "VER-SC-SHEET-CONTOUR-HOLE-EDIT", id="TEST-SC-SHEET-CONTOUR-HOLE-EDIT"
+)
 def test_adapter_sheet_contour_ordinary_hole(
     component, native_case, native_session, native_query
 ):

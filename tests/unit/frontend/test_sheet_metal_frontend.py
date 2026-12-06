@@ -3,8 +3,16 @@
 import pytest
 
 from cbpf import (
-    Box, Circle2D, CounterboreHole, ForgeError, Hole, Parameter, Plane,
-    Rectangle2D, Sketch, Vector,
+    Box,
+    Circle2D,
+    CounterboreHole,
+    ForgeError,
+    Hole,
+    Parameter,
+    Plane,
+    Rectangle2D,
+    Sketch,
+    Vector,
 )
 from cbpf.frontend.authoring import collect_roots
 from cbpf.ir.model import ModelIR
@@ -254,12 +262,13 @@ def test_ordinary_counterbore_and_hole_on_native_sheet():
             Rectangle2D(80, 40)
         sheet = blank.sheet_metal(thickness=2, bend_radius=2)
         bored = sheet + CounterboreHole(
-            d=3.2, counterbore_d=4, counterbore_depth=0.4,
-            through_all=True, direction=Vector(0, 0, 1),
+            d=3.2,
+            counterbore_d=4,
+            counterbore_depth=0.4,
+            through_all=True,
+            direction=Vector(0, 0, 1),
         ).at(-20, 0, 0)
-        folded = bored.fold(
-            line=((20, -20), (20, 20)), angle=90, fixed=(-30, 0)
-        )
+        folded = bored.fold(line=((20, -20), (20, 20)), angle=90, fixed=(-30, 0))
         result = folded + Hole(d=3.2, direction=Vector(0, 0, -1)).at(0, 0, 2)
         assert tuple(roots.values()) == (result,)
     assert result.to_ir().geometry.source is folded.to_ir()

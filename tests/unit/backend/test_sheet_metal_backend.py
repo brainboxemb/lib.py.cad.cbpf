@@ -568,7 +568,11 @@ def test_standard_sheet_cuts_keep_one_receiver_before_and_after_fold():
     )
     bore = ShapeIR(
         HoleIR(
-            blank, 3.2, Depth.THROUGH_ALL, (-20, 0, 0), (0, 0, 1),
+            blank,
+            3.2,
+            Depth.THROUGH_ALL,
+            (-20, 0, 0),
+            (0, 0, 1),
             CounterboreIR(4, 0.4),
         )
     )
@@ -585,6 +589,4 @@ def test_standard_sheet_cuts_keep_one_receiver_before_and_after_fold():
     assert steps[1].command.bind("Sheet", None).to_dict()["command"] == "solid.hole"
     assert steps[3].command.operation == "cut"
     assert steps[4].command.operation == "cut"
-    assert steps[4].command.bind("Sheet", None).to_dict()["params"]["targets"] == [
-        "Sheet"
-    ]
+    assert steps[4].command.bind("Sheet", None).to_dict()["params"]["targets"] == ["Sheet"]
