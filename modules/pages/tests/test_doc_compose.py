@@ -153,8 +153,14 @@ def _repository(tmp_path):
         _git(source, "push", "origin", f"HEAD:doc/{lane}")
 
     _git(
-        tmp_path, "clone", "--depth=1", "--single-branch", "-b", "main",
-        origin.as_uri(), str(checkout)
+        tmp_path,
+        "clone",
+        "--depth=1",
+        "--single-branch",
+        "-b",
+        "main",
+        origin.as_uri(),
+        str(checkout),
     )
     return origin, source, checkout, refs
 
