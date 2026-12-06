@@ -1,0 +1,47 @@
+{
+  "execution_id": "ab7cc440-3b7f-47b6-891c-ed58c12c24b0",
+  "expected": {
+    "body_count": 1,
+    "closed": true,
+    "volume_mm3": 6000,
+    "minimum": [
+      7,
+      -28,
+      5
+    ],
+    "maximum": [
+      17,
+      -8,
+      35
+    ]
+  },
+  "observed": {
+    "body_count": 1,
+    "name": "Box (2)",
+    "closed": true,
+    "volume_mm3": 6000.0,
+    "minimum": [
+      7.0,
+      -28.0,
+      5.0
+    ],
+    "maximum": [
+      17.0,
+      -8.0,
+      35.0
+    ]
+  },
+  "tolerances": {
+    "volume_mm3": 1e-05,
+    "coordinates_mm": 1e-06
+  },
+  "checks": {
+    "body_count": true,
+    "closed": true,
+    "created_identity": true,
+    "volume_mm3": true,
+    "minimum": true,
+    "maximum": true
+  },
+  "result": "passed"
+}
