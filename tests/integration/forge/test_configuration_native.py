@@ -411,10 +411,14 @@ def test_public_optional_cut_set(
     with forge_session(output, command) as (forge, backend):
         model = forge.load_file_model(source)
         result = forge.execute(model)
-        body = _verify_optional_cut(backend, native_query, 50, True)
-        identity = native_query(backend, "timeline.inspect", {"feature": "panel_pin"})[
-            "id"
-        ]
+        table = native_query(backend, "config.table", {})
+        (identity,) = (
+            row["target"]["suppress"]
+            for row in table["targets"]
+            if "suppress" in row["target"]
+        )
+        assert identity in result.created_features
+        body = _verify_optional_cut(backend, native_query, identity, 50, True)
         forge.save(output / "model.sc")
         write_model_evidence(output, model, result, body, backend)
     with native_session(output, command, "reopen-session.json") as backend:
@@ -424,23 +428,18 @@ def test_public_optional_cut_set(
                 backend, "parameters.change", {"name": "size_mm", "expression": size}
             )
             assert response["errors"] == []
-            _verify_optional_cut(backend, native_query, size, suppressed)
-            assert (
-                native_query(backend, "timeline.inspect", {"feature": "panel_pin"})[
-                    "id"
-                ]
-                == identity
-            )
+            _verify_optional_cut(backend, native_query, identity, size, suppressed)
 
 
-def _verify_optional_cut(backend, query, size, suppressed):
+def _verify_optional_cut(backend, query, identity, size, suppressed):
     (body,) = backend.measure()
     assert body.closed
     assert body.minimum == pytest.approx((-size / 2, -10, -2))
     assert body.maximum == pytest.approx((size / 2, 10, 2))
     area = size * 20 - (0 if suppressed else math.pi * 2.5**2)
     assert body.volume_mm3 == pytest.approx(area * 4)
-    feature = query(backend, "timeline.inspect", {"feature": "panel_pin"})
+    feature = query(backend, "timeline.inspect", {"feature": identity})
+    assert feature["id"] == identity
     assert feature["suppressed"] is suppressed
     assert feature["error"] is None
     return body

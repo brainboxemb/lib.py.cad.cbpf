@@ -149,8 +149,14 @@ def test_mounting_rail_optional_cut_set_full_range():
         result = forge.execute(model)
         sketches = result.created_sketches
         assert len(sketches) == 2
-        feature = _query(backend, "timeline.inspect", {"feature": "Transverse cut"})
-        identity = feature["id"]
+        table = _query(backend, "config.table", {})
+        (identity,) = (
+            row["target"]["suppress"]
+            for row in table["targets"]
+            if "suppress" in row["target"]
+        )
+        assert identity in result.created_features
+        feature = _query(backend, "timeline.inspect", {"feature": identity})
         assert feature["suppressed"] and feature["error"] is None
         evidence["50"] = _verify(forge, backend, sketches[:1], 50, (1, 1, 0))
         forge.save(design)

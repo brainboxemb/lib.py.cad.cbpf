@@ -31,3 +31,10 @@ run passed 1517 unit and 87 source integration tests and native backend
 qualification; the generated public API inventory required updating for
 new set methods. The separate optional-cut model is the next 50–2000 mm
 candidate, not yet qualified. It leaves the original proof intact.
+
+Run 47709035166 passed all software gates. The simple optional cut at 50 mm
+passed its physical bounds and volume assertions, but the test then used
+the authored label as a native feature name, which the runtime rejected.
+Use the actual observed configuration target ID, also present in the
+execution's created features, for the reopened identity checks. This is a
+test binding correction, not a change to the expected physical result.
