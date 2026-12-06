@@ -72,9 +72,13 @@ def test_explicit_drawing_actions(tmp_path, monkeypatch):
         absolute = tmp_path / "absolute.pdf"
         assert forge.export(drawing, absolute) == absolute
         assert forge.export(drawing, format="pdf") == b"artifact"
-        assert forge.export(design, format="png", view="front", width=1024) == b"artifact"
+        assert (
+            forge.export(design, format="png", view="front", width=1024) == b"artifact"
+        )
         forge.save("legacy.sc")
-    assert [row[2] for row in backend.calls if isinstance(row, tuple) and row[0] == "export"] == [
+    assert [
+        row[2] for row in backend.calls if isinstance(row, tuple) and row[0] == "export"
+    ] == [
         tmp_path / "plate.step",
         tmp_path / "output/plate.sc",
         absolute,

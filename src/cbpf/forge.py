@@ -18,8 +18,8 @@ if TYPE_CHECKING:
     from cbpf.backend import (
         Backend,
         BodyMeasurement,
-        Drawing,
         Design,
+        Drawing,
         ExportSource,
     )
     from cbpf.run_log import RunLog

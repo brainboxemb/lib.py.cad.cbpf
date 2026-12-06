@@ -14,8 +14,8 @@ from cbpf.backend import (
     Backend,
     BodyMeasurement,
     ComponentResult,
-    Drawing,
     Design,
+    Drawing,
     ExportSource,
     OccurrenceResult,
     PlacementResult,
@@ -373,7 +373,9 @@ class SolidCraftBackend(Backend):
         kind = format.lower().removeprefix(".") if format is not None else suffix
         if not kind or (path is not None and kind != suffix):
             raise ForgeError(
-                "INVALID_EXPORT_FORMAT", "Missing or conflicting format.", "backend_execution"
+                "INVALID_EXPORT_FORMAT",
+                "Missing or conflicting format.",
+                "backend_execution",
             )
         native = None
         if isinstance(source, Drawing):
@@ -387,15 +389,27 @@ class SolidCraftBackend(Backend):
             if source is not self._execution_result:
                 raise self._stale_result()
         else:
-            raise ForgeError("INVALID_EXPORT_SOURCE", "Unknown result.", "backend_execution")
+            raise ForgeError(
+                "INVALID_EXPORT_SOURCE", "Unknown result.", "backend_execution"
+            )
 
         render = isinstance(source, Design) and kind == "png"
-        if not render and (view, width, height, grid, axes) != ("iso", 800, 600, False, False):
+        if not render and (view, width, height, grid, axes) != (
+            "iso",
+            800,
+            600,
+            False,
+            False,
+        ):
             raise ForgeError(
-                "INVALID_EXPORT_OPTIONS", "Render options require design PNG.", "backend_execution"
+                "INVALID_EXPORT_OPTIONS",
+                "Render options require design PNG.",
+                "backend_execution",
             )
         if render:
-            data = self.screenshot(view=view, width=width, height=height, grid=grid, axes=axes)
+            data = self.screenshot(
+                view=view, width=width, height=height, grid=grid, axes=axes
+            )
             if not data.startswith(bytes.fromhex("89504e470d0a1a0a")):
                 raise self._invalid("Invalid native PNG signature.")
             if path is None:
@@ -411,7 +425,9 @@ class SolidCraftBackend(Backend):
                     "File-backed memory export requires an authorized shared workspace.",
                     "backend_execution",
                 )
-            with TemporaryDirectory(prefix=".cbpf-export-", dir=self._workspace) as temp:
+            with TemporaryDirectory(
+                prefix=".cbpf-export-", dir=self._workspace
+            ) as temp:
                 target = Path(temp) / f"artifact.{kind}"
                 self._export_file(kind, target, native)
                 return target.read_bytes()

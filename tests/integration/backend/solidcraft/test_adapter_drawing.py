@@ -97,8 +97,14 @@ def test_native_drawing_and_export(native_case, native_session, native_query):
         assert not (output / "foreign.step").exists()
         assert not (output / "wrong.step").exists()
         before_files = set(output.iterdir())
-        for source, kind in ((result, "step"), (result, "stl"), (result, "png"),
-                             (technical, "pdf"), (technical, "png"), (result, "sc")):
+        for source, kind in (
+            (result, "step"),
+            (result, "stl"),
+            (result, "png"),
+            (technical, "pdf"),
+            (technical, "png"),
+            (result, "sc"),
+        ):
             data = backend.export(source, format=kind)
             assert isinstance(data, bytes) and data
             if kind == "step":

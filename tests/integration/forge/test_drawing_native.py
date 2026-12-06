@@ -39,7 +39,10 @@ def test_public_drawing_saved_dimension(
         forge.export(drawing, "SamplePlate.png")
         forge.export(result, "model.sc")
         forge.export(result, "model.step")
-        assert forge.export(result, "renders/front.png", view="front") == output / "renders/front.png"
+        assert (
+            forge.export(result, "renders/front.png", view="front")
+            == output / "renders/front.png"
+        )
         write_model_evidence(output, model, result, body, backend)
     with forge_session(output, command, "reopen-session.json") as (forge, backend):
         native_query(backend, "doc.open", {"path": str(output / "model.sc")})
