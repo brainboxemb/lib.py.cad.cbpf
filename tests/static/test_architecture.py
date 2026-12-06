@@ -20,6 +20,8 @@ def test_layer_dependencies() -> None:
             "cbpf.ir.scalar",
         },
         "ir/sheet_metal.py": {
+            "cbpf.ir.primitives3d.cylinder",
+            "cbpf.ir.primitives3d.hole",
             "__future__",
             "dataclasses",
             "typing",
@@ -1389,6 +1391,7 @@ def test_layer_dependencies() -> None:
             "cbpf.backend.solidcraft.commands.sheet_metal",
         },
         "backend/solidcraft/backend.py": {
+            "cbpf.backend.solidcraft.commands.cylinder",
             "tempfile",
             "cbpf.backend.solidcraft.drawing",
             "cbpf.backend.solidcraft.results",
@@ -1563,6 +1566,7 @@ def test_layer_dependencies() -> None:
             "cbpf.shared.geometry.rotation",
         },
         "backend/solidcraft/translators/booleans.py": {
+            "cbpf.ir.sheet_metal",
             "collections.abc",
             "dataclasses",
             "cbpf.backend.solidcraft.commands",
@@ -1596,6 +1600,7 @@ def test_layer_dependencies() -> None:
             "cbpf.shared.diagnostics",
         },
         "backend/solidcraft/translators/shape.py": {
+            "cbpf.backend.solidcraft.commands.cylinder",
             "cbpf.backend.solidcraft.commands.sheet_metal",
             "cbpf.backend.solidcraft.translators.sketch_features",
             "cbpf.backend.solidcraft.translators.booleans",
