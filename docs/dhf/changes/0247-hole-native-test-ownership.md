@@ -30,7 +30,9 @@ and publishes the existing saved model, screenshot and evidence.
    original session phases and evidence filenames.
 2. Remove only this basename from the legacy list in qualification.yml;
    its primary membership, model collections and scheduling weight
-   remain unchanged. No product, gate, scope, step marker or historical
+   remain unchanged. Update the two existing verification owner fields
+   to `integration.forge`; their IDs, criteria and links remain unchanged.
+   No product, gate, scope, step marker or historical
    source/evidence change.
 3. Run cheap source gates and native candidate qualification. Compare
    the two collected nodes with the accepted baseline after only the
