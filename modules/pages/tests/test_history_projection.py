@@ -6,7 +6,10 @@ from pathlib import Path
 
 import pytest
 
-from forge_dev_tools.pages.history_projection import append_record, project_accepted_step
+from forge_dev_tools.pages.history_projection import (
+    append_record,
+    project_accepted_step,
+)
 
 
 def _git(repo: Path, *args: str) -> str:
