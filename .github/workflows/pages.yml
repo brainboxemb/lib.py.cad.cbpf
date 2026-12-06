@@ -5,21 +5,12 @@ on:
     branches: [main, dev]
     paths:
       - "site/**"
-      - "tools/src/forge_dev_tools/pages/**"
+      - "modules/pages/**"
       - "modules/common/**"
       - "modules/verification/**"
       - "modules/documentation/**"
       - "modules/archive/**"
-      - "modules/pages/**"
-      - "tools/src/forge_dev_tools/modeling_render.py"
-      - "tools/tests/test_pages.py"
       - ".github/actions/render-pages/**"
-      - "docs/specifications/**"
-      - "docs/verification/**"
-      - "docs/dhf/specifications/**"
-      - "docs/dhf/verification/**"
-      - "docs/dhf/requirements/**"
-      - "docs/dhf/architecture/**"
       - ".github/workflows/pages.yml"
   workflow_dispatch:
 
@@ -100,64 +91,147 @@ jobs:
           name: current-template-preview
           path: build/site/public/
 
+  verify-publisher:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install pytest
+      - name: Test atomic publisher and freshness guards
+        env:
+          PYTHONPATH: modules/pages/src
+        run: python -m pytest -q modules/pages/tests/test_pages_publish.py
+
+  refresh-documents:
+    if: github.event_name == 'workflow_dispatch' && github.ref_name == 'main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 1
+          fetch-tags: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install trusted projection dependencies
+        run: python -m pip install ./modules/{common,verification,documentation,archive,pages}
+      - name: Refresh stable and development documentation
+        run: python -m forge_dev_tools.pages.doc_publish --root . --repository "$GITHUB_REPOSITORY"
+
+  refresh-test:
+    if: github.event_name == 'workflow_dispatch' && github.ref_name == 'main'
+    permissions:
+      contents: write
+      actions: write
+      pull-requests: read
+    uses: ./.github/workflows/pr-output.yml
+    with:
+      from_pages: true
+
   render-preview:
-    # Permanent publication is owned by the trusted main workflow.
-    if: github.event_name == 'pull_request' || (github.event_name == 'workflow_dispatch' && github.ref_name == 'dev')
+    needs: [refresh-documents, refresh-test]
+    if: always() && (github.event_name == 'pull_request' || github.ref_name != 'main' || (needs.refresh-documents.result == 'success' && needs.refresh-test.result == 'success'))
     runs-on: ubuntu-latest
     permissions:
       contents: read
       actions: read
+    outputs:
+      expected-refs: ${{ steps.document-inputs.outputs.expected-refs || steps.inputs.outputs.expected-refs }}
     steps:
+      # PRs render their candidate read-only. Publication renders the exact
+      # trusted main workflow revision, never a separate renderer pin.
       - uses: actions/checkout@v4
         with:
           fetch-depth: 1
           fetch-tags: false
           persist-credentials: false
-      - name: Fetch exact Pages inputs
+      - name: Compose exact document branch inputs
+        if: github.event_name == 'workflow_dispatch' && github.ref_name == 'main'
+        id: document-inputs
         env:
           PYTHONPATH: modules/pages/src
-        run: python -m forge_dev_tools.pages.prepare_checkout --repo .
-      - uses: ./.github/actions/render-pages
-      - name: Compare legacy family content with the accepted evidence lanes
         shell: bash
         run: |
           set -euo pipefail
-          reference=build/accepted-family-reference
-          mkdir -p "$reference/content"
-          cp -R modules/pages/tests/fixtures/current-content/. "$reference/content/"
-          lanes=()
-          for lane in main dev; do
-            data="build/site/data/forge/modeling/$lane.json"
-            [[ -f "$data" ]] || continue
-            prefix=""
-            [[ "$lane" != dev ]] || prefix=dev/
-            python -m forge_dev_tools.pages.family_reference \
-              --data "$data" --out "$reference/content/$prefix"
-            lanes+=("$lane")
-          done
-          if [[ ${#lanes[@]} -eq 0 ]]; then
-            echo "No qualified specification data available for comparison"
-            exit 0
+          refs="$(python -m forge_dev_tools.pages.doc_compose --root . --out build/site --repository "$GITHUB_REPOSITORY")"
+          echo "expected-refs=$refs" >> "$GITHUB_OUTPUT"
+          if git ls-remote --exit-code --heads origin refs/heads/gh-pages >/dev/null; then
+            git fetch --depth=1 --no-tags origin +refs/heads/gh-pages:refs/remotes/origin/gh-pages
           fi
-          python -m forge_dev_tools.pages.site_build --site site --build "$reference" --current-only
-          for lane in "${lanes[@]}"; do
-            prefix=""
-            [[ "$lane" != dev ]] || prefix=dev/
-            python -m forge_dev_tools.pages.family_compatibility \
-              --baseline "$reference/public/${prefix}specifications" \
-              --candidate "build/site/public/${prefix}specifications" \
-              --data "build/site/data/forge/modeling/$lane.json"
-          done
-      - name: Preview published baseline navigation from already fetched evidence
-        if: github.event_name == 'pull_request'
-        run: python -m forge_dev_tools.published_evidence --build-ref refs/remotes/origin/build/dev --out build/baseline-preview
-      - uses: actions/upload-artifact@v4
-        if: github.event_name == 'pull_request'
+      - name: Fetch exact Pages inputs
+        if: github.event_name != 'workflow_dispatch' || github.ref_name != 'main'
+        env:
+          PYTHONPATH: modules/pages/src
+        run: python -m forge_dev_tools.pages.prepare_checkout --repo .
+      - name: Capture source and evidence identities
+        if: github.event_name != 'workflow_dispatch' || github.ref_name != 'main'
+        id: inputs
+        run: |
+          python - <<'PY'
+          import json, os, subprocess
+          refs = {}
+          for ref in ("main", "dev", "build/main", "build/dev", "build/test"):
+              result = subprocess.run(
+                  ["git", "rev-parse", "--verify", f"refs/remotes/origin/{ref}"],
+                  capture_output=True, text=True, check=False,
+              )
+              refs[ref] = result.stdout.strip() if result.returncode == 0 else ""
+          assert refs["main"] and refs["dev"]
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
+              print("expected-refs=" + json.dumps(refs, separators=(",", ":")), file=output)
+          print(json.dumps(refs, indent=2))
+          PY
+      - uses: ./.github/actions/render-pages
         with:
-          name: published-baseline-preview
-          path: build/baseline-preview/
+          document-inputs: ${{ steps.document-inputs.outcome == 'success' }}
       - uses: actions/upload-artifact@v4
         with:
           name: pages-preview
           path: build/site/public/
+          include-hidden-files: true
 
+  publish:
+    needs: [verify-publisher, render-preview]
+    if: github.event_name == 'workflow_dispatch' && github.ref_name == 'main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pages: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 1
+          fetch-tags: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/download-artifact@v4
+        with:
+          name: pages-preview
+          path: ${{ runner.temp }}/forge-rendered-site
+      - name: Publish static artifact using trusted main code
+        env:
+          PYTHONPATH: modules/pages/src
+          EXPECTED_REFS: ${{ needs.render-preview.outputs.expected-refs }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -n "$EXPECTED_REFS"
+          python -m forge_dev_tools.pages.publish --repo . \
+            --site "$RUNNER_TEMP/forge-rendered-site" \
+            --expected-refs-json "$EXPECTED_REFS"
+      - name: Request Pages hosting refresh if enabled
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if ! gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"; then
+            echo "::warning::Hosting refresh unavailable. The gh-pages branch is published; enable branch-based Pages or check Pages permissions."
+          fi

@@ -2,7 +2,24 @@
 
 A lightweight, kernel-less Python library for parametric CAD. Author PythonSCAD-style models with a backend-independent modeling API and execute them through external CAD backends. SolidCraft is the qualified backend; MitCAD is experimental. This project remains independent of production Forge (`scpf`).
 
-The active S107 source adopts the `cbpf` distribution, import and CLI. See [#526](https://github.com/brainboxemb/lib.py.cad.cbpf/issues/526) for migration qualification. Stable release promotion is separate.
+## Stable baseline
+
+S107 is the first CBPF stable source baseline, promoted from the qualified development snapshot. The library uses the `cbpf` distribution, import and CLI. Drawing support is not part of this baseline. See [#526](https://github.com/brainboxemb/lib.py.cad.cbpf/issues/526) for qualification and release status. A published package release is a separate action.
+
+Install the qualified S107 source (Python 3.12 or later):
+
+```sh
+python -m pip install 'git+https://github.com/brainboxemb/lib.py.cad.cbpf.git@snapshot/step0107'
+```
+
+```python
+from cbpf import Box, Anchor
+
+size_mm = 50
+body = Box(size_mm, size_mm, size_mm, anchor=Anchor.BOTTOM)
+```
+
+[Documentation](https://brainboxemb.github.io/lib.py.cad.cbpf/) · [Development](https://github.com/brainboxemb/lib.py.cad.cbpf/tree/dev) · [Stable qualification](https://github.com/brainboxemb/lib.py.cad.cbpf/tree/build/main)
 
 Library developers start with the [developer workflow](docs/dhf/architecture/development.md), and new developers read the [fundamentals](docs/dhf/architecture/fundamentals.md) first.
 Start with the [documentation map](docs/README.md). It distinguishes controlled DHF documentation from working notes. The public API remains canonical at [api/](api/).

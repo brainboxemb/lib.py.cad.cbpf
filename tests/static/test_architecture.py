@@ -334,6 +334,7 @@ def test_layer_dependencies() -> None:
             "cbpf.shared.diagnostics",
         },
         "model_compiler.py": {
+            "cbpf.ir.drawing",
             "__future__",
             "re",
             "cbpf.frontend.authoring",
@@ -438,6 +439,7 @@ def test_layer_dependencies() -> None:
             "cbpf.ir.scalar",
         },
         "__init__.py": {
+            "cbpf.ir.drawing",
             "cbpf.ir.component",
             "cbpf.frontend.presentation",
             "cbpf.frontend.primitives3d.plastic",
@@ -552,6 +554,7 @@ def test_layer_dependencies() -> None:
         "frontend/features/__init__.py": set(),
         "frontend/transformations/__init__.py": set(),
         "frontend/components/component.py": {
+            "cbpf.ir.drawing",
             "cbpf.ir.assembly_placement",
             "cbpf.ir.shape",
             "cbpf.ir.presentation",
@@ -1079,6 +1082,7 @@ def test_layer_dependencies() -> None:
             "cbpf.shared.diagnostics",
         },
         "ir/model.py": {
+            "cbpf.ir.drawing",
             "cbpf.ir.configuration",
             "cbpf.ir.parameter_units",
             "dataclasses",
@@ -1230,7 +1234,25 @@ def test_layer_dependencies() -> None:
             "cbpf.ir.shape",
         },
         "frontend/presentation.py": {"cbpf.ir.presentation"},
+        "ir/drawing.py": {
+            "__future__",
+            "math",
+            "re",
+            "dataclasses",
+            "typing",
+            "cbpf.ir.component",
+            "cbpf.shared.diagnostics",
+        },
         "ir/presentation.py": {"math", "re", "dataclasses", "cbpf.shared.diagnostics"},
+        "backend/solidcraft/drawing.py": {
+            "collections.abc",
+            "contextlib",
+            "dataclasses",
+            "typing",
+            "cbpf.backend.solidcraft.commands.command",
+            "cbpf.ir.drawing",
+            "cbpf.shared.diagnostics",
+        },
         "backend/solidcraft/presentation.py": {
             "cbpf.ir.component",
             "collections.abc",
@@ -1292,6 +1314,7 @@ def test_layer_dependencies() -> None:
         "backend/__init__.py": {"cbpf.backend.core.contracts"},
         "backend/core/__init__.py": set(),
         "backend/core/contracts.py": {
+            "cbpf.shared.diagnostics",
             "__future__",
             "typing",
             "cbpf.shared.logging",
@@ -1316,6 +1339,7 @@ def test_layer_dependencies() -> None:
             "cbpf.shared.logging",
         },
         "backend/solidcraft/session.py": {
+            "typing",
             "cbpf.backend.core.mcp_session",
             "cbpf.backend.core.transport",
             "cbpf.shared.logging",
@@ -1362,6 +1386,8 @@ def test_layer_dependencies() -> None:
             "cbpf.backend.solidcraft.commands.sheet_metal",
         },
         "backend/solidcraft/backend.py": {
+            "tempfile",
+            "cbpf.backend.solidcraft.drawing",
             "cbpf.backend.solidcraft.results",
             "cbpf.backend.solidcraft.assembly_ownership",
             "cbpf.backend.core.assembly",

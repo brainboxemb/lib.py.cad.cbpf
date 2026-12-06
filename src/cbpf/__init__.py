@@ -69,6 +69,7 @@ from cbpf.frontend.primitives3d.plastic import (
     SnapFit,
 )
 from cbpf.ir.component import OccurrenceDatum
+from cbpf.ir.drawing import DrawingDimension, DrawingNote, DrawingRevision, DrawingView
 from cbpf.ir.shape import Face, Reference
 from cbpf.shared.diagnostics import ForgeError
 from cbpf.shared.geometry import Anchor, Axis, Direction, Edges, Faces, Plane, Vector
@@ -122,6 +123,10 @@ __all__ = [
     "Cone",
     "Cylinder",
     "Direction",
+    "DrawingDimension",
+    "DrawingNote",
+    "DrawingRevision",
+    "DrawingView",
     "Hole",
     "Boss",
     "Lip",

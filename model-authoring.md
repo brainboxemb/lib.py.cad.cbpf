@@ -1,6 +1,6 @@
 # Model authoring — for people and agents
 
-**Current guide:** Step0096 (accepted). Use this guide with the matching qualified snapshot and generated API reference. The active package is installed from the repository root; the public import is `forge`. For an older snapshot, consult its own qualified guide and examples. S29–S48 automatically name public derived assignments; S49 and later use independent input declarations. Direct applied-source patterns require S58 or later.
+**Guide baseline:** Step0096 modeling guidance, updated to the Step0107 CBPF import. Use the qualified API reference for newer operations. The active package is installed from the repository root; the public import is `cbpf` (pre-S107 snapshots use `forge`). For an older snapshot, consult its own qualified guide and examples. S29–S48 automatically name public derived assignments; S49 and later use independent input declarations. Direct applied-source patterns require S58 or later.
 
 ## Structure of a Forge model file
 

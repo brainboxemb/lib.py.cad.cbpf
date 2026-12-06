@@ -204,6 +204,7 @@ def test_frozen_maintenance_preserves_accepted_evidence(checkout):
     workflows = seed / ".github/workflows"
     workflows.mkdir(parents=True)
     (workflows / "agent-docs.yml").write_text("name: Agent documentation preview\n")
+    (workflows / "build-request.yml").write_text("name: Build request\n")
     _git(seed, "add", ".")
     _git(seed, "commit", "-m", "maintenance")
     _git(seed, "push", "origin", "dev")
