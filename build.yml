@@ -1,5 +1,7 @@
 schema: 1
 branch: issue/413-step0112-sheet-component
 steps: [step0112]
-layers: [static, unit, integration]
+layers: [static, unit, integration, docs, backend]
 run_strategy: fail-fast
+model_collections: [sheet-metal, s97-assemblies]
+risk_reason: Component-owned native sheet history, rule isolation and existing occurrence ownership are affected; full primary qualification remains mandatory before acceptance.
