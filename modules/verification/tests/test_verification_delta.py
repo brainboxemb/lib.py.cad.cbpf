@@ -45,9 +45,7 @@ def test_mapped_verification_has_passing_evidence_from_any_link(tmp_path: Path) 
     baseline, candidate = _pair(tmp_path)
     path = candidate / "tests/verification.json"
     data = json.loads(path.read_text())
-    data["tests"].extend(
-        [_test("B-PASS", ["B"]), _test("A-OMIT", ["A"], "omitted")]
-    )
+    data["tests"].extend([_test("B-PASS", ["B"]), _test("A-OMIT", ["A"], "omitted")])
     path.write_text(json.dumps(data))
     result = compare_verification(baseline, candidate, SHA)
     assert result["mapped_without_passing_cases"] == ["VER-F"]

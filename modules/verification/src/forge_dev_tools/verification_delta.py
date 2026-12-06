@@ -65,9 +65,7 @@ def compare_verification(
         "changed_remaining_baseline_debt": sorted(
             old_debt & new_debt & (changed_verifications | related_changes)
         ),
-        "mapped_without_passing_cases": sorted(
-            (set(new) - new_debt) - passing_targets
-        ),
+        "mapped_without_passing_cases": sorted((set(new) - new_debt) - passing_targets),
         "new_unmapped": sorted(new_debt - old.keys()),
         "lost_mapping": sorted((shared - old_debt) & new_debt),
         "resolved_baseline_debt": sorted((old_debt & new.keys()) - new_debt),
