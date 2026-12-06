@@ -266,12 +266,15 @@ def extract_evidence(archive: bytes, output: Path, source: str) -> None:
                 path.is_absolute()
                 or ".." in path.parts
                 or "\\" in item.filename
-                or any(part.startswith(".") for part in path.parts)
+                or any(
+                    part.startswith(".") or part != part.strip() for part in path.parts
+                )
+                or item.filename != path.as_posix() + ("/" if item.is_dir() else "")
                 or stat.S_ISLNK(item.external_attr >> 16)
                 or item.filename in names
                 or not (
                     item.filename == "summary.json"
-                    or re.fullmatch(r"step[0-9]{4}/[A-Za-z0-9_./-]+", item.filename)
+                    or re.fullmatch(r"step[0-9]{4}/[A-Za-z0-9_./(), -]+", item.filename)
                 )
             ):
                 raise ValueError(f"Unexpected evidence path: {item.filename}")

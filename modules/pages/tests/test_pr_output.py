@@ -73,6 +73,29 @@ def test_evidence_revision_and_path_validation(tmp_path: Path) -> None:
         )
 
 
+def test_coordinate_named_candidate_evidence_is_data_only(tmp_path: Path) -> None:
+    name = "step0107/examples/inferred_hole_0_(0, 0, -5)/native-sessions/launch.log"
+    entries = {
+        "summary.json": json.dumps({"source_sha": SHA, "mode": "qualification"}),
+        "step0107/manifest.json": json.dumps({"source_sha": SHA}),
+        name: "native log",
+    }
+    extract_evidence(_archive(entries), tmp_path, SHA)
+    assert (tmp_path / name).read_text() == "native log"
+    for unsafe in (
+        "step0107/examples/../outside",
+        "step0107/examples//alias",
+        "step0107/examples/./alias",
+        "step0107/examples/ trailing",
+        "step0107/examples/trailing ",
+        "step0107/examples/.git/config",
+        "step0107/examples/a;command",
+        "lib/cbpf/__init__.py",
+    ):
+        with pytest.raises(ValueError, match="Unexpected evidence path"):
+            extract_evidence(_archive({**entries, unsafe: "unsafe"}), tmp_path, SHA)
+
+
 def test_replacement_isolated_and_claim_guard(monkeypatch, tmp_path: Path) -> None:
     origin = tmp_path / "origin.git"
     root = tmp_path / "source"
