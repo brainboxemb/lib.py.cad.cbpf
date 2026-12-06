@@ -329,5 +329,46 @@ def test_concurrent_same_lane_is_not_overwritten(
     assert _git(origin, "show", "gh-pages:dev/index.html") == "new dev"
 
 
+def test_migration_retains_only_old_shared_fingerprinted_assets(
+    tmp_path, lane_repository
+):
+    origin, repo, refs = lane_repository
+    legacy = _lane_output(tmp_path, "legacy")
+    for route in ("dev", "pr"):
+        (legacy / route).mkdir()
+        (legacy / route / "index.html").write_text(route)
+    css = "css/compiled/main.min." + "a" * 64 + ".css"
+    search = "en.search.min." + "b" * 64 + ".js"
+    (legacy / css).parent.mkdir(parents=True)
+    (legacy / css).write_text("legacy CSS")
+    (legacy / search).write_text("legacy search")
+    publish(repo, legacy, refs)
+    old_dev = _git(origin, "rev-parse", "gh-pages:dev")
+    old_pr = _git(origin, "rev-parse", "gh-pages:pr")
+
+    main = _lane_output(tmp_path, "main")
+    new_css = "css/compiled/main.min." + "c" * 64 + ".css"
+    (main / new_css).parent.mkdir(parents=True)
+    (main / new_css).write_text("new CSS")
+    assert publish_lane(repo, main, "main", _lane_refs(refs, "main"))
+    assert _git(origin, "show", f"gh-pages:{css}") == "legacy CSS"
+    assert _git(origin, "show", f"gh-pages:{search}") == "legacy search"
+    assert _git(origin, "show", f"gh-pages:{new_css}") == "new CSS"
+    assert _git(origin, "rev-parse", "gh-pages:dev") == old_dev
+    assert _git(origin, "rev-parse", "gh-pages:pr") == old_pr
+
+    dev = _lane_output(tmp_path, "dev")
+    (dev / "css").mkdir()
+    (dev / "css/local.css").write_text("local dev CSS")
+    test = _lane_output(tmp_path, "test")
+    assert publish_lane(repo, dev, "dev", _lane_refs(refs, "dev"))
+    assert publish_lane(repo, test, "test", _lane_refs(refs, "test"))
+    assert publish_lane(repo, main, "main", _lane_refs(refs, "main"))
+    paths = _git(origin, "ls-tree", "-r", "--name-only", "gh-pages").splitlines()
+    assert css not in paths
+    assert search not in paths
+    assert new_css in paths
+
+
 def _git(repo: Path, *args: str) -> str:
     return subprocess.check_output(["git", *args], cwd=repo, text=True).strip()

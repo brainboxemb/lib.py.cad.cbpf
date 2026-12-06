@@ -17,7 +17,13 @@ jobs:
   publish:
     # A claim notification is a wake-up only; all authority comes from live
     # API metadata and exact CI evidence resolved by the trusted publisher.
-    if: github.event_name != 'workflow_run' || github.event.workflow_run.event == 'pull_request'
+    # A completed permanent base update can also invalidate the current claim.
+    if: >-
+      github.event_name != 'workflow_run' || github.event.workflow_run.event == 'pull_request' ||
+      (github.event.workflow_run.name == 'Step qualification' && github.event.workflow_run.conclusion == 'success' &&
+      (github.event.workflow_run.event == 'push' || github.event.workflow_run.event == 'workflow_dispatch') &&
+      (github.event.workflow_run.head_branch == 'main' || github.event.workflow_run.head_branch == 'dev') &&
+      github.event.workflow_run.head_repository.full_name == github.repository)
     runs-on: ubuntu-latest
     permissions:
       contents: write

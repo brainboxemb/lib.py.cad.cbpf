@@ -181,7 +181,10 @@ def publish_lane(
         elif own != original:
             raise RuntimeError("The same Pages lane moved during publication")
 
-        entries = _replace_lane_entries(repo, previous, tree, lane, alias=alias)
+        lane_tree = tree
+        if lane == "main" and parent:
+            lane_tree = _retain_legacy_assets(repo, parent, tree, previous)
+        entries = _replace_lane_entries(repo, previous, lane_tree, lane, alias=alias)
         combined = (
             subprocess.check_output(
                 ["git", "mktree", "-z", "--missing"],
@@ -242,10 +245,13 @@ def _validate_lane_refs(lane: str, expected: dict[str, str]) -> None:
             raise ValueError(f"Invalid lane input identity: {name}")
 
 
-def _tree_entries(repo: Path, revision: str | None) -> dict[bytes, bytes]:
+def _tree_entries(
+    repo: Path, revision: str | None, *, recursive: bool = False
+) -> dict[bytes, bytes]:
     if revision is None:
         return {}
-    raw = subprocess.check_output(["git", "ls-tree", "-z", revision], cwd=repo)
+    flags = ["-r"] if recursive else []
+    raw = subprocess.check_output(["git", "ls-tree", "-z", *flags, revision], cwd=repo)
     return {
         entry.split(b"\t", 1)[1]: entry + b"\0" for entry in raw.split(b"\0") if entry
     }
@@ -285,6 +291,39 @@ def _replace_lane_entries(
         ).strip()
         entries[b".nojekyll"] = b"100644 blob " + blob + b"\t.nojekyll\0"
     return entries
+
+
+def _retain_legacy_assets(
+    repo: Path, parent: str, tree: str, previous: dict[bytes, bytes]
+) -> str:
+    """Keep immutable shared assets until the old combined-site lanes migrate."""
+    legacy_dev = b"dev" in previous and not _git(repo, "ls-tree", parent, "dev/css")
+    legacy_test = b"pr" in previous and b"test" not in previous
+    if not (legacy_dev or legacy_test):
+        return tree
+    current = _tree_entries(repo, tree, recursive=True)
+    retained = [
+        entry
+        for path, entry in _tree_entries(repo, parent, recursive=True).items()
+        if path not in current
+        and (b"/" not in path or path.startswith((b"css/", b"js/")))
+        and re.search(rb"\.[0-9a-f]{64}\.(?:css|js|json)$", path)
+    ]
+    if not retained:
+        return tree
+    with tempfile.TemporaryDirectory(prefix="forge-legacy-assets-") as directory:
+        env = {**os.environ, "GIT_INDEX_FILE": str(Path(directory) / "index")}
+        subprocess.check_call(["git", "read-tree", tree], cwd=repo, env=env)
+        subprocess.run(
+            ["git", "update-index", "-z", "--index-info"],
+            cwd=repo,
+            env=env,
+            input=b"".join(retained),
+            check=True,
+        )
+        return subprocess.check_output(
+            ["git", "write-tree", "--missing-ok"], cwd=repo, env=env, text=True
+        ).strip()
 
 
 def _test_alias_tree(repo: Path, site: Path) -> str:

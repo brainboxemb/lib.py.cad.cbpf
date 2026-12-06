@@ -49,7 +49,14 @@ def test_claim_notification_wakes_only_the_existing_trusted_publisher() -> None:
     job = publisher["jobs"]["publish"]
     assert job["if"] == (
         "github.event_name != 'workflow_run' || "
-        "github.event.workflow_run.event == 'pull_request'"
+        "github.event.workflow_run.event == 'pull_request' || "
+        "(github.event.workflow_run.name == 'Step qualification' && "
+        "github.event.workflow_run.conclusion == 'success' && "
+        "(github.event.workflow_run.event == 'push' || "
+        "github.event.workflow_run.event == 'workflow_dispatch') && "
+        "(github.event.workflow_run.head_branch == 'main' || "
+        "github.event.workflow_run.head_branch == 'dev') && "
+        "github.event.workflow_run.head_repository.full_name == github.repository)"
     )
     assert job["permissions"] == {
         "contents": "write",

@@ -42,3 +42,23 @@ and writes lane-scoped static data.
    independence on the strength of the publisher unit tests alone.
 
 No change to the CAD package, accepted snapshot/evidence or merge security.
+
+## Migration compatibility and test-base refresh
+
+The existing live site at `770a8423` has shared root CSS/JS/search hashes in
+both /dev/ and /pr/ HTML. A stable update before those lanes migrate must not
+break their assets. Preserve only missing old fingerprinted root assets
+while a legacy dev or PR tree remains; no stale HTML, no other lane freshness
+requirement. The next stable update after both lanes migrate removes those
+old assets. Real-Git regression verifies both preservation and cleanup.
+
+The existing claim workflow also reconciles after successful permanent
+main/dev qualification, so a moving PR base does not leave the test slot
+stale when the former combined Pages refresh is retired. No new workflow,
+qualification trigger or privileges. Only live claim metadata is authoritative.
+
+Candidate proof before these migration safeguards: exact draft 7cbc7d6a,
+focused 47667978796 passed (120.9 s), independent Pages module 146 passed,
+8 skipped (22.64 s), actual three-lane Hugo preview 47667978780 passed
+(main 244 and dev 247 verification rows; dev history 51.233 s). Live proof
+remains mandatory. This is a working checkpoint, not final retrospective.
