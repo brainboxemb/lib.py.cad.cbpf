@@ -8,6 +8,7 @@
   <ul>{{ range $entry.operations }}
     {{ $operation := index (where $data.operations "id" .) 0 }}
     {{ $category := (index $operation.categories (sub (len $operation.categories) 1)).id }}
+    {{ with index (default (dict) $data.api_reader_categories) . }}{{ $category = . }}{{ end }}
     {{ if eq . "primitives2d.move" }}{{ $category = "transformations" }}{{ end }}
     <li><details class="forge-details" id="example-api-{{ replace . "." "-" }}" data-workspace-record="API: {{ $operation.name }}"><summary>{{ $operation.name }}</summary>
       <p>{{ $operation.summary }}</p>

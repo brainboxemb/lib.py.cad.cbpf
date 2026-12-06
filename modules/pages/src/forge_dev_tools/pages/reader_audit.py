@@ -8,6 +8,7 @@ from typing import Any
 from urllib.parse import urlsplit
 
 from forge_dev_tools.pages.link_audit import audit as audit_links
+from forge_dev_tools.pages.site_data import material_api_category
 
 
 def audit_readers(
@@ -92,7 +93,7 @@ def audit_reference(public: Path, data: dict[str, Any]) -> None:
     expected = []
     for op in data["operations"]:
         identifier = op["id"]
-        category = op["categories"][-1]["id"]
+        category = material_api_category(identifier) or op["categories"][-1]["id"]
         if identifier == "primitives2d.move":
             category = "transformations"
         expected.append((category, identifier.replace(".", "-")))
@@ -111,6 +112,19 @@ def audit_reference(public: Path, data: dict[str, Any]) -> None:
         detail = pages[category]
         if anchor not in detail.ids or detail.h1_count != 1:
             raise ValueError(f"Missing detailed API anchor or single heading: {target}")
+    moved = [
+        (category, op["id"].replace(".", "-"))
+        for op in data["operations"]
+        if (category := material_api_category(op["id"])) is not None
+    ]
+    if moved:
+        legacy = _read(public / "api/features/index.html")
+        for category, anchor in moved:
+            if (
+                anchor not in legacy.ids
+                or f"../{category}/#{anchor}" not in legacy.links
+            ):
+                raise ValueError(f"Missing legacy Features link: {anchor}")
     if "modeling-api" not in root.ids or not {
         "modeling-cheatsheet",
         "examples",
@@ -323,7 +337,10 @@ def audit_examples(
         return
     pages: dict[str, _Reader] = {}
     for operation in data["operations"]:
-        category = operation["categories"][-1]["id"]
+        category = (
+            material_api_category(operation["id"])
+            or operation["categories"][-1]["id"]
+        )
         if operation["id"] == "primitives2d.move":
             category = "transformations"
         for example in operation.get("examples", []):
