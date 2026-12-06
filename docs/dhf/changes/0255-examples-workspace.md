@@ -68,6 +68,29 @@ requirement title, first-proof phase and acceptance criterion for display;
 no historical or qualification schema is changed. Add fixture checks for
 exact text, deduplication and absence of unrelated requirements.
 
+## Browser qualification isolation
+
+Keep the actual Hugo render and lane audits unchanged, but make the browser
+check a separate dependent Pages job consuming the same workflow's immutable
+preview artifact. Pin only that job to Ubuntu 24.04. A browser infrastructure
+failure can then be retried without rebuilding all historical HTML; the Pages
+workflow still fails when the browser check fails. No publication is performed
+by either preview job.
+
+## Fourth slice: independent primary and related selections
+
+Within a selected example, allow the left pane to show either the original
+model or any explicitly linked record already present on that page. Keep
+the right pane independent. Use a single transient DOM copy of the selected
+record (remove copied element IDs; rewrite local record links to pane-local
+navigation), not a new data store or full duplicate corpus. Restore model
+scroll when returning to the model. The left selection uses a URL query
+parameter, the right uses the existing fragment; browser history restores
+only changed selections. The normal static model/evidence view remains
+unchanged without JavaScript. Switching the example still navigates to its
+canonical workspace route. Extend real-browser checks to cover both selectors,
+independent scroll, history and reload.
+
 ## Second-slice qualification checkpoint
 
 At `75262750`, source-only templates, independent Python modules and primary
