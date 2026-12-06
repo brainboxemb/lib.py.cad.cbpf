@@ -1,0 +1,112 @@
+{
+  "status": "passed",
+  "backend": "solidcraft",
+  "ir_object_index": 0,
+  "execution_id": "cfb24e30-b938-41ae-8c16-104556a4554a",
+  "simulated": false,
+  "translated_commands": [
+    {
+      "command": "solid.box",
+      "params": {
+        "length": 10.0,
+        "width": 20.0,
+        "height": 30.0,
+        "operation": "new",
+        "corner": [
+          -5.0,
+          -10.0,
+          -15.0
+        ],
+        "body_name": "Box"
+      }
+    },
+    {
+      "command": "solid.move",
+      "params": {
+        "bodies": [
+          "Box"
+        ],
+        "matrix": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            -1.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0,
+            0,
+            0,
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "command": "solid.move",
+      "params": {
+        "bodies": [
+          "Box"
+        ],
+        "matrix": [
+          [
+            0.0,
+            -1.0,
+            0.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0,
+            0,
+            0,
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "command": "solid.move",
+      "params": {
+        "bodies": [
+          "Box"
+        ],
+        "translate": [
+          50.0,
+          0.0,
+          0.0
+        ]
+      }
+    }
+  ],
+  "command_types": [
+    "BoxCommand",
+    "RotateCommand",
+    "RotateCommand",
+    "MoveCommand"
+  ],
+  "session_evidence": "session.json"
+}

@@ -1,0 +1,1198 @@
+{
+  "execution_id": "7355bcb7-a839-424b-8227-ffd717037675",
+  "result": "passed",
+  "expected_area": 1586.050880620834,
+  "expected_volume": 15860.508806208341,
+  "observed": {
+    "constraints": [
+      {
+        "id": "k1",
+        "name": "Coincident",
+        "p": 0,
+        "q": 1,
+        "type": "coincident"
+      },
+      {
+        "a": 0,
+        "b": 6,
+        "id": "k2",
+        "name": "Tangent",
+        "type": "tangent"
+      },
+      {
+        "a": 1,
+        "b": 6,
+        "id": "k3",
+        "name": "Tangent",
+        "type": "tangent"
+      },
+      {
+        "c": 6,
+        "expression": "5",
+        "id": "k4",
+        "name": "RadialDimension",
+        "param": "d1",
+        "type": "radius",
+        "value": 5.0
+      },
+      {
+        "a": 1,
+        "b": 7,
+        "id": "k5",
+        "name": "Tangent",
+        "type": "tangent"
+      },
+      {
+        "a": 2,
+        "b": 7,
+        "id": "k6",
+        "name": "Tangent",
+        "type": "tangent"
+      },
+      {
+        "c": 7,
+        "expression": "2",
+        "id": "k7",
+        "name": "RadialDimension",
+        "param": "d2",
+        "type": "radius",
+        "value": 2.0
+      },
+      {
+        "a": 2,
+        "b": 8,
+        "id": "k8",
+        "name": "Tangent",
+        "type": "tangent"
+      },
+      {
+        "a": 3,
+        "b": 8,
+        "id": "k9",
+        "name": "Tangent",
+        "type": "tangent"
+      },
+      {
+        "c": 8,
+        "expression": "8",
+        "id": "k10",
+        "name": "RadialDimension",
+        "param": "d3",
+        "type": "radius",
+        "value": 8.0
+      },
+      {
+        "a": 4,
+        "b": 9,
+        "id": "k11",
+        "name": "Tangent",
+        "type": "tangent"
+      },
+      {
+        "a": 5,
+        "b": 9,
+        "id": "k12",
+        "name": "Tangent",
+        "type": "tangent"
+      },
+      {
+        "c": 9,
+        "expression": "10",
+        "id": "k13",
+        "name": "RadialDimension",
+        "param": "d4",
+        "type": "radius",
+        "value": 10.0
+      }
+    ],
+    "curves": [
+      {
+        "construction": false,
+        "end": "p1",
+        "end_at": [
+          55.0,
+          0.0
+        ],
+        "fixed": false,
+        "fully_constrained": false,
+        "id": "l1",
+        "start": "l1.start",
+        "start_at": [
+          0.0,
+          0.0
+        ],
+        "type": "line"
+      },
+      {
+        "construction": false,
+        "end": "p3",
+        "end_at": [
+          60.0,
+          18.0
+        ],
+        "fixed": false,
+        "fully_constrained": false,
+        "id": "l2",
+        "start": "p2",
+        "start_at": [
+          60.0,
+          5.000000000000001
+        ],
+        "type": "line"
+      },
+      {
+        "construction": false,
+        "end": "p5",
+        "end_at": [
+          28.0,
+          20.0
+        ],
+        "fixed": false,
+        "fully_constrained": false,
+        "id": "l3",
+        "start": "p4",
+        "start_at": [
+          58.0,
+          20.0
+        ],
+        "type": "line"
+      },
+      {
+        "construction": false,
+        "end": "l4.end",
+        "end_at": [
+          20.0,
+          40.0
+        ],
+        "fixed": false,
+        "fully_constrained": false,
+        "id": "l4",
+        "start": "p6",
+        "start_at": [
+          20.0,
+          28.0
+        ],
+        "type": "line"
+      },
+      {
+        "construction": false,
+        "end": "p7",
+        "end_at": [
+          10.000000000000002,
+          40.0
+        ],
+        "fixed": false,
+        "fully_constrained": false,
+        "id": "l5",
+        "start": "l4.end",
+        "start_at": [
+          20.0,
+          40.0
+        ],
+        "type": "line"
+      },
+      {
+        "construction": false,
+        "end": "l1.start",
+        "end_at": [
+          0.0,
+          0.0
+        ],
+        "fixed": false,
+        "fully_constrained": false,
+        "id": "l6",
+        "start": "p8",
+        "start_at": [
+          0.0,
+          30.0
+        ],
+        "type": "line"
+      },
+      {
+        "center": "a1.center",
+        "center_at": [
+          55.0,
+          5.0
+        ],
+        "construction": false,
+        "end": "p2",
+        "end_at": [
+          60.0,
+          5.000000000000001
+        ],
+        "fixed": false,
+        "fully_constrained": false,
+        "id": "a1",
+        "radius": 5.0,
+        "start": "p1",
+        "start_at": [
+          55.0,
+          0.0
+        ],
+        "type": "arc"
+      },
+      {
+        "center": "a2.center",
+        "center_at": [
+          58.0,
+          18.0
+        ],
+        "construction": false,
+        "end": "p4",
+        "end_at": [
+          58.0,
+          20.0
+        ],
+        "fixed": false,
+        "fully_constrained": false,
+        "id": "a2",
+        "radius": 2.0,
+        "start": "p3",
+        "start_at": [
+          60.0,
+          18.0
+        ],
+        "type": "arc"
+      },
+      {
+        "center": "a3.center",
+        "center_at": [
+          28.0,
+          28.0
+        ],
+        "construction": false,
+        "end": "p5",
+        "end_at": [
+          28.0,
+          20.0
+        ],
+        "fixed": false,
+        "fully_constrained": false,
+        "id": "a3",
+        "radius": 8.0,
+        "start": "p6",
+        "start_at": [
+          20.0,
+          28.0
+        ],
+        "type": "arc"
+      },
+      {
+        "center": "a4.center",
+        "center_at": [
+          10.0,
+          30.0
+        ],
+        "construction": false,
+        "end": "p8",
+        "end_at": [
+          0.0,
+          30.0
+        ],
+        "fixed": false,
+        "fully_constrained": false,
+        "id": "a4",
+        "radius": 10.0,
+        "start": "p7",
+        "start_at": [
+          10.000000000000002,
+          40.0
+        ],
+        "type": "arc"
+      }
+    ],
+    "dof": 10,
+    "failing": [],
+    "fully_constrained": false,
+    "id": 1,
+    "links": [],
+    "name": "Profile1",
+    "planar_dof": 10,
+    "plane": {
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "x_dir": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "y_dir": [
+        0.0,
+        1.0,
+        0.0
+      ]
+    },
+    "points": [
+      {
+        "at": [
+          0.0,
+          0.0
+        ],
+        "fixed": true,
+        "fully_constrained": true,
+        "id": "origin",
+        "link": null,
+        "world": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "at": [
+          0.0,
+          0.0
+        ],
+        "fixed": false,
+        "fully_constrained": true,
+        "id": "l1.start",
+        "link": null,
+        "world": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "at": [
+          20.0,
+          40.0
+        ],
+        "fixed": false,
+        "fully_constrained": false,
+        "id": "l4.end",
+        "link": null,
+        "world": [
+          20.0,
+          40.0,
+          0.0
+        ]
+      },
+      {
+        "at": [
+          55.0,
+          0.0
+        ],
+        "fixed": false,
+        "fully_constrained": false,
+        "id": "p1",
+        "link": null,
+        "world": [
+          55.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "at": [
+          60.0,
+          5.000000000000001
+        ],
+        "fixed": false,
+        "fully_constrained": false,
+        "id": "p2",
+        "link": null,
+        "world": [
+          60.0,
+          5.000000000000001,
+          0.0
+        ]
+      },
+      {
+        "at": [
+          55.0,
+          5.0
+        ],
+        "fixed": false,
+        "fully_constrained": false,
+        "id": "a1.center",
+        "link": null,
+        "world": [
+          55.0,
+          5.0,
+          0.0
+        ]
+      },
+      {
+        "at": [
+          60.0,
+          18.0
+        ],
+        "fixed": false,
+        "fully_constrained": false,
+        "id": "p3",
+        "link": null,
+        "world": [
+          60.0,
+          18.0,
+          0.0
+        ]
+      },
+      {
+        "at": [
+          58.0,
+          20.0
+        ],
+        "fixed": false,
+        "fully_constrained": false,
+        "id": "p4",
+        "link": null,
+        "world": [
+          58.0,
+          20.0,
+          0.0
+        ]
+      },
+      {
+        "at": [
+          58.0,
+          18.0
+        ],
+        "fixed": false,
+        "fully_constrained": false,
+        "id": "a2.center",
+        "link": null,
+        "world": [
+          58.0,
+          18.0,
+          0.0
+        ]
+      },
+      {
+        "at": [
+          28.0,
+          20.0
+        ],
+        "fixed": false,
+        "fully_constrained": false,
+        "id": "p5",
+        "link": null,
+        "world": [
+          28.0,
+          20.0,
+          0.0
+        ]
+      },
+      {
+        "at": [
+          20.0,
+          28.0
+        ],
+        "fixed": false,
+        "fully_constrained": false,
+        "id": "p6",
+        "link": null,
+        "world": [
+          20.0,
+          28.0,
+          0.0
+        ]
+      },
+      {
+        "at": [
+          28.0,
+          28.0
+        ],
+        "fixed": false,
+        "fully_constrained": false,
+        "id": "a3.center",
+        "link": null,
+        "world": [
+          28.0,
+          28.0,
+          0.0
+        ]
+      },
+      {
+        "at": [
+          10.000000000000002,
+          40.0
+        ],
+        "fixed": false,
+        "fully_constrained": false,
+        "id": "p7",
+        "link": null,
+        "world": [
+          10.000000000000002,
+          40.0,
+          0.0
+        ]
+      },
+      {
+        "at": [
+          0.0,
+          30.0
+        ],
+        "fixed": false,
+        "fully_constrained": false,
+        "id": "p8",
+        "link": null,
+        "world": [
+          0.0,
+          30.0,
+          0.0
+        ]
+      },
+      {
+        "at": [
+          10.0,
+          30.0
+        ],
+        "fixed": false,
+        "fully_constrained": false,
+        "id": "a4.center",
+        "link": null,
+        "world": [
+          10.0,
+          30.0,
+          0.0
+        ]
+      }
+    ],
+    "profiles": [
+      {
+        "area_mm2": 1586.0508806208343,
+        "centroid_sketch": [
+          25.146880507833483,
+          14.795165690191189
+        ],
+        "curves": [
+          "l1",
+          "a1",
+          "l2",
+          "a2",
+          "l3",
+          "a3",
+          "l4",
+          "l5",
+          "a4",
+          "l6"
+        ],
+        "holes": [],
+        "index": 0
+      }
+    ],
+    "profiles_3d": [],
+    "status": "solved",
+    "visible": false,
+    "wire_constraints": [],
+    "wires": [],
+    "wires_solve": null,
+    "world_plane": {
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "x_dir": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "y_dir": [
+        0.0,
+        1.0,
+        0.0
+      ]
+    }
+  },
+  "reopened": {
+    "constraints": [
+      {
+        "id": "k1",
+        "name": "Coincident",
+        "p": 0,
+        "q": 1,
+        "type": "coincident"
+      },
+      {
+        "a": 0,
+        "b": 6,
+        "id": "k2",
+        "name": "Tangent",
+        "type": "tangent"
+      },
+      {
+        "a": 1,
+        "b": 6,
+        "id": "k3",
+        "name": "Tangent",
+        "type": "tangent"
+      },
+      {
+        "c": 6,
+        "expression": "5",
+        "id": "k4",
+        "name": "RadialDimension",
+        "param": "d1",
+        "type": "radius",
+        "value": 5.0
+      },
+      {
+        "a": 1,
+        "b": 7,
+        "id": "k5",
+        "name": "Tangent",
+        "type": "tangent"
+      },
+      {
+        "a": 2,
+        "b": 7,
+        "id": "k6",
+        "name": "Tangent",
+        "type": "tangent"
+      },
+      {
+        "c": 7,
+        "expression": "2",
+        "id": "k7",
+        "name": "RadialDimension",
+        "param": "d2",
+        "type": "radius",
+        "value": 2.0
+      },
+      {
+        "a": 2,
+        "b": 8,
+        "id": "k8",
+        "name": "Tangent",
+        "type": "tangent"
+      },
+      {
+        "a": 3,
+        "b": 8,
+        "id": "k9",
+        "name": "Tangent",
+        "type": "tangent"
+      },
+      {
+        "c": 8,
+        "expression": "8",
+        "id": "k10",
+        "name": "RadialDimension",
+        "param": "d3",
+        "type": "radius",
+        "value": 8.0
+      },
+      {
+        "a": 4,
+        "b": 9,
+        "id": "k11",
+        "name": "Tangent",
+        "type": "tangent"
+      },
+      {
+        "a": 5,
+        "b": 9,
+        "id": "k12",
+        "name": "Tangent",
+        "type": "tangent"
+      },
+      {
+        "c": 9,
+        "expression": "10",
+        "id": "k13",
+        "name": "RadialDimension",
+        "param": "d4",
+        "type": "radius",
+        "value": 10.0
+      }
+    ],
+    "curves": [
+      {
+        "construction": false,
+        "end": "p1",
+        "end_at": [
+          55.0,
+          0.0
+        ],
+        "fixed": false,
+        "fully_constrained": false,
+        "id": "l1",
+        "start": "l1.start",
+        "start_at": [
+          0.0,
+          0.0
+        ],
+        "type": "line"
+      },
+      {
+        "construction": false,
+        "end": "p3",
+        "end_at": [
+          60.0,
+          18.0
+        ],
+        "fixed": false,
+        "fully_constrained": false,
+        "id": "l2",
+        "start": "p2",
+        "start_at": [
+          60.0,
+          5.000000000000001
+        ],
+        "type": "line"
+      },
+      {
+        "construction": false,
+        "end": "p5",
+        "end_at": [
+          28.0,
+          20.0
+        ],
+        "fixed": false,
+        "fully_constrained": false,
+        "id": "l3",
+        "start": "p4",
+        "start_at": [
+          58.0,
+          20.0
+        ],
+        "type": "line"
+      },
+      {
+        "construction": false,
+        "end": "l4.end",
+        "end_at": [
+          20.0,
+          40.0
+        ],
+        "fixed": false,
+        "fully_constrained": false,
+        "id": "l4",
+        "start": "p6",
+        "start_at": [
+          20.0,
+          28.0
+        ],
+        "type": "line"
+      },
+      {
+        "construction": false,
+        "end": "p7",
+        "end_at": [
+          10.000000000000002,
+          40.0
+        ],
+        "fixed": false,
+        "fully_constrained": false,
+        "id": "l5",
+        "start": "l4.end",
+        "start_at": [
+          20.0,
+          40.0
+        ],
+        "type": "line"
+      },
+      {
+        "construction": false,
+        "end": "l1.start",
+        "end_at": [
+          0.0,
+          0.0
+        ],
+        "fixed": false,
+        "fully_constrained": false,
+        "id": "l6",
+        "start": "p8",
+        "start_at": [
+          0.0,
+          30.0
+        ],
+        "type": "line"
+      },
+      {
+        "center": "a1.center",
+        "center_at": [
+          55.0,
+          5.0
+        ],
+        "construction": false,
+        "end": "p2",
+        "end_at": [
+          60.0,
+          5.000000000000001
+        ],
+        "fixed": false,
+        "fully_constrained": false,
+        "id": "a1",
+        "radius": 5.0,
+        "start": "p1",
+        "start_at": [
+          55.0,
+          0.0
+        ],
+        "type": "arc"
+      },
+      {
+        "center": "a2.center",
+        "center_at": [
+          58.0,
+          18.0
+        ],
+        "construction": false,
+        "end": "p4",
+        "end_at": [
+          58.0,
+          20.0
+        ],
+        "fixed": false,
+        "fully_constrained": false,
+        "id": "a2",
+        "radius": 2.0,
+        "start": "p3",
+        "start_at": [
+          60.0,
+          18.0
+        ],
+        "type": "arc"
+      },
+      {
+        "center": "a3.center",
+        "center_at": [
+          28.0,
+          28.0
+        ],
+        "construction": false,
+        "end": "p5",
+        "end_at": [
+          28.0,
+          20.0
+        ],
+        "fixed": false,
+        "fully_constrained": false,
+        "id": "a3",
+        "radius": 8.0,
+        "start": "p6",
+        "start_at": [
+          20.0,
+          28.0
+        ],
+        "type": "arc"
+      },
+      {
+        "center": "a4.center",
+        "center_at": [
+          10.0,
+          30.0
+        ],
+        "construction": false,
+        "end": "p8",
+        "end_at": [
+          0.0,
+          30.0
+        ],
+        "fixed": false,
+        "fully_constrained": false,
+        "id": "a4",
+        "radius": 10.0,
+        "start": "p7",
+        "start_at": [
+          10.000000000000002,
+          40.0
+        ],
+        "type": "arc"
+      }
+    ],
+    "dof": 10,
+    "failing": [],
+    "fully_constrained": false,
+    "id": 1,
+    "links": [],
+    "name": "Profile1",
+    "planar_dof": 10,
+    "plane": {
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "x_dir": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "y_dir": [
+        0.0,
+        1.0,
+        0.0
+      ]
+    },
+    "points": [
+      {
+        "at": [
+          0.0,
+          0.0
+        ],
+        "fixed": true,
+        "fully_constrained": true,
+        "id": "origin",
+        "link": null,
+        "world": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "at": [
+          0.0,
+          0.0
+        ],
+        "fixed": false,
+        "fully_constrained": true,
+        "id": "l1.start",
+        "link": null,
+        "world": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "at": [
+          20.0,
+          40.0
+        ],
+        "fixed": false,
+        "fully_constrained": false,
+        "id": "l4.end",
+        "link": null,
+        "world": [
+          20.0,
+          40.0,
+          0.0
+        ]
+      },
+      {
+        "at": [
+          55.0,
+          0.0
+        ],
+        "fixed": false,
+        "fully_constrained": false,
+        "id": "p1",
+        "link": null,
+        "world": [
+          55.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "at": [
+          60.0,
+          5.000000000000001
+        ],
+        "fixed": false,
+        "fully_constrained": false,
+        "id": "p2",
+        "link": null,
+        "world": [
+          60.0,
+          5.000000000000001,
+          0.0
+        ]
+      },
+      {
+        "at": [
+          55.0,
+          5.0
+        ],
+        "fixed": false,
+        "fully_constrained": false,
+        "id": "a1.center",
+        "link": null,
+        "world": [
+          55.0,
+          5.0,
+          0.0
+        ]
+      },
+      {
+        "at": [
+          60.0,
+          18.0
+        ],
+        "fixed": false,
+        "fully_constrained": false,
+        "id": "p3",
+        "link": null,
+        "world": [
+          60.0,
+          18.0,
+          0.0
+        ]
+      },
+      {
+        "at": [
+          58.0,
+          20.0
+        ],
+        "fixed": false,
+        "fully_constrained": false,
+        "id": "p4",
+        "link": null,
+        "world": [
+          58.0,
+          20.0,
+          0.0
+        ]
+      },
+      {
+        "at": [
+          58.0,
+          18.0
+        ],
+        "fixed": false,
+        "fully_constrained": false,
+        "id": "a2.center",
+        "link": null,
+        "world": [
+          58.0,
+          18.0,
+          0.0
+        ]
+      },
+      {
+        "at": [
+          28.0,
+          20.0
+        ],
+        "fixed": false,
+        "fully_constrained": false,
+        "id": "p5",
+        "link": null,
+        "world": [
+          28.0,
+          20.0,
+          0.0
+        ]
+      },
+      {
+        "at": [
+          20.0,
+          28.0
+        ],
+        "fixed": false,
+        "fully_constrained": false,
+        "id": "p6",
+        "link": null,
+        "world": [
+          20.0,
+          28.0,
+          0.0
+        ]
+      },
+      {
+        "at": [
+          28.0,
+          28.0
+        ],
+        "fixed": false,
+        "fully_constrained": false,
+        "id": "a3.center",
+        "link": null,
+        "world": [
+          28.0,
+          28.0,
+          0.0
+        ]
+      },
+      {
+        "at": [
+          10.000000000000002,
+          40.0
+        ],
+        "fixed": false,
+        "fully_constrained": false,
+        "id": "p7",
+        "link": null,
+        "world": [
+          10.000000000000002,
+          40.0,
+          0.0
+        ]
+      },
+      {
+        "at": [
+          0.0,
+          30.0
+        ],
+        "fixed": false,
+        "fully_constrained": false,
+        "id": "p8",
+        "link": null,
+        "world": [
+          0.0,
+          30.0,
+          0.0
+        ]
+      },
+      {
+        "at": [
+          10.0,
+          30.0
+        ],
+        "fixed": false,
+        "fully_constrained": false,
+        "id": "a4.center",
+        "link": null,
+        "world": [
+          10.0,
+          30.0,
+          0.0
+        ]
+      }
+    ],
+    "profiles": [
+      {
+        "area_mm2": 1586.0508806208343,
+        "centroid_sketch": [
+          25.146880507833483,
+          14.795165690191189
+        ],
+        "curves": [
+          "l1",
+          "a1",
+          "l2",
+          "a2",
+          "l3",
+          "a3",
+          "l4",
+          "l5",
+          "a4",
+          "l6"
+        ],
+        "holes": [],
+        "index": 0
+      }
+    ],
+    "profiles_3d": [],
+    "status": "solved",
+    "visible": false,
+    "wire_constraints": [],
+    "wires": [],
+    "wires_solve": null,
+    "world_plane": {
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "x_dir": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "y_dir": [
+        0.0,
+        1.0,
+        0.0
+      ]
+    }
+  }
+}
