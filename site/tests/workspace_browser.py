@@ -1,0 +1,149 @@
+"""Check the real rendered workspace, not a synthetic browser page."""
+
+import contextlib
+import functools
+import http.server
+import sys
+import tempfile
+import threading
+from pathlib import Path
+
+from playwright.sync_api import expect, sync_playwright
+
+
+def main(public: Path, output: Path) -> None:
+    """Check desktop/mobile navigation, persistence and static fallback."""
+    output.mkdir(parents=True, exist_ok=True)
+    candidates = [
+        path
+        for path in (public / "dev/workspace").glob("*/index.html")
+        if "data-example-verification=" in path.read_text(encoding="utf-8")
+    ]
+    assert candidates, "No development workspace with explicit verification"
+    example = max(candidates, key=lambda path: path.stat().st_size)
+    with tempfile.TemporaryDirectory() as temporary:
+        root = Path(temporary)
+        # Match the GitHub project Pages base path without a remote server.
+        (root / "lib.py.cad.cbpf").symlink_to(
+            public.resolve(), target_is_directory=True
+        )
+        handler = functools.partial(http.server.SimpleHTTPRequestHandler, directory=root)
+        with http.server.ThreadingHTTPServer(("127.0.0.1", 0), handler) as server:
+            thread = threading.Thread(target=server.serve_forever, daemon=True)
+            thread.start()
+            origin = f"http://127.0.0.1:{server.server_port}"
+            relative = example.parent.relative_to(public).as_posix()
+            url = f"{origin}/lib.py.cad.cbpf/{relative}/"
+            try:
+                _check_browser(url, origin, root / "profile", output)
+            finally:
+                server.shutdown()
+                thread.join()
+
+
+def _check_browser(url: str, origin: str, profile: Path, output: Path) -> None:
+    with sync_playwright() as playwright:
+        def launch():
+            context = playwright.chromium.launch_persistent_context(
+                profile, viewport={"width": 1600, "height": 1000}
+            )
+            # External artifact availability is not a layout prerequisite.
+            context.route(
+                "**/*",
+                lambda route: route.continue_()
+                if route.request.url.startswith(origin + "/")
+                else route.abort(),
+            )
+            return context
+
+        with contextlib.closing(launch()) as context:
+            page = context.pages[0]
+            page.goto(url, wait_until="domcontentloaded")
+            divider = page.locator("[data-forge-divider]")
+            expect(divider).to_be_visible()
+            panes = page.locator(".forge-workspace-pane")
+            left, right = panes.nth(0), panes.nth(1)
+            assert left.bounding_box()["x"] < right.bounding_box()["x"]
+            assert abs(left.bounding_box()["y"] - right.bounding_box()["y"]) < 3
+            divider.focus()
+            divider.press("Home")
+            divider.press("ArrowRight")
+            expect(divider).to_have_attribute("aria-valuenow", "27")
+            divider.press("End")
+            expect(divider).to_have_attribute("aria-valuenow", "75")
+            divider.press("Home")
+            for _ in range(10):
+                divider.press("ArrowRight")
+            expect(divider).to_have_attribute("aria-valuenow", "45")
+            box = divider.bounding_box()
+            assert box is not None
+            x, y = box["x"] + box["width"] / 2, box["y"] + 20
+            page.mouse.move(x, y)
+            page.mouse.down()
+            page.mouse.move(x + 70, y, steps=5)
+            page.mouse.up()
+            assert int(divider.get_attribute("aria-valuenow")) > 45
+            divider.press("Home")
+            for _ in range(10):
+                divider.press("ArrowRight")
+
+            select = page.locator("#forge-related-select")
+            expect(select).to_be_visible()
+            options = select.locator("option").evaluate_all(
+                "(options) => options.map(option => option.value).filter(Boolean)"
+            )
+            assert len(options) >= 2, options
+            left.evaluate("(pane) => { pane.scrollTop = 80; }")
+            left_scroll = left.evaluate("(pane) => pane.scrollTop")
+            select.select_option(options[0])
+            assert page.evaluate("location.hash") == "#" + options[0]
+            select.select_option(options[-1])
+            assert page.evaluate("location.hash") == "#" + options[-1]
+            assert left.evaluate("(pane) => pane.scrollTop") == left_scroll
+            assert page.locator(f'[id="{options[-1]}"]').evaluate(
+                "(record) => record.open"
+            )
+            page.go_back()
+            expect(select).to_have_value(options[0])
+            page.go_forward()
+            expect(select).to_have_value(options[-1])
+            page.reload(wait_until="domcontentloaded")
+            expect(select).to_have_value(options[-1])
+            page.screenshot(path=str(output / "desktop.png"))
+
+        # Reopening the browser with the same profile exercises real storage.
+        with contextlib.closing(launch()) as context:
+            page = context.pages[0]
+            page.goto(url, wait_until="domcontentloaded")
+            divider = page.locator("[data-forge-divider]")
+            expect(divider).to_have_attribute("aria-valuenow", "45")
+            page.set_viewport_size({"width": 390, "height": 844})
+            panes = page.locator(".forge-workspace-pane")
+            first, second = panes.nth(0).bounding_box(), panes.nth(1).bounding_box()
+            assert second["y"] > first["y"] + first["height"] - 2
+            assert abs(second["x"] - first["x"]) < 3
+            expect(divider).not_to_be_visible()
+            page.screenshot(path=str(output / "mobile.png"))
+            panes.nth(1).scroll_into_view_if_needed()
+            page.screenshot(path=str(output / "mobile-related.png"))
+
+        browser = playwright.chromium.launch()
+        try:
+            page = browser.new_page(java_script_enabled=False)
+            page.route(
+                "**/*",
+                lambda route: route.continue_()
+                if route.request.url.startswith(origin + "/")
+                else route.abort(),
+            )
+            page.goto(url, wait_until="domcontentloaded")
+            assert page.locator(".forge-workspace-pane").count() == 2
+            assert page.locator("[data-example-verification]").count() > 0
+            expect(page.get_by_role("link", name="Open normal example page")).to_be_visible()
+            expect(page.locator("[data-forge-record-picker]")).not_to_be_visible()
+        finally:
+            browser.close()
+
+
+if __name__ == "__main__":
+    main(Path(sys.argv[1]), Path(sys.argv[2]))

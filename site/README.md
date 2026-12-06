@@ -99,7 +99,12 @@ small-screen stacking remain usable without JavaScript. Workspace pages are excl
 search; they do not replace the ordinary documentation or alter History.
 No model execution is added to Pages. The rendered reader audit checks
 canonical example identities, exact VER joins, direct API links, and
-both reading routes.
+both reading routes. The Pages preview also runs a Chromium interaction
+check against the real rendered development lane (no CAD), retaining
+screenshots as a separate review artifact. Reproduce after rendering:
+`python -m pip install playwright==1.56.0`,
+`python -m playwright install chromium`, then
+`python site/tests/workspace_browser.py build/site/public build/workspace-browser`.
 
 ## Current and history sites
 
