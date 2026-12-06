@@ -38,7 +38,11 @@ the PR to release the slot. Two claims cause a conflict rather than
 choosing a winner. The trusted Shared PR output workflow publishes the
 current claimant's latest completed matching qualification (including
 failure), or a status-only snapshot if no current evidence exists. Other
-PRs retain their normal Actions artifacts. The publisher runs only main
+PRs retain their normal Actions artifacts. A read-only PR claim change
+workflow signals label and lifecycle changes; the same trusted publisher
+reconciles live state on completion without consuming signal data or
+running CAD. Manual recovery uses Shared PR output → Run workflow (main).
+The publisher runs only main
 code and does not execute candidate artifacts. Pages independently renders
 candidate evidence, including session logs and native preview, with source
 and run provenance. Never use PR evidence as a permanent qualification.
