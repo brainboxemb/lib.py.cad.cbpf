@@ -412,9 +412,9 @@ def test_public_optional_cut_set(
         model = forge.load_file_model(source)
         result = forge.execute(model)
         body = _verify_optional_cut(backend, native_query, 50, True)
-        identity = native_query(
-            backend, "timeline.inspect", {"feature": "panel_pin"}
-        )["id"]
+        identity = native_query(backend, "timeline.inspect", {"feature": "panel_pin"})[
+            "id"
+        ]
         forge.save(output / "model.sc")
         write_model_evidence(output, model, result, body, backend)
     with native_session(output, command, "reopen-session.json") as backend:
@@ -426,7 +426,9 @@ def test_public_optional_cut_set(
             assert response["errors"] == []
             _verify_optional_cut(backend, native_query, size, suppressed)
             assert (
-                native_query(backend, "timeline.inspect", {"feature": "panel_pin"})["id"]
+                native_query(backend, "timeline.inspect", {"feature": "panel_pin"})[
+                    "id"
+                ]
                 == identity
             )
 

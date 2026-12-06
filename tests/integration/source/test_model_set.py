@@ -175,3 +175,25 @@ def test_invalid_model_set(statement, code):
             "model.py",
         )
     assert caught.value.code == code
+
+
+@pytest.mark.verifies("VER-PARAM-SET-SWITCH-INVALID", id="TEST-PARAM-SET-SWITCH-INVALID")
+@pytest.mark.parametrize(
+    ("driver", "threshold"),
+    [("other_mm", "60"), ("length_mm", "300"), ("length_mm", "True")],
+)
+def test_invalid_suppression_switch(driver, threshold):
+    """Reject an unrelated input, invalid nominal state, or nonnumeric threshold."""
+    source = (
+        "from cbpf import Box, Cylinder, feature\n"
+        "length_mm = 250\n"
+        "other_mm = 250\n"
+        "body = Box(length_mm, 27, 4)\n"
+        "cutter = Cylinder(d=5, h=20)\n"
+        "with feature('hole') as cut:\n"
+        "    model = body - cutter\n"
+        f"model.suppress_when(cut, {driver}, below={threshold})\n"
+        "model.set(length_mm=50)\n"
+    )
+    with pytest.raises(ForgeError, match="editable|nominal"):
+        compile_model_source(source, "model.py")

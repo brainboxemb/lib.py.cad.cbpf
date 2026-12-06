@@ -9,6 +9,7 @@ from cbpf import (
     SlotOverall2D,
     cadmath,
     feature,
+    num,
 )
 
 length_mm = 250
@@ -48,5 +49,5 @@ tool = transverse.extrude(-2.5)
 with feature("Transverse cut") as cut:
     model = rail - tool
 
-model.suppress_when(cut, length_mm, below=TRANSVERSE_END_MM)
+model.suppress_when(cut, length_mm, below=num(TRANSVERSE_END_MM))
 model.set(length_mm=50)
