@@ -1,0 +1,30 @@
+id: features.path-flange
+name: path_flange
+form: method
+summary: Add a native flange along a completed straight-segment path.
+description: |
+  Consume the exact completed owned line-only open Sketch chain. The native backend supports 1 to 64 connected straight lines; arcs are not supported. Omitted radius uses the native sheet rule.
+usage:
+  - description: Path flange a native sheet.
+    code: |
+      from forge import Plane, Rectangle2D, Sketch
+      
+      radius_mm = 3
+      
+      with Sketch("Blank") as blank:
+          Rectangle2D(80, 40)
+      sheet = blank.sheet_metal(thickness=2, bend_radius=2)
+      
+      with Sketch("Path", plane=Plane.XZ) as sketch:
+          path = sketch.chain(start=(40, 2)).line_to((40, 14)).finish()
+      model = sheet.path_flange(edge=(40, 0, 2), path=path, radius=radius_mm)
+parameters:
+  - {name: edge, type: XYZ, kind: keyword-only, description: "Fixed XYZ edge pick."}
+  - {name: path, type: OpenSketchChain, kind: keyword-only, description: "Completed owned line-only chain."}
+  - {name: radius, type: "Scalar | None", kind: keyword-only, default: null, unit: mm, description: "Optional positive bend radius."}
+returns: Shape
+return_description: The sheet with its native path flange history.
+examples:
+  - name: Path flange
+    file: examples/sheet_path_flange/model.py
+    expected_file: examples/sheet_path_flange/expected-ir.yml
