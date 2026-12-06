@@ -69,3 +69,10 @@ specifications:
       One supported linear sheet history shall be usable as the sole local
       sheet root of a reusable component. Linked occurrences shall retain
       the native sheet definition and independent rigid placement.
+  - id: SPEC-SHEET-PHYSICAL-CUT
+    refines: [REQ-013, REQ-014]
+    statement: >
+      Existing ordinary Hole, CounterboreHole and direct cylinder and sketch
+      extrusion cuts shall be usable on native sheet material in qualified
+      sequences before or after forming. Preserve true cut and pocket
+      geometry, the exact native sheet history and receiver ownership.

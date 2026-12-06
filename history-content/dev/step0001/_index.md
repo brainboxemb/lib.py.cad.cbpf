@@ -20,7 +20,7 @@ Qualified source: `41687293383880a86a73f117eb751a6d1a4ecd41`
 
 No native geometry verification available.
 
-[Model source](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/41687293383880a86a73f117eb751a6d1a4ecd41/step0001/examples/model.py) · [IR](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fac3eb6b2354a130a36639355116b149a77bdc03/step0001/examples/single_box/ir.json)
+[Model source](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/41687293383880a86a73f117eb751a6d1a4ecd41/step0001/examples/model.py) · [IR](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/23bc4e46c5f207f779f69a0185b5bc87d1de3f2f/step0001/examples/single_box/ir.json)
 
 ```python
 from forge import Box
@@ -32,7 +32,7 @@ model = Box(60, 40, 10)
 
 No native geometry verification available.
 
-[Model source](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/41687293383880a86a73f117eb751a6d1a4ecd41/step0001/examples/unsupported_sphere/model.py) · [Diagnostic](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fac3eb6b2354a130a36639355116b149a77bdc03/step0001/examples/unsupported_sphere/diagnostic.json) · [Exit status](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fac3eb6b2354a130a36639355116b149a77bdc03/step0001/examples/unsupported_sphere/exit_status.json)
+[Model source](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/41687293383880a86a73f117eb751a6d1a4ecd41/step0001/examples/unsupported_sphere/model.py) · [Diagnostic](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/23bc4e46c5f207f779f69a0185b5bc87d1de3f2f/step0001/examples/unsupported_sphere/diagnostic.json) · [Exit status](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/23bc4e46c5f207f779f69a0185b5bc87d1de3f2f/step0001/examples/unsupported_sphere/exit_status.json)
 
 ```python
 from forge import Sphere
@@ -75,10 +75,10 @@ model = Sphere(10)
 
 | Suite | Passed | Failed | Errors | Skipped | Seconds |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| [docs](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fac3eb6b2354a130a36639355116b149a77bdc03/step0001/tests/docs.xml) | 1 | 0 | 0 | 0 | 0.015 |
-| [integration](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fac3eb6b2354a130a36639355116b149a77bdc03/step0001/tests/integration.xml) | 3 | 0 | 0 | 0 | 0.160 |
-| [static](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fac3eb6b2354a130a36639355116b149a77bdc03/step0001/tests/static.xml) | 31 | 0 | 0 | 0 | 1.231 |
-| [unit](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fac3eb6b2354a130a36639355116b149a77bdc03/step0001/tests/unit.xml) | 60 | 0 | 0 | 0 | 0.115 |
+| [docs](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/23bc4e46c5f207f779f69a0185b5bc87d1de3f2f/step0001/tests/docs.xml) | 1 | 0 | 0 | 0 | 0.015 |
+| [integration](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/23bc4e46c5f207f779f69a0185b5bc87d1de3f2f/step0001/tests/integration.xml) | 3 | 0 | 0 | 0 | 0.160 |
+| [static](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/23bc4e46c5f207f779f69a0185b5bc87d1de3f2f/step0001/tests/static.xml) | 31 | 0 | 0 | 0 | 1.231 |
+| [unit](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/23bc4e46c5f207f779f69a0185b5bc87d1de3f2f/step0001/tests/unit.xml) | 60 | 0 | 0 | 0 | 0.115 |
 
 ### docs cases
 
@@ -199,33 +199,33 @@ Line coverage: **77.1%**
 
 ## Raw evidence
 
-- [api-examples/primitives.box/1.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fac3eb6b2354a130a36639355116b149a77bdc03/step0001/api-examples/primitives.box/1.json)
-- [docs/api.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fac3eb6b2354a130a36639355116b149a77bdc03/step0001/docs/api.json)
-- [docs/cheatsheet.md ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fac3eb6b2354a130a36639355116b149a77bdc03/step0001/docs/cheatsheet.md)
-- [docs/concepts.md ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fac3eb6b2354a130a36639355116b149a77bdc03/step0001/docs/concepts.md)
-- [docs/modeling.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fac3eb6b2354a130a36639355116b149a77bdc03/step0001/docs/modeling.json)
-- [docs/modeling.md ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fac3eb6b2354a130a36639355116b149a77bdc03/step0001/docs/modeling.md)
-- [docs/reference.md ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fac3eb6b2354a130a36639355116b149a77bdc03/step0001/docs/reference.md)
-- [examples/single_box/ir.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fac3eb6b2354a130a36639355116b149a77bdc03/step0001/examples/single_box/ir.json)
-- [examples/unsupported_sphere/diagnostic.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fac3eb6b2354a130a36639355116b149a77bdc03/step0001/examples/unsupported_sphere/diagnostic.json)
-- [examples/unsupported_sphere/exit_status.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fac3eb6b2354a130a36639355116b149a77bdc03/step0001/examples/unsupported_sphere/exit_status.json)
-- [logs/api_examples.log ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fac3eb6b2354a130a36639355116b149a77bdc03/step0001/logs/api_examples.log)
-- [logs/api_generate.log ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fac3eb6b2354a130a36639355116b149a77bdc03/step0001/logs/api_generate.log)
-- [logs/api_validate.log ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fac3eb6b2354a130a36639355116b149a77bdc03/step0001/logs/api_validate.log)
-- [logs/architecture.log ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fac3eb6b2354a130a36639355116b149a77bdc03/step0001/logs/architecture.log)
-- [logs/clean_env.log ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fac3eb6b2354a130a36639355116b149a77bdc03/step0001/logs/clean_env.log)
-- [logs/clean_install.log ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fac3eb6b2354a130a36639355116b149a77bdc03/step0001/logs/clean_install.log)
-- [logs/dev_env.log ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fac3eb6b2354a130a36639355116b149a77bdc03/step0001/logs/dev_env.log)
-- [logs/dev_install.log ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fac3eb6b2354a130a36639355116b149a77bdc03/step0001/logs/dev_install.log)
-- [logs/format.log ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fac3eb6b2354a130a36639355116b149a77bdc03/step0001/logs/format.log)
-- [logs/integration.log ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fac3eb6b2354a130a36639355116b149a77bdc03/step0001/logs/integration.log)
-- [logs/lint.log ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fac3eb6b2354a130a36639355116b149a77bdc03/step0001/logs/lint.log)
-- [logs/types.log ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fac3eb6b2354a130a36639355116b149a77bdc03/step0001/logs/types.log)
-- [logs/unit.log ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fac3eb6b2354a130a36639355116b149a77bdc03/step0001/logs/unit.log)
-- [logs/versions.log ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fac3eb6b2354a130a36639355116b149a77bdc03/step0001/logs/versions.log)
-- [manifest.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fac3eb6b2354a130a36639355116b149a77bdc03/step0001/manifest.json)
-- [tests/coverage.xml ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fac3eb6b2354a130a36639355116b149a77bdc03/step0001/tests/coverage.xml)
-- [tests/docs.xml ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fac3eb6b2354a130a36639355116b149a77bdc03/step0001/tests/docs.xml)
-- [tests/integration.xml ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fac3eb6b2354a130a36639355116b149a77bdc03/step0001/tests/integration.xml)
-- [tests/static.xml ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fac3eb6b2354a130a36639355116b149a77bdc03/step0001/tests/static.xml)
-- [tests/unit.xml ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fac3eb6b2354a130a36639355116b149a77bdc03/step0001/tests/unit.xml)
+- [api-examples/primitives.box/1.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/23bc4e46c5f207f779f69a0185b5bc87d1de3f2f/step0001/api-examples/primitives.box/1.json)
+- [docs/api.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/23bc4e46c5f207f779f69a0185b5bc87d1de3f2f/step0001/docs/api.json)
+- [docs/cheatsheet.md ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/23bc4e46c5f207f779f69a0185b5bc87d1de3f2f/step0001/docs/cheatsheet.md)
+- [docs/concepts.md ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/23bc4e46c5f207f779f69a0185b5bc87d1de3f2f/step0001/docs/concepts.md)
+- [docs/modeling.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/23bc4e46c5f207f779f69a0185b5bc87d1de3f2f/step0001/docs/modeling.json)
+- [docs/modeling.md ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/23bc4e46c5f207f779f69a0185b5bc87d1de3f2f/step0001/docs/modeling.md)
+- [docs/reference.md ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/23bc4e46c5f207f779f69a0185b5bc87d1de3f2f/step0001/docs/reference.md)
+- [examples/single_box/ir.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/23bc4e46c5f207f779f69a0185b5bc87d1de3f2f/step0001/examples/single_box/ir.json)
+- [examples/unsupported_sphere/diagnostic.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/23bc4e46c5f207f779f69a0185b5bc87d1de3f2f/step0001/examples/unsupported_sphere/diagnostic.json)
+- [examples/unsupported_sphere/exit_status.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/23bc4e46c5f207f779f69a0185b5bc87d1de3f2f/step0001/examples/unsupported_sphere/exit_status.json)
+- [logs/api_examples.log ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/23bc4e46c5f207f779f69a0185b5bc87d1de3f2f/step0001/logs/api_examples.log)
+- [logs/api_generate.log ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/23bc4e46c5f207f779f69a0185b5bc87d1de3f2f/step0001/logs/api_generate.log)
+- [logs/api_validate.log ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/23bc4e46c5f207f779f69a0185b5bc87d1de3f2f/step0001/logs/api_validate.log)
+- [logs/architecture.log ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/23bc4e46c5f207f779f69a0185b5bc87d1de3f2f/step0001/logs/architecture.log)
+- [logs/clean_env.log ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/23bc4e46c5f207f779f69a0185b5bc87d1de3f2f/step0001/logs/clean_env.log)
+- [logs/clean_install.log ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/23bc4e46c5f207f779f69a0185b5bc87d1de3f2f/step0001/logs/clean_install.log)
+- [logs/dev_env.log ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/23bc4e46c5f207f779f69a0185b5bc87d1de3f2f/step0001/logs/dev_env.log)
+- [logs/dev_install.log ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/23bc4e46c5f207f779f69a0185b5bc87d1de3f2f/step0001/logs/dev_install.log)
+- [logs/format.log ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/23bc4e46c5f207f779f69a0185b5bc87d1de3f2f/step0001/logs/format.log)
+- [logs/integration.log ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/23bc4e46c5f207f779f69a0185b5bc87d1de3f2f/step0001/logs/integration.log)
+- [logs/lint.log ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/23bc4e46c5f207f779f69a0185b5bc87d1de3f2f/step0001/logs/lint.log)
+- [logs/types.log ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/23bc4e46c5f207f779f69a0185b5bc87d1de3f2f/step0001/logs/types.log)
+- [logs/unit.log ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/23bc4e46c5f207f779f69a0185b5bc87d1de3f2f/step0001/logs/unit.log)
+- [logs/versions.log ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/23bc4e46c5f207f779f69a0185b5bc87d1de3f2f/step0001/logs/versions.log)
+- [manifest.json ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/23bc4e46c5f207f779f69a0185b5bc87d1de3f2f/step0001/manifest.json)
+- [tests/coverage.xml ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/23bc4e46c5f207f779f69a0185b5bc87d1de3f2f/step0001/tests/coverage.xml)
+- [tests/docs.xml ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/23bc4e46c5f207f779f69a0185b5bc87d1de3f2f/step0001/tests/docs.xml)
+- [tests/integration.xml ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/23bc4e46c5f207f779f69a0185b5bc87d1de3f2f/step0001/tests/integration.xml)
+- [tests/static.xml ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/23bc4e46c5f207f779f69a0185b5bc87d1de3f2f/step0001/tests/static.xml)
+- [tests/unit.xml ](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/23bc4e46c5f207f779f69a0185b5bc87d1de3f2f/step0001/tests/unit.xml)

@@ -94,3 +94,18 @@ verifications:
       - Exact component membership, linked definition and independent physical rules.
       - Three closed physical occurrences with analytic volumes and world bounds.
       - Native thickness, developed dimensions and bend remain valid through edit and reopen.
+  - id: VER-SC-SHEET-PHYSICAL-CUT-EDIT
+    verifies: [SPEC-SHEET-PHYSICAL-CUT, BKS-SC-SHEET-PHYSICAL-CUT]
+    owner: integration.backend
+    method: Native ordinary underside counterbore before fold, then direct single-profile cut and cylinder cut of formed wall; saved edits.
+    criteria:
+      - Exact receiver remains closed and retains native sheet history in standalone and component-owned forms.
+      - Analytic removed volume, formed bounds, three physical openings and actual underside pocket depth agree.
+      - Parameter edit and restore, native save and reopen preserve the exact rule and bend.
+  - id: VER-SC-SHEET-CONTOUR-HOLE-EDIT
+    verifies: [SPEC-SHEET-PHYSICAL-CUT, BKS-SC-SHEET-PHYSICAL-CUT]
+    owner: integration.backend
+    method: Native contour with two rolls, ordinary physical through-hole, saved diameter edits and reopen.
+    criteria:
+      - Standalone and component-owned native sheet retains exact rule and two roll dimensions.
+      - Independent volume and developed opening radius and position follow the diameter edits.
