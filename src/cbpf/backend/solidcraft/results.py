@@ -297,21 +297,6 @@ def allocate_component_sheet_rule(
     return replace(command, name=candidate)
 
 
-def _sheet_rule_names(response: dict[str, Any]) -> set[str]:
-    """Read the actual case-insensitive document rule namespace."""
-    rules = response.get("rules")
-    if not isinstance(rules, list):
-        raise _invalid("Invalid native sheet rule inventory.")
-    names: set[str] = set()
-    for entry in rules:
-        rule = entry.get("rule") if isinstance(entry, dict) else None
-        name = rule.get("name") if isinstance(rule, dict) else None
-        if not isinstance(name, str) or not name or name.casefold() in names:
-            raise _invalid("Invalid native sheet rule inventory.")
-        names.add(name.casefold())
-    return names
-
-
 def validate_sheet_rule(command: SheetRuleCommand, response: dict[str, Any]) -> None:
     """Check the rule's observed identity and evaluated dimensions before use."""
     rule, values = response.get("rule"), response.get("values")
@@ -394,6 +379,21 @@ def verify_body_owner(result: dict[str, Any], owner: int, body: str) -> None:
     ]
     if owners != [owner]:
         raise _invalid("Observed body does not belong to its component.")
+
+
+def _sheet_rule_names(response: dict[str, Any]) -> set[str]:
+    """Read the actual case-insensitive document rule namespace."""
+    rules = response.get("rules")
+    if not isinstance(rules, list):
+        raise _invalid("Invalid native sheet rule inventory.")
+    names: set[str] = set()
+    for entry in rules:
+        rule = entry.get("rule") if isinstance(entry, dict) else None
+        name = rule.get("name") if isinstance(rule, dict) else None
+        if not isinstance(name, str) or not name or name.casefold() in names:
+            raise _invalid("Invalid native sheet rule inventory.")
+        names.add(name.casefold())
+    return names
 
 
 def _body_result(

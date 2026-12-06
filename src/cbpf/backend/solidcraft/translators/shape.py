@@ -115,25 +115,7 @@ class ShapeTranslator:
             return
         if model.configuration is not None:
             raise _copy_error("Sheet configuration is not supported.")
-        self._validate_sheet_owner(model.objects)
-
-    def _validate_sheet_owner(self, objects: tuple[object, ...]) -> None:
-        """Permit one linear sheet per definition, not mixed raw sheet roots."""
-        direct_sheet = any(
-            not isinstance(obj, ComponentIR) and _contains_sheet(obj, set())
-            for obj in objects
-        )
-        if direct_sheet and (
-            len(objects) != 1
-            or not isinstance(objects[0], ShapeIR)
-            or not valid_sheet_history(objects[0])
-        ):
-            raise _copy_error(
-                "Sheet creation requires one standalone sheet root or one local sheet root per component."
-            )
-        for obj in objects:
-            if isinstance(obj, ComponentIR):
-                self._validate_sheet_owner(obj.objects)
+        _validate_sheet_owner(model.objects)
 
     def plan_model(
         self, model: ModelIR, *, owner: ComponentIR | None = None
@@ -724,6 +706,25 @@ def _presentation(step: PlannedCommand, shape: ShapeIR) -> PlannedCommand:
         presentation_owner=id(shape),
     )
 
+
+def _validate_sheet_owner(objects: tuple[object, ...]) -> None:
+    """Permit one linear sheet per definition, not mixed raw sheet roots."""
+    direct_sheet = any(
+        not isinstance(obj, ComponentIR) and _contains_sheet(obj, set())
+        for obj in objects
+    )
+    if direct_sheet and (
+        len(objects) != 1
+        or not isinstance(objects[0], ShapeIR)
+        or not valid_sheet_history(objects[0])
+    ):
+        raise _copy_error(
+            "Sheet creation requires one standalone sheet root "
+            "or one local sheet root per component."
+        )
+    for obj in objects:
+        if isinstance(obj, ComponentIR):
+            _validate_sheet_owner(obj.objects)
 
 def _contains_sheet(value: object, seen: set[int]) -> bool:
     if id(value) in seen:
