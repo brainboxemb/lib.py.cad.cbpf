@@ -108,6 +108,13 @@ def _check_browser(url: str, origin: str, profile: Path, output: Path) -> None:
             expect(select).to_have_value(options[0])
             page.go_forward()
             expect(select).to_have_value(options[-1])
+            spec_link = right.locator("[data-forge-record-link]").first
+            assert spec_link.count() == 1
+            target = spec_link.get_attribute("href").removeprefix("#")
+            spec_link.click()
+            expect(select).to_have_value(target)
+            assert left.evaluate("(pane) => pane.scrollTop") == left_scroll
+            select.select_option(options[-1])
             page.reload(wait_until="domcontentloaded")
             expect(select).to_have_value(options[-1])
             page.screenshot(path=str(output / "desktop.png"))
