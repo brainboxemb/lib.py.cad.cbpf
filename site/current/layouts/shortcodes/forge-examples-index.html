@@ -14,7 +14,13 @@
     {{ range $slug, $entry := $catalog.entries }}
       {{ if eq $entry.category.id $category.id }}
         <a class="forge-example-card" href="{{ $slug }}/" data-example-id="{{ $slug }}">
-          {{ with $entry.example.preview }}<img src="{{ . }}" alt="" loading="lazy">{{ else }}<span class="forge-example-placeholder">No native preview</span>{{ end }}
+          {{ $preview := $entry.example.preview }}
+          {{ if not $preview }}
+            {{ range $entry.example.drawing_exports }}
+              {{ if and (not $preview) .png }}{{ $preview = .png }}{{ end }}
+            {{ end }}
+          {{ end }}
+          {{ with $preview }}<img src="{{ . }}" alt="" loading="lazy">{{ else }}<span class="forge-example-placeholder">No published preview</span>{{ end }}
           <strong>{{ $entry.example.name }}</strong>
           <small>{{ len $entry.operations }} API link(s) · {{ len $entry.verifications }} linked verification item(s)</small>
         </a>

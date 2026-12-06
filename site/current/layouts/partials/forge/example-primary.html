@@ -12,6 +12,15 @@
   {{ else }}
     <p>Native preview unavailable for this source revision.</p>
   {{ end }}
+  {{ with $example.drawing_exports }}
+    <h3>Technical drawing exports</h3>
+    {{ range . }}
+      <figure class="forge-example-preview">
+        {{ with .png }}<a href="{{ . }}"><img src="{{ . }}" alt="Published technical drawing of {{ $example.name }}" loading="lazy"></a>{{ end }}
+        <figcaption>{{ .name }} — published drawing{{ with .pdf }} · <a href="{{ . }}">PDF</a>{{ end }}{{ with .json }} · <a href="{{ . }}">JSON</a>{{ end }}</figcaption>
+      </figure>
+    {{ end }}
+  {{ end }}
   {{ with $example.variant_previews }}
     <div class="forge-native-variants">
       {{ range $i, $image := . }}

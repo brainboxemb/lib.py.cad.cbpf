@@ -160,9 +160,10 @@ def test_current_catalog_reuses_exact_root_model_reports(
     path = f"{STEP}/docs/modeling.json"
     modeling = json.loads(artifacts[path])
     modeling["operations"][0]["examples"][0]["file"] = "examples/model.py"
-    modeling["operations"][0]["examples"][0]["expected"] = {
-        "drawings": [{"name": "SamplePlate"}, {"name": "MissingDrawing"}]
-    }
+    modeling["operations"][0]["examples"][0].setdefault("expected", {})["drawings"] = [
+        {"name": "SamplePlate"},
+        {"name": "MissingDrawing"},
+    ]
     artifacts[path] = json.dumps(modeling)
     prefix = f"{STEP}/examples/single_box/"
     geometry = {"result": "passed", "observed": {"volume_mm3": 6}}

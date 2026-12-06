@@ -68,6 +68,7 @@ def test_examples_exact_multi_verification_and_workspace(tmp_path: Path) -> None
     audit_examples(public / "dev", _payload())
     index = (public / "dev/examples/index.html").read_text()
     assert index.count('data-example-id="demo-box"') == 1
+    assert "SamplePlate.png" in index
     assert index.count('data-example-id="unlinked"') == 1
     normal = (public / "dev/examples/demo-box/index.html").read_text()
     workspace = (public / "dev/workspace/demo-box/index.html").read_text()
@@ -91,6 +92,8 @@ def test_examples_exact_multi_verification_and_workspace(tmp_path: Path) -> None
         assert "Unrelated requirement title" not in html
         assert "Published geometry report result" in html
         assert "Volume (mm³)" in html
+        assert "Published technical drawing of Demo Box" in html
+        assert "SamplePlate.pdf" in html
         assert "Declared parameters from the expected model IR" in html
         assert "width_mm" in html and "floor((width_mm / 2 mm))" in html
         assert "Active configuration:" in html and "Medium" in html
@@ -122,6 +125,13 @@ def _payload() -> dict:
         "name": "Demo Box",
         "code": "Box(1, 2, 3)",
         "artifacts": {"Native model": ARTIFACT},
+        "drawing_exports": [
+            {
+                "name": "SamplePlate",
+                "png": "https://example.invalid/build/SamplePlate.png",
+                "pdf": "https://example.invalid/build/SamplePlate.pdf",
+            }
+        ],
         "expected": {
             "parameters": [
                 {
