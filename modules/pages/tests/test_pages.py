@@ -645,6 +645,30 @@ def test_history_content_is_independent_of_current_search_source(
     assert (current / "pr/_index.md").is_file()
     assert not (archive / "pr").exists()
 
+    # A documentation branch can stage one lane independently. Composing
+    # these projections reproduces the existing combined presentation input.
+    split = tmp_path / "split"
+    split_history = tmp_path / "split-history"
+    generator.generate_lane("dev", split, split_history)
+    assert (split / "dev/_index.md").is_file()
+    assert not (split / "_index.md").exists()
+    assert not (split / "pr").exists()
+    assert not (split_history / "main").exists()
+    generator.generate_lane("test", split, split_history)
+    assert (split / "pr/_index.md").is_file()
+    assert not (split / "_index.md").exists()
+    generator.generate_lane("main", split, split_history)
+
+    def files(root: Path) -> dict[str, bytes]:
+        return {
+            path.relative_to(root).as_posix(): path.read_bytes()
+            for path in root.rglob("*")
+            if path.is_file()
+        }
+
+    assert files(split) == files(current)
+    assert files(split_history) == files(archive)
+
 
 def test_history_lists_parked_step_without_creating_snapshot(tmp_path: Path) -> None:
     generator = SiteGenerator(GitSource(tmp_path), "owner/repo")

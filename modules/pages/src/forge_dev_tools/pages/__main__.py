@@ -12,13 +12,19 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, default=Path("."))
     parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument("--lane", choices=("all", "main", "dev", "test"), default="all")
     parser.add_argument("--history-out", type=Path)
     parser.add_argument("--data-out", type=Path)
     parser.add_argument("--repository", default="brainboxemb/lib.py.cad.cbpf")
     args = parser.parse_args()
-    SiteGenerator(GitSource(args.root), args.repository).generate(
-        args.out, args.history_out, data_root=args.data_out
-    )
+    generator = SiteGenerator(GitSource(args.root), args.repository)
+    if args.lane == "all":
+        generator.generate(args.out, args.history_out, data_root=args.data_out)
+    else:
+        history = args.history_out or args.out.parent / "history-content"
+        generator.generate_lane(
+            args.lane, args.out, history, data_root=args.data_out
+        )
 
 
 if __name__ == "__main__":
