@@ -112,6 +112,8 @@ def test_examples_exact_multi_verification_and_workspace(tmp_path: Path) -> None
     assert "data-forge-model-content" in workspace
     assert "data-forge-primary-record" in workspace
     assert 'id="example-api-primitives3d-box"' in workspace
+    for html in (normal, workspace):
+        assert "/dev/api/plastic/#features-boss" in html
     assert 'data-workspace-record="VER-SECOND"' in workspace
     assert "data-forge-record-picker" not in normal
     assert "data-forge-primary-picker" not in normal
@@ -219,8 +221,8 @@ def _payload() -> dict:
             ],
         },
         {
-            "id": "primitives3d.other",
-            "name": "Other",
+            "id": "features.boss",
+            "name": "Boss",
             "summary": "Other operation",
             "usage": [
                 {
@@ -228,7 +230,7 @@ def _payload() -> dict:
                     "description": "Exact authored model description",
                 },
             ],
-            "categories": [category],
+            "categories": [{"id": "features", "title": "Features", "order": 16}],
             "examples": [example],
         },
     ]
@@ -245,6 +247,7 @@ def _payload() -> dict:
             "REQ-999": {"title": "Unrelated requirement title"},
         },
         "operations": operations,
+        "api_reader_categories": {"features.boss": "plastic"},
         "specifications": {
             "families": [
                 {
