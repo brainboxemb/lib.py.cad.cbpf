@@ -1,6 +1,8 @@
-# Forge DEV
+# CBPF — CAD-Bridge Python Forge
 
-An independent, incremental experiment to understand and rebuild a Python CAD library. It is not a replacement for the production Forge repository.
+A lightweight, kernel-less Python library for parametric CAD. Author PythonSCAD-style models with a backend-independent modeling API and execute them through external CAD backends. SolidCraft is the qualified backend; MitCAD is experimental. This project remains independent of production Forge (`scpf`).
+
+**Migration in progress (#526):** the distribution name is `cbpf`; the active import and CLI still use `forge` until the namespace migration is completed and qualified. This is not a stable release.
 
 Library developers start with the [developer workflow](docs/dhf/architecture/development.md), and new developers read the [fundamentals](docs/dhf/architecture/fundamentals.md) first.
 Start with the [documentation map](docs/README.md). It distinguishes controlled DHF documentation from working notes. The public API remains canonical at [api/](api/).
