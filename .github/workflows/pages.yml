@@ -50,8 +50,8 @@ jobs:
           extended: true
       - name: Install only documentation and Pages dependencies
         run: python -m pip install ./modules/{common,verification,documentation,archive,pages}
-      - name: Verify exact and stale developer evidence rendering (no CAD)
-        run: python -m pytest -q modules/pages/tests/test_developer_evidence_render.py
+      - name: Verify exact and stale reader evidence rendering (no CAD)
+        run: python -m pytest -q modules/pages/tests/test_developer_evidence_render.py modules/pages/tests/test_examples_render.py
       - name: Build current templates from source only (no history or CAD)
         shell: bash
         run: |

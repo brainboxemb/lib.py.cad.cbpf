@@ -1,0 +1,187 @@
+"""Exercise the actual Hugo example join, including multi-VER evidence."""
+
+import json
+import shutil
+import subprocess
+from pathlib import Path
+
+import pytest
+
+ROOT = Path(__file__).resolve().parents[3]
+SHA = "a" * 40
+ARTIFACT = "https://example.invalid/build/box.sc"
+
+
+@pytest.mark.skipif(shutil.which("hugo") is None, reason="Hugo not installed")
+def test_examples_exact_multi_verification_and_workspace(tmp_path: Path) -> None:
+    """One canonical card, all exact VER records, no unrelated/stale evidence."""
+    (tmp_path / "hugo.toml").write_text('baseURL = "https://example.invalid/"\n')
+    layouts = tmp_path / "layouts"
+    layouts.mkdir()
+    for name in ("page.html", "section.html"):
+        (layouts / name).write_text("{{ .Content }}")
+    (layouts / "_default").mkdir()
+    for name in ("single.html", "list.html"):
+        (layouts / "_default" / name).write_text("{{ .Content }}")
+    for relative in (
+        "shortcodes/forge-examples-index.html",
+        "shortcodes/forge-example-detail.html",
+        "partials/forge/example-catalog.html",
+        "partials/forge/example-primary.html",
+        "partials/forge/example-related.html",
+        "partials/forge/developer-case.html",
+    ):
+        target = layouts / relative
+        target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(ROOT / "site/current/layouts" / relative, target)
+    asset = tmp_path / "assets/js/forge-workspace.js"
+    asset.parent.mkdir(parents=True)
+    shutil.copyfile(ROOT / "site/shared/assets/js/forge-workspace.js", asset)
+    for lane in ("dev", "candidate"):
+        data = _payload()
+        if lane == "candidate":
+            data["source_sha"] = "b" * 40
+        target = tmp_path / f"data/forge/modeling/{lane}.json"
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_text(json.dumps(data))
+        for route in ("examples", "workspace"):
+            folder = tmp_path / f"content/{lane}/{route}"
+            folder.mkdir(parents=True)
+            workspace = str(route == "workspace").lower()
+            params = (
+                f"exampleLane: {lane}\nexamplePrefix: {lane}/\n"
+                f"exampleWorkspace: {workspace}\n"
+            )
+            (folder / "_index.md").write_text(
+                f"---\ntitle: Index\n{params}---\n\n"
+                "{{< forge-examples-index >}}\n"
+            )
+            for slug in ("demo-box", "unlinked"):
+                (folder / f"{slug}.md").write_text(
+                    f"---\ntitle: Example\n{params}exampleID: {slug}\n---\n\n"
+                    "{{< forge-example-detail >}}\n"
+                )
+    subprocess.run(["hugo", "--source", str(tmp_path)], check=True)
+    public = tmp_path / "public"
+    index = (public / "dev/examples/index.html").read_text()
+    assert index.count('data-example-id="demo-box"') == 1
+    assert index.count('data-example-id="unlinked"') == 1
+    normal = (public / "dev/examples/demo-box/index.html").read_text()
+    workspace = (public / "dev/workspace/demo-box/index.html").read_text()
+    for html in (normal, workspace):
+        for identifier in ("VER-FIRST", "VER-SECOND"):
+            assert html.count(f'data-example-verification="{identifier}"') == 1
+        assert "SPEC-FIRST" in html and "SPEC-SECOND" in html
+        assert "REQ-001" in html and "REQ-002" in html
+        assert "test_matching" in html
+        assert "test_unrelated" not in html
+        assert "VER-UNRELATED" not in html
+    assert 'class="forge-workspace-pane"' not in normal
+    assert workspace.count('class="forge-workspace-pane"') == 2
+    assert "data-forge-divider" in workspace
+    assert "Open normal example page" in workspace
+    for route in ("dev/examples/unlinked", "candidate/workspace/demo-box"):
+        html = (public / route / "index.html").read_text()
+        assert "No explicit example-to-verification evidence link" in html
+        assert "data-example-verification" not in html
+
+
+def _payload() -> dict:
+    category = {"id": "primitives3d", "title": "Primitives 3D", "order": 10}
+    example = {
+        "file": "examples/demo_box/model.py",
+        "name": "Demo Box",
+        "code": "Box(1, 2, 3)",
+        "artifacts": {"Native model": ARTIFACT},
+    }
+    operations = [
+        {
+            "id": "primitives3d.box",
+            "name": "Box",
+            "summary": "Box geometry",
+            "categories": [category],
+            "examples": [
+                example,
+                {
+                    "file": "examples/unlinked/model.py",
+                    "name": "Unlinked",
+                    "code": "Box(2, 3, 4)",
+                },
+            ],
+        },
+        {
+            "id": "primitives3d.other",
+            "name": "Other",
+            "summary": "Other operation",
+            "categories": [category],
+            "examples": [example],
+        },
+    ]
+    return {
+        "step": "step0111",
+        "source_sha": SHA,
+        "qualification": "passed",
+        "operations": operations,
+        "specifications": {
+            "families": [
+                {
+                    "key": "primitives3d/box",
+                    "specifications": [
+                        {
+                            "id": "SPEC-FIRST",
+                            "statement": "First",
+                            "refines": ["REQ-001"],
+                        },
+                        {
+                            "id": "SPEC-SECOND",
+                            "statement": "Second",
+                            "refines": ["REQ-002"],
+                        },
+                    ],
+                },
+            ],
+            "backends": [{"id": "BKS-SECOND", "realizes": ["SPEC-SECOND"]}],
+            "verifications": [
+                {
+                    "id": "VER-FIRST",
+                    "verifies": ["SPEC-FIRST"],
+                    "method": "First method",
+                    "criteria": ["First criterion"],
+                },
+                {
+                    "id": "VER-SECOND",
+                    "verifies": ["BKS-SECOND"],
+                    "method": "Second method",
+                    "criteria": ["Second criterion"],
+                },
+            ],
+        },
+        "verification": {
+            "source_sha": SHA,
+            "source_clean": True,
+            "exploratory": False,
+            "tests": [
+                {
+                    "id": "TEST-MATCHING",
+                    "verifies": ["VER-FIRST", "VER-SECOND"],
+                    "cases": [_case("test_matching", ARTIFACT)],
+                },
+                {
+                    "id": "TEST-UNRELATED",
+                    "verifies": ["VER-SECOND", "VER-UNRELATED"],
+                    "cases": [
+                        _case("test_unrelated", "https://example.invalid/other.sc")
+                    ],
+                },
+            ],
+        },
+    }
+
+
+def _case(node: str, link: str) -> dict:
+    return {
+        "nodeid": node,
+        "status": "passed",
+        "native": True,
+        "artifacts": [{"link": link}, {"link": link}],
+    }
