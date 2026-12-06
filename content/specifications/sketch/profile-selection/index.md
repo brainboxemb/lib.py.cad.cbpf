@@ -36,9 +36,9 @@ with Sketch("Hole grid", plane=plate.face(Faces.TOP)) as sketch:
 model = plate - sketch.extrude(through_all=True, profiles=grid.select([(0, 0), (8, 6)]))
 ```
 
-[Native model](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ff3b44478c9b692ded51fae48c115971cee87bb1/step0107/examples/profile_grid_select/model.sc) · [Geometry verification](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ff3b44478c9b692ded51fae48c115971cee87bb1/step0107/examples/profile_grid_select/verification.json) · [Saved-edit trace](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ff3b44478c9b692ded51fae48c115971cee87bb1/step0107/examples/profile_grid_select/reopen-session.json)
+[Native model](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/20bfb34b77b02224e09c497ce34bedfce57f6b5f/step0107/examples/profile_grid_select/model.sc) · [Geometry verification](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/20bfb34b77b02224e09c497ce34bedfce57f6b5f/step0107/examples/profile_grid_select/verification.json) · [Saved-edit trace](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/20bfb34b77b02224e09c497ce34bedfce57f6b5f/step0107/examples/profile_grid_select/reopen-session.json)
 
-![Native model preview](https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/ff3b44478c9b692ded51fae48c115971cee87bb1/step0107/examples/profile_grid_select/preview.png)
+![Native model preview](https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/20bfb34b77b02224e09c497ce34bedfce57f6b5f/step0107/examples/profile_grid_select/preview.png)
 
 ## Expected behavior
 
@@ -57,7 +57,7 @@ model = plate - sketch.extrude(through_all=True, profiles=grid.select([(0, 0), (
 
 Snapshot: **step0107**
 
-Qualified source: `03978635394232af0fe924f7ffd95c4c0b4edfb7`
+Qualified source: `a79f14bc93f661f7b81bafb50069422d151c8240`
 
 Qualification: **passed**
 
@@ -140,10 +140,10 @@ model = plate - sketch.extrude(through_all=True, profiles=grid.select([(0, 0), (
 | SolidCraft | observed |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ff3b44478c9b692ded51fae48c115971cee87bb1/step0107/examples/profile_grid_select/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ff3b44478c9b692ded51fae48c115971cee87bb1/step0107/examples/profile_grid_select/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ff3b44478c9b692ded51fae48c115971cee87bb1/step0107/examples/profile_grid_select/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ff3b44478c9b692ded51fae48c115971cee87bb1/step0107/api-examples/sketch.select/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/20bfb34b77b02224e09c497ce34bedfce57f6b5f/step0107/examples/profile_grid_select/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/20bfb34b77b02224e09c497ce34bedfce57f6b5f/step0107/examples/profile_grid_select/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/20bfb34b77b02224e09c497ce34bedfce57f6b5f/step0107/examples/profile_grid_select/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/20bfb34b77b02224e09c497ce34bedfce57f6b5f/step0107/api-examples/sketch.select/1.json)
 
 #### exclude {#sketch-exclude}
 
@@ -224,10 +224,10 @@ model = plate - sketch.extrude(
 | SolidCraft | observed |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ff3b44478c9b692ded51fae48c115971cee87bb1/step0107/examples/profile_grid_exclude/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ff3b44478c9b692ded51fae48c115971cee87bb1/step0107/examples/profile_grid_exclude/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ff3b44478c9b692ded51fae48c115971cee87bb1/step0107/examples/profile_grid_exclude/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ff3b44478c9b692ded51fae48c115971cee87bb1/step0107/api-examples/sketch.exclude/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/20bfb34b77b02224e09c497ce34bedfce57f6b5f/step0107/examples/profile_grid_exclude/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/20bfb34b77b02224e09c497ce34bedfce57f6b5f/step0107/examples/profile_grid_exclude/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/20bfb34b77b02224e09c497ce34bedfce57f6b5f/step0107/examples/profile_grid_exclude/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/20bfb34b77b02224e09c497ce34bedfce57f6b5f/step0107/api-examples/sketch.exclude/1.json)
 
 ### Features
 
@@ -412,17 +412,17 @@ model = sketch.extrude(10, profiles=[(-20, 0), (0, 0)])
 | SolidCraft | not verified |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ff3b44478c9b692ded51fae48c115971cee87bb1/step0107/examples/face_through/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ff3b44478c9b692ded51fae48c115971cee87bb1/step0107/examples/face_through/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ff3b44478c9b692ded51fae48c115971cee87bb1/step0107/examples/face_through/verification.json)
-- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ff3b44478c9b692ded51fae48c115971cee87bb1/step0107/examples/stub_face_through/execution.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ff3b44478c9b692ded51fae48c115971cee87bb1/step0107/api-examples/features.extrude-sketch/1.json)
-- [Example 2 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ff3b44478c9b692ded51fae48c115971cee87bb1/step0107/api-examples/features.extrude-sketch/2.json)
-- [Example 3 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ff3b44478c9b692ded51fae48c115971cee87bb1/step0107/api-examples/features.extrude-sketch/3.json)
-- [Example 4 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ff3b44478c9b692ded51fae48c115971cee87bb1/step0107/api-examples/features.extrude-sketch/4.json)
-- [Example 5 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ff3b44478c9b692ded51fae48c115971cee87bb1/step0107/api-examples/features.extrude-sketch/5.json)
-- [Example 6 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ff3b44478c9b692ded51fae48c115971cee87bb1/step0107/api-examples/features.extrude-sketch/6.json)
-- [Example 7 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ff3b44478c9b692ded51fae48c115971cee87bb1/step0107/api-examples/features.extrude-sketch/7.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/20bfb34b77b02224e09c497ce34bedfce57f6b5f/step0107/examples/face_through/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/20bfb34b77b02224e09c497ce34bedfce57f6b5f/step0107/examples/face_through/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/20bfb34b77b02224e09c497ce34bedfce57f6b5f/step0107/examples/face_through/verification.json)
+- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/20bfb34b77b02224e09c497ce34bedfce57f6b5f/step0107/examples/stub_face_through/execution.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/20bfb34b77b02224e09c497ce34bedfce57f6b5f/step0107/api-examples/features.extrude-sketch/1.json)
+- [Example 2 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/20bfb34b77b02224e09c497ce34bedfce57f6b5f/step0107/api-examples/features.extrude-sketch/2.json)
+- [Example 3 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/20bfb34b77b02224e09c497ce34bedfce57f6b5f/step0107/api-examples/features.extrude-sketch/3.json)
+- [Example 4 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/20bfb34b77b02224e09c497ce34bedfce57f6b5f/step0107/api-examples/features.extrude-sketch/4.json)
+- [Example 5 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/20bfb34b77b02224e09c497ce34bedfce57f6b5f/step0107/api-examples/features.extrude-sketch/5.json)
+- [Example 6 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/20bfb34b77b02224e09c497ce34bedfce57f6b5f/step0107/api-examples/features.extrude-sketch/6.json)
+- [Example 7 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/20bfb34b77b02224e09c497ce34bedfce57f6b5f/step0107/api-examples/features.extrude-sketch/7.json)
 
 
 {{< /forge-details >}}
@@ -449,7 +449,7 @@ Realizes: [`SPEC-PROFSEL-GRID`](#spec-profsel-grid), [`SPEC-PROFSEL-EDIT`](#spec
 
 Snapshot: **step0107** · Qualification: **passed**
 
-Qualified source: `03978635394232af0fe924f7ffd95c4c0b4edfb7`
+Qualified source: `a79f14bc93f661f7b81bafb50069422d151c8240`
 
 Expand a check to see its acceptance criteria, test implementation and observed cases. A declared test is not evidence that it passed or that its assertions are sufficient.
 
@@ -471,11 +471,11 @@ Verifies: [`BKS-SC-PROFSEL-POINT`](#bks-sc-profsel-point)
 
 Owner: unit.legacy
 
-Test: **[TEST-PROFSEL-POINT-WIRE](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/03978635394232af0fe924f7ffd95c4c0b4edfb7/tests/unit/test_profile_selection.py#L8)**
+Test: **[TEST-PROFSEL-POINT-WIRE](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a79f14bc93f661f7b81bafb50069422d151c8240/tests/unit/test_profile_selection.py#L8)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/test_profile_selection.py::test_point_selection | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ff3b44478c9b692ded51fae48c115971cee87bb1/step0107/tests/unit.xml) |
+| tests/unit/test_profile_selection.py::test_point_selection | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/20bfb34b77b02224e09c497ce34bedfce57f6b5f/step0107/tests/unit.xml) |
 
 {{< /forge-record >}}
 
@@ -493,14 +493,14 @@ Verifies: [`SPEC-PROFSEL-VALIDATION`](#spec-profsel-validation)
 
 Owner: unit.legacy
 
-Test: **[TEST-PROFSEL-INVALID-POINTS](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/03978635394232af0fe924f7ffd95c4c0b4edfb7/tests/unit/test_profile_selection.py#L22)**
+Test: **[TEST-PROFSEL-INVALID-POINTS](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a79f14bc93f661f7b81bafb50069422d151c8240/tests/unit/test_profile_selection.py#L22)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/test_profile_selection.py::test_invalid_points&#91;points0&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ff3b44478c9b692ded51fae48c115971cee87bb1/step0107/tests/unit.xml) |
-| tests/unit/test_profile_selection.py::test_invalid_points&#91;points1&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ff3b44478c9b692ded51fae48c115971cee87bb1/step0107/tests/unit.xml) |
-| tests/unit/test_profile_selection.py::test_invalid_points&#91;points2&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ff3b44478c9b692ded51fae48c115971cee87bb1/step0107/tests/unit.xml) |
-| tests/unit/test_profile_selection.py::test_invalid_points&#91;points3&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ff3b44478c9b692ded51fae48c115971cee87bb1/step0107/tests/unit.xml) |
+| tests/unit/test_profile_selection.py::test_invalid_points&#91;points0&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/20bfb34b77b02224e09c497ce34bedfce57f6b5f/step0107/tests/unit.xml) |
+| tests/unit/test_profile_selection.py::test_invalid_points&#91;points1&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/20bfb34b77b02224e09c497ce34bedfce57f6b5f/step0107/tests/unit.xml) |
+| tests/unit/test_profile_selection.py::test_invalid_points&#91;points2&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/20bfb34b77b02224e09c497ce34bedfce57f6b5f/step0107/tests/unit.xml) |
+| tests/unit/test_profile_selection.py::test_invalid_points&#91;points3&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/20bfb34b77b02224e09c497ce34bedfce57f6b5f/step0107/tests/unit.xml) |
 
 {{< /forge-record >}}
 
@@ -518,11 +518,11 @@ Verifies: [`SPEC-PROFSEL-GRID`](#spec-profsel-grid)
 
 Owner: unit.legacy
 
-Test: **[TEST-PROFSEL-GRID-INTENT](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/03978635394232af0fe924f7ffd95c4c0b4edfb7/tests/unit/test_profile_selection.py#L30)**
+Test: **[TEST-PROFSEL-GRID-INTENT](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a79f14bc93f661f7b81bafb50069422d151c8240/tests/unit/test_profile_selection.py#L30)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/test_profile_selection.py::test_pattern_subset_and_complement | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ff3b44478c9b692ded51fae48c115971cee87bb1/step0107/tests/unit.xml) |
+| tests/unit/test_profile_selection.py::test_pattern_subset_and_complement | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/20bfb34b77b02224e09c497ce34bedfce57f6b5f/step0107/tests/unit.xml) |
 
 {{< /forge-record >}}
 
@@ -540,11 +540,11 @@ Verifies: [`SPEC-PROFSEL-VALIDATION`](#spec-profsel-validation)
 
 Owner: unit.legacy
 
-Test: **[TEST-PROFSEL-FOREIGN-GRID](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/03978635394232af0fe924f7ffd95c4c0b4edfb7/tests/unit/test_profile_selection.py#L43)**
+Test: **[TEST-PROFSEL-FOREIGN-GRID](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a79f14bc93f661f7b81bafb50069422d151c8240/tests/unit/test_profile_selection.py#L43)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/test_profile_selection.py::test_other_sketch_is_rejected | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ff3b44478c9b692ded51fae48c115971cee87bb1/step0107/tests/unit.xml) |
+| tests/unit/test_profile_selection.py::test_other_sketch_is_rejected | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/20bfb34b77b02224e09c497ce34bedfce57f6b5f/step0107/tests/unit.xml) |
 
 {{< /forge-record >}}
 
@@ -562,12 +562,12 @@ Verifies: [`SPEC-PROFSEL-GRID`](#spec-profsel-grid), [`SPEC-PROFSEL-EDIT`](#spec
 
 Owner: native.legacy
 
-Test: **[TEST-PROFSEL-NATIVE-GRID-COUNT](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/03978635394232af0fe924f7ffd95c4c0b4edfb7/tests/native_legacy/test_profile_selection_native.py#L21)**
+Test: **[TEST-PROFSEL-NATIVE-GRID-COUNT](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a79f14bc93f661f7b81bafb50069422d151c8240/tests/native_legacy/test_profile_selection_native.py#L21)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/native_legacy/test_profile_selection_native.py::test_grid_selection&#91;exclude-61&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ff3b44478c9b692ded51fae48c115971cee87bb1/step0107/native-workers/worker-2/tests/backend.xml) |
-| tests/native_legacy/test_profile_selection_native.py::test_grid_selection&#91;select-2&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ff3b44478c9b692ded51fae48c115971cee87bb1/step0107/native-workers/worker-2/tests/backend.xml) |
+| tests/native_legacy/test_profile_selection_native.py::test_grid_selection&#91;exclude-61&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/20bfb34b77b02224e09c497ce34bedfce57f6b5f/step0107/native-workers/worker-2/tests/backend.xml) |
+| tests/native_legacy/test_profile_selection_native.py::test_grid_selection&#91;select-2&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/20bfb34b77b02224e09c497ce34bedfce57f6b5f/step0107/native-workers/worker-2/tests/backend.xml) |
 
 {{< /forge-record >}}
 
@@ -585,13 +585,13 @@ Verifies: [`SPEC-PROFSEL-POINT`](#spec-profsel-point), [`BKS-SC-PROFSEL-POINT`](
 
 Owner: native.legacy
 
-Test: **[TEST-PROFSEL-NATIVE-NESTED-POINTS](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/03978635394232af0fe924f7ffd95c4c0b4edfb7/tests/native_legacy/test_profile_selection_native.py#L75)**
+Test: **[TEST-PROFSEL-NATIVE-NESTED-POINTS](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a79f14bc93f661f7b81bafb50069422d151c8240/tests/native_legacy/test_profile_selection_native.py#L75)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/native_legacy/test_profile_selection_native.py::test_exact_nested_points&#91;both&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ff3b44478c9b692ded51fae48c115971cee87bb1/step0107/native-workers/worker-2/tests/backend.xml) |
-| tests/native_legacy/test_profile_selection_native.py::test_exact_nested_points&#91;inside&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ff3b44478c9b692ded51fae48c115971cee87bb1/step0107/native-workers/worker-2/tests/backend.xml) |
-| tests/native_legacy/test_profile_selection_native.py::test_exact_nested_points&#91;outside&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ff3b44478c9b692ded51fae48c115971cee87bb1/step0107/native-workers/worker-2/tests/backend.xml) |
+| tests/native_legacy/test_profile_selection_native.py::test_exact_nested_points&#91;both&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/20bfb34b77b02224e09c497ce34bedfce57f6b5f/step0107/native-workers/worker-2/tests/backend.xml) |
+| tests/native_legacy/test_profile_selection_native.py::test_exact_nested_points&#91;inside&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/20bfb34b77b02224e09c497ce34bedfce57f6b5f/step0107/native-workers/worker-2/tests/backend.xml) |
+| tests/native_legacy/test_profile_selection_native.py::test_exact_nested_points&#91;outside&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/20bfb34b77b02224e09c497ce34bedfce57f6b5f/step0107/native-workers/worker-2/tests/backend.xml) |
 
 {{< /forge-record >}}
 
@@ -609,17 +609,17 @@ Verifies: [`SPEC-PROFSEL-VALIDATION`](#spec-profsel-validation)
 
 Owner: unit.frontend
 
-Test: **[TEST-PROFSEL-INVALID-GRID](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/03978635394232af0fe924f7ffd95c4c0b4edfb7/tests/unit/frontend/test_profile_selection_validation.py#L30)**
+Test: **[TEST-PROFSEL-INVALID-GRID](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a79f14bc93f661f7b81bafb50069422d151c8240/tests/unit/frontend/test_profile_selection_validation.py#L30)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/frontend/test_profile_selection_validation.py::test_invalid_grid_selection&#91;boolean-index&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ff3b44478c9b692ded51fae48c115971cee87bb1/step0107/tests/unit.xml) |
-| tests/unit/frontend/test_profile_selection_validation.py::test_invalid_grid_selection&#91;duplicate&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ff3b44478c9b692ded51fae48c115971cee87bb1/step0107/tests/unit.xml) |
-| tests/unit/frontend/test_profile_selection_validation.py::test_invalid_grid_selection&#91;empty-complement&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ff3b44478c9b692ded51fae48c115971cee87bb1/step0107/tests/unit.xml) |
-| tests/unit/frontend/test_profile_selection_validation.py::test_invalid_grid_selection&#91;empty-request&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ff3b44478c9b692ded51fae48c115971cee87bb1/step0107/tests/unit.xml) |
-| tests/unit/frontend/test_profile_selection_validation.py::test_invalid_grid_selection&#91;negative&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ff3b44478c9b692ded51fae48c115971cee87bb1/step0107/tests/unit.xml) |
-| tests/unit/frontend/test_profile_selection_validation.py::test_invalid_grid_selection&#91;out-of-range&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ff3b44478c9b692ded51fae48c115971cee87bb1/step0107/tests/unit.xml) |
-| tests/unit/frontend/test_profile_selection_validation.py::test_invalid_grid_selection&#91;suppressed&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ff3b44478c9b692ded51fae48c115971cee87bb1/step0107/tests/unit.xml) |
+| tests/unit/frontend/test_profile_selection_validation.py::test_invalid_grid_selection&#91;boolean-index&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/20bfb34b77b02224e09c497ce34bedfce57f6b5f/step0107/tests/unit.xml) |
+| tests/unit/frontend/test_profile_selection_validation.py::test_invalid_grid_selection&#91;duplicate&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/20bfb34b77b02224e09c497ce34bedfce57f6b5f/step0107/tests/unit.xml) |
+| tests/unit/frontend/test_profile_selection_validation.py::test_invalid_grid_selection&#91;empty-complement&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/20bfb34b77b02224e09c497ce34bedfce57f6b5f/step0107/tests/unit.xml) |
+| tests/unit/frontend/test_profile_selection_validation.py::test_invalid_grid_selection&#91;empty-request&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/20bfb34b77b02224e09c497ce34bedfce57f6b5f/step0107/tests/unit.xml) |
+| tests/unit/frontend/test_profile_selection_validation.py::test_invalid_grid_selection&#91;negative&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/20bfb34b77b02224e09c497ce34bedfce57f6b5f/step0107/tests/unit.xml) |
+| tests/unit/frontend/test_profile_selection_validation.py::test_invalid_grid_selection&#91;out-of-range&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/20bfb34b77b02224e09c497ce34bedfce57f6b5f/step0107/tests/unit.xml) |
+| tests/unit/frontend/test_profile_selection_validation.py::test_invalid_grid_selection&#91;suppressed&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/20bfb34b77b02224e09c497ce34bedfce57f6b5f/step0107/tests/unit.xml) |
 
 {{< /forge-record >}}
 
@@ -637,11 +637,11 @@ Verifies: [`BKS-SC-PROFSEL-GRID`](#bks-sc-profsel-grid), [`SPEC-PROFSEL-EDIT`](#
 
 Owner: integration.forge
 
-Test: **[TEST-PROFSEL-NATIVE-IDENTITIES](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/03978635394232af0fe924f7ffd95c4c0b4edfb7/tests/integration/forge/test_profile_identity_native.py#L15)**
+Test: **[TEST-PROFSEL-NATIVE-IDENTITIES](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a79f14bc93f661f7b81bafb50069422d151c8240/tests/integration/forge/test_profile_identity_native.py#L15)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/integration/forge/test_profile_identity_native.py::test_fixed_grid_profiles_survive_growth_and_characterize_deletion | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ff3b44478c9b692ded51fae48c115971cee87bb1/step0107/native-workers/worker-3/tests/backend.xml) |
+| tests/integration/forge/test_profile_identity_native.py::test_fixed_grid_profiles_survive_growth_and_characterize_deletion | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/20bfb34b77b02224e09c497ce34bedfce57f6b5f/step0107/native-workers/worker-3/tests/backend.xml) |
 
 {{< /forge-record >}}
 

@@ -26,13 +26,13 @@ Latest published qualification: **[step0107](history/step0107/)**
 
 [Development history](history/)
 
-Qualified source: `03978635394232af0fe924f7ffd95c4c0b4edfb7`
+Qualified source: `a79f14bc93f661f7b81bafb50069422d151c8240`
 
 Lane: **Stable**
 
-Source revision: `03978635394232af0fe924f7ffd95c4c0b4edfb7`
+Source revision: `a79f14bc93f661f7b81bafb50069422d151c8240`
 
-Evidence revision: `ff3b44478c9b692ded51fae48c115971cee87bb1`
+Evidence revision: `20bfb34b77b02224e09c497ce34bedfce57f6b5f`
 
 Only published qualification evidence is shown here. Failed candidate runs remain in GitHub Actions.
 
@@ -44,4 +44,4 @@ Latest source step: **step0107**
 - [Requirements](guide/requirements/)
 - [Architecture](guide/architecture/)
 - [Design Impact](guide/design-impact/)
-- [Development plan](guide/plan/)
+- [Development plan](dev/guide/plan/)
