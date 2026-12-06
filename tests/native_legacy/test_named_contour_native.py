@@ -250,7 +250,77 @@ def _wall_hook_derived_edge_history(mode):
             assert len(modifiers) == 3
             if mode == "named":
                 assert len(modifiers[0].references) == len(world)
+            _verify_wall_hook_edges(backend, modifiers, world, mode)
             forge.save(output / "model.sc")
             return actual.volume_mm3
     finally:
         (output / "session.json").write_text(json.dumps(backend.trace, indent=2))
+
+
+def _verify_wall_hook_edges(backend, modifiers, world, mode):
+    """Match bound edges to the independently authored outline and planes."""
+    observations = _observed_modifier_edges(backend)
+    assert len(observations) == 3
+    if mode == "named":
+        first = observations[0]
+        assert first is not None
+        expected = set()
+        for _, (x, z) in world:
+            matches = [
+                edge["index"]
+                for edge in first
+                if all(
+                    _near(point[0], x) and _near(point[2], z)
+                    for point in (edge["start"], edge["end"])
+                )
+                and all(
+                    _near(actual, wanted)
+                    for actual, wanted in zip(
+                        sorted((edge["start"][1], edge["end"][1])),
+                        (-7.5, 7.5),
+                        strict=True,
+                    )
+                )
+            ]
+            assert len(matches) == 1
+            expected.update(matches)
+        assert set(modifiers[0].references) == expected
+    perimeter = observations[-1]
+    assert perimeter is not None
+    expected = set()
+    for edge in perimeter:
+        points = (edge.get("start"), edge.get("mid"), edge.get("end"))
+        if all(isinstance(point, list) and len(point) == 3 for point in points):
+            if any(
+                all(_near(point[1], y) for point in points) for y in (-7.5, 7.5)
+            ):
+                expected.add(edge["index"])
+    assert expected
+    assert len(modifiers[-1].references) == len(expected)
+    assert set(modifiers[-1].references) == expected
+
+
+def _observed_modifier_edges(backend):
+    """Recover only edge observations since the preceding solid mutation."""
+    requests = set()
+    edges = None
+    observations = []
+    for entry in backend.trace:
+        request = entry.get("request", {})
+        arguments = request.get("params", {}).get("arguments", {})
+        command = arguments.get("command", "")
+        if command == "model.edges":
+            requests.add(request["id"])
+        elif command.startswith("solid."):
+            if command in {"solid.fillet", "solid.chamfer"}:
+                observations.append(edges)
+            edges = None
+        response = entry.get("response", {})
+        if response.get("id") in requests and "result" in response:
+            edges = backend._payload(response["result"])["edges"]
+            requests.remove(response["id"])
+    return observations
+
+
+def _near(actual, expected):
+    return math.isclose(actual, expected, abs_tol=1e-6, rel_tol=0)
