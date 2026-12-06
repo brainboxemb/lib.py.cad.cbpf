@@ -291,9 +291,7 @@ def _verify_wall_hook_edges(backend, modifiers, world, mode):
     for edge in perimeter:
         points = (edge.get("start"), edge.get("mid"), edge.get("end"))
         if all(isinstance(point, list) and len(point) == 3 for point in points):
-            if any(
-                all(_near(point[1], y) for point in points) for y in (-7.5, 7.5)
-            ):
+            if any(all(_near(point[1], y) for point in points) for y in (-7.5, 7.5)):
                 expected.add(edge["index"])
     assert expected
     assert len(modifiers[-1].references) == len(expected)
