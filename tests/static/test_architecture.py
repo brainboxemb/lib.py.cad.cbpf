@@ -1370,6 +1370,7 @@ def test_layer_dependencies() -> None:
             "cbpf.shared.diagnostics",
         },
         "backend/solidcraft/results.py": {
+            "cbpf.backend.solidcraft.commands.cylinder",
             "dataclasses",
             "cbpf.backend.solidcraft.commands",
             "cbpf.backend.solidcraft.commands.align",
@@ -1391,7 +1392,6 @@ def test_layer_dependencies() -> None:
             "cbpf.backend.solidcraft.commands.sheet_metal",
         },
         "backend/solidcraft/backend.py": {
-            "cbpf.backend.solidcraft.commands.cylinder",
             "tempfile",
             "cbpf.backend.solidcraft.drawing",
             "cbpf.backend.solidcraft.results",

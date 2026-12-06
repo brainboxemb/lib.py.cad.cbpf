@@ -7,6 +7,7 @@ from typing import Any
 
 from cbpf.backend.solidcraft.commands import Command, MoveCommand
 from cbpf.backend.solidcraft.commands.align import AlignCommand
+from cbpf.backend.solidcraft.commands.cylinder import CylinderCommand
 from cbpf.backend.solidcraft.commands.edge_modifier import EdgeModifierCommand
 from cbpf.backend.solidcraft.commands.extrude import ExtrudeCommand
 from cbpf.backend.solidcraft.commands.hole import HoleCommand
@@ -63,7 +64,7 @@ def validate_transition(
     dependent: str | None = None,
     named_feature: bool = False,
     join_required: bool = False,
-    sheet_cut: bool = False,
+    sheet_history: bool = False,
 ) -> ValidatedTransition:
     """Validate native body/feature effects without queries or ledger mutation."""
     observed: BodyResponse | None = None
@@ -98,7 +99,13 @@ def validate_transition(
         )
 
     feature: int | None = None
-    if sheet_cut:
+    if sheet_history and (
+        isinstance(command, HoleCommand)
+        or (
+            isinstance(command, (CylinderCommand, ExtrudeCommand))
+            and command.operation == "cut"
+        )
+    ):
         if (
             observed is None
             or target is None

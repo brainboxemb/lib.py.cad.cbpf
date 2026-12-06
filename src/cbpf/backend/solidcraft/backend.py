@@ -30,7 +30,6 @@ from cbpf.backend.solidcraft.commands.component import (
     CreateComponentCommand,
     PlaceOccurrenceCommand,
 )
-from cbpf.backend.solidcraft.commands.cylinder import CylinderCommand
 from cbpf.backend.solidcraft.commands.edge_modifier import EdgeModifierCommand
 from cbpf.backend.solidcraft.commands.extrude import ExtrudeCommand
 from cbpf.backend.solidcraft.commands.hole import HoleCommand, HolePointCommand
@@ -1415,14 +1414,7 @@ class SolidCraftBackend(Backend):
                 dependent=dependent,
                 named_feature=step.named_feature is not None,
                 join_required=bool(join_requests),
-                sheet_cut=sheet_history
-                and (
-                    isinstance(command, HoleCommand)
-                    or (
-                        isinstance(command, (CylinderCommand, ExtrudeCommand))
-                        and command.operation == "cut"
-                    )
-                ),
+                sheet_history=sheet_history,
             )
             identities = transition.identities
             if isinstance(command, SheetPerforateCommand):
