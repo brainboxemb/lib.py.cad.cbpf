@@ -3,10 +3,8 @@
 import json
 import math
 from dataclasses import asdict
-from pathlib import Path
 
 import pytest
-from test_parameters_native import _query, _runtime
 
 from cbpf import (
     CountersinkHole,
@@ -24,9 +22,12 @@ from cbpf.ir.model import ModelIR
 
 
 @pytest.mark.verifies("VER-SC-HOLE-NATIVE-SEATS", id="TEST-SC-HOLE-NATIVE-SEATS")
-def test_native_composed_seat_on_orthogonal_arms():
-    """Use one authored seat on perpendicular arms, with eight saved edits."""
-    output, command = _runtime("hole_composition_seats")
+def test_native_composed_seat_on_orthogonal_arms(native_case, native_query):
+    """Given: A reusable four-hole seat on two perpendicular support arms.
+    When: Apply four seats, reopen the model and edit eight inputs in turn.
+    Then: The receiver, hole directions, bounds, volume and bore centers agree.
+    """
+    output, command = native_case("hole_composition_seats")
     wall = Parameter("wall_mm", 12)
     recess = Parameter("recess_mm", 1)
     head = Parameter("head_d_mm", 10.4)
@@ -74,7 +75,9 @@ def test_native_composed_seat_on_orthogonal_arms():
             assert [h["direction"] for h in holes] == (
                 directions + rotated_directions
             ) * 2
-            _verify_seats(forge, backend, 12, 1, 10.4, 5.4, 0.2, 24, 18, 0)
+            _verify_seats(
+                forge, backend, native_query, 12, 1, 10.4, 5.4, 0.2, 24, 18, 0
+            )
             forge.save(output / "model.sc")
             forge.screenshot(output / "preview.png")
         finally:
@@ -84,9 +87,9 @@ def test_native_composed_seat_on_orthogonal_arms():
     fresh.configure_backend(reopened)
     with fresh:
         try:
-            _query(reopened, "doc.open", {"path": str(output / "model.sc")})
+            native_query(reopened, "doc.open", {"path": str(output / "model.sc")})
             values = [12, 1, 10.4, 5.4, 0.2, 24, 18, 0]
-            _verify_seats(fresh, reopened, *values)
+            _verify_seats(fresh, reopened, native_query, *values)
             edits = (
                 ("wall_mm", 14),
                 ("recess_mm", 1.2),
@@ -98,18 +101,22 @@ def test_native_composed_seat_on_orthogonal_arms():
                 ("bolt_y_mm", 2),
             )
             for index, (name, value) in enumerate(edits):
-                _edit(reopened, name, value)
+                _edit(reopened, native_query, name, value)
                 values[index] = value
-                _verify_seats(fresh, reopened, *values)
+                _verify_seats(fresh, reopened, native_query, *values)
             fresh.save(output / "edited.sc")
         finally:
             _write(output, "reopen-session", reopened.trace)
 
 
 @pytest.mark.verifies("VER-SC-HOLE-PUBLIC-EXAMPLE", id="TEST-SC-HOLE-PUBLIC-EXAMPLE")
-def test_native_hole_composition_documented_example():
-    output, command = _runtime("hole_composition")
-    folder = Path(__file__).resolve().parents[2] / "examples" / "hole_composition"
+def test_native_hole_composition_documented_example(native_case, snapshot_examples):
+    """Given: The executable public example and its expected neutral model.
+    When: Load and execute the example through Forge and save its evidence.
+    Then: Exact IR, two hole positions and analytic plate volume agree.
+    """
+    output, command = native_case("hole_composition")
+    folder = snapshot_examples / "hole_composition"
     forge = Forge()
     backend = SolidCraftBackend(command, workspace=output)
     forge.configure_backend(backend)
@@ -142,7 +149,9 @@ def test_native_hole_composition_documented_example():
     _write(output, "session", backend.trace)
 
 
-def _verify_seats(forge, backend, wall, recess, head, bore, relief, first, spacing, y):
+def _verify_seats(
+    forge, backend, query, wall, recess, head, bore, relief, first, spacing, y
+):
     (body,) = forge.measure()
     assert body.name == "Support" and body.closed
     assert body.minimum == pytest.approx((-wall, -15, -70))
@@ -158,7 +167,7 @@ def _verify_seats(forge, backend, wall, recess, head, bore, relief, first, spaci
     assert body.volume_mm3 == pytest.approx(
         30 * (140 * wall + wall**2) - 4 * removed, abs=1e-4, rel=0
     )
-    faces = _query(backend, "model.faces", {"body": "Support"})["faces"]
+    faces = query(backend, "model.faces", {"body": "Support"})["faces"]
     cylinders = [
         f["cylinder"]
         for f in faces
@@ -170,8 +179,8 @@ def _verify_seats(forge, backend, wall, recess, head, bore, relief, first, spaci
         assert any(c["origin"][1:] == pytest.approx((y, -bolt)) for c in cylinders)
 
 
-def _edit(backend, name, value):
-    changed = _query(backend, "parameters.change", {"name": name, "expression": value})
+def _edit(backend, query, name, value):
+    changed = query(backend, "parameters.change", {"name": name, "expression": value})
     assert changed["errors"] == []
 
 

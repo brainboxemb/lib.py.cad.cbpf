@@ -223,3 +223,20 @@ main:has(.forge-record) > h1 + div { margin-bottom: 1.25rem !important; }
   white-space: nowrap;
   min-width: 6rem;
 }
+
+/* Current documentation breadcrumb: keep the complete hierarchy readable. */
+.forge-breadcrumb {
+  margin: .25rem 0 1rem; font-size: .88rem; color: var(--cad-muted);
+}
+.forge-breadcrumb ol {
+  display: flex; flex-wrap: wrap; gap: .35rem; list-style: none;
+  margin: 0; padding: 0;
+}
+.forge-breadcrumb li { display: inline-flex; gap: .35rem; min-width: 0; }
+.forge-breadcrumb li + li::before { content: "›"; color: var(--cad-muted); }
+.forge-breadcrumb a {
+  color: var(--cad-accent); text-decoration: underline; text-underline-offset: .15em;
+}
+.forge-breadcrumb li[aria-current="page"] {
+  color: var(--cad-ink); font-weight: 600; overflow-wrap: anywhere;
+}

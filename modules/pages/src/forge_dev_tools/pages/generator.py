@@ -220,7 +220,10 @@ class SiteGenerator:
                 if data_root is not None:
                     write_modeling_data(data_root, lane, data)
                 walkthroughs = _modeling_pages(
-                    folder, data, native_specifications=data_root is not None
+                    folder,
+                    data,
+                    native_specifications=data_root is not None,
+                    compact_reference=True,
                 )
                 revision = data.get("source_sha", "")
                 guide_source = self._source.revision(revision) if revision else None
@@ -968,7 +971,11 @@ def _source_prefix(step: str, files: set[str]) -> str:
 
 
 def _modeling_pages(
-    folder: Path, data: dict[str, Any], *, native_specifications: bool = False
+    folder: Path,
+    data: dict[str, Any],
+    *,
+    native_specifications: bool = False,
+    compact_reference: bool = False,
 ) -> bool:
     data = _modeling_presentation(data)
     walkthroughs = False
@@ -999,6 +1006,7 @@ def _modeling_pages(
         if slug not in categories
     ] + links
     geometry = data.get("geometry_types", [])
+    section_heading = "Reference {#modeling-api}" if compact_reference else None
     if geometry:
         links.append("- [Geometry](geometry/)")
         for entry in geometry:
@@ -1014,9 +1022,27 @@ def _modeling_pages(
         _page(
             folder / "api/geometry/_index.md",
             "Geometry",
-            render_reference({**data, "operations": []}),
+            render_reference(
+                {**data, "operations": []}, section_heading=section_heading
+            ),
         )
-    reference = render_reference(data, geometry_path="geometry/")
+    destinations = None
+    if compact_reference:
+        destinations = {
+            op["id"]: (f"{op['categories'][-1]['id']}/#{operation_anchor(op['id'])}")
+            for op in data["operations"]
+        }
+        destinations.update(
+            {
+                f"geometry-{entry['name'].lower()}": (
+                    f"geometry/{entry['name'].lower()}/#geometry-{entry['name'].lower()}"
+                )
+                for entry in geometry
+            }
+        )
+        reference = _compact_api_index(data, destinations)
+    else:
+        reference = render_reference(data, geometry_path="geometry/")
     navigation = "\n".join(["## Categories", "", *links, ""])
     _page(folder / "api/_index.md", "API Reference", navigation + "\n" + reference)
     for key, operations in categories.items():
@@ -1032,7 +1058,10 @@ def _modeling_pages(
                 *children,
                 "",
                 render_reference(
-                    subset, geometry_path=geometry_path, include_geometry=False
+                    subset,
+                    geometry_path=geometry_path,
+                    include_geometry=False,
+                    section_heading=section_heading,
                 ),
             ]
         )
@@ -1049,27 +1078,55 @@ def _modeling_pages(
     _page(
         folder / "cheatsheet/index.md",
         "Cheatsheet",
-        render_cheatsheet(data, "../api/"),
+        render_cheatsheet(data, "../api/", compact_destinations=destinations),
     )
     return walkthroughs
+
+
+def _compact_api_index(data: dict[str, Any], destinations: dict[str, str]) -> str:
+    """Retain old root fragments as direct links, without duplicating details."""
+    lines = [
+        render_reference(
+            {**data, "operations": []},
+            include_geometry=False,
+            section_heading="Operations {#modeling-api}",
+        ),
+        "",
+    ]
+    current = None
+    for op in data["operations"]:
+        category = " / ".join(item["title"] for item in op["categories"])
+        if category != current:
+            lines.extend(["", f"### {_cell(category)}", ""])
+            current = category
+        anchor = operation_anchor(op["id"])
+        marker = f'{{{{< forge-anchor "{anchor}" "" >}}}}'
+        lines.append(f"- {marker} [{_cell(op['name'])}]({destinations[op['id']]})")
+    if geometry := data.get("geometry_types"):
+        lines.extend(["", "### Geometry", ""])
+        for entry in geometry:
+            name = entry["name"]
+            anchor = f"geometry-{name.lower()}"
+            marker = f'{{{{< forge-anchor "{anchor}" "" >}}}}'
+            lines.append(f"- {marker} [{_cell(name)}]({destinations[anchor]})")
+    return "\n".join(lines)
 
 
 def _reader_routes(
     *, walkthroughs: bool, authoring: bool, specifications: bool
 ) -> list[str]:
-    """Route readers by intent, not the directory layout of the sources."""
+    """Expose the reference and cheatsheet before optional documentation."""
     routes = [
-        ("cheatsheet/", "Find an operation", "Browse the compact syntax and examples."),
-        ("api/", "Look up a signature", "Exact parameters, types, defaults and usage."),
+        ("api/", "API Reference", "Exact parameters, types, defaults and usage."),
+        ("cheatsheet/", "Cheatsheet", "Browse the compact syntax and examples."),
     ]
     if walkthroughs:
-        routes.insert(
-            0,
+        routes.append(
             (
                 "modeling-guide/",
                 "Learn by example",
                 "Start with a practical modeling task.",
-            ),
+            )
         )
     if specifications:
         routes.extend(
@@ -1094,7 +1151,7 @@ def _reader_routes(
                 "Read the modeling rules for this published revision.",
             )
         )
-    lines = ["## What do you want to do?", "", "{{< forge-routes >}}", ""]
+    lines = ["## Documentation", "", "{{< forge-routes >}}", ""]
     for route in routes:
         args = " ".join(json.dumps(value, ensure_ascii=False) for value in route)
         lines.extend([f"{{{{< forge-route {args} >}}}}", ""])

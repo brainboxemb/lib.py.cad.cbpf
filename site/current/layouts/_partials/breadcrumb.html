@@ -1,0 +1,11 @@
+{{- $page := .page -}}
+{{- if and (not $page.IsHome) (default .enable $page.Params.breadcrumbs) }}
+<nav aria-label="Breadcrumb" class="forge-breadcrumb">
+  <ol>
+    {{- range $page.Ancestors.Reverse }}
+    <li><a href="{{ .RelPermalink }}">{{ partial "utils/title" . }}</a></li>
+    {{- end }}
+    <li aria-current="page">{{ partial "utils/title" $page }}</li>
+  </ol>
+</nav>
+{{- end }}
