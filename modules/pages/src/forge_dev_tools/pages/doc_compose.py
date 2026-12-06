@@ -10,8 +10,8 @@ import tempfile
 from pathlib import Path, PurePosixPath
 from typing import Any
 
-from forge_dev_tools.pages.git_source import GitSource
 from forge_dev_tools.pages.git_snapshot import remote_refs as snapshot_refs
+from forge_dev_tools.pages.git_source import GitSource
 
 LANES = ("main", "dev", "test")
 REFS = (
