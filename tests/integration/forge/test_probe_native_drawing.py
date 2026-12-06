@@ -6,9 +6,10 @@ import pytest
 def test_observe_native_drawing(native_case, forge_session, native_query):
     """Observe production-style native drawing of one of two occurrences."""
     source = """
-from forge import Box, Component
+from forge import Box, Component, Parameter
+width = Parameter("width_mm", 60)
 with Component("Target") as target:
-    Box(60, 40, 10)
+    Box(width, 40, 10)
 with Component("Other") as other:
     Box(20, 20, 20)
 other.at(x=85)
@@ -36,8 +37,12 @@ model = target + other
                 "sheet": sheet_id,
                 "orientation": "landscape",
                 "documents": {"source": current_source["id"], "component": target.component},
+                "title_block": "compact",
+                "title_block_overrides": {"title": "Target plate"},
             },
         )
+        native_query(backend, "drawing.properties.set", {"values": {"author": "Forge"}})
+        native_query(backend, "drawing.revision.add", {"set": {"revision": "A", "description": "Probe", "hidden": True}})
         standard = native_query(
             backend, "drawing.view.standard", {"sheet": sheet_id, "iso": True, "gap_mm": 20}
         )
@@ -49,6 +54,7 @@ model = target + other
                 "drawing.view.edit",
                 {"view": view, "set": {"source": {"occurrences": [[occurrence]]}}},
             )
+        native_query(backend, "drawing.view.edit", {"view": standard["iso"], "set": {"visual_style": "shaded"}})
         for view in views:
             inspected = native_query(backend, "drawing.view.inspect", {"view": view})
             drawn = [b for b in inspected["bodies"] if b["drawn"]]
@@ -95,9 +101,15 @@ model = target + other
         assert len(reopened["sheets"][0]["views"]) == 4
         _verify_dimension(backend, native_query, dimension)
         native_query(backend, "drawing.close", {})
+        for width in (80, 60):
+            edited = native_query(backend, "parameters.change", {"name": "width_mm", "expression": width})
+            assert edited["errors"] == []
+            native_query(backend, "drawing.open", {"drawing": drawing})
+            _verify_dimension(backend, native_query, dimension, width)
+            native_query(backend, "drawing.close", {})
 
 
-def _verify_dimension(backend, query, dimension):
+def _verify_dimension(backend, query, dimension, width=60):
     measured = query(backend, "drawing.dimension.inspect", {"dimension": dimension})
     assert measured["status"] == "ok"
-    assert measured["value"] == pytest.approx(60)
+    assert measured["value"] == pytest.approx(width)
