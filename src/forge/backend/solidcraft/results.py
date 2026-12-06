@@ -245,9 +245,8 @@ def validate_sheet_perforation(
         ("diameter", "pitch", "margin"), command.expected, strict=True
     ):
         value = field.get(key)
-        if (
-            type(value) not in (int, float)
-            or not math.isclose(value, expected, rel_tol=1e-8, abs_tol=1e-8)
+        if type(value) not in (int, float) or not math.isclose(
+            value, expected, rel_tol=1e-8, abs_tol=1e-8
         ):
             raise _invalid("Native perforation dimensions mismatch.")
     count = field.get("count")
@@ -257,8 +256,10 @@ def validate_sheet_perforation(
         or count < 0
         or type(area) not in (int, float)
         or not math.isclose(
-            area, count * math.pi * (command.expected[0] / 2) ** 2,
-            rel_tol=1e-8, abs_tol=1e-8,
+            area,
+            count * math.pi * (command.expected[0] / 2) ** 2,
+            rel_tol=1e-8,
+            abs_tol=1e-8,
         )
     ):
         raise _invalid("Invalid native perforation count or open area.")

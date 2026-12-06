@@ -206,9 +206,7 @@ class SheetPathFlangeCommand(Command):
     sketch: int | None = None
     curves: tuple[str, ...] = ()
 
-    def bind(
-        self, target: str | None, tool: str | None
-    ) -> "SheetPathFlangeCommand":
+    def bind(self, target: str | None, tool: str | None) -> "SheetPathFlangeCommand":
         """Bind exactly one live sheet receiver."""
         if target is None or tool is not None:
             raise ValueError("Expected one path flange target.")

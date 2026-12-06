@@ -56,7 +56,11 @@ def test_documented_sheet_continuation(
     "VER-SC-SHEET-ADDITIONAL-EXAMPLE", id="TEST-SC-SHEET-ADDITIONAL-EXAMPLE"
 )
 def test_documented_additional_sheet_continuation(
-    case, native_case, forge_session, native_query, snapshot_examples,
+    case,
+    native_case,
+    forge_session,
+    native_query,
+    snapshot_examples,
     write_model_evidence,
 ):
     """Given: A canonical sheet example and independent expected intent.
@@ -85,7 +89,9 @@ def test_documented_additional_sheet_continuation(
             assert body.volume_mm3 == pytest.approx(4800 - 30 * math.pi * 2.5**2)
             assert body.minimum == pytest.approx((-30, -20, 0), abs=1e-4)
             assert body.maximum == pytest.approx((30, 20, 2), abs=1e-4)
-            assert len(native_query(backend, "model.faces", {"body": name})["faces"]) == 6
+            assert (
+                len(native_query(backend, "model.faces", {"body": name})["faces"]) == 6
+            )
         else:
             hem = case == "sheet_hem"
             developed = 88 + 3 * math.pi if hem else 82 + 2 * math.pi
@@ -94,7 +100,9 @@ def test_documented_additional_sheet_continuation(
             (bend,) = flat["bends"]
             assert abs(bend["angle_deg"]) == pytest.approx(180 if hem else 90)
             assert bend["radius"] == pytest.approx(2 if hem else 3)
-            assert bend["allowance"] == pytest.approx(3 * math.pi if hem else 2 * math.pi)
+            assert bend["allowance"] == pytest.approx(
+                3 * math.pi if hem else 2 * math.pi
+            )
         forge.save(output / "model.sc")
         forge.screenshot(output / "preview.png")
         write_model_evidence(output, model, result, body, backend)

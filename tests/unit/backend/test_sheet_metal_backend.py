@@ -335,8 +335,11 @@ def test_new_sheet_commands_preserve_receiver_and_defaults():
     assert command.bind_sketch(19, ("actual-line",)).to_dict() == {
         "command": "sheet.path_flange",
         "params": {
-            "body": "Sheet", "edge": [40, 0, 2], "radius": 3,
-            "sketch": 19, "curves": ["actual-line"],
+            "body": "Sheet",
+            "edge": [40, 0, 2],
+            "radius": 3,
+            "sketch": 19,
+            "curves": ["actual-line"],
         },
     }
     assert plan[3].command.bind("Sheet", None).to_dict() == {
@@ -360,8 +363,8 @@ def test_perforation_requires_metadata_only_effect_and_new_field():
         )
     )
     root = ShapeIR(SheetPerforateIR(sheet, 5, 10, pattern="square"))
-    command = ShapeTranslator().translate(ModelIR((root,)))[1].command.bind(
-        "Sheet", None
+    command = (
+        ShapeTranslator().translate(ModelIR((root,)))[1].command.bind("Sheet", None)
     )
     observed = {
         "bodies": ["Sheet"],

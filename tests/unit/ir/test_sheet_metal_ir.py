@@ -127,6 +127,7 @@ def test_sheet_edge_flange_requires_fixed_xyz(edges):
     with pytest.raises(ForgeError):
         SheetEdgeFlangeIR(blank, edges, 20)
 
+
 def test_sheet_additional_continuations_keep_scalar_roles():
     """Given: A typed blank and separate manufacturing parameters.
     When: Author hem and perforation operations.

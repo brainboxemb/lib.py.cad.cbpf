@@ -144,6 +144,7 @@ def test_fold_rejects_non_sheet_and_unfinished_line():
                 sheet.fold(line=line)
             assert tuple(roots.values()) == (sheet,)
 
+
 def test_sheet_hem_and_perforation_keep_exact_source():
     """Given: A sheet and editable hem length and hole pitch.
     When: Author a hem followed by manufacturing perforation.

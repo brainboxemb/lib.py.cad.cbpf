@@ -252,9 +252,7 @@ class SheetHemIR(SourceOperationIR):
             self, "length", positive_scalar_dimension(self.length, "length")
         )
         if self.gap is not None:
-            object.__setattr__(
-                self, "gap", positive_scalar_dimension(self.gap, "gap")
-            )
+            object.__setattr__(self, "gap", positive_scalar_dimension(self.gap, "gap"))
         if not isinstance(self.flip, bool):
             raise _invalid("Expected boolean hem orientation.")
 

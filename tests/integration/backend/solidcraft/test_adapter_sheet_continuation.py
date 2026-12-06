@@ -268,14 +268,20 @@ def test_adapter_path_flange_saved_edits(native_case, native_session, native_que
         open_chain=OpenChainIR(((40, 2), (40, endpoint)), (LineSegmentIR("path1"),)),
     )
     model = ModelIR(
-        (ShapeIR(SheetPathFlangeIR(_blank(40), (40, 0, 2), path, radius), name="Sheet"),)
+        (
+            ShapeIR(
+                SheetPathFlangeIR(_blank(40), (40, 0, 2), path, radius), name="Sheet"
+            ),
+        )
     )
     design = output / "model.sc"
     with native_session(output, command) as backend:
         backend.execute(model)
         commands = [c.to_dict() for c in backend.last_commands]
         assert sum(c["command"] == "sheet.manage_rules" for c in commands) == 1
-        (flange,) = [c["params"] for c in commands if c["command"] == "sheet.path_flange"]
+        (flange,) = [
+            c["params"] for c in commands if c["command"] == "sheet.path_flange"
+        ]
         assert flange["body"] == "Sheet"
         assert flange["edge"] == [40, 0, 2]
         assert flange["radius"] == "radius_mm"
@@ -293,9 +299,7 @@ def test_adapter_path_flange_saved_edits(native_case, native_session, native_que
         _verify_path_flange(backend, native_query, 12, 3)
 
 
-@pytest.mark.verifies(
-    "VER-SC-SHEET-PERFORATE-EDIT", id="TEST-SC-SHEET-PERFORATE-EDIT"
-)
+@pytest.mark.verifies("VER-SC-SHEET-PERFORATE-EDIT", id="TEST-SC-SHEET-PERFORATE-EDIT")
 def test_adapter_perforate_saved_edits(native_case, native_session, native_query):
     """Given: A flat rectangular sheet and an editable round-hole field.
     When: Annotate perforation and change saved diameter, pitch and margin.
@@ -353,8 +357,14 @@ def _verify_hem(backend, query, length, gap):
     allowance = math.pi * (radius + 1)
     developed = 80 + length - outer + allowance
     _verify_additional_bend(
-        backend, query, developed, radius, 180, allowance,
-        (-40, -20, -gap - 2), (40 + outer, 20, 2),
+        backend,
+        query,
+        developed,
+        radius,
+        180,
+        allowance,
+        (-40, -20, -gap - 2),
+        (40 + outer, 20, 2),
     )
 
 
@@ -362,8 +372,14 @@ def _verify_path_flange(backend, query, length, radius):
     allowance = math.pi / 2 * (radius + 1)
     developed = 80 + length - 2 * (radius + 2) + allowance
     _verify_additional_bend(
-        backend, query, developed, radius, 90, allowance,
-        (-40, -20, 2 - length), (40, 20, 2),
+        backend,
+        query,
+        developed,
+        radius,
+        90,
+        allowance,
+        (-40, -20, 2 - length),
+        (40, 20, 2),
     )
 
 

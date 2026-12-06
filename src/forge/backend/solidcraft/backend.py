@@ -871,7 +871,9 @@ class SolidCraftBackend(Backend):
                 sketches.append(sketch_id)
                 if isinstance(command, SheetFoldCommand):
                     if len(boundaries[0]) != 1:
-                        raise self._invalid("Expected one observed straight fold curve.")
+                        raise self._invalid(
+                            "Expected one observed straight fold curve."
+                        )
                     command = command.bind_sketch(sketch_id, boundaries[0][0])
                 else:
                     command = command.bind_sketch(sketch_id, boundaries[0])
