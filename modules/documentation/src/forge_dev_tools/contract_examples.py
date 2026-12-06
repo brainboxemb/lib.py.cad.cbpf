@@ -7,6 +7,7 @@ import tempfile
 from pathlib import Path
 from typing import Any
 
+from forge_dev_tools.layout import package_name
 from forge_dev_tools.modeling_api import load_contract
 
 
@@ -24,7 +25,7 @@ def main() -> None:
         f"{int(bool(sources))} Python build jobs",
         flush=True,
     )
-    observed = _execute_batch(python, sources) if sources else []
+    observed = _execute_batch(python, sources, package_name(step)) if sources else []
     results = dict(zip(sources, observed, strict=True))
     for operation, index, example in cases:
         actual = results[example["code"]]
@@ -36,13 +37,16 @@ def main() -> None:
         print(f"PASS {operation} / {example['name']}")
 
 
-def _execute_batch(python: str, sources: list[str]) -> list[dict[str, Any]]:
+def _execute_batch(
+    python: str, sources: list[str], namespace: str
+) -> list[dict[str, Any]]:
     """Submit one manifest to the clean interpreter, without installing tooling."""
     worker = Path(__file__).with_name("contract_example_worker.py").resolve()
     with tempfile.TemporaryDirectory() as directory:
         manifest = Path(directory) / "build-job.json"
         manifest.write_text(
-            json.dumps({"schema": 1, "sources": sources}), encoding="utf-8"
+            json.dumps({"schema": 1, "sources": sources, "package": namespace}),
+            encoding="utf-8",
         )
         result = subprocess.run(
             [python, "-I", str(worker), str(manifest)],

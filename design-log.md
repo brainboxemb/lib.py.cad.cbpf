@@ -1,9 +1,7 @@
 # Step0107 — CBPF identity migration
 
-Change 0223 / #526. S106 is the accepted baseline. No new modeling behavior; public distribution, import and CLI become cbpf. Production scpf remains unchanged. Preserve historical forge snapshots and logical contract/test IDs. Drawing follows this migration. Qualification and consumer integration remain pending.
+Candidate #526 / Change 0223. Accepted S106 source `4e1777810c4a606999a78c7e9c0fe58d9a4865d6`, permanent primary passed, immutable snapshot/step0106. Production parity baseline remains `538faa7e999b5b40c111d1a7c105bbceb15c7ce5`; production scpf is not changed.
 
-## Prior step design context
+The intended public change is the distribution/import/CLI identity `cbpf` and repository `brainboxemb/lib.py.cad.cbpf`. All S106 modeling behavior, logical specifications/tests, neutral IR, backend commands, saved edits and native artifacts are retained. Historical snapshots use their original `forge` package; documentation and example tooling resolve the namespace from the selected snapshot, not from whichever package happens to be installed in the host interpreter.
 
-# Step0106 — native hem, path flange and perforate parity
-
-Candidate #413 / Change 0222; accepted S105 c06504385, permanent run 47580997550 and immutable snapshot/step0105 6cedb1d2 exact tree verified. Pinned production 538faa7e; native 0.54.1 describe d142120e. Preserve Shape.hem, Shape.path_flange and Shape.perforate public signatures, optional defaults and fixed XYZ picks. Reuse typed source operations and exact receiver/owned sketch lifecycle. Native path limit and pitch > diameter are explicit backend preflight. Perforation annotation uses a command-specific metadata-only transition with exact field feature identity and independent dimensions, not a relaxed geometric modifier or synthetic hole. Saved edits and canonical examples are separate qualification obligations. General sheet compositions, physical cut:model, new Manufacturing & Export and unfold/refold contracts are deferred. Next consumer priority is native Drawing (#522), only after this step is accepted and archived. No production changes.
+No new geometry, drawing, runtime protocol or consumer migration feature is included. The old import is not provided as an active compatibility package. Internal tool package names and the existing Forge engine class stay unchanged. Remaining production gaps from S106 remain deferred. Drawing (#522) is proposed S108 after accepted S107. Stable promotion and first release remain separately reviewed. Qualification pending.

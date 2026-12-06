@@ -9,7 +9,6 @@ import sys
 import tempfile
 from contextlib import redirect_stdout
 from importlib import import_module
-from importlib.util import find_spec
 from pathlib import Path
 from typing import Any
 
@@ -20,18 +19,18 @@ def main() -> None:
     if (
         not isinstance(manifest, dict)
         or manifest.get("schema") != 1
+        or manifest.get("package") not in ("forge", "cbpf")
         or not isinstance(manifest.get("sources"), list)
         or any(not isinstance(code, str) for code in manifest["sources"])
     ):
         raise ValueError("Invalid API example build job")
     with redirect_stdout(sys.stderr):
-        results = execute(manifest["sources"])
+        results = execute(manifest["sources"], manifest["package"])
     print(json.dumps({"schema": 1, "results": results}, default=str))
 
 
-def execute(sources: list[str]) -> list[dict[str, Any]]:
+def execute(sources: list[str], namespace: str) -> list[dict[str, Any]]:
     """Compile each source with a new Forge instance and fresh model directory."""
-    namespace = "cbpf" if find_spec("cbpf") is not None else "forge"
     factory = import_module(f"{namespace}.forge").Forge
     results = []
     for index, code in enumerate(sources):

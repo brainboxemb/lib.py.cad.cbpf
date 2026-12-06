@@ -2,7 +2,7 @@
 
 A lightweight, kernel-less Python library for parametric CAD. Author PythonSCAD-style models with a backend-independent modeling API and execute them through external CAD backends. SolidCraft is the qualified backend; MitCAD is experimental. This project remains independent of production Forge (`scpf`).
 
-**Migration in progress (#526):** this branch adopts the `cbpf` distribution, import and CLI. Stable release qualification is separate.
+The active S107 source adopts the `cbpf` distribution, import and CLI. See [#526](https://github.com/brainboxemb/lib.py.cad.cbpf/issues/526) for migration qualification. Stable release promotion is separate.
 
 Library developers start with the [developer workflow](docs/dhf/architecture/development.md), and new developers read the [fundamentals](docs/dhf/architecture/fundamentals.md) first.
 Start with the [documentation map](docs/README.md). It distinguishes controlled DHF documentation from working notes. The public API remains canonical at [api/](api/).
