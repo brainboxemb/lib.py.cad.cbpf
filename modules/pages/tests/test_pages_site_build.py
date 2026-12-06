@@ -107,7 +107,13 @@ def test_search_audit_rejects_non_current_routes(tmp_path: Path) -> None:
 @pytest.mark.parametrize("lane", ["main", "dev", "test"])
 def test_lane_configuration_has_independent_assets_and_navigation(tmp_path, lane):
     project = site_build._stage(ROOT / "site", tmp_path / lane, "current")
-    base = site_build._lane_configuration(project, lane)
+    content = tmp_path / "content"
+    if lane != "test":
+        for relative in ("api/_index.md", "cheatsheet/index.md"):
+            page = content / relative
+            page.parent.mkdir(parents=True, exist_ok=True)
+            page.write_text("reference")
+    base = site_build._lane_configuration(project, lane, content)
     config = tomllib.loads((project / "hugo.toml").read_text())
     root = config["baseURL"].rstrip("/") + "/"
     assert base == (root if lane == "main" else root + lane + "/")
@@ -116,10 +122,27 @@ def test_lane_configuration_has_independent_assets_and_navigation(tmp_path, lane
     assert menu["Development"]["url"] == root + "dev/"
     assert menu["Test"]["url"] == root + "test/"
     assert "PR preview" not in menu
+    if lane != "test":
+        assert menu["API Reference"]["pageRef"] == "/api"
+        assert menu["Cheatsheet"]["pageRef"] == "/cheatsheet"
+        assert menu["API Reference"]["weight"] < menu["Cheatsheet"]["weight"]
+        assert menu["Cheatsheet"]["weight"] < menu["Stable"]["weight"]
+    else:
+        assert "API Reference" not in menu
+        assert "Cheatsheet" not in menu
     if lane == "test":
         assert config["outputs"]["home"] == ["HTML"]
         assert config["params"]["search"]["enable"] is False
         assert "Search" not in menu
+
+
+def test_missing_reference_is_not_advertised(tmp_path):
+    project = site_build._stage(ROOT / "site", tmp_path / "current", "current")
+    site_build._lane_configuration(project, "dev", tmp_path / "empty")
+    config = tomllib.loads((project / "hugo.toml").read_text())
+    names = {row["name"] for row in config["menu"]["main"]}
+    assert "API Reference" not in names
+    assert "Cheatsheet" not in names
 
 
 def test_independent_search_only_reads_current_lane(tmp_path):

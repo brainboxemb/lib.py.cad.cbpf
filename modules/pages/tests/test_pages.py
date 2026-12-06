@@ -3,10 +3,21 @@ import subprocess
 from pathlib import Path
 
 from forge_dev_tools.modeling_render import render_cheatsheet, render_reference
-from forge_dev_tools.pages.generator import SiteGenerator, _modeling_pages
+from forge_dev_tools.pages.generator import SiteGenerator, _modeling_pages, _reader_routes
 from forge_dev_tools.pages.git_source import GitSource
 from forge_dev_tools.pages.test_reports import TestReport as JUnitReport
 from forge_dev_tools.pages.test_reports import coverage_percent
+
+
+def test_primary_reference_routes_keep_exact_names_and_order() -> None:
+    for optional in (False, True):
+        lines = _reader_routes(
+            walkthroughs=optional, authoring=optional, specifications=optional
+        )
+        cards = [line for line in lines if line.startswith("{{< forge-route ")]
+        assert cards[0].startswith('{{< forge-route "api/" "API Reference" ')
+        assert cards[1].startswith('{{< forge-route "cheatsheet/" "Cheatsheet" ')
+        assert len(cards) == (6 if optional else 2)
 
 
 def test_junit_totals() -> None:

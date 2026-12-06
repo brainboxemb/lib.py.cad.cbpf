@@ -1,6 +1,13 @@
 """Verify independent reader expectations without executing Hugo or CAD."""
 
-from forge_dev_tools.pages.reader_audit import _Reader, expected_guide, expected_matrix
+import pytest
+
+from forge_dev_tools.pages.reader_audit import (
+    _Reader,
+    audit_navigation,
+    expected_guide,
+    expected_matrix,
+)
 
 
 def _data() -> dict:
@@ -86,3 +93,33 @@ def test_reader_parses_exact_cells_and_cards() -> None:
         ("VER-BOX", ("VER-BOX", "Box", "failed: 1"), ("../box/#ver-box",))
     ]
     assert reader.cards == [("../specifications/box/", "Make a box →", "A simple box.")]
+
+
+def test_rendered_reference_navigation(tmp_path):
+    base = "/cbpf/dev/"
+    nav = (
+        '<nav><a href="/cbpf/dev/api/">API Reference</a>'
+        '<a href="/cbpf/dev/cheatsheet/">Cheatsheet</a></nav>'
+    )
+    cards = (
+        '<a class="forge-route" href="api/">'
+        "<span>API Reference →</span><span>Details.</span></a>"
+        '<a class="forge-route" href="cheatsheet/">'
+        "<span>Cheatsheet →</span><span>Syntax.</span></a>"
+    )
+    landing = tmp_path / "index.html"
+    landing.write_text(nav + cards, encoding="utf-8")
+    for route in ("api", "cheatsheet"):
+        page = tmp_path / route / "index.html"
+        page.parent.mkdir()
+        page.write_text(nav, encoding="utf-8")
+    audit_navigation(tmp_path, base)
+
+    landing.write_text(nav + cards.replace("API Reference →", "Look up a signature →"))
+    with pytest.raises(ValueError, match="first landing cards"):
+        audit_navigation(tmp_path, base)
+
+    landing.write_text(nav + cards, encoding="utf-8")
+    (tmp_path / "api/index.html").write_text(nav.replace("/dev/", "/"))
+    with pytest.raises(ValueError, match="Missing direct reference navigation"):
+        audit_navigation(tmp_path, base)

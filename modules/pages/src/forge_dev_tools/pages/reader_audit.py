@@ -68,6 +68,32 @@ def audit_readers(
         )
 
 
+def audit_navigation(public: Path, base_path: str) -> None:
+    """Require direct reference links on the landing and both reference pages."""
+    destinations = (
+        ("api/", "API Reference"),
+        ("cheatsheet/", "Cheatsheet"),
+    )
+    pages = [public / route / "index.html" for route, _ in destinations]
+    if not any(page.is_file() for page in pages):
+        return  # A lane without a qualified modeling reference.
+    if not all(page.is_file() for page in pages):
+        raise ValueError("Missing API Reference or Cheatsheet")
+    landing = _read(public / "index.html")
+    if [(href, title) for href, title, _ in landing.cards[:2]] != [
+        (route, title + " →") for route, title in destinations
+    ]:
+        raise ValueError("API Reference and Cheatsheet must be the first landing cards")
+    expected = {(base_path + route, title) for route, title in destinations}
+    for path, reader in (
+        (public / "index.html", landing),
+        *((page, _read(page)) for page in pages),
+    ):
+        actual = {(urlsplit(href).path, title) for href, title in reader.navbar_links}
+        if not expected.issubset(actual):
+            raise ValueError(f"Missing direct reference navigation: {path}")
+
+
 def expected_matrix(
     data: dict[str, Any],
 ) -> list[tuple[str, tuple[str, ...], tuple[str, ...]]]:
@@ -157,6 +183,11 @@ class _Reader(HTMLParser):
         self.h1_count = 0
         self.rows: list[tuple[str, tuple[str, ...], tuple[str, ...]]] = []
         self.cards: list[tuple[str, str, str]] = []
+        self.navbar_links: list[tuple[str, str]] = []
+        self._navbar_seen = False
+        self._in_navbar = False
+        self._nav_href: str | None = None
+        self._nav_parts: list[str] = []
         self._row: str | None = None
         self._cells: list[str] = []
         self._links: list[str] = []
@@ -167,6 +198,11 @@ class _Reader(HTMLParser):
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         values = dict(attrs)
+        if tag == "nav" and not self._navbar_seen:
+            self._navbar_seen = self._in_navbar = True
+        if self._in_navbar and tag == "a":
+            self._nav_href = values.get("href")
+            self._nav_parts = []
         if tag == "h1":
             self.h1_count += 1
         if identifier := values.get("id"):
@@ -187,6 +223,11 @@ class _Reader(HTMLParser):
             self._span = []
 
     def handle_endtag(self, tag: str) -> None:
+        if self._in_navbar and tag == "a" and self._nav_href is not None:
+            self.navbar_links.append((self._nav_href, _text(self._nav_parts)))
+            self._nav_href = None
+        if tag == "nav":
+            self._in_navbar = False
         if self._row is not None:
             if tag == "td" and self._cell is not None:
                 self._cells.append(_text(self._cell))
@@ -205,6 +246,8 @@ class _Reader(HTMLParser):
                 self._card = None
 
     def handle_data(self, data: str) -> None:
+        if self._nav_href is not None:
+            self._nav_parts.append(data)
         if self._cell is not None:
             self._cell.append(data)
         if self._span is not None:
