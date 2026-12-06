@@ -1,6 +1,11 @@
 """Compile model.set without opening a native backend."""
 
+import sys
+from types import ModuleType
+
 import pytest
+
+from cbpf import Parameter
 
 from cbpf.model_compiler import compile_model_source
 from cbpf.shared.diagnostics import ForgeError
@@ -57,6 +62,46 @@ def test_model_set_publishes_rhs_only_input():
     change = model.to_dict()["parameter_edits"][0]["changes"]["length_mm"]
     assert change["operator"] == "+"
     assert change["left"]["name"] == "target_length_mm"
+
+
+@pytest.mark.verifies("VER-PARAM-SET-SOURCE", id="TEST-PARAM-SET-INLINE")
+def test_model_set_inline_explicit_driver():
+    """Given: A real explicit Parameter authored only in the set call.
+    When: Compile the model.
+    Then: Preserve the driver declaration and its identity.
+    """
+    model = compile_model_source(
+        "from cbpf import Box, Parameter\n"
+        "length_mm = 250\n"
+        "model = Box(length_mm, 27, 4)\n"
+        "model.set(length_mm=Parameter('target_length_mm', 50))\n",
+        "model.py",
+    )
+    assert {p.name: p.evaluate() for p in model.parameters} == {
+        "length_mm": 250,
+        "target_length_mm": 50,
+    }
+    assert model.parameter_edit_values == ((("length_mm", 50),),)
+
+
+@pytest.mark.verifies("VER-PARAM-SET-INVALID", id="TEST-PARAM-SET-FOREIGN")
+def test_model_set_rejects_foreign_driver(monkeypatch):
+    """Given: A pre-existing foreign parameter outside the authored model.
+    When: Refer to it indirectly through an external module.
+    Then: Reject the out-of-scope declaration instead of adopting it.
+    """
+    module = ModuleType("cbpf_test_external_parameter")
+    module.target = Parameter("target_length_mm", 50)
+    monkeypatch.setitem(sys.modules, module.__name__, module)
+    with pytest.raises(ForgeError, match="Foreign parameter reference"):
+        compile_model_source(
+            "from cbpf import Box\n"
+            "import cbpf_test_external_parameter as external\n"
+            "length_mm = 250\n"
+            "model = Box(length_mm, 27, 4)\n"
+            "model.set(length_mm=external.target)\n",
+            "model.py",
+        )
 
 
 @pytest.mark.verifies("VER-PARAM-SET-SOURCE", id="TEST-PARAM-SET-COMPONENT")

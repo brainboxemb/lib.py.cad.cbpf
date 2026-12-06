@@ -48,7 +48,6 @@ from cbpf.ir.component import (
     occurrence_label,
 )
 from cbpf.ir.configuration import Cell, ConfigurationIR, invalid_configuration
-from cbpf.ir.parameter_edits import ParameterEditIR
 from cbpf.ir.drawing import (
     DrawingDimension,
     DrawingIR,
@@ -57,6 +56,7 @@ from cbpf.ir.drawing import (
     DrawingView,
     invalid_drawing,
 )
+from cbpf.ir.parameter_edits import ParameterEditIR
 from cbpf.ir.presentation import MaterialIR, rgb_color
 from cbpf.ir.shape import ShapeIR
 from cbpf.shared.diagnostics import ForgeError

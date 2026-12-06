@@ -166,6 +166,7 @@ def _validate_edit_scope(model: ModelIR, loaded: LoadedSource) -> None:
     resolve_parameters(model.objects, sources=geometry)
     allowed = {id(value) for value in geometry.values()}
     allowed.update(id(value.ir) for value in loaded.declarations.values())
+    allowed.update(id(value) for value in loaded.authored_parameters)
     allowed.update(
         id(value.ir)
         for value in loaded.namespace.values()

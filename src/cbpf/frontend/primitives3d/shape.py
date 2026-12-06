@@ -32,9 +32,9 @@ from cbpf.frontend.primitives3d.plastic import PlacedPlasticFeature, PlasticFeat
 from cbpf.frontend.provenance import contours
 from cbpf.frontend.transformations.rotation import rotation_arguments
 from cbpf.ir.configuration import Cell, ConfigurationIR, invalid_configuration
-from cbpf.ir.parameter_edits import ParameterEditIR
 from cbpf.ir.operations.history import Relation, history_offset, resolve_applied
 from cbpf.ir.operations.origin import SourceOperationIR
+from cbpf.ir.parameter_edits import ParameterEditIR
 from cbpf.ir.presentation import MaterialIR, rgb_color
 from cbpf.ir.shape import (
     AlignmentIR,
