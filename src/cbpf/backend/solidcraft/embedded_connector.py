@@ -30,6 +30,7 @@ class EmbeddedConnector:
         self._run = run
         self._logger = logger or get_logger(__name__)
         self._active = False
+        self.document_generation = 0
         self.trace: list[dict[str, Any]] = []
 
     def configure_logging(self, logger: Logger) -> None:
@@ -66,6 +67,8 @@ class EmbeddedConnector:
                 f"{name} belongs to the host application in embedded mode.",
                 "backend_execution",
             )
+        if operation in ("file.new", "file.open", "doc.new", "doc.open", "new", "open"):
+            self.document_generation += 1
         request = {"command": operation, "params": params}
         self.trace.append({"native_request": request})
         details = {
