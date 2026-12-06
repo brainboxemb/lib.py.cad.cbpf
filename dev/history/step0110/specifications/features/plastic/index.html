@@ -1,0 +1,2340 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr"><head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="robots" content="index, follow" />
+  <link rel="icon shortcut" href="/lib.py.cad.cbpf/dev/history/favicon.ico" sizes="32x32" />
+<link rel="icon" href="/lib.py.cad.cbpf/dev/history/favicon.svg" type="image/svg+xml" id="favicon-svg" />
+<link rel="icon" href="/lib.py.cad.cbpf/dev/history/favicon-16x16.png" type="image/png" sizes="16x16" />
+<link rel="icon" href="/lib.py.cad.cbpf/dev/history/favicon-32x32.png" type="image/png" sizes="32x32" />
+<link rel="apple-touch-icon" href="/lib.py.cad.cbpf/dev/history/apple-touch-icon.png" sizes="180x180" />
+<link fetchpriority="low" href="/lib.py.cad.cbpf/dev/history/site.webmanifest" rel="manifest" />
+<title>Native plastic features – CBPF history</title>
+  <meta name="description" content="Create a native screw boss.
+Snapshot step0110 · passed (stale)
+API reference · Expected behavior · Verification evidence
+Create a native screw boss. from cbpf import BOTTOM, Box, Boss model = Box(50, 40, 8, anchor=BOTTOM) &#43; Boss(d=10, h=8, hole_d=3).at(0, 0, 8) Expected behavior Behavior What Forge must do Receiver Boss, Lip, Rest and SnapFit are typed receiver-dependent features, not independent solid tools. Apply a placed feature with &#43; to one exact receiving body and preserve its authored identity. Placement Absolute placement uses a finite literal owner-frame XYZ point on the receiving surface. Lip uses a point on the actual opening rim. Reject unplaced features and symbolic support coordinates. Dimensions Feature dimensions are finite positive lengths, retaining supported symbolic expressions. A Boss bore is smaller than the boss diameter; a SnapFit catch is shorter than its arm and an explicitly directed hook is perpendicular to the feature direction. Geometry Add a cylindrical boss with optional blind bore, a shell rim band, a round or elongated support pad, or a cantilever with hook. Preserve one closed receiving material body in the supported cases. Inner floor Boss.on accepts the exact current receiver’s nonlocal shell inner bottom with literal owner XY and supported upward direction. The saved native support follows shell wall edits. Other faces, other plastic features and symbolic position are outside this contract. API definition — signatures, parameters and examples Standalone API Reference
+API definition Snapshot: step0110
+Qualified source: a77105bfe7f81c0ecb9ad80f1365255fe07bf8d1
+Qualification: passed (stale)
+Features Boss Target-dependent native feature. Apply a placed feature with &#43; to one receiving body. Absolute support position is literal; dimensions may be symbolic. Use on() for a Boss on the explicit shell inner bottom with literal owner XY coordinates.
+Boss(*, d, h, hole_d=None, direction=None) Usage
+Create a native screw boss.
+from cbpf import BOTTOM, Box, Boss model = Box(50, 40, 8, anchor=BOTTOM) &#43; Boss(d=10, h=8, hole_d=3).at(0, 0, 8) Parameter Type Unit Default Description d Scalar — Required d. h Scalar — Required h. hole_d Scalar | None — None hole d. direction XYZ | None — None direction. Returns: PlasticFeature. Feature awaiting placement.
+Complete examples
+Create a native screw boss.
+from cbpf import BOTTOM, Box, Boss model = Box(50, 40, 8, anchor=BOTTOM) &#43; Boss(d=10, h=8, hole_d=3).at(0, 0, 8) Support
+Layer Status Frontend available SolidCraft not verified Stub not verified Example 1 Ir Lip Target-dependent native feature. Apply a placed feature with &#43; to one receiving body. The absolute support position is literal; dimensions may be symbolic.
+Lip(*, width, height) Usage
+Create a native shell rim lip.
+from cbpf import BOTTOM, Box, Lip, Faces body = Box(50, 40, 20, anchor=BOTTOM).shell(3, open=Faces.TOP) model = body &#43; Lip(width=2, height=3).at(0, -18.5, 20) Parameter Type Unit Default Description width Scalar — Required width. height Scalar — Required height. Returns: PlasticFeature. Feature awaiting placement.
+Complete examples
+Create a native shell rim lip.
+from cbpf import BOTTOM, Box, Lip, Faces body = Box(50, 40, 20, anchor=BOTTOM).shell(3, open=Faces.TOP) model = body &#43; Lip(width=2, height=3).at(0, -18.5, 20) Support
+Layer Status Frontend available SolidCraft not verified Stub not verified Example 1 Ir Rest Target-dependent native feature. Apply a placed feature with &#43; to one receiving body. The absolute support position is literal; dimensions may be symbolic.
+Rest(*, width, height, length=None, along=None, direction=None) Usage
+Create a native support pad.
+from cbpf import BOTTOM, Box, Rest model = Box(60, 60, 3, anchor=BOTTOM) &#43; Rest(width=10, height=4, length=20, along=(1, 0, 0)).at(0, 0, 3) Parameter Type Unit Default Description width Scalar — Required width. height Scalar — Required height. length Scalar | None — None length. along XYZ | None — None along. direction XYZ | None — None direction. Returns: PlasticFeature. Feature awaiting placement.
+Complete examples
+Create a native support pad.
+from cbpf import BOTTOM, Box, Rest model = Box(60, 60, 3, anchor=BOTTOM) &#43; Rest(width=10, height=4, length=20, along=(1, 0, 0)).at(0, 0, 3) Support
+Layer Status Frontend available SolidCraft not verified Stub not verified Example 1 Ir SnapFit Target-dependent native feature. Apply a placed feature with &#43; to one receiving body. The absolute support position is literal; dimensions may be symbolic.
+SnapFit(*, length, thickness, width, catch_depth, catch_length, hook, direction=None) Usage
+Create a native cantilever snap fit.
+from cbpf import BOTTOM, Box, SnapFit model = Box(40, 40, 4, anchor=BOTTOM) &#43; SnapFit(length=15, thickness=1.5, width=6, catch_depth=1, catch_length=3, hook=(1, 0, 0)).at(0, 0, 4) Parameter Type Unit Default Description length Scalar — Required length. thickness Scalar — Required thickness. width Scalar — Required width. catch_depth Scalar — Required catch depth. catch_length Scalar — Required catch length. hook XYZ — Required hook. direction XYZ | None — None direction. Returns: PlasticFeature. Feature awaiting placement.
+Complete examples
+Create a native cantilever snap fit.
+from cbpf import BOTTOM, Box, SnapFit model = Box(40, 40, 4, anchor=BOTTOM) &#43; SnapFit(length=15, thickness=1.5, width=6, catch_depth=1, catch_length=3, hook=(1, 0, 0)).at(0, 0, 4) Support
+Layer Status Frontend available SolidCraft not verified Stub not verified Example 1 Ir at Literal XYZ point on the actual receiver surface; dimensions remain editable. For the shell inner-bottom Boss placement, use on().
+plasticfeature.at(x, y, z) Usage
+Add a boss.
+from cbpf import BOTTOM, Boss, Box model = Box(50, 40, 8, anchor=BOTTOM) &#43; Boss(d=10, h=8).at(0, 0, 8) Parameter Type Unit Default Description x float — Required Support X coordinate in mm. y float — Required Support Y coordinate in mm. z float — Required Support Z coordinate in mm. Returns: PlacedPlasticFeature. Placed feature to apply with &#43;.
+Complete examples
+Add a boss.
+from cbpf import BOTTOM, Boss, Box model = Box(50, 40, 8, anchor=BOTTOM) &#43; Boss(d=10, h=8).at(0, 0, 8) Support
+Layer Status Frontend available SolidCraft not verified Stub not verified Example 1 Ir on Select the exact receiving shell’s Faces.INNER_BOTTOM. Literal X and Y are owner XY coordinates; the native floor height and unique face membership are observed at execution. The native support follows saved shell wall edits. Other faces, features and symbolic position coordinates are outside this contract.
+plasticfeature.on(target, *, x=0, y=0) Usage
+Place a screw boss on an enclosure floor.
+from cbpf import Boss, Box, Faces tray = Box(80, 50, 30, name=&#34;Tray&#34;).shell(2, open=Faces.TOP) model = tray &#43; Boss(d=6, h=4).on(tray.face(Faces.INNER_BOTTOM), x=10, y=-5) Parameter Type Unit Default Description target Face — Required Exact current receiver’s inner-bottom Face. x float — 0 Literal owner X in mm. y float — 0 Literal owner Y in mm. Returns: PlacedPlasticFeature. Placed Boss; apply with &#43; to its exact receiver.
+Complete examples
+Face-relative boss
+from cbpf import Boss, Box, Faces tray = Box(80, 50, 30, name=&#34;Tray&#34;).shell(2, open=Faces.TOP) model = tray &#43; Boss(d=6, h=4).on(tray.face(Faces.INNER_BOTTOM), x=10, y=-5) Support
+Layer Status Frontend available SolidCraft not verified Stub not verified Example 1 Ir " /><link rel="canonical" href="https://brainboxemb.github.io/lib.py.cad.cbpf/dev/history/step0110/specifications/features/plastic/" itemprop="url" />
+
+<meta property="og:title" content="Native plastic features">
+<meta
+  property="og:description"
+  content="
+    
+      Create a native screw boss.
+Snapshot step0110 · passed (stale)
+API reference · Expected behavior · Verification evidence
+Create a native screw boss.
+    
+
+from cbpf import BOTTOM, Box, Boss
+
+model = Box(50, 40, 8, anchor=BOTTOM) &#43; Boss(d=10, h=8, hole_d=3).at(0, 0, 8)
+  
+    
+
+  
+
+
+Expected behavior
+    
+	
+			
+					Behavior
+					What Forge must do
+			
+	
+	
+			
+					Receiver
+					Boss, Lip, Rest and SnapFit are typed receiver-dependent features, not independent solid tools. Apply a placed feature with &#43; to one exact receiving body and preserve its authored identity.
+			
+			
+					Placement
+					Absolute placement uses a finite literal owner-frame XYZ point on the receiving surface. Lip uses a point on the actual opening rim. Reject unplaced features and symbolic support coordinates.
+			
+			
+					Dimensions
+					Feature dimensions are finite positive lengths, retaining supported symbolic expressions. A Boss bore is smaller than the boss diameter; a SnapFit catch is shorter than its arm and an explicitly directed hook is perpendicular to the feature direction.
+			
+			
+					Geometry
+					Add a cylindrical boss with optional blind bore, a shell rim band, a round or elongated support pad, or a cantilever with hook. Preserve one closed receiving material body in the supported cases.
+			
+			
+					Inner floor
+					Boss.on accepts the exact current receiver&rsquo;s nonlocal shell inner bottom with literal owner XY and supported upward direction. The saved native support follows shell wall edits. Other faces, other plastic features and symbolic position are outside this contract.
+			
+	
+
+
+  API definition — signatures, parameters and examples
+  
+    Standalone API Reference
+API definition
+    Snapshot: step0110
+Qualified source: a77105bfe7f81c0ecb9ad80f1365255fe07bf8d1
+Qualification: passed (stale)
+Features
+    Boss
+    Target-dependent native feature. Apply a placed feature with &#43; to one receiving body. Absolute support position is literal; dimensions may be symbolic. Use on() for a Boss on the explicit shell inner bottom with literal owner XY coordinates.
+
+
+Boss(*, d, h, hole_d=None, direction=None)
+  
+    
+
+  
+
+
+Usage
+Create a native screw boss.
+
+
+from cbpf import BOTTOM, Box, Boss
+
+model = Box(50, 40, 8, anchor=BOTTOM) &#43; Boss(d=10, h=8, hole_d=3).at(0, 0, 8)
+  
+    
+
+  
+
+
+
+	
+			
+					Parameter
+					Type
+					Unit
+					Default
+					Description
+			
+	
+	
+			
+					d
+					Scalar
+					—
+					Required
+					d.
+			
+			
+					h
+					Scalar
+					—
+					Required
+					h.
+			
+			
+					hole_d
+					Scalar | None
+					—
+					None
+					hole d.
+			
+			
+					direction
+					XYZ | None
+					—
+					None
+					direction.
+			
+	
+
+Returns: PlasticFeature. Feature awaiting placement.
+Complete examples
+Create a native screw boss.
+
+
+from cbpf import BOTTOM, Box, Boss
+
+model = Box(50, 40, 8, anchor=BOTTOM) &#43; Boss(d=10, h=8, hole_d=3).at(0, 0, 8)
+  
+    
+
+  
+
+
+Support
+
+	
+			
+					Layer
+					Status
+			
+	
+	
+			
+					Frontend
+					available
+			
+			
+					SolidCraft
+					not verified
+			
+			
+					Stub
+					not verified
+			
+	
+
+
+Example 1 Ir
+
+Lip
+    Target-dependent native feature. Apply a placed feature with &#43; to one receiving body. The absolute support position is literal; dimensions may be symbolic.
+
+
+Lip(*, width, height)
+  
+    
+
+  
+
+
+Usage
+Create a native shell rim lip.
+
+
+from cbpf import BOTTOM, Box, Lip, Faces
+
+body = Box(50, 40, 20, anchor=BOTTOM).shell(3, open=Faces.TOP)
+model = body &#43; Lip(width=2, height=3).at(0, -18.5, 20)
+  
+    
+
+  
+
+
+
+	
+			
+					Parameter
+					Type
+					Unit
+					Default
+					Description
+			
+	
+	
+			
+					width
+					Scalar
+					—
+					Required
+					width.
+			
+			
+					height
+					Scalar
+					—
+					Required
+					height.
+			
+	
+
+Returns: PlasticFeature. Feature awaiting placement.
+Complete examples
+Create a native shell rim lip.
+
+
+from cbpf import BOTTOM, Box, Lip, Faces
+
+body = Box(50, 40, 20, anchor=BOTTOM).shell(3, open=Faces.TOP)
+model = body &#43; Lip(width=2, height=3).at(0, -18.5, 20)
+  
+    
+
+  
+
+
+Support
+
+	
+			
+					Layer
+					Status
+			
+	
+	
+			
+					Frontend
+					available
+			
+			
+					SolidCraft
+					not verified
+			
+			
+					Stub
+					not verified
+			
+	
+
+
+Example 1 Ir
+
+Rest
+    Target-dependent native feature. Apply a placed feature with &#43; to one receiving body. The absolute support position is literal; dimensions may be symbolic.
+
+
+Rest(*, width, height, length=None, along=None, direction=None)
+  
+    
+
+  
+
+
+Usage
+Create a native support pad.
+
+
+from cbpf import BOTTOM, Box, Rest
+
+model = Box(60, 60, 3, anchor=BOTTOM) &#43; Rest(width=10, height=4, length=20, along=(1, 0, 0)).at(0, 0, 3)
+  
+    
+
+  
+
+
+
+	
+			
+					Parameter
+					Type
+					Unit
+					Default
+					Description
+			
+	
+	
+			
+					width
+					Scalar
+					—
+					Required
+					width.
+			
+			
+					height
+					Scalar
+					—
+					Required
+					height.
+			
+			
+					length
+					Scalar | None
+					—
+					None
+					length.
+			
+			
+					along
+					XYZ | None
+					—
+					None
+					along.
+			
+			
+					direction
+					XYZ | None
+					—
+					None
+					direction.
+			
+	
+
+Returns: PlasticFeature. Feature awaiting placement.
+Complete examples
+Create a native support pad.
+
+
+from cbpf import BOTTOM, Box, Rest
+
+model = Box(60, 60, 3, anchor=BOTTOM) &#43; Rest(width=10, height=4, length=20, along=(1, 0, 0)).at(0, 0, 3)
+  
+    
+
+  
+
+
+Support
+
+	
+			
+					Layer
+					Status
+			
+	
+	
+			
+					Frontend
+					available
+			
+			
+					SolidCraft
+					not verified
+			
+			
+					Stub
+					not verified
+			
+	
+
+
+Example 1 Ir
+
+SnapFit
+    Target-dependent native feature. Apply a placed feature with &#43; to one receiving body. The absolute support position is literal; dimensions may be symbolic.
+
+
+SnapFit(*, length, thickness, width, catch_depth, catch_length, hook, direction=None)
+  
+    
+
+  
+
+
+Usage
+Create a native cantilever snap fit.
+
+
+from cbpf import BOTTOM, Box, SnapFit
+
+model = Box(40, 40, 4, anchor=BOTTOM) &#43; SnapFit(length=15, thickness=1.5, width=6, catch_depth=1, catch_length=3, hook=(1, 0, 0)).at(0, 0, 4)
+  
+    
+
+  
+
+
+
+	
+			
+					Parameter
+					Type
+					Unit
+					Default
+					Description
+			
+	
+	
+			
+					length
+					Scalar
+					—
+					Required
+					length.
+			
+			
+					thickness
+					Scalar
+					—
+					Required
+					thickness.
+			
+			
+					width
+					Scalar
+					—
+					Required
+					width.
+			
+			
+					catch_depth
+					Scalar
+					—
+					Required
+					catch depth.
+			
+			
+					catch_length
+					Scalar
+					—
+					Required
+					catch length.
+			
+			
+					hook
+					XYZ
+					—
+					Required
+					hook.
+			
+			
+					direction
+					XYZ | None
+					—
+					None
+					direction.
+			
+	
+
+Returns: PlasticFeature. Feature awaiting placement.
+Complete examples
+Create a native cantilever snap fit.
+
+
+from cbpf import BOTTOM, Box, SnapFit
+
+model = Box(40, 40, 4, anchor=BOTTOM) &#43; SnapFit(length=15, thickness=1.5, width=6, catch_depth=1, catch_length=3, hook=(1, 0, 0)).at(0, 0, 4)
+  
+    
+
+  
+
+
+Support
+
+	
+			
+					Layer
+					Status
+			
+	
+	
+			
+					Frontend
+					available
+			
+			
+					SolidCraft
+					not verified
+			
+			
+					Stub
+					not verified
+			
+	
+
+
+Example 1 Ir
+
+at
+    Literal XYZ point on the actual receiver surface; dimensions remain editable. For the shell inner-bottom Boss placement, use on().
+
+
+plasticfeature.at(x, y, z)
+  
+    
+
+  
+
+
+Usage
+Add a boss.
+
+
+from cbpf import BOTTOM, Boss, Box
+model = Box(50, 40, 8, anchor=BOTTOM) &#43; Boss(d=10, h=8).at(0, 0, 8)
+  
+    
+
+  
+
+
+
+	
+			
+					Parameter
+					Type
+					Unit
+					Default
+					Description
+			
+	
+	
+			
+					x
+					float
+					—
+					Required
+					Support X coordinate in mm.
+			
+			
+					y
+					float
+					—
+					Required
+					Support Y coordinate in mm.
+			
+			
+					z
+					float
+					—
+					Required
+					Support Z coordinate in mm.
+			
+	
+
+Returns: PlacedPlasticFeature. Placed feature to apply with &#43;.
+Complete examples
+Add a boss.
+
+
+from cbpf import BOTTOM, Boss, Box
+model = Box(50, 40, 8, anchor=BOTTOM) &#43; Boss(d=10, h=8).at(0, 0, 8)
+  
+    
+
+  
+
+
+Support
+
+	
+			
+					Layer
+					Status
+			
+	
+	
+			
+					Frontend
+					available
+			
+			
+					SolidCraft
+					not verified
+			
+			
+					Stub
+					not verified
+			
+	
+
+
+Example 1 Ir
+
+on
+    Select the exact receiving shell&rsquo;s Faces.INNER_BOTTOM. Literal X and Y are owner XY coordinates; the native floor height and unique face membership are observed at execution. The native support follows saved shell wall edits. Other faces, features and symbolic position coordinates are outside this contract.
+
+
+plasticfeature.on(target, *, x=0, y=0)
+  
+    
+
+  
+
+
+Usage
+Place a screw boss on an enclosure floor.
+
+
+from cbpf import Boss, Box, Faces
+
+tray = Box(80, 50, 30, name=&#34;Tray&#34;).shell(2, open=Faces.TOP)
+model = tray &#43; Boss(d=6, h=4).on(tray.face(Faces.INNER_BOTTOM), x=10, y=-5)
+  
+    
+
+  
+
+
+
+	
+			
+					Parameter
+					Type
+					Unit
+					Default
+					Description
+			
+	
+	
+			
+					target
+					Face
+					—
+					Required
+					Exact current receiver&rsquo;s inner-bottom Face.
+			
+			
+					x
+					float
+					—
+					0
+					Literal owner X in mm.
+			
+			
+					y
+					float
+					—
+					0
+					Literal owner Y in mm.
+			
+	
+
+Returns: PlacedPlasticFeature. Placed Boss; apply with &#43; to its exact receiver.
+Complete examples
+Face-relative boss
+
+
+from cbpf import Boss, Box, Faces
+
+tray = Box(80, 50, 30, name=&#34;Tray&#34;).shell(2, open=Faces.TOP)
+model = tray &#43; Boss(d=6, h=4).on(tray.face(Faces.INNER_BOTTOM), x=10, y=-5)
+  
+    
+
+  
+
+
+Support
+
+	
+			
+					Layer
+					Status
+			
+	
+	
+			
+					Frontend
+					available
+			
+			
+					SolidCraft
+					not verified
+			
+			
+					Stub
+					not verified
+			
+	
+
+
+Example 1 Ir
+
+
+  
+
+    
+  ">
+<meta
+  property="og:type"
+  content="
+    article
+  ">
+<meta property="og:url" content="https://brainboxemb.github.io/lib.py.cad.cbpf/dev/history/step0110/specifications/features/plastic/"><meta property="article:section" content="step0110">
+
+
+
+
+	<meta itemprop="name" content="Native plastic features">
+	<meta itemprop="description" content="Create a native screw boss.
+Snapshot step0110 · passed (stale)
+API reference · Expected behavior · Verification evidence
+Create a native screw boss. from cbpf import BOTTOM, Box, Boss model = Box(50, 40, 8, anchor=BOTTOM) &#43; Boss(d=10, h=8, hole_d=3).at(0, 0, 8) Expected behavior Behavior What Forge must do Receiver Boss, Lip, Rest and SnapFit are typed receiver-dependent features, not independent solid tools. Apply a placed feature with &#43; to one exact receiving body and preserve its authored identity. Placement Absolute placement uses a finite literal owner-frame XYZ point on the receiving surface. Lip uses a point on the actual opening rim. Reject unplaced features and symbolic support coordinates. Dimensions Feature dimensions are finite positive lengths, retaining supported symbolic expressions. A Boss bore is smaller than the boss diameter; a SnapFit catch is shorter than its arm and an explicitly directed hook is perpendicular to the feature direction. Geometry Add a cylindrical boss with optional blind bore, a shell rim band, a round or elongated support pad, or a cantilever with hook. Preserve one closed receiving material body in the supported cases. Inner floor Boss.on accepts the exact current receiver’s nonlocal shell inner bottom with literal owner XY and supported upward direction. The saved native support follows shell wall edits. Other faces, other plastic features and symbolic position are outside this contract. API definition — signatures, parameters and examples Standalone API Reference
+API definition Snapshot: step0110
+Qualified source: a77105bfe7f81c0ecb9ad80f1365255fe07bf8d1
+Qualification: passed (stale)
+Features Boss Target-dependent native feature. Apply a placed feature with &#43; to one receiving body. Absolute support position is literal; dimensions may be symbolic. Use on() for a Boss on the explicit shell inner bottom with literal owner XY coordinates.
+Boss(*, d, h, hole_d=None, direction=None) Usage
+Create a native screw boss.
+from cbpf import BOTTOM, Box, Boss model = Box(50, 40, 8, anchor=BOTTOM) &#43; Boss(d=10, h=8, hole_d=3).at(0, 0, 8) Parameter Type Unit Default Description d Scalar — Required d. h Scalar — Required h. hole_d Scalar | None — None hole d. direction XYZ | None — None direction. Returns: PlasticFeature. Feature awaiting placement.
+Complete examples
+Create a native screw boss.
+from cbpf import BOTTOM, Box, Boss model = Box(50, 40, 8, anchor=BOTTOM) &#43; Boss(d=10, h=8, hole_d=3).at(0, 0, 8) Support
+Layer Status Frontend available SolidCraft not verified Stub not verified Example 1 Ir Lip Target-dependent native feature. Apply a placed feature with &#43; to one receiving body. The absolute support position is literal; dimensions may be symbolic.
+Lip(*, width, height) Usage
+Create a native shell rim lip.
+from cbpf import BOTTOM, Box, Lip, Faces body = Box(50, 40, 20, anchor=BOTTOM).shell(3, open=Faces.TOP) model = body &#43; Lip(width=2, height=3).at(0, -18.5, 20) Parameter Type Unit Default Description width Scalar — Required width. height Scalar — Required height. Returns: PlasticFeature. Feature awaiting placement.
+Complete examples
+Create a native shell rim lip.
+from cbpf import BOTTOM, Box, Lip, Faces body = Box(50, 40, 20, anchor=BOTTOM).shell(3, open=Faces.TOP) model = body &#43; Lip(width=2, height=3).at(0, -18.5, 20) Support
+Layer Status Frontend available SolidCraft not verified Stub not verified Example 1 Ir Rest Target-dependent native feature. Apply a placed feature with &#43; to one receiving body. The absolute support position is literal; dimensions may be symbolic.
+Rest(*, width, height, length=None, along=None, direction=None) Usage
+Create a native support pad.
+from cbpf import BOTTOM, Box, Rest model = Box(60, 60, 3, anchor=BOTTOM) &#43; Rest(width=10, height=4, length=20, along=(1, 0, 0)).at(0, 0, 3) Parameter Type Unit Default Description width Scalar — Required width. height Scalar — Required height. length Scalar | None — None length. along XYZ | None — None along. direction XYZ | None — None direction. Returns: PlasticFeature. Feature awaiting placement.
+Complete examples
+Create a native support pad.
+from cbpf import BOTTOM, Box, Rest model = Box(60, 60, 3, anchor=BOTTOM) &#43; Rest(width=10, height=4, length=20, along=(1, 0, 0)).at(0, 0, 3) Support
+Layer Status Frontend available SolidCraft not verified Stub not verified Example 1 Ir SnapFit Target-dependent native feature. Apply a placed feature with &#43; to one receiving body. The absolute support position is literal; dimensions may be symbolic.
+SnapFit(*, length, thickness, width, catch_depth, catch_length, hook, direction=None) Usage
+Create a native cantilever snap fit.
+from cbpf import BOTTOM, Box, SnapFit model = Box(40, 40, 4, anchor=BOTTOM) &#43; SnapFit(length=15, thickness=1.5, width=6, catch_depth=1, catch_length=3, hook=(1, 0, 0)).at(0, 0, 4) Parameter Type Unit Default Description length Scalar — Required length. thickness Scalar — Required thickness. width Scalar — Required width. catch_depth Scalar — Required catch depth. catch_length Scalar — Required catch length. hook XYZ — Required hook. direction XYZ | None — None direction. Returns: PlasticFeature. Feature awaiting placement.
+Complete examples
+Create a native cantilever snap fit.
+from cbpf import BOTTOM, Box, SnapFit model = Box(40, 40, 4, anchor=BOTTOM) &#43; SnapFit(length=15, thickness=1.5, width=6, catch_depth=1, catch_length=3, hook=(1, 0, 0)).at(0, 0, 4) Support
+Layer Status Frontend available SolidCraft not verified Stub not verified Example 1 Ir at Literal XYZ point on the actual receiver surface; dimensions remain editable. For the shell inner-bottom Boss placement, use on().
+plasticfeature.at(x, y, z) Usage
+Add a boss.
+from cbpf import BOTTOM, Boss, Box model = Box(50, 40, 8, anchor=BOTTOM) &#43; Boss(d=10, h=8).at(0, 0, 8) Parameter Type Unit Default Description x float — Required Support X coordinate in mm. y float — Required Support Y coordinate in mm. z float — Required Support Z coordinate in mm. Returns: PlacedPlasticFeature. Placed feature to apply with &#43;.
+Complete examples
+Add a boss.
+from cbpf import BOTTOM, Boss, Box model = Box(50, 40, 8, anchor=BOTTOM) &#43; Boss(d=10, h=8).at(0, 0, 8) Support
+Layer Status Frontend available SolidCraft not verified Stub not verified Example 1 Ir on Select the exact receiving shell’s Faces.INNER_BOTTOM. Literal X and Y are owner XY coordinates; the native floor height and unique face membership are observed at execution. The native support follows saved shell wall edits. Other faces, features and symbolic position coordinates are outside this contract.
+plasticfeature.on(target, *, x=0, y=0) Usage
+Place a screw boss on an enclosure floor.
+from cbpf import Boss, Box, Faces tray = Box(80, 50, 30, name=&#34;Tray&#34;).shell(2, open=Faces.TOP) model = tray &#43; Boss(d=6, h=4).on(tray.face(Faces.INNER_BOTTOM), x=10, y=-5) Parameter Type Unit Default Description target Face — Required Exact current receiver’s inner-bottom Face. x float — 0 Literal owner X in mm. y float — 0 Literal owner Y in mm. Returns: PlacedPlasticFeature. Placed Boss; apply with &#43; to its exact receiver.
+Complete examples
+Face-relative boss
+from cbpf import Boss, Box, Faces tray = Box(80, 50, 30, name=&#34;Tray&#34;).shell(2, open=Faces.TOP) model = tray &#43; Boss(d=6, h=4).on(tray.face(Faces.INNER_BOTTOM), x=10, y=-5) Support
+Layer Status Frontend available SolidCraft not verified Stub not verified Example 1 Ir">
+	<meta itemprop="wordCount" content="1775">
+	<meta name="twitter:card" content="summary">
+	<meta name="twitter:title" content="Native plastic features">
+	<meta name="twitter:description" content="Create a native screw boss.
+Snapshot step0110 · passed (stale)
+API reference · Expected behavior · Verification evidence
+Create a native screw boss. from cbpf import BOTTOM, Box, Boss model = Box(50, 40, 8, anchor=BOTTOM) &#43; Boss(d=10, h=8, hole_d=3).at(0, 0, 8) Expected behavior Behavior What Forge must do Receiver Boss, Lip, Rest and SnapFit are typed receiver-dependent features, not independent solid tools. Apply a placed feature with &#43; to one exact receiving body and preserve its authored identity. Placement Absolute placement uses a finite literal owner-frame XYZ point on the receiving surface. Lip uses a point on the actual opening rim. Reject unplaced features and symbolic support coordinates. Dimensions Feature dimensions are finite positive lengths, retaining supported symbolic expressions. A Boss bore is smaller than the boss diameter; a SnapFit catch is shorter than its arm and an explicitly directed hook is perpendicular to the feature direction. Geometry Add a cylindrical boss with optional blind bore, a shell rim band, a round or elongated support pad, or a cantilever with hook. Preserve one closed receiving material body in the supported cases. Inner floor Boss.on accepts the exact current receiver’s nonlocal shell inner bottom with literal owner XY and supported upward direction. The saved native support follows shell wall edits. Other faces, other plastic features and symbolic position are outside this contract. API definition — signatures, parameters and examples Standalone API Reference
+API definition Snapshot: step0110
+Qualified source: a77105bfe7f81c0ecb9ad80f1365255fe07bf8d1
+Qualification: passed (stale)
+Features Boss Target-dependent native feature. Apply a placed feature with &#43; to one receiving body. Absolute support position is literal; dimensions may be symbolic. Use on() for a Boss on the explicit shell inner bottom with literal owner XY coordinates.
+Boss(*, d, h, hole_d=None, direction=None) Usage
+Create a native screw boss.
+from cbpf import BOTTOM, Box, Boss model = Box(50, 40, 8, anchor=BOTTOM) &#43; Boss(d=10, h=8, hole_d=3).at(0, 0, 8) Parameter Type Unit Default Description d Scalar — Required d. h Scalar — Required h. hole_d Scalar | None — None hole d. direction XYZ | None — None direction. Returns: PlasticFeature. Feature awaiting placement.
+Complete examples
+Create a native screw boss.
+from cbpf import BOTTOM, Box, Boss model = Box(50, 40, 8, anchor=BOTTOM) &#43; Boss(d=10, h=8, hole_d=3).at(0, 0, 8) Support
+Layer Status Frontend available SolidCraft not verified Stub not verified Example 1 Ir Lip Target-dependent native feature. Apply a placed feature with &#43; to one receiving body. The absolute support position is literal; dimensions may be symbolic.
+Lip(*, width, height) Usage
+Create a native shell rim lip.
+from cbpf import BOTTOM, Box, Lip, Faces body = Box(50, 40, 20, anchor=BOTTOM).shell(3, open=Faces.TOP) model = body &#43; Lip(width=2, height=3).at(0, -18.5, 20) Parameter Type Unit Default Description width Scalar — Required width. height Scalar — Required height. Returns: PlasticFeature. Feature awaiting placement.
+Complete examples
+Create a native shell rim lip.
+from cbpf import BOTTOM, Box, Lip, Faces body = Box(50, 40, 20, anchor=BOTTOM).shell(3, open=Faces.TOP) model = body &#43; Lip(width=2, height=3).at(0, -18.5, 20) Support
+Layer Status Frontend available SolidCraft not verified Stub not verified Example 1 Ir Rest Target-dependent native feature. Apply a placed feature with &#43; to one receiving body. The absolute support position is literal; dimensions may be symbolic.
+Rest(*, width, height, length=None, along=None, direction=None) Usage
+Create a native support pad.
+from cbpf import BOTTOM, Box, Rest model = Box(60, 60, 3, anchor=BOTTOM) &#43; Rest(width=10, height=4, length=20, along=(1, 0, 0)).at(0, 0, 3) Parameter Type Unit Default Description width Scalar — Required width. height Scalar — Required height. length Scalar | None — None length. along XYZ | None — None along. direction XYZ | None — None direction. Returns: PlasticFeature. Feature awaiting placement.
+Complete examples
+Create a native support pad.
+from cbpf import BOTTOM, Box, Rest model = Box(60, 60, 3, anchor=BOTTOM) &#43; Rest(width=10, height=4, length=20, along=(1, 0, 0)).at(0, 0, 3) Support
+Layer Status Frontend available SolidCraft not verified Stub not verified Example 1 Ir SnapFit Target-dependent native feature. Apply a placed feature with &#43; to one receiving body. The absolute support position is literal; dimensions may be symbolic.
+SnapFit(*, length, thickness, width, catch_depth, catch_length, hook, direction=None) Usage
+Create a native cantilever snap fit.
+from cbpf import BOTTOM, Box, SnapFit model = Box(40, 40, 4, anchor=BOTTOM) &#43; SnapFit(length=15, thickness=1.5, width=6, catch_depth=1, catch_length=3, hook=(1, 0, 0)).at(0, 0, 4) Parameter Type Unit Default Description length Scalar — Required length. thickness Scalar — Required thickness. width Scalar — Required width. catch_depth Scalar — Required catch depth. catch_length Scalar — Required catch length. hook XYZ — Required hook. direction XYZ | None — None direction. Returns: PlasticFeature. Feature awaiting placement.
+Complete examples
+Create a native cantilever snap fit.
+from cbpf import BOTTOM, Box, SnapFit model = Box(40, 40, 4, anchor=BOTTOM) &#43; SnapFit(length=15, thickness=1.5, width=6, catch_depth=1, catch_length=3, hook=(1, 0, 0)).at(0, 0, 4) Support
+Layer Status Frontend available SolidCraft not verified Stub not verified Example 1 Ir at Literal XYZ point on the actual receiver surface; dimensions remain editable. For the shell inner-bottom Boss placement, use on().
+plasticfeature.at(x, y, z) Usage
+Add a boss.
+from cbpf import BOTTOM, Boss, Box model = Box(50, 40, 8, anchor=BOTTOM) &#43; Boss(d=10, h=8).at(0, 0, 8) Parameter Type Unit Default Description x float — Required Support X coordinate in mm. y float — Required Support Y coordinate in mm. z float — Required Support Z coordinate in mm. Returns: PlacedPlasticFeature. Placed feature to apply with &#43;.
+Complete examples
+Add a boss.
+from cbpf import BOTTOM, Boss, Box model = Box(50, 40, 8, anchor=BOTTOM) &#43; Boss(d=10, h=8).at(0, 0, 8) Support
+Layer Status Frontend available SolidCraft not verified Stub not verified Example 1 Ir on Select the exact receiving shell’s Faces.INNER_BOTTOM. Literal X and Y are owner XY coordinates; the native floor height and unique face membership are observed at execution. The native support follows saved shell wall edits. Other faces, features and symbolic position coordinates are outside this contract.
+plasticfeature.on(target, *, x=0, y=0) Usage
+Place a screw boss on an enclosure floor.
+from cbpf import Boss, Box, Faces tray = Box(80, 50, 30, name=&#34;Tray&#34;).shell(2, open=Faces.TOP) model = tray &#43; Boss(d=6, h=4).on(tray.face(Faces.INNER_BOTTOM), x=10, y=-5) Parameter Type Unit Default Description target Face — Required Exact current receiver’s inner-bottom Face. x float — 0 Literal owner X in mm. y float — 0 Literal owner Y in mm. Returns: PlacedPlasticFeature. Placed Boss; apply with &#43; to its exact receiver.
+Complete examples
+Face-relative boss
+from cbpf import Boss, Box, Faces tray = Box(80, 50, 30, name=&#34;Tray&#34;).shell(2, open=Faces.TOP) model = tray &#43; Boss(d=6, h=4).on(tray.face(Faces.INNER_BOTTOM), x=10, y=-5) Support
+Layer Status Frontend available SolidCraft not verified Stub not verified Example 1 Ir">
+
+    <link rel="preload" href="/lib.py.cad.cbpf/dev/history/css/compiled/main.min.8fe1aa26df5cddb54fd7944e956e4d8937dcbb6212ef74aea9e515f30fa9230c.css" as="style" integrity="sha256-j&#43;GqJt9c3bVP15ROlW5NiTfcu2IS73SuqeUV8w&#43;pIww=" />
+    <link href="/lib.py.cad.cbpf/dev/history/css/compiled/main.min.8fe1aa26df5cddb54fd7944e956e4d8937dcbb6212ef74aea9e515f30fa9230c.css" rel="stylesheet" integrity="sha256-j&#43;GqJt9c3bVP15ROlW5NiTfcu2IS73SuqeUV8w&#43;pIww=" />
+
+  
+
+
+
+
+
+
+<script src="/lib.py.cad.cbpf/dev/history/js/main-head.min.2af169268bdbd71475da0b4c30f443604e43a5b3abd3fa24691aada97fab46cf.js" integrity="sha256-KvFpJovb1xR12gtMMPRDYE5DpbOr0/okaRqtqX&#43;rRs8="></script>
+
+  
+  
+  </head>
+<body>
+    <a href="#content" class="hx:sr-only hx:focus-visible:not-sr-only hx:focus-visible:fixed hx:focus-visible:z-50 hx:focus-visible:top-2 hx:focus-visible:left-2 hx:focus-visible:bg-primary-500 hx:focus-visible:text-white hx:focus-visible:px-4 hx:focus-visible:py-2 hx:focus-visible:rounded-md hx:focus-visible:text-sm hx:focus-visible:font-medium">Skip to content</a><div class="hextra-nav-container hx:sticky hx:top-0 hx:z-20 hx:w-full hx:bg-transparent hx:print:hidden">
+  <div
+    class="hextra-nav-container-blur hx:pointer-events-none hx:absolute hx:z-[-1] hx:h-full hx:w-full hx:bg-white hx:dark:bg-dark hx:shadow-[0_2px_4px_rgba(0,0,0,.02),0_1px_0_rgba(0,0,0,.06)] hx:contrast-more:shadow-[0_0_0_1px_#000] hx:dark:shadow-[0_-1px_0_rgba(255,255,255,.1)_inset] hx:contrast-more:dark:shadow-[0_0_0_1px_#fff]"
+  ></div>
+
+  <nav class="hextra-max-navbar-width hx:mx-auto hx:flex hx:items-center hx:justify-end hx:gap-1 hx:md:gap-2 hx:h-[var(--hextra-navbar-height)] hx:px-6">
+    <a class="hx:flex hx:items-center hx:hover:opacity-75 hx:ltr:mr-auto hx:rtl:ml-auto" href="/lib.py.cad.cbpf/dev/history/">
+    <span class="hx:mr-2 hx:font-extrabold hx:inline hx:select-none">CBPF history</span>
+</a>
+<a
+  title=""
+  href="/lib.py.cad.cbpf/dev/history/"
+  
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:text-gray-600 hx:hover:text-gray-800 hx:dark:text-gray-400 hx:dark:hover:text-gray-200"
+><span class="hx:text-center">History overview</span>
+</a><a
+  title=""
+  href="https://brainboxemb.github.io/lib.py.cad.cbpf/"
+  target="_blank" rel="noreferrer"
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:text-gray-600 hx:hover:text-gray-800 hx:dark:text-gray-400 hx:dark:hover:text-gray-200"
+><span class="hx:text-center">Current stable documentation</span>
+</a><a
+  title=""
+  href="https://brainboxemb.github.io/lib.py.cad.cbpf/dev/"
+  target="_blank" rel="noreferrer"
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:text-gray-600 hx:hover:text-gray-800 hx:dark:text-gray-400 hx:dark:hover:text-gray-200"
+><span class="hx:text-center">Current development documentation</span>
+</a><button type="button" aria-label="Menu" aria-expanded="false" class="hextra-hamburger-menu hx:cursor-pointer hx:-mr-1 hx:rounded-sm hx:p-1 hx:active:bg-gray-400/20 hx:md:hidden hx:hextra-focus-visible-inset"><svg height=24 fill="none" viewBox="0 0 24 24" stroke="currentColor"><g><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8H20"></path></g><g><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16H20"></path></g></svg></button>
+  </nav>
+</div>
+
+  <div class="hx:mx-auto hx:flex hextra-max-page-width">
+    <aside class="hextra-sidebar-container hx:flex hx:flex-col hx:print:hidden hx:md:top-[var(--hextra-navbar-height)] hx:md:shrink-0 hx:md:w-64 hx:md:self-start hx:max-md:[transform:translate3d(0,-100%,0)] hx:md:hidden hx:xl:block">
+  <div class="hextra-scrollbar hx:overflow-y-auto hx:overflow-x-hidden hx:p-4 hx:grow hx:md:h-[calc(100vh-var(--hextra-navbar-height)-var(--menu-height))]">
+    <ul class="hx:flex hx:flex-col hx:gap-1 hx:md:hidden">
+      
+      
+              <li class="open"><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:ltr:pr-8 hx:rtl:pl-8 hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/lib.py.cad.cbpf/dev/history/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">History overview</span>
+    </a>
+      <button type="button" class="hextra-sidebar-collapsible-button hx:absolute hx:top-1/2 hx:-translate-y-1/2 hx:ltr:right-2 hx:rtl:left-2 hx:shrink-0 hx:cursor-pointer hx:p-0 hx:text-gray-500 hx:dark:text-neutral-400 hx:group-hover:text-gray-900 hx:dark:group-hover:text-gray-50 hx:group-data-[active=true]:text-primary-800 hx:group-data-[active=true]:dark:text-primary-600 hx:hextra-focus-visible-inset" aria-label="Toggle section" aria-expanded="true"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true" focusable="false" class="hx:h-[18px] hx:min-w-[18px] hx:rounded-xs hx:p-0.5 hx:hover:bg-gray-800/5 hx:dark:hover:bg-gray-100/5"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" class="hx:origin-center hx:transition-transform hx:rtl:-rotate-180"></path></svg></button>
+  </div></li><li><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="https://brainboxemb.github.io/lib.py.cad.cbpf/"
+      target="_blank" rel="noreferrer"
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">Current stable documentation</span>
+    </a>
+  </div></li><li><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="https://brainboxemb.github.io/lib.py.cad.cbpf/dev/"
+      target="_blank" rel="noreferrer"
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">Current development documentation</span>
+    </a>
+  </div></li>
+    </ul>
+
+    <div class="hx:max-xl:hidden hx:h-0 hx:w-64 hx:shrink-0"></div></div>
+  
+  
+    <div class="hx:md:hidden  hx:sticky hx:bottom-0 hx:max-h-(--menu-height) hx:bg-white hx:dark:bg-dark hx:mx-4 hx:py-4 hx:shadow-[0_-12px_16px_#fff] hx:flex hx:items-center hx:gap-2 hx:border-gray-200 hx:dark:border-neutral-800 hx:dark:shadow-[0_-12px_16px_#111] hx:contrast-more:border-neutral-400 hx:contrast-more:shadow-none hx:contrast-more:dark:shadow-none hx:border-t" data-toggle-animation="show"><div class="hx:flex hx:grow hx:flex-col"><div class="hx:flex hx:justify-items-start hx:group" data-theme="light">
+  <button
+    title="Change theme"
+    data-state="closed"
+    data-location="bottom"
+    class="hextra-theme-toggle hx:cursor-pointer hx:rounded-md hx:text-left hx:font-medium hx:h-7 hx:px-2 hx:text-xs hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:font-medium hx:text-gray-600 hx:transition-colors hx:dark:text-gray-400 hx:grow"
+    type="button"
+    aria-label="Change theme"
+    aria-expanded="false"
+    aria-haspopup="menu"
+  >
+    <div class="hx:flex hx:items-center hx:gap-2 hx:capitalize"><svg height=12 class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=system]:hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg><span class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=system]:hidden">Light</span><svg height=12 class="hx:group-data-[theme=light]:hidden hx:group-data-[theme=system]:hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg><span class="hx:group-data-[theme=light]:hidden hx:group-data-[theme=system]:hidden">Dark</span><svg height=12 class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=light]:hidden" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"  fill="currentColor">
+  <path d="M 11.996094,2 C 6.4986225,2.0192368 2.03125,6.5024993 2.03125,12 c 0,5.497501 4.4673725,9.980763 9.964844,10 H 12 12.0039 c 5.497471,-0.01924 9.964844,-4.502499 9.964844,-10 0,-5.4975007 -4.467373,-9.9807632 -9.964844,-10 H 12 Z M 12,4 c 4.417218,0.017598 7.96875,3.5822356 7.96875,8 0,4.417764 -3.551532,7.982402 -7.96875,8 z" />
+</svg>
+<span class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=light]:hidden">System</span></div>
+  </button>
+  <ul
+    class="hextra-theme-toggle-options hx:hidden hx:z-20 hx:max-h-64 hx:overflow-auto hx:rounded-lg hx:border hx:border-gray-200 hx:bg-white hx:p-1 hx:text-sm hx:shadow-lg hx:dark:border-neutral-700 hx:dark:bg-neutral-900"
+    style="position: fixed; inset: auto auto 0px 0px; margin: 0px; min-width: 100px;"
+    data-theme="light"
+    role="menu"
+  >
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="true"
+        tabindex="-1"
+        data-item="light"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        Light
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=dark]:hidden hx:group-data-[theme=system]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="false"
+        tabindex="-1"
+        data-item="dark"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        Dark
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=light]:hidden hx:group-data-[theme=system]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="false"
+        tabindex="-1"
+        data-item="system"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        System
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=dark]:hidden hx:group-data-[theme=light]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+  </ul>
+</div>
+</div></div></aside>
+    
+<nav class="hextra-toc hx:order-last hx:hidden hx:w-64 hx:shrink-0 hx:xl:block hx:print:hidden hx:px-4" aria-label="Table of contents">
+    <div class="hextra-scrollbar hx:sticky hx:top-[var(--hextra-navbar-height)] hx:overflow-y-auto hx:pr-4 hx:pt-6 hx:text-sm [hyphens:auto] hx:max-h-[calc(100vh-var(--hextra-navbar-height)-env(safe-area-inset-bottom))] hx:ltr:-mr-4 hx:rtl:-ml-4"><p class="hx:mb-4 hx:font-semibold hx:tracking-tight">On this page</p><ul>
+      <li class="hx:my-2 hx:scroll-my-6 hx:scroll-py-6">
+        <a class="hx:font-medium hx:inline-block hx:rounded-sm hx:text-gray-500 hx:hover:text-gray-900 hx:dark:text-gray-400 hx:dark:hover:text-gray-300 hx:contrast-more:text-gray-900 hx:contrast-more:underline hx:contrast-more:dark:text-gray-50 hx:w-full hx:wrap-break-word hx:hextra-focus-visible-inset" href="#create-a-native-screw-boss">Create a native screw boss.
+        </a>
+      </li>
+      <li class="hx:my-2 hx:scroll-my-6 hx:scroll-py-6">
+        <a class="hx:font-medium hx:inline-block hx:rounded-sm hx:text-gray-500 hx:hover:text-gray-900 hx:dark:text-gray-400 hx:dark:hover:text-gray-300 hx:contrast-more:text-gray-900 hx:contrast-more:underline hx:contrast-more:dark:text-gray-50 hx:w-full hx:wrap-break-word hx:hextra-focus-visible-inset" href="#expected-behavior">Expected behavior
+        </a>
+      </li>
+      <li class="hx:my-2 hx:scroll-my-6 hx:scroll-py-6">
+        <a class="hx:font-medium hx:inline-block hx:rounded-sm hx:text-gray-500 hx:hover:text-gray-900 hx:dark:text-gray-400 hx:dark:hover:text-gray-300 hx:contrast-more:text-gray-900 hx:contrast-more:underline hx:contrast-more:dark:text-gray-50 hx:w-full hx:wrap-break-word hx:hextra-focus-visible-inset" href="#verification-evidence">Verification evidence
+        </a>
+      </li></ul>
+      <div class="hx:mt-8 hx:border-t hx:bg-white hx:pt-8 hx:shadow-[0_-12px_16px_white] hx:dark:bg-dark hx:dark:shadow-[0_-12px_16px_#111] hx:sticky hx:bottom-0 hx:flex hx:flex-col hx:items-start hx:gap-2 hx:pb-8 hx:border-gray-200 hx:dark:border-neutral-800 hx:contrast-more:border-t hx:contrast-more:border-neutral-400 hx:contrast-more:shadow-none hx:contrast-more:dark:border-neutral-400">
+        <button id="backToTop" tabindex="-1" class="hx:cursor-pointer hx:transition-all hx:duration-75 hx:opacity-0 hx:text-xs hx:font-medium hx:text-gray-500 hx:hover:text-gray-900 hx:dark:text-gray-400 hx:dark:hover:text-gray-100 hx:contrast-more:text-gray-800 hx:contrast-more:dark:text-gray-50">
+          <span>Scroll to top</span>
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" focusable="false" class="hx:inline hx:ltr:ml-1 hx:rtl:mr-1 hx:h-3.5 hx:w-3.5 hx:rounded-full hx:border hx:border-gray-500 hx:hover:border-gray-900 hx:dark:border-gray-400 hx:dark:hover:border-gray-100 hx:contrast-more:border-gray-800 hx:contrast-more:dark:border-gray-50">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 15.75l7.5-7.5 7.5 7.5" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+
+    <article class="hx:w-full hx:break-words hx:flex hx:min-h-[calc(100vh-var(--hextra-navbar-height))] hx:min-w-0 hx:justify-center hx:pb-8 hx:pr-[calc(env(safe-area-inset-right)-1.5rem)]">
+      <main id="content" class="hx:w-full hx:min-w-0 hextra-max-content-width hx:px-6 hx:pt-4 hx:md:px-12">
+        
+        
+        <br class="hx:mt-1.5 hx:text-sm" />
+        <h1 class="hx:text-center hx:mt-2 hx:text-4xl hx:font-bold hx:tracking-tight hx:text-slate-900 hx:dark:text-slate-100">Native plastic features</h1>
+        <div class="hx:mb-16"></div>
+        <div class="content">
+          <nav class="forge-history-nav" aria-label="Step documentation">
+      <a href="/lib.py.cad.cbpf/dev/history/">History overview</a>
+      <a href="/lib.py.cad.cbpf/dev/history/step0110/">step0110 overview</a>
+        <a href="/lib.py.cad.cbpf/dev/history/step0110/api/">API Reference</a>
+        <a href="/lib.py.cad.cbpf/dev/history/step0110/cheatsheet/">Cheatsheet</a>
+        <a href="/lib.py.cad.cbpf/dev/history/step0110/concepts/">Developer Concepts</a>
+        <a href="/lib.py.cad.cbpf/dev/history/step0110/reference/">Developer Reference</a>
+        <a href="/lib.py.cad.cbpf/dev/history/step0110/model-authoring/">Model Authoring Guide</a>
+        <a href="/lib.py.cad.cbpf/dev/history/step0110/modeling-guide/">Modeling Guide</a>
+        <a href="/lib.py.cad.cbpf/dev/history/step0110/specifications/">Specifications</a>
+    </nav>
+          <p>Create a native screw boss.</p>
+<p>Snapshot <strong>step0110</strong> · passed (stale)</p>
+<p><a href="../../../api/">API reference</a> · <a href="#expected-behavior">Expected behavior</a> · <a href="#verification-evidence">Verification evidence</a></p>
+<h2 data-hextra-search-id="create-a-native-screw-boss">Create a native screw boss.<span class="hx:absolute hx:-mt-20" id="create-a-native-screw-boss"></span>
+    <a href="#create-a-native-screw-boss" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">cbpf</span> <span class="kn">import</span> <span class="n">BOTTOM</span><span class="p">,</span> <span class="n">Box</span><span class="p">,</span> <span class="n">Boss</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">model</span> <span class="o">=</span> <span class="n">Box</span><span class="p">(</span><span class="mi">50</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="n">anchor</span><span class="o">=</span><span class="n">BOTTOM</span><span class="p">)</span> <span class="o">+</span> <span class="n">Boss</span><span class="p">(</span><span class="n">d</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">h</span><span class="o">=</span><span class="mi">8</span><span class="p">,</span> <span class="n">hole_d</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span><span class="o">.</span><span class="n">at</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">8</span><span class="p">)</span></span></span></code></pre></div></div><div class="hextra-code-copy-btn-container  hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<h2 data-hextra-search-id="expected-behavior">Expected behavior<span class="hx:absolute hx:-mt-20" id="expected-behavior"></span>
+    <a href="#expected-behavior" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><table>
+	<thead>
+			<tr>
+					<th>Behavior</th>
+					<th>What Forge must do</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><span id="spec-plastic-receiver" class="forge-contract-anchor">Receiver</span></td>
+					<td>Boss, Lip, Rest and SnapFit are typed receiver-dependent features, not independent solid tools. Apply a placed feature with + to one exact receiving body and preserve its authored identity.</td>
+			</tr>
+			<tr>
+					<td><span id="spec-plastic-placement" class="forge-contract-anchor">Placement</span></td>
+					<td>Absolute placement uses a finite literal owner-frame XYZ point on the receiving surface. Lip uses a point on the actual opening rim. Reject unplaced features and symbolic support coordinates.</td>
+			</tr>
+			<tr>
+					<td><span id="spec-plastic-dimensions" class="forge-contract-anchor">Dimensions</span></td>
+					<td>Feature dimensions are finite positive lengths, retaining supported symbolic expressions. A Boss bore is smaller than the boss diameter; a SnapFit catch is shorter than its arm and an explicitly directed hook is perpendicular to the feature direction.</td>
+			</tr>
+			<tr>
+					<td><span id="spec-plastic-geometry" class="forge-contract-anchor">Geometry</span></td>
+					<td>Add a cylindrical boss with optional blind bore, a shell rim band, a round or elongated support pad, or a cantilever with hook. Preserve one closed receiving material body in the supported cases.</td>
+			</tr>
+			<tr>
+					<td><span id="spec-plastic-inner-floor" class="forge-contract-anchor">Inner floor</span></td>
+					<td>Boss.on accepts the exact current receiver&rsquo;s nonlocal shell inner bottom with literal owner XY and supported upward direction. The saved native support follows shell wall edits. Other faces, other plastic features and symbolic position are outside this contract.</td>
+			</tr>
+	</tbody>
+</table>
+<details class="forge-details">
+  <summary>API definition — signatures, parameters and examples</summary>
+  <div class="forge-details-body">
+    <p><a href="../../../api/">Standalone API Reference</a></p>
+<h2 data-hextra-search-id="api-definition">API definition<span class="hx:absolute hx:-mt-20" id="api-definition"></span>
+    <a href="#api-definition" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>Snapshot: <strong>step0110</strong></p>
+<p>Qualified source: <code>a77105bfe7f81c0ecb9ad80f1365255fe07bf8d1</code></p>
+<p>Qualification: <strong>passed (stale)</strong></p>
+<h3 data-hextra-search-id="features">Features<span class="hx:absolute hx:-mt-20" id="features"></span>
+    <a href="#features" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><h4 data-hextra-search-id="features-boss">Boss<span class="hx:absolute hx:-mt-20" id="features-boss"></span>
+    <a href="#features-boss" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p>Target-dependent native feature. Apply a placed feature with + to one receiving body. Absolute support position is literal; dimensions may be symbolic. Use on() for a Boss on the explicit shell inner bottom with literal owner XY coordinates.</p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="n">Boss</span><span class="p">(</span><span class="o">*</span><span class="p">,</span> <span class="n">d</span><span class="p">,</span> <span class="n">h</span><span class="p">,</span> <span class="n">hole_d</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">direction</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span></span></span></code></pre></div></div><div class="hextra-code-copy-btn-container  hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p><strong>Usage</strong></p>
+<p>Create a native screw boss.</p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">cbpf</span> <span class="kn">import</span> <span class="n">BOTTOM</span><span class="p">,</span> <span class="n">Box</span><span class="p">,</span> <span class="n">Boss</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">model</span> <span class="o">=</span> <span class="n">Box</span><span class="p">(</span><span class="mi">50</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="n">anchor</span><span class="o">=</span><span class="n">BOTTOM</span><span class="p">)</span> <span class="o">+</span> <span class="n">Boss</span><span class="p">(</span><span class="n">d</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">h</span><span class="o">=</span><span class="mi">8</span><span class="p">,</span> <span class="n">hole_d</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span><span class="o">.</span><span class="n">at</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">8</span><span class="p">)</span></span></span></code></pre></div></div><div class="hextra-code-copy-btn-container  hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<table>
+	<thead>
+			<tr>
+					<th>Parameter</th>
+					<th>Type</th>
+					<th>Unit</th>
+					<th>Default</th>
+					<th>Description</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>d</td>
+					<td>Scalar</td>
+					<td>—</td>
+					<td>Required</td>
+					<td>d.</td>
+			</tr>
+			<tr>
+					<td>h</td>
+					<td>Scalar</td>
+					<td>—</td>
+					<td>Required</td>
+					<td>h.</td>
+			</tr>
+			<tr>
+					<td>hole_d</td>
+					<td>Scalar | None</td>
+					<td>—</td>
+					<td>None</td>
+					<td>hole d.</td>
+			</tr>
+			<tr>
+					<td>direction</td>
+					<td>XYZ | None</td>
+					<td>—</td>
+					<td>None</td>
+					<td>direction.</td>
+			</tr>
+	</tbody>
+</table>
+<p><strong>Returns:</strong> PlasticFeature. Feature awaiting placement.</p>
+<p><strong>Complete examples</strong></p>
+<p><strong>Create a native screw boss.</strong></p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">cbpf</span> <span class="kn">import</span> <span class="n">BOTTOM</span><span class="p">,</span> <span class="n">Box</span><span class="p">,</span> <span class="n">Boss</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">model</span> <span class="o">=</span> <span class="n">Box</span><span class="p">(</span><span class="mi">50</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="n">anchor</span><span class="o">=</span><span class="n">BOTTOM</span><span class="p">)</span> <span class="o">+</span> <span class="n">Boss</span><span class="p">(</span><span class="n">d</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">h</span><span class="o">=</span><span class="mi">8</span><span class="p">,</span> <span class="n">hole_d</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span><span class="o">.</span><span class="n">at</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">8</span><span class="p">)</span></span></span></code></pre></div></div><div class="hextra-code-copy-btn-container  hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p><strong>Support</strong></p>
+<table>
+	<thead>
+			<tr>
+					<th>Layer</th>
+					<th>Status</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>Frontend</td>
+					<td>available</td>
+			</tr>
+			<tr>
+					<td>SolidCraft</td>
+					<td>not verified</td>
+			</tr>
+			<tr>
+					<td>Stub</td>
+					<td>not verified</td>
+			</tr>
+	</tbody>
+</table>
+<ul>
+<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b1aee7808796fbf602da3729ca31174027cfc582/step0110/api-examples/features.boss/1.json" target="_blank" rel="noopener">Example 1 Ir</a></li>
+</ul>
+<h4 data-hextra-search-id="features-lip">Lip<span class="hx:absolute hx:-mt-20" id="features-lip"></span>
+    <a href="#features-lip" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p>Target-dependent native feature. Apply a placed feature with + to one receiving body. The absolute support position is literal; dimensions may be symbolic.</p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="n">Lip</span><span class="p">(</span><span class="o">*</span><span class="p">,</span> <span class="n">width</span><span class="p">,</span> <span class="n">height</span><span class="p">)</span></span></span></code></pre></div></div><div class="hextra-code-copy-btn-container  hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p><strong>Usage</strong></p>
+<p>Create a native shell rim lip.</p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">cbpf</span> <span class="kn">import</span> <span class="n">BOTTOM</span><span class="p">,</span> <span class="n">Box</span><span class="p">,</span> <span class="n">Lip</span><span class="p">,</span> <span class="n">Faces</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">body</span> <span class="o">=</span> <span class="n">Box</span><span class="p">(</span><span class="mi">50</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="n">anchor</span><span class="o">=</span><span class="n">BOTTOM</span><span class="p">)</span><span class="o">.</span><span class="n">shell</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="nb">open</span><span class="o">=</span><span class="n">Faces</span><span class="o">.</span><span class="n">TOP</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="n">model</span> <span class="o">=</span> <span class="n">body</span> <span class="o">+</span> <span class="n">Lip</span><span class="p">(</span><span class="n">width</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">height</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span><span class="o">.</span><span class="n">at</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="o">-</span><span class="mf">18.5</span><span class="p">,</span> <span class="mi">20</span><span class="p">)</span></span></span></code></pre></div></div><div class="hextra-code-copy-btn-container  hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<table>
+	<thead>
+			<tr>
+					<th>Parameter</th>
+					<th>Type</th>
+					<th>Unit</th>
+					<th>Default</th>
+					<th>Description</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>width</td>
+					<td>Scalar</td>
+					<td>—</td>
+					<td>Required</td>
+					<td>width.</td>
+			</tr>
+			<tr>
+					<td>height</td>
+					<td>Scalar</td>
+					<td>—</td>
+					<td>Required</td>
+					<td>height.</td>
+			</tr>
+	</tbody>
+</table>
+<p><strong>Returns:</strong> PlasticFeature. Feature awaiting placement.</p>
+<p><strong>Complete examples</strong></p>
+<p><strong>Create a native shell rim lip.</strong></p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">cbpf</span> <span class="kn">import</span> <span class="n">BOTTOM</span><span class="p">,</span> <span class="n">Box</span><span class="p">,</span> <span class="n">Lip</span><span class="p">,</span> <span class="n">Faces</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">body</span> <span class="o">=</span> <span class="n">Box</span><span class="p">(</span><span class="mi">50</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="n">anchor</span><span class="o">=</span><span class="n">BOTTOM</span><span class="p">)</span><span class="o">.</span><span class="n">shell</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="nb">open</span><span class="o">=</span><span class="n">Faces</span><span class="o">.</span><span class="n">TOP</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="n">model</span> <span class="o">=</span> <span class="n">body</span> <span class="o">+</span> <span class="n">Lip</span><span class="p">(</span><span class="n">width</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">height</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span><span class="o">.</span><span class="n">at</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="o">-</span><span class="mf">18.5</span><span class="p">,</span> <span class="mi">20</span><span class="p">)</span></span></span></code></pre></div></div><div class="hextra-code-copy-btn-container  hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p><strong>Support</strong></p>
+<table>
+	<thead>
+			<tr>
+					<th>Layer</th>
+					<th>Status</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>Frontend</td>
+					<td>available</td>
+			</tr>
+			<tr>
+					<td>SolidCraft</td>
+					<td>not verified</td>
+			</tr>
+			<tr>
+					<td>Stub</td>
+					<td>not verified</td>
+			</tr>
+	</tbody>
+</table>
+<ul>
+<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b1aee7808796fbf602da3729ca31174027cfc582/step0110/api-examples/features.lip/1.json" target="_blank" rel="noopener">Example 1 Ir</a></li>
+</ul>
+<h4 data-hextra-search-id="features-rest">Rest<span class="hx:absolute hx:-mt-20" id="features-rest"></span>
+    <a href="#features-rest" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p>Target-dependent native feature. Apply a placed feature with + to one receiving body. The absolute support position is literal; dimensions may be symbolic.</p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="n">Rest</span><span class="p">(</span><span class="o">*</span><span class="p">,</span> <span class="n">width</span><span class="p">,</span> <span class="n">height</span><span class="p">,</span> <span class="n">length</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">along</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">direction</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span></span></span></code></pre></div></div><div class="hextra-code-copy-btn-container  hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p><strong>Usage</strong></p>
+<p>Create a native support pad.</p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">cbpf</span> <span class="kn">import</span> <span class="n">BOTTOM</span><span class="p">,</span> <span class="n">Box</span><span class="p">,</span> <span class="n">Rest</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">model</span> <span class="o">=</span> <span class="n">Box</span><span class="p">(</span><span class="mi">60</span><span class="p">,</span> <span class="mi">60</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="n">anchor</span><span class="o">=</span><span class="n">BOTTOM</span><span class="p">)</span> <span class="o">+</span> <span class="n">Rest</span><span class="p">(</span><span class="n">width</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">height</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span> <span class="n">length</span><span class="o">=</span><span class="mi">20</span><span class="p">,</span> <span class="n">along</span><span class="o">=</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">))</span><span class="o">.</span><span class="n">at</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span></span></span></code></pre></div></div><div class="hextra-code-copy-btn-container  hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<table>
+	<thead>
+			<tr>
+					<th>Parameter</th>
+					<th>Type</th>
+					<th>Unit</th>
+					<th>Default</th>
+					<th>Description</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>width</td>
+					<td>Scalar</td>
+					<td>—</td>
+					<td>Required</td>
+					<td>width.</td>
+			</tr>
+			<tr>
+					<td>height</td>
+					<td>Scalar</td>
+					<td>—</td>
+					<td>Required</td>
+					<td>height.</td>
+			</tr>
+			<tr>
+					<td>length</td>
+					<td>Scalar | None</td>
+					<td>—</td>
+					<td>None</td>
+					<td>length.</td>
+			</tr>
+			<tr>
+					<td>along</td>
+					<td>XYZ | None</td>
+					<td>—</td>
+					<td>None</td>
+					<td>along.</td>
+			</tr>
+			<tr>
+					<td>direction</td>
+					<td>XYZ | None</td>
+					<td>—</td>
+					<td>None</td>
+					<td>direction.</td>
+			</tr>
+	</tbody>
+</table>
+<p><strong>Returns:</strong> PlasticFeature. Feature awaiting placement.</p>
+<p><strong>Complete examples</strong></p>
+<p><strong>Create a native support pad.</strong></p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">cbpf</span> <span class="kn">import</span> <span class="n">BOTTOM</span><span class="p">,</span> <span class="n">Box</span><span class="p">,</span> <span class="n">Rest</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">model</span> <span class="o">=</span> <span class="n">Box</span><span class="p">(</span><span class="mi">60</span><span class="p">,</span> <span class="mi">60</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="n">anchor</span><span class="o">=</span><span class="n">BOTTOM</span><span class="p">)</span> <span class="o">+</span> <span class="n">Rest</span><span class="p">(</span><span class="n">width</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">height</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span> <span class="n">length</span><span class="o">=</span><span class="mi">20</span><span class="p">,</span> <span class="n">along</span><span class="o">=</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">))</span><span class="o">.</span><span class="n">at</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span></span></span></code></pre></div></div><div class="hextra-code-copy-btn-container  hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p><strong>Support</strong></p>
+<table>
+	<thead>
+			<tr>
+					<th>Layer</th>
+					<th>Status</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>Frontend</td>
+					<td>available</td>
+			</tr>
+			<tr>
+					<td>SolidCraft</td>
+					<td>not verified</td>
+			</tr>
+			<tr>
+					<td>Stub</td>
+					<td>not verified</td>
+			</tr>
+	</tbody>
+</table>
+<ul>
+<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b1aee7808796fbf602da3729ca31174027cfc582/step0110/api-examples/features.rest/1.json" target="_blank" rel="noopener">Example 1 Ir</a></li>
+</ul>
+<h4 data-hextra-search-id="features-snap-fit">SnapFit<span class="hx:absolute hx:-mt-20" id="features-snap-fit"></span>
+    <a href="#features-snap-fit" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p>Target-dependent native feature. Apply a placed feature with + to one receiving body. The absolute support position is literal; dimensions may be symbolic.</p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="n">SnapFit</span><span class="p">(</span><span class="o">*</span><span class="p">,</span> <span class="n">length</span><span class="p">,</span> <span class="n">thickness</span><span class="p">,</span> <span class="n">width</span><span class="p">,</span> <span class="n">catch_depth</span><span class="p">,</span> <span class="n">catch_length</span><span class="p">,</span> <span class="n">hook</span><span class="p">,</span> <span class="n">direction</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span></span></span></code></pre></div></div><div class="hextra-code-copy-btn-container  hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p><strong>Usage</strong></p>
+<p>Create a native cantilever snap fit.</p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">cbpf</span> <span class="kn">import</span> <span class="n">BOTTOM</span><span class="p">,</span> <span class="n">Box</span><span class="p">,</span> <span class="n">SnapFit</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">model</span> <span class="o">=</span> <span class="n">Box</span><span class="p">(</span><span class="mi">40</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="n">anchor</span><span class="o">=</span><span class="n">BOTTOM</span><span class="p">)</span> <span class="o">+</span> <span class="n">SnapFit</span><span class="p">(</span><span class="n">length</span><span class="o">=</span><span class="mi">15</span><span class="p">,</span> <span class="n">thickness</span><span class="o">=</span><span class="mf">1.5</span><span class="p">,</span> <span class="n">width</span><span class="o">=</span><span class="mi">6</span><span class="p">,</span> <span class="n">catch_depth</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">catch_length</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">hook</span><span class="o">=</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">))</span><span class="o">.</span><span class="n">at</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">4</span><span class="p">)</span></span></span></code></pre></div></div><div class="hextra-code-copy-btn-container  hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<table>
+	<thead>
+			<tr>
+					<th>Parameter</th>
+					<th>Type</th>
+					<th>Unit</th>
+					<th>Default</th>
+					<th>Description</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>length</td>
+					<td>Scalar</td>
+					<td>—</td>
+					<td>Required</td>
+					<td>length.</td>
+			</tr>
+			<tr>
+					<td>thickness</td>
+					<td>Scalar</td>
+					<td>—</td>
+					<td>Required</td>
+					<td>thickness.</td>
+			</tr>
+			<tr>
+					<td>width</td>
+					<td>Scalar</td>
+					<td>—</td>
+					<td>Required</td>
+					<td>width.</td>
+			</tr>
+			<tr>
+					<td>catch_depth</td>
+					<td>Scalar</td>
+					<td>—</td>
+					<td>Required</td>
+					<td>catch depth.</td>
+			</tr>
+			<tr>
+					<td>catch_length</td>
+					<td>Scalar</td>
+					<td>—</td>
+					<td>Required</td>
+					<td>catch length.</td>
+			</tr>
+			<tr>
+					<td>hook</td>
+					<td>XYZ</td>
+					<td>—</td>
+					<td>Required</td>
+					<td>hook.</td>
+			</tr>
+			<tr>
+					<td>direction</td>
+					<td>XYZ | None</td>
+					<td>—</td>
+					<td>None</td>
+					<td>direction.</td>
+			</tr>
+	</tbody>
+</table>
+<p><strong>Returns:</strong> PlasticFeature. Feature awaiting placement.</p>
+<p><strong>Complete examples</strong></p>
+<p><strong>Create a native cantilever snap fit.</strong></p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">cbpf</span> <span class="kn">import</span> <span class="n">BOTTOM</span><span class="p">,</span> <span class="n">Box</span><span class="p">,</span> <span class="n">SnapFit</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">model</span> <span class="o">=</span> <span class="n">Box</span><span class="p">(</span><span class="mi">40</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="n">anchor</span><span class="o">=</span><span class="n">BOTTOM</span><span class="p">)</span> <span class="o">+</span> <span class="n">SnapFit</span><span class="p">(</span><span class="n">length</span><span class="o">=</span><span class="mi">15</span><span class="p">,</span> <span class="n">thickness</span><span class="o">=</span><span class="mf">1.5</span><span class="p">,</span> <span class="n">width</span><span class="o">=</span><span class="mi">6</span><span class="p">,</span> <span class="n">catch_depth</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">catch_length</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">hook</span><span class="o">=</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">))</span><span class="o">.</span><span class="n">at</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">4</span><span class="p">)</span></span></span></code></pre></div></div><div class="hextra-code-copy-btn-container  hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p><strong>Support</strong></p>
+<table>
+	<thead>
+			<tr>
+					<th>Layer</th>
+					<th>Status</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>Frontend</td>
+					<td>available</td>
+			</tr>
+			<tr>
+					<td>SolidCraft</td>
+					<td>not verified</td>
+			</tr>
+			<tr>
+					<td>Stub</td>
+					<td>not verified</td>
+			</tr>
+	</tbody>
+</table>
+<ul>
+<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b1aee7808796fbf602da3729ca31174027cfc582/step0110/api-examples/features.snap-fit/1.json" target="_blank" rel="noopener">Example 1 Ir</a></li>
+</ul>
+<h4 data-hextra-search-id="features-plastic-at">at<span class="hx:absolute hx:-mt-20" id="features-plastic-at"></span>
+    <a href="#features-plastic-at" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p>Literal XYZ point on the actual receiver surface; dimensions remain editable. For the shell inner-bottom Boss placement, use on().</p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="n">plasticfeature</span><span class="o">.</span><span class="n">at</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">z</span><span class="p">)</span></span></span></code></pre></div></div><div class="hextra-code-copy-btn-container  hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p><strong>Usage</strong></p>
+<p>Add a boss.</p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">cbpf</span> <span class="kn">import</span> <span class="n">BOTTOM</span><span class="p">,</span> <span class="n">Boss</span><span class="p">,</span> <span class="n">Box</span>
+</span></span><span class="line"><span class="cl"><span class="n">model</span> <span class="o">=</span> <span class="n">Box</span><span class="p">(</span><span class="mi">50</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="n">anchor</span><span class="o">=</span><span class="n">BOTTOM</span><span class="p">)</span> <span class="o">+</span> <span class="n">Boss</span><span class="p">(</span><span class="n">d</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">h</span><span class="o">=</span><span class="mi">8</span><span class="p">)</span><span class="o">.</span><span class="n">at</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">8</span><span class="p">)</span></span></span></code></pre></div></div><div class="hextra-code-copy-btn-container  hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<table>
+	<thead>
+			<tr>
+					<th>Parameter</th>
+					<th>Type</th>
+					<th>Unit</th>
+					<th>Default</th>
+					<th>Description</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>x</td>
+					<td>float</td>
+					<td>—</td>
+					<td>Required</td>
+					<td>Support X coordinate in mm.</td>
+			</tr>
+			<tr>
+					<td>y</td>
+					<td>float</td>
+					<td>—</td>
+					<td>Required</td>
+					<td>Support Y coordinate in mm.</td>
+			</tr>
+			<tr>
+					<td>z</td>
+					<td>float</td>
+					<td>—</td>
+					<td>Required</td>
+					<td>Support Z coordinate in mm.</td>
+			</tr>
+	</tbody>
+</table>
+<p><strong>Returns:</strong> PlacedPlasticFeature. Placed feature to apply with +.</p>
+<p><strong>Complete examples</strong></p>
+<p><strong>Add a boss.</strong></p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">cbpf</span> <span class="kn">import</span> <span class="n">BOTTOM</span><span class="p">,</span> <span class="n">Boss</span><span class="p">,</span> <span class="n">Box</span>
+</span></span><span class="line"><span class="cl"><span class="n">model</span> <span class="o">=</span> <span class="n">Box</span><span class="p">(</span><span class="mi">50</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="n">anchor</span><span class="o">=</span><span class="n">BOTTOM</span><span class="p">)</span> <span class="o">+</span> <span class="n">Boss</span><span class="p">(</span><span class="n">d</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">h</span><span class="o">=</span><span class="mi">8</span><span class="p">)</span><span class="o">.</span><span class="n">at</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">8</span><span class="p">)</span></span></span></code></pre></div></div><div class="hextra-code-copy-btn-container  hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p><strong>Support</strong></p>
+<table>
+	<thead>
+			<tr>
+					<th>Layer</th>
+					<th>Status</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>Frontend</td>
+					<td>available</td>
+			</tr>
+			<tr>
+					<td>SolidCraft</td>
+					<td>not verified</td>
+			</tr>
+			<tr>
+					<td>Stub</td>
+					<td>not verified</td>
+			</tr>
+	</tbody>
+</table>
+<ul>
+<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b1aee7808796fbf602da3729ca31174027cfc582/step0110/api-examples/features.plastic-at/1.json" target="_blank" rel="noopener">Example 1 Ir</a></li>
+</ul>
+<h4 data-hextra-search-id="features-plastic-on">on<span class="hx:absolute hx:-mt-20" id="features-plastic-on"></span>
+    <a href="#features-plastic-on" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p>Select the exact receiving shell&rsquo;s Faces.INNER_BOTTOM. Literal X and Y are owner XY coordinates; the native floor height and unique face membership are observed at execution. The native support follows saved shell wall edits. Other faces, features and symbolic position coordinates are outside this contract.</p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="n">plasticfeature</span><span class="o">.</span><span class="n">on</span><span class="p">(</span><span class="n">target</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span></span></span></code></pre></div></div><div class="hextra-code-copy-btn-container  hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p><strong>Usage</strong></p>
+<p>Place a screw boss on an enclosure floor.</p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">cbpf</span> <span class="kn">import</span> <span class="n">Boss</span><span class="p">,</span> <span class="n">Box</span><span class="p">,</span> <span class="n">Faces</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">tray</span> <span class="o">=</span> <span class="n">Box</span><span class="p">(</span><span class="mi">80</span><span class="p">,</span> <span class="mi">50</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">&#34;Tray&#34;</span><span class="p">)</span><span class="o">.</span><span class="n">shell</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="nb">open</span><span class="o">=</span><span class="n">Faces</span><span class="o">.</span><span class="n">TOP</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="n">model</span> <span class="o">=</span> <span class="n">tray</span> <span class="o">+</span> <span class="n">Boss</span><span class="p">(</span><span class="n">d</span><span class="o">=</span><span class="mi">6</span><span class="p">,</span> <span class="n">h</span><span class="o">=</span><span class="mi">4</span><span class="p">)</span><span class="o">.</span><span class="n">on</span><span class="p">(</span><span class="n">tray</span><span class="o">.</span><span class="n">face</span><span class="p">(</span><span class="n">Faces</span><span class="o">.</span><span class="n">INNER_BOTTOM</span><span class="p">),</span> <span class="n">x</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">y</span><span class="o">=-</span><span class="mi">5</span><span class="p">)</span></span></span></code></pre></div></div><div class="hextra-code-copy-btn-container  hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<table>
+	<thead>
+			<tr>
+					<th>Parameter</th>
+					<th>Type</th>
+					<th>Unit</th>
+					<th>Default</th>
+					<th>Description</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>target</td>
+					<td>Face</td>
+					<td>—</td>
+					<td>Required</td>
+					<td>Exact current receiver&rsquo;s inner-bottom Face.</td>
+			</tr>
+			<tr>
+					<td>x</td>
+					<td>float</td>
+					<td>—</td>
+					<td>0</td>
+					<td>Literal owner X in mm.</td>
+			</tr>
+			<tr>
+					<td>y</td>
+					<td>float</td>
+					<td>—</td>
+					<td>0</td>
+					<td>Literal owner Y in mm.</td>
+			</tr>
+	</tbody>
+</table>
+<p><strong>Returns:</strong> PlacedPlasticFeature. Placed Boss; apply with + to its exact receiver.</p>
+<p><strong>Complete examples</strong></p>
+<p><strong>Face-relative boss</strong></p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">cbpf</span> <span class="kn">import</span> <span class="n">Boss</span><span class="p">,</span> <span class="n">Box</span><span class="p">,</span> <span class="n">Faces</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">tray</span> <span class="o">=</span> <span class="n">Box</span><span class="p">(</span><span class="mi">80</span><span class="p">,</span> <span class="mi">50</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">&#34;Tray&#34;</span><span class="p">)</span><span class="o">.</span><span class="n">shell</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="nb">open</span><span class="o">=</span><span class="n">Faces</span><span class="o">.</span><span class="n">TOP</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="n">model</span> <span class="o">=</span> <span class="n">tray</span> <span class="o">+</span> <span class="n">Boss</span><span class="p">(</span><span class="n">d</span><span class="o">=</span><span class="mi">6</span><span class="p">,</span> <span class="n">h</span><span class="o">=</span><span class="mi">4</span><span class="p">)</span><span class="o">.</span><span class="n">on</span><span class="p">(</span><span class="n">tray</span><span class="o">.</span><span class="n">face</span><span class="p">(</span><span class="n">Faces</span><span class="o">.</span><span class="n">INNER_BOTTOM</span><span class="p">),</span> <span class="n">x</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">y</span><span class="o">=-</span><span class="mi">5</span><span class="p">)</span></span></span></code></pre></div></div><div class="hextra-code-copy-btn-container  hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p><strong>Support</strong></p>
+<table>
+	<thead>
+			<tr>
+					<th>Layer</th>
+					<th>Status</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>Frontend</td>
+					<td>available</td>
+			</tr>
+			<tr>
+					<td>SolidCraft</td>
+					<td>not verified</td>
+			</tr>
+			<tr>
+					<td>Stub</td>
+					<td>not verified</td>
+			</tr>
+	</tbody>
+</table>
+<ul>
+<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b1aee7808796fbf602da3729ca31174027cfc582/step0110/api-examples/features.plastic-on/1.json" target="_blank" rel="noopener">Example 1 Ir</a></li>
+</ul>
+
+  </div>
+</details>
+
+<details class="forge-details">
+  <summary>Backend specification — how the contract is realized</summary>
+  <div class="forge-details-body">
+    <h4 data-hextra-search-id="bks-sc-plastic-native">solidcraft · Native<span class="hx:absolute hx:-mt-20" id="bks-sc-plastic-native"></span>
+    <a href="#bks-sc-plastic-native" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p>Execute the corresponding native plastic command against one live receiver, preserving dimension expressions and native feature history without creating an independent tool solid. Native lip uses the rim pick as its face argument.</p>
+<p>Realizes: <a href="#spec-plastic-receiver"><code>SPEC-PLASTIC-RECEIVER</code></a>, <a href="#spec-plastic-dimensions"><code>SPEC-PLASTIC-DIMENSIONS</code></a>, <a href="#spec-plastic-geometry"><code>SPEC-PLASTIC-GEOMETRY</code></a>, <a href="#spec-plastic-placement"><code>SPEC-PLASTIC-PLACEMENT</code></a></p>
+<h4 data-hextra-search-id="bks-sc-plastic-floor">solidcraft · Floor<span class="hx:absolute hx:-mt-20" id="bks-sc-plastic-floor"></span>
+    <a href="#bks-sc-plastic-floor" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p>Resolve exact shell-floor lineage and point membership before issuing the native Boss request. Fail for missing or invalid lineage and do not weaken ambiguity detection for an unqualified standalone face.</p>
+<p>Realizes: <a href="#spec-plastic-inner-floor"><code>SPEC-PLASTIC-INNER-FLOOR</code></a></p>
+
+  </div>
+</details>
+
+<h2 data-hextra-search-id="verification-evidence">Verification evidence<span class="hx:absolute hx:-mt-20" id="verification-evidence"></span>
+    <a href="#verification-evidence" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p><strong>8 verification obligations</strong> · 5 functional specifications · 2 backend specifications</p>
+<p>Snapshot: <strong>step0110</strong> · Qualification: <strong>passed (stale)</strong></p>
+<p>Qualified source: <code>a77105bfe7f81c0ecb9ad80f1365255fe07bf8d1</code></p>
+<p>Expand a check to see its acceptance criteria, test implementation and observed cases. A declared test is not evidence that it passed or that its assertions are sufficient.</p>
+<p>Native runtime: solidcraft-cli 0.54.1.</p>
+<p><a href="../../verification-matrix/">Full verification matrix</a></p>
+<details class="forge-record">
+  <summary>
+    <span class="forge-record-title">Receiver</span>
+    <span class="forge-record-owner">Frontend unit</span>
+    <span class="forge-status forge-status-ok">4 passed</span>
+  </summary>
+  <div class="forge-record-body" id="ver-plastic-receiver">
+    <p>Apply each of the four typed features to a named receiving plate.</p>
+<p><strong>Acceptance criteria</strong></p>
+<ul>
+<li>Exact receiver object, literal position and authored body name are retained in neutral IR.</li>
+</ul>
+<p>Verification ID: <code>VER-PLASTIC-RECEIVER</code></p>
+<p>Verifies: <a href="#spec-plastic-receiver"><code>SPEC-PLASTIC-RECEIVER</code></a>, <code>features.plastic-at</code></p>
+<p>Owner: unit.frontend</p>
+<p>Test: <strong><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a77105bfe7f81c0ecb9ad80f1365255fe07bf8d1/tests/unit/frontend/test_plastic.py#L26" target="_blank" rel="noopener">TEST-PLASTIC-RECEIVER</a></strong></p>
+<table>
+	<thead>
+			<tr>
+					<th>Exact pytest case</th>
+					<th>Outcome</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>tests/unit/frontend/test_plastic.py::test_placed_plastic_retains_receiver[feature0]</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b1aee7808796fbf602da3729ca31174027cfc582/step0110/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+			<tr>
+					<td>tests/unit/frontend/test_plastic.py::test_placed_plastic_retains_receiver[feature1]</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b1aee7808796fbf602da3729ca31174027cfc582/step0110/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+			<tr>
+					<td>tests/unit/frontend/test_plastic.py::test_placed_plastic_retains_receiver[feature2]</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b1aee7808796fbf602da3729ca31174027cfc582/step0110/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+			<tr>
+					<td>tests/unit/frontend/test_plastic.py::test_placed_plastic_retains_receiver[feature3]</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b1aee7808796fbf602da3729ca31174027cfc582/step0110/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+	</tbody>
+</table>
+
+  </div>
+</details>
+
+<details class="forge-record">
+  <summary>
+    <span class="forge-record-title">Symbolic</span>
+    <span class="forge-record-owner">Frontend unit</span>
+    <span class="forge-status forge-status-ok">1 passed</span>
+  </summary>
+  <div class="forge-record-body" id="ver-plastic-symbolic">
+    <p>Construct a symbolic-height Boss and exercise invalid applications.</p>
+<p><strong>Acceptance criteria</strong></p>
+<ul>
+<li>The exact height parameter IR survives.</li>
+<li>Symbolic support Z, unplaced application and a bore equal to the boss diameter each raise ForgeError.</li>
+</ul>
+<p>Verification ID: <code>VER-PLASTIC-SYMBOLIC</code></p>
+<p>Verifies: <a href="#spec-plastic-dimensions"><code>SPEC-PLASTIC-DIMENSIONS</code></a>, <a href="#spec-plastic-placement"><code>SPEC-PLASTIC-PLACEMENT</code></a>, <code>features.boss</code></p>
+<p>Owner: unit.frontend</p>
+<p>Test: <strong><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a77105bfe7f81c0ecb9ad80f1365255fe07bf8d1/tests/unit/frontend/test_plastic.py#L41" target="_blank" rel="noopener">TEST-PLASTIC-SYMBOLIC</a></strong></p>
+<table>
+	<thead>
+			<tr>
+					<th>Exact pytest case</th>
+					<th>Outcome</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>tests/unit/frontend/test_plastic.py::test_symbolic_boss_dimension_and_literal_position</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b1aee7808796fbf602da3729ca31174027cfc582/step0110/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+	</tbody>
+</table>
+
+  </div>
+</details>
+
+<details class="forge-record">
+  <summary>
+    <span class="forge-record-title">Inner floor</span>
+    <span class="forge-record-owner">Frontend unit</span>
+    <span class="forge-status forge-status-ok">1 passed</span>
+  </summary>
+  <div class="forge-record-body" id="ver-plastic-inner-floor">
+    <p>Apply a Boss on the exact shell inner-bottom Face.</p>
+<p><strong>Acceptance criteria</strong></p>
+<ul>
+<li>The exact face object, literal owner XY and serialized inner-bottom selector survive.</li>
+<li>A different receiver, Lip on the face and Boss on rim-top each raise ForgeError.</li>
+</ul>
+<p>Verification ID: <code>VER-PLASTIC-INNER-FLOOR</code></p>
+<p>Verifies: <a href="#spec-plastic-inner-floor"><code>SPEC-PLASTIC-INNER-FLOOR</code></a>, <code>features.plastic-on</code></p>
+<p>Owner: unit.frontend</p>
+<p>Test: <strong><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a77105bfe7f81c0ecb9ad80f1365255fe07bf8d1/tests/unit/frontend/test_plastic.py#L62" target="_blank" rel="noopener">TEST-PLASTIC-INNER-FLOOR</a></strong></p>
+<table>
+	<thead>
+			<tr>
+					<th>Exact pytest case</th>
+					<th>Outcome</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>tests/unit/frontend/test_plastic.py::test_boss_exact_inner_bottom_intent</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b1aee7808796fbf602da3729ca31174027cfc582/step0110/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+	</tbody>
+</table>
+
+  </div>
+</details>
+
+<details class="forge-record">
+  <summary>
+    <span class="forge-record-title">Dimensions</span>
+    <span class="forge-record-owner">Frontend unit</span>
+    <span class="forge-status forge-status-ok">6 passed</span>
+  </summary>
+  <div class="forge-record-body" id="ver-plastic-dimensions">
+    <p>Construct each feature with one invalid dimension and exercise two SnapFit cross-field violations.</p>
+<p><strong>Acceptance criteria</strong></p>
+<ul>
+<li>Four nonpositive, nonfinite or boolean dimension inputs raise INVALID_DIMENSION.</li>
+<li>An equal catch and arm length or nonperpendicular hook raises INVALID_PLASTIC_FEATURE.</li>
+<li>All six errors are reported in model_definition before native execution.</li>
+</ul>
+<p>Verification ID: <code>VER-PLASTIC-DIMENSIONS</code></p>
+<p>Verifies: <a href="#spec-plastic-dimensions"><code>SPEC-PLASTIC-DIMENSIONS</code></a></p>
+<p>Owner: unit.frontend</p>
+<p>Test: <strong><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a77105bfe7f81c0ecb9ad80f1365255fe07bf8d1/tests/unit/frontend/test_plastic.py#L130" target="_blank" rel="noopener">TEST-PLASTIC-DIMENSIONS</a></strong></p>
+<table>
+	<thead>
+			<tr>
+					<th>Exact pytest case</th>
+					<th>Outcome</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>tests/unit/frontend/test_plastic.py::test_invalid_plastic_dimensions[Boss-kwargs0-INVALID_DIMENSION]</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b1aee7808796fbf602da3729ca31174027cfc582/step0110/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+			<tr>
+					<td>tests/unit/frontend/test_plastic.py::test_invalid_plastic_dimensions[Lip-kwargs1-INVALID_DIMENSION]</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b1aee7808796fbf602da3729ca31174027cfc582/step0110/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+			<tr>
+					<td>tests/unit/frontend/test_plastic.py::test_invalid_plastic_dimensions[Rest-kwargs2-INVALID_DIMENSION]</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b1aee7808796fbf602da3729ca31174027cfc582/step0110/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+			<tr>
+					<td>tests/unit/frontend/test_plastic.py::test_invalid_plastic_dimensions[SnapFit-kwargs3-INVALID_DIMENSION]</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b1aee7808796fbf602da3729ca31174027cfc582/step0110/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+			<tr>
+					<td>tests/unit/frontend/test_plastic.py::test_invalid_plastic_dimensions[SnapFit-kwargs4-INVALID_PLASTIC_FEATURE]</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b1aee7808796fbf602da3729ca31174027cfc582/step0110/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+			<tr>
+					<td>tests/unit/frontend/test_plastic.py::test_invalid_plastic_dimensions[SnapFit-kwargs5-INVALID_PLASTIC_FEATURE]</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b1aee7808796fbf602da3729ca31174027cfc582/step0110/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+	</tbody>
+</table>
+
+  </div>
+</details>
+
+<details class="forge-record">
+  <summary>
+    <span class="forge-record-title">Plastic point lineage</span>
+    <span class="forge-record-owner">Backend unit</span>
+    <span class="forge-status forge-status-ok">1 passed</span>
+  </summary>
+  <div class="forge-record-body" id="ver-sc-plastic-point-lineage">
+    <p>Resolve two exact floor descendants and an unrelated coplanar face using controlled native observations.</p>
+<p><strong>Acceptance criteria</strong></p>
+<ul>
+<li>Only the two exact descendants are candidates.</li>
+<li>Standalone selection is ambiguous, while a point with observed face identity selects its exact descendant.</li>
+</ul>
+<p>Verification ID: <code>VER-SC-PLASTIC-POINT-LINEAGE</code></p>
+<p>Verifies: <a href="#bks-sc-plastic-floor"><code>BKS-SC-PLASTIC-FLOOR</code></a></p>
+<p>Owner: unit.backend</p>
+<p>Test: <strong><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a77105bfe7f81c0ecb9ad80f1365255fe07bf8d1/tests/unit/backend/test_plastic_binding.py#L20" target="_blank" rel="noopener">TEST-SC-PLASTIC-POINT-LINEAGE</a></strong></p>
+<table>
+	<thead>
+			<tr>
+					<th>Exact pytest case</th>
+					<th>Outcome</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>tests/unit/backend/test_plastic_binding.py::test_plastic_point_selects_exact_coplanar_descendant</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b1aee7808796fbf602da3729ca31174027cfc582/step0110/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+	</tbody>
+</table>
+
+  </div>
+</details>
+
+<details class="forge-record">
+  <summary>
+    <span class="forge-record-title">Plastic invalid lineage</span>
+    <span class="forge-record-owner">Backend unit</span>
+    <span class="forge-status forge-status-ok">2 passed</span>
+  </summary>
+  <div class="forge-record-body" id="ver-sc-plastic-invalid-lineage">
+    <p>Supply absent or duplicated exact floor identities.</p>
+<p><strong>Acceptance criteria</strong></p>
+<ul>
+<li>Missing lineage raises FACE_NOT_FOUND and duplicate identity raises BACKEND_INVALID_RESPONSE.</li>
+</ul>
+<p>Verification ID: <code>VER-SC-PLASTIC-INVALID-LINEAGE</code></p>
+<p>Verifies: <a href="#bks-sc-plastic-floor"><code>BKS-SC-PLASTIC-FLOOR</code></a></p>
+<p>Owner: unit.backend</p>
+<p>Test: <strong><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a77105bfe7f81c0ecb9ad80f1365255fe07bf8d1/tests/unit/backend/test_plastic_binding.py#L54" target="_blank" rel="noopener">TEST-SC-PLASTIC-INVALID-LINEAGE</a></strong></p>
+<table>
+	<thead>
+			<tr>
+					<th>Exact pytest case</th>
+					<th>Outcome</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>tests/unit/backend/test_plastic_binding.py::test_invalid_plastic_support[False]</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b1aee7808796fbf602da3729ca31174027cfc582/step0110/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+			<tr>
+					<td>tests/unit/backend/test_plastic_binding.py::test_invalid_plastic_support[True]</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b1aee7808796fbf602da3729ca31174027cfc582/step0110/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+	</tbody>
+</table>
+
+  </div>
+</details>
+
+<details class="forge-record">
+  <summary>
+    <span class="forge-record-title">Plastic saved edit</span>
+    <span class="forge-record-owner">Forge native</span>
+    <span class="forge-status forge-status-ok">4 passed</span>
+  </summary>
+  <div class="forge-record-body" id="ver-sc-plastic-saved-edit">
+    <p>Execute four representative plastic feature models and edit one saved dimension after reopening.</p>
+<p><strong>Acceptance criteria</strong></p>
+<ul>
+<li>Exactly one named receiver is created and the corresponding native plastic command targets it.</li>
+<li>The body remains closed with independent expected maximum Z and volume before and after the saved edit.</li>
+<li>The native edit reports no errors.</li>
+</ul>
+<p>Verification ID: <code>VER-SC-PLASTIC-SAVED-EDIT</code></p>
+<p>Verifies: <a href="#spec-plastic-geometry"><code>SPEC-PLASTIC-GEOMETRY</code></a>, <a href="#spec-plastic-dimensions"><code>SPEC-PLASTIC-DIMENSIONS</code></a>, <a href="#bks-sc-plastic-native"><code>BKS-SC-PLASTIC-NATIVE</code></a></p>
+<p>Owner: integration.forge</p>
+<p>Test: <strong><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a77105bfe7f81c0ecb9ad80f1365255fe07bf8d1/tests/integration/forge/test_plastic_native.py#L63" target="_blank" rel="noopener">TEST-SC-PLASTIC-SAVED-EDIT</a></strong></p>
+<table>
+	<thead>
+			<tr>
+					<th>Exact pytest case</th>
+					<th>Outcome</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>tests/integration/forge/test_plastic_native.py::test_native_plastic_saved_edit[boss]</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b1aee7808796fbf602da3729ca31174027cfc582/step0110/native-workers/worker-2/tests/backend.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+			<tr>
+					<td>tests/integration/forge/test_plastic_native.py::test_native_plastic_saved_edit[lip]</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b1aee7808796fbf602da3729ca31174027cfc582/step0110/native-workers/worker-2/tests/backend.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+			<tr>
+					<td>tests/integration/forge/test_plastic_native.py::test_native_plastic_saved_edit[rest]</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b1aee7808796fbf602da3729ca31174027cfc582/step0110/native-workers/worker-2/tests/backend.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+			<tr>
+					<td>tests/integration/forge/test_plastic_native.py::test_native_plastic_saved_edit[snap_fit]</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b1aee7808796fbf602da3729ca31174027cfc582/step0110/native-workers/worker-2/tests/backend.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+	</tbody>
+</table>
+
+  </div>
+</details>
+
+<details class="forge-record">
+  <summary>
+    <span class="forge-record-title">Plastic shell support</span>
+    <span class="forge-record-owner">Forge native</span>
+    <span class="forge-status forge-status-ok">2 passed</span>
+  </summary>
+  <div class="forge-record-body" id="ver-sc-plastic-shell-support">
+    <p>Apply four bosses to a rounded shell using both literal and face-relative placement, then save, reopen and edit.</p>
+<p><strong>Acceptance criteria</strong></p>
+<ul>
+<li>Exactly four native Boss requests target the one named tray with the expected initial floor points.</li>
+<li>Independent outer bounds and analytic material volume agree.</li>
+<li>Eight rays measure each blind bore floor and annular top at the expected heights through wall and height edits and restoration.</li>
+</ul>
+<p>Verification ID: <code>VER-SC-PLASTIC-SHELL-SUPPORT</code></p>
+<p>Verifies: <a href="#spec-plastic-inner-floor"><code>SPEC-PLASTIC-INNER-FLOOR</code></a>, <a href="#bks-sc-plastic-floor"><code>BKS-SC-PLASTIC-FLOOR</code></a></p>
+<p>Owner: integration.forge</p>
+<p>Test: <strong><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a77105bfe7f81c0ecb9ad80f1365255fe07bf8d1/tests/integration/forge/test_plastic_native.py#L108" target="_blank" rel="noopener">TEST-SC-PLASTIC-SHELL-SUPPORT</a></strong></p>
+<table>
+	<thead>
+			<tr>
+					<th>Exact pytest case</th>
+					<th>Outcome</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>tests/integration/forge/test_plastic_native.py::test_boss_shell_support_saved_edit[False]</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b1aee7808796fbf602da3729ca31174027cfc582/step0110/native-workers/worker-2/tests/backend.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+			<tr>
+					<td>tests/integration/forge/test_plastic_native.py::test_boss_shell_support_saved_edit[True]</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b1aee7808796fbf602da3729ca31174027cfc582/step0110/native-workers/worker-2/tests/backend.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+	</tbody>
+</table>
+
+  </div>
+</details>
+
+<details class="forge-details">
+  <summary>Controlled specification references</summary>
+  <div class="forge-details-body">
+    <table>
+	<thead>
+			<tr>
+					<th>Identity</th>
+					<th>Contract</th>
+					<th>Refines / realizes</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><a href="#spec-plastic-receiver"><code>SPEC-PLASTIC-RECEIVER</code></a></td>
+					<td>Receiver</td>
+					<td><code>REQ-014</code></td>
+			</tr>
+			<tr>
+					<td><a href="#spec-plastic-placement"><code>SPEC-PLASTIC-PLACEMENT</code></a></td>
+					<td>Placement</td>
+					<td><code>REQ-012</code></td>
+			</tr>
+			<tr>
+					<td><a href="#spec-plastic-dimensions"><code>SPEC-PLASTIC-DIMENSIONS</code></a></td>
+					<td>Dimensions</td>
+					<td><code>REQ-013</code></td>
+			</tr>
+			<tr>
+					<td><a href="#spec-plastic-geometry"><code>SPEC-PLASTIC-GEOMETRY</code></a></td>
+					<td>Geometry</td>
+					<td>—</td>
+			</tr>
+			<tr>
+					<td><a href="#spec-plastic-inner-floor"><code>SPEC-PLASTIC-INNER-FLOOR</code></a></td>
+					<td>Inner floor</td>
+					<td><code>REQ-012</code>, <code>REQ-013</code>, <code>REQ-014</code></td>
+			</tr>
+			<tr>
+					<td><a href="#bks-sc-plastic-native"><code>BKS-SC-PLASTIC-NATIVE</code></a></td>
+					<td>Native</td>
+					<td><a href="#spec-plastic-receiver"><code>SPEC-PLASTIC-RECEIVER</code></a>, <a href="#spec-plastic-dimensions"><code>SPEC-PLASTIC-DIMENSIONS</code></a>, <a href="#spec-plastic-geometry"><code>SPEC-PLASTIC-GEOMETRY</code></a>, <a href="#spec-plastic-placement"><code>SPEC-PLASTIC-PLACEMENT</code></a></td>
+			</tr>
+			<tr>
+					<td><a href="#bks-sc-plastic-floor"><code>BKS-SC-PLASTIC-FLOOR</code></a></td>
+					<td>Floor</td>
+					<td><a href="#spec-plastic-inner-floor"><code>SPEC-PLASTIC-INNER-FLOOR</code></a></td>
+			</tr>
+	</tbody>
+</table>
+
+  </div>
+</details>
+
+
+          
+        </div>
+        <div class="hx:mt-16"></div>
+        
+        
+      </main>
+    </article>
+  </div>
+
+      <footer class="hextra-footer hx:bg-gray-100 hx:pb-[env(safe-area-inset-bottom)] hx:dark:bg-neutral-900 hx:print:bg-transparent"><div class="hx:mx-auto hx:flex hx:gap-2 hx:py-2 hx:px-4 hextra-max-footer-width"><div class="hx:flex hx:justify-items-start hx:group" data-theme="light">
+  <button
+    title="Change theme"
+    data-state="closed"
+    data-location="bottom"
+    class="hextra-theme-toggle hx:cursor-pointer hx:rounded-md hx:text-left hx:font-medium hx:h-7 hx:px-2 hx:text-xs hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:font-medium hx:text-gray-600 hx:transition-colors hx:dark:text-gray-400 hx:grow"
+    type="button"
+    aria-label="Change theme"
+    aria-expanded="false"
+    aria-haspopup="menu"
+  >
+    <div class="hx:flex hx:items-center hx:gap-2 hx:capitalize"><svg height=12 class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=system]:hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg><span class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=system]:hidden">Light</span><svg height=12 class="hx:group-data-[theme=light]:hidden hx:group-data-[theme=system]:hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg><span class="hx:group-data-[theme=light]:hidden hx:group-data-[theme=system]:hidden">Dark</span><svg height=12 class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=light]:hidden" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"  fill="currentColor">
+  <path d="M 11.996094,2 C 6.4986225,2.0192368 2.03125,6.5024993 2.03125,12 c 0,5.497501 4.4673725,9.980763 9.964844,10 H 12 12.0039 c 5.497471,-0.01924 9.964844,-4.502499 9.964844,-10 0,-5.4975007 -4.467373,-9.9807632 -9.964844,-10 H 12 Z M 12,4 c 4.417218,0.017598 7.96875,3.5822356 7.96875,8 0,4.417764 -3.551532,7.982402 -7.96875,8 z" />
+</svg>
+<span class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=light]:hidden">System</span></div>
+  </button>
+  <ul
+    class="hextra-theme-toggle-options hx:hidden hx:z-20 hx:max-h-64 hx:overflow-auto hx:rounded-lg hx:border hx:border-gray-200 hx:bg-white hx:p-1 hx:text-sm hx:shadow-lg hx:dark:border-neutral-700 hx:dark:bg-neutral-900"
+    style="position: fixed; inset: auto auto 0px 0px; margin: 0px; min-width: 100px;"
+    data-theme="light"
+    role="menu"
+  >
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="true"
+        tabindex="-1"
+        data-item="light"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        Light
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=dark]:hidden hx:group-data-[theme=system]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="false"
+        tabindex="-1"
+        data-item="dark"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        Dark
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=light]:hidden hx:group-data-[theme=system]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="false"
+        tabindex="-1"
+        data-item="system"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        System
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=dark]:hidden hx:group-data-[theme=light]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+  </ul>
+</div>
+</div><hr class="hx:border-gray-200 hx:dark:border-neutral-800" /><div class="hextra-custom-footer hextra-max-footer-width hx:mx-auto hx:pl-[max(env(safe-area-inset-left),1.5rem)] hx:pr-[max(env(safe-area-inset-right),1.5rem)] hx:text-gray-600 hx:dark:text-gray-400"></div></footer>
+    
+    
+    <script defer src="/lib.py.cad.cbpf/dev/history/js/main.min.242b7f7c54e85fa407fd319256a2776da69234c4cf27cde3876528992a10e2a9.js" integrity="sha256-JCt/fFToX6QH/TGSVqJ3baaSNMTPJ83jh2UomSoQ4qk="></script>
+
+  </body>
+</html>
