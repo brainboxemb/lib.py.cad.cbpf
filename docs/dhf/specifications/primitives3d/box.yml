@@ -4,8 +4,8 @@ specifications:
   - id: SPEC-BOX-GEOMETRY
     refines: [REQ-006, REQ-010]
     statement: >
-      Evaluation of a valid standalone Box shall produce a single closed
-      rectangular solid.
+      Successful evaluation of a standalone Box shall produce a single
+      closed rectangular solid.
   - id: SPEC-BOX-AXES
     refines: [REQ-010]
     statement: >
@@ -28,10 +28,10 @@ specifications:
   - id: SPEC-BOX-DIM-INVALID
     refines: [REQ-026]
     statement: >
-      The Box constructor shall reject any boolean, nonnumeric, zero,
-      negative or nonfinite literal dimension, including values that
-      cannot be represented as a finite number, with diagnostic
-      INVALID_DIMENSION before backend execution.
+      The Box constructor shall reject a literal dimension other than
+      a finite, strictly positive int or float (excluding bool), or an
+      otherwise valid symbolic length expression that initially evaluates
+      to a nonpositive value, with INVALID_DIMENSION before backend execution.
   - id: SPEC-BOX-DIM-DIAGNOSTIC
     refines: [REQ-026]
     statement: >
@@ -56,6 +56,6 @@ specifications:
   - id: SPEC-BOX-ANCHOR
     refines: [REQ-013]
     statement: >
-      Following a valid edit of a dimension parameter, the selected
-      constructor anchor shall remain fixed in the owning coordinate
-      system when placement and anchor selection remain unchanged.
+      For an unchanged placement using the constructor anchor, a valid
+      dimension-parameter edit shall leave that anchor at the same point
+      in the owning coordinate system.

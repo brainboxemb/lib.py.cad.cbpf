@@ -161,6 +161,7 @@ def test_direct_scope_keeps_explicit_change_and_debug_relationships(
     assert {row["id"] for row in focused["verifications"]} == {
         "VER-BOX-API-DIMENSIONS",
         "VER-BOX-API-INTENT",
+        "VER-BOX-SYMBOLIC-DIMENSIONS",
     }
     assert {row["id"] for row in focused["tests"]} == {
         "TEST-BOX-API-DIMENSIONS",

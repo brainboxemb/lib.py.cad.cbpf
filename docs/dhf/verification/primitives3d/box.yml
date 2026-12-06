@@ -14,10 +14,17 @@ verifications:
   - id: VER-BOX-RECTANGULAR-TOPOLOGY
     verifies: [SPEC-BOX-GEOMETRY]
     owner: integration.backend.solidcraft
-    method: Inspect the boundary faces of a realized standalone rectangular Box.
+    method: Inspect the boundary faces of the unplaced 60 × 40 × 10 mm Box.
     criteria:
-      - Six distinct planar boundary faces form three opposed pairs, aligned with the three box axes.
-      - Adjacent face normals are orthogonal; acceptance tolerances must be established before mapping a test.
+      - Exactly six distinct planar boundary faces.
+      - >
+        One outward normal matches each of +X, -X, +Y, -Y, +Z and -Z;
+        compare every normal component with absolute tolerance 1e-6
+        (dimensionless, proposed for this test).
+      - >
+        The face planes pass through their independently expected
+        axis coordinates ±30, ±20 and ±5 mm respectively,
+        with absolute tolerance 1e-6 mm (proposed for this test).
   - id: VER-BOX-API-DIMENSIONS
     verifies: [primitives3d.box, SPEC-BOX-DIMENSIONS, SPEC-BOX-DIM-INVALID]
     owner: unit.legacy
@@ -28,10 +35,19 @@ verifications:
         the string "10", None, zero, -1, NaN, infinity and 10 raised to
         the power of 1000.
       - Every rejection raises ForgeError with code INVALID_DIMENSION.
+  - id: VER-BOX-SYMBOLIC-DIMENSIONS
+    verifies: [SPEC-BOX-DIMENSIONS, SPEC-BOX-DIM-INVALID]
+    owner: unit.legacy
+    method: Construct Box using an initially nonpositive parameter expression in each dimension independently.
+    criteria:
+      - >
+        For a length parameter p with initial value 10 mm, the otherwise
+        valid expressions p - 10 and p - 11 evaluate to zero and -1 mm.
+        Reject both in each argument position with INVALID_DIMENSION.
   - id: VER-BOX-DIM-DIAGNOSTIC
     verifies: [SPEC-BOX-DIM-DIAGNOSTIC]
     owner: unit.legacy
-    method: Independently reject one invalid dimension in each of the three argument positions.
+    method: Independently reject literal zero and a parameter expression evaluating to zero in each argument position.
     criteria:
       - Diagnostic details.dimension equals length, width or height according to the rejected argument.
   - id: VER-BOX-API-INTENT
@@ -44,10 +60,13 @@ verifications:
   - id: VER-BOX-PARAMETRIC-INTENT
     verifies: [SPEC-BOX-PARAMETRIC, SPEC-BOX-UNITS]
     owner: unit.legacy
-    method: Construct Box intent using independent parameter expressions and convertible display units in each dimension.
+    method: Construct Box from three independent length expressions without CAD execution.
     criteria:
-      - Each dimension retains its named parameter dependency and initially evaluates to the expected positive canonical millimeter value.
-      - An expression is not flattened into a literal during construction.
+      - >
+        Given length_cm = 6 cm, width_mm = 40 mm and height_mm = 5 mm,
+        use expressions length_cm + 2, width_mm - 4 and height_mm * 2.
+        Initial canonical dimensions are exactly 62, 36 and 10 mm.
+      - Each dimension retains its corresponding named parameter dependency rather than a flattened literal.
   - id: VER-BOX-ANCHOR-MATRIX
     verifies: [SPEC-BOX-ANCHOR-SELECT, SPEC-BOX-ANCHOR-ORIGIN]
     owner: unit.frontend
@@ -63,10 +82,12 @@ verifications:
     method: Resolve each constructor anchor using independently varied symbolic length values without native CAD.
     criteria:
       - >
-        For each of the 27 anchor selectors, the calculated center is
-        minus the selected signed half extents at both positive parameter
-        settings; the selected bounds point remains at the fixed origin.
-      - The selected placement and dimension dependencies remain unchanged.
+        Use two independent parameter settings (60, 40, 10) mm and
+        (72, 54, 18) mm with unchanged placement at the origin.
+        For each of the 27 selectors (a, b, c), the same authored
+        center expressions give (-30a, -20b, -5c) mm and
+        (-36a, -27b, -9c) mm, respectively.
+      - The selected bounds point is (0, 0, 0) mm for both settings and the parameter dependencies remain unchanged.
   - id: VER-SC-BOX-LITERAL-PLACEMENT
     verifies: [BKS-SC-BOX-PLACEMENT]
     owner: unit.backend

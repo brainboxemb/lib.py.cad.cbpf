@@ -58,3 +58,22 @@ misleading verification link merely to show a green status.
    rewrite of the other 21 families.
 
 Status: design recorded, candidate only. No new test outcomes claimed.
+
+## Candidate review
+
+First candidate `2febac8e`: independent module run 47676209846 and
+source-focused qualification 47676209960 passed. Review tightened the
+unmapped acceptance criteria: independent symbolic dimension values,
+all 27 anchors at two explicit parameter settings, symbolic rejection,
+and the six actual face planes and normals. Native face inspection is
+already used by existing tests (e.g. test_boolean_join_edges_native.py);
+the proposed absolute 1e-6 component/position acceptance limits for the
+new topology verification follow existing native test practice but are
+not a universal modeling tolerance or an observed Box result.
+
+The geometry obligation does not imply success for every tiny positive
+input. The anchor edit obligation explicitly applies to unchanged
+placement using the constructor anchor; a placement-anchor override is
+separate existing placement behavior and is not changed by this pilot.
+No root test markers were changed. Four existing TEST mappings remain
+and the additional unmapped obligations require future mapping/proof.
