@@ -4,8 +4,10 @@ import json
 import subprocess
 import pytest
 
+from forge_dev_tools.pages import history_publish
 from forge_dev_tools.pages.git_snapshot import stage
-from forge_dev_tools.pages.history_publish import compose_append
+from forge_dev_tools.pages.history_publish import compose_append, history_identity
+from forge_dev_tools.pages.publish import publish_lane
 
 
 def _git(repo, *args):
@@ -90,3 +92,68 @@ def test_two_appends_preserve_all_previous_step_trees(tmp_path, lane):
             staged,
             {**_record("step0114"), "source": "d" * 40},
         )
+
+
+def test_history_append_retries_disjoint_current_publication(tmp_path, monkeypatch):
+    repo = tmp_path / "repo"
+    origin = tmp_path / "origin.git"
+    repo.mkdir()
+    origin.mkdir()
+    _git(origin, "init", "--bare", "-q")
+    _git(repo, "init", "-q", "-b", "main")
+    _git(repo, "config", "user.name", "Test")
+    _git(repo, "config", "user.email", "test@example.invalid")
+    (repo / "source.txt").write_text("source")
+    _git(repo, "add", ".")
+    _git(repo, "commit", "-qm", "source")
+    source = _git(repo, "rev-parse", "HEAD")
+    _git(repo, "remote", "add", "origin", str(origin))
+    _git(repo, "tag", "snapshot/step0114", source)
+    _git(
+        repo,
+        "push",
+        "origin",
+        "main",
+        "HEAD:build/main",
+        "HEAD:doc/main",
+        "refs/tags/snapshot/step0114",
+    )
+    refs = dict.fromkeys(("main", "build/main", "doc/main"), source)
+    existing = tmp_path / "existing"
+    _output(existing, "step0113")
+    (existing / "index.html").write_text("old current")
+    (existing / "history/.forge-history-records.json").write_text(
+        json.dumps({"step0113": _record("step0113")})
+    )
+    assert publish_lane(repo, existing, "main", refs)
+    parent = _git(origin, "rev-parse", "gh-pages")
+    lease = history_identity(repo, parent, "main")
+    old_step = _git(repo, "rev-parse", f"{parent}:history/step0113")
+    new = tmp_path / "new"
+    _output(new, "step0114")
+    current = tmp_path / "current"
+    current.mkdir()
+    (current / "index.html").write_text("new current")
+    push = history_publish.push_snapshots
+    injected = False
+
+    def concurrent(root, expected, commits):
+        nonlocal injected
+        if not injected:
+            injected = True
+            assert publish_lane(repo, current, "main", refs, current_only=True)
+        return push(root, expected, commits)
+
+    monkeypatch.setattr(history_publish, "push_snapshots", concurrent)
+    record = {**_record("step0114"), "snapshot": source}
+    assert history_publish.publish_append(repo, new, "main", record, lease)
+    assert injected
+    parent = _git(origin, "rev-parse", "gh-pages")
+    assert _git(origin, "show", "gh-pages:index.html") == "new current"
+    assert _git(origin, "rev-parse", "gh-pages:history/step0113") == old_step
+    assert _git(origin, "show", "gh-pages:history/step0114/index.html")
+    with pytest.raises(RuntimeError, match="History moved"):
+        history_publish.publish_append(repo, new, "main", record, lease)
+    assert not history_publish.publish_append(
+        repo, new, "main", record, history_identity(repo, parent, "main")
+    )

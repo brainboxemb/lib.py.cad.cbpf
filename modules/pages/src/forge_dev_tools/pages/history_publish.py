@@ -1,11 +1,18 @@
 """Compose a history-only Git update without reading old step blobs."""
 
 import json
+import os
 import re
 import subprocess
 from pathlib import Path
 from xml.etree import ElementTree
 
+from forge_dev_tools.pages.git_snapshot import (
+    fetch_tips,
+    push_snapshots,
+    remote_refs,
+    stage,
+)
 from forge_dev_tools.pages.history_projection import append_record
 from forge_dev_tools.pages.publish import (
     _replace_lane_entries,
@@ -21,6 +28,91 @@ _OVERVIEW = b"index.html"
 # These are shared generated pages, not step evidence. Retain the old versions.
 _RETAIN = {b"404.html", b"categories", b"tags"}
 _NS = "{http://www.sitemaps.org/schemas/sitemap/0.9}"
+
+
+def publish_append(
+    repo: Path,
+    rendered: Path,
+    lane: str,
+    record: dict[str, str],
+    expected_history: tuple[str, str],
+) -> bool:
+    """Publish a trusted history-only render against the captured history lease.
+
+    The caller must capture the history/steps trees before rendering the
+    overview. A changed history requires recomposition, but a disjoint
+    current publication can be retried against the new Pages parent.
+    """
+    if lane not in {"main", "dev"}:
+        raise ValueError("Invalid history lane")
+    append_record({}, record)
+    if len(expected_history) != 2 or not all(
+        re.fullmatch(r"[0-9a-f]{40}", sha) for sha in expected_history
+    ):
+        raise ValueError("Invalid history lease")
+    target = "refs/heads/gh-pages"
+    tag = f"refs/tags/snapshot/{record['step']}"
+    delta = stage(repo, rendered, None, "pages: stage new history step")
+    for _ in range(3):
+        if remote_refs(repo, (tag,))[tag] != record["snapshot"]:
+            raise RuntimeError("Accepted snapshot tag moved or is missing")
+        observed = remote_refs(repo, (target,))
+        parent = observed[target]
+        if parent is None:
+            raise RuntimeError("History bootstrap required")
+        try:
+            fetch_tips(repo, observed)
+        except RuntimeError:
+            if remote_refs(repo, (target,)) != observed:
+                continue
+            raise
+        actual = history_identity(repo, parent, lane)
+        if actual != expected_history:
+            raise RuntimeError("History moved; recompose the overview")
+        combined = compose_append(repo, parent, lane, delta, record)
+        if combined == _git(repo, "rev-parse", f"{parent}^{{tree}}"):
+            return False
+        env = {
+            **os.environ,
+            "GIT_AUTHOR_NAME": "github-actions[bot]",
+            "GIT_AUTHOR_EMAIL": "41898282+github-actions[bot]@users.noreply.github.com",
+            "GIT_COMMITTER_NAME": "github-actions[bot]",
+            "GIT_COMMITTER_EMAIL": "41898282+github-actions[bot]@users.noreply.github.com",
+        }
+        commit = subprocess.check_output(
+            [
+                "git",
+                "commit-tree",
+                combined,
+                "-p",
+                parent,
+                "-m",
+                f"pages: append {lane} history {record['step']}",
+            ],
+            cwd=repo,
+            env=env,
+            text=True,
+        ).strip()
+        if remote_refs(repo, (tag,))[tag] != record["snapshot"]:
+            raise RuntimeError("Accepted snapshot tag moved before publication")
+        try:
+            return push_snapshots(repo, observed, {target: commit})
+        except (RuntimeError, subprocess.CalledProcessError):
+            if remote_refs(repo, (target,)) == observed:
+                raise
+    raise RuntimeError("Pages target moved repeatedly; retry history append")
+
+
+def history_identity(repo: Path, parent: str, lane: str) -> tuple[str, str]:
+    """Capture only the two history-owned Git trees of a published lane."""
+    if lane not in {"main", "dev"}:
+        raise ValueError("Invalid history lane")
+    _, history = _split_history(repo, parent, _tree_entries(repo, parent), lane)
+    return _tree_id(history[b"history"]), _tree_id(history[b"steps"])
+
+
+def _git(repo: Path, *args: str) -> str:
+    return subprocess.check_output(["git", *args], cwd=repo, text=True).strip()
 
 
 def compose_append(

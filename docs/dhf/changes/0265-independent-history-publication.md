@@ -12,3 +12,12 @@ The current combined permanent publication still requires history-content in the
 4. Qualify bootstrap, two consecutive appends, unchanged historic trees, no-op, current/history concurrent update, current search isolation, stale/malformed input rejection and old deep URLs. Measure current and history separately. Do not edit historical tags or evidence, do not mix with S114, and do not activate partial publication until trusted main supports the new scope.
 
 No model/API changes. No full-history regeneration on ordinary PRs (#588). 
+
+## Implemented primitives (not yet activated)
+
+- Scoped current static publication preserves exact history/steps tree entries and can retry a concurrent history-only update.
+- Accepted-step projection binds one snapshot tag, archived source and exact qualified evidence from the archive commit. Only that step's content is emitted.
+- History append renderer stages one step plus a compact record-index overview, and generates its legacy redirects. It does not stage old step Markdown.
+- History tree composer appends the new HTML and redirect trees, retains old step and asset identities, merges sitemap URLs, and rejects replacement of existing asset blobs. The trusted append publisher checks the captured history tree lease and immutable snapshot tag, and retries disjoint current publication.
+
+The published history currently has 84 stable and 113 development step directories but no record index. Explicit bootstrap/migration is still required; no normal workflow has been switched to these primitives. Actual Hugo output validation, source/ref authority, independent dispatch, projection scope migration and promotion behavior remain integration work.
