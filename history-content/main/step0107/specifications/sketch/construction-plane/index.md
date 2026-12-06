@@ -4,7 +4,7 @@ title: "Positioned and rotated construction planes"
 
 Collect ordered 2D geometry on a plane, datum or native face.
 
-Snapshot **step0107** · passed (stale)
+Snapshot **step0107** · passed
 
 [API reference](../../../api/) · [Expected behavior](#expected-behavior) · [Verification evidence](#verification-evidence)
 
@@ -20,9 +20,9 @@ with Sketch(plane=plate.face(Faces.TOP)) as sketch:
 model = plate - sketch.extrude(through_all=True)
 ```
 
-[Native model](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/42d34453b74f00fdfab38134b9be4076055516a8/step0107/examples/face_through/model.sc) · [Geometry verification](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/42d34453b74f00fdfab38134b9be4076055516a8/step0107/examples/face_through/verification.json) · [Saved-edit trace](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/42d34453b74f00fdfab38134b9be4076055516a8/step0107/examples/face_through/reopen-session.json)
+[Native model](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ea051678154045ab8eb875df9bfa5a07657a94ed/step0107/examples/face_through/model.sc) · [Geometry verification](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ea051678154045ab8eb875df9bfa5a07657a94ed/step0107/examples/face_through/verification.json) · [Saved-edit trace](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ea051678154045ab8eb875df9bfa5a07657a94ed/step0107/examples/face_through/reopen-session.json)
 
-![Native model preview](https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/42d34453b74f00fdfab38134b9be4076055516a8/step0107/examples/face_through/preview.png)
+![Native model preview](https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/ea051678154045ab8eb875df9bfa5a07657a94ed/step0107/examples/face_through/preview.png)
 
 ## Expected behavior
 
@@ -43,9 +43,9 @@ model = plate - sketch.extrude(through_all=True)
 
 Snapshot: **step0107**
 
-Qualified source: `17936c5877816ddb1434a2fe4df329497fb33b91`
+Qualified source: `2db664550e38598585b30adf78c149f4a0cef829`
 
-Qualification: **passed (stale)**
+Qualification: **passed**
 
 ### Sketch
 
@@ -129,13 +129,13 @@ model = sketch.extrude(4, name="Prism")
 | SolidCraft | observed |
 | Stub | simulated |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/42d34453b74f00fdfab38134b9be4076055516a8/step0107/examples/sketch_plate/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/42d34453b74f00fdfab38134b9be4076055516a8/step0107/examples/sketch_plate/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/42d34453b74f00fdfab38134b9be4076055516a8/step0107/examples/sketch_plate/verification.json)
-- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/42d34453b74f00fdfab38134b9be4076055516a8/step0107/examples/stub_sketch_plate/execution.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/42d34453b74f00fdfab38134b9be4076055516a8/step0107/api-examples/sketch.sketch/1.json)
-- [Example 2 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/42d34453b74f00fdfab38134b9be4076055516a8/step0107/api-examples/sketch.sketch/2.json)
-- [Example 3 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/42d34453b74f00fdfab38134b9be4076055516a8/step0107/api-examples/sketch.sketch/3.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ea051678154045ab8eb875df9bfa5a07657a94ed/step0107/examples/sketch_plate/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ea051678154045ab8eb875df9bfa5a07657a94ed/step0107/examples/sketch_plate/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ea051678154045ab8eb875df9bfa5a07657a94ed/step0107/examples/sketch_plate/verification.json)
+- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ea051678154045ab8eb875df9bfa5a07657a94ed/step0107/examples/stub_sketch_plate/execution.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ea051678154045ab8eb875df9bfa5a07657a94ed/step0107/api-examples/sketch.sketch/1.json)
+- [Example 2 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ea051678154045ab8eb875df9bfa5a07657a94ed/step0107/api-examples/sketch.sketch/2.json)
+- [Example 3 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ea051678154045ab8eb875df9bfa5a07657a94ed/step0107/api-examples/sketch.sketch/3.json)
 
 
 {{< /forge-details >}}
@@ -160,9 +160,9 @@ Realizes: [`SPEC-FRAME-EXTRUSION`](#spec-frame-extrusion)
 
 **6 verification obligations** · 6 functional specifications · 2 backend specifications
 
-Snapshot: **step0107** · Qualification: **passed (stale)**
+Snapshot: **step0107** · Qualification: **passed**
 
-Qualified source: `17936c5877816ddb1434a2fe4df329497fb33b91`
+Qualified source: `2db664550e38598585b30adf78c149f4a0cef829`
 
 Expand a check to see its acceptance criteria, test implementation and observed cases. A declared test is not evidence that it passed or that its assertions are sufficient.
 
@@ -186,11 +186,11 @@ Verifies: [`SPEC-FRAME-ORIGIN`](#spec-frame-origin), [`SPEC-FRAME-ROTATION`](#sp
 
 Owner: unit.legacy
 
-Test: **[TEST-FRAME-INTENT](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/17936c5877816ddb1434a2fe4df329497fb33b91/tests/unit/test_construction_plane.py#L13)**
+Test: **[TEST-FRAME-INTENT](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2db664550e38598585b30adf78c149f4a0cef829/tests/unit/test_construction_plane.py#L13)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/test_construction_plane.py::test_explicit_origin_and_rotation | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/42d34453b74f00fdfab38134b9be4076055516a8/step0107/tests/unit.xml) |
+| tests/unit/test_construction_plane.py::test_explicit_origin_and_rotation | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ea051678154045ab8eb875df9bfa5a07657a94ed/step0107/tests/unit.xml) |
 
 {{< /forge-record >}}
 
@@ -209,13 +209,13 @@ Verifies: [`SPEC-FRAME-OFFSET`](#spec-frame-offset)
 
 Owner: unit.legacy
 
-Test: **[TEST-FRAME-LEGACY-OFFSET](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/17936c5877816ddb1434a2fe4df329497fb33b91/tests/unit/test_construction_plane.py#L44)**
+Test: **[TEST-FRAME-LEGACY-OFFSET](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2db664550e38598585b30adf78c149f4a0cef829/tests/unit/test_construction_plane.py#L44)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/test_construction_plane.py::test_legacy_negative_offset&#91;XY-expected0&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/42d34453b74f00fdfab38134b9be4076055516a8/step0107/tests/unit.xml) |
-| tests/unit/test_construction_plane.py::test_legacy_negative_offset&#91;XZ-expected1&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/42d34453b74f00fdfab38134b9be4076055516a8/step0107/tests/unit.xml) |
-| tests/unit/test_construction_plane.py::test_legacy_negative_offset&#91;YZ-expected2&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/42d34453b74f00fdfab38134b9be4076055516a8/step0107/tests/unit.xml) |
+| tests/unit/test_construction_plane.py::test_legacy_negative_offset&#91;XY-expected0&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ea051678154045ab8eb875df9bfa5a07657a94ed/step0107/tests/unit.xml) |
+| tests/unit/test_construction_plane.py::test_legacy_negative_offset&#91;XZ-expected1&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ea051678154045ab8eb875df9bfa5a07657a94ed/step0107/tests/unit.xml) |
+| tests/unit/test_construction_plane.py::test_legacy_negative_offset&#91;YZ-expected2&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ea051678154045ab8eb875df9bfa5a07657a94ed/step0107/tests/unit.xml) |
 
 {{< /forge-record >}}
 
@@ -233,16 +233,16 @@ Verifies: [`SPEC-FRAME-VALIDATION`](#spec-frame-validation)
 
 Owner: unit.legacy
 
-Test: **[TEST-FRAME-INVALID](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/17936c5877816ddb1434a2fe4df329497fb33b91/tests/unit/test_construction_plane.py#L65)**
+Test: **[TEST-FRAME-INVALID](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2db664550e38598585b30adf78c149f4a0cef829/tests/unit/test_construction_plane.py#L65)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/test_construction_plane.py::test_invalid_explicit_frame&#91;kwargs0&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/42d34453b74f00fdfab38134b9be4076055516a8/step0107/tests/unit.xml) |
-| tests/unit/test_construction_plane.py::test_invalid_explicit_frame&#91;kwargs1&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/42d34453b74f00fdfab38134b9be4076055516a8/step0107/tests/unit.xml) |
-| tests/unit/test_construction_plane.py::test_invalid_explicit_frame&#91;kwargs2&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/42d34453b74f00fdfab38134b9be4076055516a8/step0107/tests/unit.xml) |
-| tests/unit/test_construction_plane.py::test_invalid_explicit_frame&#91;kwargs3&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/42d34453b74f00fdfab38134b9be4076055516a8/step0107/tests/unit.xml) |
-| tests/unit/test_construction_plane.py::test_invalid_explicit_frame&#91;kwargs4&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/42d34453b74f00fdfab38134b9be4076055516a8/step0107/tests/unit.xml) |
-| tests/unit/test_construction_plane.py::test_invalid_explicit_frame&#91;kwargs5&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/42d34453b74f00fdfab38134b9be4076055516a8/step0107/tests/unit.xml) |
+| tests/unit/test_construction_plane.py::test_invalid_explicit_frame&#91;kwargs0&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ea051678154045ab8eb875df9bfa5a07657a94ed/step0107/tests/unit.xml) |
+| tests/unit/test_construction_plane.py::test_invalid_explicit_frame&#91;kwargs1&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ea051678154045ab8eb875df9bfa5a07657a94ed/step0107/tests/unit.xml) |
+| tests/unit/test_construction_plane.py::test_invalid_explicit_frame&#91;kwargs2&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ea051678154045ab8eb875df9bfa5a07657a94ed/step0107/tests/unit.xml) |
+| tests/unit/test_construction_plane.py::test_invalid_explicit_frame&#91;kwargs3&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ea051678154045ab8eb875df9bfa5a07657a94ed/step0107/tests/unit.xml) |
+| tests/unit/test_construction_plane.py::test_invalid_explicit_frame&#91;kwargs4&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ea051678154045ab8eb875df9bfa5a07657a94ed/step0107/tests/unit.xml) |
+| tests/unit/test_construction_plane.py::test_invalid_explicit_frame&#91;kwargs5&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ea051678154045ab8eb875df9bfa5a07657a94ed/step0107/tests/unit.xml) |
 
 {{< /forge-record >}}
 
@@ -262,11 +262,11 @@ Verifies: [`SPEC-FRAME-EXTRUSION`](#spec-frame-extrusion), [`BKS-SC-FRAME-EXTRUS
 
 Owner: integration.backend.solidcraft
 
-Test: **[TEST-SC-FRAME-SAVED-EDIT](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/17936c5877816ddb1434a2fe4df329497fb33b91/tests/integration/backend/solidcraft/test_construction_plane_native.py#L19)**
+Test: **[TEST-SC-FRAME-SAVED-EDIT](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2db664550e38598585b30adf78c149f4a0cef829/tests/integration/backend/solidcraft/test_construction_plane_native.py#L19)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/integration/backend/solidcraft/test_construction_plane_native.py::test_native_rotated_positioned_sketch | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/42d34453b74f00fdfab38134b9be4076055516a8/step0107/native-workers/worker-2/tests/backend.xml) |
+| tests/integration/backend/solidcraft/test_construction_plane_native.py::test_native_rotated_positioned_sketch | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ea051678154045ab8eb875df9bfa5a07657a94ed/step0107/native-workers/worker-2/tests/backend.xml) |
 
 {{< /forge-record >}}
 
@@ -284,13 +284,13 @@ Verifies: [`SPEC-FRAME-ROTATION`](#spec-frame-rotation)
 
 Owner: unit.ir
 
-Test: **[TEST-FRAME-EULER-ORDER](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/17936c5877816ddb1434a2fe4df329497fb33b91/tests/unit/ir/test_sketch_explicit_frame.py#L26)**
+Test: **[TEST-FRAME-EULER-ORDER](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2db664550e38598585b30adf78c149f4a0cef829/tests/unit/ir/test_sketch_explicit_frame.py#L26)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/ir/test_sketch_explicit_frame.py::test_explicit_frame_euler_order&#91;xy&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/42d34453b74f00fdfab38134b9be4076055516a8/step0107/tests/unit.xml) |
-| tests/unit/ir/test_sketch_explicit_frame.py::test_explicit_frame_euler_order&#91;xz&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/42d34453b74f00fdfab38134b9be4076055516a8/step0107/tests/unit.xml) |
-| tests/unit/ir/test_sketch_explicit_frame.py::test_explicit_frame_euler_order&#91;yz&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/42d34453b74f00fdfab38134b9be4076055516a8/step0107/tests/unit.xml) |
+| tests/unit/ir/test_sketch_explicit_frame.py::test_explicit_frame_euler_order&#91;xy&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ea051678154045ab8eb875df9bfa5a07657a94ed/step0107/tests/unit.xml) |
+| tests/unit/ir/test_sketch_explicit_frame.py::test_explicit_frame_euler_order&#91;xz&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ea051678154045ab8eb875df9bfa5a07657a94ed/step0107/tests/unit.xml) |
+| tests/unit/ir/test_sketch_explicit_frame.py::test_explicit_frame_euler_order&#91;yz&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ea051678154045ab8eb875df9bfa5a07657a94ed/step0107/tests/unit.xml) |
 
 {{< /forge-record >}}
 
@@ -309,20 +309,20 @@ Verifies: [`SPEC-FRAME-VALIDATION`](#spec-frame-validation), [`SPEC-FRAME-LIMITS
 
 Owner: unit.frontend
 
-Test: **[TEST-FRAME-SUPPORT-LIMITS](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/17936c5877816ddb1434a2fe4df329497fb33b91/tests/unit/frontend/test_construction_plane_limits.py#L15)**
+Test: **[TEST-FRAME-SUPPORT-LIMITS](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2db664550e38598585b30adf78c149f4a0cef829/tests/unit/frontend/test_construction_plane_limits.py#L15)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/frontend/test_construction_plane_limits.py::test_explicit_frame_support_limits&#91;origin-face&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/42d34453b74f00fdfab38134b9be4076055516a8/step0107/tests/unit.xml) |
-| tests/unit/frontend/test_construction_plane_limits.py::test_explicit_frame_support_limits&#91;origin-loft&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/42d34453b74f00fdfab38134b9be4076055516a8/step0107/tests/unit.xml) |
-| tests/unit/frontend/test_construction_plane_limits.py::test_explicit_frame_support_limits&#91;origin-path&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/42d34453b74f00fdfab38134b9be4076055516a8/step0107/tests/unit.xml) |
-| tests/unit/frontend/test_construction_plane_limits.py::test_explicit_frame_support_limits&#91;origin-reference&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/42d34453b74f00fdfab38134b9be4076055516a8/step0107/tests/unit.xml) |
-| tests/unit/frontend/test_construction_plane_limits.py::test_explicit_frame_support_limits&#91;origin-revolve&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/42d34453b74f00fdfab38134b9be4076055516a8/step0107/tests/unit.xml) |
-| tests/unit/frontend/test_construction_plane_limits.py::test_explicit_frame_support_limits&#91;rotation-face&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/42d34453b74f00fdfab38134b9be4076055516a8/step0107/tests/unit.xml) |
-| tests/unit/frontend/test_construction_plane_limits.py::test_explicit_frame_support_limits&#91;rotation-loft&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/42d34453b74f00fdfab38134b9be4076055516a8/step0107/tests/unit.xml) |
-| tests/unit/frontend/test_construction_plane_limits.py::test_explicit_frame_support_limits&#91;rotation-path&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/42d34453b74f00fdfab38134b9be4076055516a8/step0107/tests/unit.xml) |
-| tests/unit/frontend/test_construction_plane_limits.py::test_explicit_frame_support_limits&#91;rotation-reference&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/42d34453b74f00fdfab38134b9be4076055516a8/step0107/tests/unit.xml) |
-| tests/unit/frontend/test_construction_plane_limits.py::test_explicit_frame_support_limits&#91;rotation-revolve&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/42d34453b74f00fdfab38134b9be4076055516a8/step0107/tests/unit.xml) |
+| tests/unit/frontend/test_construction_plane_limits.py::test_explicit_frame_support_limits&#91;origin-face&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ea051678154045ab8eb875df9bfa5a07657a94ed/step0107/tests/unit.xml) |
+| tests/unit/frontend/test_construction_plane_limits.py::test_explicit_frame_support_limits&#91;origin-loft&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ea051678154045ab8eb875df9bfa5a07657a94ed/step0107/tests/unit.xml) |
+| tests/unit/frontend/test_construction_plane_limits.py::test_explicit_frame_support_limits&#91;origin-path&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ea051678154045ab8eb875df9bfa5a07657a94ed/step0107/tests/unit.xml) |
+| tests/unit/frontend/test_construction_plane_limits.py::test_explicit_frame_support_limits&#91;origin-reference&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ea051678154045ab8eb875df9bfa5a07657a94ed/step0107/tests/unit.xml) |
+| tests/unit/frontend/test_construction_plane_limits.py::test_explicit_frame_support_limits&#91;origin-revolve&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ea051678154045ab8eb875df9bfa5a07657a94ed/step0107/tests/unit.xml) |
+| tests/unit/frontend/test_construction_plane_limits.py::test_explicit_frame_support_limits&#91;rotation-face&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ea051678154045ab8eb875df9bfa5a07657a94ed/step0107/tests/unit.xml) |
+| tests/unit/frontend/test_construction_plane_limits.py::test_explicit_frame_support_limits&#91;rotation-loft&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ea051678154045ab8eb875df9bfa5a07657a94ed/step0107/tests/unit.xml) |
+| tests/unit/frontend/test_construction_plane_limits.py::test_explicit_frame_support_limits&#91;rotation-path&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ea051678154045ab8eb875df9bfa5a07657a94ed/step0107/tests/unit.xml) |
+| tests/unit/frontend/test_construction_plane_limits.py::test_explicit_frame_support_limits&#91;rotation-reference&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ea051678154045ab8eb875df9bfa5a07657a94ed/step0107/tests/unit.xml) |
+| tests/unit/frontend/test_construction_plane_limits.py::test_explicit_frame_support_limits&#91;rotation-revolve&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ea051678154045ab8eb875df9bfa5a07657a94ed/step0107/tests/unit.xml) |
 
 {{< /forge-record >}}
 

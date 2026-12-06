@@ -6,9 +6,9 @@ title: "Verification matrix"
 
 Snapshot: **step0107**
 
-Qualified source: `17936c5877816ddb1434a2fe4df329497fb33b91`
+Qualified source: `2db664550e38598585b30adf78c149f4a0cef829`
 
-Qualification: **passed (stale)**
+Qualification: **passed**
 
 A declaration is not proof of completeness or assertion adequacy.
 Counts are concrete pytest cases, not unique logical tests or requirements.
