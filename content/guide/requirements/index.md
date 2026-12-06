@@ -2,11 +2,11 @@
 title: "Requirements"
 ---
 
-[Controlled source](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/47cf4a836464a4d84a43a7142f562cfa38b67a5d/docs/dhf/requirements/README.md)
+[Controlled source](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a333080c69ab2d7494b94ed2b002dc193010d5c9/docs/dhf/requirements/README.md)
 
 # Requirements and phases
 
-Status: accepted baseline, issue #1. IDs are stable; phased allocation is not a promise that later features will be implemented. Each row has an observable acceptance criterion. Design consequences are tracked in [design-impact.md](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/47cf4a836464a4d84a43a7142f562cfa38b67a5d/docs/dhf/risks/design-impact.md).
+Status: accepted baseline, issue #1. IDs are stable; phased allocation is not a promise that later features will be implemented. Each row has an observable acceptance criterion. Design consequences are tracked in [design-impact.md](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a333080c69ab2d7494b94ed2b002dc193010d5c9/docs/dhf/risks/design-impact.md).
 
 | ID | Requirement | First proof | Acceptance criterion |
 | --- | --- | --- | --- |
@@ -37,7 +37,7 @@ Status: accepted baseline, issue #1. IDs are stable; phased allocation is not a 
 | REQ-025 | Concept overview and backend support | S1/S2 | Generate concept overview from API inventory; distinguish untested, unsupported and observed execution. |
 | REQ-026 | Structured actionable diagnostics | S1 | Stable codes, source context when known, and actual unsupported Sphere rejection evidence. |
 | REQ-027 | Selectable test connector | S3/S5 | Historical S3 uses StubBackend. S5 substitutes only the final connector while executing real backend translation and protocol/result handling; simulated evidence is labeled. |
-| REQ-028 | Shared PR evidence | S2 closeout | One exclusive PR claim; publish candidate results including failure to build/pr and /pr/ without changing permanent lanes. |
+| REQ-028 | Shared PR evidence | S2 closeout | One exclusive PR claim; publish candidate results including failure to build/test and doc/test (/pr/) without changing permanent lanes. |
 
 ## Phase gates
 
