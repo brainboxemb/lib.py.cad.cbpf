@@ -5,10 +5,13 @@ from cbpf import (
     DrawingNote,
     DrawingRevision,
     DrawingView,
+    Parameter,
 )
 
+width_mm = Parameter("width_mm", 80)
+
 with Component("SamplePlate") as model:
-    Box(80, 50, 8, name="Plate")
+    Box(width_mm, 50, 8, name="Plate")
 
 model.with_drawing(
     name="SamplePlate",

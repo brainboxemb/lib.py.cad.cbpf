@@ -8,7 +8,15 @@
         {
           "geometry": {
             "type": "box",
-            "length": 80,
+            "length": {
+              "type": "parameter",
+              "name": "width_mm",
+              "unit": "mm",
+              "expression": {
+                "type": "literal",
+                "value": 80
+              }
+            },
             "width": 50,
             "height": 8
           },
@@ -85,6 +93,17 @@
           "line_through_mm": null
         }
       ]
+    }
+  ],
+  "parameters": [
+    {
+      "type": "parameter",
+      "name": "width_mm",
+      "unit": "mm",
+      "expression": {
+        "type": "literal",
+        "value": 80
+      }
     }
   ]
 }

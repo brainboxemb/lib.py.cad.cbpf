@@ -182,7 +182,8 @@ def create_native_drawing(
                     },
                 )
             )
-            if measured.get("status") != "ok":
+            allowed = ("ok", "overridden") if dimension.override_text else ("ok",)
+            if measured.get("status") not in allowed:
                 raise _invalid("Native drawing dimension is not measurable.")
         for note in intent.notes:
             observed_note = call(
