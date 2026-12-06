@@ -1,5 +1,7 @@
 schema: 1
-branch: issue/413-step0105-sheet-fold-flange
+branch: probe/522-native-drawing
 steps: [step0105]
-layers: [static, unit, integration, docs, backend]
-run_strategy: fail-fast
+layers: [backend]
+run_strategy: continue-on-error
+model_collections: [drawing-probe]
+risk_reason: Exploratory native drawing target selection, dimension and saved document observations; never merge this temporary probe.
