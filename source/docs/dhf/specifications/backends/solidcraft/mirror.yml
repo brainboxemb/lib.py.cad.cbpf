@@ -1,8 +1,0 @@
-backend: solidcraft
-specifications:
-  - id: BKS-SC-BMIRROR-HISTORY
-    realizes: [SPEC-BMIRROR-HISTORY, SPEC-BMIRROR-PLANE]
-    statement: Create the native reflected body from the observed source, remove the source from final material and retain the mirror and remove features. Reject invalid or ambiguous observed result identities. Only the exact live result of the immediately preceding mirror of the removed source may also be reported changed, with no new body and no unrelated change.
-  - id: BKS-SC-CMIRROR-CONTOURS
-    realizes: [SPEC-CMIRROR-INDEPENDENT, SPEC-CMIRROR-REFLECT, SPEC-CMIRROR-NATIVE]
-    statement: Realize independent authored contours with their exact arcs and rounded corners, without a native associative mirror dependency between them.
