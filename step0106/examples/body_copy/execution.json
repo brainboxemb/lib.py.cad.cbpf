@@ -1,0 +1,103 @@
+{
+  "execution_id": "d5dadf56-b19c-4b03-ba80-b6ce799a61e3",
+  "backend": "solidcraft",
+  "created_bodies": [
+    "Left",
+    "RightPlate"
+  ],
+  "simulated": false,
+  "created_sketches": [],
+  "created_features": [
+    3
+  ],
+  "created_components": [],
+  "created_occurrences": [],
+  "placements": [],
+  "status": "passed",
+  "translated_commands": [
+    {
+      "command": "solid.box",
+      "params": {
+        "length": 60.0,
+        "width": 40.0,
+        "height": 10.0,
+        "operation": "new",
+        "corner": [
+          -30.0,
+          -20.0,
+          -5.0
+        ],
+        "body_name": "Left"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": 8.0,
+        "height": 20.0,
+        "base": [
+          15.0,
+          8.0,
+          -10.0
+        ],
+        "axis": "Z",
+        "operation": "cut",
+        "targets": [
+          "Left"
+        ]
+      }
+    },
+    {
+      "command": "solid.move",
+      "params": {
+        "bodies": [
+          "Left"
+        ],
+        "copy": true,
+        "translate": [
+          0,
+          0,
+          0
+        ],
+        "body_name": "Right"
+      }
+    },
+    {
+      "command": "body.rename",
+      "params": {
+        "body": "Right",
+        "name": "RightPlate"
+      }
+    },
+    {
+      "command": "solid.move",
+      "params": {
+        "bodies": [
+          "RightPlate"
+        ],
+        "translate": [
+          100.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": 4.0,
+        "height": 20.0,
+        "base": [
+          85.0,
+          -8.0,
+          -10.0
+        ],
+        "axis": "Z",
+        "operation": "cut",
+        "targets": [
+          "RightPlate"
+        ]
+      }
+    }
+  ]
+}
