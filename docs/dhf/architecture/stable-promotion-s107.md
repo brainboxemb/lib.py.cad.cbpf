@@ -7,8 +7,11 @@ stable documentation and publication/governance reconciliation. Product
 source, tests, API contracts, examples, runtime and step marker remain
 identical to accepted S107.
 
-The main-owned Pages workflow stays trusted and pins its already reviewed
-renderer. Preserve main's explicit captured-ref validation, unsafe-path
+The maintainer requested simpler publication before promotion. Use one
+renderer implementation in modules/pages and the existing render-pages action.
+PR previews run read-only; publication is dispatched on main after successful
+lane output and executes the workflow revision itself, without a separate
+renderer SHA or a parallel renderer backport. The publisher stays trusted. Preserve main's explicit captured-ref validation, unsafe-path
 rejection, shallow blob-filtered atomic publisher and all its tests
 by relocating the publisher and tests to the active modules/pages layout.
 The moved classifier, merge policy and PR output implementation already
@@ -28,3 +31,8 @@ Acceptance: full primary PR qualification of the resolved tree; use
 the reviewed two-parent merge policy; qualify and publish actual main;
 verify stable installation, build/main, and Pages. No history rewrite,
 no change to snapshot/step0107, and no Drawing changes.
+
+The documentation-lane split (`doc/main`, `doc/dev`, `doc/test`) remains
+separate #525. This promotion does not introduce new generated branches or
+rename the PR claim lane. The common workflow must be synchronized to dev
+after promotion; exact input and output freshness checks are retained.

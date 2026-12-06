@@ -103,14 +103,12 @@ jobs:
           evidence_sha="$(python -m forge_dev_tools.publish_evidence)"
           echo "evidence_sha=$evidence_sha" >> "$GITHUB_OUTPUT"
       - name: Request independent Pages publication
-        if: steps.changes.outputs.software == 'true' && github.ref_name != 'dev'
+        if: github.ref_name == 'main'
         env:
           GH_TOKEN: ${{ github.token }}
         shell: bash
         run: |
-          renderer=main
-          if [[ -f step.txt && -n "${{ steps.publish.outputs.evidence_sha }}" ]]; then renderer="$GITHUB_REF_NAME"; fi
-          if ! gh workflow run pages.yml --ref "$renderer" --repo "$GITHUB_REPOSITORY"; then
+          if ! gh workflow run pages.yml --ref main --repo "$GITHUB_REPOSITORY"; then
             echo "::warning::Pages dispatch unavailable; use Pages workflow manually after bootstrap."
           fi
       - name: Request independent extended model qualification
@@ -174,12 +172,8 @@ jobs:
       - name: Request independent Pages publication
         env:
           GH_TOKEN: ${{ github.token }}
-          EVIDENCE_SHA: ${{ needs.qualify-and-publish.outputs.evidence_sha }}
-          AGENT_RESULT: ${{ needs.publish-agent.result }}
         shell: bash
         run: |
-          renderer=main
-          if [[ -n "$EVIDENCE_SHA" || "$AGENT_RESULT" == success ]]; then renderer=dev; fi
-          if ! gh workflow run pages.yml --ref "$renderer" --repo "$GITHUB_REPOSITORY"; then
+          if ! gh workflow run pages.yml --ref main --repo "$GITHUB_REPOSITORY"; then
             echo "::warning::Pages dispatch unavailable; use Pages workflow manually after bootstrap."
           fi
