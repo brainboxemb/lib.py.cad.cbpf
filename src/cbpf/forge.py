@@ -157,7 +157,12 @@ class Forge:
                     "INVALID_IMPORT_PATH", "Expected a directory pattern.", "model_load"
                 )
             try:
-                matches = sorted(glob(str(Path(pattern).expanduser()), recursive=True))
+                path = Path(pattern).expanduser()
+                matches = (
+                    [str(path)]
+                    if path.is_dir()
+                    else sorted(glob(str(path), recursive=True))
+                )
                 directories = [
                     Path(match).resolve() for match in matches if Path(match).is_dir()
                 ]

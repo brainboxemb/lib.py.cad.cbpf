@@ -178,15 +178,12 @@ def test_import_paths_isolate_same_module_name(tmp_path, monkeypatch):
     second = tmp_path / "second"
     for directory, width in ((first, 12), (second, 24)):
         directory.mkdir()
-        (directory / "SharedPart.py").write_text(
-            f"WIDTH = {width}\n", encoding="utf-8"
-        )
+        (directory / "SharedPart.py").write_text(f"WIDTH = {width}\n", encoding="utf-8")
     original = ModuleType("SharedPart")
     original.WIDTH = 99
     monkeypatch.setitem(sys.modules, "SharedPart", original)
     source = (
-        "import SharedPart\nfrom cbpf import Box\n"
-        "model = Box(SharedPart.WIDTH, 4, 3)\n"
+        "import SharedPart\nfrom cbpf import Box\nmodel = Box(SharedPart.WIDTH, 4, 3)\n"
     )
     a, b = Forge(), Forge()
     a.set_import_paths([first, second])
@@ -229,14 +226,16 @@ def test_import_paths_validation_is_atomic(tmp_path):
     Then: Reject with a structured error without losing the previous paths.
     """
     forge = Forge()
-    forge.set_import_paths([tmp_path])
+    literal = tmp_path / "library[1]"
+    literal.mkdir()
+    forge.set_import_paths([literal])
     file = tmp_path / "part.py"
     file.touch()
     for bad in ([tmp_path / "missing"], [tmp_path / "*.py"], [file], "bad"):
         with pytest.raises(ForgeError) as caught:
             forge.set_import_paths(bad)
         assert caught.value.code == "INVALID_IMPORT_PATH"
-        assert forge.get_import_paths() == (tmp_path,)
+        assert forge.get_import_paths() == (literal,)
 
 
 def test_import_paths_refuse_core_module_shadowing(tmp_path):

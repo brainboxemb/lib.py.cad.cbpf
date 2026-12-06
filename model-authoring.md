@@ -55,7 +55,26 @@ def plate(width_mm=60, thickness_mm=10):
 model = plate()
 ```
 
-### Configured reusable files (S110)
+A plain Python function explicitly selected by `model = plate(...)` has automatic argument binding, including defaults and overrides. Local functions, direct imports, aliases and qualified module calls share this contract. Forge primitives retain their own argument semantics. Helpers and local assignments are ordinary Python; passed expressions retain dependencies. Imported module assignments and programmatic construction outside the selected root require explicit Parameter for independent editable inputs. No special import syntax is needed. Plain fixed numbers in imported modules need no wrapper: a known length divided by a fixed number in a unitless count context treats the divisor as a canonical length, while division in a length context is scaling. Imported numbers have ordinary Python semantics (canonical mm/degrees in geometry); suffix-based conversion of noncanonical units only applies to declarations in the selected source. Explicit units and dimension conflicts remain checked.
+
+```python
+from cbpf import Box, component
+
+@component
+class Plate:
+    def __init__(self, width_mm=60, thickness_mm=10):
+        self.width_mm = width_mm
+        self.thickness_mm = thickness_mm
+
+    def build(self):
+        return Box(self.width_mm, self.width_mm / 2, self.thickness_mm)
+
+model = Plate()
+```
+
+Selected standalone component public numeric constructor inputs or class fields may publish, whether the factory is local or imported by name, alias or module qualification. Supported material/appearance chains preserve this binding. Nested defaults stay fixed unless explicitly published, while passed parent expressions remain linked. Do not invent automatic child publication.
+
+## Configured reusable files (S110)
 
 A reusable model library can be a single Python file. Keep the existing
 catalog directories, for example
@@ -98,25 +117,6 @@ access. CLI equivalent:
 ~~~sh
 python -m cbpf model.py --import-path "models/**/cbpf"
 ~~~
-
-A plain Python function explicitly selected by `model = plate(...)` has automatic argument binding, including defaults and overrides. Local functions, direct imports, aliases and qualified module calls share this contract. Forge primitives retain their own argument semantics. Helpers and local assignments are ordinary Python; passed expressions retain dependencies. Imported module assignments and programmatic construction outside the selected root require explicit Parameter for independent editable inputs. No special import syntax is needed. Plain fixed numbers in imported modules need no wrapper: a known length divided by a fixed number in a unitless count context treats the divisor as a canonical length, while division in a length context is scaling. Imported numbers have ordinary Python semantics (canonical mm/degrees in geometry); suffix-based conversion of noncanonical units only applies to declarations in the selected source. Explicit units and dimension conflicts remain checked.
-
-```python
-from cbpf import Box, component
-
-@component
-class Plate:
-    def __init__(self, width_mm=60, thickness_mm=10):
-        self.width_mm = width_mm
-        self.thickness_mm = thickness_mm
-
-    def build(self):
-        return Box(self.width_mm, self.width_mm / 2, self.thickness_mm)
-
-model = Plate()
-```
-
-Selected standalone component public numeric constructor inputs or class fields may publish, whether the factory is local or imported by name, alias or module qualification. Supported material/appearance chains preserve this binding. Nested defaults stay fixed unless explicitly published, while passed parent expressions remain linked. Do not invent automatic child publication.
 
 ## Before selecting API commands
 
