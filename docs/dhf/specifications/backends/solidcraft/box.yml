@@ -1,6 +1,7 @@
 backend: solidcraft
 specifications:
   - id: BKS-SC-BOX-PLACEMENT
+    title: Literal corner placement
     realizes: [SPEC-BOX-GEOMETRY, SPEC-BOX-AXES, SPEC-BOX-ANCHOR-ORIGIN]
     statement: >
       For literal dimensions and a literal resolved center, the SolidCraft
@@ -8,6 +9,7 @@ specifications:
       by subtracting half of each dimension from its corresponding
       center coordinate.
   - id: BKS-SC-BOX-SYMBOLIC-PLACEMENT
+    title: Symbolic center placement
     realizes: [SPEC-BOX-PARAMETRIC, SPEC-BOX-ANCHOR]
     statement: >
       When a dimension or resolved center coordinate is symbolic, the

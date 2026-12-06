@@ -11,6 +11,9 @@ Every functional SPEC clause shall use clear engineering English and state
 one independently verifiable mandatory behavior. Use the same rule for
 system requirements and backend-specific BKS clauses.
 
+- Give each SPEC, BKS and VER an explicit concise title using the existing
+  title field. Use meaningful reader-facing words, not an abbreviation
+  inferred from an internal ID. The stable ID remains traceable.
 - State the subject, the relevant conditions and the observable result.
   Use "shall" for mandatory behavior; reserve "may" for permitted choices.
 - Separate successful operation, input domain, error handling and

@@ -1,5 +1,6 @@
 verifications:
   - id: VER-BOX-NATIVE-GEOMETRY
+    title: Closed body, bounds and volume
     verifies: [SPEC-BOX-GEOMETRY, SPEC-BOX-AXES, SPEC-BOX-ORIGIN, SPEC-BOX-UNITS]
     owner: integration.backend.solidcraft
     method: Evaluate neutral BoxIR(60, 40, 10) at the default placement and independently measure the native body.
@@ -12,6 +13,7 @@ verifications:
         value within the larger of 1e-6 times its absolute expected value
         and 1e-12 in the corresponding unit (existing pytest.approx default).
   - id: VER-BOX-RECTANGULAR-TOPOLOGY
+    title: Rectangular boundary faces
     verifies: [SPEC-BOX-GEOMETRY]
     owner: integration.backend.solidcraft
     method: Inspect the boundary faces of the unplaced 60 × 40 × 10 mm Box.
@@ -26,6 +28,7 @@ verifications:
         axis coordinates ±30, ±20 and ±5 mm respectively,
         with absolute tolerance 1e-6 mm (proposed for this test).
   - id: VER-BOX-API-DIMENSIONS
+    title: Invalid literal dimensions
     verifies: [primitives3d.box, SPEC-BOX-DIMENSIONS, SPEC-BOX-DIM-INVALID]
     owner: unit.legacy
     method: Exercise both public Box construction and direct neutral BoxIR construction with one invalid literal at a time.
@@ -36,6 +39,7 @@ verifications:
         the power of 1000.
       - Every rejection raises ForgeError with code INVALID_DIMENSION.
   - id: VER-BOX-SYMBOLIC-DIMENSIONS
+    title: Invalid symbolic dimensions
     verifies: [SPEC-BOX-DIMENSIONS, SPEC-BOX-DIM-INVALID]
     owner: unit.legacy
     method: Construct Box using an initially nonpositive parameter expression in each dimension independently.
@@ -45,12 +49,14 @@ verifications:
         valid expressions p - 10 and p - 11 evaluate to zero and -1 mm.
         Reject both in each argument position with INVALID_DIMENSION.
   - id: VER-BOX-DIM-DIAGNOSTIC
+    title: Rejected dimension identity
     verifies: [SPEC-BOX-DIM-DIAGNOSTIC]
     owner: unit.legacy
     method: Independently reject literal zero and a parameter expression evaluating to zero in each argument position.
     criteria:
       - Diagnostic details.dimension equals length, width or height according to the rejected argument.
   - id: VER-BOX-API-INTENT
+    title: Literal model intent
     verifies: [primitives3d.box, SPEC-BOX-DIMENSIONS]
     owner: unit.legacy
     method: Construct Box(60, 40, 10) and inspect its neutral geometry intent.
@@ -58,6 +64,7 @@ verifications:
       - The three positive literal values are stored as floats 60.0, 40.0 and 10.0.
       - The resulting BoxIR is immutable.
   - id: VER-BOX-PARAMETRIC-INTENT
+    title: Parameter dependencies and units
     verifies: [SPEC-BOX-PARAMETRIC, SPEC-BOX-UNITS]
     owner: unit.legacy
     method: Construct Box from three independent length expressions without CAD execution.
@@ -68,6 +75,7 @@ verifications:
         Initial canonical dimensions are exactly 62, 36 and 10 mm.
       - Each dimension retains its corresponding named parameter dependency rather than a flattened literal.
   - id: VER-BOX-ANCHOR-MATRIX
+    title: All 27 constructor anchors
     verifies: [SPEC-BOX-ANCHOR-SELECT, SPEC-BOX-ANCHOR-ORIGIN]
     owner: unit.frontend
     method: Resolve all named anchor selections for Box(60, 40, 10) independently of a CAD backend.
@@ -77,6 +85,7 @@ verifications:
         For signed selectors (a, b, c) in {-1, 0, 1}³, the center of the
         unplaced Box equals (-30a, -20b, -5c) mm.
   - id: VER-BOX-SYMBOLIC-ANCHOR
+    title: Anchor stability across parameter values
     verifies: [SPEC-BOX-ANCHOR]
     owner: unit.legacy
     method: Resolve each constructor anchor using independently varied symbolic length values without native CAD.
@@ -89,6 +98,7 @@ verifications:
         (-36a, -27b, -9c) mm, respectively.
       - The selected bounds point is (0, 0, 0) mm for both settings and the parameter dependencies remain unchanged.
   - id: VER-SC-BOX-LITERAL-PLACEMENT
+    title: Literal corner lowering
     verifies: [BKS-SC-BOX-PLACEMENT]
     owner: unit.backend
     method: Translate neutral centered BoxIR values and inspect the native command independently of CAD execution.
@@ -98,6 +108,7 @@ verifications:
         XYZ corners are (-30, -20, -5) mm and (-3.5, -1.5, -2.5) mm.
       - The native command retains the three dimensions and uses the corner representation.
   - id: VER-SC-BOX-ANCHOR-EDIT
+    title: Saved bottom-anchor dimension edits
     verifies: [BKS-SC-BOX-SYMBOLIC-PLACEMENT, SPEC-BOX-ANCHOR]
     owner: native.legacy
     method: Inspect a native bottom-anchored Box command, save and reopen the model, then independently edit its three dimensions.

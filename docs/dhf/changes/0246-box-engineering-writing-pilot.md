@@ -77,3 +77,11 @@ placement using the constructor anchor; a placement-anchor override is
 separate existing placement behavior and is not changed by this pilot.
 No root test markers were changed. Four existing TEST mappings remain
 and the additional unmapped obligations require future mapping/proof.
+
+The authoring schema and both existing Hugo render paths already support
+a concise source-authored title. Give each of the 11 SPEC, two BKS and 11
+VER records a meaningful title instead of deriving an abbreviation from
+its stable ID. This is a presentation/content correction, not a schema
+change. The tightened candidate `6a483c2f` passed source-focused run
+47676544105 and independent modules run 47676544108; the title-only
+refinement retains all verification criteria and mappings.
