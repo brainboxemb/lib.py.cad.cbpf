@@ -1,0 +1,124 @@
+{
+  "selected": [
+    "c1",
+    "c3"
+  ],
+  "initial": {
+    "c1": [
+      -20.0,
+      0.0
+    ],
+    "c2": [
+      -10.0,
+      0.0
+    ],
+    "c3": [
+      0.0,
+      0.0
+    ]
+  },
+  "grown": {
+    "c1": [
+      -20.0,
+      0.0
+    ],
+    "c2": [
+      -10.0,
+      0.0
+    ],
+    "c3": [
+      0.0,
+      0.0
+    ],
+    "c4": [
+      10.0,
+      0.0
+    ],
+    "c5": [
+      20.0,
+      0.0
+    ]
+  },
+  "shrunk": {
+    "c1": [
+      -20.0,
+      0.0
+    ],
+    "c2": [
+      -10.0,
+      0.0
+    ]
+  },
+  "change": {
+    "display_value": 2.0,
+    "errors": [
+      {
+        "error": "no profile of Selected grid is bounded by exactly the curves [\"c3\"] (a curve was deleted, or another curve now cuts the region)",
+        "feature": "Extrude1"
+      }
+    ],
+    "expression": "2",
+    "name": "count_count",
+    "recomputed": 2,
+    "restored": 0,
+    "value": 2.0
+  },
+  "feature": {
+    "definition": {
+      "extent": {
+        "convention": "total_distance",
+        "direction": "negative",
+        "distance": "0",
+        "through_all": true,
+        "through_all_to_corner": true
+      },
+      "operation": "cut",
+      "profiles": {
+        "loops": [
+          [
+            "c1"
+          ],
+          [
+            "c3"
+          ]
+        ],
+        "sides": [
+          [
+            {
+              "curve": "c1",
+              "side": "inside"
+            }
+          ],
+          [
+            {
+              "curve": "c3",
+              "side": "inside"
+            }
+          ]
+        ],
+        "type": "curves"
+      },
+      "sketch": 2,
+      "targets": [
+        "Plate"
+      ]
+    },
+    "error": "no profile of Selected grid is bounded by exactly the curves [\"c3\"] (a curve was deleted, or another curve now cuts the region)",
+    "id": 3,
+    "inputs": [
+      {
+        "expression": "0",
+        "label": "Distance",
+        "param": "d4",
+        "unit": "mm"
+      }
+    ],
+    "name": "Extrude1",
+    "omitted": [],
+    "rolled_back": false,
+    "suppressed": false,
+    "type": "extrude",
+    "type_name": "ExtrudeFeature",
+    "warning": null
+  }
+}
