@@ -2,7 +2,8 @@
 
 Non-normative work material: [plan](plan.md), [handoff](handoff.md),
 [planning](planning/), [research](research/), [proposals](proposals/) and
-[archived notes](archive/). Use live GitHub issues/PRs for current status.
+[archived notes](archive/), including [infrastructure history](archive/infrastructure/README.md)
+and [repository migrations](archive/migrations/README.md). Use live GitHub issues/PRs for current status.
 The plan is authoritative for **execution order**, not for product behavior
 or design approval. The approved parallel workstream policy remains in
 AGENTS.md and issue #374.

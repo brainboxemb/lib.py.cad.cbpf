@@ -29,3 +29,16 @@ same API, specifications, declarations and Griffe binding inventory.
 
 Expected extraction count: 14 to 3 (one shared inventory and two independent
 wrapper calls); savings are not claimed until measured.
+
+## Measured candidate feedback
+
+Exact draft head `5a6c8287`, tested merge `596d638e`, run 47662572680,
+artifact 15993676523 (ZIP CRC verified): all 11 developer-context JUnit
+identities match S108, all pass; summed case time 25.032 -> 4.459 s (-82.2%).
+JUnit includes fixture setup/teardown; independent verification run
+47662572475 artifact 15993186911 also passes the same 11 cases in 4.002 s.
+Primary tooling gate 63.581 -> 39.460 s (-24.121 s, -37.9%) on different
+runners; not a controlled benchmark or a measured native speedup.
+Total tooling cases 365 -> 366 (the additional frozen-maintenance rejection
+case in Change 0235); no cases removed. Full exact-base qualification is still
+required. The S108 source and accepted evidence remain immutable.
