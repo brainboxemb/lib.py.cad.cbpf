@@ -25,7 +25,7 @@ class PROutput:
         self.repository = repository
         self.root = root
 
-    def publish(self) -> bool:
+    def publish(self, *, documentation: bool = False) -> bool:
         """Resolve the live claim and report whether evidence was pushed."""
         claim = self.claim()
         with tempfile.TemporaryDirectory(prefix="forge-pr-") as directory:
@@ -39,7 +39,9 @@ class PROutput:
             )
             if self.claim() != claim:
                 raise RuntimeError("PR claim or tested revision changed; retry.")
-            return self.replace(output, claim)
+            return self.replace(
+                output, claim, project=self._project if documentation else None
+            )
 
     def claim(self) -> dict[str, Any]:
         """Resolve the current exclusive label owner and live merge revision."""
@@ -115,7 +117,7 @@ class PROutput:
         output: Path,
         claim: dict[str, Any],
         *,
-        project: Callable[[str, Path], None] | None = None,
+        project: Callable[[str, Path], dict[str, str] | None] | None = None,
     ) -> bool:
         """Replace the shared slot, optionally with its atomic doc projection.
 
@@ -152,12 +154,13 @@ class PROutput:
                 raise RuntimeError("Test documentation has no evidence parent.")
         evidence = self._stage(output, parent, "build: refresh shared PR output")
         commits = {legacy: evidence}
+        guards: dict[str, str] = {}
         if project is not None:
             commits[test] = evidence
             with tempfile.TemporaryDirectory(prefix="forge-test-doc-") as directory:
                 projection = Path(directory) / "projection"
                 projection.mkdir()
-                project(evidence, projection)
+                guards = project(evidence, projection) or {}
                 commits[doc] = self._stage(
                     projection, expected[doc], "docs: refresh shared PR output"
                 )
@@ -165,6 +168,8 @@ class PROutput:
             raise RuntimeError("PR claim changed before publication.")
         if self._refs(targets) != expected:
             raise RuntimeError("PR output target moved before publication.")
+        if guards and self._refs(tuple(guards)) != guards:
+            raise RuntimeError("Test source or renderer moved before publication.")
         if all(expected[ref] == sha for ref, sha in commits.items()):
             return False
         # The staged commits descend from the exact observed tips. Leases
@@ -179,6 +184,46 @@ class PROutput:
             *(f"{commits[ref]}:{ref}" for ref in targets),
         )
         return True
+
+    def _project(self, evidence: str, output: Path) -> dict[str, str]:
+        """Run the existing trusted generator against the staged test commit."""
+        from forge_dev_tools.pages.doc_projection import project_test
+        from forge_dev_tools.pages.git_source import GitSource
+
+        reader = GitSource(self.root)
+        owner = json.loads(reader.read(evidence, "owner.json"))
+        names = {"main"}
+        if "base" in owner:
+            base = owner["base"]
+            if base not in {"main", "dev"}:
+                raise ValueError("Invalid test base lane")
+            names.add(base)
+        refs = tuple(f"refs/heads/{name}" for name in sorted(names))
+        observed = self._refs(refs)
+        renderer = reader.revision("HEAD")
+        if renderer is None or observed["refs/heads/main"] != renderer:
+            raise RuntimeError("Test projection requires current trusted main.")
+        if "base" in owner:
+            name = owner["base"]
+            self._git(
+                self.root,
+                "fetch",
+                "--depth=1",
+                "--no-tags",
+                "origin",
+                f"+refs/heads/{name}:refs/remotes/origin/{name}",
+            )
+            if reader.revision(f"refs/remotes/origin/{name}") != observed[
+                f"refs/heads/{name}"
+            ]:
+                raise RuntimeError("Test base moved during projection fetch.")
+        project_test(reader, self.repository, evidence, output)
+        guards = {}
+        for ref, sha in observed.items():
+            if sha is None:
+                raise RuntimeError(f"Missing test projection input: {ref}")
+            guards[ref] = sha
+        return guards
 
     def _refs(self, targets: tuple[str, ...]) -> dict[str, str | None]:
         result: dict[str, str | None] = dict.fromkeys(targets)
@@ -322,7 +367,12 @@ def extract_evidence(archive: bytes, output: Path, source: str) -> None:
 
 def main() -> None:
     """Run from the trusted default-branch workflow."""
-    changed = PROutput(os.environ["GITHUB_REPOSITORY"], Path.cwd()).publish()
+    publisher = PROutput(os.environ["GITHUB_REPOSITORY"], Path.cwd())
+    changed = (
+        publisher.publish(documentation=True)
+        if os.environ.get("FORGE_DOCUMENT_TEST_SLOT") == "1"
+        else publisher.publish()
+    )
     result = "true" if changed else "false"
     print(f"PR evidence changed: {result}")
     if output := os.environ.get("GITHUB_OUTPUT"):
