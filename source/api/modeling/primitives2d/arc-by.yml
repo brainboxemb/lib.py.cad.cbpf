@@ -1,0 +1,41 @@
+id: primitives2d.arc-by
+name: ArcBy
+form: constructor
+summary: Define an exact three-point arc with through and end points relative to the arc start.
+description: Define an exact three-point arc with through and end points relative to the arc start.
+  Coordinates, dimensions and corner radii accept symbolic scalars.
+usage:
+  - description: Author a connected contour.
+    code: |
+      from cbpf import ArcBy, Close, Left, Path2D, Right, Start, Up
+      
+      profile = Path2D([
+          Start(0, 0),
+          Right(60, name="bottom"),
+          ArcBy(through=(5, 10), end=(0, 20), name="curve"),
+          Left(40, name="shoulder"),
+          Up(20, radius=2, name="inner"),
+          Left(20, radius=5, name="top"),
+          Close(name="left"),
+      ])
+      model = profile.extrude(10)
+parameters:
+  - name: through
+    type: "tuple[Scalar, Scalar]"
+    description: Point on arc.
+    kind: keyword-only
+  - name: end
+    type: "tuple[Scalar, Scalar]"
+    description: Arc endpoint.
+    kind: keyword-only
+  - name: name
+    type: "str | None"
+    description: Optional semantic arc name.
+    kind: keyword-only
+    default: null
+returns: ArcBy
+return_description: The authored path element.
+examples:
+  - name: Connected profile
+    file: examples/path_mixed/model.py
+    expected_file: examples/path_mixed/expected-ir.yml

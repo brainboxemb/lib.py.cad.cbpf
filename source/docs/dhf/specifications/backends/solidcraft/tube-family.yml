@@ -1,0 +1,5 @@
+backend: solidcraft
+specifications:
+  - id: BKS-SC-TUBE-SHELL
+    realizes: [SPEC-TUBE-ROUND, SPEC-TUBE-RECT, SPEC-TUBE-OVAL, SPEC-TUBE-SAVED-GEOMETRY]
+    statement: Use the existing exact primitive or ellipse extrusion followed by native inward solid.shell, not an approximate scaled inner ellipse or sampled polygon. Preserve the parameterized source and axial opening identities.

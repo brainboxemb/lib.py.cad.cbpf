@@ -1,0 +1,93 @@
+{
+  "id": "primitives3d.threaded-hole",
+  "name": "ThreadedHole",
+  "form": "constructor",
+  "summary": "Create a native tapped hole; cosmetic unless modeled.",
+  "description": "Create a native tapped hole; cosmetic unless modeled. A hole is a target-dependent operation, not a standalone solid. Place the entry and apply using + to the receiving body. Absolute entry must lie on its actual surface. Specify exactly one of each radius/diameter pair, or omit both for the standard drill. Omit depth and through_all for a through-all hole, or specify through_all=True. A blind hole needs a positive depth.",
+  "usage": [
+    {
+      "description": "Drill the named plate.",
+      "code": "from cbpf import Box, ThreadedHole, Vector\n\nmodel = Box(60, 40, 10, name=\"Plate\") + ThreadedHole(\n    thread=\"M6\", direction=Vector(0, 0, -1)\n).at(0, 0, 5)\n"
+    }
+  ],
+  "parameters": [
+    {
+      "name": "thread",
+      "type": "str",
+      "kind": "keyword-only",
+      "description": "Native standard designation."
+    },
+    {
+      "name": "d",
+      "type": "Scalar | None",
+      "kind": "keyword-only",
+      "description": "Drill diameter in mm; alternative to r.",
+      "default": null
+    },
+    {
+      "name": "r",
+      "type": "Scalar | None",
+      "kind": "keyword-only",
+      "description": "Drill radius in mm; alternative to d.",
+      "default": null
+    },
+    {
+      "name": "depth",
+      "type": "Scalar | None",
+      "kind": "keyword-only",
+      "description": "Positive blind drill depth in mm.",
+      "default": null
+    },
+    {
+      "name": "through_all",
+      "type": "bool | None",
+      "kind": "keyword-only",
+      "description": "True for through-all. Omit both extent arguments for through-all; False requires a positive depth. Do not combine True with depth.",
+      "default": null
+    },
+    {
+      "name": "direction",
+      "type": "Axis | Vector | None",
+      "kind": "keyword-only",
+      "description": "Optional drilling direction. If omitted, the receiving surface determines the inward direction at execution.",
+      "default": null
+    },
+    {
+      "name": "hand",
+      "type": "Literal['right', 'left']",
+      "kind": "keyword-only",
+      "description": "Thread handedness.",
+      "default": "right"
+    },
+    {
+      "name": "thread_depth",
+      "type": "Scalar | None",
+      "kind": "keyword-only",
+      "description": "Optional independent thread depth in mm.",
+      "default": null
+    },
+    {
+      "name": "modeled",
+      "type": "bool",
+      "kind": "keyword-only",
+      "description": "Cut a physical thread groove.",
+      "default": false
+    },
+    {
+      "name": "ease_out",
+      "type": "Scalar | Literal['standard', 'short'] | None",
+      "kind": "keyword-only",
+      "description": "Modeled groove runout length or standard option.",
+      "default": null
+    }
+  ],
+  "returns": "Hole",
+  "return_description": "A hole operation awaiting placement.",
+  "examples": [
+    {
+      "name": "hole_threaded",
+      "file": "examples/hole_threaded/model.py",
+      "expected_file": "examples/hole_threaded/expected-ir.yml"
+    }
+  ]
+}

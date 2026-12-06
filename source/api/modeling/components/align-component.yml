@@ -1,0 +1,20 @@
+id: components.align-component
+name: align
+form: method
+receiver: component
+summary: Align parallel occurrence datums without a joint.
+description: |
+  Translate the receiving occurrence only along the target normal. Retain its orientation and tangential coordinates. The child datum must belong to this exact receiving root, and the support must be another root in the active owner. A nested named group can expose a member datum using child().datum(). Editable translation uses the bounded first-placement contract.
+usage:
+  - description: Select or position an exact component occurrence datum.
+    code: |
+      part.align(base.datum(Anchor.TOP), part.datum(Anchor.BOTTOM))
+parameters:
+  - {name: target, type: OccurrenceDatum, description: Datum on another root in the current owner.}
+  - {name: child, type: OccurrenceDatum, description: Exact datum belonging to the receiver.}
+returns: Component
+return_description: The same placed occurrence handle.
+examples:
+  - name: Nested assembly placement
+    file: examples/assembly_alignment/model.py
+    expected_file: examples/assembly_alignment/expected-ir.yml

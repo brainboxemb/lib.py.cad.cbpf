@@ -1,0 +1,463 @@
+---
+title: "CADMath"
+---
+
+
+# Modeling API
+
+Snapshot: **step0107**
+
+Qualified source: `17936c5877816ddb1434a2fe4df329497fb33b91`
+
+Qualification: **passed (stale)**
+
+## CADMath
+
+### cadmath.abs {#cadmath-abs}
+
+Return the magnitude, preserving the dimensional role. Numeric inputs return a number. Symbolic inputs retain an expression tree and native parameter dependencies.
+
+
+```python
+cadmath.abs(value)
+```
+
+**Usage**
+
+Return the magnitude, preserving the dimensional role.
+
+```python
+from cbpf import Parameter, cadmath
+
+value = Parameter("value", -4)
+_result = cadmath.abs(value)
+```
+
+| Parameter | Type | Unit | Default | Description |
+| --- | --- | --- | --- | --- |
+| value | Scalar | — | Required | Numeric or symbolic scalar input.  |
+
+**Returns:** Scalar. Numeric value or symbolic scalar expression.
+
+**Complete examples**
+
+**Native mathematical dependencies**
+
+```python
+from cbpf import Box, Parameter, cadmath
+
+width_mm = 60
+signed_mm = -8
+scale_ratio = 4
+rise_ratio = 1
+thickness_mm = 10
+
+limited_mm = Parameter("limited_mm", cadmath.min(width_mm, 50, 70))
+large_mm = Parameter("large_mm", cadmath.max(cadmath.abs(signed_mm), 6))
+root_ratio = Parameter("root_ratio", cadmath.sqrt(scale_ratio))
+rounded_ratio = Parameter("rounded_ratio", cadmath.round(scale_ratio))
+floored_ratio = Parameter("floored_ratio", cadmath.floor(scale_ratio))
+angle_deg = Parameter("angle_deg", cadmath.atan(rise_ratio))
+
+Box(
+    limited_mm, large_mm, thickness_mm * root_ratio / rounded_ratio * floored_ratio
+).rotate(z=angle_deg)
+```
+
+**Support**
+
+| Layer | Status |
+| --- | --- |
+| Frontend | available |
+| SolidCraft | observed |
+| Stub | not verified |
+
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/42d34453b74f00fdfab38134b9be4076055516a8/step0107/examples/parameter_math/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/42d34453b74f00fdfab38134b9be4076055516a8/step0107/examples/parameter_math/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/42d34453b74f00fdfab38134b9be4076055516a8/step0107/examples/parameter_math/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/42d34453b74f00fdfab38134b9be4076055516a8/step0107/api-examples/cadmath.abs/1.json)
+
+### cadmath.atan {#cadmath-atan}
+
+Return the inverse tangent of a unitless value in degrees. Numeric inputs return a number. Symbolic inputs retain an expression tree and native parameter dependencies.
+
+
+```python
+cadmath.atan(value)
+```
+
+**Usage**
+
+Return the inverse tangent of a unitless value in degrees.
+
+```python
+from cbpf import Parameter, cadmath
+
+value = Parameter("value", 4)
+_result = cadmath.atan(value)
+```
+
+| Parameter | Type | Unit | Default | Description |
+| --- | --- | --- | --- | --- |
+| value | Scalar | — | Required | Numeric or symbolic scalar input.  |
+
+**Returns:** Scalar. Numeric value or symbolic scalar expression.
+
+**Complete examples**
+
+**Native mathematical dependencies**
+
+```python
+from cbpf import Box, Parameter, cadmath
+
+width_mm = 60
+signed_mm = -8
+scale_ratio = 4
+rise_ratio = 1
+thickness_mm = 10
+
+limited_mm = Parameter("limited_mm", cadmath.min(width_mm, 50, 70))
+large_mm = Parameter("large_mm", cadmath.max(cadmath.abs(signed_mm), 6))
+root_ratio = Parameter("root_ratio", cadmath.sqrt(scale_ratio))
+rounded_ratio = Parameter("rounded_ratio", cadmath.round(scale_ratio))
+floored_ratio = Parameter("floored_ratio", cadmath.floor(scale_ratio))
+angle_deg = Parameter("angle_deg", cadmath.atan(rise_ratio))
+
+Box(
+    limited_mm, large_mm, thickness_mm * root_ratio / rounded_ratio * floored_ratio
+).rotate(z=angle_deg)
+```
+
+**Support**
+
+| Layer | Status |
+| --- | --- |
+| Frontend | available |
+| SolidCraft | observed |
+| Stub | not verified |
+
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/42d34453b74f00fdfab38134b9be4076055516a8/step0107/examples/parameter_math/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/42d34453b74f00fdfab38134b9be4076055516a8/step0107/examples/parameter_math/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/42d34453b74f00fdfab38134b9be4076055516a8/step0107/examples/parameter_math/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/42d34453b74f00fdfab38134b9be4076055516a8/step0107/api-examples/cadmath.atan/1.json)
+
+### cadmath.floor {#cadmath-floor}
+
+Round a unitless value down to an integer. Numeric inputs return a number. Symbolic inputs retain an expression tree and native parameter dependencies.
+
+
+```python
+cadmath.floor(value)
+```
+
+**Usage**
+
+Round a unitless value down to an integer.
+
+```python
+from cbpf import Parameter, cadmath
+
+value = Parameter("value", 4)
+_result = cadmath.floor(value)
+```
+
+| Parameter | Type | Unit | Default | Description |
+| --- | --- | --- | --- | --- |
+| value | Scalar | — | Required | Numeric or symbolic scalar input.  |
+
+**Returns:** Scalar. Numeric value or symbolic scalar expression.
+
+**Complete examples**
+
+**Native mathematical dependencies**
+
+```python
+from cbpf import Box, Parameter, cadmath
+
+width_mm = 60
+signed_mm = -8
+scale_ratio = 4
+rise_ratio = 1
+thickness_mm = 10
+
+limited_mm = Parameter("limited_mm", cadmath.min(width_mm, 50, 70))
+large_mm = Parameter("large_mm", cadmath.max(cadmath.abs(signed_mm), 6))
+root_ratio = Parameter("root_ratio", cadmath.sqrt(scale_ratio))
+rounded_ratio = Parameter("rounded_ratio", cadmath.round(scale_ratio))
+floored_ratio = Parameter("floored_ratio", cadmath.floor(scale_ratio))
+angle_deg = Parameter("angle_deg", cadmath.atan(rise_ratio))
+
+Box(
+    limited_mm, large_mm, thickness_mm * root_ratio / rounded_ratio * floored_ratio
+).rotate(z=angle_deg)
+```
+
+**Support**
+
+| Layer | Status |
+| --- | --- |
+| Frontend | available |
+| SolidCraft | observed |
+| Stub | not verified |
+
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/42d34453b74f00fdfab38134b9be4076055516a8/step0107/examples/parameter_math/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/42d34453b74f00fdfab38134b9be4076055516a8/step0107/examples/parameter_math/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/42d34453b74f00fdfab38134b9be4076055516a8/step0107/examples/parameter_math/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/42d34453b74f00fdfab38134b9be4076055516a8/step0107/api-examples/cadmath.floor/1.json)
+
+### cadmath.max {#cadmath-max}
+
+Return the largest of at least two compatible values. Numeric inputs return a number. Symbolic inputs retain an expression tree and native parameter dependencies.
+
+
+```python
+cadmath.max(*values)
+```
+
+**Usage**
+
+Return the largest of at least two compatible values.
+
+```python
+from cbpf import Parameter, cadmath
+
+value = Parameter("value", 4)
+_result = cadmath.max(value, 8)
+```
+
+| Parameter | Type | Unit | Default | Description |
+| --- | --- | --- | --- | --- |
+| values | Scalar | — | Required | At least two compatible scalar inputs.  |
+
+**Returns:** Scalar. Numeric value or symbolic scalar expression.
+
+**Complete examples**
+
+**Native mathematical dependencies**
+
+```python
+from cbpf import Box, Parameter, cadmath
+
+width_mm = 60
+signed_mm = -8
+scale_ratio = 4
+rise_ratio = 1
+thickness_mm = 10
+
+limited_mm = Parameter("limited_mm", cadmath.min(width_mm, 50, 70))
+large_mm = Parameter("large_mm", cadmath.max(cadmath.abs(signed_mm), 6))
+root_ratio = Parameter("root_ratio", cadmath.sqrt(scale_ratio))
+rounded_ratio = Parameter("rounded_ratio", cadmath.round(scale_ratio))
+floored_ratio = Parameter("floored_ratio", cadmath.floor(scale_ratio))
+angle_deg = Parameter("angle_deg", cadmath.atan(rise_ratio))
+
+Box(
+    limited_mm, large_mm, thickness_mm * root_ratio / rounded_ratio * floored_ratio
+).rotate(z=angle_deg)
+```
+
+**Support**
+
+| Layer | Status |
+| --- | --- |
+| Frontend | available |
+| SolidCraft | observed |
+| Stub | not verified |
+
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/42d34453b74f00fdfab38134b9be4076055516a8/step0107/examples/parameter_math/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/42d34453b74f00fdfab38134b9be4076055516a8/step0107/examples/parameter_math/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/42d34453b74f00fdfab38134b9be4076055516a8/step0107/examples/parameter_math/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/42d34453b74f00fdfab38134b9be4076055516a8/step0107/api-examples/cadmath.max/1.json)
+
+### cadmath.min {#cadmath-min}
+
+Return the smallest of at least two compatible values. Numeric inputs return a number. Symbolic inputs retain an expression tree and native parameter dependencies.
+
+
+```python
+cadmath.min(*values)
+```
+
+**Usage**
+
+Return the smallest of at least two compatible values.
+
+```python
+from cbpf import Parameter, cadmath
+
+value = Parameter("value", 4)
+_result = cadmath.min(value, 8)
+```
+
+| Parameter | Type | Unit | Default | Description |
+| --- | --- | --- | --- | --- |
+| values | Scalar | — | Required | At least two compatible scalar inputs.  |
+
+**Returns:** Scalar. Numeric value or symbolic scalar expression.
+
+**Complete examples**
+
+**Native mathematical dependencies**
+
+```python
+from cbpf import Box, Parameter, cadmath
+
+width_mm = 60
+signed_mm = -8
+scale_ratio = 4
+rise_ratio = 1
+thickness_mm = 10
+
+limited_mm = Parameter("limited_mm", cadmath.min(width_mm, 50, 70))
+large_mm = Parameter("large_mm", cadmath.max(cadmath.abs(signed_mm), 6))
+root_ratio = Parameter("root_ratio", cadmath.sqrt(scale_ratio))
+rounded_ratio = Parameter("rounded_ratio", cadmath.round(scale_ratio))
+floored_ratio = Parameter("floored_ratio", cadmath.floor(scale_ratio))
+angle_deg = Parameter("angle_deg", cadmath.atan(rise_ratio))
+
+Box(
+    limited_mm, large_mm, thickness_mm * root_ratio / rounded_ratio * floored_ratio
+).rotate(z=angle_deg)
+```
+
+**Support**
+
+| Layer | Status |
+| --- | --- |
+| Frontend | available |
+| SolidCraft | observed |
+| Stub | not verified |
+
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/42d34453b74f00fdfab38134b9be4076055516a8/step0107/examples/parameter_math/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/42d34453b74f00fdfab38134b9be4076055516a8/step0107/examples/parameter_math/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/42d34453b74f00fdfab38134b9be4076055516a8/step0107/examples/parameter_math/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/42d34453b74f00fdfab38134b9be4076055516a8/step0107/api-examples/cadmath.min/1.json)
+
+### cadmath.round {#cadmath-round}
+
+Round a unitless value to the nearest integer. Unlike Python's built-in round(), CADMath rounds 2.5 to 3 and -2.5 to -3. This matches the native expression evaluator. Numeric inputs return a number. Symbolic inputs retain an expression tree and native parameter dependencies.
+
+
+```python
+cadmath.round(value)
+```
+
+**Usage**
+
+Round a unitless value to the nearest integer.
+
+```python
+from cbpf import Parameter, cadmath
+
+value = Parameter("value", 4)
+_result = cadmath.round(value)
+```
+
+| Parameter | Type | Unit | Default | Description |
+| --- | --- | --- | --- | --- |
+| value | Scalar | — | Required | Numeric or symbolic scalar input.  |
+
+**Returns:** Scalar. Numeric value or symbolic scalar expression.
+
+**Complete examples**
+
+**Native mathematical dependencies**
+
+```python
+from cbpf import Box, Parameter, cadmath
+
+width_mm = 60
+signed_mm = -8
+scale_ratio = 4
+rise_ratio = 1
+thickness_mm = 10
+
+limited_mm = Parameter("limited_mm", cadmath.min(width_mm, 50, 70))
+large_mm = Parameter("large_mm", cadmath.max(cadmath.abs(signed_mm), 6))
+root_ratio = Parameter("root_ratio", cadmath.sqrt(scale_ratio))
+rounded_ratio = Parameter("rounded_ratio", cadmath.round(scale_ratio))
+floored_ratio = Parameter("floored_ratio", cadmath.floor(scale_ratio))
+angle_deg = Parameter("angle_deg", cadmath.atan(rise_ratio))
+
+Box(
+    limited_mm, large_mm, thickness_mm * root_ratio / rounded_ratio * floored_ratio
+).rotate(z=angle_deg)
+```
+
+**Support**
+
+| Layer | Status |
+| --- | --- |
+| Frontend | available |
+| SolidCraft | observed |
+| Stub | not verified |
+
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/42d34453b74f00fdfab38134b9be4076055516a8/step0107/examples/parameter_math/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/42d34453b74f00fdfab38134b9be4076055516a8/step0107/examples/parameter_math/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/42d34453b74f00fdfab38134b9be4076055516a8/step0107/examples/parameter_math/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/42d34453b74f00fdfab38134b9be4076055516a8/step0107/api-examples/cadmath.round/1.json)
+
+### cadmath.sqrt {#cadmath-sqrt}
+
+Return the square root of a unitless value. Numeric inputs return a number. Symbolic inputs retain an expression tree and native parameter dependencies.
+
+
+```python
+cadmath.sqrt(value)
+```
+
+**Usage**
+
+Return the square root of a unitless value.
+
+```python
+from cbpf import Parameter, cadmath
+
+value = Parameter("value", 4)
+_result = cadmath.sqrt(value)
+```
+
+| Parameter | Type | Unit | Default | Description |
+| --- | --- | --- | --- | --- |
+| value | Scalar | — | Required | Numeric or symbolic scalar input.  |
+
+**Returns:** Scalar. Numeric value or symbolic scalar expression.
+
+**Complete examples**
+
+**Native mathematical dependencies**
+
+```python
+from cbpf import Box, Parameter, cadmath
+
+width_mm = 60
+signed_mm = -8
+scale_ratio = 4
+rise_ratio = 1
+thickness_mm = 10
+
+limited_mm = Parameter("limited_mm", cadmath.min(width_mm, 50, 70))
+large_mm = Parameter("large_mm", cadmath.max(cadmath.abs(signed_mm), 6))
+root_ratio = Parameter("root_ratio", cadmath.sqrt(scale_ratio))
+rounded_ratio = Parameter("rounded_ratio", cadmath.round(scale_ratio))
+floored_ratio = Parameter("floored_ratio", cadmath.floor(scale_ratio))
+angle_deg = Parameter("angle_deg", cadmath.atan(rise_ratio))
+
+Box(
+    limited_mm, large_mm, thickness_mm * root_ratio / rounded_ratio * floored_ratio
+).rotate(z=angle_deg)
+```
+
+**Support**
+
+| Layer | Status |
+| --- | --- |
+| Frontend | available |
+| SolidCraft | observed |
+| Stub | not verified |
+
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/42d34453b74f00fdfab38134b9be4076055516a8/step0107/examples/parameter_math/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/42d34453b74f00fdfab38134b9be4076055516a8/step0107/examples/parameter_math/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/42d34453b74f00fdfab38134b9be4076055516a8/step0107/examples/parameter_math/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/42d34453b74f00fdfab38134b9be4076055516a8/step0107/api-examples/cadmath.sqrt/1.json)
+

@@ -1,0 +1,27 @@
+id: cadmath.round
+name: cadmath.round
+form: function
+summary: Round a unitless value to the nearest integer, with ties away from zero.
+description: |
+  Round a unitless value to the nearest integer.
+  Unlike Python's built-in round(), CADMath rounds 2.5 to 3 and -2.5 to -3.
+  This matches the native expression evaluator.
+  Numeric inputs return a number. Symbolic inputs retain an expression tree
+  and native parameter dependencies.
+usage:
+  - description: Round a unitless value to the nearest integer.
+    code: |
+      from cbpf import Parameter, cadmath
+
+      value = Parameter("value", 4)
+      _result = cadmath.round(value)
+parameters:
+  - name: value
+    type: Scalar
+    description: Numeric or symbolic scalar input.
+returns: Scalar
+return_description: Numeric value or symbolic scalar expression.
+examples:
+  - name: Native mathematical dependencies
+    file: examples/parameter_math/model.py
+    expected_file: examples/parameter_math/expected-ir.yml
