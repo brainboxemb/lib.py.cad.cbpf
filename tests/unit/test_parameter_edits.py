@@ -24,9 +24,7 @@ def test_parameter_edits_keep_units_and_batch_expressions():
             ("width_mm", LiteralIR(30)),
         )
     )
-    model = ModelIR(
-        (ShapeIR(BoxIR(length, width, 4)),), parameter_edits=(edit,)
-    )
+    model = ModelIR((ShapeIR(BoxIR(length, width, 4)),), parameter_edits=(edit,))
     assert [p.evaluate() for p in model.parameters] == [250, 27]
     assert model.parameter_edit_values == ((("length_cm", 60), ("width_mm", 30)),)
     assert translate_parameter_edit(edit, model.parameters).to_dict() == {
@@ -50,7 +48,7 @@ def test_numeric_edit_uses_declared_display_unit():
     }
 
 
-@pytest.mark.verifies("VER-PARAM-SET-INVALID", id="TEST-PARAM-SET-CYCLE")
+@pytest.mark.verifies("VER-PARAM-SET-IR", id="TEST-PARAM-SET-CYCLE")
 def test_cyclic_batch_rejected_before_backend():
     """Given: Two independent parameters.
     When: A batch makes each depend on the other.

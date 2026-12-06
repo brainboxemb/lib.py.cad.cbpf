@@ -15,6 +15,7 @@ verifications:
     criteria:
       - Numeric edits use the declared display unit.
       - Simultaneous changes are evaluated as one final graph and preserve symbolic references.
+      - A mutually dependent final batch is rejected as cyclic before execution.
   - id: VER-PARAM-SET-INVALID
     title: Reject invalid parameter edits
     verifies: [SPEC-PARAM-SET]

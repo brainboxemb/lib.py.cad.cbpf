@@ -88,8 +88,10 @@ def test_model_set_on_completed_component():
         ("model.set(length_mm=length_mm + 1)", "INVALID_PARAMETER_EDIT"),
         ("model.set(length_mm=angle_deg)", "PARAMETER_UNIT_MISMATCH"),
         ("model.set(length_mm=True)", "INVALID_SCALAR"),
-        ("model.set(length_mm=50)\nmodel = model - Box(2, 2, 2)",
-         "INVALID_PARAMETER_EDIT"),
+        (
+            "model.set(length_mm=50)\nmodel = model - Box(2, 2, 2)",
+            "INVALID_PARAMETER_EDIT",
+        ),
     ],
 )
 def test_invalid_model_set(statement, code):
