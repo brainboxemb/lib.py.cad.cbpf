@@ -1,0 +1,68 @@
+{{ $entry := .entry }}
+{{ $data := .data }}
+{{ $prefix := .prefix }}
+<section class="forge-example-related">
+  <h2>API Reference</h2>
+  <ul>{{ range $entry.operations }}
+    {{ $operation := index (where $data.operations "id" .) 0 }}
+    <li><a href="{{ printf "%sapi/#%s" $prefix (replace . "." "-") | relURL }}">{{ $operation.name }}</a> — {{ $operation.summary }}</li>
+  {{ end }}</ul>
+  <h2>Verification items</h2>
+  <p>Only exact shared published artifact links connect an example to an observed test case. API references alone do not prove verification.</p>
+  {{ if not $entry.verifications }}
+    <p class="forge-example-unmapped">No explicit example-to-verification evidence link in this projection.</p>
+  {{ else }}
+    {{ with $data.verification }}
+      {{ if or .exploratory (not .source_clean) }}
+        <p><strong>Diagnostic evidence only — not qualification.</strong></p>
+      {{ end }}
+    {{ end }}
+    {{ range $id := $entry.verifications }}
+      {{ $records := where $data.specifications.verifications "id" $id }}
+      {{ if $records }}
+        {{ $record := index $records 0 }}
+        <details class="forge-details" open data-example-verification="{{ $id }}">
+          <summary>{{ $id }}</summary>
+          <div class="forge-details-body">
+            <p>{{ $record.method }}</p>
+            <h3>Acceptance criteria</h3>
+            <ul>{{ range $record.criteria }}<li>{{ . }}</li>{{ end }}</ul>
+            <h3>Linked specifications and requirements</h3>
+            {{ $targets := $record.verifies }}
+            {{ range $backend := $data.specifications.backends }}
+              {{ if in $targets $backend.id }}
+                <p><code>{{ $backend.id }}</code> — {{ $backend.statement }}</p>
+                {{ $targets = union $targets $backend.realizes }}
+              {{ end }}
+            {{ end }}
+            {{ $requirements := slice }}
+            {{ range $family := $data.specifications.families }}
+              {{ range $spec := $family.specifications }}
+                {{ if in $targets $spec.id }}
+                  <p><a href="{{ printf "%sspecifications/%s/#%s" $prefix $family.key (lower $spec.id) | relURL }}">{{ $spec.id }}</a> — {{ $spec.statement }}</p>
+                  {{ with $spec.refines }}{{ $requirements = union $requirements . }}{{ end }}
+                {{ end }}
+              {{ end }}
+            {{ end }}
+            <p>Direct verification targets: {{ delimit $record.verifies ", " }}</p>
+            {{ with $requirements }}
+              <p>Parent requirements (refines): {{ delimit . ", " }}. These are traceability links, not claims of complete requirement satisfaction.</p>
+            {{ else }}
+              <p>No parent requirement link in the projected specifications.</p>
+            {{ end }}
+            <h3>Observed cases for this example</h3>
+            {{ range $entry.cases }}
+              {{ if in .test.verifies $id }}
+                <p><code>{{ .test.id }}</code>{{ with .test.source_link }} · <a href="{{ . }}">Test source</a>{{ end }}</p>
+                {{ partial "forge/developer-case.html" .case }}
+              {{ end }}
+            {{ end }}
+            <p><a href="{{ printf "%sspecifications/verification-matrix/#%s" $prefix (lower $id) | relURL }}">Find in Verification Matrix</a></p>
+          </div>
+        </details>
+      {{ else }}
+        <p>{{ $id }} — verification definition unavailable.</p>
+      {{ end }}
+    {{ end }}
+  {{ end }}
+</section>

@@ -1,0 +1,24 @@
+{{ $lane := .Page.Params.exampleLane }}
+{{ $data := index hugo.Data.forge.modeling $lane }}
+{{ $catalog := partialCached "forge/example-catalog.html" $data $lane }}
+{{ $workspace := .Page.Params.exampleWorkspace }}
+{{ $destination := cond $workspace "workspace" "examples" }}
+<p>{{ if $workspace }}Select an example to inspect its model and related records side by side. The ordinary documentation remains available.{{ else }}Browse file-backed modeling examples from this revision. Native previews and formal verification links are shown when available. Inline API snippets and test-only artifacts are not separate model pages.{{ end }}</p>
+<p>{{ len $catalog.entries }} examples · <a href="{{ if $workspace }}../examples/{{ else }}../workspace/{{ end }}">{{ if $workspace }}Visual Examples catalog{{ else }}Open Workspace{{ end }}</a></p>
+<nav aria-label="Example categories">
+  {{ range sort $catalog.categories "order" }}<a href="#category-{{ .id }}">{{ .title }}</a> · {{ end }}
+</nav>
+{{ range $category := sort $catalog.categories "order" }}
+  <h2 id="category-{{ $category.id }}">{{ $category.title }}</h2>
+  <div class="forge-example-grid">
+    {{ range $slug, $entry := $catalog.entries }}
+      {{ if eq $entry.category.id $category.id }}
+        <a class="forge-example-card" href="{{ $slug }}/" data-example-id="{{ $slug }}">
+          {{ with $entry.example.preview }}<img src="{{ . }}" alt="" loading="lazy">{{ else }}<span class="forge-example-placeholder">No native preview</span>{{ end }}
+          <strong>{{ $entry.example.name }}</strong>
+          <small>{{ len $entry.operations }} API link(s) · {{ len $entry.verifications }} linked verification item(s)</small>
+        </a>
+      {{ end }}
+    {{ end }}
+  </div>
+{{ end }}

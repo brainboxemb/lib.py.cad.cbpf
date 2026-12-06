@@ -1,0 +1,39 @@
+{{ $entry := .entry }}
+{{ $example := $entry.example }}
+<section class="forge-example-primary">
+  <h2>Model</h2>
+  {{ if $example.preview }}
+    <figure class="forge-example-preview">
+      <a href="{{ $example.preview }}"><img src="{{ $example.preview }}" alt="Native preview of {{ $example.name }}" loading="lazy"></a>
+      <figcaption>Published native model preview</figcaption>
+    </figure>
+  {{ else }}
+    <p>Native preview unavailable for this source revision.</p>
+  {{ end }}
+  {{ with $example.variant_previews }}
+    <div class="forge-native-variants">
+      {{ range $i, $image := . }}
+        <figure><a href="{{ $image }}"><img src="{{ $image }}" alt="Published configuration {{ add $i 1 }}" loading="lazy"></a>
+          <figcaption>Configuration {{ add $i 1 }} — native capture</figcaption></figure>
+      {{ end }}
+    </div>
+  {{ end }}
+  <h2>Model source</h2>
+  <p><code>{{ $entry.file }}</code></p>
+  {{ highlight $example.code "python" "" }}
+  {{ with $example.expected }}
+    <details class="forge-details"><summary>Expected model setup (IR)</summary>
+      <pre>{{ jsonify (dict "indent" "  ") . }}</pre>
+    </details>
+  {{ end }}
+  <h2>Published files</h2>
+  {{ with $entry.artifacts }}
+    <ul>{{ range $label, $url := . }}<li><a href="{{ $url }}">{{ $label }}</a></li>{{ end }}</ul>
+  {{ else }}
+    <p>No native files are linked in this projection.</p>
+  {{ end }}
+  <h2>Qualification context</h2>
+  <p>{{ .data.step }} · {{ default "Unavailable" .data.qualification }}</p>
+  <p>Source revision: <code>{{ default "Unavailable" .data.source_sha }}</code></p>
+  {{ with .data.verification_warning }}<p>{{ . }}</p>{{ end }}
+</section>

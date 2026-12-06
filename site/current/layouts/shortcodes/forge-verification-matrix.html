@@ -1,5 +1,6 @@
 {{ $data := index hugo.Data.forge.modeling .Page.Params.chapterLane }}
 {{ $observed := $data.verification }}
+{{ $catalog := partialCached "forge/example-catalog.html" $data .Page.Params.chapterLane }}
 {{ $families := newScratch }}
 {{ $families.Set "links" (dict) }}
 {{ range $family := $data.specifications.families }}
@@ -20,7 +21,7 @@ Cases linked to multiple verification IDs appear in multiple rows.</p>
 {{ if not $observed }}<p>No revision-bound test evidence available.</p>
 {{ else if or $observed.exploratory (not $observed.source_clean) }}<p><strong>Diagnostic evidence only</strong> (focused or dirty source).</p>{{ end }}
 <table id="forge-verification-matrix">
-  <thead><tr><th>Verification</th><th>Verifies</th><th>Family</th><th>Logical tests</th><th>Observed cases</th></tr></thead>
+  <thead><tr><th>Verification</th><th>Verifies</th><th>Family</th><th>Logical tests</th><th>Observed cases</th><th>Examples</th></tr></thead>
   <tbody>
     {{ range $record := $data.specifications.verifications }}
       {{ $linked := slice }}
@@ -38,12 +39,13 @@ Cases linked to multiple verification IDs appear in multiple rows.</p>
       {{ end }}
       {{ $labels := slice }}
       {{ range $status, $count := $counts.Get "cases" }}{{ $labels = $labels | append (printf "%s: %d" $status $count) }}{{ end }}
-      <tr data-verification-id="{{ $record.id }}">
+      <tr id="{{ lower $record.id }}" data-verification-id="{{ $record.id }}">
         <td>{{ $record.id }}</td>
         <td>{{ delimit $record.verifies ", " }}</td>
         <td>{{ with index ($families.Get "links") $record.id }}{{ range $i, $family := . }}{{ if $i }}, {{ end }}<a href="../{{ $family.key }}/#{{ lower $record.id }}">{{ $family.title }}</a>{{ end }}{{ else }}—{{ end }}</td>
         <td>{{ if not $observed }}Unavailable{{ else if not $linked }}Unmapped{{ else }}{{ len $linked }}{{ end }}</td>
         <td>{{ if $labels }}{{ delimit $labels ", " }}{{ else }}—{{ end }}</td>
+        <td>{{ $linkedExamples := slice }}{{ range $slug, $entry := $catalog.entries }}{{ if in $entry.verifications $record.id }}{{ $linkedExamples = $linkedExamples | append $entry }}{{ end }}{{ end }}{{ range $linkedExamples }}<a href="../../examples/{{ .slug }}/">{{ .example.name }}</a><br>{{ else }}—{{ end }}</td>
       </tr>
     {{ end }}
   </tbody>

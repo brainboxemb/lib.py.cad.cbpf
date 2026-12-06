@@ -74,6 +74,37 @@
   {{ end }}
 {{ end }}
 
+{{/* Dedicated Examples catalog and optional workspace; ordinary documentation is unchanged. */}}
+{{ range $lane, $data := hugo.Data.forge.modeling }}
+  {{ $prefix := "" }}
+  {{ if eq $lane "dev" }}{{ if ne $localLane "dev" }}{{ $prefix = "dev/" }}{{ end }}
+  {{ else if eq $lane "candidate" }}{{ $prefix = "candidate-specification-preview/" }}
+  {{ end }}
+  {{ $catalog := partialCached "forge/example-catalog.html" $data $lane }}
+  {{ if $catalog.entries }}
+    {{ range $kind := slice "examples" "workspace" }}
+      {{ $workspace := eq $kind "workspace" }}
+      {{ $root := printf "%s%s" $prefix $kind }}
+      {{ $.AddPage (dict
+        "kind" "section"
+        "path" $root
+        "title" (cond $workspace "Workspace" "Examples")
+        "content" (dict "mediaType" "text/markdown" "value" "{{< forge-examples-index >}}")
+        "params" (dict "exampleLane" $lane "exampleWorkspace" $workspace "excludeSearch" (or $workspace (eq $lane "candidate")))
+      ) }}
+      {{ range $slug, $entry := $catalog.entries }}
+        {{ $.AddPage (dict
+          "kind" "page"
+          "path" (printf "%s/%s" $root $slug)
+          "title" $entry.example.name
+          "content" (dict "mediaType" "text/markdown" "value" "{{< forge-example-detail >}}")
+          "params" (dict "exampleLane" $lane "exampleID" $slug "examplePrefix" $prefix "exampleWorkspace" $workspace "sidebar" (dict "exclude" true) "excludeSearch" (or $workspace (eq $lane "candidate")))
+        ) }}
+      {{ end }}
+    {{ end }}
+  {{ end }}
+{{ end }}
+
 {{/* Developer source context is a separate current-only, native Hugo view. */}}
 {{ range $lane, $data := hugo.Data.forge.developer }}
   {{ $prefix := "" }}

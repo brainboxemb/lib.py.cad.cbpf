@@ -240,3 +240,40 @@ main:has(.forge-record) > h1 + div { margin-bottom: 1.25rem !important; }
 .forge-breadcrumb li[aria-current="page"] {
   color: var(--cad-ink); font-weight: 600; overflow-wrap: anywhere;
 }
+
+/* Dedicated example catalog and optional workspace. No global layout override. */
+.forge-example-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 12rem), 1fr));
+  gap: .75rem; margin: 1rem 0 2rem;
+}
+.forge-example-card {
+  display: flex; flex-direction: column; min-width: 0; gap: .45rem;
+  padding: .8rem; border: 1px solid var(--cad-line);
+  border-radius: 9px; background: var(--cad-card); text-decoration: none !important;
+}
+.forge-example-card:hover, .forge-example-card:focus-visible { border-color: var(--cad-accent); }
+.forge-example-card img, .forge-example-placeholder {
+  width: 100%; aspect-ratio: 4 / 3; object-fit: contain; border-radius: 5px;
+  background: var(--cad-soft-2);
+}
+.forge-example-placeholder { display: grid; place-items: center; color: var(--cad-muted); }
+.forge-example-card small, .forge-example-preview figcaption { color: var(--cad-muted); }
+.forge-example-preview img { width: 100%; max-height: 28rem; object-fit: contain; }
+.forge-example-unmapped { border-left: 3px solid var(--cad-line-strong); padding-left: .75rem; }
+.forge-workspace {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem;
+  align-items: start;
+}
+.forge-workspace-pane {
+  min-width: 0; height: clamp(24rem, 75vh, 60rem); overflow: auto;
+  padding: .85rem; border: 1px solid var(--cad-line);
+  border-radius: 9px; background: var(--cad-card);
+}
+.forge-workspace-pane:focus-visible { outline: 2px solid var(--cad-accent); }
+.forge-workspace-pane h2:first-child { margin-top: 0; }
+.forge-workspace-pane pre { overflow: auto; }
+@media (max-width: 900px) {
+  .forge-workspace { grid-template-columns: 1fr; }
+  .forge-workspace-pane { height: auto; overflow: visible; }
+}

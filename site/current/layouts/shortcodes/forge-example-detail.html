@@ -1,0 +1,18 @@
+{{ $lane := .Page.Params.exampleLane }}
+{{ $data := index hugo.Data.forge.modeling $lane }}
+{{ $catalog := partialCached "forge/example-catalog.html" $data $lane }}
+{{ $entry := index $catalog.entries .Page.Params.exampleID }}
+{{ $prefix := .Page.Params.examplePrefix }}
+{{ $workspace := .Page.Params.exampleWorkspace }}
+{{ $context := dict "entry" $entry "data" $data "prefix" $prefix }}
+{{ if $workspace }}
+  <p><a href="../">Workspace index</a> · <a href="../../examples/{{ $entry.slug }}/">Open normal example page</a></p>
+  <div class="forge-workspace" aria-label="Example traceability workspace">
+    <div class="forge-workspace-pane" tabindex="0" aria-label="Model and source">{{ partial "forge/example-primary.html" $context }}</div>
+    <div class="forge-workspace-pane" tabindex="0" aria-label="Related verification and API">{{ partial "forge/example-related.html" $context }}</div>
+  </div>
+{{ else }}
+  <p><a href="../">Examples</a> · <a href="../../workspace/{{ $entry.slug }}/">Open in Workspace</a></p>
+  {{ partial "forge/example-primary.html" $context }}
+  {{ partial "forge/example-related.html" $context }}
+{{ end }}
