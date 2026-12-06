@@ -88,3 +88,11 @@ verifications:
     method: "Join a rectangular loft to a box and cut on the current top; save, reopen, edit loft height and restore."
     criteria:
       - "One closed body, independent bounds and volume, and current cap sketch frame follow every edit."
+  - id: VER-EXTRUDE-OVERLAP-NATIVE
+    verifies: [SPEC-EXTRUDE-OVERLAP-CUT, BKS-SC-EXTRUDE-OVERLAP-CUT]
+    owner: integration.forge
+    method: "Execute nine explicit rounded strokes and equivalent two-pattern sketches on a plate; reopen, edit width and depth, and restore."
+    criteria:
+      - "One closed plate retains original bounds and analytic material volume: union area of the outward-offset hexagon less three inset rhombi, times cut depth."
+      - "Two recessed ray witnesses and three untouched island witnesses plus an outside witness match expected Z levels within 1e-6 mm for every state."
+      - "Exactly one sketch and one targeted native cut; patterned case has two native circular patterns of six and three copies including seeds."
