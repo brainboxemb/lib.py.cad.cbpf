@@ -372,3 +372,71 @@ def test_migration_retains_only_old_shared_fingerprinted_assets(
 
 def _git(repo: Path, *args: str) -> str:
     return subprocess.check_output(["git", *args], cwd=repo, text=True).strip()
+
+
+def _history_output(site: Path, step: str = "step0113") -> None:
+    for route in ("history", "steps"):
+        folder = site / route / step
+        folder.mkdir(parents=True, exist_ok=True)
+        (folder / "index.html").write_text(f"{route} {step}")
+
+
+@pytest.mark.parametrize("lane", ["main", "dev"])
+def test_current_only_publication_retains_history_trees(tmp_path, lane_repository, lane):
+    origin, repo, refs = lane_repository
+    site = _lane_output(tmp_path, lane)
+    expected = _lane_refs(refs, lane)
+    with pytest.raises(RuntimeError, match="History bootstrap required"):
+        publish_lane(repo, site, lane, expected, current_only=True)
+    full = _lane_output(tmp_path, "full")
+    _history_output(full)
+    assert publish_lane(repo, full, lane, expected)
+    prefix = "dev/" if lane == "dev" else ""
+    old = {
+        route: _git(origin, "rev-parse", f"gh-pages:{prefix}{route}")
+        for route in ("history", "steps")
+    }
+    (site / "old.html").unlink()
+    assert publish_lane(repo, site, lane, expected, current_only=True)
+    assert _git(origin, "show", f"gh-pages:{prefix}index.html") == lane
+    for route, tree in old.items():
+        assert _git(origin, "rev-parse", f"gh-pages:{prefix}{route}") == tree
+    assert not publish_lane(repo, site, lane, expected, current_only=True)
+    _history_output(site, "step0114")
+    before = _git(origin, "rev-parse", "gh-pages")
+    with pytest.raises(ValueError, match="overlaps history routes"):
+        publish_lane(repo, site, lane, expected, current_only=True)
+    assert _git(origin, "rev-parse", "gh-pages") == before
+
+
+@pytest.mark.parametrize("lane", ["main", "dev"])
+def test_current_only_retries_after_concurrent_history_update(
+    tmp_path, lane_repository, monkeypatch, lane
+):
+    origin, repo, refs = lane_repository
+    full = _lane_output(tmp_path, "full")
+    _history_output(full)
+    expected = _lane_refs(refs, lane)
+    assert publish_lane(repo, full, lane, expected)
+    current = _lane_output(tmp_path, "current")
+    push = publisher.push_snapshots
+    injected = False
+
+    def concurrent(root, expected_refs, commits):
+        nonlocal injected
+        if not injected:
+            injected = True
+            _history_output(full, "step0114")
+            assert publish_lane(repo, full, lane, expected)
+        return push(root, expected_refs, commits)
+
+    monkeypatch.setattr(publisher, "push_snapshots", concurrent)
+    assert publish_lane(repo, current, lane, expected, current_only=True)
+    assert injected
+    prefix = "dev/" if lane == "dev" else ""
+    assert _git(origin, "show", f"gh-pages:{prefix}index.html") == "current"
+    for route in ("history", "steps"):
+        assert (
+            _git(origin, "show", f"gh-pages:{prefix}{route}/step0114/index.html")
+            == f"{route} step0114"
+        )
