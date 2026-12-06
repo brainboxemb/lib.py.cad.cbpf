@@ -13,6 +13,9 @@ from forge.ir.sheet_metal import (
     SheetBaseIR,
     SheetEdgeFlangeIR,
     SheetFoldIR,
+    SheetHemIR,
+    SheetPathFlangeIR,
+    SheetPerforateIR,
     SheetRuleIR,
 )
 from forge.ir.sketch import Rectangle2DIR, SketchIR
@@ -210,3 +213,215 @@ def _verify(backend, query, depth, developed, angle, minimum, maximum):
     assert bend["radius"] == pytest.approx(2)
     assert bend["length"] == pytest.approx(depth)
     assert bend["allowance"] == pytest.approx(3 * math.radians(angle))
+
+
+@pytest.mark.verifies("VER-SC-SHEET-HEM-EDIT", id="TEST-SC-SHEET-HEM-EDIT")
+def test_adapter_hem_saved_edits(native_case, native_session, native_query):
+    """Given: A rectangular sheet and a full-width fixed edge pick.
+    When: Form a hem, save, reopen, edit length and gap, then restore.
+    Then: The formed geometry and flat development follow the actual radii.
+    """
+    output, command = native_case("sheet_hem_saved_edit")
+    length = ParameterIR("length_mm", LiteralIR(12), "mm")
+    gap = ParameterIR("gap_mm", LiteralIR(4), "mm")
+    model = ModelIR(
+        (ShapeIR(SheetHemIR(_blank(40), ((40, 0, 2),), length, gap), name="Sheet"),)
+    )
+    design = output / "model.sc"
+    with native_session(output, command) as backend:
+        backend.execute(model)
+        commands = [c.to_dict() for c in backend.last_commands]
+        assert sum(c["command"] == "sheet.manage_rules" for c in commands) == 1
+        (hem,) = [c["params"] for c in commands if c["command"] == "sheet.hem"]
+        assert hem == {
+            "body": "Sheet",
+            "edges": [[40, 0, 2]],
+            "length": "length_mm",
+            "gap": "gap_mm",
+        }
+        _verify_hem(backend, native_query, 12, 4)
+        backend.save(design)
+    with native_session(output, command, "reopen-session.json") as backend:
+        native_query(backend, "doc.open", {"path": str(design)})
+        _verify_hem(backend, native_query, 12, 4)
+        _edit(backend, native_query, "length_mm", 16)
+        _edit(backend, native_query, "gap_mm", 5)
+        _verify_hem(backend, native_query, 16, 5)
+        _edit(backend, native_query, "gap_mm", 4)
+        _edit(backend, native_query, "length_mm", 12)
+        _verify_hem(backend, native_query, 12, 4)
+
+
+@pytest.mark.verifies("VER-SC-SHEET-PATH-EDIT", id="TEST-SC-SHEET-PATH-EDIT")
+def test_adapter_path_flange_saved_edits(native_case, native_session, native_query):
+    """Given: An existing sheet and a symbolic XZ straight path.
+    When: Form a path flange, save, reopen and edit endpoint and radius.
+    Then: The same body follows independent developed and formed geometry.
+    """
+    output, command = native_case("sheet_path_flange_saved_edit")
+    endpoint = ParameterIR("endpoint_mm", LiteralIR(14), "mm")
+    radius = ParameterIR("radius_mm", LiteralIR(3), "mm")
+    path = SketchIR(
+        "Path",
+        Plane.XZ,
+        (),
+        open_chain=OpenChainIR(((40, 2), (40, endpoint)), (LineSegmentIR("path1"),)),
+    )
+    model = ModelIR(
+        (
+            ShapeIR(
+                SheetPathFlangeIR(_blank(40), (40, 0, 2), path, radius), name="Sheet"
+            ),
+        )
+    )
+    design = output / "model.sc"
+    with native_session(output, command) as backend:
+        backend.execute(model)
+        commands = [c.to_dict() for c in backend.last_commands]
+        assert sum(c["command"] == "sheet.manage_rules" for c in commands) == 1
+        (flange,) = [
+            c["params"] for c in commands if c["command"] == "sheet.path_flange"
+        ]
+        assert flange["body"] == "Sheet"
+        assert flange["edge"] == [40, 0, 2]
+        assert flange["radius"] == "radius_mm"
+        assert type(flange["sketch"]) is int and len(flange["curves"]) == 1
+        _verify_path_flange(backend, native_query, 12, 3)
+        backend.save(design)
+    with native_session(output, command, "reopen-session.json") as backend:
+        native_query(backend, "doc.open", {"path": str(design)})
+        _verify_path_flange(backend, native_query, 12, 3)
+        _edit(backend, native_query, "endpoint_mm", 18)
+        _edit(backend, native_query, "radius_mm", 4)
+        _verify_path_flange(backend, native_query, 16, 4)
+        _edit(backend, native_query, "radius_mm", 3)
+        _edit(backend, native_query, "endpoint_mm", 14)
+        _verify_path_flange(backend, native_query, 12, 3)
+
+
+@pytest.mark.verifies("VER-SC-SHEET-PERFORATE-EDIT", id="TEST-SC-SHEET-PERFORATE-EDIT")
+def test_adapter_perforate_saved_edits(native_case, native_session, native_query):
+    """Given: A flat rectangular sheet and an editable round-hole field.
+    When: Annotate perforation and change saved diameter, pitch and margin.
+    Then: The 3D boundary stays intact while the flat field and net mass change.
+    """
+    output, command = native_case("sheet_perforate_saved_edit")
+    diameter = ParameterIR("diameter_mm", LiteralIR(5), "mm")
+    pitch = ParameterIR("pitch_mm", LiteralIR(10), "mm")
+    margin = ParameterIR("margin_mm", LiteralIR(5), "mm")
+    blank = ShapeIR(
+        SheetBaseIR(
+            SketchIR("Blank", Plane.XY, (Rectangle2DIR(60, 40),)),
+            SheetRuleIR("Sheet Rule", 2, 2),
+        ),
+        name="Sheet",
+    )
+    model = ModelIR(
+        (
+            ShapeIR(
+                SheetPerforateIR(blank, diameter, pitch, margin, "square"),
+                name="Sheet",
+            ),
+        )
+    )
+    design = output / "model.sc"
+    with native_session(output, command) as backend:
+        backend.execute(model)
+        commands = [c.to_dict() for c in backend.last_commands]
+        (field,) = [c["params"] for c in commands if c["command"] == "sheet.perforate"]
+        assert field == {
+            "body": "Sheet",
+            "diameter": "diameter_mm",
+            "pitch": "pitch_mm",
+            "margin": "margin_mm",
+            "pattern": "square",
+        }
+        _verify_perforation(backend, native_query, 5, 10, 5, 15)
+        backend.save(design)
+    with native_session(output, command, "reopen-session.json") as backend:
+        native_query(backend, "doc.open", {"path": str(design)})
+        _verify_perforation(backend, native_query, 5, 10, 5, 15)
+        _edit(backend, native_query, "diameter_mm", 6)
+        _edit(backend, native_query, "pitch_mm", 12)
+        _edit(backend, native_query, "margin_mm", 6)
+        _verify_perforation(backend, native_query, 6, 12, 6, 8)
+        _edit(backend, native_query, "margin_mm", 5)
+        _edit(backend, native_query, "pitch_mm", 10)
+        _edit(backend, native_query, "diameter_mm", 5)
+        _verify_perforation(backend, native_query, 5, 10, 5, 15)
+
+
+def _verify_hem(backend, query, length, gap):
+    radius = gap / 2
+    outer = radius + 2
+    allowance = math.pi * (radius + 1)
+    developed = 80 + length - outer + allowance
+    _verify_additional_bend(
+        backend,
+        query,
+        developed,
+        radius,
+        180,
+        allowance,
+        (-40, -20, -gap - 2),
+        (40 + outer, 20, 2),
+    )
+
+
+def _verify_path_flange(backend, query, length, radius):
+    # Forge XZ uses +Z upwards, unlike the raw native XZ plane in #521.
+    # The outer height is the authored path length, above the bottom face.
+    allowance = math.pi / 2 * (radius + 1)
+    developed = 80 + length - 2 * (radius + 2) + allowance
+    _verify_additional_bend(
+        backend,
+        query,
+        developed,
+        radius,
+        90,
+        allowance,
+        (-40, -20, 0),
+        (40, 20, length),
+    )
+
+
+def _verify_additional_bend(
+    backend, query, developed, radius, angle, allowance, minimum, maximum
+):
+    (body,) = backend.measure()
+    assert body.name == "Sheet" and body.closed
+    assert body.volume_mm3 == pytest.approx(80 * developed, rel=1e-6)
+    assert body.minimum == pytest.approx(minimum, abs=1e-4)
+    assert body.maximum == pytest.approx(maximum, abs=1e-4)
+    measured = query(backend, "sheet.measure_body", {"body": "Sheet"})
+    assert measured["thickness_mm"] == pytest.approx(2)
+    flat = query(backend, "sheet.flat_pattern", {"body": "Sheet"})
+    assert flat["rule"] == "Sheet Rule"
+    assert flat["k_factor"] == pytest.approx(0.5)
+    assert flat["thickness"] == pytest.approx(2)
+    assert sorted(flat["flat_size_mm"][:2]) == pytest.approx([40, developed])
+    (bend,) = flat["bends"]
+    assert abs(bend["angle_deg"]) == pytest.approx(angle)
+    assert bend["radius"] == pytest.approx(radius)
+    assert bend["allowance"] == pytest.approx(allowance)
+    assert bend["length"] == pytest.approx(40)
+
+
+def _verify_perforation(backend, query, diameter, pitch, margin, count):
+    area = count * math.pi * (diameter / 2) ** 2
+    (body,) = backend.measure()
+    assert body.name == "Sheet" and body.closed
+    assert body.minimum == pytest.approx((-30, -20, 0), abs=1e-4)
+    assert body.maximum == pytest.approx((30, 20, 2), abs=1e-4)
+    assert body.volume_mm3 == pytest.approx(4800 - 2 * area, rel=1e-6)
+    assert len(query(backend, "model.faces", {"body": "Sheet"})["faces"]) == 6
+    flat = query(backend, "sheet.flat_pattern", {"body": "Sheet"})
+    assert flat["rule"] == "Sheet Rule"
+    assert sorted(flat["flat_size_mm"][:2]) == pytest.approx([40, 60])
+    (field,) = flat["perforations"]
+    assert field["diameter"] == pytest.approx(diameter)
+    assert field["pitch"] == pytest.approx(pitch)
+    assert field["margin"] == pytest.approx(margin)
+    assert field["pattern"] == "square"
+    assert field["count"] == count
+    assert field["open_area_mm2"] == pytest.approx(area)

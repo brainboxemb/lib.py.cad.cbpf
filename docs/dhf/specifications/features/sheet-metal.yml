@@ -9,6 +9,9 @@ api:
   - sketch.line
   - features.fold
   - features.flange
+  - features.hem
+  - features.path-flange
+  - features.perforate
 specifications:
   - id: SPEC-SHEET-BLANK
     refines: [REQ-013, REQ-014]
@@ -36,3 +39,19 @@ specifications:
       Add an edge flange to existing sheet material using fixed XYZ edge
       picks, positive height and authored angle. Preserve native defaults
       for omitted options and the exact receiver.
+  - id: SPEC-SHEET-HEM
+    refines: [REQ-013, REQ-014]
+    statement: >
+      Fold existing sheet edges back through 180 degrees with fixed XYZ
+      picks, positive length, optional gap and flip. Retain the receiver.
+  - id: SPEC-SHEET-PATH-FLANGE
+    refines: [REQ-013, REQ-014]
+    statement: >
+      Consume an exact completed line-only open sketch chain and fixed
+      XYZ edge pick, with optional positive bend radius. Retain the receiver.
+  - id: SPEC-SHEET-PERFORATE
+    refines: [REQ-013, REQ-014]
+    statement: >
+      Annotate manufacturing perforations with positive diameter, pitch,
+      optional margin and staggered or square pattern. Preserve the physical
+      boundary representation; report the net material and flat hole field.

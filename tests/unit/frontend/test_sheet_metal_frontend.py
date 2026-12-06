@@ -10,6 +10,9 @@ from forge.ir.sheet_metal import (
     SheetContourFlangeIR,
     SheetEdgeFlangeIR,
     SheetFoldIR,
+    SheetHemIR,
+    SheetPathFlangeIR,
+    SheetPerforateIR,
 )
 
 
@@ -140,3 +143,70 @@ def test_fold_rejects_non_sheet_and_unfinished_line():
             with pytest.raises(ForgeError, match="Complete the Sketch"):
                 sheet.fold(line=line)
             assert tuple(roots.values()) == (sheet,)
+
+
+def test_sheet_hem_and_perforation_keep_exact_source():
+    """Given: A sheet and editable hem length and hole pitch.
+    When: Author a hem followed by manufacturing perforation.
+    Then: Preserve the receiver chain and scalar identity, not a cut body.
+    """
+    length = Parameter("length_mm", 12)
+    pitch = Parameter("pitch_mm", 10)
+    with collect_roots() as roots:
+        with Sketch("Blank") as blank:
+            Rectangle2D(80, 40)
+        sheet = blank.sheet_metal(thickness=2, bend_radius=2)
+        hem = sheet.hem(edges=[(40, 0, 2)], length=length, gap=4)
+        result = hem.perforate(diameter=5, pitch=pitch, pattern="square")
+        assert tuple(roots.values()) == (result,)
+    first = hem.to_ir().geometry
+    last = result.to_ir().geometry
+    assert isinstance(first, SheetHemIR)
+    assert isinstance(last, SheetPerforateIR)
+    assert first.source is sheet.to_ir()
+    assert first.length is length.ir
+    assert last.source is hem.to_ir()
+    assert last.pitch is pitch.ir
+    assert last.margin is None
+
+
+def test_sheet_path_flange_consumes_owned_chain():
+    """Given: A sheet and a completed XZ path with an editable endpoint.
+    When: Apply a native path flange.
+    Then: Consume both roots and preserve the original sketch and parameter.
+    """
+    endpoint = Parameter("endpoint_mm", 14)
+    with collect_roots() as roots:
+        with Sketch("Blank") as blank:
+            Rectangle2D(80, 40)
+        sheet = blank.sheet_metal(thickness=2, bend_radius=2)
+        with Sketch("Path", plane=Plane.XZ) as sketch:
+            path = sketch.chain(start=(40, 2)).line_to((40, endpoint)).finish()
+        result = sheet.path_flange(edge=(40, 0, 2), path=path, radius=3)
+        assert tuple(roots.values()) == (result,)
+    intent = result.to_ir().geometry
+    assert isinstance(intent, SheetPathFlangeIR)
+    assert intent.source is sheet.to_ir()
+    assert intent.path is sketch.to_ir()
+    assert intent.path.open_chain.points[-1][1] is endpoint.ir
+
+
+def test_path_flange_rejects_arc_without_consuming_roots():
+    """Given: A completed open chain containing an arc.
+    When: Author a path flange.
+    Then: Reject it without consuming either original root.
+    """
+    with collect_roots() as roots:
+        with Sketch("Blank") as blank:
+            Rectangle2D(80, 40)
+        sheet = blank.sheet_metal(thickness=2, bend_radius=2)
+        with Sketch("Path", plane=Plane.XZ) as sketch:
+            path = (
+                sketch.chain(start=(0, 0))
+                .line_to((35, 0))
+                .tangent_arc_to((40, 5))
+                .finish()
+            )
+        with pytest.raises(ForgeError, match="line-only"):
+            sheet.path_flange(edge=(40, 0, 2), path=path)
+        assert tuple(roots.values()) == (sheet, sketch)
