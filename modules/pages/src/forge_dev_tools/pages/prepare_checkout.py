@@ -134,9 +134,7 @@ def _required_sources(
     return required
 
 
-def _current_sources(
-    reader: GitSource, repo: Path, lanes: tuple[str, ...]
-) -> set[str]:
+def _current_sources(reader: GitSource, repo: Path, lanes: tuple[str, ...]) -> set[str]:
     """Resolve the latest passing evidence and its comparison source only."""
     required: set[str] = set()
     for lane in lanes:
