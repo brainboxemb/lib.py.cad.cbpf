@@ -10,6 +10,9 @@ from forge.ir.sheet_metal import (
     SheetBaseIR,
     SheetEdgeFlangeIR,
     SheetFoldIR,
+    SheetHemIR,
+    SheetPathFlangeIR,
+    SheetPerforateIR,
     SheetRuleIR,
 )
 from forge.ir.sketch import Rectangle2DIR, SketchIR
@@ -123,3 +126,55 @@ def test_sheet_edge_flange_requires_fixed_xyz(edges):
     )
     with pytest.raises(ForgeError):
         SheetEdgeFlangeIR(blank, edges, 20)
+
+def test_sheet_additional_continuations_keep_scalar_roles():
+    """Given: A typed blank and separate manufacturing parameters.
+    When: Author hem and perforation operations.
+    Then: Preserve positive dimension identities and length roles.
+    """
+    blank = ShapeIR(
+        SheetBaseIR(
+            SketchIR("Blank", Plane.XY, (Rectangle2DIR(80, 40),)),
+            SheetRuleIR("Rule", 2, 2),
+        )
+    )
+    length = ParameterIR("length_mm", LiteralIR(12))
+    diameter = ParameterIR("diameter_mm", LiteralIR(5))
+    hem = ShapeIR(SheetHemIR(blank, ((40, 0, 2),), length))
+    intent = SheetPerforateIR(hem, diameter, 10)
+    model = ModelIR((ShapeIR(intent),))
+    assert intent.source is hem
+    assert intent.diameter is diameter
+    assert intent.pattern == "staggered"
+    assert intent.to_dict()["type"] == "sheet_perforate"
+    assert [(p.name, p.unit) for p in model.parameters] == [
+        ("length_mm", "mm"),
+        ("diameter_mm", "mm"),
+    ]
+
+
+def test_sheet_path_rejects_closed_profile():
+    """Given: A typed sheet and a closed rather than open path.
+    When: Construct the neutral path flange intent.
+    Then: Reject before backend lowering.
+    """
+    profile = SketchIR("Blank", Plane.XY, (Rectangle2DIR(80, 40),))
+    blank = ShapeIR(SheetBaseIR(profile, SheetRuleIR("Rule", 2, 2)))
+    with pytest.raises(ForgeError, match="line-only"):
+        SheetPathFlangeIR(blank, (40, 0, 2), profile)
+
+
+@pytest.mark.parametrize("pattern", ["hex", "", None])
+def test_sheet_perforate_rejects_invalid_pattern(pattern):
+    """Given: A typed sheet and unsupported pattern vocabulary.
+    When: Construct manufacturing perforation intent.
+    Then: Reject the invalid pattern without a native operation.
+    """
+    blank = ShapeIR(
+        SheetBaseIR(
+            SketchIR("Blank", Plane.XY, (Rectangle2DIR(60, 40),)),
+            SheetRuleIR("Rule", 2, 2),
+        )
+    )
+    with pytest.raises(ForgeError, match="pattern"):
+        SheetPerforateIR(blank, 5, 10, pattern=pattern)

@@ -49,7 +49,14 @@ from forge.ir.shape import (
     ShellIR,
     body_label,
 )
-from forge.ir.sheet_metal import FixedPoint, SheetEdgeFlangeIR, SheetFoldIR
+from forge.ir.sheet_metal import (
+    FixedPoint,
+    SheetEdgeFlangeIR,
+    SheetFoldIR,
+    SheetHemIR,
+    SheetPathFlangeIR,
+    SheetPerforateIR,
+)
 from forge.shared.diagnostics import ForgeError
 from forge.shared.geometry import Anchor, Axis, Edges, Faces, Plane, Vector
 from forge.shared.geometry.frame import XYZ
@@ -751,6 +758,120 @@ class Shape:
             height_from,
             position,
             flip,
+        )
+        result = Shape(ShapeIR(intent, name=self.name))
+        register(result, self)
+        return result
+
+    def hem(
+        self,
+        *,
+        edges: list[XYZ] | tuple[XYZ, ...],
+        length: Scalar,
+        gap: Scalar | None = None,
+        flip: bool = False,
+    ) -> Shape:
+        """Fold native sheet edges back through 180 degrees.
+
+        Args:
+            edges: Fixed XYZ points on sheet edges.
+            length: Positive hem length in mm.
+            gap: Optional positive gap in mm.
+            flip: Reverse the hem direction.
+
+        Returns:
+            The same sheet body with its authored hem history.
+        """
+        require_application(self)
+        if not isinstance(edges, (tuple, list)):
+            raise ForgeError(
+                "INVALID_SHEET_METAL",
+                "Sheet hem requires nonempty fixed XYZ edge picks.",
+                "model_definition",
+            )
+        intent = SheetHemIR(
+            self._intent,
+            tuple(edges),
+            dimension_value(length),
+            None if gap is None else dimension_value(gap),
+            flip,
+        )
+        result = Shape(ShapeIR(intent, name=self.name))
+        register(result, self)
+        return result
+
+    def path_flange(
+        self,
+        *,
+        edge: XYZ,
+        path: OpenSketchChain,
+        radius: Scalar | None = None,
+    ) -> Shape:
+        """Add a native flange along a completed straight-segment path.
+
+        Args:
+            edge: Fixed XYZ point on the source sheet edge.
+            path: Completed owned line-only open Sketch chain.
+            radius: Optional positive bend radius in mm.
+
+        Returns:
+            The same sheet body with its authored path flange history.
+        """
+        from forge.frontend.sketch import OpenSketchChain
+
+        require_application(self)
+        if not isinstance(path, OpenSketchChain):
+            raise ForgeError(
+                "INVALID_SHEET_METAL",
+                "Sheet path flange requires a finished line-only chain.",
+                "model_definition",
+            )
+        owner = path._owner
+        require_application(owner)
+        sketch = owner.to_ir()
+        if sketch.open_chain is not path._intent:
+            raise ForgeError(
+                "INVALID_SHEET_METAL",
+                "Expected the exact completed path flange chain.",
+                "model_definition",
+            )
+        intent = SheetPathFlangeIR(
+            self._intent,
+            edge,
+            sketch,
+            None if radius is None else dimension_value(radius),
+        )
+        result = Shape(ShapeIR(intent, name=self.name))
+        register(result, self, owner)
+        return result
+
+    def perforate(
+        self,
+        *,
+        diameter: Scalar,
+        pitch: Scalar,
+        margin: Scalar | None = None,
+        pattern: str = "staggered",
+    ) -> Shape:
+        """Add native sheet manufacturing perforation metadata.
+
+        Args:
+            diameter: Positive perforation diameter in mm.
+            pitch: Positive center spacing in mm.
+            margin: Optional positive edge clearance in mm.
+            pattern: Staggered or square perforation pattern.
+
+        Returns:
+            The same sheet body with authored manufacturing intent, not
+            physical holes in its 3D boundary representation.
+        """
+        require_application(self)
+        intent = SheetPerforateIR(
+            self._intent,
+            dimension_value(diameter),
+            dimension_value(pitch),
+            None if margin is None else dimension_value(margin),
+            pattern,
         )
         result = Shape(ShapeIR(intent, name=self.name))
         register(result, self)
