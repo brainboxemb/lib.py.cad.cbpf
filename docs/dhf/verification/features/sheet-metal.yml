@@ -86,3 +86,11 @@ verifications:
       - One exact sheet receiver, one direct cut and one observed feature source; no annotation or tool bodies.
       - Independent mixed-profile volume and every round/slot cylinder station agree.
       - Native thickness, rule, bend and developed dimensions remain valid through saved edits.
+  - id: VER-SC-SHEET-COMPONENT-EDIT
+    verifies: [SPEC-SHEET-COMPONENT, BKS-SC-SHEET-COMPONENT]
+    owner: integration.backend
+    method: Native assembly with two independent sheet definitions, a linked copy, cut/pattern/fold and saved count edits.
+    criteria:
+      - Exact component membership, linked definition and independent physical rules.
+      - Three closed physical occurrences with analytic volumes and world bounds.
+      - Native thickness, developed dimensions and bend remain valid through edit and reopen.

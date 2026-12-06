@@ -5,6 +5,7 @@ import math
 import pytest
 
 from cbpf.ir import ModelIR, ShapeIR
+from cbpf.ir.component import ComponentIR, OccurrenceIR, PlacementIR
 from cbpf.ir.extrude import ExtrudeIR
 from cbpf.ir.parameter import ParameterIR
 from cbpf.ir.primitives2d.contour import LineSegmentIR
@@ -434,6 +435,147 @@ def test_adapter_sheet_cut_pattern_fold_saved_edits(
                 backend, native_query, expected_count, expected_pitch
             )
         backend.save(output / "edited.sc")
+
+
+@pytest.mark.verifies("VER-SC-SHEET-COMPONENT-EDIT", id="TEST-SC-SHEET-COMPONENT-EDIT")
+def test_adapter_sheet_components_saved_edits(
+    native_case, native_session, native_query
+):
+    """Given: A formed cut sheet, a separate sheet rule and a linked occurrence.
+    When: Create both under an assembly, place, save, reopen and edit count.
+    Then: Retain exact ownership, separate rules and independent geometry.
+    """
+    output, command = native_case("sheet_components_saved_edits")
+    count = ParameterIR("repeat_count", LiteralIR(2), "")
+    blank = _blank(120)
+    openings = SketchIR(
+        "Openings",
+        Plane.XY,
+        (Circle2DIR(4, (-15, -45)), Circle2DIR(4, (-15, -35))),
+        offset=2,
+    )
+    cut = ShapeIR(BooleanIR(blank, ShapeIR(ExtrudeIR(openings, -4)), "cut"))
+    repeated = ShapeIR(
+        BodyPatternIR(
+            cut,
+            "rectangular",
+            (1, count),
+            (10, 35),
+            (1, 0, 0),
+            (0, 1, 0),
+            alignment=("start", "start"),
+            reversed=(False, False),
+            source_step=0,
+        )
+    )
+    folded = ShapeIR(
+        SheetFoldIR(repeated, ((20, -60), (20, 60)), 90, (-30, 0, 0)),
+        name="Sheet",
+    )
+    second = ShapeIR(
+        SheetBaseIR(
+            SketchIR("Blank", Plane.XY, (Rectangle2DIR(20, 30),)),
+            SheetRuleIR("Sheet Rule", 3, 3),
+        ),
+        name="Other sheet",
+    )
+    part = ComponentIR("Formed part", (folded,))
+    other = ComponentIR("Flat part", (second,))
+    linked = OccurrenceIR(part, "Linked")
+    assembly = ComponentIR(
+        "Fixture",
+        (
+            part,
+            other,
+            linked,
+            PlacementIR(part, "at", (-100, 0, 0)),
+            PlacementIR(other, "at", (0, 100, 0)),
+            PlacementIR(linked, "at", (100, 0, 0)),
+        ),
+        assembly=True,
+    )
+    design = output / "model.sc"
+    with native_session(output, command) as backend:
+        result = backend.execute(ModelIR((assembly,)))
+        formed, flat = [item for item in result.created_components if item.bodies]
+        (copy,) = result.created_occurrences
+        assert copy.component == formed.component
+        assert copy.occurrence != formed.occurrence
+        assert formed.component != flat.component
+        commands = [c.to_dict() for c in backend.last_commands]
+        rules = [c["params"] for c in commands if c["command"] == "sheet.manage_rules"]
+        assert len(rules) == 2
+        assert rules[0]["name"] == "Sheet Rule"
+        assert rules[1]["name"] != rules[0]["name"]
+        assert [rule["thickness"] for rule in rules] == [2, 3]
+        bases = [c["params"] for c in commands if c["command"] == "sheet.flange"]
+        assert [base["rule"] for base in bases] == [rule["name"] for rule in rules]
+        _verify_sheet_components(backend, native_query, formed, flat, copy, rules, 2)
+        backend.save(design)
+    with native_session(output, command, "reopen-session.json") as backend:
+        native_query(backend, "doc.open", {"path": str(design)})
+        _verify_sheet_components(backend, native_query, formed, flat, copy, rules, 2)
+        for value in (3, 2):
+            edit = native_query(
+                backend,
+                "parameters.change",
+                {"name": "repeat_count", "expression": value},
+            )
+            assert edit["errors"] == []
+            _verify_sheet_components(
+                backend, native_query, formed, flat, copy, rules, value
+            )
+            saved = output / f"repeat-{value}.sc"
+            backend.save(saved)
+            native_query(backend, "doc.open", {"path": str(saved)})
+            _verify_sheet_components(
+                backend, native_query, formed, flat, copy, rules, value
+            )
+
+
+def _verify_sheet_components(backend, query, formed, flat, copy, rules, count):
+    nodes = {
+        item["id"]: item for item in query(backend, "component.list", {})["components"]
+    }
+    assert nodes[formed.component]["bodies"] == list(formed.bodies)
+    assert nodes[flat.component]["bodies"] == list(flat.bodies)
+    assert {item["id"] for item in nodes[formed.component]["occurrences"]} == {
+        formed.occurrence,
+        copy.occurrence,
+    }
+    assert {item["id"] for item in nodes[flat.component]["occurrences"]} == {
+        flat.occurrence
+    }
+    measured = sorted(backend.measure(), key=lambda body: body.minimum)
+    assert len(measured) == 3
+    allowance = 1.5 * math.pi
+    limit = 24 - allowance / 2
+    for body, x in zip((measured[0], measured[2]), (-100, 100), strict=True):
+        assert body.closed
+        assert body.minimum == pytest.approx((x - 40, -60, 0), abs=1e-4)
+        assert body.maximum == pytest.approx((x + limit, 60, limit), abs=1e-4)
+        assert body.volume_mm3 == pytest.approx(80 * 120 * 2 - count * 16 * math.pi)
+    body = measured[1]
+    assert body.closed
+    assert body.minimum == pytest.approx((-10, 85, 0), abs=1e-4)
+    assert body.maximum == pytest.approx((10, 115, 3), abs=1e-4)
+    assert body.volume_mm3 == pytest.approx(20 * 30 * 3)
+    for part, rule, size in (
+        (formed, rules[0], [80, 120]),
+        (flat, rules[1], [20, 30]),
+    ):
+        (name,) = part.bodies
+        pattern = query(backend, "sheet.flat_pattern", {"body": name})
+        assert pattern["rule"] == rule["name"]
+        assert pattern["thickness"] == pytest.approx(rule["thickness"])
+        assert sorted(pattern["flat_size_mm"][:2]) == pytest.approx(size)
+        if part is formed:
+            (bend,) = pattern["bends"]
+            assert bend["radius"] == pytest.approx(2)
+            assert abs(bend["angle_deg"]) == pytest.approx(90)
+            assert bend["allowance"] == pytest.approx(allowance)
+        else:
+            assert pattern["bends"] == []
 
 
 def _verify_sheet_openings(backend, query, count, pitch):
