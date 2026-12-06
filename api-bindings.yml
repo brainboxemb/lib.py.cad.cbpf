@@ -473,7 +473,7 @@ operations:
     stub: not verified
   body.set:
     symbols: [cbpf.frontend.primitives3d.shape.Shape.set]
-    evidence: cbpf.ir.model.ModelIR
+    evidence: cbpf.ir.ShapeIR
     evidence_case: model_set_literal
     stub: not verified
   body.configure:
@@ -893,7 +893,7 @@ operations:
     symbols: [cbpf.Component.set]
     owner: cbpf.Component
     return_type: cbpf.Component
-    evidence: cbpf.ir.model.ModelIR
+    evidence: cbpf.Component
     evidence_case: model_set_component
     stub: not verified
   components.configure:

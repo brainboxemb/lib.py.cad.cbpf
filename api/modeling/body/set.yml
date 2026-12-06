@@ -24,7 +24,6 @@
   "examples": [
     {
       "name": "Post-construction length",
-      "code": "from cbpf import Box\n\nlength_mm = 250\nmodel = Box(length_mm, 27, 4)\nmodel.set(length_mm=50)\n",
       "expected": {
         "type": "model",
         "objects": [
@@ -40,7 +39,15 @@
                   "value": 250
                 }
               },
-              "width": 27,
+              "width": {
+                "type": "parameter",
+                "name": "width_mm",
+                "unit": "mm",
+                "expression": {
+                  "type": "literal",
+                  "value": 27
+                }
+              },
               "height": 4
             },
             "position": [
@@ -59,6 +66,15 @@
               "type": "literal",
               "value": 250
             }
+          },
+          {
+            "type": "parameter",
+            "name": "width_mm",
+            "unit": "mm",
+            "expression": {
+              "type": "literal",
+              "value": 27
+            }
           }
         ],
         "parameter_edits": [
@@ -67,11 +83,16 @@
               "length_mm": {
                 "type": "literal",
                 "value": 50
+              },
+              "width_mm": {
+                "type": "literal",
+                "value": 30
               }
             }
           }
         ]
-      }
+      },
+      "file": "examples/model_set_literal/model.py"
     }
   ]
 }

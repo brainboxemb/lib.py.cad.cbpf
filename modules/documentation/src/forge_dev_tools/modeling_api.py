@@ -437,9 +437,8 @@ def _validate_parameters(
         raise ValueError(f"Parameter count mismatch: {symbol}")
     for param, spec in zip(params, declared, strict=True):
         default = param.default
-        if (
-            (param.kind.value == "variadic positional" and str(default) == "()")
-            or (param.kind.value == "variadic keyword" and str(default) == "{}")
+        if (param.kind.value == "variadic positional" and str(default) == "()") or (
+            param.kind.value == "variadic keyword" and str(default) == "{}"
         ):
             default = None
         if (
