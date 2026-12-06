@@ -23,7 +23,14 @@
     <button type="submit">Open</button>
   </form>
   <div class="forge-workspace" data-forge-workspace aria-label="Example traceability workspace">
-    <div class="forge-workspace-pane" tabindex="0" aria-label="Model and source">{{ partial "forge/example-primary.html" $context }}</div>
+    <div class="forge-workspace-pane" tabindex="0" aria-label="Primary model or record" data-forge-primary-pane>
+      <div class="forge-workspace-picker forge-workspace-record-picker" data-forge-primary-picker hidden>
+        <label for="forge-primary-select">Primary record</label>
+        <select id="forge-primary-select"><option value="">Model and source</option></select>
+      </div>
+      <div data-forge-model-content>{{ partial "forge/example-primary.html" $context }}</div>
+      <div data-forge-primary-record hidden></div>
+    </div>
     <div class="forge-workspace-divider" data-forge-divider role="separator" aria-label="Resize model and evidence columns" aria-orientation="vertical" aria-valuemin="25" aria-valuemax="75" aria-valuenow="50" tabindex="0" hidden></div>
     <div class="forge-workspace-pane" tabindex="0" aria-label="Related verification and API" data-forge-related-pane>
       <div class="forge-workspace-picker forge-workspace-record-picker" data-forge-record-picker hidden>

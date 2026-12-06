@@ -71,23 +71,33 @@
     apply(values[event.key], true);
   });
 
-  // Select a related record without navigating away from the model.
+  // Both selections use only records already rendered for this example.
   const relatedPane = workspace.querySelector("[data-forge-related-pane]");
   const recordPicker = workspace.querySelector("[data-forge-record-picker]");
-  if (relatedPane && recordPicker) {
-    const select = recordPicker.querySelector("select");
+  const primaryPane = workspace.querySelector("[data-forge-primary-pane]");
+  const primaryPicker = workspace.querySelector("[data-forge-primary-picker]");
+  const modelContent = workspace.querySelector("[data-forge-model-content]");
+  const primaryRecord = workspace.querySelector("[data-forge-primary-record]");
+  if (relatedPane && recordPicker && primaryPane && primaryPicker && modelContent && primaryRecord) {
+    const right = recordPicker.querySelector("select");
+    const left = primaryPicker.querySelector("select");
     const records = new Map();
     for (const record of relatedPane.querySelectorAll("[data-workspace-record]")) {
       records.set(record.id, record);
-      select.add(new Option(record.dataset.workspaceRecord, record.id));
+      right.add(new Option(record.dataset.workspaceRecord, record.id));
+      left.add(new Option(record.dataset.workspaceRecord, record.id));
     }
-    recordPicker.hidden = records.size === 0;
+    recordPicker.hidden = primaryPicker.hidden = records.size === 0;
+    let leftId = "";
+    let rightId = "";
+    let modelScroll = 0;
+    const valid = (id) => records.has(id) ? id : "";
 
-    function selectRecord(id, scroll) {
+    function selectRight(id) {
+      rightId = id;
+      right.value = id;
       const record = records.get(id);
-      select.value = record ? id : "";
       if (record) record.open = true;
-      if (!scroll) return;
       if (getComputedStyle(relatedPane).overflowY === "visible") {
         (record || recordPicker).scrollIntoView({ block: "start" });
       } else if (record) {
@@ -98,29 +108,64 @@
       }
     }
 
-    function restoreRecord() {
-      const id = location.hash.slice(1);
-      if (!id || records.has(id)) selectRecord(id, true);
+    function selectLeft(id) {
+      if (id === leftId) return;
+      if (!leftId) modelScroll = primaryPane.scrollTop;
+      leftId = id;
+      left.value = id;
+      primaryRecord.replaceChildren();
+      modelContent.hidden = Boolean(id);
+      primaryRecord.hidden = !id;
+      if (id) {
+        const copy = records.get(id).cloneNode(true);
+        copy.removeAttribute("id");
+        copy.removeAttribute("data-workspace-record");
+        copy.removeAttribute("data-example-verification");
+        for (const element of copy.querySelectorAll("[id]")) element.removeAttribute("id");
+        copy.open = true;
+        primaryRecord.append(copy);
+        primaryPane.scrollTop = 0;
+      } else {
+        primaryPane.scrollTop = modelScroll;
+      }
     }
-    function navigateRecord(id) {
+
+    function restoreRecords() {
       const url = new URL(location.href);
-      url.hash = id;
-      if (url.href !== location.href) history.pushState(null, "", url);
-      selectRecord(id, true);
+      const nextLeft = valid(url.searchParams.get("left"));
+      const nextRight = valid(url.hash.slice(1));
+      if (nextLeft !== leftId) selectLeft(nextLeft);
+      if (nextRight !== rightId) selectRight(nextRight);
     }
-    select.addEventListener("change", () => navigateRecord(select.value));
-    relatedPane.addEventListener("click", (event) => {
+
+    function navigateRecord(side, id) {
+      const url = new URL(location.href);
+      if (side === "left") {
+        if (id) url.searchParams.set("left", id);
+        else url.searchParams.delete("left");
+      } else {
+        url.hash = id;
+      }
+      if (url.href !== location.href) history.pushState(null, "", url);
+      restoreRecords();
+    }
+
+    function followRecord(event, side) {
       const link = event.target.closest("[data-forge-record-link]");
       if (!link || event.button !== 0 || event.ctrlKey || event.metaKey ||
           event.shiftKey || event.altKey) return;
       const id = link.hash.slice(1);
       if (!records.has(id)) return;
       event.preventDefault();
-      navigateRecord(id);
-    });
-    window.addEventListener("popstate", restoreRecord);
-    window.addEventListener("hashchange", restoreRecord);
-    if (location.hash) restoreRecord();
+      navigateRecord(side, id);
+    }
+    right.addEventListener("change", () => navigateRecord("right", right.value));
+    left.addEventListener("change", () => navigateRecord("left", left.value));
+    relatedPane.addEventListener("click", (event) => followRecord(event, "right"));
+    primaryPane.addEventListener("click", (event) => followRecord(event, "left"));
+    window.addEventListener("popstate", restoreRecords);
+    window.addEventListener("hashchange", restoreRecords);
+    restoreRecords();
   }
 
   const picker = document.querySelector("[data-forge-workspace-picker]");

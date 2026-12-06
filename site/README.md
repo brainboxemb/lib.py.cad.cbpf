@@ -94,8 +94,9 @@ The separate Workspace renders the same records in two independently
 scrollable panes. Its scoped JavaScript adds a persistent keyboard/pointer
 split and model picker. A related-record picker selects an API, VER, SPEC,
 BKS or REQ detail within the right pane using a stable URL fragment. The
-linked requirements are projected from the pinned controlled source, leaving the left
-model and scroll position unchanged. Regular pages, static links and
+left pane can independently show the original model or one of those records
+using a separate URL query parameter. Returning to the model restores its
+scroll position. Linked requirements come from the pinned controlled source. Regular pages, static links and
 small-screen stacking remain usable without JavaScript. Workspace pages are excluded from
 search; they do not replace the ordinary documentation or alter History.
 No model execution is added to Pages. The rendered reader audit checks

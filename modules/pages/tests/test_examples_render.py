@@ -88,9 +88,13 @@ def test_examples_exact_multi_verification_and_workspace(tmp_path: Path) -> None
     assert workspace.count('class="forge-workspace-pane"') == 2
     assert "data-forge-divider" in workspace
     assert "data-forge-record-picker" in workspace
+    assert "data-forge-primary-picker" in workspace
+    assert "data-forge-model-content" in workspace
+    assert "data-forge-primary-record" in workspace
     assert 'id="example-api-primitives3d-box"' in workspace
     assert 'data-workspace-record="VER-SECOND"' in workspace
     assert "data-forge-record-picker" not in normal
+    assert "data-forge-primary-picker" not in normal
     assert "Open normal example page" in workspace
     for route in ("dev/examples/unlinked", "candidate/workspace/demo-box"):
         html = (public / route / "index.html").read_text()
