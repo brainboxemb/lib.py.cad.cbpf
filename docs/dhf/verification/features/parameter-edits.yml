@@ -39,3 +39,11 @@ verifications:
     method: Attempt a zero-length edit on initially valid stock.
     criteria:
       - Native failure yields no successful result, measurement or saved artifact.
+  - id: VER-PARAM-SET-SWITCH
+    title: Save and reopen a model with an automatic cut switch
+    verifies: [SPEC-PARAM-SET-SWITCH, BKS-SC-PARAM-SET-SWITCH, body.suppress-when]
+    owner: integration.forge
+    method: Execute the public optional cut example, then edit the reopened native parameter.
+    criteria:
+      - Initial final size has no cut, with the original named native feature suppressed.
+      - Ordinary saved edits restore and suppress the same feature with independent volume and bounds.

@@ -1,5 +1,5 @@
 title: Post-construction parameter changes
-api: [body.set, components.set]
+api: [body.set, components.set, body.suppress-when]
 specifications:
   - id: SPEC-PARAM-SET
     title: Author final-model parameter edits
@@ -18,3 +18,11 @@ specifications:
       Preserve native editability after save and reopen. Report rebuild errors
       without successful output. Verified rollback, combined configuration
       rows and child-specific edit targeting are not qualified in this slice.
+  - id: SPEC-PARAM-SET-SWITCH
+    title: Switch one optional named cut before rebuilding
+    refines: [REQ-013, REQ-014, REQ-017]
+    statement: >
+      Declare a nominally present named cut on a final ordinary solid and a
+      threshold in an existing editable input's declared unit. Preserve the
+      cut identity and complementary below/at-or-above behavior in the
+      native design. Install rules before any final model.set edit.

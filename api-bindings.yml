@@ -471,6 +471,11 @@ operations:
     evidence: cbpf.ir.ShapeIR
     evidence_case: presentation
     stub: not verified
+  body.suppress-when:
+    symbols: [cbpf.frontend.primitives3d.shape.Shape.suppress_when]
+    evidence: cbpf.ir.ShapeIR
+    evidence_case: optional_cut_set
+    stub: not verified
   body.set:
     symbols: [cbpf.frontend.primitives3d.shape.Shape.set]
     evidence: cbpf.ir.ShapeIR

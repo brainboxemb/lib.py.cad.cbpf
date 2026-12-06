@@ -9,3 +9,10 @@ specifications:
       symbolic expression references. Require exact observed changed values
       and no native rebuild errors; invalidate the session if an edit fails.
       No Python replay or replacement geometry.
+  - id: BKS-SC-PARAM-SET-SWITCH
+    title: Install native automatic cut suppression
+    realizes: [SPEC-PARAM-SET-SWITCH]
+    statement: >
+      Use one nominal configuration row and complementary native parameter
+      rules on the exact observed cut before applying final parameter edits.
+      Verify the actual rule payload, feature identity and saved behavior.
