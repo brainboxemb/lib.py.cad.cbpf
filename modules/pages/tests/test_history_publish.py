@@ -2,6 +2,7 @@
 
 import json
 import subprocess
+
 import pytest
 
 from forge_dev_tools.pages import history_publish

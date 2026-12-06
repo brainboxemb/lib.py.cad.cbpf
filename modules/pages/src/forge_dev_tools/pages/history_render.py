@@ -45,7 +45,8 @@ def render_append(
     shutil.copytree(source, content)
     _overview(content, lane, updated)
     project = _stage(site, build / "project", "history")
-    config = tomllib.loads((project / "hugo.toml").read_text())
+    # Only the current root declares the shared repository base URL.
+    config = tomllib.loads((site / "current/hugo.toml").read_text())
     root = config["baseURL"].rstrip("/") + "/"
     base = root + ("dev/" if lane == "dev" else "") + "history/"
     if not urlsplit(base).scheme:

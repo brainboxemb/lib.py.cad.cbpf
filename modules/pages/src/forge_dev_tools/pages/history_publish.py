@@ -144,6 +144,12 @@ def compose_append(
     aliases = {name.decode() for name in old_alias if _STEP.fullmatch(name)}
     if existing != set(records) or existing != aliases:
         raise ValueError("History index and step trees disagree")
+    for name, old_record in records.items():
+        if old_record.get("legacy") is True and (
+            old_record.get("history_tree") != _tree_id(old[name.encode()])
+            or old_record.get("redirect_tree") != _tree_id(old_alias[name.encode()])
+        ):
+            raise ValueError(f"Migrated historical step tree differs: {name}")
 
     updated = append_record(records, record)
     if updated is records:

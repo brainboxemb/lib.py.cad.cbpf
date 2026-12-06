@@ -1,7 +1,5 @@
 """Prove history append renders only the new step and the compact overview."""
 
-from pathlib import Path
-
 import pytest
 
 from forge_dev_tools.pages import history_render
@@ -45,10 +43,14 @@ def test_render_new_history_step_only(tmp_path, monkeypatch, lane):
 
     monkeypatch.setattr(history_render, "_stage", stage)
     monkeypatch.setattr(history_render, "_hugo", hugo)
+    site = tmp_path / "site"
+    config = site / "current/hugo.toml"
+    config.parent.mkdir(parents=True)
+    config.write_text('baseURL = "https://example.org/forge/"')
     build = tmp_path / "build"
     new = _record("step0114")
     updated = history_render.render_append(
-        Path("site"), projection, build, lane, old, new
+        site, projection, build, lane, old, new
     )
     assert updated == {**old, "step0114": new}
     assert set(old) == {"step0113"}
@@ -59,7 +61,7 @@ def test_render_new_history_step_only(tmp_path, monkeypatch, lane):
     retry = tmp_path / "retry"
     assert (
         history_render.render_append(
-            Path("site"), projection, retry, lane, updated, new
+            site, projection, retry, lane, updated, new
         )
         is updated
     )
