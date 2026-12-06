@@ -115,6 +115,16 @@ directly from the same expected IR. Label these as authored/expected setup,
 not observed backend values or a live parameter editor. Do not invent
 parameters for literal-only models.
 
+## Drawing export reuse
+
+The exact S112 build has 128 native preview.png files for 142 examples.
+Of the 14 without that filename, 11 have no directory at their canonical
+example artifact path, two have model/session evidence but no picture, and
+the technical drawing has a named PNG, PDF and JSON export. Reuse those
+existing exports by exact drawing name declared in expected IR, separately
+labeled as a technical drawing rather than a 3D model preview. Do not
+change test joins, historical rendering or model execution.
+
 ## Visual review and exact preview fixture
 
 Reviewed all three actual screenshots from Pages run 47694702479. The

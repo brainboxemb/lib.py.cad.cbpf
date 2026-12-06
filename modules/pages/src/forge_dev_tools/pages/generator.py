@@ -834,6 +834,27 @@ class SiteGenerator:
                 if prefix + "preview.png" in evidence:
                     target = quote(prefix + "preview.png", safe="/")
                     example["preview"] = f"{raw}/{build}/{target}"
+                if catalog:
+                    drawing_exports: list[dict[str, str]] = []
+                    for drawing in example.get("expected", {}).get("drawings", []):
+                        name = drawing.get("name")
+                        if not isinstance(name, str) or not re.fullmatch(
+                            r"[a-zA-Z0-9_-]+", name
+                        ):
+                            continue
+                        exports = {"name": name}
+                        for extension in ("png", "pdf", "json"):
+                            target = f"{prefix}{name}.{extension}"
+                            if target in evidence:
+                                exports[extension] = (
+                                    f"{raw}/{build}/{quote(target, safe='/')}"
+                                    if extension == "png"
+                                    else self._link(build, target)
+                                )
+                        if len(exports) > 1:
+                            drawing_exports.append(exports)
+                    if drawing_exports:
+                        example["drawing_exports"] = drawing_exports
                 variants = ("preview-medium.png", "preview-small.png")
                 if filename == "examples/configured_body/model.py" and all(
                     prefix + name in evidence for name in variants
