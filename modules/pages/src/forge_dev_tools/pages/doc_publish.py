@@ -84,7 +84,9 @@ def refresh(repo: Path, repository: str) -> bool:
             output = Path(directory) / lane
             manifest = project_lane(reader, repository, lane, output)
             if manifest["inputs"] != expected[lane]:
-                raise RuntimeError(f"Documentation projection identities differ: {lane}")
+                raise RuntimeError(
+                    f"Documentation projection identities differ: {lane}"
+                )
             commits[ref] = stage(
                 repo, output, tips[ref], f"docs: refresh {lane} projection"
             )

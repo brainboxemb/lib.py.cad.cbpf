@@ -10,9 +10,7 @@ from pathlib import Path
 def remote_refs(repo: Path, targets: tuple[str, ...]) -> dict[str, str | None]:
     """Read the exact requested remote refs, including absence."""
     result: dict[str, str | None] = dict.fromkeys(targets)
-    for line in _git(
-        repo, "ls-remote", "--refs", "origin", *targets
-    ).splitlines():
+    for line in _git(repo, "ls-remote", "--refs", "origin", *targets).splitlines():
         sha, ref = line.split()
         if ref not in result or not re.fullmatch(r"[a-f0-9]{40}", sha):
             raise ValueError("Unexpected snapshot output ref.")

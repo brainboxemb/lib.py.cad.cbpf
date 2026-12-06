@@ -61,9 +61,7 @@ def prepare_checkout(repo: Path, *, stable_only: bool = False) -> None:
     )
 
 
-def _advertised_refs(
-    repo: Path, *, stable_only: bool = False
-) -> dict[str, str]:
+def _advertised_refs(repo: Path, *, stable_only: bool = False) -> dict[str, str]:
     branches = _BRANCHES[:4] if stable_only else _BRANCHES
     patterns = [f"refs/heads/{name}" for name in branches]
     output = _git(
@@ -132,7 +130,9 @@ def _optional_candidate(reader: GitSource, repo: Path) -> None:
 
 def _fetch(repo: Path, refspecs: list[str]) -> None:
     if refspecs:
-        _git(repo, "fetch", "--depth=1", "--no-tags", "--no-filter", "origin", *refspecs)
+        _git(
+            repo, "fetch", "--depth=1", "--no-tags", "--no-filter", "origin", *refspecs
+        )
 
 
 def _git(repo: Path, *args: str) -> str:
