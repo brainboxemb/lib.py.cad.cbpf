@@ -132,7 +132,7 @@ def _optional_candidate(reader: GitSource, repo: Path) -> None:
 
 def _fetch(repo: Path, refspecs: list[str]) -> None:
     if refspecs:
-        _git(repo, "fetch", "--depth=1", "--no-tags", "origin", *refspecs)
+        _git(repo, "fetch", "--depth=1", "--no-tags", "--no-filter", "origin", *refspecs)
 
 
 def _git(repo: Path, *args: str) -> str:
