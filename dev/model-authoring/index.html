@@ -9,45 +9,14 @@
 <link rel="apple-touch-icon" href="/lib.py.cad.cbpf/apple-touch-icon.png" sizes="180x180" />
 <link fetchpriority="low" href="/lib.py.cad.cbpf/site.webmanifest" rel="manifest" />
 <title>Model Authoring Guide – CBPF</title>
-  <meta name="description" content="Model authoring — for people and agents Current guide: Step0096 (accepted). Use this guide with the matching qualified snapshot and generated API reference. The active package is installed from the repository root; the public import is forge. For an older snapshot, consult its own qualified guide and examples. S29–S48 automatically name public derived assignments; S49 and later use independent input declarations. Direct applied-source patterns require S58 or later.
-Structure of a Forge model file Import the public Forge API for the selected snapshot. Declare independent dimensions and fixed constants. Calculate derived geometry using symbolic arithmetic or supported cadmath. Construct shapes, sketches and features, then compose them. Keep composing the same body variable. Forge automatically collects the final unconsumed geometry roots; a variable called model is not required. Use an explicit selected model only when intentionally choosing a root or a function/component entry point. from cbpf import Axis, Box, Cylinder, Sphere size_mm = 50 sphere_radius_mm = size_mm / 1.5 bore_radius_mm = size_mm / 3 body = Sphere(r=sphere_radius_mm, name=&#34;CsgCube&#34;) &amp; Box( size_mm, size_mm, size_mm ) hole_x = Cylinder(r=bore_radius_mm, h=size_mm, axis=Axis.X) hole_y = Cylinder(r=bore_radius_mm, h=size_mm, axis=Axis.Y) hole_z = Cylinder(r=bore_radius_mm, h=size_mm, axis=Axis.Z) body = body - (hole_x &#43; hole_y &#43; hole_z) Only size_mm is published. The radius expressions are associative, not separately named inputs." /><link rel="canonical" href="https://brainboxemb.github.io/lib.py.cad.cbpf/dev/model-authoring/" itemprop="url" />
+  <meta name="description" content="Model authoring — for people and agents Guide baseline: Step0096 modeling guidance, updated to the Step0107 CBPF import. Use the qualified API reference for newer operations. The active package is installed from the repository root; the public import is cbpf (pre-S107 snapshots use forge). For an older snapshot, consult its own qualified guide and examples. S29–S48 automatically name public derived assignments; S49 and later use independent input declarations. Direct applied-source patterns require S58 or later." /><link rel="canonical" href="https://brainboxemb.github.io/lib.py.cad.cbpf/dev/model-authoring/" itemprop="url" />
 
 <meta property="og:title" content="Model Authoring Guide">
 <meta
   property="og:description"
   content="
     
-      Model authoring — for people and agentsCurrent guide: Step0096 (accepted). Use this guide with the matching qualified snapshot and generated API reference. The active package is installed from the repository root; the public import is forge. For an older snapshot, consult its own qualified guide and examples. S29–S48 automatically name public derived assignments; S49 and later use independent input declarations. Direct applied-source patterns require S58 or later.
-Structure of a Forge model file
-    
-Import the public Forge API for the selected snapshot.
-Declare independent dimensions and fixed constants.
-Calculate derived geometry using symbolic arithmetic or supported cadmath.
-Construct shapes, sketches and features, then compose them.
-Keep composing the same body variable. Forge automatically collects the final unconsumed geometry roots; a variable called model is not required. Use an explicit selected model only when intentionally choosing a root or a function/component entry point.
-
-
-
-from cbpf import Axis, Box, Cylinder, Sphere
-
-size_mm = 50
-sphere_radius_mm = size_mm / 1.5
-bore_radius_mm = size_mm / 3
-
-body = Sphere(r=sphere_radius_mm, name=&#34;CsgCube&#34;) &amp; Box(
-    size_mm, size_mm, size_mm
-)
-hole_x = Cylinder(r=bore_radius_mm, h=size_mm, axis=Axis.X)
-hole_y = Cylinder(r=bore_radius_mm, h=size_mm, axis=Axis.Y)
-hole_z = Cylinder(r=bore_radius_mm, h=size_mm, axis=Axis.Z)
-body = body - (hole_x &#43; hole_y &#43; hole_z)
-  
-    
-
-  
-
-
-Only size_mm is published. The radius expressions are associative, not separately named inputs.
+      Model authoring — for people and agentsGuide baseline: Step0096 modeling guidance, updated to the Step0107 CBPF import. Use the qualified API reference for newer operations. The active package is installed from the repository root; the public import is cbpf (pre-S107 snapshots use forge). For an older snapshot, consult its own qualified guide and examples. S29–S48 automatically name public derived assignments; S49 and later use independent input declarations. Direct applied-source patterns require S58 or later.
     
   ">
 <meta
@@ -61,13 +30,11 @@ Only size_mm is published. The radius expressions are associative, not separatel
 
 
 	<meta itemprop="name" content="Model Authoring Guide">
-	<meta itemprop="description" content="Model authoring — for people and agents Current guide: Step0096 (accepted). Use this guide with the matching qualified snapshot and generated API reference. The active package is installed from the repository root; the public import is forge. For an older snapshot, consult its own qualified guide and examples. S29–S48 automatically name public derived assignments; S49 and later use independent input declarations. Direct applied-source patterns require S58 or later.
-Structure of a Forge model file Import the public Forge API for the selected snapshot. Declare independent dimensions and fixed constants. Calculate derived geometry using symbolic arithmetic or supported cadmath. Construct shapes, sketches and features, then compose them. Keep composing the same body variable. Forge automatically collects the final unconsumed geometry roots; a variable called model is not required. Use an explicit selected model only when intentionally choosing a root or a function/component entry point. from cbpf import Axis, Box, Cylinder, Sphere size_mm = 50 sphere_radius_mm = size_mm / 1.5 bore_radius_mm = size_mm / 3 body = Sphere(r=sphere_radius_mm, name=&#34;CsgCube&#34;) &amp; Box( size_mm, size_mm, size_mm ) hole_x = Cylinder(r=bore_radius_mm, h=size_mm, axis=Axis.X) hole_y = Cylinder(r=bore_radius_mm, h=size_mm, axis=Axis.Y) hole_z = Cylinder(r=bore_radius_mm, h=size_mm, axis=Axis.Z) body = body - (hole_x &#43; hole_y &#43; hole_z) Only size_mm is published. The radius expressions are associative, not separately named inputs.">
-	<meta itemprop="wordCount" content="3114">
+	<meta itemprop="description" content="Model authoring — for people and agents Guide baseline: Step0096 modeling guidance, updated to the Step0107 CBPF import. Use the qualified API reference for newer operations. The active package is installed from the repository root; the public import is cbpf (pre-S107 snapshots use forge). For an older snapshot, consult its own qualified guide and examples. S29–S48 automatically name public derived assignments; S49 and later use independent input declarations. Direct applied-source patterns require S58 or later.">
+	<meta itemprop="wordCount" content="3121">
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="Model Authoring Guide">
-	<meta name="twitter:description" content="Model authoring — for people and agents Current guide: Step0096 (accepted). Use this guide with the matching qualified snapshot and generated API reference. The active package is installed from the repository root; the public import is forge. For an older snapshot, consult its own qualified guide and examples. S29–S48 automatically name public derived assignments; S49 and later use independent input declarations. Direct applied-source patterns require S58 or later.
-Structure of a Forge model file Import the public Forge API for the selected snapshot. Declare independent dimensions and fixed constants. Calculate derived geometry using symbolic arithmetic or supported cadmath. Construct shapes, sketches and features, then compose them. Keep composing the same body variable. Forge automatically collects the final unconsumed geometry roots; a variable called model is not required. Use an explicit selected model only when intentionally choosing a root or a function/component entry point. from cbpf import Axis, Box, Cylinder, Sphere size_mm = 50 sphere_radius_mm = size_mm / 1.5 bore_radius_mm = size_mm / 3 body = Sphere(r=sphere_radius_mm, name=&#34;CsgCube&#34;) &amp; Box( size_mm, size_mm, size_mm ) hole_x = Cylinder(r=bore_radius_mm, h=size_mm, axis=Axis.X) hole_y = Cylinder(r=bore_radius_mm, h=size_mm, axis=Axis.Y) hole_z = Cylinder(r=bore_radius_mm, h=size_mm, axis=Axis.Z) body = body - (hole_x &#43; hole_y &#43; hole_z) Only size_mm is published. The radius expressions are associative, not separately named inputs.">
+	<meta name="twitter:description" content="Model authoring — for people and agents Guide baseline: Step0096 modeling guidance, updated to the Step0107 CBPF import. Use the qualified API reference for newer operations. The active package is installed from the repository root; the public import is cbpf (pre-S107 snapshots use forge). For an older snapshot, consult its own qualified guide and examples. S29–S48 automatically name public derived assignments; S49 and later use independent input declarations. Direct applied-source patterns require S58 or later.">
 
     <link rel="preload" href="/lib.py.cad.cbpf/css/compiled/main.min.e7254c4c7bdb5dc78f04bda93c50a415b87e56653403b18a2ce7211b0df20d8c.css" as="style" integrity="sha256-5yVMTHvbXcePBL2pPFCkFbh&#43;VmU0A7GKLOchGw3yDYw=" />
     <link href="/lib.py.cad.cbpf/css/compiled/main.min.e7254c4c7bdb5dc78f04bda93c50a415b87e56653403b18a2ce7211b0df20d8c.css" rel="stylesheet" integrity="sha256-5yVMTHvbXcePBL2pPFCkFbh&#43;VmU0A7GKLOchGw3yDYw=" />
@@ -1883,7 +1850,7 @@ Structure of a Forge model file Import the public Forge API for the selected sna
         <div class="hx:mb-16"></div>
         <div class="content">
           
-          <h1 data-hextra-search-id="model-authoring--for-people-and-agents">Model authoring — for people and agents</h1><p><strong>Current guide:</strong> Step0096 (accepted). Use this guide with the matching qualified snapshot and generated API reference. The active package is installed from the repository root; the public import is <code>forge</code>. For an older snapshot, consult its own qualified guide and examples. S29–S48 automatically name public derived assignments; S49 and later use independent input declarations. Direct applied-source patterns require S58 or later.</p>
+          <h1 data-hextra-search-id="model-authoring--for-people-and-agents">Model authoring — for people and agents</h1><p><strong>Guide baseline:</strong> Step0096 modeling guidance, updated to the Step0107 CBPF import. Use the qualified API reference for newer operations. The active package is installed from the repository root; the public import is <code>cbpf</code> (pre-S107 snapshots use <code>forge</code>). For an older snapshot, consult its own qualified guide and examples. S29–S48 automatically name public derived assignments; S49 and later use independent input declarations. Direct applied-source patterns require S58 or later.</p>
 <h2 data-hextra-search-id="structure-of-a-forge-model-file">Structure of a Forge model file<span class="hx:absolute hx:-mt-20" id="structure-of-a-forge-model-file"></span>
     <a href="#structure-of-a-forge-model-file" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><ol>
 <li>Import the public Forge API for the selected snapshot.</li>
@@ -2574,7 +2541,7 @@ expectations for a new model. A successful command alone is not validation.</li>
     </div>
   </dialog>
     <script defer src="/lib.py.cad.cbpf/js/main.min.40434b07eab5db30ae4e4949dcb5d12798407999e73cb86ef67c2f4ce4849a2e.js" integrity="sha256-QENLB&#43;q12zCuTklJ3LXRJ5hAeZnnPLhu9nwvTOSEmi4="></script>
-<script defer src="/lib.py.cad.cbpf/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/en.search.min.eddb6dabb44b6895ab568289c81d43951e51f96f00561b0b7f41d5dcb0b45c09.js" integrity="sha256-7dttq7RLaJWrVoKJyB1DlR5R&#43;W8AVhsLf0HV3LC0XAk="></script>
+<script defer src="/lib.py.cad.cbpf/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/en.search.min.f903e64d382a64eb80497a926f91a17f11b38d2e3cc3acf70d26dac68b23a38c.js" integrity="sha256-&#43;QPmTTgqZOuASXqSb5GhfxGzjS48w6z3DSbaxosjo4w="></script>
     <script defer src="/lib.py.cad.cbpf/en.search-dialog.min.fda123910557b5b3a328696105af51f85abc3cfc6784387c49b11b5b857b256f.js" integrity="sha256-/aEjkQVXtbOjKGlhBa9R&#43;Fq8PPxnhDh8SbEbW4V7JW8="></script>
   </body>
 </html>
