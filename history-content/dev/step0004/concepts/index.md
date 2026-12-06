@@ -18,14 +18,14 @@ from forge import Box
 model = Box(60, 40, 10)
 ```
 
-[IR evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b1aee7808796fbf602da3729ca31174027cfc582/step0004/examples/single_box/ir.json)
+[IR evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4dd1f16a31ca8152e53e0938e3dca1e8b2fad8c/step0004/examples/single_box/ir.json)
 
 Stub execution: simulated.
 
-[Simulated trace](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b1aee7808796fbf602da3729ca31174027cfc582/step0004/examples/stub_single_box/execution.json)
+[Simulated trace](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4dd1f16a31ca8152e53e0938e3dca1e8b2fad8c/step0004/examples/stub_single_box/execution.json)
 
-[Execution trace](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b1aee7808796fbf602da3729ca31174027cfc582/step0004/examples/single_box/execution.json)
-[Geometry verification](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b1aee7808796fbf602da3729ca31174027cfc582/step0004/examples/single_box/verification.json)
+[Execution trace](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4dd1f16a31ca8152e53e0938e3dca1e8b2fad8c/step0004/examples/single_box/execution.json)
+[Geometry verification](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4dd1f16a31ca8152e53e0938e3dca1e8b2fad8c/step0004/examples/single_box/verification.json)
 
 ## Diagnostics: `forge.ForgeError`
 
@@ -41,7 +41,7 @@ Backend execution: not present.
 
 Stub execution: simulated.
 
-[Simulated trace](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b1aee7808796fbf602da3729ca31174027cfc582/step0004/examples/stub_single_box/execution.json)
+[Simulated trace](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4dd1f16a31ca8152e53e0938e3dca1e8b2fad8c/step0004/examples/stub_single_box/execution.json)
 
 ## Engine: `forge.forge.Forge`
 
@@ -69,7 +69,7 @@ upper = Box(20, 20, 8).move(z=6.5)
 model = lower | upper
 ```
 
-[IR evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b1aee7808796fbf602da3729ca31174027cfc582/step0004/examples/join/ir.json)
+[IR evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4dd1f16a31ca8152e53e0938e3dca1e8b2fad8c/step0004/examples/join/ir.json)
 
 ## Placement: `forge.frontend.shapes.shape.TranslationShape`
 
@@ -85,7 +85,7 @@ upper = Box(20, 20, 8).move(z=6.5)
 model = lower | upper
 ```
 
-[IR evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b1aee7808796fbf602da3729ca31174027cfc582/step0004/examples/join/ir.json)
+[IR evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4dd1f16a31ca8152e53e0938e3dca1e8b2fad8c/step0004/examples/join/ir.json)
 
 ## IR inspection: `forge.ir.BooleanIR`
 

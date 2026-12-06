@@ -3,7 +3,7 @@ title: "Named Geometry"
 ---
 
 
-# Modeling API
+## Reference {#modeling-api}
 
 Snapshot: **step0110**
 
@@ -11,9 +11,9 @@ Qualified source: `a77105bfe7f81c0ecb9ad80f1365255fe07bf8d1`
 
 Qualification: **passed (stale)**
 
-## Shape 2D / Named Geometry
+### Shape 2D / Named Geometry
 
-### segments {#shape2d-named-geometry-segments}
+#### segments {#shape2d-named-geometry-segments}
 
 Available on authored Polygon2D and Path2D contours; not all Shape2D primitives expose named topology. Ordered read-only mapping. Use .names for the immutable name tuple, or &#91;"name"&#93; for a typed reference. These are authored contour references, not live native topology. A removed edge may no longer be selectable.
 
@@ -70,13 +70,13 @@ model = sketch
 | SolidCraft | not verified |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b1aee7808796fbf602da3729ca31174027cfc582/step0110/examples/polygon/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b1aee7808796fbf602da3729ca31174027cfc582/step0110/examples/polygon/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b1aee7808796fbf602da3729ca31174027cfc582/step0110/examples/polygon/verification.json)
-- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b1aee7808796fbf602da3729ca31174027cfc582/step0110/examples/stub_polygon/execution.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b1aee7808796fbf602da3729ca31174027cfc582/step0110/api-examples/shape2d.named-geometry.segments/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4dd1f16a31ca8152e53e0938e3dca1e8b2fad8c/step0110/examples/polygon/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4dd1f16a31ca8152e53e0938e3dca1e8b2fad8c/step0110/examples/polygon/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4dd1f16a31ca8152e53e0938e3dca1e8b2fad8c/step0110/examples/polygon/verification.json)
+- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4dd1f16a31ca8152e53e0938e3dca1e8b2fad8c/step0110/examples/stub_polygon/execution.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4dd1f16a31ca8152e53e0938e3dca1e8b2fad8c/step0110/api-examples/shape2d.named-geometry.segments/1.json)
 
-### vertices {#shape2d-named-geometry-vertices}
+#### vertices {#shape2d-named-geometry-vertices}
 
 Available on authored Polygon2D and Path2D contours; not all Shape2D primitives expose named topology. Ordered read-only mapping. Use .names for the immutable name tuple, or &#91;"name"&#93; for a typed reference. These are authored contour references, not live native topology. A removed edge may no longer be selectable.
 
@@ -133,9 +133,9 @@ model = sketch
 | SolidCraft | not verified |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b1aee7808796fbf602da3729ca31174027cfc582/step0110/examples/polygon/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b1aee7808796fbf602da3729ca31174027cfc582/step0110/examples/polygon/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b1aee7808796fbf602da3729ca31174027cfc582/step0110/examples/polygon/verification.json)
-- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b1aee7808796fbf602da3729ca31174027cfc582/step0110/examples/stub_polygon/execution.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b1aee7808796fbf602da3729ca31174027cfc582/step0110/api-examples/shape2d.named-geometry.vertices/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4dd1f16a31ca8152e53e0938e3dca1e8b2fad8c/step0110/examples/polygon/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4dd1f16a31ca8152e53e0938e3dca1e8b2fad8c/step0110/examples/polygon/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4dd1f16a31ca8152e53e0938e3dca1e8b2fad8c/step0110/examples/polygon/verification.json)
+- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4dd1f16a31ca8152e53e0938e3dca1e8b2fad8c/step0110/examples/stub_polygon/execution.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4dd1f16a31ca8152e53e0938e3dca1e8b2fad8c/step0110/api-examples/shape2d.named-geometry.vertices/1.json)
 
