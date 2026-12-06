@@ -2,14 +2,60 @@ title: Box
 api: [primitives3d.box]
 specifications:
   - id: SPEC-BOX-GEOMETRY
+    refines: [REQ-006, REQ-010]
+    statement: >
+      Evaluation of a valid standalone Box shall produce a single closed
+      rectangular solid.
+  - id: SPEC-BOX-AXES
     refines: [REQ-010]
     statement: >
-      Create one closed rectangular solid with length along local X,
-      width along local Y and height along local Z; default origin is center.
+      Box length, width and height shall be measured along local X, Y
+      and Z, respectively.
+  - id: SPEC-BOX-ORIGIN
+    refines: [REQ-010]
+    statement: >
+      Without an explicit anchor, the Box shall use its geometric center
+      as its local origin.
+  - id: SPEC-BOX-UNITS
+    statement: >
+      Box geometry shall interpret its three canonical length values
+      in millimeters.
   - id: SPEC-BOX-DIMENSIONS
-    statement: Dimensions must be finite and strictly positive.
+    statement: >
+      At construction, each dimension shall have a finite numerical
+      value greater than zero after evaluation of any supplied symbolic
+      length expression.
+  - id: SPEC-BOX-DIM-INVALID
+    refines: [REQ-026]
+    statement: >
+      The Box constructor shall reject any boolean, nonnumeric, zero,
+      negative or nonfinite literal dimension, including values that
+      cannot be represented as a finite number, with diagnostic
+      INVALID_DIMENSION before backend execution.
+  - id: SPEC-BOX-DIM-DIAGNOSTIC
+    refines: [REQ-026]
+    statement: >
+      An INVALID_DIMENSION diagnostic for a Box dimension shall identify
+      the rejected dimension as length, width or height.
+  - id: SPEC-BOX-PARAMETRIC
+    refines: [REQ-013]
+    statement: >
+      Each Box dimension shall accept a symbolic length expression
+      while retaining its parameter dependencies in the model intent.
+  - id: SPEC-BOX-ANCHOR-SELECT
+    refines: [REQ-010]
+    statement: >
+      The Box constructor shall support all 27 anchor positions defined
+      by selecting the minimum, midpoint or maximum of the bounds
+      independently along each local axis.
+  - id: SPEC-BOX-ANCHOR-ORIGIN
+    refines: [REQ-010]
+    statement: >
+      For an unplaced, unrotated Box, the selected bounds point shall
+      coincide with its local origin.
   - id: SPEC-BOX-ANCHOR
     refines: [REQ-013]
     statement: >
-      The selected bounds datum remains invariant when editable
-      symbolic dimensions change.
+      Following a valid edit of a dimension parameter, the selected
+      constructor anchor shall remain fixed in the owning coordinate
+      system when placement and anchor selection remain unchanged.
