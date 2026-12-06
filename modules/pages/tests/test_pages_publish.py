@@ -59,7 +59,7 @@ def test_publish_generated_branch(tmp_path: Path) -> None:
         "dev": _git(origin, "rev-parse", "dev"),
         "build/main": "",
         "build/dev": "",
-        "build/pr": "",
+        "build/test": "",
     }
     (site / "dev/index.html").write_text("Explicit render", encoding="utf-8")
     publish(repo, site, rendered)
@@ -79,8 +79,8 @@ def test_publish_generated_branch(tmp_path: Path) -> None:
     with pytest.raises(ValueError, match="Unsafe generated site entry"):
         publish(repo, site, rendered)
     (site / "link").unlink()
-    _git(repo, "push", "origin", "HEAD:build/pr")
-    with pytest.raises(RuntimeError, match="build/pr: absent"):
+    _git(repo, "push", "origin", "HEAD:build/test")
+    with pytest.raises(RuntimeError, match="build/test: absent"):
         publish(repo, site, rendered)
     assert _git(origin, "rev-parse", "gh-pages") == before
 
@@ -125,7 +125,7 @@ def test_publication_does_not_fetch_replaced_old_blobs(tmp_path: Path) -> None:
         "dev": _git(origin, "rev-parse", "dev"),
         "build/main": "",
         "build/dev": "",
-        "build/pr": "",
+        "build/test": "",
     }
     (site / "old.html").unlink()
     (site / "dev/index.html").write_text("New development", encoding="utf-8")
