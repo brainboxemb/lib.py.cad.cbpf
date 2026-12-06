@@ -9,26 +9,29 @@
 <link rel="apple-touch-icon" href="/lib.py.cad.cbpf/apple-touch-icon.png" sizes="180x180" />
 <link fetchpriority="low" href="/lib.py.cad.cbpf/site.webmanifest" rel="manifest" />
 <title>tests/integration/forge/test_static_assembly_native.py – CBPF</title>
-  <meta name="description" content="Source-only developer context — bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0 (step0107). Declarations are not test results.
-Stale source: the current lane is 17936c5877816ddb1434a2fe4df329497fb33b91. Read the current source before making a change.
-Published qualification baseline — step0107 · bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0. Same source revision; individual results still require matching test identity. Manifest · Observed verification · Selective test evidence index.
+  <meta name="description" content="Source-only developer context — c63d4242e59439a083ebd3fb648fb578d1390be4 (step0107). Declarations are not test results.
+Published qualification baseline — step0107 · bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0. Historical evidence only; not qualification of the developer source above. Manifest · Observed verification · Selective test evidence index.
 Test catalog
 Authoritative test module
 Minimal native assembly fixtures, independent of consumer models.
-Static source definitions only; fixtures, helper assertions, generated cases and runtime results require inspection of the original source or reports." /><link rel="canonical" href="https://brainboxemb.github.io/lib.py.cad.cbpf/dev/developer/test-modules/tests-integration-forge-test-static-assembly-native-py/" itemprop="url" />
+Static source definitions only; fixtures, helper assertions, generated cases and runtime results require inspection of the original source or reports.
+test_documented_assembly forge · primary · documented · Source
+No declared logical verification identity.
+Given: A documented named assembly with two linked plates. When: Execute the example, save and reopen the native design. Then: The shared definition and independent positions remain intact. Arguments: case, native_case, forge_session, native_query, snapshot_examples
+Decorators pytest.mark.parametrize(&#39;case&#39;, [&#39;assembly_context&#39;, &#39;assembly_decorator&#39;]) Direct assertion expressions Line 24: linked.parent == group.component Line 25: linked.component == part.component Line 26: group.bodies == () Line 27: group.grounded is False Line 30: nodes[part.component][&#39;parent&#39;] == group.component Line 31: nodes[group.component][&#39;parent&#39;] == 0 Line 32: all((occurrence[&#39;grounded&#39;] is False for occurrence in nodes[group.component][&#39;occurrences&#39;])) Line 36: len(nodes[part.component][&#39;bodies&#39;]) == 1 Line 37: len(nodes[part.component][&#39;occurrences&#39;]) == 2 Line 39: not any((item.to_dict()[&#39;command&#39;].startswith(&#39;joint.&#39;) for item in backend.last_commands)) Observed execution No matching observed cases for this source revision and test identity." /><link rel="canonical" href="https://brainboxemb.github.io/lib.py.cad.cbpf/dev/developer/test-modules/tests-integration-forge-test-static-assembly-native-py/" itemprop="url" />
 
 <meta property="og:title" content="tests/integration/forge/test_static_assembly_native.py">
 <meta
   property="og:description"
   content="
     
-      Source-only developer context — bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0 (step0107). Declarations are not test results.
-Stale source: the current lane is 17936c5877816ddb1434a2fe4df329497fb33b91. Read the current source before making a change.
+      Source-only developer context — c63d4242e59439a083ebd3fb648fb578d1390be4 (step0107). Declarations are not test results.
+
 
 
 
 Published qualification baseline — step0107 · bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0.
-Same source revision; individual results still require matching test identity.
+Historical evidence only; not qualification of the developer source above.
 Manifest · Observed verification · Selective test evidence index.
 
 
@@ -37,6 +40,27 @@ Test catalog
 Authoritative test module
 Minimal native assembly fixtures, independent of consumer models.
 Static source definitions only; fixtures, helper assertions, generated cases and runtime results require inspection of the original source or reports.
+
+
+test_documented_assembly
+forge · primary · documented · Source
+No declared logical verification identity.
+Given: A documented named assembly with two linked plates.
+When: Execute the example, save and reopen the native design.
+Then: The shared definition and independent positions remain intact.
+Arguments: case, native_case, forge_session, native_query, snapshot_examples
+Decoratorspytest.mark.parametrize(&#39;case&#39;, [&#39;assembly_context&#39;, &#39;assembly_decorator&#39;])
+
+Direct assertion expressionsLine 24: linked.parent == group.componentLine 25: linked.component == part.componentLine 26: group.bodies == ()Line 27: group.grounded is FalseLine 30: nodes[part.component][&#39;parent&#39;] == group.componentLine 31: nodes[group.component][&#39;parent&#39;] == 0Line 32: all((occurrence[&#39;grounded&#39;] is False for occurrence in nodes[group.component][&#39;occurrences&#39;]))Line 36: len(nodes[part.component][&#39;bodies&#39;]) == 1Line 37: len(nodes[part.component][&#39;occurrences&#39;]) == 2Line 39: not any((item.to_dict()[&#39;command&#39;].startswith(&#39;joint.&#39;) for item in backend.last_commands))
+
+
+
+
+  
+
+Observed execution
+No matching observed cases for this source revision and test identity.
+
     
   ">
 <meta
@@ -50,23 +74,29 @@ Static source definitions only; fixtures, helper assertions, generated cases and
 
 
 	<meta itemprop="name" content="tests/integration/forge/test_static_assembly_native.py">
-	<meta itemprop="description" content="Source-only developer context — bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0 (step0107). Declarations are not test results.
-Stale source: the current lane is 17936c5877816ddb1434a2fe4df329497fb33b91. Read the current source before making a change.
-Published qualification baseline — step0107 · bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0. Same source revision; individual results still require matching test identity. Manifest · Observed verification · Selective test evidence index.
+	<meta itemprop="description" content="Source-only developer context — c63d4242e59439a083ebd3fb648fb578d1390be4 (step0107). Declarations are not test results.
+Published qualification baseline — step0107 · bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0. Historical evidence only; not qualification of the developer source above. Manifest · Observed verification · Selective test evidence index.
 Test catalog
 Authoritative test module
 Minimal native assembly fixtures, independent of consumer models.
-Static source definitions only; fixtures, helper assertions, generated cases and runtime results require inspection of the original source or reports.">
-	<meta itemprop="wordCount" content="495">
+Static source definitions only; fixtures, helper assertions, generated cases and runtime results require inspection of the original source or reports.
+test_documented_assembly forge · primary · documented · Source
+No declared logical verification identity.
+Given: A documented named assembly with two linked plates. When: Execute the example, save and reopen the native design. Then: The shared definition and independent positions remain intact. Arguments: case, native_case, forge_session, native_query, snapshot_examples
+Decorators pytest.mark.parametrize(&#39;case&#39;, [&#39;assembly_context&#39;, &#39;assembly_decorator&#39;]) Direct assertion expressions Line 24: linked.parent == group.component Line 25: linked.component == part.component Line 26: group.bodies == () Line 27: group.grounded is False Line 30: nodes[part.component][&#39;parent&#39;] == group.component Line 31: nodes[group.component][&#39;parent&#39;] == 0 Line 32: all((occurrence[&#39;grounded&#39;] is False for occurrence in nodes[group.component][&#39;occurrences&#39;])) Line 36: len(nodes[part.component][&#39;bodies&#39;]) == 1 Line 37: len(nodes[part.component][&#39;occurrences&#39;]) == 2 Line 39: not any((item.to_dict()[&#39;command&#39;].startswith(&#39;joint.&#39;) for item in backend.last_commands)) Observed execution No matching observed cases for this source revision and test identity.">
+	<meta itemprop="wordCount" content="447">
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="tests/integration/forge/test_static_assembly_native.py">
-	<meta name="twitter:description" content="Source-only developer context — bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0 (step0107). Declarations are not test results.
-Stale source: the current lane is 17936c5877816ddb1434a2fe4df329497fb33b91. Read the current source before making a change.
-Published qualification baseline — step0107 · bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0. Same source revision; individual results still require matching test identity. Manifest · Observed verification · Selective test evidence index.
+	<meta name="twitter:description" content="Source-only developer context — c63d4242e59439a083ebd3fb648fb578d1390be4 (step0107). Declarations are not test results.
+Published qualification baseline — step0107 · bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0. Historical evidence only; not qualification of the developer source above. Manifest · Observed verification · Selective test evidence index.
 Test catalog
 Authoritative test module
 Minimal native assembly fixtures, independent of consumer models.
-Static source definitions only; fixtures, helper assertions, generated cases and runtime results require inspection of the original source or reports.">
+Static source definitions only; fixtures, helper assertions, generated cases and runtime results require inspection of the original source or reports.
+test_documented_assembly forge · primary · documented · Source
+No declared logical verification identity.
+Given: A documented named assembly with two linked plates. When: Execute the example, save and reopen the native design. Then: The shared definition and independent positions remain intact. Arguments: case, native_case, forge_session, native_query, snapshot_examples
+Decorators pytest.mark.parametrize(&#39;case&#39;, [&#39;assembly_context&#39;, &#39;assembly_decorator&#39;]) Direct assertion expressions Line 24: linked.parent == group.component Line 25: linked.component == part.component Line 26: group.bodies == () Line 27: group.grounded is False Line 30: nodes[part.component][&#39;parent&#39;] == group.component Line 31: nodes[group.component][&#39;parent&#39;] == 0 Line 32: all((occurrence[&#39;grounded&#39;] is False for occurrence in nodes[group.component][&#39;occurrences&#39;])) Line 36: len(nodes[part.component][&#39;bodies&#39;]) == 1 Line 37: len(nodes[part.component][&#39;occurrences&#39;]) == 2 Line 39: not any((item.to_dict()[&#39;command&#39;].startswith(&#39;joint.&#39;) for item in backend.last_commands)) Observed execution No matching observed cases for this source revision and test identity.">
 
     <link rel="preload" href="/lib.py.cad.cbpf/css/compiled/main.min.e7254c4c7bdb5dc78f04bda93c50a415b87e56653403b18a2ce7211b0df20d8c.css" as="style" integrity="sha256-5yVMTHvbXcePBL2pPFCkFbh&#43;VmU0A7GKLOchGw3yDYw=" />
     <link href="/lib.py.cad.cbpf/css/compiled/main.min.e7254c4c7bdb5dc78f04bda93c50a415b87e56653403b18a2ce7211b0df20d8c.css" rel="stylesheet" integrity="sha256-5yVMTHvbXcePBL2pPFCkFbh&#43;VmU0A7GKLOchGw3yDYw=" />
@@ -1537,25 +1567,25 @@ Static source definitions only; fixtures, helper assertions, generated cases and
 
 
 
-<p><strong>Source-only developer context</strong> — <code>bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0</code> (step0107). Declarations are not test results.</p>
-<p><strong>Stale source:</strong> the current lane is <code>17936c5877816ddb1434a2fe4df329497fb33b91</code>. Read the current source before making a change.</p>
+<p><strong>Source-only developer context</strong> — <code>c63d4242e59439a083ebd3fb648fb578d1390be4</code> (step0107). Declarations are not test results.</p>
+
 
 
 
 <p><strong>Published qualification baseline</strong> — step0107 · <code>bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0</code>.
-Same source revision; individual results still require matching test identity.
-<a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ee59001423c8d385e40e33a90fedcde33b41d64d/step0107/manifest.json">Manifest</a> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ee59001423c8d385e40e33a90fedcde33b41d64d/step0107/tests/verification.json">Observed verification</a> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ee59001423c8d385e40e33a90fedcde33b41d64d/agent/evidence/index.json">Selective test evidence index</a>.</p>
+Historical evidence only; not qualification of the developer source above.
+<a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/999014ffad5b0ea9a4a5149a7ba23c4527c96732/step0107/manifest.json">Manifest</a> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/999014ffad5b0ea9a4a5149a7ba23c4527c96732/step0107/tests/verification.json">Observed verification</a> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/999014ffad5b0ea9a4a5149a7ba23c4527c96732/agent/evidence/index.json">Selective test evidence index</a>.</p>
 
 
 <p><a href="../../tests/">Test catalog</a></p>
 
-<p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0/tests/integration/forge/test_static_assembly_native.py">Authoritative test module</a></p>
+<p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c63d4242e59439a083ebd3fb648fb578d1390be4/tests/integration/forge/test_static_assembly_native.py">Authoritative test module</a></p>
 <p>Minimal native assembly fixtures, independent of consumer models.</p>
 <p>Static source definitions only; fixtures, helper assertions, generated cases and runtime results require inspection of the original source or reports.</p>
 
 <section>
 <h2>test_documented_assembly</h2>
-<p>forge · primary · documented · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0/tests/integration/forge/test_static_assembly_native.py#L10">Source</a></p>
+<p>forge · primary · documented · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c63d4242e59439a083ebd3fb648fb578d1390be4/tests/integration/forge/test_static_assembly_native.py#L10">Source</a></p>
 <p>No declared logical verification identity.</p>
 <pre>Given: A documented named assembly with two linked plates.
 When: Execute the example, save and reopen the native design.
@@ -1563,7 +1593,7 @@ Then: The shared definition and independent positions remain intact.</pre>
 <p>Arguments: case, native_case, forge_session, native_query, snapshot_examples</p>
 <details><summary>Decorators</summary><pre>pytest.mark.parametrize(&#39;case&#39;, [&#39;assembly_context&#39;, &#39;assembly_decorator&#39;])</pre></details>
 
-<h3>Direct assertion expressions</h3><ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0/tests/integration/forge/test_static_assembly_native.py#L24">Line 24</a>: <code>linked.parent == group.component</code></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0/tests/integration/forge/test_static_assembly_native.py#L25">Line 25</a>: <code>linked.component == part.component</code></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0/tests/integration/forge/test_static_assembly_native.py#L26">Line 26</a>: <code>group.bodies == ()</code></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0/tests/integration/forge/test_static_assembly_native.py#L27">Line 27</a>: <code>group.grounded is False</code></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0/tests/integration/forge/test_static_assembly_native.py#L30">Line 30</a>: <code>nodes[part.component][&#39;parent&#39;] == group.component</code></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0/tests/integration/forge/test_static_assembly_native.py#L31">Line 31</a>: <code>nodes[group.component][&#39;parent&#39;] == 0</code></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0/tests/integration/forge/test_static_assembly_native.py#L32">Line 32</a>: <code>all((occurrence[&#39;grounded&#39;] is False for occurrence in nodes[group.component][&#39;occurrences&#39;]))</code></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0/tests/integration/forge/test_static_assembly_native.py#L36">Line 36</a>: <code>len(nodes[part.component][&#39;bodies&#39;]) == 1</code></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0/tests/integration/forge/test_static_assembly_native.py#L37">Line 37</a>: <code>len(nodes[part.component][&#39;occurrences&#39;]) == 2</code></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0/tests/integration/forge/test_static_assembly_native.py#L39">Line 39</a>: <code>not any((item.to_dict()[&#39;command&#39;].startswith(&#39;joint.&#39;) for item in backend.last_commands))</code></li></ul>
+<h3>Direct assertion expressions</h3><ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c63d4242e59439a083ebd3fb648fb578d1390be4/tests/integration/forge/test_static_assembly_native.py#L24">Line 24</a>: <code>linked.parent == group.component</code></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c63d4242e59439a083ebd3fb648fb578d1390be4/tests/integration/forge/test_static_assembly_native.py#L25">Line 25</a>: <code>linked.component == part.component</code></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c63d4242e59439a083ebd3fb648fb578d1390be4/tests/integration/forge/test_static_assembly_native.py#L26">Line 26</a>: <code>group.bodies == ()</code></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c63d4242e59439a083ebd3fb648fb578d1390be4/tests/integration/forge/test_static_assembly_native.py#L27">Line 27</a>: <code>group.grounded is False</code></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c63d4242e59439a083ebd3fb648fb578d1390be4/tests/integration/forge/test_static_assembly_native.py#L30">Line 30</a>: <code>nodes[part.component][&#39;parent&#39;] == group.component</code></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c63d4242e59439a083ebd3fb648fb578d1390be4/tests/integration/forge/test_static_assembly_native.py#L31">Line 31</a>: <code>nodes[group.component][&#39;parent&#39;] == 0</code></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c63d4242e59439a083ebd3fb648fb578d1390be4/tests/integration/forge/test_static_assembly_native.py#L32">Line 32</a>: <code>all((occurrence[&#39;grounded&#39;] is False for occurrence in nodes[group.component][&#39;occurrences&#39;]))</code></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c63d4242e59439a083ebd3fb648fb578d1390be4/tests/integration/forge/test_static_assembly_native.py#L36">Line 36</a>: <code>len(nodes[part.component][&#39;bodies&#39;]) == 1</code></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c63d4242e59439a083ebd3fb648fb578d1390be4/tests/integration/forge/test_static_assembly_native.py#L37">Line 37</a>: <code>len(nodes[part.component][&#39;occurrences&#39;]) == 2</code></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c63d4242e59439a083ebd3fb648fb578d1390be4/tests/integration/forge/test_static_assembly_native.py#L39">Line 39</a>: <code>not any((item.to_dict()[&#39;command&#39;].startswith(&#39;joint.&#39;) for item in backend.last_commands))</code></li></ul>
 
 
 
@@ -1571,21 +1601,12 @@ Then: The shared definition and independent positions remain intact.</pre>
   
 
 <h3>Observed execution</h3>
-<ul><li><code>tests/integration/forge/test_static_assembly_native.py::test_documented_assembly[assembly_context]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ee59001423c8d385e40e33a90fedcde33b41d64d/step0107/native-workers/worker-3/tests/backend.xml">Report</a>
-
- · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ee59001423c8d385e40e33a90fedcde33b41d64d/step0107/examples/assembly_context/reopen-session.json">Wire trace</a> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ee59001423c8d385e40e33a90fedcde33b41d64d/step0107/examples/assembly_context/session.json">Wire trace</a>
-
-</li><li><code>tests/integration/forge/test_static_assembly_native.py::test_documented_assembly[assembly_decorator]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ee59001423c8d385e40e33a90fedcde33b41d64d/step0107/native-workers/worker-3/tests/backend.xml">Report</a>
-
- · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ee59001423c8d385e40e33a90fedcde33b41d64d/step0107/examples/assembly_decorator/reopen-session.json">Wire trace</a> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ee59001423c8d385e40e33a90fedcde33b41d64d/step0107/examples/assembly_decorator/session.json">Wire trace</a>
-
-</li></ul>
-
+<p>No matching observed cases for this source revision and test identity.</p>
 </section>
 
 <section>
 <h2>test_nested_assembly_saved_placement</h2>
-<p>forge · primary · documented · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0/tests/integration/forge/test_static_assembly_native.py#L65">Source</a></p>
+<p>forge · primary · documented · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c63d4242e59439a083ebd3fb648fb578d1390be4/tests/integration/forge/test_static_assembly_native.py#L65">Source</a></p>
 <p>No declared logical verification identity.</p>
 <pre>Given: A nested group with linked plates and an editable parent position.
 When: Save, reopen and change the parent position parameter.
@@ -1593,7 +1614,7 @@ Then: Both plates move together and retain their local positions.</pre>
 <p>Arguments: native_case, forge_session, native_query</p>
 
 
-<h3>Direct assertion expressions</h3><ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0/tests/integration/forge/test_static_assembly_native.py#L101">Line 101</a>: <code>by_name[&#39;Pair&#39;].parent == by_name[&#39;Fixture&#39;].component</code></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0/tests/integration/forge/test_static_assembly_native.py#L102">Line 102</a>: <code>by_name[&#39;Pair&#39;].grounded is False</code></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0/tests/integration/forge/test_static_assembly_native.py#L103">Line 103</a>: <code>by_name[&#39;Fixture&#39;].grounded is False</code></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0/tests/integration/forge/test_static_assembly_native.py#L104">Line 104</a>: <code>by_name[&#39;Plate&#39;].parent == by_name[&#39;Pair&#39;].component</code></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0/tests/integration/forge/test_static_assembly_native.py#L105">Line 105</a>: <code>result.created_occurrences[0].component == by_name[&#39;Plate&#39;].component</code></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0/tests/integration/forge/test_static_assembly_native.py#L114">Line 114</a>: <code>edit[&#39;errors&#39;] == []</code></li></ul>
+<h3>Direct assertion expressions</h3><ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c63d4242e59439a083ebd3fb648fb578d1390be4/tests/integration/forge/test_static_assembly_native.py#L101">Line 101</a>: <code>by_name[&#39;Pair&#39;].parent == by_name[&#39;Fixture&#39;].component</code></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c63d4242e59439a083ebd3fb648fb578d1390be4/tests/integration/forge/test_static_assembly_native.py#L102">Line 102</a>: <code>by_name[&#39;Pair&#39;].grounded is False</code></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c63d4242e59439a083ebd3fb648fb578d1390be4/tests/integration/forge/test_static_assembly_native.py#L103">Line 103</a>: <code>by_name[&#39;Fixture&#39;].grounded is False</code></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c63d4242e59439a083ebd3fb648fb578d1390be4/tests/integration/forge/test_static_assembly_native.py#L104">Line 104</a>: <code>by_name[&#39;Plate&#39;].parent == by_name[&#39;Pair&#39;].component</code></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c63d4242e59439a083ebd3fb648fb578d1390be4/tests/integration/forge/test_static_assembly_native.py#L105">Line 105</a>: <code>result.created_occurrences[0].component == by_name[&#39;Plate&#39;].component</code></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c63d4242e59439a083ebd3fb648fb578d1390be4/tests/integration/forge/test_static_assembly_native.py#L114">Line 114</a>: <code>edit[&#39;errors&#39;] == []</code></li></ul>
 
 
 
@@ -1601,17 +1622,12 @@ Then: Both plates move together and retain their local positions.</pre>
   
 
 <h3>Observed execution</h3>
-<ul><li><code>tests/integration/forge/test_static_assembly_native.py::test_nested_assembly_saved_placement</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ee59001423c8d385e40e33a90fedcde33b41d64d/step0107/native-workers/worker-3/tests/backend.xml">Report</a>
-
- · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ee59001423c8d385e40e33a90fedcde33b41d64d/step0107/examples/nested_assembly_saved_placement/reopen-session.json">Wire trace</a> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ee59001423c8d385e40e33a90fedcde33b41d64d/step0107/examples/nested_assembly_saved_placement/session.json">Wire trace</a>
-
-</li></ul>
-
+<p>No matching observed cases for this source revision and test identity.</p>
 </section>
 
 <section>
 <h2>test_documented_relative_assembly</h2>
-<p>forge · primary · documented · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0/tests/integration/forge/test_static_assembly_native.py#L128">Source</a></p>
+<p>forge · primary · documented · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c63d4242e59439a083ebd3fb648fb578d1390be4/tests/integration/forge/test_static_assembly_native.py#L128">Source</a></p>
 <p>No declared logical verification identity.</p>
 <pre>Given: A nested group and a pair of linked plates placed by datums.
 When: Execute the documented example and save/reopen the native model.
@@ -1619,7 +1635,7 @@ Then: The exact local offsets and independent linked placements survive.</pre>
 <p>Arguments: native_case, forge_session, native_query, snapshot_examples</p>
 
 
-<h3>Direct assertion expressions</h3><ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0/tests/integration/forge/test_static_assembly_native.py#L142">Line 142</a>: <code>not any((item.to_dict()[&#39;command&#39;].startswith(&#39;joint.&#39;) for item in backend.last_commands))</code></li></ul>
+<h3>Direct assertion expressions</h3><ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c63d4242e59439a083ebd3fb648fb578d1390be4/tests/integration/forge/test_static_assembly_native.py#L142">Line 142</a>: <code>not any((item.to_dict()[&#39;command&#39;].startswith(&#39;joint.&#39;) for item in backend.last_commands))</code></li></ul>
 
 
 
@@ -1627,17 +1643,12 @@ Then: The exact local offsets and independent linked placements survive.</pre>
   
 
 <h3>Observed execution</h3>
-<ul><li><code>tests/integration/forge/test_static_assembly_native.py::test_documented_relative_assembly</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ee59001423c8d385e40e33a90fedcde33b41d64d/step0107/native-workers/worker-3/tests/backend.xml">Report</a>
-
- · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ee59001423c8d385e40e33a90fedcde33b41d64d/step0107/examples/assembly_alignment/reopen-session.json">Wire trace</a> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ee59001423c8d385e40e33a90fedcde33b41d64d/step0107/examples/assembly_alignment/session.json">Wire trace</a>
-
-</li></ul>
-
+<p>No matching observed cases for this source revision and test identity.</p>
 </section>
 
 <section>
 <h2>test_editable_relative_placement</h2>
-<p>forge · primary · documented · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0/tests/integration/forge/test_static_assembly_native.py#L182">Source</a></p>
+<p>forge · primary · documented · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c63d4242e59439a083ebd3fb648fb578d1390be4/tests/integration/forge/test_static_assembly_native.py#L182">Source</a></p>
 <p>No declared logical verification identity.</p>
 <pre>Given: A variable-size support and an independently placed occurrence.
 When: Place by exact authored datums, then save, reopen and edit the support.
@@ -1645,7 +1656,7 @@ Then: Native expression dependencies update the receiver without a joint.</pre>
 <p>Arguments: native_case, forge_session, native_query, kind</p>
 <details><summary>Decorators</summary><pre>pytest.mark.parametrize(&#39;kind&#39;, [&#39;align&#39;, &#39;on_linked&#39;, &#39;on_side&#39;])</pre></details>
 
-<h3>Direct assertion expressions</h3><ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0/tests/integration/forge/test_static_assembly_native.py#L214">Line 214</a>: <code>result.placements</code></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0/tests/integration/forge/test_static_assembly_native.py#L220">Line 220</a>: <code>&#39;size_mm&#39; in str(placements[-1][&#39;matrix&#39;])</code></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0/tests/integration/forge/test_static_assembly_native.py#L229">Line 229</a>: <code>edit[&#39;errors&#39;] == []</code></li></ul>
+<h3>Direct assertion expressions</h3><ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c63d4242e59439a083ebd3fb648fb578d1390be4/tests/integration/forge/test_static_assembly_native.py#L214">Line 214</a>: <code>result.placements</code></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c63d4242e59439a083ebd3fb648fb578d1390be4/tests/integration/forge/test_static_assembly_native.py#L220">Line 220</a>: <code>&#39;size_mm&#39; in str(placements[-1][&#39;matrix&#39;])</code></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c63d4242e59439a083ebd3fb648fb578d1390be4/tests/integration/forge/test_static_assembly_native.py#L229">Line 229</a>: <code>edit[&#39;errors&#39;] == []</code></li></ul>
 
 
 
@@ -1653,20 +1664,7 @@ Then: Native expression dependencies update the receiver without a joint.</pre>
   
 
 <h3>Observed execution</h3>
-<ul><li><code>tests/integration/forge/test_static_assembly_native.py::test_editable_relative_placement[align]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ee59001423c8d385e40e33a90fedcde33b41d64d/step0107/native-workers/worker-3/tests/backend.xml">Report</a>
-
- · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ee59001423c8d385e40e33a90fedcde33b41d64d/step0107/examples/editable_relative_align/reopen-session.json">Wire trace</a> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ee59001423c8d385e40e33a90fedcde33b41d64d/step0107/examples/editable_relative_align/session.json">Wire trace</a>
-
-</li><li><code>tests/integration/forge/test_static_assembly_native.py::test_editable_relative_placement[on_linked]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ee59001423c8d385e40e33a90fedcde33b41d64d/step0107/native-workers/worker-3/tests/backend.xml">Report</a>
-
- · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ee59001423c8d385e40e33a90fedcde33b41d64d/step0107/examples/editable_relative_on_linked/reopen-session.json">Wire trace</a> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ee59001423c8d385e40e33a90fedcde33b41d64d/step0107/examples/editable_relative_on_linked/session.json">Wire trace</a>
-
-</li><li><code>tests/integration/forge/test_static_assembly_native.py::test_editable_relative_placement[on_side]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ee59001423c8d385e40e33a90fedcde33b41d64d/step0107/native-workers/worker-3/tests/backend.xml">Report</a>
-
- · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ee59001423c8d385e40e33a90fedcde33b41d64d/step0107/examples/editable_relative_on_side/reopen-session.json">Wire trace</a> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ee59001423c8d385e40e33a90fedcde33b41d64d/step0107/examples/editable_relative_on_side/session.json">Wire trace</a>
-
-</li></ul>
-
+<p>No matching observed cases for this source revision and test identity.</p>
 </section>
 
 
@@ -1785,7 +1783,7 @@ Then: Native expression dependencies update the receiver without a joint.</pre>
     </div>
   </dialog>
     <script defer src="/lib.py.cad.cbpf/js/main.min.40434b07eab5db30ae4e4949dcb5d12798407999e73cb86ef67c2f4ce4849a2e.js" integrity="sha256-QENLB&#43;q12zCuTklJ3LXRJ5hAeZnnPLhu9nwvTOSEmi4="></script>
-<script defer src="/lib.py.cad.cbpf/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/en.search.min.6b156b206a0b18d74f7e127e9f129049601a2251339090e1c930deaba734cbc4.js" integrity="sha256-axVrIGoLGNdPfhJ&#43;nxKQSWAaIlEzkJDhyTDeq6c0y8Q="></script>
+<script defer src="/lib.py.cad.cbpf/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/en.search.min.239b726815dc5ac6343c577b129ceb8d80d9b62e16d6601ccecacd56a0d16437.js" integrity="sha256-I5tyaBXcWsY0PFd7EpzrjYDZti4W1mAczsrNVqDRZDc="></script>
     <script defer src="/lib.py.cad.cbpf/en.search-dialog.min.fda123910557b5b3a328696105af51f85abc3cfc6784387c49b11b5b857b256f.js" integrity="sha256-/aEjkQVXtbOjKGlhBa9R&#43;Fq8PPxnhDh8SbEbW4V7JW8="></script>
   </body>
 </html>

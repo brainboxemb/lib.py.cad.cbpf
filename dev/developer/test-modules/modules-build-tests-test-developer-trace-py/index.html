@@ -9,26 +9,30 @@
 <link rel="apple-touch-icon" href="/lib.py.cad.cbpf/apple-touch-icon.png" sizes="180x180" />
 <link fetchpriority="low" href="/lib.py.cad.cbpf/site.webmanifest" rel="manifest" />
 <title>modules/build/tests/test_developer_trace.py – CBPF</title>
-  <meta name="description" content="Source-only developer context — bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0 (step0107). Declarations are not test results.
-Stale source: the current lane is 17936c5877816ddb1434a2fe4df329497fb33b91. Read the current source before making a change.
-Published qualification baseline — step0107 · bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0. Same source revision; individual results still require matching test identity. Manifest · Observed verification · Selective test evidence index.
+  <meta name="description" content="Source-only developer context — c63d4242e59439a083ebd3fb648fb578d1390be4 (step0107). Declarations are not test results.
+Published qualification baseline — step0107 · bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0. Historical evidence only; not qualification of the developer source above. Manifest · Observed verification · Selective test evidence index.
 Test catalog
 Authoritative test module
 Observed wire navigation retains identity and bounds inline payload size.
-Static source definitions only; fixtures, helper assertions, generated cases and runtime results require inspection of the original source or reports." /><link rel="canonical" href="https://brainboxemb.github.io/lib.py.cad.cbpf/dev/developer/test-modules/modules-build-tests-test-developer-trace-py/" itemprop="url" />
+Static source definitions only; fixtures, helper assertions, generated cases and runtime results require inspection of the original source or reports.
+test_index_observed_exchanges_without_copying_image tooling.build · source · not-reviewed · Source
+No declared logical verification identity.
+No authored test description.
+Arguments: tmp_path
+Direct assertion expressions Line 32: box[&#39;command&#39;] == &#39;solid.box&#39; Line 33: box[&#39;response_index&#39;] == 1 Line 34: box[&#39;arguments&#39;][&#39;params&#39;] == {&#39;length&#39;: 40} Line 35: image[&#39;content_types&#39;] == [&#39;image&#39;] Line 36: &#39;x&#39; * 100 not in target.read_text() Line 37: failed[&#39;reply&#39;] == &#39;rpc_error&#39; Line 38: &#39;invalid command&#39; in failed[&#39;error_preview&#39;] Line 39: missing[&#39;reply&#39;] == &#39;missing&#39; Line 40: &#39;arguments&#39; not in missing Line 41: first[&#39;reply&#39;] == second[&#39;reply&#39;] == &#39;ambiguous&#39; Line 42: result[&#39;trace_sha256&#39;] == hashlib.sha256(source.read_bytes()).hexdigest() Observed execution No matching observed cases for this source revision and test identity." /><link rel="canonical" href="https://brainboxemb.github.io/lib.py.cad.cbpf/dev/developer/test-modules/modules-build-tests-test-developer-trace-py/" itemprop="url" />
 
 <meta property="og:title" content="modules/build/tests/test_developer_trace.py">
 <meta
   property="og:description"
   content="
     
-      Source-only developer context — bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0 (step0107). Declarations are not test results.
-Stale source: the current lane is 17936c5877816ddb1434a2fe4df329497fb33b91. Read the current source before making a change.
+      Source-only developer context — c63d4242e59439a083ebd3fb648fb578d1390be4 (step0107). Declarations are not test results.
+
 
 
 
 Published qualification baseline — step0107 · bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0.
-Same source revision; individual results still require matching test identity.
+Historical evidence only; not qualification of the developer source above.
 Manifest · Observed verification · Selective test evidence index.
 
 
@@ -37,6 +41,25 @@ Test catalog
 Authoritative test module
 Observed wire navigation retains identity and bounds inline payload size.
 Static source definitions only; fixtures, helper assertions, generated cases and runtime results require inspection of the original source or reports.
+
+
+test_index_observed_exchanges_without_copying_image
+tooling.build · source · not-reviewed · Source
+No declared logical verification identity.
+No authored test description.
+Arguments: tmp_path
+
+
+Direct assertion expressionsLine 32: box[&#39;command&#39;] == &#39;solid.box&#39;Line 33: box[&#39;response_index&#39;] == 1Line 34: box[&#39;arguments&#39;][&#39;params&#39;] == {&#39;length&#39;: 40}Line 35: image[&#39;content_types&#39;] == [&#39;image&#39;]Line 36: &#39;x&#39; * 100 not in target.read_text()Line 37: failed[&#39;reply&#39;] == &#39;rpc_error&#39;Line 38: &#39;invalid command&#39; in failed[&#39;error_preview&#39;]Line 39: missing[&#39;reply&#39;] == &#39;missing&#39;Line 40: &#39;arguments&#39; not in missingLine 41: first[&#39;reply&#39;] == second[&#39;reply&#39;] == &#39;ambiguous&#39;Line 42: result[&#39;trace_sha256&#39;] == hashlib.sha256(source.read_bytes()).hexdigest()
+
+
+
+
+  
+
+Observed execution
+No matching observed cases for this source revision and test identity.
+
     
   ">
 <meta
@@ -50,23 +73,31 @@ Static source definitions only; fixtures, helper assertions, generated cases and
 
 
 	<meta itemprop="name" content="modules/build/tests/test_developer_trace.py">
-	<meta itemprop="description" content="Source-only developer context — bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0 (step0107). Declarations are not test results.
-Stale source: the current lane is 17936c5877816ddb1434a2fe4df329497fb33b91. Read the current source before making a change.
-Published qualification baseline — step0107 · bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0. Same source revision; individual results still require matching test identity. Manifest · Observed verification · Selective test evidence index.
+	<meta itemprop="description" content="Source-only developer context — c63d4242e59439a083ebd3fb648fb578d1390be4 (step0107). Declarations are not test results.
+Published qualification baseline — step0107 · bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0. Historical evidence only; not qualification of the developer source above. Manifest · Observed verification · Selective test evidence index.
 Test catalog
 Authoritative test module
 Observed wire navigation retains identity and bounds inline payload size.
-Static source definitions only; fixtures, helper assertions, generated cases and runtime results require inspection of the original source or reports.">
-	<meta itemprop="wordCount" content="233">
+Static source definitions only; fixtures, helper assertions, generated cases and runtime results require inspection of the original source or reports.
+test_index_observed_exchanges_without_copying_image tooling.build · source · not-reviewed · Source
+No declared logical verification identity.
+No authored test description.
+Arguments: tmp_path
+Direct assertion expressions Line 32: box[&#39;command&#39;] == &#39;solid.box&#39; Line 33: box[&#39;response_index&#39;] == 1 Line 34: box[&#39;arguments&#39;][&#39;params&#39;] == {&#39;length&#39;: 40} Line 35: image[&#39;content_types&#39;] == [&#39;image&#39;] Line 36: &#39;x&#39; * 100 not in target.read_text() Line 37: failed[&#39;reply&#39;] == &#39;rpc_error&#39; Line 38: &#39;invalid command&#39; in failed[&#39;error_preview&#39;] Line 39: missing[&#39;reply&#39;] == &#39;missing&#39; Line 40: &#39;arguments&#39; not in missing Line 41: first[&#39;reply&#39;] == second[&#39;reply&#39;] == &#39;ambiguous&#39; Line 42: result[&#39;trace_sha256&#39;] == hashlib.sha256(source.read_bytes()).hexdigest() Observed execution No matching observed cases for this source revision and test identity.">
+	<meta itemprop="wordCount" content="218">
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="modules/build/tests/test_developer_trace.py">
-	<meta name="twitter:description" content="Source-only developer context — bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0 (step0107). Declarations are not test results.
-Stale source: the current lane is 17936c5877816ddb1434a2fe4df329497fb33b91. Read the current source before making a change.
-Published qualification baseline — step0107 · bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0. Same source revision; individual results still require matching test identity. Manifest · Observed verification · Selective test evidence index.
+	<meta name="twitter:description" content="Source-only developer context — c63d4242e59439a083ebd3fb648fb578d1390be4 (step0107). Declarations are not test results.
+Published qualification baseline — step0107 · bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0. Historical evidence only; not qualification of the developer source above. Manifest · Observed verification · Selective test evidence index.
 Test catalog
 Authoritative test module
 Observed wire navigation retains identity and bounds inline payload size.
-Static source definitions only; fixtures, helper assertions, generated cases and runtime results require inspection of the original source or reports.">
+Static source definitions only; fixtures, helper assertions, generated cases and runtime results require inspection of the original source or reports.
+test_index_observed_exchanges_without_copying_image tooling.build · source · not-reviewed · Source
+No declared logical verification identity.
+No authored test description.
+Arguments: tmp_path
+Direct assertion expressions Line 32: box[&#39;command&#39;] == &#39;solid.box&#39; Line 33: box[&#39;response_index&#39;] == 1 Line 34: box[&#39;arguments&#39;][&#39;params&#39;] == {&#39;length&#39;: 40} Line 35: image[&#39;content_types&#39;] == [&#39;image&#39;] Line 36: &#39;x&#39; * 100 not in target.read_text() Line 37: failed[&#39;reply&#39;] == &#39;rpc_error&#39; Line 38: &#39;invalid command&#39; in failed[&#39;error_preview&#39;] Line 39: missing[&#39;reply&#39;] == &#39;missing&#39; Line 40: &#39;arguments&#39; not in missing Line 41: first[&#39;reply&#39;] == second[&#39;reply&#39;] == &#39;ambiguous&#39; Line 42: result[&#39;trace_sha256&#39;] == hashlib.sha256(source.read_bytes()).hexdigest() Observed execution No matching observed cases for this source revision and test identity.">
 
     <link rel="preload" href="/lib.py.cad.cbpf/css/compiled/main.min.e7254c4c7bdb5dc78f04bda93c50a415b87e56653403b18a2ce7211b0df20d8c.css" as="style" integrity="sha256-5yVMTHvbXcePBL2pPFCkFbh&#43;VmU0A7GKLOchGw3yDYw=" />
     <link href="/lib.py.cad.cbpf/css/compiled/main.min.e7254c4c7bdb5dc78f04bda93c50a415b87e56653403b18a2ce7211b0df20d8c.css" rel="stylesheet" integrity="sha256-5yVMTHvbXcePBL2pPFCkFbh&#43;VmU0A7GKLOchGw3yDYw=" />
@@ -1537,31 +1568,31 @@ Static source definitions only; fixtures, helper assertions, generated cases and
 
 
 
-<p><strong>Source-only developer context</strong> — <code>bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0</code> (step0107). Declarations are not test results.</p>
-<p><strong>Stale source:</strong> the current lane is <code>17936c5877816ddb1434a2fe4df329497fb33b91</code>. Read the current source before making a change.</p>
+<p><strong>Source-only developer context</strong> — <code>c63d4242e59439a083ebd3fb648fb578d1390be4</code> (step0107). Declarations are not test results.</p>
+
 
 
 
 <p><strong>Published qualification baseline</strong> — step0107 · <code>bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0</code>.
-Same source revision; individual results still require matching test identity.
-<a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ee59001423c8d385e40e33a90fedcde33b41d64d/step0107/manifest.json">Manifest</a> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ee59001423c8d385e40e33a90fedcde33b41d64d/step0107/tests/verification.json">Observed verification</a> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ee59001423c8d385e40e33a90fedcde33b41d64d/agent/evidence/index.json">Selective test evidence index</a>.</p>
+Historical evidence only; not qualification of the developer source above.
+<a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/999014ffad5b0ea9a4a5149a7ba23c4527c96732/step0107/manifest.json">Manifest</a> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/999014ffad5b0ea9a4a5149a7ba23c4527c96732/step0107/tests/verification.json">Observed verification</a> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/999014ffad5b0ea9a4a5149a7ba23c4527c96732/agent/evidence/index.json">Selective test evidence index</a>.</p>
 
 
 <p><a href="../../tests/">Test catalog</a></p>
 
-<p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0/modules/build/tests/test_developer_trace.py">Authoritative test module</a></p>
+<p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c63d4242e59439a083ebd3fb648fb578d1390be4/modules/build/tests/test_developer_trace.py">Authoritative test module</a></p>
 <p>Observed wire navigation retains identity and bounds inline payload size.</p>
 <p>Static source definitions only; fixtures, helper assertions, generated cases and runtime results require inspection of the original source or reports.</p>
 
 <section>
 <h2>test_index_observed_exchanges_without_copying_image</h2>
-<p>tooling.build · source · not-reviewed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0/modules/build/tests/test_developer_trace.py#L9">Source</a></p>
+<p>tooling.build · source · not-reviewed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c63d4242e59439a083ebd3fb648fb578d1390be4/modules/build/tests/test_developer_trace.py#L9">Source</a></p>
 <p>No declared logical verification identity.</p>
 <p>No authored test description.</p>
 <p>Arguments: tmp_path</p>
 
 
-<h3>Direct assertion expressions</h3><ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0/modules/build/tests/test_developer_trace.py#L32">Line 32</a>: <code>box[&#39;command&#39;] == &#39;solid.box&#39;</code></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0/modules/build/tests/test_developer_trace.py#L33">Line 33</a>: <code>box[&#39;response_index&#39;] == 1</code></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0/modules/build/tests/test_developer_trace.py#L34">Line 34</a>: <code>box[&#39;arguments&#39;][&#39;params&#39;] == {&#39;length&#39;: 40}</code></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0/modules/build/tests/test_developer_trace.py#L35">Line 35</a>: <code>image[&#39;content_types&#39;] == [&#39;image&#39;]</code></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0/modules/build/tests/test_developer_trace.py#L36">Line 36</a>: <code>&#39;x&#39; * 100 not in target.read_text()</code></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0/modules/build/tests/test_developer_trace.py#L37">Line 37</a>: <code>failed[&#39;reply&#39;] == &#39;rpc_error&#39;</code></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0/modules/build/tests/test_developer_trace.py#L38">Line 38</a>: <code>&#39;invalid command&#39; in failed[&#39;error_preview&#39;]</code></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0/modules/build/tests/test_developer_trace.py#L39">Line 39</a>: <code>missing[&#39;reply&#39;] == &#39;missing&#39;</code></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0/modules/build/tests/test_developer_trace.py#L40">Line 40</a>: <code>&#39;arguments&#39; not in missing</code></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0/modules/build/tests/test_developer_trace.py#L41">Line 41</a>: <code>first[&#39;reply&#39;] == second[&#39;reply&#39;] == &#39;ambiguous&#39;</code></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0/modules/build/tests/test_developer_trace.py#L42">Line 42</a>: <code>result[&#39;trace_sha256&#39;] == hashlib.sha256(source.read_bytes()).hexdigest()</code></li></ul>
+<h3>Direct assertion expressions</h3><ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c63d4242e59439a083ebd3fb648fb578d1390be4/modules/build/tests/test_developer_trace.py#L32">Line 32</a>: <code>box[&#39;command&#39;] == &#39;solid.box&#39;</code></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c63d4242e59439a083ebd3fb648fb578d1390be4/modules/build/tests/test_developer_trace.py#L33">Line 33</a>: <code>box[&#39;response_index&#39;] == 1</code></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c63d4242e59439a083ebd3fb648fb578d1390be4/modules/build/tests/test_developer_trace.py#L34">Line 34</a>: <code>box[&#39;arguments&#39;][&#39;params&#39;] == {&#39;length&#39;: 40}</code></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c63d4242e59439a083ebd3fb648fb578d1390be4/modules/build/tests/test_developer_trace.py#L35">Line 35</a>: <code>image[&#39;content_types&#39;] == [&#39;image&#39;]</code></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c63d4242e59439a083ebd3fb648fb578d1390be4/modules/build/tests/test_developer_trace.py#L36">Line 36</a>: <code>&#39;x&#39; * 100 not in target.read_text()</code></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c63d4242e59439a083ebd3fb648fb578d1390be4/modules/build/tests/test_developer_trace.py#L37">Line 37</a>: <code>failed[&#39;reply&#39;] == &#39;rpc_error&#39;</code></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c63d4242e59439a083ebd3fb648fb578d1390be4/modules/build/tests/test_developer_trace.py#L38">Line 38</a>: <code>&#39;invalid command&#39; in failed[&#39;error_preview&#39;]</code></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c63d4242e59439a083ebd3fb648fb578d1390be4/modules/build/tests/test_developer_trace.py#L39">Line 39</a>: <code>missing[&#39;reply&#39;] == &#39;missing&#39;</code></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c63d4242e59439a083ebd3fb648fb578d1390be4/modules/build/tests/test_developer_trace.py#L40">Line 40</a>: <code>&#39;arguments&#39; not in missing</code></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c63d4242e59439a083ebd3fb648fb578d1390be4/modules/build/tests/test_developer_trace.py#L41">Line 41</a>: <code>first[&#39;reply&#39;] == second[&#39;reply&#39;] == &#39;ambiguous&#39;</code></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c63d4242e59439a083ebd3fb648fb578d1390be4/modules/build/tests/test_developer_trace.py#L42">Line 42</a>: <code>result[&#39;trace_sha256&#39;] == hashlib.sha256(source.read_bytes()).hexdigest()</code></li></ul>
 
 
 
@@ -1574,13 +1605,13 @@ Same source revision; individual results still require matching test identity.
 
 <section>
 <h2>test_tool_error_and_out_of_order_reply</h2>
-<p>tooling.build · source · not-reviewed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0/modules/build/tests/test_developer_trace.py#L45">Source</a></p>
+<p>tooling.build · source · not-reviewed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c63d4242e59439a083ebd3fb648fb578d1390be4/modules/build/tests/test_developer_trace.py#L45">Source</a></p>
 <p>No declared logical verification identity.</p>
 <p>No authored test description.</p>
 
 
 
-<h3>Direct assertion expressions</h3><ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0/modules/build/tests/test_developer_trace.py#L61">Line 61</a>: <code>first[&#39;reply&#39;] == &#39;missing&#39;</code></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0/modules/build/tests/test_developer_trace.py#L62">Line 62</a>: <code>second[&#39;reply&#39;] == &#39;tool_error&#39;</code></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0/modules/build/tests/test_developer_trace.py#L63">Line 63</a>: <code>second[&#39;error_preview&#39;] == &#39;failed&#39;</code></li></ul>
+<h3>Direct assertion expressions</h3><ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c63d4242e59439a083ebd3fb648fb578d1390be4/modules/build/tests/test_developer_trace.py#L61">Line 61</a>: <code>first[&#39;reply&#39;] == &#39;missing&#39;</code></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c63d4242e59439a083ebd3fb648fb578d1390be4/modules/build/tests/test_developer_trace.py#L62">Line 62</a>: <code>second[&#39;reply&#39;] == &#39;tool_error&#39;</code></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c63d4242e59439a083ebd3fb648fb578d1390be4/modules/build/tests/test_developer_trace.py#L63">Line 63</a>: <code>second[&#39;error_preview&#39;] == &#39;failed&#39;</code></li></ul>
 
 
 
@@ -1707,7 +1738,7 @@ Same source revision; individual results still require matching test identity.
     </div>
   </dialog>
     <script defer src="/lib.py.cad.cbpf/js/main.min.40434b07eab5db30ae4e4949dcb5d12798407999e73cb86ef67c2f4ce4849a2e.js" integrity="sha256-QENLB&#43;q12zCuTklJ3LXRJ5hAeZnnPLhu9nwvTOSEmi4="></script>
-<script defer src="/lib.py.cad.cbpf/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/en.search.min.6b156b206a0b18d74f7e127e9f129049601a2251339090e1c930deaba734cbc4.js" integrity="sha256-axVrIGoLGNdPfhJ&#43;nxKQSWAaIlEzkJDhyTDeq6c0y8Q="></script>
+<script defer src="/lib.py.cad.cbpf/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/en.search.min.239b726815dc5ac6343c577b129ceb8d80d9b62e16d6601ccecacd56a0d16437.js" integrity="sha256-I5tyaBXcWsY0PFd7EpzrjYDZti4W1mAczsrNVqDRZDc="></script>
     <script defer src="/lib.py.cad.cbpf/en.search-dialog.min.fda123910557b5b3a328696105af51f85abc3cfc6784387c49b11b5b857b256f.js" integrity="sha256-/aEjkQVXtbOjKGlhBa9R&#43;Fq8PPxnhDh8SbEbW4V7JW8="></script>
   </body>
 </html>

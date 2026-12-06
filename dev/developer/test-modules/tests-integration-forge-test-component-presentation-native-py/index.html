@@ -9,26 +9,29 @@
 <link rel="apple-touch-icon" href="/lib.py.cad.cbpf/apple-touch-icon.png" sizes="180x180" />
 <link fetchpriority="low" href="/lib.py.cad.cbpf/site.webmanifest" rel="manifest" />
 <title>tests/integration/forge/test_component_presentation_native.py – CBPF</title>
-  <meta name="description" content="Source-only developer context — bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0 (step0107). Declarations are not test results.
-Stale source: the current lane is 17936c5877816ddb1434a2fe4df329497fb33b91. Read the current source before making a change.
-Published qualification baseline — step0107 · bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0. Same source revision; individual results still require matching test identity. Manifest · Observed verification · Selective test evidence index.
+  <meta name="description" content="Source-only developer context — c63d4242e59439a083ebd3fb648fb578d1390be4 (step0107). Declarations are not test results.
+Published qualification baseline — step0107 · bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0. Historical evidence only; not qualification of the developer source above. Manifest · Observed verification · Selective test evidence index.
 Test catalog
 Authoritative test module
 Public component defaults, native material ownership and saved edits.
-Static source definitions only; fixtures, helper assertions, generated cases and runtime results require inspection of the original source or reports." /><link rel="canonical" href="https://brainboxemb.github.io/lib.py.cad.cbpf/dev/developer/test-modules/tests-integration-forge-test-component-presentation-native-py/" itemprop="url" />
+Static source definitions only; fixtures, helper assertions, generated cases and runtime results require inspection of the original source or reports.
+test_component_presentation forge · primary · documented · Source
+TEST-PRES-COMPONENT-NATIVE
+Given: Direct defaults, explicit overrides, nested and linked components. When: Execute the documented example, save and reopen, edit height. Then: Every occurrence has the correct density, RGB and exact volume. Arguments: native_case, forge_session, native_session, native_query, snapshot_examples
+Decorators pytest.mark.verifies(&#39;VER-PRES-COMPONENT-NATIVE&#39;, id=&#39;TEST-PRES-COMPONENT-NATIVE&#39;) Direct assertion expressions Line 28: len(result.created_components) == 4 Line 33: linked.component == bracket.component Line 41: set(material_creates) == {&#39;PETG prototype&#39;, &#39;Aluminum prototype&#39;, &#39;Wood prototype&#39;} Line 46: len(material_creates) == 3 Line 71: change[&#39;errors&#39;] == [] VER-PRES-COMPONENT-NATIVE — Execute canonical nested, linked and independent component example, reopen and edit height. Four definitions and exact linked identity; exactly three named material creations; nine closed bodies have independently expected placement, bounds, volume, density, mass and RGB before and after the edit. Observed execution No matching observed cases for this source revision and test identity." /><link rel="canonical" href="https://brainboxemb.github.io/lib.py.cad.cbpf/dev/developer/test-modules/tests-integration-forge-test-component-presentation-native-py/" itemprop="url" />
 
 <meta property="og:title" content="tests/integration/forge/test_component_presentation_native.py">
 <meta
   property="og:description"
   content="
     
-      Source-only developer context — bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0 (step0107). Declarations are not test results.
-Stale source: the current lane is 17936c5877816ddb1434a2fe4df329497fb33b91. Read the current source before making a change.
+      Source-only developer context — c63d4242e59439a083ebd3fb648fb578d1390be4 (step0107). Declarations are not test results.
+
 
 
 
 Published qualification baseline — step0107 · bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0.
-Same source revision; individual results still require matching test identity.
+Historical evidence only; not qualification of the developer source above.
 Manifest · Observed verification · Selective test evidence index.
 
 
@@ -37,6 +40,28 @@ Test catalog
 Authoritative test module
 Public component defaults, native material ownership and saved edits.
 Static source definitions only; fixtures, helper assertions, generated cases and runtime results require inspection of the original source or reports.
+
+
+test_component_presentation
+forge · primary · documented · Source
+TEST-PRES-COMPONENT-NATIVE
+Given: Direct defaults, explicit overrides, nested and linked components.
+When: Execute the documented example, save and reopen, edit height.
+Then: Every occurrence has the correct density, RGB and exact volume.
+Arguments: native_case, forge_session, native_session, native_query, snapshot_examples
+Decoratorspytest.mark.verifies(&#39;VER-PRES-COMPONENT-NATIVE&#39;, id=&#39;TEST-PRES-COMPONENT-NATIVE&#39;)
+
+Direct assertion expressionsLine 28: len(result.created_components) == 4Line 33: linked.component == bracket.componentLine 41: set(material_creates) == {&#39;PETG prototype&#39;, &#39;Aluminum prototype&#39;, &#39;Wood prototype&#39;}Line 46: len(material_creates) == 3Line 71: change[&#39;errors&#39;] == []
+VER-PRES-COMPONENT-NATIVE — Execute canonical nested, linked and independent component example, reopen and edit height.Four definitions and exact linked identity; exactly three named material creations; nine closed bodies have independently expected placement, bounds, volume, density, mass and RGB before and after the edit.
+
+
+
+  
+  
+
+Observed execution
+No matching observed cases for this source revision and test identity.
+
     
   ">
 <meta
@@ -50,23 +75,29 @@ Static source definitions only; fixtures, helper assertions, generated cases and
 
 
 	<meta itemprop="name" content="tests/integration/forge/test_component_presentation_native.py">
-	<meta itemprop="description" content="Source-only developer context — bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0 (step0107). Declarations are not test results.
-Stale source: the current lane is 17936c5877816ddb1434a2fe4df329497fb33b91. Read the current source before making a change.
-Published qualification baseline — step0107 · bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0. Same source revision; individual results still require matching test identity. Manifest · Observed verification · Selective test evidence index.
+	<meta itemprop="description" content="Source-only developer context — c63d4242e59439a083ebd3fb648fb578d1390be4 (step0107). Declarations are not test results.
+Published qualification baseline — step0107 · bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0. Historical evidence only; not qualification of the developer source above. Manifest · Observed verification · Selective test evidence index.
 Test catalog
 Authoritative test module
 Public component defaults, native material ownership and saved edits.
-Static source definitions only; fixtures, helper assertions, generated cases and runtime results require inspection of the original source or reports.">
-	<meta itemprop="wordCount" content="579">
+Static source definitions only; fixtures, helper assertions, generated cases and runtime results require inspection of the original source or reports.
+test_component_presentation forge · primary · documented · Source
+TEST-PRES-COMPONENT-NATIVE
+Given: Direct defaults, explicit overrides, nested and linked components. When: Execute the documented example, save and reopen, edit height. Then: Every occurrence has the correct density, RGB and exact volume. Arguments: native_case, forge_session, native_session, native_query, snapshot_examples
+Decorators pytest.mark.verifies(&#39;VER-PRES-COMPONENT-NATIVE&#39;, id=&#39;TEST-PRES-COMPONENT-NATIVE&#39;) Direct assertion expressions Line 28: len(result.created_components) == 4 Line 33: linked.component == bracket.component Line 41: set(material_creates) == {&#39;PETG prototype&#39;, &#39;Aluminum prototype&#39;, &#39;Wood prototype&#39;} Line 46: len(material_creates) == 3 Line 71: change[&#39;errors&#39;] == [] VER-PRES-COMPONENT-NATIVE — Execute canonical nested, linked and independent component example, reopen and edit height. Four definitions and exact linked identity; exactly three named material creations; nine closed bodies have independently expected placement, bounds, volume, density, mass and RGB before and after the edit. Observed execution No matching observed cases for this source revision and test identity.">
+	<meta itemprop="wordCount" content="570">
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="tests/integration/forge/test_component_presentation_native.py">
-	<meta name="twitter:description" content="Source-only developer context — bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0 (step0107). Declarations are not test results.
-Stale source: the current lane is 17936c5877816ddb1434a2fe4df329497fb33b91. Read the current source before making a change.
-Published qualification baseline — step0107 · bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0. Same source revision; individual results still require matching test identity. Manifest · Observed verification · Selective test evidence index.
+	<meta name="twitter:description" content="Source-only developer context — c63d4242e59439a083ebd3fb648fb578d1390be4 (step0107). Declarations are not test results.
+Published qualification baseline — step0107 · bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0. Historical evidence only; not qualification of the developer source above. Manifest · Observed verification · Selective test evidence index.
 Test catalog
 Authoritative test module
 Public component defaults, native material ownership and saved edits.
-Static source definitions only; fixtures, helper assertions, generated cases and runtime results require inspection of the original source or reports.">
+Static source definitions only; fixtures, helper assertions, generated cases and runtime results require inspection of the original source or reports.
+test_component_presentation forge · primary · documented · Source
+TEST-PRES-COMPONENT-NATIVE
+Given: Direct defaults, explicit overrides, nested and linked components. When: Execute the documented example, save and reopen, edit height. Then: Every occurrence has the correct density, RGB and exact volume. Arguments: native_case, forge_session, native_session, native_query, snapshot_examples
+Decorators pytest.mark.verifies(&#39;VER-PRES-COMPONENT-NATIVE&#39;, id=&#39;TEST-PRES-COMPONENT-NATIVE&#39;) Direct assertion expressions Line 28: len(result.created_components) == 4 Line 33: linked.component == bracket.component Line 41: set(material_creates) == {&#39;PETG prototype&#39;, &#39;Aluminum prototype&#39;, &#39;Wood prototype&#39;} Line 46: len(material_creates) == 3 Line 71: change[&#39;errors&#39;] == [] VER-PRES-COMPONENT-NATIVE — Execute canonical nested, linked and independent component example, reopen and edit height. Four definitions and exact linked identity; exactly three named material creations; nine closed bodies have independently expected placement, bounds, volume, density, mass and RGB before and after the edit. Observed execution No matching observed cases for this source revision and test identity.">
 
     <link rel="preload" href="/lib.py.cad.cbpf/css/compiled/main.min.e7254c4c7bdb5dc78f04bda93c50a415b87e56653403b18a2ce7211b0df20d8c.css" as="style" integrity="sha256-5yVMTHvbXcePBL2pPFCkFbh&#43;VmU0A7GKLOchGw3yDYw=" />
     <link href="/lib.py.cad.cbpf/css/compiled/main.min.e7254c4c7bdb5dc78f04bda93c50a415b87e56653403b18a2ce7211b0df20d8c.css" rel="stylesheet" integrity="sha256-5yVMTHvbXcePBL2pPFCkFbh&#43;VmU0A7GKLOchGw3yDYw=" />
@@ -1537,25 +1568,25 @@ Static source definitions only; fixtures, helper assertions, generated cases and
 
 
 
-<p><strong>Source-only developer context</strong> — <code>bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0</code> (step0107). Declarations are not test results.</p>
-<p><strong>Stale source:</strong> the current lane is <code>17936c5877816ddb1434a2fe4df329497fb33b91</code>. Read the current source before making a change.</p>
+<p><strong>Source-only developer context</strong> — <code>c63d4242e59439a083ebd3fb648fb578d1390be4</code> (step0107). Declarations are not test results.</p>
+
 
 
 
 <p><strong>Published qualification baseline</strong> — step0107 · <code>bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0</code>.
-Same source revision; individual results still require matching test identity.
-<a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ee59001423c8d385e40e33a90fedcde33b41d64d/step0107/manifest.json">Manifest</a> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ee59001423c8d385e40e33a90fedcde33b41d64d/step0107/tests/verification.json">Observed verification</a> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ee59001423c8d385e40e33a90fedcde33b41d64d/agent/evidence/index.json">Selective test evidence index</a>.</p>
+Historical evidence only; not qualification of the developer source above.
+<a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/999014ffad5b0ea9a4a5149a7ba23c4527c96732/step0107/manifest.json">Manifest</a> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/999014ffad5b0ea9a4a5149a7ba23c4527c96732/step0107/tests/verification.json">Observed verification</a> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/999014ffad5b0ea9a4a5149a7ba23c4527c96732/agent/evidence/index.json">Selective test evidence index</a>.</p>
 
 
 <p><a href="../../tests/">Test catalog</a></p>
 
-<p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0/tests/integration/forge/test_component_presentation_native.py">Authoritative test module</a></p>
+<p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c63d4242e59439a083ebd3fb648fb578d1390be4/tests/integration/forge/test_component_presentation_native.py">Authoritative test module</a></p>
 <p>Public component defaults, native material ownership and saved edits.</p>
 <p>Static source definitions only; fixtures, helper assertions, generated cases and runtime results require inspection of the original source or reports.</p>
 
 <section>
 <h2>test_component_presentation</h2>
-<p>forge · primary · documented · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0/tests/integration/forge/test_component_presentation_native.py#L14">Source</a></p>
+<p>forge · primary · documented · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c63d4242e59439a083ebd3fb648fb578d1390be4/tests/integration/forge/test_component_presentation_native.py#L14">Source</a></p>
 <p><a href="../../tests/#test-pres-component-native">TEST-PRES-COMPONENT-NATIVE</a></p>
 <pre>Given: Direct defaults, explicit overrides, nested and linked components.
 When: Execute the documented example, save and reopen, edit height.
@@ -1563,57 +1594,43 @@ Then: Every occurrence has the correct density, RGB and exact volume.</pre>
 <p>Arguments: native_case, forge_session, native_session, native_query, snapshot_examples</p>
 <details><summary>Decorators</summary><pre>pytest.mark.verifies(&#39;VER-PRES-COMPONENT-NATIVE&#39;, id=&#39;TEST-PRES-COMPONENT-NATIVE&#39;)</pre></details>
 
-<h3>Direct assertion expressions</h3><ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0/tests/integration/forge/test_component_presentation_native.py#L28">Line 28</a>: <code>len(result.created_components) == 4</code></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0/tests/integration/forge/test_component_presentation_native.py#L33">Line 33</a>: <code>linked.component == bracket.component</code></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0/tests/integration/forge/test_component_presentation_native.py#L41">Line 41</a>: <code>set(material_creates) == {&#39;PETG prototype&#39;, &#39;Aluminum prototype&#39;, &#39;Wood prototype&#39;}</code></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0/tests/integration/forge/test_component_presentation_native.py#L46">Line 46</a>: <code>len(material_creates) == 3</code></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0/tests/integration/forge/test_component_presentation_native.py#L71">Line 71</a>: <code>change[&#39;errors&#39;] == []</code></li></ul>
+<h3>Direct assertion expressions</h3><ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c63d4242e59439a083ebd3fb648fb578d1390be4/tests/integration/forge/test_component_presentation_native.py#L28">Line 28</a>: <code>len(result.created_components) == 4</code></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c63d4242e59439a083ebd3fb648fb578d1390be4/tests/integration/forge/test_component_presentation_native.py#L33">Line 33</a>: <code>linked.component == bracket.component</code></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c63d4242e59439a083ebd3fb648fb578d1390be4/tests/integration/forge/test_component_presentation_native.py#L41">Line 41</a>: <code>set(material_creates) == {&#39;PETG prototype&#39;, &#39;Aluminum prototype&#39;, &#39;Wood prototype&#39;}</code></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c63d4242e59439a083ebd3fb648fb578d1390be4/tests/integration/forge/test_component_presentation_native.py#L46">Line 46</a>: <code>len(material_creates) == 3</code></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c63d4242e59439a083ebd3fb648fb578d1390be4/tests/integration/forge/test_component_presentation_native.py#L71">Line 71</a>: <code>change[&#39;errors&#39;] == []</code></li></ul>
 <details class="forge-record"><summary>VER-PRES-COMPONENT-NATIVE — Execute canonical nested, linked and independent component example, reopen and edit height.</summary><ul><li>Four definitions and exact linked identity; exactly three named material creations; nine closed bodies have independently expected placement, bounds, volume, density, mass and RGB before and after the edit.</li></ul></details>
 
 
 
   
   
-    
-  
 
 <h3>Observed execution</h3>
-<ul><li><code>tests/integration/forge/test_component_presentation_native.py::test_component_presentation</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ee59001423c8d385e40e33a90fedcde33b41d64d/step0107/native-workers/worker-1/tests/backend.xml">Report</a>
-
- · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ee59001423c8d385e40e33a90fedcde33b41d64d/step0107/examples/component_presentation/reopen-session.json">Wire trace</a> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ee59001423c8d385e40e33a90fedcde33b41d64d/step0107/examples/component_presentation/session.json">Wire trace</a>
-
-</li></ul>
-
+<p>No matching observed cases for this source revision and test identity.</p>
 </section>
 
 <section>
 <h2>test_component_material_conflict_before_native_edits</h2>
-<p>forge · primary · documented · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0/tests/integration/forge/test_component_presentation_native.py#L77">Source</a></p>
+<p>forge · primary · documented · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c63d4242e59439a083ebd3fb648fb578d1390be4/tests/integration/forge/test_component_presentation_native.py#L77">Source</a></p>
 <p><a href="../../tests/#test-pres-component-conflict">TEST-PRES-COMPONENT-CONFLICT</a></p>
 <pre>Given: Two components with conflicting case-insensitive material names.
 When: Execute the model through the public Forge engine.
 Then: Reject before creating any native material or geometry.</pre>
 <p>Arguments: native_case, forge_session</p>
 <details><summary>Decorators</summary><pre>pytest.mark.verifies(&#39;VER-PRES-COMPONENT-CONFLICT&#39;, id=&#39;TEST-PRES-COMPONENT-CONFLICT&#39;)</pre></details>
-<h3>Other explicit checks</h3><ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0/tests/integration/forge/test_component_presentation_native.py#L92">Line 92</a>: <code>pytest.raises(ForgeError, match=&#39;petg|PETG&#39;)</code></li></ul>
-<h3>Direct assertion expressions</h3><ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0/tests/integration/forge/test_component_presentation_native.py#L94">Line 94</a>: <code>backend.measure() == ()</code></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0/tests/integration/forge/test_component_presentation_native.py#L95">Line 95</a>: <code>backend.last_commands == ()</code></li></ul>
+<h3>Other explicit checks</h3><ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c63d4242e59439a083ebd3fb648fb578d1390be4/tests/integration/forge/test_component_presentation_native.py#L92">Line 92</a>: <code>pytest.raises(ForgeError, match=&#39;petg|PETG&#39;)</code></li></ul>
+<h3>Direct assertion expressions</h3><ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c63d4242e59439a083ebd3fb648fb578d1390be4/tests/integration/forge/test_component_presentation_native.py#L94">Line 94</a>: <code>backend.measure() == ()</code></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c63d4242e59439a083ebd3fb648fb578d1390be4/tests/integration/forge/test_component_presentation_native.py#L95">Line 95</a>: <code>backend.last_commands == ()</code></li></ul>
 <details class="forge-record"><summary>VER-PRES-COMPONENT-CONFLICT — Execute two independent components with case-insensitive conflicting material densities.</summary><ul><li>ForgeError names the conflict, measure is empty and no backend geometry command is recorded.</li></ul></details>
 
 
 
   
   
-    
-  
 
 <h3>Observed execution</h3>
-<ul><li><code>tests/integration/forge/test_component_presentation_native.py::test_component_material_conflict_before_native_edits</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ee59001423c8d385e40e33a90fedcde33b41d64d/step0107/native-workers/worker-1/tests/backend.xml">Report</a>
-
- · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ee59001423c8d385e40e33a90fedcde33b41d64d/step0107/examples/component_material_conflict/session.json">Wire trace</a>
-
-</li></ul>
-
+<p>No matching observed cases for this source revision and test identity.</p>
 </section>
 
 <section>
 <h2>test_component_copy_default_override</h2>
-<p>forge · primary · documented · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0/tests/integration/forge/test_component_presentation_native.py#L99">Source</a></p>
+<p>forge · primary · documented · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c63d4242e59439a083ebd3fb648fb578d1390be4/tests/integration/forge/test_component_presentation_native.py#L99">Source</a></p>
 <p><a href="../../tests/#test-pres-component-copy">TEST-PRES-COMPONENT-COPY</a></p>
 <pre>Given: A body with explicit material/color and its independent copy.
 When: Apply component defaults and a different physical material to the copy.
@@ -1621,52 +1638,38 @@ Then: Both explicit colors survive and the copy has the requested density.</pre>
 <p>Arguments: native_case, forge_session, native_query</p>
 <details><summary>Decorators</summary><pre>pytest.mark.verifies(&#39;VER-PRES-COMPONENT-COPY&#39;, id=&#39;TEST-PRES-COMPONENT-COPY&#39;)</pre></details>
 
-<h3>Direct assertion expressions</h3><ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0/tests/integration/forge/test_component_presentation_native.py#L127">Line 127</a>: <code>set(bodies) == {&#39;Seed&#39;, &#39;Copied&#39;}</code></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0/tests/integration/forge/test_component_presentation_native.py#L133">Line 133</a>: <code>body[&#39;volume_mm3&#39;] == pytest.approx(500)</code></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0/tests/integration/forge/test_component_presentation_native.py#L134">Line 134</a>: <code>body[&#39;material&#39;] == material</code></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0/tests/integration/forge/test_component_presentation_native.py#L135">Line 135</a>: <code>body[&#39;mass_kg&#39;] == pytest.approx(500 * density / 1000000.0)</code></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0/tests/integration/forge/test_component_presentation_native.py#L137">Line 137</a>: <code>look[&#39;body&#39;][&#39;appearance&#39;][&#39;color&#39;].upper() == &#39;#112233&#39;</code></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0/tests/integration/forge/test_component_presentation_native.py#L138">Line 138</a>: <code>len(backend.measure()) == 2</code></li></ul>
+<h3>Direct assertion expressions</h3><ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c63d4242e59439a083ebd3fb648fb578d1390be4/tests/integration/forge/test_component_presentation_native.py#L127">Line 127</a>: <code>set(bodies) == {&#39;Seed&#39;, &#39;Copied&#39;}</code></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c63d4242e59439a083ebd3fb648fb578d1390be4/tests/integration/forge/test_component_presentation_native.py#L133">Line 133</a>: <code>body[&#39;volume_mm3&#39;] == pytest.approx(500)</code></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c63d4242e59439a083ebd3fb648fb578d1390be4/tests/integration/forge/test_component_presentation_native.py#L134">Line 134</a>: <code>body[&#39;material&#39;] == material</code></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c63d4242e59439a083ebd3fb648fb578d1390be4/tests/integration/forge/test_component_presentation_native.py#L135">Line 135</a>: <code>body[&#39;mass_kg&#39;] == pytest.approx(500 * density / 1000000.0)</code></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c63d4242e59439a083ebd3fb648fb578d1390be4/tests/integration/forge/test_component_presentation_native.py#L137">Line 137</a>: <code>look[&#39;body&#39;][&#39;appearance&#39;][&#39;color&#39;].upper() == &#39;#112233&#39;</code></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c63d4242e59439a083ebd3fb648fb578d1390be4/tests/integration/forge/test_component_presentation_native.py#L138">Line 138</a>: <code>len(backend.measure()) == 2</code></li></ul>
 <details class="forge-record"><summary>VER-PRES-COMPONENT-COPY — Copy an explicitly annotated body within component defaults and override only its material.</summary><ul><li>Exactly Seed and Copied exist with equal 500 mm3 volumes, distinct requested density/material and common explicit RGB.</li></ul></details>
 
 
 
   
   
-    
-  
 
 <h3>Observed execution</h3>
-<ul><li><code>tests/integration/forge/test_component_presentation_native.py::test_component_copy_default_override</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ee59001423c8d385e40e33a90fedcde33b41d64d/step0107/native-workers/worker-1/tests/backend.xml">Report</a>
-
- · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ee59001423c8d385e40e33a90fedcde33b41d64d/step0107/examples/component_presentation_copy/session.json">Wire trace</a>
-
-</li></ul>
-
+<p>No matching observed cases for this source revision and test identity.</p>
 </section>
 
 <section>
 <h2>test_existing_document_material_conflict</h2>
-<p>forge · primary · documented · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0/tests/integration/forge/test_component_presentation_native.py#L142">Source</a></p>
+<p>forge · primary · documented · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c63d4242e59439a083ebd3fb648fb578d1390be4/tests/integration/forge/test_component_presentation_native.py#L142">Source</a></p>
 <p><a href="../../tests/#test-pres-existing-conflict">TEST-PRES-EXISTING-CONFLICT</a></p>
 <pre>Given: A native user material and a native built-in material.
 When: Author incompatible or reserved-name definitions in the same document.
 Then: Reject before geometry and preserve the original definitions.</pre>
 <p>Arguments: native_case, forge_session, native_query</p>
 <details><summary>Decorators</summary><pre>pytest.mark.verifies(&#39;VER-PRES-EXISTING-CONFLICT&#39;, id=&#39;TEST-PRES-EXISTING-CONFLICT&#39;)</pre></details>
-<h3>Other explicit checks</h3><ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0/tests/integration/forge/test_component_presentation_native.py#L167">Line 167</a>: <code>pytest.raises(ForgeError)</code></li></ul>
-<h3>Direct assertion expressions</h3><ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0/tests/integration/forge/test_component_presentation_native.py#L165">Line 165</a>: <code>original.get(&#39;user&#39;, False) is user</code></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0/tests/integration/forge/test_component_presentation_native.py#L169">Line 169</a>: <code>caught.value.code == &#39;MATERIAL_CONFLICT&#39;</code></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0/tests/integration/forge/test_component_presentation_native.py#L170">Line 170</a>: <code>backend.measure() == ()</code></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0/tests/integration/forge/test_component_presentation_native.py#L171">Line 171</a>: <code>[item.to_dict()[&#39;command&#39;] for item in backend.last_commands] == [&#39;material.list&#39;, &#39;material.inspect&#39;]</code></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0/tests/integration/forge/test_component_presentation_native.py#L175">Line 175</a>: <code>native_query(backend, &#39;material.inspect&#39;, {&#39;material&#39;: name}) == original</code></li></ul>
+<h3>Other explicit checks</h3><ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c63d4242e59439a083ebd3fb648fb578d1390be4/tests/integration/forge/test_component_presentation_native.py#L167">Line 167</a>: <code>pytest.raises(ForgeError)</code></li></ul>
+<h3>Direct assertion expressions</h3><ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c63d4242e59439a083ebd3fb648fb578d1390be4/tests/integration/forge/test_component_presentation_native.py#L165">Line 165</a>: <code>original.get(&#39;user&#39;, False) is user</code></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c63d4242e59439a083ebd3fb648fb578d1390be4/tests/integration/forge/test_component_presentation_native.py#L169">Line 169</a>: <code>caught.value.code == &#39;MATERIAL_CONFLICT&#39;</code></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c63d4242e59439a083ebd3fb648fb578d1390be4/tests/integration/forge/test_component_presentation_native.py#L170">Line 170</a>: <code>backend.measure() == ()</code></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c63d4242e59439a083ebd3fb648fb578d1390be4/tests/integration/forge/test_component_presentation_native.py#L171">Line 171</a>: <code>[item.to_dict()[&#39;command&#39;] for item in backend.last_commands] == [&#39;material.list&#39;, &#39;material.inspect&#39;]</code></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c63d4242e59439a083ebd3fb648fb578d1390be4/tests/integration/forge/test_component_presentation_native.py#L175">Line 175</a>: <code>native_query(backend, &#39;material.inspect&#39;, {&#39;material&#39;: name}) == original</code></li></ul>
 <details class="forge-record"><summary>VER-PRES-EXISTING-CONFLICT — Attempt to assign an authored material colliding with an existing incompatible or built-in native material.</summary><ul><li>Reject before native geometry edits; do not silently reuse the incompatible definition.</li></ul></details>
 
 
 
   
   
-    
-  
 
 <h3>Observed execution</h3>
-<ul><li><code>tests/integration/forge/test_component_presentation_native.py::test_existing_document_material_conflict</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ee59001423c8d385e40e33a90fedcde33b41d64d/step0107/native-workers/worker-1/tests/backend.xml">Report</a>
-
- · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ee59001423c8d385e40e33a90fedcde33b41d64d/step0107/examples/existing_material_conflict_builtin/session.json">Wire trace</a> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ee59001423c8d385e40e33a90fedcde33b41d64d/step0107/examples/existing_material_conflict_user/session.json">Wire trace</a>
-
-</li></ul>
-
+<p>No matching observed cases for this source revision and test identity.</p>
 </section>
 
 
@@ -1785,7 +1788,7 @@ Then: Reject before geometry and preserve the original definitions.</pre>
     </div>
   </dialog>
     <script defer src="/lib.py.cad.cbpf/js/main.min.40434b07eab5db30ae4e4949dcb5d12798407999e73cb86ef67c2f4ce4849a2e.js" integrity="sha256-QENLB&#43;q12zCuTklJ3LXRJ5hAeZnnPLhu9nwvTOSEmi4="></script>
-<script defer src="/lib.py.cad.cbpf/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/en.search.min.6b156b206a0b18d74f7e127e9f129049601a2251339090e1c930deaba734cbc4.js" integrity="sha256-axVrIGoLGNdPfhJ&#43;nxKQSWAaIlEzkJDhyTDeq6c0y8Q="></script>
+<script defer src="/lib.py.cad.cbpf/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/en.search.min.239b726815dc5ac6343c577b129ceb8d80d9b62e16d6601ccecacd56a0d16437.js" integrity="sha256-I5tyaBXcWsY0PFd7EpzrjYDZti4W1mAczsrNVqDRZDc="></script>
     <script defer src="/lib.py.cad.cbpf/en.search-dialog.min.fda123910557b5b3a328696105af51f85abc3cfc6784387c49b11b5b857b256f.js" integrity="sha256-/aEjkQVXtbOjKGlhBa9R&#43;Fq8PPxnhDh8SbEbW4V7JW8="></script>
   </body>
 </html>

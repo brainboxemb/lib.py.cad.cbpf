@@ -9,26 +9,28 @@
 <link rel="apple-touch-icon" href="/lib.py.cad.cbpf/apple-touch-icon.png" sizes="180x180" />
 <link fetchpriority="low" href="/lib.py.cad.cbpf/site.webmanifest" rel="manifest" />
 <title>tests/unit/backend/test_shell_binding.py – CBPF</title>
-  <meta name="description" content="Source-only developer context — bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0 (step0107). Declarations are not test results.
-Stale source: the current lane is 17936c5877816ddb1434a2fe4df329497fb33b91. Read the current source before making a change.
-Published qualification baseline — step0107 · bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0. Same source revision; individual results still require matching test identity. Manifest · Observed verification · Selective test evidence index.
+  <meta name="description" content="Source-only developer context — c63d4242e59439a083ebd3fb648fb578d1390be4 (step0107). Declarations are not test results.
+Published qualification baseline — step0107 · bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0. Historical evidence only; not qualification of the developer source above. Manifest · Observed verification · Selective test evidence index.
 Test catalog
 Authoritative test module
 Backend-only lowering of symbolic shell thickness and native face binding.
-Static source definitions only; fixtures, helper assertions, generated cases and runtime results require inspection of the original source or reports." /><link rel="canonical" href="https://brainboxemb.github.io/lib.py.cad.cbpf/dev/developer/test-modules/tests-unit-backend-test-shell-binding-py/" itemprop="url" />
+Static source definitions only; fixtures, helper assertions, generated cases and runtime results require inspection of the original source or reports.
+test_shell_binds_symbolic_thickness unit.backend · source · documented · Source
+TEST-SC-SHELL-WIRE-BINDING
+Preserve native wall expression when binding selected face identities. Given: Neutral ShellIR with a named wall parameter and two cardinal openings. When: The adapter translates and binds the actual body and face names. Then: The native command uses the parameter name instead of its literal value. Decorators pytest.mark.verifies(&#39;VER-SC-SHELL-WIRE-BINDING&#39;, id=&#39;TEST-SC-SHELL-WIRE-BINDING&#39;) Direct assertion expressions Line 33: isinstance(command, ShellCommand) Line 35: bound.to_dict() == {&#39;command&#39;: &#39;solid.shell&#39;, &#39;params&#39;: {&#39;body&#39;: &#39;Tray&#39;, &#39;faces&#39;: [&#39;top&#39;, &#39;bottom&#39;], &#39;thickness&#39;: &#39;wall_mm&#39;, &#39;direction&#39;: &#39;inside&#39;, &#39;tangent_chain&#39;: False}} VER-SC-SHELL-WIRE-BINDING — Serialize the bound shell command. Exact native command, body and two face names match independently specified values. Thickness is the named parameter, direction is inside and tangent chain is false. Observed execution No matching observed cases for this source revision and test identity." /><link rel="canonical" href="https://brainboxemb.github.io/lib.py.cad.cbpf/dev/developer/test-modules/tests-unit-backend-test-shell-binding-py/" itemprop="url" />
 
 <meta property="og:title" content="tests/unit/backend/test_shell_binding.py">
 <meta
   property="og:description"
   content="
     
-      Source-only developer context — bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0 (step0107). Declarations are not test results.
-Stale source: the current lane is 17936c5877816ddb1434a2fe4df329497fb33b91. Read the current source before making a change.
+      Source-only developer context — c63d4242e59439a083ebd3fb648fb578d1390be4 (step0107). Declarations are not test results.
+
 
 
 
 Published qualification baseline — step0107 · bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0.
-Same source revision; individual results still require matching test identity.
+Historical evidence only; not qualification of the developer source above.
 Manifest · Observed verification · Selective test evidence index.
 
 
@@ -37,6 +39,30 @@ Test catalog
 Authoritative test module
 Backend-only lowering of symbolic shell thickness and native face binding.
 Static source definitions only; fixtures, helper assertions, generated cases and runtime results require inspection of the original source or reports.
+
+
+test_shell_binds_symbolic_thickness
+unit.backend · source · documented · Source
+TEST-SC-SHELL-WIRE-BINDING
+Preserve native wall expression when binding selected face identities.
+
+Given: Neutral ShellIR with a named wall parameter and two cardinal openings.
+When: The adapter translates and binds the actual body and face names.
+Then: The native command uses the parameter name instead of its literal value.
+
+Decoratorspytest.mark.verifies(&#39;VER-SC-SHELL-WIRE-BINDING&#39;, id=&#39;TEST-SC-SHELL-WIRE-BINDING&#39;)
+
+Direct assertion expressionsLine 33: isinstance(command, ShellCommand)Line 35: bound.to_dict() == {&#39;command&#39;: &#39;solid.shell&#39;, &#39;params&#39;: {&#39;body&#39;: &#39;Tray&#39;, &#39;faces&#39;: [&#39;top&#39;, &#39;bottom&#39;], &#39;thickness&#39;: &#39;wall_mm&#39;, &#39;direction&#39;: &#39;inside&#39;, &#39;tangent_chain&#39;: False}}
+VER-SC-SHELL-WIRE-BINDING — Serialize the bound shell command.Exact native command, body and two face names match independently specified values.Thickness is the named parameter, direction is inside and tangent chain is false.
+
+
+
+  
+  
+
+Observed execution
+No matching observed cases for this source revision and test identity.
+
     
   ">
 <meta
@@ -50,23 +76,27 @@ Static source definitions only; fixtures, helper assertions, generated cases and
 
 
 	<meta itemprop="name" content="tests/unit/backend/test_shell_binding.py">
-	<meta itemprop="description" content="Source-only developer context — bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0 (step0107). Declarations are not test results.
-Stale source: the current lane is 17936c5877816ddb1434a2fe4df329497fb33b91. Read the current source before making a change.
-Published qualification baseline — step0107 · bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0. Same source revision; individual results still require matching test identity. Manifest · Observed verification · Selective test evidence index.
+	<meta itemprop="description" content="Source-only developer context — c63d4242e59439a083ebd3fb648fb578d1390be4 (step0107). Declarations are not test results.
+Published qualification baseline — step0107 · bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0. Historical evidence only; not qualification of the developer source above. Manifest · Observed verification · Selective test evidence index.
 Test catalog
 Authoritative test module
 Backend-only lowering of symbolic shell thickness and native face binding.
-Static source definitions only; fixtures, helper assertions, generated cases and runtime results require inspection of the original source or reports.">
-	<meta itemprop="wordCount" content="628">
+Static source definitions only; fixtures, helper assertions, generated cases and runtime results require inspection of the original source or reports.
+test_shell_binds_symbolic_thickness unit.backend · source · documented · Source
+TEST-SC-SHELL-WIRE-BINDING
+Preserve native wall expression when binding selected face identities. Given: Neutral ShellIR with a named wall parameter and two cardinal openings. When: The adapter translates and binds the actual body and face names. Then: The native command uses the parameter name instead of its literal value. Decorators pytest.mark.verifies(&#39;VER-SC-SHELL-WIRE-BINDING&#39;, id=&#39;TEST-SC-SHELL-WIRE-BINDING&#39;) Direct assertion expressions Line 33: isinstance(command, ShellCommand) Line 35: bound.to_dict() == {&#39;command&#39;: &#39;solid.shell&#39;, &#39;params&#39;: {&#39;body&#39;: &#39;Tray&#39;, &#39;faces&#39;: [&#39;top&#39;, &#39;bottom&#39;], &#39;thickness&#39;: &#39;wall_mm&#39;, &#39;direction&#39;: &#39;inside&#39;, &#39;tangent_chain&#39;: False}} VER-SC-SHELL-WIRE-BINDING — Serialize the bound shell command. Exact native command, body and two face names match independently specified values. Thickness is the named parameter, direction is inside and tangent chain is false. Observed execution No matching observed cases for this source revision and test identity.">
+	<meta itemprop="wordCount" content="627">
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="tests/unit/backend/test_shell_binding.py">
-	<meta name="twitter:description" content="Source-only developer context — bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0 (step0107). Declarations are not test results.
-Stale source: the current lane is 17936c5877816ddb1434a2fe4df329497fb33b91. Read the current source before making a change.
-Published qualification baseline — step0107 · bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0. Same source revision; individual results still require matching test identity. Manifest · Observed verification · Selective test evidence index.
+	<meta name="twitter:description" content="Source-only developer context — c63d4242e59439a083ebd3fb648fb578d1390be4 (step0107). Declarations are not test results.
+Published qualification baseline — step0107 · bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0. Historical evidence only; not qualification of the developer source above. Manifest · Observed verification · Selective test evidence index.
 Test catalog
 Authoritative test module
 Backend-only lowering of symbolic shell thickness and native face binding.
-Static source definitions only; fixtures, helper assertions, generated cases and runtime results require inspection of the original source or reports.">
+Static source definitions only; fixtures, helper assertions, generated cases and runtime results require inspection of the original source or reports.
+test_shell_binds_symbolic_thickness unit.backend · source · documented · Source
+TEST-SC-SHELL-WIRE-BINDING
+Preserve native wall expression when binding selected face identities. Given: Neutral ShellIR with a named wall parameter and two cardinal openings. When: The adapter translates and binds the actual body and face names. Then: The native command uses the parameter name instead of its literal value. Decorators pytest.mark.verifies(&#39;VER-SC-SHELL-WIRE-BINDING&#39;, id=&#39;TEST-SC-SHELL-WIRE-BINDING&#39;) Direct assertion expressions Line 33: isinstance(command, ShellCommand) Line 35: bound.to_dict() == {&#39;command&#39;: &#39;solid.shell&#39;, &#39;params&#39;: {&#39;body&#39;: &#39;Tray&#39;, &#39;faces&#39;: [&#39;top&#39;, &#39;bottom&#39;], &#39;thickness&#39;: &#39;wall_mm&#39;, &#39;direction&#39;: &#39;inside&#39;, &#39;tangent_chain&#39;: False}} VER-SC-SHELL-WIRE-BINDING — Serialize the bound shell command. Exact native command, body and two face names match independently specified values. Thickness is the named parameter, direction is inside and tangent chain is false. Observed execution No matching observed cases for this source revision and test identity.">
 
     <link rel="preload" href="/lib.py.cad.cbpf/css/compiled/main.min.e7254c4c7bdb5dc78f04bda93c50a415b87e56653403b18a2ce7211b0df20d8c.css" as="style" integrity="sha256-5yVMTHvbXcePBL2pPFCkFbh&#43;VmU0A7GKLOchGw3yDYw=" />
     <link href="/lib.py.cad.cbpf/css/compiled/main.min.e7254c4c7bdb5dc78f04bda93c50a415b87e56653403b18a2ce7211b0df20d8c.css" rel="stylesheet" integrity="sha256-5yVMTHvbXcePBL2pPFCkFbh&#43;VmU0A7GKLOchGw3yDYw=" />
@@ -1537,25 +1567,25 @@ Static source definitions only; fixtures, helper assertions, generated cases and
 
 
 
-<p><strong>Source-only developer context</strong> — <code>bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0</code> (step0107). Declarations are not test results.</p>
-<p><strong>Stale source:</strong> the current lane is <code>17936c5877816ddb1434a2fe4df329497fb33b91</code>. Read the current source before making a change.</p>
+<p><strong>Source-only developer context</strong> — <code>c63d4242e59439a083ebd3fb648fb578d1390be4</code> (step0107). Declarations are not test results.</p>
+
 
 
 
 <p><strong>Published qualification baseline</strong> — step0107 · <code>bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0</code>.
-Same source revision; individual results still require matching test identity.
-<a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ee59001423c8d385e40e33a90fedcde33b41d64d/step0107/manifest.json">Manifest</a> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ee59001423c8d385e40e33a90fedcde33b41d64d/step0107/tests/verification.json">Observed verification</a> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ee59001423c8d385e40e33a90fedcde33b41d64d/agent/evidence/index.json">Selective test evidence index</a>.</p>
+Historical evidence only; not qualification of the developer source above.
+<a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/999014ffad5b0ea9a4a5149a7ba23c4527c96732/step0107/manifest.json">Manifest</a> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/999014ffad5b0ea9a4a5149a7ba23c4527c96732/step0107/tests/verification.json">Observed verification</a> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/999014ffad5b0ea9a4a5149a7ba23c4527c96732/agent/evidence/index.json">Selective test evidence index</a>.</p>
 
 
 <p><a href="../../tests/">Test catalog</a></p>
 
-<p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0/tests/unit/backend/test_shell_binding.py">Authoritative test module</a></p>
+<p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c63d4242e59439a083ebd3fb648fb578d1390be4/tests/unit/backend/test_shell_binding.py">Authoritative test module</a></p>
 <p>Backend-only lowering of symbolic shell thickness and native face binding.</p>
 <p>Static source definitions only; fixtures, helper assertions, generated cases and runtime results require inspection of the original source or reports.</p>
 
 <section>
 <h2>test_shell_binds_symbolic_thickness</h2>
-<p>unit.backend · source · documented · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0/tests/unit/backend/test_shell_binding.py#L18">Source</a></p>
+<p>unit.backend · source · documented · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c63d4242e59439a083ebd3fb648fb578d1390be4/tests/unit/backend/test_shell_binding.py#L18">Source</a></p>
 <p><a href="../../tests/#test-sc-shell-wire-binding">TEST-SC-SHELL-WIRE-BINDING</a></p>
 <pre>Preserve native wall expression when binding selected face identities.
 
@@ -1565,28 +1595,21 @@ Then: The native command uses the parameter name instead of its literal value.</
 
 <details><summary>Decorators</summary><pre>pytest.mark.verifies(&#39;VER-SC-SHELL-WIRE-BINDING&#39;, id=&#39;TEST-SC-SHELL-WIRE-BINDING&#39;)</pre></details>
 
-<h3>Direct assertion expressions</h3><ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0/tests/unit/backend/test_shell_binding.py#L33">Line 33</a>: <code>isinstance(command, ShellCommand)</code></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0/tests/unit/backend/test_shell_binding.py#L35">Line 35</a>: <code>bound.to_dict() == {&#39;command&#39;: &#39;solid.shell&#39;, &#39;params&#39;: {&#39;body&#39;: &#39;Tray&#39;, &#39;faces&#39;: [&#39;top&#39;, &#39;bottom&#39;], &#39;thickness&#39;: &#39;wall_mm&#39;, &#39;direction&#39;: &#39;inside&#39;, &#39;tangent_chain&#39;: False}}</code></li></ul>
+<h3>Direct assertion expressions</h3><ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c63d4242e59439a083ebd3fb648fb578d1390be4/tests/unit/backend/test_shell_binding.py#L33">Line 33</a>: <code>isinstance(command, ShellCommand)</code></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c63d4242e59439a083ebd3fb648fb578d1390be4/tests/unit/backend/test_shell_binding.py#L35">Line 35</a>: <code>bound.to_dict() == {&#39;command&#39;: &#39;solid.shell&#39;, &#39;params&#39;: {&#39;body&#39;: &#39;Tray&#39;, &#39;faces&#39;: [&#39;top&#39;, &#39;bottom&#39;], &#39;thickness&#39;: &#39;wall_mm&#39;, &#39;direction&#39;: &#39;inside&#39;, &#39;tangent_chain&#39;: False}}</code></li></ul>
 <details class="forge-record"><summary>VER-SC-SHELL-WIRE-BINDING — Serialize the bound shell command.</summary><ul><li>Exact native command, body and two face names match independently specified values.</li><li>Thickness is the named parameter, direction is inside and tangent chain is false.</li></ul></details>
 
 
 
   
   
-    
-  
 
 <h3>Observed execution</h3>
-<ul><li><code>tests/unit/backend/test_shell_binding.py::test_shell_binds_symbolic_thickness</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ee59001423c8d385e40e33a90fedcde33b41d64d/step0107/tests/unit.xml">Report</a>
-
-
-
-</li></ul>
-
+<p>No matching observed cases for this source revision and test identity.</p>
 </section>
 
 <section>
 <h2>test_shell_rejects_missing_or_duplicate_bound_faces</h2>
-<p>unit.backend · source · documented · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0/tests/unit/backend/test_shell_binding.py#L49">Source</a></p>
+<p>unit.backend · source · documented · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c63d4242e59439a083ebd3fb648fb578d1390be4/tests/unit/backend/test_shell_binding.py#L49">Source</a></p>
 <p><a href="../../tests/#test-sc-shell-invalid-faces">TEST-SC-SHELL-INVALID-FACES</a></p>
 <pre>Given: A shell intent with two distinct openings.
 When: Bind missing, incomplete or duplicate native face names.
@@ -1594,7 +1617,7 @@ Then: Reject the invalid binding before native command serialization.</pre>
 <p>Arguments: names</p>
 <details><summary>Decorators</summary><pre>pytest.mark.parametrize(&#39;names&#39;, [(), (&#39;top&#39;,), (&#39;top&#39;, &#39;top&#39;)])
 pytest.mark.verifies(&#39;VER-SC-SHELL-INVALID-BINDINGS&#39;, id=&#39;TEST-SC-SHELL-INVALID-FACES&#39;)</pre></details>
-<h3>Other explicit checks</h3><ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0/tests/unit/backend/test_shell_binding.py#L56">Line 56</a>: <code>pytest.raises(ValueError, match=&#39;distinct exact shell faces&#39;)</code></li></ul>
+<h3>Other explicit checks</h3><ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c63d4242e59439a083ebd3fb648fb578d1390be4/tests/unit/backend/test_shell_binding.py#L56">Line 56</a>: <code>pytest.raises(ValueError, match=&#39;distinct exact shell faces&#39;)</code></li></ul>
 <p>No direct assert expressions found; check helper calls and exception contexts.</p>
 <details class="forge-record"><summary>VER-SC-SHELL-INVALID-BINDINGS — Bind incomplete or duplicate identities and attempt serialization without a required binding.</summary><ul><li>All invalid bindings raise ValueError before execution.</li></ul></details>
 
@@ -1602,36 +1625,21 @@ pytest.mark.verifies(&#39;VER-SC-SHELL-INVALID-BINDINGS&#39;, id=&#39;TEST-SC-SH
 
   
   
-    
-  
 
 <h3>Observed execution</h3>
-<ul><li><code>tests/unit/backend/test_shell_binding.py::test_shell_rejects_missing_or_duplicate_bound_faces[names0]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ee59001423c8d385e40e33a90fedcde33b41d64d/step0107/tests/unit.xml">Report</a>
-
-
-
-</li><li><code>tests/unit/backend/test_shell_binding.py::test_shell_rejects_missing_or_duplicate_bound_faces[names1]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ee59001423c8d385e40e33a90fedcde33b41d64d/step0107/tests/unit.xml">Report</a>
-
-
-
-</li><li><code>tests/unit/backend/test_shell_binding.py::test_shell_rejects_missing_or_duplicate_bound_faces[names2]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ee59001423c8d385e40e33a90fedcde33b41d64d/step0107/tests/unit.xml">Report</a>
-
-
-
-</li></ul>
-
+<p>No matching observed cases for this source revision and test identity.</p>
 </section>
 
 <section>
 <h2>test_shell_requires_target_and_exact_face_bindings</h2>
-<p>unit.backend · source · documented · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0/tests/unit/backend/test_shell_binding.py#L64">Source</a></p>
+<p>unit.backend · source · documented · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c63d4242e59439a083ebd3fb648fb578d1390be4/tests/unit/backend/test_shell_binding.py#L64">Source</a></p>
 <p><a href="../../tests/#test-sc-shell-incomplete-binding">TEST-SC-SHELL-INCOMPLETE-BINDING</a></p>
 <pre>Given: A shell command with one neutral opening.
 When: Serialize without target or without exact face name.
 Then: Reject incomplete native binding.</pre>
 
 <details><summary>Decorators</summary><pre>pytest.mark.verifies(&#39;VER-SC-SHELL-INVALID-BINDINGS&#39;, id=&#39;TEST-SC-SHELL-INCOMPLETE-BINDING&#39;)</pre></details>
-<h3>Other explicit checks</h3><ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0/tests/unit/backend/test_shell_binding.py#L71">Line 71</a>: <code>pytest.raises(ValueError, match=&#39;Expected one shell target&#39;)</code></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0/tests/unit/backend/test_shell_binding.py#L73">Line 73</a>: <code>pytest.raises(ValueError, match=&#39;Missing shell body or face bindings&#39;)</code></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0/tests/unit/backend/test_shell_binding.py#L75">Line 75</a>: <code>pytest.raises(ValueError, match=&#39;Missing shell body or face bindings&#39;)</code></li></ul>
+<h3>Other explicit checks</h3><ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c63d4242e59439a083ebd3fb648fb578d1390be4/tests/unit/backend/test_shell_binding.py#L71">Line 71</a>: <code>pytest.raises(ValueError, match=&#39;Expected one shell target&#39;)</code></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c63d4242e59439a083ebd3fb648fb578d1390be4/tests/unit/backend/test_shell_binding.py#L73">Line 73</a>: <code>pytest.raises(ValueError, match=&#39;Missing shell body or face bindings&#39;)</code></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c63d4242e59439a083ebd3fb648fb578d1390be4/tests/unit/backend/test_shell_binding.py#L75">Line 75</a>: <code>pytest.raises(ValueError, match=&#39;Missing shell body or face bindings&#39;)</code></li></ul>
 <p>No direct assert expressions found; check helper calls and exception contexts.</p>
 <details class="forge-record"><summary>VER-SC-SHELL-INVALID-BINDINGS — Bind incomplete or duplicate identities and attempt serialization without a required binding.</summary><ul><li>All invalid bindings raise ValueError before execution.</li></ul></details>
 
@@ -1639,58 +1647,44 @@ Then: Reject incomplete native binding.</pre>
 
   
   
-    
-  
 
 <h3>Observed execution</h3>
-<ul><li><code>tests/unit/backend/test_shell_binding.py::test_shell_requires_target_and_exact_face_bindings</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ee59001423c8d385e40e33a90fedcde33b41d64d/step0107/tests/unit.xml">Report</a>
-
-
-
-</li></ul>
-
+<p>No matching observed cases for this source revision and test identity.</p>
 </section>
 
 <section>
 <h2>test_shell_lineage_distinguishes_floor_rim_and_stale_faces</h2>
-<p>unit.backend · source · documented · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0/tests/unit/backend/test_shell_binding.py#L80">Source</a></p>
+<p>unit.backend · source · documented · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c63d4242e59439a083ebd3fb648fb578d1390be4/tests/unit/backend/test_shell_binding.py#L80">Source</a></p>
 <p><a href="../../tests/#test-sc-shell-lineage">TEST-SC-SHELL-LINEAGE</a></p>
 <pre>Given: Exact source and generated planes with a distractor parallel plane.
 When: Bind shell-relative selectors using observed feature and plane identity.
 Then: Removed, ambiguous and subsequently missing identities fail closed.</pre>
 
 <details><summary>Decorators</summary><pre>pytest.mark.verifies(&#39;VER-SC-SHELL-LINEAGE&#39;, id=&#39;TEST-SC-SHELL-LINEAGE&#39;)</pre></details>
-<h3>Other explicit checks</h3><ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0/tests/unit/backend/test_shell_binding.py#L115">Line 115</a>: <code>pytest.raises(ForgeError)</code></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0/tests/unit/backend/test_shell_binding.py#L120">Line 120</a>: <code>pytest.raises(ForgeError)</code></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0/tests/unit/backend/test_shell_binding.py#L128">Line 128</a>: <code>pytest.raises(ForgeError)</code></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0/tests/unit/backend/test_shell_binding.py#L133">Line 133</a>: <code>pytest.raises(ForgeError)</code></li></ul>
-<h3>Direct assertion expressions</h3><ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0/tests/unit/backend/test_shell_binding.py#L111">Line 111</a>: <code>shell_face_name(reference, names) == expected</code></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0/tests/unit/backend/test_shell_binding.py#L113">Line 113</a>: <code>bound.name == expected</code></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0/tests/unit/backend/test_shell_binding.py#L117">Line 117</a>: <code>caught.value.code == &#39;FACE_NOT_FOUND&#39;</code></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0/tests/unit/backend/test_shell_binding.py#L122">Line 122</a>: <code>caught.value.code == &#39;FACE_NOT_FOUND&#39;</code></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0/tests/unit/backend/test_shell_binding.py#L126">Line 126</a>: <code>bound.name == survivor[&#39;name&#39;]</code></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0/tests/unit/backend/test_shell_binding.py#L130">Line 130</a>: <code>caught.value.code == &#39;AMBIGUOUS_FACE&#39;</code></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0/tests/unit/backend/test_shell_binding.py#L135">Line 135</a>: <code>caught.value.code == &#39;AMBIGUOUS_FACE&#39;</code></li></ul>
+<h3>Other explicit checks</h3><ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c63d4242e59439a083ebd3fb648fb578d1390be4/tests/unit/backend/test_shell_binding.py#L115">Line 115</a>: <code>pytest.raises(ForgeError)</code></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c63d4242e59439a083ebd3fb648fb578d1390be4/tests/unit/backend/test_shell_binding.py#L120">Line 120</a>: <code>pytest.raises(ForgeError)</code></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c63d4242e59439a083ebd3fb648fb578d1390be4/tests/unit/backend/test_shell_binding.py#L128">Line 128</a>: <code>pytest.raises(ForgeError)</code></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c63d4242e59439a083ebd3fb648fb578d1390be4/tests/unit/backend/test_shell_binding.py#L133">Line 133</a>: <code>pytest.raises(ForgeError)</code></li></ul>
+<h3>Direct assertion expressions</h3><ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c63d4242e59439a083ebd3fb648fb578d1390be4/tests/unit/backend/test_shell_binding.py#L111">Line 111</a>: <code>shell_face_name(reference, names) == expected</code></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c63d4242e59439a083ebd3fb648fb578d1390be4/tests/unit/backend/test_shell_binding.py#L113">Line 113</a>: <code>bound.name == expected</code></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c63d4242e59439a083ebd3fb648fb578d1390be4/tests/unit/backend/test_shell_binding.py#L117">Line 117</a>: <code>caught.value.code == &#39;FACE_NOT_FOUND&#39;</code></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c63d4242e59439a083ebd3fb648fb578d1390be4/tests/unit/backend/test_shell_binding.py#L122">Line 122</a>: <code>caught.value.code == &#39;FACE_NOT_FOUND&#39;</code></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c63d4242e59439a083ebd3fb648fb578d1390be4/tests/unit/backend/test_shell_binding.py#L126">Line 126</a>: <code>bound.name == survivor[&#39;name&#39;]</code></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c63d4242e59439a083ebd3fb648fb578d1390be4/tests/unit/backend/test_shell_binding.py#L130">Line 130</a>: <code>caught.value.code == &#39;AMBIGUOUS_FACE&#39;</code></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c63d4242e59439a083ebd3fb648fb578d1390be4/tests/unit/backend/test_shell_binding.py#L135">Line 135</a>: <code>caught.value.code == &#39;AMBIGUOUS_FACE&#39;</code></li></ul>
 <details class="forge-record"><summary>VER-SC-SHELL-LINEAGE — Resolve exact source and generated faces in controlled native responses.</summary><ul><li>Inner floor, exterior and rim names match independent expected identities.</li><li>Missing, stale, split or ambiguous lineage is rejected and an unrelated plane is not selected.</li></ul></details>
 
 
 
   
   
-    
-  
 
 <h3>Observed execution</h3>
-<ul><li><code>tests/unit/backend/test_shell_binding.py::test_shell_lineage_distinguishes_floor_rim_and_stale_faces</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ee59001423c8d385e40e33a90fedcde33b41d64d/step0107/tests/unit.xml">Report</a>
-
-
-
-</li></ul>
-
+<p>No matching observed cases for this source revision and test identity.</p>
 </section>
 
 <section>
 <h2>test_shell_face_provenance_preserves_native_history_boundaries</h2>
-<p>unit.backend · source · documented · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0/tests/unit/backend/test_shell_binding.py#L138">Source</a></p>
+<p>unit.backend · source · documented · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c63d4242e59439a083ebd3fb648fb578d1390be4/tests/unit/backend/test_shell_binding.py#L138">Source</a></p>
 <p>No declared logical verification identity.</p>
 <pre>Given: An observed shell and same-receiver and independent transformations.
 When: Resolve the shell-relative native face name.
 Then: Follow the move but reject copied or unqualified rotated ancestry.</pre>
 
 
-<h3>Other explicit checks</h3><ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0/tests/unit/backend/test_shell_binding.py#L150">Line 150</a>: <code>pytest.raises(ForgeError)</code></li></ul>
-<h3>Direct assertion expressions</h3><ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0/tests/unit/backend/test_shell_binding.py#L148">Line 148</a>: <code>shell_face_name(Face(moved, Faces.INNER_BOTTOM), observed) == &#39;F2:floor&#39;</code></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0/tests/unit/backend/test_shell_binding.py#L152">Line 152</a>: <code>caught.value.code == &#39;BACKEND_UNSUPPORTED_OPERATION&#39;</code></li></ul>
+<h3>Other explicit checks</h3><ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c63d4242e59439a083ebd3fb648fb578d1390be4/tests/unit/backend/test_shell_binding.py#L150">Line 150</a>: <code>pytest.raises(ForgeError)</code></li></ul>
+<h3>Direct assertion expressions</h3><ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c63d4242e59439a083ebd3fb648fb578d1390be4/tests/unit/backend/test_shell_binding.py#L148">Line 148</a>: <code>shell_face_name(Face(moved, Faces.INNER_BOTTOM), observed) == &#39;F2:floor&#39;</code></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c63d4242e59439a083ebd3fb648fb578d1390be4/tests/unit/backend/test_shell_binding.py#L152">Line 152</a>: <code>caught.value.code == &#39;BACKEND_UNSUPPORTED_OPERATION&#39;</code></li></ul>
 
 
 
@@ -1817,7 +1811,7 @@ Then: Follow the move but reject copied or unqualified rotated ancestry.</pre>
     </div>
   </dialog>
     <script defer src="/lib.py.cad.cbpf/js/main.min.40434b07eab5db30ae4e4949dcb5d12798407999e73cb86ef67c2f4ce4849a2e.js" integrity="sha256-QENLB&#43;q12zCuTklJ3LXRJ5hAeZnnPLhu9nwvTOSEmi4="></script>
-<script defer src="/lib.py.cad.cbpf/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/en.search.min.6b156b206a0b18d74f7e127e9f129049601a2251339090e1c930deaba734cbc4.js" integrity="sha256-axVrIGoLGNdPfhJ&#43;nxKQSWAaIlEzkJDhyTDeq6c0y8Q="></script>
+<script defer src="/lib.py.cad.cbpf/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/en.search.min.239b726815dc5ac6343c577b129ceb8d80d9b62e16d6601ccecacd56a0d16437.js" integrity="sha256-I5tyaBXcWsY0PFd7EpzrjYDZti4W1mAczsrNVqDRZDc="></script>
     <script defer src="/lib.py.cad.cbpf/en.search-dialog.min.fda123910557b5b3a328696105af51f85abc3cfc6784387c49b11b5b857b256f.js" integrity="sha256-/aEjkQVXtbOjKGlhBa9R&#43;Fq8PPxnhDh8SbEbW4V7JW8="></script>
   </body>
 </html>

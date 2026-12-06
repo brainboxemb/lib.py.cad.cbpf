@@ -9,26 +9,28 @@
 <link rel="apple-touch-icon" href="/lib.py.cad.cbpf/apple-touch-icon.png" sizes="180x180" />
 <link fetchpriority="low" href="/lib.py.cad.cbpf/site.webmanifest" rel="manifest" />
 <title>tests/unit/backend/test_join_demand_runtime.py – CBPF</title>
-  <meta name="description" content="Source-only developer context — bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0 (step0107). Declarations are not test results.
-Stale source: the current lane is 17936c5877816ddb1434a2fe4df329497fb33b91. Read the current source before making a change.
-Published qualification baseline — step0107 · bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0. Same source revision; individual results still require matching test identity. Manifest · Observed verification · Selective test evidence index.
+  <meta name="description" content="Source-only developer context — c63d4242e59439a083ebd3fb648fb578d1390be4 (step0107). Declarations are not test results.
+Published qualification baseline — step0107 · bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0. Historical evidence only; not qualification of the developer source above. Manifest · Observed verification · Selective test evidence index.
 Test catalog
 Authoritative test module
 Demand-only join-edge observation over a strict scripted transport.
-Static source definitions only; fixtures, helper assertions, generated cases and runtime results require inspection of the original source or reports." /><link rel="canonical" href="https://brainboxemb.github.io/lib.py.cad.cbpf/dev/developer/test-modules/tests-unit-backend-test-join-demand-runtime-py/" itemprop="url" />
+Static source definitions only; fixtures, helper assertions, generated cases and runtime results require inspection of the original source or reports.
+test_ordinary_combine_does_not_query_join_provenance unit.backend · source · documented · Source
+TEST-JOINEDGE-DEMAND-RUNTIME
+Given: A named base and a separately realized composite tool. When: Execute an ordinary neutral join over a strict native script. Then: Consume only the tool and issue no topology observation requests. Decorators pytest.mark.verifies(&#39;VER-JOINEDGE-DEMAND-RUNTIME&#39;, id=&#39;TEST-JOINEDGE-DEMAND-RUNTIME&#39;) Direct assertion expressions Line 102: result.simulated Line 103: result.created_bodies == (&#39;Base&#39;,) Line 104: [command.to_dict() for command in backend.last_commands] == commands VER-JOINEDGE-DEMAND-RUNTIME — Execute an ordinary join history with a scripted runtime and inspect the join-provenance observation calls. No join-provenance topology query is issued; the existing pure planning assertion alone is not runtime proof. Observed execution No matching observed cases for this source revision and test identity." /><link rel="canonical" href="https://brainboxemb.github.io/lib.py.cad.cbpf/dev/developer/test-modules/tests-unit-backend-test-join-demand-runtime-py/" itemprop="url" />
 
 <meta property="og:title" content="tests/unit/backend/test_join_demand_runtime.py">
 <meta
   property="og:description"
   content="
     
-      Source-only developer context — bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0 (step0107). Declarations are not test results.
-Stale source: the current lane is 17936c5877816ddb1434a2fe4df329497fb33b91. Read the current source before making a change.
+      Source-only developer context — c63d4242e59439a083ebd3fb648fb578d1390be4 (step0107). Declarations are not test results.
+
 
 
 
 Published qualification baseline — step0107 · bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0.
-Same source revision; individual results still require matching test identity.
+Historical evidence only; not qualification of the developer source above.
 Manifest · Observed verification · Selective test evidence index.
 
 
@@ -37,6 +39,28 @@ Test catalog
 Authoritative test module
 Demand-only join-edge observation over a strict scripted transport.
 Static source definitions only; fixtures, helper assertions, generated cases and runtime results require inspection of the original source or reports.
+
+
+test_ordinary_combine_does_not_query_join_provenance
+unit.backend · source · documented · Source
+TEST-JOINEDGE-DEMAND-RUNTIME
+Given: A named base and a separately realized composite tool.
+When: Execute an ordinary neutral join over a strict native script.
+Then: Consume only the tool and issue no topology observation requests.
+
+Decoratorspytest.mark.verifies(&#39;VER-JOINEDGE-DEMAND-RUNTIME&#39;, id=&#39;TEST-JOINEDGE-DEMAND-RUNTIME&#39;)
+
+Direct assertion expressionsLine 102: result.simulatedLine 103: result.created_bodies == (&#39;Base&#39;,)Line 104: [command.to_dict() for command in backend.last_commands] == commands
+VER-JOINEDGE-DEMAND-RUNTIME — Execute an ordinary join history with a scripted runtime and inspect the join-provenance observation calls.No join-provenance topology query is issued; the existing pure planning assertion alone is not runtime proof.
+
+
+
+  
+  
+
+Observed execution
+No matching observed cases for this source revision and test identity.
+
     
   ">
 <meta
@@ -50,23 +74,27 @@ Static source definitions only; fixtures, helper assertions, generated cases and
 
 
 	<meta itemprop="name" content="tests/unit/backend/test_join_demand_runtime.py">
-	<meta itemprop="description" content="Source-only developer context — bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0 (step0107). Declarations are not test results.
-Stale source: the current lane is 17936c5877816ddb1434a2fe4df329497fb33b91. Read the current source before making a change.
-Published qualification baseline — step0107 · bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0. Same source revision; individual results still require matching test identity. Manifest · Observed verification · Selective test evidence index.
+	<meta itemprop="description" content="Source-only developer context — c63d4242e59439a083ebd3fb648fb578d1390be4 (step0107). Declarations are not test results.
+Published qualification baseline — step0107 · bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0. Historical evidence only; not qualification of the developer source above. Manifest · Observed verification · Selective test evidence index.
 Test catalog
 Authoritative test module
 Demand-only join-edge observation over a strict scripted transport.
-Static source definitions only; fixtures, helper assertions, generated cases and runtime results require inspection of the original source or reports.">
-	<meta itemprop="wordCount" content="189">
+Static source definitions only; fixtures, helper assertions, generated cases and runtime results require inspection of the original source or reports.
+test_ordinary_combine_does_not_query_join_provenance unit.backend · source · documented · Source
+TEST-JOINEDGE-DEMAND-RUNTIME
+Given: A named base and a separately realized composite tool. When: Execute an ordinary neutral join over a strict native script. Then: Consume only the tool and issue no topology observation requests. Decorators pytest.mark.verifies(&#39;VER-JOINEDGE-DEMAND-RUNTIME&#39;, id=&#39;TEST-JOINEDGE-DEMAND-RUNTIME&#39;) Direct assertion expressions Line 102: result.simulated Line 103: result.created_bodies == (&#39;Base&#39;,) Line 104: [command.to_dict() for command in backend.last_commands] == commands VER-JOINEDGE-DEMAND-RUNTIME — Execute an ordinary join history with a scripted runtime and inspect the join-provenance observation calls. No join-provenance topology query is issued; the existing pure planning assertion alone is not runtime proof. Observed execution No matching observed cases for this source revision and test identity.">
+	<meta itemprop="wordCount" content="180">
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="tests/unit/backend/test_join_demand_runtime.py">
-	<meta name="twitter:description" content="Source-only developer context — bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0 (step0107). Declarations are not test results.
-Stale source: the current lane is 17936c5877816ddb1434a2fe4df329497fb33b91. Read the current source before making a change.
-Published qualification baseline — step0107 · bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0. Same source revision; individual results still require matching test identity. Manifest · Observed verification · Selective test evidence index.
+	<meta name="twitter:description" content="Source-only developer context — c63d4242e59439a083ebd3fb648fb578d1390be4 (step0107). Declarations are not test results.
+Published qualification baseline — step0107 · bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0. Historical evidence only; not qualification of the developer source above. Manifest · Observed verification · Selective test evidence index.
 Test catalog
 Authoritative test module
 Demand-only join-edge observation over a strict scripted transport.
-Static source definitions only; fixtures, helper assertions, generated cases and runtime results require inspection of the original source or reports.">
+Static source definitions only; fixtures, helper assertions, generated cases and runtime results require inspection of the original source or reports.
+test_ordinary_combine_does_not_query_join_provenance unit.backend · source · documented · Source
+TEST-JOINEDGE-DEMAND-RUNTIME
+Given: A named base and a separately realized composite tool. When: Execute an ordinary neutral join over a strict native script. Then: Consume only the tool and issue no topology observation requests. Decorators pytest.mark.verifies(&#39;VER-JOINEDGE-DEMAND-RUNTIME&#39;, id=&#39;TEST-JOINEDGE-DEMAND-RUNTIME&#39;) Direct assertion expressions Line 102: result.simulated Line 103: result.created_bodies == (&#39;Base&#39;,) Line 104: [command.to_dict() for command in backend.last_commands] == commands VER-JOINEDGE-DEMAND-RUNTIME — Execute an ordinary join history with a scripted runtime and inspect the join-provenance observation calls. No join-provenance topology query is issued; the existing pure planning assertion alone is not runtime proof. Observed execution No matching observed cases for this source revision and test identity.">
 
     <link rel="preload" href="/lib.py.cad.cbpf/css/compiled/main.min.e7254c4c7bdb5dc78f04bda93c50a415b87e56653403b18a2ce7211b0df20d8c.css" as="style" integrity="sha256-5yVMTHvbXcePBL2pPFCkFbh&#43;VmU0A7GKLOchGw3yDYw=" />
     <link href="/lib.py.cad.cbpf/css/compiled/main.min.e7254c4c7bdb5dc78f04bda93c50a415b87e56653403b18a2ce7211b0df20d8c.css" rel="stylesheet" integrity="sha256-5yVMTHvbXcePBL2pPFCkFbh&#43;VmU0A7GKLOchGw3yDYw=" />
@@ -1537,25 +1565,25 @@ Static source definitions only; fixtures, helper assertions, generated cases and
 
 
 
-<p><strong>Source-only developer context</strong> — <code>bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0</code> (step0107). Declarations are not test results.</p>
-<p><strong>Stale source:</strong> the current lane is <code>17936c5877816ddb1434a2fe4df329497fb33b91</code>. Read the current source before making a change.</p>
+<p><strong>Source-only developer context</strong> — <code>c63d4242e59439a083ebd3fb648fb578d1390be4</code> (step0107). Declarations are not test results.</p>
+
 
 
 
 <p><strong>Published qualification baseline</strong> — step0107 · <code>bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0</code>.
-Same source revision; individual results still require matching test identity.
-<a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ee59001423c8d385e40e33a90fedcde33b41d64d/step0107/manifest.json">Manifest</a> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ee59001423c8d385e40e33a90fedcde33b41d64d/step0107/tests/verification.json">Observed verification</a> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ee59001423c8d385e40e33a90fedcde33b41d64d/agent/evidence/index.json">Selective test evidence index</a>.</p>
+Historical evidence only; not qualification of the developer source above.
+<a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/999014ffad5b0ea9a4a5149a7ba23c4527c96732/step0107/manifest.json">Manifest</a> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/999014ffad5b0ea9a4a5149a7ba23c4527c96732/step0107/tests/verification.json">Observed verification</a> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/999014ffad5b0ea9a4a5149a7ba23c4527c96732/agent/evidence/index.json">Selective test evidence index</a>.</p>
 
 
 <p><a href="../../tests/">Test catalog</a></p>
 
-<p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0/tests/unit/backend/test_join_demand_runtime.py">Authoritative test module</a></p>
+<p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c63d4242e59439a083ebd3fb648fb578d1390be4/tests/unit/backend/test_join_demand_runtime.py">Authoritative test module</a></p>
 <p>Demand-only join-edge observation over a strict scripted transport.</p>
 <p>Static source definitions only; fixtures, helper assertions, generated cases and runtime results require inspection of the original source or reports.</p>
 
 <section>
 <h2>test_ordinary_combine_does_not_query_join_provenance</h2>
-<p>unit.backend · source · documented · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0/tests/unit/backend/test_join_demand_runtime.py#L13">Source</a></p>
+<p>unit.backend · source · documented · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c63d4242e59439a083ebd3fb648fb578d1390be4/tests/unit/backend/test_join_demand_runtime.py#L13">Source</a></p>
 <p><a href="../../tests/#test-joinedge-demand-runtime">TEST-JOINEDGE-DEMAND-RUNTIME</a></p>
 <pre>Given: A named base and a separately realized composite tool.
 When: Execute an ordinary neutral join over a strict native script.
@@ -1563,23 +1591,16 @@ Then: Consume only the tool and issue no topology observation requests.</pre>
 
 <details><summary>Decorators</summary><pre>pytest.mark.verifies(&#39;VER-JOINEDGE-DEMAND-RUNTIME&#39;, id=&#39;TEST-JOINEDGE-DEMAND-RUNTIME&#39;)</pre></details>
 
-<h3>Direct assertion expressions</h3><ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0/tests/unit/backend/test_join_demand_runtime.py#L102">Line 102</a>: <code>result.simulated</code></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0/tests/unit/backend/test_join_demand_runtime.py#L103">Line 103</a>: <code>result.created_bodies == (&#39;Base&#39;,)</code></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0/tests/unit/backend/test_join_demand_runtime.py#L104">Line 104</a>: <code>[command.to_dict() for command in backend.last_commands] == commands</code></li></ul>
+<h3>Direct assertion expressions</h3><ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c63d4242e59439a083ebd3fb648fb578d1390be4/tests/unit/backend/test_join_demand_runtime.py#L102">Line 102</a>: <code>result.simulated</code></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c63d4242e59439a083ebd3fb648fb578d1390be4/tests/unit/backend/test_join_demand_runtime.py#L103">Line 103</a>: <code>result.created_bodies == (&#39;Base&#39;,)</code></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c63d4242e59439a083ebd3fb648fb578d1390be4/tests/unit/backend/test_join_demand_runtime.py#L104">Line 104</a>: <code>[command.to_dict() for command in backend.last_commands] == commands</code></li></ul>
 <details class="forge-record"><summary>VER-JOINEDGE-DEMAND-RUNTIME — Execute an ordinary join history with a scripted runtime and inspect the join-provenance observation calls.</summary><ul><li>No join-provenance topology query is issued; the existing pure planning assertion alone is not runtime proof.</li></ul></details>
 
 
 
   
   
-    
-  
 
 <h3>Observed execution</h3>
-<ul><li><code>tests/unit/backend/test_join_demand_runtime.py::test_ordinary_combine_does_not_query_join_provenance</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ee59001423c8d385e40e33a90fedcde33b41d64d/step0107/tests/unit.xml">Report</a>
-
-
-
-</li></ul>
-
+<p>No matching observed cases for this source revision and test identity.</p>
 </section>
 
 
@@ -1698,7 +1719,7 @@ Then: Consume only the tool and issue no topology observation requests.</pre>
     </div>
   </dialog>
     <script defer src="/lib.py.cad.cbpf/js/main.min.40434b07eab5db30ae4e4949dcb5d12798407999e73cb86ef67c2f4ce4849a2e.js" integrity="sha256-QENLB&#43;q12zCuTklJ3LXRJ5hAeZnnPLhu9nwvTOSEmi4="></script>
-<script defer src="/lib.py.cad.cbpf/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/en.search.min.6b156b206a0b18d74f7e127e9f129049601a2251339090e1c930deaba734cbc4.js" integrity="sha256-axVrIGoLGNdPfhJ&#43;nxKQSWAaIlEzkJDhyTDeq6c0y8Q="></script>
+<script defer src="/lib.py.cad.cbpf/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/en.search.min.239b726815dc5ac6343c577b129ceb8d80d9b62e16d6601ccecacd56a0d16437.js" integrity="sha256-I5tyaBXcWsY0PFd7EpzrjYDZti4W1mAczsrNVqDRZDc="></script>
     <script defer src="/lib.py.cad.cbpf/en.search-dialog.min.fda123910557b5b3a328696105af51f85abc3cfc6784387c49b11b5b857b256f.js" integrity="sha256-/aEjkQVXtbOjKGlhBa9R&#43;Fq8PPxnhDh8SbEbW4V7JW8="></script>
   </body>
 </html>

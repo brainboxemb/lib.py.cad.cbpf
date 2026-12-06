@@ -9,26 +9,29 @@
 <link rel="apple-touch-icon" href="/lib.py.cad.cbpf/apple-touch-icon.png" sizes="180x180" />
 <link fetchpriority="low" href="/lib.py.cad.cbpf/site.webmanifest" rel="manifest" />
 <title>tests/integration/source/test_forge_session_fixture.py – CBPF</title>
-  <meta name="description" content="Source-only developer context — bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0 (step0107). Declarations are not test results.
-Stale source: the current lane is 17936c5877816ddb1434a2fe4df329497fb33b91. Read the current source before making a change.
-Published qualification baseline — step0107 · bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0. Same source revision; individual results still require matching test identity. Manifest · Observed verification · Selective test evidence index.
+  <meta name="description" content="Source-only developer context — c63d4242e59439a083ebd3fb648fb578d1390be4 (step0107). Declarations are not test results.
+Published qualification baseline — step0107 · bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0. Historical evidence only; not qualification of the developer source above. Manifest · Observed verification · Selective test evidence index.
 Test catalog
 Authoritative test module
 Source-only verification of the shared native Forge session fixture.
-Static source definitions only; fixtures, helper assertions, generated cases and runtime results require inspection of the original source or reports." /><link rel="canonical" href="https://brainboxemb.github.io/lib.py.cad.cbpf/dev/developer/test-modules/tests-integration-source-test-forge-session-fixture-py/" itemprop="url" />
+Static source definitions only; fixtures, helper assertions, generated cases and runtime results require inspection of the original source or reports.
+test_forge_session_closes_and_reopens_fresh integration.source · source · documented · Source
+No declared logical verification identity.
+Preserve lifecycle and phase identity with no real CAD process. Given: The actual Forge engine and a controlled lifecycle-only adapter. When: Two sessions use the same workspace with separate trace names. Then: Each session opens/closes once, is independent, and writes its trace. Arguments: controlled_forge_session, tmp_path
+Direct assertion expressions Line 25: isinstance(forge, Forge) Line 26: backend.trace == [&#39;open&#39;] Line 27: backend.trace == [&#39;open&#39;, &#39;close&#39;] Line 28: json.loads((tmp_path / &#39;session.json&#39;).read_text()) == backend.trace Line 34: fresh is not forge Line 35: reopened is not backend Line 36: reopened.trace == [&#39;open&#39;] Line 37: reopened.trace == [&#39;open&#39;, &#39;close&#39;] Line 38: json.loads((tmp_path / &#39;reopen-session.json&#39;).read_text()) == reopened.trace Line 39: json.loads((tmp_path / &#39;session.json&#39;).read_text()) == backend.trace Observed execution No matching observed cases for this source revision and test identity." /><link rel="canonical" href="https://brainboxemb.github.io/lib.py.cad.cbpf/dev/developer/test-modules/tests-integration-source-test-forge-session-fixture-py/" itemprop="url" />
 
 <meta property="og:title" content="tests/integration/source/test_forge_session_fixture.py">
 <meta
   property="og:description"
   content="
     
-      Source-only developer context — bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0 (step0107). Declarations are not test results.
-Stale source: the current lane is 17936c5877816ddb1434a2fe4df329497fb33b91. Read the current source before making a change.
+      Source-only developer context — c63d4242e59439a083ebd3fb648fb578d1390be4 (step0107). Declarations are not test results.
+
 
 
 
 Published qualification baseline — step0107 · bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0.
-Same source revision; individual results still require matching test identity.
+Historical evidence only; not qualification of the developer source above.
 Manifest · Observed verification · Selective test evidence index.
 
 
@@ -37,6 +40,29 @@ Test catalog
 Authoritative test module
 Source-only verification of the shared native Forge session fixture.
 Static source definitions only; fixtures, helper assertions, generated cases and runtime results require inspection of the original source or reports.
+
+
+test_forge_session_closes_and_reopens_fresh
+integration.source · source · documented · Source
+No declared logical verification identity.
+Preserve lifecycle and phase identity with no real CAD process.
+
+Given: The actual Forge engine and a controlled lifecycle-only adapter.
+When: Two sessions use the same workspace with separate trace names.
+Then: Each session opens/closes once, is independent, and writes its trace.
+Arguments: controlled_forge_session, tmp_path
+
+
+Direct assertion expressionsLine 25: isinstance(forge, Forge)Line 26: backend.trace == [&#39;open&#39;]Line 27: backend.trace == [&#39;open&#39;, &#39;close&#39;]Line 28: json.loads((tmp_path / &#39;session.json&#39;).read_text()) == backend.traceLine 34: fresh is not forgeLine 35: reopened is not backendLine 36: reopened.trace == [&#39;open&#39;]Line 37: reopened.trace == [&#39;open&#39;, &#39;close&#39;]Line 38: json.loads((tmp_path / &#39;reopen-session.json&#39;).read_text()) == reopened.traceLine 39: json.loads((tmp_path / &#39;session.json&#39;).read_text()) == backend.trace
+
+
+
+
+  
+
+Observed execution
+No matching observed cases for this source revision and test identity.
+
     
   ">
 <meta
@@ -50,23 +76,29 @@ Static source definitions only; fixtures, helper assertions, generated cases and
 
 
 	<meta itemprop="name" content="tests/integration/source/test_forge_session_fixture.py">
-	<meta itemprop="description" content="Source-only developer context — bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0 (step0107). Declarations are not test results.
-Stale source: the current lane is 17936c5877816ddb1434a2fe4df329497fb33b91. Read the current source before making a change.
-Published qualification baseline — step0107 · bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0. Same source revision; individual results still require matching test identity. Manifest · Observed verification · Selective test evidence index.
+	<meta itemprop="description" content="Source-only developer context — c63d4242e59439a083ebd3fb648fb578d1390be4 (step0107). Declarations are not test results.
+Published qualification baseline — step0107 · bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0. Historical evidence only; not qualification of the developer source above. Manifest · Observed verification · Selective test evidence index.
 Test catalog
 Authoritative test module
 Source-only verification of the shared native Forge session fixture.
-Static source definitions only; fixtures, helper assertions, generated cases and runtime results require inspection of the original source or reports.">
-	<meta itemprop="wordCount" content="317">
+Static source definitions only; fixtures, helper assertions, generated cases and runtime results require inspection of the original source or reports.
+test_forge_session_closes_and_reopens_fresh integration.source · source · documented · Source
+No declared logical verification identity.
+Preserve lifecycle and phase identity with no real CAD process. Given: The actual Forge engine and a controlled lifecycle-only adapter. When: Two sessions use the same workspace with separate trace names. Then: Each session opens/closes once, is independent, and writes its trace. Arguments: controlled_forge_session, tmp_path
+Direct assertion expressions Line 25: isinstance(forge, Forge) Line 26: backend.trace == [&#39;open&#39;] Line 27: backend.trace == [&#39;open&#39;, &#39;close&#39;] Line 28: json.loads((tmp_path / &#39;session.json&#39;).read_text()) == backend.trace Line 34: fresh is not forge Line 35: reopened is not backend Line 36: reopened.trace == [&#39;open&#39;] Line 37: reopened.trace == [&#39;open&#39;, &#39;close&#39;] Line 38: json.loads((tmp_path / &#39;reopen-session.json&#39;).read_text()) == reopened.trace Line 39: json.loads((tmp_path / &#39;session.json&#39;).read_text()) == backend.trace Observed execution No matching observed cases for this source revision and test identity.">
+	<meta itemprop="wordCount" content="302">
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="tests/integration/source/test_forge_session_fixture.py">
-	<meta name="twitter:description" content="Source-only developer context — bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0 (step0107). Declarations are not test results.
-Stale source: the current lane is 17936c5877816ddb1434a2fe4df329497fb33b91. Read the current source before making a change.
-Published qualification baseline — step0107 · bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0. Same source revision; individual results still require matching test identity. Manifest · Observed verification · Selective test evidence index.
+	<meta name="twitter:description" content="Source-only developer context — c63d4242e59439a083ebd3fb648fb578d1390be4 (step0107). Declarations are not test results.
+Published qualification baseline — step0107 · bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0. Historical evidence only; not qualification of the developer source above. Manifest · Observed verification · Selective test evidence index.
 Test catalog
 Authoritative test module
 Source-only verification of the shared native Forge session fixture.
-Static source definitions only; fixtures, helper assertions, generated cases and runtime results require inspection of the original source or reports.">
+Static source definitions only; fixtures, helper assertions, generated cases and runtime results require inspection of the original source or reports.
+test_forge_session_closes_and_reopens_fresh integration.source · source · documented · Source
+No declared logical verification identity.
+Preserve lifecycle and phase identity with no real CAD process. Given: The actual Forge engine and a controlled lifecycle-only adapter. When: Two sessions use the same workspace with separate trace names. Then: Each session opens/closes once, is independent, and writes its trace. Arguments: controlled_forge_session, tmp_path
+Direct assertion expressions Line 25: isinstance(forge, Forge) Line 26: backend.trace == [&#39;open&#39;] Line 27: backend.trace == [&#39;open&#39;, &#39;close&#39;] Line 28: json.loads((tmp_path / &#39;session.json&#39;).read_text()) == backend.trace Line 34: fresh is not forge Line 35: reopened is not backend Line 36: reopened.trace == [&#39;open&#39;] Line 37: reopened.trace == [&#39;open&#39;, &#39;close&#39;] Line 38: json.loads((tmp_path / &#39;reopen-session.json&#39;).read_text()) == reopened.trace Line 39: json.loads((tmp_path / &#39;session.json&#39;).read_text()) == backend.trace Observed execution No matching observed cases for this source revision and test identity.">
 
     <link rel="preload" href="/lib.py.cad.cbpf/css/compiled/main.min.e7254c4c7bdb5dc78f04bda93c50a415b87e56653403b18a2ce7211b0df20d8c.css" as="style" integrity="sha256-5yVMTHvbXcePBL2pPFCkFbh&#43;VmU0A7GKLOchGw3yDYw=" />
     <link href="/lib.py.cad.cbpf/css/compiled/main.min.e7254c4c7bdb5dc78f04bda93c50a415b87e56653403b18a2ce7211b0df20d8c.css" rel="stylesheet" integrity="sha256-5yVMTHvbXcePBL2pPFCkFbh&#43;VmU0A7GKLOchGw3yDYw=" />
@@ -1537,25 +1569,25 @@ Static source definitions only; fixtures, helper assertions, generated cases and
 
 
 
-<p><strong>Source-only developer context</strong> — <code>bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0</code> (step0107). Declarations are not test results.</p>
-<p><strong>Stale source:</strong> the current lane is <code>17936c5877816ddb1434a2fe4df329497fb33b91</code>. Read the current source before making a change.</p>
+<p><strong>Source-only developer context</strong> — <code>c63d4242e59439a083ebd3fb648fb578d1390be4</code> (step0107). Declarations are not test results.</p>
+
 
 
 
 <p><strong>Published qualification baseline</strong> — step0107 · <code>bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0</code>.
-Same source revision; individual results still require matching test identity.
-<a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ee59001423c8d385e40e33a90fedcde33b41d64d/step0107/manifest.json">Manifest</a> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ee59001423c8d385e40e33a90fedcde33b41d64d/step0107/tests/verification.json">Observed verification</a> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ee59001423c8d385e40e33a90fedcde33b41d64d/agent/evidence/index.json">Selective test evidence index</a>.</p>
+Historical evidence only; not qualification of the developer source above.
+<a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/999014ffad5b0ea9a4a5149a7ba23c4527c96732/step0107/manifest.json">Manifest</a> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/999014ffad5b0ea9a4a5149a7ba23c4527c96732/step0107/tests/verification.json">Observed verification</a> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/999014ffad5b0ea9a4a5149a7ba23c4527c96732/agent/evidence/index.json">Selective test evidence index</a>.</p>
 
 
 <p><a href="../../tests/">Test catalog</a></p>
 
-<p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0/tests/integration/source/test_forge_session_fixture.py">Authoritative test module</a></p>
+<p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c63d4242e59439a083ebd3fb648fb578d1390be4/tests/integration/source/test_forge_session_fixture.py">Authoritative test module</a></p>
 <p>Source-only verification of the shared native Forge session fixture.</p>
 <p>Static source definitions only; fixtures, helper assertions, generated cases and runtime results require inspection of the original source or reports.</p>
 
 <section>
 <h2>test_forge_session_closes_and_reopens_fresh</h2>
-<p>integration.source · source · documented · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0/tests/integration/source/test_forge_session_fixture.py#L17">Source</a></p>
+<p>integration.source · source · documented · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c63d4242e59439a083ebd3fb648fb578d1390be4/tests/integration/source/test_forge_session_fixture.py#L17">Source</a></p>
 <p>No declared logical verification identity.</p>
 <pre>Preserve lifecycle and phase identity with no real CAD process.
 
@@ -1565,7 +1597,7 @@ Then: Each session opens/closes once, is independent, and writes its trace.</pre
 <p>Arguments: controlled_forge_session, tmp_path</p>
 
 
-<h3>Direct assertion expressions</h3><ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0/tests/integration/source/test_forge_session_fixture.py#L25">Line 25</a>: <code>isinstance(forge, Forge)</code></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0/tests/integration/source/test_forge_session_fixture.py#L26">Line 26</a>: <code>backend.trace == [&#39;open&#39;]</code></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0/tests/integration/source/test_forge_session_fixture.py#L27">Line 27</a>: <code>backend.trace == [&#39;open&#39;, &#39;close&#39;]</code></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0/tests/integration/source/test_forge_session_fixture.py#L28">Line 28</a>: <code>json.loads((tmp_path / &#39;session.json&#39;).read_text()) == backend.trace</code></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0/tests/integration/source/test_forge_session_fixture.py#L34">Line 34</a>: <code>fresh is not forge</code></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0/tests/integration/source/test_forge_session_fixture.py#L35">Line 35</a>: <code>reopened is not backend</code></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0/tests/integration/source/test_forge_session_fixture.py#L36">Line 36</a>: <code>reopened.trace == [&#39;open&#39;]</code></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0/tests/integration/source/test_forge_session_fixture.py#L37">Line 37</a>: <code>reopened.trace == [&#39;open&#39;, &#39;close&#39;]</code></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0/tests/integration/source/test_forge_session_fixture.py#L38">Line 38</a>: <code>json.loads((tmp_path / &#39;reopen-session.json&#39;).read_text()) == reopened.trace</code></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0/tests/integration/source/test_forge_session_fixture.py#L39">Line 39</a>: <code>json.loads((tmp_path / &#39;session.json&#39;).read_text()) == backend.trace</code></li></ul>
+<h3>Direct assertion expressions</h3><ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c63d4242e59439a083ebd3fb648fb578d1390be4/tests/integration/source/test_forge_session_fixture.py#L25">Line 25</a>: <code>isinstance(forge, Forge)</code></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c63d4242e59439a083ebd3fb648fb578d1390be4/tests/integration/source/test_forge_session_fixture.py#L26">Line 26</a>: <code>backend.trace == [&#39;open&#39;]</code></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c63d4242e59439a083ebd3fb648fb578d1390be4/tests/integration/source/test_forge_session_fixture.py#L27">Line 27</a>: <code>backend.trace == [&#39;open&#39;, &#39;close&#39;]</code></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c63d4242e59439a083ebd3fb648fb578d1390be4/tests/integration/source/test_forge_session_fixture.py#L28">Line 28</a>: <code>json.loads((tmp_path / &#39;session.json&#39;).read_text()) == backend.trace</code></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c63d4242e59439a083ebd3fb648fb578d1390be4/tests/integration/source/test_forge_session_fixture.py#L34">Line 34</a>: <code>fresh is not forge</code></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c63d4242e59439a083ebd3fb648fb578d1390be4/tests/integration/source/test_forge_session_fixture.py#L35">Line 35</a>: <code>reopened is not backend</code></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c63d4242e59439a083ebd3fb648fb578d1390be4/tests/integration/source/test_forge_session_fixture.py#L36">Line 36</a>: <code>reopened.trace == [&#39;open&#39;]</code></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c63d4242e59439a083ebd3fb648fb578d1390be4/tests/integration/source/test_forge_session_fixture.py#L37">Line 37</a>: <code>reopened.trace == [&#39;open&#39;, &#39;close&#39;]</code></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c63d4242e59439a083ebd3fb648fb578d1390be4/tests/integration/source/test_forge_session_fixture.py#L38">Line 38</a>: <code>json.loads((tmp_path / &#39;reopen-session.json&#39;).read_text()) == reopened.trace</code></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c63d4242e59439a083ebd3fb648fb578d1390be4/tests/integration/source/test_forge_session_fixture.py#L39">Line 39</a>: <code>json.loads((tmp_path / &#39;session.json&#39;).read_text()) == backend.trace</code></li></ul>
 
 
 
@@ -1578,7 +1610,7 @@ Then: Each session opens/closes once, is independent, and writes its trace.</pre
 
 <section>
 <h2>test_forge_session_preserves_trace_on_test_failure</h2>
-<p>integration.source · source · documented · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0/tests/integration/source/test_forge_session_fixture.py#L42">Source</a></p>
+<p>integration.source · source · documented · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c63d4242e59439a083ebd3fb648fb578d1390be4/tests/integration/source/test_forge_session_fixture.py#L42">Source</a></p>
 <p>No declared logical verification identity.</p>
 <pre>Close the engine and retain diagnostics when a test body fails.
 
@@ -1587,8 +1619,8 @@ When: The test raises a sentinel exception inside the context.
 Then: The same exception propagates, the adapter closes and trace remains.</pre>
 <p>Arguments: controlled_forge_session, tmp_path</p>
 
-<h3>Other explicit checks</h3><ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0/tests/integration/source/test_forge_session_fixture.py#L51">Line 51</a>: <code>pytest.raises(RuntimeError, match=&#39;sentinel&#39;)</code></li></ul>
-<h3>Direct assertion expressions</h3><ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0/tests/integration/source/test_forge_session_fixture.py#L53">Line 53</a>: <code>backend.trace == [&#39;open&#39;]</code></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0/tests/integration/source/test_forge_session_fixture.py#L55">Line 55</a>: <code>backend.trace == [&#39;open&#39;, &#39;close&#39;]</code></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0/tests/integration/source/test_forge_session_fixture.py#L56">Line 56</a>: <code>json.loads((tmp_path / &#39;session.json&#39;).read_text()) == backend.trace</code></li></ul>
+<h3>Other explicit checks</h3><ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c63d4242e59439a083ebd3fb648fb578d1390be4/tests/integration/source/test_forge_session_fixture.py#L51">Line 51</a>: <code>pytest.raises(RuntimeError, match=&#39;sentinel&#39;)</code></li></ul>
+<h3>Direct assertion expressions</h3><ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c63d4242e59439a083ebd3fb648fb578d1390be4/tests/integration/source/test_forge_session_fixture.py#L53">Line 53</a>: <code>backend.trace == [&#39;open&#39;]</code></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c63d4242e59439a083ebd3fb648fb578d1390be4/tests/integration/source/test_forge_session_fixture.py#L55">Line 55</a>: <code>backend.trace == [&#39;open&#39;, &#39;close&#39;]</code></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c63d4242e59439a083ebd3fb648fb578d1390be4/tests/integration/source/test_forge_session_fixture.py#L56">Line 56</a>: <code>json.loads((tmp_path / &#39;session.json&#39;).read_text()) == backend.trace</code></li></ul>
 
 
 
@@ -1715,7 +1747,7 @@ Then: The same exception propagates, the adapter closes and trace remains.</pre>
     </div>
   </dialog>
     <script defer src="/lib.py.cad.cbpf/js/main.min.40434b07eab5db30ae4e4949dcb5d12798407999e73cb86ef67c2f4ce4849a2e.js" integrity="sha256-QENLB&#43;q12zCuTklJ3LXRJ5hAeZnnPLhu9nwvTOSEmi4="></script>
-<script defer src="/lib.py.cad.cbpf/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/en.search.min.6b156b206a0b18d74f7e127e9f129049601a2251339090e1c930deaba734cbc4.js" integrity="sha256-axVrIGoLGNdPfhJ&#43;nxKQSWAaIlEzkJDhyTDeq6c0y8Q="></script>
+<script defer src="/lib.py.cad.cbpf/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/en.search.min.239b726815dc5ac6343c577b129ceb8d80d9b62e16d6601ccecacd56a0d16437.js" integrity="sha256-I5tyaBXcWsY0PFd7EpzrjYDZti4W1mAczsrNVqDRZDc="></script>
     <script defer src="/lib.py.cad.cbpf/en.search-dialog.min.fda123910557b5b3a328696105af51f85abc3cfc6784387c49b11b5b857b256f.js" integrity="sha256-/aEjkQVXtbOjKGlhBa9R&#43;Fq8PPxnhDh8SbEbW4V7JW8="></script>
   </body>
 </html>

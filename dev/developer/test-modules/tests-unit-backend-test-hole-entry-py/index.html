@@ -9,26 +9,28 @@
 <link rel="apple-touch-icon" href="/lib.py.cad.cbpf/apple-touch-icon.png" sizes="180x180" />
 <link fetchpriority="low" href="/lib.py.cad.cbpf/site.webmanifest" rel="manifest" />
 <title>tests/unit/backend/test_hole_entry.py – CBPF</title>
-  <meta name="description" content="Source-only developer context — bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0 (step0107). Declarations are not test results.
-Stale source: the current lane is 17936c5877816ddb1434a2fe4df329497fb33b91. Read the current source before making a change.
-Published qualification baseline — step0107 · bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0. Same source revision; individual results still require matching test identity. Manifest · Observed verification · Selective test evidence index.
+  <meta name="description" content="Source-only developer context — c63d4242e59439a083ebd3fb648fb578d1390be4 (step0107). Declarations are not test results.
+Published qualification baseline — step0107 · bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0. Historical evidence only; not qualification of the developer source above. Manifest · Observed verification · Selective test evidence index.
 Test catalog
 Authoritative test module
 Pure backend validation of observed absolute hole entry.
-Static source definitions only; fixtures, helper assertions, generated cases and runtime results require inspection of the original source or reports." /><link rel="canonical" href="https://brainboxemb.github.io/lib.py.cad.cbpf/dev/developer/test-modules/tests-unit-backend-test-hole-entry-py/" itemprop="url" />
+Static source definitions only; fixtures, helper assertions, generated cases and runtime results require inspection of the original source or reports.
+test_native_entry_requires_observed_face_interior unit.backend · source · documented · Source
+TEST-DRILL-ENTRY-INTERIOR
+Given: A unique observed planar face and its actual interior ray hit. When: Validate the hit, then mark it as an edge. Then: The valid hit passes; the edge fails as ambiguous. Decorators pytest.mark.verifies(&#39;VER-DRILL-ENTRY-INTERIOR&#39;, id=&#39;TEST-DRILL-ENTRY-INTERIOR&#39;) Other explicit checks Line 28: pytest.raises(ForgeError, match=&#39;ambiguous&#39;) Direct assertion expressions Line 25: len(entry_rays(point, topology)) == 1 VER-DRILL-ENTRY-INTERIOR — Supply an exact planar-face interior hit, then mark the hit as an edge. One candidate ray; the interior hit validates and the edge fails as ambiguous. Observed execution No matching observed cases for this source revision and test identity." /><link rel="canonical" href="https://brainboxemb.github.io/lib.py.cad.cbpf/dev/developer/test-modules/tests-unit-backend-test-hole-entry-py/" itemprop="url" />
 
 <meta property="og:title" content="tests/unit/backend/test_hole_entry.py">
 <meta
   property="og:description"
   content="
     
-      Source-only developer context — bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0 (step0107). Declarations are not test results.
-Stale source: the current lane is 17936c5877816ddb1434a2fe4df329497fb33b91. Read the current source before making a change.
+      Source-only developer context — c63d4242e59439a083ebd3fb648fb578d1390be4 (step0107). Declarations are not test results.
+
 
 
 
 Published qualification baseline — step0107 · bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0.
-Same source revision; individual results still require matching test identity.
+Historical evidence only; not qualification of the developer source above.
 Manifest · Observed verification · Selective test evidence index.
 
 
@@ -37,6 +39,28 @@ Test catalog
 Authoritative test module
 Pure backend validation of observed absolute hole entry.
 Static source definitions only; fixtures, helper assertions, generated cases and runtime results require inspection of the original source or reports.
+
+
+test_native_entry_requires_observed_face_interior
+unit.backend · source · documented · Source
+TEST-DRILL-ENTRY-INTERIOR
+Given: A unique observed planar face and its actual interior ray hit.
+When: Validate the hit, then mark it as an edge.
+Then: The valid hit passes; the edge fails as ambiguous.
+
+Decoratorspytest.mark.verifies(&#39;VER-DRILL-ENTRY-INTERIOR&#39;, id=&#39;TEST-DRILL-ENTRY-INTERIOR&#39;)
+Other explicit checksLine 28: pytest.raises(ForgeError, match=&#39;ambiguous&#39;)
+Direct assertion expressionsLine 25: len(entry_rays(point, topology)) == 1
+VER-DRILL-ENTRY-INTERIOR — Supply an exact planar-face interior hit, then mark the hit as an edge.One candidate ray; the interior hit validates and the edge fails as ambiguous.
+
+
+
+  
+  
+
+Observed execution
+No matching observed cases for this source revision and test identity.
+
     
   ">
 <meta
@@ -50,23 +74,27 @@ Static source definitions only; fixtures, helper assertions, generated cases and
 
 
 	<meta itemprop="name" content="tests/unit/backend/test_hole_entry.py">
-	<meta itemprop="description" content="Source-only developer context — bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0 (step0107). Declarations are not test results.
-Stale source: the current lane is 17936c5877816ddb1434a2fe4df329497fb33b91. Read the current source before making a change.
-Published qualification baseline — step0107 · bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0. Same source revision; individual results still require matching test identity. Manifest · Observed verification · Selective test evidence index.
+	<meta itemprop="description" content="Source-only developer context — c63d4242e59439a083ebd3fb648fb578d1390be4 (step0107). Declarations are not test results.
+Published qualification baseline — step0107 · bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0. Historical evidence only; not qualification of the developer source above. Manifest · Observed verification · Selective test evidence index.
 Test catalog
 Authoritative test module
 Pure backend validation of observed absolute hole entry.
-Static source definitions only; fixtures, helper assertions, generated cases and runtime results require inspection of the original source or reports.">
-	<meta itemprop="wordCount" content="335">
+Static source definitions only; fixtures, helper assertions, generated cases and runtime results require inspection of the original source or reports.
+test_native_entry_requires_observed_face_interior unit.backend · source · documented · Source
+TEST-DRILL-ENTRY-INTERIOR
+Given: A unique observed planar face and its actual interior ray hit. When: Validate the hit, then mark it as an edge. Then: The valid hit passes; the edge fails as ambiguous. Decorators pytest.mark.verifies(&#39;VER-DRILL-ENTRY-INTERIOR&#39;, id=&#39;TEST-DRILL-ENTRY-INTERIOR&#39;) Other explicit checks Line 28: pytest.raises(ForgeError, match=&#39;ambiguous&#39;) Direct assertion expressions Line 25: len(entry_rays(point, topology)) == 1 VER-DRILL-ENTRY-INTERIOR — Supply an exact planar-face interior hit, then mark the hit as an edge. One candidate ray; the interior hit validates and the edge fails as ambiguous. Observed execution No matching observed cases for this source revision and test identity.">
+	<meta itemprop="wordCount" content="338">
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="tests/unit/backend/test_hole_entry.py">
-	<meta name="twitter:description" content="Source-only developer context — bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0 (step0107). Declarations are not test results.
-Stale source: the current lane is 17936c5877816ddb1434a2fe4df329497fb33b91. Read the current source before making a change.
-Published qualification baseline — step0107 · bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0. Same source revision; individual results still require matching test identity. Manifest · Observed verification · Selective test evidence index.
+	<meta name="twitter:description" content="Source-only developer context — c63d4242e59439a083ebd3fb648fb578d1390be4 (step0107). Declarations are not test results.
+Published qualification baseline — step0107 · bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0. Historical evidence only; not qualification of the developer source above. Manifest · Observed verification · Selective test evidence index.
 Test catalog
 Authoritative test module
 Pure backend validation of observed absolute hole entry.
-Static source definitions only; fixtures, helper assertions, generated cases and runtime results require inspection of the original source or reports.">
+Static source definitions only; fixtures, helper assertions, generated cases and runtime results require inspection of the original source or reports.
+test_native_entry_requires_observed_face_interior unit.backend · source · documented · Source
+TEST-DRILL-ENTRY-INTERIOR
+Given: A unique observed planar face and its actual interior ray hit. When: Validate the hit, then mark it as an edge. Then: The valid hit passes; the edge fails as ambiguous. Decorators pytest.mark.verifies(&#39;VER-DRILL-ENTRY-INTERIOR&#39;, id=&#39;TEST-DRILL-ENTRY-INTERIOR&#39;) Other explicit checks Line 28: pytest.raises(ForgeError, match=&#39;ambiguous&#39;) Direct assertion expressions Line 25: len(entry_rays(point, topology)) == 1 VER-DRILL-ENTRY-INTERIOR — Supply an exact planar-face interior hit, then mark the hit as an edge. One candidate ray; the interior hit validates and the edge fails as ambiguous. Observed execution No matching observed cases for this source revision and test identity.">
 
     <link rel="preload" href="/lib.py.cad.cbpf/css/compiled/main.min.e7254c4c7bdb5dc78f04bda93c50a415b87e56653403b18a2ce7211b0df20d8c.css" as="style" integrity="sha256-5yVMTHvbXcePBL2pPFCkFbh&#43;VmU0A7GKLOchGw3yDYw=" />
     <link href="/lib.py.cad.cbpf/css/compiled/main.min.e7254c4c7bdb5dc78f04bda93c50a415b87e56653403b18a2ce7211b0df20d8c.css" rel="stylesheet" integrity="sha256-5yVMTHvbXcePBL2pPFCkFbh&#43;VmU0A7GKLOchGw3yDYw=" />
@@ -1537,83 +1565,69 @@ Static source definitions only; fixtures, helper assertions, generated cases and
 
 
 
-<p><strong>Source-only developer context</strong> — <code>bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0</code> (step0107). Declarations are not test results.</p>
-<p><strong>Stale source:</strong> the current lane is <code>17936c5877816ddb1434a2fe4df329497fb33b91</code>. Read the current source before making a change.</p>
+<p><strong>Source-only developer context</strong> — <code>c63d4242e59439a083ebd3fb648fb578d1390be4</code> (step0107). Declarations are not test results.</p>
+
 
 
 
 <p><strong>Published qualification baseline</strong> — step0107 · <code>bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0</code>.
-Same source revision; individual results still require matching test identity.
-<a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ee59001423c8d385e40e33a90fedcde33b41d64d/step0107/manifest.json">Manifest</a> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ee59001423c8d385e40e33a90fedcde33b41d64d/step0107/tests/verification.json">Observed verification</a> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ee59001423c8d385e40e33a90fedcde33b41d64d/agent/evidence/index.json">Selective test evidence index</a>.</p>
+Historical evidence only; not qualification of the developer source above.
+<a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/999014ffad5b0ea9a4a5149a7ba23c4527c96732/step0107/manifest.json">Manifest</a> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/999014ffad5b0ea9a4a5149a7ba23c4527c96732/step0107/tests/verification.json">Observed verification</a> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/999014ffad5b0ea9a4a5149a7ba23c4527c96732/agent/evidence/index.json">Selective test evidence index</a>.</p>
 
 
 <p><a href="../../tests/">Test catalog</a></p>
 
-<p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0/tests/unit/backend/test_hole_entry.py">Authoritative test module</a></p>
+<p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c63d4242e59439a083ebd3fb648fb578d1390be4/tests/unit/backend/test_hole_entry.py">Authoritative test module</a></p>
 <p>Pure backend validation of observed absolute hole entry.</p>
 <p>Static source definitions only; fixtures, helper assertions, generated cases and runtime results require inspection of the original source or reports.</p>
 
 <section>
 <h2>test_native_entry_requires_observed_face_interior</h2>
-<p>unit.backend · source · documented · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0/tests/unit/backend/test_hole_entry.py#L10">Source</a></p>
+<p>unit.backend · source · documented · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c63d4242e59439a083ebd3fb648fb578d1390be4/tests/unit/backend/test_hole_entry.py#L10">Source</a></p>
 <p><a href="../../tests/#test-drill-entry-interior">TEST-DRILL-ENTRY-INTERIOR</a></p>
 <pre>Given: A unique observed planar face and its actual interior ray hit.
 When: Validate the hit, then mark it as an edge.
 Then: The valid hit passes; the edge fails as ambiguous.</pre>
 
 <details><summary>Decorators</summary><pre>pytest.mark.verifies(&#39;VER-DRILL-ENTRY-INTERIOR&#39;, id=&#39;TEST-DRILL-ENTRY-INTERIOR&#39;)</pre></details>
-<h3>Other explicit checks</h3><ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0/tests/unit/backend/test_hole_entry.py#L28">Line 28</a>: <code>pytest.raises(ForgeError, match=&#39;ambiguous&#39;)</code></li></ul>
-<h3>Direct assertion expressions</h3><ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0/tests/unit/backend/test_hole_entry.py#L25">Line 25</a>: <code>len(entry_rays(point, topology)) == 1</code></li></ul>
+<h3>Other explicit checks</h3><ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c63d4242e59439a083ebd3fb648fb578d1390be4/tests/unit/backend/test_hole_entry.py#L28">Line 28</a>: <code>pytest.raises(ForgeError, match=&#39;ambiguous&#39;)</code></li></ul>
+<h3>Direct assertion expressions</h3><ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c63d4242e59439a083ebd3fb648fb578d1390be4/tests/unit/backend/test_hole_entry.py#L25">Line 25</a>: <code>len(entry_rays(point, topology)) == 1</code></li></ul>
 <details class="forge-record"><summary>VER-DRILL-ENTRY-INTERIOR — Supply an exact planar-face interior hit, then mark the hit as an edge.</summary><ul><li>One candidate ray; the interior hit validates and the edge fails as ambiguous.</li></ul></details>
 
 
 
   
   
-    
-  
 
 <h3>Observed execution</h3>
-<ul><li><code>tests/unit/backend/test_hole_entry.py::test_native_entry_requires_observed_face_interior</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ee59001423c8d385e40e33a90fedcde33b41d64d/step0107/tests/unit.xml">Report</a>
-
-
-
-</li></ul>
-
+<p>No matching observed cases for this source revision and test identity.</p>
 </section>
 
 <section>
 <h2>test_native_entry_rejects_missing_actual_intersection</h2>
-<p>unit.backend · source · documented · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0/tests/unit/backend/test_hole_entry.py#L33">Source</a></p>
+<p>unit.backend · source · documented · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c63d4242e59439a083ebd3fb648fb578d1390be4/tests/unit/backend/test_hole_entry.py#L33">Source</a></p>
 <p><a href="../../tests/#test-drill-entry-missing">TEST-DRILL-ENTRY-MISSING</a></p>
 <pre>Given: A candidate plane with no observed intersection.
 When: Validate the requested absolute entry.
 Then: The exact missing-entry diagnostic is raised.</pre>
 
 <details><summary>Decorators</summary><pre>pytest.mark.verifies(&#39;VER-DRILL-ENTRY-MISSING&#39;, id=&#39;TEST-DRILL-ENTRY-MISSING&#39;)</pre></details>
-<h3>Other explicit checks</h3><ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0/tests/unit/backend/test_hole_entry.py#L44">Line 44</a>: <code>pytest.raises(ForgeError)</code></li></ul>
-<h3>Direct assertion expressions</h3><ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0/tests/unit/backend/test_hole_entry.py#L46">Line 46</a>: <code>caught.value.code == &#39;HOLE_ENTRY_NOT_FOUND&#39;</code></li></ul>
+<h3>Other explicit checks</h3><ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c63d4242e59439a083ebd3fb648fb578d1390be4/tests/unit/backend/test_hole_entry.py#L44">Line 44</a>: <code>pytest.raises(ForgeError)</code></li></ul>
+<h3>Direct assertion expressions</h3><ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c63d4242e59439a083ebd3fb648fb578d1390be4/tests/unit/backend/test_hole_entry.py#L46">Line 46</a>: <code>caught.value.code == &#39;HOLE_ENTRY_NOT_FOUND&#39;</code></li></ul>
 <details class="forge-record"><summary>VER-DRILL-ENTRY-MISSING — Supply a planar candidate but no ray intersection.</summary><ul><li>Reject with HOLE_ENTRY_NOT_FOUND.</li></ul></details>
 
 
 
   
   
-    
-  
 
 <h3>Observed execution</h3>
-<ul><li><code>tests/unit/backend/test_hole_entry.py::test_native_entry_rejects_missing_actual_intersection</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ee59001423c8d385e40e33a90fedcde33b41d64d/step0107/tests/unit.xml">Report</a>
-
-
-
-</li></ul>
-
+<p>No matching observed cases for this source revision and test identity.</p>
 </section>
 
 <section>
 <h2>test_entry_rays_only_use_observed_planes_at_requested_point</h2>
-<p>unit.backend · source · documented · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0/tests/unit/backend/test_hole_entry.py#L50">Source</a></p>
+<p>unit.backend · source · documented · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c63d4242e59439a083ebd3fb648fb578d1390be4/tests/unit/backend/test_hole_entry.py#L50">Source</a></p>
 <p><a href="../../tests/#test-drill-entry-rays">TEST-DRILL-ENTRY-RAYS</a></p>
 <pre>Given: Two observed perpendicular planes.
 When: Generate entry rays at one-plane and two-plane points.
@@ -1621,23 +1635,16 @@ Then: Only incident planes yield candidate rays.</pre>
 
 <details><summary>Decorators</summary><pre>pytest.mark.verifies(&#39;VER-DRILL-ENTRY-RAYS&#39;, id=&#39;TEST-DRILL-ENTRY-RAYS&#39;)</pre></details>
 
-<h3>Direct assertion expressions</h3><ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0/tests/unit/backend/test_hole_entry.py#L61">Line 61</a>: <code>entry_rays((10, 4, 5), topology) == [{&#39;origin&#39;: [10, 4, 5.001], &#39;dir&#39;: [0, 0, -1]}]</code></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0/tests/unit/backend/test_hole_entry.py#L64">Line 64</a>: <code>len(entry_rays((30, 4, 5), topology)) == 2</code></li></ul>
+<h3>Direct assertion expressions</h3><ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c63d4242e59439a083ebd3fb648fb578d1390be4/tests/unit/backend/test_hole_entry.py#L61">Line 61</a>: <code>entry_rays((10, 4, 5), topology) == [{&#39;origin&#39;: [10, 4, 5.001], &#39;dir&#39;: [0, 0, -1]}]</code></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c63d4242e59439a083ebd3fb648fb578d1390be4/tests/unit/backend/test_hole_entry.py#L64">Line 64</a>: <code>len(entry_rays((30, 4, 5), topology)) == 2</code></li></ul>
 <details class="forge-record"><summary>VER-DRILL-ENTRY-RAYS — Compare a point on one observed plane and another on two planes.</summary><ul><li>The exact single ray and two-candidate count agree.</li></ul></details>
 
 
 
   
   
-    
-  
 
 <h3>Observed execution</h3>
-<ul><li><code>tests/unit/backend/test_hole_entry.py::test_entry_rays_only_use_observed_planes_at_requested_point</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ee59001423c8d385e40e33a90fedcde33b41d64d/step0107/tests/unit.xml">Report</a>
-
-
-
-</li></ul>
-
+<p>No matching observed cases for this source revision and test identity.</p>
 </section>
 
 
@@ -1756,7 +1763,7 @@ Then: Only incident planes yield candidate rays.</pre>
     </div>
   </dialog>
     <script defer src="/lib.py.cad.cbpf/js/main.min.40434b07eab5db30ae4e4949dcb5d12798407999e73cb86ef67c2f4ce4849a2e.js" integrity="sha256-QENLB&#43;q12zCuTklJ3LXRJ5hAeZnnPLhu9nwvTOSEmi4="></script>
-<script defer src="/lib.py.cad.cbpf/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/en.search.min.6b156b206a0b18d74f7e127e9f129049601a2251339090e1c930deaba734cbc4.js" integrity="sha256-axVrIGoLGNdPfhJ&#43;nxKQSWAaIlEzkJDhyTDeq6c0y8Q="></script>
+<script defer src="/lib.py.cad.cbpf/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/en.search.min.239b726815dc5ac6343c577b129ceb8d80d9b62e16d6601ccecacd56a0d16437.js" integrity="sha256-I5tyaBXcWsY0PFd7EpzrjYDZti4W1mAczsrNVqDRZDc="></script>
     <script defer src="/lib.py.cad.cbpf/en.search-dialog.min.fda123910557b5b3a328696105af51f85abc3cfc6784387c49b11b5b857b256f.js" integrity="sha256-/aEjkQVXtbOjKGlhBa9R&#43;Fq8PPxnhDh8SbEbW4V7JW8="></script>
   </body>
 </html>
