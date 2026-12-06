@@ -23,7 +23,7 @@ def test_dev_projection_preserves_pages_and_separates_stale_agent(tmp_path: Path
     git("update-ref", "refs/remotes/origin/dev", current)
     git("switch", "--orphan", "evidence")
     _write(repo, "agent/manifest.json", json.dumps({"source_sha": old}))
-    _write(repo, "agent/index.md", "old source agent records")
+    (repo / "agent/index.md").write_bytes(b"old source agent records\r\n")
     _write(repo, "agent/test.json", '{"test": "observed"}')
     _write(repo, "agent/preview.png", "not documentation")
     _write(repo, "step0107/model.sc", "native model")
@@ -58,7 +58,7 @@ def test_dev_projection_preserves_pages_and_separates_stale_agent(tmp_path: Path
     assert (out / "source/docs/dhf/requirements/README.md").is_file()
     assert not (out / "source/docs/notes").exists()
     assert not (out / "source/src").exists()
-    assert (out / "agent/index.md").read_text() == "old source agent records"
+    assert (out / "agent/index.md").read_bytes() == b"old source agent records\r\n"
     assert (out / "agent/test.json").read_text() == '{"test": "observed"}'
     assert not (out / "agent/preview.png").exists()
     assert not (out / "step0107").exists()
