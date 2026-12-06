@@ -6,11 +6,11 @@ title: "Development history"
 
 Lane: **Stable**
 
-Evidence revision: `ea051678154045ab8eb875df9bfa5a07657a94ed`
+Evidence revision: `d9d503a05281b7ac4a011c5f49c17fc66fbb4ec4`
 
 | Step | Scope | Qualification | Passed | Failed/errors | Skipped |
 | --- | --- | --- | ---: | ---: | ---: |
-| [step0107](step0107/) | CBPF identity migration | passed | 2393 | 0 | 10 |
+| [step0107](step0107/) | CBPF identity migration | passed | 2394 | 0 | 10 |
 | step0091 | — | Parked (not accepted) | — | — | — |
 | [step0082](step0082/) | associative cardinal datum support | unavailable | — | — | — |
 | [step0081](step0081/) | Responsibility-based test architecture | unavailable | — | — | — |
