@@ -16,9 +16,9 @@ from forge import Box, Cylinder, Plane
 model = (Box(60, 40, 10) - Cylinder(d=8, h=20).move(x=15, y=8)).mirror(Plane.YZ)
 ```
 
-[Native model](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cec6c5f56791906bd719ef492f065808d0e51582/step0098/examples/mirror_shape/model.sc) · [Geometry verification](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cec6c5f56791906bd719ef492f065808d0e51582/step0098/examples/mirror_shape/verification.json)
+[Native model](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d26cfe3cc8452be4c9fe0ddec3fd6ebca98f07b0/step0098/examples/mirror_shape/model.sc) · [Geometry verification](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d26cfe3cc8452be4c9fe0ddec3fd6ebca98f07b0/step0098/examples/mirror_shape/verification.json)
 
-![Native model preview](https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/cec6c5f56791906bd719ef492f065808d0e51582/step0098/examples/mirror_shape/preview.png)
+![Native model preview](https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/d26cfe3cc8452be4c9fe0ddec3fd6ebca98f07b0/step0098/examples/mirror_shape/preview.png)
 
 ## Expected behavior
 
@@ -85,11 +85,11 @@ model = (Box(60, 40, 10) - Cylinder(d=8, h=20).move(x=15, y=8)).mirror(Plane.YZ)
 | SolidCraft | observed |
 | Stub | simulated |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cec6c5f56791906bd719ef492f065808d0e51582/step0098/examples/mirror_shape/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cec6c5f56791906bd719ef492f065808d0e51582/step0098/examples/mirror_shape/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cec6c5f56791906bd719ef492f065808d0e51582/step0098/examples/mirror_shape/verification.json)
-- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cec6c5f56791906bd719ef492f065808d0e51582/step0098/examples/stub_mirror_shape/execution.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cec6c5f56791906bd719ef492f065808d0e51582/step0098/api-examples/transformations.mirror/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d26cfe3cc8452be4c9fe0ddec3fd6ebca98f07b0/step0098/examples/mirror_shape/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d26cfe3cc8452be4c9fe0ddec3fd6ebca98f07b0/step0098/examples/mirror_shape/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d26cfe3cc8452be4c9fe0ddec3fd6ebca98f07b0/step0098/examples/mirror_shape/verification.json)
+- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d26cfe3cc8452be4c9fe0ddec3fd6ebca98f07b0/step0098/examples/stub_mirror_shape/execution.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d26cfe3cc8452be4c9fe0ddec3fd6ebca98f07b0/step0098/api-examples/transformations.mirror/1.json)
 
 
 {{< /forge-details >}}
@@ -136,9 +136,9 @@ Test: **[TEST-BMIRROR-INTENT](https://github.com/brainboxemb/lib.py.cad.cbpf/blo
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/test_mirror.py::test_mirror_origin_and_immutable_source&#91;XY-expected0&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cec6c5f56791906bd719ef492f065808d0e51582/step0098/tests/unit.xml) |
-| tests/unit/test_mirror.py::test_mirror_origin_and_immutable_source&#91;XZ-expected1&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cec6c5f56791906bd719ef492f065808d0e51582/step0098/tests/unit.xml) |
-| tests/unit/test_mirror.py::test_mirror_origin_and_immutable_source&#91;YZ-expected2&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cec6c5f56791906bd719ef492f065808d0e51582/step0098/tests/unit.xml) |
+| tests/unit/test_mirror.py::test_mirror_origin_and_immutable_source&#91;XY-expected0&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d26cfe3cc8452be4c9fe0ddec3fd6ebca98f07b0/step0098/tests/unit.xml) |
+| tests/unit/test_mirror.py::test_mirror_origin_and_immutable_source&#91;XZ-expected1&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d26cfe3cc8452be4c9fe0ddec3fd6ebca98f07b0/step0098/tests/unit.xml) |
+| tests/unit/test_mirror.py::test_mirror_origin_and_immutable_source&#91;YZ-expected2&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d26cfe3cc8452be4c9fe0ddec3fd6ebca98f07b0/step0098/tests/unit.xml) |
 
 {{< /forge-record >}}
 
@@ -160,7 +160,7 @@ Test: **[TEST-BMIRROR-ROOT](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/test_mirror.py::test_mirror_replaces_root | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cec6c5f56791906bd719ef492f065808d0e51582/step0098/tests/unit.xml) |
+| tests/unit/test_mirror.py::test_mirror_replaces_root | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d26cfe3cc8452be4c9fe0ddec3fd6ebca98f07b0/step0098/tests/unit.xml) |
 
 {{< /forge-record >}}
 
@@ -182,7 +182,7 @@ Test: **[TEST-BMIRROR-INVALID-PLANE](https://github.com/brainboxemb/lib.py.cad.c
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/test_mirror.py::test_invalid_mirror_plane | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cec6c5f56791906bd719ef492f065808d0e51582/step0098/tests/unit.xml) |
+| tests/unit/test_mirror.py::test_invalid_mirror_plane | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d26cfe3cc8452be4c9fe0ddec3fd6ebca98f07b0/step0098/tests/unit.xml) |
 
 {{< /forge-record >}}
 
@@ -204,7 +204,7 @@ Test: **[TEST-BMIRROR-FOREIGN-OWNER](https://github.com/brainboxemb/lib.py.cad.c
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/test_mirror.py::test_cross_component_mirror | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cec6c5f56791906bd719ef492f065808d0e51582/step0098/tests/unit.xml) |
+| tests/unit/test_mirror.py::test_cross_component_mirror | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d26cfe3cc8452be4c9fe0ddec3fd6ebca98f07b0/step0098/tests/unit.xml) |
 
 {{< /forge-record >}}
 
@@ -226,10 +226,10 @@ Test: **[TEST-SC-BMIRROR-INVALID-RESULT](https://github.com/brainboxemb/lib.py.c
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/test_mirror.py::test_invalid_mirror_results&#91;4-changes0&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cec6c5f56791906bd719ef492f065808d0e51582/step0098/tests/unit.xml) |
-| tests/unit/test_mirror.py::test_invalid_mirror_results&#91;4-changes1&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cec6c5f56791906bd719ef492f065808d0e51582/step0098/tests/unit.xml) |
-| tests/unit/test_mirror.py::test_invalid_mirror_results&#91;5-changes2&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cec6c5f56791906bd719ef492f065808d0e51582/step0098/tests/unit.xml) |
-| tests/unit/test_mirror.py::test_invalid_mirror_results&#91;5-changes3&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cec6c5f56791906bd719ef492f065808d0e51582/step0098/tests/unit.xml) |
+| tests/unit/test_mirror.py::test_invalid_mirror_results&#91;4-changes0&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d26cfe3cc8452be4c9fe0ddec3fd6ebca98f07b0/step0098/tests/unit.xml) |
+| tests/unit/test_mirror.py::test_invalid_mirror_results&#91;4-changes1&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d26cfe3cc8452be4c9fe0ddec3fd6ebca98f07b0/step0098/tests/unit.xml) |
+| tests/unit/test_mirror.py::test_invalid_mirror_results&#91;5-changes2&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d26cfe3cc8452be4c9fe0ddec3fd6ebca98f07b0/step0098/tests/unit.xml) |
+| tests/unit/test_mirror.py::test_invalid_mirror_results&#91;5-changes3&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d26cfe3cc8452be4c9fe0ddec3fd6ebca98f07b0/step0098/tests/unit.xml) |
 
 {{< /forge-record >}}
 
@@ -251,11 +251,11 @@ Test: **[TEST-SC-BMIRROR-NATIVE-EXAMPLES](https://github.com/brainboxemb/lib.py.
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/native_legacy/test_solidcraft.py::test_real_solidcraft_mirror&#91;mirror_hole_probe-mirror_hole_probe/model.py-23497.345175425635-minimum10-maximum10-5&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cec6c5f56791906bd719ef492f065808d0e51582/step0098/native-workers/worker-1/tests/backend.xml) |
-| tests/native_legacy/test_solidcraft.py::test_real_solidcraft_mirror&#91;mirror_move-mirror_move/model.py-6000-minimum8-maximum8-4&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cec6c5f56791906bd719ef492f065808d0e51582/step0098/native-workers/worker-1/tests/backend.xml) |
-| tests/native_legacy/test_solidcraft.py::test_real_solidcraft_mirror&#91;mirror_shape-mirror_shape/model.py-23497.345175425635-minimum9-maximum9-4&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cec6c5f56791906bd719ef492f065808d0e51582/step0098/native-workers/worker-1/tests/backend.xml) |
-| tests/native_legacy/test_solidcraft.py::test_real_solidcraft_mirror&#91;mirror_xy-mirror_xy/model.py-6000-minimum6-maximum6-3&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cec6c5f56791906bd719ef492f065808d0e51582/step0098/native-workers/worker-1/tests/backend.xml) |
-| tests/native_legacy/test_solidcraft.py::test_real_solidcraft_mirror&#91;mirror_xz-mirror_xz/model.py-6000-minimum7-maximum7-3&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cec6c5f56791906bd719ef492f065808d0e51582/step0098/native-workers/worker-1/tests/backend.xml) |
+| tests/native_legacy/test_solidcraft.py::test_real_solidcraft_mirror&#91;mirror_hole_probe-mirror_hole_probe/model.py-23497.345175425635-minimum10-maximum10-5&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d26cfe3cc8452be4c9fe0ddec3fd6ebca98f07b0/step0098/native-workers/worker-1/tests/backend.xml) |
+| tests/native_legacy/test_solidcraft.py::test_real_solidcraft_mirror&#91;mirror_move-mirror_move/model.py-6000-minimum8-maximum8-4&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d26cfe3cc8452be4c9fe0ddec3fd6ebca98f07b0/step0098/native-workers/worker-1/tests/backend.xml) |
+| tests/native_legacy/test_solidcraft.py::test_real_solidcraft_mirror&#91;mirror_shape-mirror_shape/model.py-23497.345175425635-minimum9-maximum9-4&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d26cfe3cc8452be4c9fe0ddec3fd6ebca98f07b0/step0098/native-workers/worker-1/tests/backend.xml) |
+| tests/native_legacy/test_solidcraft.py::test_real_solidcraft_mirror&#91;mirror_xy-mirror_xy/model.py-6000-minimum6-maximum6-3&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d26cfe3cc8452be4c9fe0ddec3fd6ebca98f07b0/step0098/native-workers/worker-1/tests/backend.xml) |
+| tests/native_legacy/test_solidcraft.py::test_real_solidcraft_mirror&#91;mirror_xz-mirror_xz/model.py-6000-minimum7-maximum7-3&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d26cfe3cc8452be4c9fe0ddec3fd6ebca98f07b0/step0098/native-workers/worker-1/tests/backend.xml) |
 
 {{< /forge-record >}}
 
@@ -277,7 +277,7 @@ Test: **[TEST-BMIRROR-OCCURRENCE-PLACEMENT](https://github.com/brainboxemb/lib.p
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/integration/forge/test_mirror_occurrence_native.py::test_mirror_inside_independently_placed_occurrences | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cec6c5f56791906bd719ef492f065808d0e51582/step0098/native-workers/worker-1/tests/backend.xml) |
+| tests/integration/forge/test_mirror_occurrence_native.py::test_mirror_inside_independently_placed_occurrences | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d26cfe3cc8452be4c9fe0ddec3fd6ebca98f07b0/step0098/native-workers/worker-1/tests/backend.xml) |
 
 {{< /forge-record >}}
 
@@ -299,7 +299,7 @@ Test: **[TEST-BMIRROR-DEPENDENT-RESULT](https://github.com/brainboxemb/lib.py.ca
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/test_backend.py::test_exact_dependent_mirror_remove_observation | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cec6c5f56791906bd719ef492f065808d0e51582/step0098/tests/unit.xml) |
+| tests/unit/test_backend.py::test_exact_dependent_mirror_remove_observation | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d26cfe3cc8452be4c9fe0ddec3fd6ebca98f07b0/step0098/tests/unit.xml) |
 
 {{< /forge-record >}}
 
@@ -321,7 +321,7 @@ Test: **[TEST-BMIRROR-DEPENDENT-NATIVE](https://github.com/brainboxemb/lib.py.ca
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/integration/forge/test_mirror_occurrence_native.py::test_dependent_mirror_removal_with_appearance | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cec6c5f56791906bd719ef492f065808d0e51582/step0098/native-workers/worker-1/tests/backend.xml) |
+| tests/integration/forge/test_mirror_occurrence_native.py::test_dependent_mirror_removal_with_appearance | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d26cfe3cc8452be4c9fe0ddec3fd6ebca98f07b0/step0098/native-workers/worker-1/tests/backend.xml) |
 
 {{< /forge-record >}}
 
