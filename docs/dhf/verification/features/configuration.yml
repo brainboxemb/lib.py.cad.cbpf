@@ -142,3 +142,12 @@ verifications:
       - "Ordinary length edits switch both exact feature identities without explicit row activation."
       - "The closed body, flat size, thickness, bend and independent volume agree when the openings are present or absent."
       - "Exact round opening centers and radii return after reopening the absent state."
+  - id: VER-CONFIG-SC-SHEET-INITIAL-ABSENT
+    title: Explore initially suppressed recorded cut and pattern
+    verifies: [BKS-SC-CONFIG-SUPPRESSION]
+    owner: integration.backend.solidcraft
+    method: Create short flat stock and add the two native recorded features initially suppressed; save, reopen and edit.
+    criteria:
+      - "The initial 50 mm blank is built at the requested length, without a temporary longer stock."
+      - "Both native recorded features are retained without errors and the first saved sheet has no openings."
+      - "An ordinary length edit restores the exact two holes and the same feature IDs, and a return to short stock removes both."

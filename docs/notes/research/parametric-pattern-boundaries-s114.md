@@ -220,3 +220,33 @@ extension. It proves neither direct initial construction at 50 mm nor
 component-local switching unless separate experiments establish those
 properties. Do not treat authoring at 120 and editing down as an approved
 production solution for initial absence.
+
+## Count-one qualification and direct initial absence candidate
+
+Exact head ac87eee4, focused all-layer run 47700635285, completed
+2026-12-06 21:02 UTC: 1514 unit, 73 integration and 497 primary native
+tests passed. The four body/applied linear/rectangular initial-one
+regressions and both sheet component counts passed individually. This
+closes the initial-one parity evidence, not the zero-group requirement.
+
+The pinned SolidCraft source also exposes `timeline.add`, a native
+recorded-feature insertion command, separate from ordinary
+`solid.extrude` and `solid.pattern.rectangular`. In
+crates/engine/src/cmd/script.rs, add() reads a feature with its saved
+fields and calls Document::insert_feature before refreshing. In
+crates/doc/src/document.rs, Feature has a serialized suppressed flag
+and insert_feature retains it. The upstream script_tests.rs contains
+suppressed feature replay and handwritten timeline.add witnesses.
+Thus initial suppressed history may be possible without building
+longer stock, without dummy tools, and without patching a saved file.
+
+A second native experiment now starts with an actual 50 mm flat sheet,
+creates only the optional sketch, then inserts the suppressed cut and
+dependent suppressed pattern using timeline.add. It installs the
+same complementary rules, saves the short design, reopens and edits
+50 -> 120 -> 50. Independent physical geometry, native feature
+identities and no build errors are required. The exact recorded
+payload is version-bound backend research, not a decision to replace
+the normal translator or a proven CBPF public capability. Component
+ownership, folded direct creation and true rail counts are still
+independent qualification obligations.
