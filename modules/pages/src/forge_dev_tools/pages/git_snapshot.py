@@ -8,6 +8,7 @@ from pathlib import Path
 
 
 def remote_refs(repo: Path, targets: tuple[str, ...]) -> dict[str, str | None]:
+    """Read the exact requested remote refs, including absence."""
     result: dict[str, str | None] = dict.fromkeys(targets)
     for line in _git(
         repo, "ls-remote", "--refs", "origin", *targets
@@ -17,6 +18,7 @@ def remote_refs(repo: Path, targets: tuple[str, ...]) -> dict[str, str | None]:
             raise ValueError("Unexpected snapshot output ref.")
         result[ref] = sha
     return result
+
 
 def stage(repo: Path, output: Path, parent: str | None, message: str) -> str:
     """Write a complete independent tree without changing the checkout."""
@@ -64,6 +66,7 @@ def stage(repo: Path, output: Path, parent: str | None, message: str) -> str:
             return parent
         parents = ("-p", parent) if parent else ()
         return git("commit-tree", tree, *parents, "-m", message)
+
 
 def fetch_tips(repo: Path, expected: dict[str, str | None]) -> None:
     """Fetch only previous commit/tree metadata, once per distinct tip."""
