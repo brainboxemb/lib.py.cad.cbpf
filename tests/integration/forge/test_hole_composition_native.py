@@ -175,7 +175,6 @@ def _verify_seats(
         assert any(c["origin"][:2] == pytest.approx((bolt, y)) for c in cylinders)
         assert any(c["origin"][1:] == pytest.approx((y, -bolt)) for c in cylinders)
 
-
     # Each seat has a head, bore and two relief cylinders, plus one cone.
     assert len(all_cylinders) == 16
     for radius in (r, b, r + relief, b + relief):
@@ -193,13 +192,9 @@ def _verify_seats(
         # A 45-degree half-angle places the apex one head radius past
         # the recessed head plane, measured along the drilling axis.
         if abs(cone["axis"][0]) == pytest.approx(1, abs=1e-6, rel=0):
-            assert cone["apex"][0] == pytest.approx(
-                -wall + recess + r, abs=1e-6, rel=0
-            )
+            assert cone["apex"][0] == pytest.approx(-wall + recess + r, abs=1e-6, rel=0)
         else:
-            assert cone["apex"][2] == pytest.approx(
-                wall - recess - r, abs=1e-6, rel=0
-            )
+            assert cone["apex"][2] == pytest.approx(wall - recess - r, abs=1e-6, rel=0)
 
 
 def _verify_seat_centers(surfaces, point_key, first, spacing, y):
@@ -215,9 +210,7 @@ def _verify_seat_centers(surfaces, point_key, first, spacing, y):
         else:
             assert axis == pytest.approx((0, 0, 1), abs=1e-6, rel=0)
             z_axis.append(point[0])
-    assert sorted(x_axis) == pytest.approx(
-        [-first - spacing, -first], abs=1e-6, rel=0
-    )
+    assert sorted(x_axis) == pytest.approx([-first - spacing, -first], abs=1e-6, rel=0)
     assert sorted(z_axis) == pytest.approx([first, first + spacing], abs=1e-6, rel=0)
 
 
