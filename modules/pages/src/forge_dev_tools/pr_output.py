@@ -267,8 +267,7 @@ def extract_evidence(archive: bytes, output: Path, source: str) -> None:
                 or ".." in path.parts
                 or "\\" in item.filename
                 or any(
-                    part.startswith(".") or part != part.strip()
-                    for part in path.parts
+                    part.startswith(".") or part != part.strip() for part in path.parts
                 )
                 or item.filename != path.as_posix() + ("/" if item.is_dir() else "")
                 or stat.S_ISLNK(item.external_attr >> 16)
