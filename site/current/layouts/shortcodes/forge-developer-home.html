@@ -18,4 +18,4 @@
 {{ with index hugo.Data.forge.modeling .Page.Params.developerLane }}{{ if .specifications }}<p><a href="../specifications/verification-matrix/">Open the verification matrix</a> (its own qualification revision is shown there).</p>{{ end }}{{ end }}
 <h2 id="architecture">Architecture and design decisions</h2>
 <ul>{{ range $data.architecture }}<li><a href="{{ .source_link }}">{{ .title }}</a></li>{{ end }}</ul>
-{{ with $data.bundle_link }}<p><a href="{{ . }}">Open the agent reading surface on the build branch</a>.</p>{{ end }}
+{{ with $data.bundle_link }}<p><a href="{{ . }}">Open the agent reading surface</a>.</p>{{ end }}

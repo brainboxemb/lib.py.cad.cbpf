@@ -12,8 +12,15 @@ from collections.abc import Callable
 from pathlib import Path, PurePosixPath
 from typing import Any
 
+from forge_dev_tools.pages.git_snapshot import (
+    fetch_tips,
+    push_snapshots,
+    remote_refs,
+    stage,
+)
+
 LABEL = "pr-output"
-BRANCH = "build/pr"
+BRANCH = "build/test"
 MAX_BYTES = 100 * 1024 * 1024
 
 
@@ -25,7 +32,7 @@ class PROutput:
         self.repository = repository
         self.root = root
 
-    def publish(self, *, documentation: bool = False) -> bool:
+    def publish(self) -> bool:
         """Resolve the live claim and report whether evidence was pushed."""
         claim = self.claim()
         with tempfile.TemporaryDirectory(prefix="forge-pr-") as directory:
@@ -39,9 +46,7 @@ class PROutput:
             )
             if self.claim() != claim:
                 raise RuntimeError("PR claim or tested revision changed; retry.")
-            return self.replace(
-                output, claim, project=self._project if documentation else None
-            )
+            return self.replace(output, claim)
 
     def claim(self) -> dict[str, Any]:
         """Resolve the current exclusive label owner and live merge revision."""
@@ -119,71 +124,31 @@ class PROutput:
         *,
         project: Callable[[str, Path], dict[str, str] | None] | None = None,
     ) -> bool:
-        """Replace the shared slot, optionally with its atomic doc projection.
-
-        The trusted caller may supply the read-only projection of the staged
-        evidence commit. Until migration, retain the existing build/pr route.
-        """
-        legacy = f"refs/heads/{BRANCH}"
-        test = "refs/heads/build/test"
+        """Atomically replace test evidence and its documentation projection."""
+        test = f"refs/heads/{BRANCH}"
         doc = "refs/heads/doc/test"
-        targets = (legacy, test, doc) if project is not None else (legacy,)
+        targets = (test, doc)
         expected = self._refs(targets)
-        fetched: set[str] = set()
-        for ref, sha in expected.items():
-            if sha is not None and sha not in fetched:
-                self._git(
-                    self.root,
-                    "fetch",
-                    "--depth=1",
-                    "--no-tags",
-                    "--filter=blob:none",
-                    "origin",
-                    ref,
-                )
-                if self._git(self.root, "rev-parse", "FETCH_HEAD") != sha:
-                    raise RuntimeError("PR output tip moved during fetch.")
-                fetched.add(sha)
-        parent = expected[legacy]
-        if project is not None:
-            current = expected[test]
-            if current is not None and parent is not None and current != parent:
-                raise RuntimeError("Shared test and compatibility tips diverged.")
-            parent = current or parent
-            if expected[doc] is not None and parent is None:
-                raise RuntimeError("Test documentation has no evidence parent.")
-        evidence = self._stage(output, parent, "build: refresh shared PR output")
-        commits = {legacy: evidence}
-        guards: dict[str, str] = {}
-        if project is not None:
-            commits[test] = evidence
-            with tempfile.TemporaryDirectory(prefix="forge-test-doc-") as directory:
-                projection = Path(directory) / "projection"
-                projection.mkdir()
-                guards = project(evidence, projection) or {}
-                commits[doc] = self._stage(
-                    projection, expected[doc], "docs: refresh shared PR output"
-                )
+        fetch_tips(self.root, expected)
+        parent = expected[test]
+        if expected[doc] is not None and parent is None:
+            raise RuntimeError("Test documentation has no evidence parent.")
+        evidence = self._stage(output, parent, "build: refresh shared test output")
+        commits = {test: evidence}
+        with tempfile.TemporaryDirectory(prefix="forge-test-doc-") as directory:
+            projection = Path(directory) / "projection"
+            projection.mkdir()
+            guards = (project or self._project)(evidence, projection) or {}
+            commits[doc] = self._stage(
+                projection, expected[doc], "docs: refresh shared test output"
+            )
         if self.claim() != claim:
             raise RuntimeError("PR claim changed before publication.")
         if self._refs(targets) != expected:
             raise RuntimeError("PR output target moved before publication.")
         if guards and self._refs(tuple(guards)) != guards:
             raise RuntimeError("Test source or renderer moved before publication.")
-        if all(expected[ref] == sha for ref, sha in commits.items()):
-            return False
-        # The staged commits descend from the exact observed tips. Leases
-        # guard competing writers; atomic push prevents half-published lanes.
-        self._git(
-            self.root,
-            "push",
-            "--atomic",
-            "--no-thin",
-            *(f"--force-with-lease={ref}:{expected[ref] or ''}" for ref in targets),
-            "origin",
-            *(f"{commits[ref]}:{ref}" for ref in targets),
-        )
-        return True
+        return push_snapshots(self.root, expected, commits)
 
     def _project(self, evidence: str, output: Path) -> dict[str, str]:
         """Run the existing trusted generator against the staged test commit."""
@@ -227,62 +192,10 @@ class PROutput:
         return guards
 
     def _refs(self, targets: tuple[str, ...]) -> dict[str, str | None]:
-        result: dict[str, str | None] = dict.fromkeys(targets)
-        for line in self._git(
-            self.root, "ls-remote", "--refs", "origin", *targets
-        ).splitlines():
-            sha, ref = line.split()
-            if ref not in result or not re.fullmatch(r"[a-f0-9]{40}", sha):
-                raise ValueError("Unexpected PR output ref.")
-            result[ref] = sha
-        return result
+        return remote_refs(self.root, targets)
 
     def _stage(self, output: Path, parent: str | None, message: str) -> str:
-        """Write a complete independent tree without changing the checkout."""
-        if not output.is_dir() or output.is_symlink():
-            raise ValueError("Missing PR output directory.")
-        for path in output.rglob("*"):
-            if (
-                path.is_symlink()
-                or path.name.lower() == ".git"
-                or not (path.is_dir() or path.is_file())
-            ):
-                raise ValueError(f"Unsafe PR output entry: {path}")
-        git_dir = self._git(self.root, "rev-parse", "--absolute-git-dir")
-        with tempfile.TemporaryDirectory(prefix="forge-pr-index-") as directory:
-            env = {
-                **os.environ,
-                "GIT_INDEX_FILE": str(Path(directory) / "index"),
-                "GIT_AUTHOR_NAME": "github-actions[bot]",
-                "GIT_AUTHOR_EMAIL": (
-                    "41898282+github-actions[bot]@users.noreply.github.com"
-                ),
-                "GIT_COMMITTER_NAME": "github-actions[bot]",
-                "GIT_COMMITTER_EMAIL": (
-                    "41898282+github-actions[bot]@users.noreply.github.com"
-                ),
-            }
-
-            def git(*args: str) -> str:
-                return subprocess.check_output(
-                    [
-                        "git",
-                        f"--git-dir={git_dir}",
-                        f"--work-tree={output.resolve()}",
-                        *args,
-                    ],
-                    cwd=output,
-                    env=env,
-                    text=True,
-                ).strip()
-
-            git("read-tree", "--empty")
-            git("add", "-f", "-A", "--", ".")
-            tree = git("write-tree")
-            if parent and tree == git("rev-parse", f"{parent}^{{tree}}"):
-                return parent
-            parents = ("-p", parent) if parent else ()
-            return git("commit-tree", tree, *parents, "-m", message)
+        return stage(self.root, output, parent, message)
 
     def _merge_ref(self, number: int) -> str:
         value = self._git(self.root, "ls-remote", "origin", f"refs/pull/{number}/merge")
@@ -338,12 +251,15 @@ def extract_evidence(archive: bytes, output: Path, source: str) -> None:
                 path.is_absolute()
                 or ".." in path.parts
                 or "\\" in item.filename
-                or any(part.startswith(".") for part in path.parts)
+                or any(
+                    part.startswith(".") or part != part.strip() for part in path.parts
+                )
+                or item.filename != path.as_posix() + ("/" if item.is_dir() else "")
                 or stat.S_ISLNK(item.external_attr >> 16)
                 or item.filename in names
                 or not (
                     item.filename == "summary.json"
-                    or re.fullmatch(r"step[0-9]{4}/[A-Za-z0-9_./-]+", item.filename)
+                    or re.fullmatch(r"step[0-9]{4}/[A-Za-z0-9_./(), -]+", item.filename)
                 )
             ):
                 raise ValueError(f"Unexpected evidence path: {item.filename}")
@@ -369,11 +285,7 @@ def extract_evidence(archive: bytes, output: Path, source: str) -> None:
 def main() -> None:
     """Run from the trusted default-branch workflow."""
     publisher = PROutput(os.environ["GITHUB_REPOSITORY"], Path.cwd())
-    changed = (
-        publisher.publish(documentation=True)
-        if os.environ.get("FORGE_DOCUMENT_TEST_SLOT") == "1"
-        else publisher.publish()
-    )
+    changed = publisher.publish()
     result = "true" if changed else "false"
     print(f"PR evidence changed: {result}")
     if output := os.environ.get("GITHUB_OUTPUT"):

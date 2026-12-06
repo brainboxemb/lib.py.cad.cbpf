@@ -36,7 +36,7 @@ Inspect live GitHub issues, PRs and accepted evidence before acting.
 | S105 | Native sheet fold and edge flange (#413) | Accepted #518 at c06504385; permanent 47580997550 and archive passed, snapshot/step0105 6cedb1d2 exact tree verified. |
 | S106 | Sheet-metal hem, path flange and perforation (#413) | Accepted #523 at `4e177781`; permanent primary passed, `snapshot/step0106` retained. |
 | S107 | CBPF identity migration (#526) | Accepted #527 and promoted; immutable `snapshot/step0107` at `dc18a844`. |
-| S108 candidate | Native drawing parity and unified export (#522) | Change 0227 / #539; first primary green eed5aa40, final parity batch and acceptance pending. See [S108 development review](archive/step0108-development-review.md). |
+| S108 candidate | Native drawing parity and unified export (#522) | Change 0227 / #539; first primary green eed5aa40, final parity batch and acceptance pending. Working evidence: PR #539 comment 7458919538; final DHF review follows acceptance. |
 | Later | Sheet-metal manufacturing/export and unfold/refold (#413) | Existing verification evidence retained; new public API deferred for separate review. |
 | Later | Stabilization and release qualification | Recheck production parity after Assembly and sheet metal; stable public contract |
 | Later joint phase | Native rigid/as-built/revolute relationships (#412) | Separate delivery after static assemblies; exact milestone position remains for review. |

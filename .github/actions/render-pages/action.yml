@@ -1,5 +1,9 @@
 name: Render evidence website
 description: Generate Markdown and render Hugo without CAD or qualification.
+inputs:
+  document-inputs:
+    description: Render already composed document branch inputs
+    default: "false"
 runs:
   using: composite
   steps:
@@ -23,6 +27,7 @@ runs:
           python -m pip install ./tools
         fi
     - name: Generate Markdown
+      if: inputs.document-inputs != 'true'
       shell: bash
       run: python -m forge_dev_tools.pages --root . --out build/site/content --history-out build/site/history-content --data-out build/site/data --repository "$GITHUB_REPOSITORY"
     - name: Generate candidate specification preview

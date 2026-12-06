@@ -114,4 +114,5 @@ format, stale handles, configurable paths, cleanup and native reopen.
 Completion includes chronological history and retrospective, with measured
 CI durations, elapsed checkpoints, source pins, retries and failure causes,
 review of correctness/efficiency and explicit unresolved limitations.
-See docs/notes/archive/step0108-development-review.md (working record).
+Working chronology and failures are retained in PR #539, comment 7458919538.
+Write the final DHF review only after permanent qualification and archiving.
