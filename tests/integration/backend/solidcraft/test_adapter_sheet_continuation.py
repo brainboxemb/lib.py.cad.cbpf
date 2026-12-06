@@ -102,7 +102,9 @@ def test_adapter_sheet_pattern_suppression_saved_edits(
 @pytest.mark.verifies(
     "VER-CONFIG-SC-SHEET-INITIAL-ABSENT", id="TEST-CONFIG-SC-SHEET-INITIAL-ABSENT"
 )
-def test_adapter_sheet_pattern_initial_absence(native_case, native_session, native_query):
+def test_adapter_sheet_pattern_initial_absence(
+    native_case, native_session, native_query
+):
     """Given: A short flat sheet and a cut wholly outside its initial stock.
     When: Insert both native recorded operations suppressed from creation.
     Then: The first saved short sheet has no cuts and later edits restore both.
