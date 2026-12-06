@@ -589,4 +589,6 @@ def test_standard_sheet_cuts_keep_one_receiver_before_and_after_fold():
     assert steps[1].command.bind("Sheet", None).to_dict()["command"] == "solid.hole"
     assert steps[3].command.operation == "cut"
     assert steps[4].command.operation == "cut"
-    assert steps[4].command.bind("Sheet", None).to_dict()["params"]["targets"] == ["Sheet"]
+    assert steps[4].command.bind("Sheet", None).to_dict()["params"]["targets"] == [
+        "Sheet"
+    ]

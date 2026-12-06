@@ -175,10 +175,7 @@ def plan_boolean(
         and isinstance(right_geometry.source.plane, Plane)
         and (
             len(right_geometry.source.entities) > 1
-            or (
-                is_direct_sheet_cut(geometry)
-                and valid_sheet_history(geometry.left)
-            )
+            or (is_direct_sheet_cut(geometry) and valid_sheet_history(geometry.left))
         )
         and not right_geometry.source.patterns
         and not right_geometry.through_all

@@ -863,7 +863,7 @@ def _verify_sheet_contour_hole(backend, query, name, diameter):
     (body,) = backend.measure()
     assert body.name == name and body.closed
     length = 13.85 + 12.8 + 1.15 * math.pi / 2 + 1.35 * math.radians(262)
-    expected = (length * 8.4 - math.pi * (diameter / 2)**2) * 0.7
+    expected = (length * 8.4 - math.pi * (diameter / 2) ** 2) * 0.7
     assert body.volume_mm3 == pytest.approx(expected, abs=0.01)
     flat = query(backend, "sheet.flat_pattern", {"body": name, "summary": True})
     assert flat["rule"] == "Spring Rule"
