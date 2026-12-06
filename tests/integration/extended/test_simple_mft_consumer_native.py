@@ -33,11 +33,16 @@ def test_simple_mft_consumer_production_parity(native_case, native_query):
     adapted = original.replace(b"from forge import (", b"from cbpf import (", 1)
     assert adapted.replace(b"from cbpf import (", b"from forge import (", 1) == original
     candidate_source.write_bytes(adapted)
-    (output / "source-identity.json").write_text(json.dumps({
-        "original_git_blob": _blob(source),
-        "adapted_git_blob": _blob(candidate_source),
-        "adaptation": "from forge import -> from cbpf import",
-    }, indent=2))
+    (output / "source-identity.json").write_text(
+        json.dumps(
+            {
+                "original_git_blob": _blob(source),
+                "adapted_git_blob": _blob(candidate_source),
+                "adaptation": "from forge import -> from cbpf import",
+            },
+            indent=2,
+        )
+    )
     forge = Forge()
     model = forge.load_file_model(candidate_source)
     backend = SolidCraftBackend(command, workspace=output)

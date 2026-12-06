@@ -61,9 +61,13 @@ def test_explicit_drawing_actions():
         forge.export(drawing, "plate.pdf")
         forge.save("plate.sc")
     assert backend.calls == [
-        "open", ("execute", model), ("create", model, "Plate"),
-        ("create", model, None), ("inspect", drawing),
+        "open",
+        ("execute", model),
+        ("create", model, "Plate"),
+        ("create", model, None),
+        ("inspect", drawing),
         ("export", result, Path("plate.step")),
         ("export", drawing, Path("plate.pdf")),
-        ("save", Path("plate.sc")), "close",
+        ("save", Path("plate.sc")),
+        "close",
     ]

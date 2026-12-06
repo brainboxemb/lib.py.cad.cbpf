@@ -294,10 +294,15 @@ class SolidCraftBackend(Backend):
                     self._configuration_call,
                 )
             return self._remember_execution(
-                model, ExecutionResult(
-                    execution_id, "solidcraft", bodies, self._connector.simulated,
-                    sketches, features,
-                )
+                model,
+                ExecutionResult(
+                    execution_id,
+                    "solidcraft",
+                    bodies,
+                    self._connector.simulated,
+                    sketches,
+                    features,
+                ),
             )
         except ForgeError as error:
             error.details["execution_id"] = execution_id
@@ -312,7 +317,9 @@ class SolidCraftBackend(Backend):
         if model is not self._executed_model:
             raise self._stale_result()
         intents = tuple(
-            drawing for drawing in model.drawings if name is None or drawing.name == name
+            drawing
+            for drawing in model.drawings
+            if name is None or drawing.name == name
         )
         if name is not None and not intents:
             raise ForgeError("INVALID_DRAWING", name, "backend_execution")
@@ -331,7 +338,9 @@ class SolidCraftBackend(Backend):
             except Exception:
                 self._clear_drawing_state()
                 raise
-            handle = DrawingResult(result.execution_id, intent.name, intent.artifact_stem)
+            handle = DrawingResult(
+                result.execution_id, intent.name, intent.artifact_stem
+            )
             self._native_drawings[intent.name] = (handle, native)
             handles.append(handle)
         return tuple(handles)
@@ -357,15 +366,25 @@ class SolidCraftBackend(Backend):
             if source is not self._execution_result:
                 raise self._stale_result()
             if suffix == ".png":
-                path.write_bytes(self.screenshot(
-                    view="iso", width=800, height=600, grid=False, axes=False
-                ))
+                path.write_bytes(
+                    self.screenshot(
+                        view="iso", width=800, height=600, grid=False, axes=False
+                    )
+                )
             else:
-                self._drawing_call(DrawingCommand("file.export", {
-                    "path": str(path.resolve()), "format": suffix[1:],
-                }))
+                self._drawing_call(
+                    DrawingCommand(
+                        "file.export",
+                        {
+                            "path": str(path.resolve()),
+                            "format": suffix[1:],
+                        },
+                    )
+                )
         else:
-            raise ForgeError("INVALID_EXPORT_SOURCE", "Unknown result.", "backend_execution")
+            raise ForgeError(
+                "INVALID_EXPORT_SOURCE", "Unknown result.", "backend_execution"
+            )
         if not path.is_file() or not path.stat().st_size:
             raise self._invalid("Native export did not create an artifact.")
         if suffix in (".pdf", ".png"):
@@ -430,7 +449,9 @@ class SolidCraftBackend(Backend):
         self._drawing_instances.clear()
         self._native_drawings.clear()
 
-    def _remember_execution(self, model: ModelIR, result: ExecutionResult) -> ExecutionResult:
+    def _remember_execution(
+        self, model: ModelIR, result: ExecutionResult
+    ) -> ExecutionResult:
         self._executed_model = model
         self._execution_result = result
         self._document_generation = self._require_session().document_generation

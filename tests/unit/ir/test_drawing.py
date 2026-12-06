@@ -15,7 +15,9 @@ def test_drawing_exact_root_identity():
     first = ComponentIR("Plate", (ShapeIR(BoxIR(80, 50, 8)),))
     other = ComponentIR("Plate", (ShapeIR(BoxIR(80, 50, 8)),))
     drawing = DrawingIR(first, "Plate drawing")
-    assert ModelIR((first,), drawings=(drawing,)).to_dict()["drawings"][0]["target"] == 0
+    assert (
+        ModelIR((first,), drawings=(drawing,)).to_dict()["drawings"][0]["target"] == 0
+    )
     with pytest.raises(ForgeError, match="exact final root"):
         ModelIR((other,), drawings=(drawing,))
 

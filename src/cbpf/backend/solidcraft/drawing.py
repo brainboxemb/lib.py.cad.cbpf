@@ -37,16 +37,23 @@ def create_native_drawing(
     intent: DrawingIR, component: int, occurrence: int, call: DrawingCall
 ) -> NativeDrawing:
     """Create one sheet with native occurrence-bound standard views."""
-    created = call(DrawingCommand("drawing.create", {
-        "name": intent.name, "template": intent.template,
-        "first_sheet_name": intent.sheet_name,
-    }))
+    created = call(
+        DrawingCommand(
+            "drawing.create",
+            {
+                "name": intent.name,
+                "template": intent.template,
+                "first_sheet_name": intent.sheet_name,
+            },
+        )
+    )
     with _close_drawing(call):
         drawing = _id(created.get("id"))
         sheet = _select(created.get("sheets"), "name", intent.sheet_name)
         source = _select(created.get("sources"), "path", None)
         settings: dict[str, Any] = {
-            "sheet": sheet, "orientation": "landscape",
+            "sheet": sheet,
+            "orientation": "landscape",
             "documents": {"source": source, "component": component},
         }
         if intent.title_block_style is not None:
@@ -55,31 +62,56 @@ def create_native_drawing(
             settings["title_block_overrides"] = dict(intent.title_block)
         call(DrawingCommand("drawing.sheet.set", settings))
         if intent.properties:
-            call(DrawingCommand("drawing.properties.set", {
-                "values": dict(intent.properties),
-            }))
+            call(
+                DrawingCommand(
+                    "drawing.properties.set",
+                    {
+                        "values": dict(intent.properties),
+                    },
+                )
+            )
         if intent.revision is not None:
-            call(DrawingCommand("drawing.revision.add", {
-                "set": {key: value for key, value in asdict(intent.revision).items()
-                        if value is not None},
-            }))
+            call(
+                DrawingCommand(
+                    "drawing.revision.add",
+                    {
+                        "set": {
+                            key: value
+                            for key, value in asdict(intent.revision).items()
+                            if value is not None
+                        },
+                    },
+                )
+            )
         standard: dict[str, Any] = {
-            "sheet": sheet, "iso": True, "gap_mm": intent.gap_mm,
+            "sheet": sheet,
+            "iso": True,
+            "gap_mm": intent.gap_mm,
         }
         if intent.scale is not None:
             standard["scale"] = intent.scale
         observed = call(DrawingCommand("drawing.view.standard", standard))
         views = {
             name: _id(observed.get(key))
-            for name, key in (("front", "view"), ("top", "top"),
-                              ("right", "right"), ("iso", "iso"))
+            for name, key in (
+                ("front", "view"),
+                ("top", "top"),
+                ("right", "right"),
+                ("iso", "iso"),
+            )
         }
         if len(set(views.values())) != 4:
             raise _invalid("Standard views do not have distinct IDs.")
         for name in ("front", "iso"):
-            call(DrawingCommand("drawing.view.edit", {
-                "view": views[name], "set": {"source": {"occurrences": [[occurrence]]}},
-            }))
+            call(
+                DrawingCommand(
+                    "drawing.view.edit",
+                    {
+                        "view": views[name],
+                        "set": {"source": {"occurrences": [[occurrence]]}},
+                    },
+                )
+            )
         for name, view in intent.views:
             changes: dict[str, Any] = {}
             if view.at is not None:
@@ -93,11 +125,19 @@ def create_native_drawing(
             ):
                 changes["linked"] = False
             if changes:
-                call(DrawingCommand("drawing.view.edit", {
-                    "view": views[name], "set": changes,
-                }))
+                call(
+                    DrawingCommand(
+                        "drawing.view.edit",
+                        {
+                            "view": views[name],
+                            "set": changes,
+                        },
+                    )
+                )
         for view_id in views.values():
-            view_result = call(DrawingCommand("drawing.view.inspect", {"view": view_id}))
+            view_result = call(
+                DrawingCommand("drawing.view.inspect", {"view": view_id})
+            )
             bodies = view_result.get("bodies")
             if not isinstance(bodies, list):
                 raise _invalid("Missing drawing view body observation.")
@@ -109,18 +149,22 @@ def create_native_drawing(
         for dimension in intent.dimensions:
             kind: dict[str, Any]
             if dimension.kind in ("linear", "faces"):
-                kind = {dimension.kind: {
-                    "a": _pick(dimension.a, occurrence),
-                    "b": _pick(dimension.b, occurrence),
-                    "direction": dimension.direction,
-                }}
+                kind = {
+                    dimension.kind: {
+                        "a": _pick(dimension.a, occurrence),
+                        "b": _pick(dimension.b, occurrence),
+                        "direction": dimension.direction,
+                    }
+                }
             else:
                 radial: dict[str, Any] = {"edge": _pick(dimension.edge, occurrence)}
                 if dimension.diameter is not None:
                     radial["diameter"] = dimension.diameter
                 kind = {"radial": radial}
             args: dict[str, Any] = {
-                "view": views[dimension.view], "kind": kind, "decimals": dimension.decimals,
+                "view": views[dimension.view],
+                "kind": kind,
+                "decimals": dimension.decimals,
             }
             if dimension.line_through_mm is None:
                 args["offset_mm"] = dimension.offset_mm
@@ -130,23 +174,38 @@ def create_native_drawing(
                 args["override_text"] = dimension.override_text
             result = call(DrawingCommand("drawing.dimension.add", args))
             dimension_id = _id(result.get("dimension"))
-            measured = call(DrawingCommand("drawing.dimension.inspect", {
-                "dimension": dimension_id,
-            }))
+            measured = call(
+                DrawingCommand(
+                    "drawing.dimension.inspect",
+                    {
+                        "dimension": dimension_id,
+                    },
+                )
+            )
             if measured.get("status") != "ok":
                 raise _invalid("Native drawing dimension is not measurable.")
         for note in intent.notes:
-            observed_note = call(DrawingCommand("drawing.note.add", {
-                "anchor": {"sheet": sheet}, "at": list(note.at),
-                "content": note.content, "cap_mm": note.cap_mm, "align": note.align,
-            }))
+            observed_note = call(
+                DrawingCommand(
+                    "drawing.note.add",
+                    {
+                        "anchor": {"sheet": sheet},
+                        "at": list(note.at),
+                        "content": note.content,
+                        "cap_mm": note.cap_mm,
+                        "align": note.align,
+                    },
+                )
+            )
             _id(observed_note.get("note"))
         result = call(DrawingCommand("drawing.inspect", {}))
         _validate_sheet(result, drawing, sheet)
         return NativeDrawing(drawing, sheet)
 
 
-def inspect_native_drawing(native: NativeDrawing, call: DrawingCall) -> dict[str, object]:
+def inspect_native_drawing(
+    native: NativeDrawing, call: DrawingCall
+) -> dict[str, object]:
     """Inspect an existing drawing, closing it before returning."""
     opened = call(DrawingCommand("drawing.open", {"drawing": native.drawing}))
     with _close_drawing(call):
@@ -190,10 +249,7 @@ def _id(value: object) -> str:
 def _select(rows: object, key: str, value: object) -> str:
     if not isinstance(rows, list):
         raise _invalid("Missing native drawing identity list.")
-    matches = [
-        row for row in rows
-        if isinstance(row, dict) and row.get(key) == value
-    ]
+    matches = [row for row in rows if isinstance(row, dict) and row.get(key) == value]
     if len(matches) != 1:
         raise _invalid("Missing or ambiguous native drawing identity.")
     return _id(matches[0].get("id"))

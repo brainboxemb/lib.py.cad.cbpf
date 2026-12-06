@@ -27,26 +27,38 @@ def test_native_drawing_and_export(native_case, native_session, native_query):
     other = ComponentIR("Other", (ShapeIR(BoxIR(20, 20, 20), name="OtherBody"),))
     first = DrawingIR(plate, "SamplePlate")
     second = DrawingIR(
-        plate, "Technical", scale="1:1",
+        plate,
+        "Technical",
+        scale="1:1",
         views=(("iso", DrawingView(at=(220, 130), visual_style="shaded")),),
         properties=(("author", "CBPF"),),
         title_block=(("title", "Technical plate"),),
         title_block_style="compact",
         revision=DrawingRevision(revision="A", hidden=True),
         notes=(DrawingNote("All dimensions in mm", (20, 25)),),
-        dimensions=(DrawingDimension.faces(
-            "front", (-40, 0, 0), (40, 0, 0), direction="horizontal",
-        ),),
+        dimensions=(
+            DrawingDimension.faces(
+                "front",
+                (-40, 0, 0),
+                (40, 0, 0),
+                direction="horizontal",
+            ),
+        ),
     )
     model = ModelIR((plate, other), drawings=(first, second))
     with native_session(output, command) as backend:
         result = backend.execute(model)
         before = backend.measure()
         assert len(before) == 2
-        assert sorted(body.volume_mm3 for body in before) == pytest.approx([8000, 32000])
+        assert sorted(body.volume_mm3 for body in before) == pytest.approx(
+            [8000, 32000]
+        )
         assert not any(
-            row.get("request", {}).get("params", {}).get("arguments", {})
-            .get("command", "").startswith("drawing.")
+            row.get("request", {})
+            .get("params", {})
+            .get("arguments", {})
+            .get("command", "")
+            .startswith("drawing.")
             for row in backend.trace
         )
         with pytest.raises(ForgeError, match="current executed model"):
@@ -71,7 +83,11 @@ def test_native_drawing_and_export(native_case, native_session, native_query):
         assert (output / "model.step").read_bytes().startswith(b"ISO-10303-21")
         assert (output / "model.stl").stat().st_size > 84
         assert (output / "Technical.pdf").read_bytes().startswith(b"%PDF-")
-        assert (output / "Technical.png").read_bytes().startswith(bytes.fromhex("89504e470d0a1a0a"))
+        assert (
+            (output / "Technical.png")
+            .read_bytes()
+            .startswith(bytes.fromhex("89504e470d0a1a0a"))
+        )
         assert backend.measure() == before
         with pytest.raises(ForgeError, match="current executed model"):
             backend.export(replace(result), output / "foreign.step")

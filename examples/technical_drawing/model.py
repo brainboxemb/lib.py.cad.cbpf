@@ -16,7 +16,12 @@ model.with_drawing(
     views={"iso": DrawingView(at=(220, 130), visual_style="shaded")},
     notes=(DrawingNote("All dimensions in mm", (20, 25)),),
     revision=DrawingRevision(revision="A", hidden=True),
-    dimensions=(DrawingDimension.faces(
-        "front", (-40, 0, 0), (40, 0, 0), direction="horizontal",
-    ),),
+    dimensions=(
+        DrawingDimension.faces(
+            "front",
+            (-40, 0, 0),
+            (40, 0, 0),
+            direction="horizontal",
+        ),
+    ),
 )

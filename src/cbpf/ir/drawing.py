@@ -14,8 +14,13 @@ XY: TypeAlias = tuple[float, float]
 XYZ: TypeAlias = tuple[float, float, float]
 VIEWS = ("front", "top", "right", "iso")
 PROPERTIES = (
-    "project", "part_number", "revision", "author", "organization",
-    "description", "license",
+    "project",
+    "part_number",
+    "revision",
+    "author",
+    "organization",
+    "description",
+    "license",
 )
 
 
@@ -170,36 +175,76 @@ class DrawingDimension:
 
     @staticmethod
     def linear(
-        view: str, a: XYZ, b: XYZ, *, direction: str = "aligned",
-        offset_mm: float = 10, override_text: str | None = None,
-        decimals: int = 2, line_through_mm: XY | None = None,
+        view: str,
+        a: XYZ,
+        b: XYZ,
+        *,
+        direction: str = "aligned",
+        offset_mm: float = 10,
+        override_text: str | None = None,
+        decimals: int = 2,
+        line_through_mm: XY | None = None,
     ) -> DrawingDimension:
         """Dimension two model points in the selected drawing view."""
-        return DrawingDimension(view, "linear", a, b, direction=direction,
-                   offset_mm=offset_mm, override_text=override_text,
-                   decimals=decimals, line_through_mm=line_through_mm)
+        return DrawingDimension(
+            view,
+            "linear",
+            a,
+            b,
+            direction=direction,
+            offset_mm=offset_mm,
+            override_text=override_text,
+            decimals=decimals,
+            line_through_mm=line_through_mm,
+        )
 
     @staticmethod
     def faces(
-        view: str, a: XYZ, b: XYZ, *, direction: str = "aligned",
-        offset_mm: float = 10, override_text: str | None = None,
-        decimals: int = 2, line_through_mm: XY | None = None,
+        view: str,
+        a: XYZ,
+        b: XYZ,
+        *,
+        direction: str = "aligned",
+        offset_mm: float = 10,
+        override_text: str | None = None,
+        decimals: int = 2,
+        line_through_mm: XY | None = None,
     ) -> DrawingDimension:
         """Dimension two parallel planar faces selected by model picks."""
-        return DrawingDimension(view, "faces", a, b, direction=direction,
-                   offset_mm=offset_mm, override_text=override_text,
-                   decimals=decimals, line_through_mm=line_through_mm)
+        return DrawingDimension(
+            view,
+            "faces",
+            a,
+            b,
+            direction=direction,
+            offset_mm=offset_mm,
+            override_text=override_text,
+            decimals=decimals,
+            line_through_mm=line_through_mm,
+        )
 
     @staticmethod
     def radial(
-        view: str, edge: XYZ, *, diameter: bool | None = None,
-        offset_mm: float = 10, override_text: str | None = None,
-        decimals: int = 2, line_through_mm: XY | None = None,
+        view: str,
+        edge: XYZ,
+        *,
+        diameter: bool | None = None,
+        offset_mm: float = 10,
+        override_text: str | None = None,
+        decimals: int = 2,
+        line_through_mm: XY | None = None,
     ) -> DrawingDimension:
         """Dimension a circular edge seen face-on."""
-        return DrawingDimension(view, "radial", edge=edge, diameter=diameter,
-                   offset_mm=offset_mm, override_text=override_text,
-                   decimals=decimals, line_through_mm=line_through_mm)
+        return DrawingDimension(
+            view,
+            "radial",
+            edge=edge,
+            diameter=diameter,
+            offset_mm=offset_mm,
+            override_text=override_text,
+            decimals=decimals,
+            line_through_mm=line_through_mm,
+        )
 
     def __post_init__(self) -> None:
         """Reject invalid dimension kinds, picks and layout options."""
@@ -267,17 +312,20 @@ class DrawingIR:
         object.__setattr__(self, "gap_mm", gap)
         for key, value in self.views:
             if key not in VIEWS or not isinstance(value, DrawingView):
-                raise invalid_drawing("Expected standard view names and DrawingView values.")
+                raise invalid_drawing(
+                    "Expected standard view names and DrawingView values."
+                )
         _unique(tuple(key for key, _ in self.views))
-        properties = tuple(
-            (key, _text(value, key)) for key, value in self.properties
-        )
+        properties = tuple((key, _text(value, key)) for key, value in self.properties)
         if any(key not in PROPERTIES for key, _ in properties):
             raise invalid_drawing("Unknown drawing property.")
         _unique(tuple(key for key, _ in properties))
         object.__setattr__(self, "properties", properties)
         cells = tuple(
-            (_text(key, "title block cell"), None if value is None else _text(value, key))
+            (
+                _text(key, "title block cell"),
+                None if value is None else _text(value, key),
+            )
             for key, value in self.title_block
         )
         _unique(tuple(key for key, _ in cells))
@@ -299,10 +347,15 @@ class DrawingIR:
     def to_dict(self, target_index: int) -> dict[str, object]:
         """Serialize the exact final-root index, not a native occurrence ID."""
         return {
-            "target": target_index, "name": self.name, "template": self.template,
-            "sheet_name": self.sheet_name, "scale": self.scale, "gap_mm": self.gap_mm,
+            "target": target_index,
+            "name": self.name,
+            "template": self.template,
+            "sheet_name": self.sheet_name,
+            "scale": self.scale,
+            "gap_mm": self.gap_mm,
             "views": {key: _value_dict(asdict(value)) for key, value in self.views},
-            "properties": dict(self.properties), "title_block": dict(self.title_block),
+            "properties": dict(self.properties),
+            "title_block": dict(self.title_block),
             "title_block_style": self.title_block_style,
             "revision": asdict(self.revision) if self.revision is not None else None,
             "notes": [_value_dict(asdict(note)) for note in self.notes],

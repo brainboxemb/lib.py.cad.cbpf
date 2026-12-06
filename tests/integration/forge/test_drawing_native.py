@@ -7,7 +7,9 @@ import pytest
 from cbpf.shared.diagnostics import ForgeError
 
 
-@pytest.mark.verifies("VER-DRAWING-SC-SAVED-DIMENSION", id="TEST-DRAWING-SC-SAVED-DIMENSION")
+@pytest.mark.verifies(
+    "VER-DRAWING-SC-SAVED-DIMENSION", id="TEST-DRAWING-SC-SAVED-DIMENSION"
+)
 def test_public_drawing_saved_dimension(native_case, forge_session, native_query):
     """Given: A public drawing with a face dimension on an editable plate.
     When: Create it explicitly, save and reopen, then change the width.
@@ -43,7 +45,9 @@ model = (target + other).with_drawing(
             and row["response"]["result"]["content"][0].get("type") == "text"
             and '"dimension"' in row["response"]["result"]["content"][0].get("text", "")
             and isinstance(
-                json.loads(row["response"]["result"]["content"][0]["text"]).get("dimension"),
+                json.loads(row["response"]["result"]["content"][0]["text"]).get(
+                    "dimension"
+                ),
                 str,
             )
         ]
@@ -58,10 +62,14 @@ model = (target + other).with_drawing(
         with pytest.raises(ForgeError, match="current executed model"):
             forge.export(drawing, output / "stale.pdf")
         for width in (60, 80, 60):
-            changed = native_query(backend, "parameters.change", {"name": "width_mm", "expression": width})
+            changed = native_query(
+                backend, "parameters.change", {"name": "width_mm", "expression": width}
+            )
             assert changed["errors"] == []
             native_query(backend, "drawing.open", {"drawing": inspected["id"]})
-            measured = native_query(backend, "drawing.dimension.inspect", {"dimension": dimension_id})
+            measured = native_query(
+                backend, "drawing.dimension.inspect", {"dimension": dimension_id}
+            )
             assert measured["status"] == "ok"
             assert measured["value"] == pytest.approx(width)
             native_query(backend, "drawing.close", {})

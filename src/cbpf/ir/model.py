@@ -66,6 +66,7 @@ class ModelIR:
         if self.drawings:
             indices = {id(obj): index for index, obj in enumerate(self.objects)}
             result["drawings"] = [
-                drawing.to_dict(indices[id(drawing.target)]) for drawing in self.drawings
+                drawing.to_dict(indices[id(drawing.target)])
+                for drawing in self.drawings
             ]
         return result

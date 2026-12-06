@@ -21,14 +21,14 @@ def test_final_drawing_declaration():
     When: Compile implicit and explicit final roots.
     Then: Both preserve the same exact drawing target without altering geometry.
     """
-    declaration = '''
+    declaration = """
 Plate().with_drawing(
     name="SamplePlate",
     views={"iso": DrawingView(visual_style="shaded")},
     notes=(DrawingNote("mm", (12, 30)),),
     dimensions=(DrawingDimension.faces("front", (-40, 0, 0), (40, 0, 0)),),
 )
-'''
+"""
     forge = Forge()
     implicit = forge.load_model(_SOURCE + declaration)
     explicit = forge.load_model(_SOURCE + "model = " + declaration.lstrip())
@@ -45,7 +45,8 @@ def test_assembly_drawing_targets_exact_occurrence():
     Then: The IR retains its exact root identity rather than its definition.
     """
     model = Forge().load_model(
-        _SOURCE + """
+        _SOURCE
+        + """
 first = Plate()
 other = first.copy(name="Other")
 model = (first + other).with_drawing(other, name="Other drawing")
@@ -62,7 +63,8 @@ def test_drawing_in_component_build_rejected():
     """
     with pytest.raises(ForgeError, match="final document"):
         Forge().load_model(
-            _SOURCE + """
+            _SOURCE
+            + """
 from cbpf import assembly
 
 @assembly

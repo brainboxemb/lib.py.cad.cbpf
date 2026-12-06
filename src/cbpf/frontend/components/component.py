@@ -249,16 +249,22 @@ class Component:
                 if name is None
                 else name
             ),
-            template=template, sheet_name=sheet_name, scale=scale, gap_mm=gap_mm,
+            template=template,
+            sheet_name=sheet_name,
+            scale=scale,
+            gap_mm=gap_mm,
             views=tuple((views or {}).items()),
             properties=tuple((properties or {}).items()),
             title_block=tuple((title_block or {}).items()),
-            title_block_style=title_block_style, revision=revision,
-            notes=tuple(notes or ()), dimensions=tuple(dimensions or ()),
+            title_block_style=title_block_style,
+            revision=revision,
+            notes=tuple(notes or ()),
+            dimensions=tuple(dimensions or ()),
         )
         if any(
             old.name == drawing.name or old.artifact_stem == drawing.artifact_stem
-            for member in members for old in member._drawings
+            for member in members
+            for old in member._drawings
         ):
             raise invalid_drawing("Duplicate drawing name or artifact path.")
         target._drawings += (drawing,)
