@@ -99,7 +99,10 @@ collections:
     - test_chamfer_native.py
     - test_named_contour_native.py
     - test_named_contour_probe_native.py
+  parameter-edits:
+    - test_adapter_parameter_edits.py
   parameters:
+    - test_adapter_parameter_edits.py
     - test_imported_constants_native.py
     - test_composed_cut_pattern_native.py
     - test_cadmath_native.py
@@ -179,6 +182,9 @@ collections:
     - test_historical_cap_native.py
     - test_cardinal_datum_through_all_native.py
 dependencies:
+  src/cbpf/ir/parameter_edits.py: [parameter-edits, parameters]
+  src/cbpf/frontend/parameter_edits.py: [parameter-edits, parameters]
+  tests/integration/backend/solidcraft/test_adapter_parameter_edits.py: [parameter-edits, parameters]
   src/cbpf/ir/drawing.py: [drawings]
   src/cbpf/backend/solidcraft/drawing.py: [drawings]
   tests/integration/backend/solidcraft/test_adapter_drawing.py: [drawings]
