@@ -69,7 +69,10 @@ def render_preview(
     if data_root is not None:
         write_modeling_data(data_root, "candidate", data)
     walkthroughs = _modeling_pages(
-        output, data, native_specifications=data_root is not None
+        output,
+        data,
+        native_specifications=data_root is not None,
+        compact_reference=True,
     )
     lines = [
         status,

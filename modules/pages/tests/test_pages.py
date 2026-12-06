@@ -345,6 +345,26 @@ def test_geometry_pages_from_dev_evidence(tmp_path: Path) -> None:
         in (api / "geometry/vector/index.md").read_text()
     )
 
+    compact = tmp_path / "compact"
+    _modeling_pages(compact, data, compact_reference=True)
+    root = (compact / "api/_index.md").read_text()
+    cheat = (compact / "cheatsheet/index.md").read_text()
+    detail = (compact / "api/primitives/_index.md").read_text()
+    assert '{{< forge-anchor "primitives-cylinder" "" >}}' in root
+    assert "[Cylinder](primitives/#primitives-cylinder)" in root
+    assert '{{< forge-anchor "geometry-axis" "" >}}' in root
+    assert "[Axis](geometry/axis/#geometry-axis)" in root
+    assert "[Cylinder](../api/primitives/#primitives-cylinder)" in cheat
+    assert "[Axis](../api/geometry/axis/#geometry-axis)" in cheat
+    assert "## Examples" in cheat
+    assert "```python" not in root and "```python" not in cheat
+    assert "#### Cylinder {#primitives-cylinder}" in detail
+    assert "Cylinder(axis=Axis.Z)" in detail
+    assert "**Complete examples**" in detail
+    assert "## Reference {#modeling-api}" in detail
+    assert "# Modeling API\n" not in detail
+    assert "# Modeling API\n" in (api / "_index.md").read_text()
+
 
 def test_historical_tree_qualification(tmp_path: Path) -> None:
     subprocess.run(["git", "init", "-b", "main", str(tmp_path)], check=True)
@@ -482,6 +502,16 @@ def test_planar_move_is_a_transformation(tmp_path: Path) -> None:
     index = (api / "_index.md").read_text()
     assert "[Shape](shape/)" in index
     assert "[Shape2D](shape2d/)" in index
+
+    compact = tmp_path / "compact"
+    _modeling_pages(compact, data, compact_reference=True)
+    index = (compact / "api/_index.md").read_text()
+    cheat = (compact / "cheatsheet/index.md").read_text()
+    primitives = (compact / "api/primitives2d/_index.md").read_text()
+    assert '{{< forge-anchor "primitives2d-move" "" >}}' in index
+    assert "(transformations/#primitives2d-move)" in index
+    assert "(../api/transformations/#primitives2d-move)" in cheat
+    assert "(../transformations/#primitives2d-move)" in primitives
 
 
 def test_model_authoring_uses_qualified_snapshot(tmp_path: Path, monkeypatch) -> None:

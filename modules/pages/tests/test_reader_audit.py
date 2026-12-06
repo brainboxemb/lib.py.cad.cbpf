@@ -5,6 +5,7 @@ import pytest
 from forge_dev_tools.pages.reader_audit import (
     _Reader,
     audit_navigation,
+    audit_reference,
     expected_guide,
     expected_matrix,
 )
@@ -158,3 +159,51 @@ def _breadcrumb(ancestors, title):
         f'<nav aria-label="Breadcrumb"><ol>{links}'
         f'<li aria-current="page">{title}</li></ol></nav>'
     )
+
+
+def test_compact_reference_audits_direct_links_and_old_fragments(tmp_path):
+    data = {
+        "operations": [
+            {
+                "id": "shape2d.named-geometry.segments",
+                "categories": [{"id": "shape2d/named-geometry"}],
+            },
+            {
+                "id": "primitives2d.move",
+                "categories": [{"id": "primitives2d"}],
+            },
+        ],
+        "geometry_types": [{"name": "Axis"}],
+    }
+    destinations = (
+        ("shape2d/named-geometry", "shape2d-named-geometry-segments"),
+        ("transformations", "primitives2d-move"),
+        ("geometry/axis", "geometry-axis"),
+    )
+    api = tmp_path / "api"
+    api.mkdir()
+    cheat = tmp_path / "cheatsheet"
+    cheat.mkdir()
+    index_html = '<h1>API Reference</h1><span id="modeling-api"></span>'
+    cheat_html = (
+        '<h1>Cheatsheet</h1><span id="modeling-cheatsheet"></span>'
+        '<h2 id="examples">Examples</h2>'
+    )
+    for category, anchor in destinations:
+        detail = api / category / "index.html"
+        detail.parent.mkdir(parents=True)
+        detail.write_text(f'<h1>Reference</h1><h3 id="{anchor}">Detail</h3>')
+        index_html += (
+            f'<span id="{anchor}"></span><a href="{category}/#{anchor}">Open</a>'
+        )
+        cheat_html += f'<a href="../api/{category}/#{anchor}">Open</a>'
+    (api / "index.html").write_text(index_html)
+    (cheat / "index.html").write_text(cheat_html)
+    audit_reference(tmp_path, data)
+    (cheat / "index.html").write_text(cheat_html.replace("transformations/", ""))
+    with pytest.raises(ValueError, match="Missing direct Cheatsheet link"):
+        audit_reference(tmp_path, data)
+    (cheat / "index.html").write_text(cheat_html)
+    (api / "index.html").write_text(index_html.replace('id="geometry-axis"', ""))
+    with pytest.raises(ValueError, match="Missing API root compatibility link"):
+        audit_reference(tmp_path, data)

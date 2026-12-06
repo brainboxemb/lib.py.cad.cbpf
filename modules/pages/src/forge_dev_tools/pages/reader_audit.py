@@ -34,6 +34,7 @@ def audit_readers(
             continue
         payload = json.loads(source.read_text(encoding="utf-8"))
         root = public / prefix
+        audit_reference(root, payload)
         matrix_path = root / "specifications/verification-matrix/index.html"
         matrix = _read(matrix_path)
         text = matrix_path.read_text(encoding="utf-8")
@@ -66,6 +67,47 @@ def audit_readers(
             f"Native reader audit {lane}: {len(matrix.rows)} verification rows, "
             f"{len(cards)} guide cards"
         )
+
+
+def audit_reference(public: Path, data: dict[str, Any]) -> None:
+    """Prove that old fragments and direct detail links survive compact rendering."""
+    root = _read(public / "api/index.html")
+    cheat = _read(public / "cheatsheet/index.html")
+    if root.h1_count != 1 or cheat.h1_count != 1:
+        raise ValueError("Expected one heading on API Reference and Cheatsheet")
+    if root.pre_count or cheat.pre_count:
+        raise ValueError("Detailed code blocks duplicated on the compact reference")
+    expected = []
+    for op in data["operations"]:
+        identifier = op["id"]
+        category = op["categories"][-1]["id"]
+        if identifier == "primitives2d.move":
+            category = "transformations"
+        expected.append((category, identifier.replace(".", "-")))
+    for entry in data.get("geometry_types", []):
+        slug = entry["name"].lower()
+        expected.append((f"geometry/{slug}", f"geometry-{slug}"))
+    pages: dict[str, _Reader] = {}
+    for category, anchor in expected:
+        target = f"{category}/#{anchor}"
+        if anchor not in root.ids or target not in root.links:
+            raise ValueError(f"Missing API root compatibility link: {target}")
+        if f"../api/{target}" not in cheat.links:
+            raise ValueError(f"Missing direct Cheatsheet link: {target}")
+        if category not in pages:
+            pages[category] = _read(public / "api" / category / "index.html")
+        detail = pages[category]
+        if anchor not in detail.ids or detail.h1_count != 1:
+            raise ValueError(f"Missing detailed API anchor or single heading: {target}")
+    if "modeling-api" not in root.ids or not {
+        "modeling-cheatsheet",
+        "examples",
+    }.issubset(cheat.ids):
+        raise ValueError("Missing reference compatibility section")
+    print(
+        f"Compact API audit: {len(expected)} destinations, "
+        f"{len(pages)} detailed pages; all compatibility anchors retained"
+    )
 
 
 def audit_navigation(public: Path, base_path: str, lane: str) -> None:
@@ -207,6 +249,8 @@ class _Reader(HTMLParser):
         super().__init__()
         self.ids: set[str] = set()
         self.h1_count = 0
+        self.pre_count = 0
+        self.links: set[str] = set()
         self.rows: list[tuple[str, tuple[str, ...], tuple[str, ...]]] = []
         self.cards: list[tuple[str, str, str]] = []
         self.navbar_links: list[tuple[str, str]] = []
@@ -245,6 +289,10 @@ class _Reader(HTMLParser):
             self._nav_parts = []
         if tag == "h1":
             self.h1_count += 1
+        if tag == "pre":
+            self.pre_count += 1
+        if tag == "a" and (href := values.get("href")):
+            self.links.add(href)
         if identifier := values.get("id"):
             self.ids.add(identifier)
         if tag == "tr" and (identifier := values.get("data-verification-id")):
