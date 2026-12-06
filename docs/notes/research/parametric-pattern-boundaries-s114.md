@@ -207,7 +207,7 @@ the physical seed cut and its dependent native feature pattern. Do not
 install the cut-off rule alone and leave its pattern without a source.
 
 The new neutral-backend experiment starts from an 80 x 120 x 2 mm blank
-with two R2 holes at (-15,35) and (-15,45), then forms one 90 degree bend
+with four R2 holes at x=-15/-5 and y=35/45, then forms one 90 degree bend
 using a length-dependent fold line. The deliberately simple switch
 threshold is 100 mm, independent of the product rail's opening oracle.
 The ordinary native edits are 120 -> 50 (save absent) -> reopen ->
@@ -250,3 +250,16 @@ payload is version-bound backend research, not a decision to replace
 the normal translator or a proven CBPF public capability. Component
 ownership, folded direct creation and true rail counts are still
 independent qualification obligations.
+
+### Additional preflight scope finding
+
+The existing IR recognizer `_is_flat_sheet_cut` requires at least two
+sketch entities and a cut on the original SheetBaseIR. To isolate
+suppression from that existing guard, both research witnesses use two
+seed circles and two original-inclusive pattern instances (four
+holes). No guard was widened in the experiment. The final length-driven
+rail requires separate single-profile and sequential cut/pattern
+groups; the current IR recognizer rejects those groups after the first.
+The backend plan already admits an immediately preceding applied
+rectangular pattern in a linear continuation; qualify the narrowly
+expanded neutral history before removing any other sheet restrictions.

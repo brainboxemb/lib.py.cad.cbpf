@@ -41,7 +41,10 @@ def test_adapter_sheet_pattern_suppression_saved_edits(
     output, command = native_case("sheet_pattern_suppression_saved_edits")
     depth = ParameterIR("depth_mm", LiteralIR(120), "mm")
     openings = SketchIR(
-        "Optional opening", Plane.XY, (Circle2DIR(4, (-15, 35)),), offset=2
+        "Optional openings",
+        Plane.XY,
+        (Circle2DIR(4, (-15, 35)), Circle2DIR(4, (-5, 35))),
+        offset=2,
     )
     cut = ShapeIR(BooleanIR(_blank(depth), ShapeIR(ExtrudeIR(openings, -4)), "cut"))
     repeated = ShapeIR(
@@ -124,6 +127,11 @@ def test_adapter_sheet_pattern_initial_absence(
             backend,
             "sketch.circle.center",
             {"center": [-15, 35], "diameter": 4},
+        )
+        query(
+            backend,
+            "sketch.circle.center",
+            {"center": [-5, 35], "diameter": 4},
         )
         query(backend, "sketch.finish", {})
         # Native timeline.add accepts recorded features with their initial
@@ -242,7 +250,7 @@ def _verify_optional_sheet_group(backend, query, depth, present, *, folded=True)
     limit = 24 - allowance / 2
     maximum = (limit, depth / 2, limit) if folded else (40, depth / 2, 2)
     assert body.maximum == pytest.approx(maximum, abs=1e-4)
-    area = 80 * depth - (2 * math.pi * 2**2 if present else 0)
+    area = 80 * depth - (4 * math.pi * 2**2 if present else 0)
     assert body.volume_mm3 == pytest.approx(2 * area, rel=1e-6)
     flat = query(backend, "sheet.flat_pattern", {"body": "Sheet"})
     assert flat["rule"] == "Sheet Rule"
@@ -257,10 +265,10 @@ def _verify_optional_sheet_group(backend, query, depth, present, *, folded=True)
     else:
         assert flat["bends"] == []
     circles = [shape["circle"] for shape in flat["cutout_shapes"]]
-    assert len(circles) == (2 if present else 0)
+    assert len(circles) == (4 if present else 0)
     assert {
         tuple(round(v, 6) for v in circle["center"]) for circle in circles
-    } == ({(-15, 35), (-15, 45)} if present else set())
+    } == ({(-15, 35), (-15, 45), (-5, 35), (-5, 45)} if present else set())
     assert all(circle["radius"] == pytest.approx(2) for circle in circles)
 
 
