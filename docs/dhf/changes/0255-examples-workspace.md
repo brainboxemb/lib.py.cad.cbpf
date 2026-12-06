@@ -103,6 +103,18 @@ unrelated examples or fabricate design intent. Leave missing authored
 information explicit. Add independent rendered checks for the exact related
 SPEC/BKS/REQ record inventory, unique anchors and local target resolution.
 
+## Model parameters and configurations
+
+The pinned S112 examples contain 40 expected IRs with named parameters
+(97 parameter definitions) and two with explicit configuration tables.
+Display these already-declared names, units and symbolic expressions in
+the primary view. Render literal, dimensioned literal, parameter reference,
+binary and function expressions without evaluating them; unknown expression
+forms retain their JSON. Configuration columns, rows and active name come
+directly from the same expected IR. Label these as authored/expected setup,
+not observed backend values or a live parameter editor. Do not invent
+parameters for literal-only models.
+
 ## Visual review and exact preview fixture
 
 Reviewed all three actual screenshots from Pages run 47694702479. The

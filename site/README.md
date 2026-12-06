@@ -77,7 +77,9 @@ native previews and qualified artifact identities. The native Hugo
 canonical source path; inline snippets remain in the API Reference.
 `example_categories.yml` defines presentation-only modeling topic rules.
 Multiple operation declarations for the same file produce one canonical
-Examples page. Current publication enriches those records with existing
+Examples page. The detail view reads declared parameter expressions and configuration
+rows from the expected model IR without evaluating them or claiming live
+backend values. Current publication enriches those records with existing
 geometry reports and session/IR/execution links from the pinned build;
 the historical renderer keeps its previous behavior.
 

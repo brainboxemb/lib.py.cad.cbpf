@@ -30,6 +30,7 @@ def test_examples_exact_multi_verification_and_workspace(tmp_path: Path) -> None
         "shortcodes/forge-example-detail.html",
         "partials/forge/example-catalog.html",
         "partials/forge/example-primary.html",
+        "partials/forge/example-expression.html",
         "partials/forge/example-related.html",
         "partials/forge/developer-case.html",
     ):
@@ -90,6 +91,9 @@ def test_examples_exact_multi_verification_and_workspace(tmp_path: Path) -> None
         assert "Unrelated requirement title" not in html
         assert "Published geometry report result" in html
         assert "Volume (mm³)" in html
+        assert "Declared parameters from the expected model IR" in html
+        assert "width_mm" in html and "floor((width_mm / 2 mm))" in html
+        assert "Active configuration:" in html and "Medium" in html
         assert "test_matching" in html
         assert "test_unrelated" not in html
         assert "VER-UNRELATED" not in html
@@ -118,6 +122,40 @@ def _payload() -> dict:
         "name": "Demo Box",
         "code": "Box(1, 2, 3)",
         "artifacts": {"Native model": ARTIFACT},
+        "expected": {
+            "parameters": [
+                {
+                    "name": "width_mm",
+                    "unit": "mm",
+                    "expression": {"type": "literal", "value": 10},
+                },
+                {
+                    "name": "count",
+                    "unit": "",
+                    "expression": {
+                        "type": "function",
+                        "name": "floor",
+                        "arguments": [
+                            {
+                                "type": "binary",
+                                "operator": "/",
+                                "left": {"type": "parameter", "name": "width_mm"},
+                                "right": {
+                                    "type": "dimensioned_literal",
+                                    "value": 2,
+                                    "unit": "mm",
+                                },
+                            }
+                        ],
+                    },
+                },
+            ],
+            "configuration": {
+                "active": "Medium",
+                "columns": ["parameter:width_mm", "feature:0/0:pin"],
+                "rows": {"Small": [5, False], "Medium": [10, True]},
+            },
+        },
         "geometry_verification": {
             "result": "passed",
             "bodies": [
