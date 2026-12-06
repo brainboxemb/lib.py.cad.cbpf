@@ -81,15 +81,32 @@ def test_native_pattern(case, count, diameter, volume, height):
                 "ny_count",
                 "hole_mm",
             }
+            assert set(original.values()) == {
+                (i * 76, j * 76) for i in range(-4, 5) for j in range(-3, 4)
+            }
+            assert set(edited.values()) == {
+                (i * 76, j * 76) for i in range(-5, 6) for j in range(-3, 4)
+            }
             assert set(original).issubset(edited)
             assert all(edited[key] == original[key] for key in original)
         elif case == "linear":
             assert sorted(original.values()) == [(0, y) for y in range(-40, 41, 20)]
             assert sorted(edited.values()) == [(0, y) for y in range(-60, 61, 20)]
         elif case == "mirror":
+            assert sorted(original.values()) == [(0, -20), (0, 20)]
             assert sorted(edited.values()) == [(0, -25), (0, 25)]
             assert set(edited) == set(original)
         else:
+            assert set(original.values()) == {(30, 0), (0, 30), (-30, 0), (0, -30)}
+            h = round(15 * math.sqrt(3), 6)
+            assert set(edited.values()) == {
+                (30, 0),
+                (15, h),
+                (-15, h),
+                (-30, 0),
+                (-15, -h),
+                (15, -h),
+            }
             assert all(
                 math.hypot(*point) == pytest.approx(30) for point in edited.values()
             )
