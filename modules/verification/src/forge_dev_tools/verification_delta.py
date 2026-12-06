@@ -44,6 +44,12 @@ def compare_verification(
     related_changes = {
         key for key, record in new.items() if affected.intersection(record["verifies"])
     }
+    passing_targets = {
+        target
+        for test in new_tests.values()
+        if any(case["status"] == "passed" for case in test["cases"])
+        for target in test["verifies"]
+    }
     return {
         "schema": 1,
         "advisory_only": True,
@@ -56,6 +62,10 @@ def compare_verification(
         "changed_functional_or_backend_clauses": sorted(changed_clauses),
         "review_related_verifications": sorted(related_changes),
         "remaining_baseline_debt": sorted(old_debt & new_debt),
+        "changed_remaining_baseline_debt": sorted(
+            old_debt & new_debt & (changed_verifications | related_changes)
+        ),
+        "mapped_without_passing_cases": sorted((set(new) - new_debt) - passing_targets),
         "new_unmapped": sorted(new_debt - old.keys()),
         "lost_mapping": sorted((shared - old_debt) & new_debt),
         "resolved_baseline_debt": sorted((old_debt & new.keys()) - new_debt),
@@ -76,6 +86,7 @@ def compare_verification(
         "limitations": [
             "The caller selects the retained accepted baseline; no publication is inferred.",
             "A declared link or passing case does not prove assertion adequacy.",
+            "Missing passing cases in focused evidence are diagnostic only.",
             "API content, dependency closure and unmapped legacy tests are not compared.",
             "No gate, exception policy or test selection is applied.",
         ],
