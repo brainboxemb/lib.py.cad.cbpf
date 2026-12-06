@@ -64,9 +64,7 @@ def test_constant_parameter_display_units_are_not_double_scaled():
 
 def test_incompatible_dimensioned_constant_rejected():
     with pytest.raises(ForgeError) as caught:
-        Forge().load_model(
-            "from cbpf import Box\nANGLE_DEG = 45\nBox(ANGLE_DEG, 4, 5)"
-        )
+        Forge().load_model("from cbpf import Box\nANGLE_DEG = 45\nBox(ANGLE_DEG, 4, 5)")
     assert caught.value.code == "PARAMETER_UNIT_MISMATCH"
     assert caught.value.phase == "model_definition"
 

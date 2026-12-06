@@ -229,7 +229,8 @@ def validate_bindings(
         elif len(symbols) != 1:
             raise ValueError(f"Expected one implementation: {op['id']}")
         elif (
-            op["form"] == "constructor" and symbols[0] != f"{namespace}.{op['name']}.__init__"
+            op["form"] == "constructor"
+            and symbols[0] != f"{namespace}.{op['name']}.__init__"
         ):
             raise ValueError(f"Constructor name mismatch: {op['id']}")
         elif op["form"] == "decorator" and (
@@ -312,7 +313,9 @@ def validate_bindings(
                     raise ValueError(f"Decorator factory return mismatch: {symbol}")
                 continue
             if op["form"] == "constructor":
-                returned = package[symbol.removeprefix(f"{namespace}.").rsplit(".", 1)[0]]
+                returned = package[
+                    symbol.removeprefix(f"{namespace}.").rsplit(".", 1)[0]
+                ]
             elif str(member.returns) == "Self":
                 returned = owners[owner_path]
             else:
@@ -374,9 +377,9 @@ def generate_modeling(
             {
                 "symbol": symbol,
                 "source": str(
-                    Path(package[symbol.removeprefix(f"{namespace}.")].filepath).relative_to(
-                        step
-                    )
+                    Path(
+                        package[symbol.removeprefix(f"{namespace}.")].filepath
+                    ).relative_to(step)
                 ),
                 "line": package[symbol.removeprefix(f"{namespace}.")].lineno,
             }

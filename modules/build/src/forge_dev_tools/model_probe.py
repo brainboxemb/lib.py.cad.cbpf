@@ -113,10 +113,7 @@ def _execute(
     from cbpf.forge import Forge
     from cbpf.shared.diagnostics import ForgeError
 
-    if (
-        not cbpf.__file__
-        or Path(cbpf.__file__).resolve().parent != root / "src/cbpf"
-    ):
+    if not cbpf.__file__ or Path(cbpf.__file__).resolve().parent != root / "src/cbpf":
         raise ValueError("Install the active product checkout with pip install -e .")
     application = Forge()
     try:

@@ -1833,9 +1833,7 @@ def _allowed_boundary(module: str, imported: str) -> bool:
                 "cbpf.model_loader",
             )
     if belongs(module, "cbpf.ir"):
-        return imported != "cbpf" and not imports_any(
-            "cbpf.frontend", "cbpf.backend"
-        )
+        return imported != "cbpf" and not imports_any("cbpf.frontend", "cbpf.backend")
     if belongs(module, "cbpf.frontend"):
         return not imports_any("cbpf.backend", "cbpf.forge", "cbpf.model_compiler")
     if belongs(module, "cbpf.shared"):
