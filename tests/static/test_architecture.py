@@ -23,6 +23,7 @@ def test_layer_dependencies() -> None:
             "__future__",
             "dataclasses",
             "typing",
+            "cbpf.ir.extrude",
             "cbpf.ir.operations.origin",
             "cbpf.ir.primitives2d.contour",
             "cbpf.ir.shape",
