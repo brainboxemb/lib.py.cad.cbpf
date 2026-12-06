@@ -1,5 +1,6 @@
 import io
 import json
+import os
 import subprocess
 import zipfile
 from pathlib import Path
@@ -257,6 +258,45 @@ def test_atomic_test_slot_rejects_all_refs_if_doc_push_denied(monkeypatch, tmp_p
     with pytest.raises(subprocess.CalledProcessError):
         publisher.replace(output, claim, project=_project)
     assert _slot_refs(origin) == before
+
+
+def test_atomic_replacement_does_not_fetch_removed_evidence_blob(
+    monkeypatch, tmp_path: Path
+):
+    origin, _, output, publisher = _slot(tmp_path)
+    _git(origin, "config", "uploadpack.allowFilter", "true")
+    claim = {"status": "published", "pr": 7}
+    monkeypatch.setattr(publisher, "claim", lambda: claim)
+    (output / "owner.json").write_text(json.dumps(claim))
+    (output / "old.json").write_text("unique removed native evidence")
+    assert publisher.replace(output, claim, project=_project)
+    old = _git(origin, "rev-parse", "build/test:old.json")
+    fresh = tmp_path / "fresh"
+    _git(
+        tmp_path,
+        "clone",
+        "--depth=1",
+        "--single-branch",
+        "-b",
+        "main",
+        origin.as_uri(),
+        str(fresh),
+    )
+    publisher = PROutput(REPO, fresh)
+    monkeypatch.setattr(publisher, "claim", lambda: claim)
+    (output / "old.json").unlink()
+    (output / "owner.json").write_text("new result")
+    assert publisher.replace(output, claim, project=_project)
+    assert _git(origin, "ls-tree", "--name-only", "build/test") == "owner.json"
+    assert _doc_identity(origin) == _git(origin, "rev-parse", "build/test")
+    missing = subprocess.run(
+        ["git", "cat-file", "-e", old],
+        cwd=fresh,
+        env={**os.environ, "GIT_NO_LAZY_FETCH": "1"},
+        capture_output=True,
+        check=False,
+    )
+    assert missing.returncode != 0, "Previous evidence blob was downloaded"
 
 
 def _slot(tmp_path):
