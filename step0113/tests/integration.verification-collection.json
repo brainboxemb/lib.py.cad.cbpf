@@ -1,0 +1,99 @@
+{
+  "schema": 1,
+  "step": "step0113",
+  "source_sha": "da542ecdb8bf229dcaa35ea695b9ebb6873f2e4e",
+  "native_scope": "primary",
+  "nodes": [
+    {
+      "nodeid": "tests/integration/source/test_composed_cut_pattern.py::test_composed_cut_binds_ordered_observed_features",
+      "id": "TEST-SOLPAT-COMPOSED-BINDING",
+      "verifies": [
+        "VER-SOLPAT-COMPOSED-BINDING"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/source/test_composed_cut_pattern.py::test_symbolic_placed_composed_cut_retains_offsets",
+      "id": "TEST-SOLPAT-COMPOSED-SYMBOLIC",
+      "verifies": [
+        "VER-SOLPAT-COMPOSED-SYMBOLIC"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/source/test_composed_cut_pattern.py::test_composed_cut_scope_does_not_change_other_booleans",
+      "id": "TEST-SOLPAT-COMPOSED-SCOPE",
+      "verifies": [
+        "VER-SOLPAT-COMPOSED-SCOPE"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/source/test_configuration_source.py::test_configuration_preserves_exact_model_intent",
+      "id": "TEST-CONFIG-SOURCE-INTENT",
+      "verifies": [
+        "VER-CONFIG-SOURCE-INTENT"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/source/test_configuration_source.py::test_configuration_rejects_invalid_intent[active=\"Medium\"-active=\"Missing\"]",
+      "id": "TEST-CONFIG-SOURCE-INVALID",
+      "verifies": [
+        "VER-CONFIG-SOURCE-INVALID"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/source/test_configuration_source.py::test_configuration_rejects_invalid_intent[(60, 0, True)-(60, 0, 1)]",
+      "id": "TEST-CONFIG-SOURCE-INVALID",
+      "verifies": [
+        "VER-CONFIG-SOURCE-INVALID"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/source/test_configuration_source.py::test_configuration_rejects_invalid_intent[(60, 0, True)-(60, 0)]",
+      "id": "TEST-CONFIG-SOURCE-INVALID",
+      "verifies": [
+        "VER-CONFIG-SOURCE-INVALID"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/source/test_configuration_source.py::test_configuration_rejects_invalid_intent[(60, 0, True)-60]",
+      "id": "TEST-CONFIG-SOURCE-INVALID",
+      "verifies": [
+        "VER-CONFIG-SOURCE-INVALID"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/source/test_configuration_source.py::test_configuration_rejects_invalid_intent[(size_mm, installed, pin)-(size_mm, size_mm, pin)]",
+      "id": "TEST-CONFIG-SOURCE-INVALID",
+      "verifies": [
+        "VER-CONFIG-SOURCE-INVALID"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/source/test_configuration_source.py::test_configuration_rejects_invalid_intent[(installed, 1)-(Parameter('installed', 0, unit=''), 1)]",
+      "id": "TEST-CONFIG-SOURCE-INVALID",
+      "verifies": [
+        "VER-CONFIG-SOURCE-INVALID"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/source/test_configuration_source.py::test_component_configuration_references_definition_not_occurrence",
+      "id": "TEST-CONFIG-SOURCE-DEFINITION",
+      "verifies": [
+        "VER-CONFIG-SOURCE-DEFINITION"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/source/test_configuration_source.py::test_configuration_cannot_be_silently_discarded_by_later_geometry",
+      "id": "TEST-CONFIG-SOURCE-FINAL-OWNER",
+      "verifies": [
+        "VER-CONFIG-SOURCE-FINAL-OWNER"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/source/test_drawing_source.py::test_final_drawing_declaration",
+      "id": "TEST-DRAWING-SOURCE-TARGET",
+      "verifies": [
+        "VER-DRAWING-SOURCE-TARGET"
+      ]
+    }
+  ]
+}
