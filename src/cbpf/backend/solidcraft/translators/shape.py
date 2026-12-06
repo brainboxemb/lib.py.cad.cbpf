@@ -6,6 +6,7 @@ from typing import Any
 from cbpf.backend.core.references import local_owner_orientation
 from cbpf.backend.solidcraft.commands import MoveCommand
 from cbpf.backend.solidcraft.commands.align import AlignCommand
+from cbpf.backend.solidcraft.commands.cylinder import CylinderCommand
 from cbpf.backend.solidcraft.commands.extrude import ExtrudeCommand
 from cbpf.backend.solidcraft.commands.hole import HoleCommand
 from cbpf.backend.solidcraft.commands.mirror import MirrorCommand, RemoveCommand
@@ -201,6 +202,11 @@ class ShapeTranslator:
                             SheetPathFlangeCommand,
                             SheetPerforateCommand,
                         ),
+                    )
+                    or isinstance(step.command, HoleCommand)
+                    or (
+                        isinstance(step.command, CylinderCommand)
+                        and step.command.operation == "cut"
                     )
                     or (
                         isinstance(step.command, ExtrudeCommand)
