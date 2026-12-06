@@ -334,6 +334,7 @@ def test_layer_dependencies() -> None:
             "cbpf.shared.diagnostics",
         },
         "model_compiler.py": {
+            "cbpf.ir.drawing",
             "__future__",
             "re",
             "cbpf.frontend.authoring",
@@ -438,6 +439,7 @@ def test_layer_dependencies() -> None:
             "cbpf.ir.scalar",
         },
         "__init__.py": {
+            "cbpf.ir.drawing",
             "cbpf.ir.component",
             "cbpf.frontend.presentation",
             "cbpf.frontend.primitives3d.plastic",
@@ -552,6 +554,7 @@ def test_layer_dependencies() -> None:
         "frontend/features/__init__.py": set(),
         "frontend/transformations/__init__.py": set(),
         "frontend/components/component.py": {
+            "cbpf.ir.drawing",
             "cbpf.ir.assembly_placement",
             "cbpf.ir.shape",
             "cbpf.ir.presentation",
@@ -1079,6 +1082,7 @@ def test_layer_dependencies() -> None:
             "cbpf.shared.diagnostics",
         },
         "ir/model.py": {
+            "cbpf.ir.drawing",
             "cbpf.ir.configuration",
             "cbpf.ir.parameter_units",
             "dataclasses",
@@ -1230,6 +1234,10 @@ def test_layer_dependencies() -> None:
             "cbpf.ir.shape",
         },
         "frontend/presentation.py": {"cbpf.ir.presentation"},
+        "ir/drawing.py": {
+            "__future__", "math", "re", "dataclasses", "typing",
+            "cbpf.ir.component", "cbpf.shared.diagnostics",
+        },
         "ir/presentation.py": {"math", "re", "dataclasses", "cbpf.shared.diagnostics"},
         "backend/solidcraft/presentation.py": {
             "cbpf.ir.component",

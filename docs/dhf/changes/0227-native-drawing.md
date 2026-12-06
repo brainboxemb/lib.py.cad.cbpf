@@ -71,3 +71,15 @@ any shared qualification or merge window, refresh against dev before final
 acceptance, and retain all previously accepted S107 evidence. Main is not
 changed by this step. No native qualification or completed Drawing claim
 until actual evidence is reviewed.
+
+## Source implementation checkpoint
+
+Drawing metadata is neutral, immutable final-model intent. A standalone
+Component.with_drawing returns the same component (rather than synthesizing
+an assembly), preserving the component's root identity and its configuration;
+unnamed Assembly selection targets one exact member. Existing consumer syntax
+and explicit/implicit root collection are retained. The final model serializes
+targets by identity index. This tranche initially supports literal numeric
+paper/model picks; production expression-to-initial-value handling still needs
+review and is not claimed complete. Native execution and exports are separate
+subsequent implementation work. No test infrastructure changes.

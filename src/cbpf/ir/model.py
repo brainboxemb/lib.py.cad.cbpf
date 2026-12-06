@@ -10,6 +10,7 @@ from cbpf.ir.component import (
     validate_owner,
 )
 from cbpf.ir.configuration import ConfigurationIR
+from cbpf.ir.drawing import DrawingIR, invalid_drawing
 from cbpf.ir.parameter import ParameterIR
 from cbpf.ir.parameter_units import resolve_parameters
 from cbpf.ir.shape import ShapeIR
@@ -26,6 +27,8 @@ class ModelIR:
 
     configuration: ConfigurationIR | None = None
 
+    drawings: tuple[DrawingIR, ...] = ()
+
     parameters: tuple[ParameterIR, ...] = field(init=False, default=())
 
     def __post_init__(self) -> None:
@@ -36,6 +39,17 @@ class ModelIR:
         object.__setattr__(self, "parameters", parameters)
         if self.configuration is not None:
             self.configuration.validate(self.objects, sources)
+        names: set[str] = set()
+        stems: set[str] = set()
+        for drawing in self.drawings:
+            if not isinstance(drawing, DrawingIR) or not any(
+                drawing.target is obj for obj in self.objects
+            ):
+                raise invalid_drawing("Drawing target must be an exact final root.")
+            if drawing.name in names or drawing.artifact_stem in stems:
+                raise invalid_drawing("Duplicate drawing name or artifact path.")
+            names.add(drawing.name)
+            stems.add(drawing.artifact_stem)
 
     def to_dict(self) -> dict[str, object]:
         """Return inspection data with owner-local references."""
@@ -49,4 +63,9 @@ class ModelIR:
             ]
         if self.configuration is not None:
             result["configuration"] = self.configuration.to_dict(self.objects)
+        if self.drawings:
+            indices = {id(obj): index for index, obj in enumerate(self.objects)}
+            result["drawings"] = [
+                drawing.to_dict(indices[id(drawing.target)]) for drawing in self.drawings
+            ]
         return result

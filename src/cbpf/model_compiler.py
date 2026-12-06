@@ -15,6 +15,7 @@ from cbpf.frontend.primitives2d.shape import Shape2D
 from cbpf.frontend.primitives3d.shape import Shape
 from cbpf.frontend.sketch import Sketch
 from cbpf.ir.component import PlacementIR
+from cbpf.ir.drawing import DrawingIR
 from cbpf.ir.model import ModelIR
 from cbpf.model_loader import WarningSink, load_source_bytes
 from cbpf.shared.diagnostics import ForgeError
@@ -80,6 +81,7 @@ def _compile(data: str | bytes, filename: str, logger: WarningSink | None) -> Mo
                 )
             ),
             configuration=configuration,
+            drawings=_drawings(tuple(roots.values())),
         )
         if logger is not None:
             loaded.report_parameters(result, logger)
@@ -124,10 +126,21 @@ def _compile(data: str | bytes, filename: str, logger: WarningSink | None) -> Mo
         for obj in roots.values()
         if isinstance(obj, PlacementIR) and obj.target is intent
     )
-    result = ModelIR((intent, *actions), configuration=configuration)
+    result = ModelIR(
+        (intent, *actions), configuration=configuration, drawings=_drawings((model,))
+    )
     if logger is not None:
         loaded.report_parameters(result, logger)
     return result
+
+
+def _drawings(roots: tuple[object, ...]) -> tuple[DrawingIR, ...]:
+    return tuple(
+        drawing
+        for root in roots
+        if isinstance(root, (Component, Occurrence))
+        for drawing in root._drawings
+    )
 
 
 def _source_line(filename: str, error: Exception) -> int | None:

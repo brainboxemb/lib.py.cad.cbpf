@@ -20,6 +20,7 @@ from cbpf.frontend.authoring import (
     remember_definition,
     require_copy_source,
     require_final_configuration,
+    require_final_drawing,
 )
 from cbpf.frontend.components.parameters import (
     Declaration,
@@ -46,6 +47,14 @@ from cbpf.ir.component import (
     occurrence_label,
 )
 from cbpf.ir.configuration import Cell, ConfigurationIR, invalid_configuration
+from cbpf.ir.drawing import (
+    DrawingDimension,
+    DrawingIR,
+    DrawingNote,
+    DrawingRevision,
+    DrawingView,
+    invalid_drawing,
+)
 from cbpf.ir.presentation import MaterialIR, rgb_color
 from cbpf.ir.shape import ShapeIR
 from cbpf.shared.diagnostics import ForgeError
@@ -91,6 +100,7 @@ class Component:
         self._roots: dict[int, object] = {}
         self._intent: ComponentIR | None = None
         self._configuration: ConfigurationIR | None = None
+        self._drawings: tuple[DrawingIR, ...] = ()
         self._used = False
 
     def __enter__(self) -> Component:
@@ -195,6 +205,59 @@ class Component:
         if self._configuration is not None:
             raise invalid_configuration("Final model already has a configuration.")
         self._configuration = configuration(active, columns, rows, drives)
+        return self
+
+    def with_drawing(
+        self,
+        target: Component | Occurrence | None = None,
+        *,
+        name: str | None = None,
+        template: str = "iso-a4-part",
+        sheet_name: str = "Sheet 1",
+        scale: str | None = None,
+        gap_mm: float = 20,
+        views: dict[str, DrawingView] | None = None,
+        properties: dict[str, str] | None = None,
+        title_block: dict[str, str | None] | None = None,
+        title_block_style: str | None = None,
+        revision: DrawingRevision | None = None,
+        notes: Iterable[DrawingNote] = (),
+        dimensions: Iterable[DrawingDimension] = (),
+    ) -> Component:
+        """Declare a technical drawing of a final occurrence without creating it.
+
+        A standalone component targets itself. An unnamed assembly selection
+        can select one of its exact member handles. No reusable component
+        definition or native geometry is modified.
+        """
+        members = _assembly_members(self)
+        if target is None:
+            if len(members) != 1:
+                raise invalid_drawing("Select one assembly occurrence for the drawing.")
+            target = members[0]
+        if not any(target is member for member in members):
+            raise invalid_drawing("Drawing target must belong to this selection.")
+        require_final_drawing(target)
+        intent = target.to_ir()
+        for mapping in (views, properties, title_block):
+            if mapping is not None and not isinstance(mapping, dict):
+                raise invalid_drawing("Drawing metadata must be a mapping.")
+        drawing = DrawingIR(
+            target=intent,
+            name=f"{label_of(intent)} drawing" if name is None else name,
+            template=template, sheet_name=sheet_name, scale=scale, gap_mm=gap_mm,
+            views=tuple((views or {}).items()),
+            properties=tuple((properties or {}).items()),
+            title_block=tuple((title_block or {}).items()),
+            title_block_style=title_block_style, revision=revision,
+            notes=tuple(notes), dimensions=tuple(dimensions),
+        )
+        if any(
+            old.name == drawing.name or old.artifact_stem == drawing.artifact_stem
+            for member in members for old in member._drawings
+        ):
+            raise invalid_drawing("Duplicate drawing name or artifact path.")
+        target._drawings += (drawing,)
         return self
 
     def feature(self, name: str) -> Feature:
@@ -337,6 +400,7 @@ class Occurrence:
     ) -> None:
         """Initialize an occurrence from its internal source intent."""
         self._intent = OccurrenceIR(_source, name, inherit_pose)
+        self._drawings: tuple[DrawingIR, ...] = ()
 
     def __add__(self, other: Component | Occurrence) -> Assembly:
         """Compose independent sibling instances without fusing material."""
