@@ -107,7 +107,7 @@ def test_edge_binding_survives_upstream_dimension_edit(native_case, native_query
     model = Box(80, 50, height).fillet(1, edges=Anchor.FRONT + Anchor.LEFT)
     with forge:
         forge.execute(ModelIR((model.to_ir(),)))
-        _assert_picks(backend, 1)
+        _assert_picks(backend, 1, "front_left")
         forge.save(output / "model.sc")
     fresh = Forge()
     reopened = SolidCraftBackend(command, workspace=output)
@@ -140,7 +140,6 @@ def _assert_picks(backend, count, case):
     ]
     assert len(modifier.references) == count
     assert len(set(modifier.references)) == count
-
 
     edges = _pre_fillet_edges(backend)
     assert set(modifier.references) == {
@@ -201,8 +200,12 @@ def _matches_selection(edge, case):
     if case == "parallel_x":
         return not _near(dx, 0) and _near(dy, 0) and _near(dz, 0)
     assert case == "diagonal"
-    return not _near(dx, 0) and _near(dx, dy) and _near(dz, 0) and (
-        (edge["end"][0] - edge["start"][0]) * (edge["end"][1] - edge["start"][1])
+    return (
+        not _near(dx, 0)
+        and _near(dx, dy)
+        and _near(dz, 0)
+        and (edge["end"][0] - edge["start"][0])
+        * (edge["end"][1] - edge["start"][1])
         > 0
     )
 
