@@ -163,9 +163,7 @@ def _agent_links(
         record[key] = new + path
     data["projection_link"] = new + "manifest.json"
     if isinstance(baseline, dict) and "index_link" in baseline:
-        baseline["evidence_root_link"] = (
-            f"https://github.com/{repository}/tree/{build}"
-        )
+        baseline["evidence_root_link"] = f"https://github.com/{repository}/tree/{build}"
     data_path.write_text(
         json.dumps(data, ensure_ascii=False, separators=(",", ":")) + "\n",
         encoding="utf-8",
