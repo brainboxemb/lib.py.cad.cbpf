@@ -105,7 +105,10 @@ def _inputs(reader: GitSource, lane: str) -> dict[str, str | None]:
 
 def _controlled(path: str) -> bool:
     return path in {
-        "README.md", "model-authoring.md", "api-bindings.yml", "api-concepts.yml"
+        "README.md",
+        "model-authoring.md",
+        "api-bindings.yml",
+        "api-concepts.yml",
     } or (
         path.startswith(("api/", "docs/dhf/"))
         and not path.startswith("docs/dhf/history/")
@@ -118,7 +121,9 @@ def _copy_text(reader: GitSource, revision: str, path: str, output: Path) -> Non
     if (
         relative.is_absolute()
         or "\\" in path
-        or any(part in {"..", ".git"} or part.startswith(".") for part in relative.parts)
+        or any(
+            part in {"..", ".git"} or part.startswith(".") for part in relative.parts
+        )
     ):
         raise ValueError(f"Unsafe documentation path: {path}")
     target = output.joinpath(*relative.parts)
