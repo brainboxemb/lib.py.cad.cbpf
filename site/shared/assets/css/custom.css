@@ -240,3 +240,82 @@ main:has(.forge-record) > h1 + div { margin-bottom: 1.25rem !important; }
 .forge-breadcrumb li[aria-current="page"] {
   color: var(--cad-ink); font-weight: 600; overflow-wrap: anywhere;
 }
+
+/* Dedicated example catalog and optional workspace. No global layout override. */
+.forge-example-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 12rem), 1fr));
+  gap: .75rem; margin: 1rem 0 2rem;
+}
+.forge-example-card {
+  display: flex; flex-direction: column; min-width: 0; gap: .45rem;
+  padding: .8rem; border: 1px solid var(--cad-line);
+  border-radius: 9px; background: var(--cad-card); text-decoration: none !important;
+}
+.forge-example-card:hover, .forge-example-card:focus-visible { border-color: var(--cad-accent); }
+.forge-example-card img, .forge-example-placeholder {
+  width: 100%; aspect-ratio: 4 / 3; object-fit: contain; border-radius: 5px;
+  background: var(--cad-soft-2);
+}
+.forge-example-placeholder { display: grid; place-items: center; color: var(--cad-muted); }
+.forge-example-card small, .forge-example-preview figcaption { color: var(--cad-muted); }
+.forge-example-preview img { width: 100%; max-height: 28rem; object-fit: contain; }
+.forge-example-unmapped { border-left: 3px solid var(--cad-line-strong); padding-left: .75rem; }
+.forge-workspace {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem;
+  align-items: start;
+}
+.forge-workspace-adjustable {
+  grid-template-columns: minmax(0, var(--forge-workspace-left, 1fr)) .6rem minmax(0, var(--forge-workspace-right, 1fr));
+  gap: .35rem;
+}
+.forge-workspace-divider {
+  align-self: stretch; position: relative; cursor: col-resize;
+  touch-action: none; border-radius: 6px; background: var(--cad-line);
+}
+.forge-workspace-divider:hover, .forge-workspace-divider:focus-visible {
+  background: var(--cad-accent); outline: none;
+}
+.forge-workspace-picker:not([hidden]) {
+  display: flex; flex-wrap: wrap; align-items: center; gap: .5rem;
+  margin: .75rem 0;
+}
+.forge-workspace-picker select { min-width: 0; max-width: min(100%, 28rem); }
+.forge-workspace-picker select, .forge-workspace-picker button {
+  padding: .3rem .6rem; border: 1px solid var(--cad-line-strong);
+  border-radius: 5px; background: var(--cad-card); color: var(--cad-ink);
+}
+.forge-workspace-pane {
+  min-width: 0; height: clamp(24rem, 75vh, 60rem); overflow: auto;
+  padding: .85rem; border: 1px solid var(--cad-line);
+  border-radius: 9px; background: var(--cad-card);
+}
+.forge-workspace-pane:focus-visible { outline: 2px solid var(--cad-accent); }
+.forge-workspace-record-picker:not([hidden]) {
+  position: sticky; top: -.85rem; z-index: 1;
+  background: var(--cad-card); padding: .5rem 0;
+  margin: 0 0 .5rem; border-bottom: 1px solid var(--cad-line);
+}
+.forge-workspace-record-picker select { flex: 1; min-width: 0; }
+.forge-workspace-pane h2:first-child { margin-top: 0; }
+.forge-workspace-pane pre { overflow: auto; }
+@media (max-width: 900px) {
+  .forge-workspace, .forge-workspace-adjustable { grid-template-columns: 1fr; }
+  .forge-workspace-divider { display: none; }
+  .forge-workspace-pane { height: auto; overflow: visible; }
+  .forge-workspace-record-picker:not([hidden]) { position: static; }
+  main:has(.forge-workspace) > h1 {
+    text-align: left !important; font-size: 1.65rem; line-height: 1.2;
+  }
+  main:has(.forge-workspace) > h1 + div { margin-bottom: 1rem !important; }
+}
+
+/* Only the dedicated workspace detail uses the full reading width. */
+@media (min-width: 901px) {
+  .hextra-max-page-width:has(.forge-workspace) { max-width: none !important; width: 100%; }
+  .hextra-max-page-width:has(.forge-workspace) .hextra-sidebar-container,
+  .hextra-max-page-width:has(.forge-workspace) .hextra-toc { display: none !important; }
+  main:has(.forge-workspace) { max-width: none !important; padding-inline: clamp(1rem, 3vw, 3rem); }
+  main:has(.forge-workspace) > h1 { text-align: left !important; }
+  main:has(.forge-workspace) > h1 + div { margin-bottom: 1.25rem !important; }
+}

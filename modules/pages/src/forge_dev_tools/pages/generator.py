@@ -15,7 +15,11 @@ from forge_dev_tools.modeling_render import (
     render_reference,
 )
 from forge_dev_tools.pages.git_source import GitSource
-from forge_dev_tools.pages.site_data import write_developer_data, write_modeling_data
+from forge_dev_tools.pages.site_data import (
+    material_api_category,
+    write_developer_data,
+    write_modeling_data,
+)
 from forge_dev_tools.pages.test_reports import TestReport, coverage_percent
 from forge_dev_tools.published_evidence import published_baseline
 
@@ -215,7 +219,9 @@ class SiteGenerator:
                 f"Qualified source: `{_cell(manifest.get('source_sha', 'Unavailable'))}`",
                 "",
             ]
-            data = self._modeling_data(build, latest, evidence, head=head)
+            data = self._modeling_data(
+                build, latest, evidence, head=head, catalog=data_root is not None
+            )
             if data is not None:
                 if data_root is not None:
                     write_modeling_data(data_root, lane, data)
@@ -224,6 +230,7 @@ class SiteGenerator:
                     data,
                     native_specifications=data_root is not None,
                     compact_reference=True,
+                    example_lane=lane if data_root is not None else None,
                 )
                 revision = data.get("source_sha", "")
                 guide_source = self._source.revision(revision) if revision else None
@@ -232,6 +239,7 @@ class SiteGenerator:
                     walkthroughs=walkthroughs,
                     authoring=has_guide,
                     specifications=bool(data.get("specifications")),
+                    examples=data_root is not None and bool(data.get("specifications")),
                 )
             else:
                 for name in ("reference", "concepts"):
@@ -714,6 +722,7 @@ class SiteGenerator:
         *,
         head: str | None,
         candidate: bool = False,
+        catalog: bool = False,
     ) -> dict[str, Any] | None:
         path = f"{step}/docs/modeling.json"
         if path not in evidence:
@@ -761,6 +770,18 @@ class SiteGenerator:
                     for case in observed.get("diagnostic_cases", []):
                         self._case_evidence_links(case, step, build, evidence)
                     data["verification"] = observed
+        source_ref = self._source.revision(revision) if catalog and revision else None
+        source_files = set(self._source.files(source_ref)) if source_ref else set()
+        if source_ref:
+            requirements_path = (
+                _source_prefix(step, source_files) + "docs/dhf/requirements/README.md"
+            )
+            if requirements_path in source_files:
+                data["requirements_source"] = self._link(source_ref, requirements_path)
+                data["requirements"] = _requirement_rows(
+                    self._source.read(source_ref, requirements_path)
+                )
+        geometry_reports: dict[str, Any] = {}
         for op in data["operations"]:
             links = {}
             for name, relative in op["evidence"].items():
@@ -770,9 +791,15 @@ class SiteGenerator:
             op["evidence"] = links
             for example in op["examples"]:
                 filename = example.get("file", "")
-                if not re.fullmatch(r"examples/[a-zA-Z0-9_/-]+/model\.py", filename):
+                if not (
+                    (catalog and filename == "examples/model.py")
+                    or re.fullmatch(r"examples/[a-zA-Z0-9_/-]+/model\.py", filename)
+                ):
                     continue
                 prefix = f"{step}/{filename.removesuffix('model.py')}"
+                if catalog and filename == "examples/model.py":
+                    # The root example has always been published as single_box.
+                    prefix = f"{step}/examples/single_box/"
                 artifacts = {}
                 for name, label in (
                     ("model.sc", "Native model"),
@@ -783,6 +810,27 @@ class SiteGenerator:
                     target = prefix + name
                     if target in evidence:
                         artifacts[label] = self._link(build, target)
+                if catalog:
+                    for name, label in (
+                        ("session.json", "Native session trace"),
+                        ("ir.json", "IR"),
+                        ("execution.json", "Execution evidence"),
+                        ("diagnostic.json", "Diagnostic"),
+                        ("exit_status.json", "Exit status"),
+                    ):
+                        target = prefix + name
+                        if target in evidence:
+                            artifacts[label] = self._link(build, target)
+                    report_path = prefix + "verification.json"
+                    if report_path in evidence:
+                        if report_path not in geometry_reports:
+                            geometry_reports[report_path] = json.loads(
+                                self._source.read(build, report_path)
+                            )
+                        example["geometry_verification"] = geometry_reports[report_path]
+                    source_path = _source_prefix(step, source_files) + filename
+                    if source_ref and source_path in source_files:
+                        example["source_link"] = self._link(source_ref, source_path)
                 example["artifacts"] = artifacts
                 raw = self._repo.replace(
                     "https://github.com/", "https://raw.githubusercontent.com/"
@@ -790,6 +838,27 @@ class SiteGenerator:
                 if prefix + "preview.png" in evidence:
                     target = quote(prefix + "preview.png", safe="/")
                     example["preview"] = f"{raw}/{build}/{target}"
+                if catalog:
+                    drawing_exports: list[dict[str, str]] = []
+                    for drawing in example.get("expected", {}).get("drawings", []):
+                        name = drawing.get("name")
+                        if not isinstance(name, str) or not re.fullmatch(
+                            r"[a-zA-Z0-9_-]+", name
+                        ):
+                            continue
+                        exports = {"name": name}
+                        for extension in ("png", "pdf", "json"):
+                            target = f"{prefix}{name}.{extension}"
+                            if target in evidence:
+                                exports[extension] = (
+                                    f"{raw}/{build}/{quote(target, safe='/')}"
+                                    if extension == "png"
+                                    else self._link(build, target)
+                                )
+                        if len(exports) > 1:
+                            drawing_exports.append(exports)
+                    if drawing_exports:
+                        example["drawing_exports"] = drawing_exports
                 variants = ("preview-medium.png", "preview-small.png")
                 if filename == "examples/configured_body/model.py" and all(
                     prefix + name in evidence for name in variants
@@ -948,6 +1017,26 @@ class SiteGenerator:
         return f"{self._repo}/{revision}/{quote(path, safe='/')}"
 
 
+def _requirement_rows(markdown: str) -> dict[str, dict[str, str]]:
+    """Project the existing controlled requirement table without inventing links."""
+    rows: dict[str, dict[str, str]] = {}
+    for line in markdown.splitlines():
+        if not re.match(r"^\|\s*REQ-[0-9]+\s*\|", line):
+            continue
+        fields = [field.strip() for field in line.strip().strip("|").split("|")]
+        if len(fields) != 4:
+            raise ValueError(f"Unexpected controlled requirement row: {line}")
+        identifier, title, first_proof, criterion = fields
+        if identifier in rows:
+            raise ValueError(f"Duplicate controlled requirement: {identifier}")
+        rows[identifier] = {
+            "title": title,
+            "first_proof": first_proof,
+            "criterion": criterion,
+        }
+    return rows
+
+
 def _project_document(name: str, files: set[str]) -> str | None:
     """Find a controlled source or the explicit non-normative plan entry."""
     modern = {
@@ -976,12 +1065,24 @@ def _modeling_pages(
     *,
     native_specifications: bool = False,
     compact_reference: bool = False,
+    example_lane: str | None = None,
 ) -> bool:
     data = _modeling_presentation(data)
     walkthroughs = False
     if data.get("specifications"):
         _specification_pages(folder, data, native=native_specifications)
         walkthroughs = _modeling_guide(folder, data, native=native_specifications)
+    if compact_reference:
+        data = _material_feature_presentation(data)
+    example_links = {}
+    if example_lane is not None and data.get("specifications"):
+        for operation in data["operations"]:
+            for example in operation["examples"]:
+                if filename := example.get("file"):
+                    args = " ".join(
+                        json.dumps(value) for value in (example_lane, filename)
+                    )
+                    example_links[filename] = f"{{{{< forge-example-link {args} >}}}}"
     categories: dict[str, list[dict[str, Any]]] = {}
     titles = {}
     for op in data["operations"]:
@@ -1045,6 +1146,14 @@ def _modeling_pages(
         reference = render_reference(data, geometry_path="geometry/")
     navigation = "\n".join(["## Categories", "", *links, ""])
     _page(folder / "api/_index.md", "API Reference", navigation + "\n" + reference)
+    legacy_features = []
+    if compact_reference:
+        for op in data["operations"]:
+            if material_category := material_api_category(op["id"]):
+                anchor = operation_anchor(op["id"])
+                marker = f'{{{{< forge-anchor "{anchor}" "" >}}}}'
+                target = f"../{material_category}/#{anchor}"
+                legacy_features.append(f"- {marker} [{_cell(op['name'])}]({target})")
     for key, operations in categories.items():
         subset = {**data, "operations": operations}
         children = [
@@ -1062,6 +1171,7 @@ def _modeling_pages(
                     geometry_path=geometry_path,
                     include_geometry=False,
                     section_heading=section_heading,
+                    example_links=example_links,
                 ),
             ]
         )
@@ -1074,7 +1184,15 @@ def _modeling_pages(
             )
         if key in overviews:
             body = overviews[key][1] + "\n\n" + body
+        if key == "features" and legacy_features:
+            body += "\n\n## Material-specific features\n\n" + "\n".join(legacy_features)
         _page(folder / "api" / key / "_index.md", titles[key], body)
+    if legacy_features and "features" not in categories:
+        _page(
+            folder / "api/features/_index.md",
+            "Features",
+            "## Material-specific features\n\n" + "\n".join(legacy_features),
+        )
     _page(
         folder / "cheatsheet/index.md",
         "Cheatsheet",
@@ -1113,13 +1231,24 @@ def _compact_api_index(data: dict[str, Any], destinations: dict[str, str]) -> st
 
 
 def _reader_routes(
-    *, walkthroughs: bool, authoring: bool, specifications: bool
+    *,
+    walkthroughs: bool,
+    authoring: bool,
+    specifications: bool,
+    examples: bool = False,
 ) -> list[str]:
     """Expose the reference and cheatsheet before optional documentation."""
     routes = [
         ("api/", "API Reference", "Exact parameters, types, defaults and usage."),
         ("cheatsheet/", "Cheatsheet", "Browse the compact syntax and examples."),
     ]
+    if examples:
+        routes.extend(
+            [
+                ("examples/", "Examples", "Browse published modeling examples."),
+                ("workspace/", "Workspace", "Inspect related records side by side."),
+            ]
+        )
     if walkthroughs:
         routes.append(
             (
@@ -1825,6 +1954,38 @@ def _modeling_presentation(data: dict[str, Any]) -> dict[str, Any]:
     if planar not in grouped:
         grouped.append(planar)
     return {**data, "operations": grouped}
+
+
+def _material_feature_presentation(data: dict[str, Any]) -> dict[str, Any]:
+    """Group material features beside general Features in the current reader."""
+    groups: dict[str, list[dict[str, Any]]] = {"sheet-metal": [], "plastic": []}
+    titles = {"sheet-metal": "Sheet Metal", "plastic": "Plastic"}
+    general = []
+    for op in data["operations"]:
+        category = material_api_category(op["id"])
+        if category is None:
+            general.append(op)
+            continue
+        groups[category].append(
+            {
+                **op,
+                "presentation_id": f"{category}.{op['id'].split('.')[-1]}",
+                "categories": [{"id": category, "title": titles[category]}],
+            }
+        )
+    position = next(
+        (
+            index + 1
+            for index in reversed(range(len(general)))
+            if general[index]["id"].startswith("features.")
+        ),
+        len(general),
+    )
+    material = [op for group in groups.values() for op in group]
+    return {
+        **data,
+        "operations": general[:position] + material + general[position:],
+    }
 
 
 def _page(
