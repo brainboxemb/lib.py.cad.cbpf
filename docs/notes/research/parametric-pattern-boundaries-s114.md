@@ -196,3 +196,27 @@ ordinary edits are supported in the exact native source, but actual
 CBPF sheet/feature-pattern execution, initial absence and saved/reopen
 remain unproven. Prefer this existing native mechanism if those
 specific feasibility cases pass, rather than inventing count=0.
+
+## Isolated folded-sheet suppression experiment
+
+The pinned upstream config.rs test
+`configuration_rules_given_together_are_checked_with_all_of_them_in_place`
+proves a batch `config.rule` request with a `rules` array is validated
+atomically. Use a single batch for the complementary on/off rules on both
+the physical seed cut and its dependent native feature pattern. Do not
+install the cut-off rule alone and leave its pattern without a source.
+
+The new neutral-backend experiment starts from an 80 x 120 x 2 mm blank
+with two R2 holes at (-15,35) and (-15,45), then forms one 90 degree bend
+using a length-dependent fold line. The deliberately simple switch
+threshold is 100 mm, independent of the product rail's opening oracle.
+The ordinary native edits are 120 -> 50 (save absent) -> reopen ->
+100 -> 50 -> 120, with exact feature identities, flat opening centers,
+bend geometry and analytic volume checks. No explicit row activation or
+Python geometry replay is permitted between edits.
+
+This is a feasibility test, not yet a passed contract or a public API
+extension. It proves neither direct initial construction at 50 mm nor
+component-local switching unless separate experiments establish those
+properties. Do not treat authoring at 120 and editing down as an approved
+production solution for initial absence.

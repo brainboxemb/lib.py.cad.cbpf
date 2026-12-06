@@ -28,6 +28,144 @@ from cbpf.ir.sketch import Circle2DIR, Rectangle2DIR, SketchIR, StraightSlot2DIR
 from cbpf.shared.geometry import Axis, Plane
 
 
+@pytest.mark.verifies(
+    "VER-CONFIG-SC-SHEET-PATTERN-SWITCH", id="TEST-CONFIG-SC-SHEET-PATTERN-SWITCH"
+)
+def test_adapter_sheet_pattern_suppression_saved_edits(
+    native_case, native_session, native_query
+):
+    """Given: A folded sheet with a physical cut and its dependent pattern.
+    When: Switch both via ordinary length edits, save absent and reopen.
+    Then: The entire group disappears and returns with the same native IDs.
+    """
+    output, command = native_case("sheet_pattern_suppression_saved_edits")
+    depth = ParameterIR("depth_mm", LiteralIR(120), "mm")
+    openings = SketchIR(
+        "Optional opening", Plane.XY, (Circle2DIR(4, (-15, 35)),), offset=2
+    )
+    cut = ShapeIR(BooleanIR(_blank(depth), ShapeIR(ExtrudeIR(openings, -4)), "cut"))
+    repeated = ShapeIR(
+        BodyPatternIR(
+            cut,
+            "rectangular",
+            (1, 2),
+            (10, 10),
+            (1, 0, 0),
+            (0, 1, 0),
+            alignment=("start", "start"),
+            reversed=(False, False),
+            source_step=0,
+        )
+    )
+    line = SketchIR(
+        "Fold line",
+        Plane.XY,
+        (),
+        open_chain=OpenChainIR(
+            ((20, scale_scalar(depth, -0.5)), (20, scale_scalar(depth, 0.5))),
+            (LineSegmentIR("fold_line"),),
+        ),
+    )
+    folded = ShapeIR(SheetFoldIR(repeated, line, 90, (-30, 0, 0)), name="Sheet")
+    design = output / "absent.sc"
+    query = native_query
+    with native_session(output, command) as backend:
+        executed = backend.execute(ModelIR((folded,)))
+        commands = [c.to_dict() for c in backend.last_commands]
+        (pattern,) = [
+            c["params"] for c in commands if c["command"] == "solid.pattern.rectangular"
+        ]
+        (seed_name,) = pattern["features"]
+        seed = query(backend, "timeline.inspect", {"feature": seed_name})["id"]
+        # The final two physical operations are the pattern and the fold.
+        pattern_id = executed.created_features[-2]
+        pattern_name = query(backend, "timeline.inspect", {"feature": pattern_id})[
+            "name"
+        ]
+        assert pattern_id != seed and pattern_name != seed_name
+        targets = {seed: seed_name, pattern_id: pattern_name}
+        _verify_optional_sheet_group(backend, query, 120, True)
+        query(
+            backend,
+            "config.configure",
+            {"params": ["depth_mm"], "features": list(targets.values())},
+        )
+        rules = [
+            {
+                "id": f"switch_{identity}_{operator}",
+                "name": f"Switch {identity} {operator}",
+                "enabled": True,
+                "condition": {
+                    "type": "parameter",
+                    "parameter": "depth_mm",
+                    "operator": operator,
+                    "expression": "100 mm",
+                },
+                "effect": {
+                    "type": "drive_suppression",
+                    "feature": identity,
+                    "value": suppressed,
+                },
+            }
+            for identity in targets
+            for operator, suppressed in (("lt", True), ("ge", False))
+        ]
+        # Install both dependent feature switches atomically.
+        query(backend, "config.rule", {"rules": rules})
+        _switch_optional_sheet_group(backend, query, targets, 50, False)
+        backend.save(design)
+    with native_session(output, command, "reopen-session.json") as backend:
+        query(backend, "doc.open", {"path": str(design)})
+        table = query(backend, "config.table", {})
+        assert {rule["id"] for rule in table["rules"]} == {rule["id"] for rule in rules}
+        assert all(rule["enabled"] for rule in table["rules"])
+        _verify_optional_sheet_group(backend, query, 50, False)
+        for depth_value, present in ((100, True), (50, False), (120, True)):
+            _switch_optional_sheet_group(backend, query, targets, depth_value, present)
+        backend.save(output / "restored.sc")
+
+
+def _switch_optional_sheet_group(backend, query, targets, depth, present):
+    edit = query(
+        backend,
+        "parameters.change",
+        {"name": "depth_mm", "expression": f"{depth} mm"},
+    )
+    assert edit["errors"] == []
+    assert {item["feature"]: item["suppressed"] for item in edit["switched"]} == {
+        identity: not present for identity in targets
+    }
+    for identity, name in targets.items():
+        assert query(backend, "timeline.inspect", {"feature": identity})["name"] == name
+    _verify_optional_sheet_group(backend, query, depth, present)
+
+
+def _verify_optional_sheet_group(backend, query, depth, present):
+    (body,) = backend.measure()
+    assert body.closed and body.name == "Sheet"
+    assert body.minimum == pytest.approx((-40, -depth / 2, 0), abs=1e-4)
+    allowance = 1.5 * math.pi
+    limit = 24 - allowance / 2
+    assert body.maximum == pytest.approx((limit, depth / 2, limit), abs=1e-4)
+    area = 80 * depth - (2 * math.pi * 2**2 if present else 0)
+    assert body.volume_mm3 == pytest.approx(2 * area, rel=1e-6)
+    flat = query(backend, "sheet.flat_pattern", {"body": "Sheet"})
+    assert flat["rule"] == "Sheet Rule"
+    assert flat["thickness"] == pytest.approx(2)
+    assert sorted(flat["flat_size_mm"][:2]) == pytest.approx(sorted([80, depth]))
+    (bend,) = flat["bends"]
+    assert abs(bend["angle_deg"]) == pytest.approx(90)
+    assert bend["radius"] == pytest.approx(2)
+    assert bend["length"] == pytest.approx(depth)
+    assert bend["allowance"] == pytest.approx(allowance)
+    circles = [shape["circle"] for shape in flat["cutout_shapes"]]
+    assert len(circles) == (2 if present else 0)
+    assert {
+        tuple(round(v, 6) for v in circle["center"]) for circle in circles
+    } == ({(-15, 35), (-15, 45)} if present else set())
+    assert all(circle["radius"] == pytest.approx(2) for circle in circles)
+
+
 @pytest.mark.parametrize("line_kind", ["fixed", "sketch"])
 @pytest.mark.verifies("VER-SC-SHEET-FOLD-EDIT", id="TEST-SC-SHEET-FOLD-EDIT")
 def test_adapter_fold_saved_edits(line_kind, native_case, native_session, native_query):
