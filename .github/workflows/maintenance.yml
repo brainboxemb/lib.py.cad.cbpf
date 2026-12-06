@@ -38,10 +38,14 @@ jobs:
       - name: Resolve verified archive entries
         id: select
         env:
-          PYTHONPATH: tools/src
           OPERATION: ${{ inputs.operation }}
           STEP: ${{ inputs.step }}
         run: |
+          if [[ -d modules/archive ]]; then
+            export PYTHONPATH=modules/common/src:modules/archive/src
+          else
+            export PYTHONPATH=tools/src
+          fi
           mode=verify
           if [[ "$OPERATION" == qualify ]]; then mode=select; fi
           matrix="$(python -m forge_dev_tools.archive "$mode" --step "$STEP")"
@@ -73,7 +77,11 @@ jobs:
         run: |
           set -euo pipefail
           test "$(git rev-parse HEAD)" = "$SOURCE"
-          python -m pip install ./tools
+          if [[ -d modules/build ]]; then
+            python -m pip install ./modules/{common,verification,documentation,build,archive,pages}
+          else
+            python -m pip install ./tools
+          fi
           python - <<'PY'
           import json, os
           from pathlib import Path

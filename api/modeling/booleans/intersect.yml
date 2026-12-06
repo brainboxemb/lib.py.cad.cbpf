@@ -1,0 +1,48 @@
+id: booleans.intersect
+name: Intersect
+form: binary
+operators: ["&"]
+summary: Keep only the geometry shared by both shapes.
+description: |
+  Keep only the geometry shared by both shapes.
+  The operands remain unchanged; the result is a composite Shape.
+  Use parentheses to control the order of mixed Boolean operations.
+
+  Current implementation limitation: the S6 Forge SolidCraft backend
+  supports results with one surviving native body and preserved target
+  identity. Empty and split results are outside this step's scope.
+  This is not a permanent API restriction; see design issue #44.
+usage:
+  - description: Keep the overlap of two boxes.
+    code: |
+      from cbpf import Box
+
+      a = Box(60, 40, 10)
+      b = Box(20, 10, 20)
+      model = a & b
+  - description: Intersect with a composite tool.
+    code: |
+      from cbpf import Box
+
+      a = Box(60, 40, 10)
+      b = Box(20, 20, 20).move(x=-5)
+      c = Box(20, 20, 20).move(x=5)
+      model = a & (b + c)
+parameters:
+  - {name: a, type: Shape, description: Left geometry operand.}
+  - {name: b, type: Shape, description: Right geometry operand.}
+returns: Shape
+return_description: A new composite shape preserving operand order and nesting.
+examples:
+  - name: intersect
+    file: examples/intersect/model.py
+    expected_file: examples/intersect/expected-ir.yml
+  - name: composite intersect
+    file: examples/composite_intersect/model.py
+    expected_file: examples/composite_intersect/expected-ir.yml
+  - name: containing intersect
+    file: examples/containing_intersect/model.py
+    expected_file: examples/containing_intersect/expected-ir.yml
+  - name: curved intersect
+    file: examples/curved_intersect/model.py
+    expected_file: examples/curved_intersect/expected-ir.yml

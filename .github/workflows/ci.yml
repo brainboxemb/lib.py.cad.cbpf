@@ -9,10 +9,19 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: Qualification or read-only all-step regression
+        description: Full active qualification or focused work
         type: choice
-        options: [all-steps, qualification]
-        default: all-steps
+        options: [focused, qualification]
+        default: qualification
+      step:
+        description: Focused active step; empty uses build.yml
+        type: string
+        default: ""
+      layer:
+        description: Focused test layer
+        type: choice
+        options: [all, static, unit, integration, docs, backend]
+        default: all
       run_strategy:
         description: Failure strategy override
         type: choice
@@ -28,7 +37,7 @@ concurrency:
 
 jobs:
   qualify-read-only:
-    if: github.event_name == 'pull_request' || (github.event_name == 'workflow_dispatch' && (inputs.mode == 'all-steps' || (github.ref_name != 'main' && github.ref_name != 'dev')))
+    if: github.event_name == 'pull_request' || (github.event_name == 'workflow_dispatch' && (inputs.mode != 'qualification' || (github.ref_name != 'main' && github.ref_name != 'dev')))
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -39,7 +48,9 @@ jobs:
           persist-credentials: false
           fetch-depth: 2
       - name: Verify repository merge governance
-        run: python3 -m unittest discover -s .github/merge-policy -p 'test_*.py'
+        env:
+          PYTHONPATH: modules/merge-policy/src
+        run: python3 -m unittest discover -s modules/merge-policy/tests -p 'test_*.py'
       - name: Verify live merge-policy metadata for governance changes
         if: github.event_name == 'pull_request'
         env:
@@ -47,16 +58,18 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          if git diff --quiet HEAD^1 HEAD -- .github/merge-policy .github/workflows/merge-policy.yml .github/workflows/ci.yml; then
+          if git diff --quiet HEAD^1 HEAD -- .github/merge-policy modules/merge-policy .github/workflows/merge-policy.yml .github/workflows/ci.yml; then
             exit 0
           fi
-          PYTHONPATH=.github/merge-policy python3 -c 'from merge import verify_live_context; verify_live_context()'
+          PYTHONPATH=modules/merge-policy/src python3 -c 'from forge_dev_merge_policy.merge import verify_live_context; verify_live_context()'
       - id: changes
         uses: ./.github/actions/software-changes
       - uses: ./.github/actions/qualify
         if: steps.changes.outputs.software == 'true'
         with:
-          mode: ${{ inputs.mode || 'active-step' }}
+          mode: ${{ github.event_name == 'pull_request' && github.event.pull_request.draft && 'auto-focus' || inputs.mode || 'active-step' }}
+          step: ${{ inputs.step || '' }}
+          layer: ${{ inputs.layer || 'all' }}
           run_strategy: ${{ inputs.run_strategy || 'default' }}
 
   qualify-and-publish:
@@ -65,6 +78,9 @@ jobs:
     permissions:
       contents: write
       actions: write
+    outputs:
+      evidence_sha: ${{ steps.publish.outputs.evidence_sha }}
+      software: ${{ steps.changes.outputs.software }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -75,41 +91,85 @@ jobs:
         if: steps.changes.outputs.software == 'true'
         with:
           mode: ${{ inputs.mode || 'active-step' }}
+          step: ${{ inputs.step || '' }}
+          layer: ${{ inputs.layer || 'all' }}
           run_strategy: ${{ inputs.run_strategy || 'default' }}
       - name: Publish qualified evidence
         if: steps.changes.outputs.software == 'true'
+        id: publish
         shell: bash
         run: |
           set -euo pipefail
-          source_ref="refs/heads/$GITHUB_REF_NAME"
-          target_ref="refs/heads/build/$GITHUB_REF_NAME"
-          test "$(git ls-remote origin "$source_ref" | cut -f1)" = "$GITHUB_SHA"
-          target="$(git ls-remote origin "$target_ref" | cut -f1)"
-          work="$RUNNER_TEMP/publish"
-          if [[ -n "$target" ]]; then
-            git fetch --no-tags origin "$target_ref"
-            git worktree add --detach "$work" FETCH_HEAD
-          else
-            git worktree add --detach "$work" HEAD
-            git -C "$work" switch --orphan "publish-$GITHUB_RUN_ID"
-          fi
-          python -c 'import json; s=json.load(open("build/summary.json")); assert s["mode"]=="qualification" and s["result"]=="passed"'
-          for step in build/step*; do
-            test -f "$step/manifest.json"
-            python -c 'import json,sys; m=json.load(open(sys.argv[1])); assert m["source_sha"] == sys.argv[2] and not m["exploratory"] and m["result"]=="passed" and all(v=="passed" for v in m["gates"].values())' "$step/manifest.json" "$GITHUB_SHA"
-            name="$(basename "$step")"
-            rm -rf "$work/$name"
-            cp -R "$step" "$work/$name"
-          done
-          git -C "$work" config user.name "github-actions[bot]"
-          git -C "$work" config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git -C "$work" add -A
-          if git -C "$work" diff --cached --quiet; then exit 0; fi
-          git -C "$work" commit -m "build: qualify $GITHUB_REF_NAME at $GITHUB_SHA"
-          test "$(git ls-remote origin "$source_ref" | cut -f1)" = "$GITHUB_SHA"
-          git -C "$work" push origin "HEAD:$target_ref"
+          evidence_sha="$(python -m forge_dev_tools.publish_evidence)"
+          echo "evidence_sha=$evidence_sha" >> "$GITHUB_OUTPUT"
       - name: Request independent Pages publication
-        if: steps.changes.outputs.software == 'true'
+        if: github.ref_name == 'main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          if ! gh workflow run pages.yml --ref main --repo "$GITHUB_REPOSITORY"; then
+            echo "::warning::Pages dispatch unavailable; use Pages workflow manually after bootstrap."
+          fi
+      - name: Request independent extended model qualification
+        if: steps.publish.outputs.evidence_sha != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EVIDENCE_SHA: ${{ steps.publish.outputs.evidence_sha }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          for manifest in build/step*/manifest.json; do
+            if ! jq -e '.native_scope == "primary"' "$manifest" >/dev/null; then continue; fi
+            step="$(jq -r '.step' "$manifest")"
+            if ! gh workflow run extended-models.yml --ref "$GITHUB_REF_NAME" \
+              --repo "$GITHUB_REPOSITORY" \
+              -f source_sha="$GITHUB_SHA" -f step="$step" \
+              -f evidence_sha="$EVIDENCE_SHA"; then
+              echo "::warning::Extended qualification dispatch failed for $step at $GITHUB_SHA; retry with published evidence $EVIDENCE_SHA."
+            fi
+          done
+
+  archive-accepted:
+    needs: qualify-and-publish
+    if: github.ref_name == 'dev' && needs.qualify-and-publish.outputs.evidence_sha != ''
+    permissions:
+      contents: write
+    uses: ./.github/workflows/archive.yml
+    with:
+      source_sha: ${{ github.sha }}
+      evidence_sha: ${{ needs.qualify-and-publish.outputs.evidence_sha }}
+
+  publish-agent:
+    needs: [qualify-and-publish, archive-accepted]
+    if: always() && github.ref_name == 'dev' && needs.qualify-and-publish.result == 'success' && (needs.archive-accepted.result == 'success' || needs.archive-accepted.result == 'skipped')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          fetch-tags: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install source-only dependencies
+        run: python -m pip install ./modules/{common,documentation,verification}
+      - name: Publish agent reading surface
+        run: python -m forge_dev_tools.publish_agent
+
+  request-dev-pages:
+    # Let agent publication settle before Pages pins build/dev. A failed
+    # agent job must not prevent the existing independent Pages delivery.
+    needs: [qualify-and-publish, publish-agent]
+    if: always() && github.ref_name == 'dev' && needs.qualify-and-publish.result == 'success' && (needs.qualify-and-publish.outputs.software == 'true' || needs.publish-agent.result == 'success')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      actions: write
+    steps:
+      - name: Request independent Pages publication
         env:
           GH_TOKEN: ${{ github.token }}
         shell: bash

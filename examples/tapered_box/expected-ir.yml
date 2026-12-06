@@ -1,0 +1,117 @@
+{
+  "type": "model",
+  "objects": [
+    {
+      "geometry": {
+        "type": "boolean",
+        "operation": "join",
+        "left": {
+          "geometry": {
+            "type": "extrude",
+            "source": {
+              "type": "sketch",
+              "name": "DraftBox base",
+              "plane": "XY",
+              "entities": [
+                {
+                  "type": "rectangle2d",
+                  "length": 60,
+                  "width": 40,
+                  "position": [
+                    0,
+                    0
+                  ]
+                }
+              ],
+              "origin": [
+                0,
+                0,
+                0
+              ]
+            },
+            "distance": 5,
+            "direction": null
+          },
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "name": "DraftBox"
+        },
+        "right": {
+          "geometry": {
+            "type": "extrude",
+            "source": {
+              "type": "sketch",
+              "name": "DraftBox upper",
+              "plane": {
+                "type": "datum",
+                "owner": {
+                  "geometry": {
+                    "type": "extrude",
+                    "source": {
+                      "type": "sketch",
+                      "name": "DraftBox base",
+                      "plane": "XY",
+                      "entities": [
+                        {
+                          "type": "rectangle2d",
+                          "length": 60,
+                          "width": 40,
+                          "position": [
+                            0,
+                            0
+                          ]
+                        }
+                      ],
+                      "origin": [
+                        0,
+                        0,
+                        0
+                      ]
+                    },
+                    "distance": 5,
+                    "direction": null
+                  },
+                  "position": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "name": "DraftBox"
+                },
+                "name": "top"
+              },
+              "entities": [
+                {
+                  "type": "rectangle2d",
+                  "length": 60,
+                  "width": 40,
+                  "position": [
+                    0,
+                    0
+                  ]
+                }
+              ]
+            },
+            "distance": 5,
+            "direction": null,
+            "taper_deg": -45
+          },
+          "position": [
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "name": "DraftBox"
+    }
+  ]
+}

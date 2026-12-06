@@ -14,18 +14,70 @@ runs:
       with:
         hugo-version: "0.169.0"
         extended: true
+    - name: Install Pages and its documentation dependencies
+      shell: bash
+      run: |
+        if [[ -d modules/pages ]]; then
+          python -m pip install ./modules/{common,verification,documentation,archive,pages}
+        else
+          python -m pip install ./tools
+        fi
     - name: Generate Markdown
       shell: bash
+      run: python -m forge_dev_tools.pages --root . --out build/site/content --history-out build/site/history-content --data-out build/site/data --repository "$GITHUB_REPOSITORY"
+    - name: Generate candidate specification preview
+      if: github.event_name == 'pull_request'
       env:
-        PYTHONPATH: tools/src
-      run: python -m forge_dev_tools.pages --root . --out build/site/content --history-out build/site/history-content
+        GH_TOKEN: ${{ github.token }}
+        PR_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+      shell: bash
+      run: |
+        set -euo pipefail
+        if [[ ! -d docs/dhf/specifications && ! -d docs/specifications ]]; then exit 0; fi
+        evidence="$RUNNER_TEMP/forge-specification-preview-evidence"
+        mkdir -p "$evidence"
+        args=()
+        run="$(gh run list --repo "$GITHUB_REPOSITORY" --workflow ci.yml \
+          --commit "$PR_HEAD_SHA" --event pull_request --status completed \
+          --json databaseId --jq '.[0].databaseId // empty' --limit 5 || true)"
+        if [[ -n "$run" ]] && gh run download "$run" --repo "$GITHUB_REPOSITORY" \
+          --name step-evidence --dir "$evidence"; then
+          args=(--evidence "$evidence/$(cat step.txt)" --run-id "$run")
+        fi
+        python -m forge_dev_tools.pages.specification_preview --root . \
+          --out build/site/content/candidate-specification-preview \
+          --data-out build/site/data \
+          --repository "$GITHUB_REPOSITORY" "${args[@]}"
     - name: Render independent current and history roots
       shell: bash
-      env:
-        PYTHONPATH: tools/src
       run: |
         python -m forge_dev_tools.pages.site_build --site site --build build/site --repo .
+        python -m forge_dev_tools.pages.chapter_audit \
+          --data build/site/data --public build/site/public \
+          --chapters site/current/data/forge/specification_chapters.yml \
+            --base-path "/${GITHUB_REPOSITORY#*/}/"
         test -f build/site/public/index.html
         test -f build/site/public/dev/index.html
         test -f build/site/public/pr/index.html
         grep -Fq 'Development' build/site/public/dev/index.html
+        if [[ -f build/site/content/candidate-specification-preview/_index.md ]]; then
+          test -f build/site/public/candidate-specification-preview/specifications/index.html
+          python -m forge_dev_tools.pages.link_audit \
+            --root build/site/public \
+            --subtree candidate-specification-preview/specifications \
+            --base-path "/${GITHUB_REPOSITORY#*/}/"
+          if [[ -d build/site/public/candidate-specification-preview/modeling-guide ]]; then
+            grep -Fq 'class="forge-route"' build/site/public/candidate-specification-preview/modeling-guide/index.html
+            grep -Fq 'href="modeling-guide/"' build/site/public/candidate-specification-preview/index.html
+            python -m forge_dev_tools.pages.link_audit \
+              --root build/site/public \
+              --subtree candidate-specification-preview/modeling-guide \
+              --base-path "/${GITHUB_REPOSITORY#*/}/"
+          fi
+          box=build/site/public/candidate-specification-preview/specifications/primitives3d/box/index.html
+          if [[ -f "$box" ]]; then
+            grep -Fq 'SPEC-BOX-GEOMETRY' "$box"
+            grep -Fq 'VER-BOX-NATIVE-GEOMETRY' "$box"
+            grep -Fq 'TEST-BOX-NATIVE-GEOMETRY' "$box"
+          fi
+        fi

@@ -1,0 +1,42 @@
+from cbpf import (
+    Anchor,
+    Axis,
+    Box,
+    Circle2D,
+    Faces,
+    Sketch,
+    SlotOverall2D,
+    cadmath,
+)
+
+length_mm = 250
+
+ROUND_PITCH_MM = 50
+REPEAT_PITCH_MM = 100
+round_count = cadmath.floor((length_mm - 18.75) / ROUND_PITCH_MM) + 1
+longitudinal_count = cadmath.floor((length_mm - 42.5) / REPEAT_PITCH_MM) + 1
+transverse_count = cadmath.floor((length_mm - 91.7) / REPEAT_PITCH_MM) + 1
+
+rail = Box(27, length_mm, 1.25, anchor=Anchor.FRONT_BOTTOM)
+
+with Sketch("Rail openings", plane=rail.face(Faces.TOP)) as openings:
+    round_hole = Circle2D(d=12.5).move(y=12.5)
+    longitudinal_slot = SlotOverall2D((0, 32.5), (0, 42.5), 6.4)
+    transverse_slot = SlotOverall2D((-7.5, 87.5), (7.5, 87.5), 8.4)
+    openings.linear_pattern(
+        round_hole, count=round_count, spacing=ROUND_PITCH_MM, direction=Axis.Y
+    )
+    openings.linear_pattern(
+        longitudinal_slot,
+        count=longitudinal_count,
+        spacing=REPEAT_PITCH_MM,
+        direction=Axis.Y,
+    )
+    openings.linear_pattern(
+        transverse_slot,
+        count=transverse_count,
+        spacing=REPEAT_PITCH_MM,
+        direction=Axis.Y,
+    )
+
+model = rail - openings.extrude(through_all=True)

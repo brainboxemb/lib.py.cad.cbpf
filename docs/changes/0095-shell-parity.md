@@ -1,3 +1,0 @@
-# Change 0095 — restore native Shell (#256)
-
-Approved under standing production parity guidance 2026-12-03. Preserve production pin 538faa7e999b5b40c111d1a7c105bbceb15c7ce5 `shape.shell(thickness, *, open=Faces.TOP)` including list/tuple selectors. Neutral immutable source history and positive length, exact native face names and inward shell; no approximation. Initial native proof #240 and #295 includes box/cylinder and true ellipse offset. Test native geometry, saved parameter edits, exact selector failures and composition. New directions, sealed shell and generalized owned Face deferred. No changes to frozen steps or production. See design/shell-s60.md.

@@ -1,0 +1,102 @@
+name: Independent Python modules
+
+on:
+  pull_request:
+    branches: [main, dev]
+    paths:
+      - "modules/**"
+      - "site/**"
+      - "api/**"
+      - "docs/dhf/specifications/**"
+      - "docs/dhf/verification/**"
+      - ".github/actions/**"
+      - ".github/workflows/**"
+      - "docs/dhf/requirements/**"
+      - "ci.yml"
+      - "build.yml"
+  workflow_dispatch:
+    inputs:
+      module:
+        description: Run only this independently installed module (or all)
+        type: choice
+        default: all
+        options: [all, common, verification, documentation, build, archive, pages, ci, merge-policy]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: independent-modules-${{ github.ref }}-${{ inputs.module || 'all' }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  select:
+    name: Select affected modules
+    runs-on: ubuntu-latest
+    outputs:
+      run: ${{ steps.selection.outputs.run }}
+      matrix: ${{ steps.selection.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install selection owner
+        run: python -m pip install ./modules/ci
+      - id: selection
+        run: python -m forge_dev_ci.module_selection
+
+  module-tests:
+    needs: select
+    if: needs.select.outputs.run == 'true'
+    name: ${{ matrix.module }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.select.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install only module and its dependency closure
+        shell: bash
+        env:
+          MODULE: ${{ matrix.module }}
+          PACKAGES: ${{ matrix.packages }}
+        run: |
+          set -euo pipefail
+          python -m venv "$RUNNER_TEMP/module-venv"
+          source "$RUNNER_TEMP/module-venv/bin/activate"
+          read -r -a packages <<< "$PACKAGES"
+          python -m pip install "${packages[@]}"
+          python -m pip check
+          if [[ "$MODULE" == pages ]]; then
+            python -c 'from importlib.util import find_spec; assert find_spec("forge_dev_tools.runner") is None'
+          fi
+      - name: Execute owned tests without CAD
+        shell: bash
+        env:
+          MODULE: ${{ matrix.module }}
+          RUNNER: ${{ matrix.runner }}
+        run: |
+          set -euo pipefail
+          source "$RUNNER_TEMP/module-venv/bin/activate"
+          mkdir -p build/module-tests
+          if [[ "$RUNNER" == unittest ]]; then
+            python -m unittest discover -s "modules/$MODULE/tests" -p 'test_*.py' -v 2>&1 | tee "build/module-tests/$MODULE.log"
+          else
+            python -m pytest "modules/$MODULE/tests" -q --junitxml="build/module-tests/$MODULE.xml"
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: module-${{ matrix.module }}
+          path: build/module-tests/
+          if-no-files-found: warn

@@ -1,0 +1,56 @@
+{
+  "type": "model",
+  "objects": [
+    {
+      "geometry": {
+        "type": "sheet_base",
+        "blank": {
+          "type": "sketch",
+          "name": "Blank",
+          "plane": "XY",
+          "entities": [
+            {
+              "type": "rectangle2d",
+              "length": 80,
+              "width": 40,
+              "position": [
+                0,
+                0
+              ]
+            }
+          ]
+        },
+        "rule": {
+          "name": "Forge Sheet",
+          "thickness": {
+            "type": "parameter",
+            "name": "thickness_mm",
+            "unit": "mm",
+            "expression": {
+              "type": "literal",
+              "value": 2
+            }
+          },
+          "bend_radius": 2,
+          "k_factor": 0.44
+        }
+      },
+      "position": [
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "type": "parameter",
+      "name": "thickness_mm",
+      "unit": "mm",
+      "expression": {
+        "type": "literal",
+        "value": 2
+      }
+    }
+  ]
+}

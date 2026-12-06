@@ -1,0 +1,127 @@
+"""All four public pattern modes share one exact authored source selector."""
+
+import pytest
+
+from cbpf import Boss, Box, Cylinder, ForgeError, Hole, Polygon2D, Sketch, feature
+from cbpf.frontend.authoring import collect_component, collect_roots
+from cbpf.ir.shape import BodyPatternIR
+
+
+@pytest.mark.verifies("VER-SOLPAT-GENERIC-SOURCE", id="TEST-SOLPAT-GENERIC-SOURCE")
+@pytest.mark.parametrize("kind", ["linear", "rectangular", "circular", "path"])
+@pytest.mark.parametrize("source_kind", ["additive", "boss", "earlier-cut"])
+def test_new_source_selection_keeps_exact_receiver_operation(kind, source_kind):
+    """Given: A direct join, placed Boss or earlier cut under a modifier.
+    When: Select that exact source using each public pattern mode.
+    Then: Store the same neutral operation offset, not a legacy cut index.
+    """
+    base = Box(80, 60, 10)
+    if source_kind == "additive":
+        operand = Cylinder(d=6, h=8).move(z=8)
+        applied = base + operand
+        receiver = applied
+        offset = 0
+    elif source_kind == "boss":
+        operand = Boss(d=6, h=5).at(0, 0, 5)
+        applied = base + operand
+        receiver = applied
+        offset = 0
+    else:
+        operand = Cylinder(d=6, h=20)
+        applied = base - operand
+        receiver = applied.move(x=2)
+        offset = 1
+
+    if kind == "linear":
+        result = receiver.linear_pattern(operand, count=2, spacing=20)
+    elif kind == "rectangular":
+        result = receiver.rectangular_pattern(operand, count=(2, 2), spacing=20)
+    elif kind == "circular":
+        result = receiver.circular_pattern(operand, count=3)
+    else:
+        with Sketch("Path") as path:
+            Polygon2D([(0, 0), (100, 0), (100, 60), (0, 60)])
+        result = receiver.path_pattern(operand, path=path, count=2, spacing=20)
+
+    pattern = result.to_ir().geometry
+    assert isinstance(pattern, BodyPatternIR)
+    assert pattern.feature_source() is applied.to_ir()
+    assert pattern.operation_ref == offset
+    assert pattern.source_step is None
+    assert pattern.feature is None
+    assert pattern.to_dict()["operation_ref"] == offset
+    assert "source_step" not in pattern.to_dict()
+
+
+def test_legacy_named_direct_and_body_selectors_keep_wire_format():
+    """Given: A named cut and a body-pattern receiver.
+    When: Select the cut by handle or source or omit the source.
+    Then: Retain the exact preexisting serialization and identity.
+    """
+    base = Box(60, 40, 8)
+    tool = Cylinder(d=5, h=20)
+    with feature("Bore") as named:
+        applied = base - tool
+    direct = applied.linear_pattern(tool, count=2, spacing=12).to_ir().geometry
+    labeled = (
+        applied.linear_pattern(feature=named, count=2, spacing=12).to_ir().geometry
+    )
+    body = applied.linear_pattern(count=2, spacing=80).to_ir().geometry
+
+    assert direct.feature_source() is applied.to_ir()
+    assert labeled.feature_source() is applied.to_ir()
+    assert direct.to_dict()["source_step"] == 0
+    assert labeled.to_dict()["feature"] == "Bore"
+    assert body.to_dict()["feature"] is None
+    for pattern in (direct, labeled, body):
+        assert "operation_ref" not in pattern.to_dict()
+    assert "source_step" not in labeled.to_dict()
+    assert "source_step" not in body.to_dict()
+
+
+def test_exact_applied_result_selects_repeated_placed_source():
+    """Given: Repeated application of a free placed Boss.
+    When: Select the reused source and then the earlier result.
+    Then: Reject ambiguity and bind the exact earlier operation.
+    """
+    body = Box(60, 40, 8)
+    boss = Boss(d=6, h=3).at(0, 0, 4)
+    first = body + boss
+    second = first + boss
+    with pytest.raises(ForgeError, match="exactly one applied cut"):
+        second.linear_pattern(boss, count=2, spacing=12)
+    pattern = second.linear_pattern(first, count=2, spacing=12).to_ir().geometry
+    assert pattern.feature_source() is first.to_ir()
+    assert pattern.operation_ref == 1
+
+
+def test_foreign_placed_operand_rejected_before_registration():
+    """Given: A placed Hole authored in a different component.
+    When: Attempt source selection in the active component.
+    Then: Reject ownership and preserve its existing root.
+    """
+    with collect_roots():
+        with collect_component():
+            foreign = Hole(d=5).at(0, 0, 4)
+        with collect_component() as roots:
+            base = Box(60, 40, 8)
+            before = tuple(roots.values())
+            with pytest.raises(ForgeError) as caught:
+                base.linear_pattern(foreign, count=2, spacing=12)
+            assert caught.value.code == "CROSS_COMPONENT_REFERENCE"
+            assert tuple(roots.values()) == before
+
+
+def test_conflicting_selectors_do_not_register_a_pattern():
+    """Given: A completed named cut and its direct operand.
+    When: Pass both selectors in a single pattern.
+    Then: Reject before creating a new authored root.
+    """
+    with collect_roots() as roots:
+        base = Box(60, 40, 8)
+        tool = Cylinder(d=5, h=20)
+        with feature("Bore") as named:
+            applied = base - tool
+        with pytest.raises(ForgeError, match="not both"):
+            applied.linear_pattern(tool, feature=named, count=2, spacing=12)
+        assert tuple(roots.values()) == (applied,)

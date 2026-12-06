@@ -1,0 +1,37 @@
+{{ $lane := .Page.Params.developerLane }}
+{{ $data := index hugo.Data.forge.developer $lane }}
+{{ $modeling := index hugo.Data.forge.modeling $lane }}
+{{ $observed := partialCached "forge/developer-observed.html" (dict "data" $data "modeling" $modeling) $lane $data.source_sha }}
+{{ $module := index $data.test_modules .Page.Params.moduleID }}
+{{ partial "forge/developer-provenance.html" $data }}
+<p><a href="../../tests/">Test catalog</a></p>
+{{ $source := printf "%s/blob/%s/%s" $data.repository_url $data.source_sha $module.source }}
+<p><a href="{{ $source }}">Authoritative test module</a></p>
+{{ with $module.responsibility }}<p>{{ . }}</p>{{ end }}
+<p>Static source definitions only; fixtures, helper assertions, generated cases and runtime results require inspection of the original source or reports.</p>
+{{ range $module.definitions }}
+<section>
+<h2>{{ .function }}</h2>
+<p>{{ .owner }} · {{ .scope }} · {{ .documentation_status }} · <a href="{{ $source }}#L{{ .line }}">Source</a></p>
+{{ with .logical_id }}<p><a href="../../tests/#{{ lower . }}">{{ . }}</a></p>{{ else }}<p>No declared logical verification identity.</p>{{ end }}
+{{ with .docstring }}<pre>{{ . }}</pre>{{ else }}<p>No authored test description.</p>{{ end }}
+{{ with .arguments }}<p>Arguments: {{ delimit . ", " }}</p>{{ end }}
+{{ with .decorators }}<details><summary>Decorators</summary><pre>{{ delimit . "\n" }}</pre></details>{{ end }}
+{{ with .other_checks }}<h3>Other explicit checks</h3><ul>{{ range . }}<li><a href="{{ $source }}#L{{ .line }}">Line {{ .line }}</a>: <code>{{ .expression }}</code></li>{{ end }}</ul>{{ end }}
+{{ with .assertions }}<h3>Direct assertion expressions</h3><ul>{{ range . }}<li><a href="{{ $source }}#L{{ .line }}">Line {{ .line }}</a>: <code>{{ .expression }}</code></li>{{ end }}</ul>{{ else }}<p>No direct assert expressions found; check helper calls and exception contexts.</p>{{ end }}
+{{ range .verifies }}{{ $verification := index $module.verification . }}<details class="forge-record"><summary>{{ . }} — {{ $verification.method }}</summary><ul>{{ range $verification.criteria }}<li>{{ . }}</li>{{ end }}</ul></details>{{ end }}
+{{ $definition := . }}
+{{ $cases := slice }}
+{{ with $definition.logical_id }}
+  {{ $result := index $observed.tests . }}
+  {{ if and $result (eq $result.source $module.source) (eq $result.function $definition.function) (eq (int $result.line) (int $definition.line)) }}
+    {{ with $result.cases }}{{ $cases = . }}{{ end }}
+  {{ end }}
+{{ else }}
+  {{ with index $observed.diagnostics (printf "%s::%s" $module.source $definition.function) }}{{ $cases = . }}{{ end }}
+{{ end }}
+<h3>Observed execution</h3>
+{{ with $cases }}<ul>{{ range . }}<li>{{ partial "forge/developer-case.html" . }}</li>{{ end }}</ul>
+{{ else }}<p>No matching observed cases for this source revision and test identity.</p>{{ end }}
+</section>
+{{ end }}

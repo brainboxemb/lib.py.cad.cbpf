@@ -32,8 +32,13 @@ jobs:
         id: claim
         env:
           GH_TOKEN: ${{ github.token }}
-          PYTHONPATH: tools/src
-        run: python -m forge_dev_tools.pr_output
+        run: |
+          if [[ -d modules/pages ]]; then
+            export PYTHONPATH=modules/common/src:modules/pages/src
+          else
+            export PYTHONPATH=tools/src
+          fi
+          python -m forge_dev_tools.pr_output
       - name: Request independent Pages refresh
         # A manual dispatch or rerun can recover a previously failed dispatch.
         if: steps.claim.outputs.changed == 'true' || github.event_name == 'workflow_dispatch' || github.run_attempt != '1'

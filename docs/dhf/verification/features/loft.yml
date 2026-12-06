@@ -1,0 +1,43 @@
+verifications:
+  - id: VER-LOFT-INTENT
+    verifies: [SPEC-LOFT-SECTIONS, BKS-SC-LOFT-NATIVE]
+    owner: unit.legacy
+    method: Inspect consumed roots, symbolic sections and the bound native command.
+    criteria:
+      - The two original sections retain authored order and the named height parameter.
+      - Native solid.loft binds the two specified sketch identities and creates the named body.
+  - id: VER-LOFT-APPLIED-PLAN
+    verifies: [SPEC-LOFT-APPLIED, BKS-SC-LOFT-APPLIED]
+    owner: unit.legacy
+    method: Inspect direct cut and join plans.
+    criteria:
+      - Both operations bind the exact intended receiver.
+  - id: VER-LOFT-INVALID
+    verifies: [SPEC-LOFT-INVALID]
+    owner: unit.legacy
+    method: Exercise the five enumerated invalid section requests.
+    criteria:
+      - Each invalid request raises ForgeError.
+  - id: VER-SC-LOFT-EXAMPLE
+    verifies: [features.loft, BKS-SC-LOFT-NATIVE]
+    owner: native.legacy
+    method: Execute the documented circular frustum.
+    criteria:
+      - Neutral IR matches committed expected IR.
+      - One closed named body has the expected analytic bounds and volume and two sketches are created.
+  - id: VER-SC-LOFT-SAVED-EDIT
+    verifies: [SPEC-LOFT-SECTIONS, BKS-SC-LOFT-NATIVE]
+    owner: native.legacy
+    method: Save and reopen circular frustum and edit height and tip radius independently.
+    criteria:
+      - Closed named body bounds and analytic frustum volume match after both edits.
+      - Native tip sketch origin follows the height parameter.
+  - id: VER-SC-LOFT-HUB75-SEAM
+    verifies: [BKS-SC-LOFT-NATIVE, BKS-SC-LOFT-APPLIED]
+    owner: native.legacy
+    method: Compare the isolated HUB75 seam guide with its pinned independently replayed literal line and arc reference, then reopen and edit.
+    criteria:
+      - One native solid.loft joins Base without solid.combine.
+      - Initial STEP comparison has maximum deviation at most 0.05 mm and absolute volume difference at most 0.05 cubic mm.
+      - Supported saved edits preserve closed body bounds, sketch origins, curve counts, arc radii, independent profile areas and curve identities.
+      - STEP comparison applies to the initial state only, not to all edited states or a complete coupler.

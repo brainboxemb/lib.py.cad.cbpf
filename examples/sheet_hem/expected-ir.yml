@@ -1,0 +1,76 @@
+{
+  "type": "model",
+  "objects": [
+    {
+      "geometry": {
+        "type": "sheet_hem",
+        "source": {
+          "geometry": {
+            "type": "sheet_base",
+            "blank": {
+              "type": "sketch",
+              "name": "Blank",
+              "plane": "XY",
+              "entities": [
+                {
+                  "type": "rectangle2d",
+                  "length": 80,
+                  "width": 40,
+                  "position": [
+                    0,
+                    0
+                  ]
+                }
+              ]
+            },
+            "rule": {
+              "name": "Forge Sheet",
+              "thickness": 2,
+              "bend_radius": 2,
+              "k_factor": 0.5
+            }
+          },
+          "position": [
+            0,
+            0,
+            0
+          ]
+        },
+        "edges": [
+          [
+            40,
+            0,
+            2
+          ]
+        ],
+        "length": {
+          "type": "parameter",
+          "name": "length_mm",
+          "unit": "mm",
+          "expression": {
+            "type": "literal",
+            "value": 12
+          }
+        },
+        "gap": 4,
+        "flip": false
+      },
+      "position": [
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "type": "parameter",
+      "name": "length_mm",
+      "unit": "mm",
+      "expression": {
+        "type": "literal",
+        "value": 12
+      }
+    }
+  ]
+}
