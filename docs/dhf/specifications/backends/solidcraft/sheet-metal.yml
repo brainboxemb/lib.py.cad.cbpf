@@ -44,3 +44,10 @@ specifications:
       in the active component definition. Verify exact native body membership,
       preserve independent document rules on collisions, and retain the same
       body through cut, feature pattern, fold and linked occurrences.
+  - id: BKS-SC-SHEET-PHYSICAL-CUT
+    realizes: [SPEC-SHEET-PHYSICAL-CUT]
+    statement: >
+      Reuse the ordinary native solid.hole, solid.cylinder and solid.extrude
+      cut commands with the exact observed sheet target and existing feature
+      identity gates. Require one changed receiver and no created or removed
+      body; retain sheet rule, formed and flat geometry and parameter edits.
