@@ -409,7 +409,9 @@ def test_real_three_lane_projection_composes_existing_pages_inputs(
     composed = tmp_path / "composed"
     compose_documents(root, REPO, expected, composed)
 
-    _git(root, "fetch", "origin", "+refs/heads/build/test:refs/remotes/origin/build/test")
+    _git(
+        root, "fetch", "origin", "+refs/heads/build/test:refs/remotes/origin/build/test"
+    )
     combined = tmp_path / "combined"
     SiteGenerator(reader, REPO).generate(
         combined / "content",
@@ -455,9 +457,7 @@ def _doc_identity(origin: Path) -> str:
 
 
 def _slot_refs(origin: Path) -> tuple[str, ...]:
-    return tuple(
-        _git(origin, "rev-parse", ref) for ref in ("build/test", "doc/test")
-    )
+    return tuple(_git(origin, "rev-parse", ref) for ref in ("build/test", "doc/test"))
 
 
 def _archive(entries: dict[str, str]) -> bytes:
