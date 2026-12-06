@@ -74,6 +74,50 @@ model = Plate()
 
 Selected standalone component public numeric constructor inputs or class fields may publish, whether the factory is local or imported by name, alias or module qualification. Supported material/appearance chains preserve this binding. Nested defaults stay fixed unless explicitly published, while passed parent expressions remain linked. Do not invent automatic child publication.
 
+## Configured reusable files (S110)
+
+A reusable model library can be a single Python file. Keep the existing
+catalog directories, for example
+`models/components/hub75_panel/cbpf/HubPanel.py` and
+`models/assemblies/hub75_wood_frame/cbpf/HubMaterials.py`.
+No package layout, installation step or `__init__.py` is required.
+
+Configure the host before loading a model:
+
+~~~python
+from cbpf.forge import Forge
+
+forge = Forge()
+forge.set_import_paths(["models/**/cbpf"])
+model = forge.load_file_model("model.py")
+~~~
+
+The model uses ordinary module imports:
+
+~~~python
+import HubPanel
+
+model = HubPanel.Hub75Panel()
+~~~
+
+Both source and file loading honor configured paths. Patterns such as
+`models/components/*/cbpf` and recursive `models/**/cbpf` expand to
+directories relative to the working directory at configuration time;
+absolute paths also work. A pattern must match a directory. Lookup
+follows supplied pattern order, sorted matches within each pattern, and
+deduplicated resolved paths. `get_import_paths()` returns the effective
+directories; an empty sequence clears them. Give reusable flat files
+distinct module names: if names collide, the first directory wins.
+Python core names and cbpf are reserved. Search paths and configured
+module-cache names are scoped to one load, including failure cleanup.
+This is trusted host-side Python, not sandboxing or concurrent project
+isolation. Embedded source-only compilation does not gain filesystem
+access. CLI equivalent:
+
+~~~sh
+python -m cbpf model.py --import-path "models/**/cbpf"
+~~~
+
 ## Before selecting API commands
 
 Forge loads trusted Python source, parses and preprocesses eligible declarations, executes once to build frontend objects and a backend-neutral IR, resolves reachable parameters and units, then the Forge engine translates to backend commands and executes them. The backend owns native topology and command vocabulary. Author Forge calls, not raw SolidCraft JSON or guessed native IDs. Inspect the selected snapshot's API reference/cheatsheet for signatures, placement, supported operations and native evidence; do not infer support from a newer snapshot. Keep booleans explicit with parentheses; distinguish relative move from absolute at; use the qualified sketch/extrusion and reference contracts. Validate the generated model by compiling/loading, examining IR and parameter names, then running native geometry and save/reopen/edit checks where available. Do not claim qualification from schema or stub alone.

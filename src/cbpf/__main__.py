@@ -19,6 +19,7 @@ def main() -> None:
     parser.add_argument("--error-format", choices=("text", "json"), default="text")
     parser.add_argument("--debug", action="store_true")
     parser.add_argument("--log-dir", type=Path)
+    parser.add_argument("--import-path", action="append", default=[], metavar="GLOB")
     parser.add_argument(
         "--log-level", choices=("DEBUG", "INFO", "WARNING", "ERROR"), default="INFO"
     )
@@ -47,6 +48,8 @@ def main() -> None:
         with redirect_stdout(sys.stderr):
             if args.log_dir is not None:
                 forge.configure_logging(args.log_dir, level=args.log_level)
+            if args.import_path:
+                forge.set_import_paths(args.import_path)
             ir = forge.load_file_model(args.model)
             if args.backend == "solidcraft":
                 from cbpf.backend.solidcraft import SolidCraftBackend
