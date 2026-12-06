@@ -87,7 +87,9 @@ class ModelIR:
         if self.configuration is not None:
             result["configuration"] = self.configuration.to_dict(self.objects)
         if self.parameter_edits:
-            result["parameter_edits"] = [edit.to_dict() for edit in self.parameter_edits]
+            result["parameter_edits"] = [
+                edit.to_dict() for edit in self.parameter_edits
+            ]
         if self.drawings:
             indices = {id(obj): index for index, obj in enumerate(self.objects)}
             result["drawings"] = [

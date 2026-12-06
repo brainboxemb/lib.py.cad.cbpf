@@ -122,6 +122,7 @@ from cbpf.backend.solidcraft.translators.datum import (
 )
 from cbpf.backend.solidcraft.translators.parameters import (
     native_scalar,
+    translate_parameter_edit,
     translate_parameters,
 )
 from cbpf.ir.component import ComponentIR, OccurrenceIR, PlacementIR
@@ -163,6 +164,7 @@ class SolidCraftBackend(Backend):
         self._sketch_translator = SketchTranslator()
         self._session: SolidCraftSession | EmbeddedConnector | None = None
         self._active = False
+        self._parameter_edit_failed = False
         self._logger = get_logger(__name__)
         self._execution_sequence = 0
         self._last_commands: tuple[Command, ...] = ()
@@ -221,6 +223,7 @@ class SolidCraftBackend(Backend):
             self._session = session
             self._last_commands = ()
             session.open()
+            self._parameter_edit_failed = False
             self._active = True
 
     def close(self) -> None:
@@ -282,6 +285,7 @@ class SolidCraftBackend(Backend):
                         names,
                         self._configuration_call,
                     )
+                self._apply_parameter_edits(model)
                 return self._remember_execution(model, result)
             bodies, sketches, features = self._execute_solids(
                 model,
@@ -294,6 +298,7 @@ class SolidCraftBackend(Backend):
                     names,
                     self._configuration_call,
                 )
+            self._apply_parameter_edits(model)
             return self._remember_execution(
                 model,
                 Design(
@@ -938,6 +943,40 @@ class SolidCraftBackend(Backend):
                 or not math.isclose(value, command.expected_value, abs_tol=1e-8)
             ):
                 raise self._invalid("Native parameter differs from authored intent.")
+
+    def _apply_parameter_edits(self, model: ModelIR) -> None:
+        """Apply validated final edits; a failed rebuild invalidates this session."""
+        if not model.parameter_edits:
+            return
+        try:
+            session = self._require_session()
+            for edit, expected in zip(
+                model.parameter_edits, model.parameter_edit_values, strict=True
+            ):
+                command = translate_parameter_edit(edit, model.parameters)
+                self._last_commands += (command,)
+                observed = self._payload(session.call("execute", command.to_dict()))
+                changed = observed.get("changed")
+                if (
+                    observed.get("errors") != []
+                    or not isinstance(changed, dict)
+                    or set(changed) != {name for name, _ in expected}
+                    or any(
+                        type(changed[name]) not in (int, float)
+                        or not math.isclose(
+                            changed[name], value, rel_tol=1e-8, abs_tol=1e-8
+                        )
+                        for name, value in expected
+                    )
+                ):
+                    raise ForgeError(
+                        "BACKEND_PARAMETER_EDIT_FAILED",
+                        f"Native parameter edit failed: {observed!r}.",
+                        "backend_execution",
+                    )
+        except Exception:
+            self._parameter_edit_failed = True
+            raise
 
     def _configuration_call(self, command: ConfigurationCommand) -> dict[str, Any]:
         self._last_commands += (command,)
@@ -2175,6 +2214,12 @@ class SolidCraftBackend(Backend):
         if not self._active or self._session is None:
             raise ForgeError(
                 "BACKEND_NOT_OPEN", "Open the backend first.", "backend_execution"
+            )
+        if self._parameter_edit_failed:
+            raise ForgeError(
+                "BACKEND_SESSION_FAILED",
+                "Parameter edit failed. Close the invalidated native session.",
+                "backend_execution",
             )
         return self._session
 

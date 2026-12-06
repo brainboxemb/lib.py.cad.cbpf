@@ -167,13 +167,17 @@ def _validate_edit_scope(model: ModelIR, loaded: LoadedSource) -> None:
     allowed = {id(value) for value in geometry.values()}
     allowed.update(id(value.ir) for value in loaded.declarations.values())
     allowed.update(
-        id(value.ir) for value in loaded.namespace.values() if isinstance(value, Parameter)
+        id(value.ir)
+        for value in loaded.namespace.values()
+        if isinstance(value, Parameter)
     )
     for edit in model.parameter_edits:
         for _, value in edit.changes:
             for reference in parameter_references(value):
                 if id(reference) not in allowed:
-                    raise invalid_edit(f"Foreign parameter reference: {reference.name}.")
+                    raise invalid_edit(
+                        f"Foreign parameter reference: {reference.name}."
+                    )
 
 
 def _drawings(roots: tuple[object, ...]) -> tuple[DrawingIR, ...]:
