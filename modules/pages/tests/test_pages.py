@@ -794,9 +794,10 @@ def test_current_only_preview_omits_history_without_changing_full_default(
     assert not calls
     assert not (tmp_path / "history-content").exists()
     for path in ("_index.md", "dev/_index.md"):
-        assert "Current-only preview: historical pages omitted." in (
-            tmp_path / "draft" / path
-        ).read_text()
+        assert (
+            "Current-only preview: historical pages omitted."
+            in (tmp_path / "draft" / path).read_text()
+        )
     generator.generate(tmp_path / "ready")
     assert calls == ["main", "dev"]
     assert "Current-only preview" not in (tmp_path / "ready/_index.md").read_text()

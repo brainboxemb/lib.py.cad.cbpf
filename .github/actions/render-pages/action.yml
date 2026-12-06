@@ -38,7 +38,15 @@ runs:
         set -euo pipefail
         args=()
         if [[ "$CURRENT_ONLY" == true ]]; then args=(--current-only); fi
-        python -m forge_dev_tools.pages --root . --out build/site/content --history-out build/site/history-content --data-out build/site/data --repository "$GITHUB_REPOSITORY" "${args[@]}"
+        command=(--root . --out build/site/content --history-out build/site/history-content --data-out build/site/data --repository "$GITHUB_REPOSITORY" "${args[@]}")
+        if [[ "$CURRENT_ONLY" == true ]]; then
+          python -m forge_dev_tools.pages "${command[@]}"
+        else
+          # Attribute historical generation cost before changing the reader.
+          mkdir -p build
+          python -m cProfile -o build/pages-generation.prof -m forge_dev_tools.pages "${command[@]}"
+          python -c 'import pstats; pstats.Stats("build/pages-generation.prof").strip_dirs().sort_stats("cumulative").print_stats(30)'
+        fi
     - name: Generate candidate specification preview
       if: github.event_name == 'pull_request'
       env:

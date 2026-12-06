@@ -314,7 +314,9 @@ class SiteGenerator:
         if latest is None:
             lines.extend(["[Development history](history/)", ""])
         if include_history:
-            self._history_lane(lane, history, steps, head, build, source_files, evidence)
+            self._history_lane(
+                lane, history, steps, head, build, source_files, evidence
+            )
         else:
             lines[0:0] = ["**Current-only preview: historical pages omitted.**", ""]
         lines.extend(["", "## Project documentation", ""])
