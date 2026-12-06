@@ -2,10 +2,10 @@
 
 import pytest
 
-from forge import Anchor, Axis, Faces, ForgeError, OvalTube, Parameter, RectTube, Tube
-from forge.ir import BoxIR, ShellIR
-from forge.ir.model import ModelIR
-from forge.ir.scalar import scalar_value
+from cbpf import Anchor, Axis, Faces, ForgeError, OvalTube, Parameter, RectTube, Tube
+from cbpf.ir import BoxIR, ShellIR
+from cbpf.ir.model import ModelIR
+from cbpf.ir.scalar import scalar_value
 
 
 @pytest.mark.parametrize(

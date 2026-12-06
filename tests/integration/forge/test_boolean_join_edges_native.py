@@ -4,9 +4,9 @@ import math
 
 import pytest
 
-from forge import Edges, Faces, Parameter, Plane, Rectangle2D, Sketch, half
-from forge.backend.solidcraft.commands.edge_modifier import EdgeModifierCommand
-from forge.ir.model import ModelIR
+from cbpf import Edges, Faces, Parameter, Plane, Rectangle2D, Sketch, half
+from cbpf.backend.solidcraft.commands.edge_modifier import EdgeModifierCommand
+from cbpf.ir.model import ModelIR
 
 
 @pytest.mark.verifies("VER-JOINEDGE-NATIVE-FILLET", id="TEST-JOINEDGE-NATIVE-FILLET")

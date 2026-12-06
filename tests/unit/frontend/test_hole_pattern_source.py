@@ -2,7 +2,7 @@
 
 import pytest
 
-from forge import Box, ForgeError, Hole, Polygon2D, Sketch, Vector
+from cbpf import Box, ForgeError, Hole, Polygon2D, Sketch, Vector
 
 
 @pytest.mark.parametrize("kind", ["linear", "rectangular", "circular", "path"])

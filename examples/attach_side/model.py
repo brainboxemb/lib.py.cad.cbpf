@@ -1,4 +1,4 @@
-from forge import Box, Cylinder
+from cbpf import Box, Cylinder
 
 box = Box(60, 40, 10)
 cyl = Cylinder(d=8, h=20)

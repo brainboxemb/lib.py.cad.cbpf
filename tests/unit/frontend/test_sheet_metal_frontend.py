@@ -2,10 +2,10 @@
 
 import pytest
 
-from forge import Box, ForgeError, Parameter, Plane, Rectangle2D, Sketch
-from forge.frontend.authoring import collect_roots
-from forge.ir.model import ModelIR
-from forge.ir.sheet_metal import (
+from cbpf import Box, ForgeError, Parameter, Plane, Rectangle2D, Sketch
+from cbpf.frontend.authoring import collect_roots
+from cbpf.ir.model import ModelIR
+from cbpf.ir.sheet_metal import (
     SheetBaseIR,
     SheetContourFlangeIR,
     SheetEdgeFlangeIR,

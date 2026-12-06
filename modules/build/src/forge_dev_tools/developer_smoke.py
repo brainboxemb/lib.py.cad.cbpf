@@ -16,7 +16,7 @@ from pathlib import Path
 from typing import Any
 
 _GUIDE = Path("docs/dhf/architecture/development.md")
-_VALIDATOR = Path("src/forge/ir/dimensions.py")
+_VALIDATOR = Path("src/cbpf/ir/dimensions.py")
 
 
 def main() -> None:

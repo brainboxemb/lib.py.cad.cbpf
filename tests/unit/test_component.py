@@ -2,9 +2,9 @@ from pathlib import Path
 
 import pytest
 
-from forge import Box, Component, ForgeError
-from forge.forge import Forge
-from forge.ir import ComponentIR
+from cbpf import Box, Component, ForgeError
+from cbpf.forge import Forge
+from cbpf.ir import ComponentIR
 
 
 def test_component_direct_context():
@@ -30,7 +30,7 @@ def test_component_direct_context():
 )
 def test_invalid_component_context(tmp_path: Path, source: str):
     model = tmp_path / "model.py"
-    model.write_text("from forge import Box, Component, Rectangle2D\n" + source)
+    model.write_text("from cbpf import Box, Component, Rectangle2D\n" + source)
     with pytest.raises(ForgeError):
         Forge().load_file_model(model)
 
@@ -38,7 +38,7 @@ def test_invalid_component_context(tmp_path: Path, source: str):
 def test_failed_scope_restores_root(tmp_path: Path):
     model = tmp_path / "model.py"
     model.write_text(
-        'from forge import Box, Component\ntry:\n    with Component("Failed"):\n'
+        'from cbpf import Box, Component\ntry:\n    with Component("Failed"):\n'
         "        Box(1, 2, 3)\n        raise ValueError()\n"
         "except ValueError:\n    pass\nBox(4, 5, 6)\n"
     )
@@ -48,7 +48,7 @@ def test_failed_scope_restores_root(tmp_path: Path):
 def test_explicit_component_selection(tmp_path: Path):
     model = tmp_path / "model.py"
     model.write_text(
-        "from forge import Box, Component\nBox(1, 1, 1)\n"
+        "from cbpf import Box, Component\nBox(1, 1, 1)\n"
         'with Component("Part") as model:\n    Box(1, 2, 3)\n'
     )
     (part,) = Forge().load_file_model(model).objects

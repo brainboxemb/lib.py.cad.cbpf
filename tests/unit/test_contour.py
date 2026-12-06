@@ -2,8 +2,8 @@ import math
 
 import pytest
 
-from forge import ForgeError, Polygon2D, Sketch
-from forge.backend.solidcraft.translators.sketch import SketchTranslator
+from cbpf import ForgeError, Polygon2D, Sketch
+from cbpf.backend.solidcraft.translators.sketch import SketchTranslator
 
 POINTS = [(0, 0), (60, 0), (60, 20), (20, 20), (20, 40), (0, 40)]
 

@@ -29,13 +29,18 @@ def test_examples_execute_one_job_and_preserve_contract_order(
         },
     ]
     observed = []
+    (tmp_path / "src/cbpf").mkdir(parents=True)
 
     def launch(args, *, check, capture_output, text):
         assert args[:2] == ["clean-python", "-I"]
         assert Path(args[2]).name == "contract_example_worker.py"
         assert not check and capture_output and text
         manifest = json.loads(Path(args[3]).read_text())
-        assert manifest == {"schema": 1, "sources": ["same", "same\n"]}
+        assert manifest == {
+            "schema": 1,
+            "sources": ["same", "same\n"],
+            "package": "cbpf",
+        }
         observed.append(manifest)
         result = {
             "schema": 1,
@@ -84,7 +89,8 @@ def test_identical_source_with_conflicting_expectation_fails(tmp_path, monkeypat
         },
     ]
 
-    def run(python, sources):
+    def run(python, sources, namespace):
+        assert namespace == "forge"
         assert sources == ["same"]
         return [{"value": 1}]
 
@@ -120,7 +126,7 @@ def test_build_job_rejects_invalid_inventory(monkeypatch, results):
         ),
     )
     with pytest.raises(ValueError, match="Invalid API example build-job results"):
-        _execute_batch("clean-python", ["source"])
+        _execute_batch("clean-python", ["source"], "cbpf")
 
 
 def test_build_job_propagates_worker_failure(monkeypatch, capsys):
@@ -131,12 +137,14 @@ def test_build_job_propagates_worker_failure(monkeypatch, capsys):
         ),
     )
     with pytest.raises(subprocess.CalledProcessError):
-        _execute_batch("clean-python", ["source"])
+        _execute_batch("clean-python", ["source"], "cbpf")
     assert "failed source" in capsys.readouterr().err
 
 
-@pytest.mark.parametrize("legacy", [False, True])
-def test_worker_uses_fresh_forge_and_model_directory(monkeypatch, legacy):
+@pytest.mark.parametrize(
+    ("namespace", "legacy"), [("forge", False), ("forge", True), ("cbpf", False)]
+)
+def test_worker_uses_fresh_forge_and_model_directory(monkeypatch, namespace, legacy):
     instances = []
     paths = []
     closed = []
@@ -161,13 +169,13 @@ def test_worker_uses_fresh_forge_and_model_directory(monkeypatch, legacy):
             closed.append(self)
 
     def import_forge(name):
-        assert name == "forge.forge"
+        assert name == f"{namespace}.forge"
         return SimpleNamespace(Forge=LegacyForge if legacy else CurrentForge)
 
     monkeypatch.setattr(
         "forge_dev_tools.contract_example_worker.import_module", import_forge
     )
-    assert execute(["first", "second", "first"]) == [
+    assert execute(["first", "second", "first"], namespace) == [
         {"index": 0, "ir": {"source": "first"}},
         {"index": 1, "ir": {"source": "second"}},
         {"index": 2, "ir": {"source": "first"}},
@@ -193,6 +201,6 @@ def test_worker_closes_forge_on_failed_model(monkeypatch):
         lambda _: SimpleNamespace(Forge=BrokenForge),
     )
     with pytest.raises(RuntimeError, match="failed at source 0") as error:
-        execute(["bad", "later"])
+        execute(["bad", "later"], "cbpf")
     assert isinstance(error.value.__cause__, ValueError)
     assert len(closed) == 1

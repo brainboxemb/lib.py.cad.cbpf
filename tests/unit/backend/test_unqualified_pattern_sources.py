@@ -2,11 +2,11 @@
 
 import pytest
 
-from forge.backend.solidcraft.translators.shape import ShapeTranslator
-from forge.ir.primitives3d import BoxIR, CylinderIR
-from forge.ir.primitives3d.plastic import BossIR, PlasticIR
-from forge.ir.shape import BodyMoveIR, BodyPatternIR, BooleanIR, ShapeIR
-from forge.shared.diagnostics import ForgeError
+from cbpf.backend.solidcraft.translators.shape import ShapeTranslator
+from cbpf.ir.primitives3d import BoxIR, CylinderIR
+from cbpf.ir.primitives3d.plastic import BossIR, PlasticIR
+from cbpf.ir.shape import BodyMoveIR, BodyPatternIR, BooleanIR, ShapeIR
+from cbpf.shared.diagnostics import ForgeError
 
 
 @pytest.mark.verifies("VER-SOLPAT-ADDITIVE-SCOPE", id="TEST-SOLPAT-ADDITIVE-SCOPE")

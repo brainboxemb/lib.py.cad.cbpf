@@ -4,10 +4,10 @@ from dataclasses import dataclass, field
 
 import pytest
 
-from forge.ir.parameter import ParameterIR
-from forge.ir.parameter_units import resolve_parameters
-from forge.ir.scalar import LiteralIR, ScalarIR
-from forge.shared.diagnostics import ForgeError
+from cbpf.ir.parameter import ParameterIR
+from cbpf.ir.parameter_units import resolve_parameters
+from cbpf.ir.scalar import LiteralIR, ScalarIR
+from cbpf.shared.diagnostics import ForgeError
 
 
 @dataclass(frozen=True)

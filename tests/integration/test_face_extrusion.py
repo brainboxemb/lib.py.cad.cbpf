@@ -5,9 +5,9 @@ from pathlib import Path
 
 import pytest
 
-from forge import ForgeError
-from forge.backend.solidcraft import SolidCraftBackend, StubConnector
-from forge.forge import Forge
+from cbpf import ForgeError
+from cbpf.backend.solidcraft import SolidCraftBackend, StubConnector
+from cbpf.forge import Forge
 
 STEP = Path(__file__).resolve().parents[2]
 

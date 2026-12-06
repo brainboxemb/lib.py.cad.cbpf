@@ -2,10 +2,10 @@
 
 import pytest
 
-from forge import Axis, Circle2D, ForgeError, Parameter, Sketch, Vector, cadmath
-from forge.backend.solidcraft.translators.sketch import SketchTranslator
-from forge.backend.solidcraft.translators.sketch_pattern import translate_pattern
-from forge.ir.model import ModelIR
+from cbpf import Axis, Circle2D, ForgeError, Parameter, Sketch, Vector, cadmath
+from cbpf.backend.solidcraft.translators.sketch import SketchTranslator
+from cbpf.backend.solidcraft.translators.sketch_pattern import translate_pattern
+from cbpf.ir.model import ModelIR
 
 
 @pytest.mark.verifies("VER-SKPAT-GRID-COUNT", id="TEST-SKPAT-GRID-COUNT")

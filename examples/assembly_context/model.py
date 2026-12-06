@@ -1,4 +1,4 @@
-from forge import Assembly, Box, Component
+from cbpf import Assembly, Box, Component
 
 with Assembly("Frame") as model:
     with Component("Board") as board:

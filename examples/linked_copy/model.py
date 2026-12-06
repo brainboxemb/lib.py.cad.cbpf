@@ -1,4 +1,4 @@
-from forge import Box, Component
+from cbpf import Box, Component
 
 with Component("Plate") as plate:
     Box(60, 40, 10)

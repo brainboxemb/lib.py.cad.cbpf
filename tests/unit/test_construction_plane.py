@@ -4,9 +4,9 @@ import math
 
 import pytest
 
-from forge import ForgeError, Parameter, Plane, Rectangle2D, Sketch
-from forge.backend.solidcraft.translators.sketch import SketchTranslator
-from forge.ir.model import ModelIR
+from cbpf import ForgeError, Parameter, Plane, Rectangle2D, Sketch
+from cbpf.backend.solidcraft.translators.sketch import SketchTranslator
+from cbpf.ir.model import ModelIR
 
 
 @pytest.mark.verifies("VER-FRAME-INTENT", id="TEST-FRAME-INTENT")

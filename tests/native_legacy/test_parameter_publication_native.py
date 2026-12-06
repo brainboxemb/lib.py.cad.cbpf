@@ -6,10 +6,10 @@ from dataclasses import asdict
 import pytest
 from test_parameters_native import _query, _runtime, _table
 
-from forge.backend.solidcraft import SolidCraftBackend
-from forge.forge import Forge
+from cbpf.backend.solidcraft import SolidCraftBackend
+from cbpf.forge import Forge
 
-SOURCE = """from forge import Axis, Box, Cylinder, Sphere
+SOURCE = """from cbpf import Axis, Box, Cylinder, Sphere
 size_mm = 50
 sphere_radius_mm = size_mm / 1.5
 bore_radius_mm = size_mm / 3

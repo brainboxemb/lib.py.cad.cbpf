@@ -7,7 +7,7 @@
   "usage": [
     {
       "description": "Raise text on a plate.",
-      "code": "from forge import Box, Faces, Sketch, Text2D\n\nplate = Box(60, 40, 10, name=\"Plate\")\nwith Sketch(\"Label\", plane=plate.face(Faces.TOP)) as sketch:\n    Text2D(\"IO\").move(x=-10, y=-3)\nmodel = plate + sketch.extrude(1)\n"
+      "code": "from cbpf import Box, Faces, Sketch, Text2D\n\nplate = Box(60, 40, 10, name=\"Plate\")\nwith Sketch(\"Label\", plane=plate.face(Faces.TOP)) as sketch:\n    Text2D(\"IO\").move(x=-10, y=-3)\nmodel = plate + sketch.extrude(1)\n"
     }
   ],
   "parameters": [

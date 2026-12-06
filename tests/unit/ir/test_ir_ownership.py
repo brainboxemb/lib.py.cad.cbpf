@@ -2,7 +2,7 @@
 
 import pytest
 
-from forge.ir import (
+from cbpf.ir import (
     BodyMoveIR,
     BooleanIR,
     BoxIR,
@@ -12,11 +12,11 @@ from forge.ir import (
     SphereIR,
     TorusIR,
 )
-from forge.ir.operations.origin import AuthoredOriginIR
-from forge.ir.parameter import ParameterIR
-from forge.ir.primitives3d import PrimitiveGeometryIR
-from forge.ir.scalar import LiteralIR, scalar_value
-from forge.shared.geometry import Anchor, Axis
+from cbpf.ir.operations.origin import AuthoredOriginIR
+from cbpf.ir.parameter import ParameterIR
+from cbpf.ir.primitives3d import PrimitiveGeometryIR
+from cbpf.ir.scalar import LiteralIR, scalar_value
+from cbpf.shared.geometry import Anchor, Axis
 
 
 @pytest.mark.parametrize(

@@ -2,9 +2,9 @@
 
 import pytest
 
-from forge.backend.solidcraft.presentation import apply_presentation
-from forge.ir.presentation import MaterialIR
-from forge.shared.diagnostics import ForgeError
+from cbpf.backend.solidcraft.presentation import apply_presentation
+from cbpf.ir.presentation import MaterialIR
+from cbpf.shared.diagnostics import ForgeError
 
 
 @pytest.mark.parametrize(

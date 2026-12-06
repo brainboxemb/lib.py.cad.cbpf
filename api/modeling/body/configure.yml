@@ -7,7 +7,7 @@
   "usage": [
     {
       "description": "Define a native size table.",
-      "code": "from forge import Box, Parameter\n\nsize_mm = Parameter(\"size_mm\", 80)\nmodel = Box(size_mm, 20, 4)\nmodel.configure(active=\"Medium\", columns=(size_mm,), rows={\"Medium\": (80,), \"Small\": (60,)})\n"
+      "code": "from cbpf import Box, Parameter\n\nsize_mm = Parameter(\"size_mm\", 80)\nmodel = Box(size_mm, 20, 4)\nmodel.configure(active=\"Medium\", columns=(size_mm,), rows={\"Medium\": (80,), \"Small\": (60,)})\n"
     }
   ],
   "parameters": [

@@ -4,10 +4,10 @@ from unittest.mock import Mock, call
 
 import pytest
 
-from forge.backend import Backend, ExecutionResult
-from forge.forge import Forge
-from forge.ir import BoxIR, ModelIR, ShapeIR
-from forge.shared.diagnostics import ForgeError
+from cbpf.backend import Backend, ExecutionResult
+from cbpf.forge import Forge
+from cbpf.ir import BoxIR, ModelIR, ShapeIR
+from cbpf.shared.diagnostics import ForgeError
 
 
 def test_lifecycle_and_reopen():

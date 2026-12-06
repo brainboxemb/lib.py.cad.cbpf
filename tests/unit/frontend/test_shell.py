@@ -2,8 +2,8 @@
 
 import pytest
 
-from forge import Box, Edges, Faces, ForgeError, Parameter
-from forge.ir.model import ModelIR
+from cbpf import Box, Edges, Faces, ForgeError, Parameter
+from cbpf.ir.model import ModelIR
 
 
 @pytest.mark.verifies("VER-SHELL-FRONTEND-INTENT", id="TEST-SHELL-FRONTEND-INTENT")

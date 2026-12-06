@@ -4,16 +4,16 @@ import json
 
 import pytest
 
-from forge import Anchor, Box, ForgeError, Hole, Parameter, Sphere
-from forge.backend.mitcad import MitcadBackend
-from forge.backend.mitcad.plan import Plan, half_corner
-from forge.backend.mitcad.session import MitcadSession
-from forge.backend.mitcad.topology import select_face
-from forge.backend.stub_connector import StubConnector
-from forge.forge import Forge
-from forge.ir.model import ModelIR
-from forge.ir.shape import Face
-from forge.shared.geometry import Faces
+from cbpf import Anchor, Box, ForgeError, Hole, Parameter, Sphere
+from cbpf.backend.mitcad import MitcadBackend
+from cbpf.backend.mitcad.plan import Plan, half_corner
+from cbpf.backend.mitcad.session import MitcadSession
+from cbpf.backend.mitcad.topology import select_face
+from cbpf.backend.stub_connector import StubConnector
+from cbpf.forge import Forge
+from cbpf.ir.model import ModelIR
+from cbpf.ir.shape import Face
+from cbpf.shared.geometry import Faces
 
 
 def test_preflight_retains_exact_source_chain_and_scalar():

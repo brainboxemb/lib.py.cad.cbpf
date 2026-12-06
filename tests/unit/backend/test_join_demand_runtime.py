@@ -5,8 +5,8 @@ from pathlib import Path
 
 import pytest
 
-from forge.backend.solidcraft import SolidCraftBackend, StubConnector
-from forge.ir import BooleanIR, BoxIR, ModelIR, ShapeIR
+from cbpf.backend.solidcraft import SolidCraftBackend, StubConnector
+from cbpf.ir import BooleanIR, BoxIR, ModelIR, ShapeIR
 
 
 @pytest.mark.verifies("VER-JOINEDGE-DEMAND-RUNTIME", id="TEST-JOINEDGE-DEMAND-RUNTIME")

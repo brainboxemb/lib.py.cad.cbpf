@@ -1,4 +1,4 @@
-from forge import Box
+from cbpf import Box
 
 a = Box(60, 40, 10)
 b = Box(100, 100, 100)

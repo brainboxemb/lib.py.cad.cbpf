@@ -2,10 +2,10 @@
 
 import pytest
 
-from forge.ir.parameter import DimensionedLiteralIR, ParameterIR
-from forge.ir.parameter_units import operand_units, resolve_parameters
-from forge.ir.scalar import BinaryIR, FunctionIR, LiteralIR
-from forge.shared.diagnostics import ForgeError
+from cbpf.ir.parameter import DimensionedLiteralIR, ParameterIR
+from cbpf.ir.parameter_units import operand_units, resolve_parameters
+from cbpf.ir.scalar import BinaryIR, FunctionIR, LiteralIR
+from cbpf.shared.diagnostics import ForgeError
 
 
 def test_plain_divisor_uses_required_result_role():

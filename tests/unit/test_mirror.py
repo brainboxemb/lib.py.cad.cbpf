@@ -3,11 +3,11 @@ from pathlib import Path
 
 import pytest
 
-from forge import Box, Component, ForgeError, Plane
-from forge.backend.solidcraft import SolidCraftBackend, StubConnector
-from forge.forge import Forge
-from forge.frontend.authoring import collect_roots
-from forge.ir import BodyMirrorIR, BodyMoveIR, ShapeIR
+from cbpf import Box, Component, ForgeError, Plane
+from cbpf.backend.solidcraft import SolidCraftBackend, StubConnector
+from cbpf.forge import Forge
+from cbpf.frontend.authoring import collect_roots
+from cbpf.ir import BodyMirrorIR, BodyMoveIR, ShapeIR
 
 
 @pytest.mark.parametrize(

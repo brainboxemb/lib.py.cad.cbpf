@@ -1,3 +1,3 @@
-from forge import Shell
+from cbpf import Shell
 
 model = Shell()

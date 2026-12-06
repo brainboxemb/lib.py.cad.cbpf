@@ -1,4 +1,4 @@
-from forge import Axis, Box, Circle2D, Faces, Sketch
+from cbpf import Axis, Box, Circle2D, Faces, Sketch
 
 position_mm = 20
 hole_mm = 8

@@ -2,9 +2,9 @@
 
 import pytest
 
-from forge.backend.core.contracts import ComponentResult, OccurrenceResult
-from forge.backend.solidcraft.assembly_ownership import verify_assembly_ownership
-from forge.shared.diagnostics import ForgeError
+from cbpf.backend.core.contracts import ComponentResult, OccurrenceResult
+from cbpf.backend.solidcraft.assembly_ownership import verify_assembly_ownership
+from cbpf.shared.diagnostics import ForgeError
 
 
 def _case():

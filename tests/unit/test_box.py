@@ -2,8 +2,8 @@ from dataclasses import FrozenInstanceError
 
 import pytest
 
-from forge import Box, ForgeError
-from forge.ir import BoxIR
+from cbpf import Box, ForgeError
+from cbpf.ir import BoxIR
 
 
 @pytest.mark.verifies("VER-BOX-API-INTENT", id="TEST-BOX-API-INTENT")

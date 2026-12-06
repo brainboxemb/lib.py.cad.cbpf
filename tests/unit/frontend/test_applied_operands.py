@@ -4,10 +4,10 @@ import operator
 
 import pytest
 
-from forge import Boss, Box, Hole, Parameter, Vector, feature
-from forge.frontend.authoring import _SCOPE, collect_component, collect_roots
-from forge.frontend.primitives3d.hole import PlacedHole
-from forge.shared.diagnostics import ForgeError
+from cbpf import Boss, Box, Hole, Parameter, Vector, feature
+from cbpf.frontend.authoring import _SCOPE, collect_component, collect_roots
+from cbpf.frontend.primitives3d.hole import PlacedHole
+from cbpf.shared.diagnostics import ForgeError
 
 
 def _state():
@@ -232,7 +232,7 @@ def test_registration_failure_restores_shared_owner_dictionary(monkeypatch):
     When: Catch the commit error inside an active named feature.
     Then: Restore both ordered dictionaries in place and allow recovery.
     """
-    import forge.frontend.primitives3d.shape as shape_module
+    import cbpf.frontend.primitives3d.shape as shape_module
 
     original = shape_module.register
 

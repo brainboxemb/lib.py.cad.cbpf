@@ -2,11 +2,11 @@
 
 import pytest
 
-from forge.backend.solidcraft.translators.extrude import ExtrudeTranslator
-from forge.ir import ExtrudeIR, Rectangle2DIR, SketchIR
-from forge.ir.parameter import ParameterIR
-from forge.ir.scalar import LiteralIR
-from forge.shared.geometry import Direction, Plane
+from cbpf.backend.solidcraft.translators.extrude import ExtrudeTranslator
+from cbpf.ir import ExtrudeIR, Rectangle2DIR, SketchIR
+from cbpf.ir.parameter import ParameterIR
+from cbpf.ir.scalar import LiteralIR
+from cbpf.shared.geometry import Direction, Plane
 
 
 @pytest.mark.verifies("VER-EXTRUDE-TAPER-TRANSLATE", id="TEST-EXTRUDE-TAPER-TRANSLATE")

@@ -2,9 +2,9 @@
 
 import pytest
 
-from forge import Box, ForgeError
-from forge.frontend.primitives3d.shape import Shape
-from forge.ir import BodyMoveIR, BooleanIR, BoxIR, ShapeIR
+from cbpf import Box, ForgeError
+from cbpf.frontend.primitives3d.shape import Shape
+from cbpf.ir import BodyMoveIR, BooleanIR, BoxIR, ShapeIR
 
 
 @pytest.mark.parametrize("offsets", [(0, 0, 0), (1, -2, 3.5), (-1, 0, -5)])

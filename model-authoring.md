@@ -11,7 +11,7 @@
 5. Keep composing the same body variable. Forge automatically collects the final unconsumed geometry roots; a variable called `model` is not required. Use an explicit selected `model` only when intentionally choosing a root or a function/component entry point.
 
 ```python
-from forge import Axis, Box, Cylinder, Sphere
+from cbpf import Axis, Box, Cylinder, Sphere
 
 size_mm = 50
 sphere_radius_mm = size_mm / 1.5
@@ -46,7 +46,7 @@ Use suffixes mm/cm/m/in/ft and deg/rad for explicit unit intent, count/ratio for
 ## Function and component roots
 
 ```python
-from forge import Box
+from cbpf import Box
 
 def plate(width_mm=60, thickness_mm=10):
     depth_mm = width_mm / 2
@@ -58,7 +58,7 @@ model = plate()
 A plain Python function explicitly selected by `model = plate(...)` has automatic argument binding, including defaults and overrides. Local functions, direct imports, aliases and qualified module calls share this contract. Forge primitives retain their own argument semantics. Helpers and local assignments are ordinary Python; passed expressions retain dependencies. Imported module assignments and programmatic construction outside the selected root require explicit Parameter for independent editable inputs. No special import syntax is needed. Plain fixed numbers in imported modules need no wrapper: a known length divided by a fixed number in a unitless count context treats the divisor as a canonical length, while division in a length context is scaling. Imported numbers have ordinary Python semantics (canonical mm/degrees in geometry); suffix-based conversion of noncanonical units only applies to declarations in the selected source. Explicit units and dimension conflicts remain checked.
 
 ```python
-from forge import Box, component
+from cbpf import Box, component
 
 @component
 class Plate:
@@ -116,7 +116,7 @@ Apply a placed Hole using +, not -. For example `body = body + Hole(r=4).on(body
 ## Repeat an applied operation, not a body
 
 ```python
-from forge import Anchor, Box, Hole, half
+from cbpf import Anchor, Box, Hole, half
 
 length_mm = 100
 width_mm = 60
@@ -155,7 +155,7 @@ For a vent, author one rectangle in the exact receiver's face sketch, not a
 grid of duplicate rectangles when a native history pattern is desired:
 
 ```python
-from forge import Anchor, Box, Faces, Rectangle2D, Sketch
+from cbpf import Anchor, Box, Faces, Rectangle2D, Sketch
 
 plate = Box(120, 80, 4, anchor=Anchor.BOTTOM + Anchor.LEFT + Anchor.FRONT)
 with Sketch("Vent", plane=plate.face(Faces.TOP)) as sketch:
@@ -182,7 +182,7 @@ heights. For example, the catalog Bolted Flange first applies the bolt pattern,
 then attaches its hub and finally drills the central bore:
 
 ```python
-from forge import Anchor, Axis, Cylinder, Hole, half
+from cbpf import Anchor, Axis, Cylinder, Hole, half
 
 flange_diameter_mm = 100
 flange_thickness_mm = 10
@@ -227,7 +227,7 @@ Standard Python Enum members can select a branch in component build(). They are 
 ```python
 from enum import Enum
 
-from forge import Box, Edges, component
+from cbpf import Box, Edges, component
 
 
 class CornerType(Enum):
@@ -307,7 +307,7 @@ complete intent before adding it to a receiver. The first entry is the pivot.
 Each native hole retains its type, symbolic dimensions and authored order.
 
 ```python
-from forge import Box, Hole, Vector
+from cbpf import Box, Hole, Vector
 
 seat = Hole(d=6, direction=Vector(0, 0, -1)).at(0, 0, 0) + Hole(
     d=6, direction=Vector(0, 0, -1)
@@ -327,7 +327,7 @@ substitute one for the other. The XZ base can retain its original front and
 back even after later material changes:
 
 ```python
-from forge import Circle2D, Direction, Plane, Rectangle2D, Sketch
+from cbpf import Circle2D, Direction, Plane, Rectangle2D, Sketch
 
 depth_mm = 10
 with Sketch("Base", plane=Plane.XZ) as sketch:
@@ -365,7 +365,7 @@ symbolic. The inner-bottom Boss placement uses the exact shell
 face and literal owner XY coordinates, not arbitrary local sketch offsets:
 
 ```python
-from forge import BOTTOM, Boss, Box, Faces
+from cbpf import BOTTOM, Boss, Box, Faces
 
 wall_mm = 2
 boss_height_mm = 4
@@ -383,7 +383,7 @@ operations and symbolic placement coordinates are not supported by this slice.
 Configure the final authored root, after its geometry has been defined:
 
 ```python
-from forge import BOTTOM, Box, Cylinder, Parameter, feature
+from cbpf import BOTTOM, Box, Cylinder, Parameter, feature
 
 size_mm = Parameter("size_mm", 80)
 installed = Parameter("installed", 0, unit="")

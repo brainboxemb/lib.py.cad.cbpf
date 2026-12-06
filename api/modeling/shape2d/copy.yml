@@ -12,7 +12,7 @@ description: |
 usage:
   - description: Keep an independent contour.
     code: |
-      from forge import Polygon2D, Sketch
+      from cbpf import Polygon2D, Sketch
       with Sketch() as sketch:
           seed = Polygon2D([(10, 5), (22, 5), (10, 13)])
           seed.copy().move(x=30)

@@ -32,13 +32,13 @@
   "usage": [
     {
       "description": "Place a screw boss on an enclosure floor.",
-      "code": "from forge import Boss, Box, Faces\n\ntray = Box(80, 50, 30, name=\"Tray\").shell(2, open=Faces.TOP)\nmodel = tray + Boss(d=6, h=4).on(tray.face(Faces.INNER_BOTTOM), x=10, y=-5)\n"
+      "code": "from cbpf import Boss, Box, Faces\n\ntray = Box(80, 50, 30, name=\"Tray\").shell(2, open=Faces.TOP)\nmodel = tray + Boss(d=6, h=4).on(tray.face(Faces.INNER_BOTTOM), x=10, y=-5)\n"
     }
   ],
   "examples": [
     {
       "name": "Face-relative boss",
-      "code": "from forge import Boss, Box, Faces\n\ntray = Box(80, 50, 30, name=\"Tray\").shell(2, open=Faces.TOP)\nmodel = tray + Boss(d=6, h=4).on(tray.face(Faces.INNER_BOTTOM), x=10, y=-5)\n",
+      "code": "from cbpf import Boss, Box, Faces\n\ntray = Box(80, 50, 30, name=\"Tray\").shell(2, open=Faces.TOP)\nmodel = tray + Boss(d=6, h=4).on(tray.face(Faces.INNER_BOTTOM), x=10, y=-5)\n",
       "expected": {
         "type": "model",
         "objects": [

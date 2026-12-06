@@ -2,7 +2,7 @@
 
 import pytest
 
-from forge import (
+from cbpf import (
     Anchor,
     Circle2D,
     Direction,
@@ -12,11 +12,11 @@ from forge import (
     Sketch,
     TaperedBox,
 )
-from forge.ir import ModelIR
-from forge.ir.extrude import ExtrudeIR
-from forge.ir.scalar import scalar_value
-from forge.ir.shape import BooleanIR, Reference
-from forge.ir.sketch import SketchIR
+from cbpf.ir import ModelIR
+from cbpf.ir.extrude import ExtrudeIR
+from cbpf.ir.scalar import scalar_value
+from cbpf.ir.shape import BooleanIR, Reference
+from cbpf.ir.sketch import SketchIR
 
 
 @pytest.mark.verifies("VER-EXTRUDE-TAPER-PLAN", id="TEST-EXTRUDE-TAPER-PLAN")

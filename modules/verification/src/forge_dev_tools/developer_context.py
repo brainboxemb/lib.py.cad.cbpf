@@ -13,7 +13,7 @@ from urllib.parse import quote
 import griffe
 import yaml
 
-from forge_dev_tools.layout import documentation_root, step_name
+from forge_dev_tools.layout import documentation_root, package_name, step_name
 from forge_dev_tools.modeling_api import (
     load_contract,
     load_geometry_contract,
@@ -421,7 +421,7 @@ def _api_records(
     root: Path, operations: list[dict[str, Any]], geometry: dict[str, dict[str, Any]]
 ) -> list[dict[str, Any]]:
     package: Any = griffe.load(
-        "forge",
+        package_name(root),
         search_paths=[root / "src"],
         allow_inspection=False,
         resolve_aliases=True,
@@ -468,7 +468,7 @@ def _api_records(
 
 def _binding(root: Path, package: Any, symbol: str) -> dict[str, Any]:
     try:
-        member = package[symbol.removeprefix("forge.")]
+        member = package[symbol.removeprefix(f"{package_name(root)}.")]
         source = Path(member.filepath).relative_to(root).as_posix()
         return {"symbol": symbol, "source": source, "line": member.lineno}
     except (KeyError, ValueError, griffe.AliasResolutionError):

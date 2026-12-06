@@ -2,9 +2,9 @@
 
 import pytest
 
-from forge import Circle2D, Direction, ForgeError, Rectangle2D, Sketch
-from forge.ir.extrude import ExtrudeIR
-from forge.ir.sketch import Boolean2DIR, Rectangle2DIR
+from cbpf import Circle2D, Direction, ForgeError, Rectangle2D, Sketch
+from cbpf.ir.extrude import ExtrudeIR
+from cbpf.ir.sketch import Boolean2DIR, Rectangle2DIR
 
 
 @pytest.mark.parametrize(

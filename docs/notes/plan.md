@@ -1,4 +1,4 @@
-# Forge DEV plan
+# CBPF development plan
 
 This is the authoritative execution-order plan on dev, not a normative product contract. For an explicitly
 selected experimental track, consult that track's plan and handoff instead.
@@ -34,8 +34,9 @@ Inspect live GitHub issues, PRs and accepted evidence before acting.
 | S103 | Remaining bounded architecture ownership cleanup (M4, #477 / #511) | Accepted #512, 34a58bbc, permanent 47568515147 and archive green, snapshot/step0103 4b14c5f7 exact tree verified. |
 | S104 | Sheet-metal rules, sheet base and contour flange (#413) | Accepted #513 at b18e01874; permanent 47576881865 and archive passed, snapshot/step0104 035656d4 exact tree verified. |
 | S105 | Native sheet fold and edge flange (#413) | Accepted #518 at c06504385; permanent 47580997550 and archive passed, snapshot/step0105 6cedb1d2 exact tree verified. |
-| S106 candidate | Sheet-metal hem, path flange and perforation (#413) | Change 0222; production parity, typed metadata-only perforation effect, native saved edits. |
-| S107 proposed | Native drawing parity (#522) | Maintainer consumer priority; SamplePlate and Wall Hook, after S106 accepted archive. |
+| S106 | Sheet-metal hem, path flange and perforation (#413) | Accepted #523 at `4e177781`; permanent primary passed, `snapshot/step0106` retained. |
+| S107 candidate | CBPF identity migration (#526) | Maintainer-directed before Drawing; Change 0223 / PR #527; repository renamed, namespace qualification pending. |
+| S108 proposed | Native drawing parity (#522) | SamplePlate and Wall Hook, after accepted CBPF baseline. |
 | Later | Sheet-metal manufacturing/export and unfold/refold (#413) | Existing verification evidence retained; new public API deferred for separate review. |
 | Later | Stabilization and release qualification | Recheck production parity after Assembly and sheet metal; stable public contract |
 | Later joint phase | Native rigid/as-built/revolute relationships (#412) | Separate delivery after static assemblies; exact milestone position remains for review. |
@@ -102,7 +103,7 @@ group the six modeling work items in S96, not six numbered snapshots.
 Maintainer follow-up includes #464 and consistent explicit function/component
 root imports as the seventh internal checkpoint.
 S97 is split: static assembly composition and positioning first, mechanical
-joints later. M1 occupies S98 following the maintainer's 2026-12-05 instruction to finish and merge this step; S99 is allocated to assembly execution planning, S100 reserved for the requested explicit component-instance API; M2 is assigned to S101 following maintainer approval 2026-12-05; M3 is approved for S102. M4 accepted in S103; S104 accepted the first production sheet-metal parity slice. S105 accepted fold and edge flange; S106 is the working allocation for hem/path/perforation, followed by proposed S107 Drawing (#522). New manufacturing/export remains deferred. Knowledge #339 / design PR #459 is a
+joints later. M1 occupies S98 following the maintainer's 2026-12-05 instruction to finish and merge this step; S99 is allocated to assembly execution planning, S100 reserved for the requested explicit component-instance API; M2 is assigned to S101 following maintainer approval 2026-12-05; M3 is approved for S102. M4 accepted in S103; S104 accepted the first production sheet-metal parity slice. S105 accepted fold and edge flange; S106 accepted hem/path/perforation; S107 is reserved for the CBPF identity migration (#526), followed by proposed S108 Drawing (#522). New manufacturing/export remains deferred. Knowledge #339 / design PR #459 is a
 parallel workstream, subject to its own review, not a CAD delivery gate.
 
 DEV S90 already supports nested Component/@component, linked occurrences,
@@ -120,7 +121,7 @@ syntax; adjust the decomposition after reviewing the pinned production API.
 
 ## External CAD architecture research (non-blocking)
 
-Maintainer request 2026-12-04: [#418](https://github.com/brainboxemb/lib.py.cad.forge.DEV/issues/418) tracks the [PythonSCAD/build123d architecture review and improvement proposal](research/external-cad-architecture-review.md). Retain the current modeling sequence; revisit IR/backend boundaries, topology/provenance, dependency analysis, safe operation planning, modularity and measured reuse/caching at relevant milestones or concrete consumer/performance triggers. This research is not an approved implementation step or a delivery gate. Coordinate any independent geometry verification with #374 and obtain approval for separately scoped architectural changes.
+Maintainer request 2026-12-04: [#418](https://github.com/brainboxemb/lib.py.cad.cbpf/issues/418) tracks the [PythonSCAD/build123d architecture review and improvement proposal](research/external-cad-architecture-review.md). Retain the current modeling sequence; revisit IR/backend boundaries, topology/provenance, dependency analysis, safe operation planning, modularity and measured reuse/caching at relevant milestones or concrete consumer/performance triggers. This research is not an approved implementation step or a delivery gate. Coordinate any independent geometry verification with #374 and obtain approval for separately scoped architectural changes.
 
 ## S96 implementation scope and ownership
 
@@ -155,7 +156,7 @@ development. Coordinate eventual integration at an appropriate boundary.
 
 ## Parallel test infrastructure (independent of modeling step order)
 
-Maintainer-approved 2026-12-04: [#374](https://github.com/brainboxemb/lib.py.cad.forge.DEV/issues/374) tracks T01–T10 in a separate continuing chat. See [the program](planning/test-infrastructure-program.md) for ownership, integration boundaries, the measured baseline and incremental enforcement. Modeling continues on the existing step roadmap; the test track does not allocate modeling step numbers or require wholesale legacy migration. Both deliver to dev using short-lived PRs and existing qualification rules.
+Maintainer-approved 2026-12-04: [#374](https://github.com/brainboxemb/lib.py.cad.cbpf/issues/374) tracks T01–T10 in a separate continuing chat. See [the program](planning/test-infrastructure-program.md) for ownership, integration boundaries, the measured baseline and incremental enforcement. Modeling continues on the existing step roadmap; the test track does not allocate modeling step numbers or require wholesale legacy migration. Both deliver to dev using short-lived PRs and existing qualification rules.
 
 ## Backlog and open requirements
 

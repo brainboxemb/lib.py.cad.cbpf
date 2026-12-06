@@ -1,4 +1,4 @@
-from forge import Box, Parameter
+from cbpf import Box, Parameter
 
 size_mm = Parameter("size_mm", 80)
 model = Box(size_mm, 20, 4)

@@ -5,8 +5,8 @@ import math
 
 import pytest
 
-from forge.backend.solidcraft import SolidCraftBackend
-from forge.forge import Forge
+from cbpf.backend.solidcraft import SolidCraftBackend
+from cbpf.forge import Forge
 
 _CASES = {
     "boss": (
@@ -67,7 +67,7 @@ def test_native_plastic_saved_edit(kind, native_case, native_session, native_que
     """
     receiver, feature, initial, edited, base = _CASES[kind]
     source = (
-        "from forge import BOTTOM, Box, Boss, Faces, Lip, Rest, SnapFit\n"
+        "from cbpf import BOTTOM, Box, Boss, Faces, Lip, Rest, SnapFit\n"
         f"size_mm = {initial}\n"
         f"model = {receiver} + {feature}\n"
     )
@@ -115,7 +115,7 @@ def test_boss_shell_support_saved_edit(
     case = "plastic_boss_shell_face" if face_relative else "plastic_boss_shell_support"
     output, command = native_case(case)
     source = """
-from forge import BOTTOM, Boss, Box, Edges, Faces
+from cbpf import BOTTOM, Boss, Box, Edges, Faces
 
 wall_mm = 2
 boss_height_mm = 4

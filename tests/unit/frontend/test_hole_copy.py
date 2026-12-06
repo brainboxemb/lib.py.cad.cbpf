@@ -2,7 +2,7 @@
 
 import pytest
 
-from forge import Box, CounterboreHole, Hole, Parameter, Vector
+from cbpf import Box, CounterboreHole, Hole, Parameter, Vector
 
 
 @pytest.mark.parametrize("composed", [False, True])

@@ -2,15 +2,15 @@
 
 import pytest
 
-from forge import Box, Direction, Faces, ForgeError, Parameter, Sketch, Text2D
-from forge.backend.solidcraft.commands.sketch import SketchTextCommand
-from forge.backend.solidcraft.text import observe_text, text_regions
-from forge.backend.solidcraft.translators.extrude import ExtrudeTranslator
-from forge.backend.solidcraft.translators.shape import ShapeTranslator
-from forge.backend.solidcraft.translators.sketch import SketchTranslator
-from forge.ir.extrude import ExtrudeIR
-from forge.ir.model import ModelIR
-from forge.ir.profile_selection import PointProfileSelectionIR
+from cbpf import Box, Direction, Faces, ForgeError, Parameter, Sketch, Text2D
+from cbpf.backend.solidcraft.commands.sketch import SketchTextCommand
+from cbpf.backend.solidcraft.text import observe_text, text_regions
+from cbpf.backend.solidcraft.translators.extrude import ExtrudeTranslator
+from cbpf.backend.solidcraft.translators.shape import ShapeTranslator
+from cbpf.backend.solidcraft.translators.sketch import SketchTranslator
+from cbpf.ir.extrude import ExtrudeIR
+from cbpf.ir.model import ModelIR
+from cbpf.ir.profile_selection import PointProfileSelectionIR
 
 
 def test_symbolic_text_intent():

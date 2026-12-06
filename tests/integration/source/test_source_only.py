@@ -1,6 +1,6 @@
 """Source-only collaboration without a native runtime."""
 
-from forge import RectTube
+from cbpf import RectTube
 
 
 def test_rect_tube_constructs_ir():
@@ -10,6 +10,6 @@ def test_rect_tube_constructs_ir():
     When: The frontend creates neutral IR.
     Then: The top-level geometry is a ShellIR.
     """
-    from forge.ir import ShellIR
+    from cbpf.ir import ShellIR
 
     assert isinstance(RectTube(80, 50, 2, 30).to_ir().geometry, ShellIR)

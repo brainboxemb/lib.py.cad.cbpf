@@ -2,9 +2,9 @@
 
 import pytest
 
-from forge.backend.solidcraft.commands.naming import CopyBodyCommand, RenameBodyCommand
-from forge.backend.solidcraft.commands.pattern import PatternCommand
-from forge.backend.solidcraft.results import (
+from cbpf.backend.solidcraft.commands.naming import CopyBodyCommand, RenameBodyCommand
+from cbpf.backend.solidcraft.commands.pattern import PatternCommand
+from cbpf.backend.solidcraft.results import (
     BodyResponse,
     ValidatedTransition,
     feature_identity,
@@ -13,7 +13,7 @@ from forge.backend.solidcraft.results import (
     validate_transition,
     verify_body_owner,
 )
-from forge.shared.diagnostics import ForgeError
+from cbpf.shared.diagnostics import ForgeError
 
 
 @pytest.mark.parametrize(

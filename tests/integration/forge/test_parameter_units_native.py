@@ -4,8 +4,8 @@ import math
 
 import pytest
 
-from forge import Box, Parameter
-from forge.ir.model import ModelIR
+from cbpf import Box, Parameter
+from cbpf.ir.model import ModelIR
 
 
 @pytest.mark.parametrize(

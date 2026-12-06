@@ -10,7 +10,7 @@ description: |
 usage:
   - description: Keep both independent bodies.
     code: |
-      from forge import Box
+      from cbpf import Box
 
       left = Box(60, 40, 10, name="Left")
       right = left.copy(name="Right").move(x=100)

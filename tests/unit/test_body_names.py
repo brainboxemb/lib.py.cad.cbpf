@@ -3,12 +3,12 @@ from pathlib import Path
 
 import pytest
 
-from forge import Box, Component, Cylinder, ForgeError, Plane, Rectangle2D, Sphere
-from forge.backend.solidcraft import SolidCraftBackend, StubConnector
-from forge.backend.solidcraft.translators.shape import ShapeTranslator
-from forge.forge import Forge
-from forge.frontend.authoring import collect_roots
-from forge.ir import BodyCopyIR, BodyRenameIR, ModelIR
+from cbpf import Box, Component, Cylinder, ForgeError, Plane, Rectangle2D, Sphere
+from cbpf.backend.solidcraft import SolidCraftBackend, StubConnector
+from cbpf.backend.solidcraft.translators.shape import ShapeTranslator
+from cbpf.forge import Forge
+from cbpf.frontend.authoring import collect_roots
+from cbpf.ir import BodyCopyIR, BodyRenameIR, ModelIR
 
 
 def test_authored_names_without_backend():
@@ -144,7 +144,7 @@ def test_invalid_native_copy_or_rename_response(index, changes):
 def test_cross_group_copy_is_not_rebuilt(tmp_path: Path):
     script = tmp_path / "model.py"
     script.write_text(
-        "from forge import Box, Component\n"
+        "from cbpf import Box, Component\n"
         "source = Box(10, 20, 30)\n"
         'with Component("Other"):\n'
         "    Box(2, 2, 2)\n"

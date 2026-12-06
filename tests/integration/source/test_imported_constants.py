@@ -4,7 +4,7 @@ from pathlib import Path
 
 import pytest
 
-from forge.forge import Forge
+from cbpf.forge import Forge
 
 FIXTURES = Path(__file__).resolve().parents[2] / "fixtures"
 
@@ -17,7 +17,7 @@ def test_imported_component_fixed_constants(monkeypatch, patterned):
     """
     monkeypatch.syspath_prepend(str(FIXTURES))
     model = Forge().load_model(
-        "from forge import component\n"
+        "from cbpf import component\n"
         "from imported_constants_geometry import ImportedGeometry, COUNT\n"
         "assert type(COUNT) is int and list(range(COUNT)) == [0, 1, 2]\n"
         "@component\n"

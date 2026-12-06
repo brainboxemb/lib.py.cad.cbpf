@@ -2,9 +2,9 @@ from pathlib import Path
 
 import pytest
 
-from forge import Box, Component, ForgeError
-from forge.forge import Forge
-from forge.ir import ModelIR, OccurrenceIR
+from cbpf import Box, Component, ForgeError
+from cbpf.forge import Forge
+from cbpf.ir import ModelIR, OccurrenceIR
 
 
 def test_linked_identity():
@@ -58,7 +58,7 @@ def test_incomplete_and_unresolved_source():
 def test_invalid_copy_context(tmp_path: Path, tail: str):
     path = tmp_path / "model.py"
     path.write_text(
-        "from forge import Box, Component, Sketch\n"
+        "from cbpf import Box, Component, Sketch\n"
         "with Component('Plate') as part:\n    Box(1, 2, 3)\n"
         + tail.replace("\\n", "\n")
         + "\n"

@@ -9,7 +9,7 @@ import griffe
 import yaml
 
 from forge_dev_tools.evidence import valid_native_evidence, valid_stub_evidence
-from forge_dev_tools.layout import step_name
+from forge_dev_tools.layout import package_name, step_name
 from forge_dev_tools.modeling_api import generate_modeling, load_geometry_contract
 
 
@@ -17,8 +17,9 @@ def generate(step: Path, output: Path) -> None:
     """Extract explicit public symbols and link their concepts and examples."""
     output.mkdir(parents=True, exist_ok=True)
     source = step / "src"
+    namespace = package_name(step)
     package: Any = griffe.load(
-        "forge",
+        namespace,
         search_paths=[source],
         allow_inspection=False,
         resolve_aliases=True,
@@ -47,10 +48,10 @@ def generate(step: Path, output: Path) -> None:
             "group": concepts[owner]["group"],
             "alias_of": target,
         }
-    symbols = {f"forge.{name}" for name in package.exports or []}
+    symbols = {f"{namespace}.{name}" for name in package.exports or []}
     for module in ("ir", "forge", *config.get("modules", [])):
         symbols.update(
-            f"forge.{module}.{name}" for name in package[module].exports or []
+            f"{namespace}.{module}.{name}" for name in package[module].exports or []
         )
     if set(concepts) != symbols:
         raise ValueError("Concept mapping does not match public exports")
@@ -58,7 +59,7 @@ def generate(step: Path, output: Path) -> None:
     reference = ["# API reference", ""]
     overview = ["# API concepts", ""]
     for name in sorted(symbols):
-        obj = package[name.removeprefix("forge.")]
+        obj = package[name.removeprefix(f"{namespace}.")]
         concept = concepts[name]
         entry: dict[str, Any] = {
             "symbol": name,

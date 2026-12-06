@@ -8,11 +8,11 @@ import math
 
 import pytest
 
-from forge.ir import BoxIR, CylinderIR, ModelIR, ShapeIR, ShellIR
-from forge.ir.parameter import ParameterIR
-from forge.ir.scalar import LiteralIR
-from forge.shared.diagnostics import ForgeError
-from forge.shared.geometry import Faces
+from cbpf.ir import BoxIR, CylinderIR, ModelIR, ShapeIR, ShellIR
+from cbpf.ir.parameter import ParameterIR
+from cbpf.ir.scalar import LiteralIR
+from cbpf.shared.diagnostics import ForgeError
+from cbpf.shared.geometry import Faces
 
 
 @pytest.mark.parametrize("kind", ["rect", "round"])

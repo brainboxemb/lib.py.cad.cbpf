@@ -1,11 +1,11 @@
-# Forge DEV handoff
+# CBPF handoff
 
-Repository: brainboxemb/lib.py.cad.forge.DEV.
+Repository: brainboxemb/lib.py.cad.cbpf.
 
 Copy the complete block into a new session.
 
 ~~~text
-You are continuing brainboxemb/lib.py.cad.forge.DEV, the independent incremental Forge architecture experiment, not the production Forge library.
+You are continuing brainboxemb/lib.py.cad.cbpf, the independent kernel-less Python CAD library, not the production Forge library (scpf).
 
 Inspect live GitHub issues, PRs and branches. Read AGENTS.md, README.md, docs/README.md and docs/notes/plan.md on dev first, or on an explicitly selected working track such as exp. Main is only the stable release snapshot and entry pointer. Inspect the active change document for its ordered implementation plan and checkpoints. Use the documentation map to read the relevant DHF requirements, architecture and risk constraints. Use the active-track plan for unfinished work, not the handoff.
 

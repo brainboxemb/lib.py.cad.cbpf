@@ -2,8 +2,8 @@
 
 import pytest
 
-from forge.backend.solidcraft.hole_entry import entry_rays, validate_entry
-from forge.shared.diagnostics import ForgeError
+from cbpf.backend.solidcraft.hole_entry import entry_rays, validate_entry
+from cbpf.shared.diagnostics import ForgeError
 
 
 @pytest.mark.verifies("VER-DRILL-ENTRY-INTERIOR", id="TEST-DRILL-ENTRY-INTERIOR")

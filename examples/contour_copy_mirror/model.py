@@ -1,4 +1,4 @@
-from forge import Axis, Polygon2D, Sketch
+from cbpf import Axis, Polygon2D, Sketch
 
 with Sketch("Independent contours") as sketch:
     seed = Polygon2D(

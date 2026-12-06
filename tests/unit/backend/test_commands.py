@@ -1,6 +1,6 @@
 """Wire serialization contracts of individual native commands."""
 
-from forge.backend.solidcraft.commands import BoxCommand
+from cbpf.backend.solidcraft.commands import BoxCommand
 
 
 def test_native_box_command() -> None:

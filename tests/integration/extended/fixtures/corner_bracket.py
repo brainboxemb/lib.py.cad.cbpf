@@ -1,6 +1,6 @@
 """Six-segment CornerBracket with public operation selectors."""
 
-from forge import (
+from cbpf import (
     CountersinkHole,
     Direction,
     Edges,

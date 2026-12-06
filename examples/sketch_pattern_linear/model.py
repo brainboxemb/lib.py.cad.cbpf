@@ -1,4 +1,4 @@
-from forge import Axis, Box, Circle2D, Faces, Sketch
+from cbpf import Axis, Box, Circle2D, Faces, Sketch
 
 count_count = 5
 pitch_mm = 20

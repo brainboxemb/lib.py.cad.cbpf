@@ -4,12 +4,12 @@ import math
 
 import pytest
 
-from forge.ir import ModelIR, ShapeIR
-from forge.ir.parameter import ParameterIR
-from forge.ir.primitives2d.contour import LineSegmentIR
-from forge.ir.primitives2d.open_chain import OpenChainIR
-from forge.ir.scalar import LiteralIR, scale_scalar
-from forge.ir.sheet_metal import (
+from cbpf.ir import ModelIR, ShapeIR
+from cbpf.ir.parameter import ParameterIR
+from cbpf.ir.primitives2d.contour import LineSegmentIR
+from cbpf.ir.primitives2d.open_chain import OpenChainIR
+from cbpf.ir.scalar import LiteralIR, scale_scalar
+from cbpf.ir.sheet_metal import (
     SheetBaseIR,
     SheetEdgeFlangeIR,
     SheetFoldIR,
@@ -18,8 +18,8 @@ from forge.ir.sheet_metal import (
     SheetPerforateIR,
     SheetRuleIR,
 )
-from forge.ir.sketch import Rectangle2DIR, SketchIR
-from forge.shared.geometry import Plane
+from cbpf.ir.sketch import Rectangle2DIR, SketchIR
+from cbpf.shared.geometry import Plane
 
 
 @pytest.mark.parametrize("line_kind", ["fixed", "sketch"])

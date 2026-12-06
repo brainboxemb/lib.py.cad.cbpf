@@ -7,8 +7,8 @@ from shutil import copyfile
 
 import pytest
 
-from forge.backend.solidcraft import SolidCraftBackend
-from forge.forge import Forge
+from cbpf.backend.solidcraft import SolidCraftBackend
+from cbpf.forge import Forge
 
 
 def test_wall_hook_numbered_native_adjacency(native_case, native_query):

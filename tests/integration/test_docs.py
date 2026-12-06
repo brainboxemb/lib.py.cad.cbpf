@@ -231,7 +231,7 @@ def test_public_api_and_qualified_evidence() -> None:
             assert item["support"]["SolidCraft"] == "observed"
     inventory = json.loads((docs / "api.json").read_text(encoding="utf-8"))
     module = next(
-        item for item in inventory["symbols"] if item["symbol"] == "forge.cadmath"
+        item for item in inventory["symbols"] if item["symbol"] == "cbpf.cadmath"
     )
     assert {item["name"] for item in module["members"]} == {
         "min",

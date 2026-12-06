@@ -2,8 +2,8 @@ from pathlib import Path
 
 import pytest
 
-from forge import Box, Component, ForgeError, component
-from forge.forge import Forge
+from cbpf import Box, Component, ForgeError, component
+from cbpf.forge import Forge
 
 
 def test_nested_named_decorator_and_lookup():
@@ -73,7 +73,7 @@ def test_reserved_constructor_name():
 def test_escaped_child(tmp_path: Path, tail: str):
     path = tmp_path / "model.py"
     path.write_text(
-        "from forge import Box, Component\n"
+        "from cbpf import Box, Component\n"
         "with Component('Frame'):\n"
         "    with Component('Child') as child:\n"
         "        Box(1, 2, 3)\n" + tail + "\n"

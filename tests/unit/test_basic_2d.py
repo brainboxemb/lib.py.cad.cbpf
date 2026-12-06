@@ -4,7 +4,7 @@ import math
 
 import pytest
 
-from forge import (
+from cbpf import (
     Ellipse2D,
     ForgeError,
     Polygon2D,
@@ -12,9 +12,9 @@ from forge import (
     RoundedRectangle2D,
     Sketch,
 )
-from forge.backend.solidcraft.translators.extrude import ExtrudeTranslator
-from forge.backend.solidcraft.translators.sketch import SketchTranslator
-from forge.ir.extrude import ExtrudeIR
+from cbpf.backend.solidcraft.translators.extrude import ExtrudeTranslator
+from cbpf.backend.solidcraft.translators.sketch import SketchTranslator
+from cbpf.ir.extrude import ExtrudeIR
 
 
 @pytest.mark.parametrize(

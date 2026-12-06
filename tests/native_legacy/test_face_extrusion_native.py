@@ -8,10 +8,10 @@ from pathlib import Path
 
 import pytest
 
-from forge import Box, Circle2D, Component, Faces, Rectangle2D, Sketch
-from forge.backend.solidcraft import SolidCraftBackend
-from forge.forge import Forge
-from forge.ir import ModelIR
+from cbpf import Box, Circle2D, Component, Faces, Rectangle2D, Sketch
+from cbpf.backend.solidcraft import SolidCraftBackend
+from cbpf.forge import Forge
+from cbpf.ir import ModelIR
 from forge_dev_tools.native_batch import native_command
 
 STEP = Path(__file__).resolve().parents[2]

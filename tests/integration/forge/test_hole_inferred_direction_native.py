@@ -4,8 +4,8 @@ import math
 
 import pytest
 
-from forge import Anchor, Box, ForgeError, Hole, Parameter
-from forge.ir.model import ModelIR
+from cbpf import Anchor, Box, ForgeError, Hole, Parameter
+from cbpf.ir.model import ModelIR
 
 
 @pytest.mark.parametrize(

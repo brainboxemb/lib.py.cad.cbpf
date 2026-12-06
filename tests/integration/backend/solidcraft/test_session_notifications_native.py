@@ -2,7 +2,7 @@
 
 import pytest
 
-from forge.ir import BoxIR, ModelIR, ShapeIR
+from cbpf.ir import BoxIR, ModelIR, ShapeIR
 
 
 def test_native_notifications_preserve_reply_and_body_identity(

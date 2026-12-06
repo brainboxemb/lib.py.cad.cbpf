@@ -1,4 +1,4 @@
-from forge import Axis, Box, Component
+from cbpf import Axis, Box, Component
 
 with Component("Bracket") as bracket:
     Box(60, 40, 10).move(x=10)

@@ -2,15 +2,15 @@
 
 import pytest
 
-from forge.backend.solidcraft.commands.combine import CombineCommand
-from forge.backend.solidcraft.commands.pattern import PatternCommand
-from forge.backend.solidcraft.translators.shape import ShapeTranslator
-from forge.ir.extrude import ExtrudeIR
-from forge.ir.primitives3d import BoxIR, CylinderIR
-from forge.ir.shape import BodyPatternIR, BooleanIR, Face, ShapeIR
-from forge.ir.sketch import Rectangle2DIR, SketchIR
-from forge.shared.diagnostics import ForgeError
-from forge.shared.geometry import Faces
+from cbpf.backend.solidcraft.commands.combine import CombineCommand
+from cbpf.backend.solidcraft.commands.pattern import PatternCommand
+from cbpf.backend.solidcraft.translators.shape import ShapeTranslator
+from cbpf.ir.extrude import ExtrudeIR
+from cbpf.ir.primitives3d import BoxIR, CylinderIR
+from cbpf.ir.shape import BodyPatternIR, BooleanIR, Face, ShapeIR
+from cbpf.ir.sketch import Rectangle2DIR, SketchIR
+from cbpf.shared.diagnostics import ForgeError
+from cbpf.shared.geometry import Faces
 
 
 def test_named_and_direct_pattern_select_same_exact_native_command():

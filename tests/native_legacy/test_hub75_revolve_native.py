@@ -6,10 +6,10 @@ import math
 import pytest
 from test_parameters_native import _query, _runtime
 
-from forge import Axis, AxisLine, Box, Parameter, Polygon2D, Sketch
-from forge.backend.solidcraft import SolidCraftBackend
-from forge.forge import Forge
-from forge.ir.model import ModelIR
+from cbpf import Axis, AxisLine, Box, Parameter, Polygon2D, Sketch
+from cbpf.backend.solidcraft import SolidCraftBackend
+from cbpf.forge import Forge
+from cbpf.ir.model import ModelIR
 
 
 @pytest.mark.parametrize("kind", ["mount", "locator"])

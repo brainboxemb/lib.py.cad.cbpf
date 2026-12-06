@@ -3,8 +3,8 @@
 import pytest
 import yaml
 
-from forge import Parameter, Plane, Rectangle2D, Sketch
-from forge.ir import ModelIR
+from cbpf import Parameter, Plane, Rectangle2D, Sketch
+from cbpf.ir import ModelIR
 
 
 @pytest.mark.verifies("VER-SC-SHEET-BLANK-EDIT", id="TEST-SC-SHEET-BLANK-EDIT")

@@ -1,13 +1,13 @@
 """Neutral pose preserves scalar identity until a numeric transform is needed."""
 
-from forge.ir.component import ComponentIR, PlacementIR
-from forge.ir.coordinates import project_xyz
-from forge.ir.parameter import ParameterIR
-from forge.ir.pose import Pose
-from forge.ir.primitives3d import BoxIR
-from forge.ir.scalar import BinaryIR, LiteralIR, scalar_value
-from forge.ir.shape import ShapeIR
-from forge.shared.geometry.rotation import rotation_matrix
+from cbpf.ir.component import ComponentIR, PlacementIR
+from cbpf.ir.coordinates import project_xyz
+from cbpf.ir.parameter import ParameterIR
+from cbpf.ir.pose import Pose
+from cbpf.ir.primitives3d import BoxIR
+from cbpf.ir.scalar import BinaryIR, LiteralIR, scalar_value
+from cbpf.ir.shape import ShapeIR
+from cbpf.shared.geometry.rotation import rotation_matrix
 
 
 def test_compose_keeps_symbolic_child_in_rotated_parent():

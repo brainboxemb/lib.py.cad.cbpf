@@ -44,7 +44,7 @@ description: |
 usage:
   - description: Extrude the source into a solid.
     code: |
-      from forge import Circle2D, Sketch
+      from cbpf import Circle2D, Sketch
       
       with Sketch(name="Tube") as sketch:
           Circle2D(d=10)
@@ -53,7 +53,7 @@ usage:
       model = sketch.extrude(40)
   - description: Plate with a hole
     code: |
-      from forge import Circle2D, Rectangle2D, Sketch
+      from cbpf import Circle2D, Rectangle2D, Sketch
       
       hole_mm = 8
       
@@ -64,7 +64,7 @@ usage:
       model = sketch.extrude(10, profiles=[(-20, 0)])
   - description: Only the circular disk
     code: |
-      from forge import Circle2D, Rectangle2D, Sketch
+      from cbpf import Circle2D, Rectangle2D, Sketch
       
       hole_mm = 8
       
@@ -75,7 +75,7 @@ usage:
       model = sketch.extrude(10, profiles=[(0, 0)])
   - description: Entire rectangle without a hole
     code: |
-      from forge import Circle2D, Rectangle2D, Sketch
+      from cbpf import Circle2D, Rectangle2D, Sketch
       
       hole_mm = 8
       

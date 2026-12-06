@@ -2,9 +2,9 @@ import math
 
 import pytest
 
-from forge import Anchor, Axis, Box, Cylinder, ForgeError, Sphere, Vector
-from forge.backend.solidcraft.translators.shape import ShapeTranslator
-from forge.ir import AttachmentIR
+from cbpf import Anchor, Axis, Box, Cylinder, ForgeError, Sphere, Vector
+from cbpf.backend.solidcraft.translators.shape import ShapeTranslator
+from cbpf.ir import AttachmentIR
 
 
 def test_named_references_follow_original_cylinder_axis() -> None:

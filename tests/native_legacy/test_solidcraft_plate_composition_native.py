@@ -6,11 +6,11 @@ import math
 import pytest
 from test_parameters_native import _query, _runtime
 
-from forge.backend.solidcraft import SolidCraftBackend
-from forge.forge import Forge
+from cbpf.backend.solidcraft import SolidCraftBackend
+from cbpf.forge import Forge
 
 _SOURCE = """
-from forge import Anchor, Box, Hole, Parameter
+from cbpf import Anchor, Box, Hole, Parameter
 
 height = Parameter("height_mm", 10)
 bore = Parameter("bore_mm", 6)

@@ -1,4 +1,4 @@
-from forge import Circle2D, Plane, Rectangle2D, Sketch
+from cbpf import Circle2D, Plane, Rectangle2D, Sketch
 
 with Sketch(name="Plate", plane=Plane.XY) as sketch:
     Rectangle2D(60, 40)

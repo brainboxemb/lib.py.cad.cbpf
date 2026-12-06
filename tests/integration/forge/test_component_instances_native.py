@@ -16,7 +16,7 @@ def test_fresh_mirrored_instances_and_variants(
     Then: Preserve shared native ownership, independent poses and presentation.
     """
     source = """
-from forge import Box, Material, Parameter, Plane, component
+from cbpf import Box, Material, Parameter, Plane, component
 
 height = Parameter("height_mm", 4)
 
@@ -75,7 +75,7 @@ def test_fresh_instances_after_editable_pose_and_atomic_edits(
     Then: Preserve exact poses and saved geometry independently of telemetry.
     """
     source = """
-from forge import Box, Parameter, component
+from cbpf import Box, Parameter, component
 
 height = Parameter("height_mm", 4)
 spacing = Parameter("spacing_mm", 40)
@@ -222,7 +222,7 @@ def test_path_cut_and_linked_placement_parameter_telemetry(
     Then: Prove actual pocket geometry and occurrence transforms independently.
     """
     source = """
-from forge import (
+from cbpf import (
     Anchor, Assembly, Box, Close, Component, Direction, LineTo, Parameter,
     Path2D, Plane, Sketch, Start, component,
 )

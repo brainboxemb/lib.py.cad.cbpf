@@ -4,13 +4,13 @@ from copy import deepcopy
 
 import pytest
 
-from forge.backend.solidcraft.configuration import apply_configuration
-from forge.ir import BoxIR, ShapeIR
-from forge.ir.configuration import ConfigurationIR, DriveIR
-from forge.ir.parameter import ParameterIR
-from forge.ir.scalar import LiteralIR
-from forge.ir.shape import BooleanIR
-from forge.shared.diagnostics import ForgeError
+from cbpf.backend.solidcraft.configuration import apply_configuration
+from cbpf.ir import BoxIR, ShapeIR
+from cbpf.ir.configuration import ConfigurationIR, DriveIR
+from cbpf.ir.parameter import ParameterIR
+from cbpf.ir.scalar import LiteralIR
+from cbpf.ir.shape import BooleanIR
+from cbpf.shared.diagnostics import ForgeError
 
 
 @pytest.mark.parametrize(

@@ -44,13 +44,13 @@
   "usage": [
     {
       "description": "Create a native support pad.",
-      "code": "from forge import BOTTOM, Box, Rest\n\nmodel = Box(60, 60, 3, anchor=BOTTOM) + Rest(width=10, height=4, length=20, along=(1, 0, 0)).at(0, 0, 3)\n"
+      "code": "from cbpf import BOTTOM, Box, Rest\n\nmodel = Box(60, 60, 3, anchor=BOTTOM) + Rest(width=10, height=4, length=20, along=(1, 0, 0)).at(0, 0, 3)\n"
     }
   ],
   "examples": [
     {
       "name": "Create a native support pad.",
-      "code": "from forge import BOTTOM, Box, Rest\n\nmodel = Box(60, 60, 3, anchor=BOTTOM) + Rest(width=10, height=4, length=20, along=(1, 0, 0)).at(0, 0, 3)\n",
+      "code": "from cbpf import BOTTOM, Box, Rest\n\nmodel = Box(60, 60, 3, anchor=BOTTOM) + Rest(width=10, height=4, length=20, along=(1, 0, 0)).at(0, 0, 3)\n",
       "expected": {
         "type": "model",
         "objects": [

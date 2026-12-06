@@ -2,8 +2,8 @@
 
 import pytest
 
-from forge import Anchor, Box, Direction, Parameter, Plane, Rectangle2D, Sketch
-from forge.ir import ModelIR
+from cbpf import Anchor, Box, Direction, Parameter, Plane, Rectangle2D, Sketch
+from cbpf.ir import ModelIR
 
 
 @pytest.mark.verifies("VER-EXTRUDE-DETACHED-NATIVE", id="TEST-EXTRUDE-DETACHED-NATIVE")

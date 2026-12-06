@@ -2,9 +2,9 @@ from pathlib import Path
 
 import pytest
 
-from forge import Circle2D, ForgeError, Plane, Rectangle2D, Sketch
-from forge.forge import Forge
-from forge.ir import Circle2DIR, Rectangle2DIR, SketchIR
+from cbpf import Circle2D, ForgeError, Plane, Rectangle2D, Sketch
+from cbpf.forge import Forge
+from cbpf.ir import Circle2DIR, Rectangle2DIR, SketchIR
 
 
 def test_sketch_collects_each_entity_once() -> None:

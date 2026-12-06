@@ -5,8 +5,8 @@ import math
 
 import pytest
 
-from forge import Box, Circle2D, Faces, Parameter, Sketch
-from forge.ir.model import ModelIR
+from cbpf import Box, Circle2D, Faces, Parameter, Sketch
+from cbpf.ir.model import ModelIR
 
 
 @pytest.mark.verifies(

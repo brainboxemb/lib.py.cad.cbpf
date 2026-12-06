@@ -11,7 +11,7 @@ description: |
 usage:
   - description: Round a unitless value to the nearest integer.
     code: |
-      from forge import Parameter, cadmath
+      from cbpf import Parameter, cadmath
 
       value = Parameter("value", 4)
       _result = cadmath.round(value)

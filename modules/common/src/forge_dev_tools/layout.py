@@ -50,3 +50,12 @@ def step_path(root: Path, name: str) -> Path:
         return discover_steps(root)[name]
     except KeyError as error:
         raise ValueError(f"Unavailable source step: {name}") from error
+
+
+def package_name(step: Path) -> str:
+    """Resolve the current package or the immutable historical namespace."""
+    current = (step / "src/cbpf").is_dir()
+    legacy = (step / "src/forge").is_dir()
+    if current and legacy:
+        raise ValueError("Mixed CBPF and historical Forge packages")
+    return "cbpf" if current else "forge"

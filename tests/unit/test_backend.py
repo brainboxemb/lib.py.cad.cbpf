@@ -3,10 +3,10 @@ from pathlib import Path
 
 import pytest
 
-from forge import Box, ForgeError
-from forge.backend.solidcraft import SolidCraftBackend, StubConnector
-from forge.forge import Forge
-from forge.ir.model import ModelIR
+from cbpf import Box, ForgeError
+from cbpf.backend.solidcraft import SolidCraftBackend, StubConnector
+from cbpf.forge import Forge
+from cbpf.ir.model import ModelIR
 
 STEP = Path(__file__).resolve().parents[2]
 

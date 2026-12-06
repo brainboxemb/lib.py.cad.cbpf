@@ -1,4 +1,4 @@
-from forge import Axis, Box, Parameter, cadmath
+from cbpf import Axis, Box, Parameter, cadmath
 
 PITCH_MM = 100
 length_mm = 250

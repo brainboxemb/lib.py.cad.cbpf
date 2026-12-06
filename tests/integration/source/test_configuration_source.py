@@ -2,11 +2,11 @@
 
 import pytest
 
-from forge.model_compiler import compile_model_source
-from forge.shared.diagnostics import ForgeError
+from cbpf.model_compiler import compile_model_source
+from cbpf.shared.diagnostics import ForgeError
 
 _SOURCE = """
-from forge import Box, Parameter, feature, Cylinder
+from cbpf import Box, Parameter, feature, Cylinder
 size_mm = Parameter("size_mm", 80)
 installed = Parameter("installed", 0, unit="")
 body = Box(size_mm, 20, 4 + installed * 2)
@@ -71,7 +71,7 @@ def test_component_configuration_references_definition_not_occurrence():
     Then: Serialize its exact definition path, not a native ID or name guess.
     """
     source = """
-from forge import Box, Cylinder, Component, feature, Parameter
+from cbpf import Box, Cylinder, Component, feature, Parameter
 size_mm = Parameter("size_mm", 80)
 with Component("Assembly") as model:
     with Component("Coupler", occurrence_name="Left") as left:

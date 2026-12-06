@@ -1,8 +1,8 @@
 import pytest
 
-from forge import Box, ForgeError, Parameter, cadmath, num
-from forge.backend.solidcraft.translators.parameters import native_scalar
-from forge.ir.model import ModelIR
+from cbpf import Box, ForgeError, Parameter, cadmath, num
+from cbpf.backend.solidcraft.translators.parameters import native_scalar
+from cbpf.ir.model import ModelIR
 
 
 @pytest.mark.parametrize(

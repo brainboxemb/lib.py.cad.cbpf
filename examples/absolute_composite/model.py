@@ -1,4 +1,4 @@
-from forge import Anchor, Box
+from cbpf import Anchor, Box
 
 a = Box(30, 30, 5, anchor=Anchor.BOTTOM).at(z=-2.5)
 b = Box(20, 20, 8).move(z=6.5)

@@ -2,7 +2,7 @@
 
 import pytest
 
-from forge import (
+from cbpf import (
     Axis,
     Box,
     CounterboreHole,
@@ -13,10 +13,10 @@ from forge import (
     ThreadedHole,
     Vector,
 )
-from forge.frontend.authoring import collect_roots
-from forge.ir.model import ModelIR
-from forge.ir.primitives3d.hole import HoleIR
-from forge.ir.scalar import scalar_value
+from cbpf.frontend.authoring import collect_roots
+from cbpf.ir.model import ModelIR
+from cbpf.ir.primitives3d.hole import HoleIR
+from cbpf.ir.scalar import scalar_value
 
 
 @pytest.mark.verifies("VER-HOLE-ORDER-POSE", id="TEST-HOLE-ORDER-POSE")

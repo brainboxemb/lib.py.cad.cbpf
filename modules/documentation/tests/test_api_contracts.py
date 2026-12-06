@@ -7,7 +7,7 @@ from pathlib import Path
 import griffe
 import pytest
 
-from forge_dev_tools.layout import discover_steps, step_name
+from forge_dev_tools.layout import discover_steps, package_name, step_name
 from forge_dev_tools.modeling_api import load_contract, validate_bindings
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -46,7 +46,7 @@ def test_real_contracts_and_bindings(step: Path, capsys) -> None:
                     ]
                     assert not invalid, (operation["id"], parameter["name"], invalid)
     package = griffe.load(
-        "forge",
+        package_name(step),
         search_paths=[step / "src"],
         allow_inspection=False,
         resolve_aliases=True,

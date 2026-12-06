@@ -1,8 +1,8 @@
 import pytest
 
-from forge import ArcTo, Close, Edges, ForgeError, LineTo, Path2D, Polygon2D, Start
-from forge.backend.solidcraft.translators import ShapeTranslator
-from forge.ir.model import ModelIR
+from cbpf import ArcTo, Close, Edges, ForgeError, LineTo, Path2D, Polygon2D, Start
+from cbpf.backend.solidcraft.translators import ShapeTranslator
+from cbpf.ir.model import ModelIR
 
 
 @pytest.mark.parametrize(

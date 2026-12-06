@@ -7,7 +7,7 @@
   "usage": [
     {
       "description": "Cut a slot through a plate.",
-      "code": "from forge import Box, Faces, Sketch, SlotCenterPoint2D\n\nplate = Box(80, 80, 5)\nwith Sketch(\"Slots\", plane=plate.face(Faces.TOP)) as sketch:\n    SlotCenterPoint2D((0, 0), (10, 0), 8)\n\nmodel = plate - sketch.extrude(through_all=True)\n"
+      "code": "from cbpf import Box, Faces, Sketch, SlotCenterPoint2D\n\nplate = Box(80, 80, 5)\nwith Sketch(\"Slots\", plane=plate.face(Faces.TOP)) as sketch:\n    SlotCenterPoint2D((0, 0), (10, 0), 8)\n\nmodel = plate - sketch.extrude(through_all=True)\n"
     }
   ],
   "parameters": [

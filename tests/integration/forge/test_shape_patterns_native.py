@@ -6,8 +6,8 @@ from dataclasses import asdict
 
 import pytest
 
-from forge import Axis, Box, Hole, Parameter, Polygon2D, Sketch
-from forge.ir.model import ModelIR
+from cbpf import Axis, Box, Hole, Parameter, Polygon2D, Sketch
+from cbpf.ir.model import ModelIR
 
 
 @pytest.mark.parametrize(

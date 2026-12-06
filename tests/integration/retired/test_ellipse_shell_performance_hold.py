@@ -8,11 +8,11 @@ import math
 
 import pytest
 
-from forge.ir import ExtrudeIR, ModelIR, ShapeIR, ShellIR
-from forge.ir.parameter import ParameterIR
-from forge.ir.primitives2d.ellipse import Ellipse2DIR
-from forge.ir.scalar import LiteralIR
-from forge.shared.geometry import Faces
+from cbpf.ir import ExtrudeIR, ModelIR, ShapeIR, ShellIR
+from cbpf.ir.parameter import ParameterIR
+from cbpf.ir.primitives2d.ellipse import Ellipse2DIR
+from cbpf.ir.scalar import LiteralIR
+from cbpf.shared.geometry import Faces
 
 
 def test_adapter_ellipse_shell_true_offset_and_saved_edits(

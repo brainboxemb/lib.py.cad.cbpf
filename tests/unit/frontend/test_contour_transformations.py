@@ -2,7 +2,7 @@
 
 import pytest
 
-from forge import (
+from cbpf import (
     ArcTo,
     Axis,
     Close,
@@ -13,8 +13,8 @@ from forge import (
     Sketch,
     Start,
 )
-from forge.ir.scalar import scalar_value
-from forge.ir.sketch import ArcThroughSegmentIR, ContourIR, ProfileMoveIR
+from cbpf.ir.scalar import scalar_value
+from cbpf.ir.sketch import ArcThroughSegmentIR, ContourIR, ProfileMoveIR
 
 
 @pytest.mark.verifies("VER-CMIRROR-OWNED-COPY", id="TEST-CMIRROR-OWNED-COPY")

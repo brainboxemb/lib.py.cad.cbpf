@@ -4,8 +4,8 @@ from pathlib import Path
 
 import pytest
 
-from forge.backend.solidcraft import SolidCraftBackend
-from forge.forge import Forge
+from cbpf.backend.solidcraft import SolidCraftBackend
+from cbpf.forge import Forge
 
 FIXTURES = Path(__file__).resolve().parents[2] / "fixtures"
 
@@ -20,7 +20,7 @@ def test_imported_constants_native_pattern(native_case, native_query, monkeypatc
     output, command = native_case("imported_constants")
     forge = Forge()
     model = forge.load_model(
-        "from forge import Axis, Box\n"
+        "from cbpf import Axis, Box\n"
         "from imported_constants_geometry import dimensions, PITCH_MM\n"
         "length_mm = 250\n"
         "key_height_mm = 5\n"
@@ -92,7 +92,7 @@ def test_imported_component_root_saved_edits(
     """
     monkeypatch.syspath_prepend(str(FIXTURES))
     source = (
-        "from forge import Material\n"
+        "from cbpf import Material\n"
         "from imported_component_geometry import ImportedPart as Part\n"
         "PETG = Material('PETG prototype', density_g_cm3=1.27)\n"
     )

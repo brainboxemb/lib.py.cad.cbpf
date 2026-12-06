@@ -19,7 +19,7 @@ def test_owner_local_body_names(native_case, forge_session, native_query, kind):
     }[kind]
     # A body copy retains the source. Keep the two independent bodies apart.
     source = f"""
-from forge import Component, Parameter, Rectangle2D, Sketch, Plane, Edges
+from cbpf import Component, Parameter, Rectangle2D, Sketch, Plane, Edges
 height = Parameter("height_mm", 5)
 with Component("First") as first:
     with Sketch("Profile") as profile:

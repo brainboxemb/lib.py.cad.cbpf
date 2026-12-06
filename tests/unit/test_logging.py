@@ -6,10 +6,10 @@ from pathlib import Path
 
 import pytest
 
-from forge import Box, ForgeError
-from forge.backend.solidcraft import SolidCraftBackend, StubConnector
-from forge.forge import Forge
-from forge.ir import ModelIR
+from cbpf import Box, ForgeError
+from cbpf.backend.solidcraft import SolidCraftBackend, StubConnector
+from cbpf.forge import Forge
+from cbpf.ir import ModelIR
 
 STEP = Path(__file__).resolve().parents[2]
 
@@ -20,7 +20,7 @@ def test_opt_in_and_collision(tmp_path, monkeypatch):
         def now():
             return datetime(2026, 12, 1, 10, 0, 0)
 
-    monkeypatch.setattr("forge.run_log.datetime", FixedClock)
+    monkeypatch.setattr("cbpf.run_log.datetime", FixedClock)
     root_handlers = logging.getLogger().handlers[:]
     a, b = Forge(), Forge()
     assert a.session_directory is None

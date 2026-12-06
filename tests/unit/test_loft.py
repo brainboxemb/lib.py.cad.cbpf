@@ -2,12 +2,12 @@
 
 import pytest
 
-from forge import Box, Circle2D, ForgeError, Loft, Parameter, Plane, Sketch
-from forge.backend.solidcraft.commands.loft import LoftCommand
-from forge.backend.solidcraft.translators.shape import ShapeTranslator
-from forge.frontend.authoring import collect_roots
-from forge.ir.loft import LoftIR
-from forge.ir.model import ModelIR
+from cbpf import Box, Circle2D, ForgeError, Loft, Parameter, Plane, Sketch
+from cbpf.backend.solidcraft.commands.loft import LoftCommand
+from cbpf.backend.solidcraft.translators.shape import ShapeTranslator
+from cbpf.frontend.authoring import collect_roots
+from cbpf.ir.loft import LoftIR
+from cbpf.ir.model import ModelIR
 
 
 @pytest.mark.verifies("VER-LOFT-INTENT", id="TEST-LOFT-INTENT")
