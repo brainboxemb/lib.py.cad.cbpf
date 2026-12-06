@@ -19,11 +19,14 @@ def main() -> None:
     """Prepare a shallow renderer checkout without changing its HEAD."""
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--repo", type=Path, default=Path("."))
+    parser.add_argument("--lane", choices=("main", "dev"))
     args = parser.parse_args()
-    prepare_checkout(args.repo.resolve())
+    prepare_checkout(args.repo.resolve(), lane=args.lane)
 
 
-def prepare_checkout(repo: Path, *, stable_only: bool = False) -> None:
+def prepare_checkout(
+    repo: Path, *, stable_only: bool = False, lane: str | None = None
+) -> None:
     """Fetch exact tips, snapshot tags and missing qualified-source commits.
 
     Required historical sources must resolve. No fallback to current source.
@@ -31,7 +34,7 @@ def prepare_checkout(repo: Path, *, stable_only: bool = False) -> None:
     """
     started = time.monotonic()
     head = _git(repo, "rev-parse", "HEAD")
-    refs = _advertised_refs(repo, stable_only=stable_only)
+    refs = _advertised_refs(repo, stable_only=stable_only, lane=lane)
     destinations = {
         ref: ref.replace("refs/heads/", "refs/remotes/origin/", 1)
         if ref.startswith("refs/heads/")
@@ -45,13 +48,13 @@ def prepare_checkout(repo: Path, *, stable_only: bool = False) -> None:
     print(f"Pages exact refs: {len(refs)} in {time.monotonic() - started:.1f}s")
 
     reader = GitSource(repo)
-    required = _required_sources(reader)
+    required = _required_sources(reader, lanes=(lane,) if lane else ("main", "dev"))
     missing = sorted(sha for sha in required if reader.revision(sha) is None)
     _fetch(repo, missing)
     unresolved = [sha for sha in missing if reader.revision(sha) != sha]
     if unresolved:
         raise RuntimeError(f"Required Pages source commits unavailable: {unresolved}")
-    if not stable_only:
+    if not stable_only and lane is None:
         _optional_candidate(reader, repo)
     if _git(repo, "rev-parse", "HEAD") != head:
         raise RuntimeError("Pages input fetch changed the renderer checkout")
@@ -61,8 +64,14 @@ def prepare_checkout(repo: Path, *, stable_only: bool = False) -> None:
     )
 
 
-def _advertised_refs(repo: Path, *, stable_only: bool = False) -> dict[str, str]:
-    branches = _BRANCHES[:4] if stable_only else _BRANCHES
+def _advertised_refs(
+    repo: Path, *, stable_only: bool = False, lane: str | None = None
+) -> dict[str, str]:
+    if lane not in (None, "main", "dev"):
+        raise ValueError("Invalid source publication lane")
+    branches = (
+        (lane, f"build/{lane}") if lane else _BRANCHES[:4] if stable_only else _BRANCHES
+    )
     patterns = [f"refs/heads/{name}" for name in branches]
     output = _git(
         repo, "ls-remote", "--refs", "origin", *patterns, "refs/tags/snapshot/*"
@@ -77,15 +86,17 @@ def _advertised_refs(repo: Path, *, stable_only: bool = False) -> dict[str, str]
         ):
             continue
         refs[ref] = sha
-    for name in ("main", "dev"):
+    for name in (lane,) if lane else ("main", "dev"):
         if f"refs/heads/{name}" not in refs:
             raise RuntimeError(f"Missing Pages source branch: {name}")
     return refs
 
 
-def _required_sources(reader: GitSource) -> set[str]:
+def _required_sources(
+    reader: GitSource, *, lanes: tuple[str, ...] = ("main", "dev")
+) -> set[str]:
     required: set[str] = set()
-    for lane in ("main", "dev"):
+    for lane in lanes:
         source = reader.revision(f"refs/remotes/origin/{lane}")
         if source is not None:
             files = set(reader.files(source))
