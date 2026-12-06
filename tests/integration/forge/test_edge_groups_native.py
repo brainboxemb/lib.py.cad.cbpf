@@ -29,7 +29,10 @@ _PAIRS = [
 
 @pytest.mark.parametrize("pair", _PAIRS)
 def test_public_cardinal_pair(pair, native_case):
-    """Given a box, fillet the edge shared by two cardinal planes."""
+    """Given: A box and a pair of cardinal planes.
+    When: Apply a radius-one fillet to their shared edge.
+    Then: The exact edge is bound and the analytic volume is preserved.
+    """
     output, command = native_case("fillet_pair_" + pair.value)
     forge = Forge()
     backend = SolidCraftBackend(command, workspace=output)
@@ -62,7 +65,10 @@ def test_public_cardinal_pair(pair, native_case):
     ],
 )
 def test_public_edge_groups(case, selector, expected, native_case):
-    """Given an authored solid, fillet exactly the requested edge group."""
+    """Given: An authored solid with an edge group selector.
+    When: Apply a radius-one fillet to the group.
+    Then: Exactly the expected edges are bound and the solid remains closed.
+    """
     output, command = native_case("fillet_group_" + case)
     forge = Forge()
     backend = SolidCraftBackend(command, workspace=output)
@@ -98,7 +104,10 @@ def test_public_edge_groups(case, selector, expected, native_case):
 
 
 def test_edge_binding_survives_upstream_dimension_edit(native_case, native_query):
-    """When the source height changes, preserve the selected fillet edge."""
+    """Given: A saved box with a parameterized height and a cardinal fillet.
+    When: Reopen the model and edit the source height twice.
+    Then: The original edge binding and the analytic edited volumes agree.
+    """
     output, command = native_case("fillet_pair_source_edit")
     forge = Forge()
     backend = SolidCraftBackend(command, workspace=output)
