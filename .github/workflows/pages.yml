@@ -13,6 +13,11 @@ on:
       - ".github/actions/render-pages/**"
       - ".github/workflows/pages.yml"
   workflow_dispatch:
+    inputs:
+      legacy:
+        description: Use legacy build inputs for rendering during migration
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -106,13 +111,44 @@ jobs:
           PYTHONPATH: modules/pages/src
         run: python -m pytest -q modules/pages/tests/test_pages_publish.py
 
+  refresh-documents:
+    if: github.event_name == 'workflow_dispatch' && github.ref_name == 'main' && inputs.legacy != true
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 1
+          fetch-tags: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install trusted projection dependencies
+        run: python -m pip install ./modules/{common,verification,documentation,archive,pages}
+      - name: Refresh stable and development documentation
+        run: python -m forge_dev_tools.pages.doc_publish --root . --repository "$GITHUB_REPOSITORY"
+
+  refresh-test:
+    if: github.event_name == 'workflow_dispatch' && github.ref_name == 'main' && inputs.legacy != true
+    permissions:
+      contents: write
+      actions: write
+      pull-requests: read
+    uses: ./.github/workflows/pr-output.yml
+    with:
+      from_pages: true
+
   render-preview:
+    needs: [refresh-documents, refresh-test]
+    if: always() && (github.event_name == 'pull_request' || inputs.legacy == true || github.ref_name != 'main' || (needs.refresh-documents.result == 'success' && needs.refresh-test.result == 'success'))
     runs-on: ubuntu-latest
     permissions:
       contents: read
       actions: read
     outputs:
-      expected-refs: ${{ steps.inputs.outputs.expected-refs }}
+      expected-refs: ${{ steps.document-inputs.outputs.expected-refs || steps.inputs.outputs.expected-refs }}
     steps:
       # PRs render their candidate read-only. Publication renders the exact
       # trusted main workflow revision, never a separate renderer pin.
@@ -121,11 +157,26 @@ jobs:
           fetch-depth: 1
           fetch-tags: false
           persist-credentials: false
+      - name: Compose exact document branch inputs
+        if: github.event_name == 'workflow_dispatch' && github.ref_name == 'main' && inputs.legacy != true
+        id: document-inputs
+        env:
+          PYTHONPATH: modules/pages/src
+        shell: bash
+        run: |
+          set -euo pipefail
+          refs="$(python -m forge_dev_tools.pages.doc_compose --root . --out build/site --repository "$GITHUB_REPOSITORY")"
+          echo "expected-refs=$refs" >> "$GITHUB_OUTPUT"
+          if git ls-remote --exit-code --heads origin refs/heads/gh-pages >/dev/null; then
+            git fetch --depth=1 --no-tags origin +refs/heads/gh-pages:refs/remotes/origin/gh-pages
+          fi
       - name: Fetch exact Pages inputs
+        if: github.event_name != 'workflow_dispatch' || github.ref_name != 'main' || inputs.legacy == true
         env:
           PYTHONPATH: modules/pages/src
         run: python -m forge_dev_tools.pages.prepare_checkout --repo .
       - name: Capture source and evidence identities
+        if: github.event_name != 'workflow_dispatch' || github.ref_name != 'main' || inputs.legacy == true
         id: inputs
         run: |
           python - <<'PY'
@@ -143,6 +194,8 @@ jobs:
           print(json.dumps(refs, indent=2))
           PY
       - uses: ./.github/actions/render-pages
+        with:
+          document-inputs: ${{ steps.document-inputs.outcome == 'success' }}
       - uses: actions/upload-artifact@v4
         with:
           name: pages-preview

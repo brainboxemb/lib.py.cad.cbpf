@@ -90,6 +90,8 @@ def compose_documents(
     if output.exists() or output.is_symlink():
         raise ValueError("Pages destination must not exist")
     reader = GitSource(repo)
+    if reader.revision("HEAD") != expected["main"]:
+        raise RuntimeError("Document composition requires current trusted main")
     output.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(
         prefix=".doc-compose-", dir=output.parent
