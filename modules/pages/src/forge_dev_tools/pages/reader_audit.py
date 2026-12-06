@@ -68,6 +68,58 @@ def audit_readers(
         )
 
 
+def audit_navigation(public: Path, base_path: str, lane: str) -> None:
+    """Check direct menu destinations and the actual document hierarchy."""
+    destinations = (
+        ("api/", "API Reference"),
+        ("cheatsheet/", "Cheatsheet"),
+    )
+    pages = [public / route / "index.html" for route, _ in destinations]
+    if not any(page.is_file() for page in pages):
+        return  # A lane without a qualified modeling reference.
+    if not all(page.is_file() for page in pages):
+        raise ValueError("Missing API Reference or Cheatsheet")
+    landing = _read(public / "index.html")
+    if [(href, title) for href, title, _ in landing.cards[:2]] != [
+        (route, title + " →") for route, title in destinations
+    ]:
+        raise ValueError("API Reference and Cheatsheet must be the first landing cards")
+    expected = {(base_path + route, title) for route, title in destinations}
+    root_title = "Stable" if lane == "main" else "Development"
+    root = [(base_path, root_title)]
+    trails = (
+        ("api/", root, "API Reference"),
+        ("cheatsheet/", root, "Cheatsheet"),
+        (
+            "api/primitives3d/",
+            root + [(base_path + "api/", "API Reference")],
+            "Primitives 3D",
+        ),
+        (
+            "specifications/primitives3d/box/",
+            root
+            + [
+                (base_path + "specifications/", "Specifications"),
+                (base_path + "specifications/primitives3d/", "Primitives 3D"),
+            ],
+            "Box",
+        ),
+    )
+    readers = [(public / "index.html", landing)]
+    for route, ancestors, current in trails:
+        path = public / route / "index.html"
+        if not path.is_file():
+            continue
+        reader = _read(path)
+        readers.append((path, reader))
+        if reader.breadcrumb_links != ancestors or reader.breadcrumb_current != current:
+            raise ValueError(f"Incorrect breadcrumb hierarchy: {path}")
+    for path, reader in readers:
+        actual = {(urlsplit(href).path, title) for href, title in reader.navbar_links}
+        if not expected.issubset(actual):
+            raise ValueError(f"Missing direct reference navigation: {path}")
+
+
 def expected_matrix(
     data: dict[str, Any],
 ) -> list[tuple[str, tuple[str, ...], tuple[str, ...]]]:
@@ -157,6 +209,14 @@ class _Reader(HTMLParser):
         self.h1_count = 0
         self.rows: list[tuple[str, tuple[str, ...], tuple[str, ...]]] = []
         self.cards: list[tuple[str, str, str]] = []
+        self.navbar_links: list[tuple[str, str]] = []
+        self.breadcrumb_links: list[tuple[str, str]] = []
+        self.breadcrumb_current: str | None = None
+        self._navbar_seen = False
+        self._active_links: list[tuple[str, str]] | None = None
+        self._nav_href: str | None = None
+        self._nav_parts: list[str] = []
+        self._current_crumb = False
         self._row: str | None = None
         self._cells: list[str] = []
         self._links: list[str] = []
@@ -167,6 +227,22 @@ class _Reader(HTMLParser):
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         values = dict(attrs)
+        if tag == "nav":
+            if not self._navbar_seen:
+                self._navbar_seen = True
+                self._active_links = self.navbar_links
+            elif values.get("aria-label") == "Breadcrumb":
+                self._active_links = self.breadcrumb_links
+        if self._active_links is not None and tag == "a":
+            self._nav_href = values.get("href")
+            self._nav_parts = []
+        if (
+            self._active_links is self.breadcrumb_links
+            and tag == "li"
+            and values.get("aria-current") == "page"
+        ):
+            self._current_crumb = True
+            self._nav_parts = []
         if tag == "h1":
             self.h1_count += 1
         if identifier := values.get("id"):
@@ -187,6 +263,14 @@ class _Reader(HTMLParser):
             self._span = []
 
     def handle_endtag(self, tag: str) -> None:
+        if self._active_links is not None and tag == "a" and self._nav_href is not None:
+            self._active_links.append((self._nav_href, _text(self._nav_parts)))
+            self._nav_href = None
+        if self._current_crumb and tag == "li":
+            self.breadcrumb_current = _text(self._nav_parts)
+            self._current_crumb = False
+        if tag == "nav":
+            self._active_links = None
         if self._row is not None:
             if tag == "td" and self._cell is not None:
                 self._cells.append(_text(self._cell))
@@ -205,6 +289,8 @@ class _Reader(HTMLParser):
                 self._card = None
 
     def handle_data(self, data: str) -> None:
+        if self._nav_href is not None or self._current_crumb:
+            self._nav_parts.append(data)
         if self._cell is not None:
             self._cell.append(data)
         if self._span is not None:

@@ -1,6 +1,13 @@
 """Verify independent reader expectations without executing Hugo or CAD."""
 
-from forge_dev_tools.pages.reader_audit import _Reader, expected_guide, expected_matrix
+import pytest
+
+from forge_dev_tools.pages.reader_audit import (
+    _Reader,
+    audit_navigation,
+    expected_guide,
+    expected_matrix,
+)
 
 
 def _data() -> dict:
@@ -86,3 +93,68 @@ def test_reader_parses_exact_cells_and_cards() -> None:
         ("VER-BOX", ("VER-BOX", "Box", "failed: 1"), ("../box/#ver-box",))
     ]
     assert reader.cards == [("../specifications/box/", "Make a box →", "A simple box.")]
+
+
+def test_rendered_reference_navigation(tmp_path):
+    base = "/cbpf/dev/"
+    nav = (
+        '<nav><a href="/cbpf/dev/api/">API Reference</a>'
+        '<a href="/cbpf/dev/cheatsheet/">Cheatsheet</a></nav>'
+    )
+    cards = (
+        '<a class="forge-route" href="api/">'
+        "<span>API Reference →</span><span>Details.</span></a>"
+        '<a class="forge-route" href="cheatsheet/">'
+        "<span>Cheatsheet →</span><span>Syntax.</span></a>"
+    )
+    landing = tmp_path / "index.html"
+    landing.write_text(nav + cards, encoding="utf-8")
+    root = [(base, "Development")]
+    trails = (
+        ("api", root, "API Reference"),
+        ("cheatsheet", root, "Cheatsheet"),
+        (
+            "api/primitives3d",
+            root + [(base + "api/", "API Reference")],
+            "Primitives 3D",
+        ),
+        (
+            "specifications/primitives3d/box",
+            root
+            + [
+                (base + "specifications/", "Specifications"),
+                (base + "specifications/primitives3d/", "Primitives 3D"),
+            ],
+            "Box",
+        ),
+    )
+    for route, ancestors, title in trails:
+        page = tmp_path / route / "index.html"
+        page.parent.mkdir(parents=True, exist_ok=True)
+        page.write_text(nav + _breadcrumb(ancestors, title), encoding="utf-8")
+    audit_navigation(tmp_path, base, "dev")
+
+    landing.write_text(nav + cards.replace("API Reference →", "Look up a signature →"))
+    with pytest.raises(ValueError, match="first landing cards"):
+        audit_navigation(tmp_path, base, "dev")
+
+    landing.write_text(nav + cards, encoding="utf-8")
+    api = tmp_path / "api/index.html"
+    correct = api.read_text()
+    api.write_text(correct.replace(nav, nav.replace("/dev/", "/")))
+    with pytest.raises(ValueError, match="Missing direct reference navigation"):
+        audit_navigation(tmp_path, base, "dev")
+
+    api.write_text(correct)
+    box = tmp_path / "specifications/primitives3d/box/index.html"
+    box.write_text(nav + _breadcrumb(root, "Box"), encoding="utf-8")
+    with pytest.raises(ValueError, match="Incorrect breadcrumb hierarchy"):
+        audit_navigation(tmp_path, base, "dev")
+
+
+def _breadcrumb(ancestors, title):
+    links = "".join(f'<li><a href="{href}">{name}</a></li>' for href, name in ancestors)
+    return (
+        f'<nav aria-label="Breadcrumb"><ol>{links}'
+        f'<li aria-current="page">{title}</li></ol></nav>'
+    )

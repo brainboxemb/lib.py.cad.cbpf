@@ -1057,19 +1057,18 @@ def _modeling_pages(
 def _reader_routes(
     *, walkthroughs: bool, authoring: bool, specifications: bool
 ) -> list[str]:
-    """Route readers by intent, not the directory layout of the sources."""
+    """Expose the reference and cheatsheet before optional documentation."""
     routes = [
-        ("cheatsheet/", "Find an operation", "Browse the compact syntax and examples."),
-        ("api/", "Look up a signature", "Exact parameters, types, defaults and usage."),
+        ("api/", "API Reference", "Exact parameters, types, defaults and usage."),
+        ("cheatsheet/", "Cheatsheet", "Browse the compact syntax and examples."),
     ]
     if walkthroughs:
-        routes.insert(
-            0,
+        routes.append(
             (
                 "modeling-guide/",
                 "Learn by example",
                 "Start with a practical modeling task.",
-            ),
+            )
         )
     if specifications:
         routes.extend(
@@ -1094,7 +1093,7 @@ def _reader_routes(
                 "Read the modeling rules for this published revision.",
             )
         )
-    lines = ["## What do you want to do?", "", "{{< forge-routes >}}", ""]
+    lines = ["## Documentation", "", "{{< forge-routes >}}", ""]
     for route in routes:
         args = " ".join(json.dumps(value, ensure_ascii=False) for value in route)
         lines.extend([f"{{{{< forge-route {args} >}}}}", ""])
