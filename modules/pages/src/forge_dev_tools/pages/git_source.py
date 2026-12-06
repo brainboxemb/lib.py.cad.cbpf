@@ -130,3 +130,9 @@ class GitSource:
             text=True,
             encoding="utf-8",
         )
+
+    def read_bytes(self, revision: str, path: str) -> bytes:
+        """Read exact blob bytes without platform newline translation."""
+        return subprocess.check_output(
+            ["git", "show", f"{revision}:{path}"], cwd=self._root
+        )

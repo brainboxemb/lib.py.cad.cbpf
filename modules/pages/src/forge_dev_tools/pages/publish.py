@@ -9,6 +9,8 @@ import tempfile
 from pathlib import Path
 from time import perf_counter
 
+from forge_dev_tools.pages.doc_compose import REFS as _DOCUMENT_REFS
+
 _INPUT_REFS = ("main", "dev", "build/main", "build/dev", "build/pr")
 
 
@@ -132,12 +134,18 @@ def _local_refs(repo: Path) -> dict[str, str]:
 
 
 def _validate_refs(expected: dict[str, str]) -> None:
-    if not isinstance(expected, dict) or set(expected) != set(_INPUT_REFS):
-        raise ValueError("Invalid Pages input refs: expected all five branch names")
+    if not isinstance(expected, dict) or set(expected) not in (
+        set(_INPUT_REFS),
+        set(_DOCUMENT_REFS),
+    ):
+        raise ValueError("Invalid Pages input refs: expected a complete input set")
+    required = {"main", "dev"}
+    if set(expected) == set(_DOCUMENT_REFS):
+        required.update(("build/test", "doc/main", "doc/dev", "doc/test"))
     for ref, sha in expected.items():
         if not isinstance(sha, str) or (
             not re.fullmatch(r"[0-9a-f]{40}", sha)
-            and not (sha == "" and ref not in ("main", "dev"))
+            and not (sha == "" and ref not in required)
         ):
             raise ValueError(f"Invalid Pages input identity: {ref}")
 

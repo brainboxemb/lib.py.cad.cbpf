@@ -1,5 +1,6 @@
 import io
 import json
+import os
 import subprocess
 import zipfile
 from pathlib import Path
@@ -155,6 +156,296 @@ def test_main_reports_successful_evidence_change(monkeypatch, tmp_path, changed)
     main()
     expected = "true" if changed else "false"
     assert output.read_text(encoding="utf-8") == f"previous=value\nchanged={expected}\n"
+
+
+def test_atomic_test_slot_bootstrap_refresh_release(monkeypatch, tmp_path: Path):
+    origin, root, output, publisher = _slot(tmp_path)
+    claim = {"status": "published", "pr": 7, "merge_sha": SHA}
+    monkeypatch.setattr(publisher, "claim", lambda: claim)
+    (output / "owner.json").write_text(json.dumps(claim))
+    (output / "old.json").write_text("candidate result")
+
+    # Existing build/pr is the compatibility ancestor.
+    assert publisher.replace(output, claim)
+    legacy = _git(origin, "rev-parse", "build/pr")
+    assert publisher.replace(output, claim, project=_project)
+    assert _git(origin, "rev-parse", "build/test") == legacy
+    assert _git(origin, "rev-parse", "build/pr") == legacy
+    first_doc = _git(origin, "rev-parse", "doc/test")
+    assert _doc_identity(origin) == legacy
+    assert not publisher.replace(output, claim, project=_project)
+    assert _git(origin, "rev-parse", "doc/test") == first_doc
+
+    # Release the claim: remove all stale evidence and replace both lanes.
+    claim = {"status": "unclaimed", "claims": []}
+    (output / "old.json").unlink()
+    (output / "owner.json").write_text(json.dumps(claim))
+    assert publisher.replace(output, claim, project=_project)
+    build = _git(origin, "rev-parse", "build/test")
+    assert build != legacy
+    assert _git(origin, "rev-parse", "build/pr") == build
+    assert _git(origin, "rev-parse", "build/test^") == legacy
+    assert _git(origin, "rev-parse", "doc/test^") == first_doc
+    assert _doc_identity(origin) == build
+    assert _git(origin, "ls-tree", "--name-only", "build/test") == "owner.json"
+    assert json.loads(_git(origin, "show", "build/test:owner.json")) == claim
+    assert _git(root, "rev-parse", "HEAD") == _git(origin, "rev-parse", "main")
+    for lane in ("main", "dev"):
+        assert _git(origin, "show", f"build/{lane}:source.txt") == "source"
+
+
+def test_atomic_test_slot_rejects_projection_failure_and_claim_loss(
+    monkeypatch, tmp_path: Path
+):
+    origin, _, output, publisher = _slot(tmp_path)
+    claim = {"status": "waiting", "pr": 7}
+    monkeypatch.setattr(publisher, "claim", lambda: claim)
+    (output / "owner.json").write_text(json.dumps(claim))
+    assert publisher.replace(output, claim, project=_project)
+    before = _slot_refs(origin)
+    (output / "owner.json").write_text("new candidate")
+
+    def fail(_evidence, _projection):
+        raise ValueError("projection failed")
+
+    with pytest.raises(ValueError, match="projection failed"):
+        publisher.replace(output, claim, project=fail)
+    assert _slot_refs(origin) == before
+
+    def lost(evidence, projection):
+        _project(evidence, projection)
+        monkeypatch.setattr(publisher, "claim", lambda: {"status": "conflict"})
+
+    with pytest.raises(RuntimeError, match="claim changed"):
+        publisher.replace(output, claim, project=lost)
+    assert _slot_refs(origin) == before
+
+
+def test_atomic_test_slot_rejects_moved_and_divergent_tips(monkeypatch, tmp_path):
+    origin, _, output, publisher = _slot(tmp_path)
+    claim = {"status": "waiting", "pr": 7}
+    monkeypatch.setattr(publisher, "claim", lambda: claim)
+    (output / "owner.json").write_text(json.dumps(claim))
+    assert publisher.replace(output, claim, project=_project)
+    before = _slot_refs(origin)
+    (output / "owner.json").write_text("updated")
+
+    def moved(evidence, projection):
+        _project(evidence, projection)
+        _git(origin, "update-ref", "refs/heads/doc/test", "main")
+
+    with pytest.raises(RuntimeError, match="target moved"):
+        publisher.replace(output, claim, project=moved)
+    assert _slot_refs(origin)[:2] == before[:2]
+    _git(origin, "update-ref", "refs/heads/build/pr", "main")
+    diverged = _slot_refs(origin)
+    with pytest.raises(RuntimeError, match="tips diverged"):
+        publisher.replace(output, claim, project=_project)
+    assert _slot_refs(origin) == diverged
+
+
+def test_atomic_test_slot_rejects_all_refs_if_doc_push_denied(monkeypatch, tmp_path):
+    origin, _, output, publisher = _slot(tmp_path)
+    claim = {"status": "waiting", "pr": 7}
+    monkeypatch.setattr(publisher, "claim", lambda: claim)
+    (output / "owner.json").write_text(json.dumps(claim))
+    assert publisher.replace(output, claim, project=_project)
+    before = _slot_refs(origin)
+    (output / "owner.json").write_text("updated")
+    hook = origin / "hooks/update"
+    hook.write_text('#!/bin/sh\n[ "$1" != "refs/heads/doc/test" ]\n')
+    hook.chmod(0o755)
+    with pytest.raises(subprocess.CalledProcessError):
+        publisher.replace(output, claim, project=_project)
+    assert _slot_refs(origin) == before
+
+
+def test_atomic_replacement_does_not_fetch_removed_evidence_blob(
+    monkeypatch, tmp_path: Path
+):
+    origin, _, output, publisher = _slot(tmp_path)
+    _git(origin, "config", "uploadpack.allowFilter", "true")
+    claim = {"status": "published", "pr": 7}
+    monkeypatch.setattr(publisher, "claim", lambda: claim)
+    (output / "owner.json").write_text(json.dumps(claim))
+    (output / "old.json").write_text("unique removed native evidence")
+    assert publisher.replace(output, claim, project=_project)
+    old = _git(origin, "rev-parse", "build/test:old.json")
+    fresh = tmp_path / "fresh"
+    _git(
+        tmp_path,
+        "clone",
+        "--depth=1",
+        "--single-branch",
+        "-b",
+        "main",
+        origin.as_uri(),
+        str(fresh),
+    )
+    publisher = PROutput(REPO, fresh)
+    monkeypatch.setattr(publisher, "claim", lambda: claim)
+    (output / "old.json").unlink()
+    (output / "owner.json").write_text("new result")
+    assert publisher.replace(output, claim, project=_project)
+    assert _git(origin, "ls-tree", "--name-only", "build/test") == "owner.json"
+    assert _doc_identity(origin) == _git(origin, "rev-parse", "build/test")
+    missing = subprocess.run(
+        ["git", "cat-file", "-e", old],
+        cwd=fresh,
+        env={**os.environ, "GIT_NO_LAZY_FETCH": "1"},
+        capture_output=True,
+        check=False,
+    )
+    assert missing.returncode != 0, "Previous evidence blob was downloaded"
+
+
+def test_actual_test_projection_preserves_owner_source_and_stale_base(
+    monkeypatch, tmp_path: Path
+):
+    origin, root, output, publisher = _slot(tmp_path)
+    main_sha = _git(root, "rev-parse", "HEAD")
+    _git(root, "switch", "-c", "candidate")
+    (root / "README.md").write_text("exact candidate source")
+    (root / "step.txt").write_text("step0107\n")
+    _git(root, "add", ".")
+    _git(root, "commit", "-m", "candidate")
+    candidate = _git(root, "rev-parse", "HEAD")
+    _git(root, "push", "origin", "HEAD:dev")
+    _git(root, "switch", "main")
+    claim = {
+        "status": "claimed",
+        "pr": 7,
+        "head_sha": candidate,
+        "merge_sha": candidate,
+        "base": "dev",
+        "base_sha": main_sha,
+    }
+    owner = {**claim, "status": "published", "run_id": 1, "conclusion": "success"}
+    (output / "owner.json").write_text(json.dumps(owner))
+    step = output / "step0107"
+    step.mkdir()
+    (step / "manifest.json").write_text(
+        json.dumps({"source_sha": candidate, "result": "passed"})
+    )
+    monkeypatch.setattr(publisher, "claim", lambda: claim)
+    assert publisher.replace(output, claim, project=publisher._project)
+    build = _git(origin, "rev-parse", "build/test")
+    manifest = json.loads(_git(origin, "show", "doc/test:manifest.json"))
+    assert manifest["inputs"] == {
+        "build/test": build,
+        "dev": candidate,
+        "renderer": main_sha,
+    }
+    assert manifest["owner"] == owner
+    assert manifest["source_available"] is True
+    assert _git(origin, "show", "doc/test:source/README.md") == "exact candidate source"
+    page = _git(origin, "show", "doc/test:content/pr/_index.md")
+    assert build in page
+    assert "Stale: the target branch has changed" in page
+    assert "Candidate evidence only" in page
+    assert _git(origin, "rev-parse", "build/pr") == build
+    assert not publisher.replace(output, claim, project=publisher._project)
+
+    # The current base tip must remain unchanged after projection, even if
+    # a cached claim API response still describes the old base.
+    before = _slot_refs(origin)
+
+    def moved(evidence, projection):
+        guards = publisher._project(evidence, projection)
+        _git(origin, "update-ref", "refs/heads/dev", main_sha)
+        return guards
+
+    with pytest.raises(RuntimeError, match="source or renderer moved"):
+        publisher.replace(output, claim, project=moved)
+    assert _slot_refs(origin) == before
+
+    # Release through the actual public publisher, not a synthetic callback.
+    claim = {"status": "unclaimed", "claims": []}
+    assert publisher.publish(documentation=True)
+    build = _git(origin, "rev-parse", "build/test")
+    manifest = json.loads(_git(origin, "show", "doc/test:manifest.json"))
+    assert manifest["owner"] == claim
+    assert manifest["source_available"] is False
+    assert manifest["inputs"] == {"build/test": build, "renderer": main_sha}
+    assert "unclaimed" in _git(origin, "show", "doc/test:content/pr/_index.md")
+    assert "source" not in _git(origin, "ls-tree", "--name-only", "doc/test")
+    assert _git(origin, "ls-tree", "--name-only", "build/test") == "owner.json"
+
+
+def test_real_three_lane_projection_composes_existing_pages_inputs(
+    monkeypatch, tmp_path: Path
+):
+    from forge_dev_tools.pages.doc_compose import compose_documents, prepare_documents
+    from forge_dev_tools.pages.doc_projection import project_lane
+    from forge_dev_tools.pages.generator import SiteGenerator
+    from forge_dev_tools.pages.git_source import GitSource
+
+    origin, root, _, publisher = _slot(tmp_path)
+    _git(root, "push", "origin", "HEAD:dev")
+    for ref in ("main", "dev", "build/main", "build/dev"):
+        _git(root, "fetch", "origin", f"+refs/heads/{ref}:refs/remotes/origin/{ref}")
+    claim = {"status": "unclaimed", "claims": []}
+    monkeypatch.setattr(publisher, "claim", lambda: claim)
+    assert publisher.publish(documentation=True)
+    reader = GitSource(root)
+    for lane in ("main", "dev"):
+        projection = tmp_path / f"doc-{lane}"
+        project_lane(reader, REPO, lane, projection)
+        commit = publisher._stage(projection, None, f"doc {lane}")
+        _git(root, "push", "origin", f"{commit}:refs/heads/doc/{lane}")
+    expected = prepare_documents(root)
+    composed = tmp_path / "composed"
+    compose_documents(root, REPO, expected, composed)
+
+    _git(root, "fetch", "origin", "+refs/heads/build/pr:refs/remotes/origin/build/pr")
+    combined = tmp_path / "combined"
+    SiteGenerator(reader, REPO).generate(
+        combined / "content",
+        combined / "history-content",
+        data_root=combined / "data",
+    )
+
+    def files(directory):
+        return {
+            path.relative_to(directory).as_posix(): path.read_bytes()
+            for path in directory.rglob("*")
+            if path.is_file()
+        }
+
+    assert files(composed) == files(combined)
+    assert expected["build/test"] == _git(origin, "rev-parse", "build/pr")
+    assert expected["doc/test"] == _git(origin, "rev-parse", "doc/test")
+
+
+def _slot(tmp_path):
+    origin = tmp_path / "origin.git"
+    root = tmp_path / "source"
+    output = tmp_path / "evidence"
+    _git(tmp_path, "init", "--bare", str(origin))
+    _git(tmp_path, "init", "-b", "main", str(root))
+    _git(root, "config", "user.name", "Test")
+    _git(root, "config", "user.email", "test@example.invalid")
+    (root / "source.txt").write_text("source")
+    _git(root, "add", ".")
+    _git(root, "commit", "-m", "source")
+    _git(root, "remote", "add", "origin", str(origin))
+    _git(root, "push", "origin", "HEAD:main", "HEAD:build/main", "HEAD:build/dev")
+    output.mkdir()
+    return origin, root, output, PROutput(REPO, root)
+
+
+def _project(evidence: str, projection: Path) -> None:
+    (projection / "manifest.json").write_text(json.dumps({"build_sha": evidence}))
+
+
+def _doc_identity(origin: Path) -> str:
+    return json.loads(_git(origin, "show", "doc/test:manifest.json"))["build_sha"]
+
+
+def _slot_refs(origin: Path) -> tuple[str, ...]:
+    return tuple(
+        _git(origin, "rev-parse", ref) for ref in ("build/pr", "build/test", "doc/test")
+    )
 
 
 def _archive(entries: dict[str, str]) -> bytes:

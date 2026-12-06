@@ -4,13 +4,20 @@ import io
 import json
 import os
 import re
-import shutil
 import stat
 import subprocess
 import tempfile
 import zipfile
+from collections.abc import Callable
 from pathlib import Path, PurePosixPath
 from typing import Any
+
+from forge_dev_tools.pages.git_snapshot import (
+    fetch_tips,
+    push_snapshots,
+    remote_refs,
+    stage,
+)
 
 LABEL = "pr-output"
 BRANCH = "build/pr"
@@ -25,7 +32,7 @@ class PROutput:
         self.repository = repository
         self.root = root
 
-    def publish(self) -> bool:
+    def publish(self, *, documentation: bool = False) -> bool:
         """Resolve the live claim and report whether evidence was pushed."""
         claim = self.claim()
         with tempfile.TemporaryDirectory(prefix="forge-pr-") as directory:
@@ -39,7 +46,9 @@ class PROutput:
             )
             if self.claim() != claim:
                 raise RuntimeError("PR claim or tested revision changed; retry.")
-            return self.replace(output, claim)
+            return self.replace(
+                output, claim, project=self._project if documentation else None
+            )
 
     def claim(self) -> dict[str, Any]:
         """Resolve the current exclusive label owner and live merge revision."""
@@ -110,58 +119,98 @@ class PROutput:
             }
         return {"status": "waiting", "conclusion": "unavailable"}
 
-    def replace(self, output: Path, claim: dict[str, Any]) -> bool:
-        """Replace only build/pr; return False for an identical tree."""
-        target = f"refs/heads/{BRANCH}"
-        existing = self._git(self.root, "ls-remote", "--heads", "origin", target)
-        with tempfile.TemporaryDirectory(prefix="forge-pr-publish-") as directory:
-            work = Path(directory) / "work"
-            try:
-                if existing:
-                    self._git(self.root, "fetch", "--no-tags", "origin", target)
-                    self._git(
-                        self.root,
-                        "worktree",
-                        "add",
-                        "--detach",
-                        str(work),
-                        "FETCH_HEAD",
-                    )
-                else:
-                    self._git(
-                        self.root, "worktree", "add", "--detach", str(work), "HEAD"
-                    )
-                    self._git(work, "switch", "--orphan", "pr-output-bootstrap")
-                for child in work.iterdir():
-                    if child.name == ".git":
-                        continue
-                    if child.is_dir():
-                        shutil.rmtree(child)
-                    else:
-                        child.unlink()
-                shutil.copytree(output, work, dirs_exist_ok=True)
-                self._git(work, "config", "user.name", "github-actions[bot]")
-                self._git(
-                    work,
-                    "config",
-                    "user.email",
-                    "41898282+github-actions[bot]@users.noreply.github.com",
+    def replace(
+        self,
+        output: Path,
+        claim: dict[str, Any],
+        *,
+        project: Callable[[str, Path], dict[str, str] | None] | None = None,
+    ) -> bool:
+        """Replace the shared slot, optionally with its atomic doc projection.
+
+        The trusted caller may supply the read-only projection of the staged
+        evidence commit. Until migration, retain the existing build/pr route.
+        """
+        legacy = f"refs/heads/{BRANCH}"
+        test = "refs/heads/build/test"
+        doc = "refs/heads/doc/test"
+        targets = (legacy, test, doc) if project is not None else (legacy,)
+        expected = self._refs(targets)
+        fetch_tips(self.root, expected)
+        parent = expected[legacy]
+        if project is not None:
+            current = expected[test]
+            if current is not None and parent is not None and current != parent:
+                raise RuntimeError("Shared test and compatibility tips diverged.")
+            parent = current or parent
+            if expected[doc] is not None and parent is None:
+                raise RuntimeError("Test documentation has no evidence parent.")
+        evidence = self._stage(output, parent, "build: refresh shared PR output")
+        commits = {legacy: evidence}
+        guards: dict[str, str] = {}
+        if project is not None:
+            commits[test] = evidence
+            with tempfile.TemporaryDirectory(prefix="forge-test-doc-") as directory:
+                projection = Path(directory) / "projection"
+                projection.mkdir()
+                guards = project(evidence, projection) or {}
+                commits[doc] = self._stage(
+                    projection, expected[doc], "docs: refresh shared PR output"
                 )
-                self._git(work, "add", "-A")
-                if not self._git(work, "diff", "--cached", "--name-only"):
-                    return False
-                self._git(work, "commit", "-m", "build: refresh shared PR output")
-                if self.claim() != claim:
-                    raise RuntimeError("PR claim changed before publication.")
-                self._git(work, "push", "origin", f"HEAD:{target}")
-                return True
-            finally:
-                subprocess.run(
-                    ["git", "worktree", "remove", "--force", str(work)],
-                    cwd=self.root,
-                    check=False,
-                    capture_output=True,
-                )
+        if self.claim() != claim:
+            raise RuntimeError("PR claim changed before publication.")
+        if self._refs(targets) != expected:
+            raise RuntimeError("PR output target moved before publication.")
+        if guards and self._refs(tuple(guards)) != guards:
+            raise RuntimeError("Test source or renderer moved before publication.")
+        return push_snapshots(self.root, expected, commits)
+
+    def _project(self, evidence: str, output: Path) -> dict[str, str]:
+        """Run the existing trusted generator against the staged test commit."""
+        from forge_dev_tools.pages.doc_projection import project_test
+        from forge_dev_tools.pages.git_source import GitSource
+
+        reader = GitSource(self.root)
+        owner = json.loads(reader.read(evidence, "owner.json"))
+        names = {"main"}
+        if "base" in owner:
+            base = owner["base"]
+            if base not in {"main", "dev"}:
+                raise ValueError("Invalid test base lane")
+            names.add(base)
+        refs = tuple(f"refs/heads/{name}" for name in sorted(names))
+        observed = self._refs(refs)
+        renderer = reader.revision("HEAD")
+        if renderer is None or observed["refs/heads/main"] != renderer:
+            raise RuntimeError("Test projection requires current trusted main.")
+        if "base" in owner:
+            name = owner["base"]
+            self._git(
+                self.root,
+                "fetch",
+                "--depth=1",
+                "--no-tags",
+                "origin",
+                f"+refs/heads/{name}:refs/remotes/origin/{name}",
+            )
+            if (
+                reader.revision(f"refs/remotes/origin/{name}")
+                != observed[f"refs/heads/{name}"]
+            ):
+                raise RuntimeError("Test base moved during projection fetch.")
+        project_test(reader, self.repository, evidence, output)
+        guards = {}
+        for ref, sha in observed.items():
+            if sha is None:
+                raise RuntimeError(f"Missing test projection input: {ref}")
+            guards[ref] = sha
+        return guards
+
+    def _refs(self, targets: tuple[str, ...]) -> dict[str, str | None]:
+        return remote_refs(self.root, targets)
+
+    def _stage(self, output: Path, parent: str | None, message: str) -> str:
+        return stage(self.root, output, parent, message)
 
     def _merge_ref(self, number: int) -> str:
         value = self._git(self.root, "ls-remote", "origin", f"refs/pull/{number}/merge")
@@ -247,7 +296,12 @@ def extract_evidence(archive: bytes, output: Path, source: str) -> None:
 
 def main() -> None:
     """Run from the trusted default-branch workflow."""
-    changed = PROutput(os.environ["GITHUB_REPOSITORY"], Path.cwd()).publish()
+    publisher = PROutput(os.environ["GITHUB_REPOSITORY"], Path.cwd())
+    changed = (
+        publisher.publish(documentation=True)
+        if os.environ.get("FORGE_DOCUMENT_TEST_SLOT") == "1"
+        else publisher.publish()
+    )
     result = "true" if changed else "false"
     print(f"PR evidence changed: {result}")
     if output := os.environ.get("GITHUB_OUTPUT"):

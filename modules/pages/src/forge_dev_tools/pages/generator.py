@@ -38,16 +38,37 @@ class SiteGenerator:
         """Generate current and independent per-lane history content roots."""
         history = history if history is not None else output.parent / "history-content"
         if data_root is not None:
-            for lane in ("main", "dev", "candidate"):
-                write_modeling_data(data_root, lane, {})
-            for lane in ("dev", "candidate"):
-                write_developer_data(data_root, lane, {})
-        for lane, folder in (("main", output), ("dev", output / "dev")):
-            self._lane(lane, folder, history / lane, data_root=data_root)
-        self._pr_lane(output / "pr")
+            write_modeling_data(data_root, "candidate", {})
+            write_developer_data(data_root, "candidate", {})
+        for lane in ("main", "dev", "test"):
+            self.generate_lane(lane, output, history, data_root=data_root)
 
-    def _pr_lane(self, folder: Path) -> None:
-        build = self._source.revision("refs/remotes/origin/build/pr")
+    def generate_lane(
+        self,
+        lane: str,
+        output: Path,
+        history: Path,
+        *,
+        data_root: Path | None = None,
+        test_build: str | None = None,
+    ) -> None:
+        """Stage a single lane at its normal Pages-relative paths."""
+        if lane == "test":
+            self._pr_lane(output / "pr", build=test_build)
+            return
+        if test_build is not None:
+            raise ValueError("Explicit test evidence is only valid for the test lane")
+        if lane not in {"main", "dev"}:
+            raise ValueError(f"Unknown documentation lane: {lane}")
+        if data_root is not None:
+            write_modeling_data(data_root, lane, {})
+            if lane == "dev":
+                write_developer_data(data_root, lane, {})
+        folder = output if lane == "main" else output / lane
+        self._lane(lane, folder, history / lane, data_root=data_root)
+
+    def _pr_lane(self, folder: Path, *, build: str | None = None) -> None:
+        build = build or self._source.revision("refs/remotes/origin/build/pr")
         evidence = set(self._source.files(build)) if build else set()
         lines = [
             "# Shared PR preview",

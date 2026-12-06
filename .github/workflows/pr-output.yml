@@ -7,6 +7,11 @@ on:
   pull_request_target:
     types: [labeled, unlabeled, closed, reopened, synchronize]
   workflow_dispatch:
+  workflow_call:
+    inputs:
+      from_pages:
+        type: boolean
+        required: true
 
 permissions:
   contents: read
@@ -28,20 +33,20 @@ jobs:
         with:
           ref: main
           fetch-depth: 1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install trusted projection dependencies
+        run: python -m pip install ./modules/{common,verification,documentation,archive,pages}
       - name: Publish current claim
         id: claim
         env:
           GH_TOKEN: ${{ github.token }}
-        run: |
-          if [[ -d modules/pages ]]; then
-            export PYTHONPATH=modules/common/src:modules/pages/src
-          else
-            export PYTHONPATH=tools/src
-          fi
-          python -m forge_dev_tools.pr_output
+          FORGE_DOCUMENT_TEST_SLOT: "1"
+        run: python -m forge_dev_tools.pr_output
       - name: Request independent Pages refresh
         # A manual dispatch or rerun can recover a previously failed dispatch.
-        if: steps.claim.outputs.changed == 'true' || github.event_name == 'workflow_dispatch' || github.run_attempt != '1'
+        if: inputs.from_pages != true && (steps.claim.outputs.changed == 'true' || github.event_name == 'workflow_dispatch' || github.run_attempt != '1')
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh workflow run pages.yml --ref main --repo "$GITHUB_REPOSITORY"

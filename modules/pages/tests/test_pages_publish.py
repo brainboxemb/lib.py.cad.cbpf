@@ -147,5 +147,44 @@ def test_publication_does_not_fetch_replaced_old_blobs(tmp_path: Path) -> None:
     assert missing.returncode != 0, "Previous site blob was downloaded"
 
 
+def test_document_inputs_require_all_refs_and_reject_moved_document_tip(tmp_path):
+    origin = tmp_path / "origin.git"
+    repo = tmp_path / "source"
+    site = tmp_path / "rendered"
+    _git(tmp_path, "init", "--bare", str(origin))
+    _git(tmp_path, "init", "-b", "main", str(repo))
+    _git(repo, "config", "user.name", "Test")
+    _git(repo, "config", "user.email", "test@example.invalid")
+    (repo / "source.txt").write_text("source")
+    _git(repo, "add", ".")
+    _git(repo, "commit", "-m", "source")
+    _git(repo, "remote", "add", "origin", str(origin))
+    required = ("main", "dev", "build/test", "doc/main", "doc/dev", "doc/test")
+    _git(repo, "push", "origin", *(f"HEAD:{name}" for name in required))
+    refs = {name: _git(origin, "rev-parse", name) for name in required}
+    refs.update({"build/main": "", "build/dev": ""})
+    for page in ("index.html", "dev/index.html", "pr/index.html"):
+        destination = site / page
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        destination.write_text(page)
+    publish(repo, site, refs)
+    before = _git(origin, "rev-parse", "gh-pages")
+    with pytest.raises(ValueError, match="input refs"):
+        publish(repo, site, {k: v for k, v in refs.items() if k != "doc/test"})
+    for name in ("doc/main", "doc/dev", "doc/test", "build/test"):
+        with pytest.raises(ValueError, match="input identity"):
+            publish(repo, site, {**refs, name: ""})
+    (repo / "source.txt").write_text("next projection")
+    _git(repo, "commit", "-am", "next projection")
+    _git(repo, "push", "origin", "HEAD:doc/dev")
+    with pytest.raises(RuntimeError, match="doc/dev:"):
+        publish(repo, site, refs)
+    assert _git(origin, "rev-parse", "gh-pages") == before
+    _git(repo, "push", "origin", "HEAD:build/test")
+    with pytest.raises(RuntimeError, match="build/test:"):
+        publish(repo, site, {**refs, "doc/dev": _git(origin, "rev-parse", "doc/dev")})
+    assert _git(origin, "rev-parse", "gh-pages") == before
+
+
 def _git(repo: Path, *args: str) -> str:
     return subprocess.check_output(["git", *args], cwd=repo, text=True).strip()
