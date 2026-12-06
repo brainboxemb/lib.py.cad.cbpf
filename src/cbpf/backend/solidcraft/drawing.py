@@ -107,15 +107,15 @@ def create_native_drawing(
             ):
                 raise _invalid("Drawing view contains a different occurrence.")
         for dimension in intent.dimensions:
-            pick = lambda point: _pick(point, occurrence)
             kind: dict[str, Any]
             if dimension.kind in ("linear", "faces"):
                 kind = {dimension.kind: {
-                    "a": pick(dimension.a), "b": pick(dimension.b),
+                    "a": _pick(dimension.a, occurrence),
+                    "b": _pick(dimension.b, occurrence),
                     "direction": dimension.direction,
                 }}
             else:
-                radial = {"edge": pick(dimension.edge)}
+                radial: dict[str, Any] = {"edge": _pick(dimension.edge, occurrence)}
                 if dimension.diameter is not None:
                     radial["diameter"] = dimension.diameter
                 kind = {"radial": radial}
