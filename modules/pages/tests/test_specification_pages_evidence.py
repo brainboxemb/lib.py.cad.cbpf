@@ -153,6 +153,82 @@ def test_specification_input_changes_mark_evidence_stale(tmp_path: Path) -> None
         assert generator._matches_step(STEP, qualified, restored, False)
 
 
+def test_current_catalog_reuses_exact_root_model_reports(
+    tmp_path: Path, monkeypatch
+) -> None:
+    artifacts = _artifacts()
+    path = f"{STEP}/docs/modeling.json"
+    modeling = json.loads(artifacts[path])
+    modeling["operations"][0]["examples"][0]["file"] = "examples/model.py"
+    modeling["operations"][0]["examples"][0].setdefault("expected", {})["drawings"] = [
+        {"name": "SamplePlate"},
+        {"name": "MissingDrawing"},
+    ]
+    artifacts[path] = json.dumps(modeling)
+    prefix = f"{STEP}/examples/single_box/"
+    geometry = {"result": "passed", "observed": {"volume_mm3": 6}}
+    artifacts[prefix + "verification.json"] = json.dumps(geometry)
+    artifacts[prefix + "session.json"] = "{}"
+    artifacts[prefix + "preview.png"] = ""
+    artifacts[prefix + "model.sc"] = ""
+    artifacts[prefix + "SamplePlate.png"] = ""
+    artifacts[prefix + "SamplePlate.pdf"] = ""
+    artifacts[prefix + "Unrelated.png"] = ""
+    artifacts["docs/dhf/requirements/README.md"] = (
+        "| REQ-001 | Public CAD API | S1 | Run without backend. |\n"
+    )
+    reader = GitSource(tmp_path)
+    monkeypatch.setattr(reader, "read", lambda ref, path: artifacts[path])
+    monkeypatch.setattr(reader, "revision", lambda ref: ref)
+    monkeypatch.setattr(
+        reader,
+        "files",
+        lambda ref: ["examples/model.py", "docs/dhf/requirements/README.md"],
+    )
+    generator = SiteGenerator(reader, "owner/repo")
+    data = generator._modeling_data(
+        BUILD, STEP, set(artifacts), head=None, candidate=True, catalog=True
+    )
+    assert data is not None
+    example = data["operations"][0]["examples"][0]
+    assert example["geometry_verification"] == geometry
+    assert example["artifacts"]["Native session trace"].endswith(
+        prefix + "session.json"
+    )
+    assert example["preview"].endswith(prefix + "preview.png")
+    assert len(example["drawing_exports"]) == 1
+    drawing = example["drawing_exports"][0]
+    assert drawing["name"] == "SamplePlate"
+    assert drawing["png"].endswith(prefix + "SamplePlate.png")
+    assert drawing["pdf"].endswith(prefix + "SamplePlate.pdf")
+    assert "json" not in drawing
+    assert example["source_link"].endswith(f"{SOURCE}/examples/model.py")
+    assert data["requirements_source"].endswith("docs/dhf/requirements/README.md")
+    assert data["requirements"]["REQ-001"] == {
+        "title": "Public CAD API",
+        "first_proof": "S1",
+        "criterion": "Run without backend.",
+    }
+    _modeling_pages(
+        tmp_path,
+        data,
+        native_specifications=True,
+        compact_reference=True,
+        example_lane="dev",
+    )
+    api = (tmp_path / "api/features/_index.md").read_text()
+    assert '{{< forge-example-link "dev" "examples/model.py" >}}' in api
+    historical = generator._modeling_data(
+        BUILD, STEP, set(artifacts), head=None, candidate=True
+    )
+    assert historical is not None
+    old = historical["operations"][0]["examples"][0]
+    assert "geometry_verification" not in old
+    assert "Native session trace" not in old.get("artifacts", {})
+    assert "preview" not in old
+    assert "drawing_exports" not in old
+
+
 def _artifacts() -> dict[str, str]:
     header = {"schema": 1, "step": STEP}
     modeling = {
