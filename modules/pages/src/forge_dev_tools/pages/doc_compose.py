@@ -216,7 +216,7 @@ def compose_lane(
         temporary = Path(directory)
         staged = temporary / "projection"
         staged.mkdir()
-        _copy_lane(repo, revision, lane, temporary, staged)
+        _copy_lane(repo, revision, lane, temporary, staged, independent=True)
         if lane == "dev":
             _agent_links(reader, revision, repository, manifest, staged)
         if snapshot_refs(repo, tuple(refs)) != refs:
@@ -311,7 +311,13 @@ def _validate_manifest(
 
 
 def _copy_lane(
-    repo: Path, revision: str, lane: str, temporary: Path, staged: Path
+    repo: Path,
+    revision: str,
+    lane: str,
+    temporary: Path,
+    staged: Path,
+    *,
+    independent: bool = False,
 ) -> None:
     """Archive only published content/data paths, never agent or source trees."""
     roots = set(_git(repo, "ls-tree", "--name-only", revision).splitlines())
@@ -351,7 +357,7 @@ def _copy_lane(
                 raise ValueError(f"Unsafe documentation path: {member.name}")
             if member.isdir():
                 continue
-            if not member.isfile() or not _owned(lane, path):
+            if not member.isfile() or not _owned(lane, path, independent=independent):
                 raise ValueError(f"Unexpected document input in {lane}: {path}")
             target = staged.joinpath(*path.parts)
             if target.exists():
@@ -364,14 +370,15 @@ def _copy_lane(
                 shutil.copyfileobj(source, destination)
 
 
-def _owned(lane: str, path: PurePosixPath) -> bool:
+def _owned(lane: str, path: PurePosixPath, *, independent: bool = False) -> bool:
     parts = path.parts
     if len(parts) < 2:
         return False
     if parts[0] == "content":
         if lane == "main":
-            return parts[1] not in {"dev", "pr", "candidate-specification-preview"}
-        return len(parts) >= 3 and parts[1] == ("dev" if lane == "dev" else "pr")
+            return parts[1] not in {"dev", "pr", "test", "candidate-specification-preview"}
+        allowed = {"dev"} if lane == "dev" else {"pr", "test"} if independent else {"pr"}
+        return len(parts) >= 3 and parts[1] in allowed
     if parts[0] == "history-content":
         return lane != "test" and len(parts) >= 3 and parts[1] == lane
     return (

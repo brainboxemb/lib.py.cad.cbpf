@@ -149,6 +149,7 @@ def project_test(
         output / "content",
         output / "history-content",
         test_build=build,
+        independent=True,
     )
     source_available = False
     if owner["status"] == "published":

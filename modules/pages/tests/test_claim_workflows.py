@@ -38,7 +38,6 @@ def test_claim_notification_wakes_only_the_existing_trusted_publisher() -> None:
     assert set(publisher["on"]) == {
         "workflow_run",
         "workflow_dispatch",
-        "workflow_call",
     }
     assert publisher["on"]["workflow_run"] == {
         "workflows": ["Step qualification", "PR claim change"],
@@ -63,7 +62,7 @@ def test_claim_notification_wakes_only_the_existing_trusted_publisher() -> None:
     assert [step["run"] for step in steps if "run" in step] == [
         "python -m pip install ./modules/{common,verification,documentation,archive,pages}",
         "python -m forge_dev_tools.pr_output",
-        'gh workflow run pages.yml --ref main --repo "$GITHUB_REPOSITORY"',
+        'gh workflow run pages.yml --ref main --repo "$GITHUB_REPOSITORY" -f lane=test',
     ]
     assert all(
         step.get("uses", "").split("@")[0]
@@ -72,4 +71,23 @@ def test_claim_notification_wakes_only_the_existing_trusted_publisher() -> None:
     )
     # No notifier artifact, claimed PR SHA or event-provided command is used
     # to determine what the privileged publisher executes or publishes.
-    assert "inputs.from_pages != true" in steps[-1]["if"]
+    assert "steps.claim.outputs.changed" in steps[-1]["if"]
+
+
+def test_publication_workflow_runs_lane_tools_without_write_authority():
+    workflow = _workflow("pages.yml")
+    assert workflow["on"]["workflow_dispatch"]["inputs"]["lane"]["options"] == [
+        "main",
+        "dev",
+        "test",
+    ]
+    jobs = workflow["jobs"]
+    for name in ("generate-documents", "render-lane"):
+        assert jobs[name]["permissions"] == {"contents": "read"}
+        assert jobs[name]["steps"][0]["with"]["persist-credentials"] == "false"
+    for name in ("publish-documents", "publish-lane"):
+        assert jobs[name]["permissions"]["contents"] == "write"
+        assert jobs[name]["steps"][0]["with"]["ref"] == "${{ github.sha }}"
+        assert "github.ref_name == 'main'" in jobs[name]["if"]
+    assert "refresh-documents" not in jobs
+    assert "refresh-test" not in jobs

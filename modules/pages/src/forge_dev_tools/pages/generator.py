@@ -55,7 +55,7 @@ class SiteGenerator:
     ) -> None:
         """Stage one lane; independent output never reads another source lane."""
         if lane == "test":
-            self._pr_lane(output / "pr", build=test_build)
+            self._pr_lane(output / ("test" if independent else "pr"), build=test_build)
             return
         if test_build is not None:
             raise ValueError("Explicit test evidence is only valid for the test lane")
