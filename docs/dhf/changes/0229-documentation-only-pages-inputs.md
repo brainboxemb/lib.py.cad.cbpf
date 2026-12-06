@@ -31,3 +31,11 @@ remain the only renderer and site publisher. No workflow activation here.
 
 No CAD changes, no new renderer, no production deployment or historical
 snapshot change.
+
+The existing Pages publisher may accept the complete eight-ref document
+input identity set in addition to the complete five-ref legacy set during
+migration. It must not accept a subset or an optional doc/test/build/test.
+Absent stable build refs remain explicit empty strings on the workflow JSON
+boundary. All existing freshness and static artifact checks still run.
+This compatibility is tested locally but no workflow selects the new mode
+until branch activation and reviewed main cutover.
