@@ -102,11 +102,21 @@
       const id = location.hash.slice(1);
       if (!id || records.has(id)) selectRecord(id, true);
     }
-    select.addEventListener("change", () => {
+    function navigateRecord(id) {
       const url = new URL(location.href);
-      url.hash = select.value;
+      url.hash = id;
       if (url.href !== location.href) history.pushState(null, "", url);
-      selectRecord(select.value, true);
+      selectRecord(id, true);
+    }
+    select.addEventListener("change", () => navigateRecord(select.value));
+    relatedPane.addEventListener("click", (event) => {
+      const link = event.target.closest("[data-forge-record-link]");
+      if (!link || event.button !== 0 || event.ctrlKey || event.metaKey ||
+          event.shiftKey || event.altKey) return;
+      const id = link.hash.slice(1);
+      if (!records.has(id)) return;
+      event.preventDefault();
+      navigateRecord(id);
     });
     window.addEventListener("popstate", restoreRecord);
     window.addEventListener("hashchange", restoreRecord);

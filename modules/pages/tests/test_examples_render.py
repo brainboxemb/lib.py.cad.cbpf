@@ -72,6 +72,11 @@ def test_examples_exact_multi_verification_and_workspace(tmp_path: Path) -> None
             assert html.count(f'data-example-verification="{identifier}"') == 1
         assert "SPEC-FIRST" in html and "SPEC-SECOND" in html
         assert "REQ-001" in html and "REQ-002" in html
+        for identifier in ("SPEC-FIRST", "SPEC-SECOND", "BKS-SECOND", "REQ-001", "REQ-002"):
+            assert html.count(f'data-workspace-record="{identifier}"') == 1
+        assert "Exact authored requirement criterion" in html
+        assert "Requirement definition unavailable" in html
+        assert "Unrelated requirement title" not in html
         assert "Published geometry report result" in html
         assert "Volume (mm³)" in html
         assert "test_matching" in html
@@ -132,6 +137,14 @@ def _payload() -> dict:
         "step": "step0111",
         "source_sha": SHA,
         "qualification": "passed",
+        "requirements": {
+            "REQ-001": {
+                "title": "Public CAD API",
+                "first_proof": "S1",
+                "criterion": "Exact authored requirement criterion",
+            },
+            "REQ-999": {"title": "Unrelated requirement title"},
+        },
         "operations": operations,
         "specifications": {
             "families": [

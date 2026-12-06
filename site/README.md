@@ -92,8 +92,9 @@ source where available.
 
 The separate Workspace renders the same records in two independently
 scrollable panes. Its scoped JavaScript adds a persistent keyboard/pointer
-split and model picker. A related-record picker selects an API or VER
-detail within the right pane using a stable URL fragment, leaving the left
+split and model picker. A related-record picker selects an API, VER, SPEC,
+BKS or REQ detail within the right pane using a stable URL fragment. The
+linked requirements are projected from the pinned controlled source, leaving the left
 model and scroll position unchanged. Regular pages, static links and
 small-screen stacking remain usable without JavaScript. Workspace pages are excluded from
 search; they do not replace the ordinary documentation or alter History.
