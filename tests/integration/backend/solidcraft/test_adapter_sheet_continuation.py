@@ -266,9 +266,9 @@ def _verify_optional_sheet_group(backend, query, depth, present, *, folded=True)
         assert flat["bends"] == []
     circles = [shape["circle"] for shape in flat["cutout_shapes"]]
     assert len(circles) == (4 if present else 0)
-    assert {
-        tuple(round(v, 6) for v in circle["center"]) for circle in circles
-    } == ({(-15, 35), (-15, 45), (-5, 35), (-5, 45)} if present else set())
+    assert {tuple(round(v, 6) for v in circle["center"]) for circle in circles} == (
+        {(-15, 35), (-15, 45), (-5, 35), (-5, 45)} if present else set()
+    )
     assert all(circle["radius"] == pytest.approx(2) for circle in circles)
 
 
