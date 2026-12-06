@@ -45,3 +45,12 @@ and exact applied cut pattern are qualified separately.
 
 Non-scope: general sheet Boolean/assembly combinations, new Manufacturing
 API, DXF, unfold/refold, plastic placement, CI or release redesign.
+
+## Acceptance and changed next priority
+
+Accepted 2026-12-06: PR #552, source `6a0d6e2f`, permanent primary
+47667958572 and extended 47668503075 passed. Immutable `snapshot/step0109`
+`2b5ebfea` has the exact accepted tree. [Completion review](../history/reviews/step0109-sheet-cut-pattern.md).
+The 15:34 UTC maintainer decision supersedes the earlier S110 reservation:
+#210 is deferred, not production parity. S110 is now configurable imports,
+approved at 15:48 UTC. Actual Mounting Rail consumer qualification is separate.
