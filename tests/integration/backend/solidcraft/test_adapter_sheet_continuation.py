@@ -5,10 +5,12 @@ import math
 import pytest
 
 from cbpf.ir import ModelIR, ShapeIR
+from cbpf.ir.extrude import ExtrudeIR
 from cbpf.ir.parameter import ParameterIR
 from cbpf.ir.primitives2d.contour import LineSegmentIR
 from cbpf.ir.primitives2d.open_chain import OpenChainIR
 from cbpf.ir.scalar import LiteralIR, scale_scalar
+from cbpf.ir.shape import BodyPatternIR, BooleanIR
 from cbpf.ir.sheet_metal import (
     SheetBaseIR,
     SheetEdgeFlangeIR,
@@ -18,7 +20,7 @@ from cbpf.ir.sheet_metal import (
     SheetPerforateIR,
     SheetRuleIR,
 )
-from cbpf.ir.sketch import Rectangle2DIR, SketchIR
+from cbpf.ir.sketch import Circle2DIR, Rectangle2DIR, SketchIR, StraightSlot2DIR
 from cbpf.shared.geometry import Plane
 
 
@@ -349,6 +351,133 @@ def test_adapter_perforate_saved_edits(native_case, native_session, native_query
         _edit(backend, native_query, "pitch_mm", 10)
         _edit(backend, native_query, "diameter_mm", 5)
         _verify_perforation(backend, native_query, 5, 10, 5, 15)
+
+
+@pytest.mark.verifies("VER-SC-SHEET-CUT-PATTERN-EDIT", id="TEST-SC-SHEET-CUT-PATTERN-EDIT")
+def test_adapter_sheet_cut_pattern_fold_saved_edits(
+    native_case, native_session, native_query
+):
+    """Given: A flat sheet with one repeat unit of two rounds and two slots.
+    When: Cut, pattern, fold, save, reopen and edit count and pitch.
+    Then: The exact sheet rule, closed body and physical openings remain.
+    """
+    output, command = native_case("sheet_cut_pattern_fold_saved_edits")
+    count = ParameterIR("repeat_count", LiteralIR(2), "")
+    pitch = ParameterIR("pitch_mm", LiteralIR(35), "mm")
+    blank = _blank(120)
+    sketch = SketchIR(
+        "Repeat openings",
+        Plane.XY,
+        (
+            Circle2DIR(4, (-15, -48)),
+            StraightSlot2DIR("center_to_center", (-15, -40), (-15, -36), 2),
+            Circle2DIR(4, (-15, -28)),
+            StraightSlot2DIR("center_to_center", (-17, -18), (-13, -18), 2),
+        ),
+        offset=2,
+    )
+    cut = ShapeIR(BooleanIR(blank, ShapeIR(ExtrudeIR(sketch, -4)), "cut"))
+    repeated = ShapeIR(
+        BodyPatternIR(
+            cut,
+            "rectangular",
+            (1, count),
+            (10, pitch),
+            (1, 0, 0),
+            (0, 1, 0),
+            alignment=("start", "start"),
+            reversed=(False, False),
+            source_step=0,
+        )
+    )
+    root = ShapeIR(
+        SheetFoldIR(repeated, ((20, -60), (20, 60)), 90, (-30, 0, 0)),
+        name="Sheet",
+    )
+    design = output / "model.sc"
+    with native_session(output, command) as backend:
+        backend.execute(ModelIR((root,)))
+        commands = [c.to_dict() for c in backend.last_commands]
+        (cut_command,) = [c["params"] for c in commands if c["command"] == "solid.extrude"]
+        (pattern,) = [
+            c["params"] for c in commands if c["command"] == "solid.pattern.rectangular"
+        ]
+        (fold,) = [c["params"] for c in commands if c["command"] == "sheet.fold"]
+        assert cut_command["operation"] == "cut"
+        assert cut_command["targets"] == ["Sheet"]
+        assert len(pattern["features"]) == 1 and "bodies" not in pattern
+        assert pattern["count2"] == "repeat_count"
+        assert pattern["spacing2"] == "pitch_mm"
+        assert fold["body"] == "Sheet"
+        assert not any(c["command"] == "solid.combine" for c in commands)
+        assert not any(c["command"] == "sheet.perforate" for c in commands)
+        _verify_sheet_openings(backend, native_query, 2, 35)
+        backend.save(design)
+    with native_session(output, command, "reopen-session.json") as backend:
+        native_query(backend, "doc.open", {"path": str(design)})
+        _verify_sheet_openings(backend, native_query, 2, 35)
+        for field, value, expected_count, expected_pitch in (
+            ("repeat_count", 3, 3, 35),
+            ("pitch_mm", 36, 3, 36),
+            ("repeat_count", 2, 2, 36),
+            ("pitch_mm", 35, 2, 35),
+        ):
+            edit = native_query(
+                backend, "parameters.change", {"name": field, "expression": value}
+            )
+            assert edit["errors"] == []
+            _verify_sheet_openings(backend, native_query, expected_count, expected_pitch)
+        backend.save(output / "edited.sc")
+
+
+def _verify_sheet_openings(backend, query, count, pitch):
+    # Two circles of radius 2 and two capsule slots, each with a 4 x 2
+    # rectangle and two radius-1 semicircles. All openings are on the
+    # fixed web, clear of the right-hand fold.
+    area = 2 * math.pi * 2**2 + 2 * (4 * 2 + math.pi)
+    (body,) = backend.measure()
+    assert body.name == "Sheet" and body.closed
+    assert body.volume_mm3 == pytest.approx(80 * 120 * 2 - count * area * 2)
+    assert body.minimum == pytest.approx((-40, -60, 0), abs=1e-4)
+    allowance = 3 * math.pi / 2
+    assert body.maximum == pytest.approx(
+        (24 - allowance / 2, 60, 24 - allowance / 2), abs=1e-4
+    )
+    measured = query(backend, "sheet.measure_body", {"body": "Sheet"})
+    assert measured["thickness_mm"] == pytest.approx(2)
+    flat = query(backend, "sheet.flat_pattern", {"body": "Sheet"})
+    assert flat["rule"] == "Sheet Rule"
+    assert flat["thickness"] == pytest.approx(2)
+    assert sorted(flat["flat_size_mm"][:2]) == pytest.approx([80, 120])
+    (bend,) = flat["bends"]
+    assert abs(bend["angle_deg"]) == pytest.approx(90)
+    assert bend["radius"] == pytest.approx(2)
+    assert bend["length"] == pytest.approx(120)
+    assert bend["allowance"] == pytest.approx(allowance)
+    faces = query(backend, "model.faces", {"body": "Sheet"})["faces"]
+    cylinders = [face["cylinder"] for face in faces if face.get("cylinder")]
+    expected = {
+        (x, y + station * pitch, radius)
+        for station in range(count)
+        for x, y, radius in (
+            (-15, -48, 2),
+            (-15, -40, 1),
+            (-15, -36, 1),
+            (-15, -28, 2),
+            (-17, -18, 1),
+            (-13, -18, 1),
+        )
+    }
+    observed = {
+        (
+            round(cyl["origin"][0], 6),
+            round(cyl["origin"][1], 6),
+            round(cyl["radius"], 6),
+        )
+        for cyl in cylinders
+        if cyl["origin"][0] < -5
+    }
+    assert observed == expected
 
 
 def _verify_hem(backend, query, length, gap):

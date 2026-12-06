@@ -29,3 +29,10 @@ specifications:
       not greater than diameter before execution. Require retained body
       inventory, no geometric effects, and one new flat-pattern field with
       exact feature identity and dimensions before recording the transition.
+  - id: BKS-SC-SHEET-CUT-PATTERN
+    realizes: [SPEC-SHEET-CUT-PATTERN]
+    statement: >
+      Reuse the direct native solid.extrude cut and exact observed feature
+      identity for one rectangular feature pattern, then sheet.fold on the
+      same linear receiver. Preserve the existing single-body response gates.
+      Reject unrelated Boolean, detached tool body and whole-body histories.

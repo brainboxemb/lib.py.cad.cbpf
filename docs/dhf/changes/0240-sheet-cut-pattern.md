@@ -6,7 +6,7 @@ numbered DHF review after each completed and archived step.
 Accepted S108 snapshot 8beff013; catalog pin-only full 43 variants passed.
 Production Forge pin 538faa7e999b5b40c111d1a7c105bbceb15c7ce5, original
 MountingRailM8 model in brainboxemb/2026-011-02.cad.solidcraft at
-02cda9b13966053e248c0cd2316a71391618cd5, path
+02cda9b13966053e248c0cd2316a713636918cd5, path
 models/components/mounting_rail_m8/scpf/model.py (see #413 consumer evidence
 for actual source and native trace). Four physical extrude cuts, one
 rectangular pattern of the four observed features, then four folds.
