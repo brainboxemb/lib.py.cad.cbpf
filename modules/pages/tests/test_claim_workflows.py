@@ -114,6 +114,12 @@ def test_pages_prs_keep_current_checks_without_history():
         step for step in render["steps"] if "render-pages" in step.get("uses", "")
     )
     assert action["with"]["current-only"] == "true"
+    fetch = next(
+        step
+        for step in render["steps"]
+        if step.get("name") == "Fetch exact preview inputs"
+    )
+    assert "--current-only" in fetch["run"]
     proof = next(
         step
         for step in render["steps"]

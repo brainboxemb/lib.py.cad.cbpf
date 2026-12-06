@@ -128,7 +128,7 @@ jobs:
       - name: Fetch exact preview inputs
         env:
           PYTHONPATH: modules/pages/src
-        run: python -m forge_dev_tools.pages.prepare_checkout --repo .
+        run: python -m forge_dev_tools.pages.prepare_checkout --repo . --current-only
       - uses: ./.github/actions/render-pages
         with:
           current-only: "true"
