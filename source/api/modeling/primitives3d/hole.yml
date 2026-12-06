@@ -1,0 +1,59 @@
+{
+  "id": "primitives3d.hole",
+  "name": "Hole",
+  "form": "constructor",
+  "summary": "Create a simple blind or through-all hole.",
+  "description": "Create a simple blind or through-all hole. A hole is a target-dependent operation, not a standalone solid. Place the entry and apply using + to the receiving body. Absolute entry must lie on its actual surface. Specify exactly one of each radius/diameter pair. Omit depth and through_all for a through-all hole, or specify through_all=True. A blind hole needs a positive depth.",
+  "usage": [
+    {
+      "description": "Drill the named plate.",
+      "code": "from cbpf import Box, Hole, Vector\n\nmodel = Box(60, 40, 10, name=\"Plate\") + Hole(\n    d=6, direction=Vector(0, 0, -1)\n).at(0, 0, 5)\n"
+    }
+  ],
+  "parameters": [
+    {
+      "name": "d",
+      "type": "Scalar | None",
+      "kind": "keyword-only",
+      "description": "Drill diameter in mm; alternative to r.",
+      "default": null
+    },
+    {
+      "name": "r",
+      "type": "Scalar | None",
+      "kind": "keyword-only",
+      "description": "Drill radius in mm; alternative to d.",
+      "default": null
+    },
+    {
+      "name": "depth",
+      "type": "Scalar | None",
+      "kind": "keyword-only",
+      "description": "Positive blind drill depth in mm.",
+      "default": null
+    },
+    {
+      "name": "through_all",
+      "type": "bool | None",
+      "kind": "keyword-only",
+      "description": "True for through-all. Omit both extent arguments for through-all; False requires a positive depth. Do not combine True with depth.",
+      "default": null
+    },
+    {
+      "name": "direction",
+      "type": "Axis | Vector | None",
+      "kind": "keyword-only",
+      "description": "Optional drilling direction. If omitted, the receiving surface determines the inward direction at execution.",
+      "default": null
+    }
+  ],
+  "returns": "Hole",
+  "return_description": "A hole operation awaiting placement.",
+  "examples": [
+    {
+      "name": "hole_simple",
+      "file": "examples/hole_simple/model.py",
+      "expected_file": "examples/hole_simple/expected-ir.yml"
+    }
+  ]
+}

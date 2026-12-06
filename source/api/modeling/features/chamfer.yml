@@ -1,0 +1,34 @@
+id: features.chamfer
+name: chamfer
+form: method
+summary: Bevel selected edges with native equal or unequal setbacks.
+description: |
+  Uses the same semantic owner-local selection as fillet.
+  distance2 specifies a second adjacent-face setback. The neutral flip
+  intent is retained but SolidCraft 0.50.0 rejects flip=True pending native
+  orientation qualification (#184). Exact edges by default; opt in to native tangent propagation with tangent_chain=True.
+usage:
+  - description: Bevel all vertical edges.
+    code: |
+      from cbpf import Box, Edges
+      model = Box(80, 50, 15).chamfer(1, edges=Edges.VERTICAL)
+  - description: Specify asymmetric setbacks for one cardinal edge.
+    code: |
+      from cbpf import Box, FRONT, LEFT
+      model = Box(80, 50, 15).chamfer(2, distance2=4, edges=FRONT + LEFT)
+parameters:
+  - {name: distance, type: Scalar, description: Positive setback in mm.}
+  - {name: distance2, type: "Scalar | None", kind: keyword-only, default: null, description: Optional second positive setback in mm.}
+  - {name: flip, type: bool, kind: keyword-only, default: false, description: Request reversed setback order; not yet qualified on SolidCraft 0.50.0.}
+  - {name: edges, type: "Edges | Anchor | list[tuple[float, float, float]]", kind: keyword-only, default: Edges.VERTICAL, default_kind: symbol, description: Semantic selection or fixed XYZ picks.}
+  - {name: tangent_chain, type: bool, kind: keyword-only, default: false, description: Include native tangent continuations of selected edges.}
+  - {name: name, type: "str | None", kind: keyword-only, default: null, description: Optional operation name for generated edge selection.}
+returns: Shape
+return_description: One beveled body.
+examples:
+  - name: Vertical edges
+    file: examples/chamfer_vertical/model.py
+    expected_file: examples/chamfer_vertical/expected-ir.yml
+  - name: Asymmetric chamfer
+    file: examples/chamfer_asymmetric/model.py
+    expected_file: examples/chamfer_asymmetric/expected-ir.yml

@@ -1,0 +1,30 @@
+{
+  "id": "components.feature-reference",
+  "name": "feature",
+  "form": "method",
+  "receiver": "child_reference",
+  "summary": "Resolve one exact named cut in the component definition.",
+  "description": "Read-only semantic reference to an exact local history cut. Linked occurrences share the same definition feature.",
+  "usage": [
+    {
+      "description": "Configure a reusable child feature from the final component.",
+      "code": "from cbpf import Box, Component, Cylinder, Parameter, feature\n\nsize_mm = Parameter(\"size_mm\", 80)\nwith Component(\"Assembly\") as model:\n    with Component(\"Coupler\", occurrence_name=\"Left\") as left:\n        body = Box(size_mm, 20, 4)\n        cutter = Cylinder(d=5, h=20)\n        with feature(\"panel_pin\"):\n            body = body - cutter\n    right = left.copy(name=\"Right\")\n    right.at(x=120)\npin = model.child(\"Right\").feature(\"panel_pin\")\nassert pin is not None\nassert left.feature(\"panel_pin\") is not None\nassert right.feature(\"panel_pin\") is not None\nmodel.configure(active=\"Medium\", columns=(size_mm, pin),\n    rows={\"Small\": (60, True), \"Medium\": (80, True), \"Large\": (100, False)})\n"
+    }
+  ],
+  "parameters": [
+    {
+      "name": "name",
+      "type": "str",
+      "description": "Exact local authored feature name."
+    }
+  ],
+  "returns": "Feature",
+  "return_description": "Exact named history reference.",
+  "examples": [
+    {
+      "name": "Configured child definition",
+      "file": "examples/configured_component/model.py",
+      "expected_file": "examples/configured_component/expected-ir.yml"
+    }
+  ]
+}

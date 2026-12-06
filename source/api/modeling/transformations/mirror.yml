@@ -1,0 +1,22 @@
+id: transformations.mirror
+name: mirror
+form: method
+summary: Reflect a shape across a named plane.
+description: |
+  Reflect one body across a plane through its owning component's origin.
+  The source remains in native feature history but not in final geometry.
+  Component and occurrence placements are not reflected.
+usage:
+  - description: Reflect an asymmetric shape across YZ.
+    code: |
+      from cbpf import Box, Cylinder, Plane
+
+      model = (Box(60, 40, 10) - Cylinder(d=8, h=20).move(x=15, y=8)).mirror(Plane.YZ)
+parameters:
+  - {name: plane, type: Plane, description: Owner-local reflection plane., constraint: XY XZ or YZ.}
+returns: Shape
+return_description: The reflected shape with source history preserved.
+examples:
+  - name: Mirror an asymmetric body
+    file: examples/mirror_shape/model.py
+    expected_file: examples/mirror_shape/expected-ir.yml
