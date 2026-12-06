@@ -104,7 +104,9 @@ def _inputs(reader: GitSource, lane: str) -> dict[str, str | None]:
 
 
 def _controlled(path: str) -> bool:
-    return path in {"README.md", "model-authoring.md", "api-bindings.yml", "api-concepts.yml"} or (
+    return path in {
+        "README.md", "model-authoring.md", "api-bindings.yml", "api-concepts.yml"
+    } or (
         path.startswith(("api/", "docs/dhf/"))
         and not path.startswith("docs/dhf/history/")
         and path.endswith((".md", ".yml", ".yaml", ".json"))
@@ -121,7 +123,9 @@ def _copy_text(reader: GitSource, revision: str, path: str, output: Path) -> Non
         raise ValueError(f"Unsafe documentation path: {path}")
     target = output.joinpath(*relative.parts)
     target.parent.mkdir(parents=True, exist_ok=True)
-    target.write_text(reader.read(revision, path), encoding="utf-8")
+    data = reader.read_bytes(revision, path)
+    data.decode("utf-8")  # Documentation inputs must be text, not native binaries.
+    target.write_bytes(data)
 
 
 if __name__ == "__main__":
