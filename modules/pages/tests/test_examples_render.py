@@ -113,7 +113,7 @@ def test_examples_exact_multi_verification_and_workspace(tmp_path: Path) -> None
     assert "data-forge-primary-record" in workspace
     assert 'id="example-api-primitives3d-box"' in workspace
     for html in (normal, workspace):
-        assert '/dev/api/plastic/#features-boss' in html
+        assert "/dev/api/plastic/#features-boss" in html
     assert 'data-workspace-record="VER-SECOND"' in workspace
     assert "data-forge-record-picker" not in normal
     assert "data-forge-primary-picker" not in normal

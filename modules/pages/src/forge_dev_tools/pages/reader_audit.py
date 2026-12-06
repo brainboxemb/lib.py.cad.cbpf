@@ -338,8 +338,7 @@ def audit_examples(
     pages: dict[str, _Reader] = {}
     for operation in data["operations"]:
         category = (
-            material_api_category(operation["id"])
-            or operation["categories"][-1]["id"]
+            material_api_category(operation["id"]) or operation["categories"][-1]["id"]
         )
         if operation["id"] == "primitives2d.move":
             category = "transformations"

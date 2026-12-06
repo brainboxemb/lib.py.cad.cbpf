@@ -1185,9 +1185,7 @@ def _modeling_pages(
         if key in overviews:
             body = overviews[key][1] + "\n\n" + body
         if key == "features" and legacy_features:
-            body += "\n\n## Material-specific features\n\n" + "\n".join(
-                legacy_features
-            )
+            body += "\n\n## Material-specific features\n\n" + "\n".join(legacy_features)
         _page(folder / "api" / key / "_index.md", titles[key], body)
     if legacy_features and "features" not in categories:
         _page(
