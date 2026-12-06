@@ -18,3 +18,8 @@ T07 enforcement and remaining T09/T10 improvements stay open in #374.
 Box specification writing pilot #567 remains separate. S110 history is
 immutable; S111 acceptance requires exact combined qualification and
 permanent evidence/archive through the existing owner merge policy.
+
+Accepted 2026-12-06: #569 at 75fdccac00035dc041c6128b2e07b7be7781937a;
+permanent primary 47679989984 and extended 47680573009 passed.
+Snapshot step0111 575ea086aba4c412cec3821cdd719197708d6bd9 matches accepted
+tree. [Completion review](docs/dhf/history/reviews/step0111-test-infrastructure.md).
