@@ -1,0 +1,75 @@
+"""Verify the checked-in event routing and publication trust boundary."""
+
+from pathlib import Path
+
+import yaml
+
+WORKFLOWS = Path(__file__).resolve().parents[3] / ".github/workflows"
+
+
+def _workflow(name: str) -> dict:
+    # BaseLoader keeps the GitHub Actions key "on" as a string.
+    return yaml.load((WORKFLOWS / name).read_text(), Loader=yaml.BaseLoader)
+
+
+def test_claim_notification_has_no_publication_authority() -> None:
+    signal = _workflow("pr-claim-change.yml")
+    assert signal["name"] == "PR claim change"
+    assert signal["on"] == {
+        "pull_request": {
+            "branches": ["main", "dev"],
+            "types": ["labeled", "unlabeled", "closed", "reopened", "synchronize"],
+        }
+    }
+    assert signal["permissions"] == {}
+    assert set(signal["jobs"]) == {"notify"}
+    job = signal["jobs"]["notify"]
+    assert set(job) == {"runs-on", "timeout-minutes", "steps"}
+    assert job["steps"] == [
+        {
+            "name": "Signal claim reconciliation",
+            "run": 'echo "Reconcile the current shared PR claim on trusted main."',
+        }
+    ]
+
+
+def test_claim_notification_wakes_only_the_existing_trusted_publisher() -> None:
+    publisher = _workflow("pr-output.yml")
+    assert set(publisher["on"]) == {
+        "workflow_run",
+        "workflow_dispatch",
+        "workflow_call",
+    }
+    assert publisher["on"]["workflow_run"] == {
+        "workflows": ["Step qualification", "PR claim change"],
+        "types": ["completed"],
+    }
+    assert publisher["permissions"] == {"contents": "read"}
+    assert publisher["concurrency"]["group"] == "shared-pr-output"
+    assert set(publisher["jobs"]) == {"publish"}
+    job = publisher["jobs"]["publish"]
+    assert job["if"] == (
+        "github.event_name != 'workflow_run' || "
+        "github.event.workflow_run.event == 'pull_request'"
+    )
+    assert job["permissions"] == {
+        "contents": "write",
+        "actions": "write",
+        "pull-requests": "read",
+    }
+    steps = job["steps"]
+    assert steps[0]["uses"].startswith("actions/checkout@")
+    assert steps[0]["with"]["ref"] == "main"
+    assert [step["run"] for step in steps if "run" in step] == [
+        "python -m pip install ./modules/{common,verification,documentation,archive,pages}",
+        "python -m forge_dev_tools.pr_output",
+        'gh workflow run pages.yml --ref main --repo "$GITHUB_REPOSITORY"',
+    ]
+    assert all(
+        step.get("uses", "").split("@")[0]
+        in {"", "actions/checkout", "actions/setup-python"}
+        for step in steps
+    )
+    # No notifier artifact, claimed PR SHA or event-provided command is used
+    # to determine what the privileged publisher executes or publishes.
+    assert "inputs.from_pages != true" in steps[-1]["if"]
