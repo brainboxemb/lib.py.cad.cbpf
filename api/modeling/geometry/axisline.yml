@@ -1,12 +1,12 @@
 id: geometry.axisline
-symbol: forge.AxisLine
+symbol: cbpf.AxisLine
 group: Geometric values
 value_type: dataclass
 description: An owner-local infinite axis through a symbolic point with a fixed Axis or Vector direction.
 usage:
   - description: Revolve around a shifted coplanar axis.
     code: |
-      from forge import Axis, AxisLine, Plane, Rectangle2D, Sketch
+      from cbpf import Axis, AxisLine, Plane, Rectangle2D, Sketch
 
       with Sketch("Turned", plane=Plane.XY, offset=5) as profile:
           Rectangle2D(10, 4).move(x=5, y=2)

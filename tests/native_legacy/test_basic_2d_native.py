@@ -7,7 +7,7 @@ from pathlib import Path
 
 import pytest
 
-from forge import (
+from cbpf import (
     Circle2D,
     Ellipse2D,
     Parameter,
@@ -15,9 +15,9 @@ from forge import (
     RoundedRectangle2D,
     Sketch,
 )
-from forge.backend.solidcraft import SolidCraftBackend
-from forge.forge import Forge
-from forge.ir.model import ModelIR
+from cbpf.backend.solidcraft import SolidCraftBackend
+from cbpf.forge import Forge
+from cbpf.ir.model import ModelIR
 
 
 @pytest.mark.parametrize(

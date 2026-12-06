@@ -1,4 +1,4 @@
-from forge import Plane, Rectangle2D, Sketch
+from cbpf import Plane, Rectangle2D, Sketch
 
 with Sketch(name="Side", plane=Plane.XZ) as sketch:
     Rectangle2D(60, 40)

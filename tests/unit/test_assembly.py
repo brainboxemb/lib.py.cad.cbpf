@@ -4,10 +4,10 @@ from pathlib import Path
 
 import pytest
 
-from forge import ForgeError
-from forge.forge import Forge
+from cbpf import ForgeError
+from cbpf.forge import Forge
 
-PART = """from forge import Assembly, Box, component, assembly
+PART = """from cbpf import Assembly, Box, component, assembly
 
 @component
 class Board:
@@ -177,7 +177,7 @@ def test_imported_assembly_roots_share_native_parameter_binding(monkeypatch, roo
 
 def test_symbolic_relative_alignment_keeps_semantic_paths():
     source = """
-from forge import Anchor, Assembly, Box, Component, Parameter
+from cbpf import Anchor, Assembly, Box, Component, Parameter
 height = Parameter("height_mm", 10)
 with Assembly("Fixture") as model:
     with Assembly("BaseGroup") as group:
@@ -202,7 +202,7 @@ with Assembly("Fixture") as model:
 
 def test_literal_alignment_preserves_tangential_pose():
     source = """
-from forge import Anchor, Box, Component
+from cbpf import Anchor, Box, Component
 with Component("Base") as base:
     Box(60, 40, 10)
 with Component("Part") as part:
@@ -219,7 +219,7 @@ model = base + part
 
 def test_on_side_mates_frames_with_local_offsets():
     source = """
-from forge import Anchor, Box, Component
+from cbpf import Anchor, Box, Component
 with Component("Base") as base:
     Box(60, 40, 10)
 with Component("Part") as part:
@@ -245,7 +245,7 @@ model = base + part
 )
 def test_invalid_relative_placement_does_not_guess(tail):
     source = """
-from forge import Anchor, Box, Component
+from cbpf import Anchor, Box, Component
 with Component("Base") as base:
     Box(60, 40, 10)
 with Component("Part") as part:
@@ -260,7 +260,7 @@ with Component("Part") as part:
 
 def test_multibody_datum_requires_explicit_local_body_name():
     source = """
-from forge import Anchor, Box, Component
+from cbpf import Anchor, Box, Component
 with Component("Base") as base:
     Box(60, 40, 10, name="First")
     Box(20, 10, 6, name="Second")

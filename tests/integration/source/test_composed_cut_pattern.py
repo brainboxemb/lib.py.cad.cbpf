@@ -2,9 +2,9 @@
 
 import pytest
 
-from forge import Anchor, Axis, Box, Cone, Cylinder, ForgeError, Plane
-from forge.backend.solidcraft.translators.shape import ShapeTranslator
-from forge.forge import Forge
+from cbpf import Anchor, Axis, Box, Cone, Cylinder, ForgeError, Plane
+from cbpf.backend.solidcraft.translators.shape import ShapeTranslator
+from cbpf.forge import Forge
 
 
 @pytest.mark.verifies("VER-SOLPAT-COMPOSED-BINDING", id="TEST-SOLPAT-COMPOSED-BINDING")
@@ -51,7 +51,7 @@ def test_symbolic_placed_composed_cut_retains_offsets():
     """
     model = Forge().load_model(
         """
-from forge import Anchor, Axis, Box, Cone, Cylinder, Plane
+from cbpf import Anchor, Axis, Box, Cone, Cylinder, Plane
 
 depth_mm = 5
 straight_mm = 1.5

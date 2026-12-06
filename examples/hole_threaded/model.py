@@ -1,4 +1,4 @@
-from forge import Box, ThreadedHole, Vector
+from cbpf import Box, ThreadedHole, Vector
 
 model = Box(60, 40, 10, name="Plate") + ThreadedHole(
     thread="M6", direction=Vector(0, 0, -1)

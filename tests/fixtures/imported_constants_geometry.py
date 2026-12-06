@@ -1,6 +1,6 @@
 """Ordinary reusable model geometry: no Forge internals or source preprocessing."""
 
-from forge import Box, cadmath
+from cbpf import Box, cadmath
 
 PITCH_MM = 100
 TAPER_LENGTH_MM = 10

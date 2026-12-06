@@ -108,14 +108,14 @@ def _execute(
 ) -> None:
     # Import the product only in a prepared developer environment. Tool-only
     # installation, documentation generation and catalog discovery stay CAD-free.
-    import forge
-    from forge.backend.solidcraft import SolidCraftBackend
-    from forge.forge import Forge
-    from forge.shared.diagnostics import ForgeError
+    import cbpf as forge
+    from cbpf.backend.solidcraft import SolidCraftBackend
+    from cbpf.forge import Forge
+    from cbpf.shared.diagnostics import ForgeError
 
     if (
         not forge.__file__
-        or Path(forge.__file__).resolve().parent != root / "src/forge"
+        or Path(forge.__file__).resolve().parent != root / "src/cbpf"
     ):
         raise ValueError("Install the active product checkout with pip install -e .")
     application = Forge()

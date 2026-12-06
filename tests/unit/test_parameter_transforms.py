@@ -1,8 +1,8 @@
 import pytest
 
-from forge import Axis, Box, ForgeError, Parameter
-from forge.backend.solidcraft.translators import ShapeTranslator
-from forge.ir.model import ModelIR
+from cbpf import Axis, Box, ForgeError, Parameter
+from cbpf.backend.solidcraft.translators import ShapeTranslator
+from cbpf.ir.model import ModelIR
 
 
 def test_symbolic_move_preserves_zero_default_and_native_history():

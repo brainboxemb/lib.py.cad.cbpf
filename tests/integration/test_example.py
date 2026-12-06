@@ -6,10 +6,10 @@ from pathlib import Path
 
 import pytest
 
-from forge import Circle2D, ForgeError, Rectangle2D
-from forge.backend.solidcraft import SolidCraftBackend, StubConnector
-from forge.forge import Forge
-from forge.ir.model import ModelIR
+from cbpf import Circle2D, ForgeError, Rectangle2D
+from cbpf.backend.solidcraft import SolidCraftBackend, StubConnector
+from cbpf.forge import Forge
+from cbpf.ir.model import ModelIR
 
 STEP = Path(__file__).resolve().parents[2]
 RECTANGLE = ("c7", "c9", "c11", "c13")
@@ -50,10 +50,10 @@ def test_frontend_import_is_independent() -> None:
     code = (
         "from importlib.metadata import requires; "
         "import sys; "
-        "from forge import Anchor, Axis, Box, Cylinder, Sphere, Vector; "
+        "from cbpf import Anchor, Axis, Box, Cylinder, Sphere, Vector; "
         "assert not requires('forge-dev'); "
-        "assert 'forge.forge' not in sys.modules; "
-        "assert 'forge.backend' not in sys.modules; "
+        "assert 'cbpf.forge' not in sys.modules; "
+        "assert 'cbpf.backend' not in sys.modules; "
         "assert Box(1, 2, 3).to_ir().geometry.length == 1; assert Cylinder(d=2, h=3, axis=Vector(1,1,0)).to_ir().geometry.height == 3"
     )
     subprocess.run([python, "-I", "-c", code], check=True)

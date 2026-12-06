@@ -1,4 +1,4 @@
-from forge import Box, component
+from cbpf import Box, component
 
 
 @component

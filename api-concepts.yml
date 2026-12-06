@@ -1,71 +1,71 @@
 modules: [backend.solidcraft, frontend.primitives3d.shape, cadmath]
 symbols:
-  forge.Material:
+  cbpf.Material:
     concept: components.material
     group: Components
     example: examples/component_presentation/model.py
     ir_evidence: ../examples/component_presentation/ir.json
     execution_evidence: ../examples/component_presentation/execution.json
     verification_evidence: ../examples/component_presentation/verification.json
-  forge.Loft:
+  cbpf.Loft:
     concept: features.loft
     group: Features
     example: examples/loft_frustum/model.py
     ir_evidence: ../examples/loft_frustum/ir.json
     execution_evidence: ../examples/loft_frustum/execution.json
     verification_evidence: ../examples/loft_frustum/verification.json
-  forge.ir.LoftIR:
+  cbpf.ir.LoftIR:
     concept: inspection.loft-ir
     group: IR inspection
-  forge.ir.AxisLineIR:
+  cbpf.ir.AxisLineIR:
     concept: inspection.axis-line-ir
     group: IR inspection
-  forge.ir.RevolveIR:
+  cbpf.ir.RevolveIR:
     concept: inspection.revolve-ir
     group: IR inspection
-  forge.OvalTube:
+  cbpf.OvalTube:
     concept: primitives3d.oval-tube
     group: Primitives 3D
     example: examples/tube_oval/model.py
     ir_evidence: ../examples/tube_oval/ir.json
     execution_evidence: ../examples/tube_oval/execution.json
     verification_evidence: ../examples/tube_oval/verification.json
-  forge.RectTube:
+  cbpf.RectTube:
     concept: primitives3d.rect-tube
     group: Primitives 3D
     example: examples/tube_rect/model.py
     ir_evidence: ../examples/tube_rect/ir.json
     execution_evidence: ../examples/tube_rect/execution.json
     verification_evidence: ../examples/tube_rect/verification.json
-  forge.TaperedBox:
+  cbpf.TaperedBox:
     concept: primitives3d.tapered-box
     group: Primitives 3D
     example: examples/tapered_box/model.py
     ir_evidence: ../examples/tapered_box/ir.json
     execution_evidence: ../examples/tapered_box/execution.json
     verification_evidence: ../examples/tapered_box/verification.json
-  forge.Tube:
+  cbpf.Tube:
     concept: primitives3d.tube
     group: Primitives 3D
     example: examples/tube_round/model.py
     ir_evidence: ../examples/tube_round/ir.json
     execution_evidence: ../examples/tube_round/execution.json
     verification_evidence: ../examples/tube_round/verification.json
-  forge.ir.ShellIR:
+  cbpf.ir.ShellIR:
     concept: inspection.shell-ir
     group: IR inspection
     example: examples/shell_box/model.py
     ir_evidence: ../examples/shell_box/ir.json
     execution_evidence: ../examples/shell_box/execution.json
     verification_evidence: ../examples/shell_box/verification.json
-  forge.Text2D:
+  cbpf.Text2D:
     concept: primitives2d.text
     group: Primitives 2D
     example: examples/text2d/model.py
     ir_evidence: ../examples/text2d/ir.json
     execution_evidence: ../examples/text2d/execution.json
     verification_evidence: ../examples/text2d/verification.json
-  forge.Box:
+  cbpf.Box:
     concept: primitives3d.box
     group: Primitives 3D
     example: examples/model.py
@@ -73,35 +73,35 @@ symbols:
     execution_evidence: ../examples/single_box/execution.json
     verification_evidence: ../examples/single_box/verification.json
     stub_evidence: ../examples/stub_single_box/execution.json
-  forge.ir.BoxIR:
+  cbpf.ir.BoxIR:
     concept: inspection.box-ir
     group: IR inspection
-  forge.forge.Forge:
+  cbpf.forge.Forge:
     concept: execution.load-model
     group: Engine
-  forge.ir.ModelIR:
+  cbpf.ir.ModelIR:
     concept: inspection.model-ir
     group: IR inspection
-  forge.ForgeError:
+  cbpf.ForgeError:
     concept: diagnostics.errors
     group: Diagnostics
-  forge.backend.solidcraft.Connector:
+  cbpf.backend.solidcraft.Connector:
     concept: execution.connector
     group: Transport
-  forge.backend.solidcraft.SolidCraftConnector:
+  cbpf.backend.solidcraft.SolidCraftConnector:
     concept: execution.native-connector
     group: Transport
-  forge.backend.solidcraft.EmbeddedConnector:
+  cbpf.backend.solidcraft.EmbeddedConnector:
     concept: execution.embedded-connector
     group: Transport
-  forge.backend.solidcraft.StubConnector:
+  cbpf.backend.solidcraft.StubConnector:
     concept: execution.scripted-connector
     group: Transport
     stub_evidence: ../examples/stub_single_box/execution.json
-  forge.backend.solidcraft.SolidCraftBackend:
+  cbpf.backend.solidcraft.SolidCraftBackend:
     concept: execution.solidcraft-backend
     group: Backends
-  forge.frontend.primitives3d.shape.Shape:
+  cbpf.frontend.primitives3d.shape.Shape:
     concept: modeling.boolean-join
     group: Boolean operations
     example: examples/join/model.py
@@ -109,10 +109,10 @@ symbols:
     execution_evidence: ../examples/join/execution.json
     verification_evidence: ../examples/join/verification.json
     stub_evidence: ../examples/stub_join/execution.json
-  forge.ir.AlignmentIR:
+  cbpf.ir.AlignmentIR:
     concept: inspection.alignment-ir
     group: IR inspection
-  forge.ir.AttachmentIR:
+  cbpf.ir.AttachmentIR:
     concept: inspection.attachment-ir
     group: IR inspection
     example: examples/attach_side/model.py
@@ -120,7 +120,7 @@ symbols:
     execution_evidence: ../examples/attach_side/execution.json
     verification_evidence: ../examples/attach_side/verification.json
     stub_evidence: ../examples/stub_attach_side/execution.json
-  forge.ir.BodyMoveIR:
+  cbpf.ir.BodyMoveIR:
     concept: inspection.body-move-ir
     group: IR inspection
     example: examples/moved_join/model.py
@@ -128,10 +128,10 @@ symbols:
     execution_evidence: ../examples/moved_join/execution.json
     verification_evidence: ../examples/moved_join/verification.json
     stub_evidence: ../examples/stub_moved_join/execution.json
-  forge.ir.BooleanIR:
+  cbpf.ir.BooleanIR:
     concept: inspection.boolean-ir
     group: IR inspection
-  forge.ir.ShapeIR:
+  cbpf.ir.ShapeIR:
     concept: inspection.placed-shape
     group: IR inspection
     example: examples/move/model.py
@@ -139,21 +139,21 @@ symbols:
     execution_evidence: ../examples/move/execution.json
     verification_evidence: ../examples/move/verification.json
     stub_evidence: ../examples/stub_move/execution.json
-  forge.Cone:
+  cbpf.Cone:
     concept: primitives3d.cone
     group: Primitives 3D
     example: examples/cone/model.py
     ir_evidence: ../examples/cone/ir.json
     execution_evidence: ../examples/cone/execution.json
     verification_evidence: ../examples/cone/verification.json
-  forge.Torus:
+  cbpf.Torus:
     concept: primitives3d.torus
     group: Primitives 3D
     example: examples/torus/model.py
     ir_evidence: ../examples/torus/ir.json
     execution_evidence: ../examples/torus/execution.json
     verification_evidence: ../examples/torus/verification.json
-  forge.Cylinder:
+  cbpf.Cylinder:
     concept: primitives3d.cylinder
     group: Primitives 3D
     example: examples/cylinder_diagonal/model.py
@@ -161,7 +161,7 @@ symbols:
     execution_evidence: ../examples/cylinder_diagonal/execution.json
     verification_evidence: ../examples/cylinder_diagonal/verification.json
     stub_evidence: ../examples/stub_cylinder_diagonal/execution.json
-  forge.Sphere:
+  cbpf.Sphere:
     concept: primitives3d.sphere
     group: Primitives 3D
     example: examples/sphere/model.py
@@ -169,33 +169,33 @@ symbols:
     execution_evidence: ../examples/sphere/execution.json
     verification_evidence: ../examples/sphere/verification.json
     stub_evidence: ../examples/stub_sphere/execution.json
-  forge.ir.ConeIR:
+  cbpf.ir.ConeIR:
     concept: inspection.cone-ir
     group: IR inspection
-  forge.ir.TorusIR:
+  cbpf.ir.TorusIR:
     concept: inspection.torus-ir
     group: IR inspection
-  forge.ir.CylinderIR:
+  cbpf.ir.CylinderIR:
     concept: inspection.cylinder-ir
     group: IR inspection
-  forge.ir.SphereIR:
+  cbpf.ir.SphereIR:
     concept: inspection.sphere-ir
     group: IR inspection
-  forge.SketchChain:
+  cbpf.SketchChain:
     concept: sketch.chain
     group: Sketch
     example: examples/sheet_contour/model.py
     ir_evidence: ../examples/sheet_contour/ir.json
     execution_evidence: ../examples/sheet_contour/execution.json
     verification_evidence: ../examples/sheet_contour/verification.json
-  forge.OpenSketchChain:
+  cbpf.OpenSketchChain:
     concept: features.contour-flange
     group: Features
     example: examples/sheet_contour/model.py
     ir_evidence: ../examples/sheet_contour/ir.json
     execution_evidence: ../examples/sheet_contour/execution.json
     verification_evidence: ../examples/sheet_contour/verification.json
-  forge.Sketch:
+  cbpf.Sketch:
     concept: sketch.sketch
     group: Sketch
     example: examples/sketch_plate/model.py
@@ -203,29 +203,29 @@ symbols:
     execution_evidence: ../examples/sketch_plate/execution.json
     verification_evidence: ../examples/sketch_plate/verification.json
     stub_evidence: ../examples/stub_sketch_plate/execution.json
-  forge.Rectangle2D:
+  cbpf.Rectangle2D:
     concept: primitives2d.rectangle
     group: Primitives 2D
-  forge.Circle2D:
+  cbpf.Circle2D:
     concept: primitives2d.circle
     group: Primitives 2D
-  forge.ir.SketchIR:
+  cbpf.ir.SketchIR:
     concept: inspection.sketch-ir
     group: IR inspection
-  forge.ir.Rectangle2DIR:
+  cbpf.ir.Rectangle2DIR:
     concept: inspection.rectangle2d-ir
     group: IR inspection
-  forge.ir.Circle2DIR:
+  cbpf.ir.Circle2DIR:
     concept: inspection.circle2d-ir
     group: IR inspection
-  forge.ir.ExtrudeIR:
+  cbpf.ir.ExtrudeIR:
     concept: inspection.extrude-ir
     group: IR inspection
     example: examples/extrude_positive/model.py
     ir_evidence: ../examples/extrude_positive/ir.json
     execution_evidence: ../examples/extrude_positive/execution.json
     verification_evidence: ../examples/extrude_positive/verification.json
-  forge.Component:
+  cbpf.Component:
     concept: components.component
     group: Components
     example: examples/component_context/model.py
@@ -233,7 +233,7 @@ symbols:
     execution_evidence: ../examples/component_context/execution.json
     verification_evidence: ../examples/component_context/verification.json
     stub_evidence: ../examples/stub_component_context/execution.json
-  forge.ir.ComponentIR:
+  cbpf.ir.ComponentIR:
     concept: inspection.component-ir
     group: IR inspection
   forge.component:
@@ -244,7 +244,7 @@ symbols:
     execution_evidence: ../examples/component_decorator/execution.json
     verification_evidence: ../examples/component_decorator/verification.json
     stub_evidence: ../examples/stub_component_decorator/execution.json
-  forge.Assembly:
+  cbpf.Assembly:
     concept: components.assembly
     group: Components
     example: examples/assembly_context/model.py
@@ -258,14 +258,14 @@ symbols:
     ir_evidence: ../examples/assembly_decorator/ir.json
     execution_evidence: ../examples/assembly_decorator/execution.json
     verification_evidence: ../examples/assembly_decorator/verification.json
-  forge.OccurrenceDatum:
+  cbpf.OccurrenceDatum:
     concept: components.datum-component
     group: Components
     example: examples/assembly_alignment/model.py
     ir_evidence: ../examples/assembly_alignment/ir.json
     execution_evidence: ../examples/assembly_alignment/execution.json
     verification_evidence: ../examples/assembly_alignment/verification.json
-  forge.Occurrence:
+  cbpf.Occurrence:
     concept: components.copy
     group: Components
     example: examples/linked_copy/model.py
@@ -273,10 +273,10 @@ symbols:
     execution_evidence: ../examples/linked_copy/execution.json
     verification_evidence: ../examples/linked_copy/verification.json
     stub_evidence: ../examples/stub_linked_copy/execution.json
-  forge.ir.OccurrenceIR:
+  cbpf.ir.OccurrenceIR:
     concept: inspection.occurrence-ir
     group: IR inspection
-  forge.ir.PlacementIR:
+  cbpf.ir.PlacementIR:
     concept: inspection.placement-ir
     group: IR inspection
     example: examples/occurrence_placement/model.py
@@ -284,12 +284,12 @@ symbols:
     execution_evidence: ../examples/occurrence_placement/execution.json
     verification_evidence: ../examples/occurrence_placement/verification.json
     stub_evidence: ../examples/stub_occurrence_placement/execution.json
-  forge.ChildReference:
+  cbpf.ChildReference:
     concept: components.child-reference
     group: Components
     example: examples/nested_components/model.py
     ir_evidence: ../examples/nested_components/ir.json
-  forge.ir.BodyMirrorIR:
+  cbpf.ir.BodyMirrorIR:
     concept: inspection.body-mirror-ir
     group: IR inspection
     example: examples/mirror_shape/model.py
@@ -297,13 +297,13 @@ symbols:
     execution_evidence: ../examples/mirror_shape/execution.json
     verification_evidence: ../examples/mirror_shape/verification.json
     stub_evidence: ../examples/stub_mirror_shape/execution.json
-  forge.ir.BodyCopyIR:
+  cbpf.ir.BodyCopyIR:
     concept: inspection.body-copy-ir
     group: IR inspection
-  forge.ir.BodyRenameIR:
+  cbpf.ir.BodyRenameIR:
     concept: inspection.body-rename-ir
     group: IR inspection
-  forge.ir.BodyRotateIR:
+  cbpf.ir.BodyRotateIR:
     concept: inspection.body-rotate-ir
     group: IR inspection
     example: examples/rotate_shape/model.py
@@ -311,14 +311,14 @@ symbols:
     execution_evidence: ../examples/rotate_shape/execution.json
     verification_evidence: ../examples/rotate_shape/verification.json
     stub_evidence: ../examples/stub_rotate_shape/execution.json
-  forge.Face:
+  cbpf.Face:
     concept: body.face
     group: Geometric references
     example: examples/face_selection/model.py
     ir_evidence: ../examples/face_selection/ir.json
     execution_evidence: ../examples/face_selection/execution.json
     verification_evidence: ../examples/face_selection/verification.json
-  forge.Polygon2D:
+  cbpf.Polygon2D:
     concept: primitives2d.polygon
     group: Primitives 2D
     example: examples/polygon/model.py
@@ -326,16 +326,16 @@ symbols:
     execution_evidence: ../examples/polygon/execution.json
     verification_evidence: ../examples/polygon/verification.json
     stub_evidence: ../examples/stub_polygon/execution.json
-  forge.ir.ContourIR:
+  cbpf.ir.ContourIR:
     concept: inspection.contour-ir
     group: IR inspection
-  forge.ir.ContourVertexIR:
+  cbpf.ir.ContourVertexIR:
     concept: inspection.contour-vertex-ir
     group: IR inspection
-  forge.ir.LineSegmentIR:
+  cbpf.ir.LineSegmentIR:
     concept: inspection.line-segment-ir
     group: IR inspection
-  forge.ArcBy:
+  cbpf.ArcBy:
     concept: primitives2d.arc-by
     group: Primitives 2D
     example: examples/path_mixed/model.py
@@ -343,7 +343,7 @@ symbols:
     execution_evidence: ../examples/path_mixed/execution.json
     verification_evidence: ../examples/path_mixed/verification.json
     stub_evidence: ../examples/stub_path_mixed/execution.json
-  forge.ArcTo:
+  cbpf.ArcTo:
     concept: primitives2d.arc-to
     group: Primitives 2D
     example: examples/path_absolute/model.py
@@ -351,7 +351,7 @@ symbols:
     execution_evidence: ../examples/path_absolute/execution.json
     verification_evidence: ../examples/path_absolute/verification.json
     stub_evidence: ../examples/stub_path_absolute/execution.json
-  forge.Close:
+  cbpf.Close:
     concept: primitives2d.close
     group: Primitives 2D
     example: examples/path_mixed/model.py
@@ -359,7 +359,7 @@ symbols:
     execution_evidence: ../examples/path_mixed/execution.json
     verification_evidence: ../examples/path_mixed/verification.json
     stub_evidence: ../examples/stub_path_mixed/execution.json
-  forge.Down:
+  cbpf.Down:
     concept: primitives2d.down
     group: Primitives 2D
     example: examples/path_absolute/model.py
@@ -367,7 +367,7 @@ symbols:
     execution_evidence: ../examples/path_absolute/execution.json
     verification_evidence: ../examples/path_absolute/verification.json
     stub_evidence: ../examples/stub_path_absolute/execution.json
-  forge.Left:
+  cbpf.Left:
     concept: primitives2d.left
     group: Primitives 2D
     example: examples/path_mixed/model.py
@@ -375,7 +375,7 @@ symbols:
     execution_evidence: ../examples/path_mixed/execution.json
     verification_evidence: ../examples/path_mixed/verification.json
     stub_evidence: ../examples/stub_path_mixed/execution.json
-  forge.LineBy:
+  cbpf.LineBy:
     concept: primitives2d.line-by
     group: Primitives 2D
     example: examples/path_absolute/model.py
@@ -383,7 +383,7 @@ symbols:
     execution_evidence: ../examples/path_absolute/execution.json
     verification_evidence: ../examples/path_absolute/verification.json
     stub_evidence: ../examples/stub_path_absolute/execution.json
-  forge.LineTo:
+  cbpf.LineTo:
     concept: primitives2d.line-to
     group: Primitives 2D
     example: examples/path_absolute/model.py
@@ -391,7 +391,7 @@ symbols:
     execution_evidence: ../examples/path_absolute/execution.json
     verification_evidence: ../examples/path_absolute/verification.json
     stub_evidence: ../examples/stub_path_absolute/execution.json
-  forge.Path2D:
+  cbpf.Path2D:
     concept: primitives2d.path
     group: Primitives 2D
     example: examples/path_mixed/model.py
@@ -399,7 +399,7 @@ symbols:
     execution_evidence: ../examples/path_mixed/execution.json
     verification_evidence: ../examples/path_mixed/verification.json
     stub_evidence: ../examples/stub_path_mixed/execution.json
-  forge.Right:
+  cbpf.Right:
     concept: primitives2d.right
     group: Primitives 2D
     example: examples/path_mixed/model.py
@@ -407,7 +407,7 @@ symbols:
     execution_evidence: ../examples/path_mixed/execution.json
     verification_evidence: ../examples/path_mixed/verification.json
     stub_evidence: ../examples/stub_path_mixed/execution.json
-  forge.Start:
+  cbpf.Start:
     concept: primitives2d.start
     group: Primitives 2D
     example: examples/path_mixed/model.py
@@ -415,7 +415,7 @@ symbols:
     execution_evidence: ../examples/path_mixed/execution.json
     verification_evidence: ../examples/path_mixed/verification.json
     stub_evidence: ../examples/stub_path_mixed/execution.json
-  forge.Up:
+  cbpf.Up:
     concept: primitives2d.up
     group: Primitives 2D
     example: examples/path_mixed/model.py
@@ -423,10 +423,10 @@ symbols:
     execution_evidence: ../examples/path_mixed/execution.json
     verification_evidence: ../examples/path_mixed/verification.json
     stub_evidence: ../examples/stub_path_mixed/execution.json
-  forge.ir.ArcThroughSegmentIR:
+  cbpf.ir.ArcThroughSegmentIR:
     concept: inspection.arc-through-segment-ir
     group: IR inspection
-  forge.Parameter:
+  cbpf.Parameter:
     concept: parameters.parameter
     group: Parameters
     example: examples/parameter_box/model.py
@@ -458,73 +458,73 @@ symbols:
     execution_evidence: ../examples/parameter_box/execution.json
     verification_evidence: ../examples/parameter_box/verification.json
     stub_evidence: ../examples/stub_parameter_box/execution.json
-  forge.cadmath:
+  cbpf.cadmath:
     concept: cadmath
     group: CADMath
-  forge.cadmath.min:
+  cbpf.cadmath.min:
     concept: cadmath.min
     group: CADMath
     example: examples/parameter_math/model.py
     ir_evidence: ../examples/parameter_math/ir.json
     execution_evidence: ../examples/parameter_math/execution.json
     verification_evidence: ../examples/parameter_math/verification.json
-  forge.cadmath.max:
+  cbpf.cadmath.max:
     concept: cadmath.max
     group: CADMath
     example: examples/parameter_math/model.py
     ir_evidence: ../examples/parameter_math/ir.json
     execution_evidence: ../examples/parameter_math/execution.json
     verification_evidence: ../examples/parameter_math/verification.json
-  forge.cadmath.sqrt:
+  cbpf.cadmath.sqrt:
     concept: cadmath.sqrt
     group: CADMath
     example: examples/parameter_math/model.py
     ir_evidence: ../examples/parameter_math/ir.json
     execution_evidence: ../examples/parameter_math/execution.json
     verification_evidence: ../examples/parameter_math/verification.json
-  forge.cadmath.abs:
+  cbpf.cadmath.abs:
     concept: cadmath.abs
     group: CADMath
     example: examples/parameter_math/model.py
     ir_evidence: ../examples/parameter_math/ir.json
     execution_evidence: ../examples/parameter_math/execution.json
     verification_evidence: ../examples/parameter_math/verification.json
-  forge.cadmath.round:
+  cbpf.cadmath.round:
     concept: cadmath.round
     group: CADMath
     example: examples/parameter_math/model.py
     ir_evidence: ../examples/parameter_math/ir.json
     execution_evidence: ../examples/parameter_math/execution.json
     verification_evidence: ../examples/parameter_math/verification.json
-  forge.cadmath.floor:
+  cbpf.cadmath.floor:
     concept: cadmath.floor
     group: CADMath
     example: examples/parameter_math/model.py
     ir_evidence: ../examples/parameter_math/ir.json
     execution_evidence: ../examples/parameter_math/execution.json
     verification_evidence: ../examples/parameter_math/verification.json
-  forge.cadmath.atan:
+  cbpf.cadmath.atan:
     concept: cadmath.atan
     group: CADMath
     example: examples/parameter_math/model.py
     ir_evidence: ../examples/parameter_math/ir.json
     execution_evidence: ../examples/parameter_math/execution.json
     verification_evidence: ../examples/parameter_math/verification.json
-  forge.SketchPattern:
+  cbpf.SketchPattern:
     concept: sketch.rectangular-pattern
     group: Sketch
     example: examples/sketch_pattern_rectangular/model.py
     ir_evidence: ../examples/sketch_pattern_rectangular/ir.json
     execution_evidence: ../examples/sketch_pattern_rectangular/execution.json
     verification_evidence: ../examples/sketch_pattern_rectangular/verification.json
-  forge.SketchProfileSelection:
+  cbpf.SketchProfileSelection:
     concept: sketch.select
     group: Sketch
     example: examples/profile_grid_select/model.py
     ir_evidence: ../examples/profile_grid_select/ir.json
     execution_evidence: ../examples/profile_grid_select/execution.json
     verification_evidence: ../examples/profile_grid_select/verification.json
-  forge.Feature:
+  cbpf.Feature:
     concept: features.feature
     group: Features
     example: examples/shape_pattern_feature/model.py
@@ -538,7 +538,7 @@ symbols:
     ir_evidence: ../examples/shape_pattern_feature/ir.json
     execution_evidence: ../examples/shape_pattern_feature/execution.json
     verification_evidence: ../examples/shape_pattern_feature/verification.json
-  forge.ir.BodyPatternIR:
+  cbpf.ir.BodyPatternIR:
     concept: inspection.body-pattern-ir
     group: IR inspection
     example: examples/shape_pattern_linear/model.py
@@ -546,7 +546,7 @@ symbols:
     execution_evidence: ../examples/shape_pattern_linear/execution.json
     verification_evidence: ../examples/shape_pattern_linear/verification.json
 
-  forge.ir.EdgeModifierIR:
+  cbpf.ir.EdgeModifierIR:
     concept: inspection.edge-modifier-ir
     group: IR inspection
     example: examples/fillet_vertical/model.py
@@ -554,77 +554,77 @@ symbols:
     execution_evidence: ../examples/fillet_vertical/execution.json
     verification_evidence: ../examples/fillet_vertical/verification.json
 
-  forge.Hole:
+  cbpf.Hole:
     concept: primitives3d.hole
     group: Features
     example: examples/hole_simple/model.py
     ir_evidence: ../examples/hole_simple/ir.json
     execution_evidence: ../examples/hole_simple/execution.json
     verification_evidence: ../examples/hole_simple/verification.json
-  forge.CounterboreHole:
+  cbpf.CounterboreHole:
     concept: primitives3d.counterbore-hole
     group: Features
     example: examples/hole_counterbore/model.py
     ir_evidence: ../examples/hole_counterbore/ir.json
     execution_evidence: ../examples/hole_counterbore/execution.json
     verification_evidence: ../examples/hole_counterbore/verification.json
-  forge.CountersinkHole:
+  cbpf.CountersinkHole:
     concept: primitives3d.countersink-hole
     group: Features
     example: examples/hole_countersink/model.py
     ir_evidence: ../examples/hole_countersink/ir.json
     execution_evidence: ../examples/hole_countersink/execution.json
     verification_evidence: ../examples/hole_countersink/verification.json
-  forge.ThreadedHole:
+  cbpf.ThreadedHole:
     concept: primitives3d.threaded-hole
     group: Features
     example: examples/hole_threaded/model.py
     ir_evidence: ../examples/hole_threaded/ir.json
     execution_evidence: ../examples/hole_threaded/execution.json
     verification_evidence: ../examples/hole_threaded/verification.json
-  forge.PlacedHole:
+  cbpf.PlacedHole:
     concept: primitives3d.hole-at
     group: Features
-  forge.ir.HoleIR:
+  cbpf.ir.HoleIR:
     concept: inspection.hole-ir
     group: IR inspection
 
-  forge.SlotCenterToCenter2D:
+  cbpf.SlotCenterToCenter2D:
     concept: primitives2d.slot-center-to-center
     group: Primitives 2D
     example: examples/center_to_center_slot/model.py
     ir_evidence: ../examples/center_to_center_slot/ir.json
     execution_evidence: ../examples/center_to_center_slot/execution.json
     verification_evidence: ../examples/center_to_center_slot/verification.json
-  forge.SlotOverall2D:
+  cbpf.SlotOverall2D:
     concept: primitives2d.slot-overall
     group: Primitives 2D
     example: examples/overall_slot/model.py
     ir_evidence: ../examples/overall_slot/ir.json
     execution_evidence: ../examples/overall_slot/execution.json
     verification_evidence: ../examples/overall_slot/verification.json
-  forge.SlotArcCenter2D:
+  cbpf.SlotArcCenter2D:
     concept: primitives2d.slot-arc-center
     group: Primitives 2D
     example: examples/arc_center_slot/model.py
     ir_evidence: ../examples/arc_center_slot/ir.json
     execution_evidence: ../examples/arc_center_slot/execution.json
     verification_evidence: ../examples/arc_center_slot/verification.json
-  forge.SlotArcThreePoint2D:
+  cbpf.SlotArcThreePoint2D:
     concept: primitives2d.slot-arc-three-point
     group: Primitives 2D
     example: examples/arc_three_point_slot/model.py
     ir_evidence: ../examples/arc_three_point_slot/ir.json
     execution_evidence: ../examples/arc_three_point_slot/execution.json
     verification_evidence: ../examples/arc_three_point_slot/verification.json
-  forge.SlotCenterPoint2D:
+  cbpf.SlotCenterPoint2D:
     concept: primitives2d.slot-center-point
     group: Primitives 2D
     example: examples/center_point_slot/model.py
     ir_evidence: ../examples/center_point_slot/ir.json
     execution_evidence: ../examples/center_point_slot/execution.json
     verification_evidence: ../examples/center_point_slot/verification.json
-  forge.RoundedRectangle2D:
+  cbpf.RoundedRectangle2D:
     concept: primitives2d.rounded-rectangle
     group: Primitives 2D
     example: examples/rounded_rectangle2d/model.py
@@ -632,7 +632,7 @@ symbols:
     execution_evidence: ../examples/rounded_rectangle2d/execution.json
     verification_evidence: ../examples/rounded_rectangle2d/verification.json
 
-  forge.Ellipse2D:
+  cbpf.Ellipse2D:
     concept: primitives2d.ellipse
     group: Primitives 2D
     example: examples/ellipse2d/model.py
@@ -640,28 +640,28 @@ symbols:
     execution_evidence: ../examples/ellipse2d/execution.json
     verification_evidence: ../examples/ellipse2d/verification.json
 
-  forge.RegularPolygon2D:
+  cbpf.RegularPolygon2D:
     concept: primitives2d.regular-polygon
     group: Primitives 2D
     example: examples/regular_polygon2d/model.py
     ir_evidence: ../examples/regular_polygon2d/ir.json
     execution_evidence: ../examples/regular_polygon2d/execution.json
     verification_evidence: ../examples/regular_polygon2d/verification.json
-  forge.Boss:
+  cbpf.Boss:
     concept: features.boss
     group: Features
-  forge.Lip:
+  cbpf.Lip:
     concept: features.lip
     group: Features
-  forge.Rest:
+  cbpf.Rest:
     concept: features.rest
     group: Features
-  forge.SnapFit:
+  cbpf.SnapFit:
     concept: features.snap-fit
     group: Features
-  forge.PlasticFeature:
+  cbpf.PlasticFeature:
     concept: features.plastic-at
     group: Features
-  forge.PlacedPlasticFeature:
+  cbpf.PlacedPlasticFeature:
     concept: features.plastic-at
     group: Features

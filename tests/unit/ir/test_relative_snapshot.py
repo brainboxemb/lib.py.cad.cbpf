@@ -4,8 +4,8 @@ from dataclasses import replace
 
 import pytest
 
-from forge.ir.assembly_placement import resolve_relative
-from forge.ir.component import (
+from cbpf.ir.assembly_placement import resolve_relative
+from cbpf.ir.component import (
     ComponentIR,
     OccurrenceDatum,
     OccurrenceIR,
@@ -13,12 +13,12 @@ from forge.ir.component import (
     RelativePlacementIR,
     validate_owner,
 )
-from forge.ir.parameter import ParameterIR
-from forge.ir.primitives3d import BoxIR
-from forge.ir.scalar import LiteralIR, scalar_value
-from forge.ir.shape import ShapeIR
-from forge.shared.diagnostics import ForgeError
-from forge.shared.geometry.anchor import Anchor
+from cbpf.ir.parameter import ParameterIR
+from cbpf.ir.primitives3d import BoxIR
+from cbpf.ir.scalar import LiteralIR, scalar_value
+from cbpf.ir.shape import ShapeIR
+from cbpf.shared.diagnostics import ForgeError
+from cbpf.shared.geometry.anchor import Anchor
 
 
 def test_relative_snapshot_uses_validated_copy_time_history():

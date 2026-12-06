@@ -3,13 +3,13 @@ from pathlib import Path
 
 import pytest
 
-from forge import Anchor, Axis, Box, ForgeError
-from forge.backend.solidcraft import SolidCraftBackend, StubConnector
-from forge.backend.solidcraft.translators.shape import ShapeTranslator
-from forge.forge import Forge
-from forge.frontend.authoring import collect_roots
-from forge.ir import BodyRotateIR, ModelIR
-from forge.shared.geometry.rotation import about_point
+from cbpf import Anchor, Axis, Box, ForgeError
+from cbpf.backend.solidcraft import SolidCraftBackend, StubConnector
+from cbpf.backend.solidcraft.translators.shape import ShapeTranslator
+from cbpf.forge import Forge
+from cbpf.frontend.authoring import collect_roots
+from cbpf.ir import BodyRotateIR, ModelIR
+from cbpf.shared.geometry.rotation import about_point
 
 
 def test_rotation_preserves_authored_origin_and_name():

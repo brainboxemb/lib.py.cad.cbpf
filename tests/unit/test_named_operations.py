@@ -2,15 +2,15 @@
 
 import pytest
 
-from forge import FRONT, RIGHT, Box, Edges, Faces, ForgeError
-from forge.backend.solidcraft.edges import (
+from cbpf import FRONT, RIGHT, Box, Edges, Faces, ForgeError
+from cbpf.backend.solidcraft.edges import (
     generated_faces,
     select_operation_edges,
     select_provenance_edges,
 )
-from forge.backend.solidcraft.named_edges import NamedPick, ObservedPick, profile_faces
-from forge.backend.solidcraft.translators import ShapeTranslator
-from forge.ir.model import ModelIR
+from cbpf.backend.solidcraft.named_edges import NamedPick, ObservedPick, profile_faces
+from cbpf.backend.solidcraft.translators import ShapeTranslator
+from cbpf.ir.model import ModelIR
 
 
 def test_operation_labels_and_plan_bind_exact_receiver():

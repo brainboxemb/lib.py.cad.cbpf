@@ -5,11 +5,11 @@ import math
 
 import pytest
 
-from forge.backend.solidcraft import SolidCraftBackend
-from forge.forge import Forge
+from cbpf.backend.solidcraft import SolidCraftBackend
+from cbpf.forge import Forge
 
 _SOURCE = """
-from forge import Anchor, Axis, Box, Cone, Cylinder, Plane, cadmath
+from cbpf import Anchor, Axis, Box, Cone, Cylinder, Plane, cadmath
 
 size_mm = 80
 base_depth_mm = 3

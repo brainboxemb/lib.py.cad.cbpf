@@ -33,7 +33,7 @@ def native_workspace(runtime_batch, request):
 @pytest.fixture
 def native_backend(native_workspace):
     """Expose the real backend without a public Forge instance."""
-    from forge.backend.solidcraft import SolidCraftBackend
+    from cbpf.backend.solidcraft import SolidCraftBackend
 
     output, command = native_workspace
     backend = SolidCraftBackend(command, workspace=output)
@@ -60,7 +60,7 @@ def native_case(runtime_batch):
 @pytest.fixture
 def native_session():
     """Open and close only the adapter; preserve each phase's wire trace."""
-    from forge.backend.solidcraft import SolidCraftBackend
+    from cbpf.backend.solidcraft import SolidCraftBackend
 
     @contextmanager
     def open_session(output, command, trace="session.json"):
@@ -78,8 +78,8 @@ def native_session():
 @pytest.fixture
 def forge_session():
     """Open and close the public Forge chain; retain each phase's wire trace."""
-    from forge.backend.solidcraft import SolidCraftBackend
-    from forge.forge import Forge
+    from cbpf.backend.solidcraft import SolidCraftBackend
+    from cbpf.forge import Forge
 
     @contextmanager
     def open_session(output, command, trace="session.json"):

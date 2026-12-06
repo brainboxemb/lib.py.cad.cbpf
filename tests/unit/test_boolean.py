@@ -1,8 +1,8 @@
 import pytest
 
-from forge import Box, ForgeError
-from forge.frontend.primitives3d.shape import Shape
-from forge.ir import BooleanIR, BoxIR, ShapeIR
+from cbpf import Box, ForgeError
+from cbpf.frontend.primitives3d.shape import Shape
+from cbpf.ir import BooleanIR, BoxIR, ShapeIR
 
 
 def test_composite_preserves_order() -> None:

@@ -42,9 +42,9 @@ Box rejects non-finite, zero, negative and otherwise unsupported input
 at both public construction and direct neutral BoxIR construction.
 Read the [functional specification](../specifications/primitives3d/box.yml),
 [verification criteria](../verification/primitives3d/box.yml),
-[public constructor](../../../src/forge/frontend/primitives3d/box.py),
-[BoxIR](../../../src/forge/ir/primitives3d/box.py) and
-[shared dimension validation](../../../src/forge/ir/dimensions.py).
+[public constructor](../../../src/cbpf/frontend/primitives3d/box.py),
+[BoxIR](../../../src/cbpf/ir/primitives3d/box.py) and
+[shared dimension validation](../../../src/cbpf/ir/dimensions.py).
 The validator is shared, so the Box test is not a complete impact proof.
 The [existing unit test](../../../tests/unit/test_box.py) checks all
 three axes at both boundaries. Native geometry is a different obligation.
@@ -108,7 +108,7 @@ unknown impacts and unexecuted checks. Do not merge until the applicable
 Run a trusted local model through the existing public CLI:
 
 ```sh
-python -m forge examples/parametric_bottom_box/model.py --error-format json
+python -m cbpf examples/parametric_bottom_box/model.py --error-format json
 ```
 
 Standard output is neutral model IR JSON; structured diagnostics use

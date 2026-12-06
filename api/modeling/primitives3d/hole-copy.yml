@@ -8,7 +8,7 @@
   "usage": [
     {
       "description": "Author one reusable pair.",
-      "code": "from forge import Box, Hole, Vector\n\nseat = Hole(d=6, direction=Vector(0, 0, -1)).at(0, 0, 0) + Hole(\n    d=6, direction=Vector(0, 0, -1)\n).at(10, 0, 0)\nmodel = Box(60, 40, 10, name=\"Plate\") + seat.copy().at(0, -5, 5).rotate(z=90).move(x=5)\n"
+      "code": "from cbpf import Box, Hole, Vector\n\nseat = Hole(d=6, direction=Vector(0, 0, -1)).at(0, 0, 0) + Hole(\n    d=6, direction=Vector(0, 0, -1)\n).at(10, 0, 0)\nmodel = Box(60, 40, 10, name=\"Plate\") + seat.copy().at(0, -5, 5).rotate(z=90).move(x=5)\n"
     }
   ],
   "parameters": [],

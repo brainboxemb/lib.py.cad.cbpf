@@ -2,11 +2,11 @@
 
 import pytest
 
-from forge.ir.model import ModelIR
-from forge.ir.parameter import ParameterIR
-from forge.ir.scalar import LiteralIR
-from forge.ir.shape import ShapeIR
-from forge.ir.sheet_metal import (
+from cbpf.ir.model import ModelIR
+from cbpf.ir.parameter import ParameterIR
+from cbpf.ir.scalar import LiteralIR
+from cbpf.ir.shape import ShapeIR
+from cbpf.ir.sheet_metal import (
     SheetBaseIR,
     SheetEdgeFlangeIR,
     SheetFoldIR,
@@ -15,9 +15,9 @@ from forge.ir.sheet_metal import (
     SheetPerforateIR,
     SheetRuleIR,
 )
-from forge.ir.sketch import Rectangle2DIR, SketchIR
-from forge.shared.diagnostics import ForgeError
-from forge.shared.geometry import Plane
+from cbpf.ir.sketch import Rectangle2DIR, SketchIR
+from cbpf.shared.diagnostics import ForgeError
+from cbpf.shared.geometry import Plane
 
 
 def test_sheet_rule_parameter_roles_and_identity():

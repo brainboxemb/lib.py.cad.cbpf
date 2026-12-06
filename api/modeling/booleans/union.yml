@@ -24,19 +24,19 @@ description: |
 usage:
   - description: Combine two overlapping boxes.
     code: |
-      from forge import Box
+      from cbpf import Box
 
       model = Box(20, 20, 10) + Box(10, 10, 20)
   - description: Stack two boxes using a relative placement.
     code: |
-      from forge import Box
+      from cbpf import Box
 
       lower = Box(10, 10, 5)
       upper = Box(20, 20, 8).move(z=6.5)
       model = lower + upper
   - description: Chain three shapes.
     code: |
-      from forge import Box
+      from cbpf import Box
 
       a = Box(30, 30, 5)
       b = Box(20, 20, 8).move(z=6.5)

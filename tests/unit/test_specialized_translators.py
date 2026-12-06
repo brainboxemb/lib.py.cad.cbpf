@@ -1,8 +1,8 @@
-from forge import Plane
-from forge.backend.solidcraft.commands import Command
-from forge.backend.solidcraft.translators import SketchTranslator
-from forge.backend.solidcraft.translators.primitives3d.box import BoxTranslator
-from forge.ir import BoxIR, Circle2DIR, Rectangle2DIR, SketchIR
+from cbpf import Plane
+from cbpf.backend.solidcraft.commands import Command
+from cbpf.backend.solidcraft.translators import SketchTranslator
+from cbpf.backend.solidcraft.translators.primitives3d.box import BoxTranslator
+from cbpf.ir import BoxIR, Circle2DIR, Rectangle2DIR, SketchIR
 
 
 def test_specialized_box_coordinate_convention() -> None:

@@ -12,12 +12,12 @@ description: |
 usage:
   - description: Join two overlapping boxes.
     code: |
-      from forge import Box
+      from cbpf import Box
 
       model = Box(20, 20, 10) + Box(10, 10, 20)
   - description: Apply a native hole.
     code: |
-      from forge import Box, Hole
+      from cbpf import Box, Hole
 
       plate = Box(60, 40, 10)
       model = plate + Hole(r=3).on(plate.top)

@@ -1,4 +1,4 @@
-from forge import Box, Cylinder, component
+from cbpf import Box, Cylinder, component
 
 
 @component

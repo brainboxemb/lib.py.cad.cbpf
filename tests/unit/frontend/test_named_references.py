@@ -4,7 +4,7 @@ from collections.abc import Mapping
 
 import pytest
 
-from forge import Box, Edges, ForgeError, Polygon2D, Sketch
+from cbpf import Box, Edges, ForgeError, Polygon2D, Sketch
 
 
 def test_named_collections():

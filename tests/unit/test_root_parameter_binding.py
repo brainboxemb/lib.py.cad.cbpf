@@ -4,8 +4,8 @@ from pathlib import Path
 
 import pytest
 
-from forge import ForgeError
-from forge.forge import Forge
+from cbpf import ForgeError
+from cbpf.forge import Forge
 
 
 def test_defaults_overrides_and_helpers(tmp_path: Path):
@@ -132,7 +132,7 @@ def test_decorated_functions_are_not_rewritten(tmp_path: Path):
 
 def _load(tmp_path: Path, source: str):
     path = tmp_path / "model.py"
-    path.write_text("from forge import Box, num\n" + source, encoding="utf-8")
+    path.write_text("from cbpf import Box, num\n" + source, encoding="utf-8")
     return Forge().load_file_model(path)
 
 
@@ -141,7 +141,7 @@ def test_shared_root_value_binding_preserves_visibility_and_identity():
     When: Apply the shared publication rule.
     Then: Publish only eligible parameters and preserve their identities.
     """
-    from forge.frontend.parameters import Parameter, bind_root_value
+    from cbpf.frontend.parameters import Parameter, bind_root_value
 
     declarations = []
     existing = Parameter("width_mm", 10)

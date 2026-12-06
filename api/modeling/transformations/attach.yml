@@ -22,14 +22,14 @@ description: |
 usage:
   - description: Automatically orient a cylinder against a box side.
     code: |
-      from forge import Box, Cylinder
+      from cbpf import Box, Cylinder
 
       box = Box(60, 40, 10)
       cyl = Cylinder(d=8, h=20)
       model = box + cyl.attach(box.right, cyl.bottom)
   - description: Use an attached cylinder as a cutter.
     code: |
-      from forge import Box, Cylinder
+      from cbpf import Box, Cylinder
 
       box = Box(60, 40, 10)
       cutter = Cylinder(d=8, h=30)

@@ -4,15 +4,15 @@ import math
 
 import pytest
 
-from forge.ir.extrude import ExtrudeIR
-from forge.ir.model import ModelIR
-from forge.ir.parameter import ParameterIR
-from forge.ir.primitives2d.rectangle import Rectangle2DIR
-from forge.ir.primitives3d.box import BoxIR
-from forge.ir.scalar import LiteralIR
-from forge.ir.shape import ShapeIR
-from forge.ir.sketch import SketchIR
-from forge.shared.geometry import Plane
+from cbpf.ir.extrude import ExtrudeIR
+from cbpf.ir.model import ModelIR
+from cbpf.ir.parameter import ParameterIR
+from cbpf.ir.primitives2d.rectangle import Rectangle2DIR
+from cbpf.ir.primitives3d.box import BoxIR
+from cbpf.ir.scalar import LiteralIR
+from cbpf.ir.shape import ShapeIR
+from cbpf.ir.sketch import SketchIR
+from cbpf.shared.geometry import Plane
 
 
 @pytest.mark.verifies("VER-SC-FRAME-SAVED-EDIT", id="TEST-SC-FRAME-SAVED-EDIT")

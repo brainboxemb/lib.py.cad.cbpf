@@ -5,9 +5,9 @@ from dataclasses import asdict
 
 import pytest
 
-from forge import FRONT, LEFT, Axis, Box, Cylinder, Edges, Faces
-from forge.backend.solidcraft.commands.edge_modifier import EdgeModifierCommand
-from forge.ir.model import ModelIR
+from cbpf import FRONT, LEFT, Axis, Box, Cylinder, Edges, Faces
+from cbpf.backend.solidcraft.commands.edge_modifier import EdgeModifierCommand
+from cbpf.ir.model import ModelIR
 
 
 @pytest.mark.parametrize(

@@ -35,7 +35,7 @@ description: |
 usage:
   - description: Declare and author a bracket.
     code: |
-      from forge import Box, component
+      from cbpf import Box, component
 
       @component
       class Bracket:
@@ -45,7 +45,7 @@ usage:
       Bracket()
   - description: Reuse an immutable red definition with independent placements.
     code: |
-      from forge import Box, component
+      from cbpf import Box, component
 
       @component
       class Part:
@@ -69,7 +69,7 @@ examples:
     expected_file: examples/component_parameter_model/expected-ir.yml
   - name: Explicit fresh instances
     code: |
-      from forge import Box, component
+      from cbpf import Box, component
 
       @component
       class Part:

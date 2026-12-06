@@ -2,13 +2,13 @@
 
 import pytest
 
-from forge.backend.solidcraft.commands.combine import CombineCommand
-from forge.backend.solidcraft.edges import observe_join_inputs, validate_join_result
-from forge.backend.solidcraft.translators.shape import ShapeTranslator
-from forge.ir import BooleanIR, BoxIR, ExtrudeIR, Rectangle2DIR, ShapeIR
-from forge.ir.shape import BodyCopyIR, BodyMirrorIR, EdgeModifierIR
-from forge.shared.diagnostics import ForgeError
-from forge.shared.geometry import Edges, Faces, Plane
+from cbpf.backend.solidcraft.commands.combine import CombineCommand
+from cbpf.backend.solidcraft.edges import observe_join_inputs, validate_join_result
+from cbpf.backend.solidcraft.translators.shape import ShapeTranslator
+from cbpf.ir import BooleanIR, BoxIR, ExtrudeIR, Rectangle2DIR, ShapeIR
+from cbpf.ir.shape import BodyCopyIR, BodyMirrorIR, EdgeModifierIR
+from cbpf.shared.diagnostics import ForgeError
+from cbpf.shared.geometry import Edges, Faces, Plane
 
 
 @pytest.mark.verifies("VER-JOINEDGE-PLAN", id="TEST-JOINEDGE-PLAN")

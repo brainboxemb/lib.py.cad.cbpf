@@ -5,11 +5,11 @@ import json
 import pytest
 from test_parameters_native import _query, _runtime
 
-from forge import FRONT, RIGHT, Box, Edges, Faces, Parameter
-from forge.backend.solidcraft import SolidCraftBackend
-from forge.backend.solidcraft.commands.edge_modifier import EdgeModifierCommand
-from forge.forge import Forge
-from forge.ir.model import ModelIR
+from cbpf import FRONT, RIGHT, Box, Edges, Faces, Parameter
+from cbpf.backend.solidcraft import SolidCraftBackend
+from cbpf.backend.solidcraft.commands.edge_modifier import EdgeModifierCommand
+from cbpf.forge import Forge
+from cbpf.ir.model import ModelIR
 
 
 @pytest.mark.parametrize("kind", ["fillet", "chamfer"])

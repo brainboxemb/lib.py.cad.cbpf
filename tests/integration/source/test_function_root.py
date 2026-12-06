@@ -3,7 +3,7 @@
 import json
 from pathlib import Path
 
-from forge.forge import Forge
+from cbpf.forge import Forge
 
 STEP = Path(__file__).resolve().parents[3]
 

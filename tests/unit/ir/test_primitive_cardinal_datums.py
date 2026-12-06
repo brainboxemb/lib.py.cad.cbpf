@@ -2,12 +2,12 @@
 
 import pytest
 
-from forge.ir.parameter import ParameterIR
-from forge.ir.primitives3d import BoxIR, ConeIR, CylinderIR, SphereIR
-from forge.ir.scalar import BinaryIR, LiteralIR, scalar_value
-from forge.ir.shape import Reference, ShapeIR
-from forge.shared.diagnostics import ForgeError
-from forge.shared.geometry import Anchor, Axis
+from cbpf.ir.parameter import ParameterIR
+from cbpf.ir.primitives3d import BoxIR, ConeIR, CylinderIR, SphereIR
+from cbpf.ir.scalar import BinaryIR, LiteralIR, scalar_value
+from cbpf.ir.shape import Reference, ShapeIR
+from cbpf.shared.diagnostics import ForgeError
+from cbpf.shared.geometry import Anchor, Axis
 
 
 @pytest.mark.parametrize(

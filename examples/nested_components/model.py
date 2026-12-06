@@ -1,4 +1,4 @@
-from forge import Box, Component, component
+from cbpf import Box, Component, component
 
 
 @component(name="Bracket")

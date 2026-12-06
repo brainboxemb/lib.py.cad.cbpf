@@ -2,9 +2,9 @@ from pathlib import Path
 
 import pytest
 
-from forge import Box, Circle2D, ForgeError, Rectangle2D, Sketch
-from forge.forge import Forge
-from forge.ir.sketch import Boolean2DIR, Circle2DIR, ProfileMoveIR, Rectangle2DIR
+from cbpf import Box, Circle2D, ForgeError, Rectangle2D, Sketch
+from cbpf.forge import Forge
+from cbpf.ir.sketch import Boolean2DIR, Circle2DIR, ProfileMoveIR, Rectangle2DIR
 
 
 def test_independent_planar_values_and_operators() -> None:
@@ -48,7 +48,7 @@ def test_reject_mixed_dimensions() -> None:
 def test_load_profile_expression(tmp_path: Path) -> None:
     path = tmp_path / "model.py"
     path.write_text(
-        "from forge import Rectangle2D, Circle2D\n"
+        "from cbpf import Rectangle2D, Circle2D\n"
         "model = Rectangle2D(60, 40) - Circle2D(d=20)\n"
     )
     assert Forge().load_file_model(path).to_dict() == {

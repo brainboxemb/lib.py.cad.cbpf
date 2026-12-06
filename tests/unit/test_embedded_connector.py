@@ -7,9 +7,9 @@ from pathlib import Path
 
 import pytest
 
-from forge import ForgeError
-from forge.backend.solidcraft import EmbeddedConnector, SolidCraftBackend
-from forge.forge import Forge
+from cbpf import ForgeError
+from cbpf.backend.solidcraft import EmbeddedConnector, SolidCraftBackend
+from cbpf.forge import Forge
 
 STEP = Path(__file__).resolve().parents[2]
 
@@ -28,7 +28,7 @@ def test_embedded_box_uses_shared_backend_and_observed_identity():
     backend = SolidCraftBackend(connector=connector)
     forge = Forge()
     forge.configure_backend(backend)
-    model = forge.load_model("from forge import Box\nmodel = Box(60,40,10)")
+    model = forge.load_model("from cbpf import Box\nmodel = Box(60,40,10)")
     with forge:
         result = forge.execute(model)
         assert result.created_bodies == ("FixtureBody",)
@@ -59,7 +59,7 @@ def test_embedded_failures_preserve_diagnostics(reply, code):
     backend = SolidCraftBackend(connector=EmbeddedConnector(lambda *_: reply))
     forge = Forge()
     forge.configure_backend(backend)
-    ir = forge.load_model("from forge import Box\nmodel = Box(60,40,10)")
+    ir = forge.load_model("from cbpf import Box\nmodel = Box(60,40,10)")
     with forge:
         with pytest.raises(ForgeError) as caught:
             forge.execute(ir)
@@ -105,15 +105,15 @@ def restricted(name, *args, **kwargs):
         raise AssertionError('Standalone import: ' + name)
     return original(name, *args, **kwargs)
 builtins.__import__ = restricted
-from forge.forge import Forge
-from forge.backend.solidcraft import EmbeddedConnector, SolidCraftBackend
+from cbpf.forge import Forge
+from cbpf.backend.solidcraft import EmbeddedConnector, SolidCraftBackend
 def host(command, args):
     assert command == 'solid.box'
     return json.dumps({'created_bodies':['HostBody'], 'changed_bodies':[],
                        'removed_bodies':[], 'bodies':['HostBody']})
 f = Forge()
 f.configure_backend(SolidCraftBackend(connector=EmbeddedConnector(host)))
-ir = f.load_model('from forge import Box\\nmodel = Box(60,40,10)')
+ir = f.load_model('from cbpf import Box\\nmodel = Box(60,40,10)')
 with f:
     assert f.execute(ir).created_bodies == ('HostBody',)
 """

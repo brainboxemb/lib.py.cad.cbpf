@@ -2,7 +2,7 @@
 
 import pytest
 
-from forge import ForgeError, Material
+from cbpf import ForgeError, Material
 
 
 @pytest.mark.parametrize(

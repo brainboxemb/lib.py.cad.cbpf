@@ -1,4 +1,4 @@
-from forge import Rectangle2D, Sketch
+from cbpf import Rectangle2D, Sketch
 
 length_mm = 12
 

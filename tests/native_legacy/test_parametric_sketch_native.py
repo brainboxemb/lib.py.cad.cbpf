@@ -8,7 +8,7 @@ from pathlib import Path
 import pytest
 from test_parameters_native import _query, _runtime, _table
 
-from forge import (
+from cbpf import (
     Close,
     Left,
     Parameter,
@@ -18,9 +18,9 @@ from forge import (
     Start,
     Up,
 )
-from forge.backend.solidcraft import SolidCraftBackend
-from forge.forge import Forge
-from forge.ir.model import ModelIR
+from cbpf.backend.solidcraft import SolidCraftBackend
+from cbpf.forge import Forge
+from cbpf.ir.model import ModelIR
 
 
 @pytest.mark.parametrize("case", ["parameter_plate", "parameter_plate_function"])

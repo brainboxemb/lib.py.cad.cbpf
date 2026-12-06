@@ -8,7 +8,7 @@ from pathlib import Path
 import pytest
 from test_parameters_native import _query, _runtime
 
-from forge import (
+from cbpf import (
     Box,
     Close,
     CountersinkHole,
@@ -21,9 +21,9 @@ from forge import (
     Sketch,
     Start,
 )
-from forge.backend.solidcraft import SolidCraftBackend
-from forge.forge import Forge
-from forge.ir.model import ModelIR
+from cbpf.backend.solidcraft import SolidCraftBackend
+from cbpf.forge import Forge
+from cbpf.ir.model import ModelIR
 
 FIXTURES = Path(__file__).resolve().parents[1] / "fixtures" / "issue287"
 

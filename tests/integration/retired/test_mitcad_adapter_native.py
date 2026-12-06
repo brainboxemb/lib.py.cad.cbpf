@@ -5,13 +5,13 @@ import math
 
 import pytest
 
-from forge.backend.mitcad import MitcadBackend
-from forge.backend.solidcraft import SolidCraftBackend
-from forge.forge import Forge
+from cbpf.backend.mitcad import MitcadBackend
+from cbpf.backend.solidcraft import SolidCraftBackend
+from cbpf.forge import Forge
 from forge_dev_tools.native_batch import native_command
 
 _SOURCE = """
-from forge import Anchor, Box, Hole, Parameter
+from cbpf import Anchor, Box, Hole, Parameter
 
 height = Parameter("height_mm", 10)
 bore = Parameter("bore_mm", 6)

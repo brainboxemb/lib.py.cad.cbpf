@@ -6,11 +6,11 @@ import math
 import pytest
 from test_parameters_native import _query, _runtime
 
-from forge import ArcTo, Axis, Box, Circle2D, Close, LineTo, Path2D, Sketch, Start
-from forge.backend.solidcraft import SolidCraftBackend
-from forge.backend.solidcraft.commands.sketch_pattern import SketchPatternCommand
-from forge.forge import Forge
-from forge.ir.model import ModelIR
+from cbpf import ArcTo, Axis, Box, Circle2D, Close, LineTo, Path2D, Sketch, Start
+from cbpf.backend.solidcraft import SolidCraftBackend
+from cbpf.backend.solidcraft.commands.sketch_pattern import SketchPatternCommand
+from cbpf.forge import Forge
+from cbpf.ir.model import ModelIR
 
 
 @pytest.mark.verifies(

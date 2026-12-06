@@ -1,4 +1,4 @@
-from forge import Box, Cylinder
+from cbpf import Box, Cylinder
 
 left = Box(60, 40, 10, name="Left") - Cylinder(d=8, h=20).move(x=15, y=8)
 right = left.copy(name="Right").rename("RightPlate").move(x=100)

@@ -4,10 +4,10 @@ import math
 
 from test_parameters_native import _runtime
 
-from forge import Box, ThreadedHole, Vector
-from forge.backend.solidcraft import SolidCraftBackend
-from forge.forge import Forge
-from forge.ir.model import ModelIR
+from cbpf import Box, ThreadedHole, Vector
+from cbpf.backend.solidcraft import SolidCraftBackend
+from cbpf.forge import Forge
+from cbpf.ir.model import ModelIR
 
 
 def test_modeled_thread_removes_additional_material():

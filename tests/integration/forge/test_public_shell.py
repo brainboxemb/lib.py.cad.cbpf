@@ -4,8 +4,8 @@ import json
 
 import pytest
 
-from forge.backend.solidcraft import SolidCraftBackend
-from forge.forge import Forge
+from cbpf.backend.solidcraft import SolidCraftBackend
+from cbpf.forge import Forge
 
 
 def test_documented_shell_box(native_case, snapshot_examples, write_model_evidence):

@@ -9,7 +9,7 @@ description: |
 usage:
   - description: Return the inverse tangent of a unitless value in degrees.
     code: |
-      from forge import Parameter, cadmath
+      from cbpf import Parameter, cadmath
 
       value = Parameter("value", 4)
       _result = cadmath.atan(value)

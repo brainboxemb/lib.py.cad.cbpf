@@ -2,8 +2,8 @@
 
 import pytest
 
-from forge.ir.component import ComponentIR
-from forge.model_compiler import compile_model_source
+from cbpf.ir.component import ComponentIR
+from cbpf.model_compiler import compile_model_source
 
 
 @pytest.mark.parametrize(
@@ -20,7 +20,7 @@ def test_explicit_instance_root_binds_parameters(root):
     Then: Bind the same editable constructor fields as the ordinary root.
     """
     source = """
-from forge import Box, component
+from cbpf import Box, component
 
 @component
 class Part:
@@ -42,7 +42,7 @@ def test_imported_instance_variant_binds_once(tmp_path, monkeypatch):
     Then: Bind the same editable constructor dimensions and build only once.
     """
     (tmp_path / "s100_instance_fixture.py").write_text(
-        "from forge import Box, component\n"
+        "from cbpf import Box, component\n"
         "calls = []\n"
         "@component\n"
         "class Part:\n"
@@ -73,7 +73,7 @@ def test_explicit_root_does_not_reuse_fixed_instance():
     Then: Keep its editable parameter binding and select only its definition.
     """
     source = """
-from forge import Box, component
+from cbpf import Box, component
 
 @component
 class Part:

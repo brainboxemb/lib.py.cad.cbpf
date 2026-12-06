@@ -1,4 +1,4 @@
-from forge import Box, Component
+from cbpf import Box, Component
 
 with Component("Frame") as frame:
     with Component("Left"):

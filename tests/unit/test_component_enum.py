@@ -5,9 +5,9 @@ from pathlib import Path
 
 import pytest
 
-from forge.forge import Forge
-from forge.frontend.parameters import bind_parameter
-from forge.ir.shape import EdgeModifierIR
+from cbpf.forge import Forge
+from cbpf.frontend.parameters import bind_parameter
+from cbpf.ir.shape import EdgeModifierIR
 
 FIXTURE = Path(__file__).resolve().parents[1] / "fixtures" / "component_enum.py"
 _SOURCE = FIXTURE.read_text(encoding="utf-8").split("\nmodel = ")[0]
@@ -48,7 +48,7 @@ def test_numeric_members_in_inherited_fields_and_nested_calls(base):
     model = Forge().load_model(
         f"""
 from enum import {base}
-from forge import Box, component
+from cbpf import Box, component
 
 class Choice({base}):
     FIRST = 1
@@ -102,7 +102,7 @@ def test_explicit_constructor_preserves_enum_identity():
     model = Forge().load_model(
         """
 from enum import IntEnum
-from forge import Box, component
+from cbpf import Box, component
 
 class Choice(IntEnum):
     FIRST = 1

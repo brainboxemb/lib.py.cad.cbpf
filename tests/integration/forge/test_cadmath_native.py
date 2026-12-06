@@ -5,7 +5,7 @@ from dataclasses import asdict
 
 import pytest
 
-from forge import Parameter, cadmath, num
+from cbpf import Parameter, cadmath, num
 
 
 def test_native_math_parameter_edit(

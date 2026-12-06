@@ -2,8 +2,8 @@ from pathlib import Path
 
 import pytest
 
-from forge import Box, ForgeError
-from forge.forge import Forge
+from cbpf import Box, ForgeError
+from cbpf.forge import Forge
 
 
 @pytest.mark.parametrize(
@@ -26,15 +26,15 @@ from forge.forge import Forge
 )
 def test_implicit_roots(tmp_path: Path, source: str, count: int) -> None:
     path = tmp_path / "model.py"
-    path.write_text("from forge import Box, Rectangle2D, Circle2D, Sketch\n" + source)
+    path.write_text("from cbpf import Box, Rectangle2D, Circle2D, Sketch\n" + source)
     assert len(Forge().load_file_model(path).objects) == count
 
 
 def test_collection_resets_on_error(tmp_path: Path) -> None:
     path = tmp_path / "model.py"
-    path.write_text("from forge import Box\nBox(1, 2, 3)\nraise RuntimeError()")
+    path.write_text("from cbpf import Box\nBox(1, 2, 3)\nraise RuntimeError()")
     with pytest.raises(ForgeError):
         Forge().load_file_model(path)
     Box(4, 5, 6)
-    path.write_text("from forge import Box\nBox(1, 2, 3)")
+    path.write_text("from cbpf import Box\nBox(1, 2, 3)")
     assert len(Forge().load_file_model(path).objects) == 1

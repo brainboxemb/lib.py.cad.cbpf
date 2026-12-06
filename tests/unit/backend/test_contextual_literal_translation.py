@@ -1,8 +1,8 @@
 """Native expression lowering uses the same neutral dimensional context."""
 
-from forge.backend.solidcraft.translators.parameters import native_scalar
-from forge.ir.parameter import ParameterIR
-from forge.ir.scalar import BinaryIR, FunctionIR, LiteralIR
+from cbpf.backend.solidcraft.translators.parameters import native_scalar
+from cbpf.ir.parameter import ParameterIR
+from cbpf.ir.scalar import BinaryIR, FunctionIR, LiteralIR
 
 
 def test_literal_divisor_translation_respects_output_role():

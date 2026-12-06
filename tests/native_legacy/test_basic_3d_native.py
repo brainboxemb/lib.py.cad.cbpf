@@ -8,10 +8,10 @@ from pathlib import Path
 import pytest
 from test_parameters_native import _query, _runtime, _table
 
-from forge import Anchor, Axis, Box, Cone, Parameter, Torus, Vector
-from forge.backend.solidcraft import SolidCraftBackend
-from forge.forge import Forge
-from forge.ir.model import ModelIR
+from cbpf import Anchor, Axis, Box, Cone, Parameter, Torus, Vector
+from cbpf.backend.solidcraft import SolidCraftBackend
+from cbpf.forge import Forge
+from cbpf.ir.model import ModelIR
 
 
 @pytest.mark.parametrize(
@@ -231,7 +231,7 @@ def test_native_primitive_copy_and_component(kind):
     )
     forge = Forge()
     model = forge.load_model(
-        "from forge import Component, Cone, Torus\n"
+        "from cbpf import Component, Cone, Torus\n"
         "with Component('Part'):\n"
         f"    source = {primitive}\n"
         "    source.copy(name='Copy').move(x=100)\n"
@@ -263,7 +263,7 @@ def test_native_primitive_copy_and_component(kind):
 @pytest.mark.parametrize("kind", ["cone", "torus"])
 @pytest.mark.parametrize("operation", ["mirror", "pattern"])
 def test_native_primitive_mirror_and_pattern(kind, operation):
-    from forge import Plane
+    from cbpf import Plane
 
     output, command = _runtime(f"{kind}_{operation}")
     if kind == "cone":

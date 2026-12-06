@@ -8,8 +8,8 @@ from pathlib import Path
 import pytest
 from test_parameters_native import _query, _runtime, _table
 
-from forge.backend.solidcraft import SolidCraftBackend
-from forge.forge import Forge
+from cbpf.backend.solidcraft import SolidCraftBackend
+from cbpf.forge import Forge
 
 
 @pytest.mark.parametrize(
@@ -57,7 +57,7 @@ def test_symbolic_radius_width_sweep_after_reopen():
     output, command = _runtime("curved_slot_edit")
     forge = Forge()
     model = forge.load_model(
-        "from forge import SlotArcCenter2D\n"
+        "from cbpf import SlotArcCenter2D\n"
         "radius_mm = 30\nwidth_mm = 6\nangle_deg = 120\n"
         "model = SlotArcCenter2D((0, 0), (radius_mm, 0), width_mm, "
         "sweep=angle_deg).extrude(5)\n"
@@ -110,7 +110,7 @@ def test_curved_width_edits_and_fixed_placement(case, constructor, sweep):
     output, command = _runtime("curved_width_" + case)
     forge = Forge()
     model = forge.load_model(
-        "from forge import SlotArcCenter2D, SlotArcThreePoint2D\n"
+        "from cbpf import SlotArcCenter2D, SlotArcThreePoint2D\n"
         "width_mm = 6\n"
         f"model = {constructor}.move(x=35, y=12).extrude(5)\n"
     )
@@ -148,7 +148,7 @@ def test_curved_slot_pattern_and_selection(operation):
     output, command = _runtime("curved_slot_" + operation)
     forge = Forge()
     source = (
-        "from forge import Axis, Box, Faces, Sketch, SlotArcCenter2D\n"
+        "from cbpf import Axis, Box, Faces, Sketch, SlotArcCenter2D\n"
         "width_mm = 6\n"
         "plate = Box(200, 200, 5)\n"
         "with Sketch('Slots', plane=plate.face(Faces.TOP)) as sketch:\n"

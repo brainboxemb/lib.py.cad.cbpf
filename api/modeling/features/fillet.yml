@@ -9,11 +9,11 @@ description: |
 usage:
   - description: Round the four vertical edges of a rectangular block.
     code: |
-      from forge import Box, Edges
+      from cbpf import Box, Edges
       model = Box(80, 50, 15).fillet(2, edges=Edges.VERTICAL)
   - description: Round the upper circular rim of a drilled plate.
     code: |
-      from forge import Box, Cylinder
+      from cbpf import Box, Cylinder
       plate = Box(80, 50, 15) - Cylinder(d=12, h=30)
       model = plate.fillet(2, edges=[(6, 0, 7.5)])
 parameters:

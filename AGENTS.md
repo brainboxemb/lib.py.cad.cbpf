@@ -1,7 +1,7 @@
 # Agent guidance
 
-Forge DEV is an independent Python CAD library experiment, not production
-Forge. Work on dev unless another track is explicitly selected. Inspect
+CBPF is an independent kernel-less Python CAD library, not production
+Forge (scpf). Work on dev unless another track is explicitly selected. Inspect
 live issues/PRs; resume only the assigned workstream.
 
 ## Start here
@@ -14,7 +14,7 @@ live issues/PRs; resume only the assigned workstream.
   [development policy](docs/dhf/architecture/development-policy.md), current
   [plan](docs/notes/plan.md), and [handoff](docs/notes/handoff.md) as needed.
 - For a user-visible feature or specific test, use the generated
-  [developer context](https://github.com/brainboxemb/lib.py.cad.forge.DEV/blob/build/dev/agent/index.json).
+  [developer context](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/build/dev/agent/index.json).
   Match source_sha to your checkout; if missing or stale, read current
   authoritative sources. Do not edit the build branch or install a context
   tool just to read it.

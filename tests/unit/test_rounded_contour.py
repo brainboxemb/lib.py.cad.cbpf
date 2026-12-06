@@ -1,7 +1,7 @@
 import pytest
 
-from forge import ForgeError, Polygon2D, Sketch
-from forge.backend.solidcraft.translators.sketch import SketchTranslator
+from cbpf import ForgeError, Polygon2D, Sketch
+from cbpf.backend.solidcraft.translators.sketch import SketchTranslator
 
 
 def test_native_fillet_plan_and_names():

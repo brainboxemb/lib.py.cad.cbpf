@@ -4,8 +4,8 @@ import math
 
 import pytest
 
-from forge import BOTTOM, Circle2D, Cone, Cylinder, Parameter, Sphere
-from forge.ir.model import ModelIR
+from cbpf import BOTTOM, Circle2D, Cone, Cylinder, Parameter, Sphere
+from cbpf.ir.model import ModelIR
 
 
 @pytest.mark.parametrize(

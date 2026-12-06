@@ -2,8 +2,8 @@
 
 import pytest
 
-from forge import FRONT, LEFT, Anchor, Axis, Box, Edges, Faces, ForgeError, Vector
-from forge.backend.solidcraft.edges import select_edges
+from cbpf import FRONT, LEFT, Anchor, Axis, Box, Edges, Faces, ForgeError, Vector
+from cbpf.backend.solidcraft.edges import select_edges
 
 
 def test_fillet_preserves_source_and_selection():
@@ -141,8 +141,8 @@ def test_asymmetric_chamfer_intent():
 
 
 def test_unqualified_native_flip_is_rejected_before_geometry_plan():
-    from forge.backend.solidcraft.translators import ShapeTranslator
-    from forge.ir.model import ModelIR
+    from cbpf.backend.solidcraft.translators import ShapeTranslator
+    from cbpf.ir.model import ModelIR
 
     model = Box(80, 50, 15).chamfer(2, distance2=4, flip=True, edges=FRONT + LEFT)
     with pytest.raises(ForgeError) as caught:
@@ -170,8 +170,8 @@ def test_group_selects_union_without_dropping_invalid_member():
 @pytest.mark.parametrize("kind", ["fillet", "chamfer"])
 @pytest.mark.parametrize("chain", [False, True])
 def test_tangent_chain_intent_and_native_command(kind, chain):
-    from forge.backend.solidcraft.translators import ShapeTranslator
-    from forge.ir.model import ModelIR
+    from cbpf.backend.solidcraft.translators import ShapeTranslator
+    from cbpf.ir.model import ModelIR
 
     body = Box(80, 50, 15)
     shape = getattr(body, kind)(1, tangent_chain=chain)

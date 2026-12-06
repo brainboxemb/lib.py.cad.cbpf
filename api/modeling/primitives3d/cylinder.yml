@@ -18,12 +18,12 @@ description: |
 usage:
   - description: Create a 10 mm diameter, 20 mm high cylinder along Z.
     code: |
-      from forge import Cylinder
+      from cbpf import Cylinder
 
       model = Cylinder(d=10, h=20)
   - description: Create a diagonal cylinder in the XY plane.
     code: |
-      from forge import Cylinder, Vector
+      from cbpf import Cylinder, Vector
 
       model = Cylinder(d=10, h=20, axis=Vector(1, 1, 0))
 parameters:

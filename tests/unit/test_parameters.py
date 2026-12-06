@@ -2,8 +2,8 @@ import ast
 
 import pytest
 
-import forge
-from forge.frontend.parameters import (
+import cbpf as forge
+from cbpf.frontend.parameters import (
     Expression,
     Parameter,
     bind_parameter,
@@ -11,10 +11,10 @@ from forge.frontend.parameters import (
     midpoint,
     num,
 )
-from forge.ir.parameter import ParameterIR
-from forge.model_parser import parameter_candidates
-from forge.model_preprocessor import BINDING_NAME, preprocess_model
-from forge.shared.diagnostics import ForgeError
+from cbpf.ir.parameter import ParameterIR
+from cbpf.model_parser import parameter_candidates
+from cbpf.model_preprocessor import BINDING_NAME, preprocess_model
+from cbpf.shared.diagnostics import ForgeError
 
 
 def test_expression_preserves_named_dependencies():

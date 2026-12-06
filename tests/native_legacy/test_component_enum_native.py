@@ -7,8 +7,8 @@ from pathlib import Path
 import pytest
 from test_parameters_native import _query, _runtime, _table
 
-from forge.backend.solidcraft import SolidCraftBackend
-from forge.forge import Forge
+from cbpf.backend.solidcraft import SolidCraftBackend
+from cbpf.forge import Forge
 
 FIXTURE = Path(__file__).resolve().parents[1] / "fixtures" / "component_enum.py"
 _SOURCE = FIXTURE.read_text(encoding="utf-8").split("\nmodel = ")[0]

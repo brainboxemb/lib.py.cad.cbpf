@@ -7,8 +7,8 @@ from pathlib import Path
 import pytest
 from test_parameters_native import _query, _runtime, _table
 
-from forge.backend.solidcraft import SolidCraftBackend
-from forge.forge import Forge
+from cbpf.backend.solidcraft import SolidCraftBackend
+from cbpf.forge import Forge
 
 
 def test_dimensioned_constants_native_pattern():
@@ -66,7 +66,7 @@ def test_unnamed_derived_pattern_count():
     output, command = _runtime("unnamed_derived_pattern_count")
     forge = Forge()
     model = forge.load_model(
-        "from forge import Axis, Box, cadmath\n"
+        "from cbpf import Axis, Box, cadmath\n"
         "PITCH_MM = 100\n"
         "length_mm = 250\n"
         "count = cadmath.floor(length_mm / PITCH_MM)\n"
@@ -101,7 +101,7 @@ def test_fixed_noncanonical_dimension_and_derived_count():
     output, command = _runtime("dimensioned_constant_cm")
     forge = Forge()
     model = forge.load_model(
-        "from forge import Box, cadmath\n"
+        "from cbpf import Box, cadmath\n"
         "PITCH_CM = 10\n"
         "HEIGHT_IN = 0.5\n"
         "length_mm = 250\n"

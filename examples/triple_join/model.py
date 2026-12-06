@@ -1,4 +1,4 @@
-from forge import Box
+from cbpf import Box
 
 a = Box(30, 30, 5)
 b = Box(20, 20, 8).move(z=6.5)

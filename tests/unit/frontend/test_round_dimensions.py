@@ -2,9 +2,9 @@
 
 import pytest
 
-from forge import Circle2D, Cone, Cylinder, ForgeError, Parameter, Sphere
-from forge.ir.model import ModelIR
-from forge.ir.scalar import scalar_value
+from cbpf import Circle2D, Cone, Cylinder, ForgeError, Parameter, Sphere
+from cbpf.ir.model import ModelIR
+from cbpf.ir.scalar import scalar_value
 
 
 @pytest.mark.verifies("VER-ROUND-SPHERE-ALIAS", id="TEST-ROUND-SPHERE-ALIAS")

@@ -6,7 +6,7 @@ import math
 import pytest
 from test_parameters_native import _query, _runtime
 
-from forge import (
+from cbpf import (
     Axis,
     Box,
     Faces,
@@ -17,9 +17,9 @@ from forge import (
     SlotOverall2D,
     Vector,
 )
-from forge.backend.solidcraft import SolidCraftBackend
-from forge.forge import Forge
-from forge.ir.model import ModelIR
+from cbpf.backend.solidcraft import SolidCraftBackend
+from cbpf.forge import Forge
+from cbpf.ir.model import ModelIR
 
 
 def test_mft_diagonal_slots_follow_saved_pitch():

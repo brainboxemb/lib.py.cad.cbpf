@@ -9,7 +9,7 @@ description: |
 usage:
   - description: Define a reusable physical material.
     code: |
-      from forge import Box, Component, Material
+      from cbpf import Box, Component, Material
 
       petg = Material("PETG", density_g_cm3=1.27, color="#30343B")
       with Component("Bracket", material=petg):

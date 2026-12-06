@@ -12,7 +12,7 @@ def test_owner_local_feature_names(native_case, forge_session, native_query):
     Then: Native names are unique but geometry and linked ownership survive.
     """
     source = """
-from forge import Component, Parameter, Rectangle2D, Sketch
+from cbpf import Component, Parameter, Rectangle2D, Sketch
 height = Parameter("height_mm", 5)
 with Component("First") as first:
     with Sketch("Profile") as profile:

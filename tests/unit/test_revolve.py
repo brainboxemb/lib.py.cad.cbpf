@@ -2,12 +2,12 @@
 
 import pytest
 
-from forge import Axis, AxisLine, Box, ForgeError, Parameter, Plane, Rectangle2D, Sketch
-from forge.backend.solidcraft.commands.revolve import RevolveCommand
-from forge.backend.solidcraft.translators.shape import ShapeTranslator
-from forge.frontend.authoring import collect_roots
-from forge.ir.model import ModelIR
-from forge.ir.revolve import RevolveIR
+from cbpf import Axis, AxisLine, Box, ForgeError, Parameter, Plane, Rectangle2D, Sketch
+from cbpf.backend.solidcraft.commands.revolve import RevolveCommand
+from cbpf.backend.solidcraft.translators.shape import ShapeTranslator
+from cbpf.frontend.authoring import collect_roots
+from cbpf.ir.model import ModelIR
+from cbpf.ir.revolve import RevolveIR
 
 
 @pytest.mark.verifies("VER-REVOLVE-INTENT", id="TEST-REVOLVE-INTENT")

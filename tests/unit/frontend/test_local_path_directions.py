@@ -1,6 +1,6 @@
 """Frontend path directions follow the sketch-local coordinate system."""
 
-from forge import Close, Down, Left, Path2D, Right, Start, Up
+from cbpf import Close, Down, Left, Path2D, Right, Start, Up
 
 
 def test_direction_helpers_remain_local():

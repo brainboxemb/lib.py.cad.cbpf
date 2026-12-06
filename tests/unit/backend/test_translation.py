@@ -2,9 +2,9 @@
 
 import pytest
 
-from forge.backend.solidcraft.commands import BoxCommand
-from forge.backend.solidcraft.translators.shape import ShapeTranslator
-from forge.ir import BodyMoveIR, BooleanIR, BoxIR, ModelIR, ShapeIR
+from cbpf.backend.solidcraft.commands import BoxCommand
+from cbpf.backend.solidcraft.translators.shape import ShapeTranslator
+from cbpf.ir import BodyMoveIR, BooleanIR, BoxIR, ModelIR, ShapeIR
 
 
 @pytest.mark.parametrize(

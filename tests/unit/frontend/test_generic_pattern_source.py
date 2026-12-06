@@ -2,9 +2,9 @@
 
 import pytest
 
-from forge import Boss, Box, Cylinder, ForgeError, Hole, Polygon2D, Sketch, feature
-from forge.frontend.authoring import collect_component, collect_roots
-from forge.ir.shape import BodyPatternIR
+from cbpf import Boss, Box, Cylinder, ForgeError, Hole, Polygon2D, Sketch, feature
+from cbpf.frontend.authoring import collect_component, collect_roots
+from cbpf.ir.shape import BodyPatternIR
 
 
 @pytest.mark.verifies("VER-SOLPAT-GENERIC-SOURCE", id="TEST-SOLPAT-GENERIC-SOURCE")

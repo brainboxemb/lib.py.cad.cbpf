@@ -1,13 +1,13 @@
 import pytest
 
-from forge import Box, Hole, Plane
-from forge.ir.primitives2d.circle import Circle2DIR
-from forge.ir.primitives2d.profile import ProfileIR
-from forge.ir.primitives2d.slot import StraightSlot2DIR
-from forge.ir.primitives3d.hole import HoleIR
-from forge.ir.shape import HoleIR as LegacyHoleIR
-from forge.ir.sketch import Circle2DIR as LegacyCircle2DIR
-from forge.ir.sketch import SketchIR
+from cbpf import Box, Hole, Plane
+from cbpf.ir.primitives2d.circle import Circle2DIR
+from cbpf.ir.primitives2d.profile import ProfileIR
+from cbpf.ir.primitives2d.slot import StraightSlot2DIR
+from cbpf.ir.primitives3d.hole import HoleIR
+from cbpf.ir.shape import HoleIR as LegacyHoleIR
+from cbpf.ir.sketch import Circle2DIR as LegacyCircle2DIR
+from cbpf.ir.sketch import SketchIR
 
 
 def test_profile_owners_preserve_identity_and_serialization():

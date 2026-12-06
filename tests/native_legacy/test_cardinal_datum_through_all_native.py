@@ -6,10 +6,10 @@ import math
 import pytest
 from test_parameters_native import _query, _runtime
 
-from forge import Anchor, Box, Circle2D, Parameter, Sketch
-from forge.backend.solidcraft import SolidCraftBackend
-from forge.forge import Forge
-from forge.ir.model import ModelIR
+from cbpf import Anchor, Box, Circle2D, Parameter, Sketch
+from cbpf.backend.solidcraft import SolidCraftBackend
+from cbpf.forge import Forge
+from cbpf.ir.model import ModelIR
 
 
 @pytest.mark.parametrize("side,sign", [("top", 1), ("bottom", -1)])

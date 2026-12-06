@@ -1,4 +1,4 @@
-from forge import Anchor, Assembly, Box, Component
+from cbpf import Anchor, Assembly, Box, Component
 
 with Assembly("Fixture") as model:
     with Assembly("BaseGroup") as group:

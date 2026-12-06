@@ -2,13 +2,13 @@
 
 import pytest
 
-from forge.ir import BooleanIR, Circle2DIR, ExtrudeIR, Rectangle2DIR, ShapeIR, SketchIR
-from forge.ir.parameter import ParameterIR
-from forge.ir.scalar import LiteralIR, ScalarIR, scalar_value
-from forge.ir.shape import Reference
-from forge.ir.sketch import RoundedRectangle2DIR
-from forge.shared.diagnostics import ForgeError
-from forge.shared.geometry import Direction, Plane
+from cbpf.ir import BooleanIR, Circle2DIR, ExtrudeIR, Rectangle2DIR, ShapeIR, SketchIR
+from cbpf.ir.parameter import ParameterIR
+from cbpf.ir.scalar import LiteralIR, ScalarIR, scalar_value
+from cbpf.ir.shape import Reference
+from cbpf.ir.sketch import RoundedRectangle2DIR
+from cbpf.shared.diagnostics import ForgeError
+from cbpf.shared.geometry import Direction, Plane
 
 
 @pytest.mark.parametrize(

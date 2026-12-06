@@ -1,6 +1,6 @@
 """Printable MFT rail corner bracket; MFT underside at Z=0."""
 
-from forge import (
+from cbpf import (
     FRONT,
     LEFT,
     Axis,

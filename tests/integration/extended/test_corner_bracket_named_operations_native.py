@@ -7,9 +7,9 @@ from shutil import copyfile
 
 import pytest
 
-from forge.backend.solidcraft import SolidCraftBackend
-from forge.backend.solidcraft.commands.edge_modifier import EdgeModifierCommand
-from forge.forge import Forge
+from cbpf.backend.solidcraft import SolidCraftBackend
+from cbpf.backend.solidcraft.commands.edge_modifier import EdgeModifierCommand
+from cbpf.forge import Forge
 
 
 def test_corner_bracket_named_operations_production_parity(native_case, native_query):

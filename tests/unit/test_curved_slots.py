@@ -2,9 +2,9 @@
 
 import pytest
 
-from forge import ForgeError, Parameter, SlotArcCenter2D, SlotArcThreePoint2D
-from forge.backend.solidcraft.translators.primitives2d.slot import CurvedSlotTranslator
-from forge.ir.model import ModelIR
+from cbpf import ForgeError, Parameter, SlotArcCenter2D, SlotArcThreePoint2D
+from cbpf.backend.solidcraft.translators.primitives2d.slot import CurvedSlotTranslator
+from cbpf.ir.model import ModelIR
 
 
 def test_symbolic_radius_and_sweep():

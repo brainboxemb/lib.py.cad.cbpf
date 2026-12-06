@@ -2,7 +2,7 @@
 
 import pytest
 
-from forge import (
+from cbpf import (
     Box,
     CounterboreHole,
     CountersinkHole,
@@ -14,16 +14,16 @@ from forge import (
     Vector,
     feature,
 )
-from forge.backend.solidcraft.translators import ShapeTranslator
-from forge.ir.model import ModelIR
-from forge.ir.primitives3d.hole import (
+from cbpf.backend.solidcraft.translators import ShapeTranslator
+from cbpf.ir.model import ModelIR
+from cbpf.ir.primitives3d.hole import (
     CounterboreIR,
     CountersinkIR,
     Depth,
     HoleIR,
     HoleThreadIR,
 )
-from forge.ir.scalar import scalar_value
+from cbpf.ir.scalar import scalar_value
 
 
 @pytest.mark.parametrize("depth", [None, 4])
@@ -187,11 +187,11 @@ def test_hole_application_after_fillet_preserves_exact_receiver():
 
 @pytest.mark.verifies("VER-DRILL-API-OWNER", id="TEST-DRILL-API-OWNER")
 def test_hole_family_is_owned_by_primitives3d():
-    from forge.frontend import primitives3d
+    from cbpf.frontend import primitives3d
 
     for constructor in (Hole, CounterboreHole, CountersinkHole, ThreadedHole):
         assert constructor is getattr(primitives3d, constructor.__name__)
-        assert constructor.__module__ == "forge.frontend.primitives3d.hole"
+        assert constructor.__module__ == "cbpf.frontend.primitives3d.hole"
 
 
 @pytest.mark.parametrize(

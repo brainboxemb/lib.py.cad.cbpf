@@ -2,16 +2,16 @@
 
 import pytest
 
-from forge.backend.solidcraft.commands.shell import ShellCommand
-from forge.backend.solidcraft.faces import select_face
-from forge.backend.solidcraft.shell_faces import observe_shell_faces, shell_face_name
-from forge.backend.solidcraft.translators.shape import ShapeTranslator
-from forge.ir import BoxIR, ModelIR, ShapeIR, ShellIR
-from forge.ir.parameter import ParameterIR
-from forge.ir.scalar import LiteralIR
-from forge.ir.shape import BodyCopyIR, BodyMoveIR, BodyRotateIR, Face
-from forge.shared.diagnostics import ForgeError
-from forge.shared.geometry import Faces
+from cbpf.backend.solidcraft.commands.shell import ShellCommand
+from cbpf.backend.solidcraft.faces import select_face
+from cbpf.backend.solidcraft.shell_faces import observe_shell_faces, shell_face_name
+from cbpf.backend.solidcraft.translators.shape import ShapeTranslator
+from cbpf.ir import BoxIR, ModelIR, ShapeIR, ShellIR
+from cbpf.ir.parameter import ParameterIR
+from cbpf.ir.scalar import LiteralIR
+from cbpf.ir.shape import BodyCopyIR, BodyMoveIR, BodyRotateIR, Face
+from cbpf.shared.diagnostics import ForgeError
+from cbpf.shared.geometry import Faces
 
 
 @pytest.mark.verifies("VER-SC-SHELL-WIRE-BINDING", id="TEST-SC-SHELL-WIRE-BINDING")

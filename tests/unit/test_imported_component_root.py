@@ -4,8 +4,8 @@ from pathlib import Path
 
 import pytest
 
-from forge import ForgeError
-from forge.forge import Forge
+from cbpf import ForgeError
+from cbpf.forge import Forge
 
 
 @pytest.fixture(autouse=True)
@@ -24,7 +24,7 @@ def imported_geometry_path(monkeypatch):
 )
 def test_imported_component_root_parameters(root):
     source = (
-        "from forge import Material\n"
+        "from cbpf import Material\n"
         "from imported_component_geometry import ImportedPart as Part\n"
         "PETG = Material('PETG', density_g_cm3=1.27)\n" + root
     )
@@ -38,7 +38,7 @@ def test_imported_component_root_parameters(root):
 
 def test_imported_root_matches_local_root():
     local = Forge().load_model(
-        "from forge import Box, component\n"
+        "from cbpf import Box, component\n"
         "@component\n"
         "class Part:\n"
         "    length_mm = 10\n"
@@ -114,7 +114,7 @@ def test_imported_root_rebinding_is_rejected(suffix):
 )
 def test_imported_function_root_parameters(source):
     local = Forge().load_model(
-        "from forge import Box\n"
+        "from cbpf import Box\n"
         "def part(length_mm=10, height_mm=5):\n"
         "    return Box(length_mm, length_mm / 2, height_mm * 2)\n"
         "model = part()\n"
@@ -150,7 +150,7 @@ def test_imported_function_helper_is_not_a_root():
 
 def test_forge_primitive_function_is_not_a_model_signature():
     model = Forge().load_model(
-        "from forge import TaperedBox\n"
+        "from cbpf import TaperedBox\n"
         "model = TaperedBox(60, 40, 20, from_z=5, inset=2)\n"
     )
     assert not model.parameters

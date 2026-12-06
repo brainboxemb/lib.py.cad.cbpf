@@ -4,8 +4,8 @@ from pathlib import Path
 
 import pytest
 
-from forge import ForgeError
-from forge.forge import Forge
+from cbpf import ForgeError
+from cbpf.forge import Forge
 
 
 def test_explicit_constructor_root(tmp_path: Path):
@@ -159,7 +159,7 @@ def test_nested_constructor_inputs_remain_ordinary(tmp_path: Path):
 def _load(tmp_path: Path, source: str):
     path = tmp_path / "model.py"
     path.write_text(
-        "from forge import Box, Parameter, component, num\n" + source,
+        "from cbpf import Box, Parameter, component, num\n" + source,
         encoding="utf-8",
     )
     return Forge().load_file_model(path)

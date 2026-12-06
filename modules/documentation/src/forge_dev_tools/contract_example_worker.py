@@ -9,6 +9,7 @@ import sys
 import tempfile
 from contextlib import redirect_stdout
 from importlib import import_module
+from importlib.util import find_spec
 from pathlib import Path
 from typing import Any
 
@@ -30,7 +31,8 @@ def main() -> None:
 
 def execute(sources: list[str]) -> list[dict[str, Any]]:
     """Compile each source with a new Forge instance and fresh model directory."""
-    factory = import_module("forge.forge").Forge
+    namespace = "cbpf" if find_spec("cbpf") is not None else "forge"
+    factory = import_module(f"{namespace}.forge").Forge
     results = []
     for index, code in enumerate(sources):
         try:

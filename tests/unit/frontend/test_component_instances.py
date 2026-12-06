@@ -2,7 +2,7 @@
 
 import pytest
 
-from forge import (
+from cbpf import (
     Anchor,
     Box,
     Component,
@@ -12,8 +12,8 @@ from forge import (
     assembly,
     component,
 )
-from forge.frontend.authoring import collect_roots
-from forge.ir.component import ComponentIR, OccurrenceIR
+from cbpf.frontend.authoring import collect_roots
+from cbpf.ir.component import ComponentIR, OccurrenceIR
 
 
 @pytest.mark.verifies(

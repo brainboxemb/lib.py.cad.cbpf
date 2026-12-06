@@ -17,7 +17,7 @@ Engineering text is English; user interaction follows the user's language.
 - Document changes and design impact before implementation; obtain explicit approval before implementing the change.
 - Public/high-level definitions first; private helpers later. No unnecessary wrappers or speculative managers. Use type hints and Google-style public docstrings.
 - Keep frontend and IR free of engine/backend dependencies. Forge Engine owns execution, not frontend semantics.
-- Maintain exactly one active root package (`src/forge`, `tests`, `examples`, `api`); `step.txt` identifies its milestone. Never create a new step directory. Each accepted milestone is an immutable standalone Git snapshot on `archive/steps`, tagged `snapshot/stepXXXX`; never merge that lane back or rewrite tags.
+- Maintain exactly one active root package (`src/cbpf`, `tests`, `examples`, `api`); `step.txt` identifies its milestone. Never create a new step directory. Each accepted milestone is an immutable standalone Git snapshot on `archive/steps`, tagged `snapshot/stepXXXX`; never merge that lane back or rewrite tags.
 - Maintain root `design-log.md` for the active milestone, separating accepted decisions, temporary limitations and deferred questions. Link unresolved items to issues and review triggers in the active-track plan; carry them forward explicitly until resolved or superseded. Historical logs are retrospective documentation, not permission to change frozen implementation.
 - Each new step's design log must compare public contracts against a pinned production Forge revision: preserved behavior, extensions, deferred compatibility gaps and breaking changes. Do not silently equate deferred features with compatibility or change production Forge.
 - Prove contracts at the cheapest reliable layer. Use executable user examples and retain useful evidence. Batch compatible expensive runtime tests.
@@ -30,7 +30,7 @@ Engineering text is English; user interaction follows the user's language.
 Maintainer-directed 2026-12-05 (#479, Change 0197): organize repository
 infrastructure as independently owned `modules/<id>/{ci.yml,pyproject.toml,src,tests}`
 items, matching Production Forge and the CAD project. Keep the product package
-`src/forge`, API, examples and product tests at root. Workflow YAML only
+`src/cbpf`, API, examples and product tests at root. Workflow YAML only
 bootstraps the owning module; do not put implementation or duplicate tests
 in .github. Explicit module dependencies, no hidden CAD dependency in Pages,
 public/high-level definitions first. Keep current and history Hugo roots
@@ -116,13 +116,13 @@ not necessary to ask again for routine implementation choices.
 ## Merge policy — maintainer-directed 2026-12-05
 
 All merges remain explicit, evidence-based repository actions. Use the
-[Forge-owned merge-policy workflow on main](https://github.com/brainboxemb/lib.py.cad.forge.DEV/blob/main/.github/workflows/merge-policy.yml)
+[Forge-owned merge-policy workflow on main](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/main/.github/workflows/merge-policy.yml)
 via the owner-authorized `/merge` command on the PR. Never choose a merge method
 in a direct GitHub API call or use the merge button instead of the policy.
 The Forge-owned policy selects squash for temporary branches and merge commits
 only for direct promotion/synchronization of configured permanent tracks.
 The exact current-head/current-base `ci.yml / qualify-read-only` success is
-required; Pages and Extended are independent. See the [policy contract on main](https://github.com/brainboxemb/lib.py.cad.forge.DEV/blob/main/.github/merge-policy/README.md).
+required; Pages and Extended are independent. See the [policy contract on main](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/main/.github/merge-policy/README.md).
 The default-branch implementation is authoritative. #470 requires copying
 its workflow, local policy files and primary-job test step into the next
 software milestone before stable promotion; never reintroduce the old external

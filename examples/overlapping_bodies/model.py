@@ -1,4 +1,4 @@
-from forge import Box
+from cbpf import Box
 
 base = Box(60, 40, 10)
 pin = Box(10, 10, 30)

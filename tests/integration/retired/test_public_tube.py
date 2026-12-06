@@ -6,10 +6,10 @@ import math
 import pytest
 from tube_geometry import tube_volume
 
-from forge import Anchor, Axis, OvalTube, Parameter, RectTube, Tube
-from forge.backend.solidcraft import SolidCraftBackend
-from forge.forge import Forge
-from forge.ir.model import ModelIR
+from cbpf import Anchor, Axis, OvalTube, Parameter, RectTube, Tube
+from cbpf.backend.solidcraft import SolidCraftBackend
+from cbpf.forge import Forge
+from cbpf.ir.model import ModelIR
 
 
 @pytest.mark.parametrize("case", ["tube_round", "tube_rect", "tube_oval"])

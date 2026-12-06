@@ -2,9 +2,9 @@
 
 import pytest
 
-from forge import Box, Cylinder, ForgeError
-from forge.backend.solidcraft.translators.shape import ShapeTranslator
-from forge.ir.model import ModelIR
+from cbpf import Box, Cylinder, ForgeError
+from cbpf.backend.solidcraft.translators.shape import ShapeTranslator
+from cbpf.ir.model import ModelIR
 
 
 @pytest.mark.verifies("VER-PRES-BODY-ORDER", id="TEST-PRES-BODY-ORDER")

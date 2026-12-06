@@ -4,7 +4,7 @@ import math
 
 import pytest
 
-from forge import (
+from cbpf import (
     Axis,
     Box,
     Circle2D,
@@ -17,8 +17,8 @@ from forge import (
     Rectangle2D,
     Sketch,
 )
-from forge.backend.solidcraft.faces import select_face
-from forge.ir import ModelIR
+from cbpf.backend.solidcraft.faces import select_face
+from cbpf.ir import ModelIR
 
 
 @pytest.mark.parametrize("patterned", [False, True])

@@ -1,8 +1,8 @@
-from forge import Circle2D, Parameter, Rectangle2D, Sketch
-from forge.backend.solidcraft.translators.extrude import ExtrudeTranslator
-from forge.backend.solidcraft.translators.sketch import SketchTranslator
-from forge.ir.extrude import ExtrudeIR
-from forge.ir.model import ModelIR
+from cbpf import Circle2D, Parameter, Rectangle2D, Sketch
+from cbpf.backend.solidcraft.translators.extrude import ExtrudeTranslator
+from cbpf.backend.solidcraft.translators.sketch import SketchTranslator
+from cbpf.ir.extrude import ExtrudeIR
+from cbpf.ir.model import ModelIR
 
 
 def test_parametric_sketch_entity_move():

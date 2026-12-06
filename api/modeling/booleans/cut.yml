@@ -15,14 +15,14 @@ description: |
 usage:
   - description: Cut a rectangular through-hole.
     code: |
-      from forge import Box
+      from cbpf import Box
 
       a = Box(60, 40, 10)
       b = Box(20, 10, 20)
       model = a - b
   - description: Cut a previously joined shape.
     code: |
-      from forge import Box
+      from cbpf import Box
 
       a = Box(60, 40, 10)
       b = Box(20, 20, 5).move(z=7.5)

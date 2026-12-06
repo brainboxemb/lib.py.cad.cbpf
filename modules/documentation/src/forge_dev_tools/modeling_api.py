@@ -8,7 +8,7 @@ from typing import Any
 import yaml
 
 from forge_dev_tools.evidence import valid_native_evidence, valid_stub_evidence
-from forge_dev_tools.layout import step_name
+from forge_dev_tools.layout import package_name, step_name
 from forge_dev_tools.modeling_render import (
     operation_anchor,
     render_cheatsheet,
@@ -89,6 +89,7 @@ def load_contract(step: Path) -> list[dict[str, Any]]:
 
 def load_geometry_contract(step: Path) -> dict[str, dict[str, Any]]:
     """Read the public value-type contracts alongside modeling operations."""
+    namespace = package_name(step)
     root = step / "api/modeling/geometry"
     if not root.is_dir():
         return {}
@@ -104,7 +105,7 @@ def load_geometry_contract(step: Path) -> dict[str, dict[str, Any]]:
         identifier = spec.pop("id")
         if (
             identifier != f"geometry.{path.stem}"
-            or symbol != f"forge.{symbol.rsplit('.', 1)[-1]}"
+            or symbol != f"{namespace}.{symbol.rsplit('.', 1)[-1]}"
             or symbol.rsplit(".", 1)[-1].lower() != path.stem
             or symbol in concepts
             or spec.get("value_type") not in {"enum", "dataclass"}
@@ -126,13 +127,14 @@ def validate_bindings(
     step: Path, package: Any, operations: list[dict[str, Any]]
 ) -> dict[str, Any]:
     """Check declared operations against actual source signatures."""
+    namespace = package_name(step)
     config = _load_yaml(step / "api-bindings.yml")
     bindings = config["operations"]
     if set(bindings) != {op["id"] for op in operations}:
         raise ValueError("Public operations and implementation bindings differ")
     shape_path = config["shape"]
     owner_paths = [shape_path, *config.get("method_owners", [])]
-    owners = {path: package[path.removeprefix("forge.")] for path in owner_paths}
+    owners = {path: package[path.removeprefix(f"{namespace}.")] for path in owner_paths}
     expected = {
         f"{path}.{name}"
         for path, owner in owners.items()
@@ -146,7 +148,7 @@ def validate_bindings(
     }
     # Geometry exports are the constructors; diagnostics are not modeling.
     constructors = set(config["constructors"])
-    exported = {f"forge.{name}" for name in package.exports or []}
+    exported = {f"{namespace}.{name}" for name in package.exports or []}
     auxiliary = set(config.get("auxiliary_types", []))
     decorators = set(config.get("decorators", []))
     functions = set(config.get("functions", []))
@@ -154,7 +156,7 @@ def validate_bindings(
     module_functions = {
         f"{name}.{member}"
         for name in function_modules
-        for member in package[name.removeprefix("forge.")].exports or []
+        for member in package[name.removeprefix(f"{namespace}.")].exports or []
     }
     if not module_functions <= functions:
         raise ValueError("Unbound module function export")
@@ -166,11 +168,11 @@ def validate_bindings(
             owner not in auxiliary
             or name in constructors | auxiliary | decorators | result_types | functions
             or name in function_modules
-            or not name.startswith("forge.")
-            or not package[name.removeprefix("forge.")].is_attribute
-            or not package[owner.removeprefix("forge.")][member].is_attribute
-            or str(package[name.removeprefix("forge.")].value)
-            != target.removeprefix("forge.")
+            or not name.startswith(f"{namespace}.")
+            or not package[name.removeprefix(f"{namespace}.")].is_attribute
+            or not package[owner.removeprefix(f"{namespace}.")][member].is_attribute
+            or str(package[name.removeprefix(f"{namespace}.")].value)
+            != target.removeprefix(f"{namespace}.")
         ):
             raise ValueError(f"Invalid public value alias: {name}")
     if (
@@ -188,7 +190,7 @@ def validate_bindings(
         | (functions - module_functions)
         | function_modules
         | set(aliases)
-        != exported - {"forge.ForgeError"}
+        != exported - {f"{namespace}.ForgeError"}
     ):
         raise ValueError("Unbound public modeling export")
     expected.update(f"{name}.__init__" for name in constructors)
@@ -196,7 +198,7 @@ def validate_bindings(
     expected.update(functions)
     expected.update(config.get("properties", []))
     for name in constructors:
-        constructor = package[name.removeprefix("forge.")]
+        constructor = package[name.removeprefix(f"{namespace}.")]
         if name in owners:
             continue
         for method, member in constructor.members.items():
@@ -227,21 +229,21 @@ def validate_bindings(
         elif len(symbols) != 1:
             raise ValueError(f"Expected one implementation: {op['id']}")
         elif (
-            op["form"] == "constructor" and symbols[0] != f"forge.{op['name']}.__init__"
+            op["form"] == "constructor" and symbols[0] != f"{namespace}.{op['name']}.__init__"
         ):
             raise ValueError(f"Constructor name mismatch: {op['id']}")
         elif op["form"] == "decorator" and (
-            symbols[0] != f"forge.{op['name']}" or symbols[0] not in decorators
+            symbols[0] != f"{namespace}.{op['name']}" or symbols[0] not in decorators
         ):
             raise ValueError(f"Decorator name mismatch: {op['id']}")
         elif op["form"] == "function" and (
-            symbols[0] != f"forge.{op['name']}" or symbols[0] not in functions
+            symbols[0] != f"{namespace}.{op['name']}" or symbols[0] not in functions
         ):
             raise ValueError(f"Function name mismatch: {op['id']}")
         elif op["form"] == "method" and symbols[0] != f"{owner_path}.{op['name']}":
             raise ValueError(f"Method name mismatch: {op['id']}")
         for symbol in symbols:
-            member = package[symbol.removeprefix("forge.")]
+            member = package[symbol.removeprefix(f"{namespace}.")]
             if op["form"] == "property":
                 if (
                     symbol != f"{owner_path}.{op['name']}"
@@ -292,7 +294,7 @@ def validate_bindings(
             return_path = binding.get("return_type", shape_path)
             if return_path not in owners and return_path not in constructors:
                 raise ValueError(f"Undeclared return type: {return_path}")
-            expected_return = package[return_path.removeprefix("forge.")]
+            expected_return = package[return_path.removeprefix(f"{namespace}.")]
             if op["returns"] != return_path.rsplit(".", 1)[-1]:
                 raise ValueError(f"Unsupported return contract: {op['id']}")
             if op["form"] == "decorator":
@@ -310,12 +312,12 @@ def validate_bindings(
                     raise ValueError(f"Decorator factory return mismatch: {symbol}")
                 continue
             if op["form"] == "constructor":
-                returned = package[symbol.removeprefix("forge.").rsplit(".", 1)[0]]
+                returned = package[symbol.removeprefix(f"{namespace}.").rsplit(".", 1)[0]]
             elif str(member.returns) == "Self":
                 returned = owners[owner_path]
             else:
                 canonical_owner = package[
-                    owners[owner_path].canonical_path.removeprefix("forge.")
+                    owners[owner_path].canonical_path.removeprefix(f"{namespace}.")
                 ]
                 returned = canonical_owner.parent[str(member.returns)]
             if returned.canonical_path != expected_return.canonical_path and not any(
@@ -330,6 +332,7 @@ def generate_modeling(
     step: Path, output: Path, package: Any, inventory: list[dict[str, Any]]
 ) -> None:
     """Emit public discovery, detailed reference and compact cheatsheet."""
+    namespace = package_name(step)
     operations = load_contract(step)
     bindings = validate_bindings(step, package, operations)
     evidence = {entry["symbol"]: entry for entry in inventory}
@@ -371,11 +374,11 @@ def generate_modeling(
             {
                 "symbol": symbol,
                 "source": str(
-                    Path(package[symbol.removeprefix("forge.")].filepath).relative_to(
+                    Path(package[symbol.removeprefix(f"{namespace}.")].filepath).relative_to(
                         step
                     )
                 ),
-                "line": package[symbol.removeprefix("forge.")].lineno,
+                "line": package[symbol.removeprefix(f"{namespace}.")].lineno,
             }
             for symbol in binding["symbols"]
         ]

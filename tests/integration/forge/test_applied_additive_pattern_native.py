@@ -4,10 +4,10 @@ import math
 
 import pytest
 
-from forge import Face, Faces, ForgeError
+from cbpf import Face, Faces, ForgeError
 
 _BASE = """
-from forge import Anchor, Box, Circle2D, Cylinder, Faces, Rectangle2D, Sketch
+from cbpf import Anchor, Box, Circle2D, Cylinder, Faces, Rectangle2D, Sketch
 
 height_mm = 4
 pitch_x_mm = 40
@@ -16,7 +16,7 @@ pitch_y_mm = 20
 plate = Box(100, 60, 2, anchor=Anchor.BOTTOM, name="Plate")
 """
 _TRAY = """
-from forge import Anchor, Box, Circle2D, Edges, Faces, Rectangle2D, Sketch
+from cbpf import Anchor, Box, Circle2D, Edges, Faces, Rectangle2D, Sketch
 
 height_mm = 4
 pitch_x_mm = 58

@@ -7,7 +7,7 @@
   "usage": [
     {
       "description": "Drill the named plate.",
-      "code": "from forge import Box, CountersinkHole, Vector\n\nmodel = Box(60, 40, 10, name=\"Plate\") + CountersinkHole(\n    d=6, countersink_d=12, direction=Vector(0, 0, -1)\n).at(0, 0, 5)\n"
+      "code": "from cbpf import Box, CountersinkHole, Vector\n\nmodel = Box(60, 40, 10, name=\"Plate\") + CountersinkHole(\n    d=6, countersink_d=12, direction=Vector(0, 0, -1)\n).at(0, 0, 5)\n"
     }
   ],
   "parameters": [
