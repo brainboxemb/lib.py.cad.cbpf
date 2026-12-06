@@ -67,3 +67,34 @@ independent reference agrees; do not force historical feature chronology.
 
 Non-scope: new roll primitive, API redesign, general sheet Booleans,
 configuration, DXF, test infrastructure, #574 or production Forge changes.
+
+## Independent regression design
+
+Use the existing 80 x 40 x 2 mm base/fold geometry and native fixtures
+in test_adapter_sheet_continuation.py, with an explicit 2 mm inside
+radius and K=0.5. Keep test ownership in integration.backend and the
+existing sheet-metal collection; the frontend checks authoring intent
+only. A fixed-web Ø3.2 through bore followed by a Ø4 x 0.4 mm
+underside pocket removes independently calculated material
+`2*pi*1.6**2 + 0.4*pi*(2**2-1.6**2)` mm³, then a 90° fold
+preserves the remaining volume. Check the actual two radii and seat
+depth from native faces, not volume alone. Exercise a physical cut
+after forming on a straight wall away from the bend; use a distinct
+single-profile sketch cut and a native cylinder or Hole on a different
+location. Verify no damage to the neighboring bend or body. For the
+contour case, use an independent known straight leg and original native
+contour continuation rather than an artificial solid. Confirm whether
+the native flat pattern actually reports the added cut, recording its
+limitations separately from formed geometry.
+
+Existing negative test test_sheet_rejects_unqualified_solid_boolean
+must still reject arbitrary Box tools, joins and intersections; add
+separate acceptance tests rather than deleting assertions. Distinguish
+S109's already-qualified rectangular pattern of the exact preceding
+flat through cut from the new sequential cut/pocket cases; do not
+implicitly generalize pattern eligibility. Check both frontend and
+neutral IR scope, since _require_sheet invokes valid_sheet_history
+when a later fold is constructed.
+
+No implementation or verification outcome is asserted in this design
+record. The S112 accepted snapshot is a required prerequisite.
