@@ -115,7 +115,10 @@ def _fixture():
 
 
 def test_solidcraft_connector_explicit_host_file_roots(tmp_path, monkeypatch):
-    """Additional roots are explicit trusted startup configuration, never implicit."""
+    """Given: A default connector and an explicit trusted host path list.
+    When: Construct the native process command for each setting.
+    Then: Grant exactly the workspace and explicitly configured additional roots.
+    """
     key = "CBPF_SOLIDCRAFT_ALLOWED_PATHS"
     monkeypatch.delenv(key, raising=False)
     connector = SolidCraftConnector(("solidcraft-cli",), tmp_path)

@@ -95,3 +95,9 @@ No broad host filesystem access is enabled by default.
 Maintainer priority update 2026-12-07: S116 is actual folded Mounting
 Rail M8 and linked MFT assembly completion (#594), then the architecture
 audit (#597), then semantic sheet edge selection (#595).
+
+Run 47786438486 stopped before native execution: the new connector's
+stdlib os import was not registered in the precise architecture allowlist,
+and the new unit test lacked the required Given/When/Then documentation.
+Register the intentional connector dependency and correct the test docstring;
+retain all architecture and verification checks unchanged otherwise.
