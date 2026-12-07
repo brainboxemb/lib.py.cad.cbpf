@@ -30,8 +30,6 @@ from cbpf.backend.solidcraft.commands.component import (
     CreateComponentCommand,
     PlaceOccurrenceCommand,
 )
-from cbpf.backend.solidcraft.commands.cone import ConeCommand
-from cbpf.backend.solidcraft.commands.cylinder import CylinderCommand
 from cbpf.backend.solidcraft.commands.edge_modifier import EdgeModifierCommand
 from cbpf.backend.solidcraft.commands.extrude import ExtrudeCommand
 from cbpf.backend.solidcraft.commands.hole import HoleCommand, HolePointCommand
@@ -100,6 +98,7 @@ from cbpf.backend.solidcraft.presentation import (
 from cbpf.backend.solidcraft.results import (
     allocate_component_sheet_rule,
     feature_identity,
+    has_direct_cut_feature_result,
     result_bodies,
     validate_new_sheet_rule,
     validate_sheet_perforation,
@@ -1436,8 +1435,7 @@ class SolidCraftBackend(Backend):
                     response, "Missing named native feature identity."
                 )
                 if (
-                    isinstance(command, (ConeCommand, CylinderCommand))
-                    and command.operation == "cut"
+                    has_direct_cut_feature_result(command)
                     and step.pattern_source
                     and step.named_feature is None
                     and step.feature_target is None

@@ -7,6 +7,7 @@ from typing import Any
 
 from cbpf.backend.solidcraft.commands import Command, MoveCommand
 from cbpf.backend.solidcraft.commands.align import AlignCommand
+from cbpf.backend.solidcraft.commands.cone import ConeCommand
 from cbpf.backend.solidcraft.commands.cylinder import CylinderCommand
 from cbpf.backend.solidcraft.commands.edge_modifier import EdgeModifierCommand
 from cbpf.backend.solidcraft.commands.extrude import ExtrudeCommand
@@ -337,6 +338,14 @@ def validate_sheet_rule(command: SheetRuleCommand, response: dict[str, Any]) -> 
             or not math.isclose(value, expected, rel_tol=1e-8, abs_tol=1e-8)
         ):
             raise _invalid("Invalid evaluated native sheet rule value.")
+
+
+def has_direct_cut_feature_result(command: Command) -> bool:
+    """Identify native direct cuts with a schema-backed feature/name reply."""
+    return (
+        isinstance(command, (CylinderCommand, ConeCommand))
+        and command.operation == "cut"
+    )
 
 
 def feature_identity(
