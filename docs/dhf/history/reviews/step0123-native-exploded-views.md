@@ -178,8 +178,10 @@ catalog source finding, not a qualified MFT consumer result.
 
 #604 remains open for actual MFT presentation and assembled interference
 acceptance, independent of the qualified library milestone.
-Catalog #91/#43 own the actual model and snapshot integration; issue
-#604 records exact named members and same-session rendering guidance.
+Catalog #91/#43 are closed physical-model baseline issues. Open catalog
+#45 owns generic snapshot integration; #40 owns later HUB75 presentation.
+Issue #604 records the first Simple MFT consumer, exact named members
+and same-session rendering guidance; handoff posted to catalog #45.
 #641 is independent CI work and must qualify against the new accepted
 base; #645 remains an independent candidate for the next compatible
 modeling step and actual host artifact integration. No repin of an
