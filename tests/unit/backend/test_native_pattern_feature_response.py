@@ -24,9 +24,7 @@ def test_direct_cut_pattern_uses_native_feature_response(kind, fault):
     primitive = CylinderIR(5, 20) if kind == "cylinder" else ConeIR(5, 20, 2)
     tool = ShapeIR(primitive, position=(-10, 0, 0))
     cut = ShapeIR(BooleanIR(base, tool, "cut"))
-    root = ShapeIR(
-        BodyPatternIR(cut, "linear", (2,), (12,), (1, 0, 0), source_step=0)
-    )
+    root = ShapeIR(BodyPatternIR(cut, "linear", (2,), (12,), (1, 0, 0), source_step=0))
 
     box = {
         "command": "solid.box",
@@ -119,7 +117,9 @@ def test_direct_cut_pattern_uses_native_feature_response(kind, fault):
             assert result.created_bodies == ("Plate",)
             assert result.simulated
             assert [item.to_dict() for item in backend.last_commands] == [
-                box, seed, pattern
+                box,
+                seed,
+                pattern,
             ]
         else:
             message = (
