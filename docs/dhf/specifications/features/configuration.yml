@@ -58,3 +58,10 @@ specifications:
       Resolve named features against their exact component definition.
       Linked occurrences share definition history; independent definitions
       may have the same local feature name without sharing suppression state.
+  - id: SPEC-CONFIG-SHEET-PRE-FOLD-SWITCH
+    refines: [REQ-014, REQ-016, REQ-017]
+    statement: >-
+      An automatic switch may target an exact full-depth flat sheet cut
+      before folding, including in a reusable component. Retain one
+      editable parameter and one switch per document. Linked occurrences
+      share the switch; initially absent cuts retain native history.

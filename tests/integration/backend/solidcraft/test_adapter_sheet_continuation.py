@@ -1143,6 +1143,10 @@ def _verify_sheet_contour_hole(backend, query, name, diameter):
     assert flat["pockets"] == []
 
 
+@pytest.mark.verifies(
+    "VER-SC-SHEET-INDEPENDENT-SKETCH-PATTERNS",
+    id="TEST-SC-SHEET-INDEPENDENT-SKETCH-PATTERNS",
+)
 def test_adapter_independent_sheet_sketch_patterns(
     native_case, native_session, native_query
 ):
@@ -1256,6 +1260,7 @@ def _verify_independent_openings(backend, query, counts):
     assert observed == expected
 
 
+@pytest.mark.verifies("VER-SC-SHEET-MIXED-OWNER", id="TEST-SC-SHEET-MIXED-OWNER")
 def test_adapter_grouped_sheet_bodies_saved_edits(
     native_case, native_session, native_query
 ):
@@ -1354,6 +1359,9 @@ def _verify_grouped_sheet_bodies(backend, query, owner, copy, rules, thickness):
 
 
 @pytest.mark.parametrize("initial", [120, 50])
+@pytest.mark.verifies(
+    "VER-CONFIG-SC-SHEET-PRE-FOLD-SWITCH", id="TEST-CONFIG-SC-SHEET-PRE-FOLD-SWITCH"
+)
 def test_adapter_optional_cut_before_fold_in_linked_component(
     initial, native_case, native_session, native_query
 ):

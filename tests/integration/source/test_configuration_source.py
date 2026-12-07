@@ -115,6 +115,10 @@ def test_configuration_cannot_be_silently_discarded_by_later_geometry():
 
 
 @pytest.mark.parametrize("initial", [120, 50])
+@pytest.mark.verifies(
+    "VER-CONFIG-SOURCE-SHEET-PRE-FOLD-SWITCH",
+    id="TEST-CONFIG-SOURCE-SHEET-PRE-FOLD-SWITCH",
+)
 def test_sheet_switch_propagates_through_linked_component(initial):
     """Given: A finished sheet with a pre-fold optional cut inside a component.
     When: Compile the linked component assembly with an automatic switch.

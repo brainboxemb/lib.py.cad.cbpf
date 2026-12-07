@@ -151,3 +151,18 @@ verifications:
       - "The initial 50 mm blank is built at the requested length, without a temporary longer stock."
       - "Both native recorded features are retained without errors and the first saved sheet has no openings."
       - "An ordinary length edit restores the exact four holes and the same feature IDs, and a return to short stock removes both."
+  - id: VER-CONFIG-SOURCE-SHEET-PRE-FOLD-SWITCH
+    verifies: [SPEC-CONFIG-SHEET-PRE-FOLD-SWITCH]
+    owner: integration.source
+    method: Compile an automatic pre-fold cut switch in a linked component for active and absent nominal inputs.
+    criteria:
+      - Exact authored owner/history path and one editable input persist.
+      - Nominal row records the correct suppression state.
+  - id: VER-CONFIG-SC-SHEET-PRE-FOLD-SWITCH
+    verifies: [SPEC-CONFIG-SHEET-PRE-FOLD-SWITCH, BKS-SC-CONFIG-SHEET-PRE-FOLD-SWITCH]
+    owner: integration.backend.solidcraft
+    method: Create a folded sheet with a required cut and optional patterned cut in one linked definition at both initial lengths.
+    criteria:
+      - Initially absent cut is recorded suppressed at the requested short length.
+      - Native feature and linked owner identities remain unchanged during saved length edits.
+      - Exact physical openings, analytic volumes, formed bounds and flat bend dimensions agree in both states.
