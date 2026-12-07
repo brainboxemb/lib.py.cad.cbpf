@@ -28,7 +28,10 @@ EXAMPLES = Path(__file__).resolve().parents[3] / "examples"
 
 
 def test_sketch_executor_without_backend():
-    """The sketch executor owns native curves and finish identity."""
+    """Given: A typed planar rectangle and two circular sketch entities.
+    When: Execute through the independent scripted sketch session.
+    Then: Return exact observed boundaries, finish identity and command evidence.
+    """
     exchanges = _fixture("sketch_plate")
     context = _context(exchanges)
     executor = SketchExecutor(context, SketchTranslator())
@@ -54,7 +57,10 @@ def test_sketch_executor_without_backend():
 
 
 def test_solid_executor_without_backend():
-    """The solid executor returns observed bodies, not authored labels."""
+    """Given: A centered neutral box and a scripted native body result.
+    When: Execute directly without constructing a coordinating backend.
+    Then: Return the observed body identity and exact typed command evidence.
+    """
     exchanges = _fixture()
     context = _context(exchanges)
     executor = SolidExecutor(
@@ -69,7 +75,10 @@ def test_solid_executor_without_backend():
 
 
 def test_assembly_executor_without_backend():
-    """The assembly executor owns traversal and observed occurrence bindings."""
+    """Given: One component with two bodies and an independent root body.
+    When: Execute the authored hierarchy through the extracted executors.
+    Then: Retain exact occurrence bindings, ordered bodies and command evidence.
+    """
     exchanges = _fixture("component_context")
     context = _context(exchanges)
     translator = ShapeTranslator()
@@ -100,7 +109,10 @@ def test_assembly_executor_without_backend():
 
 @pytest.mark.parametrize("fails", [False, True])
 def test_parameter_executor_without_backend(fails):
-    """Declaration/edit validation owns invalidation and attempted evidence."""
+    """Given: One native parameter declaration and a scripted parameter edit.
+    When: Apply a successful or failing rebuild through the parameter executor.
+    Then: Preserve attempted commands and mark only failed rebuilds invalid.
+    """
     exchanges = _fixture("parameter_box")[:3]
     exchanges.append(
         {
