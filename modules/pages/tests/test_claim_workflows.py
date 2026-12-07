@@ -74,9 +74,20 @@ def test_claim_notification_wakes_only_the_existing_trusted_publisher() -> None:
         "pull-requests": "read",
     }
     steps = job["steps"]
-    assert steps[0]["uses"].startswith("actions/checkout@")
-    assert steps[0]["with"]["ref"] == "main"
-    assert [step["run"] for step in steps if "run" in step] == [
+    notification = steps[0]
+    assert notification["id"] == "notification"
+    assert "github.event.workflow_run.name == 'PR claim change'" in notification["if"]
+    assert 'attempts/$ATTEMPT/jobs' in notification["run"]
+    assert '.name == "notify" and .conclusion == "success"' in notification["run"]
+    assert 'echo "reconcile=false"' in notification["run"]
+    assert notification["env"]["RUN_ID"] == "${{ github.event.workflow_run.id }}"
+    assert steps[1]["uses"].startswith("actions/checkout@")
+    assert steps[1]["with"]["ref"] == "main"
+    assert all(
+        "steps.notification.outputs.reconcile != 'false'" in step["if"]
+        for step in steps[1:]
+    )
+    assert [step["run"] for step in steps[1:] if "run" in step] == [
         "python -m pip install ./modules/{common,verification,documentation,archive,pages}",
         "python -m forge_dev_tools.pr_output",
         'gh workflow run pages.yml --ref main --repo "$GITHUB_REPOSITORY" -f lane=test',
