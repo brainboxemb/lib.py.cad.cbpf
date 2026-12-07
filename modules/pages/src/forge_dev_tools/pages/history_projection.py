@@ -31,39 +31,10 @@ def project_accepted_step(
     commits from the trusted archive event. This projection has no write
     authority over publication refs.
     """
-    if not _STEP.fullmatch(step) or step in PARKED_STEPS:
-        raise ValueError("Invalid accepted history step")
-    if any(not _SHA.fullmatch(sha) for sha in (snapshot, source, evidence)):
-        raise ValueError("Invalid accepted history identity")
     if output.exists() or output.is_symlink():
         raise ValueError("History step destination must not exist")
     reader = GitSource(repo)
-    if any(reader.revision(sha) != sha for sha in (snapshot, source, evidence)):
-        raise ValueError("Accepted history input is unavailable")
-    if (
-        reader.revision(f"refs/tags/snapshot/{step}") != snapshot
-        or reader.root_tree(snapshot) != reader.root_tree(source)
-        or reader.read(source, "step.txt").strip() != step
-    ):
-        raise ValueError("Archive snapshot differs from accepted source")
-    message = subprocess.check_output(
-        ["git", "show", "-s", "--format=%B", snapshot], cwd=repo, text=True
-    ).strip()
-    if message != f"Archive {step}\n\nAccepted source {source}\nEvidence {evidence}":
-        raise ValueError("Archive commit does not bind the exact evidence")
-
-    manifest = json.loads(reader.read(evidence, f"{step}/manifest.json"))
-    if (
-        manifest.get("step") != step
-        or manifest.get("source_sha") != source
-        or manifest.get("branch") != "dev"
-        or manifest.get("exploratory") is not False
-        or manifest.get("result") != "passed"
-        or manifest.get("native_scope") != "primary"
-        or set(manifest.get("gates", {})) != _GATES
-        or set(manifest["gates"].values()) != {"passed"}
-    ):
-        raise ValueError("Only fully accepted archive evidence may be projected")
+    validate_accepted_step(reader, repo, step, snapshot, source, evidence)
     # Read the selected step only. Previous history is neither read nor rendered.
     files = set(reader.files(source))
     artifacts = {path for path in reader.files(evidence) if path.startswith(f"{step}/")}
@@ -90,6 +61,47 @@ def project_accepted_step(
             raise ValueError("History step destination appeared during projection")
         shutil.move(str(staged), str(output))
     return record
+
+
+def validate_accepted_step(
+    reader: GitSource,
+    repo: Path,
+    step: str,
+    snapshot: str,
+    source: str,
+    evidence: str,
+) -> None:
+    """Verify exact archive identity and all primary acceptance gates."""
+    if not _STEP.fullmatch(step) or step in PARKED_STEPS:
+        raise ValueError("Invalid accepted history step")
+    if any(not _SHA.fullmatch(sha) for sha in (snapshot, source, evidence)):
+        raise ValueError("Invalid accepted history identity")
+    if any(reader.revision(sha) != sha for sha in (snapshot, source, evidence)):
+        raise ValueError("Accepted history input is unavailable")
+    if (
+        reader.revision(f"refs/tags/snapshot/{step}") != snapshot
+        or reader.root_tree(snapshot) != reader.root_tree(source)
+        or reader.read(source, "step.txt").strip() != step
+    ):
+        raise ValueError("Archive snapshot differs from accepted source")
+    message = subprocess.check_output(
+        ["git", "show", "-s", "--format=%B", snapshot], cwd=repo, text=True
+    ).strip()
+    if message != f"Archive {step}\n\nAccepted source {source}\nEvidence {evidence}":
+        raise ValueError("Archive commit does not bind the exact evidence")
+
+    manifest = json.loads(reader.read(evidence, f"{step}/manifest.json"))
+    if (
+        manifest.get("step") != step
+        or manifest.get("source_sha") != source
+        or manifest.get("branch") != "dev"
+        or manifest.get("exploratory") is not False
+        or manifest.get("result") != "passed"
+        or manifest.get("native_scope") != "primary"
+        or set(manifest.get("gates", {})) != _GATES
+        or set(manifest["gates"].values()) != {"passed"}
+    ):
+        raise ValueError("Only fully accepted archive evidence may be projected")
 
 
 def append_record(

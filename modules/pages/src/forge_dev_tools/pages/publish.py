@@ -91,7 +91,8 @@ def publish(
                 if _git(repo, "rev-parse", "FETCH_HEAD") != previous:
                     raise RuntimeError("Published Pages tip moved during fetch")
                 if any(
-                    _history_initialized(repo, previous, lane) for lane in ("main", "dev")
+                    _history_initialized(repo, previous, lane)
+                    for lane in ("main", "dev")
                 ):
                     raise RuntimeError(
                         "Independent history initialized; combined publication disabled"

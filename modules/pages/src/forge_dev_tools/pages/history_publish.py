@@ -135,22 +135,7 @@ def compose_append(
     current, history = _split_history(repo, parent, previous, lane)
     old = _tree_entries(repo, _tree_id(history[b"history"]))
     old_alias = _tree_entries(repo, _tree_id(history[b"steps"]))
-    if _INDEX not in old:
-        raise RuntimeError("History record index bootstrap required")
-    records = json.loads(_blob(repo, old[_INDEX]))
-    if not isinstance(records, dict):
-        raise ValueError("Invalid published history record index")
-    existing = {name.decode() for name in old if _STEP.fullmatch(name)}
-    aliases = {name.decode() for name in old_alias if _STEP.fullmatch(name)}
-    if existing != set(records) or existing != aliases:
-        raise ValueError("History index and step trees disagree")
-    for name, old_record in records.items():
-        if old_record.get("legacy") is True and (
-            old_record.get("history_tree") != _tree_id(old[name.encode()])
-            or old_record.get("redirect_tree") != _tree_id(old_alias[name.encode()])
-        ):
-            raise ValueError(f"Migrated historical step tree differs: {name}")
-
+    records = _validated_records(repo, old, old_alias)
     updated = append_record(records, record, contiguous=lane == "dev")
     if updated is records:
         return _write_tree(repo, previous)
@@ -192,6 +177,51 @@ def compose_append(
     history[b"steps"] = _tree_entry(b"steps", _write_tree(repo, old_alias))
     combined_lane = _write_tree(repo, {**current, **history})
     return _write_tree(repo, _replace_lane_entries(repo, previous, combined_lane, lane))
+
+
+def read_history_records(
+    repo: Path, parent: str, lane: str
+) -> dict[str, dict[str, str]]:
+    """Read the compact published index and validate it against both tree roots."""
+    history, aliases = history_identity(repo, parent, lane)
+    return _validated_records(
+        repo, _tree_entries(repo, history), _tree_entries(repo, aliases)
+    )
+
+
+def _validated_records(
+    repo: Path, old: dict[bytes, bytes], old_alias: dict[bytes, bytes]
+) -> dict[str, dict[str, str]]:
+    if _INDEX not in old:
+        raise RuntimeError("History record index bootstrap required")
+    records = json.loads(_blob(repo, old[_INDEX]))
+    if not isinstance(records, dict):
+        raise ValueError("Invalid published history record index")
+    existing = {name.decode() for name in old if _STEP.fullmatch(name)}
+    aliases = {name.decode() for name in old_alias if _STEP.fullmatch(name)}
+    if existing != set(records) or existing != aliases:
+        raise ValueError("History index and step trees disagree")
+    for name, old_record in records.items():
+        if not isinstance(old_record, dict):
+            raise ValueError("Invalid history record identity")
+        if old_record.get("legacy") is True and (
+            old_record.get("history_tree") != _tree_id(old[name.encode()])
+            or old_record.get("redirect_tree") != _tree_id(old_alias[name.encode()])
+        ):
+            raise ValueError(f"Migrated historical step tree differs: {name}")
+    for name, row in records.items():
+        if not isinstance(row, dict) or row.get("step") != name:
+            raise ValueError("Invalid history record identity")
+        if row.get("legacy") is True:
+            if (
+                set(row) != {"step", "row", "legacy", "history_tree", "redirect_tree"}
+                or not isinstance(row.get("row"), str)
+                or "\n" in row["row"]
+            ):
+                raise ValueError("Invalid migrated history record")
+        else:
+            append_record({}, row)
+    return records
 
 
 def _tree_id(entry: bytes) -> str:

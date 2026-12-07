@@ -12,8 +12,15 @@ from typing import Any
 from forge_dev_tools.pages.git_snapshot import fetch_tips, push_snapshots, remote_refs
 from forge_dev_tools.pages.git_source import GitSource
 from forge_dev_tools.pages.history_bootstrap import bootstrap_index
-from forge_dev_tools.pages.history_projection import project_accepted_step
-from forge_dev_tools.pages.history_publish import history_identity, publish_append
+from forge_dev_tools.pages.history_projection import (
+    project_accepted_step,
+    validate_accepted_step,
+)
+from forge_dev_tools.pages.history_publish import (
+    history_identity,
+    publish_append,
+    read_history_records,
+)
 from forge_dev_tools.pages.history_render import render_append
 from forge_dev_tools.pages.site_build import _tree_digest
 
@@ -74,6 +81,7 @@ def resolve_accepted(repo: Path, step: str) -> tuple[str, str, str]:
         _git(repo, "fetch", "--depth=1", "--no-tags", "origin", *missing)
     if any(reader.revision(sha) != sha for sha in (source, evidence)):
         raise ValueError("Accepted source or evidence is unavailable")
+    validate_accepted_step(reader, repo, step, snapshot, source, evidence)
     return snapshot, source, evidence
 
 
@@ -113,12 +121,7 @@ def _published(repo: Path, lane: str) -> tuple[str, tuple[str, str], dict[str, A
         raise RuntimeError("History bootstrap required")
     fetch_tips(repo, refs)
     lease = history_identity(repo, parent, lane)
-    prefix = "dev/" if lane == "dev" else ""
-    records = json.loads(
-        GitSource(repo).read(parent, prefix + "history/.forge-history-records.json")
-    )
-    if not isinstance(records, dict):
-        raise ValueError("Invalid history index")
+    records = read_history_records(repo, parent, lane)
     return parent, lease, records
 
 
@@ -176,6 +179,8 @@ def prepare_update(
 
 def publish_update(repo: Path, lane: str, step: str, bundle: Path) -> bool:
     """Validate a read-only render bundle and publish only its history scope."""
+    if lane not in {"main", "dev"}:
+        raise ValueError("Invalid history lane")
     if bundle.is_symlink() or any(
         path.is_symlink() or path.name.lower() == ".git" for path in bundle.rglob("*")
     ):
