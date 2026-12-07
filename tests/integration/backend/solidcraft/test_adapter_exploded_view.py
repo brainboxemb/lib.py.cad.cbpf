@@ -1,26 +1,21 @@
 """Native exploded presentation, exact physical placement and persistence."""
 
 import json
-import math
 from dataclasses import asdict
-from functools import partial
-from statistics import median
 from time import perf_counter
 
 import pytest
 
-from cbpf.ir import BoxIR, Circle2DIR, ExtrudeIR, ModelIR, ShapeIR, SketchIR
+from cbpf.ir import BoxIR, ModelIR, ShapeIR
 from cbpf.ir.component import ComponentIR, OccurrenceIR, PlacementIR
 from cbpf.ir.exploded_view import ExplodedMoveIR, ExplodedViewIR
-from cbpf.ir.shape import BooleanIR, Face
-from cbpf.shared.geometry import Faces
 
 
 @pytest.mark.verifies("VER-EXPLODED-SC-NATIVE", id="TEST-EXPLODED-SC-NATIVE")
 def test_native_exploded_views(native_case, native_session, native_query):
     """Given: Three linked centered cubes and two presentation views.
-    When: Switch views, save and reopen the same native document.
-    Then: Display changes without changing authored occurrence transforms.
+    When: Switch views, export while exploded, save and reopen the document.
+    Then: Display changes; physical properties, BOM and STEP remain assembled.
     """
     output, command = native_case("exploded_views")
     first = ComponentIR("Cube", (ShapeIR(BoxIR(10, 10, 10)),))
@@ -73,7 +68,7 @@ def test_native_exploded_views(native_case, native_session, native_query):
         ]
         _assert_state(backend, query, ids, assembled, manual)
 
-        # One calibrated native mask, no image renderer or geometry export.
+        # Independently calibrated mask of the displayed geometry.
         start = perf_counter()
         mask = query(backend, "inspect.silhouette", {"view": "top", "rows": 600})
         mask_seconds = perf_counter() - start
@@ -100,10 +95,32 @@ def test_native_exploded_views(native_case, native_session, native_query):
             json.dumps({"native_rpc_seconds": mask_seconds, "rows": 600}, indent=2)
         )
 
+        properties = query(backend, "occurrence.properties", {"occurrence": ids[2]})
+        assert properties["total"]["center_of_mass"] == pytest.approx((60, 0, 0))
+        assert properties["total"]["volume_mm3"] == pytest.approx(1000)
+        bom = query(backend, "assembly.bom", {})
+        assert bom["total_occurrences"] == 3
+        (row,) = bom["rows"]
+        assert row["count"] == 3
+        exported = output / "assembled.step"
+        backend.export(executed, exported)
+        (output / "exploded.png").write_bytes(
+            backend.screenshot(view="iso", width=800, height=600, grid=False, axes=False)
+        )
+        _assert_state(backend, query, ids, assembled, manual)
+
         query(backend, "explode.show", {"view": by_name["Automatic"]["id"]})
         _assert_state(backend, query, ids, assembled, automatic)
         query(backend, "explode.show", {"view": None})
         _assert_state(backend, query, ids, assembled, assembled)
+        assert query(backend, "assembly.bom", {}) == bom
+        assert query(
+            backend, "occurrence.properties", {"occurrence": ids[2]}
+        ) == properties
+        (output / "assembled.png").write_bytes(
+            backend.screenshot(view="iso", width=800, height=600, grid=False, axes=False)
+        )
+        query(backend, "explode.show", {"view": by_name["Manual"]["id"]})
         backend.save(path)
         query(backend, "doc.open", {"path": str(path)})
         assert query(backend, "explode.list", {})["views"] == views
@@ -111,6 +128,14 @@ def test_native_exploded_views(native_case, native_session, native_query):
         query(backend, "explode.show", {"view": by_name["Manual"]["id"]})
         _assert_state(backend, query, ids, assembled, manual)
         bodies = backend.measure()
+        query(backend, "doc.open", {"path": str(exported)})
+        imported = sorted(backend.measure(), key=lambda body: body.minimum[0])
+        assert len(imported) == 3
+        for body, center in zip(imported, assembled, strict=True):
+            assert body.closed
+            assert body.volume_mm3 == pytest.approx(1000)
+            assert body.minimum == pytest.approx(tuple(v - 5 for v in center))
+            assert body.maximum == pytest.approx(tuple(v + 5 for v in center))
     for name, value in (
         ("ir.json", model.to_dict()),
         ("execution.json", {**asdict(executed), "status": "passed"}),
@@ -124,6 +149,53 @@ def test_native_exploded_views(native_case, native_session, native_query):
         ),
     ):
         (output / name).write_text(json.dumps(value, indent=2))
+
+
+@pytest.mark.verifies("VER-EXPLODED-SC-NATIVE", id="TEST-EXPLODED-SC-NESTED")
+def test_native_nested_exploded_view(native_case, native_session, native_query):
+    """Given: A pin inside a frame turned 90 degrees about world Z.
+    When: Displace the exact child by 80 mm along world X.
+    Then: The pin moves along world X and the frame remains unchanged.
+    """
+    output, command = native_case("exploded_nested")
+    pin = ComponentIR(
+        "Pin", (ShapeIR(BoxIR(10, 10, 30), position=(30, 10, 25)),)
+    )
+    frame = ComponentIR(
+        "Frame", (ShapeIR(BoxIR(60, 20, 10), position=(30, 10, 5)), pin)
+    )
+    model = ModelIR(
+        (frame, PlacementIR(frame, "rotate", (0, 0, 90))),
+        exploded_views=(
+            ExplodedViewIR("Out", moves=(ExplodedMoveIR(pin, (80, 0, 0)),)),
+        ),
+        active_exploded_view="Out",
+    )
+    with native_session(output, command) as backend:
+        backend.execute(model)
+        shown = sorted(backend.measure(), key=lambda body: body.volume_mm3)
+        assert len(shown) == 2
+        _assert_pin_bounds(shown[0], (70, 30, 25))
+        view = native_query(backend, "explode.list", {})["views"][0]
+        native_query(backend, "explode.show", {"view": None})
+        restored = sorted(backend.measure(), key=lambda body: body.volume_mm3)
+        assert len(restored) == 2
+        _assert_pin_bounds(restored[0], (-10, 30, 25))
+        assert restored[1] == shown[1]
+        assert view["name"] == "Out"
+        assert view["moves"][0][1] == [80, 0, 0]
+
+
+def _assert_pin_bounds(body, center):
+    assert body.closed
+    assert body.volume_mm3 == pytest.approx(3000)
+    half = (5, 5, 15)
+    assert body.minimum == pytest.approx(
+        tuple(v - d for v, d in zip(center, half, strict=True))
+    )
+    assert body.maximum == pytest.approx(
+        tuple(v + d for v, d in zip(center, half, strict=True))
+    )
 
 
 def _assert_state(backend, query, ids, physical, displayed):
@@ -141,263 +213,3 @@ def _assert_state(backend, query, ids, physical, displayed):
         assert body.volume_mm3 == pytest.approx(1000)
         assert body.minimum == pytest.approx(tuple(value - 5 for value in center))
         assert body.maximum == pytest.approx(tuple(value + 5 for value in center))
-
-
-@pytest.mark.parametrize("count", [12, 100])
-def test_diagnostic_plate_verification(
-    count, native_case, native_session, native_query, capsys
-):
-    """Given: A plate with 12 or 100 known circular through-holes.
-    When: Measure, inspect, project and round-trip the plate in a warm session.
-    Then: Analytic geometry agrees and the small negative controls discriminate.
-    """
-    output, command = native_case(f"diagnostic_plate_{count}")
-    centers, width = _plate_dimensions(count)
-    expected = (120, width, 3)
-    query = native_query
-    reference = output / "reference.step"
-    saved = output / "plate.sc"
-    samples = {}
-    warmup = {}
-    with native_session(output, command) as backend:
-        executed = backend.execute(_plate_model(centers, expected))
-        (body,) = backend.measure()
-        assert _plate_measure_matches(body, expected, count)
-        identity = body.name
-        backend.save(saved)
-        backend.export(executed, reference)
-        for repetition in range(6):
-            target = output / f"roundtrip-{repetition}.step"
-            operations = (
-                ("measure", backend.measure),
-                ("faces", partial(query, backend, "model.faces", {"body": identity})),
-                (
-                    "silhouette",
-                    partial(
-                        query,
-                        backend,
-                        "inspect.silhouette",
-                        {"view": "top", "rows": 600},
-                    ),
-                ),
-                (
-                    "screenshot",
-                    partial(
-                        backend.screenshot,
-                        view="top",
-                        width=700,
-                        height=600,
-                        grid=False,
-                        axes=False,
-                    ),
-                ),
-                (
-                    "step_export",
-                    partial(
-                        query,
-                        backend,
-                        "file.export",
-                        {"path": str(target), "format": "step"},
-                    ),
-                ),
-            )
-            ordered = operations if repetition % 2 == 0 else reversed(operations)
-            for name, operation in ordered:
-                start = perf_counter()
-                result = operation()
-                _record_timing(name, start, repetition, samples, warmup)
-                if name == "measure":
-                    assert len(result) == 1
-                    assert _plate_measure_matches(result[0], expected, count)
-                elif name == "faces":
-                    assert _plate_faces_match(result, centers)
-                elif name == "silhouette":
-                    assert _plate_mask_matches(result, centers, expected)
-                elif name == "step_export":
-                    assert target.stat().st_size > 0
-            start = perf_counter()
-            query(
-                backend,
-                "file.insert_step",
-                {"path": str(target), "name": "Reference", "link": False},
-            )
-            _record_timing("step_import", start, repetition, samples, warmup)
-            (imported,) = [item for item in backend.measure() if item.name != identity]
-            start = perf_counter()
-            comparison = _compare_plate(backend, query, identity, imported.name)
-            _record_timing("compare", start, repetition, samples, warmup)
-            assert comparison["identical"]
-            start = perf_counter()
-            query(backend, "doc.open", {"path": str(saved)})
-            _record_timing("reset", start, repetition, samples, warmup)
-            assert len(backend.measure()) == 1
-
-    report = {
-        "holes": count,
-        "unit": "ms",
-        "reference_bytes": reference.stat().st_size,
-        "warmup_ms": warmup,
-        "operations": {
-            name: {
-                "median": median(values),
-                "min": min(values),
-                "max": max(values),
-                "samples": values,
-            }
-            for name, values in samples.items()
-        },
-        "comparison_scope": "STEP roundtrip, not independent design equivalence",
-    }
-    with capsys.disabled():
-        print("S123_PLATE_BENCHMARK " + json.dumps(report, sort_keys=True))
-    (output / "comparative-timing.json").write_text(json.dumps(report, indent=2))
-
-    # The smaller model is sufficient to exercise distinct failure modes.
-    if count == 12:
-        _diagnose_plate_errors(
-            native_case, native_session, query, centers, expected, reference, capsys
-        )
-
-
-def _plate_dimensions(count):
-    if count == 12:
-        return tuple((x, y) for x in (-45, -15, 15, 45) for y in (-20, 0, 20)), 60
-    return tuple((x, y) for x in range(-45, 46, 10) for y in range(-45, 46, 10)), 110
-
-
-def _plate_model(centers, dimensions):
-    base = ShapeIR(BoxIR(*dimensions), name="Plate")
-    sketch = SketchIR(
-        "Holes",
-        Face(base, Faces.TOP),
-        tuple(Circle2DIR(5, point) for point in centers),
-    )
-    cut = ShapeIR(ExtrudeIR(sketch, None, through_all=True))
-    return ModelIR((ShapeIR(BooleanIR(base, cut, "cut"), name="Plate"),))
-
-
-def _plate_measure_matches(body, dimensions, count):
-    length, width, height = dimensions
-    return (
-        body.closed
-        and body.minimum == pytest.approx(tuple(-v / 2 for v in dimensions))
-        and body.maximum == pytest.approx(tuple(v / 2 for v in dimensions))
-        and body.volume_mm3
-        == pytest.approx((length * width - count * math.pi * 2.5**2) * height)
-    )
-
-
-def _plate_faces_match(result, centers):
-    observed = {
-        tuple(round(v, 6) for v in face["cylinder"]["origin"][:2])
-        for face in result["faces"]
-        if face.get("cylinder") and face["cylinder"]["radius"] == pytest.approx(2.5)
-    }
-    return observed == set(centers)
-
-
-def _plate_mask_matches(mask, centers, dimensions):
-    # Sample well inside and outside each circular boundary; this is not a
-    # subpixel or full-raster equivalence test.
-    length, width, _ = dimensions
-    if (
-        mask["projection"] != "parallel"
-        or mask["right"] != pytest.approx((1, 0, 0))
-        or mask["up"] != pytest.approx((0, 1, 0))
-        or mask["box_mm"][0] != pytest.approx((-length / 2, -width / 2))
-        or mask["box_mm"][1] != pytest.approx((length / 2, width / 2))
-    ):
-        return False
-
-    def occupied(x, y):
-        column = int((x + length / 2) / mask["mm_per_px"])
-        row = int((width / 2 - y) / mask["mm_per_px"])
-        return any(lo <= column < hi for lo, hi in mask["mask"][row])
-
-    for x, y in centers:
-        if occupied(x, y):
-            return False
-        for direction in range(8):
-            angle = direction * math.pi / 4
-            dx, dy = math.cos(angle), math.sin(angle)
-            if occupied(x + 1.5 * dx, y + 1.5 * dy):
-                return False
-            if not occupied(x + 3.5 * dx, y + 3.5 * dy):
-                return False
-    return True
-
-
-def _compare_plate(backend, query, candidate, reference):
-    return query(
-        backend,
-        "inspect.compare",
-        {
-            "a": candidate,
-            "b": reference,
-            "tolerance": 0.05,
-            "spacing": 0.25,
-            "measure_regions": False,
-        },
-    )
-
-
-def _record_timing(name, start, repetition, samples, warmup):
-    elapsed = (perf_counter() - start) * 1000
-    if repetition == 0:
-        warmup[name] = elapsed
-    else:
-        samples.setdefault(name, []).append(elapsed)
-
-
-def _diagnose_plate_errors(
-    native_case, native_session, query, centers, dimensions, reference, capsys
-):
-    x, y = centers[0]
-    length, width, height = dimensions
-    variants = (
-        ("shifted", ((x + 3, y), *centers[1:]), dimensions, (True, False, False)),
-        ("wider", centers, (length + 1, width, height), (False, True, False)),
-        ("thicker", centers, (length, width, height + 1), (False, True, True)),
-    )
-    for name, points, size, expected in variants:
-        output, command = native_case(f"diagnostic_plate_{name}")
-        # Keep imported files in the native session's allowed workspace.
-        target = output / "reference.step"
-        target.write_bytes(reference.read_bytes())
-        with native_session(output, command) as backend:
-            backend.execute(_plate_model(points, size))
-            (body,) = backend.measure()
-            actual = (
-                _plate_measure_matches(body, dimensions, len(centers)),
-                _plate_faces_match(
-                    query(backend, "model.faces", {"body": body.name}), centers
-                ),
-                _plate_mask_matches(
-                    query(backend, "inspect.silhouette", {"view": "top", "rows": 600}),
-                    centers,
-                    dimensions,
-                ),
-            )
-            assert actual == expected
-            query(
-                backend,
-                "file.insert_step",
-                {"path": str(target), "name": "Reference", "link": False},
-            )
-            (imported,) = [item for item in backend.measure() if item.name != body.name]
-            comparison = _compare_plate(backend, query, body.name, imported.name)
-            assert not comparison["identical"]
-        with capsys.disabled():
-            print(
-                "S123_PLATE_ERROR "
-                + json.dumps(
-                    {
-                        "variant": name,
-                        "measure_pass": actual[0],
-                        "faces_pass": actual[1],
-                        "silhouette_pass": actual[2],
-                        "compare_pass": comparison["identical"],
-                    },
-                    sort_keys=True,
-                )
-            )

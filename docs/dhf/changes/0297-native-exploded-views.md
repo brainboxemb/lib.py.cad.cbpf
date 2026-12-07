@@ -341,9 +341,100 @@ sub-millisecond to ~1 ms; obtaining the raster can dominate the cost.
 Never infer SolidCraft rendering time from local mesh projection.
 
 Status: actual local controlled supplementary benchmark completed;
-native SolidCraft phase still required. S122 permanent qualification 47904612416 passed; source 5964128d
+the subsequent SolidCraft results are recorded below. S122 permanent qualification 47904612416 passed; source 5964128d
 and immutable snapshot ec5d60a1 have identical Git tree. No inherited
 checks have been removed or changed.
+
+### Native SolidCraft 0.57.0 results — 2026-12-07
+
+Exact diagnostic source and retained raw samples:
+[three cubes, 04454ebc](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/47921054587/job/146983838101);
+[plates, 5f98f387](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/47922042964/job/146987372170).
+Five paired warm repetitions after an excluded warm-up, one persistent
+session per model, alternating query order. RPC and response decoding
+are included; build, assertions and local mask sampling are excluded.
+The plates were 120 x 60 x 3 mm and 120 x 110 x 3 mm with 5 mm diameter
+holes. Reference STEP is a self-export of the correct model, not an
+independently constructed design; the comparison tests exchange fidelity
+and detects deliberate deviations from that reference. Compare spacing
+0.25 mm, tolerance 0.05 mm, measure_regions false.
+
+| Operation (median ms) | Three cubes | 12 holes | 100 holes |
+| --- | ---: | ---: | ---: |
+| component.list | 0.661 | — | — |
+| inspect.measure | 0.930 | 0.905 | 1.018 |
+| model.faces | — | 28.334 | 222.521 |
+| inspect.silhouette (600 rows) | 5.840 | 16.319 | 15.211 |
+| screenshot (700 x 600) | 32.638 | 69.385 | 133.879 |
+| STEP export | 1.227 | 2.026 | 7.162 |
+| STEP import | — | 72.742 | 604.921 |
+| inspect.compare | — | 3770.773 | 7544.050 |
+| doc.open reset | — | 4.290 | 12.794 |
+
+STEP bytes: 10,991 / 48,155 / 286,856. Compare ranges: 3239.761–4144.300
+ms and 7523.676–7660.420 ms. Full raw repetitions and first timings
+remain in the linked logs and step-evidence artifacts. The sampled
+native mask checks calibrated bounds and occupancy at each hole centre
+and at eight points each 1.5 and 3.5 mm from it. It is not a full-raster
+or 0.05 mm dimensional comparison. PNG generation was timed, not
+segmented or compared to an independent expected image.
+
+| Deliberate 12-hole deviation | Bounds/volume | Cylinder centres | Sampled top mask | inspect.compare |
+| --- | --- | --- | --- | --- |
+| Shift one hole 3 mm | Miss | Detect | Detect | Detect |
+| Width +1 mm | Detect | Miss | Detect | Detect |
+| Thickness +1 mm | Detect | Miss | Miss | Detect |
+
+All positive controls and negative outcomes passed. On these plates,
+comparison, not STEP serialization, dominates exchange verification.
+The silhouette RPC was about 4.3/8.8 times faster than screenshot
+generation, and 231/496 times faster than inspect.compare alone.
+These are operation-specific ratios, not end-to-end CI savings.
+For simple plate profiles, use independent numeric dimensions plus
+the exact cylinder centres, or a calibrated mask when visible
+occupancy at its stated sampling resolution is the requirement.
+Retain exact geometry checks and independently sourced STEP comparisons
+where the cheaper oracle cannot establish the same obligation.
+The screenshot and full-mask overlay investigation remains limited
+to the prior local experiment; no new shared framework is introduced.
+
+The cube diagnostic passed 80 native cases (30.64 s pytest, 86.0 s
+focused qualification). The plate diagnostic passed 82 native cases
+(135.54 s pytest, 200.1 s focused qualification). This temporary
+research workload is intentionally removed before final qualification;
+no inherited verification is removed. Reproduce the research from
+the exact diagnostic commits and use the existing native_case runner,
+not a new CI lane. First plate run 47921674133 failed at formatting
+and missing Given/When/Then documentation before CAD execution;
+corrected in 5f98f387. Both were avoidable preflight errors.
+
+### Physical export boundary and remaining acceptance checks
+
+Pinned SolidCraft source review: whole-assembly STEP uses the saved
+document plus local model state (file.rs export_to_stamped), whereas
+flat STEP/mesh and inspect.interference use displayed world state.
+BOM uses document/model state (bom.rs); occurrence.properties reports
+physical pose for explosion (motion_tests.rs). Do not silently change
+native inspection/export semantics. Extend the existing three-cube
+witness with physical occurrence properties, BOM and one whole-assembly
+STEP export while exploded, then reopen and check literal assembled
+bounds. This is a direct export contract, not an expensive general
+geometry compare. Include assembled/exploded PNG evidence and save
+while exploded. Add one small rotated-parent child-binding witness
+for the approved nested world-axis behavior; preserve existing
+physical transforms, masks and saved view checks. No new public API.
+
+### Working-batch efficiency checkpoint
+
+Maintainer explicitly requested approximately 30-minute uninterrupted
+work batches; several continuation responses ended early, including
+while independent approved work and qualification remained. The
+maintainer raised this again on 2026-12-07. Record these deviations,
+avoidable formatting/documentation retries, verified durations and
+unavailable elapsed-time measurements in the final post-step review.
+Do not invent a 30-minute duration or claim that waiting on CI was
+a blocker. The present diagnostic results were retrieved and the
+temporary loops removed; full acceptance remains outstanding.
 
 ## Execution and acceptance
 

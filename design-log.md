@@ -11,9 +11,10 @@ that cannot have independent native placement are rejected. Preserve physical
 assembly placements and native displayed measurement semantics. No automatic
 view switching or STEP-specific workaround.
 
-Change 0297 records comparative OCCT measurements and the native silhouette
-API discovery. Local OCCT results are not SolidCraft qualification. Start with
-cheap authoring and command validation. Source-only run 47908702909 passed:
-1592 unit, 149 integration, architecture, API contracts and docs. Request the
-single native witness; comparative SolidCraft plate timing remains outstanding.
+Change 0297 records local OCCT and actual SolidCraft comparative results.
+Source-only run 47908702909 passed: 1592 unit, 149 integration, architecture,
+API contracts and docs. Native diagnostics 47921054587 and 47922042964
+passed. Sampled comparison dominates the plate verification time; temporary
+benchmark loops removed. Complete physical whole-assembly STEP/BOM and
+rotated nested occurrence witness, then full qualification.
 S123 is not accepted.
