@@ -109,10 +109,10 @@ jobs:
         shell: bash
         run: |
           if ! gh workflow run pages.yml --ref main --repo "$GITHUB_REPOSITORY" -f lane=main; then
-            echo "::warning::Pages dispatch unavailable; use Pages workflow manually after bootstrap."
+            echo "::warning::Pages dispatch unavailable; use the owner-authorized /history current main request."
           fi
       - name: Request independent stable history for newly promoted milestone
-        if: github.ref_name == 'main' && steps.publish.outputs.evidence_sha != '' && vars.CBPF_INDEPENDENT_HISTORY == 'true'
+        if: github.ref_name == 'main' && steps.publish.outputs.evidence_sha != ''
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
