@@ -17,7 +17,7 @@ def _job() -> dict:
 
 def test_history_request_retains_owner_only_non_pr_gate():
     job = _job()
-    assert job["if"] == (
+    assert " ".join(job["if"].split()) == (
         "!github.event.issue.pull_request && "
         "github.event.comment.user.login == github.repository_owner && "
         "(startsWith(github.event.comment.body, '/build ') || "
@@ -28,6 +28,9 @@ def test_history_request_retains_owner_only_non_pr_gate():
     assert len(job["steps"]) == 1
     assert "uses" not in job["steps"][0]
     assert job["steps"][0]["env"]["REQUEST"] == "${{ github.event.comment.body }}"
+    assert job["steps"][0]["env"]["HISTORY_ACTIVE"] == (
+        "${{ vars.CBPF_INDEPENDENT_HISTORY }}"
+    )
 
 
 @pytest.fixture
@@ -44,10 +47,11 @@ def dispatch(tmp_path):
     log = tmp_path / "dispatch.jsonl"
     summary = tmp_path / "summary.txt"
 
-    def run(request):
+    def run(request, active="true"):
         env = {
             **os.environ,
             "REQUEST": request,
+            "HISTORY_ACTIVE": active,
             "GITHUB_REPOSITORY": "example/repository",
             "GITHUB_STEP_SUMMARY": str(summary),
             "DISPATCH_LOG": str(log),
@@ -149,3 +153,19 @@ def test_existing_request_routes_are_preserved(
             *arguments,
         ]
     ]
+
+
+@pytest.mark.parametrize(
+    "request_text", ["/history append dev step0115", "/history current main"]
+)
+def test_history_commands_fail_closed_until_activation(dispatch, request_text):
+    result, calls = dispatch(request_text, active="false")
+    assert result.returncode == 2
+    assert calls == []
+
+
+def test_bootstrap_does_not_require_activation(dispatch):
+    result, calls = dispatch("/history bootstrap dev", active="false")
+    assert result.returncode == 0, result.stderr
+    assert len(calls) == 1
+    assert calls[0][-4:] == ["-f", "mode=bootstrap", "-f", "lane=dev"]

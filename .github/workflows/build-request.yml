@@ -24,6 +24,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           REQUEST: ${{ github.event.comment.body }}
+          HISTORY_ACTIVE: ${{ vars.CBPF_INDEPENDENT_HISTORY }}
         run: |
           set -euo pipefail
           if [[ "$REQUEST" =~ ^/history\ bootstrap\ (main|dev)$ ]]; then
@@ -33,12 +34,20 @@ jobs:
             exit 0
           fi
           if [[ "$REQUEST" =~ ^/history\ append\ (main|dev)\ (step[0-9]{4})$ ]]; then
+            if [[ "$HISTORY_ACTIVE" != true ]]; then
+              echo "::error::Independent history is not activated."
+              exit 2
+            fi
             gh workflow run history.yml --repo "$GITHUB_REPOSITORY" --ref main \
               -f mode=append -f lane="${BASH_REMATCH[1]}" -f step="${BASH_REMATCH[2]}"
             echo "Single accepted history step requested." >> "$GITHUB_STEP_SUMMARY"
             exit 0
           fi
           if [[ "$REQUEST" =~ ^/history\ current\ (main|dev)$ ]]; then
+            if [[ "$HISTORY_ACTIVE" != true ]]; then
+              echo "::error::Independent history is not activated."
+              exit 2
+            fi
             gh workflow run pages.yml --repo "$GITHUB_REPOSITORY" --ref main \
               -f lane="${BASH_REMATCH[1]}"
             echo "Current Pages publication requested." >> "$GITHUB_STEP_SUMMARY"

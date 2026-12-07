@@ -16,7 +16,8 @@ owner-only commands on non-PR issues:
   lane-specific Pages publication to verify the current-only path after activation.
 
 Reject unsupported lanes, malformed step IDs, trailing arguments and
-multiline requests. Dispatch only known workflows on main, via the existing
+multiline requests. Append and current requests fail closed until activation;
+bootstrap remains available before activation. Dispatch only known workflows on main, via the existing
 actions:write job; no checkout, new permission, arbitrary workflow, or
 repository variable mutation. Existing build and maintenance commands remain
 unchanged. No CAD/API/runtime/step changes.
