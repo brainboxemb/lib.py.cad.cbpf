@@ -1176,7 +1176,9 @@ def test_adapter_independent_sheet_sketch_patterns(
                 False,
                 False,
             )
-            for index, (count, pitch) in enumerate(zip(counts, (20, 35, 35), strict=True))
+            for index, (count, pitch) in enumerate(
+                zip(counts, (20, 35, 35), strict=True)
+            )
         ),
         offset=2,
     )
@@ -1231,17 +1233,15 @@ def _verify_independent_openings(backend, query, counts):
     assert abs(bend["angle_deg"]) == pytest.approx(90)
     assert bend["radius"] == pytest.approx(2)
     assert bend["length"] == pytest.approx(120)
-    expected = {
-        (-25, -45 + 20 * index, 2) for index in range(rounds)
-    } | {
-        (-15, y + 35 * index, 1)
-        for index in range(longitudinal)
-        for y in (-40, -36)
-    } | {
-        (x, -18 + 35 * index, 1)
-        for index in range(transverse)
-        for x in (-7, -3)
-    }
+    expected = (
+        {(-25, -45 + 20 * index, 2) for index in range(rounds)}
+        | {
+            (-15, y + 35 * index, 1)
+            for index in range(longitudinal)
+            for y in (-40, -36)
+        }
+        | {(x, -18 + 35 * index, 1) for index in range(transverse) for x in (-7, -3)}
+    )
     faces = query(backend, "model.faces", {"body": "Sheet"})["faces"]
     observed = {
         (
