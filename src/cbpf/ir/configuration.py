@@ -207,51 +207,6 @@ class ConfigurationIR:
         )
 
 
-def _nominal_columns(
-    switches: tuple[SuppressionSwitchIR, ...],
-) -> tuple[tuple[Column, ...], tuple[Cell, ...]]:
-    if not switches:
-        raise invalid_configuration("Expected an automatic suppression switch.")
-    columns: list[Column] = []
-    cells: list[Cell] = []
-    parameters: set[int] = set()
-    targets: set[int] = set()
-    for switch in switches:
-        if (
-            not isinstance(switch, SuppressionSwitchIR)
-            or not isinstance(switch.feature, ShapeIR)
-            or not can_suppress(switch.feature)
-            or switch.feature.feature_suppressed
-            or type(switch.below) not in (int, float)
-            or not math.isfinite(switch.below)
-            or id(switch.feature) in targets
-        ):
-            raise invalid_configuration("Expected a unique active nominal cut.")
-        targets.add(id(switch.feature))
-        sheet = is_optional_sheet_cut(switch.feature)
-        parameter = switch.parameter
-        if isinstance(parameter, ParameterIR):
-            if not isinstance(parameter.expression, LiteralIR):
-                raise invalid_configuration(
-                    "Expected an editable input for suppression."
-                )
-            if not sheet and (switch.initially_suppressed or len(switches) != 1):
-                raise invalid_configuration("Expected an active nominal cut and input.")
-            if id(parameter) not in parameters:
-                columns.append(parameter)
-                cells.append(parameter.expression.value)
-                parameters.add(id(parameter))
-            columns.append(switch.feature)
-            cells.append(switch.initially_suppressed)
-        elif (
-            not sheet
-            or type(parameter) not in (int, float)
-            or not math.isfinite(parameter)
-        ):
-            raise invalid_configuration("Expected a finite fixed sheet input.")
-    return tuple(columns), tuple(cells)
-
-
 def local_features(objects: tuple[object, ...]) -> tuple[ShapeIR, ...]:
     """Collect named material history operations of the current definition."""
     result = []
@@ -326,6 +281,51 @@ def validate_value(value: Cell) -> None:
 def invalid_configuration(message: str) -> ForgeError:
     """Return one actionable model-definition error."""
     return ForgeError("INVALID_CONFIGURATION", message, "model_definition")
+
+
+def _nominal_columns(
+    switches: tuple[SuppressionSwitchIR, ...],
+) -> tuple[tuple[Column, ...], tuple[Cell, ...]]:
+    if not switches:
+        raise invalid_configuration("Expected an automatic suppression switch.")
+    columns: list[Column] = []
+    cells: list[Cell] = []
+    parameters: set[int] = set()
+    targets: set[int] = set()
+    for switch in switches:
+        if (
+            not isinstance(switch, SuppressionSwitchIR)
+            or not isinstance(switch.feature, ShapeIR)
+            or not can_suppress(switch.feature)
+            or switch.feature.feature_suppressed
+            or type(switch.below) not in (int, float)
+            or not math.isfinite(switch.below)
+            or id(switch.feature) in targets
+        ):
+            raise invalid_configuration("Expected a unique active nominal cut.")
+        targets.add(id(switch.feature))
+        sheet = is_optional_sheet_cut(switch.feature)
+        parameter = switch.parameter
+        if isinstance(parameter, ParameterIR):
+            if not isinstance(parameter.expression, LiteralIR):
+                raise invalid_configuration(
+                    "Expected an editable input for suppression."
+                )
+            if not sheet and (switch.initially_suppressed or len(switches) != 1):
+                raise invalid_configuration("Expected an active nominal cut and input.")
+            if id(parameter) not in parameters:
+                columns.append(parameter)
+                cells.append(parameter.expression.value)
+                parameters.add(id(parameter))
+            columns.append(switch.feature)
+            cells.append(switch.initially_suppressed)
+        elif (
+            not sheet
+            or type(parameter) not in (int, float)
+            or not math.isfinite(parameter)
+        ):
+            raise invalid_configuration("Expected a finite fixed sheet input.")
+    return tuple(columns), tuple(cells)
 
 
 def _sheet_switch_path(

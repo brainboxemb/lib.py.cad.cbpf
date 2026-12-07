@@ -160,28 +160,6 @@ def apply_configuration(
     _verify_fixed_switches(config, names, send)
 
 
-def _verify_fixed_switches(
-    config: ConfigurationIR,
-    names: dict[int, tuple[int, str]],
-    send: Callable[[ConfigurationCommand], dict[str, Any]],
-) -> None:
-    for switch in config.switches:
-        if isinstance(switch.parameter, ParameterIR):
-            continue
-        binding = names.get(id(switch.feature))
-        if binding is None:
-            raise _invalid("Missing native fixed cut binding.")
-        identity, name = binding
-        observed = send(ConfigurationCommand("timeline.inspect", {"feature": identity}))
-        if (
-            observed.get("id") != identity
-            or observed.get("name") != name
-            or observed.get("error") is not None
-            or observed.get("suppressed") is not switch.initially_suppressed
-        ):
-            raise _invalid("Native fixed cut state differs from authored intent.")
-
-
 def record_suppressed_extrusion(
     command: ExtrudeCommand,
     name: str,
@@ -243,6 +221,28 @@ def record_suppressed_extrusion(
     return response, ValidatedTransition(
         (command.target,), (command.target,), None, None
     )
+
+
+def _verify_fixed_switches(
+    config: ConfigurationIR,
+    names: dict[int, tuple[int, str]],
+    send: Callable[[ConfigurationCommand], dict[str, Any]],
+) -> None:
+    for switch in config.switches:
+        if isinstance(switch.parameter, ParameterIR):
+            continue
+        binding = names.get(id(switch.feature))
+        if binding is None:
+            raise _invalid("Missing native fixed cut binding.")
+        identity, name = binding
+        observed = send(ConfigurationCommand("timeline.inspect", {"feature": identity}))
+        if (
+            observed.get("id") != identity
+            or observed.get("name") != name
+            or observed.get("error") is not None
+            or observed.get("suppressed") is not switch.initially_suppressed
+        ):
+            raise _invalid("Native fixed cut state differs from authored intent.")
 
 
 def _expression(value: Cell, unit: str) -> str:
