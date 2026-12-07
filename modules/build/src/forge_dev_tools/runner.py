@@ -1127,7 +1127,7 @@ def _job_summary(
                 ]
             )
     text = "\n".join(lines) + "\n"
-    print(text)
+    print(text, end="", flush=True)
     if path := os.environ.get("GITHUB_STEP_SUMMARY"):
         with Path(path).open("a", encoding="utf-8") as stream:
             stream.write(text)

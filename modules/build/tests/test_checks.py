@@ -406,9 +406,7 @@ def test_qualification_summary_retains_original_check_timings(
                 "step": "step0121",
                 "layer_status": {"backend": "passed"},
                 "result": "passed",
-                "checks": {
-                    "backend": {"status": "passed", "duration_seconds": 100.0}
-                },
+                "checks": {"backend": {"status": "passed", "duration_seconds": 100.0}},
                 "check_plan": {"backend": {"layer": "backend"}},
             }
         ],
