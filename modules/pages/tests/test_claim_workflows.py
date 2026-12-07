@@ -208,3 +208,18 @@ def test_history_is_independently_dispatched_from_new_acceptance():
     assert 'if [[ "$step" == "$previous" ]]' in stable["run"]
     assert "-f lane=main" in stable["run"]
     assert "history" not in str(ci["request-dev-pages"]["needs"])
+
+
+def test_test_lane_publication_accepts_skipped_document_ancestors():
+    jobs = _workflow("pages.yml")["jobs"]
+    render = jobs["render-lane"]
+    publish = jobs["publish-lane"]
+    assert render["if"].startswith("always() && ")
+    assert "inputs.lane == 'test'" in render["if"]
+    assert publish["needs"] == ["verify-publisher", "render-lane"]
+    assert publish["if"] == (
+        "always() && github.event_name == 'workflow_dispatch' && "
+        "github.ref_name == 'main' && "
+        "needs.verify-publisher.result == 'success' && "
+        "needs.render-lane.result == 'success'"
+    )
