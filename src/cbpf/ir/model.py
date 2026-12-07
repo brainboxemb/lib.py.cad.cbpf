@@ -49,7 +49,9 @@ class ModelIR:
             self.configuration.validate(self.objects, sources)
         if self.parameter_edits:
             roots = tuple(
-                obj for obj in self.objects if not isinstance(obj, (PlacementIR, JointIR))
+                obj
+                for obj in self.objects
+                if not isinstance(obj, (PlacementIR, JointIR))
             )
             if len(roots) != 1 or not isinstance(roots[0], (ShapeIR, ComponentIR)):
                 raise invalid_edit("Set parameters on one final body or component.")

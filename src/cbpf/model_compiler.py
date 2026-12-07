@@ -58,7 +58,8 @@ def _compile(data: str | bytes, filename: str, logger: WarningSink | None) -> Mo
     ]
     if configured and (
         len(configured) != 1
-        or sum(not isinstance(obj, (PlacementIR, JointIR)) for obj in roots.values()) != 1
+        or sum(not isinstance(obj, (PlacementIR, JointIR)) for obj in roots.values())
+        != 1
         or ("model" in namespace and namespace["model"] is not configured[0])
     ):
         raise ForgeError(
@@ -74,7 +75,8 @@ def _compile(data: str | bytes, filename: str, logger: WarningSink | None) -> Mo
     ]
     if edited and (
         len(edited) != 1
-        or sum(not isinstance(obj, (PlacementIR, JointIR)) for obj in roots.values()) != 1
+        or sum(not isinstance(obj, (PlacementIR, JointIR)) for obj in roots.values())
+        != 1
         or ("model" in namespace and namespace["model"] is not edited[0])
     ):
         raise invalid_edit("Select one final design for parameter edits.")

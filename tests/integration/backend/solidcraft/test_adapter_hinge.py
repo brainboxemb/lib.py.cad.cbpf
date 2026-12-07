@@ -28,9 +28,7 @@ def test_native_hinge_motion(linked, native_case, native_session, native_query):
     moving = (
         OccurrenceIR(fixed, "LeafB", inherit_pose=False) if linked else _leaf("LeafB")
     )
-    joint = JointIR(
-        fixed, moving, "hinge_axis", "hinge_axis", "Hinge", 60, (0, 180)
-    )
+    joint = JointIR(fixed, moving, "hinge_axis", "hinge_axis", "Hinge", 60, (0, 180))
     path = output / "hinge.sc"
     model = ModelIR((fixed, moving, joint))
     with native_session(output, command) as backend:
@@ -65,7 +63,13 @@ def test_native_hinge_motion(linked, native_case, native_session, native_query):
         identity = observed["id"]
         _verify(backend, query, a, b, identity, 60)
         for requested, expected in (
-            (0, 0), (90, 90), (180, 180), (181, 180), (-1, 0), (60, 60), (90, 90)
+            (0, 0),
+            (90, 90),
+            (180, 180),
+            (181, 180),
+            (-1, 0),
+            (60, 60),
+            (90, 90),
         ):
             _drive(backend, query, identity, requested, expected)
             _verify(backend, query, a, b, identity, expected)
@@ -81,11 +85,14 @@ def test_native_hinge_motion(linked, native_case, native_session, native_query):
     for name, value in (
         ("ir.json", model.to_dict()),
         ("execution.json", {**asdict(result), "status": "passed"}),
-        ("verification.json", {
-            "result": "passed",
-            "execution_id": result.execution_id,
-            "bodies": [asdict(body) for body in bodies],
-        }),
+        (
+            "verification.json",
+            {
+                "result": "passed",
+                "execution_id": result.execution_id,
+                "bodies": [asdict(body) for body in bodies],
+            },
+        ),
     ):
         (output / name).write_text(json.dumps(value, indent=2))
 
@@ -93,7 +100,9 @@ def test_native_hinge_motion(linked, native_case, native_session, native_query):
 def _leaf(name):
     # Source: catalog models/basic/hinge/reference/SOURCE.md, not a box surrogate.
     plate = ShapeIR(BoxIR(40, 30, 3), position=(20, 15, 0), anchor=Anchor.BOTTOM)
-    knuckle = ShapeIR(CylinderIR(8, 40, Axis.X), position=(0, 33, 4), anchor=Anchor.LEFT)
+    knuckle = ShapeIR(
+        CylinderIR(8, 40, Axis.X), position=(0, 33, 4), anchor=Anchor.LEFT
+    )
     return ComponentIR(
         "HingeLeaf",
         (ShapeIR(BooleanIR(plate, knuckle)),),
@@ -160,7 +169,9 @@ def _verify(backend, query, a, b, identity, angle):
     ]
     minimum = (-40, min(29, *(p[1] for p in plate)), min(0, *(p[2] for p in plate)))
     maximum = (0, max(37, *(p[1] for p in plate)), max(8, *(p[2] for p in plate)))
-    child_body, parent_body = sorted(backend.measure(), key=lambda body: body.minimum[0])
+    child_body, parent_body = sorted(
+        backend.measure(), key=lambda body: body.minimum[0]
+    )
     for body, low, high in (
         (parent_body, (0, 0, 0), (40, 37, 8)),
         (child_body, minimum, maximum),

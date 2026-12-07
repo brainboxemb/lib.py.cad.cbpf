@@ -22,9 +22,7 @@ def test_hinge_source(linked):
     if linked:
         source = source.replace(
             'HingeLeaf(name="LeafA")', 'HingeLeaf.instance(name="LeafA")'
-        ).replace(
-            'HingeLeaf(name="LeafB")', 'HingeLeaf.instance(name="LeafB")'
-        )
+        ).replace('HingeLeaf(name="LeafB")', 'HingeLeaf.instance(name="LeafB")')
     model = compile_model_source(source, "hinge.py")
     parent, child, joint = model.objects
     assert isinstance(parent, ComponentIR)
