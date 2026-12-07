@@ -4,9 +4,9 @@ title: "Cheatsheet"
 
 ## Syntax {#modeling-cheatsheet}
 
-Snapshot: **step0122**
+Snapshot: **step0123**
 
-Qualified source: `5964128dafd4466d9934df54b8532d75d43b7659`
+Qualified source: `7811650f1ed99a6f3104c23939a305b5ca20e6dc`
 
 Qualification: **passed**
 
@@ -137,8 +137,11 @@ Qualification: **passed**
 | [rotate](../api/components/#components-rotate-component) | `component.rotate(axis, angle) / component.rotate(*, x=0, y=0, z=0)` | Rotate about its own origin in parent X, Y, Z order, in degrees. |
 | [rotate](../api/components/#components-rotate-occurrence) | `occurrence.rotate(axis, angle) / occurrence.rotate(*, x=0, y=0, z=0)` | Rotate about its own origin in parent X, Y, Z order, in degrees. |
 | [set](../api/components/#components-set) | `component.set(**changes)` | Change existing parameters after native construction. |
+| [show_assembled](../api/components/#components-show-assembled) | `assembly.show_assembled()` | Select assembled presentation without removing named view definitions. |
+| [show_exploded](../api/components/#components-show-exploded) | `assembly.show_exploded(name)` | Select one declared view as the final displayed presentation. Physical assembly placements are unchanged. |
 | [with_appearance](../api/components/#components-with-appearance) | `component.with_appearance(color)` | Assign an explicit display color default independently of material. |
 | [with_drawing](../api/components/#components-with-drawing) | `component.with_drawing(target=None, *, name=None, template='iso-a4-part', sheet_name='Sheet 1', scale=None, gap_mm=20, views=None, properties=None, title_block=None, title_block_style=None, revision=None, notes=None, dimensions=None, tangent_edges=None)` | Declare a drawing on a completed final occurrence. Execute geometry first, then explicitly create the sheet using Forge.create_drawings(model). |
+| [with_exploded_view](../api/components/#components-with-exploded-view) | `assembly.with_exploded_view(name, *, scale=None, moves=None)` | Declare a native presentation view on the final assembly. Compose and copy before declaring views. Explicit moves are absolute world-space displacements relative to physical positions, not replacement transforms. Select the view-bearing assembly as model. Shared nested occurrence targets are ambiguous and rejected. |
 | [with_material](../api/components/#components-with-material) | `component.with_material(material)` | Assign the physical material default for directly owned final bodies. |
 
 ## Features
