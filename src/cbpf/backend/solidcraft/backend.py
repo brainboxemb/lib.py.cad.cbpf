@@ -1380,11 +1380,11 @@ class SolidCraftBackend(Backend):
             if step.initially_suppressed:
                 if not step.sheet_receiver or not isinstance(command, ExtrudeCommand):
                     raise self._invalid("Expected an optional direct sheet cut.")
-                name = self._physical_feature_name(
+                optional_name = self._physical_feature_name(
                     f"CBPF Optional Cut {command.sketch}"
                 )
                 response, suppressed_transition = record_suppressed_extrusion(
-                    command, name, self._configuration_call, self.measure
+                    command, optional_name, self._configuration_call, self.measure
                 )
             else:
                 self._last_commands += (command,)
