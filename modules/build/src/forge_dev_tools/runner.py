@@ -640,7 +640,13 @@ def _checks(
                         check.name
                         for check in checks
                         if check.name
-                        in {"lint", "format", "api_preflight", "api_contract", "dev_env"}
+                        in {
+                            "lint",
+                            "format",
+                            "api_preflight",
+                            "api_contract",
+                            "dev_env",
+                        }
                     ),
                     overlap=True,
                 )
