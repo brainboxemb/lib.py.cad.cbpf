@@ -9,6 +9,7 @@ from forge_dev_tools.documentation import generate
 from forge_dev_tools.modeling_api import _load_yaml, load_contract, validate_bindings
 from forge_dev_tools.modeling_render import render_cheatsheet, render_reference
 from forge_dev_tools.pages.generator import _modeling_pages
+from forge_dev_tools.pages.site_data import write_modeling_data
 
 ROOT = Path(__file__).resolve().parents[3]
 
@@ -242,3 +243,75 @@ def test_s44_named_geometry_category(tmp_path: Path) -> None:
     assert "RoundedRectangle2D(" in primitives
     assert "profile.segments" not in primitives
     assert index.count("](shape2d/)") == 1
+
+
+def test_material_features_have_dedicated_current_reader_categories(
+    tmp_path: Path,
+) -> None:
+    """Keep authored IDs, historical categories and legacy deep links intact."""
+    sheet = (
+        "sheet-metal",
+        "contour-flange",
+        "flange",
+        "fold",
+        "hem",
+        "path-flange",
+        "perforate",
+    )
+    plastic = ("boss", "lip", "rest", "snap-fit", "plastic-at", "plastic-on")
+    ordinary = ("extrude", "shell", "fillet", "shape-rectangular-pattern")
+    operations = [
+        {
+            "id": f"features.{name}",
+            "name": name,
+            "categories": [{"id": "features", "title": "Features", "order": 16}],
+            "syntax": "shape.operation()",
+            "description": f"Description of {name}.",
+            "returns": "Shape",
+            "return_description": "Result.",
+            "parameters": [],
+            "examples": [{"name": "Example", "code": "model = None"}],
+            "support": {},
+            "evidence": {},
+        }
+        for name in (*sheet, *plastic, *ordinary)
+    ]
+    data = {"operations": operations, "step": "step0113"}
+    before = json.dumps(data)
+    _modeling_pages(tmp_path / "current", data, compact_reference=True)
+    _modeling_pages(tmp_path / "history", data)
+    assert json.dumps(data) == before
+    api = tmp_path / "current/api"
+    root = (api / "_index.md").read_text()
+    legacy = (api / "features/_index.md").read_text()
+    cheat = (tmp_path / "current/cheatsheet/index.md").read_text()
+    for title, category, names in (
+        ("Sheet Metal", "sheet-metal", sheet),
+        ("Plastic", "plastic", plastic),
+    ):
+        detail = (api / category / "_index.md").read_text()
+        assert f"[{title}]({category}/)" in root
+        for name in names:
+            anchor = f"features-{name}"
+            assert f"{{#{anchor}}}" in detail
+            assert f"Description of {name}." not in legacy
+            assert f'forge-anchor "{anchor}"' in legacy
+            assert f"../{category}/#{anchor}" in legacy
+            assert f"{category}/#{anchor}" in root
+            assert f"../api/{category}/#{anchor}" in cheat
+        for name in ordinary:
+            assert f"{{#features-{name}}}" not in detail
+    for name in ordinary:
+        assert f"{{#features-{name}}}" in legacy
+    history = tmp_path / "history/api"
+    assert not (history / "plastic").exists()
+    assert not (history / "sheet-metal").exists()
+    historical = (history / "features/_index.md").read_text()
+    assert all(f"{{#features-{name}}}" in historical for name in (*sheet, *plastic))
+    write_modeling_data(tmp_path, "dev", {**data, "specifications": {"schema": 1}})
+    staged = json.loads((tmp_path / "forge/modeling/dev.json").read_text())
+    assert staged["operations"] == operations
+    assert staged["api_reader_categories"] == {
+        **{f"features.{name}": "sheet-metal" for name in sheet},
+        **{f"features.{name}": "plastic" for name in plastic},
+    }

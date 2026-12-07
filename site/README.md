@@ -69,6 +69,52 @@ the selected revision has authored family guide metadata and a linked example.
 Its cards lead to the same generated family pages; there is no second set of
 model scripts or copied contracts. No guide is inferred from old snapshots.
 
+## Examples and optional Workspace
+
+Current modeling data already contains API example declarations, source,
+native previews and qualified artifact identities. The native Hugo
+`forge/example-catalog.html` partial groups file-backed declarations by
+canonical source path; inline snippets remain in the API Reference.
+`example_categories.yml` defines presentation-only modeling topic rules.
+Multiple operation declarations for the same file produce one canonical
+Examples page. The detail view reads declared parameter expressions and configuration
+rows from the expected model IR without evaluating them or claiming live
+backend values. Current publication enriches those records with existing
+geometry reports and session/IR/execution links from the pinned build;
+the historical renderer keeps its previous behavior.
+
+A test case is associated with an example only when an explicitly
+recorded artifact link matches an artifact published for that example
+at the same source revision. All its declared VER IDs are displayed,
+together with linked specifications and observed case status; unrelated
+test cases and missing links are not promoted to evidence. The
+Verification Matrix links back to the same canonical example. The root
+requirements table remains authoritative; parent IDs link to its pinned
+source where available.
+
+The separate Workspace renders the same records in two independently
+scrollable panes. Its scoped JavaScript adds a persistent keyboard/pointer
+split and model picker. A related-record picker selects an API, VER, SPEC,
+BKS or REQ detail within the right pane using a stable URL fragment. The
+left pane can independently show the original model or one of those records
+using a separate URL query parameter. Returning to the model restores its
+scroll position. Linked requirements come from the pinned controlled source. Regular pages, static links and
+small-screen stacking remain usable without JavaScript. Workspace pages are excluded from
+search; they do not replace the ordinary documentation or alter History.
+No model execution is added to Pages. The rendered reader audit checks
+canonical example identities, exact VER joins, direct API links, and
+both reading routes. The Pages preview runs an independent Chromium job against its own rendered
+artifact (no CAD). A failed browser job can be retried without another Hugo
+render. It checks the real development lane, retaining
+screenshots as a separate review artifact. Reproduce after rendering:
+`python -m pip install playwright==1.56.0`,
+`python -m playwright install chromium`, then
+`python site/tests/workspace_preview_fixture.py build/site/public build/workspace-preview-fixture brainboxemb/lib.py.cad.cbpf`,
+then `python site/tests/workspace_browser.py build/site/public build/workspace-browser build/workspace-preview-fixture`.
+The fixture contains only the selected real native PNG extracted from the
+exact already-fetched build commit. Chromium receives those bytes locally;
+no external network is needed for the screenshot review.
+
 ## Current and history sites
 
 Each lane has its own current Hugo base URL, navigation, assets and search.
