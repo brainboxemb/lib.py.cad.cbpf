@@ -2,6 +2,8 @@
 title: "Stable"
 ---
 
+**History is published independently.**
+
 Modeling documentation for the published qualification of this lane.
 
 ## Documentation
@@ -30,13 +32,13 @@ Latest published qualification: **[step0107](history/step0107/)**
 
 [Development history](history/)
 
-Qualified source: `f28ef5ec3b5f0c96a75c3d2d145048a030a8b88d`
+Qualified source: `3739a3a0030ad734082d3fc80983cd7829b3ad0b`
 
 Lane: **Stable**
 
-Source revision: `f28ef5ec3b5f0c96a75c3d2d145048a030a8b88d`
+Source revision: `3739a3a0030ad734082d3fc80983cd7829b3ad0b`
 
-Evidence revision: `e18baa920d4d8c51ff4f1844ac769f1d6e0d9f87`
+Evidence revision: `7b5157543c4572add1bcc7d5b54df4891d330f9a`
 
 Only published qualification evidence is shown here. Failed candidate runs remain in GitHub Actions.
 
