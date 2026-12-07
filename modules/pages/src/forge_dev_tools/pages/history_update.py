@@ -66,7 +66,9 @@ def resolve_accepted(repo: Path, step: str) -> tuple[str, str, str]:
     snapshot = remote_refs(repo, (tag,))[tag]
     if snapshot is None:
         raise ValueError("Accepted snapshot tag is missing")
-    _git(repo, "fetch", "--depth=1", "--no-tags", "origin", f"{tag}:{tag}")
+    _git(
+        repo, "fetch", "--depth=1", "--no-tags", "--no-filter", "origin", f"{tag}:{tag}"
+    )
     reader = GitSource(repo)
     if reader.revision(tag) != snapshot:
         raise RuntimeError("Accepted snapshot tag moved")
@@ -80,7 +82,7 @@ def resolve_accepted(repo: Path, step: str) -> tuple[str, str, str]:
         raise ValueError("Snapshot does not bind accepted source and evidence")
     source, evidence = match.groups()
     if reader.revision(source) != source:
-        _git(repo, "fetch", "--depth=1", "--no-tags", "origin", source)
+        _git(repo, "fetch", "--depth=1", "--no-tags", "--no-filter", "origin", source)
     if reader.revision(evidence) != evidence:
         # The evidence commit contains all previous steps. Fetch tree metadata
         # first; the producer subsequently batches only selected-step text.
