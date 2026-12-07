@@ -12,8 +12,9 @@ EXAMPLES = Path(__file__).resolve().parents[3] / "examples"
 
 
 @pytest.mark.parametrize("case", ["hinge", "hinge_linked"])
+@pytest.mark.parametrize("form", ["local", "imported", "explicit"])
 @pytest.mark.verifies("VER-OCCURRENCE-REVOLUTE-STUB", id="TEST-HINGE-STUB")
-def test_hinge_source_to_stub(case):
+def test_hinge_source_to_stub(case, form, tmp_path):
     """Given: The original leaf geometry and independent wire expectations.
     When: Load and execute the public model with the real scripted transport.
     Then: Bind the exact native endpoints, grounding and persistent relationship.
@@ -23,8 +24,30 @@ def test_hinge_source_to_stub(case):
     backend = SolidCraftBackend(connector=StubConnector(fixture))
     forge = Forge()
     forge.configure_backend(backend)
-    model = forge.load_file_model(folder / "model.py")
-    assert model.to_dict() == json.loads((folder / "expected-ir.yml").read_text())
+    expected = json.loads((folder / "expected-ir.yml").read_text())
+    source_path = folder / "model.py"
+    if form == "imported":
+        definition, separator, root = source_path.read_text().partition("\n\nleaf_a =")
+        assert separator
+        (tmp_path / "HingeLeaf.py").write_text(definition + "\n")
+        source_path = tmp_path / "model.py"
+        source_path.write_text("from HingeLeaf import HingeLeaf\n\nleaf_a =" + root)
+        forge.set_import_paths([str(tmp_path)])
+    elif form == "explicit":
+        source = source_path.read_text()
+        frame = "AnchorFrame(origin=(0, 33, 4), z=(1, 0, 0), x=(0, 0, -1))"
+        source = source.replace('parent="hinge_axis"', f"parent={frame}")
+        source = source.replace('child="hinge_axis"', f"child={frame}")
+        source_path = tmp_path / "model.py"
+        source_path.write_text(source)
+        for key in ("parent_anchor", "child_anchor"):
+            expected["objects"][-1][key] = {
+                "origin": [0, 33, 4],
+                "z": [1, 0, 0],
+                "x": [0, 0, -1],
+            }
+    model = forge.load_file_model(source_path)
+    assert model.to_dict() == expected
     with forge:
         result = forge.execute(model)
     linked = case == "hinge_linked"

@@ -97,8 +97,10 @@ def test_hinge_explicit_frames(linked):
     parent, child, joint = model.objects
     assert isinstance(joint, JointIR)
     assert joint.parent is parent and joint.child is child
-    assert joint.parent_anchor == joint.child_anchor == AnchorFrame(
-        (0, 33, 4), (1, 0, 0), (0, 0, -1)
+    assert (
+        joint.parent_anchor
+        == joint.child_anchor
+        == AnchorFrame((0, 33, 4), (1, 0, 0), (0, 0, -1))
     )
     assert joint.limits is None and joint.flip
     assert model.parameters == ()
@@ -114,7 +116,7 @@ def test_hinge_explicit_frames(linked):
         ("z=(1, 0, 0)", "z=(2, 0, 0)"),
         ("x=(0, 0, -1)", "x=(1, 0, 0)"),
         ("origin=(0, 33, 4)", "origin=(0, True, 4)"),
-        ("name=\"Hinge\"", "name=\" \""),
+        ('name="Hinge"', 'name=" "'),
     ],
 )
 @pytest.mark.verifies("VER-OCCURRENCE-REVOLUTE-SOURCE", id="TEST-HINGE-BAD-FRAME")

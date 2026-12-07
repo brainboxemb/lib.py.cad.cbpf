@@ -3,12 +3,27 @@ from cbpf import Anchor, AnchorFrame, Axis, Box, Cylinder, component
 
 @component
 class HingeLeaf:
+    length_mm = 40
+    width_mm = 30
+    thickness_mm = 3
+    knuckle_diameter_mm = 8
+    knuckle_length_mm = 40
+    knuckle_y_mm = 33
+    knuckle_z_mm = 4
+
     def anchors(self):
         return {"hinge_axis": AnchorFrame(origin=(0, 33, 4), z=(1, 0, 0), x=(0, 0, -1))}
 
     def build(self):
-        plate = Box(40, 30, 3, anchor=Anchor.BOTTOM).move(x=20, y=15)
-        knuckle = Cylinder(d=8, h=40, axis=Axis.X, anchor=Anchor.LEFT).move(y=33, z=4)
+        plate = Box(
+            self.length_mm, self.width_mm, self.thickness_mm, anchor=Anchor.BOTTOM
+        ).move(x=self.length_mm / 2, y=self.width_mm / 2)
+        knuckle = Cylinder(
+            d=self.knuckle_diameter_mm,
+            h=self.knuckle_length_mm,
+            axis=Axis.X,
+            anchor=Anchor.LEFT,
+        ).move(y=self.knuckle_y_mm, z=self.knuckle_z_mm)
         return plate + knuckle
 
 

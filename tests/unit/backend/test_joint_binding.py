@@ -60,10 +60,18 @@ def test_exact_joint_binding_at_nested_world_poses(fault):
             "params": {
                 "type": "revolute",
                 "name": "Hinge",
-                "a": {"occurrence": 31, "path": [81, 31],
-                      "point": [67, 30, 34], **axes},
-                "b": {"occurrence": 43, "path": [81, 43],
-                      "point": [67, 20, 34], **axes},
+                "a": {
+                    "occurrence": 31,
+                    "path": [81, 31],
+                    "point": [67, 30, 34],
+                    **axes,
+                },
+                "b": {
+                    "occurrence": 43,
+                    "path": [81, 43],
+                    "point": [67, 20, 34],
+                    **axes,
+                },
                 "angle": 0,
                 "values": [60],
                 "limits": [[0, 180]],
@@ -72,8 +80,7 @@ def test_exact_joint_binding_at_nested_world_poses(fault):
         },
         {"command": "joint.inspect", "params": {"joint": 71}},
     ]
-    snap = {"type": "frame", "origin": [0, 33, 4],
-            "x": [0, 0, -1], "z": [1, 0, 0]}
+    snap = {"type": "frame", "origin": [0, 33, 4], "x": [0, 0, -1], "z": [1, 0, 0]}
     observed = {
         "id": 71,
         "name": "Hinge",
@@ -83,12 +90,19 @@ def test_exact_joint_binding_at_nested_world_poses(fault):
         "errors": [],
         "conflicts": [],
         "dofs": ["angle"],
-        "a": {"component": 17, "occurrence": 31, "resolves": True,
-              "snap": deepcopy(snap)},
-        "b": {"component": 29, "occurrence": 43, "resolves": True,
-              "snap": deepcopy(snap)},
-        "values": [{"name": "angle", "value": 60, "unit": "deg",
-                    "limits": [0, 180]}],
+        "a": {
+            "component": 17,
+            "occurrence": 31,
+            "resolves": True,
+            "snap": deepcopy(snap),
+        },
+        "b": {
+            "component": 29,
+            "occurrence": 43,
+            "resolves": True,
+            "snap": deepcopy(snap),
+        },
+        "values": [{"name": "angle", "value": 60, "unit": "deg", "limits": [0, 180]}],
     }
     replies = [
         {"occurrence": 31, "grounded": True, "errors": [], "conflicts": []},
