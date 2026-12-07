@@ -153,7 +153,6 @@ def test_existing_request_routes_are_preserved(
     ]
 
 
-
 def test_history_commands_do_not_require_repository_configuration():
     for name in (
         "build-request.yml",
