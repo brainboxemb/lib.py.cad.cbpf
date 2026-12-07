@@ -1,0 +1,27 @@
+id: components.copy
+name: copy
+form: method
+receiver: component
+summary: Create a linked occurrence of the same definition.
+description: |
+  Create a separate placement sharing the existing component definition.
+  The source occurrence pose is inherited; no geometry is rebuilt.
+  Subsequent placement changes are independent. The label is not a native rename.
+usage:
+  - description: Create linked copies.
+    code: |
+      from cbpf import Box, Component
+
+      with Component("Plate") as plate:
+          Box(60, 40, 10)
+
+      second = plate.copy()
+      third = second.copy()
+parameters:
+  - {name: name, type: "str | None", kind: keyword-only, default: null, description: Optional unique semantic occurrence name.}
+returns: Occurrence
+return_description: The new linked placement.
+examples:
+  - name: Linked component copy
+    file: examples/linked_copy/model.py
+    expected_file: examples/linked_copy/expected-ir.yml

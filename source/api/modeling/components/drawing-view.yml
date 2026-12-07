@@ -1,0 +1,41 @@
+{
+  "id": "components.drawing-view",
+  "name": "DrawingView",
+  "form": "constructor",
+  "parameters": [
+    {
+      "name": "at",
+      "type": "XY | None",
+      "description": "Paper coordinate in millimeters.",
+      "default": null
+    },
+    {
+      "name": "scale",
+      "type": "str | None",
+      "description": "Paper to model scale.",
+      "default": null
+    },
+    {
+      "name": "visual_style",
+      "type": "str | None",
+      "description": "Drawing visual style.",
+      "default": null
+    },
+    {
+      "name": "tangent_edges",
+      "type": "bool | None",
+      "description": "Show or hide tangent edges for this view; None preserves inherited settings.",
+      "default": null
+    }
+  ],
+  "returns": "DrawingView",
+  "description": "Construct an immutable drawing view presentation value.",
+  "return_description": "The DrawingView value.",
+  "examples": [
+    {
+      "name": "Technical plate drawing",
+      "file": "examples/technical_drawing/model.py",
+      "expected_file": "examples/technical_drawing/expected-ir.yml"
+    }
+  ]
+}

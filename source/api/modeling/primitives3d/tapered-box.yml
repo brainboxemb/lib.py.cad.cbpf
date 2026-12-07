@@ -1,0 +1,71 @@
+{
+  "id": "primitives3d.tapered-box",
+  "name": "TaperedBox",
+  "form": "function",
+  "summary": "Create a straight rectangular base and inward drafted top.",
+  "description": "The transition is measured from the bottom. The inset is the inward offset of each side at the top. Compose a straight extrusion and a native tapered extrusion joined to the exact lower body.",
+  "usage": [
+    {
+      "description": "Create a bottom-anchored tapered box.",
+      "code": "from cbpf import Anchor, TaperedBox\n\nmodel = TaperedBox(60, 40, 10, from_z=5, inset=5, anchor=Anchor.BOTTOM, name=\"DraftBox\")\n"
+    }
+  ],
+  "parameters": [
+    {
+      "name": "length",
+      "type": "Scalar",
+      "unit": "mm",
+      "description": "Outer X dimension."
+    },
+    {
+      "name": "width",
+      "type": "Scalar",
+      "unit": "mm",
+      "description": "Outer Y dimension."
+    },
+    {
+      "name": "height",
+      "type": "Scalar",
+      "unit": "mm",
+      "description": "Total height."
+    },
+    {
+      "name": "from_z",
+      "type": "Scalar",
+      "kind": "keyword-only",
+      "unit": "mm",
+      "description": "Transition height from the bottom."
+    },
+    {
+      "name": "inset",
+      "type": "Scalar",
+      "kind": "keyword-only",
+      "unit": "mm",
+      "description": "Top inset per side."
+    },
+    {
+      "name": "anchor",
+      "type": "Anchor | str",
+      "kind": "keyword-only",
+      "default": "Anchor.CENTER",
+      "default_kind": "symbol",
+      "description": "Outer bounds datum."
+    },
+    {
+      "name": "name",
+      "type": "str | None",
+      "kind": "keyword-only",
+      "default": null,
+      "description": "Optional body name."
+    }
+  ],
+  "returns": "Shape",
+  "return_description": "One editable native solid.",
+  "examples": [
+    {
+      "name": "TaperedBox example",
+      "file": "examples/tapered_box/model.py",
+      "expected_file": "examples/tapered_box/expected-ir.yml"
+    }
+  ]
+}

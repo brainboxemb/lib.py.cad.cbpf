@@ -1,0 +1,43 @@
+verifications:
+  - id: VER-FRAME-INTENT
+    verifies: [SPEC-FRAME-ORIGIN, SPEC-FRAME-ROTATION, BKS-SC-FRAME-CREATE]
+    owner: unit.legacy
+    method: Inspect one authored symbolic origin and a 45 degree Y rotation in neutral intent and native command lowering.
+    criteria:
+      - One length parameter and the authored origin and rotation are retained.
+      - Three independent basis directions agree with the expected right-handed frame.
+      - The native sketch.create command uses component frame, the symbolic origin and the expected X and Y directions.
+  - id: VER-FRAME-LEGACY-OFFSET
+    verifies: [SPEC-FRAME-OFFSET]
+    owner: unit.legacy
+    method: Construct sketches with a negative standard-plane offset on XY, XZ and YZ.
+    criteria:
+      - All three origins match independent signed normal expectations.
+      - Neither explicit origin nor rotation appears in the legacy serialized intent.
+  - id: VER-FRAME-INVALID
+    verifies: [SPEC-FRAME-VALIDATION]
+    owner: unit.legacy
+    method: Exercise six invalid explicit-frame constructor inputs.
+    criteria:
+      - Invalid origin arity, boolean coordinates, non-finite or boolean rotation and nonzero offset combinations raise ForgeError.
+  - id: VER-SC-FRAME-SAVED-EDIT
+    verifies: [SPEC-FRAME-EXTRUSION, BKS-SC-FRAME-EXTRUSION]
+    owner: integration.backend.solidcraft
+    method: Execute neutral IR for an oblique rectangular prism, save and reopen, then change elevation and depth.
+    criteria:
+      - The same sketch identity has the expected world origin and X and Y directions before and after reopening and after both edits.
+      - One closed named prism has independent analytic volume and bounds at the original and edited dimensions.
+      - Initial native execution contains no solid.move command.
+  - id: VER-FRAME-EULER-ORDER
+    verifies: [SPEC-FRAME-ROTATION]
+    owner: unit.ir
+    method: Compare a multi-axis explicit frame to independently calculated X-then-Y-then-Z rotation.
+    criteria:
+      - Noncommuting rotations produce the expected independent basis vectors.
+  - id: VER-FRAME-SUPPORT-LIMITS
+    verifies: [SPEC-FRAME-VALIDATION, SPEC-FRAME-LIMITS]
+    owner: unit.frontend
+    method: Exercise explicit frames on nonstandard supports and unsupported operation combinations.
+    criteria:
+      - Explicit frames on face and reference supports are rejected.
+      - Unsupported revolve, loft and path-pattern combinations are rejected rather than silently changing the frame.

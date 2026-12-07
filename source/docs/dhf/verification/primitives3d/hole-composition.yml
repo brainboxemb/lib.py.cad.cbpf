@@ -1,0 +1,60 @@
+verifications:
+  - id: VER-HOLE-ORDER-POSE
+    verifies: [SPEC-HOLE-COMPOSITION-ORDER, SPEC-HOLE-ROTATION, SPEC-HOLE-PARAMETERS]
+    owner: unit.legacy
+    method: Inspect composed and repeatedly applied neutral hole history.
+    criteria:
+      - Ordered positions and directions match the explicit orthogonal rotation and translation.
+      - Repeated application creates six distinct authored operation identities.
+      - The original first entry and direction are unchanged and both named parameters remain present.
+  - id: VER-HOLE-MIXED-ROTATION
+    verifies: [SPEC-HOLE-ROTATION]
+    owner: unit.legacy
+    method: Rotate a two-entry intent around a nonzero pivot.
+    criteria:
+      - Both resulting entries and directions match independent expected coordinates.
+      - The original first entry remains unchanged.
+  - id: VER-HOLE-OPTIONS-APPLICATION
+    verifies: [SPEC-HOLE-COMPOSITION-ORDER, SPEC-HOLE-PARAMETERS]
+    owner: unit.legacy
+    method: Apply all four hole option kinds twice.
+    criteria:
+      - Eight authored identities are distinct.
+      - The ordered options equal the original four options repeated twice.
+  - id: VER-HOLE-COPY-IDENTITY
+    verifies: [SPEC-HOLE-COPY-IDENTITY]
+    owner: unit.frontend
+    method: Inspect the original and two immediate copies before applying or transforming intent.
+    criteria:
+      - Equivalent single and composed neutral IR retains the same receiver and values.
+      - Every copied authored identity is distinct from the original and the other copy.
+      - Original identities remain unchanged.
+  - id: VER-HOLE-INVALID-INTENT
+    verifies: [SPEC-HOLE-UNSUPPORTED]
+    owner: unit.legacy
+    method: Exercise unsupported placed-hole operations.
+    criteria:
+      - Each of the eleven currently enumerated operations raises ForgeError.
+  - id: VER-HOLE-UNSUPPORTED-PATTERN
+    verifies: [SPEC-HOLE-UNSUPPORTED]
+    owner: unit.frontend
+    method: Attempt to use a composed drilling intent as a native feature-pattern source.
+    criteria:
+      - The unsupported pattern request is rejected explicitly.
+  - id: VER-SC-HOLE-NATIVE-SEATS
+    verifies: [BKS-SC-HOLE-ORDERED-NATIVE]
+    owner: integration.forge
+    method: Execute four reusable seats on perpendicular arms and reopen the saved model.
+    criteria:
+      - Sixteen native hole commands target one receiver with ordered directions and no solid.combine.
+      - Closed body bounds, independent analytic volume and four cylinder locations match expectations.
+      - Sixteen observed cylindrical surfaces form four seats, each with the expected head, bore and two relief radii; four countersink cones have a 45 degree half-angle and the independently expected axial apex positions.
+      - Each radius group and the cones have two X-axis and two Z-axis surfaces at the four independently expected transverse centers; compare coordinates, radii, axis components and angles with absolute tolerance 1e-6 in their corresponding units.
+      - Geometry remains correct after eight sequential saved parameter changes.
+  - id: VER-SC-HOLE-PUBLIC-EXAMPLE
+    verifies: [BKS-SC-HOLE-ORDERED-NATIVE]
+    owner: integration.forge
+    method: Execute the documented reusable pair example.
+    criteria:
+      - IR equals the committed expected IR.
+      - One closed named body has the expected analytic volume and two exact drilling positions.
