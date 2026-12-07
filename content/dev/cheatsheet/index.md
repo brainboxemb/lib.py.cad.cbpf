@@ -4,11 +4,11 @@ title: "Cheatsheet"
 
 ## Syntax {#modeling-cheatsheet}
 
-Snapshot: **step0114**
+Snapshot: **step0115**
 
-Qualified source: `b22cb6dbb3c3739d75e4f807c307fa544dd6b9e7`
+Qualified source: `9f75c238bffd6df3d69f52ba80d0880a03876b96`
 
-Qualification: **passed (stale)**
+Qualification: **passed**
 
 
 ## Primitives 2D
@@ -123,7 +123,7 @@ Qualification: **passed (stale)**
 | [DrawingNote](../api/components/#components-drawing-note) | `DrawingNote(content, at, cap_mm=3.5, align='left')` | Construct an immutable drawing note presentation value. |
 | [radial](../api/components/#components-drawing-radial) | `DrawingDimension.radial(view, edge, *, diameter=None, offset_mm=10, override_text=None, decimals=2, line_through_mm=None)` | Declare a native associative radial dimension from model-space picks. |
 | [DrawingRevision](../api/components/#components-drawing-revision) | `DrawingRevision(revision=None, description=None, designer=None, checker=None, date=None, hidden=False)` | Construct an immutable drawing revision presentation value. |
-| [DrawingView](../api/components/#components-drawing-view) | `DrawingView(at=None, scale=None, visual_style=None)` | Construct an immutable drawing view presentation value. |
+| [DrawingView](../api/components/#components-drawing-view) | `DrawingView(at=None, scale=None, visual_style=None, tangent_edges=None)` | Construct an immutable drawing view presentation value. |
 | [feature](../api/components/#components-feature-component) | `component.feature(name)` | Resolve one exact named cut in the component definition. |
 | [feature](../api/components/#components-feature-occurrence) | `occurrence.feature(name)` | Resolve one exact named cut in the component definition. |
 | [feature](../api/components/#components-feature-reference) | `child_reference.feature(name)` | Resolve one exact named cut in the component definition. |
@@ -136,7 +136,7 @@ Qualification: **passed (stale)**
 | [rotate](../api/components/#components-rotate-occurrence) | `occurrence.rotate(axis, angle) / occurrence.rotate(*, x=0, y=0, z=0)` | Rotate about its own origin in parent X, Y, Z order, in degrees. |
 | [set](../api/components/#components-set) | `component.set(**changes)` | Change existing parameters after native construction. |
 | [with_appearance](../api/components/#components-with-appearance) | `component.with_appearance(color)` | Assign an explicit display color default independently of material. |
-| [with_drawing](../api/components/#components-with-drawing) | `component.with_drawing(target=None, *, name=None, template='iso-a4-part', sheet_name='Sheet 1', scale=None, gap_mm=20, views=None, properties=None, title_block=None, title_block_style=None, revision=None, notes=None, dimensions=None)` | Declare a drawing on a completed final occurrence. Execute geometry first, then explicitly create the sheet using Forge.create_drawings(model). |
+| [with_drawing](../api/components/#components-with-drawing) | `component.with_drawing(target=None, *, name=None, template='iso-a4-part', sheet_name='Sheet 1', scale=None, gap_mm=20, views=None, properties=None, title_block=None, title_block_style=None, revision=None, notes=None, dimensions=None, tangent_edges=None)` | Declare a drawing on a completed final occurrence. Execute geometry first, then explicitly create the sheet using Forge.create_drawings(model). |
 | [with_material](../api/components/#components-with-material) | `component.with_material(material)` | Assign the physical material default for directly owned final bodies. |
 
 ## Features

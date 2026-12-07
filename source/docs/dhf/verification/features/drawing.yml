@@ -24,3 +24,12 @@ verifications:
     method: Create a dimension of a public editable plate and reopen the saved document.
     criteria:
       - The same dimension follows native width edits from 80 to 60 to 80 mm.
+  - id: VER-DRAWING-SC-TANGENT-EDGES
+    title: Native tangent-edge presentation and inheritance
+    verifies: [SPEC-DRAWING-TANGENT-EDGES]
+    owner: integration.forge
+    method: Create three drawings of a rounded plate and inspect actual sheet lines.
+    criteria:
+      - Default and explicit hidden settings omit tangent transitions while silhouettes remain.
+      - Explicit show draws tangent transitions; per-view false overrides inherited show.
+      - Geometry remains unchanged.
