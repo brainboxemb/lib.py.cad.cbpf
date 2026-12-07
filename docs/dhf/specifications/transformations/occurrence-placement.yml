@@ -1,5 +1,5 @@
 title: Typed occurrence translation
-api: [components.at-component, components.at-occurrence, components.move-component, components.move-occurrence]
+api: [components.at-component, components.at-occurrence, components.move-component, components.move-occurrence, components.attach-component, components.attach-occurrence]
 specifications:
   - id: SPEC-OCCURRENCE-EDITABLE-TRANSLATION
     refines: [REQ-010, REQ-016]
@@ -13,3 +13,13 @@ specifications:
   - id: SPEC-OCCURRENCE-INSTANCE
     refines: [REQ-010, REQ-016]
     statement: "Explicit factory instantiation reuses a compatible completed definition within one authoring owner; every fresh occurrence starts at identity regardless of an earlier occurrence's pose, while copy retains its source pose."
+  - id: SPEC-OCCURRENCE-REVOLUTE
+    title: Attach two physical leaf occurrences with a revolute joint
+    refines: [REQ-010, REQ-016]
+    statement: >-
+      Retain explicit or named fixed component-local orthonormal frames,
+      exact sibling identities, initial angle, optional finite ordered limits
+      and mating orientation. A native relationship is distinct from static
+      alignment. Reject unsupported joint kinds, foreign or identical endpoints,
+      ambiguous chains and conflicting placement. Linked definitions share
+      geometry, not physical endpoint identities.

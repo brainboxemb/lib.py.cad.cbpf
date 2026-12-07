@@ -164,6 +164,34 @@ def test_layer_dependencies() -> None:
             "cbpf.ir.sketch",
         },
         "backend/transport.py": {"cbpf.backend.core.transport"},
+        "shared/geometry/anchor_frame.py": {
+            "__future__",
+            "math",
+            "dataclasses",
+            "cbpf.shared.diagnostics",
+            "cbpf.shared.geometry.frame",
+        },
+        "backend/solidcraft/commands/joint.py": {
+            "dataclasses",
+            "cbpf.backend.solidcraft.commands.command",
+            "cbpf.shared.geometry.frame",
+        },
+        "backend/solidcraft/joints.py": {
+            "__future__",
+            "math",
+            "collections.abc",
+            "typing",
+            "cbpf.backend.core.assembly",
+            "cbpf.backend.solidcraft.commands.command",
+            "cbpf.backend.solidcraft.commands.joint",
+            "cbpf.backend.solidcraft.executors.context",
+            "cbpf.ir.component",
+            "cbpf.ir.coordinates",
+            "cbpf.ir.pose",
+            "cbpf.ir.scalar",
+            "cbpf.shared.geometry.anchor_frame",
+            "cbpf.shared.geometry.frame",
+        },
         "backend/core/assembly.py": {
             "dataclasses",
             "cbpf.ir.component",
@@ -462,6 +490,7 @@ def test_layer_dependencies() -> None:
             "cbpf.ir.scalar",
         },
         "__init__.py": {
+            "cbpf.shared.geometry.anchor_frame",
             "cbpf.ir.drawing",
             "cbpf.ir.component",
             "cbpf.frontend.presentation",
@@ -580,6 +609,7 @@ def test_layer_dependencies() -> None:
         "frontend/features/__init__.py": set(),
         "frontend/transformations/__init__.py": set(),
         "frontend/components/component.py": {
+            "cbpf.shared.geometry.anchor_frame",
             "cbpf.frontend.parameter_edits",
             "cbpf.ir.parameter_edits",
             "cbpf.ir.drawing",
@@ -673,6 +703,8 @@ def test_layer_dependencies() -> None:
             "cbpf.shared.geometry.rotation",
         },
         "ir/component.py": {
+            "math",
+            "cbpf.shared.geometry.anchor_frame",
             "cbpf.shared.geometry.anchor",
             "cbpf.ir.coordinates",
             "cbpf.ir.dimensions",
@@ -1556,6 +1588,8 @@ def test_layer_dependencies() -> None:
             "typing",
         },
         "backend/solidcraft/executors/assembly.py": {
+            "dataclasses",
+            "cbpf.backend.solidcraft.joints",
             "__future__",
             "cbpf.backend",
             "cbpf.backend.core.assembly",

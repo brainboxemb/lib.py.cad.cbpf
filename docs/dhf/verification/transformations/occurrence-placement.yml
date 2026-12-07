@@ -59,3 +59,32 @@ verifications:
     method: "Instantiate after an editable first pose; change height and spacing singly and atomically, reverse, restore and reopen."
     criteria:
       - "Independent native parameter values, three shared-definition placements, exact transforms and measured geometry remain correct; native telemetry is recorded unmodified."
+  - id: VER-OCCURRENCE-REVOLUTE-SOURCE
+    verifies: [SPEC-OCCURRENCE-REVOLUTE]
+    owner: integration.source
+    method: Compile the actual Hinge leaf geometry with named frames and either independent or linked definitions.
+    criteria:
+      - Exact owner-local endpoint indices, frame axes, value, limits and non-flipped orientation persist.
+      - Selecting only one endpoint, invalid frame, out-of-range value and conflicting placement fail before native execution.
+  - id: VER-OCCURRENCE-REVOLUTE-NATIVE
+    verifies: [SPEC-OCCURRENCE-REVOLUTE, BKS-SC-OCCURRENCE-REVOLUTE]
+    owner: integration.backend.solidcraft
+    method: Execute neutral IR of both actual fused Hinge leaves with original local axis and clocking; drive, save and reopen.
+    criteria:
+      - Native joint has exact distinct endpoints and one angular coordinate, with the original 60 degree pose and 0 to 180 degree limits.
+      - At 0, 60, 90 and 180 degrees the complete child transform, fixed parent and both closed body volumes and bounds agree with independent source geometry.
+      - Out-of-range requests clamp to documented limits and report the held value; reopen retains the same native identity and drive behavior.
+  - id: VER-OCCURRENCE-REVOLUTE-STUB
+    verifies: [SPEC-OCCURRENCE-REVOLUTE, BKS-SC-OCCURRENCE-REVOLUTE]
+    owner: integration.source
+    method: Load the actual independent and linked Hinge source with the public Forge engine and exact independently authored StubConnector exchanges.
+    criteria:
+      - Preserve original leaf construction, distinct occurrence IDs, linked definition identity, explicit grounding, native joint intent and exact inspection request.
+      - Consume every scripted exchange; no static placement substitute or real CAD runtime.
+  - id: VER-OCCURRENCE-REVOLUTE-BINDING
+    verifies: [SPEC-OCCURRENCE-REVOLUTE, BKS-SC-OCCURRENCE-REVOLUTE]
+    owner: unit.backend
+    method: Bind literal neutral frames at independent nested world poses using scripted observations and inject identity, solver and frame failures.
+    criteria:
+      - Exact owner path, local frame transformed to world coordinates, native grounding and angle request.
+      - Reject corrupted grounding, solver DOF, endpoint, joint identity, angular value, limits and local snap observations.

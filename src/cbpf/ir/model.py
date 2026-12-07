@@ -4,7 +4,8 @@ from dataclasses import dataclass, field
 
 from cbpf.ir.component import (
     ComponentIR,
-    OccurrenceIR,
+    JointIR,
+    OwnerObject,
     PlacementIR,
     owner_dict,
     validate_owner,
@@ -19,16 +20,13 @@ from cbpf.ir.parameter_edits import (
 )
 from cbpf.ir.parameter_units import resolve_parameters
 from cbpf.ir.shape import ShapeIR
-from cbpf.ir.sketch import ProfileIR, SketchIR
 
 
 @dataclass(frozen=True)
 class ModelIR:
     """Ordered immutable collection of model geometry and placement actions."""
 
-    objects: tuple[
-        ShapeIR | SketchIR | ProfileIR | ComponentIR | OccurrenceIR | PlacementIR, ...
-    ]
+    objects: tuple[OwnerObject, ...]
 
     configuration: ConfigurationIR | None = None
 
@@ -51,7 +49,9 @@ class ModelIR:
             self.configuration.validate(self.objects, sources)
         if self.parameter_edits:
             roots = tuple(
-                obj for obj in self.objects if not isinstance(obj, PlacementIR)
+                obj
+                for obj in self.objects
+                if not isinstance(obj, (PlacementIR, JointIR))
             )
             if len(roots) != 1 or not isinstance(roots[0], (ShapeIR, ComponentIR)):
                 raise invalid_edit("Set parameters on one final body or component.")
