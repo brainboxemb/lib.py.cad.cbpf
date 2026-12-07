@@ -1,0 +1,74 @@
+{
+  "execution_id": "0ed55724-5ad0-47fc-a1eb-e3f91ae2fd89",
+  "backend": "solidcraft",
+  "created_bodies": [
+    "Base"
+  ],
+  "simulated": false,
+  "created_sketches": [],
+  "created_features": [],
+  "created_components": [],
+  "created_occurrences": [],
+  "placements": [],
+  "status": "passed",
+  "translated_commands": [
+    {
+      "command": "solid.box",
+      "params": {
+        "length": 20.0,
+        "width": 20.0,
+        "height": 10.0,
+        "operation": "new",
+        "corner": [
+          -10.0,
+          -10.0,
+          -5.0
+        ],
+        "body_name": "Base"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "length": 10.0,
+        "width": 10.0,
+        "height": 10.0,
+        "operation": "new",
+        "corner": [
+          -5.0,
+          -5.0,
+          5.0
+        ],
+        "body_name": "Box2"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "length": 5.0,
+        "width": 5.0,
+        "height": 10.0,
+        "operation": "join",
+        "corner": [
+          -2.5,
+          -2.5,
+          15.0
+        ],
+        "targets": [
+          "Box2"
+        ]
+      }
+    },
+    {
+      "command": "solid.combine",
+      "params": {
+        "operation": "join",
+        "target": "Base",
+        "tools": [
+          "Box2"
+        ],
+        "keep_tools": false
+      }
+    }
+  ]
+}

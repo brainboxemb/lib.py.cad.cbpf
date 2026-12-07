@@ -1,0 +1,239 @@
+{
+  "schema": 1,
+  "step": "step0115",
+  "source_sha": "6560db1fb84f894ad27cbf4d519d0f6d62294301",
+  "native_scope": "primary",
+  "nodes": [
+    {
+      "nodeid": "tests/integration/source/test_composed_cut_pattern.py::test_composed_cut_binds_ordered_observed_features",
+      "id": "TEST-SOLPAT-COMPOSED-BINDING",
+      "verifies": [
+        "VER-SOLPAT-COMPOSED-BINDING"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/source/test_composed_cut_pattern.py::test_symbolic_placed_composed_cut_retains_offsets",
+      "id": "TEST-SOLPAT-COMPOSED-SYMBOLIC",
+      "verifies": [
+        "VER-SOLPAT-COMPOSED-SYMBOLIC"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/source/test_composed_cut_pattern.py::test_composed_cut_scope_does_not_change_other_booleans",
+      "id": "TEST-SOLPAT-COMPOSED-SCOPE",
+      "verifies": [
+        "VER-SOLPAT-COMPOSED-SCOPE"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/source/test_configuration_source.py::test_configuration_preserves_exact_model_intent",
+      "id": "TEST-CONFIG-SOURCE-INTENT",
+      "verifies": [
+        "VER-CONFIG-SOURCE-INTENT"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/source/test_configuration_source.py::test_configuration_rejects_invalid_intent[active=\"Medium\"-active=\"Missing\"]",
+      "id": "TEST-CONFIG-SOURCE-INVALID",
+      "verifies": [
+        "VER-CONFIG-SOURCE-INVALID"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/source/test_configuration_source.py::test_configuration_rejects_invalid_intent[(60, 0, True)-(60, 0, 1)]",
+      "id": "TEST-CONFIG-SOURCE-INVALID",
+      "verifies": [
+        "VER-CONFIG-SOURCE-INVALID"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/source/test_configuration_source.py::test_configuration_rejects_invalid_intent[(60, 0, True)-(60, 0)]",
+      "id": "TEST-CONFIG-SOURCE-INVALID",
+      "verifies": [
+        "VER-CONFIG-SOURCE-INVALID"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/source/test_configuration_source.py::test_configuration_rejects_invalid_intent[(60, 0, True)-60]",
+      "id": "TEST-CONFIG-SOURCE-INVALID",
+      "verifies": [
+        "VER-CONFIG-SOURCE-INVALID"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/source/test_configuration_source.py::test_configuration_rejects_invalid_intent[(size_mm, installed, pin)-(size_mm, size_mm, pin)]",
+      "id": "TEST-CONFIG-SOURCE-INVALID",
+      "verifies": [
+        "VER-CONFIG-SOURCE-INVALID"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/source/test_configuration_source.py::test_configuration_rejects_invalid_intent[(installed, 1)-(Parameter('installed', 0, unit=''), 1)]",
+      "id": "TEST-CONFIG-SOURCE-INVALID",
+      "verifies": [
+        "VER-CONFIG-SOURCE-INVALID"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/source/test_configuration_source.py::test_component_configuration_references_definition_not_occurrence",
+      "id": "TEST-CONFIG-SOURCE-DEFINITION",
+      "verifies": [
+        "VER-CONFIG-SOURCE-DEFINITION"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/source/test_configuration_source.py::test_configuration_cannot_be_silently_discarded_by_later_geometry",
+      "id": "TEST-CONFIG-SOURCE-FINAL-OWNER",
+      "verifies": [
+        "VER-CONFIG-SOURCE-FINAL-OWNER"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/source/test_drawing_source.py::test_final_drawing_declaration",
+      "id": "TEST-DRAWING-SOURCE-TARGET",
+      "verifies": [
+        "VER-DRAWING-SOURCE-TARGET"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/source/test_model_set.py::test_model_set_keeps_original_input[250]",
+      "id": "TEST-PARAM-SET-SOURCE",
+      "verifies": [
+        "VER-PARAM-SET-SOURCE"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/source/test_model_set.py::test_model_set_keeps_original_input[Parameter('length_mm', 250)]",
+      "id": "TEST-PARAM-SET-SOURCE",
+      "verifies": [
+        "VER-PARAM-SET-SOURCE"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/source/test_model_set.py::test_model_set_publishes_rhs_only_input",
+      "id": "TEST-PARAM-SET-SYMBOLIC",
+      "verifies": [
+        "VER-PARAM-SET-SOURCE"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/source/test_model_set.py::test_model_set_inline_explicit_driver",
+      "id": "TEST-PARAM-SET-INLINE",
+      "verifies": [
+        "VER-PARAM-SET-SOURCE"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/source/test_model_set.py::test_model_set_rejects_foreign_driver",
+      "id": "TEST-PARAM-SET-FOREIGN",
+      "verifies": [
+        "VER-PARAM-SET-INVALID"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/source/test_model_set.py::test_model_set_on_completed_component",
+      "id": "TEST-PARAM-SET-COMPONENT",
+      "verifies": [
+        "VER-PARAM-SET-SOURCE"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/source/test_model_set.py::test_model_set_on_decorated_component_root",
+      "id": "TEST-PARAM-SET-FACTORY",
+      "verifies": [
+        "VER-PARAM-SET-SOURCE"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/source/test_model_set.py::test_invalid_model_set[model.set()-INVALID_PARAMETER_EDIT]",
+      "id": "TEST-PARAM-SET-INVALID",
+      "verifies": [
+        "VER-PARAM-SET-INVALID"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/source/test_model_set.py::test_invalid_model_set[model.set(unknown_mm=50)-INVALID_PARAMETER_EDIT]",
+      "id": "TEST-PARAM-SET-INVALID",
+      "verifies": [
+        "VER-PARAM-SET-INVALID"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/source/test_model_set.py::test_invalid_model_set[model.set(derived_mm=50)-INVALID_PARAMETER_EDIT]",
+      "id": "TEST-PARAM-SET-INVALID",
+      "verifies": [
+        "VER-PARAM-SET-INVALID"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/source/test_model_set.py::test_invalid_model_set[model.set(length_mm=length_mm + 1)-INVALID_PARAMETER_EDIT]",
+      "id": "TEST-PARAM-SET-INVALID",
+      "verifies": [
+        "VER-PARAM-SET-INVALID"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/source/test_model_set.py::test_invalid_model_set[model.set(length_mm=angle_deg)-PARAMETER_UNIT_MISMATCH]",
+      "id": "TEST-PARAM-SET-INVALID",
+      "verifies": [
+        "VER-PARAM-SET-INVALID"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/source/test_model_set.py::test_invalid_model_set[model.set(length_mm=True)-INVALID_SCALAR]",
+      "id": "TEST-PARAM-SET-INVALID",
+      "verifies": [
+        "VER-PARAM-SET-INVALID"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/source/test_model_set.py::test_invalid_model_set[model.set(length_mm=50)\\nmodel = model - Box(2, 2, 2)-INVALID_PARAMETER_EDIT]",
+      "id": "TEST-PARAM-SET-INVALID",
+      "verifies": [
+        "VER-PARAM-SET-INVALID"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/source/test_model_set.py::test_invalid_suppression_switch[other_mm-60]",
+      "id": "TEST-PARAM-SET-SWITCH-INVALID",
+      "verifies": [
+        "VER-PARAM-SET-SWITCH-INVALID"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/source/test_model_set.py::test_invalid_suppression_switch[length_mm-300]",
+      "id": "TEST-PARAM-SET-SWITCH-INVALID",
+      "verifies": [
+        "VER-PARAM-SET-SWITCH-INVALID"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/source/test_model_set.py::test_invalid_suppression_switch[length_mm-True]",
+      "id": "TEST-PARAM-SET-SWITCH-INVALID",
+      "verifies": [
+        "VER-PARAM-SET-SWITCH-INVALID"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/source/test_model_set.py::test_optional_cut_requires_exact_final_application[model = body - cutter-Cylinder(d=5, h=20)]",
+      "id": "TEST-PARAM-SET-SWITCH-SOURCE",
+      "verifies": [
+        "VER-PARAM-SET-SWITCH-INVALID"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/source/test_model_set.py::test_optional_cut_requires_exact_final_application[model = body + cutter-cutter]",
+      "id": "TEST-PARAM-SET-SWITCH-SOURCE",
+      "verifies": [
+        "VER-PARAM-SET-SWITCH-INVALID"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/source/test_model_set.py::test_optional_cut_requires_exact_final_application[model = body - cutter - Cylinder(d=3, h=20).move(x=10)-cutter]",
+      "id": "TEST-PARAM-SET-SWITCH-SOURCE",
+      "verifies": [
+        "VER-PARAM-SET-SWITCH-INVALID"
+      ]
+    }
+  ]
+}
