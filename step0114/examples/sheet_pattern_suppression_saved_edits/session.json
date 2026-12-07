@@ -1,0 +1,1200 @@
+[
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "method": "initialize",
+      "params": {
+        "protocolVersion": "2025-06-18",
+        "capabilities": {},
+        "clientInfo": {
+          "name": "forge-dev",
+          "version": "0.1.0"
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 1,
+      "jsonrpc": "2.0",
+      "result": {
+        "capabilities": {
+          "completions": {},
+          "prompts": {
+            "listChanged": false
+          },
+          "resources": {
+            "listChanged": true,
+            "subscribe": true
+          },
+          "tools": {
+            "listChanged": false
+          }
+        },
+        "instructions": "SolidCraft is an independent parametric 3D CAD app, and these tools drive it: when its window is open the user watches the model appear, otherwise a headless session builds it. When asked to design or build a part, do it with these tools straight away. Units are millimetres and degrees in expressions, Z is up.\n\nStart: for anything beyond one primitive, call `skill_reference {\"skill\":\"solidcraft-modeling\"}` first (command shapes, ids, plane axes, worked examples and the known traps of this version; `file: \"SKILL.md\"` has the workflow). Then `inspect_design {\"measure\":false,\"sketches\":false}` to see what is already there.\n\nPlan: work the numbers out first (the parameters, the expected volume and bounding box after each stage, the world point you will use for each edge or face pick). Then build in a few `batch` calls (all-or-nothing; the reply names the failing step; `save`, `measure` and `set_parameter` can be steps). Use `verbose: false`. Name every feature. `find_commands {\"query\": words}` gives the matching command ids with their parameters; `call_command {\"id\", \"params\"}` runs one, checked against its schema first.\n\nRoutes: a plate, block, boss, standoff or hole is cheapest as a primitive with expression fields (`solid.box`, `solid.cylinder`, `solid.hole`, `solid.fillet`, `solid.shell`, patterns and mirror), no sketch. Sketch when the profile is not a box or a circle. Fillet outside edges before shelling, build inside features after the shell, then the holes and cuts through walls. Give a blind hole or a hole through one wall of a hollow part its depth.\n\nParametric: a size or position that must follow a parameter is an expression in a feature field (`\"L/2 - 10\"`), a sketch dimension to `\"origin\"` or an edge, or a pattern spacing; a plain number never follows a parameter. Every sketch must end at dof 0 (`sketch.solve` reports it). A pick (`edges: [[x,y,z]]`, `faces: [[x,y,z]]`) is a number that snaps to the nearest edge or face and follows it when parameters change.\n\nVerify: `measure {}` after each stage and compare volume and bbox with your numbers; `ok: true` alone proves nothing: a cut that leaves the volume unchanged has missed, a join that adds a body did not touch. Positions of holes and bosses come from `body_topology` (cylinder origin, axis and radius), not from the volume or the centre of mass of a symmetric part. To check that the design follows its parameters, change them in one `batch` with `coalesce_parameters: true` (one rebuild), `measure`, then set them back the same way before saving.\n\nFix, don't rebuild: a wrong number in a feature is changed with `timeline.edit` or `parameters.change` on its input (`parameters.list {\"filter\":\"feature\"}` names them); `edit.checkpoint` and `edit.restore_checkpoint` go back exactly.\n\nThe user's current selection comes with every reply; when they say 'this', 'these' or 'the selected', use it.\n\nA call whose error starts `still running:` was not cancelled: don't send it again; `pending` waits for its result.\n\nThese are the core tools: every other SolidCraft action is a command, found with `find_commands` and run with `call_command` or as a `batch` step. Backend: headless in-process SolidCraft session.",
+        "protocolVersion": "2025-06-18",
+        "serverInfo": {
+          "name": "solidcraft",
+          "title": "SolidCraft",
+          "version": "0.54.1"
+        }
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "method": "notifications/initialized"
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 2,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.add",
+          "params": {
+            "name": "depth_mm",
+            "expression": 120.0,
+            "unit": "mm"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 2,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"display_value\": 120.0,\n  \"name\": \"depth_mm\",\n  \"unit\": \"mm\",\n  \"value\": 120.0\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 3,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "sheet.rules",
+          "params": {}
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 3,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"active\": \"Steel (mm)\",\n  \"rules\": [\n    {\n      \"rule\": {\n        \"angle_display\": \"bend\",\n        \"bend_radius\": \"Thickness\",\n        \"bend_relief_shape\": \"rectangular\",\n        \"corner_relief\": \"Thickness * 4.0\",\n        \"corner_relief_shape\": \"notch\",\n        \"gap\": \"Thickness\",\n        \"hem_gap\": \"0.01 mm\",\n        \"k_factor\": \"0.44\",\n        \"name\": \"Steel (mm)\",\n        \"relief_depth\": \"Thickness * 0.5\",\n        \"relief_width\": \"Thickness\",\n        \"thickness\": \"2.5 mm\",\n        \"unfold_method\": \"k_factor\",\n        \"unfold_value\": \"\"\n      },\n      \"values\": {\n        \"angle_display\": \"bend\",\n        \"bend_radius\": 2.5,\n        \"bend_relief_shape\": \"rectangular\",\n        \"corner_relief\": 10.0,\n        \"corner_relief_shape\": \"notch\",\n        \"gap\": 2.5,\n        \"hem_gap\": 0.01,\n        \"k_factor\": 0.44,\n        \"relief_depth\": 1.25,\n        \"relief_width\": 2.5,\n        \"thickness\": 2.5\n      }\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 4,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "sheet.manage_rules",
+          "params": {
+            "name": "Sheet Rule",
+            "thickness": 2.0,
+            "bend_radius": 2.0,
+            "k_factor": 0.5,
+            "active": true
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 4,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"errors\": [],\n  \"rule\": {\n    \"angle_display\": \"bend\",\n    \"bend_radius\": \"2\",\n    \"bend_relief_shape\": \"rectangular\",\n    \"corner_relief\": \"Thickness * 4.0\",\n    \"corner_relief_shape\": \"notch\",\n    \"gap\": \"Thickness\",\n    \"hem_gap\": \"0.01 mm\",\n    \"k_factor\": \"0.5\",\n    \"name\": \"Sheet Rule\",\n    \"relief_depth\": \"Thickness * 0.5\",\n    \"relief_width\": \"Thickness\",\n    \"thickness\": \"2\",\n    \"unfold_method\": \"k_factor\",\n    \"unfold_value\": \"\"\n  },\n  \"values\": {\n    \"angle_display\": \"bend\",\n    \"bend_radius\": 2.0,\n    \"bend_relief_shape\": \"rectangular\",\n    \"corner_relief\": 8.0,\n    \"corner_relief_shape\": \"notch\",\n    \"gap\": 2.0,\n    \"hem_gap\": 0.01,\n    \"k_factor\": 0.5,\n    \"relief_depth\": 1.0,\n    \"relief_width\": 2.0,\n    \"thickness\": 2.0\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 5,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "sketch.create",
+          "params": {
+            "name": "Blank",
+            "plane": "XY"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 5,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"attachment\": \"fixed\",\n  \"created\": {\n    \"constraints\": [],\n    \"curves\": [],\n    \"dimensions\": [],\n    \"points\": []\n  },\n  \"name\": \"Blank\",\n  \"projected\": null,\n  \"sketch\": 1,\n  \"sketching_view\": 1\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 6,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "sketch.rectangle.center",
+          "params": {
+            "center": [
+              0,
+              0
+            ],
+            "corner": [
+              40.0,
+              "(0 mm + (depth_mm) / 2)"
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 6,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"constraints\": [\n    \"k1\",\n    \"k2\",\n    \"k3\",\n    \"k4\",\n    \"k5\",\n    \"k6\"\n  ],\n  \"corners\": {\n    \"bottom_left\": \"p1\",\n    \"bottom_right\": \"p2\",\n    \"top_left\": \"p4\",\n    \"top_right\": \"p3\"\n  },\n  \"created\": {\n    \"constraints\": [\n      \"k1\",\n      \"k2\",\n      \"k3\",\n      \"k4\",\n      \"k5\",\n      \"k6\"\n    ],\n    \"curves\": [\n      \"l1\",\n      \"l2\",\n      \"l3\",\n      \"l4\",\n      \"l5\",\n      \"l6\"\n    ],\n    \"dimensions\": [],\n    \"points\": [\n      \"p1\",\n      \"p2\",\n      \"p3\",\n      \"p4\",\n      \"p5\"\n    ]\n  },\n  \"curves\": [\n    \"l1\",\n    \"l2\",\n    \"l3\",\n    \"l4\"\n  ],\n  \"sides\": {\n    \"bottom\": \"l1\",\n    \"left\": \"l4\",\n    \"right\": \"l2\",\n    \"top\": \"l3\"\n  },\n  \"sketch\": {\n    \"dof\": 0,\n    \"solved\": true\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 7,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "sketch.finish",
+          "params": {}
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 7,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"profiles\": 1,\n  \"sketch\": 1\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 8,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "sketch.inspect",
+          "params": {
+            "sketch": 1
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 8,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"constraints\": [\n    {\n      \"id\": \"k1\",\n      \"l\": 0,\n      \"name\": \"Horizontal\",\n      \"type\": \"horizontal\"\n    },\n    {\n      \"id\": \"k2\",\n      \"l\": 2,\n      \"name\": \"Horizontal\",\n      \"type\": \"horizontal\"\n    },\n    {\n      \"id\": \"k3\",\n      \"l\": 1,\n      \"name\": \"Vertical\",\n      \"type\": \"vertical\"\n    },\n    {\n      \"id\": \"k4\",\n      \"l\": 3,\n      \"name\": \"Vertical\",\n      \"type\": \"vertical\"\n    },\n    {\n      \"id\": \"k5\",\n      \"l\": 4,\n      \"name\": \"MidPoint\",\n      \"p\": 5,\n      \"type\": \"midpoint\"\n    },\n    {\n      \"id\": \"k6\",\n      \"name\": \"Coincident\",\n      \"p\": 0,\n      \"q\": 5,\n      \"type\": \"coincident\"\n    }\n  ],\n  \"curves\": [\n    {\n      \"construction\": false,\n      \"end\": \"p2\",\n      \"end_at\": [\n        40.0,\n        -60.0\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": true,\n      \"id\": \"l1\",\n      \"start\": \"p1\",\n      \"start_at\": [\n        -40.0,\n        -60.0\n      ],\n      \"type\": \"line\"\n    },\n    {\n      \"construction\": false,\n      \"end\": \"p3\",\n      \"end_at\": [\n        40.0,\n        60.0\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": true,\n      \"id\": \"l2\",\n      \"start\": \"p2\",\n      \"start_at\": [\n        40.0,\n        -60.0\n      ],\n      \"type\": \"line\"\n    },\n    {\n      \"construction\": false,\n      \"end\": \"p4\",\n      \"end_at\": [\n        -40.0,\n        60.0\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": true,\n      \"id\": \"l3\",\n      \"start\": \"p3\",\n      \"start_at\": [\n        40.0,\n        60.0\n      ],\n      \"type\": \"line\"\n    },\n    {\n      \"construction\": false,\n      \"end\": \"p1\",\n      \"end_at\": [\n        -40.0,\n        -60.0\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": true,\n      \"id\": \"l4\",\n      \"start\": \"p4\",\n      \"start_at\": [\n        -40.0,\n        60.0\n      ],\n      \"type\": \"line\"\n    },\n    {\n      \"construction\": true,\n      \"end\": \"p3\",\n      \"end_at\": [\n        40.0,\n        60.0\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": true,\n      \"id\": \"l5\",\n      \"start\": \"p1\",\n      \"start_at\": [\n        -40.0,\n        -60.0\n      ],\n      \"type\": \"line\"\n    },\n    {\n      \"construction\": true,\n      \"end\": \"p4\",\n      \"end_at\": [\n        -40.0,\n        60.0\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": true,\n      \"id\": \"l6\",\n      \"start\": \"p2\",\n      \"start_at\": [\n        40.0,\n        -60.0\n      ],\n      \"type\": \"line\"\n    }\n  ],\n  \"dof\": 0,\n  \"failing\": [],\n  \"fully_constrained\": true,\n  \"id\": 1,\n  \"links\": [],\n  \"name\": \"Blank\",\n  \"planar_dof\": 0,\n  \"plane\": {\n    \"origin\": [\n      0.0,\n      0.0,\n      0.0\n    ],\n    \"x_dir\": [\n      1.0,\n      0.0,\n      0.0\n    ],\n    \"y_dir\": [\n      0.0,\n      1.0,\n      0.0\n    ]\n  },\n  \"points\": [\n    {\n      \"at\": [\n        0.0,\n        0.0\n      ],\n      \"fixed\": true,\n      \"fully_constrained\": true,\n      \"id\": \"origin\",\n      \"link\": null,\n      \"world\": [\n        0.0,\n        0.0,\n        0.0\n      ]\n    },\n    {\n      \"at\": [\n        -40.0,\n        -60.0\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": true,\n      \"id\": \"p1\",\n      \"link\": null,\n      \"world\": [\n        -40.0,\n        -60.0,\n        0.0\n      ]\n    },\n    {\n      \"at\": [\n        40.0,\n        -60.0\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": true,\n      \"id\": \"p2\",\n      \"link\": null,\n      \"world\": [\n        40.0,\n        -60.0,\n        0.0\n      ]\n    },\n    {\n      \"at\": [\n        40.0,\n        60.0\n      ],\n      \"fixed\": true,\n      \"fixed_by\": {\n        \"y\": \"(0 mm + (depth_mm) / 2)\"\n      },\n      \"fully_constrained\": true,\n      \"id\": \"p3\",\n      \"link\": null,\n      \"world\": [\n        40.0,\n        60.0,\n        0.0\n      ]\n    },\n    {\n      \"at\": [\n        -40.0,\n        60.0\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": true,\n      \"id\": \"p4\",\n      \"link\": null,\n      \"world\": [\n        -40.0,\n        60.0,\n        0.0\n      ]\n    },\n    {\n      \"at\": [\n        0.0,\n        0.0\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": true,\n      \"id\": \"p5\",\n      \"link\": null,\n      \"world\": [\n        0.0,\n        0.0,\n        0.0\n      ]\n    }\n  ],\n  \"profiles\": [\n    {\n      \"area_mm2\": 9600.0,\n      \"centroid_sketch\": [\n        0.0,\n        0.0\n      ],\n      \"curves\": [\n        \"l1\",\n        \"l2\",\n        \"l3\",\n        \"l4\"\n      ],\n      \"holes\": [],\n      \"index\": 0\n    }\n  ],\n  \"profiles_3d\": [],\n  \"status\": \"solved\",\n  \"visible\": true,\n  \"wire_constraints\": [],\n  \"wires\": [],\n  \"wires_solve\": null,\n  \"world_plane\": {\n    \"origin\": [\n      0.0,\n      0.0,\n      0.0\n    ],\n    \"x_dir\": [\n      1.0,\n      0.0,\n      0.0\n    ],\n    \"y_dir\": [\n      0.0,\n      1.0,\n      0.0\n    ]\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 9,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "sheet.flange",
+          "params": {
+            "type": "base",
+            "sketch": 1,
+            "rule": "Sheet Rule",
+            "body_name": "Sheet"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 9,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    \"Sheet\"\n  ],\n  \"changed_bodies\": [],\n  \"created_bodies\": [\n    \"Sheet\"\n  ],\n  \"feature\": 2,\n  \"ms\": 2.341617,\n  \"name\": \"BaseFlange1\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 10,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "sketch.create",
+          "params": {
+            "name": "Optional openings",
+            "plane": {
+              "origin": [
+                0,
+                0,
+                2.0
+              ],
+              "x_dir": [
+                1,
+                0,
+                0
+              ],
+              "y_dir": [
+                0,
+                1,
+                0
+              ]
+            },
+            "frame": "component"
+          }
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 10,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"attachment\": \"fixed\",\n  \"created\": {\n    \"constraints\": [],\n    \"curves\": [],\n    \"dimensions\": [],\n    \"points\": []\n  },\n  \"frame\": \"component\",\n  \"name\": \"Optional openings\",\n  \"projected\": null,\n  \"sketch\": 3,\n  \"sketching_view\": 1\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 11,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "sketch.circle.center",
+          "params": {
+            "center": [
+              -15,
+              35
+            ],
+            "diameter": 4.0
+          }
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 11,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"constraints\": [],\n  \"created\": {\n    \"constraints\": [],\n    \"curves\": [\n      \"c1\"\n    ],\n    \"dimensions\": [],\n    \"points\": [\n      \"c1.center\"\n    ]\n  },\n  \"curves\": [\n    \"c1\"\n  ],\n  \"sketch\": {\n    \"dof\": 3,\n    \"solved\": true\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 12,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "sketch.circle.center",
+          "params": {
+            "center": [
+              -5,
+              35
+            ],
+            "diameter": 4.0
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 12,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"constraints\": [],\n  \"created\": {\n    \"constraints\": [],\n    \"curves\": [\n      \"c2\"\n    ],\n    \"dimensions\": [],\n    \"points\": [\n      \"c2.center\"\n    ]\n  },\n  \"curves\": [\n    \"c2\"\n  ],\n  \"sketch\": {\n    \"dof\": 6,\n    \"solved\": true\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 13,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "sketch.finish",
+          "params": {}
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 13,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"profiles\": 2,\n  \"sketch\": 3\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 14,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "solid.extrude",
+          "params": {
+            "sketch": 3,
+            "direction": "negative",
+            "operation": "cut",
+            "distance": 4,
+            "targets": [
+              "Sheet"
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 14,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    \"Sheet\"\n  ],\n  \"changed_bodies\": [\n    \"Sheet\"\n  ],\n  \"created_bodies\": [],\n  \"feature\": 4,\n  \"ms\": 18.94672,\n  \"name\": \"Extrude1\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 15,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "timeline.inspect",
+          "params": {
+            "feature": 4
+          }
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 15,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"definition\": {\n    \"extent\": {\n      \"convention\": \"total_distance\",\n      \"direction\": \"negative\",\n      \"distance\": \"4\"\n    },\n    \"operation\": \"cut\",\n    \"profiles\": {\n      \"type\": \"all\"\n    },\n    \"sketch\": 3,\n    \"targets\": [\n      \"Sheet\"\n    ]\n  },\n  \"error\": null,\n  \"id\": 4,\n  \"inputs\": [\n    {\n      \"expression\": \"4\",\n      \"label\": \"Distance\",\n      \"param\": \"d1\",\n      \"unit\": \"mm\"\n    }\n  ],\n  \"name\": \"Extrude1\",\n  \"omitted\": [],\n  \"rolled_back\": false,\n  \"suppressed\": false,\n  \"type\": \"extrude\",\n  \"type_name\": \"ExtrudeFeature\",\n  \"warning\": null\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 16,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "solid.pattern.rectangular",
+          "params": {
+            "alignment": "right",
+            "reversed": false,
+            "count1": 1,
+            "spacing1": 10,
+            "dir1": [
+              1,
+              0,
+              0
+            ],
+            "count2": 2,
+            "spacing2": 10,
+            "dir2": [
+              0,
+              1,
+              0
+            ],
+            "alignment2": "right",
+            "reversed2": false,
+            "features": [
+              "Extrude1"
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 16,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    \"Sheet\"\n  ],\n  \"changed_bodies\": [\n    \"Sheet\"\n  ],\n  \"created_bodies\": [],\n  \"feature\": 5,\n  \"ms\": 63.40863300000001,\n  \"name\": \"RectangularPattern1\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 17,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "sketch.create",
+          "params": {
+            "name": "Fold line",
+            "plane": "XY"
+          }
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 17,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"attachment\": \"fixed\",\n  \"created\": {\n    \"constraints\": [],\n    \"curves\": [],\n    \"dimensions\": [],\n    \"points\": []\n  },\n  \"name\": \"Fold line\",\n  \"projected\": null,\n  \"sketch\": 6,\n  \"sketching_view\": 1\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 18,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "sketch.line",
+          "params": {
+            "points": [
+              [
+                20,
+                "(depth_mm * -0.5)"
+              ],
+              [
+                20,
+                "(depth_mm * 0.5)"
+              ]
+            ],
+            "closed": false,
+            "connect": true
+          }
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 18,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"constraints\": [],\n  \"created\": {\n    \"constraints\": [],\n    \"curves\": [\n      \"l1\"\n    ],\n    \"dimensions\": [],\n    \"points\": [\n      \"p1\",\n      \"p2\"\n    ]\n  },\n  \"curves\": [\n    \"l1\"\n  ],\n  \"sketch\": {\n    \"dof\": 0,\n    \"solved\": true\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 19,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "sketch.finish",
+          "params": {}
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 19,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"profiles\": 0,\n  \"sketch\": 6\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 20,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "sketch.inspect",
+          "params": {
+            "sketch": 6
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 20,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"constraints\": [],\n  \"curves\": [\n    {\n      \"construction\": false,\n      \"end\": \"p2\",\n      \"end_at\": [\n        20.0,\n        60.0\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": true,\n      \"id\": \"l1\",\n      \"start\": \"p1\",\n      \"start_at\": [\n        20.0,\n        -60.0\n      ],\n      \"type\": \"line\"\n    }\n  ],\n  \"dof\": 0,\n  \"failing\": [],\n  \"fully_constrained\": true,\n  \"id\": 6,\n  \"links\": [],\n  \"name\": \"Fold line\",\n  \"planar_dof\": 0,\n  \"plane\": {\n    \"origin\": [\n      0.0,\n      0.0,\n      0.0\n    ],\n    \"x_dir\": [\n      1.0,\n      0.0,\n      0.0\n    ],\n    \"y_dir\": [\n      0.0,\n      1.0,\n      0.0\n    ]\n  },\n  \"points\": [\n    {\n      \"at\": [\n        0.0,\n        0.0\n      ],\n      \"fixed\": true,\n      \"fully_constrained\": true,\n      \"id\": \"origin\",\n      \"link\": null,\n      \"world\": [\n        0.0,\n        0.0,\n        0.0\n      ]\n    },\n    {\n      \"at\": [\n        20.0,\n        -60.0\n      ],\n      \"fixed\": true,\n      \"fixed_by\": {\n        \"y\": \"(depth_mm * -0.5)\"\n      },\n      \"fully_constrained\": true,\n      \"id\": \"p1\",\n      \"link\": null,\n      \"world\": [\n        20.0,\n        -60.0,\n        0.0\n      ]\n    },\n    {\n      \"at\": [\n        20.0,\n        60.0\n      ],\n      \"fixed\": true,\n      \"fixed_by\": {\n        \"y\": \"(depth_mm * 0.5)\"\n      },\n      \"fully_constrained\": true,\n      \"id\": \"p2\",\n      \"link\": null,\n      \"world\": [\n        20.0,\n        60.0,\n        0.0\n      ]\n    }\n  ],\n  \"profiles\": [],\n  \"profiles_3d\": [],\n  \"status\": \"solved\",\n  \"visible\": true,\n  \"wire_constraints\": [],\n  \"wires\": [],\n  \"wires_solve\": null,\n  \"world_plane\": {\n    \"origin\": [\n      0.0,\n      0.0,\n      0.0\n    ],\n    \"x_dir\": [\n      1.0,\n      0.0,\n      0.0\n    ],\n    \"y_dir\": [\n      0.0,\n      1.0,\n      0.0\n    ]\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 21,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "sheet.fold",
+          "params": {
+            "body": "Sheet",
+            "angle": 90.0,
+            "position": "centerline",
+            "flip": false,
+            "sketch": 6,
+            "curve": "l1",
+            "fixed": [
+              -30.0,
+              0.0,
+              0.0
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 21,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    \"Sheet\"\n  ],\n  \"changed_bodies\": [\n    \"Sheet\"\n  ],\n  \"created_bodies\": [],\n  \"feature\": 7,\n  \"ms\": 27.84008,\n  \"name\": \"Fold1\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 22,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "timeline.inspect",
+          "params": {
+            "feature": "Extrude1"
+          }
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 22,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"definition\": {\n    \"extent\": {\n      \"convention\": \"total_distance\",\n      \"direction\": \"negative\",\n      \"distance\": \"4\"\n    },\n    \"operation\": \"cut\",\n    \"profiles\": {\n      \"type\": \"all\"\n    },\n    \"sketch\": 3,\n    \"targets\": [\n      \"Sheet\"\n    ]\n  },\n  \"error\": null,\n  \"id\": 4,\n  \"inputs\": [\n    {\n      \"expression\": \"4\",\n      \"label\": \"Distance\",\n      \"param\": \"d1\",\n      \"unit\": \"mm\"\n    }\n  ],\n  \"name\": \"Extrude1\",\n  \"omitted\": [],\n  \"rolled_back\": false,\n  \"suppressed\": false,\n  \"type\": \"extrude\",\n  \"type_name\": \"ExtrudeFeature\",\n  \"warning\": null\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 23,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "timeline.inspect",
+          "params": {
+            "feature": 5
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 23,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"definition\": {\n    \"features\": [\n      4\n    ],\n    \"pattern\": {\n      \"count1\": \"1\",\n      \"count2\": \"2\",\n      \"dir1\": [\n        1.0,\n        0.0,\n        0.0\n      ],\n      \"dir2\": [\n        0.0,\n        1.0,\n        0.0\n      ],\n      \"spacing1\": \"10\",\n      \"spacing2\": \"10\",\n      \"type\": \"rectangular\"\n    }\n  },\n  \"error\": null,\n  \"id\": 5,\n  \"inputs\": [\n    {\n      \"expression\": \"1\",\n      \"label\": \"Quantity\",\n      \"param\": \"d2\",\n      \"unit\": \"\"\n    },\n    {\n      \"expression\": \"10\",\n      \"label\": \"Spacing\",\n      \"param\": \"d3\",\n      \"unit\": \"mm\"\n    },\n    {\n      \"expression\": \"2\",\n      \"label\": \"Quantity 2\",\n      \"param\": \"d4\",\n      \"unit\": \"\"\n    },\n    {\n      \"expression\": \"10\",\n      \"label\": \"Spacing 2\",\n      \"param\": \"d5\",\n      \"unit\": \"mm\"\n    }\n  ],\n  \"name\": \"RectangularPattern1\",\n  \"omitted\": [],\n  \"rolled_back\": false,\n  \"suppressed\": false,\n  \"type\": \"pattern\",\n  \"type_name\": \"RectangularPatternFeature\",\n  \"warning\": null\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 24,
+      "method": "tools/call",
+      "params": {
+        "name": "measure",
+        "arguments": {
+          "summary": true
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 24,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    {\n      \"bbox\": {\n        \"max\": [\n          21.64380550980766,\n          60.00000000000001,\n          21.643805509807656\n        ],\n        \"min\": [\n          -40.0,\n          -60.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 14,\n      \"name\": \"Sheet\",\n      \"volume_mm3\": 19099.469035085116\n    }\n  ],\n  \"body_count\": 1,\n  \"total\": {\n    \"volume_mm3\": 19099.469035085116\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 25,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "sheet.flat_pattern",
+          "params": {
+            "body": "Sheet"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 25,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bend_zones\": [\n    [\n      17.643805509807656,\n      22.356194490192344,\n      -60.0,\n      60.0\n    ]\n  ],\n  \"bends\": [\n    {\n      \"allowance\": 4.71238898038469,\n      \"angle_deg\": 90.0,\n      \"bend\": 1,\n      \"direction\": \"up\",\n      \"end\": [\n        20.0,\n        60.0\n      ],\n      \"included_angle_deg\": 90.0,\n      \"length\": 120.0,\n      \"radius\": 2.0,\n      \"start\": [\n        20.0,\n        -60.0\n      ]\n    }\n  ],\n  \"body\": \"Sheet\",\n  \"cutout_shapes\": [\n    {\n      \"circle\": {\n        \"center\": [\n          -15.0,\n          45.0\n        ],\n        \"radius\": 1.9999999999999987\n      }\n    },\n    {\n      \"circle\": {\n        \"center\": [\n          -15.0,\n          35.0\n        ],\n        \"radius\": 2.0\n      }\n    },\n    {\n      \"circle\": {\n        \"center\": [\n          -5.0,\n          45.0\n        ],\n        \"radius\": 1.9999999999999931\n      }\n    },\n    {\n      \"circle\": {\n        \"center\": [\n          -5.0,\n          35.0\n        ],\n        \"radius\": 2.0\n      }\n    }\n  ],\n  \"cutouts\": [\n    [\n      [\n        -17.0,\n        45.0\n      ],\n      [\n        -16.996053456856544,\n        45.12558103905863\n      ],\n      [\n        -16.984229402628955,\n        45.25066646712861\n      ],\n      [\n        -16.964574501457378,\n        45.37476262917145\n      ],\n      [\n        -16.937166322257262,\n        45.49737977432971\n      ],\n      [\n        -16.902113032590307,\n        45.61803398874989\n      ],\n      [\n        -16.859552971776502,\n        45.73624910536935\n      ],\n      [\n        -16.809654104932036,\n        45.85155858313014\n      ],\n      [\n        -16.752613360087725,\n        45.96350734820343\n      ],\n      [\n        -16.68865585100403,\n        46.07165358995799\n      ],\n      [\n        -16.618033988749893,\n        46.17557050458495\n      ],\n      [\n        -16.541026485551576,\n        46.27484797949738\n      ],\n      [\n        -16.45793725484282,\n        46.36909421185738\n      ],\n      [\n        -16.369094211857377,\n        46.457937254842825\n      ],\n      [\n        -16.274847979497377,\n        46.541026485551576\n      ],\n      [\n        -16.175570504584947,\n        46.61803398874989\n      ],\n      [\n        -16.071653589957993,\n        46.68865585100403\n      ],\n      [\n        -15.963507348203429,\n        46.75261336008773\n      ],\n      [\n        -15.851558583130146,\n        46.80965410493204\n      ],\n      [\n        -15.736249105369355,\n        46.8595529717765\n      ],\n      [\n        -15.618033988749895,\n        46.90211303259031\n      ],\n      [\n        -15.49737977432971,\n        46.93716632225726\n      ],\n      [\n        -15.37476262917145,\n        46.96457450145738\n      ],\n      [\n        -15.250666467128609,\n        46.984229402628955\n      ],\n      [\n        -15.125581039058627,\n        46.996053456856544\n      ],\n      [\n        -15.0,\n        47.0\n      ],\n      [\n        -14.874418960941373,\n        46.996053456856544\n      ],\n      [\n        -14.749333532871391,\n        46.984229402628955\n      ],\n      [\n        -14.62523737082855,\n        46.96457450145738\n      ],\n      [\n        -14.502620225670292,\n        46.93716632225726\n      ],\n      [\n        -14.381966011250105,\n        46.90211303259031\n      ],\n      [\n        -14.263750894630645,\n        46.8595529717765\n      ],\n      [\n        -14.148441416869854,\n        46.80965410493204\n      ],\n      [\n        -14.03649265179657,\n        46.75261336008773\n      ],\n      [\n        -13.928346410042007,\n        46.68865585100403\n      ],\n      [\n        -13.824429495415055,\n        46.61803398874989\n      ],\n      [\n        -13.725152020502621,\n        46.541026485551576\n      ],\n      [\n        -13.630905788142623,\n        46.45793725484282\n      ],\n      [\n        -13.542062745157178,\n        46.36909421185738\n      ],\n      [\n        -13.458973514448424,\n        46.27484797949738\n      ],\n      [\n        -13.381966011250107,\n        46.17557050458495\n      ],\n      [\n        -13.311344148995971,\n        46.07165358995799\n      ],\n      [\n        -13.247386639912275,\n        45.96350734820343\n      ],\n      [\n        -13.190345895067962,\n        45.85155858313014\n      ],\n      [\n        -13.140447028223498,\n        45.73624910536935\n      ],\n      [\n        -13.097886967409694,\n        45.61803398874989\n      ],\n      [\n        -13.06283367774274,\n        45.49737977432971\n      ],\n      [\n        -13.035425498542624,\n        45.37476262917145\n      ],\n      [\n        -13.015770597371045,\n        45.25066646712861\n      ],\n      [\n        -13.003946543143458,\n        45.12558103905862\n      ],\n      [\n        -13.000000000000002,\n        45.0\n      ],\n      [\n        -13.003946543143458,\n        44.87441896094138\n      ],\n      [\n        -13.015770597371045,\n        44.74933353287139\n      ],\n      [\n        -13.035425498542624,\n        44.62523737082855\n      ],\n      [\n        -13.06283367774274,\n        44.50262022567029\n      ],\n      [\n        -13.097886967409694,\n        44.38196601125011\n      ],\n      [\n        -13.140447028223498,\n        44.26375089463065\n      ],\n      [\n        -13.190345895067962,\n        44.14844141686986\n      ],\n      [\n        -13.247386639912275,\n        44.03649265179657\n      ],\n      [\n        -13.311344148995971,\n        43.92834641004201\n      ],\n      [\n        -13.381966011250107,\n        43.82442949541505\n      ],\n      [\n        -13.458973514448422,\n        43.72515202050262\n      ],\n      [\n        -13.542062745157178,\n        43.63090578814263\n      ],\n      [\n        -13.630905788142623,\n        43.542062745157175\n      ],\n      [\n        -13.725152020502621,\n        43.458973514448424\n      ],\n      [\n        -13.824429495415055,\n        43.38196601125011\n      ],\n      [\n        -13.928346410042007,\n        43.31134414899597\n      ],\n      [\n        -14.03649265179657,\n        43.24738663991227\n      ],\n      [\n        -14.148441416869856,\n        43.19034589506796\n      ],\n      [\n        -14.263750894630645,\n        43.1404470282235\n      ],\n      [\n        -14.381966011250105,\n        43.09788696740969\n      ],\n      [\n        -14.50262022567029,\n        43.06283367774274\n      ],\n      [\n        -14.62523737082855,\n        43.03542549854262\n      ],\n      [\n        -14.749333532871391,\n        43.015770597371045\n      ],\n      [\n        -14.874418960941373,\n        43.003946543143456\n      ],\n      [\n        -15.0,\n        43.0\n      ],\n      [\n        -15.125581039058627,\n        43.003946543143456\n      ],\n      [\n        -15.250666467128609,\n        43.015770597371045\n      ],\n      [\n        -15.37476262917145,\n        43.03542549854262\n      ],\n      [\n        -15.497379774329708,\n        43.06283367774274\n      ],\n      [\n        -15.618033988749895,\n        43.09788696740969\n      ],\n      [\n        -15.736249105369355,\n        43.1404470282235\n      ],\n      [\n        -15.851558583130146,\n        43.19034589506796\n      ],\n      [\n        -15.96350734820343,\n        43.24738663991227\n      ],\n      [\n        -16.071653589957993,\n        43.31134414899597\n      ],\n      [\n        -16.175570504584947,\n        43.38196601125011\n      ],\n      [\n        -16.27484797949738,\n        43.458973514448424\n      ],\n      [\n        -16.369094211857377,\n        43.542062745157175\n      ],\n      [\n        -16.45793725484282,\n        43.63090578814262\n      ],\n      [\n        -16.541026485551576,\n        43.72515202050262\n      ],\n      [\n        -16.618033988749893,\n        43.82442949541505\n      ],\n      [\n        -16.68865585100403,\n        43.928346410042\n      ],\n      [\n        -16.752613360087725,\n        44.03649265179657\n      ],\n      [\n        -16.809654104932036,\n        44.14844141686986\n      ],\n      [\n        -16.859552971776502,\n        44.26375089463065\n      ],\n      [\n        -16.902113032590307,\n        44.38196601125011\n      ],\n      [\n        -16.937166322257262,\n        44.50262022567029\n      ],\n      [\n        -16.964574501457378,\n        44.62523737082855\n      ],\n      [\n        -16.984229402628955,\n        44.74933353287139\n      ],\n      [\n        -16.996053456856544,\n        44.87441896094137\n      ]\n    ],\n    [\n      [\n        -17.0,\n        35.0\n      ],\n      [\n        -16.996053456856544,\n        35.12558103905863\n      ],\n      [\n        -16.984229402628955,\n        35.25066646712861\n      ],\n      [\n        -16.964574501457378,\n        35.37476262917145\n      ],\n      [\n        -16.937166322257262,\n        35.49737977432971\n      ],\n      [\n        -16.902113032590307,\n        35.61803398874989\n      ],\n      [\n        -16.859552971776502,\n        35.73624910536935\n      ],\n      [\n        -16.80965410493204,\n        35.85155858313014\n      ],\n      [\n        -16.75261336008773,\n        35.96350734820343\n      ],\n      [\n        -16.68865585100403,\n        36.071653589958\n      ],\n      [\n        -16.618033988749893,\n        36.17557050458495\n      ],\n      [\n        -16.54102648555158,\n        36.27484797949738\n      ],\n      [\n        -16.45793725484282,\n        36.36909421185738\n      ],\n      [\n        -16.369094211857377,\n        36.457937254842825\n      ],\n      [\n        -16.27484797949738,\n        36.541026485551576\n      ],\n      [\n        -16.175570504584947,\n        36.61803398874989\n      ],\n      [\n        -16.071653589957993,\n        36.68865585100403\n      ],\n      [\n        -15.96350734820343,\n        36.75261336008773\n      ],\n      [\n        -15.851558583130146,\n        36.80965410493204\n      ],\n      [\n        -15.736249105369357,\n        36.8595529717765\n      ],\n      [\n        -15.618033988749895,\n        36.90211303259031\n      ],\n      [\n        -15.49737977432971,\n        36.93716632225726\n      ],\n      [\n        -15.37476262917145,\n        36.96457450145738\n      ],\n      [\n        -15.250666467128609,\n        36.984229402628955\n      ],\n      [\n        -15.125581039058627,\n        36.996053456856544\n      ],\n      [\n        -15.0,\n        37.0\n      ],\n      [\n        -14.874418960941373,\n        36.996053456856544\n      ],\n      [\n        -14.749333532871391,\n        36.984229402628955\n      ],\n      [\n        -14.62523737082855,\n        36.96457450145738\n      ],\n      [\n        -14.50262022567029,\n        36.93716632225726\n      ],\n      [\n        -14.381966011250105,\n        36.90211303259031\n      ],\n      [\n        -14.263750894630643,\n        36.8595529717765\n      ],\n      [\n        -14.148441416869854,\n        36.80965410493204\n      ],\n      [\n        -14.03649265179657,\n        36.75261336008773\n      ],\n      [\n        -13.928346410042007,\n        36.68865585100403\n      ],\n      [\n        -13.824429495415053,\n        36.61803398874989\n      ],\n      [\n        -13.72515202050262,\n        36.541026485551576\n      ],\n      [\n        -13.630905788142622,\n        36.457937254842825\n      ],\n      [\n        -13.542062745157176,\n        36.36909421185738\n      ],\n      [\n        -13.458973514448422,\n        36.27484797949738\n      ],\n      [\n        -13.381966011250105,\n        36.17557050458495\n      ],\n      [\n        -13.311344148995971,\n        36.071653589958\n      ],\n      [\n        -13.247386639912273,\n        35.96350734820343\n      ],\n      [\n        -13.190345895067962,\n        35.85155858313014\n      ],\n      [\n        -13.140447028223498,\n        35.73624910536935\n      ],\n      [\n        -13.097886967409693,\n        35.61803398874989\n      ],\n      [\n        -13.062833677742738,\n        35.49737977432971\n      ],\n      [\n        -13.035425498542622,\n        35.37476262917145\n      ],\n      [\n        -13.015770597371045,\n        35.25066646712861\n      ],\n      [\n        -13.003946543143456,\n        35.12558103905862\n      ],\n      [\n        -13.0,\n        35.0\n      ],\n      [\n        -13.003946543143456,\n        34.87441896094138\n      ],\n      [\n        -13.015770597371045,\n        34.74933353287139\n      ],\n      [\n        -13.035425498542622,\n        34.62523737082855\n      ],\n      [\n        -13.062833677742738,\n        34.50262022567029\n      ],\n      [\n        -13.097886967409693,\n        34.38196601125011\n      ],\n      [\n        -13.140447028223496,\n        34.26375089463065\n      ],\n      [\n        -13.190345895067962,\n        34.14844141686986\n      ],\n      [\n        -13.247386639912273,\n        34.03649265179657\n      ],\n      [\n        -13.31134414899597,\n        33.928346410042\n      ],\n      [\n        -13.381966011250105,\n        33.82442949541505\n      ],\n      [\n        -13.458973514448422,\n        33.72515202050262\n      ],\n      [\n        -13.542062745157176,\n        33.63090578814262\n      ],\n      [\n        -13.630905788142623,\n        33.542062745157175\n      ],\n      [\n        -13.725152020502621,\n        33.458973514448424\n      ],\n      [\n        -13.824429495415053,\n        33.38196601125011\n      ],\n      [\n        -13.928346410042007,\n        33.31134414899597\n      ],\n      [\n        -14.03649265179657,\n        33.24738663991227\n      ],\n      [\n        -14.148441416869854,\n        33.19034589506796\n      ],\n      [\n        -14.263750894630643,\n        33.1404470282235\n      ],\n      [\n        -14.381966011250105,\n        33.09788696740969\n      ],\n      [\n        -14.50262022567029,\n        33.06283367774274\n      ],\n      [\n        -14.62523737082855,\n        33.03542549854262\n      ],\n      [\n        -14.749333532871391,\n        33.015770597371045\n      ],\n      [\n        -14.874418960941373,\n        33.003946543143456\n      ],\n      [\n        -15.0,\n        33.0\n      ],\n      [\n        -15.125581039058627,\n        33.003946543143456\n      ],\n      [\n        -15.250666467128609,\n        33.015770597371045\n      ],\n      [\n        -15.37476262917145,\n        33.03542549854262\n      ],\n      [\n        -15.497379774329708,\n        33.06283367774274\n      ],\n      [\n        -15.618033988749895,\n        33.09788696740969\n      ],\n      [\n        -15.736249105369357,\n        33.1404470282235\n      ],\n      [\n        -15.851558583130146,\n        33.19034589506796\n      ],\n      [\n        -15.96350734820343,\n        33.24738663991227\n      ],\n      [\n        -16.071653589957993,\n        33.31134414899597\n      ],\n      [\n        -16.175570504584947,\n        33.38196601125011\n      ],\n      [\n        -16.27484797949738,\n        33.458973514448424\n      ],\n      [\n        -16.369094211857377,\n        33.542062745157175\n      ],\n      [\n        -16.45793725484282,\n        33.63090578814262\n      ],\n      [\n        -16.54102648555158,\n        33.72515202050262\n      ],\n      [\n        -16.618033988749893,\n        33.82442949541505\n      ],\n      [\n        -16.68865585100403,\n        33.928346410042\n      ],\n      [\n        -16.752613360087725,\n        34.03649265179657\n      ],\n      [\n        -16.80965410493204,\n        34.14844141686986\n      ],\n      [\n        -16.859552971776502,\n        34.26375089463065\n      ],\n      [\n        -16.902113032590307,\n        34.38196601125011\n      ],\n      [\n        -16.937166322257262,\n        34.50262022567029\n      ],\n      [\n        -16.964574501457378,\n        34.62523737082855\n      ],\n      [\n        -16.984229402628955,\n        34.74933353287139\n      ],\n      [\n        -16.996053456856544,\n        34.87441896094137\n      ]\n    ],\n    [\n      [\n        -6.999999999999993,\n        45.0\n      ],\n      [\n        -6.9960534568565365,\n        45.12558103905862\n      ],\n      [\n        -6.984229402628949,\n        45.25066646712861\n      ],\n      [\n        -6.964574501457371,\n        45.37476262917145\n      ],\n      [\n        -6.937166322257255,\n        45.49737977432971\n      ],\n      [\n        -6.9021130325903,\n        45.61803398874989\n      ],\n      [\n        -6.8595529717764965,\n        45.73624910536935\n      ],\n      [\n        -6.809654104932033,\n        45.85155858313014\n      ],\n      [\n        -6.752613360087722,\n        45.96350734820343\n      ],\n      [\n        -6.688655851004024,\n        46.07165358995799\n      ],\n      [\n        -6.61803398874989,\n        46.17557050458494\n      ],\n      [\n        -6.541026485551573,\n        46.27484797949737\n      ],\n      [\n        -6.457937254842817,\n        46.36909421185737\n      ],\n      [\n        -6.369094211857373,\n        46.45793725484282\n      ],\n      [\n        -6.274847979497374,\n        46.541026485551576\n      ],\n      [\n        -6.175570504584942,\n        46.618033988749886\n      ],\n      [\n        -6.0716535899579895,\n        46.68865585100402\n      ],\n      [\n        -5.963507348203427,\n        46.75261336008772\n      ],\n      [\n        -5.851558583130142,\n        46.80965410493203\n      ],\n      [\n        -5.736249105369353,\n        46.859552971776495\n      ],\n      [\n        -5.618033988749892,\n        46.9021130325903\n      ],\n      [\n        -5.497379774329708,\n        46.937166322257255\n      ],\n      [\n        -5.374762629171448,\n        46.96457450145737\n      ],\n      [\n        -5.250666467128608,\n        46.98422940262895\n      ],\n      [\n        -5.125581039058626,\n        46.99605345685654\n      ],\n      [\n        -5.0,\n        46.99999999999999\n      ],\n      [\n        -4.874418960941373,\n        46.99605345685654\n      ],\n      [\n        -4.7493335328713915,\n        46.98422940262895\n      ],\n      [\n        -4.625237370828551,\n        46.96457450145737\n      ],\n      [\n        -4.5026202256702925,\n        46.937166322257255\n      ],\n      [\n        -4.381966011250107,\n        46.9021130325903\n      ],\n      [\n        -4.263750894630647,\n        46.859552971776495\n      ],\n      [\n        -4.148441416869857,\n        46.80965410493203\n      ],\n      [\n        -4.036492651796572,\n        46.75261336008772\n      ],\n      [\n        -3.9283464100420096,\n        46.68865585100402\n      ],\n      [\n        -3.8244294954150577,\n        46.618033988749886\n      ],\n      [\n        -3.725152020502625,\n        46.541026485551576\n      ],\n      [\n        -3.630905788142627,\n        46.45793725484282\n      ],\n      [\n        -3.5420627451571822,\n        46.36909421185737\n      ],\n      [\n        -3.4589735144484273,\n        46.27484797949737\n      ],\n      [\n        -3.3819660112501104,\n        46.17557050458494\n      ],\n      [\n        -3.311344148995976,\n        46.07165358995799\n      ],\n      [\n        -3.2473866399122793,\n        45.96350734820343\n      ],\n      [\n        -3.190345895067967,\n        45.85155858313014\n      ],\n      [\n        -3.1404470282235035,\n        45.73624910536935\n      ],\n      [\n        -3.0978869674096994,\n        45.61803398874989\n      ],\n      [\n        -3.062833677742744,\n        45.49737977432971\n      ],\n      [\n        -3.0354254985426294,\n        45.37476262917145\n      ],\n      [\n        -3.015770597371051,\n        45.25066646712861\n      ],\n      [\n        -3.0039465431434635,\n        45.12558103905862\n      ],\n      [\n        -3.000000000000007,\n        45.0\n      ],\n      [\n        -3.0039465431434635,\n        44.87441896094138\n      ],\n      [\n        -3.015770597371051,\n        44.74933353287139\n      ],\n      [\n        -3.0354254985426294,\n        44.62523737082855\n      ],\n      [\n        -3.0628336777427445,\n        44.50262022567029\n      ],\n      [\n        -3.0978869674096994,\n        44.38196601125011\n      ],\n      [\n        -3.1404470282235035,\n        44.26375089463065\n      ],\n      [\n        -3.190345895067967,\n        44.14844141686986\n      ],\n      [\n        -3.247386639912279,\n        44.03649265179657\n      ],\n      [\n        -3.3113441489959756,\n        43.92834641004201\n      ],\n      [\n        -3.3819660112501104,\n        43.82442949541506\n      ],\n      [\n        -3.458973514448427,\n        43.72515202050263\n      ],\n      [\n        -3.542062745157182,\n        43.63090578814263\n      ],\n      [\n        -3.6309057881426274,\n        43.54206274515718\n      ],\n      [\n        -3.725152020502625,\n        43.458973514448424\n      ],\n      [\n        -3.8244294954150577,\n        43.381966011250114\n      ],\n      [\n        -3.9283464100420105,\n        43.31134414899598\n      ],\n      [\n        -4.036492651796573,\n        43.24738663991228\n      ],\n      [\n        -4.148441416869858,\n        43.19034589506796\n      ],\n      [\n        -4.263750894630647,\n        43.140447028223505\n      ],\n      [\n        -4.381966011250107,\n        43.0978869674097\n      ],\n      [\n        -4.502620225670292,\n        43.062833677742745\n      ],\n      [\n        -4.625237370828552,\n        43.03542549854263\n      ],\n      [\n        -4.749333532871392,\n        43.01577059737105\n      ],\n      [\n        -4.874418960941373,\n        43.00394654314346\n      ],\n      [\n        -5.0,\n        43.00000000000001\n      ],\n      [\n        -5.125581039058626,\n        43.00394654314346\n      ],\n      [\n        -5.250666467128608,\n        43.01577059737105\n      ],\n      [\n        -5.374762629171449,\n        43.03542549854263\n      ],\n      [\n        -5.4973797743297075,\n        43.062833677742745\n      ],\n      [\n        -5.618033988749892,\n        43.0978869674097\n      ],\n      [\n        -5.736249105369353,\n        43.140447028223505\n      ],\n      [\n        -5.851558583130142,\n        43.19034589506797\n      ],\n      [\n        -5.963507348203428,\n        43.24738663991228\n      ],\n      [\n        -6.0716535899579895,\n        43.31134414899598\n      ],\n      [\n        -6.175570504584942,\n        43.381966011250114\n      ],\n      [\n        -6.274847979497375,\n        43.458973514448424\n      ],\n      [\n        -6.369094211857373,\n        43.54206274515718\n      ],\n      [\n        -6.457937254842817,\n        43.63090578814263\n      ],\n      [\n        -6.541026485551573,\n        43.72515202050263\n      ],\n      [\n        -6.61803398874989,\n        43.82442949541506\n      ],\n      [\n        -6.6886558510040235,\n        43.92834641004201\n      ],\n      [\n        -6.752613360087721,\n        44.03649265179657\n      ],\n      [\n        -6.809654104932033,\n        44.14844141686986\n      ],\n      [\n        -6.8595529717764965,\n        44.26375089463065\n      ],\n      [\n        -6.9021130325903,\n        44.38196601125011\n      ],\n      [\n        -6.937166322257255,\n        44.50262022567029\n      ],\n      [\n        -6.964574501457371,\n        44.62523737082855\n      ],\n      [\n        -6.984229402628949,\n        44.74933353287139\n      ],\n      [\n        -6.9960534568565365,\n        44.87441896094138\n      ]\n    ],\n    [\n      [\n        -7.0,\n        35.0\n      ],\n      [\n        -6.996053456856544,\n        35.12558103905863\n      ],\n      [\n        -6.984229402628955,\n        35.25066646712861\n      ],\n      [\n        -6.964574501457378,\n        35.37476262917145\n      ],\n      [\n        -6.937166322257262,\n        35.49737977432971\n      ],\n      [\n        -6.902113032590307,\n        35.61803398874989\n      ],\n      [\n        -6.859552971776503,\n        35.73624910536935\n      ],\n      [\n        -6.809654104932038,\n        35.85155858313014\n      ],\n      [\n        -6.752613360087727,\n        35.96350734820343\n      ],\n      [\n        -6.688655851004031,\n        36.071653589958\n      ],\n      [\n        -6.618033988749895,\n        36.17557050458495\n      ],\n      [\n        -6.541026485551578,\n        36.27484797949738\n      ],\n      [\n        -6.457937254842823,\n        36.36909421185738\n      ],\n      [\n        -6.3690942118573775,\n        36.457937254842825\n      ],\n      [\n        -6.274847979497379,\n        36.541026485551576\n      ],\n      [\n        -6.175570504584946,\n        36.61803398874989\n      ],\n      [\n        -6.071653589957993,\n        36.68865585100403\n      ],\n      [\n        -5.96350734820343,\n        36.75261336008773\n      ],\n      [\n        -5.851558583130146,\n        36.80965410493204\n      ],\n      [\n        -5.736249105369356,\n        36.8595529717765\n      ],\n      [\n        -5.618033988749895,\n        36.90211303259031\n      ],\n      [\n        -5.49737977432971,\n        36.93716632225726\n      ],\n      [\n        -5.37476262917145,\n        36.96457450145738\n      ],\n      [\n        -5.2506664671286085,\n        36.984229402628955\n      ],\n      [\n        -5.125581039058627,\n        36.996053456856544\n      ],\n      [\n        -5.0,\n        37.0\n      ],\n      [\n        -4.874418960941373,\n        36.996053456856544\n      ],\n      [\n        -4.7493335328713915,\n        36.984229402628955\n      ],\n      [\n        -4.62523737082855,\n        36.96457450145738\n      ],\n      [\n        -4.502620225670291,\n        36.93716632225726\n      ],\n      [\n        -4.381966011250105,\n        36.90211303259031\n      ],\n      [\n        -4.263750894630644,\n        36.8595529717765\n      ],\n      [\n        -4.148441416869854,\n        36.80965410493204\n      ],\n      [\n        -4.036492651796569,\n        36.75261336008773\n      ],\n      [\n        -3.928346410042006,\n        36.68865585100403\n      ],\n      [\n        -3.8244294954150537,\n        36.61803398874989\n      ],\n      [\n        -3.7251520205026205,\n        36.541026485551576\n      ],\n      [\n        -3.6309057881426225,\n        36.457937254842825\n      ],\n      [\n        -3.5420627451571773,\n        36.36909421185738\n      ],\n      [\n        -3.458973514448422,\n        36.27484797949738\n      ],\n      [\n        -3.381966011250105,\n        36.17557050458495\n      ],\n      [\n        -3.3113441489959703,\n        36.071653589958\n      ],\n      [\n        -3.247386639912273,\n        35.96350734820343\n      ],\n      [\n        -3.190345895067961,\n        35.85155858313014\n      ],\n      [\n        -3.1404470282234973,\n        35.73624910536935\n      ],\n      [\n        -3.0978869674096927,\n        35.61803398874989\n      ],\n      [\n        -3.062833677742738,\n        35.49737977432971\n      ],\n      [\n        -3.035425498542623,\n        35.37476262917145\n      ],\n      [\n        -3.0157705973710445,\n        35.25066646712861\n      ],\n      [\n        -3.003946543143457,\n        35.12558103905862\n      ],\n      [\n        -3.0,\n        35.0\n      ],\n      [\n        -3.003946543143457,\n        34.87441896094138\n      ],\n      [\n        -3.015770597371044,\n        34.74933353287139\n      ],\n      [\n        -3.0354254985426223,\n        34.62523737082855\n      ],\n      [\n        -3.062833677742738,\n        34.50262022567029\n      ],\n      [\n        -3.0978869674096927,\n        34.38196601125011\n      ],\n      [\n        -3.1404470282234973,\n        34.26375089463065\n      ],\n      [\n        -3.190345895067961,\n        34.14844141686986\n      ],\n      [\n        -3.247386639912273,\n        34.03649265179657\n      ],\n      [\n        -3.31134414899597,\n        33.928346410042\n      ],\n      [\n        -3.381966011250105,\n        33.82442949541505\n      ],\n      [\n        -3.4589735144484215,\n        33.72515202050262\n      ],\n      [\n        -3.542062745157177,\n        33.63090578814262\n      ],\n      [\n        -3.6309057881426225,\n        33.542062745157175\n      ],\n      [\n        -3.7251520205026205,\n        33.458973514448424\n      ],\n      [\n        -3.8244294954150537,\n        33.38196601125011\n      ],\n      [\n        -3.928346410042007,\n        33.31134414899597\n      ],\n      [\n        -4.03649265179657,\n        33.24738663991227\n      ],\n      [\n        -4.148441416869854,\n        33.19034589506796\n      ],\n      [\n        -4.263750894630644,\n        33.1404470282235\n      ],\n      [\n        -4.381966011250105,\n        33.09788696740969\n      ],\n      [\n        -4.50262022567029,\n        33.06283367774274\n      ],\n      [\n        -4.62523737082855,\n        33.03542549854262\n      ],\n      [\n        -4.7493335328713915,\n        33.015770597371045\n      ],\n      [\n        -4.874418960941373,\n        33.003946543143456\n      ],\n      [\n        -5.0,\n        33.0\n      ],\n      [\n        -5.125581039058627,\n        33.003946543143456\n      ],\n      [\n        -5.2506664671286085,\n        33.015770597371045\n      ],\n      [\n        -5.37476262917145,\n        33.03542549854262\n      ],\n      [\n        -5.497379774329709,\n        33.06283367774274\n      ],\n      [\n        -5.618033988749895,\n        33.09788696740969\n      ],\n      [\n        -5.736249105369356,\n        33.1404470282235\n      ],\n      [\n        -5.851558583130146,\n        33.19034589506796\n      ],\n      [\n        -5.96350734820343,\n        33.24738663991227\n      ],\n      [\n        -6.071653589957994,\n        33.31134414899597\n      ],\n      [\n        -6.175570504584946,\n        33.38196601125011\n      ],\n      [\n        -6.2748479794973795,\n        33.458973514448424\n      ],\n      [\n        -6.3690942118573775,\n        33.542062745157175\n      ],\n      [\n        -6.457937254842823,\n        33.63090578814262\n      ],\n      [\n        -6.541026485551578,\n        33.72515202050262\n      ],\n      [\n        -6.618033988749895,\n        33.82442949541505\n      ],\n      [\n        -6.68865585100403,\n        33.928346410042\n      ],\n      [\n        -6.752613360087727,\n        34.03649265179657\n      ],\n      [\n        -6.809654104932038,\n        34.14844141686986\n      ],\n      [\n        -6.859552971776503,\n        34.26375089463065\n      ],\n      [\n        -6.902113032590307,\n        34.38196601125011\n      ],\n      [\n        -6.937166322257262,\n        34.50262022567029\n      ],\n      [\n        -6.964574501457378,\n        34.62523737082855\n      ],\n      [\n        -6.984229402628955,\n        34.74933353287139\n      ],\n      [\n        -6.996053456856544,\n        34.87441896094137\n      ]\n    ]\n  ],\n  \"flat_size_mm\": [\n    80.0,\n    120.0,\n    2.0\n  ],\n  \"k_factor\": 0.5,\n  \"outline\": [\n    [\n      [\n        -40.0,\n        60.0\n      ],\n      [\n        -40.0,\n        -60.0\n      ],\n      [\n        40.0,\n        -60.0\n      ],\n      [\n        40.0,\n        60.0\n      ]\n    ]\n  ],\n  \"perforations\": [],\n  \"pockets\": [],\n  \"roll_lines\": [],\n  \"roll_table\": [],\n  \"rolls\": 0,\n  \"rule\": \"Sheet Rule\",\n  \"thickness\": 2.0,\n  \"unfolded\": false\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 26,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "config.configure",
+          "params": {
+            "params": [
+              "depth_mm"
+            ],
+            "features": [
+              "Extrude1",
+              "RectangularPattern1"
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 26,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"active\": \"Default\",\n  \"columns\": [\n    \"param:depth_mm\",\n    \"suppress:Extrude1\",\n    \"suppress:RectangularPattern1\"\n  ],\n  \"matches\": true,\n  \"rows\": [\n    {\n      \"id\": 8,\n      \"name\": \"Default\",\n      \"values\": {\n        \"param:depth_mm\": \"120\",\n        \"suppress:Extrude1\": \"false\",\n        \"suppress:RectangularPattern1\": \"false\"\n      }\n    }\n  ],\n  \"rules\": [],\n  \"style_error\": null,\n  \"style_status\": [],\n  \"targets\": [\n    {\n      \"key\": \"param:depth_mm\",\n      \"label\": \"param:depth_mm\",\n      \"target\": {\n        \"param\": \"depth_mm\"\n      }\n    },\n    {\n      \"key\": \"suppress:Extrude1\",\n      \"label\": \"suppress:Extrude1\",\n      \"target\": {\n        \"suppress\": 4\n      }\n    },\n    {\n      \"key\": \"suppress:RectangularPattern1\",\n      \"label\": \"suppress:RectangularPattern1\",\n      \"target\": {\n        \"suppress\": 5\n      }\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 27,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "config.rule",
+          "params": {
+            "rules": [
+              {
+                "id": "switch_4_lt",
+                "name": "Switch 4 lt",
+                "enabled": true,
+                "condition": {
+                  "type": "parameter",
+                  "parameter": "depth_mm",
+                  "operator": "lt",
+                  "expression": "100 mm"
+                },
+                "effect": {
+                  "type": "drive_suppression",
+                  "feature": 4,
+                  "value": true
+                }
+              },
+              {
+                "id": "switch_4_ge",
+                "name": "Switch 4 ge",
+                "enabled": true,
+                "condition": {
+                  "type": "parameter",
+                  "parameter": "depth_mm",
+                  "operator": "ge",
+                  "expression": "100 mm"
+                },
+                "effect": {
+                  "type": "drive_suppression",
+                  "feature": 4,
+                  "value": false
+                }
+              },
+              {
+                "id": "switch_5_lt",
+                "name": "Switch 5 lt",
+                "enabled": true,
+                "condition": {
+                  "type": "parameter",
+                  "parameter": "depth_mm",
+                  "operator": "lt",
+                  "expression": "100 mm"
+                },
+                "effect": {
+                  "type": "drive_suppression",
+                  "feature": 5,
+                  "value": true
+                }
+              },
+              {
+                "id": "switch_5_ge",
+                "name": "Switch 5 ge",
+                "enabled": true,
+                "condition": {
+                  "type": "parameter",
+                  "parameter": "depth_mm",
+                  "operator": "ge",
+                  "expression": "100 mm"
+                },
+                "effect": {
+                  "type": "drive_suppression",
+                  "feature": 5,
+                  "value": false
+                }
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 27,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"active\": \"Default\",\n  \"columns\": [\n    \"param:depth_mm\",\n    \"suppress:Extrude1\",\n    \"suppress:RectangularPattern1\"\n  ],\n  \"matches\": true,\n  \"rows\": [\n    {\n      \"id\": 8,\n      \"name\": \"Default\",\n      \"values\": {\n        \"param:depth_mm\": \"120\",\n        \"suppress:Extrude1\": \"false\",\n        \"suppress:RectangularPattern1\": \"false\"\n      }\n    }\n  ],\n  \"rules\": [\n    {\n      \"condition\": {\n        \"expression\": \"100 mm\",\n        \"operator\": \"lt\",\n        \"parameter\": \"depth_mm\",\n        \"type\": \"parameter\"\n      },\n      \"effect\": {\n        \"feature\": 4,\n        \"type\": \"drive_suppression\",\n        \"value\": true\n      },\n      \"enabled\": true,\n      \"id\": \"switch_4_lt\",\n      \"length_unit\": \"mm\",\n      \"name\": \"Switch 4 lt\"\n    },\n    {\n      \"condition\": {\n        \"expression\": \"100 mm\",\n        \"operator\": \"ge\",\n        \"parameter\": \"depth_mm\",\n        \"type\": \"parameter\"\n      },\n      \"effect\": {\n        \"feature\": 4,\n        \"type\": \"drive_suppression\",\n        \"value\": false\n      },\n      \"enabled\": true,\n      \"id\": \"switch_4_ge\",\n      \"length_unit\": \"mm\",\n      \"name\": \"Switch 4 ge\"\n    },\n    {\n      \"condition\": {\n        \"expression\": \"100 mm\",\n        \"operator\": \"lt\",\n        \"parameter\": \"depth_mm\",\n        \"type\": \"parameter\"\n      },\n      \"effect\": {\n        \"feature\": 5,\n        \"type\": \"drive_suppression\",\n        \"value\": true\n      },\n      \"enabled\": true,\n      \"id\": \"switch_5_lt\",\n      \"length_unit\": \"mm\",\n      \"name\": \"Switch 5 lt\"\n    },\n    {\n      \"condition\": {\n        \"expression\": \"100 mm\",\n        \"operator\": \"ge\",\n        \"parameter\": \"depth_mm\",\n        \"type\": \"parameter\"\n      },\n      \"effect\": {\n        \"feature\": 5,\n        \"type\": \"drive_suppression\",\n        \"value\": false\n      },\n      \"enabled\": true,\n      \"id\": \"switch_5_ge\",\n      \"length_unit\": \"mm\",\n      \"name\": \"Switch 5 ge\"\n    }\n  ],\n  \"style_error\": null,\n  \"style_status\": [],\n  \"targets\": [\n    {\n      \"key\": \"param:depth_mm\",\n      \"label\": \"param:depth_mm\",\n      \"target\": {\n        \"param\": \"depth_mm\"\n      }\n    },\n    {\n      \"key\": \"suppress:Extrude1\",\n      \"label\": \"suppress:Extrude1\",\n      \"target\": {\n        \"suppress\": 4\n      }\n    },\n    {\n      \"key\": \"suppress:RectangularPattern1\",\n      \"label\": \"suppress:RectangularPattern1\",\n      \"target\": {\n        \"suppress\": 5\n      }\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 28,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.change",
+          "params": {
+            "name": "depth_mm",
+            "expression": "50 mm"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 28,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"display_value\": 50.0,\n  \"errors\": [],\n  \"expression\": \"50 mm\",\n  \"name\": \"depth_mm\",\n  \"recomputed\": 5,\n  \"restored\": 0,\n  \"switched\": [\n    {\n      \"feature\": 4,\n      \"name\": \"Extrude1\",\n      \"suppressed\": true\n    },\n    {\n      \"feature\": 5,\n      \"name\": \"RectangularPattern1\",\n      \"suppressed\": true\n    }\n  ],\n  \"value\": 50.0\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 29,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "timeline.inspect",
+          "params": {
+            "feature": 4
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 29,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"definition\": {\n    \"extent\": {\n      \"convention\": \"total_distance\",\n      \"direction\": \"negative\",\n      \"distance\": \"4\"\n    },\n    \"operation\": \"cut\",\n    \"profiles\": {\n      \"type\": \"all\"\n    },\n    \"sketch\": 3,\n    \"targets\": [\n      \"Sheet\"\n    ]\n  },\n  \"error\": null,\n  \"id\": 4,\n  \"inputs\": [\n    {\n      \"expression\": \"4\",\n      \"label\": \"Distance\",\n      \"param\": \"d1\",\n      \"unit\": \"mm\"\n    }\n  ],\n  \"name\": \"Extrude1\",\n  \"omitted\": [],\n  \"rolled_back\": false,\n  \"suppressed\": true,\n  \"type\": \"extrude\",\n  \"type_name\": \"ExtrudeFeature\",\n  \"warning\": null\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 30,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "timeline.inspect",
+          "params": {
+            "feature": 5
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 30,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"definition\": {\n    \"features\": [\n      4\n    ],\n    \"pattern\": {\n      \"count1\": \"1\",\n      \"count2\": \"2\",\n      \"dir1\": [\n        1.0,\n        0.0,\n        0.0\n      ],\n      \"dir2\": [\n        0.0,\n        1.0,\n        0.0\n      ],\n      \"spacing1\": \"10\",\n      \"spacing2\": \"10\",\n      \"type\": \"rectangular\"\n    }\n  },\n  \"error\": null,\n  \"id\": 5,\n  \"inputs\": [\n    {\n      \"expression\": \"1\",\n      \"label\": \"Quantity\",\n      \"param\": \"d2\",\n      \"unit\": \"\"\n    },\n    {\n      \"expression\": \"10\",\n      \"label\": \"Spacing\",\n      \"param\": \"d3\",\n      \"unit\": \"mm\"\n    },\n    {\n      \"expression\": \"2\",\n      \"label\": \"Quantity 2\",\n      \"param\": \"d4\",\n      \"unit\": \"\"\n    },\n    {\n      \"expression\": \"10\",\n      \"label\": \"Spacing 2\",\n      \"param\": \"d5\",\n      \"unit\": \"mm\"\n    }\n  ],\n  \"name\": \"RectangularPattern1\",\n  \"omitted\": [],\n  \"rolled_back\": false,\n  \"suppressed\": true,\n  \"type\": \"pattern\",\n  \"type_name\": \"RectangularPatternFeature\",\n  \"warning\": null\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 31,
+      "method": "tools/call",
+      "params": {
+        "name": "measure",
+        "arguments": {
+          "summary": true
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 31,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    {\n      \"bbox\": {\n        \"max\": [\n          21.64380550980766,\n          25.0,\n          21.643805509807656\n        ],\n        \"min\": [\n          -40.0,\n          -25.000000000000004,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 10,\n      \"name\": \"Sheet\",\n      \"volume_mm3\": 8000.000000000007\n    }\n  ],\n  \"body_count\": 1,\n  \"total\": {\n    \"volume_mm3\": 8000.000000000007\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 32,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "sheet.flat_pattern",
+          "params": {
+            "body": "Sheet"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 32,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bend_zones\": [\n    [\n      17.643805509807656,\n      22.356194490192344,\n      -25.0,\n      25.0\n    ]\n  ],\n  \"bends\": [\n    {\n      \"allowance\": 4.71238898038469,\n      \"angle_deg\": 90.0,\n      \"bend\": 1,\n      \"direction\": \"up\",\n      \"end\": [\n        20.0,\n        25.0\n      ],\n      \"included_angle_deg\": 90.0,\n      \"length\": 50.0,\n      \"radius\": 2.0,\n      \"start\": [\n        20.0,\n        -25.0\n      ]\n    }\n  ],\n  \"body\": \"Sheet\",\n  \"cutout_shapes\": [],\n  \"cutouts\": [],\n  \"flat_size_mm\": [\n    80.0,\n    50.0,\n    2.0\n  ],\n  \"k_factor\": 0.5,\n  \"outline\": [\n    [\n      [\n        -40.0,\n        25.0\n      ],\n      [\n        -40.0,\n        -25.0\n      ],\n      [\n        40.0,\n        -25.0\n      ],\n      [\n        40.0,\n        25.0\n      ]\n    ]\n  ],\n  \"perforations\": [],\n  \"pockets\": [],\n  \"roll_lines\": [],\n  \"roll_table\": [],\n  \"rolls\": 0,\n  \"rule\": \"Sheet Rule\",\n  \"thickness\": 2.0,\n  \"unfolded\": false\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 33,
+      "method": "tools/call",
+      "params": {
+        "name": "save",
+        "arguments": {
+          "path": "/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0114/native-workers/worker-2/examples/sheet_pattern_suppression_saved_edits/absent.sc",
+          "overwrite": true
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 33,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bytes\": 50025,\n  \"name\": \"absent\",\n  \"path\": \"/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0114/native-workers/worker-2/examples/sheet_pattern_suppression_saved_edits/absent.sc\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  }
+]
