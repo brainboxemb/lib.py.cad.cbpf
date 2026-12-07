@@ -8,5 +8,7 @@ IR, ownership, configuration, geometry and saved parameter-edit contracts;
 no API extensions or breaking changes. Replace proven redundant native
 observations only; preserve exact identity and transition validation.
 Integrate #616 exact test-track payload; independent regression evidence
-remains mandatory. Broader native face fillets and topology reductions
-require equivalence evidence; sheet-metal semantic selection #595 deferred.
+remains mandatory. Executor decomposition is a primary acceptance criterion: explicit session
+context, sketch, solid, assembly and parameter executors, with a thin backend
+coordinator. Net line reduction is not a goal. Broader native face fillets
+and topology reductions require equivalence evidence; #595 deferred.

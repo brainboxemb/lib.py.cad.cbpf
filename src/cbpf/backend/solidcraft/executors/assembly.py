@@ -1,0 +1,353 @@
+"""Execute assembly definition and occurrence plans."""
+
+from __future__ import annotations
+
+import math
+
+from cbpf.backend import ComponentResult, Design, OccurrenceResult, PlacementResult
+from cbpf.backend.core.assembly import AssemblyPlan, plan_assembly
+from cbpf.backend.solidcraft.assembly_ownership import verify_assembly_ownership
+from cbpf.backend.solidcraft.commands.component import (
+    ActivateComponentCommand,
+    CopyOccurrenceCommand,
+    CreateComponentCommand,
+    PlaceOccurrenceCommand,
+)
+from cbpf.backend.solidcraft.executors.context import (
+    ExecutionContext,
+    invalid_response,
+    native_payload,
+)
+from cbpf.backend.solidcraft.executors.solid import SolidExecutor
+from cbpf.backend.solidcraft.translators import ShapeTranslator
+from cbpf.backend.solidcraft.translators.parameters import native_scalar
+from cbpf.ir.component import ComponentIR, OccurrenceIR, PlacementIR
+from cbpf.ir.configuration import SuppressionSwitchIR
+from cbpf.ir.model import ModelIR
+from cbpf.ir.parameter_units import resolve_parameters
+from cbpf.ir.pose import Matrix4, Pose
+from cbpf.ir.shape import ShapeIR
+from cbpf.ir.sketch import ProfileIR, SketchIR
+from cbpf.shared.diagnostics import ForgeError
+
+
+class AssemblyExecutor:
+    """Realize definitions, linked occurrences and placement identities."""
+
+    def __init__(
+        self,
+        context: ExecutionContext,
+        translator: ShapeTranslator,
+        solids: SolidExecutor,
+        simulated: bool,
+    ) -> None:
+        self._context = context
+        self._shape_translator = translator
+        self._solids = solids
+        self._simulated = simulated
+        self.instances: dict[int, tuple[int, int]] = {}
+
+    def execute(
+        self,
+        model: ModelIR,
+        execution_id: str,
+        parent: int = 0,
+        direct_bodies: list[str] | None = None,
+        configuration_names: dict[int, tuple[int, str]] | None = None,
+        owner: ComponentIR | None = None,
+        native_instances: dict[int, tuple[int, int]] | None = None,
+        switch: SuppressionSwitchIR | None = None,
+    ) -> Design:
+        """Realize all definitions before any linked copies or captured placements."""
+        session = self._context.session
+        root = native_instances is None
+        plan = plan_assembly(model.objects) if root else None
+        if native_instances is None:
+            native_instances = {}
+        bodies: list[str] = []
+        sketches: list[int | str] = []
+        features: list[int | str] = []
+        components: list[ComponentResult] = []
+        occurrences: list[OccurrenceResult] = []
+        placements: list[PlacementResult] = []
+        # Validate all solid plans before making any native edit.
+        groups: list[
+            tuple[ComponentIR | OccurrenceIR | PlacementIR | None, ModelIR | None]
+        ] = []
+        root_objects: list[ShapeIR | SketchIR | ProfileIR] = []
+        for obj in model.objects:
+            if isinstance(obj, (ComponentIR, OccurrenceIR, PlacementIR)):
+                if root_objects:
+                    groups.append((None, ModelIR(tuple(root_objects))))
+                    root_objects = []
+                groups.append(
+                    (
+                        obj,
+                        ModelIR(obj.objects) if isinstance(obj, ComponentIR) else None,
+                    )
+                )
+            else:
+                root_objects.append(obj)
+        if root_objects:
+            groups.append((None, ModelIR(tuple(root_objects))))
+        if parent == 0:
+            self.validate_plans(model, switch=switch)
+        for component, group in groups:
+            if isinstance(component, (OccurrenceIR, PlacementIR)):
+                continue
+            assert group is not None
+            if component is not None:
+                create = CreateComponentCommand(
+                    component.name,
+                    parent,
+                    grounded=False if component.assembly else None,
+                )
+                self._context.record(create)
+                observed = native_payload(session.call("execute", create.to_dict()))
+                component_id = observed.get("component")
+                occurrence_id = observed.get("occurrence")
+                name = observed.get("name")
+                grounded = observed.get("grounded")
+                if (
+                    type(component_id) is not int
+                    or component_id <= 0
+                    or type(occurrence_id) is not int
+                    or occurrence_id <= 0
+                    or observed.get("parent") != parent
+                    or not isinstance(name, str)
+                    or not name
+                    or type(grounded) is not bool
+                    or (component.assembly and grounded is not False)
+                    or any(
+                        item[0] == component_id or item[1] == occurrence_id
+                        for item in native_instances.values()
+                    )
+                ):
+                    raise invalid_response(
+                        "Invalid native component or occurrence identity."
+                    )
+            if component is not None:
+                assert isinstance(component_id, int)
+                assert isinstance(occurrence_id, int)
+                native_instances[id(component)] = (component_id, occurrence_id)
+                child_bodies: list[str] = []
+                nested = self.execute(
+                    group,
+                    execution_id,
+                    component_id,
+                    child_bodies,
+                    configuration_names,
+                    component,
+                    native_instances,
+                    switch,
+                )
+                local = nested.created_bodies
+                owned = tuple(child_bodies)
+                local_sketches = nested.created_sketches
+                local_features = nested.created_features
+                components.extend(nested.created_components)
+            else:
+                local, local_sketches, local_features = self._solids.execute(
+                    group,
+                    configuration_names=configuration_names,
+                    owner=owner,
+                    native_owner=parent if owner is not None else None,
+                    switch=switch,
+                )
+                self._context.completed_body_names.update(local)
+                owned = local
+                if direct_bodies is not None:
+                    direct_bodies.extend(local)
+            bodies.extend(local)
+            sketches.extend(local_sketches)
+            features.extend(local_features)
+            if component is not None:
+                assert isinstance(component_id, int)
+                assert isinstance(occurrence_id, int)
+                assert isinstance(name, str)
+                assert isinstance(grounded, bool)
+                components.append(
+                    ComponentResult(
+                        component_id,
+                        occurrence_id,
+                        name,
+                        owned,
+                        grounded,
+                        parent,
+                        component.occurrence_name,
+                    )
+                )
+                activate = ActivateComponentCommand(parent)
+                self._context.record(activate)
+                active = native_payload(session.call("execute", activate.to_dict()))
+                if type(active.get("active")) is not int or active["active"] != parent:
+                    raise invalid_response("Native parent activation failed.")
+        if plan is not None:
+            occurrences = self._realize_assembly_copies(plan, native_instances)
+            if occurrences:
+                self._verify_assembly_ownership(components, occurrences)
+            for intent in plan.placements:
+                occurrence = native_instances[id(intent.target)][1]
+                translation = None
+                action = intent.action
+                if action is not None and resolve_parameters(action.xyz):
+                    x, y, z = (native_scalar(value) for value in action.xyz)
+                    translation = (x, y, z)
+                observed_pose = self._place_occurrence(
+                    occurrence, intent.pose, translation
+                )
+                if action is not None:
+                    placements.append(PlacementResult(occurrence, observed_pose))
+            if occurrences and plan.placements:
+                self._verify_assembly_ownership(components, occurrences)
+        if root:
+            self.instances = native_instances
+        return Design(
+            execution_id,
+            "solidcraft",
+            tuple(bodies),
+            self._simulated,
+            tuple(sketches),
+            tuple(features),
+            tuple(components),
+            tuple(occurrences),
+            tuple(placements),
+        )
+
+    def _realize_assembly_copies(
+        self,
+        plan: AssemblyPlan,
+        native_instances: dict[int, tuple[int, int]],
+    ) -> list[OccurrenceResult]:
+        """Bind linked copies in dependency order after all definitions exist."""
+        session = self._context.session
+        occurrences: list[OccurrenceResult] = []
+        for intent in plan.copies:
+            target = intent.target
+            source_component, source_occurrence = native_instances[id(target.source)]
+            parent = (
+                0 if intent.owner is None else native_instances[id(intent.owner)][0]
+            )
+            copy = CopyOccurrenceCommand(source_occurrence)
+            self._context.record(copy)
+            observed = native_payload(session.call("execute", copy.to_dict()))
+            new_id = observed.get("occurrence")
+            if (
+                type(observed.get("component")) is not int
+                or observed["component"] != source_component
+                or type(new_id) is not int
+                or new_id <= 0
+                or any(new_id == item[1] for item in native_instances.values())
+            ):
+                raise invalid_response("Invalid linked occurrence identity.")
+            assert isinstance(new_id, int)
+            native_instances[id(target)] = (source_component, new_id)
+            occurrences.append(
+                OccurrenceResult(
+                    source_component,
+                    new_id,
+                    source_occurrence,
+                    parent,
+                    target.name,
+                )
+            )
+        return occurrences
+
+    def validate_plans(
+        self,
+        model: ModelIR,
+        owner: ComponentIR | None = None,
+        *,
+        switch: SuppressionSwitchIR | None = None,
+    ) -> None:
+        """Validate every solid/planar group before native edits."""
+        roots: list[ShapeIR | SketchIR | ProfileIR] = []
+        groups: list[ModelIR] = []
+        placed: set[int] = set()
+        symbolic: set[int] = set()
+        for obj in model.objects:
+            if isinstance(obj, OccurrenceIR):
+                if obj.inherit_pose and id(obj.source) in symbolic:
+                    raise ForgeError(
+                        "SYMBOLIC_OCCURRENCE_COPY_DEFERRED",
+                        "Copy before applying an editable occurrence placement.",
+                        "backend_translation",
+                    )
+                if obj.inherit_pose and id(obj.source) in placed:
+                    placed.add(id(obj))
+            elif isinstance(obj, PlacementIR):
+                key = id(obj.target)
+                editable = bool(resolve_parameters(obj.xyz))
+                if key in symbolic or (editable and key in placed):
+                    raise ForgeError(
+                        "SYMBOLIC_OCCURRENCE_PLACEMENT_DEFERRED",
+                        "Editable translation requires a first identity placement.",
+                        "backend_translation",
+                    )
+                if editable:
+                    symbolic.add(key)
+                placed.add(key)
+            if isinstance(obj, (ComponentIR, OccurrenceIR, PlacementIR)):
+                if roots:
+                    groups.append(ModelIR(tuple(roots)))
+                    roots = []
+                if isinstance(obj, ComponentIR):
+                    self.validate_plans(ModelIR(obj.objects), obj, switch=switch)
+            else:
+                roots.append(obj)
+        if roots:
+            groups.append(ModelIR(tuple(roots)))
+        self._shape_translator.validate_copy_groups(groups)
+        for group in groups:
+            self._shape_translator.plan_model(group, owner=owner, switch=switch)
+
+    def _place_occurrence(
+        self,
+        occurrence: int,
+        pose: Pose,
+        translation: tuple[float | str, float | str, float | str] | None = None,
+    ) -> Matrix4:
+        """Capture a rigid pose and validate the native column-major response."""
+        matrix = pose.matrix()
+        command = PlaceOccurrenceCommand(occurrence, matrix, translation)
+        self._context.record(command)
+        observed = native_payload(
+            self._context.session.call("execute", command.to_dict())
+        )
+        native = observed.get("transform")
+        if (
+            type(observed.get("occurrence")) is not int
+            or observed["occurrence"] != occurrence
+            or observed.get("pending") is not False
+            or observed.get("reverted", False) is not False
+            or not isinstance(native, list)
+            or len(native) != 4
+            or any(not isinstance(col, list) or len(col) != 4 for col in native)
+        ):
+            raise invalid_response("Invalid or uncaptured occurrence placement.")
+        if any(
+            type(value) not in (int, float) or not math.isfinite(value)
+            for column in native
+            for value in column
+        ):
+            raise invalid_response("Invalid occurrence transform values.")
+        actual = tuple(tuple(float(native[j][i]) for j in range(4)) for i in range(4))
+        if any(
+            not math.isclose(actual[i][j], matrix[i][j], abs_tol=1e-8, rel_tol=1e-9)
+            for i in range(4)
+            for j in range(4)
+        ):
+            raise invalid_response("Native occurrence placement differs from request.")
+        return actual
+
+    def _verify_assembly_ownership(
+        self,
+        components: list[ComponentResult],
+        copies: list[OccurrenceResult],
+    ) -> None:
+        snapshot = native_payload(
+            self._context.session.call(
+                "execute", {"command": "component.list", "params": {}}
+            )
+        )
+        verify_assembly_ownership(snapshot, components, copies)
