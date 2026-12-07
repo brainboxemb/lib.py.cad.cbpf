@@ -1,0 +1,392 @@
+[
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "method": "initialize",
+      "params": {
+        "protocolVersion": "2025-06-18",
+        "capabilities": {},
+        "clientInfo": {
+          "name": "forge-dev",
+          "version": "0.1.0"
+        }
+      }
+    },
+    "response": {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "result": {
+        "protocolVersion": "2025-06-18"
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "method": "notifications/initialized"
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 2,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "component.create",
+          "params": {
+            "name": "HingeLeaf",
+            "parent": 0,
+            "activate": true
+          }
+        }
+      }
+    },
+    "response": {
+      "jsonrpc": "2.0",
+      "id": 2,
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"component\":17,\"occurrence\":31,\"parent\":0,\"name\":\"HingeLeaf\",\"grounded\":true}"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 3,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "solid.box",
+          "params": {
+            "length": 40,
+            "width": 30,
+            "height": 3,
+            "corner": [
+              0,
+              0,
+              0
+            ],
+            "operation": "new",
+            "body_name": "Box"
+          }
+        }
+      }
+    },
+    "response": {
+      "jsonrpc": "2.0",
+      "id": 3,
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"created_bodies\":[\"LeafA\"],\"changed_bodies\":[],\"removed_bodies\":[],\"bodies\":[\"LeafA\"]}"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 4,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "solid.cylinder",
+          "params": {
+            "diameter": 8,
+            "height": 40,
+            "base": [
+              0,
+              33,
+              4
+            ],
+            "axis": "X",
+            "operation": "join",
+            "targets": [
+              "LeafA"
+            ]
+          }
+        }
+      }
+    },
+    "response": {
+      "jsonrpc": "2.0",
+      "id": 4,
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"created_bodies\":[],\"changed_bodies\":[\"LeafA\"],\"removed_bodies\":[],\"bodies\":[\"LeafA\"]}"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 5,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "component.activate",
+          "params": {
+            "component": 0
+          }
+        }
+      }
+    },
+    "response": {
+      "jsonrpc": "2.0",
+      "id": 5,
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"active\":0}"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 6,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "occurrence.copy",
+          "params": {
+            "occurrence": 31
+          }
+        }
+      }
+    },
+    "response": {
+      "jsonrpc": "2.0",
+      "id": 6,
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"component\":17,\"occurrence\":43}"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 7,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "component.list",
+          "params": {}
+        }
+      }
+    },
+    "response": {
+      "jsonrpc": "2.0",
+      "id": 7,
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"components\":[{\"id\":0,\"bodies\":[],\"children\":[{\"id\":31},{\"id\":43}]},{\"id\":17,\"parent\":0,\"bodies\":[\"LeafA\"],\"children\":[],\"occurrences\":[{\"id\":31},{\"id\":43}]}]}"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 8,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "occurrence.ground",
+          "params": {
+            "occurrence": 31,
+            "path": [
+              31
+            ],
+            "grounded": true
+          }
+        }
+      }
+    },
+    "response": {
+      "jsonrpc": "2.0",
+      "id": 8,
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"occurrence\":31,\"grounded\":true,\"errors\":[],\"conflicts\":[],\"moved\":[],\"transform\":[[1,0,0,0],[0,1,0,0],[0,0,1,0],[0,0,0,1]],\"fixed\":[0,31],\"dof\":[{\"occurrence\":31,\"dof\":0},{\"occurrence\":43,\"dof\":6}]}"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 9,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "occurrence.ground",
+          "params": {
+            "occurrence": 43,
+            "path": [
+              43
+            ],
+            "grounded": false
+          }
+        }
+      }
+    },
+    "response": {
+      "jsonrpc": "2.0",
+      "id": 9,
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"occurrence\":43,\"grounded\":false,\"errors\":[],\"conflicts\":[],\"moved\":[],\"transform\":[[1,0,0,0],[0,1,0,0],[0,0,1,0],[0,0,0,1]],\"fixed\":[0,31],\"dof\":[{\"occurrence\":31,\"dof\":0},{\"occurrence\":43,\"dof\":6}]}"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 10,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "joint.create",
+          "params": {
+            "type": "revolute",
+            "name": "Hinge",
+            "a": {
+              "occurrence": 31,
+              "path": [
+                31
+              ],
+              "point": [
+                0,
+                33,
+                4
+              ],
+              "z": [
+                1,
+                0,
+                0
+              ],
+              "x": [
+                0,
+                0,
+                -1
+              ]
+            },
+            "b": {
+              "occurrence": 43,
+              "path": [
+                43
+              ],
+              "point": [
+                0,
+                33,
+                4
+              ],
+              "z": [
+                1,
+                0,
+                0
+              ],
+              "x": [
+                0,
+                0,
+                -1
+              ]
+            },
+            "values": [
+              60
+            ],
+            "flip": false,
+            "angle": 0,
+            "limits": [
+              [
+                0,
+                180
+              ]
+            ]
+          }
+        }
+      }
+    },
+    "response": {
+      "jsonrpc": "2.0",
+      "id": 10,
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"joint\":71,\"name\":\"Hinge\",\"errors\":[],\"conflicts\":[],\"fixed\":[0,31],\"dof\":[{\"occurrence\":31,\"dof\":0},{\"occurrence\":43,\"dof\":1}]}"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 11,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "joint.inspect",
+          "params": {
+            "joint": 71
+          }
+        }
+      }
+    },
+    "response": {
+      "jsonrpc": "2.0",
+      "id": 11,
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"joints\":[{\"id\":71,\"name\":\"Hinge\",\"type\":\"revolute\",\"suppressed\":false,\"visible\":true,\"flip\":false,\"offset\":0,\"offset_xy\":[0,0],\"offset_axis_world\":[1,0,0],\"angle\":0,\"values\":[{\"name\":\"angle\",\"value\":60,\"unit\":\"deg\",\"limits\":[0,180],\"dynamics\":null}],\"dofs\":[\"angle\"],\"a\":{\"occurrence\":31,\"occurrence_name\":\"HingeLeaf:1\",\"component\":17,\"component_name\":\"HingeLeaf\",\"path\":\"HingeLeaf:1\",\"snap\":{\"type\":\"frame\",\"origin\":[0,33,4],\"z\":[1,0,0],\"x\":[0,0,-1]},\"references\":[],\"resolves\":true,\"frame\":{\"origin\":[0,33,4],\"z\":[1,0,0],\"x\":[0,0,-1]}},\"b\":{\"occurrence\":43,\"occurrence_name\":\"HingeLeaf:2\",\"component\":17,\"component_name\":\"HingeLeaf\",\"path\":\"HingeLeaf:2\",\"snap\":{\"type\":\"frame\",\"origin\":[0,33,4],\"z\":[1,0,0],\"x\":[0,0,-1]},\"references\":[],\"resolves\":true,\"frame\":{\"origin\":[0,33,4],\"z\":[-1,0,0],\"x\":[0,-0.8660254037844386,-0.5]}},\"links\":[],\"errors\":[],\"conflicts\":[]}]}"
+          }
+        ]
+      }
+    }
+  }
+]

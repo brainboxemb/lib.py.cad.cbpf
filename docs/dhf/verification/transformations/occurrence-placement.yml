@@ -74,3 +74,10 @@ verifications:
       - Native joint has exact distinct endpoints and one angular coordinate, with the original 60 degree pose and 0 to 180 degree limits.
       - At 0, 60, 90 and 180 degrees the complete child transform, fixed parent and both closed body volumes and bounds agree with independent source geometry.
       - Out-of-range requests clamp to documented limits and report the held value; reopen retains the same native identity and drive behavior.
+  - id: VER-OCCURRENCE-REVOLUTE-STUB
+    verifies: [SPEC-OCCURRENCE-REVOLUTE, BKS-SC-OCCURRENCE-REVOLUTE]
+    owner: integration.source
+    method: Load the actual independent and linked Hinge source with the public Forge engine and exact independently authored StubConnector exchanges.
+    criteria:
+      - Preserve original leaf construction, distinct occurrence IDs, linked definition identity, explicit grounding, native joint intent and exact inspection request.
+      - Consume every scripted exchange; no static placement substitute or real CAD runtime.

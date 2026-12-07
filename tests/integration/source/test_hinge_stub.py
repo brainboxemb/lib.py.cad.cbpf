@@ -1,0 +1,51 @@
+"""Scripted end-to-end Hinge binding; no native geometry claims."""
+
+import json
+from pathlib import Path
+
+import pytest
+
+from cbpf.backend.solidcraft import SolidCraftBackend, StubConnector
+from cbpf.forge import Forge
+
+EXAMPLES = Path(__file__).resolve().parents[3] / "examples"
+
+
+@pytest.mark.parametrize("case", ["hinge", "hinge_linked"])
+@pytest.mark.verifies("VER-OCCURRENCE-REVOLUTE-STUB", id="TEST-HINGE-STUB")
+def test_hinge_source_to_stub(case):
+    """Given: The original leaf geometry and independent wire expectations.
+    When: Load and execute the public model with the real scripted transport.
+    Then: Bind the exact native endpoints, grounding and persistent relationship.
+    """
+    folder = EXAMPLES / case
+    fixture = json.loads((folder / "connector-fixture.json").read_text())
+    backend = SolidCraftBackend(connector=StubConnector(fixture))
+    forge = Forge()
+    forge.configure_backend(backend)
+    model = forge.load_file_model(folder / "model.py")
+    assert model.to_dict() == json.loads((folder / "expected-ir.yml").read_text())
+    with forge:
+        result = forge.execute(model)
+    linked = case == "hinge_linked"
+    assert result.simulated
+    assert result.created_bodies == (("LeafA",) if linked else ("LeafA", "LeafB"))
+    assert [part.occurrence for part in result.created_components] == (
+        [31] if linked else [31, 43]
+    )
+    assert result.created_components[0].grounded
+    if linked:
+        (copy,) = result.created_occurrences
+        assert (copy.component, copy.occurrence) == (17, 43)
+    else:
+        assert not result.created_components[1].grounded
+    requests = [item["request"] for item in backend.trace if "request" in item]
+    assert requests == [item["request"] for item in fixture]
+    commands = [command.to_dict() for command in backend.last_commands]
+    assert [item["command"] for item in commands[-4:]] == [
+        "occurrence.ground",
+        "occurrence.ground",
+        "joint.create",
+        "joint.inspect",
+    ]
+    assert not any(item["command"] == "occurrence.move" for item in commands)
