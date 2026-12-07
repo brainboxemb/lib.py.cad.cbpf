@@ -114,7 +114,10 @@ def _distributions(
                 # RECORD is an index, direct_url may contain a checkout path.
                 # Actual contents and the exact tested source tree bind identity.
                 continue
-            path = Path(dist.locate_file(file)).resolve()
+            location = dist.locate_file(file)
+            if not isinstance(location, Path):
+                raise ValueError("Installed distribution is not filesystem-backed")
+            path = location.resolve()
             if not path.is_relative_to(prefix) or not path.is_file():
                 raise ValueError("Installed file is missing or outside its interpreter")
             files[relative] = _digest(path, normalize_prefix=prefix)
