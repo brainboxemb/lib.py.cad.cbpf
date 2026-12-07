@@ -16,8 +16,16 @@ on:
       mode:
         description: Full active qualification or focused work
         type: choice
-        options: [focused, qualification]
+        options: [focused, qualification, archive]
         default: qualification
+      source_sha:
+        description: Exact accepted DEV source SHA (archive only)
+        type: string
+        required: false
+      evidence_sha:
+        description: Exact published primary evidence SHA (archive only)
+        type: string
+        required: false
       step:
         description: Focused active step; empty uses build.yml
         type: string
@@ -42,7 +50,7 @@ concurrency:
 
 jobs:
   qualify-read-only:
-    if: github.event_name == 'pull_request' || (github.event_name == 'workflow_dispatch' && (inputs.module == '' || inputs.module == 'none') && (inputs.mode != 'qualification' || (github.ref_name != 'main' && github.ref_name != 'dev')))
+    if: github.event_name == 'pull_request' || (github.event_name == 'workflow_dispatch' && (inputs.module == '' || inputs.module == 'none') && inputs.mode != 'archive' && (inputs.mode != 'qualification' || (github.ref_name != 'main' && github.ref_name != 'dev')))
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -69,9 +77,17 @@ jobs:
           PYTHONPATH=modules/merge-policy/src python3 -c 'from forge_dev_merge_policy.merge import verify_live_context; verify_live_context()'
       - id: changes
         uses: ./.github/actions/software-changes
+      - name: Locate previous exact qualification
+        id: reuse
+        if: steps.changes.outputs.software == 'true' && github.event_name == 'pull_request' && github.event.action == 'ready_for_review'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PYTHONPATH: modules/merge-policy/src
+        run: python3 -c 'from forge_dev_merge_policy.merge import prepare_reuse; prepare_reuse()'
       - uses: ./.github/actions/qualify
         if: steps.changes.outputs.software == 'true'
         with:
+          reuse-candidate: ${{ steps.reuse.outputs.candidate || '' }}
           mode: ${{ github.event_name == 'pull_request' && github.event.pull_request.draft && 'auto-focus' || inputs.mode || 'active-step' }}
           step: ${{ inputs.step || '' }}
           layer: ${{ inputs.layer || 'all' }}
@@ -151,14 +167,82 @@ jobs:
 
   archive-accepted:
     needs: qualify-and-publish
-    if: github.ref_name == 'dev' && needs.qualify-and-publish.outputs.evidence_sha != ''
+    if: >-
+      always() && github.ref_name == 'dev' &&
+      ((needs.qualify-and-publish.result == 'success' && needs.qualify-and-publish.outputs.evidence_sha != '') ||
+       (github.event_name == 'workflow_dispatch' && inputs.mode == 'archive' && (inputs.module == '' || inputs.module == 'none')))
+    runs-on: ubuntu-latest
     permissions:
       contents: write
       actions: write
-    uses: ./.github/workflows/archive.yml
-    with:
-      source_sha: ${{ github.sha }}
-      evidence_sha: ${{ needs.qualify-and-publish.outputs.evidence_sha }}
+    concurrency:
+      group: archive-steps
+      cancel-in-progress: false
+    steps:
+      - name: Validate immutable inputs
+        id: identity
+        env:
+          MODE: ${{ inputs.mode }}
+          MANUAL_SOURCE: ${{ inputs.source_sha }}
+          MANUAL_EVIDENCE: ${{ inputs.evidence_sha }}
+          AUTO_SOURCE: ${{ github.sha }}
+          AUTO_EVIDENCE: ${{ needs.qualify-and-publish.outputs.evidence_sha }}
+        run: |
+          set -euo pipefail
+          if [[ "$MODE" == archive ]]; then
+            SOURCE="$MANUAL_SOURCE"
+            EVIDENCE="$MANUAL_EVIDENCE"
+          else
+            SOURCE="$AUTO_SOURCE"
+            EVIDENCE="$AUTO_EVIDENCE"
+          fi
+          [[ "$SOURCE" =~ ^[0-9a-f]{40}$ && "$EVIDENCE" =~ ^[0-9a-f]{40}$ ]]
+          echo "source=$SOURCE" >> "$GITHUB_OUTPUT"
+          echo "evidence=$EVIDENCE" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ steps.identity.outputs.source }}
+          fetch-depth: 1
+          fetch-tags: false
+          filter: blob:none
+      - name: Fetch required archive ancestry only
+        run: |
+          git fetch --unshallow --no-tags --filter=blob:none origin \
+            +refs/heads/dev:refs/remotes/origin/dev \
+            +refs/heads/build/dev:refs/remotes/origin/build/dev \
+            +refs/heads/archive/steps:refs/remotes/origin/archive/steps
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Append verified snapshot and tags
+        id: archive
+        env:
+          SOURCE: ${{ steps.identity.outputs.source }}
+          EVIDENCE: ${{ steps.identity.outputs.evidence }}
+        run: |
+          if [[ -d modules/archive ]]; then
+            export PYTHONPATH=modules/common/src:modules/archive/src
+          else
+            export PYTHONPATH=tools/src
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          set -euo pipefail
+          step="$(cat step.txt)"
+          [[ "$step" =~ ^step[0-9]{4}$ ]]
+          prior="$(git ls-remote --refs origin "refs/tags/snapshot/$step")"
+          python -m forge_dev_tools.archive archive --source "$SOURCE" --evidence "$EVIDENCE"
+          if [[ -z "$prior" ]]; then echo "new_step=$step" >> "$GITHUB_OUTPUT"; fi
+      - name: Request independent history append for new acceptance
+        if: steps.archive.outputs.new_step != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          STEP: ${{ steps.archive.outputs.new_step }}
+        run: |
+          if ! gh workflow run history.yml --ref main --repo "$GITHUB_REPOSITORY" \
+            -f mode=append -f lane=dev -f step="$STEP"; then
+            echo "::warning::History dispatch failed; run Independent History Update for $STEP."
+          fi
 
   publish-agent:
     needs: [qualify-and-publish, archive-accepted]

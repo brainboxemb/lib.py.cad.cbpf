@@ -42,8 +42,11 @@ then run `python -m forge_dev_tools --branch dev --active-step`. Use the separat
 Historical snapshot maintenance workflow for an explicit `verify`,
 `qualify` or `publish` request. Qualification creates new diagnostic
 artifacts and does not replace accepted evidence; publish renders from
-existing evidence. Historical API maintenance checks the entire frozen
-legacy corpus without CAD. Current API contracts run during normal CI.
+existing evidence. The same maintenance workflow provides `contracts` for the frozen legacy
+API corpus, `developer-source` for the source-route diagnostic, and
+`developer-native` for the native reproduction diagnostic. These are
+explicit operations, not ordinary development qualification. Current API
+contracts run during normal CI.
 
 See [test ownership](docs/dhf/architecture/testing.md) and
 [maintenance](docs/dhf/changes/0107-maintenance-and-ownership.md).

@@ -33,6 +33,8 @@ def test_layer_dependencies() -> None:
             "cbpf.ir.scalar",
         },
         "ir/sheet_metal.py": {
+            "cbpf.shared.geometry",
+            "cbpf.shared.geometry.faces",
             "cbpf.ir.sketch_pattern",
             "cbpf.ir.primitives3d.cylinder",
             "cbpf.ir.primitives3d.hole",
@@ -54,6 +56,7 @@ def test_layer_dependencies() -> None:
         "backend/solidcraft/commands/sheet_metal.py": {
             "dataclasses",
             "cbpf.backend.solidcraft.commands.command",
+            "cbpf.shared.geometry",
         },
         "backend/solidcraft/translators/sheet_metal.py": {
             "cbpf.shared.diagnostics",
@@ -324,6 +327,7 @@ def test_layer_dependencies() -> None:
             "cbpf.shared.geometry.contour_reference",
         },
         "frontend/provenance.py": {
+            "cbpf.ir.sheet_metal",
             "cbpf.ir.operations.history",
             "cbpf.ir.extrude",
             "cbpf.ir.shape",
@@ -331,6 +335,7 @@ def test_layer_dependencies() -> None:
         },
         "shared/geometry/contour_reference.py": {"dataclasses"},
         "backend/solidcraft/named_edges.py": {
+            "cbpf.ir.primitives2d.contour",
             "cbpf.backend.solidcraft.edges",
             "__future__",
             "collections.abc",
@@ -1563,6 +1568,8 @@ def test_layer_dependencies() -> None:
             "__future__",
             "cbpf.backend.solidcraft.commands",
             "cbpf.backend.solidcraft.commands.edge_modifier",
+            "cbpf.backend.solidcraft.commands.sheet_metal",
+            "cbpf.shared.geometry",
             "cbpf.backend.solidcraft.commands.shell",
             "cbpf.backend.solidcraft.edges",
             "cbpf.backend.solidcraft.executors.context",

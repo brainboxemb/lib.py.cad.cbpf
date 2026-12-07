@@ -40,7 +40,11 @@ class SheetMetalExecutor:
         self._sketches = sketches
 
     def bind_base(
-        self, plan: SheetPlan, command: Command, native_owner: int | None
+        self,
+        plan: SheetPlan,
+        command: Command,
+        native_owner: int | None,
+        named_bindings: dict[str, str] | None = None,
     ) -> tuple[SheetFlangeCommand, int]:
         """Create the explicit rule and finished profile before sheet creation."""
         if not isinstance(command, SheetFlangeCommand):
@@ -59,7 +63,9 @@ class SheetMetalExecutor:
         validate_sheet_rule(rule, response)
         chain = plan.sketch.open_chain
         sketch_id, boundaries, _, _ = self._sketches.create(
-            plan.sketch, require_single_profile=chain is None
+            plan.sketch,
+            named_bindings=named_bindings,
+            require_single_profile=chain is None,
         )
         sheet_curves: tuple[str, ...] = ()
         if chain is not None:
