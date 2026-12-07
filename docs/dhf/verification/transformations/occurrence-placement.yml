@@ -59,3 +59,18 @@ verifications:
     method: "Instantiate after an editable first pose; change height and spacing singly and atomically, reverse, restore and reopen."
     criteria:
       - "Independent native parameter values, three shared-definition placements, exact transforms and measured geometry remain correct; native telemetry is recorded unmodified."
+  - id: VER-OCCURRENCE-REVOLUTE-SOURCE
+    verifies: [SPEC-OCCURRENCE-REVOLUTE]
+    owner: integration.source
+    method: Compile the actual Hinge leaf geometry with named frames and either independent or linked definitions.
+    criteria:
+      - Exact owner-local endpoint indices, frame axes, value, limits and non-flipped orientation persist.
+      - Selecting only one endpoint, invalid frame, out-of-range value and conflicting placement fail before native execution.
+  - id: VER-OCCURRENCE-REVOLUTE-NATIVE
+    verifies: [SPEC-OCCURRENCE-REVOLUTE, BKS-SC-OCCURRENCE-REVOLUTE]
+    owner: integration.backend.solidcraft
+    method: Execute neutral IR of both actual fused Hinge leaves with original local axis and clocking; drive, save and reopen.
+    criteria:
+      - Native joint has exact distinct endpoints and one angular coordinate, with the original 60 degree pose and 0 to 180 degree limits.
+      - At 0, 60, 90 and 180 degrees the complete child transform, fixed parent and both closed body volumes and bounds agree with independent source geometry.
+      - Out-of-range requests clamp to documented limits and report the held value; reopen retains the same native identity and drive behavior.

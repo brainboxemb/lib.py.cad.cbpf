@@ -1,0 +1,80 @@
+"""Original Hinge source authoring without a native CAD runtime."""
+
+from pathlib import Path
+
+import pytest
+
+from cbpf.ir.component import ComponentIR, JointIR, OccurrenceIR
+from cbpf.model_compiler import compile_model_source
+from cbpf.shared.diagnostics import ForgeError
+
+EXAMPLE = Path(__file__).resolve().parents[3] / "examples/hinge/model.py"
+
+
+@pytest.mark.parametrize("linked", [False, True])
+@pytest.mark.verifies("VER-OCCURRENCE-REVOLUTE-SOURCE", id="TEST-HINGE-SOURCE")
+def test_hinge_source(linked):
+    """Given: The original leaf geometry and named component-local frames.
+    When: Compile independent leaves or a fresh linked moving leaf.
+    Then: Preserve the exact physical endpoints and neutral revolute intent.
+    """
+    source = EXAMPLE.read_text()
+    if linked:
+        source = source.replace(
+            'HingeLeaf(name="LeafA")', 'HingeLeaf.instance(name="LeafA")'
+        ).replace(
+            'HingeLeaf(name="LeafB")', 'HingeLeaf.instance(name="LeafB")'
+        )
+    model = compile_model_source(source, "hinge.py")
+    parent, child, joint = model.objects
+    assert isinstance(parent, ComponentIR)
+    assert isinstance(child, OccurrenceIR if linked else ComponentIR)
+    assert isinstance(joint, JointIR)
+    assert joint.parent is parent and joint.child is child
+    if linked:
+        assert child.source is parent
+    assert joint.parent_anchor == joint.child_anchor == "hinge_axis"
+    assert joint.value == 60 and joint.limits == (0, 180) and not joint.flip
+    assert dict(parent.anchors)["hinge_axis"].to_dict() == {
+        "origin": [0, 33, 4],
+        "z": [1, 0, 0],
+        "x": [0, 0, -1],
+    }
+    assert model.to_dict()["objects"][-1] == {
+        "type": "joint",
+        "kind": "revolute",
+        "parent": 0,
+        "child": 1,
+        "parent_anchor": "hinge_axis",
+        "child_anchor": "hinge_axis",
+        "name": "Hinge",
+        "value": 60,
+        "flip": False,
+        "limits": [0, 180],
+    }
+
+
+@pytest.mark.parametrize(
+    ("old", "new"),
+    [
+        ("value=60", "value=181"),
+        ("z=(1, 0, 0)", "z=(0, 0, 0)"),
+        ('parent="hinge_axis"', 'parent="missing"'),
+        ('kind="revolute"', 'kind="rigid"'),
+        ("model = leaf_a + leaf_b", "model = leaf_b"),
+        ("model = leaf_a + leaf_b", "leaf_b.move(x=5)\nmodel = leaf_a + leaf_b"),
+        (
+            'HingeLeaf(name="LeafB").attach(',
+            'HingeLeaf(name="LeafB").move(x=2).attach(',
+        ),
+    ],
+)
+@pytest.mark.verifies("VER-OCCURRENCE-REVOLUTE-SOURCE", id="TEST-HINGE-INVALID")
+def test_hinge_invalid_source(old, new):
+    """Given: An invalid modification of the representative hinge.
+    When: Compile without a native runtime.
+    Then: Reject the unsupported or ambiguous intent before execution.
+    """
+    with pytest.raises(ForgeError) as caught:
+        compile_model_source(EXAMPLE.read_text().replace(old, new), "invalid.py")
+    assert caught.value.code == "INVALID_JOINT"

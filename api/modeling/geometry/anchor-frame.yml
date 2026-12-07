@@ -1,0 +1,11 @@
+id: geometry.anchor-frame
+symbol: cbpf.AnchorFrame
+group: Geometric values
+value_type: dataclass
+description: A fixed component-local attachment origin with orthonormal Z rotation axis and X clocking direction.
+usage:
+  - description: Define the original hinge axis and clocking.
+    code: |
+      from cbpf import AnchorFrame
+
+      hinge_axis = AnchorFrame(origin=(0, 33, 4), z=(1, 0, 0), x=(0, 0, -1))
