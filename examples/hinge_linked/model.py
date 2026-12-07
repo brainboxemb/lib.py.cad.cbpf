@@ -13,7 +13,9 @@ class HingeLeaf:
 
     def anchors(self):
         # Joint Z is the outward bottom-rim normal (-X), not extrusion +X.
-        return {"hinge_axis": AnchorFrame(origin=(0, 33, 4), z=(-1, 0, 0), x=(0, 0, -1))}
+        return {
+            "hinge_axis": AnchorFrame(origin=(0, 33, 4), z=(-1, 0, 0), x=(0, 0, -1))
+        }
 
     def build(self):
         plate = Box(

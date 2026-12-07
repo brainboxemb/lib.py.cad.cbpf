@@ -170,7 +170,9 @@ def _verify(backend, query, a, b, identity, angle):
         )
         source = json.loads(source_path.read_text())
         for actual, expected in zip(
-            occurrences[b]["transform"], source["occurrences"][1]["transform"], strict=True
+            occurrences[b]["transform"],
+            source["occurrences"][1]["transform"],
+            strict=True,
         ):
             assert actual == pytest.approx(expected, abs=1e-7)
     for side in ("a", "b"):
