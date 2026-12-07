@@ -13,12 +13,15 @@ on:
       - "modules/archive/**"
       - ".github/actions/render-pages/**"
       - ".github/workflows/pages.yml"
+  workflow_run:
+    workflows: ["Step qualification", "PR claim change"]
+    types: [completed]
   workflow_dispatch:
     inputs:
       lane:
-        description: Independent output lane
+        description: Publish a lane or reconcile the live TEST claim
         type: choice
-        options: [main, dev, test]
+        options: [main, dev, test, claim]
         default: dev
 
 permissions:
@@ -26,10 +29,10 @@ permissions:
 
 # Current Pages owns no history after the reviewed index bootstrap (Change 0272).
 env:
-  CURRENT_ONLY: ${{ github.event_name == 'workflow_dispatch' && inputs.lane != 'test' }}
+  CURRENT_ONLY: ${{ github.event_name == 'workflow_dispatch' && (inputs.lane == 'main' || inputs.lane == 'dev') }}
 
 concurrency:
-  group: pages-${{ github.event_name == 'pull_request' && github.ref || inputs.lane }}
+  group: ${{ (github.event_name == 'workflow_run' || inputs.lane == 'claim') && 'shared-pr-output' || format('pages-{0}', github.event_name == 'pull_request' && github.ref || inputs.lane) }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
@@ -65,7 +68,8 @@ jobs:
           cp -R modules/pages/tests/fixtures/current-content/. build/site/content/
           python -m forge_dev_tools.pages.specification_preview --root . \
             --out build/site/content/candidate-specification-preview \
-            --data-out build/site/data --repository "$GITHUB_REPOSITORY" --developer-preview
+            --data-out build/site/data --repository "$GITHUB_REPOSITORY" --developer-preview \
+            --agent-out build/agent
           python -m forge_dev_tools.pages.site_build --site site --build build/site --current-only
           python -m forge_dev_tools.pages.chapter_audit \
             --data build/site/data --public build/site/public \
@@ -101,8 +105,14 @@ jobs:
         with:
           name: current-template-preview
           path: build/site/public/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: agent-documentation
+          path: build/agent/
+          if-no-files-found: error
 
   verify-publisher:
+    if: github.event_name == 'pull_request' || (github.event_name == 'workflow_dispatch' && inputs.lane != 'claim')
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -226,7 +236,7 @@ jobs:
           path: build/workspace-browser/
 
   generate-documents:
-    if: github.event_name == 'workflow_dispatch' && github.ref_name == 'main' && inputs.lane != 'test'
+    if: github.event_name == 'workflow_dispatch' && github.ref_name == 'main' && (inputs.lane == 'main' || inputs.lane == 'dev')
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -261,7 +271,7 @@ jobs:
 
   publish-documents:
     needs: generate-documents
-    if: github.event_name == 'workflow_dispatch' && github.ref_name == 'main' && inputs.lane != 'test'
+    if: github.event_name == 'workflow_dispatch' && github.ref_name == 'main' && (inputs.lane == 'main' || inputs.lane == 'dev')
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -302,7 +312,7 @@ jobs:
 
   render-lane:
     needs: publish-documents
-    if: always() && github.event_name == 'workflow_dispatch' && github.ref_name == 'main' && (inputs.lane == 'test' || needs.publish-documents.result == 'success')
+    if: always() && github.event_name == 'workflow_dispatch' && github.ref_name == 'main' && inputs.lane != 'claim' && (inputs.lane == 'test' || needs.publish-documents.result == 'success')
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -362,7 +372,7 @@ jobs:
     needs: [verify-publisher, render-lane]
     # Test rendering deliberately skips document-generation ancestors.
     # Bypass the implicit transitive success() gate, not our direct checks.
-    if: always() && github.event_name == 'workflow_dispatch' && github.ref_name == 'main' && needs.verify-publisher.result == 'success' && needs.render-lane.result == 'success'
+    if: always() && github.event_name == 'workflow_dispatch' && github.ref_name == 'main' && inputs.lane != 'claim' && needs.verify-publisher.result == 'success' && needs.render-lane.result == 'success'
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -416,3 +426,69 @@ jobs:
           if ! gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"; then
             echo "::warning::Hosting refresh unavailable. The static lane is published."
           fi
+
+  reconcile-test-claim:
+    # A claim notification is a wake-up only; all authority comes from live
+    # API metadata and exact CI evidence resolved by the trusted publisher.
+    # A completed permanent base update can also invalidate the current claim.
+    if: >-
+      github.ref_name == 'main' &&
+      ((github.event_name == 'workflow_dispatch' && inputs.lane == 'claim') ||
+       (github.event_name == 'workflow_run' &&
+        ((github.event.workflow_run.name == 'PR claim change' &&
+          github.event.workflow_run.event == 'pull_request' &&
+          github.event.workflow_run.conclusion == 'success') ||
+         (github.event.workflow_run.name == 'Step qualification' &&
+          (github.event.workflow_run.event == 'pull_request' ||
+           (github.event.workflow_run.conclusion == 'success' &&
+            (github.event.workflow_run.event == 'push' || github.event.workflow_run.event == 'workflow_dispatch') &&
+            (github.event.workflow_run.head_branch == 'main' || github.event.workflow_run.head_branch == 'dev') &&
+            github.event.workflow_run.head_repository.full_name == github.repository))))))
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      actions: write
+      pull-requests: read
+    steps:
+      # An all-skipped notifier workflow can itself report success. Verify
+      # the actual notification job before installing the publisher.
+      - name: Confirm the notifier actually ran
+        id: notification
+        if: github.event_name == 'workflow_run' && github.event.workflow_run.name == 'PR claim change'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_ID: ${{ github.event.workflow_run.id }}
+          ATTEMPT: ${{ github.event.workflow_run.run_attempt }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$RUN_ID" =~ ^[0-9]+$ && "$ATTEMPT" =~ ^[0-9]+$ ]]
+          jobs="$(gh api --paginate "repos/$GITHUB_REPOSITORY/actions/runs/$RUN_ID/attempts/$ATTEMPT/jobs" \
+            --jq '.jobs[] | select(.name == "notify" and .conclusion == "success") | .id')"
+          if [[ -z "$jobs" ]]; then
+            echo "reconcile=false" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/checkout@v4
+        if: steps.notification.outputs.reconcile != 'false'
+        with:
+          ref: main
+          fetch-depth: 1
+      - uses: actions/setup-python@v5
+        if: steps.notification.outputs.reconcile != 'false'
+        with:
+          python-version: "3.12"
+      - name: Install trusted projection dependencies
+        if: steps.notification.outputs.reconcile != 'false'
+        run: python -m pip install ./modules/{common,verification,documentation,archive,pages}
+      - name: Publish current claim
+        id: claim
+        if: steps.notification.outputs.reconcile != 'false'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python -m forge_dev_tools.pr_output
+      - name: Request independent Pages refresh
+        # A manual dispatch or rerun can recover a previously failed dispatch.
+        if: steps.notification.outputs.reconcile != 'false' && (steps.claim.outputs.changed == 'true' || github.event_name == 'workflow_dispatch' || github.run_attempt != '1')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run pages.yml --ref main --repo "$GITHUB_REPOSITORY" -f lane=test

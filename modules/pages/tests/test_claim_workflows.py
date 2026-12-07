@@ -24,7 +24,9 @@ def test_claim_notification_has_no_publication_authority() -> None:
     assert signal["permissions"] == {}
     assert set(signal["jobs"]) == {"notify"}
     job = signal["jobs"]["notify"]
-    assert set(job) == {"runs-on", "timeout-minutes", "steps"}
+    assert set(job) == {"if", "runs-on", "timeout-minutes", "steps"}
+    assert "github.event.label.name == 'pr-output'" in job["if"]
+    assert "github.event.pull_request.labels.*.name" in job["if"]
     assert job["steps"] == [
         {
             "name": "Signal claim reconciliation",
@@ -34,8 +36,9 @@ def test_claim_notification_has_no_publication_authority() -> None:
 
 
 def test_claim_notification_wakes_only_the_existing_trusted_publisher() -> None:
-    publisher = _workflow("pr-output.yml")
+    publisher = _workflow("pages.yml")
     assert set(publisher["on"]) == {
+        "pull_request",
         "workflow_run",
         "workflow_dispatch",
     }
@@ -44,29 +47,47 @@ def test_claim_notification_wakes_only_the_existing_trusted_publisher() -> None:
         "types": ["completed"],
     }
     assert publisher["permissions"] == {"contents": "read"}
-    assert publisher["concurrency"]["group"] == "shared-pr-output"
-    assert set(publisher["jobs"]) == {"publish"}
-    job = publisher["jobs"]["publish"]
-    assert job["if"] == (
-        "github.event_name != 'workflow_run' || "
-        "github.event.workflow_run.event == 'pull_request' || "
-        "(github.event.workflow_run.name == 'Step qualification' && "
-        "github.event.workflow_run.conclusion == 'success' && "
-        "(github.event.workflow_run.event == 'push' || "
-        "github.event.workflow_run.event == 'workflow_dispatch') && "
-        "(github.event.workflow_run.head_branch == 'main' || "
-        "github.event.workflow_run.head_branch == 'dev') && "
-        "github.event.workflow_run.head_repository.full_name == github.repository)"
-    )
+    assert "'shared-pr-output'" in publisher["concurrency"]["group"]
+    assert "format('pages-{0}'" in publisher["concurrency"]["group"]
+    assert not (WORKFLOWS / "pr-output.yml").exists()
+    job = publisher["jobs"]["reconcile-test-claim"]
+    guard = " ".join(job["if"].split())
+    assert guard.startswith("github.ref_name == 'main' && ")
+    assert (
+        "github.event_name == 'workflow_dispatch' && inputs.lane == 'claim'"
+    ) in guard
+    assert "github.event_name == 'workflow_run'" in guard
+    assert (
+        "github.event.workflow_run.name == 'PR claim change' && "
+        "github.event.workflow_run.event == 'pull_request' && "
+        "github.event.workflow_run.conclusion == 'success'"
+    ) in guard
+    assert "github.event.workflow_run.name == 'Step qualification'" in guard
+    assert (
+        "github.event.workflow_run.head_repository.full_name == github.repository"
+    ) in guard
+    assert guard.count("(") == guard.count(")")
+    assert "inputs.lane != 'claim'" in publisher["jobs"]["verify-publisher"]["if"]
     assert job["permissions"] == {
         "contents": "write",
         "actions": "write",
         "pull-requests": "read",
     }
     steps = job["steps"]
-    assert steps[0]["uses"].startswith("actions/checkout@")
-    assert steps[0]["with"]["ref"] == "main"
-    assert [step["run"] for step in steps if "run" in step] == [
+    notification = steps[0]
+    assert notification["id"] == "notification"
+    assert "github.event.workflow_run.name == 'PR claim change'" in notification["if"]
+    assert "attempts/$ATTEMPT/jobs" in notification["run"]
+    assert '.name == "notify" and .conclusion == "success"' in notification["run"]
+    assert 'echo "reconcile=false"' in notification["run"]
+    assert notification["env"]["RUN_ID"] == "${{ github.event.workflow_run.id }}"
+    assert steps[1]["uses"].startswith("actions/checkout@")
+    assert steps[1]["with"]["ref"] == "main"
+    assert all(
+        "steps.notification.outputs.reconcile != 'false'" in step["if"]
+        for step in steps[1:]
+    )
+    assert [step["run"] for step in steps[1:] if "run" in step] == [
         "python -m pip install ./modules/{common,verification,documentation,archive,pages}",
         "python -m forge_dev_tools.pr_output",
         'gh workflow run pages.yml --ref main --repo "$GITHUB_REPOSITORY" -f lane=test',
@@ -87,6 +108,7 @@ def test_publication_workflow_runs_lane_tools_without_write_authority():
         "main",
         "dev",
         "test",
+        "claim",
     ]
     jobs = workflow["jobs"]
     for name in ("generate-documents", "render-lane"):
@@ -138,6 +160,14 @@ def test_pages_prs_keep_current_checks_without_history():
     assert (
         jobs["verify-current-templates"]["if"] == "github.event_name == 'pull_request'"
     )
+    assert not (WORKFLOWS / "agent-docs.yml").exists()
+    template_steps = jobs["verify-current-templates"]["steps"]
+    commands = "\n".join(step.get("run", "") for step in template_steps)
+    assert commands.count("--agent-out build/agent") == 1
+    assert any(
+        step.get("with", {}).get("name") == "agent-documentation"
+        for step in template_steps
+    )
     browser = jobs["verify-workspace-browser"]
     assert browser["if"] == "github.event_name == 'pull_request'"
     assert browser["needs"] == "render-preview"
@@ -155,9 +185,9 @@ def test_permanent_current_scope_is_consistent_and_independent():
     workflow = _workflow("pages.yml")
     gate = workflow["env"]["CURRENT_ONLY"]
     assert "github.event_name == 'workflow_dispatch'" in gate
-    assert "inputs.lane != 'test'" in gate
     assert gate == (
-        "${{ github.event_name == 'workflow_dispatch' && inputs.lane != 'test' }}"
+        "${{ github.event_name == 'workflow_dispatch' && "
+        "(inputs.lane == 'main' || inputs.lane == 'dev') }}"
     )
     stages = {
         "generate-documents": ("prepare_checkout", "doc_projection"),
@@ -280,7 +310,7 @@ def test_test_lane_publication_accepts_skipped_document_ancestors():
     assert publish["needs"] == ["verify-publisher", "render-lane"]
     assert publish["if"] == (
         "always() && github.event_name == 'workflow_dispatch' && "
-        "github.ref_name == 'main' && "
+        "github.ref_name == 'main' && inputs.lane != 'claim' && "
         "needs.verify-publisher.result == 'success' && "
         "needs.render-lane.result == 'success'"
     )
