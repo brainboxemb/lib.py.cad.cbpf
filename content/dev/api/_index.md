@@ -22,11 +22,11 @@ title: "API Reference"
 
 ## Operations {#modeling-api}
 
-Snapshot: **step0113**
+Snapshot: **step0114**
 
-Qualified source: `da542ecdb8bf229dcaa35ea695b9ebb6873f2e4e`
+Qualified source: `b22cb6dbb3c3739d75e4f807c307fa544dd6b9e7`
 
-Qualification: **passed (stale)**
+Qualification: **passed**
 
 
 
@@ -141,6 +141,7 @@ Qualification: **passed (stale)**
 - {{< forge-anchor "components-on-occurrence" "" >}} [on](components/#components-on-occurrence)
 - {{< forge-anchor "components-rotate-component" "" >}} [rotate](components/#components-rotate-component)
 - {{< forge-anchor "components-rotate-occurrence" "" >}} [rotate](components/#components-rotate-occurrence)
+- {{< forge-anchor "components-set" "" >}} [set](components/#components-set)
 - {{< forge-anchor "components-with-appearance" "" >}} [with_appearance](components/#components-with-appearance)
 - {{< forge-anchor "components-with-drawing" "" >}} [with_drawing](components/#components-with-drawing)
 - {{< forge-anchor "components-with-material" "" >}} [with_material](components/#components-with-material)
@@ -195,9 +196,11 @@ Qualification: **passed (stale)**
 - {{< forge-anchor "body-configure" "" >}} [configure](body/#body-configure)
 - {{< forge-anchor "body-copy" "" >}} [copy](body/#body-copy)
 - {{< forge-anchor "body-face" "" >}} [face](body/#body-face)
+- {{< forge-anchor "body-feature-suppress-when" "" >}} [feature_suppress_when](body/#body-feature-suppress-when)
 - {{< forge-anchor "body-name" "" >}} [name](body/#body-name)
 - {{< forge-anchor "body-rename" "" >}} [rename](body/#body-rename)
 - {{< forge-anchor "body-segments" "" >}} [segments](body/#body-segments)
+- {{< forge-anchor "body-set" "" >}} [set](body/#body-set)
 - {{< forge-anchor "body-vertices" "" >}} [vertices](body/#body-vertices)
 - {{< forge-anchor "body-with-appearance" "" >}} [with_appearance](body/#body-with-appearance)
 - {{< forge-anchor "body-with-material" "" >}} [with_material](body/#body-with-material)

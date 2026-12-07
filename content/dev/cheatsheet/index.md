@@ -4,11 +4,11 @@ title: "Cheatsheet"
 
 ## Syntax {#modeling-cheatsheet}
 
-Snapshot: **step0113**
+Snapshot: **step0114**
 
-Qualified source: `da542ecdb8bf229dcaa35ea695b9ebb6873f2e4e`
+Qualified source: `b22cb6dbb3c3739d75e4f807c307fa544dd6b9e7`
 
-Qualification: **passed (stale)**
+Qualification: **passed**
 
 
 ## Primitives 2D
@@ -134,6 +134,7 @@ Qualification: **passed (stale)**
 | [on](../api/components/#components-on-occurrence) | `occurrence.on(target, *, x=0, y=0, child=None)` | Mate a local bottom datum geometrically without a joint. |
 | [rotate](../api/components/#components-rotate-component) | `component.rotate(axis, angle) / component.rotate(*, x=0, y=0, z=0)` | Rotate about its own origin in parent X, Y, Z order, in degrees. |
 | [rotate](../api/components/#components-rotate-occurrence) | `occurrence.rotate(axis, angle) / occurrence.rotate(*, x=0, y=0, z=0)` | Rotate about its own origin in parent X, Y, Z order, in degrees. |
+| [set](../api/components/#components-set) | `component.set(**changes)` | Change existing parameters after native construction. |
 | [with_appearance](../api/components/#components-with-appearance) | `component.with_appearance(color)` | Assign an explicit display color default independently of material. |
 | [with_drawing](../api/components/#components-with-drawing) | `component.with_drawing(target=None, *, name=None, template='iso-a4-part', sheet_name='Sheet 1', scale=None, gap_mm=20, views=None, properties=None, title_block=None, title_block_style=None, revision=None, notes=None, dimensions=None)` | Declare a drawing on a completed final occurrence. Execute geometry first, then explicitly create the sheet using Forge.create_drawings(model). |
 | [with_material](../api/components/#components-with-material) | `component.with_material(material)` | Assign the physical material default for directly owned final bodies. |
@@ -198,9 +199,11 @@ Qualification: **passed (stale)**
 | [configure](../api/body/#body-configure) | `shape.configure(*, active, columns, rows, drives=None)` | Attach native editable configurations to a final body. |
 | [copy](../api/body/#body-copy) | `shape.copy(*, name=None)` | Create an independent native copy without rebuilding the source. |
 | [face](../api/body/#body-face) | `shape.face(selector)` | Select an actual planar cardinal or shell-relative surface. |
+| [feature_suppress_when](../api/body/#body-feature-suppress-when) | `shape.feature_suppress_when(source, parameter, *, below)` | Automatically suppress an applied cut below an input threshold. |
 | [name](../api/body/#body-name) | `shape.name` | Read the authored name without consulting a backend. |
 | [rename](../api/body/#body-rename) | `shape.rename(name)` | Change the authored and native body name. |
 | [segments](../api/body/#body-segments) | `shape.segments` | Read authored named segments without a backend. |
+| [set](../api/body/#body-set) | `shape.set(**changes)` | Change existing parameters after native construction. |
 | [vertices](../api/body/#body-vertices) | `shape.vertices` | Read authored named vertices without a backend. |
 | [with_appearance](../api/body/#body-with-appearance) | `shape.with_appearance(color)` | Set an independent final-body display color. |
 | [with_material](../api/body/#body-with-material) | `shape.with_material(name, *, density_g_cm3, color=None)` | Assign a physical material to the final body. |

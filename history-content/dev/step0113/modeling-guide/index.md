@@ -5,7 +5,7 @@ title: "Modeling Guide"
 Choose a task to see the model, runnable Python and expected result.
 The walkthroughs use the same examples and contracts as the API reference.
 
-Snapshot: **step0113** · Qualification: **passed (stale)**
+Snapshot: **step0113** · Qualification: **passed**
 
 {{< forge-routes >}}
 

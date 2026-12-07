@@ -34,9 +34,11 @@ See [primitives](../primitives3d/) for constructors.
 | [configure](../body/#body-configure) | `shape.configure(*, active, columns, rows, drives=None)` | Attach native editable configurations to a final body. |
 | [copy](../body/#body-copy) | `shape.copy(*, name=None)` | Create an independent native copy without rebuilding the source. |
 | [face](../body/#body-face) | `shape.face(selector)` | Select an actual planar cardinal or shell-relative surface. |
+| [feature_suppress_when](../body/#body-feature-suppress-when) | `shape.feature_suppress_when(source, parameter, *, below)` | Automatically suppress an applied cut below an input threshold. |
 | [name](../body/#body-name) | `shape.name` | Read the authored name without consulting a backend. |
 | [rename](../body/#body-rename) | `shape.rename(name)` | Change the authored and native body name. |
 | [segments](../body/#body-segments) | `shape.segments` | Read authored named segments without a backend. |
+| [set](../body/#body-set) | `shape.set(**changes)` | Change existing parameters after native construction. |
 | [vertices](../body/#body-vertices) | `shape.vertices` | Read authored named vertices without a backend. |
 | [with_appearance](../body/#body-with-appearance) | `shape.with_appearance(color)` | Set an independent final-body display color. |
 | [with_material](../body/#body-with-material) | `shape.with_material(name, *, density_g_cm3, color=None)` | Assign a physical material to the final body. |
