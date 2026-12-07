@@ -112,3 +112,37 @@ def test_configuration_cannot_be_silently_discarded_by_later_geometry():
     with pytest.raises(ForgeError) as caught:
         compile_model_source(_SOURCE + "\nbody = body.move(x=20)\n", "late.py")
     assert caught.value.code == "INVALID_CONFIGURATION"
+
+
+def test_sheet_switch_propagates_through_linked_component():
+    """Given: A finished sheet with a pre-fold optional cut inside a component.
+    When: Compile the linked component assembly with an automatic switch.
+    Then: Preserve the exact cut path and one editable input on the document.
+    """
+    source = """
+from cbpf import Assembly, Component, Circle2D, Rectangle2D, Sketch, Parameter
+depth_mm = Parameter("depth_mm", 120)
+with Assembly("Fixture") as model:
+    with Component("Rail") as rail:
+        with Sketch("Blank") as blank:
+            Rectangle2D(80, depth_mm)
+        sheet = blank.sheet_metal(thickness=2, bend_radius=2)
+        with Sketch("Optional", offset=2) as openings:
+            Circle2D(d=4).move(x=-15, y=35)
+        tool = openings.extrude(-4)
+        sheet = sheet - tool
+        sheet = sheet.fold(line=((20, -60), (20, 60)), fixed=(-30, 0, 0))
+        sheet.feature_suppress_when(tool, depth_mm, below=100)
+    rail.copy(name="Linked").at(x=100)
+"""
+    model = compile_model_source(source, "sheet_switch.py")
+    assert [parameter.name for parameter in model.parameters] == ["depth_mm"]
+    config = model.to_dict()["configuration"]
+    assert config["columns"] == ["parameter:depth_mm", "feature:@sheet:0/0/0:1"]
+    assert config["switches"] == [
+        {
+            "feature": "feature:@sheet:0/0/0:1",
+            "parameter": "depth_mm",
+            "below": 100,
+        }
+    ]

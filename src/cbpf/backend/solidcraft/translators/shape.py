@@ -49,6 +49,7 @@ from cbpf.backend.solidcraft.translators.sheet_metal import (
 from cbpf.backend.solidcraft.translators.sketch_features import plan_sketch_feature
 from cbpf.backend.solidcraft.translators.transforms import plan_transform
 from cbpf.ir.component import ComponentIR
+from cbpf.ir.configuration import SuppressionSwitchIR
 from cbpf.ir.extrude import ExtrudeIR
 from cbpf.ir.loft import LoftIR
 from cbpf.ir.model import ModelIR
@@ -84,6 +85,7 @@ from cbpf.ir.sheet_metal import (
     SheetHemIR,
     SheetPathFlangeIR,
     SheetPerforateIR,
+    is_optional_sheet_cut,
     valid_sheet_history,
 )
 from cbpf.ir.sketch import SketchIR
@@ -117,18 +119,27 @@ class ShapeTranslator:
         """Reject unqualified sheet compositions before native side effects."""
         if not any(_contains_sheet(obj, set()) for obj in model.objects):
             return
-        if model.configuration is not None:
+        if model.configuration is not None and not (
+            model.configuration.switches
+            and is_optional_sheet_cut(model.configuration.switches[0].feature)
+        ):
             raise _copy_error("Sheet configuration is not supported.")
         _validate_sheet_owner(model.objects, local=owner is not None)
 
     def plan_model(
-        self, model: ModelIR, *, owner: ComponentIR | None = None
+        self,
+        model: ModelIR,
+        *,
+        owner: ComponentIR | None = None,
+        switch: SuppressionSwitchIR | None = None,
     ) -> tuple[list[PlannedCommand], tuple[int, ...]]:
         """Return ordered commands and the final result index of each root."""
         self.validate_sheet_scope(model, owner=owner)
         commands: list[PlannedCommand] = []
         roots: list[int] = []
-        copies = _CopyPlan()
+        if model.configuration is not None and model.configuration.switches:
+            switch = model.configuration.switches[0]
+        copies = _CopyPlan(switch=switch)
         names = set()
         for obj in model.objects:
             if isinstance(obj, ShapeIR):
@@ -188,15 +199,30 @@ class ShapeTranslator:
                         "Body pattern results are terminal; multi-body operations are deferred."
                     )
         _validate_sheet_plan(commands, roots)
-        if model.configuration is not None and model.configuration.switches:
-            if len(roots) != 1 or commands[roots[0]].tool is not None:
+        if switch is not None and id(switch.feature) in copies.seen:
+            matched = [
+                (index, step)
+                for index, step in enumerate(commands)
+                if step.feature_target is switch.feature
+            ]
+            if len(matched) != 1:
+                raise _copy_error("Optional cut needs one exact native operation.")
+            index, step = matched[0]
+            if (
+                step.tool is not None
+                or (
+                    step.sheet_receiver
+                    and not (
+                        is_optional_sheet_cut(switch.feature)
+                        and isinstance(step.command, ExtrudeCommand)
+                        and step.command.operation == "cut"
+                    )
+                )
+                or (not step.sheet_receiver and roots != [index])
+            ):
                 raise _copy_error(
                     "Optional suppression requires a direct cut without a tool body."
                 )
-            index = roots[0]
-            commands[index] = replace(
-                commands[index], feature_target=model.configuration.switches[0].feature
-            )
         if any(not _available(index, commands) for index in roots):
             raise _copy_error("A final body was consumed by a later operation.")
         expected = {
@@ -374,6 +400,8 @@ class ShapeTranslator:
                 feature_suppressed=shape.feature_suppressed,
                 feature_target=shape,
             )
+        if copies.switch is not None and shape is copies.switch.feature:
+            commands[index] = replace(commands[index], feature_target=shape)
         if key in copies.pattern_sources:
             indices = copies.applied_results.get(key, (index,))
             geometry = shape.geometry
@@ -553,6 +581,7 @@ class _CopyPlan:
     pattern_sources: set[int] = field(default_factory=set)
     direct_pattern_sources: set[int] = field(default_factory=set)
     applied_results: dict[int, tuple[int, ...]] = field(default_factory=dict)
+    switch: SuppressionSwitchIR | None = None
 
     def collect(self, shape: ShapeIR) -> None:
         if id(shape) in self.seen:
