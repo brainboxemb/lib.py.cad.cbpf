@@ -144,9 +144,9 @@ def _verify_selectors(backend, query, owner, width, depth, height, wall):
         try:
             reference = Face(owner, selector)
             if selector is Faces.OUTER_BOTTOM:
-                face = backend._solid_executor.resolve_face(reference, "Tray")
+                face = backend._solid_executor.topology.resolve_face(reference, "Tray")
             else:
-                face = backend._solid_executor._select_face(reference, "Tray", topology)
+                face = backend._solid_executor.topology.select_face(reference, "Tray", topology)
         except ForgeError as error:
             failures[selector.name] = str(error)
             continue
@@ -166,11 +166,11 @@ def _verify_selectors(backend, query, owner, width, depth, height, wall):
     # The O counter creates a second disconnected face on the original floor.
     # Both carry exact source lineage; a unique face cannot be chosen silently.
     with pytest.raises(ForgeError) as caught:
-        backend._solid_executor.resolve_face(Face(owner, Faces.INNER_BOTTOM), "Tray")
+        backend._solid_executor.topology.resolve_face(Face(owner, Faces.INNER_BOTTOM), "Tray")
     assert caught.value.code == "AMBIGUOUS_FACE"
     for selector in (Faces.INNER_TOP, Faces.OUTER_TOP, Faces.RIM_BOTTOM):
         with pytest.raises(ForgeError) as caught:
-            backend._solid_executor._select_face(
+            backend._solid_executor.topology.select_face(
                 Face(owner, selector), "Tray", topology
             )
         assert caught.value.code == "FACE_NOT_FOUND"
@@ -264,4 +264,4 @@ def _topology_diagnostic(backend):
         for response in observations[:3] + observations[-1:]
     ]
     executor = backend._solid_executor
-    return (executor._shell_faces if executor is not None else {}), planes
+    return (executor.topology.shell_faces if executor is not None else {}), planes

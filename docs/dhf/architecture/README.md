@@ -212,21 +212,29 @@ and separate sketch, solid, assembly and parameter executors.
 
 ~~~text
 SolidCraftBackend
-  |-- ParameterExecutor ----+
-  |-- AssemblyExecutor      |
-  |     |-- SolidExecutor   |
-  |           |-- SketchExecutor
-  |                         |
-  +----------------------> ExecutionContext --> native session
+  |-- ParameterExecutor
+  |-- SketchExecutor
+  |-- SolidExecutor
+  |     |-- SketchExecutor
+  |     |-- SheetMetalExecutor --> SketchExecutor
+  |     |-- TopologyExecutor
+  |-- AssemblyExecutor -------> SolidExecutor
+
+All executors --> ExecutionContext --> native session
 ~~~
 
 The context records attempted typed commands, owner-local naming state and
 parameter-edit invalidation. The solid executor owns the neutral body ledger,
-shell lineage and demanded topology; the assembly executor owns traversal,
-observed native occurrence IDs and placement. Sketch execution validates
-native curve, construction and profile evidence; parameter execution validates
-declarations and edits. The existing command, translator, configuration,
-drawing, presentation and response-validation modules retain their contracts.
+operation scheduling and transition commit; the assembly executor owns traversal,
+observed native occurrence IDs and placement. Sketch execution validates native
+curve, construction and profile evidence; parameter execution validates
+declarations and edits. The sheet executor binds explicit rule and sketch
+identities and verifies manufacturing evidence. The topology executor collects
+only demanded observations, binds exact face/edge provenance and stages new
+lineage until the corresponding validated body transition commits. The existing
+command, translator, configuration, drawing, presentation and response-validation
+modules retain their contracts.
+
 The dependency graph is one-way: no executor imports or receives the backend.
 Private native inspection tests address the actual executor that owns the
 observed state; public APIs and native geometry expectations do not change.

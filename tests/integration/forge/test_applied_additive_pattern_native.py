@@ -237,11 +237,11 @@ plate = plate - port.extrude(-wall_mm)
             (Faces.OUTER_BOTTOM, 2, 0),
             (Faces.RIM_TOP, 2, 24),
         ):
-            face = backend._solid_executor.resolve_face(Face(owner, selector), "Tray")
+            face = backend._solid_executor.topology.resolve_face(Face(owner, selector), "Tray")
             assert face.exact and face.name
             assert face.point[axis] == pytest.approx(coordinate)
         with pytest.raises(ForgeError) as caught:
-            backend._solid_executor.resolve_face(
+            backend._solid_executor.topology.resolve_face(
                 Face(owner, Faces.INNER_BOTTOM), "Tray"
             )
         assert caught.value.code == "AMBIGUOUS_FACE"

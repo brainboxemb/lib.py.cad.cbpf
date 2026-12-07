@@ -5,23 +5,29 @@ from pathlib import Path
 
 import pytest
 
+from cbpf.backend.solidcraft.commands.box import BoxCommand
+from cbpf.backend.solidcraft.commands.edge_modifier import EdgeModifierCommand
 from cbpf.backend.solidcraft.executors.assembly import AssemblyExecutor
 from cbpf.backend.solidcraft.executors.context import ExecutionContext
 from cbpf.backend.solidcraft.executors.parameters import ParameterExecutor
+from cbpf.backend.solidcraft.executors.sheet_metal import SheetMetalExecutor
 from cbpf.backend.solidcraft.executors.sketch import SketchExecutor
 from cbpf.backend.solidcraft.executors.solid import SolidExecutor
+from cbpf.backend.solidcraft.executors.topology import TopologyExecutor
 from cbpf.backend.solidcraft.session import SolidCraftSession
 from cbpf.backend.solidcraft.stub_connector import StubConnector
 from cbpf.backend.solidcraft.translators import ShapeTranslator, SketchTranslator
+from cbpf.backend.solidcraft.translators.plan import PlannedCommand
 from cbpf.ir import BoxIR, ModelIR, ShapeIR
 from cbpf.ir.component import ComponentIR
 from cbpf.ir.parameter import ParameterIR
 from cbpf.ir.parameter_edits import ParameterEditIR
 from cbpf.ir.primitives3d import CylinderIR
 from cbpf.ir.scalar import LiteralIR
+from cbpf.ir.sheet_metal import SheetBaseIR, SheetRuleIR
 from cbpf.ir.sketch import Circle2DIR, Rectangle2DIR, SketchIR
 from cbpf.shared.diagnostics import ForgeError
-from cbpf.shared.geometry import Plane
+from cbpf.shared.geometry import Edges, Plane
 from cbpf.shared.logging import get_logger
 
 EXAMPLES = Path(__file__).resolve().parents[3] / "examples"
@@ -163,6 +169,123 @@ def test_parameter_executor_without_backend(fails):
         context.session.close()
     assert context.parameter_edit_failed is fails
     _assert_commands(context, exchanges)
+
+
+def test_sheet_executor_binds_rule_and_sketch():
+    """Given: A closed blank and independently scripted rule and sketch results.
+    When: Bind a sheet base without constructing a coordinating backend.
+    Then: Preserve the explicit rule and actual finished sketch identity.
+    """
+    fixture = _fixture("sketch_plate")
+    exchanges = fixture[:2] + [
+        _exchange(2, "sheet.rules", {}, {"rules": []}),
+        _exchange(
+            3,
+            "sheet.manage_rules",
+            {
+                "name": "Rule",
+                "thickness": 2,
+                "bend_radius": 2,
+                "k_factor": 0.5,
+                "active": True,
+            },
+            {
+                "rule": {"name": "Rule"},
+                "values": {"thickness": 2, "bend_radius": 2, "k_factor": 0.5},
+                "errors": [],
+            },
+        ),
+        fixture[2],
+        fixture[3],
+        _exchange(6, "sketch.finish", {}, {"sketch": 71, "profiles": 1}),
+    ]
+    for identity, exchange in enumerate(exchanges[2:], start=2):
+        exchange["request"]["id"] = identity
+        exchange["response"]["id"] = identity
+    context = _context(exchanges)
+    executor = SheetMetalExecutor(context, SketchExecutor(context, SketchTranslator()))
+    blank = SketchIR("Plate", Plane.XY, (Rectangle2DIR(60, 40),))
+    sheet = ShapeIR(SheetBaseIR(blank, SheetRuleIR("Rule", 2, 2)), name="Sheet")
+    (step,) = ShapeTranslator().translate(ModelIR((sheet,)))
+    assert step.sheet is not None
+    try:
+        command, identity = executor.bind_base(step.sheet, step.command, None)
+    finally:
+        context.session.close()
+    assert identity == 71
+    assert command.to_dict() == {
+        "command": "sheet.flange",
+        "params": {"type": "base", "sketch": 71, "rule": "Rule", "body_name": "Sheet"},
+    }
+    assert [command.to_dict() for command in context.commands] == [
+        item["request"]["params"]["arguments"] for item in exchanges[3:]
+    ]
+
+
+def test_topology_executor_stages_and_resets_generated_faces():
+    """Given: An operation demanded by a subsequent edge selector.
+    When: Observe the native before and after faces and commit that evidence.
+    Then: Bind only the generated boundary and discard evidence in a new scope.
+    """
+    before = [{"name": "F1:top", "exact": True}]
+    after = before + [{"name": "F7:side", "exact": True}]
+    exchanges = _fixture()[:2] + [
+        _exchange(2, "model.faces", {"body": "Body"}, {"faces": before}),
+        _exchange(3, "model.faces", {"body": "Body"}, {"faces": after}),
+        _exchange(
+            4,
+            "model.edges",
+            {"body": "Body"},
+            {"edges": [{"index": 5, "name": "F1:top|F7:side"}]},
+        ),
+        _exchange(5, "model.faces", {"body": "Body"}, {"faces": after}),
+    ]
+    context = _context(exchanges)
+    executor = TopologyExecutor(context)
+    source = PlannedCommand(BoxCommand(10, 10, 10, (0, 0, 0), "Body"))
+    modifier = EdgeModifierCommand(1, Edges.from_operation("cut"), body="Body")
+    consumer = PlannedCommand(
+        modifier,
+        target=0,
+        named_groups=((),),
+        operation_sources=(0,),
+        face_pairs=(None,),
+    )
+    try:
+        executor.begin([source, consumer])
+        assert executor.before_operation(1, "Body") is None
+        observed = executor.before_operation(0, "Body")
+        assert observed == before
+        observation = executor.observe_transition(
+            source, "Body", {"feature": 7}, None, observed
+        )
+        assert observation.generated == frozenset({"F7:side"})
+        executor.commit(0, observation)
+        assert executor.bind_edges(consumer, modifier, "Body").references == (5,)
+        executor.begin([source])
+        assert executor.before_operation(0, "Body") is None
+    finally:
+        context.session.close()
+    assert context.commands == ()
+
+
+def _exchange(identity, command, params, response):
+    return {
+        "request": {
+            "jsonrpc": "2.0",
+            "id": identity,
+            "method": "tools/call",
+            "params": {
+                "name": "execute",
+                "arguments": {"command": command, "params": params},
+            },
+        },
+        "response": {
+            "jsonrpc": "2.0",
+            "id": identity,
+            "result": {"content": [{"type": "text", "text": json.dumps(response)}]},
+        },
+    }
 
 
 def _fixture(case=""):

@@ -571,7 +571,7 @@ class SolidCraftBackend(Backend):
             bodies, sketches, features = solids.execute(ModelIR((sketch.plane.owner,)))
             if len(bodies) != 1:
                 raise self._invalid("Expected one native support body.")
-            face = solids.resolve_face(sketch.plane, bodies[0])
+            face = solids.topology.resolve_face(sketch.plane, bodies[0])
         identity, _, _, _ = executor.create(sketch, face)
         return Design(
             execution_id,

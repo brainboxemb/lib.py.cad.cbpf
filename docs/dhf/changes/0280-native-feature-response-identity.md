@@ -61,3 +61,13 @@ Ordered work packages:
 S118 is not complete merely because one native optimization passes.
 No change to the public API, neutral IR or accepted S117. Do not mark the
 PR ready or merge until executor boundaries are implemented and qualified.
+
+## Executor checkpoints
+
+- Four execution owners and explicit context qualified on head e2460b8,
+  run 47837872916: 1542 unit, 95 integration, 512 primary native and all
+  other qualification layers passed. No public API change.
+- Next candidate additionally separates sheet-metal operations and demanded
+  topology/provenance from the solid loop, with direct scripted executor
+  tests. Retain the same observation and mutation order and requalify this
+  combined candidate before promotion.

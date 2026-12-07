@@ -5,10 +5,8 @@ from __future__ import annotations
 import math
 from collections.abc import Set
 from dataclasses import replace
-from typing import Any
 
 from cbpf.backend.core.execution import BodyExecution
-from cbpf.backend.solidcraft.commands import CombineCommand
 from cbpf.backend.solidcraft.commands.align import AlignCommand
 from cbpf.backend.solidcraft.commands.edge_modifier import EdgeModifierCommand
 from cbpf.backend.solidcraft.commands.extrude import ExtrudeCommand
@@ -19,63 +17,33 @@ from cbpf.backend.solidcraft.commands.naming import RenameBodyCommand
 from cbpf.backend.solidcraft.commands.pattern import PatternCommand
 from cbpf.backend.solidcraft.commands.plastic import PlasticCommand
 from cbpf.backend.solidcraft.commands.revolve import RevolveCommand
-from cbpf.backend.solidcraft.commands.sheet_metal import (
-    SheetFlangeCommand,
-    SheetFoldCommand,
-    SheetPathFlangeCommand,
-    SheetPerforateCommand,
-)
+from cbpf.backend.solidcraft.commands.sheet_metal import SheetPerforateCommand
 from cbpf.backend.solidcraft.commands.shell import ShellCommand
-from cbpf.backend.solidcraft.configuration import (
-    ConfigurationCommand,
-    record_suppressed_extrusion,
-)
-from cbpf.backend.solidcraft.edges import (
-    generated_faces,
-    observe_join_inputs,
-    select_edges,
-    select_operation_edges,
-    select_provenance_edges,
-    validate_join_result,
-)
+from cbpf.backend.solidcraft.configuration import ConfigurationCommand
 from cbpf.backend.solidcraft.executors.context import (
     ExecutionContext,
     invalid_response,
     native_payload,
 )
+from cbpf.backend.solidcraft.executors.sheet_metal import SheetMetalExecutor
 from cbpf.backend.solidcraft.executors.sketch import SketchExecutor
-from cbpf.backend.solidcraft.faces import NativeFace, select_face, shell_descendants
+from cbpf.backend.solidcraft.executors.topology import TopologyExecutor
+from cbpf.backend.solidcraft.faces import shell_descendants
 from cbpf.backend.solidcraft.hole_entry import entry_rays, validate_entry
-from cbpf.backend.solidcraft.named_edges import (
-    NamedPick,
-    ObservedPick,
-    bind_named_edges,
-    observe_named_edges,
-    profile_faces,
-)
 from cbpf.backend.solidcraft.presentation import apply_presentation
 from cbpf.backend.solidcraft.results import (
-    allocate_component_sheet_rule,
     feature_identity,
     has_direct_cut_feature_result,
-    validate_new_sheet_rule,
-    validate_sheet_perforation,
-    validate_sheet_rule,
     validate_transition,
     verify_body_owner,
 )
-from cbpf.backend.solidcraft.shell_faces import (
-    ShellFaceNames,
-    observe_shell_faces,
-    shell_face_name,
-)
-from cbpf.backend.solidcraft.translators import JoinEdgePlan, ShapeTranslator
+from cbpf.backend.solidcraft.shell_faces import shell_face_name
+from cbpf.backend.solidcraft.translators import ShapeTranslator
 from cbpf.ir.component import ComponentIR
 from cbpf.ir.configuration import SuppressionSwitchIR
 from cbpf.ir.model import ModelIR
 from cbpf.ir.shape import Face
 from cbpf.shared.diagnostics import ForgeError
-from cbpf.shared.geometry.faces import CARDINAL_FACES
 
 
 class SolidExecutor:
@@ -91,7 +59,8 @@ class SolidExecutor:
         self._context = context
         self._shape_translator = translator
         self._sketches = sketches
-        self._shell_faces: dict[int, ShellFaceNames] = {}
+        self._sheets = SheetMetalExecutor(context, sketches)
+        self.topology = TopologyExecutor(context)
 
     def execute(
         self,
@@ -107,45 +76,13 @@ class SolidExecutor:
         plan, roots = self._shape_translator.plan_model(
             model, owner=owner, switch=switch
         )
-        self._shell_faces.clear()
         if self._context.component_feature_names is not None:
             self._context.component_feature_names.clear()
         execution: BodyExecution[str, str] = BodyExecution()
         sketches: list[int] = []
         features: list[int] = []
         suppressed_features: list[int] = []
-        required: dict[int, tuple[NamedPick, ...]] = {}
-        named_observed: dict[int, dict[NamedPick, ObservedPick]] = {}
-        operation_required = {
-            source
-            for step in plan
-            for source in step.operation_sources
-            if source is not None
-        }
-        operation_required.update(
-            operand
-            for step in plan
-            for pair in step.face_pairs
-            if pair is not None
-            for operand in pair
-            if isinstance(operand, int)
-        )
-        operation_faces: dict[int, frozenset[str]] = {}
-        join_required: dict[int, list[JoinEdgePlan]] = {}
-        join_observed: dict[JoinEdgePlan, tuple[str, str | None]] = {}
-        for step in plan:
-            for request in step.join_edges:
-                if request is not None:
-                    for join in request.joins:
-                        requests = join_required.setdefault(join, [])
-                        if request not in requests:
-                            requests.append(request)
-        for step in plan:
-            if step.named_source is not None:
-                current = required.get(step.named_source, ())
-                required[step.named_source] = tuple(
-                    dict.fromkeys((*current, *step.named_picks))
-                )
+        self.topology.begin(plan)
         for index, step in enumerate(plan):
             source_bindings: dict[str, str] = {}
             source_sketch: int | None = None
@@ -158,35 +95,7 @@ class SolidExecutor:
                     command,
                     name=self._available_body_name(command.name, target, live),
                 )
-            join_requests = join_required.get(index, [])
-            if join_requests:
-                if (
-                    not isinstance(command, CombineCommand)
-                    or command.operation != "join"
-                    or target is None
-                    or tool is None
-                ):
-                    raise invalid_response("Missing independent join operands.")
-                target_faces = native_payload(
-                    session.call(
-                        "execute",
-                        {"command": "model.faces", "params": {"body": target}},
-                    )
-                )["faces"]
-                tool_faces = native_payload(
-                    session.call(
-                        "execute", {"command": "model.faces", "params": {"body": tool}}
-                    )
-                )["faces"]
-                for request in join_requests:
-                    join_observed[request] = observe_join_inputs(
-                        target_faces,
-                        tool_faces,
-                        request.faces[0],
-                        request.faces[1],
-                        join_observed.get(request),
-                        select_tool=index == request.join,
-                    )
+            join_required = self.topology.prepare_join(index, command, target, tool)
             if step.attachment is not None:
                 if not isinstance(command, AlignCommand) or target is None:
                     raise invalid_response("Expected one native attachment.")
@@ -195,8 +104,8 @@ class SolidExecutor:
                     raise invalid_response(
                         "Expected a distinct live attachment support."
                     )
-                child_face = self.resolve_face(step.attachment.child_face, target)
-                support_face = self.resolve_face(step.attachment.target_face, support)
+                child_face = self.topology.resolve_face(step.attachment.child_face, target)
+                support_face = self.topology.resolve_face(step.attachment.target_face, support)
                 if (
                     not child_face.exact
                     or not support_face.exact
@@ -218,7 +127,7 @@ class SolidExecutor:
             if step.hole_face is not None:
                 if not isinstance(command, HoleCommand) or target is None:
                     raise invalid_response("Expected one attached native hole.")
-                hole_support = self.resolve_face(step.hole_face, target)
+                hole_support = self.topology.resolve_face(step.hole_face, target)
                 sketch_id, point = self._sketches.create_hole_point(
                     hole_support, command, f"HolePoint{index + 1}"
                 )
@@ -229,56 +138,15 @@ class SolidExecutor:
                     raise invalid_response("Missing absolute hole receiver.")
                 self._validate_hole_entry(target, command)
             if step.sheet is not None:
-                if not isinstance(command, SheetFlangeCommand):
-                    raise invalid_response("Expected a sheet flange command.")
-                rule = step.sheet.rule
-                existing = native_payload(
-                    session.call("execute", {"command": "sheet.rules", "params": {}})
-                )
-                if native_owner is not None:
-                    rule = allocate_component_sheet_rule(rule, existing, native_owner)
-                    command = replace(command, rule=rule.name)
-                validate_new_sheet_rule(rule, existing)
-                self._context.record(rule)
-                response = native_payload(session.call("execute", rule.to_dict()))
-                validate_sheet_rule(rule, response)
-                chain = step.sheet.sketch.open_chain
-                sketch_id, boundaries, _, _ = self._sketches.create(
-                    step.sheet.sketch, require_single_profile=chain is None
+                command, sketch_id = self._sheets.bind_base(
+                    step.sheet, command, native_owner
                 )
                 sketches.append(sketch_id)
-                sheet_curves: tuple[str, ...] = ()
-                if chain is not None:
-                    if len(boundaries) != 1 or len(boundaries[0]) != len(
-                        chain.segments
-                    ):
-                        raise invalid_response("Invalid observed open chain.")
-                    sheet_curves = boundaries[0]
-                command = command.bind_sketch(sketch_id, sheet_curves)
             if step.sheet_continuation_sketch is not None:
-                sketch = step.sheet_continuation_sketch
-                if (
-                    not isinstance(command, (SheetFoldCommand, SheetPathFlangeCommand))
-                    or target is None
-                    or sketch.open_chain is None
-                ):
-                    raise invalid_response("Expected one observed sheet continuation.")
-                sketch_id, boundaries, _, _ = self._sketches.create(sketch)
-                if len(boundaries) != 1 or len(boundaries[0]) != len(
-                    sketch.open_chain.segments
-                ):
-                    raise invalid_response(
-                        "Invalid observed sheet continuation curves."
-                    )
+                command, sketch_id = self._sheets.bind_continuation(
+                    step.sheet_continuation_sketch, command, target
+                )
                 sketches.append(sketch_id)
-                if isinstance(command, SheetFoldCommand):
-                    if len(boundaries[0]) != 1:
-                        raise invalid_response(
-                            "Expected one observed straight fold curve."
-                        )
-                    command = command.bind_sketch(sketch_id, boundaries[0][0])
-                else:
-                    command = command.bind_sketch(sketch_id, boundaries[0])
             if step.extrusion is not None:
                 if not isinstance(command, ExtrudeCommand):
                     raise invalid_response("Expected an extrusion command.")
@@ -287,12 +155,12 @@ class SolidExecutor:
                 if isinstance(sketch.plane, Face):
                     if target is None:
                         raise invalid_response("Missing observed face support body.")
-                    face = self.resolve_face(sketch.plane, target)
+                    face = self.topology.resolve_face(sketch.plane, target)
                 datum = step.extrusion.datum
                 if datum is not None and datum.support is not None:
                     if target is None:
                         raise invalid_response("Missing observed datum support body.")
-                    datum_face = self.resolve_face(datum.support, target)
+                    datum_face = self.topology.resolve_face(datum.support, target)
                     datum.validate_support(datum_face)
                     if datum.attach_face:
                         face = datum_face
@@ -300,7 +168,7 @@ class SolidExecutor:
                     sketch,
                     face,
                     step.extrusion.pattern_selection,
-                    source_bindings if index in required else None,
+                    source_bindings if self.topology.requires_named_source(index) else None,
                     datum=datum,
                 )
                 source_sketch = sketch_id
@@ -346,187 +214,31 @@ class SolidExecutor:
                 isinstance(command, EdgeModifierCommand)
                 and command.selection.kind != "points"
             ):
-                edges = native_payload(
-                    session.call(
-                        "execute",
-                        {"command": "model.edges", "params": {"body": target}},
-                    )
-                )
-                faces = native_payload(
-                    session.call(
-                        "execute",
-                        {"command": "model.faces", "params": {"body": target}},
-                    )
-                )
-                selected_edges: list[int] = []
-                for member, picks, operation, pair, join_edge in zip(
-                    command.selection.constituents(),
-                    step.named_groups,
-                    step.operation_sources,
-                    step.face_pairs,
-                    step.join_edges or (None,) * len(step.named_groups),
-                    strict=True,
-                ):
-                    if join_edge is not None:
-                        joined = validate_join_result(
-                            join_observed[join_edge], edges["edges"], faces["faces"]
-                        )
-                        if joined is None:
-                            raise invalid_response("Missing observed join edge.")
-                        indices: tuple[int, ...] = (joined,)
-                    elif member.kind == "pair" and any(
-                        face not in CARDINAL_FACES for face in member.faces
-                    ):
-                        if target is None or step.edge_owner is None:
-                            raise invalid_response("Missing shell edge receiver.")
-                        selected_names: list[str] = []
-                        for selector in member.faces:
-                            face = self._select_face(
-                                Face(step.edge_owner, selector), target, faces
-                            )
-                            if not face.exact or face.name is None:
-                                raise invalid_response("Expected an exact shell face.")
-                            selected_names.append(face.name)
-                        indices = select_provenance_edges(
-                            frozenset((selected_names[0],)),
-                            frozenset((selected_names[1],)),
-                            edges["edges"],
-                            faces["faces"],
-                        )
-                        if len(indices) != 1:
-                            raise invalid_response("Expected one exact shell edge.")
-                    elif pair is not None:
-                        profile_observations = (
-                            named_observed[step.named_source]
-                            if step.named_source is not None
-                            else {}
-                        )
-                        first, second = (
-                            operation_faces[operand]
-                            if isinstance(operand, int)
-                            else profile_faces(operand, profile_observations)
-                            for operand in pair
-                        )
-                        indices = select_provenance_edges(
-                            first, second, edges["edges"], faces["faces"]
-                        )
-                    elif operation is not None:
-                        indices = select_operation_edges(
-                            member,
-                            operation_faces[operation],
-                            edges["edges"],
-                            faces["faces"],
-                        )
-                    elif picks:
-                        assert step.named_source is not None
-                        indices = bind_named_edges(
-                            picks,
-                            named_observed[step.named_source],
-                            edges["edges"],
-                            faces["faces"],
-                            step.named_transforms,
-                        )
-                    else:
-                        indices = select_edges(member, edges["edges"], faces["faces"])
-                    selected_edges.extend(indices)
-                command = command.bind_edges(tuple(dict.fromkeys(selected_edges)))
+                command = self.topology.bind_edges(step, command, target)
             shell_before = None
             if isinstance(command, ShellCommand):
-                if target is None:
-                    raise invalid_response("Missing shell target.")
-                response = native_payload(
-                    session.call(
-                        "execute",
-                        {"command": "model.faces", "params": {"body": target}},
-                    )
-                )
-                openings = [
-                    select_face(reference, target, response)
-                    for reference in command.openings
-                ]
-                names: list[str] = []
-                for opening in openings:
-                    if not opening.exact or not opening.name:
-                        raise invalid_response(
-                            "Shell requires exact native face names."
-                        )
-                    names.append(opening.name)
-                command = command.bind_faces(tuple(names))
-                shell_before = response
+                command, shell_before = self.topology.bind_shell(command, target)
             if isinstance(command, EdgeModifierCommand) and command.name is not None:
                 command = replace(
                     command, name=self._context.physical_feature_name(command.name)
                 )
-            before_faces = None
-            if index in operation_required:
-                before_faces = native_payload(
-                    session.call(
-                        "execute",
-                        {"command": "model.faces", "params": {"body": target}},
-                    )
-                )["faces"]
+            before_faces = self.topology.before_operation(index, target)
             perforation_before = None
             if isinstance(command, SheetPerforateCommand):
-                if target is None:
-                    raise invalid_response("Missing perforation target.")
-                perforation_before = native_payload(
-                    session.call(
-                        "execute",
-                        {
-                            "command": "sheet.flat_pattern",
-                            "params": {"body": target, "summary": True},
-                        },
-                    )
-                )
+                perforation_before = self._sheets.observe_flat_pattern(target)
             suppressed_transition = None
             if step.initially_suppressed:
-                if not step.sheet_receiver or not isinstance(command, ExtrudeCommand):
-                    raise invalid_response("Expected an optional direct sheet cut.")
-                optional_name = self._context.physical_feature_name(
-                    f"CBPF Optional Cut {command.sketch}"
-                )
-                response, suppressed_transition = record_suppressed_extrusion(
-                    command, optional_name, self._context.execute, self._context.measure
+                response, suppressed_transition = self._sheets.execute_suppressed(
+                    command, step.sheet_receiver
                 )
             else:
-                self._context.record(command)
-                response = native_payload(session.call("execute", command.to_dict()))
-            shell_observation: tuple[int, ShellFaceNames] | None = None
-            generated_observation: frozenset[str] | None = None
+                response = self._context.execute(command)
             named_binding: tuple[int, str] | None = None
             configuration_key: int | None = None
             operation_features: list[int] = []
-            if step.shell is not None and shell_before is not None:
-                identity = feature_identity(
-                    response, "Missing native shell feature identity."
-                )
-                if target is None:
-                    raise invalid_response("Missing native shell feature identity.")
-                shell_after = native_payload(
-                    session.call(
-                        "execute",
-                        {"command": "model.faces", "params": {"body": target}},
-                    )
-                )
-                shell_observation = (
-                    id(step.shell),
-                    observe_shell_faces(
-                        step.shell, target, shell_before, shell_after, identity
-                    ),
-                )
-            if before_faces is not None:
-                identity = feature_identity(
-                    response, "Missing named native operation identity."
-                )
-                after_faces = native_payload(
-                    session.call(
-                        "execute",
-                        {"command": "model.faces", "params": {"body": target}},
-                    )
-                )["faces"]
-                generated_observation = generated_faces(
-                    before_faces, after_faces, identity
-                )
+            topology_observation = self.topology.observe_transition(
+                step, target, response, shell_before, before_faces
+            )
             if (
                 step.named_feature is not None
                 or step.pattern_source
@@ -601,49 +313,18 @@ class SolidExecutor:
                 native_owner=native_owner,
                 dependent=dependent,
                 named_feature=step.named_feature is not None,
-                join_required=bool(join_requests),
+                join_required=join_required,
                 sheet_history=step.sheet_receiver,
             )
             identities = transition.identities
             if isinstance(command, SheetPerforateCommand):
-                if perforation_before is None or transition.feature is None:
-                    raise invalid_response("Missing perforation transition evidence.")
-                perforation_after = native_payload(
-                    session.call(
-                        "execute",
-                        {
-                            "command": "sheet.flat_pattern",
-                            "params": {"body": target, "summary": True},
-                        },
-                    )
-                )
-                validate_sheet_perforation(
-                    command, transition.feature, perforation_before, perforation_after
+                self._sheets.verify_perforation(
+                    command, transition.feature, perforation_before, target
                 )
             if transition.owner_check is not None:
                 assert native_owner is not None
                 self._verify_native_body_owner(native_owner, transition.owner_check)
-            if join_requests:
-                current_faces = native_payload(
-                    session.call(
-                        "execute",
-                        {"command": "model.faces", "params": {"body": target}},
-                    )
-                )["faces"]
-                current_edges: list[dict[str, Any]] = []
-                if any(
-                    join_observed[request][1] is not None for request in join_requests
-                ):
-                    current_edges = native_payload(
-                        session.call(
-                            "execute",
-                            {"command": "model.edges", "params": {"body": target}},
-                        )
-                    )["edges"]
-                for request in join_requests:
-                    validate_join_result(
-                        join_observed[request], current_edges, current_faces
-                    )
+            self.topology.verify_join(index, target)
             if transition.feature is not None:
                 operation_features.append(transition.feature)
             execution.record(
@@ -651,11 +332,7 @@ class SolidExecutor:
                 consumed=transition.consumed,
                 feature=None if named_binding is None else named_binding[1],
             )
-            if shell_observation is not None:
-                shell_id, shell_names = shell_observation
-                self._shell_faces[shell_id] = shell_names
-            if generated_observation is not None:
-                operation_faces[index] = generated_observation
+            self.topology.commit(index, topology_observation)
             if named_binding is not None:
                 if step.feature_suppressed:
                     suppressed_features.append(named_binding[0])
@@ -672,36 +349,9 @@ class SolidExecutor:
                     step.material,
                     step.appearance,
                 )
-            if index in required:
-                if source_sketch is None or len(identities) != 1:
-                    raise invalid_response("Missing named extrusion source identity.")
-                name = identities[0]
-                sketch_data = native_payload(
-                    session.call(
-                        "execute",
-                        {
-                            "command": "sketch.inspect",
-                            "params": {"sketch": source_sketch},
-                        },
-                    )
-                )
-                edge_data = native_payload(
-                    session.call(
-                        "execute", {"command": "model.edges", "params": {"body": name}}
-                    )
-                )
-                face_data = native_payload(
-                    session.call(
-                        "execute", {"command": "model.faces", "params": {"body": name}}
-                    )
-                )
-                named_observed[index] = observe_named_edges(
-                    required[index],
-                    source_bindings,
-                    sketch_data,
-                    edge_data["edges"],
-                    face_data["faces"],
-                )
+            self.topology.observe_named(
+                index, source_sketch, source_bindings, identities
+            )
         bodies = execution.final(tuple(roots))
         if native_owner is not None and any(step.sheet is not None for step in plan):
             for body in bodies:
@@ -725,26 +375,6 @@ class SolidExecutor:
                 )
         return bodies, tuple(sketches), tuple(features)
 
-    def resolve_face(self, reference: Face, body: str) -> NativeFace:
-        """Resolve a face on an already observed, live owner-local body."""
-        response = native_payload(
-            self._context.session.call(
-                "execute", {"command": "model.faces", "params": {"body": body}}
-            )
-        )
-        return self._select_face(reference, body, response)
-
-    def _select_face(
-        self, reference: Face, body: str, response: dict[str, Any]
-    ) -> NativeFace:
-        """Reuse the current native topology when binding a face pair."""
-        name = (
-            None
-            if reference.selector in CARDINAL_FACES
-            else shell_face_name(reference, self._shell_faces)
-        )
-        return select_face(reference, body, response, exact_name=name)
-
     def _bind_plastic_floor(
         self, reference: Face, body: str, command: PlasticCommand
     ) -> PlasticCommand:
@@ -755,7 +385,7 @@ class SolidExecutor:
                 "execute", {"command": "model.faces", "params": {"body": body}}
             )
         )
-        name = shell_face_name(reference, self._shell_faces)
+        name = shell_face_name(reference, self.topology.shell_faces)
         candidates = shell_descendants(reference, body, topology, name)
         height = candidates[0].point[2]
         if any(
