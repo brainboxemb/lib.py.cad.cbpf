@@ -3,6 +3,7 @@ name: Pages
 on:
   pull_request:
     branches: [main, dev]
+    types: [opened, synchronize, reopened, ready_for_review]
     paths:
       - "site/**"
       - "modules/pages/**"
@@ -22,6 +23,10 @@ on:
 
 permissions:
   contents: read
+
+# Enable only after the history index bootstrap and trusted-main migration.
+env:
+  CURRENT_ONLY: ${{ github.event_name == 'workflow_dispatch' && inputs.lane != 'test' && vars.CBPF_INDEPENDENT_HISTORY == 'true' }}
 
 concurrency:
   group: pages-${{ github.event_name == 'pull_request' && github.ref || inputs.lane }}
@@ -50,8 +55,8 @@ jobs:
           extended: true
       - name: Install only documentation and Pages dependencies
         run: python -m pip install ./modules/{common,verification,documentation,archive,pages}
-      - name: Verify exact and stale developer evidence rendering (no CAD)
-        run: python -m pytest -q modules/pages/tests/test_developer_evidence_render.py
+      - name: Verify exact and stale reader evidence rendering (no CAD)
+        run: python -m pytest -q modules/pages/tests/test_developer_evidence_render.py modules/pages/tests/test_examples_render.py
       - name: Build current templates from source only (no history or CAD)
         shell: bash
         run: |
@@ -127,9 +132,12 @@ jobs:
       - name: Fetch exact preview inputs
         env:
           PYTHONPATH: modules/pages/src
-        run: python -m forge_dev_tools.pages.prepare_checkout --repo .
+        run: python -m forge_dev_tools.pages.prepare_checkout --repo . --current-only
       - uses: ./.github/actions/render-pages
+        with:
+          current-only: "true"
       - name: Verify actual lane-local rendering
+        if: "!github.event.pull_request.draft"
         shell: bash
         run: |
           set -euo pipefail
@@ -153,8 +161,6 @@ jobs:
                   name = "dev" if lane == "dev" else "pr"
                   shutil.copytree(root / "content" / name, content / name)
               if lane != "test":
-                  shutil.copytree(root / "history-content" / lane,
-                                  projection / "history-content" / lane)
                   for name in (f"forge/modeling/{lane}.json", f"forge/developer/{lane}.json"):
                       source = root / "data" / name
                       if source.is_file():
@@ -165,13 +171,59 @@ jobs:
           for lane in main dev test; do
             python -m forge_dev_tools.pages.site_build --site site \
               --projection "build/lane-proofs/$lane/projection" \
-              --build "build/lane-proofs/$lane/render" --lane "$lane"
+              --build "build/lane-proofs/$lane/render" --lane "$lane" --current-only
           done
+      - name: Extract the exact native preview for browser review
+        run: |
+          python site/tests/workspace_preview_fixture.py build/site/public \
+            build/workspace-preview-fixture "$GITHUB_REPOSITORY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: workspace-preview-fixture
+          path: build/workspace-preview-fixture/
+          if-no-files-found: error
       - uses: actions/upload-artifact@v4
         with:
           name: pages-preview
           path: build/site/public/
           include-hidden-files: true
+          if-no-files-found: error
+
+  verify-workspace-browser:
+    if: github.event_name == 'pull_request'
+    needs: render-preview
+    # Playwright 1.56 supports Ubuntu 24.04, not ubuntu-latest 26.04.
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          fetch-tags: false
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/download-artifact@v4
+        with:
+          name: pages-preview
+          path: build/site/public
+      - uses: actions/download-artifact@v4
+        with:
+          name: workspace-preview-fixture
+          path: build/workspace-preview-fixture
+      - name: Check actual rendered workspace in Chromium (no CAD)
+        run: |
+          python -m pip install playwright==1.56.0
+          python -m playwright install --with-deps chromium
+          python site/tests/workspace_browser.py build/site/public \
+            build/workspace-browser build/workspace-preview-fixture
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: workspace-browser-review
+          path: build/workspace-browser/
 
   generate-documents:
     if: github.event_name == 'workflow_dispatch' && github.ref_name == 'main' && inputs.lane != 'test'
@@ -195,9 +247,11 @@ jobs:
           LANE: ${{ inputs.lane }}
         run: |
           set -euo pipefail
-          python -m forge_dev_tools.pages.prepare_checkout --repo . --lane "$LANE"
+          scope=()
+          if [[ "$CURRENT_ONLY" == true ]]; then scope=(--current-only); fi
+          python -m forge_dev_tools.pages.prepare_checkout --repo . --lane "$LANE" "${scope[@]}"
           python -m forge_dev_tools.pages.doc_projection --root . --out build/projection \
-            --repository "$GITHUB_REPOSITORY" --lane "$LANE" --independent
+            --repository "$GITHUB_REPOSITORY" --lane "$LANE" --independent "${scope[@]}"
       - uses: actions/upload-artifact@v4
         with:
           name: lane-documents
@@ -235,9 +289,11 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          scope=()
+          if [[ "$CURRENT_ONLY" == true ]]; then scope=(--current-only); fi
           result="$(python -m forge_dev_tools.pages.doc_publish --root . \
             --repository "$GITHUB_REPOSITORY" --lane "$LANE" \
-            --projection "$RUNNER_TEMP/lane-documents")"
+            --projection "$RUNNER_TEMP/lane-documents" "${scope[@]}")"
           for name in source_sha doc_sha; do
             sha="$(jq -er --arg key "$name" '.[$key]' <<< "$result")"
             [[ "$sha" =~ ^[0-9a-f]{40}$ ]]
@@ -252,6 +308,7 @@ jobs:
       contents: read
     outputs:
       expected-refs: ${{ steps.render.outputs.expected-refs }}
+      scope: ${{ steps.render.outputs.scope }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -281,12 +338,19 @@ jobs:
           set -euo pipefail
           args=()
           if [[ -n "$DOC_SHA" ]]; then args=(--doc-sha "$DOC_SHA"); fi
+          scope=()
+          render_scope=full
+          if [[ "$CURRENT_ONLY" == true ]]; then
+            scope=(--current-only)
+            render_scope=current
+          fi
+          echo "scope=$render_scope" >> "$GITHUB_OUTPUT"
           refs="$(python -m forge_dev_tools.pages.doc_compose --root . \
             --out build/projection --repository "$GITHUB_REPOSITORY" \
-            --lane "$LANE" "${args[@]}")"
+            --lane "$LANE" "${args[@]}" "${scope[@]}")"
           echo "expected-refs=$refs" >> "$GITHUB_OUTPUT"
           python -m forge_dev_tools.pages.site_build --site site \
-            --projection build/projection --build build/lane --lane "$LANE"
+            --projection build/projection --build build/lane --lane "$LANE" "${scope[@]}"
       - uses: actions/upload-artifact@v4
         with:
           name: lane-site
@@ -296,7 +360,9 @@ jobs:
 
   publish-lane:
     needs: [verify-publisher, render-lane]
-    if: github.event_name == 'workflow_dispatch' && github.ref_name == 'main'
+    # Test rendering deliberately skips document-generation ancestors.
+    # Bypass the implicit transitive success() gate, not our direct checks.
+    if: always() && github.event_name == 'workflow_dispatch' && github.ref_name == 'main' && needs.verify-publisher.result == 'success' && needs.render-lane.result == 'success'
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -319,12 +385,30 @@ jobs:
           PYTHONPATH: modules/pages/src
           LANE: ${{ inputs.lane }}
           EXPECTED_REFS: ${{ needs.render-lane.outputs.expected-refs }}
+          RENDER_SCOPE: ${{ needs.render-lane.outputs.scope }}
         shell: bash
         run: |
           set -euo pipefail
           test -n "$EXPECTED_REFS"
+          scope=()
+          case "$RENDER_SCOPE" in
+            current)
+              [[ "$LANE" != test && "$CURRENT_ONLY" == true ]]
+              test ! -e "$RUNNER_TEMP/lane-site/history"
+              test ! -e "$RUNNER_TEMP/lane-site/steps"
+              scope=(--current-only)
+              ;;
+            full)
+              [[ "$CURRENT_ONLY" != true ]]
+              if [[ "$LANE" != test ]]; then
+                test -f "$RUNNER_TEMP/lane-site/history/index.html"
+                test -f "$RUNNER_TEMP/lane-site/steps/index.html"
+              fi
+              ;;
+            *) echo "::error::Missing or invalid render scope"; exit 1 ;;
+          esac
           python -m forge_dev_tools.pages.publish --repo . --site "$RUNNER_TEMP/lane-site" \
-            --lane "$LANE" --expected-refs-json "$EXPECTED_REFS"
+            --lane "$LANE" --expected-refs-json "$EXPECTED_REFS" "${scope[@]}"
       - name: Request Pages hosting refresh if enabled
         env:
           GH_TOKEN: ${{ github.token }}

@@ -26,15 +26,14 @@ def main() -> None:
     parser.add_argument("--projection", type=Path)
     args = parser.parse_args()
     if args.lane:
-        if args.projection is None or args.repo or args.current_only:
-            parser.error(
-                "--lane requires --projection, without --repo or --current-only"
-            )
+        if args.projection is None or args.repo:
+            parser.error("--lane requires --projection, without --repo")
         render_lane(
             args.site.resolve(),
             args.projection.resolve(),
             args.build.resolve(),
             args.lane,
+            current_only=args.current_only,
         )
         return
     if args.projection is not None:
@@ -103,10 +102,17 @@ def render(
     audit(output, urlsplit(base).path)
 
 
-def render_lane(site: Path, projection: Path, build: Path, lane: str) -> None:
-    """Render one complete site with lane-local URLs, assets, search and history."""
+def render_lane(
+    site: Path,
+    projection: Path,
+    build: Path,
+    lane: str,
+    *,
+    current_only: bool = False,
+) -> None:
+    """Render lane-local current pages and, by default, history."""
     from forge_dev_tools.pages.chapter_audit import audit_chapters
-    from forge_dev_tools.pages.reader_audit import audit_readers
+    from forge_dev_tools.pages.reader_audit import audit_navigation, audit_readers
 
     if lane not in {"main", "dev", "test"}:
         raise ValueError("Unknown render lane")
@@ -137,10 +143,10 @@ def render_lane(site: Path, projection: Path, build: Path, lane: str) -> None:
     )
     project = _stage(site, build / "projects/current", "current")
     _stage_current_inputs(project, content, data)
-    base = _lane_configuration(project, lane)
+    base = _lane_configuration(project, lane, content)
     output = build / "public"
     _hugo(project, content, output, base)
-    if lane != "test":
+    if lane != "test" and not current_only:
         source_history = projection / "history-content" / lane
         if not (source_history / "_index.md").is_file():
             raise ValueError("Missing projected lane history")
@@ -149,7 +155,9 @@ def render_lane(site: Path, projection: Path, build: Path, lane: str) -> None:
         _hugo(history, source_history, output / "history", history_base)
         _require_history_pages(output / "history", source_history)
         _legacy_redirects(output, "history")
+    if lane != "test":
         base_path = urlsplit(base).path
+        audit_navigation(output, base_path, lane)
         audit_chapters(
             data,
             output,
@@ -161,8 +169,8 @@ def render_lane(site: Path, projection: Path, build: Path, lane: str) -> None:
     _audit_independent_lane(output, urlsplit(base).path, lane)
 
 
-def _lane_configuration(project: Path, lane: str) -> str:
-    """Keep global navigation as external links and all resources lane-local."""
+def _lane_configuration(project: Path, lane: str, content: Path) -> str:
+    """Keep lane selection global and documentation destinations lane-local."""
     config = project / "hugo.toml"
     text = config.read_text(encoding="utf-8")
     root = tomllib.loads(text)["baseURL"].rstrip("/") + "/"
@@ -177,6 +185,15 @@ def _lane_configuration(project: Path, lane: str) -> str:
             raise ValueError(f"Missing current navigation entry: {route}")
         text = text.replace(old, f'url = "{target}"')
     text = text.replace('name = "PR preview"', 'name = "Test"')
+    for title, route, page, weight in (
+        ("API Reference", "api", "api/_index.md", -2),
+        ("Cheatsheet", "cheatsheet", "cheatsheet/index.md", -1),
+    ):
+        if (content / page).is_file():
+            text += (
+                f'\n[[menu.main]]\n  name = "{title}"\n'
+                f'  pageRef = "/{route}/"\n  weight = {weight}\n'
+            )
     if lane == "test":
         text = text.replace('home = ["HTML", "RSS", "JSON"]', 'home = ["HTML"]')
         text = text.replace(

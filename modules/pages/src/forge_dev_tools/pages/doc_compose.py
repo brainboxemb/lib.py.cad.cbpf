@@ -34,10 +34,18 @@ def main() -> None:
     parser.add_argument("--repository", required=True)
     parser.add_argument("--lane", choices=LANES)
     parser.add_argument("--doc-sha")
+    parser.add_argument("--current-only", action="store_true")
     args = parser.parse_args()
+    if args.current_only and args.lane not in {"main", "dev"}:
+        parser.error("--current-only requires main or dev lane")
     if args.lane:
         lane_refs = compose_lane(
-            args.root, args.repository, args.lane, args.out, doc_sha=args.doc_sha
+            args.root,
+            args.repository,
+            args.lane,
+            args.out,
+            doc_sha=args.doc_sha,
+            current_only=args.current_only,
         )
         print(json.dumps(lane_refs, sort_keys=True))
         return
@@ -144,6 +152,7 @@ def compose_lane(
     output: Path,
     *,
     doc_sha: str | None = None,
+    current_only: bool = False,
 ) -> dict[str, str]:
     """Read exactly one published projection, with its own freshness boundary."""
     if lane not in LANES or output.exists() or output.is_symlink():
@@ -179,6 +188,10 @@ def compose_lane(
         or not re.fullmatch(r"[a-f0-9]{40}", inputs["renderer"])
     ):
         raise ValueError("Invalid lane projection manifest")
+    if current_only and lane == "test":
+        raise ValueError("Current-only composition requires main or dev")
+    if manifest.get("scope", "full") != ("current" if current_only else "full"):
+        raise ValueError("Documentation projection scope differs")
     if lane == "test":
         owner = manifest.get("owner")
         if not isinstance(owner, dict) or owner.get("status") not in {
@@ -216,7 +229,21 @@ def compose_lane(
         temporary = Path(directory)
         staged = temporary / "projection"
         staged.mkdir()
-        _copy_lane(repo, revision, lane, temporary, staged, independent=True)
+        _copy_lane(
+            repo,
+            revision,
+            lane,
+            temporary,
+            staged,
+            independent=True,
+            current_only=current_only,
+        )
+        if current_only:
+            folder = staged / "content"
+            if lane == "dev":
+                folder /= "dev"
+            if any((folder / route).exists() for route in ("history", "steps")):
+                raise ValueError("Current projection overlaps history")
         if lane == "dev":
             _agent_links(reader, revision, repository, manifest, staged)
         if snapshot_refs(repo, tuple(refs)) != refs:
@@ -318,6 +345,7 @@ def _copy_lane(
     staged: Path,
     *,
     independent: bool = False,
+    current_only: bool = False,
 ) -> None:
     """Archive only published content/data paths, never agent or source trees."""
     roots = set(_git(repo, "ls-tree", "--name-only", revision).splitlines())
@@ -330,6 +358,8 @@ def _copy_lane(
         "agent",
     }:
         raise ValueError(f"Unexpected document root in {lane}")
+    if current_only and "history-content" in roots:
+        raise ValueError("Current projection contains history content")
     selected = sorted(roots & {"content", "history-content", "data"})
     if "content" not in selected:
         raise ValueError(f"Missing document content: {lane}")
