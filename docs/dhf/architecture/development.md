@@ -214,3 +214,17 @@ the current developer context. An absent trace is not reconstructed; use
 the native reproduction command for fresh evidence. Source-only previews
 do not contain observed evidence. A baseline from another revision is not
 a current pass, even when only documentation or tooling changed.
+
+## Scoped native installed fonts (SolidCraft 0.57.0)
+
+The Linux MCP file scope in 0.57.0 can reject an installed font name
+when the font directory is outside the model workspace. A trusted host
+may explicitly set `CBPF_SOLIDCRAFT_ALLOWED_PATHS` to a platform
+path-separated list of native-runtime directories before constructing
+the process connector. These become native `--allow-path` arguments;
+they grant general file access within the supplied roots, not a
+font-only permission. Leave unset by default; grant only deliberately
+approved roots. For the managed, non-root Linux Docker image the
+qualification pin explicitly allows `/usr/share/fonts`. Do not use
+`--allow-any-path` or change the authored font or geometry to hide
+the regression. Embedded/remote connectors own their own policy.
