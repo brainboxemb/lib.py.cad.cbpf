@@ -30,6 +30,8 @@ from cbpf.backend.solidcraft.commands.component import (
     CreateComponentCommand,
     PlaceOccurrenceCommand,
 )
+from cbpf.backend.solidcraft.commands.cone import ConeCommand
+from cbpf.backend.solidcraft.commands.cylinder import CylinderCommand
 from cbpf.backend.solidcraft.commands.edge_modifier import EdgeModifierCommand
 from cbpf.backend.solidcraft.commands.extrude import ExtrudeCommand
 from cbpf.backend.solidcraft.commands.hole import HoleCommand, HolePointCommand
@@ -1433,16 +1435,32 @@ class SolidCraftBackend(Backend):
                 identity = feature_identity(
                     response, "Missing named native feature identity."
                 )
-                observed = self._payload(
-                    session.call(
-                        "execute",
-                        {
-                            "command": "timeline.inspect",
-                            "params": {"feature": identity},
-                        },
+                if (
+                    isinstance(command, (ConeCommand, CylinderCommand))
+                    and command.operation == "cut"
+                    and step.pattern_source
+                    and step.named_feature is None
+                    and step.feature_target is None
+                    and not step.feature_suppressed
+                    and not step.initially_suppressed
+                    and not step.sheet_receiver
+                    and owner is None
+                    and native_owner is None
+                    and configuration_names is None
+                ):
+                    # Native FeatureResult already identifies the created cut.
+                    name = response.get("name")
+                else:
+                    observed = self._payload(
+                        session.call(
+                            "execute",
+                            {
+                                "command": "timeline.inspect",
+                                "params": {"feature": identity},
+                            },
+                        )
                     )
-                )
-                name = observed.get("name")
+                    name = observed.get("name")
                 if not isinstance(name, str) or not name:
                     raise self._invalid("Missing observed feature name.")
                 named_binding = (identity, name)
