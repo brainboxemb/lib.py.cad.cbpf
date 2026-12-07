@@ -205,6 +205,7 @@ to one method only; disclose reset/setup time separately.
 | --- | --- | --- |
 | Direct native placement/measure | component.list or direct pose query; measure; assertions | Identity, transforms, bounds, volume, displayed offset |
 | Complete independent profile/topology | model.faces, model.edges; analytic assertions | Specified supported profile geometry, positions and holes |
+| Orthographic image / mask | Native snapshot; expected 2D projection; pixel comparison | Visible outlines, holes, positions and silhouette in specified views |
 | STEP export only | file.export with format step | Export completion and output bytes; not geometric equivalence |
 | Independent reference comparison | file.insert_step; inspect.compare; assertions (separate times) | Agreement with independently sourced geometry |
 | STEP round trip | export; import; compare (separate times) | Exchange fidelity; self-export is not an independent design oracle |
@@ -224,6 +225,44 @@ where the existing infrastructure permits; no new CI lane. No repeated
 large production comparison merely to benchmark a known slow operation.
 If the small model does not expose scaling, use existing catalog phase
 measurements and one representative focused profile, not a whole catalog.
+
+### Existing visual verification method
+
+Maintainer recalled the earlier direction-specific screenshot and overlay
+method. The existing brainboxemb/lib.py.cad.verification library (main,
+README and cad_verification/visual.py) already provides OrthographicCamera,
+ExpectedBox, ThroughHole, ThroughSlot, ThroughPathSlot, make_goal_image,
+make_overlay_image, compare_images and verify_visual_view. Reuse these
+existing mechanics where compatible, without adding a product dependency
+or another CAD process. Note the actual contract: compare_images compares
+grayscale images to an approved baseline; verify_visual_view generates
+independent goal/overlay images but its expected_shape_status=pass means
+generation succeeded, not that the actual silhouette matched the goal.
+Do not claim automatic expected-mask verification is already implemented.
+
+Include a directional visual comparison in the comparative diagnostic:
+fixed orthographic camera, fixed world scale and image bounds, known
+background, controlled display settings; independently derive projected
+rectangles and through-hole/slot outlines from declared dimensions.
+Compare a binary occupancy mask where a reliable render/segmentation
+method is available, with explicit pixel-to-mm resolution and tolerance;
+otherwise benchmark existing baseline comparison and label the limitation.
+Record missing/extra pixels separately and produce overlay/diff evidence.
+Time rendering separately from projection and comparison; reuse an
+existing screenshot if it has exactly the required camera and settings.
+For exploded boxes, a top view detects the Y offsets, while a front or
+side view is needed to detect the third box's Z displacement. Include a
+shifted visible hole with unchanged volume/bounds and a deliberately
+occluded or depth-only error to demonstrate limitations of a single
+projection. A silhouette is not a proof of internal or arbitrary 3D
+geometry, nor a STEP exchange test. Use one or two relevant directions
+only, no full view gallery. Do not silently relax dimensional tolerances
+to fit a coarse raster. Reuse existing image utilities; any missing mask
+capability is a bounded diagnostic or separate reviewed shared-library
+change, not a new verification framework in CBPF.
+
+Source: [existing visual verification](https://github.com/brainboxemb/lib.py.cad.verification/blob/main/cad_verification/visual.py)
+and [visual tests](https://github.com/brainboxemb/lib.py.cad.verification/blob/main/tests/test_visual.py).
 
 ### Action after results
 
