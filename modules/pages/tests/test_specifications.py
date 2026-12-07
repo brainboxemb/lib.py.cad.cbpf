@@ -20,7 +20,9 @@ ROOT = Path(__file__).resolve().parents[3]
 
 
 @pytest.fixture(scope="module")
-def canonical_modeling_json(tmp_path_factory: pytest.TempPathFactory) -> tuple[str, str]:
+def canonical_modeling_json(
+    tmp_path_factory: pytest.TempPathFactory,
+) -> tuple[str, str]:
     """Generate immutable canonical inputs once for rendering-only tests."""
     docs = tmp_path_factory.mktemp("canonical_modeling")
     generate(ROOT, docs)
