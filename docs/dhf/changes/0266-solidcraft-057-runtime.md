@@ -68,3 +68,30 @@ Remove this probe before acceptance; do not broaden the production
 connector's filesystem access or use --allow-any-path as a workaround.
 Determine whether a host-authorized narrowly scoped font resource or
 an upstream correction is needed after observing the result.
+
+## Confirmed diagnosis and scoped compatibility repair
+
+Run 47785140695, job 146513387161: the diagnostic reported
+"S115 FONT SCOPE PROBE passed: original font and geometry". The five
+original default-scope cases still failed as expected; the temporary
+probe is removed from this candidate. This is a confirmed Linux MCP
+path-scope regression. Preserve the existing model/IR font name, native
+geometry oracle, saved edit assertions and all original tests.
+
+Use the existing native CLI allow-path facility through an explicitly
+host-configured path list, CBPF_SOLIDCRAFT_ALLOWED_PATHS. No extra roots
+are granted by default; no model-level permission option and no
+allow-any-path. The immutable managed Docker qualification policy
+declares only /usr/share/fonts (the non-root container user cannot
+write the system-installed fonts). The native CLI grants general file
+access within supplied roots, not a font-only/read-only permission;
+only trusted hosts may set this variable. Do not opt in writable or
+untrusted roots. Record the path policy in native batch evidence,
+isolate ambient settings and restore them after the batch. Host and
+catalog launchers outside this managed runner must explicitly adopt
+the appropriate policy or use an upstream Linux font-read fix.
+No broad host filesystem access is enabled by default.
+
+Maintainer priority update 2026-12-07: S116 is actual folded Mounting
+Rail M8 and linked MFT assembly completion (#594), then the architecture
+audit (#597), then semantic sheet edge selection (#595).

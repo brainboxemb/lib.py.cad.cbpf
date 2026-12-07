@@ -1,6 +1,7 @@
 """Runtime batching is tested without substituting native geometry."""
 
 import json
+import os
 import subprocess
 from pathlib import Path
 from unittest.mock import Mock
@@ -186,3 +187,22 @@ def test_native_command_registers_actual_case_workspace(workspace):
                 '[{"request": {"jsonrpc": "2.0", "method": "measure"}}]'
             )
     assert [row["path"] for row in artifacts] == ["examples/first/wire.json"]
+
+
+def test_runtime_owned_allowed_paths(workspace, monkeypatch):
+    step, output, _ = workspace
+    key = "CBPF_SOLIDCRAFT_ALLOWED_PATHS"
+    monkeypatch.setenv(key, "/ambient")
+    with native_batch(step, output):
+        assert key not in os.environ
+    assert os.environ[key] == "/ambient"
+
+    config = step / "runtime.yml"
+    config.write_text(
+        config.read_text() + "solidcraft_allowed_paths: [/usr/share/fonts]\n"
+    )
+    with native_batch(step, output):
+        assert os.environ[key] == "/usr/share/fonts"
+    assert os.environ[key] == "/ambient"
+    report = json.loads((output / "runtime-batch.json").read_text())
+    assert report["solidcraft_allowed_paths"] == ["/usr/share/fonts"]
