@@ -7,10 +7,3 @@ The owner-only issue-comment command runs trusted main source, never PR code, wi
 Temporary branches into main/dev/exp squash; direct main-to-lane or lane-to-main merges retain permanent ancestry. Preserve the existing reviewed /merge-resolved safeguards, expected SHA checks and cleanup rules. Keep the existing permanent qualification dispatch and archive policy. No changes to snapshots, modeling code or runtime. No external tool.cad.ci dependency; the implementation is repository-local and uses only the Python standard library and gh CLI.
 
 Tests: required gate success while Pages pending or failed; missing/pending/failed/skipped primary; stale PR head/base; owner-only command; squash versus permanent direction; conflict recovery and no destructive ref changes on rejection. Run fast offline governance tests inside the primary qualification job, so governance changes cannot bypass their tests and no extra workflow is required. Bootstrap on main through the existing policy; synchronize governance files onto dev through a separate reviewed PR after S96 archive acceptance, not by merging an old stable source tree into dev.
-
-The same trusted workflow accepts existing owner-only non-PR issue commands
-(`/build`, `/maintenance`, `/history`) through the isolated dispatch job.
-That job has actions-only write authority, no checkout and no PR input
-execution. Only owner PR merge commands share the serialized merge group;
-independent requests and unrelated comments do not compete for it. The
-primary qualification and reviewed merge policy remain unchanged.

@@ -25,3 +25,15 @@ cutover must be demonstrated. No direct merge or change of required
 qualify-read-only context, no weakened gates, no snapshot changes.
 Retain permissionless PR claim notifier as an intentional security
 boundary; target seven workflows instead of forcing six by erasing it.
+
+## Preparation evidence
+
+Direct source readback confirms original merge and qualification job
+bodies are byte-identical. The exact extracted dispatch script was
+executed locally with a fake gh command: 12 valid route cases and 13
+invalid/injection cases passed, without real GitHub requests. The
+canonical development-policy document records the new command ownership;
+leave .github/merge-policy/README.md unchanged because it is not in the
+frozen maintenance path allowlist. Do not broaden that allowlist solely
+for a redundant documentation update. Full repository and live MAIN
+cutover validation remain required.
