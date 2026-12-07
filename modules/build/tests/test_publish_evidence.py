@@ -160,6 +160,9 @@ def test_frozen_maintenance_preserves_accepted_evidence(checkout, rejected_path)
     shutil.rmtree(seed / "step0001")
     shutil.rmtree(seed / "step0002")
     (seed / "step.txt").write_text("step0002\n")
+    retired_workflow = seed / ".github/workflows/historical-api-maintenance.yml"
+    retired_workflow.parent.mkdir(parents=True)
+    retired_workflow.write_text("name: Historical API maintenance\n")
     (seed / "pyproject.toml").touch()
     (seed / "ci.yml").write_text(
         json.dumps(
@@ -210,7 +213,8 @@ def test_frozen_maintenance_preserves_accepted_evidence(checkout, rejected_path)
     (seed / "docs").mkdir()
     (seed / "docs/README.md").write_text("new organization")
     workflows = seed / ".github/workflows"
-    workflows.mkdir(parents=True)
+    workflows.mkdir(parents=True, exist_ok=True)
+    retired_workflow.unlink()
     (workflows / "agent-docs.yml").write_text("name: Agent documentation preview\n")
     (workflows / "build-request.yml").write_text("name: Build request\n")
     (workflows / "pr-claim-change.yml").write_text("name: PR claim change\n")

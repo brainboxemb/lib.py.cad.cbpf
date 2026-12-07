@@ -28,7 +28,8 @@ assets until the old dev and PR trees have moved to independent output.
 
 Manual recovery: Actions → Pages → Run workflow (main), select the desired
 lane. The qualification workflow requests its own lane after durable
-evidence delivery. Shared PR output requests only test after reconciliation.
+evidence delivery. The trusted Pages claim job requests only test after reconciliation. For
+explicit recovery, dispatch Pages on MAIN with `lane=claim`.
 If hosting refresh is unavailable, the gh-pages branch still retains the
 published output. GitHub Pages should use branch gh-pages, folder /(root).
 

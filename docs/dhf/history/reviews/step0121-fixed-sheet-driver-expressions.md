@@ -49,13 +49,14 @@ outstanding; issue #620 remains open. Do not alter the historic STEP oracle.
 | Green source candidate | [47874863040](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/47874863040) | 1556 unit and 144 integration; static/API/docs and selected tooling passed; no native CAD |
 | Final ready exact head f28401f1 / base ebc36ec7 | [47875347584](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/47875347584) | All gates passed; 1556 unit, 144 integration, 486 tooling (13 skipped), 516 primary native |
 | Permanent qualification and archive | [47877954744](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/47877954744) | Same counts, native 98.5 s, API/evidence passed; archive job and exact tree verified |
-| Independent Extended | [47878846091](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/47878846091) | Started; not an archive prerequisite; no result claimed at report time |
+| Independent Extended | [47878846091](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/47878846091) | Passed: 3 extended native cases, backend 38.9 s; runtime matches primary evidence |
 
 Permanent native worker counts: 137 + 214 + 165, 516 passed; 17 of 533
 collected cases not selected in primary. Three batch containers, 806 CLI
 launches and 98.4 s native session wall time. Permanent evidence was
-published and archive succeeded. Agent publication/Pages and Extended
-are separate; do not infer their success from the primary job.
+published and archive succeeded. Independently verified agent publication,
+Pages request and Extended jobs succeeded. Actual Pages deployment was
+not verified.
 
 ## Chronology and efficiency
 
@@ -106,7 +107,8 @@ stage-by-stage bracket baseline, implementation checklist and clear
 native-only questions. No dependent S122 product implementation before
 archive. CI maintenance #630/#631 is independently owned. Coordinate
 its acceptance boundary without invalidating either lane's exact primary
-result. No reason to delay S122 preparation for independent Extended,
+result. #630 subsequently merged at b0a2992b; its permanent qualification
+47879796728 succeeded with archive skipped as required for maintenance. No reason to delay S122 preparation for independent Extended,
 Pages or catalog adoption.
 
 ## Follow-up
