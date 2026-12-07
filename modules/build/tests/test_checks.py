@@ -462,3 +462,48 @@ def test_qualification_excludes_publication_packages(tmp_path, modern):
     else:
         assert str(tmp_path / "tools/tests") in tooling
         assert str(tmp_path / "tools") in installation
+
+
+@pytest.mark.parametrize("strategy", ["fail-fast", "continue-on-error"])
+def test_modern_tooling_overlap_preserves_native_failure_barrier(
+    tmp_path, monkeypatch, strategy
+):
+    """Tooling can overlap unit tests, but a failed suite blocks CAD."""
+    (tmp_path / "modules/build").mkdir(parents=True)
+    checks = _checks(
+        tmp_path,
+        tmp_path,
+        tmp_path / "output",
+        ["static", "unit", "integration", "backend"],
+        tmp_path / "dev",
+        tmp_path / "clean",
+        strategy,
+        tmp_path / "runtime",
+    )
+    by_name = {check.name: check for check in checks}
+    overlap = strategy == "continue-on-error"
+    assert by_name["tooling_tests"].overlap is overlap
+    assert "tooling_tests" in by_name["runtime_health"].needs
+    runner = CheckRunner(strategy, tmp_path, dict(os.environ))
+    tooling_started = Event()
+    unit_started = Event()
+
+    def execute(check):
+        if check.name == "tooling_tests":
+            tooling_started.set()
+            if overlap:
+                assert unit_started.wait(5)
+            return CheckResult("failed")
+        if check.name == "unit":
+            assert tooling_started.wait(5)
+            unit_started.set()
+        assert check.name not in {"runtime_health", "backend"}
+        return CheckResult("passed")
+
+    monkeypatch.setattr(runner, "_execute", execute)
+    result = runner.run(checks)
+    assert result["tooling_tests"].status == "failed"
+    assert result["unit"].status == ("passed" if overlap else "not_run")
+    blocked = "blocked" if overlap else "not_run"
+    assert result["runtime_health"].status == blocked
+    assert result["backend"].status == blocked

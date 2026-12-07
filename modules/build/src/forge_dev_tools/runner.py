@@ -686,6 +686,13 @@ def _checks(
                         f"--ignore={_api_test_path(root)}",
                         f"--junitxml={tests / 'tooling.xml'}",
                     ),
+                    # Use the existing background worker for independent source
+                    # tests; runtime_health still requires tooling success.
+                    overlap=(
+                        strategy == "continue-on-error"
+                        and step == root
+                        and (root / "modules/build").is_dir()
+                    ),
                 )
             )
         checks.extend(_api_checks(root, step, tests, stop))
