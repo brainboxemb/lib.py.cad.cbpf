@@ -20,6 +20,7 @@ class ExecutionContext:
     def __init__(
         self, session: SolidCraftSession | EmbeddedConnector, logger: Logger
     ) -> None:
+        """Bind an active native session and start a fresh execution ledger."""
         self.session = session
         self.logger = logger
         self.commands: tuple[Command, ...] = ()
@@ -90,6 +91,7 @@ class ExecutionContext:
 
 
 def native_payload(result: dict[str, Any]) -> dict[str, Any]:
+    """Decode the native JSON object or reject an invalid reply."""
     try:
         for item in result.get("content", []):
             if item.get("type") == "text":
@@ -127,4 +129,5 @@ def _measurement(body: dict[str, Any]) -> BodyMeasurement:
 
 
 def invalid_response(message: str) -> ForgeError:
+    """Create the stable invalid-response diagnostic."""
     return ForgeError("BACKEND_INVALID_RESPONSE", message, "backend_execution")

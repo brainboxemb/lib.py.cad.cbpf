@@ -21,6 +21,7 @@ class ParameterExecutor:
     """Declare and edit native parameters with exact value validation."""
 
     def __init__(self, context: ExecutionContext) -> None:
+        """Bind the active execution context for parameter operations."""
         self._context = context
 
     def declare(self, model: ModelIR) -> None:

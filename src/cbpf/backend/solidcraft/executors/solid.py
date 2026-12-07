@@ -87,6 +87,7 @@ class SolidExecutor:
         translator: ShapeTranslator,
         sketches: SketchExecutor,
     ) -> None:
+        """Bind the native context, shape translator and sketch executor."""
         self._context = context
         self._shape_translator = translator
         self._sketches = sketches

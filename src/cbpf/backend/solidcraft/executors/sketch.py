@@ -43,6 +43,7 @@ class SketchExecutor:
     def __init__(
         self, context: ExecutionContext, translator: SketchTranslator
     ) -> None:
+        """Bind the native context and pure sketch translator."""
         self._context = context
         self._sketch_translator = translator
 
@@ -56,6 +57,7 @@ class SketchExecutor:
         datum: CardinalDatumPlan | None = None,
         require_single_profile: bool = False,
     ) -> tuple[int, tuple[tuple[str, ...], ...], float, tuple[tuple[str, ...], ...]]:
+        """Realize and validate the native sketch and selected profile identities."""
         session = self._context.session
         if (
             datum is None
@@ -363,6 +365,7 @@ class SketchExecutor:
     def create_hole_point(
         self, face: NativeFace, hole: HoleCommand, name: str
     ) -> tuple[int, str]:
+        """Create one exact face-attached hole point and finish its sketch."""
         session = self._context.session
         name = self._context.physical_feature_name(name)
         create = SketchCreateCommand(

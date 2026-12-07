@@ -41,6 +41,7 @@ class AssemblyExecutor:
         solids: SolidExecutor,
         simulated: bool,
     ) -> None:
+        """Bind the shared execution context and explicit solid dependency."""
         self._context = context
         self._shape_translator = translator
         self._solids = solids
