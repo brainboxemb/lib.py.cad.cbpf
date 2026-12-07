@@ -22,8 +22,8 @@ Max: [-115,5,8] Body1 (Frame:2/Bracket:2) true 1200 Min: [-85,-5,2]
 Max: [-65,5,8] Box true 12800 Min: [80,-40,-2]
 Max: [120,40,2] Body1 true 1200 Min: [95,-35,2]
 Max: [105,-15,8] Body1 (Frame:1/Bracket:2) true 1200 Min: [95,15,2]
-Max: [105,35,8] Complete published geometry report { &#34;authored_occurrence_count&#34;: 4, &#34;definition_body_count&#34;: 2, &#34;execution_id&#34;: &#34;19eb4f8f-5128-4be5-ba5a-0e0392c2a6d8&#34;, &#34;observed&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ -60, 20, 2 ], &#34;minimum&#34;: [ -140, -20, -2 ], &#34;name&#34;: &#34;Box (Frame:2)&#34;, &#34;volume_mm3&#34;: 12800 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ -115, 5, 8 ], &#34;minimum&#34;: [ -135, -5, 2 ], &#34;name&#34;: &#34;Body1 (Frame:2/Bracket:1)&#34;, &#34;volume_mm3&#34;: 1200 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ -65, 5, 8 ], &#34;minimum&#34;: [ -85, -5, 2 ], &#34;name&#34;: &#34;Body1 (Frame:2/Bracket:2)&#34;, &#34;volume_mm3&#34;: 1200 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ 120, 40, 2 ], &#34;minimum&#34;: [ 80, -40, -2 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 12800 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ 105, -15, 8 ], &#34;minimum&#34;: [ 95, -35, 2 ], &#34;name&#34;: &#34;Body1&#34;, &#34;volume_mm3&#34;: 1200 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ 105, 35, 8 ], &#34;minimum&#34;: [ 95, 15, 2 ], &#34;name&#34;: &#34;Body1 (Frame:1/Bracket:2)&#34;, &#34;volume_mm3&#34;: 1200 } ], &#34;result&#34;: &#34;passed&#34;, &#34;world_body_count&#34;: 6 } Published files Execution evidence Geometry verification IR Native model Native session trace Saved-edit trace Qualification context step0107 · passed
-Source revision: 3739a3a0030ad734082d3fc80983cd7829b3ad0b
+Max: [105,35,8] Complete published geometry report { &#34;authored_occurrence_count&#34;: 4, &#34;definition_body_count&#34;: 2, &#34;execution_id&#34;: &#34;da503d8d-a7d6-4ab3-8481-5f345461f6c4&#34;, &#34;observed&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ -60, 20, 2 ], &#34;minimum&#34;: [ -140, -20, -2 ], &#34;name&#34;: &#34;Box (Frame:2)&#34;, &#34;volume_mm3&#34;: 12800 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ -115, 5, 8 ], &#34;minimum&#34;: [ -135, -5, 2 ], &#34;name&#34;: &#34;Body1 (Frame:2/Bracket:1)&#34;, &#34;volume_mm3&#34;: 1200 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ -65, 5, 8 ], &#34;minimum&#34;: [ -85, -5, 2 ], &#34;name&#34;: &#34;Body1 (Frame:2/Bracket:2)&#34;, &#34;volume_mm3&#34;: 1200 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ 120, 40, 2 ], &#34;minimum&#34;: [ 80, -40, -2 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 12800 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ 105, -15, 8 ], &#34;minimum&#34;: [ 95, -35, 2 ], &#34;name&#34;: &#34;Body1&#34;, &#34;volume_mm3&#34;: 1200 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ 105, 35, 8 ], &#34;minimum&#34;: [ 95, 15, 2 ], &#34;name&#34;: &#34;Body1 (Frame:1/Bracket:2)&#34;, &#34;volume_mm3&#34;: 1200 } ], &#34;result&#34;: &#34;passed&#34;, &#34;world_body_count&#34;: 6 } Published files Execution evidence Geometry verification IR Native model Native session trace Saved-edit trace Qualification context step0107 · passed
+Source revision: 0d4f69f234c97413fb460565e2986ff6d9c7cb69
 Related record Overview API Reference child Select one direct child occurrence by semantic name.
 component.child(name)
 Return a read-only child path reference. Ambiguous or absent names fail. Native names and IDs are not used; no model mutation is performed. Parameters name · str Explicit occurrence label or unique unnamed definition name. Full API Reference
@@ -4122,7 +4122,7 @@ assert second.child(&#34;Right&#34;).name == &#34;Right&#34;
       {
   &#34;authored_occurrence_count&#34;: 4,
   &#34;definition_body_count&#34;: 2,
-  &#34;execution_id&#34;: &#34;19eb4f8f-5128-4be5-ba5a-0e0392c2a6d8&#34;,
+  &#34;execution_id&#34;: &#34;da503d8d-a7d6-4ab3-8481-5f345461f6c4&#34;,
   &#34;observed&#34;: [
     {
       &#34;closed&#34;: true,
@@ -4226,7 +4226,7 @@ assert second.child(&#34;Right&#34;).name == &#34;Right&#34;
   
   Qualification context
   step0107 · passed
-  Source revision: 3739a3a0030ad734082d3fc80983cd7829b3ad0b
+  Source revision: 0d4f69f234c97413fb460565e2986ff6d9c7cb69
   
 
 
@@ -4334,8 +4334,8 @@ Max: [-115,5,8] Body1 (Frame:2/Bracket:2) true 1200 Min: [-85,-5,2]
 Max: [-65,5,8] Box true 12800 Min: [80,-40,-2]
 Max: [120,40,2] Body1 true 1200 Min: [95,-35,2]
 Max: [105,-15,8] Body1 (Frame:1/Bracket:2) true 1200 Min: [95,15,2]
-Max: [105,35,8] Complete published geometry report { &#34;authored_occurrence_count&#34;: 4, &#34;definition_body_count&#34;: 2, &#34;execution_id&#34;: &#34;19eb4f8f-5128-4be5-ba5a-0e0392c2a6d8&#34;, &#34;observed&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ -60, 20, 2 ], &#34;minimum&#34;: [ -140, -20, -2 ], &#34;name&#34;: &#34;Box (Frame:2)&#34;, &#34;volume_mm3&#34;: 12800 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ -115, 5, 8 ], &#34;minimum&#34;: [ -135, -5, 2 ], &#34;name&#34;: &#34;Body1 (Frame:2/Bracket:1)&#34;, &#34;volume_mm3&#34;: 1200 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ -65, 5, 8 ], &#34;minimum&#34;: [ -85, -5, 2 ], &#34;name&#34;: &#34;Body1 (Frame:2/Bracket:2)&#34;, &#34;volume_mm3&#34;: 1200 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ 120, 40, 2 ], &#34;minimum&#34;: [ 80, -40, -2 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 12800 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ 105, -15, 8 ], &#34;minimum&#34;: [ 95, -35, 2 ], &#34;name&#34;: &#34;Body1&#34;, &#34;volume_mm3&#34;: 1200 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ 105, 35, 8 ], &#34;minimum&#34;: [ 95, 15, 2 ], &#34;name&#34;: &#34;Body1 (Frame:1/Bracket:2)&#34;, &#34;volume_mm3&#34;: 1200 } ], &#34;result&#34;: &#34;passed&#34;, &#34;world_body_count&#34;: 6 } Published files Execution evidence Geometry verification IR Native model Native session trace Saved-edit trace Qualification context step0107 · passed
-Source revision: 3739a3a0030ad734082d3fc80983cd7829b3ad0b
+Max: [105,35,8] Complete published geometry report { &#34;authored_occurrence_count&#34;: 4, &#34;definition_body_count&#34;: 2, &#34;execution_id&#34;: &#34;da503d8d-a7d6-4ab3-8481-5f345461f6c4&#34;, &#34;observed&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ -60, 20, 2 ], &#34;minimum&#34;: [ -140, -20, -2 ], &#34;name&#34;: &#34;Box (Frame:2)&#34;, &#34;volume_mm3&#34;: 12800 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ -115, 5, 8 ], &#34;minimum&#34;: [ -135, -5, 2 ], &#34;name&#34;: &#34;Body1 (Frame:2/Bracket:1)&#34;, &#34;volume_mm3&#34;: 1200 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ -65, 5, 8 ], &#34;minimum&#34;: [ -85, -5, 2 ], &#34;name&#34;: &#34;Body1 (Frame:2/Bracket:2)&#34;, &#34;volume_mm3&#34;: 1200 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ 120, 40, 2 ], &#34;minimum&#34;: [ 80, -40, -2 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 12800 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ 105, -15, 8 ], &#34;minimum&#34;: [ 95, -35, 2 ], &#34;name&#34;: &#34;Body1&#34;, &#34;volume_mm3&#34;: 1200 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ 105, 35, 8 ], &#34;minimum&#34;: [ 95, 15, 2 ], &#34;name&#34;: &#34;Body1 (Frame:1/Bracket:2)&#34;, &#34;volume_mm3&#34;: 1200 } ], &#34;result&#34;: &#34;passed&#34;, &#34;world_body_count&#34;: 6 } Published files Execution evidence Geometry verification IR Native model Native session trace Saved-edit trace Qualification context step0107 · passed
+Source revision: 0d4f69f234c97413fb460565e2986ff6d9c7cb69
 Related record Overview API Reference child Select one direct child occurrence by semantic name.
 component.child(name)
 Return a read-only child path reference. Ambiguous or absent names fail. Native names and IDs are not used; no model mutation is performed. Parameters name · str Explicit occurrence label or unique unnamed definition name. Full API Reference
@@ -4363,8 +4363,8 @@ Max: [-115,5,8] Body1 (Frame:2/Bracket:2) true 1200 Min: [-85,-5,2]
 Max: [-65,5,8] Box true 12800 Min: [80,-40,-2]
 Max: [120,40,2] Body1 true 1200 Min: [95,-35,2]
 Max: [105,-15,8] Body1 (Frame:1/Bracket:2) true 1200 Min: [95,15,2]
-Max: [105,35,8] Complete published geometry report { &#34;authored_occurrence_count&#34;: 4, &#34;definition_body_count&#34;: 2, &#34;execution_id&#34;: &#34;19eb4f8f-5128-4be5-ba5a-0e0392c2a6d8&#34;, &#34;observed&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ -60, 20, 2 ], &#34;minimum&#34;: [ -140, -20, -2 ], &#34;name&#34;: &#34;Box (Frame:2)&#34;, &#34;volume_mm3&#34;: 12800 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ -115, 5, 8 ], &#34;minimum&#34;: [ -135, -5, 2 ], &#34;name&#34;: &#34;Body1 (Frame:2/Bracket:1)&#34;, &#34;volume_mm3&#34;: 1200 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ -65, 5, 8 ], &#34;minimum&#34;: [ -85, -5, 2 ], &#34;name&#34;: &#34;Body1 (Frame:2/Bracket:2)&#34;, &#34;volume_mm3&#34;: 1200 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ 120, 40, 2 ], &#34;minimum&#34;: [ 80, -40, -2 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 12800 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ 105, -15, 8 ], &#34;minimum&#34;: [ 95, -35, 2 ], &#34;name&#34;: &#34;Body1&#34;, &#34;volume_mm3&#34;: 1200 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ 105, 35, 8 ], &#34;minimum&#34;: [ 95, 15, 2 ], &#34;name&#34;: &#34;Body1 (Frame:1/Bracket:2)&#34;, &#34;volume_mm3&#34;: 1200 } ], &#34;result&#34;: &#34;passed&#34;, &#34;world_body_count&#34;: 6 } Published files Execution evidence Geometry verification IR Native model Native session trace Saved-edit trace Qualification context step0107 · passed
-Source revision: 3739a3a0030ad734082d3fc80983cd7829b3ad0b
+Max: [105,35,8] Complete published geometry report { &#34;authored_occurrence_count&#34;: 4, &#34;definition_body_count&#34;: 2, &#34;execution_id&#34;: &#34;da503d8d-a7d6-4ab3-8481-5f345461f6c4&#34;, &#34;observed&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ -60, 20, 2 ], &#34;minimum&#34;: [ -140, -20, -2 ], &#34;name&#34;: &#34;Box (Frame:2)&#34;, &#34;volume_mm3&#34;: 12800 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ -115, 5, 8 ], &#34;minimum&#34;: [ -135, -5, 2 ], &#34;name&#34;: &#34;Body1 (Frame:2/Bracket:1)&#34;, &#34;volume_mm3&#34;: 1200 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ -65, 5, 8 ], &#34;minimum&#34;: [ -85, -5, 2 ], &#34;name&#34;: &#34;Body1 (Frame:2/Bracket:2)&#34;, &#34;volume_mm3&#34;: 1200 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ 120, 40, 2 ], &#34;minimum&#34;: [ 80, -40, -2 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 12800 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ 105, -15, 8 ], &#34;minimum&#34;: [ 95, -35, 2 ], &#34;name&#34;: &#34;Body1&#34;, &#34;volume_mm3&#34;: 1200 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ 105, 35, 8 ], &#34;minimum&#34;: [ 95, 15, 2 ], &#34;name&#34;: &#34;Body1 (Frame:1/Bracket:2)&#34;, &#34;volume_mm3&#34;: 1200 } ], &#34;result&#34;: &#34;passed&#34;, &#34;world_body_count&#34;: 6 } Published files Execution evidence Geometry verification IR Native model Native session trace Saved-edit trace Qualification context step0107 · passed
+Source revision: 0d4f69f234c97413fb460565e2986ff6d9c7cb69
 Related record Overview API Reference child Select one direct child occurrence by semantic name.
 component.child(name)
 Return a read-only child path reference. Ambiguous or absent names fail. Native names and IDs are not used; no model mutation is performed. Parameters name · str Explicit occurrence label or unique unnamed definition name. Full API Reference
@@ -8325,7 +8325,7 @@ No explicit example-to-verification evidence link in this projection.">
   <h2>Model</h2>
   
     <figure class="forge-example-preview">
-      <a href="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/7b5157543c4572add1bcc7d5b54df4891d330f9a/step0107/examples/nested_components/preview.png"><img src="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/7b5157543c4572add1bcc7d5b54df4891d330f9a/step0107/examples/nested_components/preview.png" alt="Native preview of Nested named components" loading="lazy"></a>
+      <a href="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/22d565d1acabcf4912c9486ca5a89f9daee0469f/step0107/examples/nested_components/preview.png"><img src="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/22d565d1acabcf4912c9486ca5a89f9daee0469f/step0107/examples/nested_components/preview.png" alt="Native preview of Nested named components" loading="lazy"></a>
       <figcaption>Published native model preview</figcaption>
     </figure>
   
@@ -8710,7 +8710,7 @@ No explicit example-to-verification evidence link in this projection.">
     
   
   <h2>Model source</h2>
-  <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3739a3a0030ad734082d3fc80983cd7829b3ad0b/examples/nested_components/model.py"><code>examples/nested_components/model.py</code></a></p>
+  <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/0d4f69f234c97413fb460565e2986ff6d9c7cb69/examples/nested_components/model.py"><code>examples/nested_components/model.py</code></a></p>
   <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">cbpf</span> <span class="kn">import</span> <span class="n">Box</span><span class="p">,</span> <span class="n">Component</span><span class="p">,</span> <span class="n">component</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl">
@@ -8956,7 +8956,7 @@ No explicit example-to-verification evidence link in this projection.">
       <pre>{
   "authored_occurrence_count": 4,
   "definition_body_count": 2,
-  "execution_id": "19eb4f8f-5128-4be5-ba5a-0e0392c2a6d8",
+  "execution_id": "da503d8d-a7d6-4ab3-8481-5f345461f6c4",
   "observed": [
     {
       "closed": true,
@@ -9056,11 +9056,11 @@ No explicit example-to-verification evidence link in this projection.">
   
   <h2>Published files</h2>
   
-    <ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/7b5157543c4572add1bcc7d5b54df4891d330f9a/step0107/examples/nested_components/execution.json">Execution evidence</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/7b5157543c4572add1bcc7d5b54df4891d330f9a/step0107/examples/nested_components/verification.json">Geometry verification</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/7b5157543c4572add1bcc7d5b54df4891d330f9a/step0107/examples/nested_components/ir.json">IR</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/7b5157543c4572add1bcc7d5b54df4891d330f9a/step0107/examples/nested_components/model.sc">Native model</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/7b5157543c4572add1bcc7d5b54df4891d330f9a/step0107/examples/nested_components/session.json">Native session trace</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/7b5157543c4572add1bcc7d5b54df4891d330f9a/step0107/examples/nested_components/reopen-session.json">Saved-edit trace</a></li></ul>
+    <ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/22d565d1acabcf4912c9486ca5a89f9daee0469f/step0107/examples/nested_components/execution.json">Execution evidence</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/22d565d1acabcf4912c9486ca5a89f9daee0469f/step0107/examples/nested_components/verification.json">Geometry verification</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/22d565d1acabcf4912c9486ca5a89f9daee0469f/step0107/examples/nested_components/ir.json">IR</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/22d565d1acabcf4912c9486ca5a89f9daee0469f/step0107/examples/nested_components/model.sc">Native model</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/22d565d1acabcf4912c9486ca5a89f9daee0469f/step0107/examples/nested_components/session.json">Native session trace</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/22d565d1acabcf4912c9486ca5a89f9daee0469f/step0107/examples/nested_components/reopen-session.json">Saved-edit trace</a></li></ul>
   
   <h2>Qualification context</h2>
   <p>step0107 · passed</p>
-  <p>Source revision: <code>3739a3a0030ad734082d3fc80983cd7829b3ad0b</code></p>
+  <p>Source revision: <code>0d4f69f234c97413fb460565e2986ff6d9c7cb69</code></p>
   
 </section>
 </div>
@@ -9261,7 +9261,7 @@ Native names and IDs are not used; no model mutation is performed.
     </div>
   </dialog>
     <script defer src="/lib.py.cad.cbpf/js/main.min.40434b07eab5db30ae4e4949dcb5d12798407999e73cb86ef67c2f4ce4849a2e.js" integrity="sha256-QENLB&#43;q12zCuTklJ3LXRJ5hAeZnnPLhu9nwvTOSEmi4="></script>
-<script defer src="/lib.py.cad.cbpf/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/en.search.min.3c29fb433432dcace5bcc9f1e8a691088f27da2d85bfd9d9d3e18089d2fbb650.js" integrity="sha256-PCn7QzQy3KzlvMnx6KaRCI8n2i2Fv9nZ0&#43;GAidL7tlA="></script>
+<script defer src="/lib.py.cad.cbpf/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/en.search.min.33f777078c355736302694f616f8f6151334debf4f1331e88b832999e6e2da92.js" integrity="sha256-M/d3B4w1VzYwJpT2Fvj2FRM03r9PEzHoi4Mpmebi2pI="></script>
     <script defer src="/lib.py.cad.cbpf/en.search-dialog.min.fda123910557b5b3a328696105af51f85abc3cfc6784387c49b11b5b857b256f.js" integrity="sha256-/aEjkQVXtbOjKGlhBa9R&#43;Fq8PPxnhDh8SbEbW4V7JW8="></script>
   </body>
 </html>
