@@ -22,6 +22,7 @@ on:
 
 permissions:
   contents: write
+  actions: write
 
 concurrency:
   group: archive-steps
@@ -54,6 +55,7 @@ jobs:
         with:
           python-version: "3.12"
       - name: Append verified snapshot and tags
+        id: archive
         env:
           SOURCE: ${{ inputs.source_sha }}
           EVIDENCE: ${{ inputs.evidence_sha }}
@@ -65,4 +67,19 @@ jobs:
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          set -euo pipefail
+          step="$(cat step.txt)"
+          [[ "$step" =~ ^step[0-9]{4}$ ]]
+          prior="$(git ls-remote --refs origin "refs/tags/snapshot/$step")"
           python -m forge_dev_tools.archive archive --source "$SOURCE" --evidence "$EVIDENCE"
+          if [[ -z "$prior" ]]; then echo "new_step=$step" >> "$GITHUB_OUTPUT"; fi
+      - name: Request independent history append for new acceptance
+        if: steps.archive.outputs.new_step != '' && vars.CBPF_INDEPENDENT_HISTORY == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          STEP: ${{ steps.archive.outputs.new_step }}
+        run: |
+          if ! gh workflow run history.yml --ref main --repo "$GITHUB_REPOSITORY" \
+            -f mode=append -f lane=dev -f step="$STEP"; then
+            echo "::warning::History dispatch failed; run Independent History Update for $STEP."
+          fi

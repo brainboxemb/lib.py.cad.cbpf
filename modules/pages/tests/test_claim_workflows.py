@@ -171,6 +171,40 @@ def test_permanent_current_scope_is_consistent_and_opt_in():
             if "scope=(--current-only)" in step.get("run", "")
         ]
         assert len(scoped) == 1
-        assert 'if [[ "$CURRENT_ONLY" == true ]]' in scoped[0]
+        if name == "publish-lane":
+            assert 'case "$RENDER_SCOPE" in' in scoped[0]
+            assert 'test -f "$RUNNER_TEMP/lane-site/history/index.html"' in scoped[0]
+            assert "needs.render-lane.outputs.scope" in str(steps)
+        else:
+            assert 'if [[ "$CURRENT_ONLY" == true ]]' in scoped[0]
         assert all(command in scoped[0] for command in commands)
         assert scoped[0].count('"${scope[@]}"') == len(commands)
+
+
+def test_history_is_independently_dispatched_from_new_acceptance():
+    history = _workflow("history.yml")
+    assert set(history["on"]) == {"workflow_dispatch"}
+    assert history["concurrency"]["group"] == "history-${{ inputs.lane }}"
+    jobs = history["jobs"]
+    assert jobs["prepare"]["permissions"] == {"contents": "read"}
+    assert jobs["prepare"]["steps"][0]["with"]["persist-credentials"] == "false"
+    assert jobs["publish"]["needs"] == "prepare"
+    for job in jobs.values():
+        assert "github.ref_name == 'main'" in job["if"]
+        assert job["steps"][0]["with"]["ref"] == "${{ github.sha }}"
+    archive = _workflow("archive.yml")["jobs"]["archive"]
+    dispatch = archive["steps"][-1]
+    assert "steps.archive.outputs.new_step != ''" in dispatch["if"]
+    assert "gh workflow run history.yml --ref main" in dispatch["run"]
+    assert "-f lane=dev" in dispatch["run"]
+    assert "git ls-remote --refs origin" in archive["steps"][-2]["run"]
+    ci = _workflow("ci.yml")["jobs"]
+    assert ci["archive-accepted"]["permissions"]["actions"] == "write"
+    stable = next(
+        step
+        for step in ci["qualify-and-publish"]["steps"]
+        if "stable history" in step.get("name", "")
+    )
+    assert 'if [[ "$step" == "$previous" ]]' in stable["run"]
+    assert "-f lane=main" in stable["run"]
+    assert "history" not in str(ci["request-dev-pages"]["needs"])

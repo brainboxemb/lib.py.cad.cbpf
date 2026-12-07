@@ -93,3 +93,21 @@ def test_only_new_step_is_projected_and_old_record_is_immutable(tmp_path: Path):
             tmp_path / "wrong-evidence",
         )
     assert not (tmp_path / "wrong-evidence").exists()
+
+
+def test_development_history_cannot_skip_accepted_steps():
+    def record(step):
+        return {
+            "step": step,
+            "snapshot": "a" * 40,
+            "source": "b" * 40,
+            "evidence": "c" * 40,
+            "row": "Scope | passed | 1 | 0 | 0",
+        }
+
+    prior = {"step0113": record("step0113")}
+    with pytest.raises(ValueError, match="missing accepted step"):
+        append_record(prior, record("step0115"), contiguous=True)
+    assert "step0115" in append_record(prior, record("step0115"))
+    parked = {"step0090": record("step0090")}
+    assert "step0092" in append_record(parked, record("step0092"), contiguous=True)

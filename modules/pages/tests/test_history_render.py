@@ -1,5 +1,8 @@
 """Prove history append renders only the new step and the compact overview."""
 
+import shutil
+from pathlib import Path
+
 import pytest
 
 from forge_dev_tools.pages import history_render
@@ -62,3 +65,29 @@ def test_render_new_history_step_only(tmp_path, monkeypatch, lane):
         is updated
     )
     assert not retry.exists()
+
+
+@pytest.mark.skipif(
+    shutil.which("hugo") is None or shutil.which("go") is None,
+    reason="Actual history rendering requires Hugo and Go",
+)
+@pytest.mark.parametrize("lane", ["main", "dev"])
+def test_real_hugo_history_append_has_only_new_step(tmp_path, lane):
+    site = Path(__file__).resolve().parents[3] / "site"
+    projection = tmp_path / "projection"
+    page = projection / "content/step0114/_index.md"
+    page.parent.mkdir(parents=True)
+    page.write_text('---\ntitle: "step0114"\n---\n\nAccepted new step.\n')
+    old = {"step0113": _record("step0113")}
+    new = _record("step0114")
+    build = tmp_path / "render"
+    history_render.render_append(site, projection, build, lane, old, new)
+    output = build / "public"
+    overview = (output / "history/index.html").read_text()
+    assert 'href="step0113/"' in overview
+    assert 'href="step0114/"' in overview
+    assert not (output / "history/step0113").exists()
+    assert "Accepted new step." in (output / "history/step0114/index.html").read_text()
+    redirect = (output / "steps/step0114/index.html").read_text()
+    assert "../../history/step0114/" in redirect
+    assert not list(output.rglob("*search-data*.json"))
