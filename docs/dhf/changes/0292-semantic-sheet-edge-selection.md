@@ -1,0 +1,187 @@
+# Change 0292 — Semantic sheet edge selection
+
+Issue #595; proposed S122 after S121 accepted archive. Design preparation on
+S121 DEV 378aacfef98f915b5409a44dd865249019ebe2f8. Maintainer requested
+continuation of S121 and parallel S122 preparation. Do not advance step.txt
+or stack dependent software before the permanent S121 archive. Coordinate
+the independently owned CI maintenance #630 at that boundary.
+
+## Intended contract and non-scope
+
+Extend Shape.flange and Shape.hem to accept the existing Anchor/Edges
+selectors using their existing meanings, alongside unchanged fixed XYZ
+lists. Candidate examples (not yet implemented or qualified):
+
+```python
+sheet = sheet.flange(
+    edges=Edges.from_anchor(Anchor.TOP + Anchor.FRONT)
+        + Edges.from_anchor(Anchor.TOP + Anchor.BACK),
+    height=long_flange_height_mm,
+    angle=long_flange_angle_deg,
+    position="inside",
+)
+sheet = sheet.flange(
+    edges=Anchor.TOP + Anchor.RIGHT,
+    height=end_flange_height_mm,
+    angle=end_flange_angle_deg,
+    position="inside",
+)
+model = sheet.hem(edges=Anchor.TOP + Anchor.LEFT, length=hem_length_mm)
+```
+
+Check actual Anchor syntax against the existing API. Each cardinal pair
+must identify exactly one intended edge on the observed receiver, not an
+arbitrary edge on the first matching face. Each constituent of a union
+must resolve independently at the same pre-operation stage; preserve the
+existing ordered unique-selection semantics. Retain the native sheet body,
+rule, parameter dependencies, explicit component ownership and native
+saved history. Existing XYZ inputs, defaults, serialization and commands
+must remain compatible.
+
+Named selection is not a synonym for raw native face names. Current
+Edges.from_profile selects BOTH extrusion cap boundaries; between two
+profile names normally selects their common vertex edge. Neither may be
+silently redefined to select the upper edge of a sheet. The sheet may have
+two skin edges representing the same logical free edge. Qualify how they
+map to that free edge before deciding supported named forms or
+deduplication; retain the existing selection meaning and fail on ambiguous
+or unsupported cases. No sheet-only selector family, hidden nearest-edge
+fallback, synthetic parameters or hardcoded model coordinate conversion.
+Do not claim generic named selectors are supported merely because a
+cardinal bracket works. If additional public syntax or semantics are
+necessary, document the gap for maintainer review before implementing it.
+
+Fold lines are not edge selections. Path flange is outside the first
+persistent-selector claim (no observed saved edge-name capture in 0.57.0).
+No change to production SCPF, general solid selection semantics, native
+runtime pin, shared CI, manufacturing or unrelated modeling operations.
+
+## Reviewed boundaries and production comparison
+
+Pinned production SCPF 538faa7e999b5b40c111d1a7c105bbceb15c7ce5,
+cadlib/src/scpf/frontend/sheet_metal.py and
+cadlib/src/scpf/backends/solidcraft/sheet_metal.py: fixed finite XYZ picks
+are the established production input, lowered to point commands.
+Preserve that contract. Semantic sheet selection is an intentional CBPF
+extension, not restoration of missing production parity.
+
+- frontend/primitives3d/shape.py: flange/hem currently reject anything
+  other than list/tuple and convert it to tuple before constructing IR.
+  Reuse existing Anchor-to-Edges normalization; validate at both frontend
+  and neutral IR boundaries, without importing backend code.
+- ir/sheet_metal.py: SheetEdgeFlangeIR and SheetHemIR currently validate
+  every point with _fixed_point and serialize arrays. Keep that legacy
+  wire form; retain structured Edges intent for semantic inputs.
+- backend/solidcraft/translators/sheet_metal.py and commands/sheet_metal.py:
+  currently copy fixed points through to native commands. Semantic intent
+  must survive planning until a live receiver is available; native command
+  serialization must reject unresolved intent, not emit a fake XYZ.
+- executors/solid.py already resolves the actual body and calls
+  TopologyExecutor.bind_edges for EdgeModifierCommand before execution.
+  Reuse the same body ownership and observation boundary for sheet
+  operations; do not make a parallel sheet topology manager.
+- backend/solidcraft/edges.py: select_edges requires one exact plane per
+  cardinal direction across the whole receiver and one shared edge per
+  pair. Formed panels can violate global uniqueness. Inspect actual
+  stage topology first; a candidate adjacency-scoped rule would match
+  exact normals on each edge's incident faces and require one distinct
+  result. Whether this is sufficient and consistent with the existing
+  public semantics must be demonstrated, not assumed. Preserve strict
+  solid behavior. Reuse adjacent_faces and existing validation.
+- frontend/provenance.py and backend/solidcraft/named_edges.py:
+  authored contour extraction currently follows bounded extrude history;
+  backend NamedPick uses extrusion extents and actual observed cap
+  adjacency. Merely allowing SheetBaseIR cannot prove surviving lineage
+  through sheet forming. Review real sketch curve IDs and native
+  side/skin names first. Do not invent names from positions.
+
+## Native source evidence (not execution evidence)
+
+Reviewed SolidCraft v0.57.0:
+- crates/engine/src/schema/inspect.rs: model.edges returns explicit
+  body, transient index, optional face-pair name, actual mid, length,
+  start/end. It does NOT return a free-sheet-edge eligibility flag.
+  Use the native mid, never an endpoint average or assumed XYZ.
+- crates/engine/src/cmd/sheet.rs: sheet.flange and sheet.hem consume
+  explicit body and points; sheet_body_in_active_component rejects
+  inactive sibling/parent bodies. Native point inputs do not imply
+  CBPF should expose points only.
+- crates/engine/src/cmd/features.rs: SheetFlange and SheetHem capture
+  sheet_edge_names_for with explicit body and active component.
+- crates/doc/src/sheet.rs: sheet_edge_names_in calls free_edge_at and
+  returns an empty string when no matching free edge/name exists.
+  The native operation may accept some unnamed points, so a successful
+  command alone does not establish semantic associativity.
+- crates/doc/src/eval_more.rs: surface_edge_pick uses the saved nonempty
+  name and named_free_edge (exact native midpoint preferred); missing
+  saved name falls back to the point; unresolvable saved name requests
+  reselection. Verify nonempty matching native identity in saved document
+  evidence and changed geometry. Confirm the supported inspection/save
+  route first; timeline schema availability for edge_names is not proven.
+- SheetPath not in the same capture branch; no persistence assertion
+  for path flange from this evidence.
+
+## Ordered work and acceptance
+
+1. Preserve the actual catalog bracket baseline. At each of the three
+   continuation operations (two edges in the first, one in each later
+   operation), capture model.edges/model.faces scoped to the same body
+   before executing the existing fixed-point command. Capture native
+   feature IDs and saved edge names and show the intended native mid
+   maps to the original free edge. Inspect nominal and one changed blank.
+   Use one bounded native witness, not a full draft qualification.
+2. Establish precise cardinal and named selector contracts from that
+   evidence. If global face uniqueness fails, record the exact face/edge
+   records; avoid changing existing solid semantics. Determine whether
+   free-edge eligibility is observable before command or must be verified
+   through native result/saved feature evidence. Reject ambiguous,
+   absent, malformed and foreign selections without a nearest fallback.
+3. Add source regression before product fix using the actual bracket
+   three-stage sequence. Cheap frontend/IR tests for supported forms,
+   union and rejection cases. Independent backend scripted observations
+   from the fixed-pick control, with literal expected native commands
+   and body; verify no extra native mutation on resolution failures.
+4. Implement the smallest approved shared boundary changes, run targeted
+   format/lint/type/architecture, unit, source and stub checks before native
+   execution. Update existing API, requirement, verification and examples;
+   no separate sheet API or new framework. Record test IDs and results
+   in this document as they are established.
+5. Native adapter test uses neutral IR. Compare actual semantic bracket
+   to fixed-pick control and independent retained reference expectations:
+   one closed native sheet, volume 30855.259738561967 mm³, bounds
+   (-2.005,0,-2.01)..(133.378113837,60,30), four bends
+   (90 up, 90 up, 60 up, 180 down), flat pattern, named feature history.
+   Values taken from existing catalog verification, not new self-derived
+   expected geometry. Preserve existing tolerances and STEP bytes.
+6. Verify saved nonempty edge names, edit width/depth/thickness and
+   relevant forming dimensions after reopen without Python replay;
+   confirm intended edges and geometry remain, including a large
+   dimension edit that makes original XYZ picks unsuitable. Verify exact
+   owner with overlapping independent sheet components and linked
+   occurrence behavior. Keep failures independently diagnosable.
+7. Full ready qualification, policy merge, permanent evidence and exact
+   immutable S122 snapshot. Handoff actual catalog migration to its
+   owner, independently qualify its unchanged STEP oracle. Do not
+   claim native consumer adoption from library evidence.
+
+## Implementation checklist (planned, none of these are new passing tests)
+
+| Condition | Cheapest layer | Independent expected observation |
+| --- | --- | --- |
+| Old XYZ lists and tuples | frontend / IR / stub | Exact unchanged IR array and commands |
+| Anchor pair and equivalent Edges pair | frontend / IR | Same neutral selection; no coordinates yet |
+| Two-edge union | IR / stub | Resolve both against same pre-flange body; ordered unique picks |
+| Single or three-axis anchor, unsupported selector, empty input | frontend / IR | Structured rejection; no product execution |
+| Named profile and vertex semantics | unit / native probe | Preserve both skin edges or shared vertex meaning; no silent top-only remapping |
+| Actual formed bracket after long flanges | source / stub | Right then left original blank boundaries; exact observed names and mid |
+| Repeated planar normals | backend unit | Unique edge only under established rule; multiple matching candidates reject |
+| Unknown name, foreign owner, duplicate/malformed adjacency, invalid mid | backend unit | No native mutation or fallback; exact diagnostic |
+| Same local names in two overlapping definitions | stub / native | Explicit body and exact component; no sibling operation |
+| Native free edge and saved name | native adapter | Intended original edge name captured; no unnamed point fallback |
+| Reopen and saved edits | native adapter / consumer | Correct bend and flat geometry with existing native feature identities |
+| Full fixed-pick bracket and unchanged STEP oracle | consumer | Existing expectations preserved |
+
+Apply the existing implementation-checklist.md; source and stub tests
+prove binding, not kernel geometry. Reuse existing fixture conventions.
+This is design preparation only; no code, tests, new step or native
+qualification has been changed or claimed.
