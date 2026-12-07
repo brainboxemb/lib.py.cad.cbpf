@@ -59,3 +59,18 @@ unchanged. Mixed-sheet placement candidate developed independently
 while this run completed; now integrate as a separate S116 slice
 with per-body plan flags and new unit/native witnesses. Conditional
 absence and actual consumer integration remain open.
+
+## Mixed sheet receiver checkpoint
+
+Candidate 141105da passed qualification 47795667561: 1522 unit,
+93 source integration, 510 native. New grouped-body witness passed
+exact two sheets and cylinder in one definition, linked occurrence,
+180 degree final rotation and translation, distinct native sheet rule
+names and saved/reopened thickness edits. Both sheet flat patterns
+and six physical occurrence bodies retained. Actual Latch #92 still
+requires consumer pin and native STEP qualification; no claim of
+consumer acceptance. Next slice extends existing automatic suppression
+of exact applied cuts to pre-fold sheet histories, including one local
+switch propagated through a linked component to the final document.
+First test nominal present -> absent -> restored. Direct initially
+absent construction and full-length rail acceptance remain required.
