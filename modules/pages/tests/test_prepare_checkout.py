@@ -149,3 +149,25 @@ def test_selected_dev_lane_does_not_fetch_broken_main_evidence(tmp_path):
     reader = GitSource(checkout)
     assert reader.revision("refs/remotes/origin/build/main") is None
     assert reader.revision("refs/tags/snapshot/step0001") == snapshot
+
+
+def test_current_preview_fetches_only_latest_qualified_source(tmp_path: Path) -> None:
+    repo, checkout, qualified, snapshot, _ = _repositories(tmp_path)
+    _git(repo, "checkout", "-q", "build/main")
+    _commit(
+        repo,
+        "step0001/manifest.json",
+        json.dumps({"source_sha": "f" * 40, "result": "passed"}),
+    )
+    _commit(
+        repo,
+        "step0002/manifest.json",
+        json.dumps({"source_sha": qualified, "result": "passed"}),
+    )
+    _git(repo, "push", "-q", "origin", "build/main")
+    prepare_checkout(checkout, current_only=True)
+    reader = GitSource(checkout)
+    assert reader.revision(qualified) == qualified
+    assert reader.revision(snapshot) is None
+    assert reader.revision("refs/tags/snapshot/step0001") is None
+    assert reader.revision("refs/remotes/origin/gh-pages") is None

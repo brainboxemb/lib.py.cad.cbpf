@@ -4,6 +4,9 @@ inputs:
   document-inputs:
     description: Render already composed document branch inputs
     default: "false"
+  current-only:
+    description: Render only current documentation for a PR preview
+    default: "false"
 runs:
   using: composite
   steps:
@@ -29,7 +32,13 @@ runs:
     - name: Generate Markdown
       if: inputs.document-inputs != 'true'
       shell: bash
-      run: python -m forge_dev_tools.pages --root . --out build/site/content --history-out build/site/history-content --data-out build/site/data --repository "$GITHUB_REPOSITORY"
+      env:
+        CURRENT_ONLY: ${{ inputs.current-only }}
+      run: |
+        set -euo pipefail
+        args=()
+        if [[ "$CURRENT_ONLY" == true ]]; then args=(--current-only); fi
+        python -m forge_dev_tools.pages --root . --out build/site/content --history-out build/site/history-content --data-out build/site/data --repository "$GITHUB_REPOSITORY" "${args[@]}"
     - name: Generate candidate specification preview
       if: github.event_name == 'pull_request'
       env:
@@ -53,10 +62,18 @@ runs:
           --out build/site/content/candidate-specification-preview \
           --data-out build/site/data \
           --repository "$GITHUB_REPOSITORY" "${args[@]}"
-    - name: Render independent current and history roots
+    - name: Render selected preview scope and audit current readers
       shell: bash
+      env:
+        CURRENT_ONLY: ${{ inputs.current-only }}
       run: |
-        python -m forge_dev_tools.pages.site_build --site site --build build/site --repo .
+        set -euo pipefail
+        args=()
+        if [[ "$CURRENT_ONLY" == true ]]; then
+          echo "Current-only PR preview; historical publication is outside this scope."
+          args=(--current-only)
+        fi
+        python -m forge_dev_tools.pages.site_build --site site --build build/site --repo . "${args[@]}"
         python -m forge_dev_tools.pages.chapter_audit \
           --data build/site/data --public build/site/public \
           --chapters site/current/data/forge/specification_chapters.yml \

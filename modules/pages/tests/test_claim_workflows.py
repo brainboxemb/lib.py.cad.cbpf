@@ -98,3 +98,53 @@ def test_publication_workflow_runs_lane_tools_without_write_authority():
         assert "github.ref_name == 'main'" in jobs[name]["if"]
     assert "refresh-documents" not in jobs
     assert "refresh-test" not in jobs
+
+
+def test_pages_prs_keep_current_checks_without_history():
+    workflow = _workflow("pages.yml")
+    assert workflow["on"]["pull_request"]["types"] == [
+        "opened",
+        "synchronize",
+        "reopened",
+        "ready_for_review",
+    ]
+    jobs = workflow["jobs"]
+    render = jobs["render-preview"]
+    action = next(
+        step for step in render["steps"] if "render-pages" in step.get("uses", "")
+    )
+    assert action["with"]["current-only"] == "true"
+    fetch = next(
+        step
+        for step in render["steps"]
+        if step.get("name") == "Fetch exact preview inputs"
+    )
+    assert "--current-only" in fetch["run"]
+    proof = next(
+        step
+        for step in render["steps"]
+        if step.get("name") == "Verify actual lane-local rendering"
+    )
+    assert proof["if"] == "!github.event.pull_request.draft"
+    assert '--lane "$lane" --current-only' in proof["run"]
+    assert "history-content" not in proof["run"]
+    publish = next(
+        step
+        for step in jobs["render-lane"]["steps"]
+        if step.get("name") == "Render exactly this lane's own document projection"
+    )
+    assert "--current-only" not in publish["run"]
+    assert (
+        jobs["verify-current-templates"]["if"] == "github.event_name == 'pull_request'"
+    )
+    browser = jobs["verify-workspace-browser"]
+    assert browser["if"] == "github.event_name == 'pull_request'"
+    assert browser["needs"] == "render-preview"
+    composite = yaml.load(
+        (WORKFLOWS.parent / "actions/render-pages/action.yml").read_text(),
+        Loader=yaml.BaseLoader,
+    )
+    assert composite["inputs"]["current-only"]["default"] == "false"
+    commands = "\n".join(step.get("run", "") for step in composite["runs"]["steps"])
+    assert commands.count("args=(--current-only)") == 2
+    assert "forge_dev_tools.pages.chapter_audit" in commands

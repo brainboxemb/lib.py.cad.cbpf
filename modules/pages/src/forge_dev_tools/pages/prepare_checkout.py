@@ -20,21 +20,30 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--repo", type=Path, default=Path("."))
     parser.add_argument("--lane", choices=("main", "dev"))
+    parser.add_argument("--current-only", action="store_true")
     args = parser.parse_args()
-    prepare_checkout(args.repo.resolve(), lane=args.lane)
+    prepare_checkout(
+        args.repo.resolve(), lane=args.lane, current_only=args.current_only
+    )
 
 
 def prepare_checkout(
-    repo: Path, *, stable_only: bool = False, lane: str | None = None
+    repo: Path,
+    *,
+    stable_only: bool = False,
+    lane: str | None = None,
+    current_only: bool = False,
 ) -> None:
     """Fetch exact tips, snapshot tags and missing qualified-source commits.
 
     Required historical sources must resolve. No fallback to current source.
-    Both preview and publication use the same read-only input bootstrap.
+    Current previews resolve only the latest passing source per lane.
     """
     started = time.monotonic()
     head = _git(repo, "rev-parse", "HEAD")
-    refs = _advertised_refs(repo, stable_only=stable_only, lane=lane)
+    refs = _advertised_refs(
+        repo, stable_only=stable_only, lane=lane, current_only=current_only
+    )
     destinations = {
         ref: ref.replace("refs/heads/", "refs/remotes/origin/", 1)
         if ref.startswith("refs/heads/")
@@ -48,7 +57,11 @@ def prepare_checkout(
     print(f"Pages exact refs: {len(refs)} in {time.monotonic() - started:.1f}s")
 
     reader = GitSource(repo)
-    required = _required_sources(reader, lanes=(lane,) if lane else ("main", "dev"))
+    lanes = (lane,) if lane else ("main", "dev")
+    if current_only:
+        required = _current_sources(reader, repo, lanes)
+    else:
+        required = _required_sources(reader, lanes=lanes)
     missing = sorted(sha for sha in required if reader.revision(sha) is None)
     _fetch(repo, missing)
     unresolved = [sha for sha in missing if reader.revision(sha) != sha]
@@ -65,7 +78,11 @@ def prepare_checkout(
 
 
 def _advertised_refs(
-    repo: Path, *, stable_only: bool = False, lane: str | None = None
+    repo: Path,
+    *,
+    stable_only: bool = False,
+    lane: str | None = None,
+    current_only: bool = False,
 ) -> dict[str, str]:
     if lane not in (None, "main", "dev"):
         raise ValueError("Invalid source publication lane")
@@ -73,9 +90,10 @@ def _advertised_refs(
         (lane, f"build/{lane}") if lane else _BRANCHES[:4] if stable_only else _BRANCHES
     )
     patterns = [f"refs/heads/{name}" for name in branches]
-    output = _git(
-        repo, "ls-remote", "--refs", "origin", *patterns, "refs/tags/snapshot/*"
-    )
+    if current_only:
+        patterns = [pattern for pattern in patterns if pattern != "refs/heads/gh-pages"]
+    requested = patterns if current_only else [*patterns, "refs/tags/snapshot/*"]
+    output = _git(repo, "ls-remote", "--refs", "origin", *requested)
     refs = {}
     for line in output.splitlines():
         sha, ref = line.split()
@@ -113,6 +131,59 @@ def _required_sources(
                     sha = data.get("source_sha")
                     if isinstance(sha, str) and _SHA.fullmatch(sha):
                         required.add(sha)
+    return required
+
+
+def _current_sources(reader: GitSource, repo: Path, lanes: tuple[str, ...]) -> set[str]:
+    """Resolve the latest passing evidence and its comparison source only."""
+    required: set[str] = set()
+    for lane in lanes:
+        source = reader.revision(f"refs/remotes/origin/{lane}")
+        evidence = reader.revision(f"refs/remotes/origin/build/{lane}")
+        if source is None or evidence is None:
+            continue
+        manifests = sorted(
+            (path for path in reader.files(evidence) if _MANIFEST.fullmatch(path)),
+            reverse=True,
+        )
+        for path in manifests:
+            manifest = json.loads(reader.read(evidence, path))
+            gates = manifest.get("gates", {})
+            status = manifest.get("result") or (
+                "passed"
+                if gates and all(value == "passed" for value in gates.values())
+                else "unavailable"
+            )
+            if status != "passed":
+                continue
+            sha = manifest.get("source_sha")
+            if isinstance(sha, str) and _SHA.fullmatch(sha):
+                required.add(sha)
+            step = path.split("/")[0]
+            files = set(reader.files(source))
+            if "step.txt" not in files:
+                break
+            active = reader.read(source, "step.txt").strip()
+            if step >= active or reader.tree(source, step):
+                break
+            for index in _INDICES:
+                if index in files:
+                    data = json.loads(reader.read(source, index))
+                    if row := data["steps"].get(step):
+                        required.add(_source_sha(row["commit"]))
+                        break
+            else:
+                # Legacy archives can lack an index row. Resolve only this tag.
+                tag = f"refs/tags/snapshot/{step}"
+                advertised = _git(repo, "ls-remote", "--refs", "origin", tag)
+                if advertised:
+                    sha, name = advertised.split()
+                    if name != tag or not _SHA.fullmatch(sha):
+                        raise ValueError(f"Invalid current snapshot ref: {tag}")
+                    _fetch(repo, [f"+{tag}:{tag}"])
+                    if _git(repo, "rev-parse", tag) != sha:
+                        raise RuntimeError(f"Current snapshot ref moved: {tag}")
+            break
     return required
 
 

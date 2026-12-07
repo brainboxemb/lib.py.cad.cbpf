@@ -38,14 +38,21 @@ class SiteGenerator:
         history: Path | None = None,
         *,
         data_root: Path | None = None,
+        include_history: bool = True,
     ) -> None:
-        """Generate current and independent per-lane history content roots."""
+        """Generate current content and, by default, independent history roots."""
         history = history if history is not None else output.parent / "history-content"
         if data_root is not None:
             write_modeling_data(data_root, "candidate", {})
             write_developer_data(data_root, "candidate", {})
         for lane in ("main", "dev", "test"):
-            self.generate_lane(lane, output, history, data_root=data_root)
+            self.generate_lane(
+                lane,
+                output,
+                history,
+                data_root=data_root,
+                include_history=include_history,
+            )
 
     def generate_lane(
         self,
@@ -56,6 +63,7 @@ class SiteGenerator:
         data_root: Path | None = None,
         test_build: str | None = None,
         independent: bool = False,
+        include_history: bool = True,
     ) -> None:
         """Stage one lane; independent output never reads another source lane."""
         if lane == "test":
@@ -71,7 +79,12 @@ class SiteGenerator:
                 write_developer_data(data_root, lane, {})
         folder = output if lane == "main" else output / lane
         self._lane(
-            lane, folder, history / lane, data_root=data_root, independent=independent
+            lane,
+            folder,
+            history / lane,
+            data_root=data_root,
+            independent=independent,
+            include_history=include_history,
         )
 
     def _pr_lane(self, folder: Path, *, build: str | None = None) -> None:
@@ -160,6 +173,7 @@ class SiteGenerator:
         *,
         data_root: Path | None = None,
         independent: bool = False,
+        include_history: bool = True,
     ) -> None:
         head = self._source.revision(f"refs/remotes/origin/{lane}")
         build = self._source.revision(f"refs/remotes/origin/build/{lane}")
@@ -299,7 +313,12 @@ class SiteGenerator:
             ]
         if latest is None:
             lines.extend(["[Development history](history/)", ""])
-        self._history_lane(lane, history, steps, head, build, source_files, evidence)
+        if include_history:
+            self._history_lane(
+                lane, history, steps, head, build, source_files, evidence
+            )
+        else:
+            lines[0:0] = ["**Current-only preview: historical pages omitted.**", ""]
         lines.extend(["", "## Project documentation", ""])
         if head:
             for name in ("requirements", "architecture", "design-impact", "plan"):
