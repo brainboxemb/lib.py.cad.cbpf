@@ -1,4 +1,4 @@
-# Change 0283 — Restore fast draft feedback and independent native scheduling
+# Change 0284 — Restore fast draft feedback and independent native scheduling
 
 Refs #622 and #374. Maintainer approved the CI simplification plan on
 2026-12-07. Baseline accepted S118 ef237a47; no modeling step or archive
@@ -39,3 +39,12 @@ and extended execution constraints. No new scheduler or merge policy.
    S118 evidence untouched; coordinate the next modeling boundary.
 5. Subsequent CI/Pages/history consolidation is separately staged; do not
    delete existing entrypoints before replacement and recovery are proven.
+
+## Observed S118 development evidence
+
+Automatic draft run 47846188540: 29.6 s runner, 1544 passing unit cases, no
+native runtime or second installation. Explicit full fail-fast draft run
+47846588072: three workers, identical native inventory and all passing;
+native stage 100.0 s, total runner 205.0 s. Both are exploratory. S119
+base 180869b7 supersedes S118; the temporary full draft request is removed
+and the exact S119 base build.yml is retained. Fresh acceptance required.
