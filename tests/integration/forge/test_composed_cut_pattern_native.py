@@ -94,6 +94,16 @@ def test_composed_cut_pattern_saved_edits(native_case, native_session, native_qu
                 assert "pitch_mm" in params[count_key]
                 assert params[pitch_key] == "pitch_mm"
             assert len(names) == len(set(names)) == 8
+            # The eight immediate mutation replies own the pattern names.
+            # Check the real MCP trace, not just translated geometry commands.
+            requests = [
+                event["request"]["params"]["arguments"]
+                for event in backend.trace
+                if event.get("request", {}).get("method") == "tools/call"
+            ]
+            assert not any(
+                request["command"] == "timeline.inspect" for request in requests
+            )
             _verify(backend, query, 80, 3, 10, 7.5)
             forge.save(output / "model.sc")
         finally:
