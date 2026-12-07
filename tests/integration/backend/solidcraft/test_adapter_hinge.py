@@ -1,7 +1,9 @@
 """Native Hinge source-geometry and saved-motion acceptance."""
 
 import itertools
+import json
 import math
+from dataclasses import asdict
 
 import pytest
 
@@ -9,7 +11,7 @@ from cbpf.ir import BoxIR, ModelIR, ShapeIR
 from cbpf.ir.component import ComponentIR, JointIR, OccurrenceIR
 from cbpf.ir.primitives3d import CylinderIR
 from cbpf.ir.shape import BooleanIR
-from cbpf.shared.geometry import Axis
+from cbpf.shared.geometry import Anchor, Axis
 from cbpf.shared.geometry.anchor_frame import AnchorFrame
 
 
@@ -20,7 +22,7 @@ def test_native_hinge_motion(linked, native_case, native_session, native_query):
     When: Execute neutral IR, drive limits and intermediate angles, save/reopen.
     Then: Preserve source transforms, exact identities, volume and native motion.
     """
-    output, command = native_case(f"native_hinge_{linked}")
+    output, command = native_case("hinge_linked" if linked else "hinge")
     query = native_query
     fixed = _leaf("LeafA")
     moving = (
@@ -30,8 +32,9 @@ def test_native_hinge_motion(linked, native_case, native_session, native_query):
         fixed, moving, "hinge_axis", "hinge_axis", "Hinge", 60, (0, 180)
     )
     path = output / "hinge.sc"
+    model = ModelIR((fixed, moving, joint))
     with native_session(output, command) as backend:
-        result = backend.execute(ModelIR((fixed, moving, joint)))
+        result = backend.execute(model)
         assert len(result.created_components) == (1 if linked else 2)
         assert len(result.created_occurrences) == int(linked)
         a = result.created_components[0].occurrence
@@ -74,12 +77,23 @@ def test_native_hinge_motion(linked, native_case, native_session, native_query):
             _drive(backend, query, identity, value, value)
             _verify(backend, query, a, b, identity, value)
         backend.save(output / "restored.sc")
+        bodies = backend.measure()
+    for name, value in (
+        ("ir.json", model.to_dict()),
+        ("execution.json", {**asdict(result), "status": "passed"}),
+        ("verification.json", {
+            "result": "passed",
+            "execution_id": result.execution_id,
+            "bodies": [asdict(body) for body in bodies],
+        }),
+    ):
+        (output / name).write_text(json.dumps(value, indent=2))
 
 
 def _leaf(name):
     # Source: catalog models/basic/hinge/reference/SOURCE.md, not a box surrogate.
-    plate = ShapeIR(BoxIR(40, 30, 3), position=(20, 15, 1.5))
-    knuckle = ShapeIR(CylinderIR(8, 40, Axis.X), position=(20, 33, 4))
+    plate = ShapeIR(BoxIR(40, 30, 3), position=(20, 15, 0), anchor=Anchor.BOTTOM)
+    knuckle = ShapeIR(CylinderIR(8, 40, Axis.X), position=(0, 33, 4), anchor=Anchor.LEFT)
     return ComponentIR(
         "HingeLeaf",
         (ShapeIR(BooleanIR(plate, knuckle)),),

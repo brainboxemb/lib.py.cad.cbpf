@@ -5,8 +5,8 @@ from dataclasses import dataclass, field
 from cbpf.ir.component import (
     ComponentIR,
     JointIR,
-    PlacementIR,
     OwnerObject,
+    PlacementIR,
     owner_dict,
     validate_owner,
 )
