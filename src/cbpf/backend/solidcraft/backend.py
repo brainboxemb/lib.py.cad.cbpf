@@ -280,7 +280,8 @@ class SolidCraftBackend(Backend):
                     else None,
                     switch=(
                         model.configuration.switches[0]
-                        if model.configuration is not None and model.configuration.switches
+                        if model.configuration is not None
+                        and model.configuration.switches
                         else None
                     ),
                 )
