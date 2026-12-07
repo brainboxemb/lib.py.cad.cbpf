@@ -69,6 +69,36 @@ def primary_run(runs, pr):
     return latest
 
 
+def previous_primary_run(runs, pr, current_id, repo):
+    """Select the only eligible prior run; never skip a newer failed run.
+
+    Read-only reuse preparation. The caller must still verify the actual
+    successful primary job, artifact, tested tree and execution environment.
+    """
+    if len({run["id"] for run in runs}) != len(runs):
+        raise Refused("Duplicate workflow run metadata.")
+    current = primary_run(runs, pr)
+    if current["id"] != current_id:
+        raise Refused("A newer primary run exists; do not reuse evidence.")
+    if (current.get("head_repository") or {}).get("full_name") != repo:
+        raise Refused("Reuse requires a same-repository head.")
+    workflow = current.get("workflow_id")
+    if type(workflow) is not int or workflow < 1:
+        raise Refused("Missing primary workflow identity.")
+    prior = primary_run([run for run in runs if run["id"] != current_id], pr)
+    if (
+        prior["run_number"] >= current["run_number"]
+        or prior.get("workflow_id") != workflow
+        or (prior.get("head_repository") or {}).get("full_name") != repo
+        or prior.get("status") != "completed"
+        or prior.get("conclusion") != "success"
+        or type(prior.get("run_attempt")) is not int
+        or prior["run_attempt"] < 1
+    ):
+        raise Refused("Previous primary run is not eligible for evidence reuse.")
+    return prior
+
+
 def require_primary_job(jobs, run):
     """Require the actual latest software qualification job, not advisory jobs."""
     matching = [job for job in jobs if job.get("name") == "qualify-read-only"]

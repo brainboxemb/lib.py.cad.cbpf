@@ -101,6 +101,52 @@ class QualificationTests(unittest.TestCase):
         with self.assertRaises(policy.Refused):
             policy.primary_run([old, latest], pr_fixture())
 
+    def test_previous_primary_run_reuses_only_latest_exact_success(self):
+        old = dict(run_fixture(), workflow_id=99, status="completed",
+                   conclusion="success", head_repository={"full_name": REPO})
+        current = dict(old, id=101, run_number=11, status="in_progress",
+                       conclusion=None)
+        self.assertIs(
+            policy.previous_primary_run([current, old], pr_fixture(), 101, REPO),
+            old,
+        )
+        policy.require_primary_job([job_fixture()], old)
+        with self.assertRaises(policy.Refused):
+            policy.require_primary_job([job_fixture(run_attempt=2)], old)
+
+    def test_previous_primary_run_fails_closed(self):
+        old = dict(run_fixture(), workflow_id=99, status="completed",
+                   conclusion="success", head_repository={"full_name": REPO})
+        current = dict(old, id=102, run_number=12, status="in_progress",
+                       conclusion=None)
+        for changes in [
+            {"conclusion": "failure"}, {"conclusion": "cancelled"},
+            {"conclusion": "skipped"}, {"status": "in_progress"},
+            {"run_attempt": 0}, {"run_attempt": None},
+            {"workflow_id": 98}, {"head_repository": {"full_name": "fork/forge"}},
+            {"head_repository": None},
+        ]:
+            latest = dict(old, id=101, run_number=11, **changes)
+            with self.subTest(changes=changes):
+                with self.assertRaises(policy.Refused):
+                    policy.previous_primary_run(
+                        [old, latest, current], pr_fixture(), 102, REPO,
+                    )
+        stale = deepcopy(old)
+        stale.update(id=101, run_number=11)
+        stale["pull_requests"][0]["base"]["sha"] = "f" * 40
+        for runs in [
+            [old, stale, current],
+            [old, current, current],
+            [old],
+            [current],
+            [old, current, dict(current, id=103, run_number=13)],
+            [old, dict(current, workflow_id=None)],
+            [old, dict(current, head_repository={"full_name": "fork/forge"})],
+        ]:
+            with self.assertRaises(policy.Refused):
+                policy.previous_primary_run(runs, pr_fixture(), 102, REPO)
+
     def test_qualify_fetches_only_ci_workflow_and_binds_test_merge_parents(self):
         with patch.object(policy, "collection", side_effect=[
             [run_fixture()], [job_fixture()],
