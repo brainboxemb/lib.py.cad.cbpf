@@ -51,3 +51,15 @@ specifications:
       cut commands with the exact observed sheet target and existing feature
       identity gates. Require one changed receiver and no created or removed
       body; retain sheet rule, formed and flat geometry and parameter edits.
+  - id: BKS-SC-SHEET-INDEPENDENT-SKETCH-PATTERNS
+    realizes: [SPEC-SHEET-INDEPENDENT-SKETCH-PATTERNS]
+    statement: >-
+      Reuse the native sketch pattern translator and direct all-profile cut
+      on the exact flat sheet receiver. No detached tool or whole-body copy.
+  - id: BKS-SC-SHEET-MIXED-OWNER
+    realizes: [SPEC-SHEET-MIXED-OWNER]
+    statement: >-
+      Validate per-sheet receiver chains and native component membership.
+      Retain explicit rules on collisions; final native rigid move and
+      rotate preserve the sheet receiver. Reject unqualified cross-body
+      sheet operations and forming after final placement.

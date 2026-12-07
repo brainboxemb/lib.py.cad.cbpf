@@ -20,7 +20,7 @@ from cbpf.ir.primitives2d.open_chain import OpenChainIR, TangentArcSegmentIR
 from cbpf.ir.primitives3d import BoxIR, CylinderIR
 from cbpf.ir.primitives3d.hole import CounterboreIR, Depth, HoleIR
 from cbpf.ir.scalar import LiteralIR
-from cbpf.ir.shape import BodyPatternIR, BooleanIR, ShapeIR
+from cbpf.ir.shape import BodyMoveIR, BodyPatternIR, BodyRotateIR, BooleanIR, ShapeIR
 from cbpf.ir.sheet_metal import (
     SheetBaseIR,
     SheetContourFlangeIR,
@@ -32,6 +32,7 @@ from cbpf.ir.sheet_metal import (
     SheetRuleIR,
 )
 from cbpf.ir.sketch import Circle2DIR, Rectangle2DIR, SketchIR
+from cbpf.ir.sketch_pattern import PatternSourceIR, RectangularPatternIR
 from cbpf.shared.diagnostics import ForgeError
 from cbpf.shared.geometry import Plane
 
@@ -592,3 +593,85 @@ def test_standard_sheet_cuts_keep_one_receiver_before_and_after_fold():
     assert steps[4].command.bind("Sheet", None).to_dict()["params"]["targets"] == [
         "Sheet"
     ]
+
+
+def test_sheet_direct_sketch_patterns_keep_one_cut_receiver():
+    """Given: A flat sheet and two independently patterned circle profiles.
+    When: Apply their sketch as one full-depth cut and fold the sheet.
+    Then: Plan one native all-profile extrusion on the exact sheet receiver.
+    """
+    blank = ShapeIR(
+        SheetBaseIR(
+            SketchIR("Blank", Plane.XY, (Rectangle2DIR(80, 120),)),
+            SheetRuleIR("Rule", 2, 2),
+        ),
+        name="Sheet",
+    )
+    count = ParameterIR("round_count", LiteralIR(2), "")
+    sketch = SketchIR(
+        "Independent patterns",
+        Plane.XY,
+        (Circle2DIR(4, (-20, -40)), Circle2DIR(3, (-10, -35))),
+        patterns=tuple(
+            RectangularPatternIR(
+                PatternSourceIR(index),
+                quantity,
+                pitch,
+                1,
+                None,
+                (0, 1),
+                None,
+                "start",
+                "start",
+                False,
+                False,
+            )
+            for index, quantity, pitch in ((0, count, 20), (1, 3, 25))
+        ),
+        offset=2,
+    )
+    cut = ShapeIR(BooleanIR(blank, ShapeIR(ExtrudeIR(sketch, -4)), "cut"))
+    folded = ShapeIR(SheetFoldIR(cut, ((20, -60), (20, 60)), 90))
+    steps, roots = ShapeTranslator().plan_model(ModelIR((folded,)))
+    assert roots == (2,)
+    assert [step.target for step in steps] == [None, 0, 1]
+    assert all(step.tool is None for step in steps)
+    assert steps[1].extrusion.sketch is sketch
+    assert steps[1].command.operation == "cut"
+    assert steps[1].command.all_profiles
+    bound = steps[1].command.bind("Sheet", None).bind_sketch(17, ())
+    assert bound.to_dict()["params"]["targets"] == ["Sheet"]
+    assert bound.to_dict()["params"]["profiles"] == "all"
+
+
+def test_component_independent_sheet_and_solid_roots():
+    """Given: Two local sheets, one finally placed, and an ordinary solid.
+    When: Plan the same functional component without creating child owners.
+    Then: Preserve the individual sheet receiver chains and ordinary solid.
+    """
+    first = ShapeIR(
+        SheetBaseIR(
+            SketchIR("Foot", Plane.XY, (Rectangle2DIR(80, 40),)),
+            SheetRuleIR("Rule", 2, 2),
+        ),
+        name="Foot",
+    )
+    second = ShapeIR(
+        SheetBaseIR(
+            SketchIR("Spring", Plane.XY, (Rectangle2DIR(20, 30),)),
+            SheetRuleIR("Rule", 3, 3),
+        ),
+        name="Spring",
+    )
+    rotated = ShapeIR(BodyRotateIR(second, (180, 0, 0)), name="Spring")
+    placed = ShapeIR(BodyMoveIR(rotated, (0, 60, 0)), name="Spring")
+    pin = ShapeIR(CylinderIR(4, 8), name="Pin")
+    owner = ComponentIR("Base", (first, placed, pin))
+    translator = ShapeTranslator()
+    translator.validate_sheet_scope(ModelIR((owner,)))
+    plan, roots = translator.plan_model(ModelIR(owner.objects), owner=owner)
+    assert roots == (0, 3, 4)
+    assert [step.target for step in plan] == [None, None, 1, 2, None]
+    assert [step.sheet_receiver for step in plan] == [True, True, True, True, False]
+    assert plan[0].sheet is not None and plan[1].sheet is not None
+    assert all(step.tool is None for step in plan)

@@ -177,7 +177,10 @@ def plan_boolean(
             len(right_geometry.source.entities) > 1
             or (is_direct_sheet_cut(geometry) and valid_sheet_history(geometry.left))
         )
-        and not right_geometry.source.patterns
+        and (
+            not right_geometry.source.patterns
+            or (is_direct_sheet_cut(geometry) and valid_sheet_history(geometry.left))
+        )
         and not right_geometry.through_all
         and position == (0, 0, 0)
         and geometry.right.position == (0, 0, 0)

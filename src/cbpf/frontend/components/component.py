@@ -132,6 +132,22 @@ class Component:
             if exc_type is None:
                 objects = tuple(self._roots.values())
                 self._validate_roots(objects)
+                switches = [
+                    obj._configuration
+                    for obj in objects
+                    if isinstance(obj, (Shape, Component))
+                    and obj._configuration is not None
+                ]
+                if switches:
+                    if (
+                        len(switches) != 1
+                        or not switches[0].switches
+                        or self._configuration is not None
+                    ):
+                        raise invalid_configuration(
+                            "One automatic sheet switch per document is supported."
+                        )
+                    self._configuration = switches[0]
                 self._intent = ComponentIR(
                     self._name,
                     tuple(

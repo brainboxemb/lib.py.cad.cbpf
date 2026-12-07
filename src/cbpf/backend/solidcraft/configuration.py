@@ -4,7 +4,10 @@ from collections.abc import Callable
 from dataclasses import dataclass
 from typing import Any
 
+from cbpf.backend import BodyMeasurement
 from cbpf.backend.solidcraft.commands.command import Command
+from cbpf.backend.solidcraft.commands.extrude import ExtrudeCommand
+from cbpf.backend.solidcraft.results import ValidatedTransition, feature_identity
 from cbpf.ir.configuration import Cell, ConfigurationIR
 from cbpf.ir.parameter import ParameterIR
 from cbpf.shared.diagnostics import ForgeError
@@ -148,6 +151,69 @@ def apply_configuration(
             f"Native configuration state differs from authored intent: "
             f"{table!r}; expected rows {expected_rows!r}, rules {expected_rules!r}."
         )
+
+
+def record_suppressed_extrusion(
+    command: ExtrudeCommand,
+    name: str,
+    send: Callable[[ConfigurationCommand], dict[str, Any]],
+    measure: Callable[[], tuple[BodyMeasurement, ...]],
+) -> tuple[dict[str, Any], ValidatedTransition]:
+    """Record an initially absent flat cut without first cutting short stock."""
+    if (
+        command.operation != "cut"
+        or command.target is None
+        or command.sketch is None
+        or command.direction != "negative"
+        or command.distance is None
+        or command.distance2 is not None
+        or command.through_all
+        or command.taper != 0
+        or command.points
+        or command.profiles
+        or command.body_name is not None
+    ):
+        raise _invalid("Unsupported initially suppressed sheet extrusion.")
+    distance = (
+        command.distance
+        if isinstance(command.distance, str)
+        else f"{command.distance} mm"
+    )
+    before = measure()
+    response = send(
+        ConfigurationCommand(
+            "timeline.add",
+            {
+                "feature": {
+                    "type": "extrude",
+                    "name": name,
+                    "suppressed": True,
+                    "sketch": command.sketch,
+                    "profiles": {"type": "all"},
+                    "extent": {"distance": distance, "direction": "negative"},
+                    "operation": "cut",
+                    "targets": [command.target],
+                }
+            },
+        )
+    )
+    identity = feature_identity(response, "Missing initially suppressed cut identity.")
+    observed = send(ConfigurationCommand("timeline.inspect", {"feature": identity}))
+    if (
+        response.get("error") is not None
+        or observed.get("id") != identity
+        or observed.get("name") != response.get("name")
+        or observed.get("error") is not None
+        or observed.get("suppressed") is not True
+        or command.target not in {body.name for body in before}
+        or measure() != before
+    ):
+        raise _invalid("Initially suppressed cut changed its receiver or failed.")
+    # Native timeline.add has its own reply contract, not the normal solid
+    # mutation arrays. The unchanged measured receiver is the observed result.
+    return response, ValidatedTransition(
+        (command.target,), (command.target,), None, None
+    )
 
 
 def _expression(value: Cell, unit: str) -> str:

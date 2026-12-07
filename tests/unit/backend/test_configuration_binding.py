@@ -4,7 +4,12 @@ from copy import deepcopy
 
 import pytest
 
-from cbpf.backend.solidcraft.configuration import apply_configuration
+from cbpf.backend import BodyMeasurement
+from cbpf.backend.solidcraft.commands.extrude import ExtrudeCommand
+from cbpf.backend.solidcraft.configuration import (
+    apply_configuration,
+    record_suppressed_extrusion,
+)
 from cbpf.ir import BoxIR, ShapeIR
 from cbpf.ir.configuration import ConfigurationIR, DriveIR
 from cbpf.ir.parameter import ParameterIR
@@ -138,3 +143,63 @@ def test_configuration_observed_native_binding(fault, message, count):
         assert caught.value.code == "BACKEND_CONFIGURATION_FAILED"
         assert caught.value.phase == "backend_execution"
     assert len(calls) == count
+
+
+@pytest.mark.parametrize("fault", [None, "identity", "suppressed", "geometry"])
+def test_initially_suppressed_extrusion_observed_contract(fault):
+    """Given: A bound direct sheet extrusion that is absent at initial length.
+    When: Record its native feature and observe the receiver before and after.
+    Then: Retain the exact receiver only if native identity and geometry agree.
+    """
+    command = ExtrudeCommand(
+        4, "negative", sketch=17, operation="cut", target="Sheet", all_profiles=True
+    )
+    body = BodyMeasurement("Sheet", True, 8000, (-40, -25, 0), (40, 25, 2))
+    changed = BodyMeasurement("Sheet", True, 7990, (-40, -25, 0), (40, 25, 2))
+    samples = iter(((body,), (changed,) if fault == "geometry" else (body,)))
+    observed = {
+        "id": 29 if fault == "identity" else 28,
+        "name": "Optional",
+        "error": None,
+        "suppressed": fault != "suppressed",
+    }
+    script = iter(
+        (
+            (
+                {
+                    "command": "timeline.add",
+                    "params": {
+                        "feature": {
+                            "type": "extrude",
+                            "name": "Optional",
+                            "suppressed": True,
+                            "sketch": 17,
+                            "profiles": {"type": "all"},
+                            "extent": {"distance": "4 mm", "direction": "negative"},
+                            "operation": "cut",
+                            "targets": ["Sheet"],
+                        }
+                    },
+                },
+                {"feature": 28, "name": "Optional", "error": None},
+            ),
+            ({"command": "timeline.inspect", "params": {"feature": 28}}, observed),
+        )
+    )
+
+    def send(command):
+        expected, response = next(script)
+        assert command.to_dict() == expected
+        return response
+
+    if fault is None:
+        response, transition = record_suppressed_extrusion(
+            command, "Optional", send, lambda: next(samples)
+        )
+        assert response["feature"] == 28
+        assert transition.identities == transition.consumed == ("Sheet",)
+    else:
+        with pytest.raises(ForgeError, match="Initially suppressed cut"):
+            record_suppressed_extrusion(
+                command, "Optional", send, lambda: next(samples)
+            )

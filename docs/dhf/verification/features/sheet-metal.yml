@@ -109,3 +109,18 @@ verifications:
     criteria:
       - Standalone and component-owned native sheet retains exact rule and two roll dimensions.
       - Independent volume and developed opening radius and position follow the diameter edits.
+  - id: VER-SC-SHEET-INDEPENDENT-SKETCH-PATTERNS
+    verifies: [SPEC-SHEET-INDEPENDENT-SKETCH-PATTERNS, BKS-SC-SHEET-INDEPENDENT-SKETCH-PATTERNS]
+    owner: integration.backend.solidcraft
+    method: Native round, longitudinal and transverse sketch patterns, one direct cut and fold, saved count edits.
+    criteria:
+      - One exact sheet receiver and one native all-profile cut; no detached tool.
+      - Independent mixed-profile volume and every round/slot station agree, including original-inclusive count one.
+      - Flat size, rule and bend persist across reopen.
+  - id: VER-SC-SHEET-MIXED-OWNER
+    verifies: [SPEC-SHEET-MIXED-OWNER, BKS-SC-SHEET-MIXED-OWNER]
+    owner: integration.backend.solidcraft
+    method: Two independent sheets and a cylinder in one definition, final rotation/translation and linked occurrence.
+    criteria:
+      - Exact owner, six closed physical occurrence bodies, independent rules and world poses.
+      - Both flat patterns and analytic volumes persist through saved thickness edits.

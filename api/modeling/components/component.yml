@@ -4,6 +4,8 @@ form: constructor
 summary: Author independent solids in a named component.
 description: |
   Collect local solids and child components without implicit Boolean union.
+  Independent native sheet roots may coexist with ordinary solids in one
+  component; each sheet retains its own rule, history and flat pattern.
   One initial occurrence is created at identity placement.
   The optional occurrence_name is a semantic label; grounding is deferred.
   Optional material and appearance are defaults for directly owned final bodies.

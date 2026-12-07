@@ -35,12 +35,11 @@ def test_documented_assembly(
         )
         assert len(nodes[part.component]["bodies"]) == 1
         assert len(nodes[part.component]["occurrences"]) == 2
-        _verify_bodies(forge, 80)
+        bodies = _verify_bodies(forge, 80)
         assert not any(
             item.to_dict()["command"].startswith("joint.")
             for item in backend.last_commands
         )
-        bodies = forge.measure()
         forge.save(output / "model.sc")
         forge.screenshot(output / "preview.png")
         (output / "ir.json").write_text(json.dumps(model.to_dict(), indent=2))
@@ -116,13 +115,15 @@ model = Fixture()
 
 
 def _verify_bodies(forge, spacing, offset=0):
-    bodies = sorted(forge.measure(), key=lambda body: body.minimum[0])
+    bodies = forge.measure()
+    ordered = sorted(bodies, key=lambda body: body.minimum[0])
     assert len(bodies) == 2
-    for body, x in zip(bodies, (offset, offset + spacing), strict=True):
+    for body, x in zip(ordered, (offset, offset + spacing), strict=True):
         assert body.closed
         assert body.volume_mm3 == pytest.approx(24000)
         assert body.minimum == pytest.approx((x - 30, -20, -5))
         assert body.maximum == pytest.approx((x + 30, 20, 5))
+    return bodies
 
 
 def test_documented_relative_assembly(
@@ -138,12 +139,11 @@ def test_documented_relative_assembly(
             snapshot_examples / "assembly_alignment" / "model.py"
         )
         result = forge.execute(model)
-        _verify_relative_example(forge)
+        bodies = _verify_relative_example(forge)
         assert not any(
             item.to_dict()["command"].startswith("joint.")
             for item in backend.last_commands
         )
-        bodies = forge.measure()
         forge.save(output / "model.sc")
         forge.screenshot(output / "preview.png")
         (output / "ir.json").write_text(json.dumps(model.to_dict(), indent=2))
@@ -166,7 +166,8 @@ def test_documented_relative_assembly(
 
 
 def _verify_relative_example(forge):
-    lower, base, upper = sorted(forge.measure(), key=lambda body: body.minimum[2])
+    bodies = forge.measure()
+    lower, base, upper = sorted(bodies, key=lambda body: body.minimum[2])
     for body, minimum, maximum, volume in (
         (lower, (-2, -1, -11), (18, 9, -5), 1200),
         (base, (-30, -20, -5), (30, 20, 5), 24000),
@@ -176,6 +177,7 @@ def _verify_relative_example(forge):
         assert body.minimum == pytest.approx(minimum)
         assert body.maximum == pytest.approx(maximum)
         assert body.volume_mm3 == pytest.approx(volume)
+    return bodies
 
 
 @pytest.mark.parametrize("kind", ["align", "on_linked", "on_side"])

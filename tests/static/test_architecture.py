@@ -33,6 +33,7 @@ def test_layer_dependencies() -> None:
             "cbpf.ir.scalar",
         },
         "ir/sheet_metal.py": {
+            "cbpf.ir.sketch_pattern",
             "cbpf.ir.primitives3d.cylinder",
             "cbpf.ir.primitives3d.hole",
             "__future__",
@@ -1085,6 +1086,7 @@ def test_layer_dependencies() -> None:
             "cbpf.ir.primitives3d.primitive",
         },
         "ir/configuration.py": {
+            "cbpf.ir.sheet_metal",
             "cbpf.ir.operations.history",
             "cbpf.ir.component",
             "math",
@@ -1095,6 +1097,7 @@ def test_layer_dependencies() -> None:
             "cbpf.shared.diagnostics",
         },
         "frontend/configuration.py": {
+            "cbpf.ir.sheet_metal",
             "cbpf.ir.shape",
             "cbpf.ir.scalar",
             "cbpf.frontend.features.feature",
@@ -1103,6 +1106,9 @@ def test_layer_dependencies() -> None:
             "cbpf.ir.parameter",
         },
         "backend/solidcraft/configuration.py": {
+            "cbpf.backend",
+            "cbpf.backend.solidcraft.commands.extrude",
+            "cbpf.backend.solidcraft.results",
             "collections.abc",
             "dataclasses",
             "typing",
@@ -1419,6 +1425,7 @@ def test_layer_dependencies() -> None:
             "cbpf.backend.solidcraft.commands.sheet_metal",
         },
         "backend/solidcraft/backend.py": {
+            "cbpf.ir.configuration",
             "tempfile",
             "cbpf.backend.solidcraft.drawing",
             "cbpf.backend.solidcraft.results",
@@ -1627,6 +1634,7 @@ def test_layer_dependencies() -> None:
             "cbpf.shared.diagnostics",
         },
         "backend/solidcraft/translators/shape.py": {
+            "cbpf.ir.configuration",
             "cbpf.backend.solidcraft.commands.cylinder",
             "cbpf.backend.solidcraft.commands.sheet_metal",
             "cbpf.backend.solidcraft.translators.sketch_features",
