@@ -60,3 +60,75 @@ def test_public_drawing_saved_dimension(
             assert measured["status"] == "ok"
             assert measured["value"] == pytest.approx(width)
             native_query(backend, "drawing.close", {})
+
+
+@pytest.mark.verifies("VER-DRAWING-SC-TANGENT-EDGES", id="TEST-DRAWING-SC-TANGENT-EDGES")
+def test_public_drawing_tangent_edges(native_case, forge_session, native_query):
+    """Given: A 40x20 plate with R5 vertical rounds and three drawing intents.
+    When: Create default, visible and explicitly overridden tangent-edge views.
+    Then: The front and right silhouettes remain and tangent lines follow intent.
+    """
+    output, command = native_case("drawing_tangent_edges")
+    source = """
+from cbpf import Box, Component, DrawingView, Edges
+
+with Component("RoundedPlate") as model:
+    Box(40, 20, 10).fillet(5, edges=Edges.VERTICAL)
+
+views = {
+    "front": DrawingView(at=(65, 110)),
+    "top": DrawingView(at=(65, 165)),
+    "right": DrawingView(at=(140, 110)),
+    "iso": DrawingView(at=(220, 150)),
+}
+model.with_drawing(name="Inherited", scale="1:1", views=views)
+model.with_drawing(name="Shown", scale="1:1", views=views, tangent_edges=True)
+model.with_drawing(
+    name="Mixed", scale="1:1", tangent_edges=False,
+    views={
+        **views,
+        "front": DrawingView(at=(65, 110), tangent_edges=True),
+        "right": DrawingView(at=(140, 110), tangent_edges=False),
+    },
+)
+"""
+    with forge_session(output, command) as (forge, backend):
+        model = forge.load_model(source, filename="drawing_tangent_edges.py")
+        forge.execute(model)
+        before = forge.measure()
+        assert len(before) == 1 and before[0].closed
+        for drawing in forge.create_drawings(model):
+            inspected = forge.inspect_drawing(drawing)
+            (sheet,) = inspected["sheets"]
+            native_query(backend, "drawing.open", {"drawing": inspected["id"]})
+            try:
+                native_query(backend, "drawing.scene", {"sheet": sheet["id"]})
+                for x, silhouette, visible in (
+                    (50, 45, drawing.name != "Inherited"),
+                    (135, 130, drawing.name == "Shown"),
+                ):
+                    outline = native_query(
+                        backend,
+                        "drawing.scene.line",
+                        {"sheet": sheet["id"], "point_mm": [silhouette, 110], "band_mm": 0.1},
+                    )["line"]
+                    assert outline is not None
+                    tangent = native_query(
+                        backend,
+                        "drawing.scene.line",
+                        {"sheet": sheet["id"], "point_mm": [x, 110], "band_mm": 0.1},
+                    )["line"]
+                    view = native_query(
+                        backend, "drawing.view.inspect", {"view": outline["view"]}
+                    )
+                    assert view["settings"]["tangent_edges"]["value"] == (
+                        "show" if visible else "hide"
+                    )
+                    if visible:
+                        assert tangent is not None and tangent["source"]["tangent"]
+                    else:
+                        assert tangent is None
+            finally:
+                native_query(backend, "drawing.close", {})
+            forge.export(drawing, output / f"{drawing.name}.png")
+        assert forge.measure() == before

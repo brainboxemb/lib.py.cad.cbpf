@@ -101,3 +101,17 @@ stdlib os import was not registered in the precise architecture allowlist,
 and the new unit test lacked the required Given/When/Then documentation.
 Register the intentional connector dependency and correct the test docstring;
 retain all architecture and verification checks unchanged otherwise.
+
+## Drawing API implementation decision
+
+Maintainer requested the drawing option with the 0.57 upgrade and
+approved continuation after the proposed bool API. Use
+Component.with_drawing(tangent_edges: bool | None = None) and
+DrawingView(tangent_edges: bool | None = None), keeping omitted settings
+out of old IR and native requests. Explicit booleans map to show/hide.
+A view-specific tangent override must not detach other linked display
+settings. Add exact API descriptions, neutral validation/serialization,
+and a native rounded-plate witness against real sheet line hits at
+silhouettes and tangent transitions. No geometry changes or replacement
+of the existing drawing qualification. Confirm projected view inheritance
+and both false/true overrides through actual native results.

@@ -44,6 +44,11 @@ def create_native_drawing(
                 "name": intent.name,
                 "template": intent.template,
                 "first_sheet_name": intent.sheet_name,
+                **(
+                    {"tangent_edges": "show" if intent.tangent_edges else "hide"}
+                    if intent.tangent_edges is not None
+                    else {}
+                ),
             },
         )
     )
@@ -120,6 +125,8 @@ def create_native_drawing(
                 changes["scale"] = view.scale
             if view.visual_style is not None:
                 changes["visual_style"] = view.visual_style
+            if view.tangent_edges is not None:
+                changes["tangent_edges"] = "show" if view.tangent_edges else "hide"
             if name in ("top", "right") and (
                 view.scale is not None or view.visual_style is not None
             ):
