@@ -360,7 +360,9 @@ jobs:
 
   publish-lane:
     needs: [verify-publisher, render-lane]
-    if: github.event_name == 'workflow_dispatch' && github.ref_name == 'main'
+    # Test rendering deliberately skips document-generation ancestors.
+    # Bypass the implicit transitive success() gate, not our direct checks.
+    if: always() && github.event_name == 'workflow_dispatch' && github.ref_name == 'main' && needs.verify-publisher.result == 'success' && needs.render-lane.result == 'success'
     runs-on: ubuntu-latest
     permissions:
       contents: write
