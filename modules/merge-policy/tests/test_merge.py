@@ -2,6 +2,7 @@
 
 from copy import deepcopy
 import hashlib
+import json
 import os
 from pathlib import Path
 import tempfile
@@ -188,6 +189,64 @@ class QualificationTests(unittest.TestCase):
                 policy.qualification_artifact(artifacts, run)
         with self.assertRaises(policy.Refused):
             policy.qualification_artifact([artifact], dict(run, run_attempt=2))
+
+
+    def test_prepare_reuse_fetches_exact_candidate_with_read_only_calls(self):
+        pr = pr_fixture()
+        prior = dict(run_fixture(), workflow_id=99, status="completed",
+                     conclusion="success", repository={"id": 123},
+                     head_repository={"id": 123, "full_name": REPO},
+                     head_branch=pr["head"]["ref"])
+        current = dict(prior, id=101, run_number=11, status="in_progress",
+                       conclusion=None)
+        archive = b"immutable evidence"
+        artifact = {
+            "id": 500, "name": "step-evidence", "expired": False,
+            "size_in_bytes": len(archive),
+            "digest": "sha256:" + hashlib.sha256(archive).hexdigest(),
+            "workflow_run": {
+                "id": prior["id"], "repository_id": 123, "head_repository_id": 123,
+                "head_branch": prior["head_branch"], "head_sha": HEAD,
+            },
+        }
+        for failure in ("none", "stale", "digest", "chained"):
+            with self.subTest(failure=failure), tempfile.TemporaryDirectory() as work:
+                root = Path(work)
+                event = root / "event.json"
+                event.write_text(json.dumps({"action": "ready_for_review",
+                                            "pull_request": pr}))
+                output = root / "output"
+                live = deepcopy(pr)
+                if failure == "stale":
+                    live["base"]["sha"] = HEAD
+                artifacts = [artifact]
+                if failure == "chained":
+                    artifacts.append({"name": "qualification-reuse"})
+                with patch.dict(os.environ, {
+                    "GITHUB_EVENT_NAME": "pull_request", "GITHUB_RUN_ATTEMPT": "1",
+                    "GITHUB_EVENT_PATH": str(event), "GITHUB_REPOSITORY": REPO,
+                    "GITHUB_SHA": TEST_MERGE, "GITHUB_RUN_ID": "101",
+                    "RUNNER_TEMP": str(root), "GITHUB_OUTPUT": str(output),
+                }), patch.object(policy, "request", side_effect=[
+                    live, {"parents": [{"sha": BASE}, {"sha": HEAD}],
+                           "tree": {"sha": TREE}},
+                ]) as api, patch.object(policy, "collection", side_effect=[
+                    [prior, current], [job_fixture()], artifacts,
+                ]), patch.object(policy.subprocess, "check_output",
+                                  return_value=archive if failure != "digest" else b"bad"):
+                    policy.prepare_reuse()
+                self.assertTrue(all(call.kwargs.get("method", "GET") == "GET"
+                                    for call in api.call_args_list))
+                if failure == "none":
+                    candidate = Path(output.read_text().strip().split("=", 1)[1])
+                    self.assertEqual((candidate / "artifact.zip").read_bytes(), archive)
+                    provenance = json.loads((candidate / "provenance.json").read_text())
+                    self.assertEqual(provenance["source_sha"], TEST_MERGE)
+                    self.assertEqual(provenance["tree"], TREE)
+                    self.assertEqual(provenance["run_id"], 100)
+                    self.assertEqual(provenance["artifact_id"], 500)
+                else:
+                    self.assertFalse(output.exists())
 
     def test_qualify_fetches_only_ci_workflow_and_binds_test_merge_parents(self):
         with patch.object(policy, "collection", side_effect=[

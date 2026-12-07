@@ -1,12 +1,17 @@
 """Exercise exact migration evidence without launching a CAD runtime."""
 
+import hashlib
 import json
 import xml.etree.ElementTree as ET
+import zipfile
 from pathlib import Path
 
 import pytest
 
+from forge_dev_tools import runner
+from forge_dev_tools.checks import Check, CheckResult
 from forge_dev_tools.migration_audit import audit_migration, validate_primary_receipt
+from forge_dev_tools.selection import LAYERS, RunSelection
 from forge_dev_tools.native_parallel import junit_identity
 
 SHA = "a" * 40
@@ -363,3 +368,175 @@ def test_receipt_cannot_replace_a_changed_check_plan(receipt):
         validate_primary_receipt(
             root, "step0089", OTHER, "candidate", {**CHECKS, "extra": "static"}
         )
+
+
+@pytest.fixture
+def ready_candidate(receipt, tmp_path, monkeypatch):
+    retained, output = receipt
+    identity = {"schema": 1, "available": True, "runner": {"image": "fixture"}}
+    name = "qualification-environment.json"
+    _write(output, name, identity)
+    manifest = _read(output, "manifest.json")
+    manifest["artifacts"].append(name)
+    _write(output, "manifest.json", manifest)
+    summary = _read(retained, "summary.json")
+    summary["steps"] = [manifest]
+    _write(retained, "summary.json", summary)
+    candidate = tmp_path / "candidate"
+    candidate.mkdir()
+    with zipfile.ZipFile(candidate / "artifact.zip", "w") as archive:
+        for path in retained.rglob("*"):
+            if path.is_file():
+                archive.write(path, path.relative_to(retained).as_posix())
+    data = (candidate / "artifact.zip").read_bytes()
+    source = tmp_path / "source"
+    source.mkdir()
+    (source / "step.txt").write_text("step0089\n")
+    (source / "pyproject.toml").touch()
+    (source / "modules/build").mkdir(parents=True)
+    (source / "build").mkdir()
+    event = tmp_path / "event.json"
+    event.write_text(
+        json.dumps(
+            {
+                "action": "ready_for_review",
+                "pull_request": {
+                    "draft": False,
+                    "number": 7,
+                    "head": {"sha": SHA},
+                    "base": {"sha": OTHER},
+                },
+            }
+        )
+    )
+    _write(
+        candidate,
+        "provenance.json",
+        {
+            "schema": 1,
+            "source_sha": OTHER,
+            "tree": SHA,
+            "pr": 7,
+            "head_sha": SHA,
+            "base_sha": OTHER,
+            "repository": "owner/repo",
+            "current_run_id": 101,
+            "run_id": 100,
+            "run_attempt": 1,
+            "artifact_id": 500,
+            "size_in_bytes": len(data),
+            "digest": "sha256:" + hashlib.sha256(data).hexdigest(),
+        },
+    )
+    for key, value in {
+        "GITHUB_ACTIONS": "true",
+        "GITHUB_EVENT_NAME": "pull_request",
+        "GITHUB_RUN_ATTEMPT": "1",
+        "GITHUB_EVENT_PATH": str(event),
+        "GITHUB_REPOSITORY": "owner/repo",
+        "GITHUB_RUN_ID": "101",
+        "RUNNER_TEMP": str(tmp_path),
+        "FORGE_REUSE_CANDIDATE": str(candidate),
+    }.items():
+        monkeypatch.setenv(key, value)
+    monkeypatch.delenv("GITHUB_STEP_SUMMARY", raising=False)
+    monkeypatch.setattr(runner, "_source_clean", lambda *args: True)
+    monkeypatch.setattr(runner, "load_scope", lambda _: {"primary": ["test_probe.py"]})
+    monkeypatch.setattr(runner.subprocess, "check_output", lambda *a, **k: SHA)
+    monkeypatch.setattr(
+        runner,
+        "_checks",
+        lambda *a, **k: [
+            Check(check, layer, ("unused",)) for check, layer in CHECKS.items()
+        ],
+    )
+    monkeypatch.setattr(runner, "runner_identity", lambda: identity["runner"])
+    monkeypatch.setattr(runner, "capture", lambda *args: identity)
+    executions = []
+
+    def setup(self, checks, stopped=False):
+        executions.extend(check.name for check in checks)
+        assert [check.name for check in checks] == ["install"]
+        return {"install": CheckResult("passed")}
+
+    def prepare(step, output):
+        _write(output, "runtime.json", RUNTIME)
+
+    monkeypatch.setattr(runner.CheckRunner, "run", setup)
+    monkeypatch.setattr(runner, "prepare", prepare)
+    selection = RunSelection(
+        {"step0089": list(LAYERS)},
+        "continue-on-error",
+        "ci.yml",
+        "qualification",
+        "active-step",
+    )
+    return source, retained, candidate, selection, executions
+
+
+def test_ready_reuses_original_bytes_without_running_tests(ready_candidate, monkeypatch):
+    source, retained, _, selection, executions = ready_candidate
+
+    def unexpected(*args):
+        pytest.fail("A validated receipt must not execute the normal qualification")
+
+    monkeypatch.setattr(runner, "run_step", unexpected)
+    assert runner.run(source, selection, OTHER, "candidate")
+    assert executions == ["install"]
+    build = source / "build"
+    receipt = _read(build, "qualification-reuse.json")
+    assert receipt["run_id"] == 100
+    assert receipt["artifact_id"] == 500
+    assert receipt["test_executions"] == 0
+    assert receipt["validated"]["test_counts"]["backend.xml"] == 2
+    for path in retained.rglob("*"):
+        if path.is_file():
+            assert (build / path.relative_to(retained)).read_bytes() == path.read_bytes()
+
+
+@pytest.mark.parametrize(
+    "failure", ["digest", "base", "runner", "environment", "runtime", "focused"]
+)
+def test_ready_rejects_non_equivalent_candidate(ready_candidate, monkeypatch, failure):
+    source, _, candidate, selection, executions = ready_candidate
+    if failure == "digest":
+        with (candidate / "artifact.zip").open("ab") as stream:
+            stream.write(b"tamper")
+    elif failure == "base":
+        provenance = _read(candidate, "provenance.json")
+        provenance["base_sha"] = SHA
+        _write(candidate, "provenance.json", provenance)
+    elif failure == "runner":
+        monkeypatch.setattr(runner, "runner_identity", lambda: {"image": "different"})
+    elif failure == "environment":
+        monkeypatch.setattr(runner, "capture", lambda *args: {"available": False})
+    elif failure == "runtime":
+        monkeypatch.setattr(
+            runner, "prepare", lambda step, output: _write(output, "runtime.json", {})
+        )
+    else:
+        selection = RunSelection(
+            selection.steps, selection.strategy, "build.yml", "focused", "selected"
+        )
+    assert not runner._reuse_primary(source, selection, OTHER, "candidate")
+    assert list((source / "build").iterdir()) == []
+    assert executions == (
+        ["install"] if failure in {"environment", "runtime"} else []
+    )
+
+
+def test_declined_reuse_falls_back_to_normal_runner(ready_candidate, monkeypatch):
+    source, _, _, selection, executions = ready_candidate
+    monkeypatch.setattr(runner, "runner_identity", lambda: {"image": "different"})
+    calls = []
+
+    def normal(*args):
+        calls.append(args[1])
+        return {"result": "passed"}
+
+    monkeypatch.setattr(runner, "run_step", normal)
+    monkeypatch.setattr(runner, "_job_summary", lambda _: None)
+    assert runner.run(source, selection, OTHER, "candidate")
+    assert calls == ["step0089"]
+    assert executions == []
+    assert not (source / "build/qualification-reuse.json").exists()
