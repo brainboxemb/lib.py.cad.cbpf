@@ -1,0 +1,214 @@
+('/opt/hostedtoolcache/Python/3.12.16/x64/bin/python', '-m', 'pytest', '/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/modules/common/tests', '/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/modules/verification/tests', '/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/modules/documentation/tests', '/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/modules/build/tests', '/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/modules/archive/tests', '/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/modules/pages/tests', '--ignore=/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/modules/documentation/tests/test_api_contracts.py', '--junitxml=/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0107/tests/tooling.xml')
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-8.3.5, pluggy-1.7.0
+rootdir: /home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf
+configfile: pyproject.toml
+plugins: cov-6.1.1
+collected 427 items
+
+modules/common/tests/test_common_layout.py ...                           [  0%]
+modules/verification/tests/test_agent_bundle.py ....                     [  1%]
+modules/verification/tests/test_developer_context.py Context pilot primitives3d.box: (3, 1, 4, 4), source extraction 1.479s, MD=6290 JSON=7280 compact JSON=5584 YAML=5517 bytes; grouped MD=5848; index MD=4746 index grouped MD=4260 index compact JSON=4138 bytes
+Example grouped index for review:
+# Developer context
+
+Query: `primitives3d.box`
+
+## Revision
+
+- **step:** step0107
+- **source sha:** a006c006eacc20eadf02454f86ae0856a6554e45
+- **dirty:** False
+- **repository url:** https://github.com/brainboxemb/lib.py.cad.cbpf
+
+## View
+
+index; use --view full for statements, criteria and observed cases
+
+## Seeds
+
+- primitives3d.box
+
+## Scope
+
+family
+
+## Api
+
+- **Source:** api/modeling/primitives3d/box.yml
+  - **primitives3d.box** (line 1)
+    - **syntax:** Box(length, width, height, *, anchor=Anchor.CENTER, name=None)
+    - **summary:** Create a rectangular solid with a selectable local origin.
+    - **implementation:**
+      - **Source:** src/cbpf/frontend/primitives3d/box.py
+        - **cbpf.Box.__init__** (line 15)
+    - **examples:**
+      - Record:
+        - **name:** Simple box
+        - **file:** examples/model.py
+        - **expected file:** examples/expected-ir.yml
+      - Record:
+        - **name:** Box with corner origin
+        - **file:** examples/anchor_corner/model.py
+        - **expected file:** examples/anchor_corner/expected-ir.yml
+      - Record:
+        - **name:** Parametric bottom anchor (consumer regression)
+        - **file:** examples/parametric_bottom_box/model.py
+        - **expected file:** examples/parametric_bottom_box/expected-ir.yml
+
+## Families
+
+- **Source:** docs/dhf/specifications/primitives3d/box.yml
+  - **primitives3d/box**
+    - **title:** Box
+    - **api:** primitives3d.box
+
+## Specifications
+
+- **Source:** docs/dhf/specifications/primitives3d/box.yml
+  - **SPEC-BOX-GEOMETRY** (line 4)
+    - **refines:** REQ-010
+  - **SPEC-BOX-DIMENSIONS** (line 9)
+  - **SPEC-BOX-ANCHOR** (line 11)
+    - **refines:** REQ-013
+
+## Backends
+
+- **Source:** docs/dhf/specifications/backends/solidcraft/box.yml
+  - **BKS-SC-BOX-PLACEMENT** (line 3)
+    - **backend:** solidcraft
+    - **realizes:** SPEC-BOX-GEOMETRY, SPEC-BOX-ANCHOR
+
+## Verifications
+
+- **Source:** docs/dhf/verification/primitives3d/box.yml
+  - **VER-BOX-NATIVE-GEOMETRY** (line 2)
+    - **owner:** integration.backend.solidcraft
+    - **verifies:** SPEC-BOX-GEOMETRY
+  - **VER-BOX-API-DIMENSIONS** (line 10)
+    - **owner:** unit.legacy
+    - **verifies:** primitives3d.box, SPEC-BOX-DIMENSIONS
+  - **VER-SC-BOX-ANCHOR-EDIT** (line 16)
+    - **owner:** native.legacy
+    - **verifies:** BKS-SC-BOX-PLACEMENT
+  - **VER-BOX-API-INTENT** (line 23)
+    - **owner:** unit.legacy
+    - **verifies:** primitives3d.box
+
+## Tests
+
+- **Source:** tests/integration/backend/solidcraft/test_adapter_box.py
+  - **TEST-BOX-NATIVE-GEOMETRY** (line 9)
+    - **function:** test_adapter_box_geometry
+    - **verifies:** VER-BOX-NATIVE-GEOMETRY
+- **Source:** tests/native_legacy/test_parametric_placement_native.py
+  - **TEST-SC-BOX-ANCHOR-EDIT** (line 19)
+    - **function:** test_unmodified_consumer_bottom_box
+    - **verifies:** VER-SC-BOX-ANCHOR-EDIT
+- **Source:** tests/unit/test_box.py
+  - **TEST-BOX-API-INTENT** (line 10)
+    - **function:** test_box_intent
+    - **verifies:** VER-BOX-API-INTENT
+  - **TEST-BOX-API-DIMENSIONS** (line 34)
+    - **function:** test_invalid_dimensions
+    - **verifies:** VER-BOX-API-DIMENSIONS
+
+## Warnings
+
+- Family membership is advisory, not clause-level dependency proof.
+- No transitive dependency closure or automatic test-selection authority.
+- Static TEST declarations are not observed execution outcomes.
+- Backend implementation symbol mapping is unavailable; inspect backend source.
+
+## Requirements
+
+- **Source:** docs/dhf/requirements/README.md
+  - **REQ-010** (line 16)
+    - **statement:** Transformations
+  - **REQ-013** (line 19)
+    - **statement:** Parametric modeling
+
+## Reading
+
+- Record:
+  - **source:** AGENTS.md
+  - **reason:** Development and approval rules
+- Record:
+  - **source:** api-bindings.yml
+  - **reason:** Canonical API-to-public-symbol bindings
+- Record:
+  - **source:** docs/dhf/architecture/README.md
+  - **reason:** Architecture and ownership boundaries
+- Record:
+  - **source:** docs/dhf/architecture/testing.md
+  - **reason:** Test ownership and independent proof
+- Record:
+  - **source:** docs/dhf/risks/design-impact.md
+  - **reason:** Current design constraints and deferred decisions
+
+## Evidence
+
+- **state:** unavailable
+- **reason:** Source-only query; no observed results
+
+.Context pilot features.shell: (6, 3, 13, 13), source extraction 1.583s, MD=15346 JSON=17811 compact JSON=13742 YAML=13664 bytes; grouped MD=13409; index MD=10895 index grouped MD=8844 index compact JSON=9556 bytes
+.Context pilot components.at-occurrence: (4, 4, 10, 10), source extraction 1.479s, MD=16247 JSON=18424 compact JSON=14818 YAML=14837 bytes; grouped MD=14413; index MD=11013 index grouped MD=9097 index compact JSON=9778 bytes
+...Direct scope SPEC-BOX-DIMENSIONS: family=5854, direct=3160 bytes
+......         [  4%]
+modules/verification/tests/test_publish_agent.py ....                    [  5%]
+modules/verification/tests/test_published_evidence.py ..............     [  8%]
+modules/verification/tests/test_test_catalog.py ..                       [  8%]
+modules/verification/tests/test_test_collection.py ......                [ 10%]
+modules/verification/tests/test_verification_artifacts.py ...            [ 11%]
+modules/verification/tests/test_verification_delta.py ..........         [ 13%]
+modules/verification/tests/test_verification_impact.py ..........        [ 15%]
+modules/documentation/tests/test_contract_examples.py ...........        [ 18%]
+modules/documentation/tests/test_documentation.py .......                [ 19%]
+modules/build/tests/test_checks.py .................                     [ 23%]
+modules/build/tests/test_composition.py ............                     [ 26%]
+modules/build/tests/test_developer_smoke.py ..                           [ 27%]
+modules/build/tests/test_developer_trace.py ..                           [ 27%]
+modules/build/tests/test_migration_audit.py ..............               [ 30%]
+modules/build/tests/test_migration_equivalence.py ss                     [ 31%]
+modules/build/tests/test_model_collections.py ..........                 [ 33%]
+modules/build/tests/test_model_probe.py ...                              [ 34%]
+modules/build/tests/test_native_batch.py .........                       [ 36%]
+modules/build/tests/test_native_case.py ...                              [ 37%]
+modules/build/tests/test_native_parallel.py ...........                  [ 39%]
+modules/build/tests/test_publish_evidence.py ..........                  [ 42%]
+modules/build/tests/test_qualification_scope.py ....                     [ 43%]
+modules/build/tests/test_runtime.py ...                                  [ 43%]
+modules/build/tests/test_selection.py ..............                     [ 47%]
+modules/build/tests/test_test_layout.py ........................         [ 52%]
+modules/archive/tests/test_archive.py ........                           [ 54%]
+modules/pages/tests/test_chapter_audit.py .....                          [ 55%]
+modules/pages/tests/test_claim_workflows.py ......                       [ 57%]
+modules/pages/tests/test_developer_evidence_render.py s                  [ 57%]
+modules/pages/tests/test_dhf_layout.py ...                               [ 58%]
+modules/pages/tests/test_doc_compose.py ........                         [ 59%]
+modules/pages/tests/test_doc_projection.py ....                          [ 60%]
+modules/pages/tests/test_doc_publish.py ......                           [ 62%]
+modules/pages/tests/test_examples_render.py s                            [ 62%]
+modules/pages/tests/test_family_compatibility.py .........               [ 64%]
+modules/pages/tests/test_git_source.py ..                                [ 65%]
+modules/pages/tests/test_history_bootstrap.py ...                        [ 65%]
+modules/pages/tests/test_history_projection.py ..                        [ 66%]
+modules/pages/tests/test_history_publish.py ...                          [ 66%]
+modules/pages/tests/test_history_render.py ..ss                          [ 67%]
+modules/pages/tests/test_history_update.py ....                          [ 68%]
+modules/pages/tests/test_modeling_api.py ......sss..ssss.                [ 72%]
+modules/pages/tests/test_pages.py ......................                 [ 77%]
+modules/pages/tests/test_pages_history_reuse.py ..                       [ 78%]
+modules/pages/tests/test_pages_link_audit.py ..                          [ 78%]
+modules/pages/tests/test_pages_publish.py ..............                 [ 81%]
+modules/pages/tests/test_pages_site_build.py .........                   [ 84%]
+modules/pages/tests/test_pr_output.py ...............                    [ 87%]
+modules/pages/tests/test_prepare_checkout.py .......                     [ 89%]
+modules/pages/tests/test_reader_audit.py ........                        [ 91%]
+modules/pages/tests/test_site_data.py ...                                [ 91%]
+modules/pages/tests/test_specification_pages_evidence.py .....           [ 92%]
+modules/pages/tests/test_specifications.py ................              [ 96%]
+modules/pages/tests/test_verification_links.py ..............            [100%]
+
+- generated xml file: /home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0107/tests/tooling.xml -
+================== 414 passed, 13 skipped in 79.60s (0:01:19) ==================
