@@ -191,11 +191,18 @@ def _bracket_exchanges(semantic):
             "errors": [],
         },
     )
-    call("sketch.create", {"name": "Base", "plane": "XY"}, {"name": "Base", "sketch": 1})
+    call(
+        "sketch.create", {"name": "Base", "plane": "XY"}, {"name": "Base", "sketch": 1}
+    )
     call(
         "sketch.line",
         {
-            "points": [[0, 0], ["width_mm", 0], ["width_mm", "depth_mm"], [0, "depth_mm"]],
+            "points": [
+                [0, 0],
+                ["width_mm", 0],
+                ["width_mm", "depth_mm"],
+                [0, "depth_mm"],
+            ],
             "closed": True,
         },
         {"curves": ["l1", "l2", "l3", "l4"], "sketch": {"dof": 0, "solved": True}},

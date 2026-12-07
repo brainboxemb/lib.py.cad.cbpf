@@ -121,6 +121,8 @@ def _stage(stage):
     else:
         hem = SheetHemIR(end, Edges.from_anchor(Anchor.TOP + Anchor.LEFT), 8)
         operation, name, points = hem, "sheet.hem", [[0, 30, 2]]
-    path = Path(__file__).resolve().parents[2] / "fixtures" / "s122_bracket_topology.json"
+    path = (
+        Path(__file__).resolve().parents[2] / "fixtures" / "s122_bracket_topology.json"
+    )
     data = json.loads(path.read_text(encoding="utf-8"))[stage]
     return operation, name, data["faces"], data["edges"], points
