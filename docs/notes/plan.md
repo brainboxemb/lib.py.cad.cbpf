@@ -46,7 +46,10 @@ Inspect live GitHub issues, PRs and accepted evidence before acting.
 | S115 | SolidCraft 0.57.0 runtime qualification and drawing tangent edges (#596) | Accepted #600 `9f75c238`; permanent 47789764267 passed, snapshot `56641275` exact tree verified; extended independent 47790688773. |
 | S116 | Sheet consumer parity: length-driven folded rail/MFT assembly (#594, #175), grouped Latch (#603) | Accepted #606 at `a0ad4a96`; final 47802119959, permanent 47802869980 primary/archive passed; exact `snapshot/step0116` at `516e7a0a`; [Review](../dhf/history/reviews/step0116-sheet-consumer-parity.md). Consumer qualification on accepted dev independent. |
 | S117 | Native host path policy separation (#611); backend and architecture audit (#597) | Accepted #614, `230e0135`, permanent 47827977257 passed, snapshot `ff4778db`. Runtime/Remote acceptance independent. |
-| S118 | Native backend simplification and workaround removal (#618, #597); integrate #616 | Active; Change 0280; executor decomposition required, first native identity response slice qualified, face fillets subject to equivalence proof. |
+| S118 | Native backend simplification and workaround removal (#618, #597); integrate #616 | Accepted #619, ef237a47, primary 47842103478, permanent primary/archive 47843387741, snapshot 98b99a93; optional later test-track delta separate. |
+| S119 | Independent automatic sheet switches and fixed rail arguments (#620) | Active; Change 0283. Actual Simple MFT independent lengths; native proof pending. |
+| S120 | Native Hinge revolute joint (#412) | Planned after S119. |
+| S121 | Semantic sheet-metal edge selection (#595) | Planned after Hinge. |
 | Later | Sheet-metal semantic edge selection (#595) | After audit and necessary architecture improvements; no fixed step number. |
 | Deferred | Associative in-plane plastic feature placement (#210) | Maintainer decision 15:34 UTC: extra capability, not missing production parity; no reserved step. |
 | Later | Sheet-metal manufacturing/export and unfold/refold (#413) | Existing verification evidence retained; new public API deferred for separate review. |

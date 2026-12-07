@@ -1500,3 +1500,191 @@ def _verify_linked_optional_cut(backend, query, owner, copy, identity, depth):
     assert len(circles) == len(expected)
     assert {tuple(round(v, 6) for v in c["center"]) for c in circles} == expected
     assert all(c["radius"] == pytest.approx(2) for c in circles)
+
+
+@pytest.mark.parametrize("fixed_only", [False, True])
+@pytest.mark.verifies(
+    "VER-CONFIG-SC-INDEPENDENT-SHEET-SWITCHES",
+    id="TEST-CONFIG-SC-INDEPENDENT-SHEET-SWITCHES",
+)
+def test_adapter_independent_sheet_switches_saved_edits(
+    fixed_only, native_case, native_session, native_query
+):
+    """Given: Independent fixed or editable sheet cuts and a linked copy.
+    When: Edit available drivers independently, save and reopen the model.
+    Then: Exact cut identities and folds persist without artificial parameters.
+    """
+    output, command = native_case(f"independent_sheet_switches_{fixed_only}")
+    long = ParameterIR("long_mm", LiteralIR(120), "mm")
+    short = ParameterIR("short_mm", LiteralIR(50), "mm")
+    drivers = (100, 50, 50, 120) if fixed_only else (long, short, 50, 120)
+    initial_a = 100 if fixed_only else 120
+    definitions = []
+    switches = []
+    for index, depth in enumerate(drivers):
+        required = SketchIR("Required", Plane.XY, (Circle2DIR(4, (-15, 0)),), offset=2)
+        cut = ShapeIR(BooleanIR(_blank(depth), ShapeIR(ExtrudeIR(required, -4)), "cut"))
+        optional = SketchIR("Optional", Plane.XY, (Circle2DIR(4, (-15, 35)),), offset=2)
+        switched = ShapeIR(BooleanIR(cut, ShapeIR(ExtrudeIR(optional, -4)), "cut"))
+        line = SketchIR(
+            "Fold line",
+            Plane.XY,
+            (),
+            open_chain=OpenChainIR(
+                ((20, scale_scalar(depth, -0.5)), (20, scale_scalar(depth, 0.5))),
+                (LineSegmentIR("fold_line"),),
+            ),
+        )
+        folded = ShapeIR(SheetFoldIR(switched, line, 90, (-30, 0, 0)), name="Sheet")
+        definitions.append(ComponentIR(f"Rail{index}", (folded,)))
+        switches.append(SuppressionSwitchIR(switched, depth, 100))
+    linked = OccurrenceIR(definitions[0], "Linked")
+    assembly = ComponentIR(
+        "Fixture",
+        (
+            definitions[0],
+            linked,
+            PlacementIR(linked, "at", (100, 0, 0)),
+            definitions[1],
+            PlacementIR(definitions[1], "at", (200, 0, 0)),
+            definitions[2],
+            PlacementIR(definitions[2], "at", (300, 0, 0)),
+            definitions[3],
+            PlacementIR(definitions[3], "at", (400, 0, 0)),
+        ),
+        assembly=True,
+    )
+    model = ModelIR(
+        (assembly,), configuration=ConfigurationIR.automatic(tuple(switches))
+    )
+    assert {parameter.name for parameter in model.parameters} == (
+        set() if fixed_only else {"long_mm", "short_mm"}
+    )
+    query = native_query
+    path = output / "independent.sc"
+    with native_session(output, command) as backend:
+        executed = backend.execute(model)
+        owners = [item for item in executed.created_components if item.bodies]
+        assert len(owners) == 4
+        (copy,) = executed.created_occurrences
+        targets = {}
+        commands = [c.to_dict() for c in backend.last_commands]
+        if fixed_only:
+            assert not any(
+                c["command"].startswith("config.") or c["command"] == "parameters.add"
+                for c in commands
+            )
+        else:
+            table = query(backend, "config.table", {})
+            targets = {
+                rule["condition"]["parameter"]: rule["effect"]["feature"]
+                for rule in table["rules"]
+            }
+            assert set(targets) == {"long_mm", "short_mm"}
+            assert len(set(targets.values())) == 2
+            assert set(targets.values()) <= set(executed.created_features)
+            assert len(table["rules"]) == 4
+            assert len(table["columns"]) == 4
+        fixed_depths = (100, 50, 50, 120) if fixed_only else (50, 120)
+        # The final recorded inspections are the fixed binding validations.
+        fixed_commands = commands[-len(fixed_depths) :]
+        assert all(c["command"] == "timeline.inspect" for c in fixed_commands)
+        fixed_ids = [c["params"]["feature"] for c in fixed_commands]
+        assert len(set(fixed_ids)) == len(fixed_depths)
+        assert set(fixed_ids) <= set(executed.created_features)
+        assert not set(fixed_ids) & set(targets.values())
+        fixed_states = dict(zip(fixed_ids, fixed_depths, strict=True))
+        inserted = [
+            c.to_dict()["params"]["feature"]
+            for c in backend.last_commands
+            if c.to_dict()["command"] == "timeline.add"
+        ]
+        assert len(inserted) == 2
+        assert all(entry["suppressed"] is True for entry in inserted)
+        assert {tuple(entry["targets"]) for entry in inserted} == {
+            owners[1].bodies,
+            owners[2].bodies,
+        }
+        _verify_independent_sheet_switches(
+            backend, query, owners, copy, targets, fixed_states, initial_a, 50
+        )
+        if not fixed_only:
+            for name, value, a, b in (
+                ("long_mm", 50, 50, 50),
+                ("short_mm", 100, 50, 100),
+                ("short_mm", 120, 50, 120),
+                ("long_mm", 100, 100, 120),
+                ("long_mm", 120, 120, 120),
+                ("short_mm", 50, 120, 50),
+            ):
+                edit = query(
+                    backend, "parameters.change", {"name": name, "expression": value}
+                )
+                assert edit["errors"] == []
+                _verify_independent_sheet_switches(
+                    backend, query, owners, copy, targets, fixed_states, a, b
+                )
+        backend.save(path)
+    with native_session(output, command, "reopen-session.json") as backend:
+        query(backend, "doc.open", {"path": str(path)})
+        _verify_independent_sheet_switches(
+            backend, query, owners, copy, targets, fixed_states, initial_a, 50
+        )
+        if not fixed_only:
+            for name, value, a, b in (
+                ("long_mm", 50, 50, 50),
+                ("short_mm", 120, 50, 120),
+            ):
+                edit = query(
+                    backend, "parameters.change", {"name": name, "expression": value}
+                )
+                assert edit["errors"] == []
+                _verify_independent_sheet_switches(
+                    backend, query, owners, copy, targets, fixed_states, a, b
+                )
+        backend.save(output / "edited.sc")
+
+
+def _verify_independent_sheet_switches(
+    backend, query, owners, copy, targets, fixed_states, a, b
+):
+    states = dict(fixed_states)
+    if targets:
+        states.update({targets["long_mm"]: a, targets["short_mm"]: b})
+    for identity, depth in states.items():
+        feature = query(backend, "timeline.inspect", {"feature": identity})
+        assert feature["id"] == identity
+        assert feature["error"] is None
+        assert feature["suppressed"] is (depth < 100)
+    nodes = {
+        item["id"]: item for item in query(backend, "component.list", {})["components"]
+    }
+    for index, (owner, depth) in enumerate(zip(owners, (a, b, 50, 120), strict=True)):
+        node = nodes[owner.component]
+        assert node["bodies"] == list(owner.bodies)
+        expected = (
+            {owner.occurrence, copy.occurrence} if index == 0 else {owner.occurrence}
+        )
+        assert {item["id"] for item in node["occurrences"]} == expected
+        flat = query(backend, "sheet.flat_pattern", {"body": owner.bodies[0]})
+        assert sorted(flat["flat_size_mm"][:2]) == pytest.approx(sorted([80, depth]))
+        (bend,) = flat["bends"]
+        assert bend["length"] == pytest.approx(depth)
+        circles = [shape["circle"] for shape in flat["cutout_shapes"]]
+        expected_centers = {(-15, 0), (-15, 35)} if depth >= 100 else {(-15, 0)}
+        assert len(circles) == len(expected_centers)
+        assert {
+            tuple(round(v, 6) for v in c["center"]) for c in circles
+        } == expected_centers
+        assert all(c["radius"] == pytest.approx(2) for c in circles)
+    measured = sorted(backend.measure(), key=lambda body: body.minimum)
+    assert len(measured) == 5 and all(body.closed for body in measured)
+    limit = 24 - 1.5 * math.pi / 2
+    for body, x, depth in zip(
+        measured, (0, 100, 200, 300, 400), (a, a, b, 50, 120), strict=True
+    ):
+        assert body.minimum == pytest.approx((x - 40, -depth / 2, 0), abs=1e-4)
+        assert body.maximum == pytest.approx((x + limit, depth / 2, limit), abs=1e-4)
+        assert body.volume_mm3 == pytest.approx(
+            2 * (80 * depth - (2 if depth >= 100 else 1) * 4 * math.pi)
+        )
