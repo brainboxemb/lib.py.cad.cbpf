@@ -60,7 +60,15 @@ concurrency:
 jobs:
   # Required PR acceptance context; never publish from a candidate checkout.
   qualify-read-only:
-    if: github.event_name == 'pull_request' || (github.event_name == 'workflow_dispatch' && (inputs.module == '' || inputs.module == 'none') && inputs.mode != 'archive' && (inputs.mode != 'qualification' || (github.ref_name != 'main' && github.ref_name != 'dev')))
+    if: >-
+      github.event_name == 'pull_request' ||
+      (github.event_name == 'workflow_dispatch' &&
+      (inputs.module == '' ||
+      inputs.module == 'none') &&
+      inputs.mode != 'archive' &&
+      (inputs.mode != 'qualification' ||
+      (github.ref_name != 'main' &&
+      github.ref_name != 'dev')))
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -105,7 +113,14 @@ jobs:
 
   # Permanent-lane qualification and evidence publication. Pages/history/extended work is dispatched independently.
   qualify-and-publish:
-    if: (github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && (inputs.module == '' || inputs.module == 'none') && inputs.mode == 'qualification')) && (github.ref_name == 'main' || github.ref_name == 'dev')
+    if: >-
+      (github.event_name == 'push' ||
+      (github.event_name == 'workflow_dispatch' &&
+      (inputs.module == '' ||
+      inputs.module == 'none') &&
+      inputs.mode == 'qualification')) &&
+      (github.ref_name == 'main' ||
+      github.ref_name == 'dev')
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -259,7 +274,12 @@ jobs:
   # Publish the DEV agent view after qualification and any required archive.
   publish-agent:
     needs: [qualify-and-publish, archive-accepted]
-    if: always() && github.ref_name == 'dev' && needs.qualify-and-publish.result == 'success' && (needs.archive-accepted.result == 'success' || needs.archive-accepted.result == 'skipped')
+    if: >-
+      always() &&
+      github.ref_name == 'dev' &&
+      needs.qualify-and-publish.result == 'success' &&
+      (needs.archive-accepted.result == 'success' ||
+      needs.archive-accepted.result == 'skipped')
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -280,7 +300,12 @@ jobs:
     # Let agent publication settle before Pages pins build/dev. A failed
     # agent job must not prevent the existing independent Pages delivery.
     needs: [qualify-and-publish, publish-agent]
-    if: always() && github.ref_name == 'dev' && needs.qualify-and-publish.result == 'success' && (needs.qualify-and-publish.outputs.software == 'true' || needs.publish-agent.result == 'success')
+    if: >-
+      always() &&
+      github.ref_name == 'dev' &&
+      needs.qualify-and-publish.result == 'success' &&
+      (needs.qualify-and-publish.outputs.software == 'true' ||
+      needs.publish-agent.result == 'success')
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -297,7 +322,11 @@ jobs:
 
   # Select affected owners and reverse dependencies from the exact PR diff or manual request.
   module-select:
-    if: (github.event_name == 'pull_request' && contains(fromJSON('["opened", "synchronize", "reopened"]'), github.event.action)) || (github.event_name == 'workflow_dispatch' && inputs.module != '' && inputs.module != 'none')
+    if: >-
+      (github.event_name == 'pull_request' && contains(fromJSON('["opened", "synchronize", "reopened"]'), github.event.action)) ||
+      (github.event_name == 'workflow_dispatch' &&
+      inputs.module != '' &&
+      inputs.module != 'none')
     name: Select affected modules
     runs-on: ubuntu-latest
     outputs:

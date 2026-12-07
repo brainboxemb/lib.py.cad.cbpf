@@ -547,25 +547,6 @@ def _checks(
     dev_needs = () if fast_source else ("dev_install",)
     tests = output / "tests"
     checks: list[Check] = []
-    overlap_runtime = (
-        strategy == "continue-on-error"
-        and step == root
-        and (root / "modules/build").is_dir()
-        and set(layers) == set(LAYERS)
-    )
-    runtime_health = Check(
-        "runtime_health",
-        "setup",
-        (
-            host,
-            "-m",
-            "forge_dev_tools.runtime",
-            str(step),
-            str(output),
-            "--cache",
-            str(runtime_cache),
-        ),
-    )
     stop = ("-x",) if strategy == "fail-fast" else ()
     if "static" in layers:
         paths: tuple[str, ...] = (
@@ -630,27 +611,6 @@ def _checks(
         checks.append(Check("dev_env", "setup", (host, "-m", "venv", str(dev))))
         if overlap_clean:
             checks.append(clean_env)
-        if overlap_runtime:
-            # Preparing the pinned image is independent of product installation.
-            # Geometry still waits for every source gate below.
-            checks.append(
-                replace(
-                    runtime_health,
-                    needs=tuple(
-                        check.name
-                        for check in checks
-                        if check.name
-                        in {
-                            "lint",
-                            "format",
-                            "api_preflight",
-                            "api_contract",
-                            "dev_env",
-                        }
-                    ),
-                    overlap=True,
-                )
-            )
         checks.extend(
             [
                 Check(
@@ -829,7 +789,7 @@ def _checks(
             )
         )
     if "backend" in layers:
-        # Never execute native geometry before all required source checks pass.
+        # Do not initialize CAD when a required cheap source check has failed.
         preconditions = tuple(
             check.name
             for check in checks
@@ -851,49 +811,58 @@ def _checks(
                 "dev_install",
             }
         )
-        if not overlap_runtime:
-            checks.append(replace(runtime_health, needs=preconditions))
-        native_needs = (
-            (*preconditions, "runtime_health")
-            if overlap_runtime
-            else ("dev_install", "runtime_health")
-        )
-        checks.append(
-            Check(
-                "backend",
-                "backend",
-                (
-                    python,
-                    "-m",
-                    "pytest",
-                    *stop,
-                    "-v",
-                    "-p",
-                    "forge_dev_tools.model_collections",
-                    "-p",
-                    "forge_dev_tools.verification_collection",
-                    *map(str, native_roots(step)),
-                    f"--junitxml={tests / 'backend.xml'}",
-                ),
-                native_needs,
-            )
-        )
-        if (step / "composition.yml").is_file():
-            checks.append(
+        checks.extend(
+            [
                 Check(
-                    "composition_evidence",
-                    "backend",
+                    "runtime_health",
+                    "setup",
                     (
                         host,
                         "-m",
-                        "forge_dev_tools.composition",
-                        "collect",
+                        "forge_dev_tools.runtime",
                         str(step),
                         str(output),
+                        "--cache",
+                        str(runtime_cache),
                     ),
-                    native_needs if overlap_runtime else ("runtime_health",),
-                )
+                    preconditions,
+                ),
+                Check(
+                    "backend",
+                    "backend",
+                    (
+                        python,
+                        "-m",
+                        "pytest",
+                        *stop,
+                        "-v",
+                        "-p",
+                        "forge_dev_tools.model_collections",
+                        "-p",
+                        "forge_dev_tools.verification_collection",
+                        *map(str, native_roots(step)),
+                        f"--junitxml={tests / 'backend.xml'}",
+                    ),
+                    ("dev_install", "runtime_health"),
+                ),
+            ]
+        )
+    if "backend" in layers and (step / "composition.yml").is_file():
+        checks.append(
+            Check(
+                "composition_evidence",
+                "backend",
+                (
+                    host,
+                    "-m",
+                    "forge_dev_tools.composition",
+                    "collect",
+                    str(step),
+                    str(output),
+                ),
+                ("runtime_health",),
             )
+        )
     if "docs" in layers and (
         complete_docs or "integration" in layers or "backend" in layers
     ):
