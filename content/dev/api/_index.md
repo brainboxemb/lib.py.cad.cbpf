@@ -22,11 +22,11 @@ title: "API Reference"
 
 ## Operations {#modeling-api}
 
-Snapshot: **step0119**
+Snapshot: **step0120**
 
-Qualified source: `180869b7b147f2b4247e4c398eb98d3f3ceeaf30`
+Qualified source: `fe92281903b0824ee63eded6bce11b542b22b4f7`
 
-Qualification: **passed (stale)**
+Qualification: **passed**
 
 
 
@@ -112,6 +112,8 @@ Qualification: **passed (stale)**
 - {{< forge-anchor "components-assembly-decorator" "" >}} [assembly](components/#components-assembly-decorator)
 - {{< forge-anchor "components-at-component" "" >}} [at](components/#components-at-component)
 - {{< forge-anchor "components-at-occurrence" "" >}} [at](components/#components-at-occurrence)
+- {{< forge-anchor "components-attach-component" "" >}} [attach](components/#components-attach-component)
+- {{< forge-anchor "components-attach-occurrence" "" >}} [attach](components/#components-attach-occurrence)
 - {{< forge-anchor "components-child-component" "" >}} [child](components/#components-child-component)
 - {{< forge-anchor "components-child-occurrence" "" >}} [child](components/#components-child-occurrence)
 - {{< forge-anchor "components-child-reference" "" >}} [child](components/#components-child-reference)
@@ -235,6 +237,7 @@ Qualification: **passed (stale)**
 ### Geometry
 
 - {{< forge-anchor "geometry-anchor" "" >}} [Anchor](geometry/anchor/#geometry-anchor)
+- {{< forge-anchor "geometry-anchorframe" "" >}} [AnchorFrame](geometry/anchorframe/#geometry-anchorframe)
 - {{< forge-anchor "geometry-axis" "" >}} [Axis](geometry/axis/#geometry-axis)
 - {{< forge-anchor "geometry-axisline" "" >}} [AxisLine](geometry/axisline/#geometry-axisline)
 - {{< forge-anchor "geometry-direction" "" >}} [Direction](geometry/direction/#geometry-direction)

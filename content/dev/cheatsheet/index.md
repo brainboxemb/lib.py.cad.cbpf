@@ -4,11 +4,11 @@ title: "Cheatsheet"
 
 ## Syntax {#modeling-cheatsheet}
 
-Snapshot: **step0119**
+Snapshot: **step0120**
 
-Qualified source: `180869b7b147f2b4247e4c398eb98d3f3ceeaf30`
+Qualified source: `fe92281903b0824ee63eded6bce11b542b22b4f7`
 
-Qualification: **passed (stale)**
+Qualification: **passed**
 
 
 ## Primitives 2D
@@ -105,6 +105,8 @@ Qualification: **passed (stale)**
 | [assembly](../api/components/#components-assembly-decorator) | `assembly(cls=None, *, name=None)` | Declare a reusable named assembly factory. |
 | [at](../api/components/#components-at-component) | `component.at(x=0, y=0, z=0, *, rotation=None)` | Set the absolute origin; preserve orientation unless explicitly supplied. |
 | [at](../api/components/#components-at-occurrence) | `occurrence.at(x=0, y=0, z=0, *, rotation=None)` | Set the absolute origin; preserve orientation unless explicitly supplied. |
+| [attach](../api/components/#components-attach-component) | `component.attach(target, *, parent, child, kind, value=0, limits=None, flip=False, name='Revolute')` | Attach to a stationary sibling with a persistent revolute joint. |
+| [attach](../api/components/#components-attach-occurrence) | `occurrence.attach(target, *, parent, child, kind, value=0, limits=None, flip=False, name='Revolute')` | Attach to a stationary sibling with a persistent revolute joint. |
 | [child](../api/components/#components-child-component) | `component.child(name)` | Select one direct child occurrence by semantic name. |
 | [child](../api/components/#components-child-occurrence) | `occurrence.child(name)` | Select one direct child occurrence by semantic name. |
 | [child](../api/components/#components-child-reference) | `child_reference.child(name)` | Select one direct child occurrence by semantic name. |
@@ -246,6 +248,7 @@ Qualification: **passed (stale)**
 | Type | Usage |
 | --- | --- |
 | [Anchor](../api/geometry/anchor/#geometry-anchor) | `Anchor.CENTER` |
+| [AnchorFrame](../api/geometry/anchorframe/#geometry-anchorframe) | `AnchorFrame(origin: XYZ, z: XYZ, x: XYZ)` |
 | [Axis](../api/geometry/axis/#geometry-axis) | `Axis.X` |
 | [AxisLine](../api/geometry/axisline/#geometry-axisline) | `AxisLine(direction: Axis | Vector, origin: tuple[Scalar, Scalar, Scalar])` |
 | [Direction](../api/geometry/direction/#geometry-direction) | `Direction.POSITIVE` |
