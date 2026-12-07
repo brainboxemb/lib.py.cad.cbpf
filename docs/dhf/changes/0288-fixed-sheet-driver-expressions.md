@@ -101,11 +101,21 @@ unrelated production compatibility decisions.
    using existing dependency and scalar/unit logic. Run source-only checks
    and prove the same previously failing test cases pass. Review the
    complete source/IR contract and retain old editable and fixed witnesses.
-4. Batch any necessary native confirmation with existing sheet-switch
+4. Before requesting native execution, add a source-to-StubConnector integration
+   witness exercising the real reusable component argument-binding path through
+   model loading, neutral IR, assembly execution and observed scripted native
+   responses. Assert exact definition/occurrence and cut identity, fixed nominal
+   suppression state, and absence of artificial parameter/table/rule commands.
+   Use independent expected commands and fixtures, not a fixture generated from
+   the implementation under test. Cover the actual constant and arithmetic
+   forms, alongside existing direct editable cases. No SolidCraft process is
+   needed for these binding checks. Reserve native CAD for genuine geometric
+   and persisted-motion/state claims.
+5. Batch any necessary native confirmation with existing sheet-switch
    tests. Confirm fixed cut identities, nominal states, linked ownership,
    subsequent folds and reopening; no artificial native configuration
    entries or rules for fixed drivers. Avoid another full draft run.
-5. Qualify the exact actual catalog Simple MFT source from PR #106, with
+6. Qualify the exact actual catalog Simple MFT source from PR #106, with
    only its CBPF dependency pin updated to the candidate. Verify original
    1000/1000/519 lengths, linked definitions, 40/40/21 complete openings,
    11 closed bodies, original placements/materials, only the two actual
@@ -113,7 +123,7 @@ unrelated production compatibility decisions.
    historical STEP comparison (17 expected missing/changed cut regions).
    Preserve reference files and tolerances. If it still fails, diagnose
    and extend the same representative regression before another repair.
-6. Required current-head/base library acceptance and permanent archive
+7. Required current-head/base library acceptance and permanent archive
    remain governed by existing policy. Record exact consumer evidence
    separately from library evidence. Do not describe #620 as resolved
    or close it until the actual consumer is demonstrated working.
@@ -128,3 +138,22 @@ Current modeling branch is S120; coordinate this bounded independent
 correction with its owner rather than creating duplicate implementation
 branches. Change 0288 is a design record pending approval, not a claim
 of a passing regression or a completed fix.
+
+## S119 test inventory and missed coverage
+
+Diff S118 ef237a47 to accepted S119 180869b7 added three test-file changes:
+- tests/integration/source/test_configuration_source.py: five test functions,
+  nine parameterized cases (mixed 3, fixed-only 1, invalid bool/inf/nan 3,
+  shared driver 1, duplicate target 1).
+- tests/unit/backend/test_configuration_binding.py: one new scripted binding
+  test, three depths, including missing native binding and wrong state.
+- tests/integration/backend/solidcraft/test_adapter_sheet_continuation.py:
+  one new native test with mixed and fixed-only cases (two cases).
+
+Total 14 added cases, 12 without native CAD. The scripted binding test starts
+from already constructed neutral IR; it is not an end-to-end StubConnector
+source integration. The source witnesses use inline numeric fixed drivers;
+none uses the actual uppercase dimensioned constants or arithmetic argument
+binding. The missing coverage is semantic breadth and end-to-end composition,
+not the number of native tests. New source/stub regressions are planned here,
+not yet executed or implemented.
