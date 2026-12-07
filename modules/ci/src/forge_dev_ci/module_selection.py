@@ -140,6 +140,12 @@ def select_modules(
             if path.startswith(f"modules/{module.id}/")
             or any(fnmatchcase(path, pattern) for pattern in module.watch)
         ]
+        # Known product changes are qualified by the primary runner. Explicit
+        # watches take priority; unfamiliar infrastructure still selects all.
+        if not owners and (
+            path == "step.txt" or path.startswith(("src/", "tests/", "examples/"))
+        ):
+            continue
         if not owners or any(module.impact == "full" for module in owners):
             return tuple(sorted(modules))
         selected.update(module.id for module in owners)

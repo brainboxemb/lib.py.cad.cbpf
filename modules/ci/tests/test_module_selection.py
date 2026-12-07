@@ -67,6 +67,40 @@ class ModuleSelectionTests(unittest.TestCase):
                       (".github/workflows/module-checks.yml",)):
             self.assertEqual(select_modules(modules, paths), all_owners)
 
+    def test_product_paths_do_not_expand_mixed_module_selection(self):
+        modules = load_modules(self.root)
+        product = ("src/cbpf/model.py", "tests/unit/test_model.py",
+                   "examples/box/model.py", "step.txt")
+        self.assertEqual(select_modules(modules, product), ())
+        self.assertEqual(
+            select_modules(modules, product + ("modules/pages/source.py",)),
+            ("pages",),
+        )
+        self.assertEqual(
+            select_modules(modules, product + ("api/feature/x.yml",)),
+            ("build", "documentation", "pages"),
+        )
+        self.assertEqual(
+            select_modules(modules, product + ("unknown.py",)),
+            tuple(sorted(modules)),
+        )
+        self.owner("pages", "self", ["documentation"], ["src/cbpf/model.py"])
+        self.assertEqual(select_modules(load_modules(self.root), product), ("pages",))
+
+    def test_repository_build_request_and_product_changes_select_build_only(self):
+        modules = load_modules(Path(__file__).resolve().parents[3])
+        paths = ("build.yml", "ci.yml", "step.txt", "src/cbpf/model.py",
+                 "tests/unit/test_model.py")
+        self.assertEqual(select_modules(modules, paths), ("build",))
+        self.assertEqual(
+            select_modules(modules, paths + ("api/modeling/body/box.yml",)),
+            ("build", "documentation", "pages", "verification"),
+        )
+        self.assertEqual(
+            select_modules(modules, paths + (".github/workflows/ci.yml",)),
+            tuple(sorted(modules)),
+        )
+
     def test_manual_install_closure_does_not_run_dependencies(self):
         modules = load_modules(self.root)
         selection = manual_selection(modules, "pages")
