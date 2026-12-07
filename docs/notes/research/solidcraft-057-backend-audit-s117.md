@@ -182,3 +182,54 @@ and elapsed time on the same initial and saved/edit states. The next
 high-value wire investigation after #611 is direct mutation response
 identity; the schema comparison gives a concrete testable hypothesis
 but no observed speedup or qualified deletion.
+
+## 7. Measured response identity redundancy in accepted S116
+
+Read the immutable published evidence at build commit `6679dab1`,
+`step0116/examples/<case>/session.json`. Correlate requests and
+responses by JSON-RPC ID; count only tools/call requests. An immediate
+identity-match candidate has a numeric timeline.inspect feature
+argument equal to the immediately preceding mutation's response
+feature, with the same returned name and inspected ID. This is a
+deliberate conservative sample, not the complete regression inventory.
+
+| Initial session | Tool calls | timeline.inspect | Immediate ID + name matches |
+| --- | ---: | ---: | ---: |
+| composed_cut_pattern | 28 | 8 | 8 |
+| shape_pattern_feature | 10 | 1 | 1 |
+| component_configuration | 28 | 3 | 2 |
+| native_configuration_combined | 28 | 1 | 1 |
+| public_configuration | 17 | 2 | 1 |
+| sheet_pattern_initial_absence | 21 | 2 | 0 |
+| sheet_pattern_suppression_saved_edits | 32 | 5 | 1 |
+| pattern_one_rectangular_True | 9 | 2 | 2 |
+| native_hub75_revolve_pattern_locator | 19 | 1 | 1 |
+| sheet_cut_pattern_fold_saved_edits | 25 | 1 | 1 |
+| Other ten initial sessions (listed below) | 186 | 0 | 0 |
+| **Total** | **403** | **26** | **18** |
+
+Other ten: owner_local_feature_names, owner_local_body_names_extrude,
+owner_local_body_names_mirror, named_operation_fillet,
+named_operation_chamfer, body_name_named_extrusion,
+dependent_mirror_removal, plastic_boss_shell_face, contour_copy_mirror,
+shape_pattern_path.
+
+All 18 matches have the same native ID/name without any intervening
+operation. The composed source alone could lose 8 of 28 initial calls
+(28.6% fewer requests); across this sample the upper bound is 18 of
+403 (4.5%). These are trace-derived candidates, not achieved reductions
+or speedups. Keep the eight other inspections: they follow different
+operations or inspect by name, and configuration/absence/rebuild checks
+use state beyond the initial mutation identity. In particular,
+configuration.py checks name-to-ID correspondence and suppression,
+which a creation response cannot substitute for.
+
+Next bounded proposal: replace the immediate name-recovery lookup in
+backend.py only where the actual native mutation contract returns
+both identity and nonempty name. Confirm all affected mutation kinds
+and existing scripted response fixtures, then preserve exact binding
+and transition validation. Do not mix this change into the urgent
+host path policy qualification unless separately approved. Require the
+same geometry, exact native pattern source names, repeated owner-local
+names, saved edits, and no weakened assertions. Measure actual wire
+counts and elapsed time after qualification.

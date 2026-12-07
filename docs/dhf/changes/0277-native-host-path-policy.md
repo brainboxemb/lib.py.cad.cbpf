@@ -68,3 +68,12 @@ body identity and assembly contracts remain unchanged. The new
 argument/host-policy witnesses are cheap unit/tooling verification,
 not replacements for native qualification. No prior qualification is
 claimed for the candidate.
+
+## Candidate checkpoint
+
+Implementation e9313674, formatting/logging cleanup 9576469e, PR #614.
+Independent Python modules and agent documentation preview succeeded.
+Step qualification run 47825272279 stopped before executing any product
+tests because ci.yml still selected step0116 while step.txt selected
+step0117. Synchronize ci.yml; this is a milestone metadata defect,
+not native execution evidence. Re-run the unchanged qualification gates.
