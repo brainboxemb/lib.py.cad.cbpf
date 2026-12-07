@@ -48,7 +48,16 @@ def test_bind_observed_sheet_edge(stage):
 
 @pytest.mark.parametrize(
     "failure",
-    ["missing", "ambiguous", "nonexact", "unknown", "bad_mid", "duplicate", "foreign"],
+    [
+        "missing",
+        "ambiguous",
+        "nonexact",
+        "unknown",
+        "bad_mid",
+        "off_edge",
+        "duplicate",
+        "foreign",
+    ],
 )
 @pytest.mark.verifies(
     "VER-SC-SHEET-EDGE-BINDING", id="TEST-SC-SHEET-EDGE-BINDING-INVALID"
@@ -70,6 +79,8 @@ def test_sheet_binding_rejects_invalid_observation(failure):
         edges[0]["name"] = "F2:side:l2|F2:unknown"
     elif failure == "bad_mid":
         edges[0]["mid"] = [120, 30, float("nan")]
+    elif failure == "off_edge":
+        edges[0]["mid"] = [120, 30, 20]
     elif failure == "duplicate":
         edges[1]["index"] = edges[0]["index"]
     command, _ = translate_sheet_continuation(operation)

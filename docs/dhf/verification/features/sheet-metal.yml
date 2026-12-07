@@ -150,3 +150,12 @@ verifications:
       - Exact native continuation commands and four persistent source-edge identities agree with the retained fixed-pick control.
       - Formed bounds, volume, developed size, bend direction and analytic allowance agree with the retained independent source.
       - Width, depth and thickness edits after reopen preserve the original feature IDs and edge names without Python replay.
+
+  - id: VER-SC-SHEET-EDGE-OWNER
+    verifies: [SPEC-SHEET-EDGE-FLANGE, SPEC-SHEET-COMPONENT, BKS-SC-SHEET-CONTINUATION]
+    owner: integration.backend
+    method: Overlapping local sheet definitions, opposite cardinal flange picks and linked occurrence.
+    criteria:
+      - Native commands, component membership and persisted edge maker identities remain owner-local.
+      - Independent developed length and analytic volume agree for both definitions and linked occurrence.
+      - Saved parameter edits affect only the intended definition and its linked occurrence.

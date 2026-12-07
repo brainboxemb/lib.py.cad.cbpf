@@ -333,3 +333,29 @@ choose by distance or add a new selector class. Require negative tests
 for missing/foreign/consumed/split lineage and native direction/edit
 proof. A material public contract decision is still required; no named
 support or path-flange persistence claim in the present cardinal slice.
+
+### Prepared ownership and observation hardening
+
+Independent component witness: two overlapping 80×40 sheets with the
+same authored body/rule names, opposite right/left flange selection,
+independent flange heights and a linked occurrence. Use the existing
+component ownership and flat-pattern methods; check explicit command
+body, persisted native maker/feature identity, component inventory and
+analytic developed length / volume. Edit only the first height after
+reopen. No special component-scoped selector or global body search.
+
+Also reject an inconsistent finite midpoint before mutation: the native
+midpoint of a straight edge must be half the reported length from both
+observed endpoints. This is validation of the native midpoint, not
+calculation of a substitute pick. Archived bracket target midpoints all
+satisfy this exactly. Add one cheap regression for an off-edge finite
+midpoint. Source feedback before another native qualification.
+
+- 47889526685: the selected native qualification at daf9563 passed,
+  including test_adapter_bracket_semantic_edge_names. The actual four
+  bracket selections bind, save exact native names, and remain valid on
+  large width/depth edits and thickness save/reopen/restore. Independent
+  nominal volume, envelope, developed size, bend directions and allowances
+  passed. Native backend layer 69.5 s; source 1573 unit / 146 integration
+  also passed. Ownership and the additional finite-midpoint negative case
+  are the next independent qualification, not yet accepted.

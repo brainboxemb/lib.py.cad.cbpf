@@ -1925,3 +1925,111 @@ def _verify_bracket_names(backend, query, path, expected):
         if feature["id"] in expected
     }
     assert actual == expected
+
+
+@pytest.mark.verifies("VER-SC-SHEET-EDGE-OWNER", id="TEST-SC-SHEET-EDGE-OWNER")
+def test_adapter_semantic_sheet_owner(native_case, native_session, native_query):
+    """Given: Overlapping sheets with identical local names and a linked occurrence.
+    When: Form opposing sides, save, reopen and edit only the first flange.
+    Then: Each native history belongs to its exact body and owner.
+    """
+    output, command = native_case("sheet_edge_owner")
+    height = ParameterIR("owner_height_mm", LiteralIR(20), "mm")
+    parts = []
+    for label, direction, size in (
+        ("Right", Anchor.RIGHT, height),
+        ("Left", Anchor.LEFT, 25),
+    ):
+        model = ShapeIR(
+            SheetEdgeFlangeIR(
+                _blank(40), Edges.from_anchor(Anchor.TOP + direction), size
+            ),
+            name="Sheet",
+        )
+        parts.append(ComponentIR(label, (model,)))
+    first, second = parts
+    linked = OccurrenceIR(first, "Linked")
+    assembly = ComponentIR(
+        "Fixture",
+        (first, second, linked, PlacementIR(linked, "at", (200, 0, 0))),
+        assembly=True,
+    )
+    query = native_query
+    saved = output / "owners.sc"
+    with native_session(output, command) as backend:
+        executed = backend.execute(ModelIR((assembly,)))
+        owners = [item for item in executed.created_components if item.bodies]
+        (copy,) = executed.created_occurrences
+        assert len(owners) == 2 and copy.component == owners[0].component
+        assert owners[0].bodies != owners[1].bodies
+        edge_commands = [
+            c.to_dict()["params"]
+            for c in backend.last_commands
+            if c.to_dict()["command"] == "sheet.flange"
+            and c.to_dict()["params"]["type"] == "edge"
+        ]
+        assert [c["body"] for c in edge_commands] == [o.bodies[0] for o in owners]
+        assert [c["edges"] for c in edge_commands] == [[[40, 0, 2]], [[-40, 0, 2]]]
+        path = output / "owners.json"
+        query(
+            backend,
+            "file.save",
+            {"path": str(path.resolve()), "format": "json", "overwrite": True},
+        )
+        features = json.loads(path.read_text(encoding="utf-8"))["features"]
+        expected = {}
+        for owner in owners:
+            (base,) = [
+                f
+                for f in features
+                if f["type"] == "sheet_base" and f["component"] == owner.component
+            ]
+            (flange,) = [
+                f
+                for f in features
+                if f["type"] == "sheet_flange" and f["component"] == owner.component
+            ]
+            assert flange["body"] == owner.bodies[0]
+            (edge_name,) = flange["edge_names"]
+            assert edge_name.startswith(f"F{base['id']}:")
+            assert edge_name.endswith(f"|F{base['id']}:top")
+            expected[flange["id"]] = [edge_name]
+        _verify_sheet_edge_owners(backend, query, owners, copy, 20)
+        backend.save(saved)
+    with native_session(output, command, "reopen-session.json") as backend:
+        query(backend, "doc.open", {"path": str(saved)})
+        for value in (20, 32, 20):
+            _edit(backend, query, "owner_height_mm", value)
+            _verify_sheet_edge_owners(backend, query, owners, copy, value)
+            _verify_bracket_names(
+                backend, query, output / f"owners-{value}.json", expected
+            )
+
+
+def _verify_sheet_edge_owners(backend, query, owners, copy, height):
+    nodes = {
+        item["id"]: item for item in query(backend, "component.list", {})["components"]
+    }
+    for index, owner in enumerate(owners):
+        node = nodes[owner.component]
+        assert node["bodies"] == list(owner.bodies)
+        expected = {owner.occurrence}
+        if index == 0:
+            expected.add(copy.occurrence)
+        assert {item["id"] for item in node["occurrences"]} == expected
+        flat = query(backend, "sheet.flat_pattern", {"body": owner.bodies[0]})
+        size = height if index == 0 else 25
+        developed = 80 + size - 8 + 1.5 * math.pi
+        assert sorted(flat["flat_size_mm"][:2]) == pytest.approx([40, developed])
+        (bend,) = flat["bends"]
+        assert bend["length"] == pytest.approx(40)
+        assert bend["angle_deg"] == pytest.approx(90)
+    measured = backend.measure()
+    assert len(measured) == 3 and all(body.closed for body in measured)
+    actual = sorted(body.volume_mm3 for body in measured)
+    expected_volumes = sorted(
+        80 * (80 + size - 8 + 1.5 * math.pi) for size in (height, 25, height)
+    )
+    assert actual == pytest.approx(expected_volumes, rel=1e-6)
+    origins = sorted(body.minimum[0] for body in measured)
+    assert origins == pytest.approx([-40, -40, 160], abs=1e-4)

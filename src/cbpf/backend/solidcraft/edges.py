@@ -156,6 +156,16 @@ def select_sheet_edge_points(
             or any(type(v) not in (int, float) or not math.isfinite(v) for v in mid)
         ):
             raise _invalid("Missing finite native sheet edge midpoint.")
+        if not all(
+            math.isclose(
+                math.dist(mid, chosen[key]),
+                chosen["length"] / 2,
+                rel_tol=_TOL,
+                abs_tol=_TOL,
+            )
+            for key in ("start", "end")
+        ):
+            raise _invalid("Native midpoint is not on the selected straight edge.")
         selected[chosen["index"]] = (float(mid[0]), float(mid[1]), float(mid[2]))
     if len(set(selected.values())) != len(selected):
         raise _invalid("Coincident native sheet edge picks.")
