@@ -6,11 +6,13 @@ CAD CI dependency and no execution of code from the proposed PR.
 
 from __future__ import annotations
 
+import hashlib
 import json
 import os
 import re
 import subprocess
 import sys
+import tempfile
 import time
 from pathlib import Path
 from urllib.parse import urlencode
@@ -67,6 +69,78 @@ def primary_run(runs, pr):
     ):
         raise Refused("Step qualification was not for the current PR base/head.")
     return latest
+
+
+def previous_primary_run(runs, pr, current_id, repo):
+    """Select the only eligible prior run; never skip a newer failed run.
+
+    Read-only reuse preparation. The caller must still verify the actual
+    successful primary job, artifact, tested tree and execution environment.
+    """
+    if len({run["id"] for run in runs}) != len(runs):
+        raise Refused("Duplicate workflow run metadata.")
+    current = primary_run(runs, pr)
+    if current["id"] != current_id:
+        raise Refused("A newer primary run exists; do not reuse evidence.")
+    if (current.get("head_repository") or {}).get("full_name") != repo:
+        raise Refused("Reuse requires a same-repository head.")
+    workflow = current.get("workflow_id")
+    if type(workflow) is not int or workflow < 1:
+        raise Refused("Missing primary workflow identity.")
+    prior = primary_run([run for run in runs if run["id"] != current_id], pr)
+    if (
+        prior["run_number"] >= current["run_number"]
+        or prior.get("workflow_id") != workflow
+        or (prior.get("head_repository") or {}).get("full_name") != repo
+        or prior.get("status") != "completed"
+        or prior.get("conclusion") != "success"
+        or type(prior.get("run_attempt")) is not int
+        or prior["run_attempt"] < 1
+    ):
+        raise Refused("Previous primary run is not eligible for evidence reuse.")
+    return prior
+
+
+def qualification_artifact(artifacts, run):
+    """Require one exact, first-attempt service artifact before downloading."""
+    if run.get("run_attempt") != 1:
+        raise Refused("Rerun artifact provenance is not established.")
+    matches = [item for item in artifacts if item.get("name") == "step-evidence"]
+    if len(matches) != 1:
+        raise Refused("Expected exactly one step-evidence artifact.")
+    artifact = matches[0]
+    origin = artifact.get("workflow_run") or {}
+    repository = (run.get("repository") or {}).get("id")
+    head_repository = (run.get("head_repository") or {}).get("id")
+    size = artifact.get("size_in_bytes")
+    identifier = artifact.get("id")
+    digest = artifact.get("digest")
+    if (
+        artifact.get("expired") is not False
+        or type(identifier) is not int or identifier < 1
+        or type(size) is not int or not 0 < size <= 100 * 1024 * 1024
+        or not isinstance(digest, str)
+        or not re.fullmatch(r"sha256:[a-f0-9]{64}", digest)
+        or type(repository) is not int or repository < 1
+        or repository != head_repository
+        or origin.get("id") != run["id"]
+        or origin.get("repository_id") != repository
+        or origin.get("head_repository_id") != head_repository
+        or origin.get("head_branch") != run.get("head_branch")
+        or not run.get("head_branch")
+        or origin.get("head_sha") != exact_sha(run.get("head_sha"))
+    ):
+        raise Refused("Artifact service provenance differs.")
+    return artifact
+
+
+def verify_artifact_digest(artifact, archive):
+    """Verify bytes before parsing evidence; never infer digest from ZIP contents."""
+    if (
+        len(archive) != artifact["size_in_bytes"]
+        or "sha256:" + hashlib.sha256(archive).hexdigest() != artifact["digest"]
+    ):
+        raise Refused("Artifact byte count or digest differs.")
 
 
 def require_primary_job(jobs, run):
@@ -147,6 +221,78 @@ def primary_evidence(repo, pr):
         repo, f"actions/runs/{run['id']}/jobs?filter=latest&per_page=100", "jobs",
     )
     return run, jobs
+
+
+
+def prepare_reuse():
+    """Fetch exact previous PR evidence without executing it or modifying refs."""
+    try:
+        if (
+            os.environ["GITHUB_EVENT_NAME"] != "pull_request"
+            or os.environ["GITHUB_RUN_ATTEMPT"] != "1"
+        ):
+            raise Refused("Reuse is restricted to first-attempt PR readiness.")
+        event = json.loads(Path(os.environ["GITHUB_EVENT_PATH"]).read_text())
+        pr = event["pull_request"]
+        repo = os.environ["GITHUB_REPOSITORY"]
+        if event["action"] != "ready_for_review" or pr["draft"]:
+            raise Refused("Not a ready transition.")
+        require_same_repo(repo, pr)
+        source = exact_sha(os.environ["GITHUB_SHA"])
+        live = request(repo, f"pulls/{pr['number']}")
+        if (
+            live["state"] != "open" or live["draft"]
+            or live["merge_commit_sha"] != source
+            or pr["merge_commit_sha"] != source
+            or any(live[side][key] != pr[side][key]
+                   for side in ("base", "head") for key in ("sha", "ref"))
+        ):
+            raise Refused("Live PR or tested revision changed.")
+        commit = request(repo, f"git/commits/{source}")
+        if [p["sha"] for p in commit["parents"]] != [
+            pr["base"]["sha"], pr["head"]["sha"],
+        ]:
+            raise Refused("Tested merge parents differ.")
+        query = urlencode({
+            "event": "pull_request", "head_sha": pr["head"]["sha"], "per_page": 100,
+        })
+        runs = collection(repo, f"actions/workflows/ci.yml/runs?{query}", "workflow_runs")
+        current_id = int(os.environ["GITHUB_RUN_ID"])
+        prior = previous_primary_run(runs, pr, current_id, repo)
+        jobs = collection(
+            repo, f"actions/runs/{prior['id']}/jobs?filter=latest&per_page=100", "jobs",
+        )
+        require_primary_job(jobs, prior)
+        artifacts = collection(
+            repo, f"actions/runs/{prior['id']}/artifacts?per_page=100", "artifacts",
+        )
+        if any(item.get("name") == "qualification-reuse" for item in artifacts):
+            raise Refused("Reused evidence cannot be a new reuse source.")
+        artifact = qualification_artifact(artifacts, prior)
+        archive = subprocess.check_output([
+            "gh", "api", f"repos/{repo}/actions/artifacts/{artifact['id']}/zip",
+        ])
+        verify_artifact_digest(artifact, archive)
+        provenance = {
+            "schema": 1,
+            "source_sha": source, "tree": exact_sha(commit["tree"]["sha"]),
+            "head_sha": exact_sha(pr["head"]["sha"]),
+            "base_sha": exact_sha(pr["base"]["sha"]),
+            "pr": pr["number"], "repository": repo,
+            "workflow_id": prior["workflow_id"],
+            "run_id": prior["id"], "run_attempt": prior["run_attempt"],
+            "artifact_id": artifact["id"], "digest": artifact["digest"],
+            "size_in_bytes": artifact["size_in_bytes"], "current_run_id": current_id,
+        }
+        directory = Path(tempfile.mkdtemp(prefix="forge-reuse-", dir=os.environ["RUNNER_TEMP"]))
+        (directory / "artifact.zip").write_bytes(archive)
+        (directory / "provenance.json").write_text(json.dumps(provenance))
+        with Path(os.environ["GITHUB_OUTPUT"]).open("a", encoding="utf-8") as stream:
+            stream.write(f"candidate={directory}\n")
+        print(f"Prior qualification candidate: run {prior['id']}, artifact {artifact['id']}.")
+    except (Refused, ApiError, KeyError, TypeError, ValueError, OSError,
+            subprocess.SubprocessError) as error:
+        print(f"Qualification reuse unavailable: {type(error).__name__}: {error}")
 
 
 def verify_live_context():

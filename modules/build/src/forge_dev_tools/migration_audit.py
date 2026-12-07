@@ -110,6 +110,120 @@ def audit_migration(
     }
 
 
+def validate_primary_receipt(
+    root: Path,
+    step: str,
+    source_sha: str,
+    branch: str,
+    expected_checks: dict[str, str],
+) -> dict[str, Any]:
+    """Validate retained full active-step evidence, without accepting or rerunning it.
+
+    The caller owns service provenance, archive integrity, tested tree and
+    environment equivalence. Expected check layers come from the current plan.
+    """
+    if not re.fullmatch(r"step[0-9]{4}", step):
+        raise ValueError("Invalid active step")
+    output = root / step
+    summary = _read(root / "summary.json")
+    manifest = _manifest(output, source_sha)
+    if (
+        summary.get("source_sha") != source_sha
+        or summary.get("mode") != "qualification"
+        or summary.get("scope") != "active-step"
+        or summary.get("result") != "passed"
+        or summary.get("steps") != [manifest]
+        or manifest["step"] != step
+        or manifest["branch"] != branch
+        or manifest.get("docs_scope") != "evidence"
+        or manifest.get("contract_scope") != "active"
+        or manifest.get("source_feedback") is not False
+        or manifest.get("aggregate_tooling") is not True
+    ):
+        raise ValueError("Expected exact complete active-step summary")
+    checks = manifest["checks"]
+    plan = manifest["check_plan"]
+    if (
+        not expected_checks
+        or set(plan) != set(expected_checks)
+        or set(checks) != set(expected_checks)
+        or {name: item["layer"] for name, item in plan.items()} != expected_checks
+        or any(item["status"] != "passed" for item in checks.values())
+        or set(expected_checks.values()) != _GATES | {"setup"}
+    ):
+        raise ValueError("Required check plan or outcome differs")
+    files = manifest["artifacts"]
+    actual = {
+        path.relative_to(output).as_posix()
+        for path in output.rglob("*")
+        if path.is_file()
+    }
+    if (
+        len(files) != len(set(files))
+        or actual != set(files) | {"manifest.json"}
+        or "manifest.json" in files
+        or any(path.is_symlink() for path in root.rglob("*"))
+        or {path.name for path in root.iterdir()} != {"summary.json", step}
+    ):
+        raise ValueError("Retained artifact inventory differs")
+    selected = _selection(output)
+    model = manifest["model_collections"]
+    selection = _read(output / "tests/model-selection.json")
+    if (
+        model["requested"]
+        or model["effective"]
+        or model["feedback_only"]
+        or selection["requested"]
+        or selection["effective"]
+        or selection["feedback_only"]
+        or selection["native_scope"] != "primary"
+        or not selected["selected"]
+    ):
+        raise ValueError("Expected full native selection")
+    suites = _suites(output, {}, require_counts=True)
+    if any(
+        not cases
+        or any(
+            status != "passed" and not (name == "tooling.xml" and status == "skipped")
+            for status in cases.values()
+        )
+        for name, cases in suites.items()
+    ):
+        raise ValueError("Incomplete or nonpassing test outcomes")
+    verify_junit(ET.parse(output / "tests/backend.xml").getroot(), selected["selected"])
+    composition = _composition(output, source_sha, {})
+    if not composition["cases"]:
+        raise ValueError("Missing composition evidence")
+    runtime = _read(output / "runtime.json")
+    batch = _read(output / "runtime-batch.json")
+    sessions = batch["sessions"]
+    records = [session["record"] for session in sessions]
+    if (
+        batch["mode"] != "batch"
+        or batch["runtimes"] != {"solidcraft": runtime}
+        or batch["cleanup_errors"]
+        or batch["preparation_errors"]
+        or batch["incomplete_sessions"]
+        or not records
+        or len(records) != len(set(records))
+        or len(records) != batch["observed_cli_launches"]
+        or any(
+            record not in files or not record.startswith("examples/")
+            for record in records
+        )
+    ):
+        raise ValueError("Incomplete native lifecycle evidence")
+    return {
+        "step": step,
+        "source_sha": source_sha,
+        "checks": len(checks),
+        "test_counts": {name: len(cases) for name, cases in suites.items()},
+        "composition_cases": len(composition["cases"]),
+        "native_sessions": len(records),
+        "runtime": runtime,
+    }
+
+
 def main() -> None:
     """Print an advisory audit; inputs are retained evidence, not live CAD."""
     parser = argparse.ArgumentParser(description=__doc__)
@@ -228,13 +342,35 @@ def _junit_name(name: str, moves: dict[str, str]) -> str:
     return owner + sep + member
 
 
-def _suites(root: Path, moves: dict[str, str]) -> dict[str, dict[str, str]]:
+def _suites(
+    root: Path, moves: dict[str, str], *, require_counts: bool = False
+) -> dict[str, dict[str, str]]:
     result = {}
     for report in sorted((root / "tests").glob("*.xml")):
         if report.name == "coverage.xml":
             continue
         cases = {}
-        for case in ET.parse(report).iter("testcase"):
+        document = ET.parse(report).getroot()
+        if require_counts:
+            groups = list(document.iter("testsuite"))
+            if not groups or sum(
+                len(list(group.iter("testcase"))) for group in groups
+            ) != len(list(document.iter("testcase"))):
+                raise ValueError("Invalid JUnit suite inventory")
+            for group in groups:
+                nodes = list(group.iter("testcase"))
+                totals = {"tests": len(nodes)}
+                for attribute, tag in (
+                    ("failures", "failure"),
+                    ("errors", "error"),
+                    ("skipped", "skipped"),
+                ):
+                    totals[attribute] = sum(
+                        node.find(tag) is not None for node in nodes
+                    )
+                if any(group.get(key) != str(value) for key, value in totals.items()):
+                    raise ValueError("JUnit declared totals differ from observed cases")
+        for case in document.iter("testcase"):
             name = _junit_name(
                 f"{case.attrib['classname']}::{case.attrib['name']}", moves
             )

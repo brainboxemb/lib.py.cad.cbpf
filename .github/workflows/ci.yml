@@ -77,9 +77,17 @@ jobs:
           PYTHONPATH=modules/merge-policy/src python3 -c 'from forge_dev_merge_policy.merge import verify_live_context; verify_live_context()'
       - id: changes
         uses: ./.github/actions/software-changes
+      - name: Locate previous exact qualification
+        id: reuse
+        if: steps.changes.outputs.software == 'true' && github.event_name == 'pull_request' && github.event.action == 'ready_for_review'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PYTHONPATH: modules/merge-policy/src
+        run: python3 -c 'from forge_dev_merge_policy.merge import prepare_reuse; prepare_reuse()'
       - uses: ./.github/actions/qualify
         if: steps.changes.outputs.software == 'true'
         with:
+          reuse-candidate: ${{ steps.reuse.outputs.candidate || '' }}
           mode: ${{ github.event_name == 'pull_request' && github.event.pull_request.draft && 'auto-focus' || inputs.mode || 'active-step' }}
           step: ${{ inputs.step || '' }}
           layer: ${{ inputs.layer || 'all' }}
