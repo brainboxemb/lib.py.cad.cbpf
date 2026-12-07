@@ -19,7 +19,9 @@ edge names and large blank / thickness edits across reopen. Original XYZ
 commands and ordinary solid selection remain unchanged. Exact owner
 coverage and the finite midpoint guard have green source qualification
 (47890194432); native ownership proof is requested next.
-Named profile selection cannot silently choose one skin: existing
-sides="both" and the opposite bend direction of the two skins conflict.
-A single-skin extension needs explicit contract approval; path flange
-remains fixed-only. See Change 0292; S122 is not accepted.
+Maintainer approved explicit sides="top"/"bottom" along the original
+source sketch normal. Reuse existing named contour observations and
+exact surviving native skin/rim identities. Existing both-cap solid
+contract remains intact. Named direction/owner/native evidence is
+being qualified; path flange remains fixed-only. See Change 0292.
+S122 is not accepted.
