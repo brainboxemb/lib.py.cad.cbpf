@@ -28,7 +28,9 @@ class SolidCraftConnector(ProcessConnector):
         Additional roots grant general native file access, not just font access.
         The connector does not read host environment or discover directories.
         """
-        flags = tuple(value for path in allowed_paths for value in ("--allow-path", path))
+        flags = tuple(
+            value for path in allowed_paths for value in ("--allow-path", path)
+        )
         super().__init__(
             (*command, "mcp", "--headless", "--allow-path", str(workspace), *flags),
             timeout=timeout,
