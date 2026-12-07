@@ -121,11 +121,17 @@ allocated to S121 after S120 acceptance and archive, not part of this step.
 
 | Condition | Layer / test identity | Expected result | Status |
 | --- | --- | --- | --- |
-| Original named hinge frames and real leaf construction | source / TEST-HINGE-SOURCE | Exact independent/linked endpoints, local frames and 60 degree angle | Pending source gate |
-| Explicit local frames, no limits and flipped intent | source / TEST-HINGE-EXPLICIT | Same frame semantics, optional values preserved | Pending source gate |
-| Invalid frame, invalid angle/limits, unsupported relationship and placement | source / TEST-HINGE-INVALID, TEST-HINGE-BAD-FRAME | Structured rejection before native execution | Pending source gate |
-| Source loading through full Forge and StubConnector | source / TEST-HINGE-STUB | Independently specified leaf construction, exact native occurrences and joint commands | Pending source gate |
-| Transformed owner and placed parent, native response faults | unit backend / TEST-HINGE-BINDING | Exact world origins and paths; invalid observed ground, solver, endpoint, value or frame rejected | Pending source gate |
+| Original named hinge frames and real leaf construction | source / TEST-HINGE-SOURCE | Exact independent/linked endpoints, local frames and 60 degree angle | Passed source-only 47862187015 at 9c1b3873 |
+| Explicit local frames, no limits and flipped intent | source / TEST-HINGE-EXPLICIT | Same frame semantics, optional values preserved | Passed source-only 47862187015 at 9c1b3873 |
+| Invalid frame, invalid angle/limits, unsupported relationship and placement | source / TEST-HINGE-INVALID, TEST-HINGE-BAD-FRAME | Structured rejection before native execution | Passed source-only 47862187015 at 9c1b3873 |
+| Source loading through full Forge and StubConnector | source / TEST-HINGE-STUB | Independently specified leaf construction, exact native occurrences and joint commands (local, imported and explicit forms for both definitions) | Passed source-only 47862187015 at 9c1b3873 |
+| Transformed owner and placed parent, native response faults | unit backend / TEST-HINGE-BINDING | Exact world origins and paths; invalid observed ground, solver, endpoint, value or frame rejected | Passed source-only 47862187015 at 9c1b3873 |
 | Physical native Hinge and linked occurrence | native / TEST-HINGE-NATIVE | Full motion oracle, two closed leaves and save/reopen | Pending native gate |
 | Symbolic frame, topology anchor, rigid/as-built and joint chain | excluded | Outside this bounded S120 contract; do not silently substitute static placement | Deferred #412 |
 | S119 fixed scalar expression issue | excluded | Separate S121 Change 0288 | Not implemented in S120 |
+
+Source-only 47862187015: lint/format, mypy (292 files), architecture (6),
+1556 unit and 129 source integration cases, API examples and traceability passed.
+34 new cheap Hinge cases passed (19 source, 6 source-to-stub, 9 binding).
+Native tests not collected in that run. Refresh exact accepted independent
+history policy from dev before focused native feedback. No changes to S121.

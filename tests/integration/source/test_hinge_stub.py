@@ -1,6 +1,8 @@
 """Scripted end-to-end Hinge binding; no native geometry claims."""
 
 import json
+import os
+from dataclasses import asdict
 from pathlib import Path
 
 import pytest
@@ -72,3 +74,21 @@ def test_hinge_source_to_stub(case, form, tmp_path):
         "joint.inspect",
     ]
     assert not any(item["command"] == "occurrence.move" for item in commands)
+
+    if form == "local":
+        output = Path(os.environ["FORGE_EVIDENCE"]) / "examples" / f"stub_{case}"
+        output.mkdir(parents=True, exist_ok=True)
+        (output / "execution.json").write_text(
+            json.dumps(
+                {
+                    **asdict(result),
+                    "status": "passed",
+                    "connector": "stub",
+                    "fixture": f"examples/{case}/connector-fixture.json",
+                    "trace": backend.trace,
+                    "translated_commands": commands,
+                },
+                indent=2,
+            ),
+            encoding="utf-8",
+        )

@@ -1,5 +1,7 @@
 schema: 1
 branch: issue/412-s120-native-hinge
 steps: [step0120]
-layers: [static, unit, integration, docs]
+layers: [static, unit, integration, docs, backend]
 run_strategy: fail-fast
+model_collections: [s97-assemblies]
+risk_reason: "S120 focused native motion and assembly regression proof after source/stub qualification; final full exact-head/base gate remains required."

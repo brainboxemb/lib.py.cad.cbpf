@@ -115,6 +115,8 @@ def _drive(backend, query, identity, requested, expected):
     reply = query(backend, "joint.drive", {"joint": identity, "value": requested})
     assert reply["errors"] == reply["conflicts"] == []
     assert reply["joint"] == identity
+    assert reply["stopped_by_contact"] is None
+    assert reply["stopped_by_loop"] is None
     assert reply["values"][0]["value"] == pytest.approx(expected)
     if requested != expected:
         (held,) = reply["held"]
@@ -138,7 +140,8 @@ def _verify(backend, query, a, b, identity, angle):
     occurrences = {
         item["id"]: item
         for component in tree["components"]
-        for item in component["occurrences"]
+        if component["id"] != 0
+        for item in component.get("occurrences", [])
     }
     assert set(occurrences) == {a, b}
     assert occurrences[a]["grounded"] and not occurrences[b]["grounded"]
@@ -177,6 +180,6 @@ def _verify(backend, query, a, b, identity, angle):
         (child_body, minimum, maximum),
     ):
         assert body.closed
-        assert body.volume_mm3 == pytest.approx(5576.40676623066, abs=1e-4)
+        assert body.volume_mm3 == pytest.approx(5576.40676623066, abs=1e-4, rel=0)
         assert body.minimum == pytest.approx(low, abs=1e-5)
         assert body.maximum == pytest.approx(high, abs=1e-5)
