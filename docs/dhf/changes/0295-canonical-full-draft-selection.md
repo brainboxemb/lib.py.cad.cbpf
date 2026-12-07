@@ -131,3 +131,24 @@ actual setup/validation overhead; a failed late environment comparison may
 repeat setup before ordinary qualification in this first conservative slice.
 Do not claim reuse is operational until a real current ready job demonstrates
 it. Subsequent permanent squash-tree reuse is explicitly separate.
+
+## Live exact-head reuse witness — 2026-12-07
+
+Full canonical fail-fast draft 47888599376, tested merge 9d7558d9,
+artifact 16089044258, runner 216.2 s, native 105.9 s, all 516 native
+cases passed, full environment captured. Same unchanged-head ready run
+47889561322 passed in the existing qualify-read-only job; actual prior
+artifact service validation, identical runner/host/dev/clean and current
+runtime identity, reuse validation 37.54 s. Receipt 16092410070 records
+original artifact ID and service digest, current run and zero repeated
+qualification test executions. Direct ZIP readback confirms all 4385
+member names and uncompressed bytes identical to original in new artifact
+16090918854; receipt environment exactly equals original environment.
+Governance preflight and environment preparation still execute. This is
+observed runner validation time, not total GitHub event-to-result latency.
+Compared with the observed original draft execution, 82.6% lower runner
+work on this ready validation and zero repeated native cases. All product
+JUnit identities/outcomes and normalized verification/composition retained;
+39 additional tooling cases, none removed. Restore inherited build.yml
+exactly before final ready acceptance. Permanent post-merge reuse is still
+separate and not enabled; current archive and publication remain intact.
