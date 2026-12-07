@@ -18,9 +18,7 @@ from forge_dev_tools.pages.publish import _tree_entries
 _TARGET = "refs/heads/gh-pages"
 
 
-def verify_published_history(
-    repo: Path, site: Path, scratch: Path, lane: str
-) -> None:
+def verify_published_history(repo: Path, site: Path, scratch: Path, lane: str) -> None:
     """Validate bootstrap and one synthetic append without pushing any refs."""
     if lane not in {"main", "dev"} or scratch.exists():
         raise ValueError("Invalid history validation destination")

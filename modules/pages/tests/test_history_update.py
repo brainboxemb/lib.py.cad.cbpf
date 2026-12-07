@@ -118,7 +118,9 @@ def _render_stub(site, projection, build, lane, records, record):
 
 
 @pytest.mark.parametrize("lane", ["main", "dev"])
-def test_standalone_history_update_and_noop(tmp_path, history_origin, monkeypatch, lane):
+def test_standalone_history_update_and_noop(
+    tmp_path, history_origin, monkeypatch, lane
+):
     origin, checkout, identity, stable = history_origin
     prefix = "dev/" if lane == "dev" else ""
     prior = _git(origin, "rev-parse", f"gh-pages:{prefix}history/step0113")
