@@ -1,8 +1,0 @@
-backend: solidcraft
-specifications:
-  - id: BKS-SC-FRAME-CREATE
-    realizes: [SPEC-FRAME-ORIGIN, SPEC-FRAME-ROTATION]
-    statement: Use native sketch.create in component frame with the authored origin and basis directions. Preserve symbolic length expressions in the origin.
-  - id: BKS-SC-FRAME-EXTRUSION
-    realizes: [SPEC-FRAME-EXTRUSION]
-    statement: Execute an actual oblique extrusion on the native sketch frame without an approximate post-extrusion body move.
