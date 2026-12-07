@@ -14,7 +14,7 @@ documentation convention, not a claim of regulatory compliance.
 | [verification](verification/authoring.md) | VER methods and acceptance criteria |
 | [risks](risks/design-impact.md) | Design impact, constraints and deferred decisions |
 | [changes](changes/) | Numbered controlled change records, approval, scope, verification and acceptance |
-| [history](history/) | Retained evidence and historical design records; not live authority |
+| [history](history/) | Completed product milestone reviews and accepted historical product/verification design records; not live authority |
 
 The public API remains at [root api/](../../api/). It is formal and not
 duplicated here. TEST identities live in test source, observed outcomes

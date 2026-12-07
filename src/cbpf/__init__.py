@@ -69,9 +69,11 @@ from cbpf.frontend.primitives3d.plastic import (
     SnapFit,
 )
 from cbpf.ir.component import OccurrenceDatum
+from cbpf.ir.drawing import DrawingDimension, DrawingNote, DrawingRevision, DrawingView
 from cbpf.ir.shape import Face, Reference
 from cbpf.shared.diagnostics import ForgeError
 from cbpf.shared.geometry import Anchor, Axis, Direction, Edges, Faces, Plane, Vector
+from cbpf.shared.geometry.anchor_frame import AnchorFrame
 
 # Cardinal selectors share the existing Anchor composition vocabulary.
 TOP: Anchor = Anchor.TOP
@@ -112,6 +114,7 @@ __all__ = [
     "Start",
     "Up",
     "Anchor",
+    "AnchorFrame",
     "Assembly",
     "Axis",
     "AxisLine",
@@ -122,6 +125,10 @@ __all__ = [
     "Cone",
     "Cylinder",
     "Direction",
+    "DrawingDimension",
+    "DrawingNote",
+    "DrawingRevision",
+    "DrawingView",
     "Hole",
     "Boss",
     "Lip",

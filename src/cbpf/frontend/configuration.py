@@ -1,15 +1,21 @@
 """Normalize final-model configuration authoring to typed neutral intent."""
 
 from cbpf.frontend.features.feature import Feature
-from cbpf.frontend.parameters import Parameter
+from cbpf.frontend.parameters import Expression, Parameter, Scalar
 from cbpf.ir.configuration import (
     Cell,
     Column,
     ConfigurationIR,
     DriveIR,
+    SuppressionSwitchIR,
     invalid_configuration,
 )
 from cbpf.ir.parameter import ParameterIR
+from cbpf.ir.parameter_edits import parameter_references
+from cbpf.ir.parameter_units import resolve_parameters
+from cbpf.ir.scalar import LiteralIR
+from cbpf.ir.shape import ShapeIR
+from cbpf.shared.diagnostics import ForgeError
 
 
 def configuration(
@@ -49,3 +55,35 @@ def configuration(
         tuple((name, tuple(cells)) for name, cells in rows.items()),
         tuple(rules),
     )
+
+
+def suppression_configuration(
+    target: ShapeIR, parameter: Scalar, below: float
+) -> ConfigurationIR:
+    """Bind the exact editable declaration or fixed sheet length."""
+    if not isinstance(target, ShapeIR):
+        raise invalid_configuration("Expected an applied cut.")
+    if isinstance(parameter, Parameter):
+        declaration = parameter.ir
+        if not isinstance(declaration, ParameterIR) or not isinstance(
+            declaration.expression, LiteralIR
+        ):
+            raise invalid_configuration("Expected an editable input for suppression.")
+        driver: ParameterIR | float = declaration
+    elif isinstance(parameter, Expression):
+        if parameter_references(parameter.ir):
+            raise invalid_configuration(
+                "Expected an editable input or fixed sheet value."
+            )
+        try:
+            resolve_parameters((), extra_scalars=((parameter.ir, "mm"),))
+            driver = parameter.ir.evaluate()
+        except ForgeError as error:
+            raise invalid_configuration(
+                "Expected a finite fixed sheet length."
+            ) from error
+    elif type(parameter) in (int, float):
+        driver = float(parameter)
+    else:
+        raise invalid_configuration("Expected an editable input or fixed sheet value.")
+    return ConfigurationIR.automatic((SuppressionSwitchIR(target, driver, below),))

@@ -1,10 +1,14 @@
 schema: 1
 collections:
+  drawings:
+    - test_adapter_drawing.py
+    - test_drawing_native.py
   sheet-metal:
     - test_sheet_metal_native.py
     - test_adapter_sheet_continuation.py
     - test_public_sheet_continuation.py
   s97-assemblies:
+    - test_adapter_hinge.py
     - test_component_instances_native.py
     - test_static_assembly_native.py
     - test_owner_local_body_names_native.py
@@ -96,7 +100,10 @@ collections:
     - test_chamfer_native.py
     - test_named_contour_native.py
     - test_named_contour_probe_native.py
+  parameter-edits:
+    - test_adapter_parameter_edits.py
   parameters:
+    - test_adapter_parameter_edits.py
     - test_imported_constants_native.py
     - test_composed_cut_pattern_native.py
     - test_cadmath_native.py
@@ -176,10 +183,23 @@ collections:
     - test_historical_cap_native.py
     - test_cardinal_datum_through_all_native.py
 dependencies:
+  src/cbpf/backend/solidcraft/joints.py: [s97-assemblies]
+  src/cbpf/backend/solidcraft/commands/joint.py: [s97-assemblies]
+  src/cbpf/shared/geometry/anchor_frame.py: [s97-assemblies]
+  tests/integration/backend/solidcraft/test_adapter_hinge.py: [s97-assemblies]
+  src/cbpf/ir/parameter_edits.py: [parameter-edits, parameters]
+  src/cbpf/frontend/parameter_edits.py: [parameter-edits, parameters]
+  tests/integration/backend/solidcraft/test_adapter_parameter_edits.py: [parameter-edits, parameters]
+  src/cbpf/ir/drawing.py: [drawings]
+  src/cbpf/backend/solidcraft/drawing.py: [drawings]
+  tests/integration/backend/solidcraft/test_adapter_drawing.py: [drawings]
+  tests/integration/forge/test_drawing_native.py: [drawings]
+  src/cbpf/ir/sheet_metal.py: [sheet-metal]
   src/forge/ir/sheet_metal.py: [sheet-metal]
   src/forge/ir/primitives2d/open_chain.py: [sheet-metal, sketch]
   src/forge/frontend/coordinates.py: [sheet-metal, sketch]
   src/forge/backend/solidcraft/commands/sheet_metal.py: [sheet-metal]
+  src/cbpf/backend/solidcraft/translators/shape.py: [sheet-metal, primitives, patterns]
   src/forge/backend/solidcraft/translators/sheet_metal.py: [sheet-metal]
   tests/integration/forge/test_sheet_metal_native.py: [sheet-metal]
   tests/integration/backend/solidcraft/test_adapter_sheet_continuation.py: [sheet-metal]

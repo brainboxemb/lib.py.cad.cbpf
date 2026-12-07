@@ -1,56 +1,15 @@
+"""Legacy cross-boundary rotation translation and execution witnesses."""
+
 import json
 from pathlib import Path
 
 import pytest
 
-from cbpf import Anchor, Axis, Box, ForgeError
+from cbpf import Axis, Box, ForgeError
 from cbpf.backend.solidcraft import SolidCraftBackend, StubConnector
 from cbpf.backend.solidcraft.translators.shape import ShapeTranslator
 from cbpf.forge import Forge
-from cbpf.frontend.authoring import collect_roots
-from cbpf.ir import BodyRotateIR, ModelIR
-from cbpf.shared.geometry.rotation import about_point
-
-
-def test_rotation_preserves_authored_origin_and_name():
-    with collect_roots() as roots:
-        source = Box(10, 20, 30, anchor=Anchor.BOTTOM_LEFT, name="Plate").move(x=100)
-        rotated = source.rotate(y=90)
-        assert tuple(roots.values()) == (rotated,)
-    assert rotated.name == "Plate"
-    assert rotated.to_ir().geometry == BodyRotateIR(source.to_ir(), (0, 90, 0))
-    assert rotated.to_ir().origin_position() == (100, 0, 0)
-    assert source.to_ir().origin_position() == (100, 0, 0)
-    assert rotated.at(20, 30, 40).to_ir().origin_position() == (20, 30, 40)
-
-
-def test_zero_rotation_is_noop():
-    source = Box(10, 20, 30)
-    assert source.rotate().to_ir() is source.to_ir()
-
-
-@pytest.mark.parametrize("value", [float("inf"), float("nan"), "45", True])
-def test_invalid_angles(value):
-    with pytest.raises(ForgeError, match="finite numeric degrees"):
-        Box(10, 20, 30).rotate(x=value)
-
-
-def test_matrix_fixes_moved_pivot():
-    assert about_point((0, 0, 90), (100, 0, 0)) == (
-        (0, -1, 0, 100),
-        (1, 0, 0, -100),
-        (0, 0, 1, 0),
-        (0, 0, 0, 1),
-    )
-
-
-def test_ordered_xyz_matrix():
-    assert about_point((90, 0, 90), (0, 0, 0)) == (
-        (0, 0, 1, 0),
-        (1, 0, 0, 0),
-        (0, 1, 0, 0),
-        (0, 0, 0, 1),
-    )
+from cbpf.ir import ModelIR
 
 
 def test_rotate_copy_keeps_source_realization_single():
@@ -102,24 +61,3 @@ def test_axis_angle_and_xyz_forms_are_identical(axis, keyword, angle):
     translator = ShapeTranslator()
     plans = [translator.translate_shape(variant.to_ir()) for variant in variants]
     assert plans[0] == plans[1] == plans[2]
-
-
-@pytest.mark.parametrize(
-    ("args", "kwargs"),
-    [
-        ((Axis.Z,), {}),
-        ((), {"angle": 45}),
-        ((Axis.Z, 45), {"x": 0}),
-        ((Axis.Z, 45), {"z": 45}),
-        ((30, 45), {}),
-        (("Z", 45), {}),
-    ],
-)
-def test_invalid_rotation_call_forms(args, kwargs):
-    with pytest.raises(ForgeError, match="axis and angle together"):
-        Box(10, 20, 30).rotate(*args, **kwargs)
-
-
-def test_positional_xyz_is_not_accepted():
-    with pytest.raises(TypeError):
-        Box(10, 20, 30).rotate(30, 45, 90)

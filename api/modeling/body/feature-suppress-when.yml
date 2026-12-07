@@ -1,0 +1,44 @@
+{
+  "id": "body.feature-suppress-when",
+  "name": "feature_suppress_when",
+  "form": "method",
+  "summary": "Automatically suppress an applied cut below an input threshold.",
+  "description": "Pass the exact previously applied cutter or placed Hole, just as for applied feature patterns. No explicit feature context or name is needed. On an ordinary solid, the cut must be the final direct operation and active in the nominal design. On native sheet metal, an ordinary full-depth XY cut on flat stock may precede folds; declare the switch on the completed sheet, including within a reusable component. Initially absent sheet cuts are recorded suppressed at the requested length. Independent sheet definitions can each declare one automatic switch; linked occurrences share the definition. A fixed numeric or parameter-free length expression for sheet metal selects the native feature's nominal state without adding an editable parameter or a rule. The threshold is in the editable input's declared unit, or canonical millimeters for a fixed length. Derived parameter-dependent expressions are not supported as switch drivers. Below it the cut is suppressed; at or above it the same native cut is restored. Keep pattern counts positive. For editable inputs SolidCraft stores complementary native rules and a nominal row; normal edits rebuild without Python replay. Combined with set, the final edit happens after the rules are installed. Combining automatic switches with manual configurations remains deferred.",
+  "usage": [
+    {
+      "description": "Construct with the cut present, then set the length below its threshold.",
+      "code": "from cbpf import Box, Cylinder\n\nsize_mm = 80\nbody = Box(size_mm, 20, 4)\ncutter = Cylinder(d=5, h=20)\nmodel = body - cutter\n\nmodel.feature_suppress_when(cutter, size_mm, below=60)\nmodel.set(size_mm=50)\n"
+    },
+    {
+      "description": "Variable-length mounting rail: construct at 250 mm, then set the final length to 50 mm. The three independent patterns grow from the same fixed start. Count includes the seed; the transverse cut is disabled below 91.7 mm rather than using a zero count. The first complete round hole needs 18.75 mm, and the first longitudinal slot needs 42.5 mm. This example covers the flat web over 50–2000 mm, not the folded assembly. Keep a positive transverse sketch count while its applied cut is suppressed. At exactly the cut threshold the opening may touch the boundary; use clearance if an enclosed opening is required.",
+      "code": "from cbpf import (\n    Anchor,\n    Axis,\n    Box,\n    Circle2D,\n    Faces,\n    Sketch,\n    SlotOverall2D,\n    cadmath,\n    num,\n)\n\nlength_mm = 250\n\nROUND_PITCH_MM = 50\nREPEAT_PITCH_MM = 100\nTRANSVERSE_END_MM = 91.7\n\nround_count = cadmath.floor((length_mm - 18.75) / ROUND_PITCH_MM) + 1\nlongitudinal_count = cadmath.floor((length_mm - 42.5) / REPEAT_PITCH_MM) + 1\ntransverse_count = cadmath.max(\n    1, cadmath.floor((length_mm - TRANSVERSE_END_MM) / REPEAT_PITCH_MM) + 1\n)\n\nrail = Box(27, length_mm, 1.25, anchor=Anchor.FRONT_BOTTOM)\nwith Sketch(\"Rail openings\", plane=rail.face(Faces.TOP)) as openings:\n    round_hole = Circle2D(d=12.5).move(y=12.5)\n    longitudinal_slot = SlotOverall2D((0, 32.5), (0, 42.5), 6.4)\n    openings.linear_pattern(\n        round_hole, count=round_count, spacing=ROUND_PITCH_MM, direction=Axis.Y\n    )\n    openings.linear_pattern(\n        longitudinal_slot,\n        count=longitudinal_count,\n        spacing=REPEAT_PITCH_MM,\n        direction=Axis.Y,\n    )\nrail = rail - openings.extrude(through_all=True)\n\n# The sketch has at least one source; the physical cut is optional.\nwith Sketch(\"Transverse openings\", plane=rail.face(Faces.TOP)) as transverse:\n    slot = SlotOverall2D((-7.5, 87.5), (7.5, 87.5), 8.4)\n    transverse.linear_pattern(\n        slot, count=transverse_count, spacing=REPEAT_PITCH_MM, direction=Axis.Y\n    )\ntool = transverse.extrude(through_all=True)\nmodel = rail - tool\n\nmodel.feature_suppress_when(tool, length_mm, below=num(TRANSVERSE_END_MM))\nmodel.set(length_mm=50)\n"
+    }
+  ],
+  "parameters": [
+    {
+      "name": "source",
+      "type": "Shape | PlacedHole",
+      "description": "Exact previously applied cutter or placed Hole."
+    },
+    {
+      "name": "parameter",
+      "type": "Scalar",
+      "description": "Editable input or parameter-free fixed sheet length."
+    },
+    {
+      "name": "below",
+      "type": "float",
+      "kind": "keyword-only",
+      "description": "Threshold in the editable input's declared unit, or mm for fixed lengths."
+    }
+  ],
+  "returns": "Shape",
+  "return_description": "The same final body.",
+  "examples": [
+    {
+      "name": "Optional native cut",
+      "file": "examples/optional_cut_set/model.py",
+      "expected_file": "examples/optional_cut_set/expected-ir.yml"
+    }
+  ]
+}

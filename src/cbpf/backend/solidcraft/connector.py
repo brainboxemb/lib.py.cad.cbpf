@@ -16,11 +16,23 @@ class SolidCraftConnector(ProcessConnector):
     """Own SolidCraft-specific startup arguments."""
 
     def __init__(
-        self, command: tuple[str, ...], workspace: Path, timeout: float = 60.0
+        self,
+        command: tuple[str, ...],
+        workspace: Path,
+        timeout: float = 60.0,
+        *,
+        allowed_paths: tuple[str, ...] = (),
     ) -> None:
-        """Configure native startup or negotiated protocol on shared infrastructure."""
+        """Configure native startup using explicit trusted host directory grants.
+
+        Additional roots grant general native file access, not just font access.
+        The connector does not read host environment or discover directories.
+        """
+        flags = tuple(
+            value for path in allowed_paths for value in ("--allow-path", path)
+        )
         super().__init__(
-            (*command, "mcp", "--headless", "--allow-path", str(workspace)),
+            (*command, "mcp", "--headless", "--allow-path", str(workspace), *flags),
             timeout=timeout,
             label="SolidCraft",
         )

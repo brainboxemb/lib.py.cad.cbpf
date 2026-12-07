@@ -1,5 +1,7 @@
 """Native SolidCraft MCP protocol configuration."""
 
+from typing import Any
+
 from cbpf.backend.core.mcp_session import McpSession
 from cbpf.backend.core.transport import Connector
 from cbpf.shared.logging import Logger
@@ -17,3 +19,11 @@ class SolidCraftSession(McpSession):
             backend="solidcraft",
             label="SolidCraft",
         )
+        self.document_generation = 0
+
+    def call(self, name: str, arguments: dict[str, Any]) -> dict[str, Any]:
+        """Invalidate result handles on document replacement without extra queries."""
+        operation = arguments.get("command", name)
+        if operation in ("file.new", "file.open", "doc.new", "doc.open", "new", "open"):
+            self.document_generation += 1
+        return super().call(name, arguments)

@@ -41,7 +41,7 @@ A Python script can create model intent alone. IR is an in-memory representation
 
 ## Incremental snapshots
 
-Since Step0083 (Change 0106), the active development checkout contains one root source, tests, examples and package configuration. Stable main adopts that layout only through reviewed promotion. `step.txt` identifies the milestone. Historical snapshots live as immutable commits on `archive/steps` with tags `snapshot/stepXXXX`; legacy step trees are indexed in `docs/dhf/history/snapshots.json`. Use isolated installs/test processes and never import another snapshot. Common development tools must not supply hidden CAD functionality. Freeze accepted snapshots; corrections require a new documented change. Normal qualification runs only the active package; historical maintenance is explicit. The latest accepted step is the evolving implementation, not a set of concurrently maintained releases.
+Since Step0083 (Change 0106), the active development checkout contains one root source, tests, examples and package configuration. Stable main adopts that layout only through reviewed promotion. `step.txt` identifies the milestone. Historical snapshots live as immutable commits on `archive/steps` with tags `snapshot/stepXXXX`; legacy step trees are indexed in `modules/archive/data/legacy-snapshots.json`. Use isolated installs/test processes and never import another snapshot. Common development tools must not supply hidden CAD functionality. Freeze accepted snapshots; corrections require a new documented change. Normal qualification runs only the active package; historical maintenance is explicit. The latest accepted step is the evolving implementation, not a set of concurrently maintained releases.
 
 S1 introduces frontend and IR plus a minimal backend-free engine model-file loader. S2 adds active backend execution with Forge coordinating the session. S3 retains the SolidCraft backend and adds a selectable in-process StubBackend. S4 introduces typed relative translation and Boolean Join intent without runtime execution. S5 executes both, S6 extends the same operation family with Cut and Intersect. Reserve the frontend, ir and backend package directories from S1. Backend-specific packages are added under backend/<type>/ only when implemented. Each active checkout has one src/cbpf package and one pyproject.toml; these boundaries are logical, not separately distributed installations.
 
@@ -203,3 +203,40 @@ Existing dataclass fields declare exceptional dimension roles; generic parameter
 Change 0213 keeps existing Path elements responsible for their segment intent, with one internal normalized record and unchanged contour/native batching. Symbolic coincident closure now uses the same exact declaration-identity comparison as relative snapshots. The backend shares text-sketch capability checks while retaining caller diagnostics and extrusion-specific restrictions.
 
 Plastic spec fields own dimension/vector role and optionality; the adapter owns explicit native kind mapping. Existing Hole options own receiver applicability without a new public feature class. Component placement and selected-root compilation share ordered occurrence conversion, and function/component root binding shares the existing parameter-publication rule. No new public modeling API, serialized field, native capability or global state. See [Change 0213](../changes/0213-residual-family-and-component-ownership.md); qualification pending.
+
+## S118 SolidCraft execution owners (Change 0280, #618)
+
+The SolidCraft adapter retains lifecycle, public result handles and export
+coordination. At model execution it constructs one explicit execution context
+and separate sketch, solid, assembly and parameter executors.
+
+~~~text
+SolidCraftBackend
+  |-- ParameterExecutor
+  |-- SketchExecutor
+  |-- SolidExecutor
+  |     |-- SketchExecutor
+  |     |-- SheetMetalExecutor --> SketchExecutor
+  |     |-- TopologyExecutor
+  |-- AssemblyExecutor -------> SolidExecutor
+
+All executors --> ExecutionContext --> native session
+~~~
+
+The context records attempted typed commands, owner-local naming state and
+parameter-edit invalidation. The solid executor owns the neutral body ledger,
+operation scheduling and transition commit; the assembly executor owns traversal,
+observed native occurrence IDs and placement. Sketch execution validates native
+curve, construction and profile evidence; parameter execution validates
+declarations and edits. The sheet executor binds explicit rule and sketch
+identities and verifies manufacturing evidence. The topology executor collects
+only demanded observations, binds exact face/edge provenance and stages new
+lineage until the corresponding validated body transition commits. The existing
+command, translator, configuration, drawing, presentation and response-validation
+modules retain their contracts.
+
+The dependency graph is one-way: no executor imports or receives the backend.
+Private native inspection tests address the actual executor that owns the
+observed state; public APIs and native geometry expectations do not change.
+The architecture acceptance criterion is responsibility separation, not a
+net source line-count target. See Change 0280.

@@ -1,11 +1,16 @@
 """Backend protocol/response handling with scripted transport, no CAD or Engine."""
 
 import json
+import os
 from pathlib import Path
 
 import pytest
 
-from cbpf.backend.solidcraft import SolidCraftBackend, StubConnector
+from cbpf.backend.solidcraft import (
+    SolidCraftBackend,
+    SolidCraftConnector,
+    StubConnector,
+)
 from cbpf.ir import BoxIR, ModelIR, ShapeIR
 from cbpf.shared.diagnostics import ForgeError
 
@@ -107,3 +112,27 @@ def test_notification_flood_is_bounded():
 
 def _fixture():
     return json.loads((STEP / "examples/connector-fixture.json").read_text())
+
+
+def test_solidcraft_connector_explicit_host_file_roots(tmp_path, monkeypatch):
+    """Given: A default connector and an explicit trusted host path list.
+    When: Construct the native process command for each setting.
+    Then: Grant exactly the workspace and explicitly configured additional roots.
+    """
+    key = "CBPF_SOLIDCRAFT_ALLOWED_PATHS"
+    monkeypatch.delenv(key, raising=False)
+    connector = SolidCraftConnector(("solidcraft-cli",), tmp_path)
+    expected = ("solidcraft-cli", "mcp", "--headless", "--allow-path", str(tmp_path))
+    assert connector._command == expected
+
+    roots = (str(tmp_path / "fonts"), str(tmp_path / "second"))
+    monkeypatch.setenv(key, os.pathsep.join(roots))
+    assert SolidCraftConnector(("solidcraft-cli",), tmp_path)._command == expected
+    connector = SolidCraftConnector(("solidcraft-cli",), tmp_path, allowed_paths=roots)
+    assert connector._command == (
+        *expected,
+        "--allow-path",
+        roots[0],
+        "--allow-path",
+        roots[1],
+    )

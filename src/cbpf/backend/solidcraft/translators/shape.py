@@ -6,10 +6,13 @@ from typing import Any
 from cbpf.backend.core.references import local_owner_orientation
 from cbpf.backend.solidcraft.commands import MoveCommand
 from cbpf.backend.solidcraft.commands.align import AlignCommand
+from cbpf.backend.solidcraft.commands.cylinder import CylinderCommand
+from cbpf.backend.solidcraft.commands.extrude import ExtrudeCommand
 from cbpf.backend.solidcraft.commands.hole import HoleCommand
 from cbpf.backend.solidcraft.commands.mirror import MirrorCommand, RemoveCommand
 from cbpf.backend.solidcraft.commands.naming import CopyBodyCommand
 from cbpf.backend.solidcraft.commands.pattern import PatternCommand
+from cbpf.backend.solidcraft.commands.rotate import RotateCommand
 from cbpf.backend.solidcraft.commands.sheet_metal import (
     SheetEdgeFlangeCommand,
     SheetFoldCommand,
@@ -46,6 +49,7 @@ from cbpf.backend.solidcraft.translators.sheet_metal import (
 from cbpf.backend.solidcraft.translators.sketch_features import plan_sketch_feature
 from cbpf.backend.solidcraft.translators.transforms import plan_transform
 from cbpf.ir.component import ComponentIR
+from cbpf.ir.configuration import SuppressionSwitchIR
 from cbpf.ir.extrude import ExtrudeIR
 from cbpf.ir.loft import LoftIR
 from cbpf.ir.model import ModelIR
@@ -81,6 +85,8 @@ from cbpf.ir.sheet_metal import (
     SheetHemIR,
     SheetPathFlangeIR,
     SheetPerforateIR,
+    is_optional_sheet_cut,
+    valid_sheet_history,
 )
 from cbpf.ir.sketch import SketchIR
 from cbpf.shared.diagnostics import ForgeError
@@ -107,28 +113,36 @@ class ShapeTranslator:
         """Plan independent solid roots in declaration order."""
         return self.plan_model(model)[0]
 
-    def validate_sheet_scope(self, model: ModelIR) -> None:
+    def validate_sheet_scope(
+        self, model: ModelIR, *, owner: ComponentIR | None = None
+    ) -> None:
         """Reject unqualified sheet compositions before native side effects."""
         if not any(_contains_sheet(obj, set()) for obj in model.objects):
             return
-        if (
-            len(model.objects) != 1
-            or not isinstance(model.objects[0], ShapeIR)
-            or not _valid_sheet_history(model.objects[0])
-            or model.configuration is not None
-        ):
-            raise _copy_error(
-                "Sheet creation currently requires one standalone sheet root."
+        if model.configuration is not None and not (
+            model.configuration.switches
+            and all(
+                is_optional_sheet_cut(switch.feature)
+                for switch in model.configuration.switches
             )
+        ):
+            raise _copy_error("Sheet configuration is not supported.")
+        _validate_sheet_owner(model.objects, local=owner is not None)
 
     def plan_model(
-        self, model: ModelIR, *, owner: ComponentIR | None = None
+        self,
+        model: ModelIR,
+        *,
+        owner: ComponentIR | None = None,
+        switches: tuple[SuppressionSwitchIR, ...] = (),
     ) -> tuple[list[PlannedCommand], tuple[int, ...]]:
         """Return ordered commands and the final result index of each root."""
-        self.validate_sheet_scope(model)
+        self.validate_sheet_scope(model, owner=owner)
         commands: list[PlannedCommand] = []
         roots: list[int] = []
-        copies = _CopyPlan()
+        if model.configuration is not None and model.configuration.switches:
+            switches = model.configuration.switches
+        copies = _CopyPlan(switches={id(switch.feature): switch for switch in switches})
         names = set()
         for obj in model.objects:
             if isinstance(obj, ShapeIR):
@@ -187,35 +201,33 @@ class ShapeTranslator:
                     raise _copy_error(
                         "Body pattern results are terminal; multi-body operations are deferred."
                     )
-        if any(step.sheet is not None for step in commands) and (
-            owner is not None
-            or roots != [len(commands) - 1]
-            or model.configuration is not None
-            or commands[0].sheet is None
-            or commands[0].target is not None
-            or commands[0].tool is not None
-            or any(
-                step.sheet is not None
-                or not isinstance(
-                    step.command,
-                    (
-                        SheetFoldCommand,
-                        SheetEdgeFlangeCommand,
-                        SheetHemCommand,
-                        SheetPathFlangeCommand,
-                        SheetPerforateCommand,
-                    ),
+        _validate_sheet_plan(commands, roots)
+        for switch in switches:
+            if id(switch.feature) not in copies.seen:
+                continue
+            matched = [
+                (index, step)
+                for index, step in enumerate(commands)
+                if step.feature_target is switch.feature
+            ]
+            if len(matched) != 1:
+                raise _copy_error("Optional cut needs one exact native operation.")
+            index, step = matched[0]
+            if (
+                step.tool is not None
+                or (
+                    step.sheet_receiver
+                    and not (
+                        is_optional_sheet_cut(switch.feature)
+                        and isinstance(step.command, ExtrudeCommand)
+                        and step.command.operation == "cut"
+                    )
                 )
-                or step.target != index - 1
-                or step.tool is not None
-                for index, step in enumerate(commands[1:], 1)
-            )
-        ):
-            raise ForgeError(
-                "BACKEND_UNSUPPORTED_OPERATION",
-                "Sheet history requires one standalone sheet root and linear native continuation.",
-                "backend_translation",
-            )
+                or (not step.sheet_receiver and roots != [index])
+            ):
+                raise _copy_error(
+                    "Optional suppression requires a direct cut without a tool body."
+                )
         if any(not _available(index, commands) for index in roots):
             raise _copy_error("A final body was consumed by a later operation.")
         expected = {
@@ -392,6 +404,15 @@ class ShapeTranslator:
                 named_feature=shape.feature_name,
                 feature_suppressed=shape.feature_suppressed,
                 feature_target=shape,
+            )
+        switch = copies.switches.get(key)
+        if switch is not None:
+            commands[index] = replace(
+                commands[index],
+                feature_target=shape,
+                initially_suppressed=(
+                    is_optional_sheet_cut(shape) and switch.initially_suppressed
+                ),
             )
         if key in copies.pattern_sources:
             indices = copies.applied_results.get(key, (index,))
@@ -572,6 +593,7 @@ class _CopyPlan:
     pattern_sources: set[int] = field(default_factory=set)
     direct_pattern_sources: set[int] = field(default_factory=set)
     applied_results: dict[int, tuple[int, ...]] = field(default_factory=dict)
+    switches: dict[int, SuppressionSwitchIR] = field(default_factory=dict)
 
     def collect(self, shape: ShapeIR) -> None:
         if id(shape) in self.seen:
@@ -700,29 +722,106 @@ def _presentation(step: PlannedCommand, shape: ShapeIR) -> PlannedCommand:
     )
 
 
-def _valid_sheet_history(root: ShapeIR) -> bool:
-    """Accept only a single unshifted sheet creation and its linear continuations."""
+def _validate_sheet_owner(objects: tuple[object, ...], *, local: bool = False) -> None:
+    """Check independent final sheet roots, not all geometry in their owner."""
+    sheets = tuple(
+        obj
+        for obj in objects
+        if not isinstance(obj, ComponentIR) and _contains_sheet(obj, set())
+    )
+    if sheets and (
+        (not local and len(objects) != 1)
+        or not all(isinstance(obj, ShapeIR) for obj in objects)
+        or not all(
+            isinstance(obj, ShapeIR) and _valid_final_sheet_root(obj) for obj in sheets
+        )
+    ):
+        raise _copy_error(
+            "Sheet creation requires one standalone sheet root "
+            "or one local sheet root per component with qualified independent history."
+        )
+    for obj in objects:
+        if isinstance(obj, ComponentIR):
+            _validate_sheet_owner(obj.objects, local=True)
+
+
+def _valid_final_sheet_root(root: ShapeIR) -> bool:
+    """Allow rigid placement only after the completed native sheet history."""
     current = root
-    seen: set[int] = set()
-    while True:
-        if id(current) in seen or current.position != (0, 0, 0):
+    while isinstance(current.geometry, (BodyMoveIR, BodyRotateIR)):
+        if current.position != (0, 0, 0):
             return False
-        seen.add(id(current))
-        geometry = current.geometry
-        if isinstance(geometry, (SheetBaseIR, SheetContourFlangeIR)):
-            return True
-        if not isinstance(
-            geometry,
-            (
-                SheetFoldIR,
-                SheetEdgeFlangeIR,
-                SheetHemIR,
-                SheetPathFlangeIR,
-                SheetPerforateIR,
-            ),
-        ):
-            return False
-        current = geometry.source
+        current = current.geometry.source
+    return valid_sheet_history(current)
+
+
+def _validate_sheet_plan(commands: list[PlannedCommand], roots: list[int]) -> None:
+    """Mark each exact sheet chain and retain its receiver after final placement."""
+    live: set[int] = set()
+    placed: set[int] = set()
+    known: set[int] = set()
+    for index, step in enumerate(commands):
+        command = step.command
+        target = step.target
+        if step.sheet is not None:
+            valid = target is None and step.tool is None
+        elif target in known or step.tool in known:
+            rigid = isinstance(command, (MoveCommand, RotateCommand))
+            valid = (
+                target in live
+                and step.tool is None
+                and (
+                    rigid
+                    or (
+                        target not in placed
+                        and (
+                            isinstance(
+                                command,
+                                (
+                                    SheetFoldCommand,
+                                    SheetEdgeFlangeCommand,
+                                    SheetHemCommand,
+                                    SheetPathFlangeCommand,
+                                    SheetPerforateCommand,
+                                    HoleCommand,
+                                ),
+                            )
+                            or (
+                                isinstance(command, CylinderCommand)
+                                and command.operation == "cut"
+                            )
+                            or (
+                                isinstance(command, ExtrudeCommand)
+                                and command.operation == "cut"
+                                and step.extrusion is not None
+                            )
+                            or (
+                                isinstance(command, PatternCommand)
+                                and command.kind == "rectangular"
+                                and command.feature_sources == (target,)
+                            )
+                        )
+                    )
+                )
+            )
+            if valid:
+                assert target is not None
+                live.remove(target)
+                if rigid:
+                    placed.add(index)
+        else:
+            continue
+        if not valid:
+            raise ForgeError(
+                "BACKEND_UNSUPPORTED_OPERATION",
+                "Sheet history requires linear native continuation per receiver.",
+                "backend_translation",
+            )
+        known.add(index)
+        live.add(index)
+        commands[index] = replace(step, sheet_receiver=True)
+    if not live.issubset(roots):
+        raise _copy_error("Each independent sheet must remain an exact final body.")
 
 
 def _contains_sheet(value: object, seen: set[int]) -> bool:

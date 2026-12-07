@@ -2,11 +2,13 @@
 
 import math
 from collections.abc import Set
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from typing import Any
 
 from cbpf.backend.solidcraft.commands import Command, MoveCommand
 from cbpf.backend.solidcraft.commands.align import AlignCommand
+from cbpf.backend.solidcraft.commands.cone import ConeCommand
+from cbpf.backend.solidcraft.commands.cylinder import CylinderCommand
 from cbpf.backend.solidcraft.commands.edge_modifier import EdgeModifierCommand
 from cbpf.backend.solidcraft.commands.extrude import ExtrudeCommand
 from cbpf.backend.solidcraft.commands.hole import HoleCommand
@@ -63,6 +65,7 @@ def validate_transition(
     dependent: str | None = None,
     named_feature: bool = False,
     join_required: bool = False,
+    sheet_history: bool = False,
 ) -> ValidatedTransition:
     """Validate native body/feature effects without queries or ledger mutation."""
     observed: BodyResponse | None = None
@@ -97,6 +100,24 @@ def validate_transition(
         )
 
     feature: int | None = None
+    if sheet_history and (
+        isinstance(command, HoleCommand)
+        or (
+            isinstance(command, (CylinderCommand, ExtrudeCommand))
+            and command.operation == "cut"
+        )
+    ):
+        if (
+            observed is None
+            or target is None
+            or tool is not None
+            or identities != (target,)
+            or observed.changed != (target,)
+            or observed.created
+            or observed.removed
+        ):
+            raise _invalid("Physical sheet cut must change only its exact receiver.")
+        feature_identity(response, "Missing native sheet cut feature identity.")
     if isinstance(command, AlignCommand):
         assert observed is not None
         if (
@@ -191,6 +212,8 @@ def validate_transition(
             owner_check = identities[0]
         elif identities != (target,):
             raise _invalid("Named operation lost its observed target.")
+    if isinstance(command, SheetFlangeCommand) and native_owner is not None:
+        owner_check = identities[0]
     if join_required and identities != (target,):
         raise _invalid("Join must preserve the original receiver.")
     if isinstance(command, RemoveCommand):
@@ -269,22 +292,30 @@ def validate_new_sheet_rule(
     command: SheetRuleCommand, response: dict[str, Any]
 ) -> None:
     """Reject editing an existing document rule in the standalone slice."""
-    rules = response.get("rules")
-    if not isinstance(rules, list):
-        raise _invalid("Invalid native sheet rule inventory.")
-    names: set[str] = set()
-    for entry in rules:
-        rule = entry.get("rule") if isinstance(entry, dict) else None
-        name = rule.get("name") if isinstance(rule, dict) else None
-        if not isinstance(name, str) or not name or name.casefold() in names:
-            raise _invalid("Invalid native sheet rule inventory.")
-        names.add(name.casefold())
-    if command.name.casefold() in names:
+    if command.name.casefold() in _sheet_rule_names(response):
         raise ForgeError(
             "BACKEND_UNSUPPORTED_OPERATION",
             "A native sheet rule with this name already exists.",
             "backend_translation",
         )
+
+
+def allocate_component_sheet_rule(
+    command: SheetRuleCommand, response: dict[str, Any], owner: int
+) -> SheetRuleCommand:
+    """Reserve a separate physical rule without mutating another definition."""
+    names = _sheet_rule_names(response)
+    if command.name.casefold() not in names:
+        return command
+    base = f"{command.name} (component {owner})"
+    if len(base.encode("utf-8")) > 128:
+        base = f"CBPF sheet component {owner}"
+    candidate = base
+    index = 2
+    while candidate.casefold() in names:
+        candidate = f"CBPF sheet component {owner} ({index})"
+        index += 1
+    return replace(command, name=candidate)
 
 
 def validate_sheet_rule(command: SheetRuleCommand, response: dict[str, Any]) -> None:
@@ -307,6 +338,14 @@ def validate_sheet_rule(command: SheetRuleCommand, response: dict[str, Any]) -> 
             or not math.isclose(value, expected, rel_tol=1e-8, abs_tol=1e-8)
         ):
             raise _invalid("Invalid evaluated native sheet rule value.")
+
+
+def has_direct_cut_feature_result(command: Command) -> bool:
+    """Identify native direct cuts with a schema-backed feature/name reply."""
+    return (
+        isinstance(command, (CylinderCommand, ConeCommand))
+        and command.operation == "cut"
+    )
 
 
 def feature_identity(
@@ -369,6 +408,21 @@ def verify_body_owner(result: dict[str, Any], owner: int, body: str) -> None:
     ]
     if owners != [owner]:
         raise _invalid("Observed body does not belong to its component.")
+
+
+def _sheet_rule_names(response: dict[str, Any]) -> set[str]:
+    """Read the actual case-insensitive document rule namespace."""
+    rules = response.get("rules")
+    if not isinstance(rules, list):
+        raise _invalid("Invalid native sheet rule inventory.")
+    names: set[str] = set()
+    for entry in rules:
+        rule = entry.get("rule") if isinstance(entry, dict) else None
+        name = rule.get("name") if isinstance(rule, dict) else None
+        if not isinstance(name, str) or not name or name.casefold() in names:
+            raise _invalid("Invalid native sheet rule inventory.")
+        names.add(name.casefold())
+    return names
 
 
 def _body_result(

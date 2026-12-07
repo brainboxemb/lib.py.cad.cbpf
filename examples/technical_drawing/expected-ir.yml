@@ -1,0 +1,124 @@
+{
+  "type": "model",
+  "objects": [
+    {
+      "type": "component",
+      "name": "SamplePlate",
+      "objects": [
+        {
+          "geometry": {
+            "type": "box",
+            "length": {
+              "type": "parameter",
+              "name": "width_mm",
+              "unit": "mm",
+              "expression": {
+                "type": "literal",
+                "value": 80
+              }
+            },
+            "width": 50,
+            "height": 8
+          },
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "name": "Plate"
+        }
+      ]
+    }
+  ],
+  "drawings": [
+    {
+      "target": 0,
+      "name": "SamplePlate",
+      "template": "iso-a4-part",
+      "sheet_name": "Sheet 1",
+      "scale": "1:1",
+      "gap_mm": 20,
+      "views": {
+        "front": {
+          "at": [65, 110],
+          "scale": null,
+          "visual_style": null
+        },
+        "top": {
+          "at": [65, 165],
+          "scale": null,
+          "visual_style": null
+        },
+        "right": {
+          "at": [140, 110],
+          "scale": null,
+          "visual_style": null
+        },
+        "iso": {
+          "at": [
+            220,
+            150
+          ],
+          "scale": null,
+          "visual_style": "shaded"
+        }
+      },
+      "properties": {},
+      "title_block": {},
+      "title_block_style": null,
+      "revision": {
+        "revision": "A",
+        "description": null,
+        "designer": null,
+        "checker": null,
+        "date": null,
+        "hidden": true
+      },
+      "notes": [
+        {
+          "content": "All dimensions in mm",
+          "at": [
+            20,
+            25
+          ],
+          "cap_mm": 3.5,
+          "align": "left"
+        }
+      ],
+      "dimensions": [
+        {
+          "view": "front",
+          "kind": "faces",
+          "a": [
+            -40,
+            0,
+            0
+          ],
+          "b": [
+            40,
+            0,
+            0
+          ],
+          "edge": null,
+          "direction": "horizontal",
+          "diameter": null,
+          "offset_mm": 10,
+          "override_text": null,
+          "decimals": 2,
+          "line_through_mm": null
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "type": "parameter",
+      "name": "width_mm",
+      "unit": "mm",
+      "expression": {
+        "type": "literal",
+        "value": 80
+      }
+    }
+  ]
+}

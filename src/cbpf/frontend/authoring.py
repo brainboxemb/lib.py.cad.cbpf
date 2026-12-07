@@ -122,15 +122,42 @@ def register_placement(target: object, action: object) -> None:
     register(action)
 
 
-def require_final_configuration(target: object) -> None:
-    """Configure only an unconsumed document root, outside a component build."""
+def require_final_configuration(
+    target: object, *, allow_local_sheet: bool = False
+) -> None:
+    """Configure a final root; only an automatic sheet switch may be local."""
+    scope = _SCOPE.get()
+    if scope is not None and (
+        (scope.component and not allow_local_sheet)
+        or scope.roots.get(id(target)) is not target
+    ):
+        raise ForgeError(
+            "INVALID_CONFIGURATION",
+            "Configure the final document root.",
+            "model_definition",
+        )
+
+
+def require_final_parameter_edit(target: object) -> None:
+    """Edit only a completed root, not geometry still being constructed."""
     scope = _SCOPE.get()
     if scope is not None and (
         scope.component or scope.roots.get(id(target)) is not target
     ):
         raise ForgeError(
-            "INVALID_CONFIGURATION",
-            "Configure the final document root.",
+            "INVALID_PARAMETER_EDIT", "Set the final model.", "model_definition"
+        )
+
+
+def require_final_drawing(target: object) -> None:
+    """Allow drawing declarations only on a completed final-design root."""
+    scope = _SCOPE.get()
+    if scope is not None and (
+        scope.component or scope.roots.get(id(target)) is not target
+    ):
+        raise ForgeError(
+            "INVALID_DRAWING",
+            "Declare drawings on a completed final document occurrence.",
             "model_definition",
         )
 
@@ -145,6 +172,12 @@ def require_application(*operands: object) -> None:
             raise ForgeError(
                 "INVALID_CONFIGURATION",
                 "Configure after geometry is complete.",
+                "model_definition",
+            )
+        if any(getattr(operand, "_parameter_edits", ()) for operand in operands):
+            raise ForgeError(
+                "INVALID_PARAMETER_EDIT",
+                "Set parameters after geometry is complete.",
                 "model_definition",
             )
 

@@ -4,10 +4,16 @@ import math
 from dataclasses import dataclass
 
 from cbpf.ir.component import ComponentIR, PlacementIR
-from cbpf.ir.operations.history import Relation, can_suppress, lineage_of
+from cbpf.ir.operations.history import (
+    Relation,
+    can_suppress,
+    lineage_of,
+    receiver_history,
+)
 from cbpf.ir.parameter import ParameterIR
 from cbpf.ir.scalar import LiteralIR
 from cbpf.ir.shape import ShapeIR
+from cbpf.ir.sheet_metal import is_optional_sheet_cut, valid_sheet_history
 from cbpf.shared.diagnostics import ForgeError
 
 Cell = int | float | str | bool
@@ -24,6 +30,31 @@ class DriveIR:
 
 
 @dataclass(frozen=True)
+class SuppressionSwitchIR:
+    """An applied cut switches off below one existing input threshold."""
+
+    feature: ShapeIR
+    parameter: ParameterIR | float
+    below: float
+
+    @property
+    def nominal_value(self) -> float:
+        """Return the authored value in the threshold's declared unit."""
+        if isinstance(self.parameter, ParameterIR):
+            if not isinstance(self.parameter.expression, LiteralIR):
+                raise invalid_configuration(
+                    "Expected an editable input for suppression."
+                )
+            return self.parameter.expression.value
+        return self.parameter
+
+    @property
+    def initially_suppressed(self) -> bool:
+        """Return the exact nominal suppression state."""
+        return self.nominal_value < self.below
+
+
+@dataclass(frozen=True)
 class ConfigurationIR:
     """Ordered final-document rows and independent drives."""
 
@@ -31,10 +62,17 @@ class ConfigurationIR:
     columns: tuple[Column, ...]
     rows: tuple[tuple[str, tuple[Cell, ...]], ...]
     drives: tuple[DriveIR, ...] = ()
+    switches: tuple[SuppressionSwitchIR, ...] = ()
+
+    @classmethod
+    def automatic(cls, switches: tuple[SuppressionSwitchIR, ...]) -> "ConfigurationIR":
+        """Build one nominal table from exact editable declarations and cuts."""
+        columns, cells = _nominal_columns(switches)
+        return cls("Default", columns, (("Default", cells),), switches=switches)
 
     def __post_init__(self) -> None:
         """Validate table structure before any backend interaction."""
-        if not self.columns or not self.rows:
+        if (not self.columns and not self.switches) or not self.rows:
             raise invalid_configuration("Expected configuration columns and rows.")
         keys = tuple(
             ("parameter", column.name)
@@ -43,7 +81,7 @@ class ConfigurationIR:
             for column in self.columns
         )
         for column in self.columns:
-            column_key(column)
+            column_key(column, automatic=self._automatic(column))
         if len(set(keys)) != len(keys):
             raise invalid_configuration("Duplicate configuration column.")
         names = [name for name, _ in self.rows]
@@ -80,6 +118,22 @@ class ConfigurationIR:
             driven.add(drive.parameter.name)
             drive_names.add(drive.name)
 
+        if self.switches:
+            if self.drives or len(self.rows) != 1 or self.active != "Default":
+                raise invalid_configuration("Expected one nominal suppression row.")
+            expected_columns, expected_cells = _nominal_columns(self.switches)
+            if (
+                len(self.columns) != len(expected_columns)
+                or any(
+                    column is not expected
+                    for column, expected in zip(
+                        self.columns, expected_columns, strict=True
+                    )
+                )
+                or self.rows != (("Default", expected_cells),)
+            ):
+                raise invalid_configuration("Expected an active nominal cut and input.")
+
     def validate(
         self, objects: tuple[object, ...], sources: dict[str, ParameterIR]
     ) -> None:
@@ -87,6 +141,15 @@ class ConfigurationIR:
         roots = tuple(obj for obj in objects if not isinstance(obj, PlacementIR))
         if len(roots) != 1 or not isinstance(roots[0], (ShapeIR, ComponentIR)):
             raise invalid_configuration("Configure one final body or component.")
+        for switch in self.switches:
+            if (
+                roots[0] is not switch.feature
+                and _sheet_switch_path(roots, switch.feature) is None
+            ):
+                raise invalid_configuration(
+                    "The optional cut must be the final ordinary solid operation "
+                    "or an exact pre-fold sheet cut."
+                )
         features = feature_paths(objects)
         for column in self.columns:
             if isinstance(column, ParameterIR):
@@ -94,16 +157,23 @@ class ConfigurationIR:
                     column.expression, LiteralIR
                 ):
                     raise invalid_configuration("Expected an editable model parameter.")
-            elif id(column) not in features:
+            elif id(column) not in features and not self._automatic(column):
                 raise invalid_configuration("Expected one exact named history feature.")
 
     def to_dict(self, objects: tuple[object, ...] = ()) -> dict[str, object]:
         """Serialize authored owner paths and cells, never native identities."""
         features = feature_paths(objects)
-        return {
+        for switch in self.switches:
+            features[id(switch.feature)] = (
+                _sheet_switch_path(objects, switch.feature) or "feature:@final"
+            )
+        result: dict[str, object] = {
             "active": self.active,
             "columns": [
-                features.get(id(column), column_key(column)) for column in self.columns
+                features.get(
+                    id(column), column_key(column, automatic=self._automatic(column))
+                )
+                for column in self.columns
             ],
             "rows": {name: list(cells) for name, cells in self.rows},
             "drives": [
@@ -115,6 +185,26 @@ class ConfigurationIR:
                 for drive in self.drives
             ],
         }
+        if self.switches:
+            result["switches"] = [
+                {
+                    "feature": features[id(switch.feature)],
+                    **(
+                        {"parameter": switch.parameter.name}
+                        if isinstance(switch.parameter, ParameterIR)
+                        else {"value": switch.parameter}
+                    ),
+                    "below": switch.below,
+                }
+                for switch in self.switches
+            ]
+        return result
+
+    def _automatic(self, column: Column) -> bool:
+        return any(
+            isinstance(switch, SuppressionSwitchIR) and switch.feature is column
+            for switch in self.switches
+        )
 
 
 def local_features(objects: tuple[object, ...]) -> tuple[ShapeIR, ...]:
@@ -153,10 +243,12 @@ def feature_paths(
     return result
 
 
-def column_key(column: Column) -> str:
+def column_key(column: Column, *, automatic: bool = False) -> str:
     """Return a stable semantic column key."""
     if isinstance(column, ParameterIR):
         return f"parameter:{column.name}"
+    if automatic and isinstance(column, ShapeIR) and can_suppress(column):
+        return "feature:@final"
     if (
         isinstance(column, ShapeIR)
         and column.feature_name is not None
@@ -189,3 +281,69 @@ def validate_value(value: Cell) -> None:
 def invalid_configuration(message: str) -> ForgeError:
     """Return one actionable model-definition error."""
     return ForgeError("INVALID_CONFIGURATION", message, "model_definition")
+
+
+def _nominal_columns(
+    switches: tuple[SuppressionSwitchIR, ...],
+) -> tuple[tuple[Column, ...], tuple[Cell, ...]]:
+    if not switches:
+        raise invalid_configuration("Expected an automatic suppression switch.")
+    columns: list[Column] = []
+    cells: list[Cell] = []
+    parameters: set[int] = set()
+    targets: set[int] = set()
+    for switch in switches:
+        if (
+            not isinstance(switch, SuppressionSwitchIR)
+            or not isinstance(switch.feature, ShapeIR)
+            or not can_suppress(switch.feature)
+            or switch.feature.feature_suppressed
+            or type(switch.below) not in (int, float)
+            or not math.isfinite(switch.below)
+            or id(switch.feature) in targets
+        ):
+            raise invalid_configuration("Expected a unique active nominal cut.")
+        targets.add(id(switch.feature))
+        sheet = is_optional_sheet_cut(switch.feature)
+        parameter = switch.parameter
+        if isinstance(parameter, ParameterIR):
+            if not isinstance(parameter.expression, LiteralIR):
+                raise invalid_configuration(
+                    "Expected an editable input for suppression."
+                )
+            if not sheet and (switch.initially_suppressed or len(switches) != 1):
+                raise invalid_configuration("Expected an active nominal cut and input.")
+            if id(parameter) not in parameters:
+                columns.append(parameter)
+                cells.append(parameter.expression.value)
+                parameters.add(id(parameter))
+            columns.append(switch.feature)
+            cells.append(switch.initially_suppressed)
+        elif (
+            not sheet
+            or type(parameter) not in (int, float)
+            or not math.isfinite(parameter)
+        ):
+            raise invalid_configuration("Expected a finite fixed sheet input.")
+    return tuple(columns), tuple(cells)
+
+
+def _sheet_switch_path(
+    objects: tuple[object, ...], target: ShapeIR, owner: tuple[int, ...] = ()
+) -> str | None:
+    """Find an exact optional flat cut in one authored final sheet history."""
+    if not is_optional_sheet_cut(target):
+        return None
+    matches = []
+    for index, obj in enumerate(objects):
+        path = (*owner, index)
+        if isinstance(obj, ComponentIR):
+            nested = _sheet_switch_path(obj.objects, target, path)
+            if nested is not None:
+                matches.append(nested)
+        elif isinstance(obj, ShapeIR) and valid_sheet_history(obj):
+            for offset, operation in enumerate(receiver_history(obj)):
+                if operation is target:
+                    prefix = "/".join(str(item) for item in path)
+                    matches.append(f"feature:@sheet:{prefix}:{offset}")
+    return matches[0] if len(matches) == 1 else None

@@ -2,7 +2,13 @@
 
 from dataclasses import dataclass
 
-from cbpf.ir.component import ComponentIR, OccurrenceIR, OwnerObject, PlacementIR
+from cbpf.ir.component import (
+    ComponentIR,
+    JointIR,
+    OccurrenceIR,
+    OwnerObject,
+    PlacementIR,
+)
 from cbpf.ir.pose import Pose
 
 
@@ -24,11 +30,22 @@ class PlannedPlacement:
 
 
 @dataclass(frozen=True)
+class PlannedJoint:
+    """A relationship and its pre-joint world poses and owner path."""
+
+    action: JointIR
+    owner_path: tuple[ComponentIR, ...]
+    parent_pose: Pose
+    child_pose: Pose
+
+
+@dataclass(frozen=True)
 class AssemblyPlan:
     """Separate linked-copy dependencies and authored placement realization."""
 
     copies: tuple[PlannedCopy, ...]
     placements: tuple[PlannedPlacement, ...]
+    joints: tuple[PlannedJoint, ...] = ()
 
 
 def plan_assembly(objects: tuple[OwnerObject, ...]) -> AssemblyPlan:
@@ -36,7 +53,10 @@ def plan_assembly(objects: tuple[OwnerObject, ...]) -> AssemblyPlan:
     copies: list[PlannedCopy] = []
     placements: list[PlannedPlacement] = []
     _collect_plan(objects, None, copies, placements)
-    return AssemblyPlan(tuple(copies), tuple(placements))
+    poses = {id(item.target): item.pose for item in placements}
+    joints: list[PlannedJoint] = []
+    _collect_joints(objects, (), Pose(), poses, joints)
+    return AssemblyPlan(tuple(copies), tuple(placements), tuple(joints))
 
 
 def _collect_plan(
@@ -63,3 +83,30 @@ def _collect_plan(
             pose = poses[id(item.target)].apply(item)
             poses[id(item.target)] = pose
             placements.append(PlannedPlacement(item.target, pose, item))
+
+
+def _collect_joints(
+    objects: tuple[OwnerObject, ...],
+    path: tuple[ComponentIR, ...],
+    owner_pose: Pose,
+    poses: dict[int, Pose],
+    joints: list[PlannedJoint],
+) -> None:
+    for obj in objects:
+        if isinstance(obj, ComponentIR):
+            _collect_joints(
+                obj.objects,
+                (*path, obj),
+                owner_pose.compose(poses.get(id(obj), Pose())),
+                poses,
+                joints,
+            )
+        elif isinstance(obj, JointIR):
+            joints.append(
+                PlannedJoint(
+                    obj,
+                    path,
+                    owner_pose.compose(poses.get(id(obj.parent), Pose())),
+                    owner_pose.compose(poses.get(id(obj.child), Pose())),
+                )
+            )

@@ -4,7 +4,10 @@ from collections.abc import Callable
 from dataclasses import dataclass
 from typing import Any
 
+from cbpf.backend import BodyMeasurement
 from cbpf.backend.solidcraft.commands.command import Command
+from cbpf.backend.solidcraft.commands.extrude import ExtrudeCommand
+from cbpf.backend.solidcraft.results import ValidatedTransition, feature_identity
 from cbpf.ir.configuration import Cell, ConfigurationIR
 from cbpf.ir.parameter import ParameterIR
 from cbpf.shared.diagnostics import ForgeError
@@ -29,6 +32,10 @@ def apply_configuration(
     send: Callable[[ConfigurationCommand], dict[str, Any]],
 ) -> None:
     """Create one table, apply rules and activate the requested native row."""
+    _verify_fixed_switches(config, names, send)
+    if not config.columns:
+        # Fixed drivers retain native history without a configuration table.
+        return
     units = {parameter.name: parameter.unit or "" for parameter in parameters}
     params = []
     features = []
@@ -91,6 +98,36 @@ def apply_configuration(
         }
         expected_rules.append(rule)
         send(ConfigurationCommand("config.rule", {"rule": rule}))
+    switch_rules = []
+    for index, switch in enumerate(config.switches):
+        if not isinstance(switch.parameter, ParameterIR):
+            continue
+        identity, _ = names[id(switch.feature)]
+        for operator, suppressed in (("lt", True), ("ge", False)):
+            identifier = f"switch_{index}_{operator}"
+            switch_rules.append(
+                {
+                    "id": identifier,
+                    "name": identifier,
+                    "enabled": True,
+                    "condition": {
+                        "type": "parameter",
+                        "parameter": switch.parameter.name,
+                        "operator": operator,
+                        "expression": _expression(
+                            switch.below, units[switch.parameter.name]
+                        ),
+                    },
+                    "effect": {
+                        "type": "drive_suppression",
+                        "feature": identity,
+                        "value": suppressed,
+                    },
+                }
+            )
+    if switch_rules:
+        send(ConfigurationCommand("config.rule", {"rules": switch_rules}))
+        expected_rules.extend(switch_rules)
     active = send(ConfigurationCommand("config.activate", {"row": config.active}))
     if (
         active.get("errors") != []
@@ -105,7 +142,7 @@ def apply_configuration(
         or [row["name"] for row in table.get("rows", [])]
         != [row for row, _ in config.rows]
         or [rule["name"] for rule in table.get("rules", [])]
-        != [drive.name for drive in config.drives]
+        != [rule["name"] for rule in expected_rules]
         or {row["name"]: row["values"] for row in table.get("rows", [])}
         != expected_rows
         or [
@@ -120,6 +157,92 @@ def apply_configuration(
             f"Native configuration state differs from authored intent: "
             f"{table!r}; expected rows {expected_rows!r}, rules {expected_rules!r}."
         )
+    _verify_fixed_switches(config, names, send)
+
+
+def record_suppressed_extrusion(
+    command: ExtrudeCommand,
+    name: str,
+    send: Callable[[ConfigurationCommand], dict[str, Any]],
+    measure: Callable[[], tuple[BodyMeasurement, ...]],
+) -> tuple[dict[str, Any], ValidatedTransition]:
+    """Record an initially absent flat cut without first cutting short stock."""
+    if (
+        command.operation != "cut"
+        or command.target is None
+        or command.sketch is None
+        or command.direction != "negative"
+        or command.distance is None
+        or command.distance2 is not None
+        or command.through_all
+        or command.taper != 0
+        or command.points
+        or command.profiles
+        or command.body_name is not None
+    ):
+        raise _invalid("Unsupported initially suppressed sheet extrusion.")
+    distance = (
+        command.distance
+        if isinstance(command.distance, str)
+        else f"{command.distance} mm"
+    )
+    before = measure()
+    response = send(
+        ConfigurationCommand(
+            "timeline.add",
+            {
+                "feature": {
+                    "type": "extrude",
+                    "name": name,
+                    "suppressed": True,
+                    "sketch": command.sketch,
+                    "profiles": {"type": "all"},
+                    "extent": {"distance": distance, "direction": "negative"},
+                    "operation": "cut",
+                    "targets": [command.target],
+                }
+            },
+        )
+    )
+    identity = feature_identity(response, "Missing initially suppressed cut identity.")
+    observed = send(ConfigurationCommand("timeline.inspect", {"feature": identity}))
+    if (
+        response.get("error") is not None
+        or observed.get("id") != identity
+        or observed.get("name") != response.get("name")
+        or observed.get("error") is not None
+        or observed.get("suppressed") is not True
+        or command.target not in {body.name for body in before}
+        or measure() != before
+    ):
+        raise _invalid("Initially suppressed cut changed its receiver or failed.")
+    # Native timeline.add has its own reply contract, not the normal solid
+    # mutation arrays. The unchanged measured receiver is the observed result.
+    return response, ValidatedTransition(
+        (command.target,), (command.target,), None, None
+    )
+
+
+def _verify_fixed_switches(
+    config: ConfigurationIR,
+    names: dict[int, tuple[int, str]],
+    send: Callable[[ConfigurationCommand], dict[str, Any]],
+) -> None:
+    for switch in config.switches:
+        if isinstance(switch.parameter, ParameterIR):
+            continue
+        binding = names.get(id(switch.feature))
+        if binding is None:
+            raise _invalid("Missing native fixed cut binding.")
+        identity, name = binding
+        observed = send(ConfigurationCommand("timeline.inspect", {"feature": identity}))
+        if (
+            observed.get("id") != identity
+            or observed.get("name") != name
+            or observed.get("error") is not None
+            or observed.get("suppressed") is not switch.initially_suppressed
+        ):
+            raise _invalid("Native fixed cut state differs from authored intent.")
 
 
 def _expression(value: Cell, unit: str) -> str:

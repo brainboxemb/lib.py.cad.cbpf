@@ -1,0 +1,98 @@
+{
+  "id": "body.set",
+  "name": "set",
+  "form": "method",
+  "receiver": "shape",
+  "summary": "Change existing parameters after native construction.",
+  "description": "Apply one final-model batch after geometry has been constructed. Numeric values use declared units; symbolic values retain native dependencies. The source construction values remain intact.",
+  "usage": [
+    {
+      "description": "Construct at 250 mm, then change the same native input.",
+      "code": "from cbpf import Box\n\nlength_mm = 250\nmodel = Box(length_mm, 27, 4)\nmodel.set(length_mm=50)\n"
+    }
+  ],
+  "parameters": [
+    {
+      "name": "changes",
+      "type": "Scalar",
+      "kind": "variadic keyword",
+      "description": "Named numeric or symbolic parameter values."
+    }
+  ],
+  "returns": "Shape",
+  "return_description": "The same completed model.",
+  "examples": [
+    {
+      "name": "Post-construction length",
+      "expected": {
+        "type": "model",
+        "objects": [
+          {
+            "geometry": {
+              "type": "box",
+              "length": {
+                "type": "parameter",
+                "name": "length_mm",
+                "unit": "mm",
+                "expression": {
+                  "type": "literal",
+                  "value": 250
+                }
+              },
+              "width": {
+                "type": "parameter",
+                "name": "width_mm",
+                "unit": "mm",
+                "expression": {
+                  "type": "literal",
+                  "value": 27
+                }
+              },
+              "height": 4
+            },
+            "position": [
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "parameters": [
+          {
+            "type": "parameter",
+            "name": "length_mm",
+            "unit": "mm",
+            "expression": {
+              "type": "literal",
+              "value": 250
+            }
+          },
+          {
+            "type": "parameter",
+            "name": "width_mm",
+            "unit": "mm",
+            "expression": {
+              "type": "literal",
+              "value": 27
+            }
+          }
+        ],
+        "parameter_edits": [
+          {
+            "changes": {
+              "length_mm": {
+                "type": "literal",
+                "value": 50
+              },
+              "width_mm": {
+                "type": "literal",
+                "value": 30
+              }
+            }
+          }
+        ]
+      },
+      "file": "examples/model_set_literal/model.py"
+    }
+  ]
+}

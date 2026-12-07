@@ -161,3 +161,11 @@ verifications:
     method: "Validate independent native observations for a three-count body or feature pattern."
     criteria:
       - "Body mode retains the receiver plus two new identities; feature mode retains one receiver; wrong cardinality is rejected in both modes."
+  - id: VER-SOLPAT-COUNT-ONE-EDIT
+    verifies: [SPEC-SOLPAT-COUNT-ONE, BKS-SC-SOLPAT-COUNT-ONE]
+    owner: integration.backend
+    method: Native neutral linear and rectangular patterns of a body or direct applied cut, created at count one and edited after reopen.
+    criteria:
+      - One real native pattern with original-inclusive expression and exact source.
+      - Independent bounds, centers, closed volumes and original identity agree for 1 to 2 to 1.
+      - Native feature identity persists after saved edits and reopen.

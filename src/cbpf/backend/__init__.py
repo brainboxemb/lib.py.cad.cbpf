@@ -4,7 +4,11 @@ from cbpf.backend.core.contracts import (
     Backend,
     BodyMeasurement,
     ComponentResult,
+    Design,
+    Drawing,
+    DrawingResult,
     ExecutionResult,
+    ExportSource,
     OccurrenceResult,
     PlacementResult,
 )
@@ -13,7 +17,11 @@ __all__ = [
     "Backend",
     "BodyMeasurement",
     "ComponentResult",
+    "Design",
+    "Drawing",
+    "DrawingResult",
     "ExecutionResult",
+    "ExportSource",
     "OccurrenceResult",
     "PlacementResult",
 ]

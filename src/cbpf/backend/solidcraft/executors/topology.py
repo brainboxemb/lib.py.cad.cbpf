@@ -1,0 +1,403 @@
+"""Resolve demanded topology and own execution-local native provenance."""
+
+from __future__ import annotations
+
+from dataclasses import dataclass
+from typing import Any
+
+from cbpf.backend.solidcraft.commands import CombineCommand, Command
+from cbpf.backend.solidcraft.commands.edge_modifier import EdgeModifierCommand
+from cbpf.backend.solidcraft.commands.shell import ShellCommand
+from cbpf.backend.solidcraft.edges import (
+    generated_faces,
+    observe_join_inputs,
+    select_edges,
+    select_operation_edges,
+    select_provenance_edges,
+    validate_join_result,
+)
+from cbpf.backend.solidcraft.executors.context import (
+    ExecutionContext,
+    invalid_response,
+    native_payload,
+)
+from cbpf.backend.solidcraft.faces import NativeFace, select_face
+from cbpf.backend.solidcraft.named_edges import (
+    NamedPick,
+    ObservedPick,
+    bind_named_edges,
+    observe_named_edges,
+    profile_faces,
+)
+from cbpf.backend.solidcraft.results import feature_identity
+from cbpf.backend.solidcraft.shell_faces import (
+    ShellFaceNames,
+    observe_shell_faces,
+    shell_face_name,
+)
+from cbpf.backend.solidcraft.translators.plan import JoinEdgePlan, PlannedCommand
+from cbpf.ir.shape import Face
+from cbpf.shared.geometry.faces import CARDINAL_FACES
+
+
+@dataclass(frozen=True)
+class TopologyObservation:
+    """Stage exact post-operation evidence until the body transition commits."""
+
+    shell: tuple[int, ShellFaceNames] | None = None
+    generated: frozenset[str] | None = None
+
+
+class TopologyExecutor:
+    """Own demand maps and native face/edge provenance for one solid plan."""
+
+    def __init__(self, context: ExecutionContext) -> None:
+        """Bind the native context and initialize the empty topology scope."""
+        self._context = context
+        self.shell_faces: dict[int, ShellFaceNames] = {}
+        self.begin([])
+
+    def begin(self, plan: list[PlannedCommand]) -> None:
+        """Reset the owner-local topology and collect only demanded observations."""
+        self.shell_faces.clear()
+        self._required: dict[int, tuple[NamedPick, ...]] = {}
+        self._named_observed: dict[int, dict[NamedPick, ObservedPick]] = {}
+        self._operation_required = {
+            source
+            for step in plan
+            for source in step.operation_sources
+            if source is not None
+        }
+        self._operation_required.update(
+            operand
+            for step in plan
+            for pair in step.face_pairs
+            if pair is not None
+            for operand in pair
+            if isinstance(operand, int)
+        )
+        self._operation_faces: dict[int, frozenset[str]] = {}
+        self._join_required: dict[int, list[JoinEdgePlan]] = {}
+        self._join_observed: dict[JoinEdgePlan, tuple[str, str | None]] = {}
+        for step in plan:
+            for request in step.join_edges:
+                if request is not None:
+                    for join in request.joins:
+                        requests = self._join_required.setdefault(join, [])
+                        if request not in requests:
+                            requests.append(request)
+        for step in plan:
+            if step.named_source is not None:
+                current = self._required.get(step.named_source, ())
+                self._required[step.named_source] = tuple(
+                    dict.fromkeys((*current, *step.named_picks))
+                )
+
+    def requires_named_source(self, index: int) -> bool:
+        """Return whether an extrusion must supply named profile provenance."""
+        return index in self._required
+
+    def prepare_join(
+        self, index: int, command: Command, target: str | None, tool: str | None
+    ) -> bool:
+        """Observe exact join inputs only where a later selector requires them."""
+        session = self._context.session
+        join_requests = self._join_required.get(index, [])
+        if join_requests:
+            if (
+                not isinstance(command, CombineCommand)
+                or command.operation != "join"
+                or target is None
+                or tool is None
+            ):
+                raise invalid_response("Missing independent join operands.")
+            target_faces = native_payload(
+                session.call(
+                    "execute",
+                    {"command": "model.faces", "params": {"body": target}},
+                )
+            )["faces"]
+            tool_faces = native_payload(
+                session.call(
+                    "execute", {"command": "model.faces", "params": {"body": tool}}
+                )
+            )["faces"]
+            for request in join_requests:
+                self._join_observed[request] = observe_join_inputs(
+                    target_faces,
+                    tool_faces,
+                    request.faces[0],
+                    request.faces[1],
+                    self._join_observed.get(request),
+                    select_tool=index == request.join,
+                )
+        return bool(join_requests)
+
+    def bind_edges(
+        self, step: PlannedCommand, command: EdgeModifierCommand, target: str | None
+    ) -> EdgeModifierCommand:
+        """Bind exact semantic edge selections against current native topology."""
+        session = self._context.session
+        edges = native_payload(
+            session.call(
+                "execute",
+                {"command": "model.edges", "params": {"body": target}},
+            )
+        )
+        faces = native_payload(
+            session.call(
+                "execute",
+                {"command": "model.faces", "params": {"body": target}},
+            )
+        )
+        selected_edges: list[int] = []
+        for member, picks, operation, pair, join_edge in zip(
+            command.selection.constituents(),
+            step.named_groups,
+            step.operation_sources,
+            step.face_pairs,
+            step.join_edges or (None,) * len(step.named_groups),
+            strict=True,
+        ):
+            if join_edge is not None:
+                joined = validate_join_result(
+                    self._join_observed[join_edge], edges["edges"], faces["faces"]
+                )
+                if joined is None:
+                    raise invalid_response("Missing observed join edge.")
+                indices: tuple[int, ...] = (joined,)
+            elif member.kind == "pair" and any(
+                face not in CARDINAL_FACES for face in member.faces
+            ):
+                if target is None or step.edge_owner is None:
+                    raise invalid_response("Missing shell edge receiver.")
+                selected_names: list[str] = []
+                for selector in member.faces:
+                    face = self.select_face(
+                        Face(step.edge_owner, selector), target, faces
+                    )
+                    if not face.exact or face.name is None:
+                        raise invalid_response("Expected an exact shell face.")
+                    selected_names.append(face.name)
+                indices = select_provenance_edges(
+                    frozenset((selected_names[0],)),
+                    frozenset((selected_names[1],)),
+                    edges["edges"],
+                    faces["faces"],
+                )
+                if len(indices) != 1:
+                    raise invalid_response("Expected one exact shell edge.")
+            elif pair is not None:
+                profile_observations = (
+                    self._named_observed[step.named_source]
+                    if step.named_source is not None
+                    else {}
+                )
+                first, second = (
+                    self._operation_faces[operand]
+                    if isinstance(operand, int)
+                    else profile_faces(operand, profile_observations)
+                    for operand in pair
+                )
+                indices = select_provenance_edges(
+                    first, second, edges["edges"], faces["faces"]
+                )
+            elif operation is not None:
+                indices = select_operation_edges(
+                    member,
+                    self._operation_faces[operation],
+                    edges["edges"],
+                    faces["faces"],
+                )
+            elif picks:
+                assert step.named_source is not None
+                indices = bind_named_edges(
+                    picks,
+                    self._named_observed[step.named_source],
+                    edges["edges"],
+                    faces["faces"],
+                    step.named_transforms,
+                )
+            else:
+                indices = select_edges(member, edges["edges"], faces["faces"])
+            selected_edges.extend(indices)
+        return command.bind_edges(tuple(dict.fromkeys(selected_edges)))
+
+    def bind_shell(
+        self, command: ShellCommand, target: str | None
+    ) -> tuple[ShellCommand, dict[str, Any]]:
+        """Bind exact shell openings and retain the independent prior topology."""
+        session = self._context.session
+        if target is None:
+            raise invalid_response("Missing shell target.")
+        response = native_payload(
+            session.call(
+                "execute",
+                {"command": "model.faces", "params": {"body": target}},
+            )
+        )
+        openings = [
+            select_face(reference, target, response) for reference in command.openings
+        ]
+        names: list[str] = []
+        for opening in openings:
+            if not opening.exact or not opening.name:
+                raise invalid_response("Shell requires exact native face names.")
+            names.append(opening.name)
+        return command.bind_faces(tuple(names)), response
+
+    def before_operation(
+        self, index: int, target: str | None
+    ) -> list[dict[str, Any]] | None:
+        """Observe pre-operation faces only for demanded generated provenance."""
+        session = self._context.session
+        before_faces = None
+        if index in self._operation_required:
+            before_faces = native_payload(
+                session.call(
+                    "execute",
+                    {"command": "model.faces", "params": {"body": target}},
+                )
+            )["faces"]
+        return before_faces
+
+    def observe_transition(
+        self,
+        step: PlannedCommand,
+        target: str | None,
+        response: dict[str, Any],
+        shell_before: dict[str, Any] | None,
+        before_faces: list[dict[str, Any]] | None,
+    ) -> TopologyObservation:
+        """Stage observed shell and operation lineage before body ledger commit."""
+        session = self._context.session
+        shell_observation: tuple[int, ShellFaceNames] | None = None
+        generated_observation: frozenset[str] | None = None
+        if step.shell is not None and shell_before is not None:
+            identity = feature_identity(
+                response, "Missing native shell feature identity."
+            )
+            if target is None:
+                raise invalid_response("Missing native shell feature identity.")
+            shell_after = native_payload(
+                session.call(
+                    "execute",
+                    {"command": "model.faces", "params": {"body": target}},
+                )
+            )
+            shell_observation = (
+                id(step.shell),
+                observe_shell_faces(
+                    step.shell, target, shell_before, shell_after, identity
+                ),
+            )
+        if before_faces is not None:
+            identity = feature_identity(
+                response, "Missing named native operation identity."
+            )
+            after_faces = native_payload(
+                session.call(
+                    "execute",
+                    {"command": "model.faces", "params": {"body": target}},
+                )
+            )["faces"]
+            generated_observation = generated_faces(before_faces, after_faces, identity)
+        return TopologyObservation(shell_observation, generated_observation)
+
+    def verify_join(self, index: int, target: str | None) -> None:
+        """Verify the demanded join boundary after the native operation."""
+        session = self._context.session
+        join_requests = self._join_required.get(index, [])
+        if join_requests:
+            current_faces = native_payload(
+                session.call(
+                    "execute",
+                    {"command": "model.faces", "params": {"body": target}},
+                )
+            )["faces"]
+            current_edges: list[dict[str, Any]] = []
+            if any(
+                self._join_observed[request][1] is not None for request in join_requests
+            ):
+                current_edges = native_payload(
+                    session.call(
+                        "execute",
+                        {"command": "model.edges", "params": {"body": target}},
+                    )
+                )["edges"]
+            for request in join_requests:
+                validate_join_result(
+                    self._join_observed[request], current_edges, current_faces
+                )
+
+    def commit(self, index: int, observation: TopologyObservation) -> None:
+        """Retain staged topology after the corresponding body transition."""
+        shell_observation, generated_observation = (
+            observation.shell,
+            observation.generated,
+        )
+        if shell_observation is not None:
+            shell_id, shell_names = shell_observation
+            self.shell_faces[shell_id] = shell_names
+        if generated_observation is not None:
+            self._operation_faces[index] = generated_observation
+
+    def observe_named(
+        self,
+        index: int,
+        source_sketch: int | None,
+        source_bindings: dict[str, str],
+        identities: tuple[str, ...],
+    ) -> None:
+        """Capture exact profile boundaries for demanded downstream selectors."""
+        session = self._context.session
+        if index in self._required:
+            if source_sketch is None or len(identities) != 1:
+                raise invalid_response("Missing named extrusion source identity.")
+            name = identities[0]
+            sketch_data = native_payload(
+                session.call(
+                    "execute",
+                    {
+                        "command": "sketch.inspect",
+                        "params": {"sketch": source_sketch},
+                    },
+                )
+            )
+            edge_data = native_payload(
+                session.call(
+                    "execute", {"command": "model.edges", "params": {"body": name}}
+                )
+            )
+            face_data = native_payload(
+                session.call(
+                    "execute", {"command": "model.faces", "params": {"body": name}}
+                )
+            )
+            self._named_observed[index] = observe_named_edges(
+                self._required[index],
+                source_bindings,
+                sketch_data,
+                edge_data["edges"],
+                face_data["faces"],
+            )
+
+    def resolve_face(self, reference: Face, body: str) -> NativeFace:
+        """Resolve a face on an already observed, live owner-local body."""
+        response = native_payload(
+            self._context.session.call(
+                "execute", {"command": "model.faces", "params": {"body": body}}
+            )
+        )
+        return self.select_face(reference, body, response)
+
+    def select_face(
+        self, reference: Face, body: str, response: dict[str, Any]
+    ) -> NativeFace:
+        """Reuse the current native topology when binding a face pair."""
+        name = (
+            None
+            if reference.selector in CARDINAL_FACES
+            else shell_face_name(reference, self.shell_faces)
+        )
+        return select_face(reference, body, response, exact_name=name)

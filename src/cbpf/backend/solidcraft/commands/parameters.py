@@ -24,3 +24,17 @@ class AddParameterCommand(Command):
                 "unit": self.unit,
             },
         }
+
+
+@dataclass(frozen=True)
+class ChangeParametersCommand(Command):
+    """Apply one native batch without rebuilding Python geometry."""
+
+    changes: tuple[tuple[str, str], ...]
+
+    def to_dict(self) -> dict[str, object]:
+        """Return the native value-edit request."""
+        return {
+            "command": "parameters.change",
+            "params": {"changes": dict(self.changes)},
+        }
