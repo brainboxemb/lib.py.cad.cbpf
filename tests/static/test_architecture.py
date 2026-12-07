@@ -1864,6 +1864,37 @@ def test_public_definitions_precede_private_helpers() -> None:
                         assert not private_seen, (path, node.name)
 
 
+def test_solidcraft_executors_have_one_way_dependencies() -> None:
+    """No extracted executor may depend on the coordinating backend or a peer cycle."""
+    prefix = "cbpf.backend.solidcraft.executors"
+    allowed = {
+        "context": set(),
+        "parameters": {"context"},
+        "sketch": {"context"},
+        "solid": {"context", "sketch"},
+        "assembly": {"context", "solid"},
+        "__init__": set(),
+    }
+    directory = SOURCE / "backend/solidcraft/executors"
+    assert {path.stem for path in directory.glob("*.py")} == set(allowed)
+    for path in directory.glob("*.py"):
+        tree = ast.parse(path.read_text(encoding="utf-8"))
+        for node in ast.walk(tree):
+            if isinstance(node, ast.Import):
+                modules = [alias.name for alias in node.names]
+            elif isinstance(node, ast.ImportFrom):
+                assert node.level == 0
+                modules = [node.module]
+            else:
+                continue
+            for module in modules:
+                assert module is not None
+                assert module != "cbpf.backend.solidcraft.backend"
+                assert module != "cbpf.backend.solidcraft"
+                if module.startswith(prefix + "."):
+                    assert module.rsplit(".", 1)[-1] in allowed[path.stem]
+
+
 def test_engine_has_no_concrete_geometry_dependency() -> None:
     for name in ("forge.py", "__main__.py", "backend/solidcraft/backend.py"):
         tree = ast.parse((SOURCE / name).read_text(encoding="utf-8"))

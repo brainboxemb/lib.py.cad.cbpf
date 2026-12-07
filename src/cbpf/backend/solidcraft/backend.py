@@ -180,7 +180,6 @@ class SolidCraftBackend(Backend):
                 isinstance(obj, (ComponentIR, OccurrenceIR, PlacementIR))
                 for obj in model.objects
             ):
-                context.component_feature_names = set()
                 result = assembly.execute(
                     model,
                     execution_id,

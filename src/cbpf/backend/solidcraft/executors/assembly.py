@@ -65,6 +65,7 @@ class AssemblyExecutor:
         plan = plan_assembly(model.objects) if root else None
         if native_instances is None:
             native_instances = {}
+            self._context.component_feature_names = set()
         bodies: list[str] = []
         sketches: list[int | str] = []
         features: list[int | str] = []
