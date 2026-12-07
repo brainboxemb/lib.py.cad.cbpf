@@ -557,7 +557,9 @@ def _sheet_edges(edges: object) -> tuple[XYZ, ...] | Edges:
             or (member.kind == "profile" and member.sides in ("top", "bottom"))
             for member in edges.constituents()
         ):
-            raise _invalid("Expected cardinal sheet edge pairs or explicit single-skin profiles.")
+            raise _invalid(
+                "Expected cardinal sheet edge pairs or explicit single-skin profiles."
+            )
         return edges
     if not isinstance(edges, (list, tuple)) or not edges:
         raise _invalid(

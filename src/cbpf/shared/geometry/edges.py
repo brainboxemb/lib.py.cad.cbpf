@@ -129,7 +129,8 @@ class Edges:
                 )
                 and (
                     self.sides == "both"
-                    or self.kind == "profile" and self.sides in ("top", "bottom")
+                    or self.kind == "profile"
+                    and self.sides in ("top", "bottom")
                 )
             )
         elif self.kind in ("at_start", "at_end"):

@@ -139,9 +139,7 @@ def test_named_sheet_edge_uses_observed_identity():
         Anchor.TOP + Anchor.RIGHT
     )
     groups = (("F2:side:l2|F2:top",), ())
-    assert select_sheet_edge_points(selector, edges, faces, groups) == (
-        (120, 30, 2),
-    )
+    assert select_sheet_edge_points(selector, edges, faces, groups) == ((120, 30, 2),)
 
 
 @pytest.mark.parametrize("failure", ["missing", "split", "opposite"])

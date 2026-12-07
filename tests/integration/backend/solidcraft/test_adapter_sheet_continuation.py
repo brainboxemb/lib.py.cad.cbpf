@@ -1784,7 +1784,9 @@ def test_adapter_bracket_semantic_edge_names(
     Then: The exact edge identities, bends and independently expected geometry survive.
     """
     output, command = native_case(
-        "sheet_bracket_named_edge_names" if named else "sheet_bracket_semantic_edge_names"
+        "sheet_bracket_named_edge_names"
+        if named
+        else "sheet_bracket_semantic_edge_names"
     )
     blank = _bracket_blank()
     height = ParameterIR("long_flange_height_mm", LiteralIR(30), "mm")
@@ -2055,7 +2057,9 @@ def _verify_sheet_edge_owners(backend, query, owners, copy, height):
 
 
 @pytest.mark.parametrize("side", ["top", "bottom"])
-def test_adapter_named_sheet_skin_direction(side, native_case, native_session, native_query):
+def test_adapter_named_sheet_skin_direction(
+    side, native_case, native_session, native_query
+):
     """Given: The same named source rim on opposite original skins.
     When: Add a native flange and save its feature history.
     Then: The exact native skin name and direction agree with the explicit pick.
@@ -2075,7 +2079,9 @@ def test_adapter_named_sheet_skin_direction(side, native_case, native_session, n
             if side == "top"
             else f"F{base}:bottom|F{base}:side:l2"
         )
-        _verify_bracket_names(backend, native_query, output / "skin.json", {flange: [expected]})
+        _verify_bracket_names(
+            backend, native_query, output / "skin.json", {flange: [expected]}
+        )
         flat = native_query(backend, "sheet.flat_pattern", {"body": name})
         (bend,) = flat["bends"]
         assert bend["direction"] == ("up" if side == "top" else "down")

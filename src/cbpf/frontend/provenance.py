@@ -22,7 +22,8 @@ def contours(shape: ShapeIR) -> tuple[ContourIR, ...]:
             Relation.MIRROR,
             Relation.TRANSFORM,
         ) or isinstance(
-            current.geometry, (EdgeModifierIR, SheetEdgeFlangeIR, SheetFoldIR, SheetHemIR)
+            current.geometry,
+            (EdgeModifierIR, SheetEdgeFlangeIR, SheetFoldIR, SheetHemIR),
         ):
             current = lineage.receiver
         else:
