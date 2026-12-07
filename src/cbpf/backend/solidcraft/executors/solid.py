@@ -150,7 +150,9 @@ class SolidExecutor:
                     step.sheet,
                     command,
                     native_owner,
-                    source_bindings if self.topology.requires_named_source(index) else None,
+                    source_bindings
+                    if self.topology.requires_named_source(index)
+                    else None,
                 )
                 source_sketch = sketch_id
                 sketches.append(sketch_id)

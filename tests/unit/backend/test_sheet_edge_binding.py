@@ -6,6 +6,7 @@ from unittest.mock import Mock
 
 import pytest
 
+from cbpf.backend.solidcraft.edges import select_sheet_edge_points
 from cbpf.backend.solidcraft.executors.topology import TopologyExecutor
 from cbpf.backend.solidcraft.translators.sheet_metal import translate_sheet_continuation
 from cbpf.ir import ShapeIR
@@ -126,3 +127,49 @@ def _stage(stage):
     )
     data = json.loads(path.read_text(encoding="utf-8"))[stage]
     return operation, name, data["faces"], data["edges"], points
+
+
+def test_named_sheet_edge_uses_observed_identity():
+    """Given: The native right rim after the first two bracket flanges.
+    When: Resolve the named top boundary and a duplicate cardinal member.
+    Then: Retain the exact observed current midpoint once.
+    """
+    _, _, faces, edges, _ = _stage(1)
+    selector = Edges.from_profile("right", sides="top") + Edges.from_anchor(
+        Anchor.TOP + Anchor.RIGHT
+    )
+    groups = (("F2:side:l2|F2:top",), ())
+    assert select_sheet_edge_points(selector, edges, faces, groups) == (
+        (120, 30, 2),
+    )
+
+
+@pytest.mark.parametrize("failure", ["missing", "split", "opposite"])
+def test_named_sheet_edge_rejects_invalid_lineage(failure):
+    """Given: Named top and bottom picks or a missing/split observed edge.
+    When: Bind the current native selection.
+    Then: Fail rather than pick the first candidate or reverse bend intent.
+    """
+    _, _, faces, edges, _ = _stage(1)
+    selection = Edges.from_profile("right", sides="top")
+    groups = (("F2:side:l2|F2:top",),)
+    if failure == "missing":
+        edges.pop(0)
+    elif failure == "split":
+        edges.append({**edges[0], "index": 99, "name": edges[0]["name"] + "~1"})
+    else:
+        faces.append({"name": "F2:bottom", "plane_normal": [0, 0, -1], "exact": True})
+        edges.append(
+            {
+                **edges[0],
+                "index": 99,
+                "name": "F2:bottom|F2:side:l2",
+                "start": [120, 4, 0],
+                "end": [120, 56, 0],
+                "mid": [120, 30, 0],
+            }
+        )
+        selection += Edges.from_profile("right", sides="bottom")
+        groups += (("F2:bottom|F2:side:l2",),)
+    with pytest.raises(ForgeError):
+        select_sheet_edge_points(selection, edges, faces, groups)

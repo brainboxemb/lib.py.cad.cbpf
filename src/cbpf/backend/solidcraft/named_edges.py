@@ -9,6 +9,7 @@ from typing import TYPE_CHECKING, Any
 
 from cbpf.backend.solidcraft.edges import adjacent_faces
 from cbpf.ir.extrude import ExtrudeIR
+from cbpf.ir.primitives2d.contour import LineSegmentIR
 from cbpf.ir.shape import (
     BodyMoveIR,
     BodyRenameIR,
@@ -18,7 +19,6 @@ from cbpf.ir.shape import (
     HoleIR,
     ShapeIR,
 )
-from cbpf.ir.primitives2d.contour import LineSegmentIR
 from cbpf.ir.sketch import ContourIR, SketchIR
 from cbpf.shared.diagnostics import ForgeError
 from cbpf.shared.geometry import Edges, Plane
@@ -181,20 +181,35 @@ def plan_sheet_profile(
         or not isinstance(sketch.entities[0], ContourIR)
         or selection.sides not in ("top", "bottom")
     ):
-        raise _unsupported()
+        raise ForgeError(
+            "BACKEND_UNSUPPORTED_OPERATION",
+            "Named sheet selection requires an exact straight base segment and one skin.",
+            "backend_translation",
+        )
     contour = sketch.entities[0]
     result = []
     for name in selection.names:
         if not isinstance(name, str):
-            raise _unsupported()
-        matches = [
-            segment for segment in contour.segments if segment.name == name
-        ]
+            raise ForgeError(
+                "BACKEND_UNSUPPORTED_OPERATION",
+                "Named sheet selection requires an exact straight base segment and one skin.",
+                "backend_translation",
+            )
+        matches = [segment for segment in contour.segments if segment.name == name]
         if len(matches) != 1 or not isinstance(matches[0], LineSegmentIR):
-            raise _unsupported()
+            raise ForgeError(
+                "BACKEND_UNSUPPORTED_OPERATION",
+                "Named sheet selection requires an exact straight base segment and one skin.",
+                "backend_translation",
+            )
         result.append(
             NamedPick(
-                name, "profile", name, "", 0, thickness,
+                name,
+                "profile",
+                name,
+                "",
+                0,
+                thickness,
                 thickness if selection.sides == "top" else 0,
             )
         )

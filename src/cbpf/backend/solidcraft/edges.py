@@ -132,6 +132,7 @@ def select_sheet_edge_points(
     members = selection.constituents()
     groups = named_groups or ((),) * len(members)
     for member, group in zip(members, groups, strict=True):
+        requests: list[tuple[str, tuple[Faces, ...]]]
         if member.kind == "profile" and group:
             requests = [(name, ()) for name in group]
         elif member.kind == "pair" and all(face in _NORMALS for face in member.faces):
@@ -140,13 +141,21 @@ def select_sheet_edge_points(
             raise _invalid("Expected a cardinal pair or observed single-skin profile.")
         for name, cardinals in requests:
             candidates = []
+            named_pair = adjacent_faces(name, set(records)) if name else None
+            if name and (
+                named_pair is None
+                or sum(pair == named_pair for _, pair in adjacent) != 1
+            ):
+                raise _invalid("Missing or split named sheet edge lineage.")
             for edge, pair in adjacent:
                 if name:
                     if edge["name"] != name:
                         continue
                 elif not all(
                     any(
-                        _matches_normal(records[item].get("plane_normal"), _NORMALS[face])
+                        _matches_normal(
+                            records[item].get("plane_normal"), _NORMALS[face]
+                        )
                         for item in pair
                     )
                     for face in cardinals

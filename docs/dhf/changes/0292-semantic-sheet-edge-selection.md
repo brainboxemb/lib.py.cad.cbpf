@@ -419,3 +419,9 @@ direction, saved edits and owner isolation. Curved edges and generated
 flange boundaries are outside this first named base-profile slice.
 Full cardinal regression 47892350117 completed successfully before this
 extension. Path-flange persistent selection remains outside this claim.
+
+- Initial named implementation cf8652b reached cheap lint gate, which rejected
+  one unsorted import; corrected before native CAD. Added mixed named/cardinal
+  native bracket replay, explicit opposite skin direction witness, and cheap
+  negative lineage/owner cases. Native direction bounds remain test hypotheses
+  pending qualification.

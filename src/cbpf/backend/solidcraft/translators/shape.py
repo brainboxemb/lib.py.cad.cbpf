@@ -20,7 +20,7 @@ from cbpf.backend.solidcraft.commands.sheet_metal import (
     SheetPathFlangeCommand,
     SheetPerforateCommand,
 )
-from cbpf.backend.solidcraft.named_edges import plan_sheet_profile
+from cbpf.backend.solidcraft.named_edges import NamedPick, plan_sheet_profile
 from cbpf.backend.solidcraft.presentation import presentation_owners
 from cbpf.backend.solidcraft.translators.booleans import plan_boolean
 from cbpf.backend.solidcraft.translators.extrude import ExtrudeTranslator
@@ -528,7 +528,7 @@ class ShapeTranslator:
             command, sheet_continuation_sketch = translate_sheet_continuation(geometry)
             source = self._realize(geometry.source, position, commands, copies)
             named_source = None
-            groups = ()
+            groups: tuple[tuple[NamedPick, ...], ...] = ()
             if isinstance(command, (SheetEdgeFlangeCommand, SheetHemCommand)):
                 if isinstance(command.edges, Edges):
                     members = command.edges.constituents()
@@ -542,7 +542,9 @@ class ShapeTranslator:
                         base = commands[named_source].sheet
                         assert base is not None
                         groups = tuple(
-                            plan_sheet_profile(base.sketch, base.rule.expected[0], member)
+                            plan_sheet_profile(
+                                base.sketch, base.rule.expected[0], member
+                            )
                             for member in members
                         )
             commands.append(

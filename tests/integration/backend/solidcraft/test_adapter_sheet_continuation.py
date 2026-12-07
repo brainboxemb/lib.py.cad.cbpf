@@ -1772,31 +1772,50 @@ def test_adapter_bracket_fixed_edge_names(native_case, native_session, native_qu
         backend.save(output / "fixed-bracket.sc")
 
 
+@pytest.mark.parametrize("named", [False, True], ids=["cardinal", "named"])
 @pytest.mark.verifies(
     "VER-SC-SHEET-BRACKET-SEMANTIC", id="TEST-SC-SHEET-BRACKET-SEMANTIC"
 )
-def test_adapter_bracket_semantic_edge_names(native_case, native_session, native_query):
+def test_adapter_bracket_semantic_edge_names(
+    named, native_case, native_session, native_query
+):
     """Given: The retained bracket with cardinal selectors and editable dimensions.
     When: Form, save, reopen and change dimensions beyond the original picks.
     Then: The exact edge identities, bends and independently expected geometry survive.
     """
-    output, command = native_case("sheet_bracket_semantic_edge_names")
+    output, command = native_case(
+        "sheet_bracket_named_edge_names" if named else "sheet_bracket_semantic_edge_names"
+    )
     blank = _bracket_blank()
     height = ParameterIR("long_flange_height_mm", LiteralIR(30), "mm")
-    front = Edges.from_anchor(Anchor.TOP + Anchor.FRONT)
+    front = (
+        Edges.from_profile("side1", sides="top")
+        if named
+        else Edges.from_anchor(Anchor.TOP + Anchor.FRONT)
+    )
     back = Edges.from_anchor(Anchor.TOP + Anchor.BACK)
+    right = (
+        Edges.from_profile("side2", sides="top")
+        if named
+        else Edges.from_anchor(Anchor.TOP + Anchor.RIGHT)
+    )
+    left = (
+        Edges.from_profile("side4", sides="top")
+        if named
+        else Edges.from_anchor(Anchor.TOP + Anchor.LEFT)
+    )
     long = ShapeIR(SheetEdgeFlangeIR(blank, front + back, height, position="inside"))
     end = ShapeIR(
         SheetEdgeFlangeIR(
             long,
-            Edges.from_anchor(Anchor.TOP + Anchor.RIGHT),
+            right,
             20,
             60,
             position="inside",
         )
     )
     model = ShapeIR(
-        SheetHemIR(end, Edges.from_anchor(Anchor.TOP + Anchor.LEFT), 8),
+        SheetHemIR(end, left, 8),
         name="Sheet",
     )
     query = native_query
@@ -2033,3 +2052,36 @@ def _verify_sheet_edge_owners(backend, query, owners, copy, height):
     assert actual == pytest.approx(expected_volumes, rel=1e-6)
     origins = sorted(body.minimum[0] for body in measured)
     assert origins == pytest.approx([-40, -40, 160], abs=1e-4)
+
+
+@pytest.mark.parametrize("side", ["top", "bottom"])
+def test_adapter_named_sheet_skin_direction(side, native_case, native_session, native_query):
+    """Given: The same named source rim on opposite original skins.
+    When: Add a native flange and save its feature history.
+    Then: The exact native skin name and direction agree with the explicit pick.
+    """
+    output, command = native_case(f"sheet_named_skin_{side}")
+    blank = _bracket_blank()
+    model = ShapeIR(
+        SheetEdgeFlangeIR(blank, Edges.from_profile("side2", sides=side), 20),
+        name="Sheet",
+    )
+    with native_session(output, command) as backend:
+        executed = backend.execute(ModelIR((model,)))
+        base, flange = executed.created_features
+        (name,) = executed.created_bodies
+        expected = (
+            f"F{base}:side:l2|F{base}:top"
+            if side == "top"
+            else f"F{base}:bottom|F{base}:side:l2"
+        )
+        _verify_bracket_names(backend, native_query, output / "skin.json", {flange: [expected]})
+        flat = native_query(backend, "sheet.flat_pattern", {"body": name})
+        (bend,) = flat["bends"]
+        assert bend["direction"] == ("up" if side == "top" else "down")
+        (body,) = backend.measure()
+        assert body.closed
+        if side == "top":
+            assert body.maximum[2] == pytest.approx(20)
+        else:
+            assert body.minimum[2] == pytest.approx(-18)
