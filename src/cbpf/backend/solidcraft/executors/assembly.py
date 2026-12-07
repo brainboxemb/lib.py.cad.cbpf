@@ -207,15 +207,15 @@ class AssemblyExecutor:
                     placements.append(PlacementResult(occurrence, observed_pose))
             if occurrences and plan.placements:
                 self._verify_assembly_ownership(components, occurrences)
-            grounded: dict[int, bool] = {}
+            joint_grounding: dict[int, bool] = {}
             for joint in plan.joints:
                 realize_joint(joint, native_instances, self._context.execute)
-                grounded[native_instances[id(joint.action.parent)][1]] = True
-                grounded[native_instances[id(joint.action.child)][1]] = False
-            if grounded:
+                joint_grounding[native_instances[id(joint.action.parent)][1]] = True
+                joint_grounding[native_instances[id(joint.action.child)][1]] = False
+            if joint_grounding:
                 components = [
-                    replace(part, grounded=grounded[part.occurrence])
-                    if part.occurrence in grounded
+                    replace(part, grounded=joint_grounding[part.occurrence])
+                    if part.occurrence in joint_grounding
                     else part
                     for part in components
                 ]

@@ -81,3 +81,10 @@ verifications:
     criteria:
       - Preserve original leaf construction, distinct occurrence IDs, linked definition identity, explicit grounding, native joint intent and exact inspection request.
       - Consume every scripted exchange; no static placement substitute or real CAD runtime.
+  - id: VER-OCCURRENCE-REVOLUTE-BINDING
+    verifies: [SPEC-OCCURRENCE-REVOLUTE, BKS-SC-OCCURRENCE-REVOLUTE]
+    owner: unit.backend
+    method: Bind literal neutral frames at independent nested world poses using scripted observations and inject identity, solver and frame failures.
+    criteria:
+      - Exact owner path, local frame transformed to world coordinates, native grounding and angle request.
+      - Reject corrupted grounding, solver DOF, endpoint, joint identity, angular value, limits and local snap observations.

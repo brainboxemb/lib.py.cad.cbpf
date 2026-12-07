@@ -66,6 +66,21 @@ def realize_joint(
         or observed.get("warnings", [])
     ):
         raise invalid_response("Native revolute creation failed.")
+    fixed = observed.get("fixed")
+    dofs = observed.get("dof")
+    if (
+        not isinstance(fixed, list)
+        or parent not in fixed
+        or child in fixed
+        or not isinstance(dofs, list)
+        or not any(
+            isinstance(item, dict)
+            and item.get("occurrence") == child
+            and item.get("dof") == 1
+            for item in dofs
+        )
+    ):
+        raise invalid_response("Expected a fixed parent and one moving angular DOF.")
     actual = execute(InspectJointCommand(identity)).get("joints")
     if not isinstance(actual, list) or len(actual) != 1:
         raise invalid_response("Missing exact native joint inspection.")
@@ -88,6 +103,7 @@ def realize_joint(
     value = values[0]
     if (
         not isinstance(value, dict)
+        or value.get("name") != "angle"
         or value.get("unit") != "deg"
         or not _near(value.get("value"), joint.value)
         or value.get("limits")

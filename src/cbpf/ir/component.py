@@ -423,13 +423,6 @@ def validate_owner(
             if id(obj.target) in joint_members:
                 raise invalid_joint("Placement after attachment is deferred.")
             placed.add(id(obj.target))
-        if isinstance(obj, OccurrenceIR) and (
-            id(obj.source) in joint_members
-            or _contains_joint(definition_of(obj).objects)
-        ):
-            raise invalid_joint(
-                "Copying attached occurrences or joint assemblies is deferred."
-            )
         if isinstance(obj, PlacementIR) and id(obj.target) not in seen:
             raise ForgeError(
                 "INVALID_PLACEMENT_TARGET",
@@ -457,6 +450,13 @@ def validate_owner(
                 "INVALID_OCCURRENCE_SOURCE",
                 "An occurrence must refer to an earlier root in the same owner.",
                 "model_definition",
+            )
+        if isinstance(obj, OccurrenceIR) and (
+            id(obj.source) in joint_members
+            or _contains_joint(definition_of(obj).objects)
+        ):
+            raise invalid_joint(
+                "Copying attached occurrences or joint assemblies is deferred."
             )
         if isinstance(obj, (ComponentIR, OccurrenceIR)):
             if id(obj) in identities:

@@ -7,6 +7,7 @@ import pytest
 from cbpf.ir.component import ComponentIR, JointIR, OccurrenceIR
 from cbpf.model_compiler import compile_model_source
 from cbpf.shared.diagnostics import ForgeError
+from cbpf.shared.geometry.anchor_frame import AnchorFrame
 
 EXAMPLE = Path(__file__).resolve().parents[3] / "examples/hinge/model.py"
 
@@ -72,6 +73,55 @@ def test_hinge_invalid_source(old, new):
     """Given: An invalid modification of the representative hinge.
     When: Compile without a native runtime.
     Then: Reject the unsupported or ambiguous intent before execution.
+    """
+    with pytest.raises(ForgeError) as caught:
+        compile_model_source(EXAMPLE.read_text().replace(old, new), "invalid.py")
+    assert caught.value.code == "INVALID_JOINT"
+
+
+@pytest.mark.parametrize("linked", [False, True])
+@pytest.mark.verifies("VER-OCCURRENCE-REVOLUTE-SOURCE", id="TEST-HINGE-EXPLICIT")
+def test_hinge_explicit_frames(linked):
+    """Given: The original leaf geometry with explicit component-local frames.
+    When: Author the same revolute relation without naming the frame.
+    Then: Preserve the literal axes, unlimited range and requested mating orientation.
+    """
+    source = EXAMPLE.read_text()
+    if linked:
+        source = source.replace("HingeLeaf(name=", "HingeLeaf.instance(name=")
+    frame = "AnchorFrame(origin=(0, 33, 4), z=(1, 0, 0), x=(0, 0, -1))"
+    source = source.replace('parent="hinge_axis"', f"parent={frame}")
+    source = source.replace('child="hinge_axis"', f"child={frame}")
+    source = source.replace("limits=(0, 180)", "limits=None, flip=True")
+    model = compile_model_source(source, "explicit_hinge.py")
+    parent, child, joint = model.objects
+    assert isinstance(joint, JointIR)
+    assert joint.parent is parent and joint.child is child
+    assert joint.parent_anchor == joint.child_anchor == AnchorFrame(
+        (0, 33, 4), (1, 0, 0), (0, 0, -1)
+    )
+    assert joint.limits is None and joint.flip
+    assert model.parameters == ()
+
+
+@pytest.mark.parametrize(
+    ("old", "new"),
+    [
+        ("value=60", "value=True"),
+        ("value=60", "value=float('inf')"),
+        ("limits=(0, 180)", "limits=(180, 0)"),
+        ("limits=(0, 180)", "limits=(0, float('nan'))"),
+        ("z=(1, 0, 0)", "z=(2, 0, 0)"),
+        ("x=(0, 0, -1)", "x=(1, 0, 0)"),
+        ("origin=(0, 33, 4)", "origin=(0, True, 4)"),
+        ("name=\"Hinge\"", "name=\" \""),
+    ],
+)
+@pytest.mark.verifies("VER-OCCURRENCE-REVOLUTE-SOURCE", id="TEST-HINGE-BAD-FRAME")
+def test_hinge_rejects_bad_frame_or_angle(old, new):
+    """Given: A malformed frame, angle or limits in the original Hinge.
+    When: Load the source without a backend.
+    Then: Reject invalid intent before generating native commands.
     """
     with pytest.raises(ForgeError) as caught:
         compile_model_source(EXAMPLE.read_text().replace(old, new), "invalid.py")
