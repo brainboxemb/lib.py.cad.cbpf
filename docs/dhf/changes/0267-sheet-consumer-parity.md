@@ -46,3 +46,16 @@ identity. This extends CBPF's bounded combinations, not production
 SCPF or new public pattern semantics. Recheck exact production parity
 and native 0.57.0 constraints per slice; no general claim of all
 sheet-metal operations or mixed configurations.
+
+## First native checkpoint — 2026-12-07
+
+Candidate 6858772b passed qualification 47794314347: 1521 unit,
+93 source integration, 418 tooling, 509 primary native. The new
+three-pattern sheet cut/fold test passed independent count edits,
+exact circle/slot geometry, flat size and bend verification after
+native reopen. Two earlier attempts were blocked by witness format
+and missing sketch binding; no native failure. Existing oracles
+unchanged. Mixed-sheet placement candidate developed independently
+while this run completed; now integrate as a separate S116 slice
+with per-body plan flags and new unit/native witnesses. Conditional
+absence and actual consumer integration remain open.
