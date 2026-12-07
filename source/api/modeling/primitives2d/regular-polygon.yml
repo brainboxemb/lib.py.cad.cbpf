@@ -1,0 +1,44 @@
+{
+  "id": "primitives2d.regular-polygon",
+  "name": "RegularPolygon2D",
+  "form": "constructor",
+  "summary": "Create a centered regular polygon from exactly one opposing flats or corners dimension.",
+  "description": "Create a centered regular polygon from exactly one opposing flats or corners dimension. Use independently or inside Sketch; move and extrude follow Shape2D semantics. No named contour references are promised for these new primitives. The first side midpoint points along +Y. Across corners is converted to the native associative apothem dimension. Side count is a literal even integer; symbolic center movement is not qualified.",
+  "usage": [
+    {
+      "description": "Create a 10 mm extrusion.",
+      "code": "from cbpf import RegularPolygon2D\n\nmodel = RegularPolygon2D(sides=6, across_flats=13).extrude(10)\n"
+    }
+  ],
+  "parameters": [
+    {
+      "name": "sides",
+      "type": "int",
+      "description": "Even side count, 4 to 200; fixed topology.",
+      "kind": "keyword-only"
+    },
+    {
+      "name": "across_flats",
+      "type": "Scalar | None",
+      "description": "Opposing flat-to-flat distance; mutually exclusive with across_corners.",
+      "kind": "keyword-only",
+      "default": null
+    },
+    {
+      "name": "across_corners",
+      "type": "Scalar | None",
+      "description": "Opposing vertex-to-vertex distance; mutually exclusive with across_flats.",
+      "kind": "keyword-only",
+      "default": null
+    }
+  ],
+  "returns": "RegularPolygon2D",
+  "return_description": "The authored planar primitive.",
+  "examples": [
+    {
+      "name": "RegularPolygon2D",
+      "file": "examples/regular_polygon2d/model.py",
+      "expected_file": "examples/regular_polygon2d/expected-ir.yml"
+    }
+  ]
+}
