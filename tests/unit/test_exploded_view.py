@@ -41,9 +41,7 @@ model = assembly.show_exploded("Manual")
         },
     ]
     first, second, third = (
-        obj
-        for obj in model.objects
-        if isinstance(obj, (ComponentIR, OccurrenceIR))
+        obj for obj in model.objects if isinstance(obj, (ComponentIR, OccurrenceIR))
     )
     instances = {id(first): (5, 11), id(second): (5, 12), id(third): (5, 13)}
     observed = []
@@ -107,3 +105,37 @@ def test_no_views_does_not_send_commands():
         pytest.fail(str(command))
 
     apply_exploded_views(unexpected, (), None, {})
+
+
+def test_named_assembly_child_path():
+    model = Forge().load_model(
+        """
+from cbpf import Assembly, Box, Component
+with Assembly("Frame") as model:
+    with Component("Cube") as first:
+        Box(10, 10, 10)
+    second = first.copy(name="Second").at(x=30)
+model.with_exploded_view("Manual", moves=[(model.child("Second"), (0, 25, 0))])
+model.show_assembled()
+"""
+    )
+    assert model.to_dict()["exploded_views"] == [
+        {"name": "Manual", "moves": [{"path": [0, 1], "translate": [0, 25, 0]}]}
+    ]
+    assert model.active_exploded_view is None
+
+
+def test_repeated_parent_child_is_not_an_independent_target():
+    with pytest.raises(ForgeError) as error:
+        Forge().load_model(
+            """
+from cbpf import Assembly, Box, Component
+with Assembly("Frame") as group:
+    with Component("Cube"):
+        Box(10, 10, 10)
+second = group.copy(name="Second").at(x=30)
+model = group + second
+model.with_exploded_view("Manual", moves=[(second.child("Cube"), (0, 25, 0))])
+"""
+        )
+    assert error.value.code == "INVALID_EXPLODED_VIEW"
