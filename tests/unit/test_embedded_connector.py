@@ -95,15 +95,23 @@ def test_permission_denial_and_guest_scope():
 
 
 def test_embedded_backend_import_and_execute_without_os_adapters():
+    """Given: A host with no CBPF-accessible OS or native process adapters.
+    When: Import and execute a model using an injected direct connector.
+    Then: The embedded result remains valid without host OS policy access.
+    """
     script = """
 import builtins
 import json
 original = builtins.__import__
-def restricted(name, *args, **kwargs):
-    if name.split('.')[0] in ('logging', 'pathlib', 'subprocess', 'tempfile',
-                              'queue', 'threading', 'uuid'):
+def restricted(name, globals=None, locals=None, fromlist=(), level=0):
+    root = name.split('.')[0]
+    caller = (globals or {}).get('__name__', '')
+    if root in ('logging', 'pathlib', 'subprocess', 'tempfile',
+                'queue', 'threading', 'uuid') or (
+        root == 'os' and (caller == 'cbpf' or caller.startswith('cbpf.'))
+    ):
         raise AssertionError('Standalone import: ' + name)
-    return original(name, *args, **kwargs)
+    return original(name, globals, locals, fromlist, level)
 builtins.__import__ = restricted
 from cbpf import ForgeError
 from cbpf.forge import Forge
