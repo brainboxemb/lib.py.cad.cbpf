@@ -449,9 +449,8 @@ def test_qualification_leaves_website_tests_to_pages_ci(tmp_path, modern):
     pages = tmp_path / "modules/pages/tests"
     tooling = by_name["tooling_tests"].command
     if modern:
-        assert f"--ignore={pages}" in tooling
+        assert str(pages) not in tooling
         assert str(pages) in by_name["lint"].command
         assert str(tmp_path / "modules/build/tests") in tooling
     else:
-        assert f"--ignore={pages}" not in tooling
         assert str(tmp_path / "tools/tests") in tooling

@@ -682,12 +682,11 @@ def _checks(
                         "-m",
                         "pytest",
                         *stop,
-                        *map(str, _tool_tests(root)),
                         # Website tests belong to independent Pages CI.
                         *(
-                            (f"--ignore={root / 'modules/pages/tests'}",)
-                            if (root / "modules/build").is_dir()
-                            else ()
+                            str(path)
+                            for path in _tool_tests(root)
+                            if path != root / "modules/pages/tests"
                         ),
                         f"--ignore={_api_test_path(root)}",
                         f"--junitxml={tests / 'tooling.xml'}",
