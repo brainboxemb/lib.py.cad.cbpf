@@ -140,7 +140,9 @@ def test_observed_case_move_and_changed_outcome_are_distinct(tmp_path: Path) -> 
         path = folder / "tests/verification.json"
         report = json.loads(path.read_text())
         cases = report["tests"][0]["cases"]
-        cases[0]["nodeid"] = "old.py::test_a" if folder == baseline else "new.py::test_a"
+        cases[0]["nodeid"] = (
+            "old.py::test_a" if folder == baseline else "new.py::test_a"
+        )
         cases.append(
             {
                 "test_id": "TEST-A",
