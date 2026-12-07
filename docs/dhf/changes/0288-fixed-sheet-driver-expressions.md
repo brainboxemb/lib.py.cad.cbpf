@@ -1,9 +1,9 @@
 # Change 0288 — Fixed scalar expressions in automatic sheet switches
 
 Issue #620, follow-up to accepted Change 0283 / S119.
-Proposed for the active S120 milestone as a bounded correction independent
-of native Hinge Change 0285. Design review pending; no product implementation
-authorized by this record alone. Preserve the accepted S119 snapshot.
+Allocated to S121 by maintainer direction 2026-12-07. Independent of native
+Hinge Change 0285; finish and archive S120 first. This is design preparation,
+not product implementation or evidence of a fix. Preserve accepted S119.
 
 ## Problem and evidence
 
@@ -74,7 +74,7 @@ no hardcoding, no new configuration tables for fixed-only switches.
 No zero-count patterns or auto_suppress API extension in this correction.
 No changes to S120 Hinge API or shared CI policy.
 
-Production SCPF parity pin for active S120: 538faa7e999b5b40c111d1a7c105bbceb15c7ce5.
+Production SCPF parity reference for planned S121: 538faa7e999b5b40c111d1a7c105bbceb15c7ce5.
 This correction concerns the existing CBPF automatic sheet switch contract,
 not restoration of an equivalent legacy production API. Preserve all
 unrelated production compatibility decisions.
@@ -134,10 +134,11 @@ unrelated production compatibility decisions.
 
 S119 accepted archive, existing scalar and configuration infrastructure,
 original catalog source and verification references, SolidCraft 0.57.0.
-Current modeling branch is S120; coordinate this bounded independent
-correction with its owner rather than creating duplicate implementation
-branches. Change 0288 is a design record pending approval, not a claim
-of a passing regression or a completed fix.
+S120 remains the active modeling branch; this record is future-step design
+preparation only. Start the S121 implementation on its own issue branch from
+accepted and archived S120, after checking the live change allocation and
+approved design. No rail source or regression edits in S120. Do not claim a
+passing regression or completed fix.
 
 ## S119 test inventory and missed coverage
 

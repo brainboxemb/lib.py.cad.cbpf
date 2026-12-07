@@ -49,8 +49,8 @@ Inspect live GitHub issues, PRs and accepted evidence before acting.
 | S118 | Native backend simplification and workaround removal (#618, #597); integrate #616 | Accepted #619, ef237a47, primary 47842103478, permanent primary/archive 47843387741, snapshot 98b99a93; optional later test-track delta separate. |
 | S119 | Independent automatic sheet switches and fixed rail arguments (#620) | Accepted #624, 180869b7, primary 47848197638, permanent 47853121452 and archive a0821354 exact tree verified; catalog #102 independent. |
 | S120 | Native Hinge revolute joint (#412) | Active; Change 0285, actual Hinge source pose and native drive/reopen proof. |
-| S121 | Semantic sheet-metal edge selection (#595) | Planned after Hinge. |
-| Later | Sheet-metal semantic edge selection (#595) | After audit and necessary architecture improvements; no fixed step number. |
+| S121 | Fixed scalar expressions in automatic sheet switches (#620) | Maintainer direction 2026-12-07: separate correction after accepted/archived S120; Change 0288 preparation only; consumer #106 still fails. No API change. |
+| S122 | Semantic sheet-metal edge selection (#595) | Deferred until after S121; provisional numbering. |
 | Deferred | Associative in-plane plastic feature placement (#210) | Maintainer decision 15:34 UTC: extra capability, not missing production parity; no reserved step. |
 | Later | Sheet-metal manufacturing/export and unfold/refold (#413) | Existing verification evidence retained; new public API deferred for separate review. |
 | Later | Stabilization and release qualification | Recheck production parity after Assembly and sheet metal; stable public contract |

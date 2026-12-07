@@ -11,3 +11,10 @@ initial angle/limits. Rigid/as-built default parity, other joint kinds,
 topology anchors, symbolic frames, joint chains and copying attached
 assemblies remain deferred. Native original hinge geometry, independent
 motion oracle and reopen are acceptance obligations, not assumed proof.
+
+## Scope boundary (maintainer direction 2026-12-07)
+
+Complete Hinge only in S120. Change 0288 is preparation for S121, the fixed
+sheet driver expression correction (#620); no corresponding product or test
+implementation is included in S120. Apply the reusable implementation
+checklist to Hinge, with cheap source/stub evidence before native motion.

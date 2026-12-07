@@ -106,3 +106,13 @@ consumer-driven fix reproduce the real failing authoring/geometry path
 in the relevant test layer. A minimal witness diagnoses a limitation,
 but does not by itself establish the full consumer contract. Record
 independent downstream adoption and any remaining gap separately.
+
+## Implementation review checkpoint
+
+Apply the [reusable implementation checklist](../architecture/implementation-checklist.md)
+to the supported Hinge contract before native qualification. Source/IR and
+scripted source-to-StubConnector integration must cover named and explicit
+frames, independent and linked endpoints, owner/placement validation,
+angle/limits and rejection cases. Native tests prove actual motion and
+geometry/reopen only. The fixed-driver correction #620 / Change 0288 is
+allocated to S121 after S120 acceptance and archive, not part of this step.
