@@ -209,3 +209,13 @@ variant changes the three selector arguments and adds imports.
 
 - 47880912347: lint passed, one Ruff formatting line wrap failed before
   type/source execution. Applied the exact emitted hunk; no CAD executed.
+
+- 47881246839: full source-only draft qualification passed; 1563 unit,
+  146 source integration, static/API/docs and selected tooling green.
+  Both actual fixed/semantic bracket IR cases pass. Semantic native binding
+  is explicitly not implemented in this source checkpoint.
+- Added fixed-native bracket topology witness in the existing adapter suite,
+  with independent original retained geometry and persisted native names.
+  Draft requests existing sheet-metal collection; qualification remains
+  exploratory, not acceptance. Observe actual formed faces before defining
+  the cardinal binder; no product mutation on unresolved intent.

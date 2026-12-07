@@ -1,5 +1,6 @@
 """Native sheet history from neutral intent with independent saved-edit geometry."""
 
+import json
 import math
 
 import pytest
@@ -9,7 +10,7 @@ from cbpf.ir.component import ComponentIR, OccurrenceIR, PlacementIR
 from cbpf.ir.configuration import ConfigurationIR, SuppressionSwitchIR
 from cbpf.ir.extrude import ExtrudeIR
 from cbpf.ir.parameter import ParameterIR
-from cbpf.ir.primitives2d.contour import LineSegmentIR
+from cbpf.ir.primitives2d.contour import ContourIR, ContourVertexIR, LineSegmentIR
 from cbpf.ir.primitives2d.open_chain import OpenChainIR, TangentArcSegmentIR
 from cbpf.ir.primitives3d import CylinderIR
 from cbpf.ir.primitives3d.hole import CounterboreIR, Depth, HoleIR
@@ -1688,3 +1689,106 @@ def _verify_independent_sheet_switches(
         assert body.volume_mm3 == pytest.approx(
             2 * (80 * depth - (2 if depth >= 100 else 1) * 4 * math.pi)
         )
+
+
+@pytest.mark.verifies(
+    "VER-SC-SHEET-BRACKET-EDGE-NAMES", id="TEST-SC-SHEET-BRACKET-EDGE-NAMES"
+)
+def test_adapter_bracket_fixed_edge_names(
+    native_case, native_session, native_query
+):
+    """Given: The retained bracket dimensions and original fixed picks.
+    When: Form three successive features and save the native design as JSON.
+    Then: The original blank boundary names persist and geometry agrees.
+    """
+    output, command = native_case("sheet_bracket_fixed_edge_names")
+    width = ParameterIR("width_mm", LiteralIR(120), "mm")
+    depth = ParameterIR("depth_mm", LiteralIR(60), "mm")
+    thickness = ParameterIR("thickness_mm", LiteralIR(2), "mm")
+    contour = ContourIR(
+        tuple(
+            ContourVertexIR(point, f"v{i}")
+            for i, point in enumerate(
+                ((0, 0), (width, 0), (width, depth), (0, depth)), start=1
+            )
+        ),
+        tuple(LineSegmentIR(f"side{i}") for i in range(1, 5)),
+    )
+    blank = ShapeIR(
+        SheetBaseIR(
+            SketchIR("Base", Plane.XY, (contour,)),
+            SheetRuleIR("Steel 2mm", thickness, 2, 0.44),
+        ),
+        name="Sheet",
+    )
+    stages = (
+        (
+            "sheet.flange",
+            {
+                "type": "edge",
+                "edges": [[60, 0, 2], [60, 60, 2]],
+                "height": 30,
+                "angle": 90,
+                "position": "inside",
+            },
+            (1, 3),
+        ),
+        (
+            "sheet.flange",
+            {
+                "type": "edge",
+                "edges": [[120, 30, 2]],
+                "height": 20,
+                "angle": 60,
+                "position": "inside",
+            },
+            (2,),
+        ),
+        ("sheet.hem", {"edges": [[0, 30, 2]], "length": 8}, (4,)),
+    )
+    observations = []
+    saved = output / "fixed-bracket.json"
+    with native_session(output, command) as backend:
+        executed = backend.execute(ModelIR((blank,)))
+        (body_name,) = executed.created_bodies
+        base = executed.created_features[-1]
+        expected = {}
+        for operation, params, sides in stages:
+            edges = native_query(backend, "model.edges", {"body": body_name})
+            faces = native_query(backend, "model.faces", {"body": body_name})
+            observations.append(
+                {"operation": operation, "edges": edges, "faces": faces}
+            )
+            (output / "topology.json").write_text(
+                json.dumps(observations, indent=2), encoding="utf-8"
+            )
+            names = [f"F{base}:side:l{i}|F{base}:top" for i in sides]
+            assert set(names) <= {edge["name"] for edge in edges["edges"]}
+            response = native_query(
+                backend, operation, {**params, "body": body_name}
+            )
+            assert response.get("error") is None
+            expected[response["feature"]] = names
+        native_query(
+            backend,
+            "file.save",
+            {"path": str(saved.resolve()), "format": "json", "overwrite": True},
+        )
+        design = json.loads(saved.read_text(encoding="utf-8"))
+        actual = {
+            feature["id"]: feature["edge_names"]
+            for feature in design["features"]
+            if feature["id"] in expected
+        }
+        assert actual == expected
+        (body,) = backend.measure()
+        assert body.name == body_name and body.closed
+        # Independently retained catalog reference, not the current adapter.
+        assert body.volume_mm3 == pytest.approx(30855.259738561967, abs=0.05)
+        assert body.minimum == pytest.approx((-2.005, 0, -2.01), abs=1e-4)
+        assert body.maximum == pytest.approx((133.378113837, 60, 30), abs=1e-4)
+        flat = native_query(backend, "sheet.flat_pattern", {"body": body_name})
+        assert [abs(bend["angle_deg"]) for bend in flat["bends"]] == pytest.approx(
+            [90, 90, 60, 180]
+        )
+        backend.save(output / "fixed-bracket.sc")
