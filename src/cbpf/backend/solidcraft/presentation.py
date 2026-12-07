@@ -1,11 +1,13 @@
 """Native physical material and visual assignments for observed final bodies."""
 
+import math
 from collections.abc import Callable, Iterator
 from dataclasses import dataclass, fields, is_dataclass
 from typing import Any
 
 from cbpf.backend.solidcraft.commands.command import Command
 from cbpf.ir.component import ComponentIR
+from cbpf.ir.exploded_view import ExplodedViewIR
 from cbpf.ir.presentation import MaterialIR
 from cbpf.ir.shape import ShapeIR
 from cbpf.shared.diagnostics import ForgeError
@@ -80,6 +82,70 @@ def apply_presentation(
             or str(look.get("color")).upper() != appearance
         ):
             raise _invalid("Unexpected appearance assignment identity or color.")
+
+
+def apply_exploded_views(
+    call: Callable[[PresentationCommand], dict[str, Any]],
+    views: tuple[ExplodedViewIR, ...],
+    active: str | None,
+    instances: dict[int, tuple[int, int]],
+) -> None:
+    """Create native views after geometry, then select the final presentation."""
+    if not views:
+        return
+    ids: dict[str, int] = {}
+    known = {occurrence for _, occurrence in instances.values()}
+    for view in views:
+        params: dict[str, object] = {"name": view.name}
+        if view.scale is not None:
+            params["scale"] = view.scale
+        if view.moves is not None:
+            params["moves"] = [
+                {
+                    "occurrence": instances[id(move.target)][1],
+                    "translate": list(move.translate),
+                }
+                for move in view.moves
+            ]
+        created = call(PresentationCommand("explode.create", params))
+        identity = created.get("view")
+        moves = created.get("moves")
+        if (
+            type(identity) is not int
+            or identity <= 0
+            or identity in ids.values()
+            or created.get("name") != view.name
+            or not isinstance(moves, list)
+        ):
+            raise _invalid("Unexpected exploded view identity.")
+        observed: set[int] = set()
+        for move in moves:
+            if not isinstance(move, dict):
+                raise _invalid("Invalid exploded move.")
+            occurrence = move.get("occurrence")
+            translate = move.get("translate")
+            if (
+                type(occurrence) is not int
+                or occurrence not in known
+                or occurrence in observed
+                or not isinstance(translate, list)
+                or len(translate) != 3
+                or any(
+                    type(value) not in (int, float) or not math.isfinite(value)
+                    for value in translate
+                )
+            ):
+                raise _invalid("Invalid exploded move.")
+            observed.add(occurrence)
+        if view.moves is not None and moves != params["moves"]:
+            raise _invalid("Unexpected explicit exploded displacement.")
+        ids[view.name] = identity
+    selected = ids[active] if active is not None else None
+    shown = call(PresentationCommand("explode.show", {"view": selected}))
+    if shown.get("view") != selected or (
+        active is not None and shown.get("name") != active
+    ):
+        raise _invalid("Unexpected active exploded view.")
 
 
 def _material_name(
