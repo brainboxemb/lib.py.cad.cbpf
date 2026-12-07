@@ -34,9 +34,7 @@ from cbpf.ir.sketch import SketchIR
 class SheetMetalExecutor:
     """Bind exact rule and sketch identities and verify sheet-specific effects."""
 
-    def __init__(
-        self, context: ExecutionContext, sketches: SketchExecutor
-    ) -> None:
+    def __init__(self, context: ExecutionContext, sketches: SketchExecutor) -> None:
         """Bind the native context and dependent sketch executor."""
         self._context = context
         self._sketches = sketches

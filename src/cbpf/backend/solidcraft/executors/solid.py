@@ -104,8 +104,12 @@ class SolidExecutor:
                     raise invalid_response(
                         "Expected a distinct live attachment support."
                     )
-                child_face = self.topology.resolve_face(step.attachment.child_face, target)
-                support_face = self.topology.resolve_face(step.attachment.target_face, support)
+                child_face = self.topology.resolve_face(
+                    step.attachment.child_face, target
+                )
+                support_face = self.topology.resolve_face(
+                    step.attachment.target_face, support
+                )
                 if (
                     not child_face.exact
                     or not support_face.exact
@@ -168,7 +172,9 @@ class SolidExecutor:
                     sketch,
                     face,
                     step.extrusion.pattern_selection,
-                    source_bindings if self.topology.requires_named_source(index) else None,
+                    source_bindings
+                    if self.topology.requires_named_source(index)
+                    else None,
                     datum=datum,
                 )
                 source_sketch = sketch_id

@@ -237,15 +237,12 @@ class TopologyExecutor:
             )
         )
         openings = [
-            select_face(reference, target, response)
-            for reference in command.openings
+            select_face(reference, target, response) for reference in command.openings
         ]
         names: list[str] = []
         for opening in openings:
             if not opening.exact or not opening.name:
-                raise invalid_response(
-                    "Shell requires exact native face names."
-                )
+                raise invalid_response("Shell requires exact native face names.")
             names.append(opening.name)
         return command.bind_faces(tuple(names)), response
 
@@ -304,9 +301,7 @@ class TopologyExecutor:
                     {"command": "model.faces", "params": {"body": target}},
                 )
             )["faces"]
-            generated_observation = generated_faces(
-                before_faces, after_faces, identity
-            )
+            generated_observation = generated_faces(before_faces, after_faces, identity)
         return TopologyObservation(shell_observation, generated_observation)
 
     def verify_join(self, index: int, target: str | None) -> None:
@@ -337,7 +332,10 @@ class TopologyExecutor:
 
     def commit(self, index: int, observation: TopologyObservation) -> None:
         """Retain staged topology after the corresponding body transition."""
-        shell_observation, generated_observation = observation.shell, observation.generated
+        shell_observation, generated_observation = (
+            observation.shell,
+            observation.generated,
+        )
         if shell_observation is not None:
             shell_id, shell_names = shell_observation
             self.shell_faces[shell_id] = shell_names
