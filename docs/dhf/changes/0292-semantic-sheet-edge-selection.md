@@ -371,3 +371,14 @@ midpoint. Source feedback before another native qualification.
   acceptance tolerances. Request native owner qualification and refresh
   public/spec/backend documentation to describe the qualified cardinal
   slice; retain fixed examples and unsupported named/path scope.
+
+- 47890636816: selected native ownership qualification passed, including
+  the overlapping same-local-name definitions and linked occurrence.
+  The cardinal bracket, finite midpoint guard and public/spec changes
+  also passed. 1574 unit / 146 integration; backend 50.8 s.
+- Add an end-to-end cheap source-to-StubConnector regression, using the
+  actual catalog source and independently projected literal native
+  topology from fixed-pick artifact 16086493651. Share the projected
+  observations with the unit tests rather than keeping two handwritten
+  topology witnesses. The native tests retain full independent
+  geometric and saved-history evidence; this regression is not geometry.
