@@ -157,3 +157,21 @@ none uses the actual uppercase dimensioned constants or arithmetic argument
 binding. The missing coverage is semantic breadth and end-to-end composition,
 not the number of native tests. New source/stub regressions are planned here,
 not yet executed or implemented.
+
+## Applied implementation checklist
+
+Use the [implementation and regression review checklist](../architecture/implementation-checklist.md).
+Initial coverage map; the old failures observed in the catalog do not count as
+new regression results. Complete test IDs and evidence during implementation.
+
+| Condition | Cheapest layer | Expected observation | Status |
+| --- | --- | --- | --- |
+| Literal 1000 and 519 | source | Existing supported fixed intent | Existing literal cases green; actual lengths pending |
+| Module-level SUPPORT_LENGTH_MM | source | Fixed 1000, no named rail parameter | Actual consumer fails on S119; regression pending |
+| WORKTOP_DEPTH_MM - 2 * PROFILE_DEPTH_MM | source | Fixed 519, no named rail parameter | Source audit; regression pending |
+| Imported fixed constants and equivalent unit values | unit/source | Same canonical threshold semantics | Pending |
+| Editable direct Parameter and shared/independent references | unit/source | Preserve exact editable identities | Existing cases green; mixed expression coverage pending |
+| Parameter-dependent derived expression, invalid units and bool/nonfinite | unit/source | Existing supported boundary or explicit structured rejection | Partial existing coverage; new cases pending |
+| Short/equal/long fixed values, both representations | unit/source | Exact nominal suppression state | Literal cases green; expression cases pending |
+| Linked 1000/1000 and independent 519 through loader and backend | source/stub | Two rail definitions, three occurrences; no extra parameters/rules | Pending |
+| Actual physical rail geometry, edits, reopen | native/consumer | Original openings, bodies, identity and STEP oracle | Actual consumer not yet qualified |
