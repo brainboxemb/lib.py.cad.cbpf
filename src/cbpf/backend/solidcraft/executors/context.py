@@ -39,9 +39,7 @@ class ExecutionContext:
 
     def measure(self) -> tuple[BodyMeasurement, ...]:
         """Query actual geometry without altering the active design."""
-        value = native_payload(
-            self.session.call("measure", {"summary": True})
-        )
+        value = native_payload(self.session.call("measure", {"summary": True}))
         bodies = value.get("bodies")
         if not isinstance(bodies, list) or value.get("body_count") != len(bodies):
             raise invalid_response("Invalid measured body list.")

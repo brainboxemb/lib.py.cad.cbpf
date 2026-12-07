@@ -40,9 +40,7 @@ from cbpf.shared.geometry.frame import cross, dot, sub
 class SketchExecutor:
     """Create and verify sketches, point supports and pattern identities."""
 
-    def __init__(
-        self, context: ExecutionContext, translator: SketchTranslator
-    ) -> None:
+    def __init__(self, context: ExecutionContext, translator: SketchTranslator) -> None:
         """Bind the native context and pure sketch translator."""
         self._context = context
         self._sketch_translator = translator
@@ -81,7 +79,9 @@ class SketchExecutor:
         ):
             raise invalid_response("Invalid sketch identity or name.")
         if face is not None and created.get("attachment") != "exact_face":
-            raise invalid_response("Native sketch did not attach to exact face history.")
+            raise invalid_response(
+                "Native sketch did not attach to exact face history."
+            )
         curves: set[str] = set()
         boundaries: list[list[str]] = []
         bindings: dict[str, str] = {}

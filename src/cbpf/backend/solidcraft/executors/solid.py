@@ -192,7 +192,9 @@ class SolidExecutor:
                     raise invalid_response("Expected one native attachment.")
                 support = execution.operand(step.attachment.support)
                 if support is None or support == target:
-                    raise invalid_response("Expected a distinct live attachment support.")
+                    raise invalid_response(
+                        "Expected a distinct live attachment support."
+                    )
                 child_face = self.resolve_face(step.attachment.child_face, target)
                 support_face = self.resolve_face(step.attachment.target_face, support)
                 if (
@@ -265,7 +267,9 @@ class SolidExecutor:
                 if len(boundaries) != 1 or len(boundaries[0]) != len(
                     sketch.open_chain.segments
                 ):
-                    raise invalid_response("Invalid observed sheet continuation curves.")
+                    raise invalid_response(
+                        "Invalid observed sheet continuation curves."
+                    )
                 sketches.append(sketch_id)
                 if isinstance(command, SheetFoldCommand):
                     if len(boundaries[0]) != 1:
@@ -443,7 +447,9 @@ class SolidExecutor:
                 names: list[str] = []
                 for opening in openings:
                     if not opening.exact or not opening.name:
-                        raise invalid_response("Shell requires exact native face names.")
+                        raise invalid_response(
+                            "Shell requires exact native face names."
+                        )
                     names.append(opening.name)
                 command = command.bind_faces(tuple(names))
                 shell_before = response

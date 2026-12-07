@@ -165,7 +165,9 @@ class SolidCraftBackend(Backend):
             if len(model.objects) == 1 and isinstance(model.objects[0], SketchIR):
                 return self._remember_execution(
                     model,
-                    self._execute_sketch(model.objects[0], execution_id, solids, sketches),
+                    self._execute_sketch(
+                        model.objects[0], execution_id, solids, sketches
+                    ),
                 )
             if len(model.objects) == 1 and isinstance(model.objects[0], ProfileIR):
                 raise ForgeError(
@@ -564,9 +566,7 @@ class SolidCraftBackend(Backend):
         sketches: tuple[int, ...] = ()
         face = None
         if isinstance(sketch.plane, Face):
-            bodies, sketches, features = solids.execute(
-                ModelIR((sketch.plane.owner,))
-            )
+            bodies, sketches, features = solids.execute(ModelIR((sketch.plane.owner,)))
             if len(bodies) != 1:
                 raise self._invalid("Expected one native support body.")
             face = solids.resolve_face(sketch.plane, bodies[0])
@@ -596,4 +596,3 @@ class SolidCraftBackend(Backend):
                 "backend_execution",
             )
         return self._session
-
