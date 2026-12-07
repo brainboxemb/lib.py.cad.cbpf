@@ -63,6 +63,14 @@ passing afterward. Do not change the expected result to make CI green.
 
 ### Cheap layer checks
 
+An ordinary draft PR needs no branch-local `build.yml`. Its automatic
+feedback runs source checks without CAD or a second tooling installation;
+affected infrastructure owners are tested independently. This is not
+installed-package or full primary evidence. Use a branch-local request
+only to select additional layers or targeted model collections; an explicit
+all-layer request deliberately runs every primary model. Full batch native
+runs use the existing parallel workers regardless of failure strategy.
+
 ```sh
 python -m forge_dev_tools --layer static --layer unit --run-strategy fail-fast
 ```
