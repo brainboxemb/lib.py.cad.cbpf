@@ -98,3 +98,36 @@ in source-only, targeted, historical or extended development.
 The next ready-path validator must compare all three actual environments
 and current runtime pin before accepting the unchanged prior evidence;
 any mismatch runs ordinary qualification. No gate change in this slice.
+
+## Ready transition activation
+
+On the existing qualify-read-only job only, a ready_for_review event may
+retrieve the immediately preceding exact successful first-attempt PR run.
+Use merge-policy's existing metadata lookup, verify live PR and synthetic
+merge parents, select and digest-check one artifact. Retain the original
+ZIP and provenance in a runner-local temporary directory; a reused run
+cannot itself become a reuse source. No additional workflow or write token.
+Move the existing bounded data-only ZIP reader from Pages to its existing
+common dependency, retaining Pages behavior and tests.
+
+The existing qualification runner attempts reuse before the normal check
+loop, only for complete modern active-step selection. Validate the original
+summary, all required checks, artifact inventory, JUnit and composition;
+require original environment capture and matching runner identity before
+preparing dev/clean environments using the existing setup checks. Compare
+actual installed environment fingerprints and the existing runtime health
+result. Any absent, stale or non-equivalent observation falls back to the
+unchanged ordinary qualification. Do not copy any passing report before
+all validations succeed. Reused report files remain byte-identical; a
+separate current-run qualification-reuse receipt records the original
+run/attempt/artifact/digest, checked source, current environment, actual
+validation time and zero repeated test executions. Do not change current
+merge job name, trusted merge policy, permanent publish/archive or Extended.
+
+Use a disposable full draft request for the live same-head ready witness;
+restore the inherited request before accepting the implementation. Prove
+fallback with source-only/targeted or missing environment evidence. Measure
+actual setup/validation overhead; a failed late environment comparison may
+repeat setup before ordinary qualification in this first conservative slice.
+Do not claim reuse is operational until a real current ready job demonstrates
+it. Subsequent permanent squash-tree reuse is explicitly separate.
