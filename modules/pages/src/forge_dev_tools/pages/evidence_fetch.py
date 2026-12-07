@@ -50,6 +50,36 @@ def prefetch_evidence_text(
         if required:
             raise ValueError("Selected step has no documentation evidence")
         return
+    missing = _missing_blobs(repo, identities)
+    if missing:
+        subprocess.run(
+            [
+                "git",
+                "-c",
+                "fetch.negotiationAlgorithm=noop",
+                "fetch",
+                "--stdin",
+                "--no-tags",
+                "--no-write-fetch-head",
+                "--no-recurse-submodules",
+                "--filter=blob:none",
+                "origin",
+            ],
+            cwd=repo,
+            input="\n".join(missing) + "\n",
+            text=True,
+            check=True,
+        )
+        if _missing_blobs(repo, missing):
+            raise RuntimeError("Selected evidence blob fetch is incomplete")
+    print(
+        f"{root}: selected {len(identities)} unique text blobs; "
+        f"fetched {len(missing)} missing blobs in one batch.",
+        flush=True,
+    )
+
+
+def _missing_blobs(repo: Path, identities: list[str]) -> list[str]:
     requested = "\n".join(identities) + "\n"
     results = subprocess.check_output(
         ["git", "cat-file", "--batch-check=%(objectname) %(objecttype)"],
@@ -59,30 +89,14 @@ def prefetch_evidence_text(
         env={**os.environ, "GIT_NO_LAZY_FETCH": "1"},
     )
     missing = []
+    seen = set()
     for line in results.splitlines():
         sha, kind = line.split()
-        if sha not in identities or kind not in {"blob", "missing"}:
+        if sha in seen or sha not in identities or kind not in {"blob", "missing"}:
             raise ValueError("Invalid selected evidence blob identity")
+        seen.add(sha)
         if kind == "missing":
             missing.append(sha)
-    if missing:
-        subprocess.run(
-            [
-                "git",
-                "fetch",
-                "--stdin",
-                "--no-tags",
-                "--no-write-fetch-head",
-                "--filter=blob:none",
-                "origin",
-            ],
-            cwd=repo,
-            input="\n".join(missing) + "\n",
-            text=True,
-            check=True,
-        )
-    print(
-        f"{root}: selected {len(identities)} unique text blobs; "
-        f"fetched {len(missing)} missing blobs in one batch.",
-        flush=True,
-    )
+    if seen != set(identities):
+        raise ValueError("Incomplete selected evidence blob inspection")
+    return missing
