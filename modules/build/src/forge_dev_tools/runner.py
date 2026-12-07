@@ -1,6 +1,7 @@
 """Run isolated step checks and retain actual evidence."""
 
 import argparse
+import hashlib
 import json
 import os
 import shutil
@@ -9,22 +10,26 @@ import sys
 import tempfile
 import time
 import xml.etree.ElementTree as ET
+import zipfile
 from dataclasses import asdict, replace
 from pathlib import Path
 from typing import Any
 
 from forge_dev_tools.checks import Check, CheckResult, CheckRunner
+from forge_dev_tools.evidence_archive import MAX_BYTES, extract_evidence
 from forge_dev_tools.layout import (
     documentation_root,
     package_name,
     step_name,
     step_path,
 )
+from forge_dev_tools.migration_audit import validate_primary_receipt
 from forge_dev_tools.model_collections import plan_models
 from forge_dev_tools.modeling_api import load_contract, specification_api_ids
 from forge_dev_tools.native_parallel import primary_worker_count
-from forge_dev_tools.qualification_environment import capture
+from forge_dev_tools.qualification_environment import capture, runner_identity
 from forge_dev_tools.qualification_scope import load_scope
+from forge_dev_tools.runtime import prepare
 from forge_dev_tools.selection import LAYERS, STRATEGIES, RunSelection, select
 from forge_dev_tools.specifications import load_specifications
 from forge_dev_tools.test_layout import layered, native_roots
@@ -92,6 +97,9 @@ def run(root: Path, selection: RunSelection, source: str, branch: str) -> bool:
     started = time.monotonic()
     build = root / "build"
     build.mkdir(exist_ok=True)
+    (build / "qualification-reuse.json").unlink(missing_ok=True)
+    if _reuse_primary(root, selection, source, branch):
+        return True
     manifests = []
     stopped = False
     with tempfile.TemporaryDirectory(prefix="forge-runtime-") as directory:
@@ -355,6 +363,170 @@ def run_step(
         }
         _write_json(output / "manifest.json", manifest)
         return manifest
+
+
+def _reuse_primary(
+    root: Path, selection: RunSelection, source: str, branch: str
+) -> bool:
+    """Reuse exact retained reports only after actual environment validation."""
+    candidate = os.environ.get("FORGE_REUSE_CANDIDATE")
+    if not candidate:
+        return False
+    started = time.monotonic()
+    build = root / "build"
+    copied: list[Path] = []
+    try:
+        if (
+            os.environ.get("GITHUB_ACTIONS") != "true"
+            or os.environ.get("GITHUB_EVENT_NAME") != "pull_request"
+            or os.environ.get("GITHUB_RUN_ATTEMPT") != "1"
+            or selection.mode != "qualification"
+            or selection.scope != "active-step"
+            or selection.automatic_draft
+            or selection.model_collections
+            or len(selection.steps) != 1
+            or not _source_clean(root, source)
+        ):
+            raise ValueError("Not exact active-step PR readiness")
+        event = json.loads(Path(os.environ["GITHUB_EVENT_PATH"]).read_text())
+        pr = event["pull_request"]
+        if event["action"] != "ready_for_review" or pr["draft"]:
+            raise ValueError("Not a ready transition")
+        name, layers = next(iter(selection.steps.items()))
+        step = step_path(root, name)
+        if (
+            step != root
+            or not (root / "modules/build").is_dir()
+            or set(layers) != set(LAYERS)
+            or load_scope(step) is None
+        ):
+            raise ValueError("Not a complete modern primary inventory")
+        directory = Path(candidate).resolve()
+        if not directory.is_relative_to(Path(os.environ["RUNNER_TEMP"]).resolve()):
+            raise ValueError("Candidate is outside the runner temporary directory")
+        provenance = json.loads((directory / "provenance.json").read_text())
+        tree = subprocess.check_output(
+            ["git", "rev-parse", "HEAD^{tree}"], cwd=root, text=True
+        ).strip()
+        if (
+            provenance["schema"] != 1
+            or provenance["source_sha"] != source
+            or provenance["tree"] != tree
+            or provenance["pr"] != pr["number"]
+            or provenance["head_sha"] != pr["head"]["sha"]
+            or provenance["base_sha"] != pr["base"]["sha"]
+            or provenance["repository"] != os.environ["GITHUB_REPOSITORY"]
+            or provenance["current_run_id"] != int(os.environ["GITHUB_RUN_ID"])
+            or provenance["run_attempt"] != 1
+            or provenance["run_id"] == provenance["current_run_id"]
+        ):
+            raise ValueError("Candidate provenance differs")
+        archive = directory / "artifact.zip"
+        if not 0 < archive.stat().st_size <= MAX_BYTES:
+            raise ValueError("Invalid candidate archive size")
+        data = archive.read_bytes()
+        if (
+            len(data) != provenance["size_in_bytes"]
+            or "sha256:" + hashlib.sha256(data).hexdigest() != provenance["digest"]
+        ):
+            raise ValueError("Candidate archive digest differs")
+        with tempfile.TemporaryDirectory(prefix="forge-validate-reuse-") as work:
+            workspace = Path(work)
+            retained = workspace / "retained"
+            retained.mkdir()
+            extract_evidence(data, retained, source)
+            prior = json.loads(
+                (retained / name / "qualification-environment.json").read_text()
+            )
+            if (
+                prior.get("schema") != 1
+                or prior.get("available") is not True
+                or prior.get("runner") != runner_identity()
+            ):
+                raise ValueError("Previous runner identity is not equivalent")
+            dev, clean = workspace / "dev", workspace / "clean"
+            output = workspace / "setup"
+            output.mkdir()
+            checks = _checks(
+                root,
+                step,
+                output,
+                layers,
+                dev,
+                clean,
+                selection.strategy,
+                workspace / "runtime-cache",
+            )
+            validated = validate_primary_receipt(
+                retained,
+                name,
+                source,
+                branch,
+                {check.name: check.layer for check in checks},
+            )
+            setup = [
+                check
+                for check in checks
+                if check.layer == "setup" and check.name != "runtime_health"
+            ]
+            observed = CheckRunner(
+                selection.strategy, output / "logs", dict(os.environ)
+            ).run(setup)
+            if not observed or any(
+                result.status != "passed" for result in observed.values()
+            ):
+                raise ValueError("Current environment setup failed")
+            environment = capture(_python(dev), _python(clean))
+            if environment != prior:
+                raise ValueError("Installed environments are not equivalent")
+            prepare(step, output)
+            if json.loads((output / "runtime.json").read_text()) != validated["runtime"]:
+                raise ValueError("Current native runtime differs")
+            if not _source_clean(root, source):
+                raise ValueError("Source changed during reuse validation")
+            for target in (build / name, build / "summary.json"):
+                if target.exists():
+                    raise ValueError("Unexpected pre-existing qualification evidence")
+            copied.append(build / name)
+            shutil.copytree(retained / name, build / name)
+            copied.append(build / "summary.json")
+            shutil.copyfile(retained / "summary.json", build / "summary.json")
+            receipt = {
+                **provenance,
+                "validated": validated,
+                "environment": environment,
+                "setup_checks": {key: asdict(value) for key, value in observed.items()},
+                "test_executions": 0,
+                "validation_seconds": time.monotonic() - started,
+            }
+            copied.append(build / "qualification-reuse.json")
+            _write_json(build / "qualification-reuse.json", receipt)
+        message = (
+            f"Reused exact qualification from run {provenance['run_id']} "
+            f"in {receipt['validation_seconds']:.1f}s; no tests re-executed."
+        )
+        print(message, flush=True)
+        if summary := os.environ.get("GITHUB_STEP_SUMMARY"):
+            with Path(summary).open("a", encoding="utf-8") as stream:
+                stream.write(message + "\n")
+        return True
+    except (
+        OSError,
+        KeyError,
+        TypeError,
+        ValueError,
+        RuntimeError,
+        ET.ParseError,
+        zipfile.BadZipFile,
+        subprocess.SubprocessError,
+    ) as error:
+        for path in reversed(copied):
+            if path.is_dir():
+                shutil.rmtree(path)
+            else:
+                path.unlink(missing_ok=True)
+        print(f"Qualification reuse declined: {type(error).__name__}: {error}")
+        return False
 
 
 def _checks(

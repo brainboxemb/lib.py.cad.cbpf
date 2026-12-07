@@ -14,10 +14,17 @@ from pathlib import Path
 from typing import Any
 
 _RUNNER_KEYS = (
-    "ImageOS", "ImageVersion", "RUNNER_OS", "RUNNER_ARCH", "GITHUB_WORKFLOW_SHA"
+    "ImageOS",
+    "ImageVersion",
+    "RUNNER_OS",
+    "RUNNER_ARCH",
+    "GITHUB_WORKFLOW_SHA",
 )
 _AMBIENT_KEYS = (
-    "PYTHONPATH", "PYTHONHOME", "PYTEST_ADDOPTS", "PYTEST_PLUGINS",
+    "PYTHONPATH",
+    "PYTHONHOME",
+    "PYTEST_ADDOPTS",
+    "PYTEST_PLUGINS",
     "PYTEST_DISABLE_PLUGIN_AUTOLOAD",
 )
 
@@ -25,31 +32,40 @@ _AMBIENT_KEYS = (
 def capture(dev: str, clean: str) -> dict[str, Any]:
     """Capture installed host/dev/clean environments; unavailable is not reusable."""
     try:
-        runner = {key: os.environ[key] for key in _RUNNER_KEYS}
-        if (
-            not all(runner.values())
-            or not re.fullmatch(r"[a-f0-9]{40}", runner["GITHUB_WORKFLOW_SHA"])
-            or any(os.environ.get(key) for key in _AMBIENT_KEYS)
-        ):
-            raise ValueError("Unidentified runner or ambient Python/test overrides")
+        runner = runner_identity()
         script = str(Path(__file__).resolve())
         interpreters = {
-            name: json.loads(
-                subprocess.check_output([python, "-I", script], text=True)
-            )
+            name: json.loads(subprocess.check_output([python, "-I", script], text=True))
             for name, python in (
-                ("host", sys.executable), ("dev", dev), ("clean", clean)
+                ("host", sys.executable),
+                ("dev", dev),
+                ("clean", clean),
             )
         }
         return {
             "schema": 1,
             "available": True,
             "runner": runner,
-            "kernel": platform.release(),
             "interpreters": interpreters,
         }
     except (OSError, KeyError, ValueError, subprocess.SubprocessError) as error:
         return {"schema": 1, "available": False, "reason": type(error).__name__}
+
+
+def runner_identity() -> dict[str, str]:
+    """Resolve the runner image, workflow and ambient execution identity."""
+    runner = {key: os.environ[key] for key in _RUNNER_KEYS}
+    if (
+        not all(runner.values())
+        or not re.fullmatch(r"[a-f0-9]{40}", runner["GITHUB_WORKFLOW_SHA"])
+        or any(os.environ.get(key) for key in _AMBIENT_KEYS)
+    ):
+        raise ValueError("Unidentified runner or ambient Python/test overrides")
+    return {
+        **runner,
+        "kernel": platform.release(),
+        "native_workers": os.environ.get("FORGE_NATIVE_WORKERS", "3"),
+    }
 
 
 def python_identity() -> dict[str, Any]:
@@ -70,16 +86,21 @@ def _distributions(
 ) -> dict[str, Any]:
     result: dict[str, Any] = {}
     for dist in distributions:
-        name = re.sub(r"[-_.]+", "-", dist.metadata["Name"]).lower()
-        if not name or name in result or not dist.files:
+        raw_name = dist.metadata["Name"]
+        if not isinstance(raw_name, str) or not raw_name:
+            raise ValueError("Missing installed distribution name")
+        name = re.sub(r"[-_.]+", "-", raw_name).lower()
+        records = dist.files
+        if name in result or not records:
             raise ValueError("Missing or duplicate installed distribution inventory")
         files = {}
-        for file in dist.files:
+        for file in records:
             relative = file.as_posix()
             if file.suffix in {".pyc", ".pyo"}:
                 continue
             if file.parent.name.endswith(".dist-info") and file.name in {
-                "RECORD", "direct_url.json"
+                "RECORD",
+                "direct_url.json",
             }:
                 # RECORD is an index, direct_url may contain a checkout path.
                 # Actual contents and the exact tested source tree bind identity.
@@ -112,7 +133,9 @@ def _digest(path: Path, *, normalize_prefix: Path | None = None) -> str:
             line, separator, rest = first.partition(b"\n")
             prefix = os.fsencode(normalize_prefix)
             if line.startswith(b"#!" + prefix + b"/bin/python"):
-                line = b"#!<interpreter>" + line[len(b"#!" + prefix + b"/bin/python"):]
+                line = b"#!<interpreter>" + line[
+                    len(b"#!" + prefix + b"/bin/python") :
+                ]
             first = line + separator + rest
         digest.update(first)
         while chunk := stream.read(1024 * 1024):
