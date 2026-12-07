@@ -428,3 +428,30 @@ def test_qualification_summary_retains_original_check_timings(
         assert "Duration: 216.2 seconds" in report
         assert "Validation duration" not in report
     assert json.dumps(summary) == original
+
+
+@pytest.mark.parametrize("modern", [False, True])
+def test_qualification_leaves_website_tests_to_pages_ci(tmp_path, modern):
+    """Preserve legacy tests and separate modern website validation."""
+    if modern:
+        (tmp_path / "modules/build").mkdir(parents=True)
+    checks = _checks(
+        tmp_path,
+        tmp_path,
+        tmp_path / "output",
+        ["static"],
+        tmp_path / "dev",
+        tmp_path / "clean",
+        "continue-on-error",
+        tmp_path / "runtime",
+    )
+    by_name = {check.name: check for check in checks}
+    pages = tmp_path / "modules/pages/tests"
+    tooling = by_name["tooling_tests"].command
+    if modern:
+        assert f"--ignore={pages}" in tooling
+        assert str(pages) in by_name["lint"].command
+        assert str(tmp_path / "modules/build/tests") in tooling
+    else:
+        assert f"--ignore={pages}" not in tooling
+        assert str(tmp_path / "tools/tests") in tooling
