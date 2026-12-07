@@ -3,9 +3,13 @@ name: hem
 form: method
 summary: Fold native sheet edges back through 180 degrees.
 description: |
-  Use fixed XYZ edge picks and positive length. The optional gap is twice the inner bend radius; omitted gap retains the native sheet rule default.
+  Use fixed XYZ picks or exact straight cardinal sheet boundary selectors,
+  such as Anchor.TOP + Anchor.RIGHT. Each pair must resolve uniquely on
+  the current sheet; ambiguous or unsupported selections fail.
+  The optional gap is twice the inner bend radius; omitted gap retains
+  the native sheet rule default.
 usage:
-  - description: Hem a native sheet.
+  - description: Hem a native sheet with fixed XYZ picks.
     code: |
       from cbpf import Rectangle2D, Sketch
       
@@ -15,8 +19,18 @@ usage:
           Rectangle2D(80, 40)
       sheet = blank.sheet_metal(thickness=2, bend_radius=2)
       model = sheet.hem(edges=[(40, 0, 2)], length=length_mm, gap=4)
+  - description: Select the same hem edge semantically.
+    code: |
+      from cbpf import Anchor, Rectangle2D, Sketch
+
+      length_mm = 12
+
+      with Sketch("Blank") as blank:
+          Rectangle2D(80, 40)
+      sheet = blank.sheet_metal(thickness=2, bend_radius=2)
+      model = sheet.hem(edges=Anchor.TOP + Anchor.RIGHT, length=length_mm, gap=4)
 parameters:
-  - {name: edges, type: "list[XYZ] | tuple[XYZ, ...] | Anchor | Edges", kind: keyword-only, description: "Fixed XYZ picks or cardinal edge-pair intent; native selector binding pending qualification."}
+  - {name: edges, type: "list[XYZ] | tuple[XYZ, ...] | Anchor | Edges", kind: keyword-only, description: "Fixed XYZ picks or exact cardinal Anchor/Edges pairs; unions resolve on the same receiver. Named selectors are not yet supported."}
   - {name: length, type: Scalar, kind: keyword-only, unit: mm, description: "Positive hem length."}
   - {name: gap, type: "Scalar | None", kind: keyword-only, default: null, unit: mm, description: "Optional positive gap."}
   - {name: flip, type: bool, kind: keyword-only, default: false, description: "Reverse hem direction."}

@@ -359,3 +359,15 @@ midpoint. Source feedback before another native qualification.
   passed. Native backend layer 69.5 s; source 1573 unit / 146 integration
   also passed. Ownership and the additional finite-midpoint negative case
   are the next independent qualification, not yet accepted.
+
+- 47890194432: midpoint guard and ownership witness source qualification
+  passed: 1574 unit, 146 integration, format, types and architecture.
+  Artifact 16090473375 independently inspected: all seven saved semantic
+  bracket JSON documents preserve feature IDs 3, 4, 5 and the four
+  original exact F2 edge identities. Measured volumes: nominal 30855.260,
+  width 220 53540.215, width 220/depth 140 93168.230, depth 140 alone
+  54483.274, thickness 2.5 37995.511 mm³. Edited reopen and restoration
+  agree. These measured edited volumes are evidence, not new independent
+  acceptance tolerances. Request native owner qualification and refresh
+  public/spec/backend documentation to describe the qualified cardinal
+  slice; retain fixed examples and unsupported named/path scope.

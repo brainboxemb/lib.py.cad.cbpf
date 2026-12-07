@@ -3,11 +3,14 @@ name: flange
 form: method
 summary: Add native edge flanges to existing sheet material.
 description: |
-  Use fixed XYZ picks on the sheet edges and positive height. Native edge
-  angles must be positive in this qualified backend slice; signed production
-  parity remains under investigation. Unprovided options retain native defaults.
+  Select straight sheet boundaries with a cardinal pair such as
+  Anchor.TOP + Anchor.RIGHT, or combine pairs with Edges.from_anchor.
+  Each pair must resolve to one exact skin/rim edge on the current sheet.
+  Ambiguous or unsupported selections fail; fixed XYZ picks remain valid.
+  Native edge angles must be positive in this qualified backend slice;
+  unprovided options retain native defaults.
 usage:
-  - description: Add an edge flange.
+  - description: Add an edge flange with fixed XYZ picks.
     code: |
       from cbpf import Rectangle2D, Sketch
       
@@ -17,8 +20,18 @@ usage:
           Rectangle2D(80, 40)
       sheet = blank.sheet_metal(thickness=2, bend_radius=2)
       model = sheet.flange(edges=[(40, 0, 2)], height=height_mm)
+  - description: Select the same edge by its adjacent cardinal faces.
+    code: |
+      from cbpf import Anchor, Rectangle2D, Sketch
+
+      height_mm = 20
+
+      with Sketch("Blank") as blank:
+          Rectangle2D(80, 40)
+      sheet = blank.sheet_metal(thickness=2, bend_radius=2)
+      model = sheet.flange(edges=Anchor.TOP + Anchor.RIGHT, height=height_mm)
 parameters:
-  - {name: edges, type: "list[XYZ] | tuple[XYZ, ...] | Anchor | Edges", kind: keyword-only, description: "Fixed XYZ picks or cardinal edge-pair intent; native selector binding pending qualification."}
+  - {name: edges, type: "list[XYZ] | tuple[XYZ, ...] | Anchor | Edges", kind: keyword-only, description: "Fixed XYZ picks or exact cardinal Anchor/Edges pairs; unions resolve on the same receiver. Named selectors are not yet supported."}
   - {name: height, type: Scalar, kind: keyword-only, unit: mm, description: "Positive flange height."}
   - {name: angle, type: Scalar, kind: keyword-only, default: 90, unit: deg, description: "Bend angle."}
   - {name: height_from, type: "str | None", kind: keyword-only, default: null, description: "Outer, inner or tangent."}

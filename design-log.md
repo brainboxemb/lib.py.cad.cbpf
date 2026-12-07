@@ -13,4 +13,13 @@ No runtime or backend architecture redesign, unrelated parity or CI change.
 
 Begin with actual catalog fixed/semantic source regression before product
 modification. Record observed native bracket topology and saved names.
-No passing S122 result claimed yet.
+The cardinal binding slice now has green source and native bracket evidence
+(47889109890 / 47889526685): 111 selected native cases, all four saved
+edge names and large blank / thickness edits across reopen. Original XYZ
+commands and ordinary solid selection remain unchanged. Exact owner
+coverage and the finite midpoint guard have green source qualification
+(47890194432); native ownership proof is requested next.
+Named profile selection cannot silently choose one skin: existing
+sides="both" and the opposite bend direction of the two skins conflict.
+A single-skin extension needs explicit contract approval; path flange
+remains fixed-only. See Change 0292; S122 is not accepted.

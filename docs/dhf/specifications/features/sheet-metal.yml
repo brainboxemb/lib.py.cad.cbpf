@@ -37,13 +37,17 @@ specifications:
     refines: [REQ-013, REQ-014]
     statement: >
       Add an edge flange to existing sheet material using fixed XYZ edge
-      picks, positive height and authored angle. Preserve native defaults
-      for omitted options and the exact receiver.
+      picks or exact cardinal Anchor/Edges pairs and ordered unions.
+      Resolve each pair to one straight sheet boundary on the current
+      receiver; reject absent, ambiguous or unsupported selection.
+      Preserve positive height, authored angle, native defaults and receiver.
   - id: SPEC-SHEET-HEM
     refines: [REQ-013, REQ-014]
     statement: >
       Fold existing sheet edges back through 180 degrees with fixed XYZ
-      picks, positive length, optional gap and flip. Retain the receiver.
+      picks or exact cardinal Anchor/Edges pairs and ordered unions under
+      the same boundary-selection contract as an edge flange. Preserve
+      positive length, optional gap, flip and the exact receiver.
   - id: SPEC-SHEET-PATH-FLANGE
     refines: [REQ-013, REQ-014]
     statement: >
