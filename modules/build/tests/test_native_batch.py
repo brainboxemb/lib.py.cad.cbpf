@@ -206,3 +206,45 @@ def test_runtime_owned_allowed_paths(workspace, monkeypatch):
     assert os.environ[key] == "/ambient"
     report = json.loads((output / "runtime-batch.json").read_text())
     assert report["solidcraft_allowed_paths"] == ["/usr/share/fonts"]
+
+
+def test_explicit_host_path_policy_uses_native_mcp_argv(workspace, monkeypatch):
+    step, output, case = workspace
+    key = "CBPF_SOLIDCRAFT_ALLOWED_PATHS"
+    monkeypatch.setenv(key, "/ambient")
+    config = step / "runtime.yml"
+    roots = ("/usr/share/fonts", "/trusted/font's collection")
+    config.write_text(
+        config.read_text()
+        + "solidcraft_path_policy: host\n"
+        + 'solidcraft_allowed_paths: ["/usr/share/fonts", "/trusted/font\'s collection"]\n'
+    )
+    # Exercise the actual host launch script without claiming native geometry.
+    executable = step / "solidcraft-cli"
+    executable.write_text('#!/bin/sh\nprintf "%s\\n" "$@"\n')
+    executable.chmod(0o755)
+    monkeypatch.setenv("PATH", str(step) + os.pathsep + os.environ["PATH"])
+    with native_batch(step, output, mode="isolated"):
+        assert key not in os.environ
+        command = native_command(case)
+        shell = command[command.index("sh") :]
+        request = ["mcp", "--headless", "--allow-path", str(case)]
+        result = subprocess.run(
+            [*shell, *request], capture_output=True, text=True, check=True
+        )
+        assert result.stdout.splitlines() == [
+            *request,
+            "--allow-path",
+            roots[0],
+            "--allow-path",
+            roots[1],
+        ]
+        version = subprocess.run(
+            [*shell, "--version"], capture_output=True, text=True, check=True
+        )
+        assert version.stdout.splitlines() == ["--version"]
+    assert os.environ[key] == "/ambient"
+    report = json.loads((output / "runtime-batch.json").read_text())
+    assert report["solidcraft_path_policy"] == "host"
+    assert report["solidcraft_allowed_paths"] == list(roots)
+    assert report["observed_cli_launches"] == 2
