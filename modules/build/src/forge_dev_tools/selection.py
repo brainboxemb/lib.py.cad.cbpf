@@ -26,6 +26,7 @@ class RunSelection:
     model_collections: tuple[str, ...] = ()
     risk_reason: str = ""
     targeted_feedback: bool = False
+    automatic_draft: bool = False
 
 
 def select(
@@ -179,6 +180,7 @@ def select(
         models,
         risk_reason,
         targeted_feedback and bool(models),
+        auto_focus,
     )
 
 

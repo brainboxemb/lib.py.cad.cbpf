@@ -22,6 +22,7 @@ from forge_dev_tools.layout import (
 )
 from forge_dev_tools.model_collections import plan_models
 from forge_dev_tools.modeling_api import load_contract, specification_api_ids
+from forge_dev_tools.native_parallel import primary_worker_count
 from forge_dev_tools.qualification_scope import load_scope
 from forge_dev_tools.selection import LAYERS, STRATEGIES, RunSelection, select
 from forge_dev_tools.specifications import load_specifications
@@ -206,6 +207,23 @@ def run_step(
             ),
         }
         env.pop("FORGE_NATIVE_SHARD", None)
+        env.pop("FORGE_NATIVE_STOP_FILE", None)
+        modern_root = step == root and (root / "modules/build").is_dir()
+        fast_source = (
+            selection.automatic_draft
+            and modern_root
+            and not set(layers) & {"integration", "backend"}
+        )
+        aggregate_tooling = not (
+            selection.automatic_draft
+            and modern_root
+            and ("backend" not in layers or bool(models.requested))
+        )
+        if fast_source:
+            # Source feedback is not an installed-package qualification.
+            env["PYTHONPATH"] = os.pathsep.join(
+                filter(None, (str(step / "src"), env.get("PYTHONPATH")))
+            )
         if (root / "modules/build").is_dir():
             env["MYPYPATH"] = os.pathsep.join(
                 (str(step / "src"), *map(str, _tool_sources(root)))
@@ -220,33 +238,39 @@ def run_step(
             selection.strategy,
             runtime_cache,
             complete_docs=complete_docs,
+            fast_source=fast_source,
+            aggregate_tooling=aggregate_tooling,
         )
-        # Full SolidCraft primary runs may use independent native workers.
-        # Focused work retains sequential fail-fast and collection ordering.
-        if (
-            native_scope == "primary"
-            and selection.mode == "qualification"
-            and selection.strategy == "continue-on-error"
-            and "backend" in layers
-        ):
-            workers = int(os.environ.get("FORGE_NATIVE_WORKERS", "3"))
-            if not 1 <= workers <= 4:
-                raise ValueError("Expected one to four native workers")
-            if workers > 1:
-                checks = [
-                    replace(
-                        check,
-                        command=(
-                            _python(dev),
-                            "-m",
-                            "forge_dev_tools.native_parallel",
-                            str(workers),
-                        ),
-                    )
-                    if check.name == "backend"
-                    else check
-                    for check in checks
-                ]
+        workers, worker_reason = primary_worker_count(
+            native_scope=native_scope,
+            mode=selection.mode,
+            backend_selected="backend" in layers,
+            model_requested=bool(models.requested),
+            batch_mode=env["FORGE_NATIVE_BATCH_MODE"],
+            configured=os.environ.get("FORGE_NATIVE_WORKERS", "3"),
+        )
+        print(
+            f"Native execution plan: workers={workers}; {worker_reason}; "
+            f"strategy={selection.strategy}",
+            flush=True,
+        )
+        if workers > 1:
+            checks = [
+                replace(
+                    check,
+                    command=(
+                        _python(dev),
+                        "-m",
+                        "forge_dev_tools.native_parallel",
+                        str(workers),
+                        "--strategy",
+                        selection.strategy,
+                    ),
+                )
+                if check.name == "backend"
+                else check
+                for check in checks
+            ]
         results = CheckRunner(selection.strategy, output / "logs", env).run(
             checks, stopped
         )
@@ -301,6 +325,9 @@ def run_step(
             "docs_scope": docs_scope,
             "contract_scope": contract_scope,
             "native_scope": native_scope,
+            "native_execution_plan": {"workers": workers, "reason": worker_reason},
+            "source_feedback": fast_source,
+            "aggregate_tooling": aggregate_tooling,
             "extended_status": (
                 "pending" if native_scope == "primary" else "not_applicable"
             ),
@@ -328,9 +355,14 @@ def _checks(
     runtime_cache: Path,
     *,
     complete_docs: bool = True,
+    fast_source: bool = False,
+    aggregate_tooling: bool = True,
 ) -> list[Check]:
     host = sys.executable
-    python = _python(dev)
+    if fast_source and set(layers) & {"integration", "backend"}:
+        raise ValueError("Source feedback cannot run integration or native tests")
+    python = host if fast_source else _python(dev)
+    dev_needs = () if fast_source else ("dev_install",)
     tests = output / "tests"
     checks: list[Check] = []
     stop = ("-x",) if strategy == "fail-fast" else ()
@@ -391,7 +423,9 @@ def _checks(
         ("clean_env", "dev_install"),
         overlap=overlap_clean,
     )
-    if set(layers) & {"static", "unit", "integration", "backend"}:
+    if fast_source:
+        checks.append(Check("versions", "setup", (python, "-m", "pip", "freeze")))
+    elif set(layers) & {"static", "unit", "integration", "backend"}:
         checks.append(Check("dev_env", "setup", (host, "-m", "venv", str(dev))))
         if overlap_clean:
             checks.append(clean_env)
@@ -440,7 +474,7 @@ def _checks(
                         str(step / "src"),
                         *map(str, _tool_sources(root)),
                     ),
-                    ("dev_install",),
+                    dev_needs,
                 ),
                 Check(
                     "architecture",
@@ -454,6 +488,10 @@ def _checks(
                         f"--junitxml={tests / 'static.xml'}",
                     ),
                 ),
+            ]
+        )
+        if aggregate_tooling:
+            checks.append(
                 Check(
                     "tooling_tests",
                     "static",
@@ -466,9 +504,8 @@ def _checks(
                         f"--ignore={_api_test_path(root)}",
                         f"--junitxml={tests / 'tooling.xml'}",
                     ),
-                ),
-            ]
-        )
+                )
+            )
         checks.extend(_api_checks(root, step, tests, stop))
     if "static" in layers and (step / "composition.yml").is_file():
         checks.append(
@@ -502,7 +539,7 @@ def _checks(
                     f"--cov-report=xml:{tests / 'coverage.xml'}",
                     f"--junitxml={tests / 'unit.xml'}",
                 ),
-                ("dev_install",),
+                dev_needs,
             )
         )
     if "static" in layers and layered(step):
@@ -865,6 +902,15 @@ def _job_summary(summary: dict[str, Any]) -> None:
             lines.append(
                 f"Requested: {plan['requested']}; effective: {plan['effective']}; "
                 f"risk: {plan['escalation'] or plan['reason']}"
+            )
+        if step.get("source_feedback"):
+            lines.append("Source feedback uses the prepared tooling interpreter.")
+        if step.get("aggregate_tooling") is False:
+            lines.append("Aggregate tooling deferred; affected modules run independently.")
+        if execution := step.get("native_execution_plan"):
+            lines.append(
+                f"Native execution plan: {execution['workers']} workers; "
+                f"{execution['reason']}"
             )
         if batch := step.get("native_batch"):
             lines.extend(
