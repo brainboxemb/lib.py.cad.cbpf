@@ -639,6 +639,6 @@ def test_sheet_direct_sketch_patterns_keep_one_cut_receiver():
     assert steps[1].extrusion.sketch is sketch
     assert steps[1].command.operation == "cut"
     assert steps[1].command.all_profiles
-    assert steps[1].command.bind("Sheet", None).to_dict()["params"]["targets"] == [
-        "Sheet"
-    ]
+    bound = steps[1].command.bind("Sheet", None).bind_sketch(17, ())
+    assert bound.to_dict()["params"]["targets"] == ["Sheet"]
+    assert bound.to_dict()["params"]["profiles"] == "all"
