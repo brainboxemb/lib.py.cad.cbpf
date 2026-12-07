@@ -17,8 +17,8 @@ from cbpf import Anchor, TaperedBox model = TaperedBox(60, 40, 10, from_z=5, ins
 No named model parameters declared.
 Expected model setup (IR) { &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;left&#34;: { &#34;geometry&#34;: { &#34;direction&#34;: null, &#34;distance&#34;: 5, &#34;source&#34;: { &#34;entities&#34;: [ { &#34;length&#34;: 60, &#34;position&#34;: [ 0, 0 ], &#34;type&#34;: &#34;rectangle2d&#34;, &#34;width&#34;: 40 } ], &#34;name&#34;: &#34;DraftBox base&#34;, &#34;origin&#34;: [ 0, 0, 0 ], &#34;plane&#34;: &#34;XY&#34;, &#34;type&#34;: &#34;sketch&#34; }, &#34;type&#34;: &#34;extrude&#34; }, &#34;name&#34;: &#34;DraftBox&#34;, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;operation&#34;: &#34;join&#34;, &#34;right&#34;: { &#34;geometry&#34;: { &#34;direction&#34;: null, &#34;distance&#34;: 5, &#34;source&#34;: { &#34;entities&#34;: [ { &#34;length&#34;: 60, &#34;position&#34;: [ 0, 0 ], &#34;type&#34;: &#34;rectangle2d&#34;, &#34;width&#34;: 40 } ], &#34;name&#34;: &#34;DraftBox upper&#34;, &#34;plane&#34;: { &#34;name&#34;: &#34;top&#34;, &#34;owner&#34;: { &#34;geometry&#34;: { &#34;direction&#34;: null, &#34;distance&#34;: 5, &#34;source&#34;: { &#34;entities&#34;: [ { &#34;length&#34;: 60, &#34;position&#34;: [ 0, 0 ], &#34;type&#34;: &#34;rectangle2d&#34;, &#34;width&#34;: 40 } ], &#34;name&#34;: &#34;DraftBox base&#34;, &#34;origin&#34;: [ 0, 0, 0 ], &#34;plane&#34;: &#34;XY&#34;, &#34;type&#34;: &#34;sketch&#34; }, &#34;type&#34;: &#34;extrude&#34; }, &#34;name&#34;: &#34;DraftBox&#34;, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;type&#34;: &#34;datum&#34; }, &#34;type&#34;: &#34;sketch&#34; }, &#34;taper_deg&#34;: -45, &#34;type&#34;: &#34;extrude&#34; }, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;type&#34;: &#34;boolean&#34; }, &#34;name&#34;: &#34;DraftBox&#34;, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 Body Closed Volume (mm³) Bounds (mm) DraftBox true 21666.666666666664 Min: [-30,-20,0]
-Max: [30,20,10] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 30, 20, 10 ], &#34;minimum&#34;: [ -30, -20, 0 ], &#34;name&#34;: &#34;DraftBox&#34;, &#34;volume_mm3&#34;: 21666.666666666664 } ], &#34;execution_id&#34;: &#34;98e87847-0968-495c-9e43-a808e243435d&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0107 · passed
-Source revision: 0d4f69f234c97413fb460565e2986ff6d9c7cb69" /><link rel="canonical" href="https://brainboxemb.github.io/lib.py.cad.cbpf/examples/tapered-box/" itemprop="url" />
+Max: [30,20,10] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 30, 20, 10 ], &#34;minimum&#34;: [ -30, -20, 0 ], &#34;name&#34;: &#34;DraftBox&#34;, &#34;volume_mm3&#34;: 21666.666666666664 } ], &#34;execution_id&#34;: &#34;181e9443-3604-46d0-8662-d35c309ca582&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0121 · passed
+Source revision: eca2da5086faebd3f673f7f9fa9105c2e9893b32" /><link rel="canonical" href="https://brainboxemb.github.io/lib.py.cad.cbpf/examples/tapered-box/" itemprop="url" />
 
 <meta property="og:title" content="TaperedBox example">
 <meta
@@ -52,6 +52,10 @@ Source revision: 0d4f69f234c97413fb460565e2986ff6d9c7cb69" /><link rel="canonica
           
         
       
+    
+  
+    
+  
     
   
     
@@ -187,6 +191,32 @@ Source revision: 0d4f69f234c97413fb460565e2986ff6d9c7cb69" /><link rel="canonica
             
           
         
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
       
     
       
@@ -587,7 +617,7 @@ model = TaperedBox(60, 40, 10, from_z=5, inset=5, anchor=Anchor.BOTTOM, name=&#3
       &#34;volume_mm3&#34;: 21666.666666666664
     }
   ],
-  &#34;execution_id&#34;: &#34;98e87847-0968-495c-9e43-a808e243435d&#34;,
+  &#34;execution_id&#34;: &#34;181e9443-3604-46d0-8662-d35c309ca582&#34;,
   &#34;result&#34;: &#34;passed&#34;
 }
     
@@ -597,8 +627,8 @@ model = TaperedBox(60, 40, 10, from_z=5, inset=5, anchor=Anchor.BOTTOM, name=&#3
     Execution evidenceGeometry verificationIRNative modelNative session trace
   
   Qualification context
-  step0107 · passed
-  Source revision: 0d4f69f234c97413fb460565e2986ff6d9c7cb69
+  step0121 · passed
+  Source revision: eca2da5086faebd3f673f7f9fa9105c2e9893b32
   
 
     
@@ -622,8 +652,8 @@ from cbpf import Anchor, TaperedBox model = TaperedBox(60, 40, 10, from_z=5, ins
 No named model parameters declared.
 Expected model setup (IR) { &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;left&#34;: { &#34;geometry&#34;: { &#34;direction&#34;: null, &#34;distance&#34;: 5, &#34;source&#34;: { &#34;entities&#34;: [ { &#34;length&#34;: 60, &#34;position&#34;: [ 0, 0 ], &#34;type&#34;: &#34;rectangle2d&#34;, &#34;width&#34;: 40 } ], &#34;name&#34;: &#34;DraftBox base&#34;, &#34;origin&#34;: [ 0, 0, 0 ], &#34;plane&#34;: &#34;XY&#34;, &#34;type&#34;: &#34;sketch&#34; }, &#34;type&#34;: &#34;extrude&#34; }, &#34;name&#34;: &#34;DraftBox&#34;, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;operation&#34;: &#34;join&#34;, &#34;right&#34;: { &#34;geometry&#34;: { &#34;direction&#34;: null, &#34;distance&#34;: 5, &#34;source&#34;: { &#34;entities&#34;: [ { &#34;length&#34;: 60, &#34;position&#34;: [ 0, 0 ], &#34;type&#34;: &#34;rectangle2d&#34;, &#34;width&#34;: 40 } ], &#34;name&#34;: &#34;DraftBox upper&#34;, &#34;plane&#34;: { &#34;name&#34;: &#34;top&#34;, &#34;owner&#34;: { &#34;geometry&#34;: { &#34;direction&#34;: null, &#34;distance&#34;: 5, &#34;source&#34;: { &#34;entities&#34;: [ { &#34;length&#34;: 60, &#34;position&#34;: [ 0, 0 ], &#34;type&#34;: &#34;rectangle2d&#34;, &#34;width&#34;: 40 } ], &#34;name&#34;: &#34;DraftBox base&#34;, &#34;origin&#34;: [ 0, 0, 0 ], &#34;plane&#34;: &#34;XY&#34;, &#34;type&#34;: &#34;sketch&#34; }, &#34;type&#34;: &#34;extrude&#34; }, &#34;name&#34;: &#34;DraftBox&#34;, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;type&#34;: &#34;datum&#34; }, &#34;type&#34;: &#34;sketch&#34; }, &#34;taper_deg&#34;: -45, &#34;type&#34;: &#34;extrude&#34; }, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;type&#34;: &#34;boolean&#34; }, &#34;name&#34;: &#34;DraftBox&#34;, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 Body Closed Volume (mm³) Bounds (mm) DraftBox true 21666.666666666664 Min: [-30,-20,0]
-Max: [30,20,10] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 30, 20, 10 ], &#34;minimum&#34;: [ -30, -20, 0 ], &#34;name&#34;: &#34;DraftBox&#34;, &#34;volume_mm3&#34;: 21666.666666666664 } ], &#34;execution_id&#34;: &#34;98e87847-0968-495c-9e43-a808e243435d&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0107 · passed
-Source revision: 0d4f69f234c97413fb460565e2986ff6d9c7cb69">
+Max: [30,20,10] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 30, 20, 10 ], &#34;minimum&#34;: [ -30, -20, 0 ], &#34;name&#34;: &#34;DraftBox&#34;, &#34;volume_mm3&#34;: 21666.666666666664 } ], &#34;execution_id&#34;: &#34;181e9443-3604-46d0-8662-d35c309ca582&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0121 · passed
+Source revision: eca2da5086faebd3f673f7f9fa9105c2e9893b32">
 	<meta itemprop="wordCount" content="902">
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="TaperedBox example">
@@ -635,8 +665,8 @@ from cbpf import Anchor, TaperedBox model = TaperedBox(60, 40, 10, from_z=5, ins
 No named model parameters declared.
 Expected model setup (IR) { &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;left&#34;: { &#34;geometry&#34;: { &#34;direction&#34;: null, &#34;distance&#34;: 5, &#34;source&#34;: { &#34;entities&#34;: [ { &#34;length&#34;: 60, &#34;position&#34;: [ 0, 0 ], &#34;type&#34;: &#34;rectangle2d&#34;, &#34;width&#34;: 40 } ], &#34;name&#34;: &#34;DraftBox base&#34;, &#34;origin&#34;: [ 0, 0, 0 ], &#34;plane&#34;: &#34;XY&#34;, &#34;type&#34;: &#34;sketch&#34; }, &#34;type&#34;: &#34;extrude&#34; }, &#34;name&#34;: &#34;DraftBox&#34;, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;operation&#34;: &#34;join&#34;, &#34;right&#34;: { &#34;geometry&#34;: { &#34;direction&#34;: null, &#34;distance&#34;: 5, &#34;source&#34;: { &#34;entities&#34;: [ { &#34;length&#34;: 60, &#34;position&#34;: [ 0, 0 ], &#34;type&#34;: &#34;rectangle2d&#34;, &#34;width&#34;: 40 } ], &#34;name&#34;: &#34;DraftBox upper&#34;, &#34;plane&#34;: { &#34;name&#34;: &#34;top&#34;, &#34;owner&#34;: { &#34;geometry&#34;: { &#34;direction&#34;: null, &#34;distance&#34;: 5, &#34;source&#34;: { &#34;entities&#34;: [ { &#34;length&#34;: 60, &#34;position&#34;: [ 0, 0 ], &#34;type&#34;: &#34;rectangle2d&#34;, &#34;width&#34;: 40 } ], &#34;name&#34;: &#34;DraftBox base&#34;, &#34;origin&#34;: [ 0, 0, 0 ], &#34;plane&#34;: &#34;XY&#34;, &#34;type&#34;: &#34;sketch&#34; }, &#34;type&#34;: &#34;extrude&#34; }, &#34;name&#34;: &#34;DraftBox&#34;, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;type&#34;: &#34;datum&#34; }, &#34;type&#34;: &#34;sketch&#34; }, &#34;taper_deg&#34;: -45, &#34;type&#34;: &#34;extrude&#34; }, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;type&#34;: &#34;boolean&#34; }, &#34;name&#34;: &#34;DraftBox&#34;, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 Body Closed Volume (mm³) Bounds (mm) DraftBox true 21666.666666666664 Min: [-30,-20,0]
-Max: [30,20,10] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 30, 20, 10 ], &#34;minimum&#34;: [ -30, -20, 0 ], &#34;name&#34;: &#34;DraftBox&#34;, &#34;volume_mm3&#34;: 21666.666666666664 } ], &#34;execution_id&#34;: &#34;98e87847-0968-495c-9e43-a808e243435d&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0107 · passed
-Source revision: 0d4f69f234c97413fb460565e2986ff6d9c7cb69">
+Max: [30,20,10] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 30, 20, 10 ], &#34;minimum&#34;: [ -30, -20, 0 ], &#34;name&#34;: &#34;DraftBox&#34;, &#34;volume_mm3&#34;: 21666.666666666664 } ], &#34;execution_id&#34;: &#34;181e9443-3604-46d0-8662-d35c309ca582&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0121 · passed
+Source revision: eca2da5086faebd3f673f7f9fa9105c2e9893b32">
 
     <link rel="preload" href="/lib.py.cad.cbpf/css/compiled/main.min.8a1acb7f3020d9db688a73bbffb16d15b8a7a2187a07afac9e748341bf684528.css" as="style" integrity="sha256-ihrLfzAg2dtoinO7/7FtFbinohh6B6&#43;snnSDQb9oRSg=" />
     <link href="/lib.py.cad.cbpf/css/compiled/main.min.8a1acb7f3020d9db688a73bbffb16d15b8a7a2187a07afac9e748341bf684528.css" rel="stylesheet" integrity="sha256-ihrLfzAg2dtoinO7/7FtFbinohh6B6&#43;snnSDQb9oRSg=" />
@@ -796,6 +826,16 @@ Source revision: 0d4f69f234c97413fb460565e2986ff6d9c7cb69">
       
     >
       <span class="hx:min-w-0 [word-break:break-word]">Anchor</span>
+    </a>
+  </div>
+              
+            </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/lib.py.cad.cbpf/api/geometry/anchorframe/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">AnchorFrame</span>
     </a>
   </div>
               
@@ -1145,7 +1185,7 @@ Source revision: 0d4f69f234c97413fb460565e2986ff6d9c7cb69">
   <h2>Model</h2>
   
     <figure class="forge-example-preview">
-      <a href="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/22d565d1acabcf4912c9486ca5a89f9daee0469f/step0107/examples/tapered_box/preview.png"><img src="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/22d565d1acabcf4912c9486ca5a89f9daee0469f/step0107/examples/tapered_box/preview.png" alt="Native preview of TaperedBox example" loading="lazy"></a>
+      <a href="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/a3963726fae7c80777e016863be3df2d57b9b581/step0121/examples/tapered_box/preview.png"><img src="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/a3963726fae7c80777e016863be3df2d57b9b581/step0121/examples/tapered_box/preview.png" alt="Native preview of TaperedBox example" loading="lazy"></a>
       <figcaption>Published native model preview</figcaption>
     </figure>
   
@@ -1163,6 +1203,10 @@ Source revision: 0d4f69f234c97413fb460565e2986ff6d9c7cb69">
           
         
       
+    
+  
+    
+  
     
   
     
@@ -1298,6 +1342,32 @@ Source revision: 0d4f69f234c97413fb460565e2986ff6d9c7cb69">
             
           
         
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
       
     
       
@@ -1518,7 +1588,7 @@ Source revision: 0d4f69f234c97413fb460565e2986ff6d9c7cb69">
     
   
   <h2>Model source</h2>
-  <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/0d4f69f234c97413fb460565e2986ff6d9c7cb69/examples/tapered_box/model.py"><code>examples/tapered_box/model.py</code></a></p>
+  <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/eca2da5086faebd3f673f7f9fa9105c2e9893b32/examples/tapered_box/model.py"><code>examples/tapered_box/model.py</code></a></p>
   <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">cbpf</span> <span class="kn">import</span> <span class="n">Anchor</span><span class="p">,</span> <span class="n">TaperedBox</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="n">model</span> <span class="o">=</span> <span class="n">TaperedBox</span><span class="p">(</span><span class="mi">60</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="n">from_z</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span> <span class="n">inset</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span> <span class="n">anchor</span><span class="o">=</span><span class="n">Anchor</span><span class="o">.</span><span class="n">BOTTOM</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">&#34;DraftBox&#34;</span><span class="p">)</span>
@@ -1698,18 +1768,18 @@ Source revision: 0d4f69f234c97413fb460565e2986ff6d9c7cb69">
       "volume_mm3": 21666.666666666664
     }
   ],
-  "execution_id": "98e87847-0968-495c-9e43-a808e243435d",
+  "execution_id": "181e9443-3604-46d0-8662-d35c309ca582",
   "result": "passed"
 }</pre>
     </details>
   
   <h2>Published files</h2>
   
-    <ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/22d565d1acabcf4912c9486ca5a89f9daee0469f/step0107/examples/tapered_box/execution.json">Execution evidence</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/22d565d1acabcf4912c9486ca5a89f9daee0469f/step0107/examples/tapered_box/verification.json">Geometry verification</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/22d565d1acabcf4912c9486ca5a89f9daee0469f/step0107/examples/tapered_box/ir.json">IR</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/22d565d1acabcf4912c9486ca5a89f9daee0469f/step0107/examples/tapered_box/model.sc">Native model</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/22d565d1acabcf4912c9486ca5a89f9daee0469f/step0107/examples/tapered_box/session.json">Native session trace</a></li></ul>
+    <ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a3963726fae7c80777e016863be3df2d57b9b581/step0121/examples/tapered_box/execution.json">Execution evidence</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a3963726fae7c80777e016863be3df2d57b9b581/step0121/examples/tapered_box/verification.json">Geometry verification</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a3963726fae7c80777e016863be3df2d57b9b581/step0121/examples/tapered_box/ir.json">IR</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a3963726fae7c80777e016863be3df2d57b9b581/step0121/examples/tapered_box/model.sc">Native model</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a3963726fae7c80777e016863be3df2d57b9b581/step0121/examples/tapered_box/session.json">Native session trace</a></li></ul>
   
   <h2>Qualification context</h2>
-  <p>step0107 · passed</p>
-  <p>Source revision: <code>0d4f69f234c97413fb460565e2986ff6d9c7cb69</code></p>
+  <p>step0121 · passed</p>
+  <p>Source revision: <code>eca2da5086faebd3f673f7f9fa9105c2e9893b32</code></p>
   
 </section>
 
@@ -1754,6 +1824,14 @@ Source revision: 0d4f69f234c97413fb460565e2986ff6d9c7cb69">
             <ul><li>One closed body, two native extrusions, exact independent bounds, volume and top area after edits.</li></ul>
             <h3>Linked specifications and requirements</h3>
             
+            
+              
+            
+              
+            
+              
+            
+              
             
               
             
@@ -1872,22 +1950,54 @@ Source revision: 0d4f69f234c97413fb460565e2986ff6d9c7cb69">
             
               
             
-            
-            
-              
-                
-              
-                
-              
-                
-              
-                
-              
-                
               
             
               
+            
+              
+            
+              
+            
+              
+            
+              
+            
+              
+            
+              
+            
+              
+            
+            
+            
+              
                 
+              
+                
+              
+                
+              
+                
+              
+                
+              
+            
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+            
               
                 
               
@@ -1937,19 +2047,7 @@ Source revision: 0d4f69f234c97413fb460565e2986ff6d9c7cb69">
               
                 
               
-                
-              
-                
-              
             
-              
-                
-              
-                
-              
-                
-              
-                
               
                 
               
@@ -1970,62 +2068,6 @@ Source revision: 0d4f69f234c97413fb460565e2986ff6d9c7cb69">
                 
               
                 
-              
-            
-              
-                
-              
-                
-              
-                
-              
-                
-              
-                
-              
-                
-              
-                
-              
-            
-              
-                
-              
-                
-              
-                
-              
-                
-              
-                
-              
-                
-              
-            
-              
-                
-              
-                
-              
-                
-              
-                
-              
-                
-              
-                
-              
-                
-              
-            
-              
-                
-              
-                
-              
-                
-              
-            
               
                 
               
@@ -2056,6 +2098,56 @@ Source revision: 0d4f69f234c97413fb460565e2986ff6d9c7cb69">
                 
               
                 
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+            
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+            
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+            
               
                 
               
@@ -2099,6 +2191,44 @@ Source revision: 0d4f69f234c97413fb460565e2986ff6d9c7cb69">
               
                 
               
+                
+              
+            
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+            
+              
+                
+              
+                
+              
+                
+              
+                
+              
+            
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
             
               
                 
@@ -2134,6 +2264,8 @@ Source revision: 0d4f69f234c97413fb460565e2986ff6d9c7cb69">
                 
               
             
+              
+                
               
                 
               
@@ -2148,15 +2280,15 @@ Source revision: 0d4f69f234c97413fb460565e2986ff6d9c7cb69">
             
             <p>Direct verification targets: SPEC-TAPERED-BOX, BKS-SC-TAPERED-BOX</p>
             
-              <p>Parent requirements (refines): <a href="#example-req-002" data-forge-record-link>REQ-002</a> <a href="#example-req-010" data-forge-record-link>REQ-010</a> <a href="#example-req-014" data-forge-record-link>REQ-014</a> . These are traceability links, not claims of complete requirement satisfaction. <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/0d4f69f234c97413fb460565e2986ff6d9c7cb69/docs/dhf/requirements/README.md">Read the pinned requirement definitions</a>.</p>
+              <p>Parent requirements (refines): <a href="#example-req-002" data-forge-record-link>REQ-002</a> <a href="#example-req-010" data-forge-record-link>REQ-010</a> <a href="#example-req-014" data-forge-record-link>REQ-014</a> . These are traceability links, not claims of complete requirement satisfaction. <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/eca2da5086faebd3f673f7f9fa9105c2e9893b32/docs/dhf/requirements/README.md">Read the pinned requirement definitions</a>.</p>
             
             <h3>Observed cases for this example</h3>
             
               
-                <p><code>TEST-TAPERED-BOX-EXAMPLE</code> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/0d4f69f234c97413fb460565e2986ff6d9c7cb69/tests/integration/forge/test_tapered_extrude_native.py#L158">Test source</a></p>
-                <code>tests/integration/forge/test_tapered_extrude_native.py::test_tapered_box_documented_example</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/22d565d1acabcf4912c9486ca5a89f9daee0469f/step0107/native-workers/worker-1/tests/backend.xml">Report</a>
+                <p><code>TEST-TAPERED-BOX-EXAMPLE</code> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/eca2da5086faebd3f673f7f9fa9105c2e9893b32/tests/integration/forge/test_tapered_extrude_native.py#L158">Test source</a></p>
+                <code>tests/integration/forge/test_tapered_extrude_native.py::test_tapered_box_documented_example</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a3963726fae7c80777e016863be3df2d57b9b581/step0121/native-workers/worker-1/tests/backend.xml">Report</a>
 
- · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/22d565d1acabcf4912c9486ca5a89f9daee0469f/step0107/examples/tapered_box/session.json">Wire trace</a>
+ · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a3963726fae7c80777e016863be3df2d57b9b581/step0121/examples/tapered_box/session.json">Wire trace</a>
 
 
               
@@ -2169,6 +2301,14 @@ Source revision: 0d4f69f234c97413fb460565e2986ff6d9c7cb69">
   
   
     <h2>Linked specifications</h2>
+    
+      
+    
+      
+    
+      
+    
+      
     
       
     
@@ -2290,6 +2430,24 @@ Source revision: 0d4f69f234c97413fb460565e2986ff6d9c7cb69">
     
       
     
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
     
       
         
@@ -2305,6 +2463,20 @@ Source revision: 0d4f69f234c97413fb460565e2986ff6d9c7cb69">
     
       
         
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
       
         
       
@@ -2362,19 +2534,7 @@ Source revision: 0d4f69f234c97413fb460565e2986ff6d9c7cb69">
       
         
       
-        
-      
-        
-      
     
-      
-        
-      
-        
-      
-        
-      
-        
       
         
       
@@ -2395,62 +2555,6 @@ Source revision: 0d4f69f234c97413fb460565e2986ff6d9c7cb69">
         
       
         
-      
-    
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-    
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-    
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-    
-      
-        
-      
-        
-      
-        
-      
-    
       
         
       
@@ -2481,6 +2585,56 @@ Source revision: 0d4f69f234c97413fb460565e2986ff6d9c7cb69">
         
       
         
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
       
         
       
@@ -2524,6 +2678,44 @@ Source revision: 0d4f69f234c97413fb460565e2986ff6d9c7cb69">
       
         
       
+        
+      
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
     
       
         
@@ -2559,6 +2751,8 @@ Source revision: 0d4f69f234c97413fb460565e2986ff6d9c7cb69">
         
       
     
+      
+        
       
         
       
@@ -2583,7 +2777,7 @@ Source revision: 0d4f69f234c97413fb460565e2986ff6d9c7cb69">
           <h3>Acceptance criterion</h3>
           <p>Assert typed representation of centered box dimensions; no engine/backend imports.</p>
         
-        <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/0d4f69f234c97413fb460565e2986ff6d9c7cb69/docs/dhf/requirements/README.md">Pinned requirements source</a></p>
+        <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/eca2da5086faebd3f673f7f9fa9105c2e9893b32/docs/dhf/requirements/README.md">Pinned requirements source</a></p>
       </details>
     
       
@@ -2595,7 +2789,7 @@ Source revision: 0d4f69f234c97413fb460565e2986ff6d9c7cb69">
           <h3>Acceptance criterion</h3>
           <p>Verify relative translation intent and actual geometry; Box defaults to centered XYZ.</p>
         
-        <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/0d4f69f234c97413fb460565e2986ff6d9c7cb69/docs/dhf/requirements/README.md">Pinned requirements source</a></p>
+        <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/eca2da5086faebd3f673f7f9fa9105c2e9893b32/docs/dhf/requirements/README.md">Pinned requirements source</a></p>
       </details>
     
       
@@ -2607,7 +2801,7 @@ Source revision: 0d4f69f234c97413fb460565e2986ff6d9c7cb69">
           <h3>Acceptance criterion</h3>
           <p>Preserve ordered model intent and distinguish feature identity from backend handles.</p>
         
-        <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/0d4f69f234c97413fb460565e2986ff6d9c7cb69/docs/dhf/requirements/README.md">Pinned requirements source</a></p>
+        <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/eca2da5086faebd3f673f7f9fa9105c2e9893b32/docs/dhf/requirements/README.md">Pinned requirements source</a></p>
       </details>
     
   
@@ -2730,7 +2924,7 @@ Source revision: 0d4f69f234c97413fb460565e2986ff6d9c7cb69">
     </div>
   </dialog>
     <script defer src="/lib.py.cad.cbpf/js/main.min.40434b07eab5db30ae4e4949dcb5d12798407999e73cb86ef67c2f4ce4849a2e.js" integrity="sha256-QENLB&#43;q12zCuTklJ3LXRJ5hAeZnnPLhu9nwvTOSEmi4="></script>
-<script defer src="/lib.py.cad.cbpf/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/en.search.min.33f777078c355736302694f616f8f6151334debf4f1331e88b832999e6e2da92.js" integrity="sha256-M/d3B4w1VzYwJpT2Fvj2FRM03r9PEzHoi4Mpmebi2pI="></script>
+<script defer src="/lib.py.cad.cbpf/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/en.search.min.0ad6232551edfb29048ceb26d4cf4c12dd5254c6b3f2514cf10f8c9ec09de847.js" integrity="sha256-CtYjJVHt&#43;ykEjOsm1M9MEt1SVMaz8lFM8Q&#43;MnsCd6Ec="></script>
     <script defer src="/lib.py.cad.cbpf/en.search-dialog.min.fda123910557b5b3a328696105af51f85abc3cfc6784387c49b11b5b857b256f.js" integrity="sha256-/aEjkQVXtbOjKGlhBa9R&#43;Fq8PPxnhDh8SbEbW4V7JW8="></script>
   </body>
 </html>

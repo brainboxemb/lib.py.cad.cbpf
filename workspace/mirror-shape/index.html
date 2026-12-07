@@ -10,15 +10,15 @@
 <link fetchpriority="low" href="/lib.py.cad.cbpf/site.webmanifest" rel="manifest" />
 <title>Mirror an asymmetric body – CBPF</title>
   <meta name="description" content="Workspace index · Open normal example page
-Example Cone Mixed diameter and radius frustum Arbitrary direction Diagonal cylinder Negative direction Cylinder by radius Scaled vector Cylinder X Cylinder Y Cylinder Z Moved sphere Simple box Sphere Sphere by diameter TaperedBox example Torus OvalTube example RectTube example Tube example SlotArcCenter2D cut in plate SlotArcThreePoint2D cut in plate SlotCenterPoint2D cut in plate SlotCenterToCenter2D cut in plate Ellipse2D SlotOverall2D cut in plate Connected profile Connected profile profile_grid_exclude profile_grid_select RegularPolygon2D Individual native corner radii RoundedRectangle2D Plate sketch with radius and diameter circles Raised editable text Independent named copy Asymmetric chamfer Vertical edges extrude_cut extrude_intersection extrude_interval extrude_negative extrude_positive extrude_symmetric extrude_tube extrude_union extrude_xz Countersink on negative extrusion bottom Native planar face selection Face-attached through cut Hole rim Top face edges Vertical edges Copy, rotate and place a hole composition hole_counterbore hole_countersink hole_simple hole_threaded Circular frustum Named polygon Material and independent appearance Entire rectangle without a hole Only the circular disk Plate with a hole Turned cylinder Open tray composite intersect containing intersect curved intersect cut Cut 2D Face hole intersect Intersect 2D Stack two boxes moved cut nested cut Overlapping boxes round boss round through hole Chain three boxes unchanged cut Union 2D Direct consumer Plate Independent rounded contours Mirror an asymmetric body circular pattern Legacy named cut pattern linear pattern Closed contour pattern rectangular pattern Create an associative circular sketch pattern. Linear holes Mirror sketch curves with native symmetry constraints. Create an associative rectangular sketch pattern. Dimensioned constant in native pattern count and spacing Editable centered box Native mathematical dependencies Editable path width and corner radius Function-based editable plate Editable polygon width and corner radius Static assembly context Static assembly decorator Component context Component decorator Editable class-based plate Component material and appearance Linked component copy Ordered occurrence placement Absolute box Absolute placement of a right-nested union Absolute sphere with explicit anchor align top Box with corner origin Horizontal cylinder resting on Z zero Explicit oblique sketch frame Move a box Move, cut, then move again Move a composite Boolean tool Move the result of a nested union Editable plate with movable hole Parametric bottom anchor (consumer regression) Rotate the same body using axis and angle Rotate an asymmetric body Plate sketch Nested assembly placement Attached cutter Side attachment Top attachment of an oriented cylinder Nested named components on center on side on top Size table Configured child definition Editable sheet blank Contour flange Edge flange Native fold Hem Path flange Perforate Open Primary record Model and source Model Published native model preview Design information Authored API example description (exact same model source):
+Example Cone Mixed diameter and radius frustum Arbitrary direction Diagonal cylinder Negative direction Cylinder by radius Scaled vector Cylinder X Cylinder Y Cylinder Z Moved sphere Simple box Sphere Sphere by diameter TaperedBox example Torus OvalTube example RectTube example Tube example SlotArcCenter2D cut in plate SlotArcThreePoint2D cut in plate SlotCenterPoint2D cut in plate SlotCenterToCenter2D cut in plate Ellipse2D SlotOverall2D cut in plate Connected profile Connected profile profile_grid_exclude profile_grid_select RegularPolygon2D Individual native corner radii RoundedRectangle2D Plate sketch with radius and diameter circles Raised editable text Independent named copy Asymmetric chamfer Vertical edges extrude_cut extrude_intersection extrude_interval extrude_negative extrude_positive extrude_symmetric extrude_tube extrude_union extrude_xz Countersink on negative extrusion bottom Native planar face selection Face-attached through cut Hole rim Top face edges Vertical edges Copy, rotate and place a hole composition hole_counterbore hole_countersink hole_simple hole_threaded Circular frustum Named polygon Material and independent appearance Entire rectangle without a hole Only the circular disk Plate with a hole Turned cylinder Open tray composite intersect containing intersect curved intersect cut Cut 2D Face hole intersect Intersect 2D Stack two boxes moved cut nested cut Overlapping boxes round boss round through hole Chain three boxes unchanged cut Union 2D Direct consumer Plate Independent rounded contours Mirror an asymmetric body circular pattern Legacy named cut pattern linear pattern Closed contour pattern rectangular pattern Create an associative circular sketch pattern. Linear holes Mirror sketch curves with native symmetry constraints. Create an associative rectangular sketch pattern. Dimensioned constant in native pattern count and spacing Post-construction length Post-construction length Editable centered box Native mathematical dependencies Editable path width and corner radius Function-based editable plate Editable polygon width and corner radius Static assembly context Static assembly decorator Component context Component decorator Editable class-based plate Component material and appearance Native Hinge Linked native Hinge Linked component copy Ordered occurrence placement Absolute box Absolute placement of a right-nested union Absolute sphere with explicit anchor align top Box with corner origin Horizontal cylinder resting on Z zero Explicit oblique sketch frame Move a box Move, cut, then move again Move a composite Boolean tool Move the result of a nested union Editable plate with movable hole Parametric bottom anchor (consumer regression) Rotate the same body using axis and angle Rotate an asymmetric body Plate sketch Nested assembly placement Attached cutter Side attachment Top attachment of an oriented cylinder Nested named components on center on side on top Size table Configured child definition Optional native cut Editable sheet blank Contour flange Edge flange Native fold Hem Path flange Perforate Technical plate drawing Open Primary record Model and source Model Published native model preview Design information Authored API example description (exact same model source):
 Reflect an asymmetric shape across YZ.
 Model source examples/mirror_shape/model.py
 from cbpf import Box, Cylinder, Plane model = (Box(60, 40, 10) - Cylinder(d=8, h=20).move(x=15, y=8)).mirror(Plane.YZ) Model parameters Declared parameters from the expected model IR; not measured backend values.
 No named model parameters declared.
 Expected model setup (IR) { &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;plane&#34;: &#34;YZ&#34;, &#34;source&#34;: { &#34;geometry&#34;: { &#34;left&#34;: { &#34;geometry&#34;: { &#34;height&#34;: 10, &#34;length&#34;: 60, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: 40 }, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;operation&#34;: &#34;cut&#34;, &#34;right&#34;: { &#34;geometry&#34;: { &#34;axis&#34;: &#34;Z&#34;, &#34;diameter&#34;: 8, &#34;height&#34;: 20, &#34;type&#34;: &#34;cylinder&#34; }, &#34;position&#34;: [ 15, 8, 0 ] }, &#34;type&#34;: &#34;boolean&#34; }, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;type&#34;: &#34;body_mirror&#34; }, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 Body Closed Volume (mm³) Bounds (mm) Box (2) true 23497.34517542563 Min: [-30,-20,-5]
-Max: [30,20,5] Complete published geometry report { &#34;checks&#34;: { &#34;body_count&#34;: true, &#34;closed&#34;: true, &#34;created_identity&#34;: true, &#34;maximum&#34;: true, &#34;minimum&#34;: true, &#34;volume_mm3&#34;: true }, &#34;execution_id&#34;: &#34;a8b57b80-4e74-4bdd-bd57-469b3d0676a7&#34;, &#34;expected&#34;: { &#34;body_count&#34;: 1, &#34;closed&#34;: true, &#34;maximum&#34;: [ 30, 20, 5 ], &#34;minimum&#34;: [ -30, -20, -5 ], &#34;volume_mm3&#34;: 23497.345175425635 }, &#34;observed&#34;: { &#34;body_count&#34;: 1, &#34;closed&#34;: true, &#34;maximum&#34;: [ 30, 20, 5 ], &#34;minimum&#34;: [ -30, -20, -5 ], &#34;name&#34;: &#34;Box (2)&#34;, &#34;volume_mm3&#34;: 23497.34517542563 }, &#34;result&#34;: &#34;passed&#34;, &#34;tolerances&#34;: { &#34;coordinates_mm&#34;: 0.000001, &#34;volume_mm3&#34;: 0.00001 } } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0107 · passed
-Source revision: 0d4f69f234c97413fb460565e2986ff6d9c7cb69
+Max: [30,20,5] Complete published geometry report { &#34;checks&#34;: { &#34;body_count&#34;: true, &#34;closed&#34;: true, &#34;created_identity&#34;: true, &#34;maximum&#34;: true, &#34;minimum&#34;: true, &#34;volume_mm3&#34;: true }, &#34;execution_id&#34;: &#34;5c944923-5076-40c5-948b-581ee74f49c3&#34;, &#34;expected&#34;: { &#34;body_count&#34;: 1, &#34;closed&#34;: true, &#34;maximum&#34;: [ 30, 20, 5 ], &#34;minimum&#34;: [ -30, -20, -5 ], &#34;volume_mm3&#34;: 23497.345175425635 }, &#34;observed&#34;: { &#34;body_count&#34;: 1, &#34;closed&#34;: true, &#34;maximum&#34;: [ 30, 20, 5 ], &#34;minimum&#34;: [ -30, -20, -5 ], &#34;name&#34;: &#34;Box (2)&#34;, &#34;volume_mm3&#34;: 23497.34517542563 }, &#34;result&#34;: &#34;passed&#34;, &#34;tolerances&#34;: { &#34;coordinates_mm&#34;: 0.000001, &#34;volume_mm3&#34;: 0.00001 } } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0121 · passed
+Source revision: eca2da5086faebd3f673f7f9fa9105c2e9893b32
 Related record Overview API Reference mirror Reflect a shape across a named plane.
 shape.mirror(plane)
 Reflect one body across a plane through its owning component&#39;s origin. The source remains in native feature history but not in final geometry. Component and occurrence placements are not reflected. Parameters plane · Plane Owner-local reflection plane. Full API Reference
@@ -231,7 +231,17 @@ Pinned requirements source" /><link rel="canonical" href="https://brainboxemb.gi
             
           
             
+          
+            
+          
+            
+          
+            
+          
+            
               Moved sphere
+            
+          
             
           
             
@@ -350,6 +360,8 @@ Pinned requirements source" /><link rel="canonical" href="https://brainboxemb.gi
           
             
               TaperedBox example
+            
+          
             
           
             
@@ -559,6 +571,16 @@ Pinned requirements source" /><link rel="canonical" href="https://brainboxemb.gi
             
           
             
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
               SlotOverall2D cut in plate
             
           
@@ -666,6 +688,8 @@ Pinned requirements source" /><link rel="canonical" href="https://brainboxemb.gi
           
             
               Plate sketch with radius and diameter circles
+            
+          
             
           
             
@@ -853,6 +877,10 @@ Pinned requirements source" /><link rel="canonical" href="https://brainboxemb.gi
             
           
             
+          
+            
+          
+            
               Copy, rotate and place a hole composition
             
           
@@ -884,6 +912,12 @@ Pinned requirements source" /><link rel="canonical" href="https://brainboxemb.gi
           
             
               Circular frustum
+            
+          
+            
+          
+            
+          
             
           
             
@@ -1004,6 +1038,8 @@ Pinned requirements source" /><link rel="canonical" href="https://brainboxemb.gi
           
             
               Open tray
+            
+          
             
           
             
@@ -1181,6 +1217,10 @@ Pinned requirements source" /><link rel="canonical" href="https://brainboxemb.gi
             
           
             
+          
+            
+          
+            
               Face hole
             
           
@@ -1213,6 +1253,10 @@ Pinned requirements source" /><link rel="canonical" href="https://brainboxemb.gi
             
           
             
+          
+            
+          
+            
               moved cut
             
           
@@ -1224,6 +1268,8 @@ Pinned requirements source" /><link rel="canonical" href="https://brainboxemb.gi
           
             
               nested cut
+            
+          
             
           
             
@@ -1288,6 +1334,8 @@ Pinned requirements source" /><link rel="canonical" href="https://brainboxemb.gi
           
             
               round through hole
+            
+          
             
           
             
@@ -1511,7 +1559,17 @@ Pinned requirements source" /><link rel="canonical" href="https://brainboxemb.gi
             
           
             
+          
+            
+          
+            
               Mirror an asymmetric body
+            
+          
+            
+          
+            
+          
             
           
             
@@ -1642,6 +1700,8 @@ Pinned requirements source" /><link rel="canonical" href="https://brainboxemb.gi
           
             
               Create an associative rectangular sketch pattern.
+            
+          
             
           
             
@@ -1825,6 +1885,20 @@ Pinned requirements source" /><link rel="canonical" href="https://brainboxemb.gi
             
           
             
+              Post-construction length
+            
+          
+            
+              Post-construction length
+            
+          
+            
+          
+            
+          
+            
+          
+            
           
             
           
@@ -1868,6 +1942,8 @@ Pinned requirements source" /><link rel="canonical" href="https://brainboxemb.gi
           
             
               Editable polygon width and corner radius
+            
+          
             
           
             
@@ -2105,6 +2181,14 @@ Pinned requirements source" /><link rel="canonical" href="https://brainboxemb.gi
             
           
             
+              Native Hinge
+            
+          
+            
+              Linked native Hinge
+            
+          
+            
           
             
           
@@ -2147,7 +2231,15 @@ Pinned requirements source" /><link rel="canonical" href="https://brainboxemb.gi
             
           
             
+          
+            
+          
+            
               Ordered occurrence placement
+            
+          
+            
+          
             
           
             
@@ -2433,6 +2525,14 @@ Pinned requirements source" /><link rel="canonical" href="https://brainboxemb.gi
             
           
             
+          
+            
+          
+            
+          
+            
+          
+            
               Move a box
             
           
@@ -2448,6 +2548,8 @@ Pinned requirements source" /><link rel="canonical" href="https://brainboxemb.gi
           
             
               Move the result of a nested union
+            
+          
             
           
             
@@ -2562,6 +2664,8 @@ Pinned requirements source" /><link rel="canonical" href="https://brainboxemb.gi
           
             
               Plate sketch
+            
+          
             
           
             
@@ -2757,6 +2861,14 @@ Pinned requirements source" /><link rel="canonical" href="https://brainboxemb.gi
             
           
             
+          
+            
+          
+            
+          
+            
+          
+            
               Nested named components
             
           
@@ -2774,6 +2886,10 @@ Pinned requirements source" /><link rel="canonical" href="https://brainboxemb.gi
           
             
               on top
+            
+          
+            
+          
             
           
             
@@ -3075,6 +3191,20 @@ Pinned requirements source" /><link rel="canonical" href="https://brainboxemb.gi
             
           
             
+              Optional native cut
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
           
             
           
@@ -3183,6 +3313,16 @@ Pinned requirements source" /><link rel="canonical" href="https://brainboxemb.gi
         
       
         
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
           
             
           
@@ -3480,6 +3620,308 @@ Pinned requirements source" /><link rel="canonical" href="https://brainboxemb.gi
           
             
           
+            
+          
+        
+      
+        
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+              Technical plate drawing
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
         
       
     
@@ -3557,8 +3999,34 @@ Pinned requirements source" /><link rel="canonical" href="https://brainboxemb.gi
   
     
   
+    
   
     
+  
+  
+    
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
     
       
     
@@ -3800,6 +4268,10 @@ Pinned requirements source" /><link rel="canonical" href="https://brainboxemb.gi
             
           
         
+      
+    
+      
+    
       
     
       
@@ -3985,7 +4457,7 @@ model = (Box(60, 40, 10) - Cylinder(d=8, h=20).move(x=15, y=8)).mirror(Plane.YZ)
     &#34;minimum&#34;: true,
     &#34;volume_mm3&#34;: true
   },
-  &#34;execution_id&#34;: &#34;a8b57b80-4e74-4bdd-bd57-469b3d0676a7&#34;,
+  &#34;execution_id&#34;: &#34;5c944923-5076-40c5-948b-581ee74f49c3&#34;,
   &#34;expected&#34;: {
     &#34;body_count&#34;: 1,
     &#34;closed&#34;: true,
@@ -4030,8 +4502,8 @@ model = (Box(60, 40, 10) - Cylinder(d=8, h=20).move(x=15, y=8)).mirror(Plane.YZ)
     Execution evidenceGeometry verificationIRNative modelNative session trace
   
   Qualification context
-  step0107 · passed
-  Source revision: 0d4f69f234c97413fb460565e2986ff6d9c7cb69
+  step0121 · passed
+  Source revision: eca2da5086faebd3f673f7f9fa9105c2e9893b32
   
 
 
@@ -4087,6 +4559,14 @@ Component and occurrence placements are not reflected.
             One closed body, exact independent bounds and volume, returned body identity and expected native mirror/remove command sequence agree. Two created native feature identities and exact command trace are retained.
             Linked specifications and requirements
             
+            
+              
+            
+              
+            
+              
+            
+              
             
               
             
@@ -4205,57 +4685,25 @@ Component and occurrence placements are not reflected.
             
               
             
-            
-            
-              
-                
-              
-                
-              
-                
-              
-                
-              
-                
               
             
               
-                
-              
-                
-              
-                
-              
-                
-              
-                
+            
               
             
               
-                
-              
-                
-              
-                
-              
-                
-              
-                
-              
-                
-              
-                
-              
-                
+            
               
             
               
-                
+            
               
-                
+            
               
-                
+            
               
+            
+            
             
               
                 
@@ -4269,10 +4717,6 @@ Component and occurrence placements are not reflected.
                 
               
             
-              
-                
-              
-                
               
                 
               
@@ -4314,6 +4758,92 @@ Component and occurrence placements are not reflected.
               
                 
               
+                
+              
+            
+              
+                
+              
+                
+              
+                
+              
+            
+              
+                
+              
+                
+              
+                
+              
+            
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+            
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+            
+              
+                
+              
+                
+              
+                
+              
+                
+              
+            
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
             
               
                 
@@ -4329,6 +4859,8 @@ Component and occurrence placements are not reflected.
                 
               
             
+              
+                
               
                 
               
@@ -4476,6 +5008,8 @@ Component and occurrence placements are not reflected.
               
                 
               
+                
+              
             
             
             
@@ -4502,6 +5036,14 @@ Component and occurrence placements are not reflected.
   
   
     Linked specifications
+    
+      
+    
+      
+    
+      
+    
+      
     
       
     
@@ -4623,6 +5165,24 @@ Component and occurrence placements are not reflected.
     
       
     
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
     
       
         
@@ -4636,60 +5196,6 @@ Component and occurrence placements are not reflected.
         
       
     
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-    
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-    
-      
-        
-      
-        
-      
-        
-      
-    
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-    
-      
-        
-      
-        
       
         
       
@@ -4731,6 +5237,92 @@ Component and occurrence placements are not reflected.
       
         
       
+        
+      
+    
+      
+        
+      
+        
+      
+        
+      
+    
+      
+        
+      
+        
+      
+        
+      
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
     
       
         
@@ -4746,6 +5338,8 @@ Component and occurrence placements are not reflected.
         
       
     
+      
+        
       
         
       
@@ -4901,6 +5495,8 @@ Component and occurrence placements are not reflected.
       
         
       
+        
+      
     
   
   
@@ -4950,15 +5546,15 @@ Component and occurrence placements are not reflected.
 
 	<meta itemprop="name" content="Mirror an asymmetric body">
 	<meta itemprop="description" content="Workspace index · Open normal example page
-Example Cone Mixed diameter and radius frustum Arbitrary direction Diagonal cylinder Negative direction Cylinder by radius Scaled vector Cylinder X Cylinder Y Cylinder Z Moved sphere Simple box Sphere Sphere by diameter TaperedBox example Torus OvalTube example RectTube example Tube example SlotArcCenter2D cut in plate SlotArcThreePoint2D cut in plate SlotCenterPoint2D cut in plate SlotCenterToCenter2D cut in plate Ellipse2D SlotOverall2D cut in plate Connected profile Connected profile profile_grid_exclude profile_grid_select RegularPolygon2D Individual native corner radii RoundedRectangle2D Plate sketch with radius and diameter circles Raised editable text Independent named copy Asymmetric chamfer Vertical edges extrude_cut extrude_intersection extrude_interval extrude_negative extrude_positive extrude_symmetric extrude_tube extrude_union extrude_xz Countersink on negative extrusion bottom Native planar face selection Face-attached through cut Hole rim Top face edges Vertical edges Copy, rotate and place a hole composition hole_counterbore hole_countersink hole_simple hole_threaded Circular frustum Named polygon Material and independent appearance Entire rectangle without a hole Only the circular disk Plate with a hole Turned cylinder Open tray composite intersect containing intersect curved intersect cut Cut 2D Face hole intersect Intersect 2D Stack two boxes moved cut nested cut Overlapping boxes round boss round through hole Chain three boxes unchanged cut Union 2D Direct consumer Plate Independent rounded contours Mirror an asymmetric body circular pattern Legacy named cut pattern linear pattern Closed contour pattern rectangular pattern Create an associative circular sketch pattern. Linear holes Mirror sketch curves with native symmetry constraints. Create an associative rectangular sketch pattern. Dimensioned constant in native pattern count and spacing Editable centered box Native mathematical dependencies Editable path width and corner radius Function-based editable plate Editable polygon width and corner radius Static assembly context Static assembly decorator Component context Component decorator Editable class-based plate Component material and appearance Linked component copy Ordered occurrence placement Absolute box Absolute placement of a right-nested union Absolute sphere with explicit anchor align top Box with corner origin Horizontal cylinder resting on Z zero Explicit oblique sketch frame Move a box Move, cut, then move again Move a composite Boolean tool Move the result of a nested union Editable plate with movable hole Parametric bottom anchor (consumer regression) Rotate the same body using axis and angle Rotate an asymmetric body Plate sketch Nested assembly placement Attached cutter Side attachment Top attachment of an oriented cylinder Nested named components on center on side on top Size table Configured child definition Editable sheet blank Contour flange Edge flange Native fold Hem Path flange Perforate Open Primary record Model and source Model Published native model preview Design information Authored API example description (exact same model source):
+Example Cone Mixed diameter and radius frustum Arbitrary direction Diagonal cylinder Negative direction Cylinder by radius Scaled vector Cylinder X Cylinder Y Cylinder Z Moved sphere Simple box Sphere Sphere by diameter TaperedBox example Torus OvalTube example RectTube example Tube example SlotArcCenter2D cut in plate SlotArcThreePoint2D cut in plate SlotCenterPoint2D cut in plate SlotCenterToCenter2D cut in plate Ellipse2D SlotOverall2D cut in plate Connected profile Connected profile profile_grid_exclude profile_grid_select RegularPolygon2D Individual native corner radii RoundedRectangle2D Plate sketch with radius and diameter circles Raised editable text Independent named copy Asymmetric chamfer Vertical edges extrude_cut extrude_intersection extrude_interval extrude_negative extrude_positive extrude_symmetric extrude_tube extrude_union extrude_xz Countersink on negative extrusion bottom Native planar face selection Face-attached through cut Hole rim Top face edges Vertical edges Copy, rotate and place a hole composition hole_counterbore hole_countersink hole_simple hole_threaded Circular frustum Named polygon Material and independent appearance Entire rectangle without a hole Only the circular disk Plate with a hole Turned cylinder Open tray composite intersect containing intersect curved intersect cut Cut 2D Face hole intersect Intersect 2D Stack two boxes moved cut nested cut Overlapping boxes round boss round through hole Chain three boxes unchanged cut Union 2D Direct consumer Plate Independent rounded contours Mirror an asymmetric body circular pattern Legacy named cut pattern linear pattern Closed contour pattern rectangular pattern Create an associative circular sketch pattern. Linear holes Mirror sketch curves with native symmetry constraints. Create an associative rectangular sketch pattern. Dimensioned constant in native pattern count and spacing Post-construction length Post-construction length Editable centered box Native mathematical dependencies Editable path width and corner radius Function-based editable plate Editable polygon width and corner radius Static assembly context Static assembly decorator Component context Component decorator Editable class-based plate Component material and appearance Native Hinge Linked native Hinge Linked component copy Ordered occurrence placement Absolute box Absolute placement of a right-nested union Absolute sphere with explicit anchor align top Box with corner origin Horizontal cylinder resting on Z zero Explicit oblique sketch frame Move a box Move, cut, then move again Move a composite Boolean tool Move the result of a nested union Editable plate with movable hole Parametric bottom anchor (consumer regression) Rotate the same body using axis and angle Rotate an asymmetric body Plate sketch Nested assembly placement Attached cutter Side attachment Top attachment of an oriented cylinder Nested named components on center on side on top Size table Configured child definition Optional native cut Editable sheet blank Contour flange Edge flange Native fold Hem Path flange Perforate Technical plate drawing Open Primary record Model and source Model Published native model preview Design information Authored API example description (exact same model source):
 Reflect an asymmetric shape across YZ.
 Model source examples/mirror_shape/model.py
 from cbpf import Box, Cylinder, Plane model = (Box(60, 40, 10) - Cylinder(d=8, h=20).move(x=15, y=8)).mirror(Plane.YZ) Model parameters Declared parameters from the expected model IR; not measured backend values.
 No named model parameters declared.
 Expected model setup (IR) { &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;plane&#34;: &#34;YZ&#34;, &#34;source&#34;: { &#34;geometry&#34;: { &#34;left&#34;: { &#34;geometry&#34;: { &#34;height&#34;: 10, &#34;length&#34;: 60, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: 40 }, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;operation&#34;: &#34;cut&#34;, &#34;right&#34;: { &#34;geometry&#34;: { &#34;axis&#34;: &#34;Z&#34;, &#34;diameter&#34;: 8, &#34;height&#34;: 20, &#34;type&#34;: &#34;cylinder&#34; }, &#34;position&#34;: [ 15, 8, 0 ] }, &#34;type&#34;: &#34;boolean&#34; }, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;type&#34;: &#34;body_mirror&#34; }, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 Body Closed Volume (mm³) Bounds (mm) Box (2) true 23497.34517542563 Min: [-30,-20,-5]
-Max: [30,20,5] Complete published geometry report { &#34;checks&#34;: { &#34;body_count&#34;: true, &#34;closed&#34;: true, &#34;created_identity&#34;: true, &#34;maximum&#34;: true, &#34;minimum&#34;: true, &#34;volume_mm3&#34;: true }, &#34;execution_id&#34;: &#34;a8b57b80-4e74-4bdd-bd57-469b3d0676a7&#34;, &#34;expected&#34;: { &#34;body_count&#34;: 1, &#34;closed&#34;: true, &#34;maximum&#34;: [ 30, 20, 5 ], &#34;minimum&#34;: [ -30, -20, -5 ], &#34;volume_mm3&#34;: 23497.345175425635 }, &#34;observed&#34;: { &#34;body_count&#34;: 1, &#34;closed&#34;: true, &#34;maximum&#34;: [ 30, 20, 5 ], &#34;minimum&#34;: [ -30, -20, -5 ], &#34;name&#34;: &#34;Box (2)&#34;, &#34;volume_mm3&#34;: 23497.34517542563 }, &#34;result&#34;: &#34;passed&#34;, &#34;tolerances&#34;: { &#34;coordinates_mm&#34;: 0.000001, &#34;volume_mm3&#34;: 0.00001 } } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0107 · passed
-Source revision: 0d4f69f234c97413fb460565e2986ff6d9c7cb69
+Max: [30,20,5] Complete published geometry report { &#34;checks&#34;: { &#34;body_count&#34;: true, &#34;closed&#34;: true, &#34;created_identity&#34;: true, &#34;maximum&#34;: true, &#34;minimum&#34;: true, &#34;volume_mm3&#34;: true }, &#34;execution_id&#34;: &#34;5c944923-5076-40c5-948b-581ee74f49c3&#34;, &#34;expected&#34;: { &#34;body_count&#34;: 1, &#34;closed&#34;: true, &#34;maximum&#34;: [ 30, 20, 5 ], &#34;minimum&#34;: [ -30, -20, -5 ], &#34;volume_mm3&#34;: 23497.345175425635 }, &#34;observed&#34;: { &#34;body_count&#34;: 1, &#34;closed&#34;: true, &#34;maximum&#34;: [ 30, 20, 5 ], &#34;minimum&#34;: [ -30, -20, -5 ], &#34;name&#34;: &#34;Box (2)&#34;, &#34;volume_mm3&#34;: 23497.34517542563 }, &#34;result&#34;: &#34;passed&#34;, &#34;tolerances&#34;: { &#34;coordinates_mm&#34;: 0.000001, &#34;volume_mm3&#34;: 0.00001 } } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0121 · passed
+Source revision: eca2da5086faebd3f673f7f9fa9105c2e9893b32
 Related record Overview API Reference mirror Reflect a shape across a named plane.
 shape.mirror(plane)
 Reflect one body across a plane through its owning component&#39;s origin. The source remains in native feature history but not in final geometry. Component and occurrence placements are not reflected. Parameters plane · Plane Owner-local reflection plane. Full API Reference
@@ -4983,19 +5579,19 @@ Pinned requirements source
 REQ-014 — Feature history First proof: Later
 Acceptance criterion Preserve ordered model intent and distinguish feature identity from backend handles.
 Pinned requirements source">
-	<meta itemprop="wordCount" content="1148">
+	<meta itemprop="wordCount" content="1163">
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="Mirror an asymmetric body">
 	<meta name="twitter:description" content="Workspace index · Open normal example page
-Example Cone Mixed diameter and radius frustum Arbitrary direction Diagonal cylinder Negative direction Cylinder by radius Scaled vector Cylinder X Cylinder Y Cylinder Z Moved sphere Simple box Sphere Sphere by diameter TaperedBox example Torus OvalTube example RectTube example Tube example SlotArcCenter2D cut in plate SlotArcThreePoint2D cut in plate SlotCenterPoint2D cut in plate SlotCenterToCenter2D cut in plate Ellipse2D SlotOverall2D cut in plate Connected profile Connected profile profile_grid_exclude profile_grid_select RegularPolygon2D Individual native corner radii RoundedRectangle2D Plate sketch with radius and diameter circles Raised editable text Independent named copy Asymmetric chamfer Vertical edges extrude_cut extrude_intersection extrude_interval extrude_negative extrude_positive extrude_symmetric extrude_tube extrude_union extrude_xz Countersink on negative extrusion bottom Native planar face selection Face-attached through cut Hole rim Top face edges Vertical edges Copy, rotate and place a hole composition hole_counterbore hole_countersink hole_simple hole_threaded Circular frustum Named polygon Material and independent appearance Entire rectangle without a hole Only the circular disk Plate with a hole Turned cylinder Open tray composite intersect containing intersect curved intersect cut Cut 2D Face hole intersect Intersect 2D Stack two boxes moved cut nested cut Overlapping boxes round boss round through hole Chain three boxes unchanged cut Union 2D Direct consumer Plate Independent rounded contours Mirror an asymmetric body circular pattern Legacy named cut pattern linear pattern Closed contour pattern rectangular pattern Create an associative circular sketch pattern. Linear holes Mirror sketch curves with native symmetry constraints. Create an associative rectangular sketch pattern. Dimensioned constant in native pattern count and spacing Editable centered box Native mathematical dependencies Editable path width and corner radius Function-based editable plate Editable polygon width and corner radius Static assembly context Static assembly decorator Component context Component decorator Editable class-based plate Component material and appearance Linked component copy Ordered occurrence placement Absolute box Absolute placement of a right-nested union Absolute sphere with explicit anchor align top Box with corner origin Horizontal cylinder resting on Z zero Explicit oblique sketch frame Move a box Move, cut, then move again Move a composite Boolean tool Move the result of a nested union Editable plate with movable hole Parametric bottom anchor (consumer regression) Rotate the same body using axis and angle Rotate an asymmetric body Plate sketch Nested assembly placement Attached cutter Side attachment Top attachment of an oriented cylinder Nested named components on center on side on top Size table Configured child definition Editable sheet blank Contour flange Edge flange Native fold Hem Path flange Perforate Open Primary record Model and source Model Published native model preview Design information Authored API example description (exact same model source):
+Example Cone Mixed diameter and radius frustum Arbitrary direction Diagonal cylinder Negative direction Cylinder by radius Scaled vector Cylinder X Cylinder Y Cylinder Z Moved sphere Simple box Sphere Sphere by diameter TaperedBox example Torus OvalTube example RectTube example Tube example SlotArcCenter2D cut in plate SlotArcThreePoint2D cut in plate SlotCenterPoint2D cut in plate SlotCenterToCenter2D cut in plate Ellipse2D SlotOverall2D cut in plate Connected profile Connected profile profile_grid_exclude profile_grid_select RegularPolygon2D Individual native corner radii RoundedRectangle2D Plate sketch with radius and diameter circles Raised editable text Independent named copy Asymmetric chamfer Vertical edges extrude_cut extrude_intersection extrude_interval extrude_negative extrude_positive extrude_symmetric extrude_tube extrude_union extrude_xz Countersink on negative extrusion bottom Native planar face selection Face-attached through cut Hole rim Top face edges Vertical edges Copy, rotate and place a hole composition hole_counterbore hole_countersink hole_simple hole_threaded Circular frustum Named polygon Material and independent appearance Entire rectangle without a hole Only the circular disk Plate with a hole Turned cylinder Open tray composite intersect containing intersect curved intersect cut Cut 2D Face hole intersect Intersect 2D Stack two boxes moved cut nested cut Overlapping boxes round boss round through hole Chain three boxes unchanged cut Union 2D Direct consumer Plate Independent rounded contours Mirror an asymmetric body circular pattern Legacy named cut pattern linear pattern Closed contour pattern rectangular pattern Create an associative circular sketch pattern. Linear holes Mirror sketch curves with native symmetry constraints. Create an associative rectangular sketch pattern. Dimensioned constant in native pattern count and spacing Post-construction length Post-construction length Editable centered box Native mathematical dependencies Editable path width and corner radius Function-based editable plate Editable polygon width and corner radius Static assembly context Static assembly decorator Component context Component decorator Editable class-based plate Component material and appearance Native Hinge Linked native Hinge Linked component copy Ordered occurrence placement Absolute box Absolute placement of a right-nested union Absolute sphere with explicit anchor align top Box with corner origin Horizontal cylinder resting on Z zero Explicit oblique sketch frame Move a box Move, cut, then move again Move a composite Boolean tool Move the result of a nested union Editable plate with movable hole Parametric bottom anchor (consumer regression) Rotate the same body using axis and angle Rotate an asymmetric body Plate sketch Nested assembly placement Attached cutter Side attachment Top attachment of an oriented cylinder Nested named components on center on side on top Size table Configured child definition Optional native cut Editable sheet blank Contour flange Edge flange Native fold Hem Path flange Perforate Technical plate drawing Open Primary record Model and source Model Published native model preview Design information Authored API example description (exact same model source):
 Reflect an asymmetric shape across YZ.
 Model source examples/mirror_shape/model.py
 from cbpf import Box, Cylinder, Plane model = (Box(60, 40, 10) - Cylinder(d=8, h=20).move(x=15, y=8)).mirror(Plane.YZ) Model parameters Declared parameters from the expected model IR; not measured backend values.
 No named model parameters declared.
 Expected model setup (IR) { &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;plane&#34;: &#34;YZ&#34;, &#34;source&#34;: { &#34;geometry&#34;: { &#34;left&#34;: { &#34;geometry&#34;: { &#34;height&#34;: 10, &#34;length&#34;: 60, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: 40 }, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;operation&#34;: &#34;cut&#34;, &#34;right&#34;: { &#34;geometry&#34;: { &#34;axis&#34;: &#34;Z&#34;, &#34;diameter&#34;: 8, &#34;height&#34;: 20, &#34;type&#34;: &#34;cylinder&#34; }, &#34;position&#34;: [ 15, 8, 0 ] }, &#34;type&#34;: &#34;boolean&#34; }, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;type&#34;: &#34;body_mirror&#34; }, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 Body Closed Volume (mm³) Bounds (mm) Box (2) true 23497.34517542563 Min: [-30,-20,-5]
-Max: [30,20,5] Complete published geometry report { &#34;checks&#34;: { &#34;body_count&#34;: true, &#34;closed&#34;: true, &#34;created_identity&#34;: true, &#34;maximum&#34;: true, &#34;minimum&#34;: true, &#34;volume_mm3&#34;: true }, &#34;execution_id&#34;: &#34;a8b57b80-4e74-4bdd-bd57-469b3d0676a7&#34;, &#34;expected&#34;: { &#34;body_count&#34;: 1, &#34;closed&#34;: true, &#34;maximum&#34;: [ 30, 20, 5 ], &#34;minimum&#34;: [ -30, -20, -5 ], &#34;volume_mm3&#34;: 23497.345175425635 }, &#34;observed&#34;: { &#34;body_count&#34;: 1, &#34;closed&#34;: true, &#34;maximum&#34;: [ 30, 20, 5 ], &#34;minimum&#34;: [ -30, -20, -5 ], &#34;name&#34;: &#34;Box (2)&#34;, &#34;volume_mm3&#34;: 23497.34517542563 }, &#34;result&#34;: &#34;passed&#34;, &#34;tolerances&#34;: { &#34;coordinates_mm&#34;: 0.000001, &#34;volume_mm3&#34;: 0.00001 } } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0107 · passed
-Source revision: 0d4f69f234c97413fb460565e2986ff6d9c7cb69
+Max: [30,20,5] Complete published geometry report { &#34;checks&#34;: { &#34;body_count&#34;: true, &#34;closed&#34;: true, &#34;created_identity&#34;: true, &#34;maximum&#34;: true, &#34;minimum&#34;: true, &#34;volume_mm3&#34;: true }, &#34;execution_id&#34;: &#34;5c944923-5076-40c5-948b-581ee74f49c3&#34;, &#34;expected&#34;: { &#34;body_count&#34;: 1, &#34;closed&#34;: true, &#34;maximum&#34;: [ 30, 20, 5 ], &#34;minimum&#34;: [ -30, -20, -5 ], &#34;volume_mm3&#34;: 23497.345175425635 }, &#34;observed&#34;: { &#34;body_count&#34;: 1, &#34;closed&#34;: true, &#34;maximum&#34;: [ 30, 20, 5 ], &#34;minimum&#34;: [ -30, -20, -5 ], &#34;name&#34;: &#34;Box (2)&#34;, &#34;volume_mm3&#34;: 23497.34517542563 }, &#34;result&#34;: &#34;passed&#34;, &#34;tolerances&#34;: { &#34;coordinates_mm&#34;: 0.000001, &#34;volume_mm3&#34;: 0.00001 } } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0121 · passed
+Source revision: eca2da5086faebd3f673f7f9fa9105c2e9893b32
 Related record Overview API Reference mirror Reflect a shape across a named plane.
 shape.mirror(plane)
 Reflect one body across a plane through its owning component&#39;s origin. The source remains in native feature history but not in final geometry. Component and occurrence placements are not reflected. Parameters plane · Plane Owner-local reflection plane. Full API Reference
@@ -5179,6 +5775,16 @@ Pinned requirements source">
       
     >
       <span class="hx:min-w-0 [word-break:break-word]">Anchor</span>
+    </a>
+  </div>
+              
+            </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/lib.py.cad.cbpf/api/geometry/anchorframe/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">AnchorFrame</span>
     </a>
   </div>
               
@@ -5701,7 +6307,17 @@ Pinned requirements source">
             
           
             
+          
+            
+          
+            
+          
+            
+          
+            
               <option value="moved-sphere">Moved sphere</option>
+            
+          
             
           
             
@@ -5820,6 +6436,8 @@ Pinned requirements source">
           
             
               <option value="tapered-box">TaperedBox example</option>
+            
+          
             
           
             
@@ -6029,6 +6647,16 @@ Pinned requirements source">
             
           
             
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
               <option value="overall-slot">SlotOverall2D cut in plate</option>
             
           
@@ -6136,6 +6764,8 @@ Pinned requirements source">
           
             
               <option value="sketch-plate-radius">Plate sketch with radius and diameter circles</option>
+            
+          
             
           
             
@@ -6323,6 +6953,10 @@ Pinned requirements source">
             
           
             
+          
+            
+          
+            
               <option value="hole-composition">Copy, rotate and place a hole composition</option>
             
           
@@ -6354,6 +6988,12 @@ Pinned requirements source">
           
             
               <option value="loft-frustum">Circular frustum</option>
+            
+          
+            
+          
+            
+          
             
           
             
@@ -6474,6 +7114,8 @@ Pinned requirements source">
           
             
               <option value="shell-box">Open tray</option>
+            
+          
             
           
             
@@ -6651,6 +7293,10 @@ Pinned requirements source">
             
           
             
+          
+            
+          
+            
               <option value="hole-face">Face hole</option>
             
           
@@ -6683,6 +7329,10 @@ Pinned requirements source">
             
           
             
+          
+            
+          
+            
               <option value="moved-cut">moved cut</option>
             
           
@@ -6694,6 +7344,8 @@ Pinned requirements source">
           
             
               <option value="nested-cut">nested cut</option>
+            
+          
             
           
             
@@ -6758,6 +7410,8 @@ Pinned requirements source">
           
             
               <option value="round-through-hole">round through hole</option>
+            
+          
             
           
             
@@ -6981,7 +7635,17 @@ Pinned requirements source">
             
           
             
+          
+            
+          
+            
               <option value="mirror-shape" selected>Mirror an asymmetric body</option>
+            
+          
+            
+          
+            
+          
             
           
             
@@ -7112,6 +7776,8 @@ Pinned requirements source">
           
             
               <option value="sketch-pattern-rectangular">Create an associative rectangular sketch pattern.</option>
+            
+          
             
           
             
@@ -7295,6 +7961,20 @@ Pinned requirements source">
             
           
             
+              <option value="model-set-component">Post-construction length</option>
+            
+          
+            
+              <option value="model-set-literal">Post-construction length</option>
+            
+          
+            
+          
+            
+          
+            
+          
+            
           
             
           
@@ -7338,6 +8018,8 @@ Pinned requirements source">
           
             
               <option value="parameter-polygon-radius">Editable polygon width and corner radius</option>
+            
+          
             
           
             
@@ -7575,6 +8257,14 @@ Pinned requirements source">
             
           
             
+              <option value="hinge">Native Hinge</option>
+            
+          
+            
+              <option value="hinge-linked">Linked native Hinge</option>
+            
+          
+            
           
             
           
@@ -7617,7 +8307,15 @@ Pinned requirements source">
             
           
             
+          
+            
+          
+            
               <option value="occurrence-placement">Ordered occurrence placement</option>
+            
+          
+            
+          
             
           
             
@@ -7903,6 +8601,14 @@ Pinned requirements source">
             
           
             
+          
+            
+          
+            
+          
+            
+          
+            
               <option value="move">Move a box</option>
             
           
@@ -7918,6 +8624,8 @@ Pinned requirements source">
           
             
               <option value="moved-join">Move the result of a nested union</option>
+            
+          
             
           
             
@@ -8032,6 +8740,8 @@ Pinned requirements source">
           
             
               <option value="sketch-plate">Plate sketch</option>
+            
+          
             
           
             
@@ -8227,6 +8937,14 @@ Pinned requirements source">
             
           
             
+          
+            
+          
+            
+          
+            
+          
+            
               <option value="nested-components">Nested named components</option>
             
           
@@ -8244,6 +8962,10 @@ Pinned requirements source">
           
             
               <option value="on-top">on top</option>
+            
+          
+            
+          
             
           
             
@@ -8532,6 +9254,20 @@ Pinned requirements source">
           
             
           
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+              <option value="optional-cut-set">Optional native cut</option>
             
           
             
@@ -8887,6 +9623,16 @@ Pinned requirements source">
             
           
             
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
               <option value="sheet-blank">Editable sheet blank</option>
             
           
@@ -8950,6 +9696,308 @@ Pinned requirements source">
           
             
           
+            
+          
+        </optgroup>
+      
+        <optgroup label="Drawings">
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+              <option value="technical-drawing">Technical plate drawing</option>
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
         </optgroup>
       
     </select>
@@ -8969,7 +10017,7 @@ Pinned requirements source">
   <h2>Model</h2>
   
     <figure class="forge-example-preview">
-      <a href="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/22d565d1acabcf4912c9486ca5a89f9daee0469f/step0107/examples/mirror_shape/preview.png"><img src="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/22d565d1acabcf4912c9486ca5a89f9daee0469f/step0107/examples/mirror_shape/preview.png" alt="Native preview of Mirror an asymmetric body" loading="lazy"></a>
+      <a href="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/a3963726fae7c80777e016863be3df2d57b9b581/step0121/examples/mirror_shape/preview.png"><img src="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/a3963726fae7c80777e016863be3df2d57b9b581/step0121/examples/mirror_shape/preview.png" alt="Native preview of Mirror an asymmetric body" loading="lazy"></a>
       <figcaption>Published native model preview</figcaption>
     </figure>
   
@@ -9027,8 +10075,34 @@ Pinned requirements source">
   
     
   
+    
   
     
+  
+  
+    
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
     
       
     
@@ -9270,6 +10344,10 @@ Pinned requirements source">
             
           
         
+      
+    
+      
+    
       
     
       
@@ -9342,7 +10420,7 @@ Pinned requirements source">
     
   
   <h2>Model source</h2>
-  <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/0d4f69f234c97413fb460565e2986ff6d9c7cb69/examples/mirror_shape/model.py"><code>examples/mirror_shape/model.py</code></a></p>
+  <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/eca2da5086faebd3f673f7f9fa9105c2e9893b32/examples/mirror_shape/model.py"><code>examples/mirror_shape/model.py</code></a></p>
   <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">cbpf</span> <span class="kn">import</span> <span class="n">Box</span><span class="p">,</span> <span class="n">Cylinder</span><span class="p">,</span> <span class="n">Plane</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="n">model</span> <span class="o">=</span> <span class="p">(</span><span class="n">Box</span><span class="p">(</span><span class="mi">60</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="mi">10</span><span class="p">)</span> <span class="o">-</span> <span class="n">Cylinder</span><span class="p">(</span><span class="n">d</span><span class="o">=</span><span class="mi">8</span><span class="p">,</span> <span class="n">h</span><span class="o">=</span><span class="mi">20</span><span class="p">)</span><span class="o">.</span><span class="n">move</span><span class="p">(</span><span class="n">x</span><span class="o">=</span><span class="mi">15</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="mi">8</span><span class="p">))</span><span class="o">.</span><span class="n">mirror</span><span class="p">(</span><span class="n">Plane</span><span class="o">.</span><span class="n">YZ</span><span class="p">)</span>
@@ -9455,7 +10533,7 @@ Pinned requirements source">
     "minimum": true,
     "volume_mm3": true
   },
-  "execution_id": "a8b57b80-4e74-4bdd-bd57-469b3d0676a7",
+  "execution_id": "5c944923-5076-40c5-948b-581ee74f49c3",
   "expected": {
     "body_count": 1,
     "closed": true,
@@ -9497,11 +10575,11 @@ Pinned requirements source">
   
   <h2>Published files</h2>
   
-    <ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/22d565d1acabcf4912c9486ca5a89f9daee0469f/step0107/examples/mirror_shape/execution.json">Execution evidence</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/22d565d1acabcf4912c9486ca5a89f9daee0469f/step0107/examples/mirror_shape/verification.json">Geometry verification</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/22d565d1acabcf4912c9486ca5a89f9daee0469f/step0107/examples/mirror_shape/ir.json">IR</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/22d565d1acabcf4912c9486ca5a89f9daee0469f/step0107/examples/mirror_shape/model.sc">Native model</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/22d565d1acabcf4912c9486ca5a89f9daee0469f/step0107/examples/mirror_shape/session.json">Native session trace</a></li></ul>
+    <ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a3963726fae7c80777e016863be3df2d57b9b581/step0121/examples/mirror_shape/execution.json">Execution evidence</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a3963726fae7c80777e016863be3df2d57b9b581/step0121/examples/mirror_shape/verification.json">Geometry verification</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a3963726fae7c80777e016863be3df2d57b9b581/step0121/examples/mirror_shape/ir.json">IR</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a3963726fae7c80777e016863be3df2d57b9b581/step0121/examples/mirror_shape/model.sc">Native model</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a3963726fae7c80777e016863be3df2d57b9b581/step0121/examples/mirror_shape/session.json">Native session trace</a></li></ul>
   
   <h2>Qualification context</h2>
-  <p>step0107 · passed</p>
-  <p>Source revision: <code>0d4f69f234c97413fb460565e2986ff6d9c7cb69</code></p>
+  <p>step0121 · passed</p>
+  <p>Source revision: <code>eca2da5086faebd3f673f7f9fa9105c2e9893b32</code></p>
   
 </section>
 </div>
@@ -9557,6 +10635,14 @@ Component and occurrence placements are not reflected.
             <ul><li>One closed body, exact independent bounds and volume, returned body identity and expected native mirror/remove command sequence agree. Two created native feature identities and exact command trace are retained.</li></ul>
             <h3>Linked specifications and requirements</h3>
             
+            
+              
+            
+              
+            
+              
+            
+              
             
               
             
@@ -9675,57 +10761,25 @@ Component and occurrence placements are not reflected.
             
               
             
-            
-            
-              
-                
-              
-                
-              
-                
-              
-                
-              
-                
               
             
               
-                
-              
-                
-              
-                
-              
-                
-              
-                
+            
               
             
               
-                
-              
-                
-              
-                
-              
-                
-              
-                
-              
-                
-              
-                
-              
-                
+            
               
             
               
-                
+            
               
-                
+            
               
-                
+            
               
+            
+            
             
               
                 
@@ -9739,10 +10793,6 @@ Component and occurrence placements are not reflected.
                 
               
             
-              
-                
-              
-                
               
                 
               
@@ -9784,6 +10834,92 @@ Component and occurrence placements are not reflected.
               
                 
               
+                
+              
+            
+              
+                
+              
+                
+              
+                
+              
+            
+              
+                
+              
+                
+              
+                
+              
+            
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+            
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+            
+              
+                
+              
+                
+              
+                
+              
+                
+              
+            
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
             
               
                 
@@ -9799,6 +10935,8 @@ Component and occurrence placements are not reflected.
                 
               
             
+              
+                
               
                 
               
@@ -9946,20 +11084,22 @@ Component and occurrence placements are not reflected.
               
                 
               
+                
+              
             
             
             
             <p>Direct verification targets: SPEC-BMIRROR-PLANE, SPEC-BMIRROR-HISTORY, BKS-SC-BMIRROR-HISTORY</p>
             
-              <p>Parent requirements (refines): <a href="#example-req-010" data-forge-record-link>REQ-010</a> <a href="#example-req-014" data-forge-record-link>REQ-014</a> . These are traceability links, not claims of complete requirement satisfaction. <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/0d4f69f234c97413fb460565e2986ff6d9c7cb69/docs/dhf/requirements/README.md">Read the pinned requirement definitions</a>.</p>
+              <p>Parent requirements (refines): <a href="#example-req-010" data-forge-record-link>REQ-010</a> <a href="#example-req-014" data-forge-record-link>REQ-014</a> . These are traceability links, not claims of complete requirement satisfaction. <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/eca2da5086faebd3f673f7f9fa9105c2e9893b32/docs/dhf/requirements/README.md">Read the pinned requirement definitions</a>.</p>
             
             <h3>Observed cases for this example</h3>
             
               
-                <p><code>TEST-SC-BMIRROR-NATIVE-EXAMPLES</code> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/0d4f69f234c97413fb460565e2986ff6d9c7cb69/tests/native_legacy/test_solidcraft.py#L459">Test source</a></p>
-                <code>tests/native_legacy/test_solidcraft.py::test_real_solidcraft_mirror[mirror_shape-mirror_shape/model.py-23497.345175425635-minimum9-maximum9-4]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/22d565d1acabcf4912c9486ca5a89f9daee0469f/step0107/native-workers/worker-1/tests/backend.xml">Report</a>
+                <p><code>TEST-SC-BMIRROR-NATIVE-EXAMPLES</code> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/eca2da5086faebd3f673f7f9fa9105c2e9893b32/tests/native_legacy/test_solidcraft.py#L459">Test source</a></p>
+                <code>tests/native_legacy/test_solidcraft.py::test_real_solidcraft_mirror[mirror_shape-mirror_shape/model.py-23497.345175425635-minimum9-maximum9-4]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a3963726fae7c80777e016863be3df2d57b9b581/step0121/native-workers/worker-2/tests/backend.xml">Report</a>
 
- · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/22d565d1acabcf4912c9486ca5a89f9daee0469f/step0107/examples/mirror_shape/session.json">Wire trace</a>
+ · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a3963726fae7c80777e016863be3df2d57b9b581/step0121/examples/mirror_shape/session.json">Wire trace</a>
 
 
               
@@ -9972,6 +11112,14 @@ Component and occurrence placements are not reflected.
   
   
     <h2>Linked specifications</h2>
+    
+      
+    
+      
+    
+      
+    
+      
     
       
     
@@ -10093,6 +11241,24 @@ Component and occurrence placements are not reflected.
     
       
     
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
     
       
         
@@ -10106,60 +11272,6 @@ Component and occurrence placements are not reflected.
         
       
     
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-    
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-    
-      
-        
-      
-        
-      
-        
-      
-    
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-    
-      
-        
-      
-        
       
         
       
@@ -10201,6 +11313,92 @@ Component and occurrence placements are not reflected.
       
         
       
+        
+      
+    
+      
+        
+      
+        
+      
+        
+      
+    
+      
+        
+      
+        
+      
+        
+      
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
     
       
         
@@ -10216,6 +11414,8 @@ Component and occurrence placements are not reflected.
         
       
     
+      
+        
       
         
       
@@ -10371,6 +11571,8 @@ Component and occurrence placements are not reflected.
       
         
       
+        
+      
     
   
   
@@ -10386,7 +11588,7 @@ Component and occurrence placements are not reflected.
           <h3>Acceptance criterion</h3>
           <p>Verify relative translation intent and actual geometry; Box defaults to centered XYZ.</p>
         
-        <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/0d4f69f234c97413fb460565e2986ff6d9c7cb69/docs/dhf/requirements/README.md">Pinned requirements source</a></p>
+        <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/eca2da5086faebd3f673f7f9fa9105c2e9893b32/docs/dhf/requirements/README.md">Pinned requirements source</a></p>
       </details>
     
       
@@ -10398,7 +11600,7 @@ Component and occurrence placements are not reflected.
           <h3>Acceptance criterion</h3>
           <p>Preserve ordered model intent and distinguish feature identity from backend handles.</p>
         
-        <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/0d4f69f234c97413fb460565e2986ff6d9c7cb69/docs/dhf/requirements/README.md">Pinned requirements source</a></p>
+        <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/eca2da5086faebd3f673f7f9fa9105c2e9893b32/docs/dhf/requirements/README.md">Pinned requirements source</a></p>
       </details>
     
   
@@ -10525,7 +11727,7 @@ Component and occurrence placements are not reflected.
     </div>
   </dialog>
     <script defer src="/lib.py.cad.cbpf/js/main.min.40434b07eab5db30ae4e4949dcb5d12798407999e73cb86ef67c2f4ce4849a2e.js" integrity="sha256-QENLB&#43;q12zCuTklJ3LXRJ5hAeZnnPLhu9nwvTOSEmi4="></script>
-<script defer src="/lib.py.cad.cbpf/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/en.search.min.33f777078c355736302694f616f8f6151334debf4f1331e88b832999e6e2da92.js" integrity="sha256-M/d3B4w1VzYwJpT2Fvj2FRM03r9PEzHoi4Mpmebi2pI="></script>
+<script defer src="/lib.py.cad.cbpf/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/en.search.min.0ad6232551edfb29048ceb26d4cf4c12dd5254c6b3f2514cf10f8c9ec09de847.js" integrity="sha256-CtYjJVHt&#43;ykEjOsm1M9MEt1SVMaz8lFM8Q&#43;MnsCd6Ec="></script>
     <script defer src="/lib.py.cad.cbpf/en.search-dialog.min.fda123910557b5b3a328696105af51f85abc3cfc6784387c49b11b5b857b256f.js" integrity="sha256-/aEjkQVXtbOjKGlhBa9R&#43;Fq8PPxnhDh8SbEbW4V7JW8="></script>
   </body>
 </html>

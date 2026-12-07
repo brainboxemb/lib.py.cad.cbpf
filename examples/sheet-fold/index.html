@@ -17,8 +17,8 @@ Model source examples/sheet_fold/model.py
 from cbpf import Rectangle2D, Sketch angle_deg = 90 with Sketch(&#34;Blank&#34;) as blank: Rectangle2D(80, 40) sheet = blank.sheet_metal(thickness=2, bend_radius=2) with Sketch(&#34;Fold line&#34;) as sketch: line = sketch.line(start=(20, -20), end=(20, 20)) model = sheet.fold(line=line, angle=angle_deg, fixed=(-30, 0, 0)) Model parameters Declared parameters from the expected model IR; not measured backend values.
 Name Declared expression Unit angle_deg 90 deg Expected model setup (IR) { &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;angle&#34;: { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 90 }, &#34;name&#34;: &#34;angle_deg&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;deg&#34; }, &#34;fixed&#34;: [ -30, 0, 0 ], &#34;flip&#34;: false, &#34;line&#34;: { &#34;entities&#34;: [], &#34;name&#34;: &#34;Fold line&#34;, &#34;open_chain&#34;: { &#34;points&#34;: [ [ 20, -20 ], [ 20, 20 ] ], &#34;segments&#34;: [ { &#34;name&#34;: &#34;line1&#34;, &#34;type&#34;: &#34;line&#34; } ], &#34;type&#34;: &#34;open_chain&#34; }, &#34;plane&#34;: &#34;XY&#34;, &#34;type&#34;: &#34;sketch&#34; }, &#34;position&#34;: &#34;centerline&#34;, &#34;source&#34;: { &#34;geometry&#34;: { &#34;blank&#34;: { &#34;entities&#34;: [ { &#34;length&#34;: 80, &#34;position&#34;: [ 0, 0 ], &#34;type&#34;: &#34;rectangle2d&#34;, &#34;width&#34;: 40 } ], &#34;name&#34;: &#34;Blank&#34;, &#34;plane&#34;: &#34;XY&#34;, &#34;type&#34;: &#34;sketch&#34; }, &#34;rule&#34;: { &#34;bend_radius&#34;: 2, &#34;k_factor&#34;: 0.5, &#34;name&#34;: &#34;Forge Sheet&#34;, &#34;thickness&#34;: 2 }, &#34;type&#34;: &#34;sheet_base&#34; }, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;type&#34;: &#34;sheet_fold&#34; }, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;parameters&#34;: [ { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 90 }, &#34;name&#34;: &#34;angle_deg&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;deg&#34; } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 Body Closed Volume (mm³) Bounds (mm) Body1 true 6400 Min: [-40,-20,0]
-Max: [21.64380550980766,20.000000000000004,21.643805509807656] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 21.64380550980766, 20.000000000000004, 21.643805509807656 ], &#34;minimum&#34;: [ -40, -20, 0 ], &#34;name&#34;: &#34;Body1&#34;, &#34;volume_mm3&#34;: 6400 } ], &#34;execution_id&#34;: &#34;387dff01-9747-4443-8775-ef6a116c1a0d&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0107 · passed
-Source revision: 0d4f69f234c97413fb460565e2986ff6d9c7cb69" /><link rel="canonical" href="https://brainboxemb.github.io/lib.py.cad.cbpf/examples/sheet-fold/" itemprop="url" />
+Max: [21.64380550980766,20.000000000000004,21.643805509807656] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 21.64380550980766, 20.000000000000004, 21.643805509807656 ], &#34;minimum&#34;: [ -40, -20, 0 ], &#34;name&#34;: &#34;Body1&#34;, &#34;volume_mm3&#34;: 6400 } ], &#34;execution_id&#34;: &#34;838d2a9b-4ca6-453f-a52a-6faf7848084d&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0121 · passed
+Source revision: eca2da5086faebd3f673f7f9fa9105c2e9893b32" /><link rel="canonical" href="https://brainboxemb.github.io/lib.py.cad.cbpf/examples/sheet-fold/" itemprop="url" />
 
 <meta property="og:title" content="Native fold">
 <meta
@@ -92,6 +92,10 @@ Source revision: 0d4f69f234c97413fb460565e2986ff6d9c7cb69" /><link rel="canonica
   
     
   
+    
+  
+    
+  
   
     
     
@@ -296,11 +300,37 @@ Source revision: 0d4f69f234c97413fb460565e2986ff6d9c7cb69" /><link rel="canonica
       
     
       
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
         
           
             
           
         
+      
+    
+      
+    
       
     
       
@@ -590,7 +620,7 @@ model = sheet.fold(line=line, angle=angle_deg, fixed=(-30, 0, 0))
       &#34;volume_mm3&#34;: 6400
     }
   ],
-  &#34;execution_id&#34;: &#34;387dff01-9747-4443-8775-ef6a116c1a0d&#34;,
+  &#34;execution_id&#34;: &#34;838d2a9b-4ca6-453f-a52a-6faf7848084d&#34;,
   &#34;result&#34;: &#34;passed&#34;
 }
     
@@ -600,8 +630,8 @@ model = sheet.fold(line=line, angle=angle_deg, fixed=(-30, 0, 0))
     Execution evidenceGeometry verificationIRNative modelNative session trace
   
   Qualification context
-  step0107 · passed
-  Source revision: 0d4f69f234c97413fb460565e2986ff6d9c7cb69
+  step0121 · passed
+  Source revision: eca2da5086faebd3f673f7f9fa9105c2e9893b32
   
 
     
@@ -625,9 +655,9 @@ Model source examples/sheet_fold/model.py
 from cbpf import Rectangle2D, Sketch angle_deg = 90 with Sketch(&#34;Blank&#34;) as blank: Rectangle2D(80, 40) sheet = blank.sheet_metal(thickness=2, bend_radius=2) with Sketch(&#34;Fold line&#34;) as sketch: line = sketch.line(start=(20, -20), end=(20, 20)) model = sheet.fold(line=line, angle=angle_deg, fixed=(-30, 0, 0)) Model parameters Declared parameters from the expected model IR; not measured backend values.
 Name Declared expression Unit angle_deg 90 deg Expected model setup (IR) { &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;angle&#34;: { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 90 }, &#34;name&#34;: &#34;angle_deg&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;deg&#34; }, &#34;fixed&#34;: [ -30, 0, 0 ], &#34;flip&#34;: false, &#34;line&#34;: { &#34;entities&#34;: [], &#34;name&#34;: &#34;Fold line&#34;, &#34;open_chain&#34;: { &#34;points&#34;: [ [ 20, -20 ], [ 20, 20 ] ], &#34;segments&#34;: [ { &#34;name&#34;: &#34;line1&#34;, &#34;type&#34;: &#34;line&#34; } ], &#34;type&#34;: &#34;open_chain&#34; }, &#34;plane&#34;: &#34;XY&#34;, &#34;type&#34;: &#34;sketch&#34; }, &#34;position&#34;: &#34;centerline&#34;, &#34;source&#34;: { &#34;geometry&#34;: { &#34;blank&#34;: { &#34;entities&#34;: [ { &#34;length&#34;: 80, &#34;position&#34;: [ 0, 0 ], &#34;type&#34;: &#34;rectangle2d&#34;, &#34;width&#34;: 40 } ], &#34;name&#34;: &#34;Blank&#34;, &#34;plane&#34;: &#34;XY&#34;, &#34;type&#34;: &#34;sketch&#34; }, &#34;rule&#34;: { &#34;bend_radius&#34;: 2, &#34;k_factor&#34;: 0.5, &#34;name&#34;: &#34;Forge Sheet&#34;, &#34;thickness&#34;: 2 }, &#34;type&#34;: &#34;sheet_base&#34; }, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;type&#34;: &#34;sheet_fold&#34; }, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;parameters&#34;: [ { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 90 }, &#34;name&#34;: &#34;angle_deg&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;deg&#34; } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 Body Closed Volume (mm³) Bounds (mm) Body1 true 6400 Min: [-40,-20,0]
-Max: [21.64380550980766,20.000000000000004,21.643805509807656] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 21.64380550980766, 20.000000000000004, 21.643805509807656 ], &#34;minimum&#34;: [ -40, -20, 0 ], &#34;name&#34;: &#34;Body1&#34;, &#34;volume_mm3&#34;: 6400 } ], &#34;execution_id&#34;: &#34;387dff01-9747-4443-8775-ef6a116c1a0d&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0107 · passed
-Source revision: 0d4f69f234c97413fb460565e2986ff6d9c7cb69">
-	<meta itemprop="wordCount" content="792">
+Max: [21.64380550980766,20.000000000000004,21.643805509807656] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 21.64380550980766, 20.000000000000004, 21.643805509807656 ], &#34;minimum&#34;: [ -40, -20, 0 ], &#34;name&#34;: &#34;Body1&#34;, &#34;volume_mm3&#34;: 6400 } ], &#34;execution_id&#34;: &#34;838d2a9b-4ca6-453f-a52a-6faf7848084d&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0121 · passed
+Source revision: eca2da5086faebd3f673f7f9fa9105c2e9893b32">
+	<meta itemprop="wordCount" content="812">
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="Native fold">
 	<meta name="twitter:description" content="Examples · Open in Workspace
@@ -638,8 +668,8 @@ Model source examples/sheet_fold/model.py
 from cbpf import Rectangle2D, Sketch angle_deg = 90 with Sketch(&#34;Blank&#34;) as blank: Rectangle2D(80, 40) sheet = blank.sheet_metal(thickness=2, bend_radius=2) with Sketch(&#34;Fold line&#34;) as sketch: line = sketch.line(start=(20, -20), end=(20, 20)) model = sheet.fold(line=line, angle=angle_deg, fixed=(-30, 0, 0)) Model parameters Declared parameters from the expected model IR; not measured backend values.
 Name Declared expression Unit angle_deg 90 deg Expected model setup (IR) { &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;angle&#34;: { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 90 }, &#34;name&#34;: &#34;angle_deg&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;deg&#34; }, &#34;fixed&#34;: [ -30, 0, 0 ], &#34;flip&#34;: false, &#34;line&#34;: { &#34;entities&#34;: [], &#34;name&#34;: &#34;Fold line&#34;, &#34;open_chain&#34;: { &#34;points&#34;: [ [ 20, -20 ], [ 20, 20 ] ], &#34;segments&#34;: [ { &#34;name&#34;: &#34;line1&#34;, &#34;type&#34;: &#34;line&#34; } ], &#34;type&#34;: &#34;open_chain&#34; }, &#34;plane&#34;: &#34;XY&#34;, &#34;type&#34;: &#34;sketch&#34; }, &#34;position&#34;: &#34;centerline&#34;, &#34;source&#34;: { &#34;geometry&#34;: { &#34;blank&#34;: { &#34;entities&#34;: [ { &#34;length&#34;: 80, &#34;position&#34;: [ 0, 0 ], &#34;type&#34;: &#34;rectangle2d&#34;, &#34;width&#34;: 40 } ], &#34;name&#34;: &#34;Blank&#34;, &#34;plane&#34;: &#34;XY&#34;, &#34;type&#34;: &#34;sketch&#34; }, &#34;rule&#34;: { &#34;bend_radius&#34;: 2, &#34;k_factor&#34;: 0.5, &#34;name&#34;: &#34;Forge Sheet&#34;, &#34;thickness&#34;: 2 }, &#34;type&#34;: &#34;sheet_base&#34; }, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;type&#34;: &#34;sheet_fold&#34; }, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;parameters&#34;: [ { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 90 }, &#34;name&#34;: &#34;angle_deg&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;deg&#34; } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 Body Closed Volume (mm³) Bounds (mm) Body1 true 6400 Min: [-40,-20,0]
-Max: [21.64380550980766,20.000000000000004,21.643805509807656] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 21.64380550980766, 20.000000000000004, 21.643805509807656 ], &#34;minimum&#34;: [ -40, -20, 0 ], &#34;name&#34;: &#34;Body1&#34;, &#34;volume_mm3&#34;: 6400 } ], &#34;execution_id&#34;: &#34;387dff01-9747-4443-8775-ef6a116c1a0d&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0107 · passed
-Source revision: 0d4f69f234c97413fb460565e2986ff6d9c7cb69">
+Max: [21.64380550980766,20.000000000000004,21.643805509807656] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 21.64380550980766, 20.000000000000004, 21.643805509807656 ], &#34;minimum&#34;: [ -40, -20, 0 ], &#34;name&#34;: &#34;Body1&#34;, &#34;volume_mm3&#34;: 6400 } ], &#34;execution_id&#34;: &#34;838d2a9b-4ca6-453f-a52a-6faf7848084d&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0121 · passed
+Source revision: eca2da5086faebd3f673f7f9fa9105c2e9893b32">
 
     <link rel="preload" href="/lib.py.cad.cbpf/css/compiled/main.min.8a1acb7f3020d9db688a73bbffb16d15b8a7a2187a07afac9e748341bf684528.css" as="style" integrity="sha256-ihrLfzAg2dtoinO7/7FtFbinohh6B6&#43;snnSDQb9oRSg=" />
     <link href="/lib.py.cad.cbpf/css/compiled/main.min.8a1acb7f3020d9db688a73bbffb16d15b8a7a2187a07afac9e748341bf684528.css" rel="stylesheet" integrity="sha256-ihrLfzAg2dtoinO7/7FtFbinohh6B6&#43;snnSDQb9oRSg=" />
@@ -799,6 +829,16 @@ Source revision: 0d4f69f234c97413fb460565e2986ff6d9c7cb69">
       
     >
       <span class="hx:min-w-0 [word-break:break-word]">Anchor</span>
+    </a>
+  </div>
+              
+            </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/lib.py.cad.cbpf/api/geometry/anchorframe/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">AnchorFrame</span>
     </a>
   </div>
               
@@ -1148,7 +1188,7 @@ Source revision: 0d4f69f234c97413fb460565e2986ff6d9c7cb69">
   <h2>Model</h2>
   
     <figure class="forge-example-preview">
-      <a href="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/22d565d1acabcf4912c9486ca5a89f9daee0469f/step0107/examples/sheet_fold/preview.png"><img src="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/22d565d1acabcf4912c9486ca5a89f9daee0469f/step0107/examples/sheet_fold/preview.png" alt="Native preview of Native fold" loading="lazy"></a>
+      <a href="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/a3963726fae7c80777e016863be3df2d57b9b581/step0121/examples/sheet_fold/preview.png"><img src="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/a3963726fae7c80777e016863be3df2d57b9b581/step0121/examples/sheet_fold/preview.png" alt="Native preview of Native fold" loading="lazy"></a>
       <figcaption>Published native model preview</figcaption>
     </figure>
   
@@ -1206,6 +1246,10 @@ Source revision: 0d4f69f234c97413fb460565e2986ff6d9c7cb69">
   
     
   
+    
+  
+    
+  
   
     
     
@@ -1410,11 +1454,37 @@ Source revision: 0d4f69f234c97413fb460565e2986ff6d9c7cb69">
       
     
       
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
         
           
             
           
         
+      
+    
+      
+    
       
     
       
@@ -1527,7 +1597,7 @@ Source revision: 0d4f69f234c97413fb460565e2986ff6d9c7cb69">
     
   
   <h2>Model source</h2>
-  <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/0d4f69f234c97413fb460565e2986ff6d9c7cb69/examples/sheet_fold/model.py"><code>examples/sheet_fold/model.py</code></a></p>
+  <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/eca2da5086faebd3f673f7f9fa9105c2e9893b32/examples/sheet_fold/model.py"><code>examples/sheet_fold/model.py</code></a></p>
   <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">cbpf</span> <span class="kn">import</span> <span class="n">Rectangle2D</span><span class="p">,</span> <span class="n">Sketch</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="n">angle_deg</span> <span class="o">=</span> <span class="mi">90</span>
@@ -1704,18 +1774,18 @@ Source revision: 0d4f69f234c97413fb460565e2986ff6d9c7cb69">
       "volume_mm3": 6400
     }
   ],
-  "execution_id": "387dff01-9747-4443-8775-ef6a116c1a0d",
+  "execution_id": "838d2a9b-4ca6-453f-a52a-6faf7848084d",
   "result": "passed"
 }</pre>
     </details>
   
   <h2>Published files</h2>
   
-    <ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/22d565d1acabcf4912c9486ca5a89f9daee0469f/step0107/examples/sheet_fold/execution.json">Execution evidence</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/22d565d1acabcf4912c9486ca5a89f9daee0469f/step0107/examples/sheet_fold/verification.json">Geometry verification</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/22d565d1acabcf4912c9486ca5a89f9daee0469f/step0107/examples/sheet_fold/ir.json">IR</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/22d565d1acabcf4912c9486ca5a89f9daee0469f/step0107/examples/sheet_fold/model.sc">Native model</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/22d565d1acabcf4912c9486ca5a89f9daee0469f/step0107/examples/sheet_fold/session.json">Native session trace</a></li></ul>
+    <ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a3963726fae7c80777e016863be3df2d57b9b581/step0121/examples/sheet_fold/execution.json">Execution evidence</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a3963726fae7c80777e016863be3df2d57b9b581/step0121/examples/sheet_fold/verification.json">Geometry verification</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a3963726fae7c80777e016863be3df2d57b9b581/step0121/examples/sheet_fold/ir.json">IR</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a3963726fae7c80777e016863be3df2d57b9b581/step0121/examples/sheet_fold/model.sc">Native model</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a3963726fae7c80777e016863be3df2d57b9b581/step0121/examples/sheet_fold/session.json">Native session trace</a></li></ul>
   
   <h2>Qualification context</h2>
-  <p>step0107 · passed</p>
-  <p>Source revision: <code>0d4f69f234c97413fb460565e2986ff6d9c7cb69</code></p>
+  <p>step0121 · passed</p>
+  <p>Source revision: <code>eca2da5086faebd3f673f7f9fa9105c2e9893b32</code></p>
   
 </section>
 
@@ -1753,7 +1823,9 @@ and consume the exact completed sketch in a native fold.
       <p><code>shape.fold(*, line, angle=90, fixed=None, position=&#39;centerline&#39;, flip=False)</code></p>
       <p>Consume a completed standalone Sketch.line or two fixed XY/XYZ points.
 Retain the native sheet rule and exact source body; angle is editable.
-One standalone linear sheet history; general solid compositions are deferred.
+Each sheet retains its own linear history, including direct flat cuts with
+independent linear sketch patterns or the existing rectangular feature
+pattern. General Boolean combinations of sheet bodies remain deferred.
 </p>
       
         <h3>Parameters</h3>
@@ -1895,21 +1967,35 @@ One standalone linear sheet history; general solid compositions are deferred.
             
               
             
-            
-            
-              
-                
-              
-                
-              
-                
-              
-                
-              
-                
               
             
               
+            
+              
+            
+              
+            
+              
+            
+              
+            
+              
+            
+              
+            
+              
+            
+              
+            
+              
+            
+              
+            
+              
+            
+            
+            
+              
                 
               
                 
@@ -1931,6 +2017,40 @@ One standalone linear sheet history; general solid compositions are deferred.
                 
               
                 
+              
+                
+              
+                
+              
+            
+              
+                
+              
+                
+              
+                
+              
+                
+              
+            
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+            
               
                 
               
@@ -2012,26 +2132,6 @@ One standalone linear sheet history; general solid compositions are deferred.
               
                 
               
-            
-              
-                
-              
-                
-              
-                
-              
-                
-              
-                
-              
-                
-              
-            
-              
-                
-              
-                
-              
                 
               
                 
@@ -2045,12 +2145,6 @@ One standalone linear sheet history; general solid compositions are deferred.
             
               
                 
-              
-                
-              
-                
-              
-            
               
                 
               
@@ -2072,15 +2166,15 @@ One standalone linear sheet history; general solid compositions are deferred.
               
                 
               
+                
+              
+                
+              
+                
+              
+                
+              
             
-              
-                
-              
-                
-              
-                
-              
-                
               
                 
               
@@ -2124,6 +2218,44 @@ One standalone linear sheet history; general solid compositions are deferred.
               
                 
               
+                
+              
+            
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+            
+              
+                
+              
+                
+              
+                
+              
+                
+              
+            
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
             
               
                 
@@ -2159,6 +2291,8 @@ One standalone linear sheet history; general solid compositions are deferred.
                 
               
             
+              
+                
               
                 
               
@@ -2173,15 +2307,15 @@ One standalone linear sheet history; general solid compositions are deferred.
             
             <p>Direct verification targets: sketch.line, features.fold, features.flange, SPEC-SHEET-FOLD, SPEC-SHEET-EDGE-FLANGE</p>
             
-              <p>Parent requirements (refines): <a href="#example-req-013" data-forge-record-link>REQ-013</a> <a href="#example-req-014" data-forge-record-link>REQ-014</a> . These are traceability links, not claims of complete requirement satisfaction. <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/0d4f69f234c97413fb460565e2986ff6d9c7cb69/docs/dhf/requirements/README.md">Read the pinned requirement definitions</a>.</p>
+              <p>Parent requirements (refines): <a href="#example-req-013" data-forge-record-link>REQ-013</a> <a href="#example-req-014" data-forge-record-link>REQ-014</a> . These are traceability links, not claims of complete requirement satisfaction. <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/eca2da5086faebd3f673f7f9fa9105c2e9893b32/docs/dhf/requirements/README.md">Read the pinned requirement definitions</a>.</p>
             
             <h3>Observed cases for this example</h3>
             
               
-                <p><code>TEST-SC-SHEET-CONTINUATION-EXAMPLE</code> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/0d4f69f234c97413fb460565e2986ff6d9c7cb69/tests/integration/forge/test_public_sheet_continuation.py#L13">Test source</a></p>
-                <code>tests/integration/forge/test_public_sheet_continuation.py::test_documented_sheet_continuation[sheet_fold]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/22d565d1acabcf4912c9486ca5a89f9daee0469f/step0107/native-workers/worker-3/tests/backend.xml">Report</a>
+                <p><code>TEST-SC-SHEET-CONTINUATION-EXAMPLE</code> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/eca2da5086faebd3f673f7f9fa9105c2e9893b32/tests/integration/forge/test_public_sheet_continuation.py#L13">Test source</a></p>
+                <code>tests/integration/forge/test_public_sheet_continuation.py::test_documented_sheet_continuation[sheet_fold]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a3963726fae7c80777e016863be3df2d57b9b581/step0121/native-workers/worker-3/tests/backend.xml">Report</a>
 
- · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/22d565d1acabcf4912c9486ca5a89f9daee0469f/step0107/examples/sheet_fold/session.json">Wire trace</a>
+ · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a3963726fae7c80777e016863be3df2d57b9b581/step0121/examples/sheet_fold/session.json">Wire trace</a>
 
 
               
@@ -2309,6 +2443,32 @@ One standalone linear sheet history; general solid compositions are deferred.
     
       
     
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
     
       
         
@@ -2333,6 +2493,20 @@ One standalone linear sheet history; general solid compositions are deferred.
       
         
       
+        
+      
+        
+      
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
     
       
         
@@ -2344,6 +2518,14 @@ One standalone linear sheet history; general solid compositions are deferred.
         
       
         
+      
+        
+      
+        
+      
+        
+      
+    
       
         
       
@@ -2433,26 +2615,6 @@ One standalone linear sheet history; general solid compositions are deferred.
       
         
       
-    
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-    
-      
-        
-      
-        
-      
         
       
         
@@ -2466,12 +2628,6 @@ One standalone linear sheet history; general solid compositions are deferred.
     
       
         
-      
-        
-      
-        
-      
-    
       
         
       
@@ -2493,15 +2649,15 @@ One standalone linear sheet history; general solid compositions are deferred.
       
         
       
+        
+      
+        
+      
+        
+      
+        
+      
     
-      
-        
-      
-        
-      
-        
-      
-        
       
         
       
@@ -2545,6 +2701,44 @@ One standalone linear sheet history; general solid compositions are deferred.
       
         
       
+        
+      
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
     
       
         
@@ -2580,6 +2774,8 @@ One standalone linear sheet history; general solid compositions are deferred.
         
       
     
+      
+        
       
         
       
@@ -2604,7 +2800,7 @@ One standalone linear sheet history; general solid compositions are deferred.
           <h3>Acceptance criterion</h3>
           <p>Change a parameter and verify dependent geometry.</p>
         
-        <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/0d4f69f234c97413fb460565e2986ff6d9c7cb69/docs/dhf/requirements/README.md">Pinned requirements source</a></p>
+        <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/eca2da5086faebd3f673f7f9fa9105c2e9893b32/docs/dhf/requirements/README.md">Pinned requirements source</a></p>
       </details>
     
       
@@ -2616,7 +2812,7 @@ One standalone linear sheet history; general solid compositions are deferred.
           <h3>Acceptance criterion</h3>
           <p>Preserve ordered model intent and distinguish feature identity from backend handles.</p>
         
-        <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/0d4f69f234c97413fb460565e2986ff6d9c7cb69/docs/dhf/requirements/README.md">Pinned requirements source</a></p>
+        <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/eca2da5086faebd3f673f7f9fa9105c2e9893b32/docs/dhf/requirements/README.md">Pinned requirements source</a></p>
       </details>
     
   
@@ -2739,7 +2935,7 @@ One standalone linear sheet history; general solid compositions are deferred.
     </div>
   </dialog>
     <script defer src="/lib.py.cad.cbpf/js/main.min.40434b07eab5db30ae4e4949dcb5d12798407999e73cb86ef67c2f4ce4849a2e.js" integrity="sha256-QENLB&#43;q12zCuTklJ3LXRJ5hAeZnnPLhu9nwvTOSEmi4="></script>
-<script defer src="/lib.py.cad.cbpf/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/en.search.min.33f777078c355736302694f616f8f6151334debf4f1331e88b832999e6e2da92.js" integrity="sha256-M/d3B4w1VzYwJpT2Fvj2FRM03r9PEzHoi4Mpmebi2pI="></script>
+<script defer src="/lib.py.cad.cbpf/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/en.search.min.0ad6232551edfb29048ceb26d4cf4c12dd5254c6b3f2514cf10f8c9ec09de847.js" integrity="sha256-CtYjJVHt&#43;ykEjOsm1M9MEt1SVMaz8lFM8Q&#43;MnsCd6Ec="></script>
     <script defer src="/lib.py.cad.cbpf/en.search-dialog.min.fda123910557b5b3a328696105af51f85abc3cfc6784387c49b11b5b857b256f.js" integrity="sha256-/aEjkQVXtbOjKGlhBa9R&#43;Fq8PPxnhDh8SbEbW4V7JW8="></script>
   </body>
 </html>
