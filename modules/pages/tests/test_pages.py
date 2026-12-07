@@ -800,4 +800,7 @@ def test_current_only_preview_omits_history_without_changing_full_default(
         )
     generator.generate(tmp_path / "ready")
     assert calls == ["main", "dev"]
-    assert "History is published independently" not in (tmp_path / "ready/_index.md").read_text()
+    assert (
+        "History is published independently"
+        not in (tmp_path / "ready/_index.md").read_text()
+    )

@@ -151,7 +151,6 @@ def test_pages_prs_keep_current_checks_without_history():
     assert "forge_dev_tools.pages.chapter_audit" in commands
 
 
-
 def test_permanent_current_scope_is_consistent_and_opt_in():
     workflow = _workflow("pages.yml")
     gate = workflow["env"]["CURRENT_ONLY"]
