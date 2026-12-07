@@ -185,19 +185,41 @@ def test_permanent_current_scope_is_consistent_and_independent():
 
 def test_history_is_independently_dispatched_from_new_acceptance():
     history = _workflow("history.yml")
-    assert set(history["on"]) == {"workflow_dispatch"}
-    assert history["concurrency"]["group"] == "history-${{ inputs.lane }}"
+    assert set(history["on"]) == {"pull_request", "workflow_dispatch"}
+    assert history["on"]["workflow_dispatch"]["inputs"]["mode"]["options"] == [
+        "append",
+        "bootstrap",
+        "validate",
+    ]
+    assert history["permissions"] == {"contents": "read"}
+    concurrency = history["concurrency"]
+    assert concurrency["cancel-in-progress"] == (
+        "${{ github.event_name == 'pull_request' }}"
+    )
+    assert "history-qualification-{0}" in concurrency["group"]
+    assert "history-manual-validation-{0}" in concurrency["group"]
+    assert "format('history-{0}', inputs.lane)" in concurrency["group"]
     jobs = history["jobs"]
     assert jobs["prepare"]["permissions"] == {"contents": "read"}
     assert jobs["prepare"]["steps"][0]["with"]["persist-credentials"] == "false"
     assert jobs["publish"]["needs"] == "prepare"
-    for name in ("prepare", "publish"):
-        assert jobs[name]["if"] == (
-            "github.ref_name == 'main' && inputs.mode == 'append'"
+    for name in ("prepare", "publish", "bootstrap"):
+        job = jobs[name]
+        mode = "bootstrap" if name == "bootstrap" else "append"
+        assert job["if"] == (
+            "github.event_name == 'workflow_dispatch' && "
+            f"github.ref_name == 'main' && inputs.mode == '{mode}'"
         )
-    for job in jobs.values():
-        assert "github.ref_name == 'main'" in job["if"]
         assert job["steps"][0]["with"]["ref"] == "${{ github.sha }}"
+    validation = jobs["verify-history"]
+    assert validation["if"] == (
+        "github.event_name == 'pull_request' || "
+        "(github.event_name == 'workflow_dispatch' && inputs.mode == 'validate')"
+    )
+    assert validation["permissions"] == {"contents": "read"}
+    assert validation["steps"][0]["with"]["persist-credentials"] == "false"
+    assert "needs" not in validation
+    assert not (WORKFLOWS / "history-validation.yml").exists()
     archive = _workflow("archive.yml")["jobs"]["archive"]
     dispatch = archive["steps"][-1]
     assert dispatch["if"] == "steps.archive.outputs.new_step != ''"
