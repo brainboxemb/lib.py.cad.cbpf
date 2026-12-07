@@ -462,3 +462,9 @@ named and direction tests.
   Evidence artifact 16091889639. Sync the issue branch to the independently
   merged DEV CI consolidation 549076de (no overlapping changed paths),
   then qualify the prepared cheap named replay and exact sketch-ID guard.
+
+- 47896445255: synchronized source-only qualification passed at 285cb9e1:
+  1582 unit and 149 integration cases, including exact fixed, cardinal and
+  named catalog source replay and the source sketch identity guard. Request
+  full active S122 qualification on the synchronized branch; retain draft
+  until the complete current-head evidence passes.
