@@ -111,7 +111,7 @@ def test_shell_exact_face_attachment(rim, native_case, native_session, native_qu
             result = forge.execute(model)
             assert result.created_bodies == ("Tray",)
             _verify_cuts(backend, native_query, *_INITIAL, rim=rim)
-            _verify_selectors(backend, model.objects[0], *_INITIAL[:-1])
+            _verify_selectors(backend, native_query, model.objects[0], *_INITIAL[:-1])
             forge.save(output / "model.sc")
         finally:
             (output / "session.json").write_text(json.dumps(backend.trace, indent=2))
@@ -123,7 +123,7 @@ def test_shell_exact_face_attachment(rim, native_case, native_session, native_qu
         backend.save(output / "edited.sc")
 
 
-def _verify_selectors(backend, owner, width, depth, height, wall):
+def _verify_selectors(backend, query, owner, width, depth, height, wall):
     expected = {
         Faces.OUTER_BOTTOM: (2, 0),
         Faces.OUTER_FRONT: (1, -depth / 2),
@@ -136,11 +136,17 @@ def _verify_selectors(backend, owner, width, depth, height, wall):
         Faces.INNER_RIGHT: (0, width / 2 - wall),
         Faces.RIM_TOP: (2, height),
     }
+    # The geometry remains unchanged throughout these selector checks.
+    topology = query(backend, "model.faces", {"body": "Tray"})
     names = set()
     failures = {}
     for selector, (axis, coordinate) in expected.items():
         try:
-            face = backend._resolve_face(Face(owner, selector), "Tray")
+            reference = Face(owner, selector)
+            if selector is Faces.OUTER_BOTTOM:
+                face = backend._resolve_face(reference, "Tray")
+            else:
+                face = backend._select_face(reference, "Tray", topology)
         except ForgeError as error:
             failures[selector.name] = str(error)
             continue
@@ -152,7 +158,7 @@ def _verify_selectors(backend, owner, width, depth, height, wall):
             json.dumps(
                 {
                     "failures": failures,
-                    "planes": _responses(backend, "model.faces")[-1]["faces"],
+                    "planes": topology["faces"],
                 }
             )
         )
@@ -164,7 +170,7 @@ def _verify_selectors(backend, owner, width, depth, height, wall):
     assert caught.value.code == "AMBIGUOUS_FACE"
     for selector in (Faces.INNER_TOP, Faces.OUTER_TOP, Faces.RIM_BOTTOM):
         with pytest.raises(ForgeError) as caught:
-            backend._resolve_face(Face(owner, selector), "Tray")
+            backend._select_face(Face(owner, selector), "Tray", topology)
         assert caught.value.code == "FACE_NOT_FOUND"
 
 

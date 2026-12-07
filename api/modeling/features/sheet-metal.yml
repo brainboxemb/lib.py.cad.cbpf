@@ -7,12 +7,16 @@ description: |
   Create a sheet body with its explicit native sheet rule, not an ordinary
   solid extrusion. Use a completed unrotated and unshifted XY Sketch
   with one closed profile and no patterns, as a standalone sheet root
-  or the sole local sheet root of a component. Thickness and bend radius are positive
+  or an independent local sheet root of a component. A component may own
+  multiple native sheets and ordinary solids. Thickness and bend radius are positive
   lengths; K-factor is a unitless ratio strictly between zero and one.
   Rule dimensions preserve editable parameters. Fold and other continuation
   features are separate capabilities. Standard Hole and CounterboreHole
   operations and direct finite sketch and cylinder cuts can be applied
   in the qualified linear sheet history; the native sheet is retained.
+  Independent linear sketch patterns in full-depth XY cuts on the flat blank
+  use the ordinary cut API; each count includes its original. Final body
+  move/rotate is supported in a component, without further forming.
 usage:
   - description: Create a rectangular sheet blank.
     code: |

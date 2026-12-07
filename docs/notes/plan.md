@@ -43,9 +43,9 @@ Inspect live GitHub issues, PRs and accepted evidence before acting.
 | S112 | Native sheet component and occurrence ownership (#413, catalog #5/#84/#85/#86) | Accepted #580 source `33de6e39`, permanent 47693331559 and extended 47693936146 passed; exact snapshot `4bc0de06`. Rail and keeper consumers green. |
 | S113 | Standard physical cuts and holes on native sheet history (#413) | Accepted #581 source `da542ecd`; permanent primary 47697888465 and exact snapshot `ab007c5e` verified. Consumer latch separate. |
 | S114 | Parametric pattern boundaries and final model edits (#175, #587; catalog #84) | Accepted #583 source `b22cb6db`, permanent 47774630405 and extended 47775220812 passed; exact snapshot `a2d758b1`. Actual folded rail consumer remains separate. |
-| S115 | SolidCraft 0.57.0 runtime qualification and drawing tangent-edge review (#596) | Active; Change 0266. Establish unchanged-contract baseline before new drawing API. |
-| S116 | Complete length-driven folded Mounting Rail M8 and linked MFT Rail Corner Assembly (#594, #175; catalog #84) | Immediately after S115 acceptance. 50–2000 mm, complete partial repeats, native saved edits. |
-| Later | Full backend and architecture audit (#597) | After S116; prioritize native simplification and backend.py execution responsibilities. |
+| S115 | SolidCraft 0.57.0 runtime qualification and drawing tangent edges (#596) | Accepted #600 `9f75c238`; permanent 47789764267 passed, snapshot `56641275` exact tree verified; extended independent 47790688773. |
+| S116 | Sheet consumer parity: length-driven folded rail/MFT assembly (#594, #175), grouped Latch (#603) | Active; Change 0267. Rail patterns first, optional cuts second, independent sheet/solid roots and final transforms third. Actual consumer qualification on accepted source. |
+| S117 | Full backend and architecture audit (#597) | After S116; prioritize native simplification and backend.py execution responsibilities. |
 | Later | Sheet-metal semantic edge selection (#595) | After audit and necessary architecture improvements; no fixed step number. |
 | Deferred | Associative in-plane plastic feature placement (#210) | Maintainer decision 15:34 UTC: extra capability, not missing production parity; no reserved step. |
 | Later | Sheet-metal manufacturing/export and unfold/refold (#413) | Existing verification evidence retained; new public API deferred for separate review. |

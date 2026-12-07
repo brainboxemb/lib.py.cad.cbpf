@@ -6,6 +6,7 @@ import pytest
 
 from cbpf.ir import ModelIR, ShapeIR
 from cbpf.ir.component import ComponentIR, OccurrenceIR, PlacementIR
+from cbpf.ir.configuration import ConfigurationIR, SuppressionSwitchIR
 from cbpf.ir.extrude import ExtrudeIR
 from cbpf.ir.parameter import ParameterIR
 from cbpf.ir.primitives2d.contour import LineSegmentIR
@@ -13,7 +14,7 @@ from cbpf.ir.primitives2d.open_chain import OpenChainIR, TangentArcSegmentIR
 from cbpf.ir.primitives3d import CylinderIR
 from cbpf.ir.primitives3d.hole import CounterboreIR, Depth, HoleIR
 from cbpf.ir.scalar import LiteralIR, scale_scalar
-from cbpf.ir.shape import BodyPatternIR, BooleanIR
+from cbpf.ir.shape import BodyMoveIR, BodyPatternIR, BodyRotateIR, BooleanIR
 from cbpf.ir.sheet_metal import (
     SheetBaseIR,
     SheetContourFlangeIR,
@@ -25,6 +26,7 @@ from cbpf.ir.sheet_metal import (
     SheetRuleIR,
 )
 from cbpf.ir.sketch import Circle2DIR, Rectangle2DIR, SketchIR, StraightSlot2DIR
+from cbpf.ir.sketch_pattern import PatternSourceIR, RectangularPatternIR
 from cbpf.shared.geometry import Axis, Plane
 
 
@@ -1139,3 +1141,362 @@ def _verify_sheet_contour_hole(backend, query, name, diameter):
     assert hole["circle"]["radius"] == pytest.approx(diameter / 2)
     assert hole["circle"]["center"] == pytest.approx((2.5, -4.2))
     assert flat["pockets"] == []
+
+
+@pytest.mark.verifies(
+    "VER-SC-SHEET-INDEPENDENT-SKETCH-PATTERNS",
+    id="TEST-SC-SHEET-INDEPENDENT-SKETCH-PATTERNS",
+)
+def test_adapter_independent_sheet_sketch_patterns(
+    native_case, native_session, native_query
+):
+    """Given: Three independent sketch patterns of rounds and two slot kinds.
+    When: Cut one flat sheet, fold it, save, reopen and edit each native count.
+    Then: Exact physical openings and independent sheet identity survive.
+    """
+    output, command = native_case("independent_sheet_sketch_patterns")
+    counts = tuple(
+        ParameterIR(name, LiteralIR(value), "")
+        for name, value in (("round_count", 3), ("long_count", 2), ("cross_count", 2))
+    )
+    sketch = SketchIR(
+        "Independent openings",
+        Plane.XY,
+        (
+            Circle2DIR(4, (-25, -45)),
+            StraightSlot2DIR("center_to_center", (-15, -40), (-15, -36), 2),
+            StraightSlot2DIR("center_to_center", (-7, -18), (-3, -18), 2),
+        ),
+        patterns=tuple(
+            RectangularPatternIR(
+                PatternSourceIR(index),
+                count,
+                pitch,
+                1,
+                None,
+                (0, 1),
+                None,
+                "start",
+                "start",
+                False,
+                False,
+            )
+            for index, (count, pitch) in enumerate(
+                zip(counts, (20, 35, 35), strict=True)
+            )
+        ),
+        offset=2,
+    )
+    cut = ShapeIR(BooleanIR(_blank(120), ShapeIR(ExtrudeIR(sketch, -4)), "cut"))
+    folded = ShapeIR(
+        SheetFoldIR(cut, ((20, -60), (20, 60)), 90, (-30, 0, 0)),
+        name="Sheet",
+    )
+    design = output / "model.sc"
+    with native_session(output, command) as backend:
+        backend.execute(ModelIR((folded,)))
+        commands = [c.to_dict() for c in backend.last_commands]
+        (extrusion,) = [
+            c["params"] for c in commands if c["command"] == "solid.extrude"
+        ]
+        assert extrusion["operation"] == "cut"
+        assert extrusion["targets"] == ["Sheet"]
+        assert extrusion["profiles"] == "all"
+        assert not any(c["command"] == "solid.combine" for c in commands)
+        _verify_independent_openings(backend, native_query, (3, 2, 2))
+        backend.save(design)
+    with native_session(output, command, "reopen-session.json") as backend:
+        native_query(backend, "doc.open", {"path": str(design)})
+        _verify_independent_openings(backend, native_query, (3, 2, 2))
+        for name, value, expected in (
+            ("round_count", 5, (5, 2, 2)),
+            ("long_count", 1, (5, 1, 2)),
+            ("cross_count", 1, (5, 1, 1)),
+            ("round_count", 3, (3, 1, 1)),
+            ("long_count", 2, (3, 2, 1)),
+            ("cross_count", 2, (3, 2, 2)),
+        ):
+            edit = native_query(
+                backend, "parameters.change", {"name": name, "expression": value}
+            )
+            assert edit["errors"] == []
+            _verify_independent_openings(backend, native_query, expected)
+        backend.save(output / "edited.sc")
+
+
+def _verify_independent_openings(backend, query, counts):
+    rounds, longitudinal, transverse = counts
+    (body,) = backend.measure()
+    assert body.closed and body.name == "Sheet"
+    removed = rounds * 4 * math.pi + (longitudinal + transverse) * (8 + math.pi)
+    assert body.volume_mm3 == pytest.approx(80 * 120 * 2 - 2 * removed)
+    flat = query(backend, "sheet.flat_pattern", {"body": "Sheet"})
+    assert flat["rule"] == "Sheet Rule"
+    assert flat["thickness"] == pytest.approx(2)
+    assert sorted(flat["flat_size_mm"][:2]) == pytest.approx([80, 120])
+    (bend,) = flat["bends"]
+    assert abs(bend["angle_deg"]) == pytest.approx(90)
+    assert bend["radius"] == pytest.approx(2)
+    assert bend["length"] == pytest.approx(120)
+    expected = (
+        {(-25, -45 + 20 * index, 2) for index in range(rounds)}
+        | {
+            (-15, y + 35 * index, 1)
+            for index in range(longitudinal)
+            for y in (-40, -36)
+        }
+        | {(x, -18 + 35 * index, 1) for index in range(transverse) for x in (-7, -3)}
+    )
+    faces = query(backend, "model.faces", {"body": "Sheet"})["faces"]
+    observed = {
+        (
+            round(cyl["origin"][0], 6),
+            round(cyl["origin"][1], 6),
+            round(cyl["radius"], 6),
+        )
+        for face in faces
+        if (cyl := face.get("cylinder")) and cyl["origin"][0] < 0
+    }
+    assert observed == expected
+
+
+@pytest.mark.verifies("VER-SC-SHEET-MIXED-OWNER", id="TEST-SC-SHEET-MIXED-OWNER")
+def test_adapter_grouped_sheet_bodies_saved_edits(
+    native_case, native_session, native_query
+):
+    """Given: A folded foot, a rotated sheet and a pin in one component.
+    When: Create a linked occurrence, save, reopen and edit a sheet rule.
+    Then: All three exact body identities, flat patterns and poses persist.
+    """
+    output, command = native_case("grouped_sheet_bodies_saved_edits")
+    thickness = ParameterIR("spring_thickness_mm", LiteralIR(3), "mm")
+    foot = ShapeIR(
+        SheetFoldIR(_blank(120), ((20, -60), (20, 60)), 90, (-30, 0, 0)),
+        name="Sheet",
+    )
+    spring = ShapeIR(
+        SheetBaseIR(
+            SketchIR("Spring blank", Plane.XY, (Rectangle2DIR(20, 30),)),
+            SheetRuleIR("Sheet Rule", thickness, 3),
+        ),
+        name="Spring",
+    )
+    rotated = ShapeIR(BodyRotateIR(spring, (180, 0, 0)), name="Spring")
+    placed = ShapeIR(BodyMoveIR(rotated, (0, 100, 0)), name="Spring")
+    pin = ShapeIR(CylinderIR(4, 8), position=(60, 100, 0), name="Pin")
+    part = ComponentIR("Base", (foot, placed, pin))
+    linked = OccurrenceIR(part, "Linked")
+    assembly = ComponentIR(
+        "Fixture",
+        (
+            part,
+            linked,
+            PlacementIR(part, "at", (-100, 0, 0)),
+            PlacementIR(linked, "at", (100, 0, 0)),
+        ),
+        assembly=True,
+    )
+    design = output / "model.sc"
+    with native_session(output, command) as backend:
+        result = backend.execute(ModelIR((assembly,)))
+        (owner,) = [item for item in result.created_components if item.bodies]
+        (copy,) = result.created_occurrences
+        assert owner.bodies == ("Sheet", "Spring", "Pin")
+        assert copy.component == owner.component
+        assert copy.occurrence != owner.occurrence
+        rules = [
+            c.to_dict()["params"]
+            for c in backend.last_commands
+            if c.to_dict()["command"] == "sheet.manage_rules"
+        ]
+        assert len(rules) == 2 and rules[0]["name"] != rules[1]["name"]
+        _verify_grouped_sheet_bodies(backend, native_query, owner, copy, rules, 3)
+        backend.save(design)
+    with native_session(output, command, "reopen-session.json") as backend:
+        native_query(backend, "doc.open", {"path": str(design)})
+        _verify_grouped_sheet_bodies(backend, native_query, owner, copy, rules, 3)
+        for value in (2.5, 3):
+            _edit(backend, native_query, "spring_thickness_mm", value)
+            _verify_grouped_sheet_bodies(
+                backend, native_query, owner, copy, rules, value
+            )
+        backend.save(output / "edited.sc")
+
+
+def _verify_grouped_sheet_bodies(backend, query, owner, copy, rules, thickness):
+    nodes = {
+        item["id"]: item for item in query(backend, "component.list", {})["components"]
+    }
+    assert nodes[owner.component]["bodies"] == list(owner.bodies)
+    assert {item["id"] for item in nodes[owner.component]["occurrences"]} == {
+        owner.occurrence,
+        copy.occurrence,
+    }
+    bodies = sorted(backend.measure(), key=lambda body: body.minimum)
+    assert len(bodies) == 6 and all(body.closed for body in bodies)
+    limit = 24 - 1.5 * math.pi / 2
+    for (foot, spring, pin), x in zip(
+        (bodies[:3], bodies[3:]), (-100, 100), strict=True
+    ):
+        assert foot.minimum == pytest.approx((x - 40, -60, 0), abs=1e-4)
+        assert foot.maximum == pytest.approx((x + limit, 60, limit), abs=1e-4)
+        assert foot.volume_mm3 == pytest.approx(80 * 120 * 2)
+        assert spring.minimum == pytest.approx((x - 10, 85, -thickness), abs=1e-4)
+        assert spring.maximum == pytest.approx((x + 10, 115, 0), abs=1e-4)
+        assert spring.volume_mm3 == pytest.approx(20 * 30 * thickness)
+        assert pin.minimum == pytest.approx((x + 58, 98, -4), abs=1e-4)
+        assert pin.maximum == pytest.approx((x + 62, 102, 4), abs=1e-4)
+        assert pin.volume_mm3 == pytest.approx(32 * math.pi)
+    for name, rule, size, gauge, bends in (
+        ("Sheet", rules[0], [80, 120], 2, 1),
+        ("Spring", rules[1], [20, 30], thickness, 0),
+    ):
+        flat = query(backend, "sheet.flat_pattern", {"body": name})
+        assert flat["rule"] == rule["name"]
+        assert flat["thickness"] == pytest.approx(gauge)
+        assert sorted(flat["flat_size_mm"][:2]) == pytest.approx(size)
+        assert len(flat["bends"]) == bends
+
+
+@pytest.mark.parametrize("initial", [120, 50])
+@pytest.mark.verifies(
+    "VER-CONFIG-SC-SHEET-PRE-FOLD-SWITCH", id="TEST-CONFIG-SC-SHEET-PRE-FOLD-SWITCH"
+)
+def test_adapter_optional_cut_before_fold_in_linked_component(
+    initial, native_case, native_session, native_query
+):
+    """Given: A mandatory and optional patterned flat cut before a native fold.
+    When: Compile one automatic switch, save absent, reopen and vary depth.
+    Then: Both linked occurrences and exact native cut identity remain valid.
+    """
+    output, command = native_case(f"optional_cut_before_fold_{initial}")
+    depth = ParameterIR("depth_mm", LiteralIR(initial), "mm")
+    required = SketchIR(
+        "Required",
+        Plane.XY,
+        (Circle2DIR(4, (-15, 0)),),
+        offset=2,
+    )
+    cut = ShapeIR(BooleanIR(_blank(depth), ShapeIR(ExtrudeIR(required, -4)), "cut"))
+    optional = SketchIR(
+        "Optional",
+        Plane.XY,
+        (Circle2DIR(4, (-15, 35)),),
+        patterns=(
+            RectangularPatternIR(
+                PatternSourceIR(0),
+                2,
+                10,
+                1,
+                None,
+                (0, 1),
+                None,
+                "start",
+                "start",
+                False,
+                False,
+            ),
+        ),
+        offset=2,
+    )
+    switched = ShapeIR(BooleanIR(cut, ShapeIR(ExtrudeIR(optional, -4)), "cut"))
+    line = SketchIR(
+        "Fold line",
+        Plane.XY,
+        (),
+        open_chain=OpenChainIR(
+            ((20, scale_scalar(depth, -0.5)), (20, scale_scalar(depth, 0.5))),
+            (LineSegmentIR("fold_line"),),
+        ),
+    )
+    folded = ShapeIR(SheetFoldIR(switched, line, 90, (-30, 0, 0)), name="Sheet")
+    part = ComponentIR("Rail", (folded,))
+    linked = OccurrenceIR(part, "Linked")
+    assembly = ComponentIR(
+        "Fixture",
+        (part, linked, PlacementIR(linked, "at", (100, 0, 0))),
+        assembly=True,
+    )
+    configuration = ConfigurationIR(
+        "Default",
+        (depth, switched),
+        (("Default", (initial, initial < 100)),),
+        switches=(SuppressionSwitchIR(switched, depth, 100),),
+    )
+    model = ModelIR((assembly,), configuration=configuration)
+    design = output / "absent.sc"
+    query = native_query
+    with native_session(output, command) as backend:
+        executed = backend.execute(model)
+        (owner,) = [item for item in executed.created_components if item.bodies]
+        (copy,) = executed.created_occurrences
+        table = query(backend, "config.table", {})
+        (identity,) = [
+            row["target"]["suppress"]
+            for row in table["targets"]
+            if "suppress" in row["target"]
+        ]
+        assert identity in executed.created_features
+        _verify_linked_optional_cut(backend, query, owner, copy, identity, initial)
+        inserted = [
+            c.to_dict()["params"]
+            for c in backend.last_commands
+            if c.to_dict()["command"] == "timeline.add"
+        ]
+        if initial < 100:
+            (entry,) = inserted
+            assert entry["feature"]["suppressed"] is True
+            assert entry["feature"]["targets"] == list(owner.bodies)
+        else:
+            assert inserted == []
+        for value in (120, 50):
+            edit = query(
+                backend, "parameters.change", {"name": "depth_mm", "expression": value}
+            )
+            assert edit["errors"] == []
+            _verify_linked_optional_cut(backend, query, owner, copy, identity, value)
+        backend.save(design)
+    with native_session(output, command, "reopen-session.json") as backend:
+        query(backend, "doc.open", {"path": str(design)})
+        _verify_linked_optional_cut(backend, query, owner, copy, identity, 50)
+        for value in (120, 50):
+            edit = query(
+                backend, "parameters.change", {"name": "depth_mm", "expression": value}
+            )
+            assert edit["errors"] == []
+            _verify_linked_optional_cut(backend, query, owner, copy, identity, value)
+        backend.save(output / "edited.sc")
+
+
+def _verify_linked_optional_cut(backend, query, owner, copy, identity, depth):
+    present = depth >= 100
+    feature = query(backend, "timeline.inspect", {"feature": identity})
+    assert feature["error"] is None
+    assert feature["suppressed"] is not present
+    nodes = {
+        item["id"]: item for item in query(backend, "component.list", {})["components"]
+    }
+    assert nodes[owner.component]["bodies"] == list(owner.bodies)
+    assert {item["id"] for item in nodes[owner.component]["occurrences"]} == {
+        owner.occurrence,
+        copy.occurrence,
+    }
+    measured = sorted(backend.measure(), key=lambda body: body.minimum)
+    assert len(measured) == 2 and all(body.closed for body in measured)
+    limit = 24 - 1.5 * math.pi / 2
+    for body, x in zip(measured, (0, 100), strict=True):
+        assert body.minimum == pytest.approx((x - 40, -depth / 2, 0), abs=1e-4)
+        assert body.maximum == pytest.approx((x + limit, depth / 2, limit), abs=1e-4)
+        assert body.volume_mm3 == pytest.approx(
+            2 * (80 * depth - (3 if present else 1) * 4 * math.pi)
+        )
+    (name,) = owner.bodies
+    flat = query(backend, "sheet.flat_pattern", {"body": name})
+    assert sorted(flat["flat_size_mm"][:2]) == pytest.approx(sorted([80, depth]))
+    (bend,) = flat["bends"]
+    assert bend["length"] == pytest.approx(depth)
+    circles = [shape["circle"] for shape in flat["cutout_shapes"]]
+    expected = {(-15, 0), (-15, 35), (-15, 45)} if present else {(-15, 0)}
+    assert len(circles) == len(expected)
+    assert {tuple(round(v, 6) for v in c["center"]) for c in circles} == expected
+    assert all(c["radius"] == pytest.approx(2) for c in circles)

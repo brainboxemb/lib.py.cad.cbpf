@@ -61,6 +61,7 @@ from cbpf.backend.solidcraft.commands.sketch_pattern import (
 from cbpf.backend.solidcraft.configuration import (
     ConfigurationCommand,
     apply_configuration,
+    record_suppressed_extrusion,
 )
 from cbpf.backend.solidcraft.connector import Connector, SolidCraftConnector
 from cbpf.backend.solidcraft.drawing import (
@@ -126,6 +127,7 @@ from cbpf.backend.solidcraft.translators.parameters import (
     translate_parameters,
 )
 from cbpf.ir.component import ComponentIR, OccurrenceIR, PlacementIR
+from cbpf.ir.configuration import SuppressionSwitchIR
 from cbpf.ir.model import ModelIR
 from cbpf.ir.parameter_units import resolve_parameters
 from cbpf.ir.pose import Matrix4, Pose
@@ -277,6 +279,12 @@ class SolidCraftBackend(Backend):
                     configuration_names=names
                     if model.configuration is not None
                     else None,
+                    switch=(
+                        model.configuration.switches[0]
+                        if model.configuration is not None
+                        and model.configuration.switches
+                        else None
+                    ),
                 )
                 if model.configuration is not None:
                     apply_configuration(
@@ -590,6 +598,7 @@ class SolidCraftBackend(Backend):
         configuration_names: dict[int, tuple[int, str]] | None = None,
         owner: ComponentIR | None = None,
         native_instances: dict[int, tuple[int, int]] | None = None,
+        switch: SuppressionSwitchIR | None = None,
     ) -> Design:
         """Realize all definitions before any linked copies or captured placements."""
         session = self._require_session()
@@ -624,7 +633,7 @@ class SolidCraftBackend(Backend):
         if root_objects:
             groups.append((None, ModelIR(tuple(root_objects))))
         if parent == 0:
-            self._validate_owner_plans(model)
+            self._validate_owner_plans(model, switch=switch)
         for component, group in groups:
             if isinstance(component, (OccurrenceIR, PlacementIR)):
                 continue
@@ -672,6 +681,7 @@ class SolidCraftBackend(Backend):
                     configuration_names,
                     component,
                     native_instances,
+                    switch,
                 )
                 local = nested.created_bodies
                 owned = tuple(child_bodies)
@@ -684,6 +694,7 @@ class SolidCraftBackend(Backend):
                     configuration_names=configuration_names,
                     owner=owner,
                     native_owner=parent if owner is not None else None,
+                    switch=switch,
                 )
                 self._completed_body_names.update(local)
                 owned = local
@@ -785,7 +796,11 @@ class SolidCraftBackend(Backend):
         return occurrences
 
     def _validate_owner_plans(
-        self, model: ModelIR, owner: ComponentIR | None = None
+        self,
+        model: ModelIR,
+        owner: ComponentIR | None = None,
+        *,
+        switch: SuppressionSwitchIR | None = None,
     ) -> None:
         """Validate every solid/planar group before native edits."""
         roots: list[ShapeIR | SketchIR | ProfileIR] = []
@@ -819,14 +834,14 @@ class SolidCraftBackend(Backend):
                     groups.append(ModelIR(tuple(roots)))
                     roots = []
                 if isinstance(obj, ComponentIR):
-                    self._validate_owner_plans(ModelIR(obj.objects), obj)
+                    self._validate_owner_plans(ModelIR(obj.objects), obj, switch=switch)
             else:
                 roots.append(obj)
         if roots:
             groups.append(ModelIR(tuple(roots)))
         self._shape_translator.validate_copy_groups(groups)
         for group in groups:
-            self._shape_translator.plan_model(group, owner=owner)
+            self._shape_translator.plan_model(group, owner=owner, switch=switch)
 
     def _validate_materials(self, model: ModelIR) -> None:
         """Reject conflicting authored material definitions before native edits."""
@@ -989,11 +1004,13 @@ class SolidCraftBackend(Backend):
         configuration_names: dict[int, tuple[int, str]] | None = None,
         owner: ComponentIR | None = None,
         native_owner: int | None = None,
+        switch: SuppressionSwitchIR | None = None,
     ) -> tuple[tuple[str, ...], tuple[int, ...], tuple[int, ...]]:
         """Execute one local solid plan using existing body identity binding."""
         session = self._require_session()
-        plan, roots = self._shape_translator.plan_model(model, owner=owner)
-        sheet_history = any(step.sheet is not None for step in plan)
+        plan, roots = self._shape_translator.plan_model(
+            model, owner=owner, switch=switch
+        )
         self._shell_faces.clear()
         if self._component_feature_names is not None:
             self._component_feature_names.clear()
@@ -1359,8 +1376,19 @@ class SolidCraftBackend(Backend):
                         },
                     )
                 )
-            self._last_commands += (command,)
-            response = self._payload(session.call("execute", command.to_dict()))
+            suppressed_transition = None
+            if step.initially_suppressed:
+                if not step.sheet_receiver or not isinstance(command, ExtrudeCommand):
+                    raise self._invalid("Expected an optional direct sheet cut.")
+                optional_name = self._physical_feature_name(
+                    f"CBPF Optional Cut {command.sketch}"
+                )
+                response, suppressed_transition = record_suppressed_extrusion(
+                    command, optional_name, self._configuration_call, self.measure
+                )
+            else:
+                self._last_commands += (command,)
+                response = self._payload(session.call("execute", command.to_dict()))
             shell_observation: tuple[int, ShellFaceNames] | None = None
             generated_observation: frozenset[str] | None = None
             named_binding: tuple[int, str] | None = None
@@ -1445,7 +1473,7 @@ class SolidCraftBackend(Backend):
             ):
                 # Removal may rebuild only the immediately preceding mirror.
                 dependent = execution.operand(index - 1)
-            transition = validate_transition(
+            transition = suppressed_transition or validate_transition(
                 command,
                 response,
                 target=target,
@@ -1457,7 +1485,7 @@ class SolidCraftBackend(Backend):
                 dependent=dependent,
                 named_feature=step.named_feature is not None,
                 join_required=bool(join_requests),
-                sheet_history=sheet_history,
+                sheet_history=step.sheet_receiver,
             )
             identities = transition.identities
             if isinstance(command, SheetPerforateCommand):
