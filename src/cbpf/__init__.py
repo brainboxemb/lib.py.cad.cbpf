@@ -73,6 +73,7 @@ from cbpf.ir.drawing import DrawingDimension, DrawingNote, DrawingRevision, Draw
 from cbpf.ir.shape import Face, Reference
 from cbpf.shared.diagnostics import ForgeError
 from cbpf.shared.geometry import Anchor, Axis, Direction, Edges, Faces, Plane, Vector
+from cbpf.shared.geometry.anchor_frame import AnchorFrame
 
 # Cardinal selectors share the existing Anchor composition vocabulary.
 TOP: Anchor = Anchor.TOP
@@ -113,6 +114,7 @@ __all__ = [
     "Start",
     "Up",
     "Anchor",
+    "AnchorFrame",
     "Assembly",
     "Axis",
     "AxisLine",

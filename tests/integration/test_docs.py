@@ -72,6 +72,8 @@ def test_public_api_and_qualified_evidence() -> None:
         "components.assembly-decorator",
         "components.at-component",
         "components.at-occurrence",
+        "components.attach-component",
+        "components.attach-occurrence",
         "components.child-component",
         "components.child-occurrence",
         "components.child-reference",
@@ -208,6 +210,7 @@ def test_public_api_and_qualified_evidence() -> None:
     assert "shape.on(target, *, x=0, y=0)" in reference
     assert {item["name"] for item in data["geometry_types"]} == {
         "Anchor",
+        "AnchorFrame",
         "Axis",
         "AxisLine",
         "Direction",

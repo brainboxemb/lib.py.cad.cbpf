@@ -39,6 +39,7 @@ from cbpf.frontend.transformations.rotation import rotation_arguments
 from cbpf.ir.assembly_placement import resolve_relative
 from cbpf.ir.component import (
     ComponentIR,
+    JointIR,
     OccurrenceDatum,
     OccurrenceIR,
     PlacementIR,
@@ -46,6 +47,7 @@ from cbpf.ir.component import (
     definition_of,
     label_of,
     occurrence_label,
+    validate_owner,
 )
 from cbpf.ir.configuration import Cell, ConfigurationIR, invalid_configuration
 from cbpf.ir.drawing import (
@@ -61,6 +63,7 @@ from cbpf.ir.presentation import MaterialIR, rgb_color
 from cbpf.ir.shape import ShapeIR
 from cbpf.shared.diagnostics import ForgeError
 from cbpf.shared.geometry import Anchor, Axis
+from cbpf.shared.geometry.anchor_frame import AnchorFrame, invalid_joint
 from cbpf.shared.geometry.vector import Vector
 
 
@@ -105,6 +108,7 @@ class Component:
         self._parameter_edits: tuple[ParameterEditIR, ...] = ()
         self._drawings: tuple[DrawingIR, ...] = ()
         self._used = False
+        self._anchors: tuple[tuple[str, AnchorFrame], ...] = ()
 
     def __enter__(self) -> Component:
         """Start a local authoring scope."""
@@ -154,14 +158,17 @@ class Component:
                 self._intent = ComponentIR(
                     self._name,
                     tuple(
-                        obj if isinstance(obj, PlacementIR) else obj.to_ir()
+                        obj if isinstance(obj, (PlacementIR, JointIR)) else obj.to_ir()
                         for obj in objects
-                        if isinstance(obj, (Shape, Component, Occurrence, PlacementIR))
+                        if isinstance(
+                            obj, (Shape, Component, Occurrence, PlacementIR, JointIR)
+                        )
                     ),
                     self._occurrence_name,
                     self._material,
                     self._appearance,
                     assembly=isinstance(self, Assembly),
+                    anchors=self._anchors,
                 )
         finally:
             self._scope.__exit__(exc_type, exc, traceback)
@@ -323,6 +330,36 @@ class Component:
         """Select an authored cardinal datum on one exact local final body."""
         return _datum((self.to_ir(),), anchor, body)
 
+    def attach(
+        self,
+        target: Component | Occurrence,
+        *,
+        parent: str | AnchorFrame,
+        child: str | AnchorFrame,
+        kind: str,
+        value: float = 0,
+        limits: tuple[float, float] | None = None,
+        flip: bool = False,
+        name: str = "Revolute",
+    ) -> Component:
+        """Attach this moving occurrence with one native revolute joint.
+
+        Args:
+            target: Stationary sibling occurrence.
+            parent: Named or explicit component-local target frame.
+            child: Named or explicit component-local moving frame.
+            kind: Currently only "revolute" is supported.
+            value: Initial angle in degrees.
+            limits: Optional minimum and maximum angles in degrees.
+            flip: Native mating orientation override.
+            name: Unique joint name within the owner.
+
+        Returns:
+            This physical occurrence, with its relationship authored.
+        """
+        _attach(self, target, parent, child, kind, value, limits, flip, name)
+        return self
+
     def align(self, target: OccurrenceDatum, child: OccurrenceDatum) -> Component:
         """Align parallel datum planes without rotating or joining occurrences."""
         _relative_place(self, "align", target, child)
@@ -404,7 +441,7 @@ class Component:
 
     def _validate_roots(self, objects: tuple[object, ...]) -> None:
         if not all(
-            isinstance(obj, (Shape, Component, Occurrence, PlacementIR))
+            isinstance(obj, (Shape, Component, Occurrence, PlacementIR, JointIR))
             for obj in objects
         ):
             raise ForgeError(
@@ -468,6 +505,36 @@ class Occurrence:
     def datum(self, anchor: Anchor, *, body: str | None = None) -> OccurrenceDatum:
         """Select an authored cardinal datum on one exact local final body."""
         return _datum((self.to_ir(),), anchor, body)
+
+    def attach(
+        self,
+        target: Component | Occurrence,
+        *,
+        parent: str | AnchorFrame,
+        child: str | AnchorFrame,
+        kind: str,
+        value: float = 0,
+        limits: tuple[float, float] | None = None,
+        flip: bool = False,
+        name: str = "Revolute",
+    ) -> Occurrence:
+        """Attach this moving occurrence with one native revolute joint.
+
+        Args:
+            target: Stationary sibling occurrence.
+            parent: Named or explicit component-local target frame.
+            child: Named or explicit component-local moving frame.
+            kind: Currently only "revolute" is supported.
+            value: Initial angle in degrees.
+            limits: Optional minimum and maximum angles in degrees.
+            flip: Native mating orientation override.
+            name: Unique joint name within the owner.
+
+        Returns:
+            This physical occurrence, with its relationship authored.
+        """
+        _attach(self, target, parent, child, kind, value, limits, flip, name)
+        return self
 
     def align(self, target: OccurrenceDatum, child: OccurrenceDatum) -> Occurrence:
         """Align parallel datum planes without rotating or joining occurrences."""
@@ -582,7 +649,8 @@ class Assembly(Component):
 
     def _validate_roots(self, objects: tuple[object, ...]) -> None:
         if not all(
-            isinstance(obj, (Component, Occurrence, PlacementIR)) for obj in objects
+            isinstance(obj, (Component, Occurrence, PlacementIR, JointIR))
+            for obj in objects
         ):
             raise ForgeError(
                 "INVALID_ASSEMBLY_MEMBER",
@@ -594,7 +662,9 @@ class Assembly(Component):
         if result is None:
             return
         roots = {
-            id(obj) for obj in self._roots.values() if not isinstance(obj, PlacementIR)
+            id(obj)
+            for obj in self._roots.values()
+            if not isinstance(obj, (PlacementIR, JointIR))
         }
         if isinstance(result, (Component, Occurrence)) and roots == {
             id(member) for member in _assembly_members(result)
@@ -735,7 +805,7 @@ def ordered_occurrence_roots(
     roots: Iterable[object],
     *,
     selected: tuple[Component | Occurrence, ...] | None = None,
-) -> tuple[ComponentIR | OccurrenceIR | PlacementIR, ...]:
+) -> tuple[ComponentIR | OccurrenceIR | PlacementIR | JointIR, ...]:
     """Read completed occurrence roots and their actions in authored order."""
     ordered = tuple(roots)
     chosen: dict[int, ComponentIR | OccurrenceIR] = {}
@@ -750,11 +820,17 @@ def ordered_occurrence_roots(
                 )
             chosen[id(member)] = member.to_ir()
     targets = {id(intent) for intent in chosen.values()}
-    objects: list[ComponentIR | OccurrenceIR | PlacementIR] = []
+    objects: list[ComponentIR | OccurrenceIR | PlacementIR | JointIR] = []
     for obj in ordered:
         if isinstance(obj, PlacementIR):
             if selected is None or id(obj.target) in targets:
                 objects.append(obj)
+        elif isinstance(obj, JointIR):
+            endpoints = {id(obj.parent), id(obj.child)}
+            if selected is None or endpoints <= targets:
+                objects.append(obj)
+            elif endpoints & targets:
+                raise invalid_joint("Select both attached occurrences.")
         elif selected is not None:
             if id(obj) in chosen:
                 objects.append(chosen[id(obj)])
@@ -803,6 +879,12 @@ def _definition_variant(
         with part:
             model = instantiate_component(cls, args, kwargs, declare)
             part._validate_build_result(model.build())
+            provider = getattr(model, "anchors", None)
+            if provider is not None:
+                frames = provider() if callable(provider) else provider
+                if not isinstance(frames, dict):
+                    raise invalid_joint("Component anchors must be a mapping.")
+                part._anchors = tuple(frames.items())
         if material is not None:
             part.with_material(material)
         if appearance is not None:
@@ -864,6 +946,30 @@ def _definition_variant(
     setattr(factory, "with_material", with_material)
     setattr(factory, "with_appearance", with_appearance)
     return cast(ComponentFactory[_ComponentT], factory)
+
+
+def _attach(
+    moving: Component | Occurrence,
+    target: Component | Occurrence,
+    parent: str | AnchorFrame,
+    child: str | AnchorFrame,
+    kind: str,
+    value: float,
+    limits: tuple[float, float] | None,
+    flip: bool,
+    name: str,
+) -> None:
+    if active_sketch() is not None or not isinstance(target, (Component, Occurrence)):
+        raise invalid_joint("Attach completed sibling occurrences outside a Sketch.")
+    if kind != "revolute":
+        raise invalid_joint("Only explicit revolute attachment is currently supported.")
+    require_copy_source(target)
+    require_copy_source(moving)
+    joint = JointIR(
+        target.to_ir(), moving.to_ir(), parent, child, name, value, limits, flip
+    )
+    validate_owner((*ordered_occurrence_roots(active_owner_roots()), joint))
+    register(joint)
 
 
 def _datum(
