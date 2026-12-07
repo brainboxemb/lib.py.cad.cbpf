@@ -2,7 +2,7 @@
 
 import pytest
 
-from cbpf import FRONT, RIGHT, Box, Edges, Faces, ForgeError
+from cbpf import FRONT, RIGHT, Box, Edges, Faces, ForgeError, Polygon2D
 from cbpf.backend.solidcraft.edges import (
     generated_faces,
     select_operation_edges,
@@ -135,3 +135,17 @@ def test_provenance_pair_selects_actual_shared_edges_and_rejects_stale_faces():
         select_provenance_edges(
             first, second, edges, [_face("inside", exact=False), *faces[1:]]
         )
+
+
+@pytest.mark.parametrize(
+    "sides, expected", [("both", (0, 15)), ("top", (15,)), ("bottom", (0,))]
+)
+def test_named_profile_single_extent_preserves_solid_contract(sides, expected):
+    """Given: A positive 15 mm extrusion with a named profile edge.
+    When: Select both or one original extent.
+    Then: Plan exactly the requested extents without changing the default.
+    """
+    body = Polygon2D([("a", (0, 0)), ("b", (60, 0)), ("c", (0, 40))]).extrude(15)
+    model = body.chamfer(1, edges=Edges.from_profile("a", sides=sides))
+    plan = ShapeTranslator().translate(ModelIR((model.to_ir(),)))
+    assert tuple(pick.extent for pick in plan[-1].named_picks) == expected

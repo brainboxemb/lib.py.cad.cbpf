@@ -3,6 +3,7 @@
 from cbpf.ir.extrude import ExtrudeIR
 from cbpf.ir.operations.history import Relation, lineage_of
 from cbpf.ir.shape import EdgeModifierIR, ShapeIR
+from cbpf.ir.sheet_metal import SheetBaseIR, SheetEdgeFlangeIR, SheetFoldIR, SheetHemIR
 from cbpf.ir.sketch import ContourIR, ProfileMoveIR, SketchIR
 
 
@@ -20,11 +21,16 @@ def contours(shape: ShapeIR) -> tuple[ContourIR, ...]:
             Relation.COPY,
             Relation.MIRROR,
             Relation.TRANSFORM,
-        ) or isinstance(current.geometry, EdgeModifierIR):
+        ) or isinstance(
+            current.geometry,
+            (EdgeModifierIR, SheetEdgeFlangeIR, SheetFoldIR, SheetHemIR),
+        ):
             current = lineage.receiver
         else:
             break
     geometry = current.geometry
+    if isinstance(geometry, SheetBaseIR):
+        return tuple(c for c in geometry.blank.entities if isinstance(c, ContourIR))
     if not isinstance(geometry, ExtrudeIR):
         return ()
     source = geometry.source

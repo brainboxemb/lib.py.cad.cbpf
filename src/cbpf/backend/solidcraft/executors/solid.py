@@ -17,7 +17,11 @@ from cbpf.backend.solidcraft.commands.naming import RenameBodyCommand
 from cbpf.backend.solidcraft.commands.pattern import PatternCommand
 from cbpf.backend.solidcraft.commands.plastic import PlasticCommand
 from cbpf.backend.solidcraft.commands.revolve import RevolveCommand
-from cbpf.backend.solidcraft.commands.sheet_metal import SheetPerforateCommand
+from cbpf.backend.solidcraft.commands.sheet_metal import (
+    SheetEdgeFlangeCommand,
+    SheetHemCommand,
+    SheetPerforateCommand,
+)
 from cbpf.backend.solidcraft.commands.shell import ShellCommand
 from cbpf.backend.solidcraft.configuration import ConfigurationCommand
 from cbpf.backend.solidcraft.executors.context import (
@@ -143,8 +147,14 @@ class SolidExecutor:
                 self._validate_hole_entry(target, command)
             if step.sheet is not None:
                 command, sketch_id = self._sheets.bind_base(
-                    step.sheet, command, native_owner
+                    step.sheet,
+                    command,
+                    native_owner,
+                    source_bindings
+                    if self.topology.requires_named_source(index)
+                    else None,
                 )
+                source_sketch = sketch_id
                 sketches.append(sketch_id)
             if step.sheet_continuation_sketch is not None:
                 command, sketch_id = self._sheets.bind_continuation(
@@ -221,6 +231,8 @@ class SolidExecutor:
                 and command.selection.kind != "points"
             ):
                 command = self.topology.bind_edges(step, command, target)
+            if isinstance(command, (SheetEdgeFlangeCommand, SheetHemCommand)):
+                command = self.topology.bind_sheet_edges(command, target, step)
             shell_before = None
             if isinstance(command, ShellCommand):
                 command, shell_before = self.topology.bind_shell(command, target)
@@ -356,7 +368,11 @@ class SolidExecutor:
                     step.appearance,
                 )
             self.topology.observe_named(
-                index, source_sketch, source_bindings, identities
+                index,
+                source_sketch,
+                source_bindings,
+                identities,
+                sheet=step.sheet is not None,
             )
         bodies = execution.final(tuple(roots))
         if native_owner is not None and any(step.sheet is not None for step in plan):

@@ -15,14 +15,23 @@ specifications:
       Use native sheet.fold or sheet.flange(type=edge) with the observed
       receiver and observed fold sketch curve if applicable. Retain the
       original rule and require exactly one changed receiver with valid
-      native feature identity; no created or removed body.
+      native feature identity; no created or removed body. Cardinal sheet
+      selections bind exact adjacent skin/rim faces and straight edge
+      midpoints on one current, body-qualified topology snapshot; resolve
+      ordered unions before mutation and reject ambiguous or invalid
+      observations. Named selections reuse observed native sketch curve IDs
+      and exact original skin/rim edge identities. Rebind the surviving
+      exact unsplit identity on the current receiver before the operation.
+      The native flange owns the persistent edge identities.
   - id: BKS-SC-SHEET-ADDITIONAL-CONTINUATION
     realizes: [SPEC-SHEET-HEM, SPEC-SHEET-PATH-FLANGE]
     statement: >
       Use native sheet.hem and sheet.path_flange on the exact receiver,
       retaining the original rule. Path flange binds the observed sketch
-      and 1 to 64 distinct straight curves. Validate exactly one changed
-      receiver and native feature identity, without created or removed bodies.
+      and 1 to 64 distinct straight curves. Hem reuses the same exact
+      cardinal and named boundary binding as an edge flange; path flange remains
+      fixed-pick only. Validate exactly one changed receiver and native
+      feature identity, without created or removed bodies.
   - id: BKS-SC-SHEET-PERFORATION
     realizes: [SPEC-SHEET-PERFORATE]
     statement: >
