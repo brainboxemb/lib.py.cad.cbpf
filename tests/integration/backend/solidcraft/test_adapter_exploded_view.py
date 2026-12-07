@@ -1,6 +1,7 @@
 """Native exploded presentation, exact physical placement and persistence."""
 
 import json
+from dataclasses import asdict
 from time import perf_counter
 
 import pytest
@@ -104,6 +105,20 @@ def test_native_exploded_views(native_case, native_session, native_query):
         _assert_state(backend, query, ids, assembled, assembled)
         query(backend, "explode.show", {"view": by_name["Manual"]["id"]})
         _assert_state(backend, query, ids, assembled, manual)
+        bodies = backend.measure()
+    for name, value in (
+        ("ir.json", model.to_dict()),
+        ("execution.json", {**asdict(executed), "status": "passed"}),
+        (
+            "verification.json",
+            {
+                "result": "passed",
+                "execution_id": executed.execution_id,
+                "bodies": [asdict(body) for body in bodies],
+            },
+        ),
+    ):
+        (output / name).write_text(json.dumps(value, indent=2))
 
 
 def _assert_state(backend, query, ids, physical, displayed):
