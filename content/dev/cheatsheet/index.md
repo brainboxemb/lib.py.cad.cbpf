@@ -4,11 +4,11 @@ title: "Cheatsheet"
 
 ## Syntax {#modeling-cheatsheet}
 
-Snapshot: **step0121**
+Snapshot: **step0122**
 
-Qualified source: `378aacfef98f915b5409a44dd865249019ebe2f8`
+Qualified source: `5964128dafd4466d9934df54b8532d75d43b7659`
 
-Qualification: **passed (stale)**
+Qualification: **passed**
 
 
 ## Primitives 2D
@@ -252,7 +252,7 @@ Qualification: **passed (stale)**
 | [Axis](../api/geometry/axis/#geometry-axis) | `Axis.X` |
 | [AxisLine](../api/geometry/axisline/#geometry-axisline) | `AxisLine(direction: Axis | Vector, origin: tuple[Scalar, Scalar, Scalar])` |
 | [Direction](../api/geometry/direction/#geometry-direction) | `Direction.POSITIVE` |
-| [Edges](../api/geometry/edges/#geometry-edges) | `Edges(kind: Literal['vertical', 'horizontal', 'all', 'parallel', 'faces', 'pair', 'points', 'vertices', 'profile', 'between', 'join_between', 'at_start', 'at_end', 'union', 'operation'], faces: tuple[Faces, ...], points: tuple[tuple[float, float, float], ...], direction: tuple[float, float, float] | None, names: tuple[str | VertexReference | SegmentReference, ...], sides: Literal['both'], members: tuple[Edges, ...], VERTICAL: Edges, HORIZONTAL: Edges, ALL: Edges)` |
+| [Edges](../api/geometry/edges/#geometry-edges) | `Edges(kind: Literal['vertical', 'horizontal', 'all', 'parallel', 'faces', 'pair', 'points', 'vertices', 'profile', 'between', 'join_between', 'at_start', 'at_end', 'union', 'operation'], faces: tuple[Faces, ...], points: tuple[tuple[float, float, float], ...], direction: tuple[float, float, float] | None, names: tuple[str | VertexReference | SegmentReference, ...], sides: Literal['both', 'top', 'bottom'], members: tuple[Edges, ...], VERTICAL: Edges, HORIZONTAL: Edges, ALL: Edges)` |
 | [Faces](../api/geometry/faces/#geometry-faces) | `Faces.TOP` |
 | [Plane](../api/geometry/plane/#geometry-plane) | `Plane.XY` |
 | [Reference](../api/geometry/reference/#geometry-reference) | `Reference(owner: ShapeIR, name: Literal['origin', 'center', 'top', 'bottom', 'left', 'right', 'front', 'back'], is_extrusion_datum: bool)` |
