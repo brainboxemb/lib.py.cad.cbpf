@@ -219,3 +219,7 @@ variant changes the three selector arguments and adds imports.
   Draft requests existing sheet-metal collection; qualification remains
   exploratory, not acceptance. Observe actual formed faces before defining
   the cardinal binder; no product mutation on unresolved intent.
+
+- 47881780412 failed on two formatter hunks in the native witness before
+  backend execution. Applied exact hunks, and synchronized with accepted
+  S121 review and maintenance on dev without changing their files.

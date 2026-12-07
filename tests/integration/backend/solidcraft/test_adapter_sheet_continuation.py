@@ -1694,9 +1694,7 @@ def _verify_independent_sheet_switches(
 @pytest.mark.verifies(
     "VER-SC-SHEET-BRACKET-EDGE-NAMES", id="TEST-SC-SHEET-BRACKET-EDGE-NAMES"
 )
-def test_adapter_bracket_fixed_edge_names(
-    native_case, native_session, native_query
-):
+def test_adapter_bracket_fixed_edge_names(native_case, native_session, native_query):
     """Given: The retained bracket dimensions and original fixed picks.
     When: Form three successive features and save the native design as JSON.
     Then: The original blank boundary names persist and geometry agrees.
@@ -1764,9 +1762,7 @@ def test_adapter_bracket_fixed_edge_names(
             )
             names = [f"F{base}:side:l{i}|F{base}:top" for i in sides]
             assert set(names) <= {edge["name"] for edge in edges["edges"]}
-            response = native_query(
-                backend, operation, {**params, "body": body_name}
-            )
+            response = native_query(backend, operation, {**params, "body": body_name})
             assert response.get("error") is None
             expected[response["feature"]] = names
         native_query(
