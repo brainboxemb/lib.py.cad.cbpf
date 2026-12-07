@@ -151,12 +151,14 @@ def test_pages_prs_keep_current_checks_without_history():
     assert "forge_dev_tools.pages.chapter_audit" in commands
 
 
-def test_permanent_current_scope_is_consistent_and_opt_in():
+def test_permanent_current_scope_is_consistent_and_independent():
     workflow = _workflow("pages.yml")
     gate = workflow["env"]["CURRENT_ONLY"]
     assert "github.event_name == 'workflow_dispatch'" in gate
     assert "inputs.lane != 'test'" in gate
-    assert "vars.CBPF_INDEPENDENT_HISTORY == 'true'" in gate
+    assert gate == (
+        "${{ github.event_name == 'workflow_dispatch' && inputs.lane != 'test' }}"
+    )
     stages = {
         "generate-documents": ("prepare_checkout", "doc_projection"),
         "publish-documents": ("doc_publish",),
@@ -189,12 +191,16 @@ def test_history_is_independently_dispatched_from_new_acceptance():
     assert jobs["prepare"]["permissions"] == {"contents": "read"}
     assert jobs["prepare"]["steps"][0]["with"]["persist-credentials"] == "false"
     assert jobs["publish"]["needs"] == "prepare"
+    for name in ("prepare", "publish"):
+        assert jobs[name]["if"] == (
+            "github.ref_name == 'main' && inputs.mode == 'append'"
+        )
     for job in jobs.values():
         assert "github.ref_name == 'main'" in job["if"]
         assert job["steps"][0]["with"]["ref"] == "${{ github.sha }}"
     archive = _workflow("archive.yml")["jobs"]["archive"]
     dispatch = archive["steps"][-1]
-    assert "steps.archive.outputs.new_step != ''" in dispatch["if"]
+    assert dispatch["if"] == "steps.archive.outputs.new_step != ''"
     assert "gh workflow run history.yml --ref main" in dispatch["run"]
     assert "-f lane=dev" in dispatch["run"]
     assert "git ls-remote --refs origin" in archive["steps"][-2]["run"]
@@ -204,6 +210,9 @@ def test_history_is_independently_dispatched_from_new_acceptance():
         step
         for step in ci["qualify-and-publish"]["steps"]
         if "stable history" in step.get("name", "")
+    )
+    assert stable["if"] == (
+        "github.ref_name == 'main' && steps.publish.outputs.evidence_sha != ''"
     )
     assert 'if [[ "$step" == "$previous" ]]' in stable["run"]
     assert "-f lane=main" in stable["run"]
