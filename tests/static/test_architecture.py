@@ -1130,6 +1130,9 @@ def test_layer_dependencies() -> None:
             "cbpf.shared.diagnostics",
         },
         "frontend/configuration.py": {
+            "cbpf.ir.parameter_edits",
+            "cbpf.ir.parameter_units",
+            "cbpf.shared.diagnostics",
             "cbpf.ir.sheet_metal",
             "cbpf.ir.shape",
             "cbpf.ir.scalar",

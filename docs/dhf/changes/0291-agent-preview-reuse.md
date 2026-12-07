@@ -44,3 +44,16 @@ owned; DEV candidate is read-only verified, then live label/claim/release
 and manual recovery must be demonstrated at the reviewed MAIN cutover.
 Old MAIN workflow remains until that cutover. No changes to PROutput
 implementation, history, agent durable publication or accepted snapshots.
+
+## Combined acceptance checkpoint
+
+Combined #630/#631 at efca8161 on accepted S120 ebc36ec7. Primary
+47876585909, independent modules, Pages, maintenance and history passed.
+Compared artifact 16086152076 with S120 permanent 16081855699: exact
+1556 unit, 129 integration, 516 native, 663 semantic and 256 diagnostic
+case identities/outcomes; two new tooling cases and one dispatch
+parameter identity update only. Runtime, selection, specifications,
+review and normalized composition evidence preserved. S121 #633 merged
+while this candidate was qualifying. Reconcile onto 378aacfef98f915b5409a44dd865249019ebe2f8
+without changing implementation blobs. Require fresh exact qualification
+and S121 permanent/archive before governed merge. No MAIN cutover yet.

@@ -97,7 +97,7 @@ class Shape:
     def feature_suppress_when(
         self,
         source: Shape | PlacedHole,
-        parameter: Parameter | float,
+        parameter: Scalar,
         *,
         below: float,
     ) -> Shape:
@@ -105,8 +105,8 @@ class Shape:
 
         Args:
             source: Exact previously applied cutter or placed Hole.
-            parameter: Existing editable input or fixed numeric sheet input.
-            below: Threshold in the declared input unit.
+            parameter: Editable input or parameter-free fixed sheet length.
+            below: Threshold in the declared input unit, or mm for fixed lengths.
 
         Returns:
             The same final shape with its automatic native switch.
