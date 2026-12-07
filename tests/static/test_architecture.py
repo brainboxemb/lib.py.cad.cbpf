@@ -1452,6 +1452,8 @@ def test_layer_dependencies() -> None:
             "cbpf.shared.logging",
             "cbpf.backend.solidcraft.embedded_connector",
             "cbpf.backend.solidcraft.edges",
+            "cbpf.backend.solidcraft.commands.cone",
+            "cbpf.backend.solidcraft.commands.cylinder",
             "cbpf.backend.solidcraft.commands.edge_modifier",
             "cbpf.backend.solidcraft.commands.pattern",
             "cbpf.ir.profile_selection",
