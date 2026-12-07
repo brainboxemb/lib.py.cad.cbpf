@@ -1,4 +1,4 @@
-# Change 0284 — Native Hinge / revolute joint (S120, #412)
+# Change 0285 — Native Hinge / revolute joint (S120, #412)
 
 Maintainer requested S120 on 2026-12-07 after the already-qualified S119
 solution. S119 merged at `180869b7b147f2b4247e4c398eb98d3f3ceeaf30`, permanent qualification

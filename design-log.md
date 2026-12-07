@@ -1,6 +1,6 @@
 # Step0120 — Native Hinge revolute joint
 
-Change 0284, #412. Accepted S119 180869b7, permanent run 47853121452,
+Change 0285, #412. Accepted S119 180869b7, permanent run 47853121452,
 exact archive a0821354. SolidCraft 0.57.0 and production SCPF parity pin
 538faa7e999b5b40c111d1a7c105bbceb15c7ce5. Restore the actual catalog Hinge
 named AnchorFrame and explicit revolute attach behavior, using the existing
