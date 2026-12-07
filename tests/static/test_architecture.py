@@ -385,6 +385,7 @@ def test_layer_dependencies() -> None:
             "cbpf.shared.diagnostics",
         },
         "model_compiler.py": {
+            "cbpf.ir.exploded_view",
             "cbpf.frontend.parameters",
             "cbpf.ir.parameter",
             "cbpf.ir.parameter_edits",
@@ -614,6 +615,7 @@ def test_layer_dependencies() -> None:
         "frontend/features/__init__.py": set(),
         "frontend/transformations/__init__.py": set(),
         "frontend/components/component.py": {
+            "cbpf.ir.exploded_view",
             "cbpf.shared.geometry.anchor_frame",
             "cbpf.frontend.parameter_edits",
             "cbpf.ir.parameter_edits",
@@ -1159,6 +1161,7 @@ def test_layer_dependencies() -> None:
             "cbpf.shared.diagnostics",
         },
         "ir/model.py": {
+            "cbpf.ir.exploded_view",
             "cbpf.ir.parameter_edits",
             "cbpf.ir.drawing",
             "cbpf.ir.configuration",
@@ -1321,6 +1324,12 @@ def test_layer_dependencies() -> None:
             "cbpf.ir.component",
             "cbpf.shared.diagnostics",
         },
+        "ir/exploded_view.py": {
+            "math",
+            "dataclasses",
+            "cbpf.ir.component",
+            "cbpf.shared.diagnostics",
+        },
         "ir/presentation.py": {"math", "re", "dataclasses", "cbpf.shared.diagnostics"},
         "backend/solidcraft/drawing.py": {
             "collections.abc",
@@ -1332,6 +1341,8 @@ def test_layer_dependencies() -> None:
             "cbpf.shared.diagnostics",
         },
         "backend/solidcraft/presentation.py": {
+            "cbpf.ir.exploded_view",
+            "math",
             "cbpf.ir.component",
             "collections.abc",
             "dataclasses",

@@ -1,5 +1,7 @@
 schema: 1
 collections:
+  exploded-views:
+    - test_adapter_exploded_view.py
   drawings:
     - test_adapter_drawing.py
     - test_drawing_native.py
@@ -183,6 +185,8 @@ collections:
     - test_historical_cap_native.py
     - test_cardinal_datum_through_all_native.py
 dependencies:
+  src/cbpf/ir/exploded_view.py: [exploded-views]
+  tests/integration/backend/solidcraft/test_adapter_exploded_view.py: [exploded-views]
   src/cbpf/backend/solidcraft/joints.py: [s97-assemblies]
   src/cbpf/backend/solidcraft/commands/joint.py: [s97-assemblies]
   src/cbpf/shared/geometry/anchor_frame.py: [s97-assemblies]

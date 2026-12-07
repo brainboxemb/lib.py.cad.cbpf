@@ -12,6 +12,7 @@ from cbpf.ir.component import (
 )
 from cbpf.ir.configuration import ConfigurationIR
 from cbpf.ir.drawing import DrawingIR, invalid_drawing
+from cbpf.ir.exploded_view import ExplodedViewIR, validate_exploded_views
 from cbpf.ir.parameter import ParameterIR
 from cbpf.ir.parameter_edits import (
     ParameterEditIR,
@@ -34,6 +35,9 @@ class ModelIR:
 
     parameter_edits: tuple[ParameterEditIR, ...] = ()
 
+    exploded_views: tuple[ExplodedViewIR, ...] = ()
+    active_exploded_view: str | None = None
+
     parameters: tuple[ParameterIR, ...] = field(init=False, default=())
     parameter_edit_values: tuple[tuple[tuple[str, float], ...], ...] = field(
         init=False, default=(), repr=False, compare=False
@@ -42,6 +46,9 @@ class ModelIR:
     def __post_init__(self) -> None:
         """Validate local identities recursively before execution."""
         validate_owner(self.objects)
+        validate_exploded_views(
+            self.objects, self.exploded_views, self.active_exploded_view
+        )
         sources: dict[str, ParameterIR] = {}
         parameters = resolve_parameters(self.objects, sources=sources)
         object.__setattr__(self, "parameters", parameters)
@@ -96,4 +103,9 @@ class ModelIR:
                 drawing.to_dict(indices[id(drawing.target)])
                 for drawing in self.drawings
             ]
+        if self.exploded_views:
+            result["exploded_views"] = [
+                view.to_dict(self.objects) for view in self.exploded_views
+            ]
+            result["active_exploded_view"] = self.active_exploded_view
         return result

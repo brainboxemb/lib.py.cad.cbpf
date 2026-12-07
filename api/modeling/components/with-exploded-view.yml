@@ -1,0 +1,37 @@
+{
+  "id": "components.with-exploded-view",
+  "name": "with_exploded_view",
+  "form": "method",
+  "receiver": "assembly",
+  "parameters": [
+    {
+      "name": "name",
+      "type": "str",
+      "description": "Unique view name."
+    },
+    {
+      "name": "scale",
+      "type": "float | None",
+      "kind": "keyword-only",
+      "default": null,
+      "description": "Positive automatic scale, at most 100. Omit for native default."
+    },
+    {
+      "name": "moves",
+      "type": "Iterable[tuple[Component | Occurrence | ChildReference, tuple[float, float, float]]] | None",
+      "kind": "keyword-only",
+      "default": null,
+      "description": "Exact occurrences and nonzero fixed world XYZ offsets in mm, instead of automatic scale."
+    }
+  ],
+  "returns": "Assembly",
+  "description": "Declare a native presentation view on the final assembly. Compose and copy before declaring views. Explicit moves are absolute world-space displacements relative to physical positions, not replacement transforms. Select the view-bearing assembly as model. Shared nested occurrence targets are ambiguous and rejected.",
+  "return_description": "The same final Assembly handle.",
+  "examples": [
+    {
+      "name": "Three linked cubes with automatic and manual views",
+      "file": "examples/exploded_views/model.py",
+      "expected_file": "examples/exploded_views/expected-ir.yml"
+    }
+  ]
+}
