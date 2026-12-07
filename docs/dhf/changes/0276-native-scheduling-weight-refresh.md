@@ -10,7 +10,7 @@ test scope, worker count, runtime or test assertions.
 ## Exact inputs and method
 
 Read accepted S115 source 9f75c238 (permanent run 47789764267) and S116 source
-a0ad4a96 (47702869980), both SolidCraft 0.57.0 / Docker v0.3.13, from immutable
+a0ad4a96 (47802869980), both SolidCraft 0.57.0 / Docker v0.3.13, from immutable
 retained evidence at build/dev commit 6679dab108674d6f9d8dcdcf4aab2ac23f398cee.
 Validate full primary passing provenance and exact JUnit identities against
 each manifest and model-selection inventory. Both have 100 selected modules,
@@ -45,3 +45,41 @@ variance remain. Do not infer native engine acceleration.
    Keep the test migration #610 independent.
 4. Reassess weights after significant runtime or inventory changes.
    Automated weight refresh would be a separate reviewed workflow design.
+
+## Observed primary qualification — PR #612
+
+Read-only run 47807948326, tested merge
+`fa2a4b4f9f935b6f7d478a3dfcd0c798fa9fd76e`, passed all five primary gates.
+Compared its artifact 16054282557 directly against accepted S116 artifact
+16051492996 (run 47802869980). Both manifests are clean, nonexploratory
+passing primary evidence for their respective exact source revisions.
+
+| Metric | Accepted S116 | Candidate |
+| --- | ---: | ---: |
+| Worker 1 elapsed (s) | 108.076 | 113.922 |
+| Worker 2 elapsed (s) | 110.275 | 115.853 |
+| Worker 3 elapsed (s) | 137.667 | 113.838 |
+| Native worker-stage wall time (s) | 140.478 | 118.617 |
+| Worker elapsed spread (s) | 29.591 | 2.016 |
+
+Observed wall-time reduction: 15.6%; worker spread reduction: 93.2%.
+These are separate runner executions, not a controlled benchmark.
+
+Exact structured comparisons, independent of interleaved console logs:
+JUnit classname/name/outcome multisets equal for all 1526 unit, 95
+integration, 512 native, five static, one docs and one API contract cases.
+Model-selection JSON (529 collected, 512 selected, 17 omitted, 14 retired)
+and all 956 review inventory records are identical. Specification JSON,
+278 logical TEST declarations, 615 expanded TEST/VER/node/status/native
+relations, 256 diagnostic node/status/native records and both source
+verification collection node lists are identical. Worker report paths,
+trace hashes, timings and revision metadata are deliberately not identity
+keys. No claim of byte-identical native artifacts.
+
+Tooling inventory differs from the frozen baseline because the candidate
+includes DEV maintenance at 7d4ecf50 (#550): 443 to 456 passed, 13 skipped
+in both; two old Pages test nodes replaced by parameterized equivalents,
+plus new archive/Pages checks (15 added nodes). Git compare against
+7d4ecf50 shows only this record and the weight JSON changed by #612.
+The documentation correction and this evidence record require fresh
+exact-head qualification before incorporation; retain frozen S116.
