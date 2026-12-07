@@ -95,7 +95,11 @@ class Shape:
         return self
 
     def feature_suppress_when(
-        self, source: Shape | PlacedHole, parameter: Parameter | float, *, below: float
+        self,
+        source: Shape | PlacedHole,
+        parameter: Parameter | float,
+        *,
+        below: float,
     ) -> Shape:
         """Switch the final applied cut below an existing parameter threshold.
 

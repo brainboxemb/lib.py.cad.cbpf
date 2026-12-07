@@ -142,9 +142,7 @@ class ShapeTranslator:
         roots: list[int] = []
         if model.configuration is not None and model.configuration.switches:
             switches = model.configuration.switches
-        copies = _CopyPlan(
-            switches={id(switch.feature): switch for switch in switches}
-        )
+        copies = _CopyPlan(switches={id(switch.feature): switch for switch in switches})
         names = set()
         for obj in model.objects:
             if isinstance(obj, ShapeIR):

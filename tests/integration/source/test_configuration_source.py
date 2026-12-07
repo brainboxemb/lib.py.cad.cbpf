@@ -155,3 +155,121 @@ with Assembly("Fixture") as model:
             "below": 100,
         }
     ]
+
+
+_INDEPENDENT_SHEET_SOURCE = """
+from cbpf import Assembly, Circle2D, Rectangle2D, Sketch, Parameter, component
+
+@component
+class Rail:
+    depth_mm = 120
+
+    def build(self):
+        with Sketch("Blank") as blank:
+            Rectangle2D(80, self.depth_mm)
+        sheet = blank.sheet_metal(thickness=2, bend_radius=2)
+        with Sketch("Optional", offset=2) as openings:
+            Circle2D(d=4).move(x=-15, y=35)
+        tool = openings.extrude(-4)
+        sheet = sheet - tool
+        with Sketch("Fold line") as sketch:
+            line = sketch.line(
+                start=(20, -self.depth_mm / 2),
+                end=(20, self.depth_mm / 2),
+            )
+        sheet = sheet.fold(line=line, angle=90, fixed=(-30, 0, 0))
+        return sheet.feature_suppress_when(tool, self.depth_mm, below=100)
+
+long_mm = Parameter("long_mm", 120)
+short_mm = Parameter("short_mm", 50)
+with Assembly("Fixture") as model:
+    Rail.instance(name="Long", depth_mm=long_mm)
+    Rail.instance(name="Linked", depth_mm=long_mm).at(x=100)
+    Rail.instance(name="Short", depth_mm=short_mm).at(x=200)
+    Rail.instance(name="Fixed", depth_mm=FIXED_VALUE).at(x=300)
+"""
+
+
+@pytest.mark.parametrize("fixed", [50, 100, 120])
+@pytest.mark.verifies(
+    "VER-CONFIG-SOURCE-SHEET-PRE-FOLD-SWITCH",
+    id="TEST-CONFIG-SOURCE-INDEPENDENT-SHEET-SWITCHES",
+)
+def test_independent_sheet_switches_from_reusable_arguments(fixed):
+    """Given: Two editable rail definitions, a linked copy and one fixed rail.
+    When: Compile one reusable sheet component for all argument bindings.
+    Then: Preserve unique targets and exact drivers without adding parameters.
+    """
+    source = _INDEPENDENT_SHEET_SOURCE.replace("FIXED_VALUE", str(fixed))
+    model = compile_model_source(source, "independent_switches.py")
+    assert {parameter.name for parameter in model.parameters} == {
+        "long_mm",
+        "short_mm",
+    }
+    config = model.configuration
+    assert config is not None
+    assert len(config.switches) == 3
+    assert [switch.initially_suppressed for switch in config.switches] == [
+        False,
+        True,
+        fixed < 100,
+    ]
+    assert len({id(switch.feature) for switch in config.switches}) == 3
+    serialized = config.to_dict(model.objects)
+    assert serialized["rows"] == {"Default": [120, False, 50, True]}
+    assert serialized["columns"][::2] == [
+        "parameter:long_mm",
+        "parameter:short_mm",
+    ]
+    switches = serialized["switches"]
+    assert [switch.get("parameter") for switch in switches] == [
+        "long_mm",
+        "short_mm",
+        None,
+    ]
+    assert switches[2]["value"] == fixed
+    assert len({switch["feature"] for switch in switches}) == 3
+
+
+@pytest.mark.verifies(
+    "VER-CONFIG-SOURCE-SHEET-PRE-FOLD-SWITCH",
+    id="TEST-CONFIG-SOURCE-FIXED-SHEET-SWITCHES",
+)
+def test_fixed_sheet_switches_have_no_editable_configuration_columns():
+    """Given: Reusable sheet definitions driven by literal arguments only.
+    When: Compile short, threshold-equal and long definitions.
+    Then: Keep exact feature intents without any artificial input columns.
+    """
+    source = (
+        _INDEPENDENT_SHEET_SOURCE.replace("depth_mm=long_mm", "depth_mm=120")
+        .replace("depth_mm=short_mm", "depth_mm=50")
+        .replace("FIXED_VALUE", "100")
+    )
+    model = compile_model_source(source, "fixed_switches.py")
+    assert model.parameters == ()
+    config = model.configuration
+    assert config is not None
+    assert config.columns == ()
+    assert [switch.initially_suppressed for switch in config.switches] == [
+        False,
+        True,
+        False,
+    ]
+
+
+@pytest.mark.parametrize("value", ["True", "float('inf')", "float('nan')"])
+@pytest.mark.verifies(
+    "VER-CONFIG-SOURCE-INVALID",
+    id="TEST-CONFIG-SOURCE-INVALID-FIXED-SHEET-SWITCH",
+)
+def test_invalid_fixed_sheet_switch_driver(value):
+    """Given: Valid sheet geometry but an invalid conditional driver.
+    When: Author the automatic cut switch.
+    Then: Reject bool and nonfinite values instead of adding a rule.
+    """
+    source = _INDEPENDENT_SHEET_SOURCE.replace(
+        "self.depth_mm, below=100", f"{value}, below=100"
+    ).replace("FIXED_VALUE", "120")
+    with pytest.raises(ForgeError) as caught:
+        compile_model_source(source, "invalid_fixed_switch.py")
+    assert caught.value.code == "INVALID_CONFIGURATION"

@@ -42,7 +42,9 @@ class SuppressionSwitchIR:
         """Return the authored value in the threshold's declared unit."""
         if isinstance(self.parameter, ParameterIR):
             if not isinstance(self.parameter.expression, LiteralIR):
-                raise invalid_configuration("Expected an editable input for suppression.")
+                raise invalid_configuration(
+                    "Expected an editable input for suppression."
+                )
             return self.parameter.expression.value
         return self.parameter
 
@@ -63,7 +65,9 @@ class ConfigurationIR:
     switches: tuple[SuppressionSwitchIR, ...] = ()
 
     @classmethod
-    def automatic(cls, switches: tuple[SuppressionSwitchIR, ...]) -> "ConfigurationIR":
+    def automatic(
+        cls, switches: tuple[SuppressionSwitchIR, ...]
+    ) -> "ConfigurationIR":
         """Build one nominal table from exact editable declarations and cuts."""
         columns, cells = _nominal_columns(switches)
         return cls("Default", columns, (("Default", cells),), switches=switches)
