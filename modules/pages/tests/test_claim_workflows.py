@@ -77,7 +77,7 @@ def test_claim_notification_wakes_only_the_existing_trusted_publisher() -> None:
     notification = steps[0]
     assert notification["id"] == "notification"
     assert "github.event.workflow_run.name == 'PR claim change'" in notification["if"]
-    assert 'attempts/$ATTEMPT/jobs' in notification["run"]
+    assert "attempts/$ATTEMPT/jobs" in notification["run"]
     assert '.name == "notify" and .conclusion == "success"' in notification["run"]
     assert 'echo "reconcile=false"' in notification["run"]
     assert notification["env"]["RUN_ID"] == "${{ github.event.workflow_run.id }}"
