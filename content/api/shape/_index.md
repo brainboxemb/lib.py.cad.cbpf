@@ -14,16 +14,16 @@ See [primitives](../primitives3d/) for constructors.
 | --- | --- | --- |
 | [chamfer](../features/#features-chamfer) | `shape.chamfer(distance, *, distance2=None, flip=False, edges=Edges.VERTICAL, tangent_chain=False, name=None)` | Bevel selected edges with native equal or unequal setbacks. |
 | [fillet](../features/#features-fillet) | `shape.fillet(radius, *, edges=Edges.VERTICAL, tangent_chain=False, name=None)` | Round selected edges with a native exact constant radius. |
-| [flange](../features/#features-flange) | `shape.flange(*, edges, height, angle=90, height_from=None, position=None, flip=False)` | Add native edge flanges to existing sheet material. |
-| [fold](../features/#features-fold) | `shape.fold(*, line, angle=90, fixed=None, position='centerline', flip=False)` | Fold existing sheet material along a straight line. |
-| [hem](../features/#features-hem) | `shape.hem(*, edges, length, gap=None, flip=False)` | Fold native sheet edges back through 180 degrees. |
-| [path_flange](../features/#features-path-flange) | `shape.path_flange(*, edge, path, radius=None)` | Add a native flange along a completed straight-segment path. |
-| [perforate](../features/#features-perforate) | `shape.perforate(*, diameter, pitch, margin=None, pattern='staggered')` | Add native sheet manufacturing perforation metadata. |
 | [circular_pattern](../features/#features-shape-circular-pattern) | `shape.circular_pattern(source=None, *, count, angle=360, axis=Axis.Z, alignment='start', reversed=False, feature=None)` | Create a native circular body or feature pattern. |
 | [linear_pattern](../features/#features-shape-linear-pattern) | `shape.linear_pattern(source=None, *, count, spacing, direction=Axis.X, alignment='start', reversed=False, feature=None)` | Create a native linear body or feature pattern. |
 | [path_pattern](../features/#features-shape-path-pattern) | `shape.path_pattern(source=None, *, path, count, spacing, feature=None)` | Create native copies along an authored contour sketch. |
 | [rectangular_pattern](../features/#features-shape-rectangular-pattern) | `shape.rectangular_pattern(source=None, *, count, spacing, plane=Plane.XY, alignment='start', reversed=False, feature=None)` | Create a native rectangular body or feature pattern. |
 | [shell](../features/#features-shell) | `shape.shell(thickness, *, open=Faces.TOP)` | Create an inward shell with exact selected open faces. |
+| [flange](../sheet-metal/#features-flange) | `shape.flange(*, edges, height, angle=90, height_from=None, position=None, flip=False)` | Add native edge flanges to existing sheet material. |
+| [fold](../sheet-metal/#features-fold) | `shape.fold(*, line, angle=90, fixed=None, position='centerline', flip=False)` | Fold existing sheet material along a straight line. |
+| [hem](../sheet-metal/#features-hem) | `shape.hem(*, edges, length, gap=None, flip=False)` | Fold native sheet edges back through 180 degrees. |
+| [path_flange](../sheet-metal/#features-path-flange) | `shape.path_flange(*, edge, path, radius=None)` | Add a native flange along a completed straight-segment path. |
+| [perforate](../sheet-metal/#features-perforate) | `shape.perforate(*, diameter, pitch, margin=None, pattern='staggered')` | Add native sheet manufacturing perforation metadata. |
 | [align](../transformations/#transformations-align) | `shape.align(target, child)` | Make two parallel datum planes coincide. |
 | [at](../transformations/#transformations-at) | `shape.at(x=0, y=0, z=0, *, anchor=None)` | Place a shape at absolute XYZ coordinates. |
 | [attach](../transformations/#transformations-attach) | `shape.attach(target, child)` | Mate two object-owned reference frames. |

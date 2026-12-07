@@ -2,17 +2,17 @@
 title: "Geometry"
 ---
 
-# Modeling API
+## Reference {#modeling-api}
 
 Snapshot: **step0107**
 
-Qualified source: `a79f14bc93f661f7b81bafb50069422d151c8240`
+Qualified source: `a6c9644cb286d2f9f93d42f5aa0fa57f9f1ce1fd`
 
 Qualification: **passed**
 
-## Geometry
+### Geometry
 
-### Anchor {#geometry-anchor}
+#### Anchor {#geometry-anchor}
 
 **Type:** Enum
 
@@ -70,7 +70,7 @@ from cbpf import Box, FRONT, LEFT
 model = Box(60, 40, 10).fillet(1, edges=FRONT + LEFT)
 ```
 
-### Axis {#geometry-axis}
+#### Axis {#geometry-axis}
 
 **Type:** Enum
 
@@ -96,7 +96,7 @@ from cbpf import Axis, Cylinder
 model = Cylinder(d=10, h=20, axis=Axis.X)
 ```
 
-### AxisLine {#geometry-axisline}
+#### AxisLine {#geometry-axisline}
 
 **Type:** Value object
 
@@ -121,7 +121,7 @@ with Sketch("Turned", plane=Plane.XY, offset=5) as profile:
 model = profile.revolve(axis=AxisLine(Axis.X, origin=(0, 0, 5)))
 ```
 
-### Direction {#geometry-direction}
+#### Direction {#geometry-direction}
 
 **Type:** Enum
 
@@ -141,7 +141,7 @@ from cbpf import Direction, Rectangle2D
 model = Rectangle2D(60, 40).extrude(40, dir=Direction.BOTH)
 ```
 
-### Edges {#geometry-edges}
+#### Edges {#geometry-edges}
 
 **Type:** Value object
 
@@ -326,7 +326,7 @@ lip = Rectangle2D(6, 3).move(2, -6.5).extrude(16, name="Lip").move(z=2)
 model = (base + lip).fillet(0.8, edges=Edges.between("Base", "Lip", faces=(Faces.RIGHT, Faces.BACK)))
 ```
 
-### Faces {#geometry-faces}
+#### Faces {#geometry-faces}
 
 **Type:** Enum
 
@@ -368,7 +368,7 @@ plate = Box(60, 40, 10)
 face = plate.face(Faces.TOP)
 ```
 
-### Plane {#geometry-plane}
+#### Plane {#geometry-plane}
 
 **Type:** Enum
 
@@ -398,7 +398,7 @@ with Sketch(plane=Plane.XZ) as sketch:
 model = sketch.extrude(8, dir=Direction.BOTH)
 ```
 
-### Reference {#geometry-reference}
+#### Reference {#geometry-reference}
 
 **Type:** Value object
 
@@ -487,7 +487,7 @@ with Sketch("Current top", plane=body.top) as cut:
 model = body - cut.extrude(2, dir=Direction.NEGATIVE)
 ```
 
-### Vector {#geometry-vector}
+#### Vector {#geometry-vector}
 
 **Type:** Value object
 

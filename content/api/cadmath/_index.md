@@ -3,17 +3,17 @@ title: "CADMath"
 ---
 
 
-# Modeling API
+## Reference {#modeling-api}
 
 Snapshot: **step0107**
 
-Qualified source: `a79f14bc93f661f7b81bafb50069422d151c8240`
+Qualified source: `a6c9644cb286d2f9f93d42f5aa0fa57f9f1ce1fd`
 
 Qualification: **passed**
 
-## CADMath
+### CADMath
 
-### cadmath.abs {#cadmath-abs}
+#### cadmath.abs {#cadmath-abs}
 
 Return the magnitude, preserving the dimensional role. Numeric inputs return a number. Symbolic inputs retain an expression tree and native parameter dependencies.
 
@@ -64,6 +64,8 @@ Box(
 ).rotate(z=angle_deg)
 ```
 
+{{< forge-example-link "main" "examples/parameter_math/model.py" >}}
+
 **Support**
 
 | Layer | Status |
@@ -72,12 +74,12 @@ Box(
 | SolidCraft | observed |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/20bfb34b77b02224e09c497ce34bedfce57f6b5f/step0107/examples/parameter_math/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/20bfb34b77b02224e09c497ce34bedfce57f6b5f/step0107/examples/parameter_math/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/20bfb34b77b02224e09c497ce34bedfce57f6b5f/step0107/examples/parameter_math/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/20bfb34b77b02224e09c497ce34bedfce57f6b5f/step0107/api-examples/cadmath.abs/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/84391cd22e9489b1ddf4c300c80d51f959d2f031/step0107/examples/parameter_math/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/84391cd22e9489b1ddf4c300c80d51f959d2f031/step0107/examples/parameter_math/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/84391cd22e9489b1ddf4c300c80d51f959d2f031/step0107/examples/parameter_math/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/84391cd22e9489b1ddf4c300c80d51f959d2f031/step0107/api-examples/cadmath.abs/1.json)
 
-### cadmath.atan {#cadmath-atan}
+#### cadmath.atan {#cadmath-atan}
 
 Return the inverse tangent of a unitless value in degrees. Numeric inputs return a number. Symbolic inputs retain an expression tree and native parameter dependencies.
 
@@ -128,6 +130,8 @@ Box(
 ).rotate(z=angle_deg)
 ```
 
+{{< forge-example-link "main" "examples/parameter_math/model.py" >}}
+
 **Support**
 
 | Layer | Status |
@@ -136,12 +140,12 @@ Box(
 | SolidCraft | observed |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/20bfb34b77b02224e09c497ce34bedfce57f6b5f/step0107/examples/parameter_math/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/20bfb34b77b02224e09c497ce34bedfce57f6b5f/step0107/examples/parameter_math/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/20bfb34b77b02224e09c497ce34bedfce57f6b5f/step0107/examples/parameter_math/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/20bfb34b77b02224e09c497ce34bedfce57f6b5f/step0107/api-examples/cadmath.atan/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/84391cd22e9489b1ddf4c300c80d51f959d2f031/step0107/examples/parameter_math/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/84391cd22e9489b1ddf4c300c80d51f959d2f031/step0107/examples/parameter_math/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/84391cd22e9489b1ddf4c300c80d51f959d2f031/step0107/examples/parameter_math/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/84391cd22e9489b1ddf4c300c80d51f959d2f031/step0107/api-examples/cadmath.atan/1.json)
 
-### cadmath.floor {#cadmath-floor}
+#### cadmath.floor {#cadmath-floor}
 
 Round a unitless value down to an integer. Numeric inputs return a number. Symbolic inputs retain an expression tree and native parameter dependencies.
 
@@ -192,6 +196,8 @@ Box(
 ).rotate(z=angle_deg)
 ```
 
+{{< forge-example-link "main" "examples/parameter_math/model.py" >}}
+
 **Support**
 
 | Layer | Status |
@@ -200,12 +206,12 @@ Box(
 | SolidCraft | observed |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/20bfb34b77b02224e09c497ce34bedfce57f6b5f/step0107/examples/parameter_math/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/20bfb34b77b02224e09c497ce34bedfce57f6b5f/step0107/examples/parameter_math/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/20bfb34b77b02224e09c497ce34bedfce57f6b5f/step0107/examples/parameter_math/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/20bfb34b77b02224e09c497ce34bedfce57f6b5f/step0107/api-examples/cadmath.floor/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/84391cd22e9489b1ddf4c300c80d51f959d2f031/step0107/examples/parameter_math/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/84391cd22e9489b1ddf4c300c80d51f959d2f031/step0107/examples/parameter_math/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/84391cd22e9489b1ddf4c300c80d51f959d2f031/step0107/examples/parameter_math/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/84391cd22e9489b1ddf4c300c80d51f959d2f031/step0107/api-examples/cadmath.floor/1.json)
 
-### cadmath.max {#cadmath-max}
+#### cadmath.max {#cadmath-max}
 
 Return the largest of at least two compatible values. Numeric inputs return a number. Symbolic inputs retain an expression tree and native parameter dependencies.
 
@@ -256,6 +262,8 @@ Box(
 ).rotate(z=angle_deg)
 ```
 
+{{< forge-example-link "main" "examples/parameter_math/model.py" >}}
+
 **Support**
 
 | Layer | Status |
@@ -264,12 +272,12 @@ Box(
 | SolidCraft | observed |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/20bfb34b77b02224e09c497ce34bedfce57f6b5f/step0107/examples/parameter_math/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/20bfb34b77b02224e09c497ce34bedfce57f6b5f/step0107/examples/parameter_math/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/20bfb34b77b02224e09c497ce34bedfce57f6b5f/step0107/examples/parameter_math/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/20bfb34b77b02224e09c497ce34bedfce57f6b5f/step0107/api-examples/cadmath.max/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/84391cd22e9489b1ddf4c300c80d51f959d2f031/step0107/examples/parameter_math/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/84391cd22e9489b1ddf4c300c80d51f959d2f031/step0107/examples/parameter_math/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/84391cd22e9489b1ddf4c300c80d51f959d2f031/step0107/examples/parameter_math/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/84391cd22e9489b1ddf4c300c80d51f959d2f031/step0107/api-examples/cadmath.max/1.json)
 
-### cadmath.min {#cadmath-min}
+#### cadmath.min {#cadmath-min}
 
 Return the smallest of at least two compatible values. Numeric inputs return a number. Symbolic inputs retain an expression tree and native parameter dependencies.
 
@@ -320,6 +328,8 @@ Box(
 ).rotate(z=angle_deg)
 ```
 
+{{< forge-example-link "main" "examples/parameter_math/model.py" >}}
+
 **Support**
 
 | Layer | Status |
@@ -328,12 +338,12 @@ Box(
 | SolidCraft | observed |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/20bfb34b77b02224e09c497ce34bedfce57f6b5f/step0107/examples/parameter_math/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/20bfb34b77b02224e09c497ce34bedfce57f6b5f/step0107/examples/parameter_math/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/20bfb34b77b02224e09c497ce34bedfce57f6b5f/step0107/examples/parameter_math/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/20bfb34b77b02224e09c497ce34bedfce57f6b5f/step0107/api-examples/cadmath.min/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/84391cd22e9489b1ddf4c300c80d51f959d2f031/step0107/examples/parameter_math/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/84391cd22e9489b1ddf4c300c80d51f959d2f031/step0107/examples/parameter_math/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/84391cd22e9489b1ddf4c300c80d51f959d2f031/step0107/examples/parameter_math/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/84391cd22e9489b1ddf4c300c80d51f959d2f031/step0107/api-examples/cadmath.min/1.json)
 
-### cadmath.round {#cadmath-round}
+#### cadmath.round {#cadmath-round}
 
 Round a unitless value to the nearest integer. Unlike Python's built-in round(), CADMath rounds 2.5 to 3 and -2.5 to -3. This matches the native expression evaluator. Numeric inputs return a number. Symbolic inputs retain an expression tree and native parameter dependencies.
 
@@ -384,6 +394,8 @@ Box(
 ).rotate(z=angle_deg)
 ```
 
+{{< forge-example-link "main" "examples/parameter_math/model.py" >}}
+
 **Support**
 
 | Layer | Status |
@@ -392,12 +404,12 @@ Box(
 | SolidCraft | observed |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/20bfb34b77b02224e09c497ce34bedfce57f6b5f/step0107/examples/parameter_math/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/20bfb34b77b02224e09c497ce34bedfce57f6b5f/step0107/examples/parameter_math/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/20bfb34b77b02224e09c497ce34bedfce57f6b5f/step0107/examples/parameter_math/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/20bfb34b77b02224e09c497ce34bedfce57f6b5f/step0107/api-examples/cadmath.round/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/84391cd22e9489b1ddf4c300c80d51f959d2f031/step0107/examples/parameter_math/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/84391cd22e9489b1ddf4c300c80d51f959d2f031/step0107/examples/parameter_math/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/84391cd22e9489b1ddf4c300c80d51f959d2f031/step0107/examples/parameter_math/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/84391cd22e9489b1ddf4c300c80d51f959d2f031/step0107/api-examples/cadmath.round/1.json)
 
-### cadmath.sqrt {#cadmath-sqrt}
+#### cadmath.sqrt {#cadmath-sqrt}
 
 Return the square root of a unitless value. Numeric inputs return a number. Symbolic inputs retain an expression tree and native parameter dependencies.
 
@@ -448,6 +460,8 @@ Box(
 ).rotate(z=angle_deg)
 ```
 
+{{< forge-example-link "main" "examples/parameter_math/model.py" >}}
+
 **Support**
 
 | Layer | Status |
@@ -456,8 +470,8 @@ Box(
 | SolidCraft | observed |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/20bfb34b77b02224e09c497ce34bedfce57f6b5f/step0107/examples/parameter_math/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/20bfb34b77b02224e09c497ce34bedfce57f6b5f/step0107/examples/parameter_math/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/20bfb34b77b02224e09c497ce34bedfce57f6b5f/step0107/examples/parameter_math/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/20bfb34b77b02224e09c497ce34bedfce57f6b5f/step0107/api-examples/cadmath.sqrt/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/84391cd22e9489b1ddf4c300c80d51f959d2f031/step0107/examples/parameter_math/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/84391cd22e9489b1ddf4c300c80d51f959d2f031/step0107/examples/parameter_math/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/84391cd22e9489b1ddf4c300c80d51f959d2f031/step0107/examples/parameter_math/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/84391cd22e9489b1ddf4c300c80d51f959d2f031/step0107/api-examples/cadmath.sqrt/1.json)
 

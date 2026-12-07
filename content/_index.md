@@ -4,15 +4,19 @@ title: "Stable"
 
 Modeling documentation for the published qualification of this lane.
 
-## What do you want to do?
+## Documentation
 
 {{< forge-routes >}}
 
+{{< forge-route "api/" "API Reference" "Exact parameters, types, defaults and usage." >}}
+
+{{< forge-route "cheatsheet/" "Cheatsheet" "Browse the compact syntax and examples." >}}
+
+{{< forge-route "examples/" "Examples" "Browse published modeling examples." >}}
+
+{{< forge-route "workspace/" "Workspace" "Inspect related records side by side." >}}
+
 {{< forge-route "modeling-guide/" "Learn by example" "Start with a practical modeling task." >}}
-
-{{< forge-route "cheatsheet/" "Find an operation" "Browse the compact syntax and examples." >}}
-
-{{< forge-route "api/" "Look up a signature" "Exact parameters, types, defaults and usage." >}}
 
 {{< forge-route "specifications/" "Understand expected behavior" "Read the modeling contracts and their limitations." >}}
 
@@ -26,13 +30,13 @@ Latest published qualification: **[step0107](history/step0107/)**
 
 [Development history](history/)
 
-Qualified source: `a79f14bc93f661f7b81bafb50069422d151c8240`
+Qualified source: `a6c9644cb286d2f9f93d42f5aa0fa57f9f1ce1fd`
 
 Lane: **Stable**
 
-Source revision: `a79f14bc93f661f7b81bafb50069422d151c8240`
+Source revision: `a6c9644cb286d2f9f93d42f5aa0fa57f9f1ce1fd`
 
-Evidence revision: `20bfb34b77b02224e09c497ce34bedfce57f6b5f`
+Evidence revision: `84391cd22e9489b1ddf4c300c80d51f959d2f031`
 
 Only published qualification evidence is shown here. Failed candidate runs remain in GitHub Actions.
 
