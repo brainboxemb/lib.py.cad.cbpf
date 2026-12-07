@@ -170,7 +170,9 @@ def _verify_selectors(backend, query, owner, width, depth, height, wall):
     assert caught.value.code == "AMBIGUOUS_FACE"
     for selector in (Faces.INNER_TOP, Faces.OUTER_TOP, Faces.RIM_BOTTOM):
         with pytest.raises(ForgeError) as caught:
-            backend._solid_executor._select_face(Face(owner, selector), "Tray", topology)
+            backend._solid_executor._select_face(
+                Face(owner, selector), "Tray", topology
+            )
         assert caught.value.code == "FACE_NOT_FOUND"
 
 
