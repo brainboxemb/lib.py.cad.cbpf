@@ -557,7 +557,9 @@ def _sheet_edges(edges: object) -> tuple[XYZ, ...] | Edges:
             raise _invalid("Expected cardinal sheet edge pairs.")
         return edges
     if not isinstance(edges, (list, tuple)) or not edges:
-        raise _invalid("Expected nonempty fixed XYZ picks or cardinal sheet edge pairs.")
+        raise _invalid(
+            "Expected nonempty fixed XYZ picks or cardinal sheet edge pairs."
+        )
     return tuple(_fixed_point(point, xyz=True) for point in edges)
 
 

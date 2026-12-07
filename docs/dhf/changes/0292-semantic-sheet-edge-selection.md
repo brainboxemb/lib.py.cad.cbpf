@@ -206,3 +206,6 @@ variant changes the three selector arguments and adds imports.
   neutral IR, retaining fixed XYZ wire form. Other selector kinds fail closed.
   Native translation explicitly rejects unresolved semantic intent until the
   live topology binder is qualified. This intermediate draft is not ready.
+
+- 47880912347: lint passed, one Ruff formatting line wrap failed before
+  type/source execution. Applied the exact emitted hunk; no CAD executed.
