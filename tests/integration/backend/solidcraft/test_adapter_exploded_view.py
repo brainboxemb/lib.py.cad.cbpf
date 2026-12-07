@@ -2,6 +2,8 @@
 
 import json
 from dataclasses import asdict
+from functools import partial
+from statistics import median
 from time import perf_counter
 
 import pytest
@@ -12,7 +14,7 @@ from cbpf.ir.exploded_view import ExplodedMoveIR, ExplodedViewIR
 
 
 @pytest.mark.verifies("VER-EXPLODED-SC-NATIVE", id="TEST-EXPLODED-SC-NATIVE")
-def test_native_exploded_views(native_case, native_session, native_query):
+def test_native_exploded_views(native_case, native_session, native_query, capsys):
     """Given: Three linked centered cubes and two presentation views.
     When: Switch views, save and reopen the same native document.
     Then: Display changes without changing authored occurrence transforms.
@@ -99,6 +101,8 @@ def test_native_exploded_views(native_case, native_session, native_query):
         _assert_state(backend, query, ids, assembled, automatic)
         query(backend, "explode.show", {"view": None})
         _assert_state(backend, query, ids, assembled, assembled)
+        # Temporary comparative diagnostic; remove before full qualification.
+        _benchmark_assembled(backend, query, executed, output, capsys)
         backend.save(path)
         query(backend, "doc.open", {"path": str(path)})
         assert query(backend, "explode.list", {})["views"] == views
@@ -136,3 +140,69 @@ def _assert_state(backend, query, ids, physical, displayed):
         assert body.volume_mm3 == pytest.approx(1000)
         assert body.minimum == pytest.approx(tuple(value - 5 for value in center))
         assert body.maximum == pytest.approx(tuple(value + 5 for value in center))
+
+
+def _benchmark_assembled(backend, query, executed, output, capsys):
+    """Measure existing native operations on the same warm assembled model."""
+    samples = {}
+    warmup = {}
+    sizes = []
+    for repetition in range(6):
+        target = output / f"diagnostic-{repetition}.step"
+        operations = (
+            ("placement", partial(query, backend, "component.list", {})),
+            ("measure", backend.measure),
+            (
+                "silhouette",
+                partial(
+                    query, backend, "inspect.silhouette", {"view": "top", "rows": 600}
+                ),
+            ),
+            (
+                "screenshot",
+                partial(
+                    backend.screenshot,
+                    view="top",
+                    width=700,
+                    height=600,
+                    grid=False,
+                    axes=False,
+                ),
+            ),
+            ("step_export", partial(backend.export, executed, target)),
+        )
+        ordered = operations if repetition % 2 == 0 else reversed(operations)
+        for name, operation in ordered:
+            start = perf_counter()
+            result = operation()
+            elapsed = (perf_counter() - start) * 1000
+            if name == "silhouette":
+                assert result["projection"] == "parallel"
+                assert result["box_mm"][0] == pytest.approx((-5, -5))
+                assert result["box_mm"][1] == pytest.approx((65, 5))
+            elif name == "step_export":
+                sizes.append(target.stat().st_size)
+                assert sizes[-1] > 0
+            if repetition == 0:
+                warmup[name] = elapsed
+            else:
+                samples.setdefault(name, []).append(elapsed)
+    report = {
+        "model": "three assembled linked cubes",
+        "unit": "ms",
+        "repetitions": 5,
+        "warmup_ms": warmup,
+        "step_bytes": sizes,
+        "operations": {
+            name: {
+                "median": median(values),
+                "min": min(values),
+                "max": max(values),
+                "samples": values,
+            }
+            for name, values in samples.items()
+        },
+    }
+    (output / "comparative-timing.json").write_text(json.dumps(report, indent=2))
+    with capsys.disabled():
+        print("S123_NATIVE_BENCHMARK " + json.dumps(report, sort_keys=True))
