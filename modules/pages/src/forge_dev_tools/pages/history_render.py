@@ -60,9 +60,7 @@ def render_append(
     return updated
 
 
-def _overview(
-    content: Path, lane: str, records: dict[str, dict[str, str]]
-) -> None:
+def _overview(content: Path, lane: str, records: dict[str, dict[str, str]]) -> None:
     """Render compact indexed rows, without reading any archived page or tag."""
     lines = [
         "[Return to current documentation](../)",

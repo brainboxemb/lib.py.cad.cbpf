@@ -66,9 +66,7 @@ def project_accepted_step(
         raise ValueError("Only fully accepted archive evidence may be projected")
     # Read the selected step only. Previous history is neither read nor rendered.
     files = set(reader.files(source))
-    artifacts = {
-        path for path in reader.files(evidence) if path.startswith(f"{step}/")
-    }
+    artifacts = {path for path in reader.files(evidence) if path.startswith(f"{step}/")}
     output.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(
         prefix=".history-step-", dir=output.parent

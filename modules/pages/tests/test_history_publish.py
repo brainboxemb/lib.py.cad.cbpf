@@ -76,9 +76,14 @@ def test_two_appends_preserve_all_previous_step_trees(tmp_path, lane):
         assert _git(repo, "show", f"{tree}:{prefix}history/{step}/index.html")
         assert _git(repo, "show", f"{tree}:{prefix}steps/{step}/index.html")
         records[step] = _record(step)
-        assert json.loads(
-            _git(repo, "show", f"{tree}:{prefix}history/.forge-history-records.json")
-        ) == records
+        assert (
+            json.loads(
+                _git(
+                    repo, "show", f"{tree}:{prefix}history/.forge-history-records.json"
+                )
+            )
+            == records
+        )
         assert compose_append(repo, tree, lane, staged, _record(step)) == tree
         parent = tree
     sitemap = _git(repo, "show", f"{parent}:{prefix}history/sitemap.xml")

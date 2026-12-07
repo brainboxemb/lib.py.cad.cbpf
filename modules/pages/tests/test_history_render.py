@@ -49,9 +49,7 @@ def test_render_new_history_step_only(tmp_path, monkeypatch, lane):
     config.write_text('baseURL = "https://example.org/forge/"')
     build = tmp_path / "build"
     new = _record("step0114")
-    updated = history_render.render_append(
-        site, projection, build, lane, old, new
-    )
+    updated = history_render.render_append(site, projection, build, lane, old, new)
     assert updated == {**old, "step0114": new}
     assert set(old) == {"step0113"}
     prefix = "dev/" if lane == "dev" else ""
@@ -60,9 +58,7 @@ def test_render_new_history_step_only(tmp_path, monkeypatch, lane):
     assert not (build / "public/history/step0113").exists()
     retry = tmp_path / "retry"
     assert (
-        history_render.render_append(
-            site, projection, retry, lane, updated, new
-        )
+        history_render.render_append(site, projection, retry, lane, updated, new)
         is updated
     )
     assert not retry.exists()
