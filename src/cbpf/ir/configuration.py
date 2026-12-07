@@ -65,9 +65,7 @@ class ConfigurationIR:
     switches: tuple[SuppressionSwitchIR, ...] = ()
 
     @classmethod
-    def automatic(
-        cls, switches: tuple[SuppressionSwitchIR, ...]
-    ) -> "ConfigurationIR":
+    def automatic(cls, switches: tuple[SuppressionSwitchIR, ...]) -> "ConfigurationIR":
         """Build one nominal table from exact editable declarations and cuts."""
         columns, cells = _nominal_columns(switches)
         return cls("Default", columns, (("Default", cells),), switches=switches)
@@ -234,7 +232,9 @@ def _nominal_columns(
         parameter = switch.parameter
         if isinstance(parameter, ParameterIR):
             if not isinstance(parameter.expression, LiteralIR):
-                raise invalid_configuration("Expected an editable input for suppression.")
+                raise invalid_configuration(
+                    "Expected an editable input for suppression."
+                )
             if not sheet and (switch.initially_suppressed or len(switches) != 1):
                 raise invalid_configuration("Expected an active nominal cut and input.")
             if id(parameter) not in parameters:

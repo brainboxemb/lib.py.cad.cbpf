@@ -2,6 +2,7 @@
 
 import pytest
 
+from cbpf.ir.configuration import ConfigurationIR
 from cbpf.model_compiler import compile_model_source
 from cbpf.shared.diagnostics import ForgeError
 
@@ -192,7 +193,7 @@ with Assembly("Fixture") as model:
 
 @pytest.mark.parametrize("fixed", [50, 100, 120])
 @pytest.mark.verifies(
-    "VER-CONFIG-SOURCE-SHEET-PRE-FOLD-SWITCH",
+    "VER-CONFIG-SOURCE-INDEPENDENT-SHEET-SWITCHES",
     id="TEST-CONFIG-SOURCE-INDEPENDENT-SHEET-SWITCHES",
 )
 def test_independent_sheet_switches_from_reusable_arguments(fixed):
@@ -232,7 +233,7 @@ def test_independent_sheet_switches_from_reusable_arguments(fixed):
 
 
 @pytest.mark.verifies(
-    "VER-CONFIG-SOURCE-SHEET-PRE-FOLD-SWITCH",
+    "VER-CONFIG-SOURCE-INDEPENDENT-SHEET-SWITCHES",
     id="TEST-CONFIG-SOURCE-FIXED-SHEET-SWITCHES",
 )
 def test_fixed_sheet_switches_have_no_editable_configuration_columns():
@@ -259,7 +260,7 @@ def test_fixed_sheet_switches_have_no_editable_configuration_columns():
 
 @pytest.mark.parametrize("value", ["True", "float('inf')", "float('nan')"])
 @pytest.mark.verifies(
-    "VER-CONFIG-SOURCE-INVALID",
+    "VER-CONFIG-SOURCE-INVALID-SHEET-SWITCH",
     id="TEST-CONFIG-SOURCE-INVALID-FIXED-SHEET-SWITCH",
 )
 def test_invalid_fixed_sheet_switch_driver(value):
@@ -273,3 +274,46 @@ def test_invalid_fixed_sheet_switch_driver(value):
     with pytest.raises(ForgeError) as caught:
         compile_model_source(source, "invalid_fixed_switch.py")
     assert caught.value.code == "INVALID_CONFIGURATION"
+
+
+@pytest.mark.verifies(
+    "VER-CONFIG-SOURCE-INDEPENDENT-SHEET-SWITCHES",
+    id="TEST-CONFIG-SOURCE-SHARED-SHEET-DRIVER",
+)
+def test_independent_sheet_definitions_can_share_one_editable_driver():
+    """Given: Two independent definitions using the same editable declaration.
+    When: Compile one nominal automatic configuration.
+    Then: Keep two target columns but only one exact parameter column.
+    """
+    source = _INDEPENDENT_SHEET_SOURCE.replace(
+        'Rail.instance(name="Short", depth_mm=short_mm)',
+        'Rail(name="Short", depth_mm=long_mm)',
+    ).replace("FIXED_VALUE", "100")
+    model = compile_model_source(source, "shared_switch_driver.py")
+    assert [parameter.name for parameter in model.parameters] == ["long_mm"]
+    config = model.configuration
+    assert config is not None
+    assert len(config.switches) == 3
+    assert config.switches[0].parameter is config.switches[1].parameter
+    assert config.switches[0].feature is not config.switches[1].feature
+    assert len(config.columns) == 3
+    assert config.rows == (("Default", (120, False, False)),)
+
+
+@pytest.mark.verifies(
+    "VER-CONFIG-SOURCE-INVALID-SHEET-SWITCH",
+    id="TEST-CONFIG-SOURCE-DUPLICATE-SHEET-SWITCH",
+)
+def test_duplicate_automatic_sheet_target_is_rejected():
+    """Given: A compiled sheet target already has an automatic driver.
+    When: Try to add the same exact target twice.
+    Then: Reject the conflict before native execution.
+    """
+    model = compile_model_source(
+        _INDEPENDENT_SHEET_SOURCE.replace("FIXED_VALUE", "100"),
+        "duplicate_switch.py",
+    )
+    config = model.configuration
+    assert config is not None
+    with pytest.raises(ForgeError, match="unique active nominal cut"):
+        ConfigurationIR.automatic((*config.switches, config.switches[0]))

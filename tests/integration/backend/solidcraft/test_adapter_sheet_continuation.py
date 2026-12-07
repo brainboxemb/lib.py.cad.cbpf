@@ -1503,7 +1503,7 @@ def _verify_linked_optional_cut(backend, query, owner, copy, identity, depth):
 
 
 @pytest.mark.verifies(
-    "VER-CONFIG-SC-SHEET-PRE-FOLD-SWITCH",
+    "VER-CONFIG-SC-INDEPENDENT-SHEET-SWITCHES",
     id="TEST-CONFIG-SC-INDEPENDENT-SHEET-SWITCHES",
 )
 def test_adapter_independent_sheet_switches_saved_edits(
@@ -1520,13 +1520,9 @@ def test_adapter_independent_sheet_switches_saved_edits(
     definitions = []
     switches = []
     for index, depth in enumerate(drivers):
-        required = SketchIR(
-            "Required", Plane.XY, (Circle2DIR(4, (-15, 0)),), offset=2
-        )
+        required = SketchIR("Required", Plane.XY, (Circle2DIR(4, (-15, 0)),), offset=2)
         cut = ShapeIR(BooleanIR(_blank(depth), ShapeIR(ExtrudeIR(required, -4)), "cut"))
-        optional = SketchIR(
-            "Optional", Plane.XY, (Circle2DIR(4, (-15, 35)),), offset=2
-        )
+        optional = SketchIR("Optional", Plane.XY, (Circle2DIR(4, (-15, 35)),), offset=2)
         switched = ShapeIR(BooleanIR(cut, ShapeIR(ExtrudeIR(optional, -4)), "cut"))
         line = SketchIR(
             "Fold line",
@@ -1537,9 +1533,7 @@ def test_adapter_independent_sheet_switches_saved_edits(
                 (LineSegmentIR("fold_line"),),
             ),
         )
-        folded = ShapeIR(
-            SheetFoldIR(switched, line, 90, (-30, 0, 0)), name=f"Sheet{index}"
-        )
+        folded = ShapeIR(SheetFoldIR(switched, line, 90, (-30, 0, 0)), name="Sheet")
         definitions.append(ComponentIR(f"Rail{index}", (folded,)))
         switches.append(SuppressionSwitchIR(switched, depth, 100))
     linked = OccurrenceIR(definitions[0], "Linked")
@@ -1641,9 +1635,7 @@ def _verify_independent_sheet_switches(backend, query, owners, copy, targets, a,
         node = nodes[owner.component]
         assert node["bodies"] == list(owner.bodies)
         expected = (
-            {owner.occurrence, copy.occurrence}
-            if index == 0
-            else {owner.occurrence}
+            {owner.occurrence, copy.occurrence} if index == 0 else {owner.occurrence}
         )
         assert {item["id"] for item in node["occurrences"]} == expected
         flat = query(backend, "sheet.flat_pattern", {"body": owner.bodies[0]})

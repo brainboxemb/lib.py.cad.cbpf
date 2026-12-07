@@ -62,6 +62,17 @@ specifications:
     refines: [REQ-014, REQ-016, REQ-017]
     statement: >-
       An automatic switch may target an exact full-depth flat sheet cut
-      before folding, including in a reusable component. Retain one
-      editable parameter and one switch per document. Linked occurrences
-      share the switch; initially absent cuts retain native history.
+      before folding, including in a reusable component. Linked occurrences
+      share the exact definition switch; initially absent cuts retain native
+      history.
+  - id: SPEC-CONFIG-SHEET-INDEPENDENT-SWITCHES
+    title: Switch independent sheet definitions
+    refines: [REQ-014, REQ-016, REQ-017]
+    statement: >-
+      Each independently authored sheet definition may declare an automatic
+      cut switch with an exact editable parameter or finite fixed numeric
+      driver. Below the threshold the cut is suppressed; equality is present.
+      Linked occurrences share the definition target. Shared editable drivers
+      retain one declaration, while independent targets remain distinct.
+      Fixed drivers retain the cut without creating an editable parameter.
+      Duplicate targets and mixed manual configurations are rejected.

@@ -148,9 +148,7 @@ class Component:
                         )
                     self._configuration = ConfigurationIR.automatic(
                         tuple(
-                            switch
-                            for config in switches
-                            for switch in config.switches
+                            switch for config in switches for switch in config.switches
                         )
                     )
                 self._intent = ComponentIR(
