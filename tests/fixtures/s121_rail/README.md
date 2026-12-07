@@ -10,3 +10,15 @@ import directory. Its root assembly extracts the three actual rail
 instances and placement expressions from Simple MFT length_driven.py
 (blob 6de11a34e022e26f577b5d26e12acfaa0564c706).
 This is a source/IR witness, not physical geometry or complete MFT evidence.
+
+## Independent scripted transport fixture
+
+`fixed-switch-connector.json` replays requests 1–133 and their responses
+from accepted S119 evidence `4a1dbb3d295bf4a7c029e737215561b22358c6bb`,
+`step0119/examples/independent_sheet_switches_True/session.json`.
+Requests and notifications are grouped into StubConnector exchanges. The
+observed identities and responses are unchanged. Expected request geometry
+is adapted by hand for the three authored symbolic lengths (10 cm,
+80 mm - 2 * 15 mm, 120 mm), and the source does not request the historical
+explicit body label. The fixture is independent of the S121 implementation;
+it is a transport/binding witness, not fresh native geometry evidence.
