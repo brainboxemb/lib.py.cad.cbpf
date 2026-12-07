@@ -3,6 +3,7 @@
 import base64
 import json
 from pathlib import Path
+from typing import Any
 
 import pytest
 
@@ -16,6 +17,26 @@ from forge_dev_tools.specifications import generate_specifications, load_specifi
 from forge_dev_tools.verification_links import declarations
 
 ROOT = Path(__file__).resolve().parents[3]
+
+
+@pytest.fixture(scope="module")
+def canonical_modeling_json(tmp_path_factory: pytest.TempPathFactory) -> tuple[str, str]:
+    """Generate immutable canonical inputs once for rendering-only tests."""
+    docs = tmp_path_factory.mktemp("canonical_modeling")
+    generate(ROOT, docs)
+    return (
+        (docs / "modeling.json").read_text(encoding="utf-8"),
+        (docs / "specifications.json").read_text(encoding="utf-8"),
+    )
+
+
+@pytest.fixture
+def modeling_data(canonical_modeling_json: tuple[str, str]) -> dict[str, Any]:
+    """Return independently parsed inputs, including mutable nested records."""
+    modeling, specifications = canonical_modeling_json
+    data = json.loads(modeling)
+    data["specifications"] = json.loads(specifications)
+    return data
 
 
 def test_box_combined_page_reuses_actual_api(tmp_path: Path) -> None:
@@ -53,13 +74,10 @@ def test_box_combined_page_reuses_actual_api(tmp_path: Path) -> None:
     assert box["syntax"] in api.read_text(encoding="utf-8")
 
 
-def test_configuration_reader_starts_with_exact_example(tmp_path: Path) -> None:
-    docs = tmp_path / "docs"
-    generate(ROOT, docs)
-    data = json.loads((docs / "modeling.json").read_text(encoding="utf-8"))
-    data["specifications"] = json.loads(
-        (docs / "specifications.json").read_text(encoding="utf-8")
-    )
+def test_configuration_reader_starts_with_exact_example(
+    tmp_path: Path, modeling_data: dict[str, Any]
+) -> None:
+    data = modeling_data
     assert _modeling_pages(tmp_path, data)
     guide = (tmp_path / "modeling-guide/index.md").read_text(encoding="utf-8")
     assert "Create two sizes of the same plate" in guide
@@ -259,13 +277,10 @@ def test_candidate_preview_uses_only_exact_evidence(tmp_path: Path) -> None:
     ).exists()
 
 
-def test_shell_and_hole_pages_use_existing_api_and_geometry(tmp_path: Path) -> None:
-    docs = tmp_path / "docs"
-    generate(ROOT, docs)
-    data = json.loads((docs / "modeling.json").read_text(encoding="utf-8"))
-    data["specifications"] = json.loads(
-        (docs / "specifications.json").read_text(encoding="utf-8")
-    )
+def test_shell_and_hole_pages_use_existing_api_and_geometry(
+    tmp_path: Path, modeling_data: dict[str, Any]
+) -> None:
+    data = modeling_data
     _modeling_pages(tmp_path, data)
     shell = tmp_path / "specifications/features/shell/index.md"
     hole = tmp_path / "specifications/primitives3d/hole-composition/index.md"
@@ -291,13 +306,9 @@ def test_shell_and_hole_pages_use_existing_api_and_geometry(tmp_path: Path) -> N
 
 
 def test_matrix_distinguishes_unmapped_not_collected_and_observed(
-    tmp_path: Path,
+    tmp_path: Path, modeling_data: dict[str, Any]
 ) -> None:
-    docs = tmp_path / "docs"
-    generate(ROOT, docs)
-    data = json.loads((docs / "modeling.json").read_text(encoding="utf-8"))
-    specs = json.loads((docs / "specifications.json").read_text(encoding="utf-8"))
-    data["specifications"] = specs
+    data = modeling_data
     data["verification"] = {
         "exploratory": True,
         "source_clean": True,
