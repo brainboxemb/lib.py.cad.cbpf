@@ -17,8 +17,8 @@ from cbpf import Axis, Box, Cylinder plate = Box(60, 40, 10) - Cylinder(d=8, h=2
 No named model parameters declared.
 Expected model setup (IR) { &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;angles&#34;: [ 0, 0, 90 ], &#34;source&#34;: { &#34;geometry&#34;: { &#34;left&#34;: { &#34;geometry&#34;: { &#34;height&#34;: 10, &#34;length&#34;: 60, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: 40 }, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;operation&#34;: &#34;cut&#34;, &#34;right&#34;: { &#34;geometry&#34;: { &#34;axis&#34;: &#34;Z&#34;, &#34;diameter&#34;: 8, &#34;height&#34;: 20, &#34;type&#34;: &#34;cylinder&#34; }, &#34;position&#34;: [ 15, 8, 0 ] }, &#34;type&#34;: &#34;boolean&#34; }, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;type&#34;: &#34;body_rotate&#34; }, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence No native geometry report is available in this projection.
 Published files No native files are linked in this projection.
-Qualification context step0117 · passed
-Source revision: 230e01352ee5bb603ff06154f0e02edd60b2a18f
+Qualification context step0118 · passed
+Source revision: ef237a47d2b0c41e32fa2d1aef39cc1b9d746f02
 Related record Overview API Reference rotate Rotate a body around its authored origin in degrees.
 shape.rotate(axis, angle) shape.rotate(*, x=0, y=0, z=0)
 Rotate about the Shape&#39;s own origin (including its constructor anchor and previous placement), using the owner&#39;s X, Y and Z axes in that order. The pivot stays fixed. The returned shape retains its name and native body identity; source history remains intact. Within authoring contexts the new shape replaces the source among final roots. Use either one principal Axis and its angle, or keyword-only XYZ degrees. The two forms are equivalent; do not combine them. Zero angles are a no-op. Chained calls preserve their order. Unlike Component.rotate and Occurrence.rotate, this changes geometry, not occurrence placement. Explicit pivot and rotated face references are deferred. Production Forge uses a different transform API. Symbolic coordinates or angles retain native parameter dependencies. Primitive absolute placement (including an explicit alternate anchor) and ordered moves/rotations preserve the authored origin and its dependencies. Numeric-only relative reference frames remain a separate limitation. Parameters axis · Axis | None Principal owner axis for the axis-angle form. angle · Scalar | None (degrees) Required with axis. x · Scalar | None (degrees) Rotation about owner X; omitted means zero. y · Scalar | None (degrees) Rotation about owner Y; omitted means zero. z · Scalar | None (degrees) Rotation about owner Z; omitted means zero. Full API Reference
@@ -4347,8 +4347,8 @@ model = plate.rotate(Axis.Z, 90)
     No native files are linked in this projection.
   
   Qualification context
-  step0117 · passed
-  Source revision: 230e01352ee5bb603ff06154f0e02edd60b2a18f
+  step0118 · passed
+  Source revision: ef237a47d2b0c41e32fa2d1aef39cc1b9d746f02
   
 
 
@@ -4431,8 +4431,8 @@ from cbpf import Axis, Box, Cylinder plate = Box(60, 40, 10) - Cylinder(d=8, h=2
 No named model parameters declared.
 Expected model setup (IR) { &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;angles&#34;: [ 0, 0, 90 ], &#34;source&#34;: { &#34;geometry&#34;: { &#34;left&#34;: { &#34;geometry&#34;: { &#34;height&#34;: 10, &#34;length&#34;: 60, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: 40 }, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;operation&#34;: &#34;cut&#34;, &#34;right&#34;: { &#34;geometry&#34;: { &#34;axis&#34;: &#34;Z&#34;, &#34;diameter&#34;: 8, &#34;height&#34;: 20, &#34;type&#34;: &#34;cylinder&#34; }, &#34;position&#34;: [ 15, 8, 0 ] }, &#34;type&#34;: &#34;boolean&#34; }, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;type&#34;: &#34;body_rotate&#34; }, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence No native geometry report is available in this projection.
 Published files No native files are linked in this projection.
-Qualification context step0117 · passed
-Source revision: 230e01352ee5bb603ff06154f0e02edd60b2a18f
+Qualification context step0118 · passed
+Source revision: ef237a47d2b0c41e32fa2d1aef39cc1b9d746f02
 Related record Overview API Reference rotate Rotate a body around its authored origin in degrees.
 shape.rotate(axis, angle) shape.rotate(*, x=0, y=0, z=0)
 Rotate about the Shape&#39;s own origin (including its constructor anchor and previous placement), using the owner&#39;s X, Y and Z axes in that order. The pivot stays fixed. The returned shape retains its name and native body identity; source history remains intact. Within authoring contexts the new shape replaces the source among final roots. Use either one principal Axis and its angle, or keyword-only XYZ degrees. The two forms are equivalent; do not combine them. Zero angles are a no-op. Chained calls preserve their order. Unlike Component.rotate and Occurrence.rotate, this changes geometry, not occurrence placement. Explicit pivot and rotated face references are deferred. Production Forge uses a different transform API. Symbolic coordinates or angles retain native parameter dependencies. Primitive absolute placement (including an explicit alternate anchor) and ordered moves/rotations preserve the authored origin and its dependencies. Numeric-only relative reference frames remain a separate limitation. Parameters axis · Axis | None Principal owner axis for the axis-angle form. angle · Scalar | None (degrees) Required with axis. x · Scalar | None (degrees) Rotation about owner X; omitted means zero. y · Scalar | None (degrees) Rotation about owner Y; omitted means zero. z · Scalar | None (degrees) Rotation about owner Z; omitted means zero. Full API Reference
@@ -4449,8 +4449,8 @@ from cbpf import Axis, Box, Cylinder plate = Box(60, 40, 10) - Cylinder(d=8, h=2
 No named model parameters declared.
 Expected model setup (IR) { &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;angles&#34;: [ 0, 0, 90 ], &#34;source&#34;: { &#34;geometry&#34;: { &#34;left&#34;: { &#34;geometry&#34;: { &#34;height&#34;: 10, &#34;length&#34;: 60, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: 40 }, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;operation&#34;: &#34;cut&#34;, &#34;right&#34;: { &#34;geometry&#34;: { &#34;axis&#34;: &#34;Z&#34;, &#34;diameter&#34;: 8, &#34;height&#34;: 20, &#34;type&#34;: &#34;cylinder&#34; }, &#34;position&#34;: [ 15, 8, 0 ] }, &#34;type&#34;: &#34;boolean&#34; }, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;type&#34;: &#34;body_rotate&#34; }, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence No native geometry report is available in this projection.
 Published files No native files are linked in this projection.
-Qualification context step0117 · passed
-Source revision: 230e01352ee5bb603ff06154f0e02edd60b2a18f
+Qualification context step0118 · passed
+Source revision: ef237a47d2b0c41e32fa2d1aef39cc1b9d746f02
 Related record Overview API Reference rotate Rotate a body around its authored origin in degrees.
 shape.rotate(axis, angle) shape.rotate(*, x=0, y=0, z=0)
 Rotate about the Shape&#39;s own origin (including its constructor anchor and previous placement), using the owner&#39;s X, Y and Z axes in that order. The pivot stays fixed. The returned shape retains its name and native body identity; source history remains intact. Within authoring contexts the new shape replaces the source among final roots. Use either one principal Axis and its angle, or keyword-only XYZ degrees. The two forms are equivalent; do not combine them. Zero angles are a no-op. Chained calls preserve their order. Unlike Component.rotate and Occurrence.rotate, this changes geometry, not occurrence placement. Explicit pivot and rotated face references are deferred. Production Forge uses a different transform API. Symbolic coordinates or angles retain native parameter dependencies. Primitive absolute placement (including an explicit alternate anchor) and ordered moves/rotations preserve the authored origin and its dependencies. Numeric-only relative reference frames remain a separate limitation. Parameters axis · Axis | None Principal owner axis for the axis-angle form. angle · Scalar | None (degrees) Required with axis. x · Scalar | None (degrees) Rotation about owner X; omitted means zero. y · Scalar | None (degrees) Rotation about owner Y; omitted means zero. z · Scalar | None (degrees) Rotation about owner Z; omitted means zero. Full API Reference
@@ -9190,7 +9190,7 @@ No explicit example-to-verification evidence link in this projection.">
     
   
   <h2>Model source</h2>
-  <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/230e01352ee5bb603ff06154f0e02edd60b2a18f/examples/rotate_axis_angle/model.py"><code>examples/rotate_axis_angle/model.py</code></a></p>
+  <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ef237a47d2b0c41e32fa2d1aef39cc1b9d746f02/examples/rotate_axis_angle/model.py"><code>examples/rotate_axis_angle/model.py</code></a></p>
   <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">cbpf</span> <span class="kn">import</span> <span class="n">Axis</span><span class="p">,</span> <span class="n">Box</span><span class="p">,</span> <span class="n">Cylinder</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="n">plate</span> <span class="o">=</span> <span class="n">Box</span><span class="p">(</span><span class="mi">60</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="mi">10</span><span class="p">)</span> <span class="o">-</span> <span class="n">Cylinder</span><span class="p">(</span><span class="n">d</span><span class="o">=</span><span class="mi">8</span><span class="p">,</span> <span class="n">h</span><span class="o">=</span><span class="mi">20</span><span class="p">)</span><span class="o">.</span><span class="n">move</span><span class="p">(</span><span class="n">x</span><span class="o">=</span><span class="mi">15</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="mi">8</span><span class="p">)</span>
@@ -9272,8 +9272,8 @@ No explicit example-to-verification evidence link in this projection.">
     <p>No native files are linked in this projection.</p>
   
   <h2>Qualification context</h2>
-  <p>step0117 · passed</p>
-  <p>Source revision: <code>230e01352ee5bb603ff06154f0e02edd60b2a18f</code></p>
+  <p>step0118 · passed</p>
+  <p>Source revision: <code>ef237a47d2b0c41e32fa2d1aef39cc1b9d746f02</code></p>
   
 </section>
 </div>
@@ -9454,7 +9454,7 @@ Numeric-only relative reference frames remain a separate limitation.
     </div>
   </dialog>
     <script defer src="/lib.py.cad.cbpf/dev/js/main.min.6f37622a40baf1aea45e427d480317d57c6dffc9eba99e6fe42c4fb361e8c894.js" integrity="sha256-bzdiKkC68a6kXkJ9SAMX1Xxt/8nrqZ5v5CxPs2HoyJQ="></script>
-<script defer src="/lib.py.cad.cbpf/dev/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/dev/en.search.min.62a395e5883f59e599314fbbfc80de12d7f8771800830aa1f0770e5372335640.js" integrity="sha256-YqOV5Yg/WeWZMU&#43;7/IDeEtf4dxgAgwqh8HcOU3IzVkA="></script>
+<script defer src="/lib.py.cad.cbpf/dev/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/dev/en.search.min.0abb893040a1105c42968358ac4d88d6d30b0e50ea8578be02d024b0ef4292f5.js" integrity="sha256-CruJMEChEFxCloNYrE2I1tMLDlDqhXi&#43;AtAksO9CkvU="></script>
     <script defer src="/lib.py.cad.cbpf/dev/en.search-dialog.min.fda123910557b5b3a328696105af51f85abc3cfc6784387c49b11b5b857b256f.js" integrity="sha256-/aEjkQVXtbOjKGlhBa9R&#43;Fq8PPxnhDh8SbEbW4V7JW8="></script>
   </body>
 </html>
