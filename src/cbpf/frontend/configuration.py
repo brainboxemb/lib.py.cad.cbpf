@@ -70,16 +70,20 @@ def suppression_configuration(
         ):
             raise invalid_configuration("Expected an editable input for suppression.")
         driver: ParameterIR | float = declaration
-    elif type(parameter) in (int, float):
-        driver = float(parameter)
     elif isinstance(parameter, Expression):
         if parameter_references(parameter.ir):
-            raise invalid_configuration("Expected an editable input or fixed sheet value.")
+            raise invalid_configuration(
+                "Expected an editable input or fixed sheet value."
+            )
         try:
             resolve_parameters((), extra_scalars=((parameter.ir, "mm"),))
             driver = parameter.ir.evaluate()
         except ForgeError as error:
-            raise invalid_configuration("Expected a finite fixed sheet length.") from error
+            raise invalid_configuration(
+                "Expected a finite fixed sheet length."
+            ) from error
+    elif type(parameter) in (int, float):
+        driver = float(parameter)
     else:
         raise invalid_configuration("Expected an editable input or fixed sheet value.")
     return ConfigurationIR.automatic((SuppressionSwitchIR(target, driver, below),))

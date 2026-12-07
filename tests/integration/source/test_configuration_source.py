@@ -400,9 +400,13 @@ def test_editable_sheet_switch_threshold_retains_display_unit():
     When: Compile its automatic switch at a 10 cm threshold.
     Then: Preserve the exact declaration and display-unit comparison.
     """
-    source = _INDEPENDENT_SHEET_SOURCE.replace(
-        'Parameter("long_mm", 120)', 'Parameter("long_mm", 10, unit="cm")'
-    ).replace("below=100", "below=10").replace("FIXED_VALUE", "120")
+    source = (
+        _INDEPENDENT_SHEET_SOURCE.replace(
+            'Parameter("long_mm", 120)', 'Parameter("long_mm", 10, unit="cm")'
+        )
+        .replace("below=100", "below=10")
+        .replace("FIXED_VALUE", "120")
+    )
     model = compile_model_source(source, "editable_display_unit.py")
     config = model.configuration
     assert config is not None
