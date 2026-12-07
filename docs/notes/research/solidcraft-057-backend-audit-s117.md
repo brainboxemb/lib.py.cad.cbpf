@@ -156,3 +156,29 @@ Remaining audit work:
   redesign or removal of validation based on size alone.
 - Reconcile with #611, #374 and accepted-step publication before
   changing step.txt. This document does not qualify S117.
+
+## 6. Explicit historical workaround register (follow-up)
+
+Maintainer requested that the audit actively identify obsolete workarounds,
+not just move code into smaller modules. Distinguish a removable workaround
+from independent verification, backend adaptation and intentional public
+semantics. The following candidates are based on pinned S116 source and
+the published 0.54.1/0.57.0 describe files; no removal is qualified yet.
+
+| Candidate and source | Assessment | Required proof |
+| --- | --- | --- |
+| Native path policy in connector.py | SIMPLIFY, priority #611. The OS import and environment lookup are avoidable backend coupling; the scoped Linux font grant itself is still needed on the observed runtime. | Explicit trusted configuration, embedded import/execute, unchanged font cases. |
+| Feature name lookups, backend.py:1428–1458 | REMOVE candidate. solid.cylinder, solid.cone, solid.extrude and solid.mirror describe outputs require both feature and name in BOTH 0.54.1 and 0.57.0. solid.pattern.rectangular solid-result branch has the same contract (occurrence branch is different). The extra timeline.inspect to recover name may be redundant; the opportunity predates the upgrade. | Compare actual mutation response name/id with independent timeline inspection, including generated names, duplicate owner-local names, saved edits and composed source binding. Keep inspection when it verifies other fields or when the applicable response does not establish the contract. |
+| Global native timeline name refresh, backend.py:1783–1820 | SIMPLIFY candidate. Repeated document.inspect on owner entry/collision may be avoidable by tracking observed native names from all feature-creating responses. Not established that the underlying global namespace restriction is gone. | Test repeated authored names, implicit native defaults, collisions, sketch names, assembly and saved reopen. Keep namespace/owner correctness. |
+| Temporary mirror labels, translators/shape.py:613–619 and backend.py:1474–1476 | INVESTIGATE. solid.mirror still documents copy or join; neither version exposes a remove-original flag. Do not delete the mirror/remove sequence simply because it looks awkward. | Same mirrored-only body identity, no original body, parameter edit, owner and feature history. |
+| Sketch-grid suppression via construction toggle, backend.py:2217–2237, sketch_grid.py | KEEP for now. 0.57.0 solid.pattern.rectangular adds skip/skip_members but sketch.pattern.rectangular inputs are unchanged and have no corresponding skip field. Moving suppression to a solid pattern would change the one-sketch/one-extrusion contract. | Only revisit if an equivalent native sketch operation exists; verify grid membership, seed rules, edit and one extrusion. |
+| Detached tool creation, translators/booleans.py:175–215 | NATIVE already used for a qualified subset: direct multi-region cut and grouped join avoid temporary bodies. Investigate remaining combine/tool branches individually; all_bodies_touched is not equivalent to exact explicit participants. | Preserve source grouping, target isolation, names, copy dependencies, and topology. |
+| Face, shell and join topology observations | KEEP until independently disproved redundant. model.edges indices are explicitly rebuild-dependent; named_selection.apply may skip missing items. | Exact semantic provenance, ambiguous selection rejection, saved/rebuilt geometry. |
+
+Do not count defensive schema or geometry checks as removable workarounds
+without proof. In particular, keep the current independent tests when
+removing redundant production wire requests. Measure actual call reduction
+and elapsed time on the same initial and saved/edit states. The next
+high-value wire investigation after #611 is direct mutation response
+identity; the schema comparison gives a concrete testable hypothesis
+but no observed speedup or qualified deletion.
