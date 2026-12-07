@@ -1,17 +1,16 @@
-# Step0121 — Fixed scalar expressions in automatic sheet switches
+# Step0122 — Semantic sheet edge selection
 
-Change 0288, #620. Baseline S120 fe922819, permanent run 47866438559,
-immutable snapshot be0183bf. SolidCraft 0.57.0; production SCPF comparison
-pin 538faa7e999b5b40c111d1a7c105bbceb15c7ce5.
+Change 0292, #595. Baseline S121 378aacfe, permanent run 47877954744,
+immutable snapshot 84e95338 (identical source tree). SolidCraft 0.57.0;
+production SCPF comparison pin 538faa7e999b5b40c111d1a7c105bbceb15c7ce5.
 
-Preserve the accepted CBPF sheet switch syntax and editable-Parameter
-identity, native history, and fixed numeric path. Correct the existing
-input contract for parameter-free length expressions using existing unit
-and dependency handling. This is a CBPF correction, not a legacy SCPF
-API restoration; all unrelated production parity gaps are unchanged.
-Derived editable expressions, ordinary-solid fixed switches, new public
-syntax, backend redesign, and zero-count patterns remain outside scope.
+Preserve production fixed XYZ flange/hem behavior and existing solid
+Anchor/Edges semantics. The approved direction is semantic sheet edge
+selection with existing public selectors, not a new sheet-only API.
+Exact native eligibility, named free-edge lineage and post-forming
+cardinal uniqueness require evidence. Path flange persistence is deferred.
+No runtime or backend architecture redesign, unrelated parity or CI change.
 
-Actual catalog source and independent geometry are the consumer oracle.
-Start with red source regressions before product modification. Keep native
-qualification and consumer closure separate. No passing result yet claimed.
+Begin with actual catalog fixed/semantic source regression before product
+modification. Record observed native bracket topology and saved names.
+No passing S122 result claimed yet.

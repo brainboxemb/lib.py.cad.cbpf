@@ -29,7 +29,7 @@ sheet = sheet.flange(
 model = sheet.hem(edges=Anchor.TOP + Anchor.LEFT, length=hem_length_mm)
 ```
 
-Check actual Anchor syntax against the existing API. Each cardinal pair
+The existing Anchor enum and __add__ implementation confirm this syntax. Each cardinal pair
 must identify exactly one intended edge on the observed receiver, not an
 arbitrary edge on the first matching face. Each constituent of a union
 must resolve independently at the same pre-operation stage; preserve the
@@ -183,5 +183,9 @@ Reviewed SolidCraft v0.57.0:
 
 Apply the existing implementation-checklist.md; source and stub tests
 prove binding, not kernel geometry. Reuse existing fixture conventions.
-This is design preparation only; no code, tests, new step or native
-qualification has been changed or claimed.
+S121 permanent primary and archive verified: source 378aacfe, snapshot
+84e95338, identical tree 62b5e650. Begin S122 with the fixed and semantic
+source regression; no product modification in this commit. Native topology
+and named-selector contracts remain unqualified. The fixture retains the
+actual catalog model blob 23072f33efa876038f56d6cb2ad0562550e3b611; only the semantic test
+variant changes the three selector arguments and adds imports.
