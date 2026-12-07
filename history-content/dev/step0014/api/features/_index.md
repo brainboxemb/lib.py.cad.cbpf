@@ -105,17 +105,17 @@ model = (Rectangle2D(60, 40) & Circle2D(d=20)).extrude(40)
 | SolidCraft | observed |
 | Stub | simulated |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/849f9d1c27f61ba7e70b0d4479620931a4b3d7da/step0014/examples/extrude_positive/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/849f9d1c27f61ba7e70b0d4479620931a4b3d7da/step0014/examples/extrude_positive/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/849f9d1c27f61ba7e70b0d4479620931a4b3d7da/step0014/examples/extrude_positive/verification.json)
-- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/849f9d1c27f61ba7e70b0d4479620931a4b3d7da/step0014/examples/stub_extrude_positive/execution.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/849f9d1c27f61ba7e70b0d4479620931a4b3d7da/step0014/api-examples/features.extrude/1.json)
-- [Example 2 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/849f9d1c27f61ba7e70b0d4479620931a4b3d7da/step0014/api-examples/features.extrude/2.json)
-- [Example 3 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/849f9d1c27f61ba7e70b0d4479620931a4b3d7da/step0014/api-examples/features.extrude/3.json)
-- [Example 4 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/849f9d1c27f61ba7e70b0d4479620931a4b3d7da/step0014/api-examples/features.extrude/4.json)
-- [Example 5 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/849f9d1c27f61ba7e70b0d4479620931a4b3d7da/step0014/api-examples/features.extrude/5.json)
-- [Example 6 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/849f9d1c27f61ba7e70b0d4479620931a4b3d7da/step0014/api-examples/features.extrude/6.json)
-- [Example 7 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/849f9d1c27f61ba7e70b0d4479620931a4b3d7da/step0014/api-examples/features.extrude/7.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d0742a176389d4fbdd9806dcf95cf2af833ce861/step0014/examples/extrude_positive/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d0742a176389d4fbdd9806dcf95cf2af833ce861/step0014/examples/extrude_positive/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d0742a176389d4fbdd9806dcf95cf2af833ce861/step0014/examples/extrude_positive/verification.json)
+- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d0742a176389d4fbdd9806dcf95cf2af833ce861/step0014/examples/stub_extrude_positive/execution.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d0742a176389d4fbdd9806dcf95cf2af833ce861/step0014/api-examples/features.extrude/1.json)
+- [Example 2 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d0742a176389d4fbdd9806dcf95cf2af833ce861/step0014/api-examples/features.extrude/2.json)
+- [Example 3 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d0742a176389d4fbdd9806dcf95cf2af833ce861/step0014/api-examples/features.extrude/3.json)
+- [Example 4 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d0742a176389d4fbdd9806dcf95cf2af833ce861/step0014/api-examples/features.extrude/4.json)
+- [Example 5 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d0742a176389d4fbdd9806dcf95cf2af833ce861/step0014/api-examples/features.extrude/5.json)
+- [Example 6 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d0742a176389d4fbdd9806dcf95cf2af833ce861/step0014/api-examples/features.extrude/6.json)
+- [Example 7 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d0742a176389d4fbdd9806dcf95cf2af833ce861/step0014/api-examples/features.extrude/7.json)
 
 ### extrude {#features-extrude-sketch}
 
@@ -180,10 +180,10 @@ model = sketch.extrude(40)
 | SolidCraft | observed |
 | Stub | simulated |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/849f9d1c27f61ba7e70b0d4479620931a4b3d7da/step0014/examples/extrude_tube/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/849f9d1c27f61ba7e70b0d4479620931a4b3d7da/step0014/examples/extrude_tube/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/849f9d1c27f61ba7e70b0d4479620931a4b3d7da/step0014/examples/extrude_tube/verification.json)
-- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/849f9d1c27f61ba7e70b0d4479620931a4b3d7da/step0014/examples/stub_extrude_tube/execution.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/849f9d1c27f61ba7e70b0d4479620931a4b3d7da/step0014/api-examples/features.extrude-sketch/1.json)
-- [Example 2 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/849f9d1c27f61ba7e70b0d4479620931a4b3d7da/step0014/api-examples/features.extrude-sketch/2.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d0742a176389d4fbdd9806dcf95cf2af833ce861/step0014/examples/extrude_tube/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d0742a176389d4fbdd9806dcf95cf2af833ce861/step0014/examples/extrude_tube/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d0742a176389d4fbdd9806dcf95cf2af833ce861/step0014/examples/extrude_tube/verification.json)
+- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d0742a176389d4fbdd9806dcf95cf2af833ce861/step0014/examples/stub_extrude_tube/execution.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d0742a176389d4fbdd9806dcf95cf2af833ce861/step0014/api-examples/features.extrude-sketch/1.json)
+- [Example 2 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d0742a176389d4fbdd9806dcf95cf2af833ce861/step0014/api-examples/features.extrude-sketch/2.json)
 

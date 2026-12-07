@@ -59,7 +59,7 @@ model = Box(50, 40, 8, anchor=BOTTOM) + Boss(d=10, h=8, hole_d=3).at(0, 0, 8)
 | SolidCraft | not verified |
 | Stub | not verified |
 
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/849f9d1c27f61ba7e70b0d4479620931a4b3d7da/step0104/api-examples/features.boss/1.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d0742a176389d4fbdd9806dcf95cf2af833ce861/step0104/api-examples/features.boss/1.json)
 
 ### chamfer {#features-chamfer}
 
@@ -128,11 +128,11 @@ model = plate.chamfer(distance_mm, distance2=distance2_mm, edges=FRONT + LEFT)
 | SolidCraft | observed |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/849f9d1c27f61ba7e70b0d4479620931a4b3d7da/step0104/examples/chamfer_vertical/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/849f9d1c27f61ba7e70b0d4479620931a4b3d7da/step0104/examples/chamfer_vertical/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/849f9d1c27f61ba7e70b0d4479620931a4b3d7da/step0104/examples/chamfer_vertical/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/849f9d1c27f61ba7e70b0d4479620931a4b3d7da/step0104/api-examples/features.chamfer/1.json)
-- [Example 2 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/849f9d1c27f61ba7e70b0d4479620931a4b3d7da/step0104/api-examples/features.chamfer/2.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d0742a176389d4fbdd9806dcf95cf2af833ce861/step0104/examples/chamfer_vertical/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d0742a176389d4fbdd9806dcf95cf2af833ce861/step0104/examples/chamfer_vertical/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d0742a176389d4fbdd9806dcf95cf2af833ce861/step0104/examples/chamfer_vertical/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d0742a176389d4fbdd9806dcf95cf2af833ce861/step0104/api-examples/features.chamfer/1.json)
+- [Example 2 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d0742a176389d4fbdd9806dcf95cf2af833ce861/step0104/api-examples/features.chamfer/2.json)
 
 ### contour_flange {#features-contour-flange}
 
@@ -205,10 +205,10 @@ model = contour.contour_flange(
 | SolidCraft | observed |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/849f9d1c27f61ba7e70b0d4479620931a4b3d7da/step0104/examples/sheet_contour/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/849f9d1c27f61ba7e70b0d4479620931a4b3d7da/step0104/examples/sheet_contour/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/849f9d1c27f61ba7e70b0d4479620931a4b3d7da/step0104/examples/sheet_contour/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/849f9d1c27f61ba7e70b0d4479620931a4b3d7da/step0104/api-examples/features.contour-flange/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d0742a176389d4fbdd9806dcf95cf2af833ce861/step0104/examples/sheet_contour/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d0742a176389d4fbdd9806dcf95cf2af833ce861/step0104/examples/sheet_contour/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d0742a176389d4fbdd9806dcf95cf2af833ce861/step0104/examples/sheet_contour/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d0742a176389d4fbdd9806dcf95cf2af833ce861/step0104/api-examples/features.contour-flange/1.json)
 
 ### extrude {#features-extrude}
 
@@ -324,18 +324,18 @@ profile.extrude(10)
 | SolidCraft | observed |
 | Stub | simulated |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/849f9d1c27f61ba7e70b0d4479620931a4b3d7da/step0104/examples/extrude_positive/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/849f9d1c27f61ba7e70b0d4479620931a4b3d7da/step0104/examples/extrude_positive/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/849f9d1c27f61ba7e70b0d4479620931a4b3d7da/step0104/examples/extrude_positive/verification.json)
-- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/849f9d1c27f61ba7e70b0d4479620931a4b3d7da/step0104/examples/stub_extrude_positive/execution.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/849f9d1c27f61ba7e70b0d4479620931a4b3d7da/step0104/api-examples/features.extrude/1.json)
-- [Example 2 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/849f9d1c27f61ba7e70b0d4479620931a4b3d7da/step0104/api-examples/features.extrude/2.json)
-- [Example 3 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/849f9d1c27f61ba7e70b0d4479620931a4b3d7da/step0104/api-examples/features.extrude/3.json)
-- [Example 4 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/849f9d1c27f61ba7e70b0d4479620931a4b3d7da/step0104/api-examples/features.extrude/4.json)
-- [Example 5 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/849f9d1c27f61ba7e70b0d4479620931a4b3d7da/step0104/api-examples/features.extrude/5.json)
-- [Example 6 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/849f9d1c27f61ba7e70b0d4479620931a4b3d7da/step0104/api-examples/features.extrude/6.json)
-- [Example 7 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/849f9d1c27f61ba7e70b0d4479620931a4b3d7da/step0104/api-examples/features.extrude/7.json)
-- [Example 8 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/849f9d1c27f61ba7e70b0d4479620931a4b3d7da/step0104/api-examples/features.extrude/8.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d0742a176389d4fbdd9806dcf95cf2af833ce861/step0104/examples/extrude_positive/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d0742a176389d4fbdd9806dcf95cf2af833ce861/step0104/examples/extrude_positive/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d0742a176389d4fbdd9806dcf95cf2af833ce861/step0104/examples/extrude_positive/verification.json)
+- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d0742a176389d4fbdd9806dcf95cf2af833ce861/step0104/examples/stub_extrude_positive/execution.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d0742a176389d4fbdd9806dcf95cf2af833ce861/step0104/api-examples/features.extrude/1.json)
+- [Example 2 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d0742a176389d4fbdd9806dcf95cf2af833ce861/step0104/api-examples/features.extrude/2.json)
+- [Example 3 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d0742a176389d4fbdd9806dcf95cf2af833ce861/step0104/api-examples/features.extrude/3.json)
+- [Example 4 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d0742a176389d4fbdd9806dcf95cf2af833ce861/step0104/api-examples/features.extrude/4.json)
+- [Example 5 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d0742a176389d4fbdd9806dcf95cf2af833ce861/step0104/api-examples/features.extrude/5.json)
+- [Example 6 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d0742a176389d4fbdd9806dcf95cf2af833ce861/step0104/api-examples/features.extrude/6.json)
+- [Example 7 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d0742a176389d4fbdd9806dcf95cf2af833ce861/step0104/api-examples/features.extrude/7.json)
+- [Example 8 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d0742a176389d4fbdd9806dcf95cf2af833ce861/step0104/api-examples/features.extrude/8.json)
 
 ### extrude {#features-extrude-sketch}
 
@@ -518,17 +518,17 @@ model = sketch.extrude(10, profiles=[(-20, 0), (0, 0)])
 | SolidCraft | not verified |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/849f9d1c27f61ba7e70b0d4479620931a4b3d7da/step0104/examples/face_through/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/849f9d1c27f61ba7e70b0d4479620931a4b3d7da/step0104/examples/face_through/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/849f9d1c27f61ba7e70b0d4479620931a4b3d7da/step0104/examples/face_through/verification.json)
-- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/849f9d1c27f61ba7e70b0d4479620931a4b3d7da/step0104/examples/stub_face_through/execution.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/849f9d1c27f61ba7e70b0d4479620931a4b3d7da/step0104/api-examples/features.extrude-sketch/1.json)
-- [Example 2 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/849f9d1c27f61ba7e70b0d4479620931a4b3d7da/step0104/api-examples/features.extrude-sketch/2.json)
-- [Example 3 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/849f9d1c27f61ba7e70b0d4479620931a4b3d7da/step0104/api-examples/features.extrude-sketch/3.json)
-- [Example 4 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/849f9d1c27f61ba7e70b0d4479620931a4b3d7da/step0104/api-examples/features.extrude-sketch/4.json)
-- [Example 5 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/849f9d1c27f61ba7e70b0d4479620931a4b3d7da/step0104/api-examples/features.extrude-sketch/5.json)
-- [Example 6 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/849f9d1c27f61ba7e70b0d4479620931a4b3d7da/step0104/api-examples/features.extrude-sketch/6.json)
-- [Example 7 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/849f9d1c27f61ba7e70b0d4479620931a4b3d7da/step0104/api-examples/features.extrude-sketch/7.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d0742a176389d4fbdd9806dcf95cf2af833ce861/step0104/examples/face_through/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d0742a176389d4fbdd9806dcf95cf2af833ce861/step0104/examples/face_through/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d0742a176389d4fbdd9806dcf95cf2af833ce861/step0104/examples/face_through/verification.json)
+- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d0742a176389d4fbdd9806dcf95cf2af833ce861/step0104/examples/stub_face_through/execution.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d0742a176389d4fbdd9806dcf95cf2af833ce861/step0104/api-examples/features.extrude-sketch/1.json)
+- [Example 2 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d0742a176389d4fbdd9806dcf95cf2af833ce861/step0104/api-examples/features.extrude-sketch/2.json)
+- [Example 3 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d0742a176389d4fbdd9806dcf95cf2af833ce861/step0104/api-examples/features.extrude-sketch/3.json)
+- [Example 4 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d0742a176389d4fbdd9806dcf95cf2af833ce861/step0104/api-examples/features.extrude-sketch/4.json)
+- [Example 5 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d0742a176389d4fbdd9806dcf95cf2af833ce861/step0104/api-examples/features.extrude-sketch/5.json)
+- [Example 6 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d0742a176389d4fbdd9806dcf95cf2af833ce861/step0104/api-examples/features.extrude-sketch/6.json)
+- [Example 7 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d0742a176389d4fbdd9806dcf95cf2af833ce861/step0104/api-examples/features.extrude-sketch/7.json)
 
 ### feature {#features-feature}
 
@@ -587,10 +587,10 @@ model = plate.linear_pattern(
 | SolidCraft | observed |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/849f9d1c27f61ba7e70b0d4479620931a4b3d7da/step0104/examples/shape_pattern_feature/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/849f9d1c27f61ba7e70b0d4479620931a4b3d7da/step0104/examples/shape_pattern_feature/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/849f9d1c27f61ba7e70b0d4479620931a4b3d7da/step0104/examples/shape_pattern_feature/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/849f9d1c27f61ba7e70b0d4479620931a4b3d7da/step0104/api-examples/features.feature/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d0742a176389d4fbdd9806dcf95cf2af833ce861/step0104/examples/shape_pattern_feature/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d0742a176389d4fbdd9806dcf95cf2af833ce861/step0104/examples/shape_pattern_feature/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d0742a176389d4fbdd9806dcf95cf2af833ce861/step0104/examples/shape_pattern_feature/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d0742a176389d4fbdd9806dcf95cf2af833ce861/step0104/api-examples/features.feature/1.json)
 
 ### fillet {#features-fillet}
 
@@ -668,12 +668,12 @@ model = plate.fillet(radius_mm, edges=[(6, 0, 7.5)])
 | SolidCraft | observed |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/849f9d1c27f61ba7e70b0d4479620931a4b3d7da/step0104/examples/fillet_vertical/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/849f9d1c27f61ba7e70b0d4479620931a4b3d7da/step0104/examples/fillet_vertical/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/849f9d1c27f61ba7e70b0d4479620931a4b3d7da/step0104/examples/fillet_vertical/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/849f9d1c27f61ba7e70b0d4479620931a4b3d7da/step0104/api-examples/features.fillet/1.json)
-- [Example 2 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/849f9d1c27f61ba7e70b0d4479620931a4b3d7da/step0104/api-examples/features.fillet/2.json)
-- [Example 3 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/849f9d1c27f61ba7e70b0d4479620931a4b3d7da/step0104/api-examples/features.fillet/3.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d0742a176389d4fbdd9806dcf95cf2af833ce861/step0104/examples/fillet_vertical/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d0742a176389d4fbdd9806dcf95cf2af833ce861/step0104/examples/fillet_vertical/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d0742a176389d4fbdd9806dcf95cf2af833ce861/step0104/examples/fillet_vertical/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d0742a176389d4fbdd9806dcf95cf2af833ce861/step0104/api-examples/features.fillet/1.json)
+- [Example 2 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d0742a176389d4fbdd9806dcf95cf2af833ce861/step0104/api-examples/features.fillet/2.json)
+- [Example 3 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d0742a176389d4fbdd9806dcf95cf2af833ce861/step0104/api-examples/features.fillet/3.json)
 
 ### Lip {#features-lip}
 
@@ -721,7 +721,7 @@ model = body + Lip(width=2, height=3).at(0, -18.5, 20)
 | SolidCraft | not verified |
 | Stub | not verified |
 
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/849f9d1c27f61ba7e70b0d4479620931a4b3d7da/step0104/api-examples/features.lip/1.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d0742a176389d4fbdd9806dcf95cf2af833ce861/step0104/api-examples/features.lip/1.json)
 
 ### Loft {#features-loft}
 
@@ -775,10 +775,10 @@ model = Loft([foot, tip], name="Frustum")
 | SolidCraft | observed |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/849f9d1c27f61ba7e70b0d4479620931a4b3d7da/step0104/examples/loft_frustum/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/849f9d1c27f61ba7e70b0d4479620931a4b3d7da/step0104/examples/loft_frustum/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/849f9d1c27f61ba7e70b0d4479620931a4b3d7da/step0104/examples/loft_frustum/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/849f9d1c27f61ba7e70b0d4479620931a4b3d7da/step0104/api-examples/features.loft/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d0742a176389d4fbdd9806dcf95cf2af833ce861/step0104/examples/loft_frustum/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d0742a176389d4fbdd9806dcf95cf2af833ce861/step0104/examples/loft_frustum/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d0742a176389d4fbdd9806dcf95cf2af833ce861/step0104/examples/loft_frustum/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d0742a176389d4fbdd9806dcf95cf2af833ce861/step0104/api-examples/features.loft/1.json)
 
 ### at {#features-plastic-at}
 
@@ -823,7 +823,7 @@ model = Box(50, 40, 8, anchor=BOTTOM) + Boss(d=10, h=8).at(0, 0, 8)
 | SolidCraft | not verified |
 | Stub | not verified |
 
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/849f9d1c27f61ba7e70b0d4479620931a4b3d7da/step0104/api-examples/features.plastic-at/1.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d0742a176389d4fbdd9806dcf95cf2af833ce861/step0104/api-examples/features.plastic-at/1.json)
 
 ### on {#features-plastic-on}
 
@@ -872,7 +872,7 @@ model = tray + Boss(d=6, h=4).on(tray.face(Faces.INNER_BOTTOM), x=10, y=-5)
 | SolidCraft | not verified |
 | Stub | not verified |
 
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/849f9d1c27f61ba7e70b0d4479620931a4b3d7da/step0104/api-examples/features.plastic-on/1.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d0742a176389d4fbdd9806dcf95cf2af833ce861/step0104/api-examples/features.plastic-on/1.json)
 
 ### Rest {#features-rest}
 
@@ -921,7 +921,7 @@ model = Box(60, 60, 3, anchor=BOTTOM) + Rest(width=10, height=4, length=20, alon
 | SolidCraft | not verified |
 | Stub | not verified |
 
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/849f9d1c27f61ba7e70b0d4479620931a4b3d7da/step0104/api-examples/features.rest/1.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d0742a176389d4fbdd9806dcf95cf2af833ce861/step0104/api-examples/features.rest/1.json)
 
 ### revolve {#features-revolve}
 
@@ -974,10 +974,10 @@ model = profile.revolve(axis=Axis.X, name="Turned")
 | SolidCraft | observed |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/849f9d1c27f61ba7e70b0d4479620931a4b3d7da/step0104/examples/revolve_cylinder/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/849f9d1c27f61ba7e70b0d4479620931a4b3d7da/step0104/examples/revolve_cylinder/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/849f9d1c27f61ba7e70b0d4479620931a4b3d7da/step0104/examples/revolve_cylinder/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/849f9d1c27f61ba7e70b0d4479620931a4b3d7da/step0104/api-examples/features.revolve/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d0742a176389d4fbdd9806dcf95cf2af833ce861/step0104/examples/revolve_cylinder/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d0742a176389d4fbdd9806dcf95cf2af833ce861/step0104/examples/revolve_cylinder/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d0742a176389d4fbdd9806dcf95cf2af833ce861/step0104/examples/revolve_cylinder/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d0742a176389d4fbdd9806dcf95cf2af833ce861/step0104/api-examples/features.revolve/1.json)
 
 ### circular_pattern {#features-shape-circular-pattern}
 
@@ -1036,10 +1036,10 @@ model = seed.circular_pattern(count=count_count, angle=angle_deg, axis=Axis.Z)
 | SolidCraft | observed |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/849f9d1c27f61ba7e70b0d4479620931a4b3d7da/step0104/examples/shape_pattern_circular/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/849f9d1c27f61ba7e70b0d4479620931a4b3d7da/step0104/examples/shape_pattern_circular/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/849f9d1c27f61ba7e70b0d4479620931a4b3d7da/step0104/examples/shape_pattern_circular/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/849f9d1c27f61ba7e70b0d4479620931a4b3d7da/step0104/api-examples/features.shape-circular-pattern/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d0742a176389d4fbdd9806dcf95cf2af833ce861/step0104/examples/shape_pattern_circular/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d0742a176389d4fbdd9806dcf95cf2af833ce861/step0104/examples/shape_pattern_circular/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d0742a176389d4fbdd9806dcf95cf2af833ce861/step0104/examples/shape_pattern_circular/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d0742a176389d4fbdd9806dcf95cf2af833ce861/step0104/api-examples/features.shape-circular-pattern/1.json)
 
 ### linear_pattern {#features-shape-linear-pattern}
 
@@ -1127,11 +1127,11 @@ model = plate.linear_pattern(
 | SolidCraft | observed |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/849f9d1c27f61ba7e70b0d4479620931a4b3d7da/step0104/examples/shape_pattern_linear/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/849f9d1c27f61ba7e70b0d4479620931a4b3d7da/step0104/examples/shape_pattern_linear/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/849f9d1c27f61ba7e70b0d4479620931a4b3d7da/step0104/examples/shape_pattern_linear/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/849f9d1c27f61ba7e70b0d4479620931a4b3d7da/step0104/api-examples/features.shape-linear-pattern/1.json)
-- [Example 2 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/849f9d1c27f61ba7e70b0d4479620931a4b3d7da/step0104/api-examples/features.shape-linear-pattern/2.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d0742a176389d4fbdd9806dcf95cf2af833ce861/step0104/examples/shape_pattern_linear/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d0742a176389d4fbdd9806dcf95cf2af833ce861/step0104/examples/shape_pattern_linear/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d0742a176389d4fbdd9806dcf95cf2af833ce861/step0104/examples/shape_pattern_linear/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d0742a176389d4fbdd9806dcf95cf2af833ce861/step0104/api-examples/features.shape-linear-pattern/1.json)
+- [Example 2 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d0742a176389d4fbdd9806dcf95cf2af833ce861/step0104/api-examples/features.shape-linear-pattern/2.json)
 
 ### path_pattern {#features-shape-path-pattern}
 
@@ -1194,10 +1194,10 @@ model = seed.path_pattern(path=path, count=count_count, spacing=pitch_mm)
 | SolidCraft | observed |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/849f9d1c27f61ba7e70b0d4479620931a4b3d7da/step0104/examples/shape_pattern_path/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/849f9d1c27f61ba7e70b0d4479620931a4b3d7da/step0104/examples/shape_pattern_path/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/849f9d1c27f61ba7e70b0d4479620931a4b3d7da/step0104/examples/shape_pattern_path/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/849f9d1c27f61ba7e70b0d4479620931a4b3d7da/step0104/api-examples/features.shape-path-pattern/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d0742a176389d4fbdd9806dcf95cf2af833ce861/step0104/examples/shape_pattern_path/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d0742a176389d4fbdd9806dcf95cf2af833ce861/step0104/examples/shape_pattern_path/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d0742a176389d4fbdd9806dcf95cf2af833ce861/step0104/examples/shape_pattern_path/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d0742a176389d4fbdd9806dcf95cf2af833ce861/step0104/api-examples/features.shape-path-pattern/1.json)
 
 ### rectangular_pattern {#features-shape-rectangular-pattern}
 
@@ -1331,11 +1331,11 @@ body = body.rectangular_pattern(
 | SolidCraft | observed |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/849f9d1c27f61ba7e70b0d4479620931a4b3d7da/step0104/examples/consumer_plate/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/849f9d1c27f61ba7e70b0d4479620931a4b3d7da/step0104/examples/consumer_plate/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/849f9d1c27f61ba7e70b0d4479620931a4b3d7da/step0104/examples/consumer_plate/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/849f9d1c27f61ba7e70b0d4479620931a4b3d7da/step0104/api-examples/features.shape-rectangular-pattern/1.json)
-- [Example 2 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/849f9d1c27f61ba7e70b0d4479620931a4b3d7da/step0104/api-examples/features.shape-rectangular-pattern/2.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d0742a176389d4fbdd9806dcf95cf2af833ce861/step0104/examples/consumer_plate/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d0742a176389d4fbdd9806dcf95cf2af833ce861/step0104/examples/consumer_plate/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d0742a176389d4fbdd9806dcf95cf2af833ce861/step0104/examples/consumer_plate/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d0742a176389d4fbdd9806dcf95cf2af833ce861/step0104/api-examples/features.shape-rectangular-pattern/1.json)
+- [Example 2 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d0742a176389d4fbdd9806dcf95cf2af833ce861/step0104/api-examples/features.shape-rectangular-pattern/2.json)
 
 ### sheet_metal {#features-sheet-metal}
 
@@ -1391,10 +1391,10 @@ model = blank.sheet_metal(thickness=thickness_mm, bend_radius=2, k_factor=0.44)
 | SolidCraft | observed |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/849f9d1c27f61ba7e70b0d4479620931a4b3d7da/step0104/examples/sheet_blank/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/849f9d1c27f61ba7e70b0d4479620931a4b3d7da/step0104/examples/sheet_blank/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/849f9d1c27f61ba7e70b0d4479620931a4b3d7da/step0104/examples/sheet_blank/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/849f9d1c27f61ba7e70b0d4479620931a4b3d7da/step0104/api-examples/features.sheet-metal/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d0742a176389d4fbdd9806dcf95cf2af833ce861/step0104/examples/sheet_blank/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d0742a176389d4fbdd9806dcf95cf2af833ce861/step0104/examples/sheet_blank/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d0742a176389d4fbdd9806dcf95cf2af833ce861/step0104/examples/sheet_blank/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d0742a176389d4fbdd9806dcf95cf2af833ce861/step0104/api-examples/features.sheet-metal/1.json)
 
 ### shell {#features-shell}
 
@@ -1440,10 +1440,10 @@ model = Box(80, 50, 30, name="Tray").shell(2, open=Faces.TOP)
 | SolidCraft | observed |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/849f9d1c27f61ba7e70b0d4479620931a4b3d7da/step0104/examples/shell_box/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/849f9d1c27f61ba7e70b0d4479620931a4b3d7da/step0104/examples/shell_box/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/849f9d1c27f61ba7e70b0d4479620931a4b3d7da/step0104/examples/shell_box/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/849f9d1c27f61ba7e70b0d4479620931a4b3d7da/step0104/api-examples/features.shell/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d0742a176389d4fbdd9806dcf95cf2af833ce861/step0104/examples/shell_box/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d0742a176389d4fbdd9806dcf95cf2af833ce861/step0104/examples/shell_box/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d0742a176389d4fbdd9806dcf95cf2af833ce861/step0104/examples/shell_box/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d0742a176389d4fbdd9806dcf95cf2af833ce861/step0104/api-examples/features.shell/1.json)
 
 ### SnapFit {#features-snap-fit}
 
@@ -1494,5 +1494,5 @@ model = Box(40, 40, 4, anchor=BOTTOM) + SnapFit(length=15, thickness=1.5, width=
 | SolidCraft | not verified |
 | Stub | not verified |
 
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/849f9d1c27f61ba7e70b0d4479620931a4b3d7da/step0104/api-examples/features.snap-fit/1.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d0742a176389d4fbdd9806dcf95cf2af833ce861/step0104/api-examples/features.snap-fit/1.json)
 

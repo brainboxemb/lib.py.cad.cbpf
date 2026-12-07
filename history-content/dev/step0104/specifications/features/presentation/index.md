@@ -19,9 +19,9 @@ body = Box(20, 10, 5, name="Part").with_material(
 body = body.with_appearance("#B80D0A")
 ```
 
-[Native model](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/849f9d1c27f61ba7e70b0d4479620931a4b3d7da/step0104/examples/presentation/model.sc) · [Geometry verification](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/849f9d1c27f61ba7e70b0d4479620931a4b3d7da/step0104/examples/presentation/verification.json)
+[Native model](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d0742a176389d4fbdd9806dcf95cf2af833ce861/step0104/examples/presentation/model.sc) · [Geometry verification](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d0742a176389d4fbdd9806dcf95cf2af833ce861/step0104/examples/presentation/verification.json)
 
-![Native model preview](https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/849f9d1c27f61ba7e70b0d4479620931a4b3d7da/step0104/examples/presentation/preview.png)
+![Native model preview](https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/d0742a176389d4fbdd9806dcf95cf2af833ce861/step0104/examples/presentation/preview.png)
 
 ## Expected behavior
 
@@ -99,10 +99,10 @@ body = body.with_appearance("#B80D0A")
 | SolidCraft | observed |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/849f9d1c27f61ba7e70b0d4479620931a4b3d7da/step0104/examples/presentation/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/849f9d1c27f61ba7e70b0d4479620931a4b3d7da/step0104/examples/presentation/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/849f9d1c27f61ba7e70b0d4479620931a4b3d7da/step0104/examples/presentation/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/849f9d1c27f61ba7e70b0d4479620931a4b3d7da/step0104/api-examples/body.with-material/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d0742a176389d4fbdd9806dcf95cf2af833ce861/step0104/examples/presentation/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d0742a176389d4fbdd9806dcf95cf2af833ce861/step0104/examples/presentation/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d0742a176389d4fbdd9806dcf95cf2af833ce861/step0104/examples/presentation/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d0742a176389d4fbdd9806dcf95cf2af833ce861/step0104/api-examples/body.with-material/1.json)
 
 #### with_appearance {#body-with-appearance}
 
@@ -150,10 +150,10 @@ body = body.with_appearance("#B80D0A")
 | SolidCraft | observed |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/849f9d1c27f61ba7e70b0d4479620931a4b3d7da/step0104/examples/presentation/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/849f9d1c27f61ba7e70b0d4479620931a4b3d7da/step0104/examples/presentation/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/849f9d1c27f61ba7e70b0d4479620931a4b3d7da/step0104/examples/presentation/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/849f9d1c27f61ba7e70b0d4479620931a4b3d7da/step0104/api-examples/body.with-appearance/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d0742a176389d4fbdd9806dcf95cf2af833ce861/step0104/examples/presentation/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d0742a176389d4fbdd9806dcf95cf2af833ce861/step0104/examples/presentation/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d0742a176389d4fbdd9806dcf95cf2af833ce861/step0104/examples/presentation/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d0742a176389d4fbdd9806dcf95cf2af833ce861/step0104/api-examples/body.with-appearance/1.json)
 
 ### Components
 
@@ -225,10 +225,10 @@ model.with_material(Material("Unused", density_g_cm3=1.0))
 | SolidCraft | observed |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/849f9d1c27f61ba7e70b0d4479620931a4b3d7da/step0104/examples/component_presentation/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/849f9d1c27f61ba7e70b0d4479620931a4b3d7da/step0104/examples/component_presentation/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/849f9d1c27f61ba7e70b0d4479620931a4b3d7da/step0104/examples/component_presentation/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/849f9d1c27f61ba7e70b0d4479620931a4b3d7da/step0104/api-examples/components.material/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d0742a176389d4fbdd9806dcf95cf2af833ce861/step0104/examples/component_presentation/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d0742a176389d4fbdd9806dcf95cf2af833ce861/step0104/examples/component_presentation/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d0742a176389d4fbdd9806dcf95cf2af833ce861/step0104/examples/component_presentation/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d0742a176389d4fbdd9806dcf95cf2af833ce861/step0104/api-examples/components.material/1.json)
 
 #### with_material {#components-with-material}
 
@@ -296,10 +296,10 @@ model.with_material(Material("Unused", density_g_cm3=1.0))
 | SolidCraft | observed |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/849f9d1c27f61ba7e70b0d4479620931a4b3d7da/step0104/examples/component_presentation/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/849f9d1c27f61ba7e70b0d4479620931a4b3d7da/step0104/examples/component_presentation/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/849f9d1c27f61ba7e70b0d4479620931a4b3d7da/step0104/examples/component_presentation/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/849f9d1c27f61ba7e70b0d4479620931a4b3d7da/step0104/api-examples/components.with-material/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d0742a176389d4fbdd9806dcf95cf2af833ce861/step0104/examples/component_presentation/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d0742a176389d4fbdd9806dcf95cf2af833ce861/step0104/examples/component_presentation/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d0742a176389d4fbdd9806dcf95cf2af833ce861/step0104/examples/component_presentation/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d0742a176389d4fbdd9806dcf95cf2af833ce861/step0104/api-examples/components.with-material/1.json)
 
 #### with_appearance {#components-with-appearance}
 
@@ -367,10 +367,10 @@ model.with_material(Material("Unused", density_g_cm3=1.0))
 | SolidCraft | observed |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/849f9d1c27f61ba7e70b0d4479620931a4b3d7da/step0104/examples/component_presentation/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/849f9d1c27f61ba7e70b0d4479620931a4b3d7da/step0104/examples/component_presentation/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/849f9d1c27f61ba7e70b0d4479620931a4b3d7da/step0104/examples/component_presentation/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/849f9d1c27f61ba7e70b0d4479620931a4b3d7da/step0104/api-examples/components.with-appearance/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d0742a176389d4fbdd9806dcf95cf2af833ce861/step0104/examples/component_presentation/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d0742a176389d4fbdd9806dcf95cf2af833ce861/step0104/examples/component_presentation/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d0742a176389d4fbdd9806dcf95cf2af833ce861/step0104/examples/component_presentation/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d0742a176389d4fbdd9806dcf95cf2af833ce861/step0104/api-examples/components.with-appearance/1.json)
 
 
 {{< /forge-details >}}
@@ -441,7 +441,7 @@ Test: **[TEST-PRES-BODY-ORDER](https://github.com/brainboxemb/lib.py.cad.cbpf/bl
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/test_presentation.py::test_presentation_is_immutable_and_order_independent | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/849f9d1c27f61ba7e70b0d4479620931a4b3d7da/step0104/tests/unit.xml) |
+| tests/unit/test_presentation.py::test_presentation_is_immutable_and_order_independent | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d0742a176389d4fbdd9806dcf95cf2af833ce861/step0104/tests/unit.xml) |
 
 {{< /forge-record >}}
 
@@ -463,11 +463,11 @@ Test: **[TEST-PRES-DENSITY](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/test_presentation.py::test_invalid_density&#91;-1&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/849f9d1c27f61ba7e70b0d4479620931a4b3d7da/step0104/tests/unit.xml) |
-| tests/unit/test_presentation.py::test_invalid_density&#91;0&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/849f9d1c27f61ba7e70b0d4479620931a4b3d7da/step0104/tests/unit.xml) |
-| tests/unit/test_presentation.py::test_invalid_density&#91;1001&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/849f9d1c27f61ba7e70b0d4479620931a4b3d7da/step0104/tests/unit.xml) |
-| tests/unit/test_presentation.py::test_invalid_density&#91;True&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/849f9d1c27f61ba7e70b0d4479620931a4b3d7da/step0104/tests/unit.xml) |
-| tests/unit/test_presentation.py::test_invalid_density&#91;nan&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/849f9d1c27f61ba7e70b0d4479620931a4b3d7da/step0104/tests/unit.xml) |
+| tests/unit/test_presentation.py::test_invalid_density&#91;-1&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d0742a176389d4fbdd9806dcf95cf2af833ce861/step0104/tests/unit.xml) |
+| tests/unit/test_presentation.py::test_invalid_density&#91;0&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d0742a176389d4fbdd9806dcf95cf2af833ce861/step0104/tests/unit.xml) |
+| tests/unit/test_presentation.py::test_invalid_density&#91;1001&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d0742a176389d4fbdd9806dcf95cf2af833ce861/step0104/tests/unit.xml) |
+| tests/unit/test_presentation.py::test_invalid_density&#91;True&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d0742a176389d4fbdd9806dcf95cf2af833ce861/step0104/tests/unit.xml) |
+| tests/unit/test_presentation.py::test_invalid_density&#91;nan&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d0742a176389d4fbdd9806dcf95cf2af833ce861/step0104/tests/unit.xml) |
 
 {{< /forge-record >}}
 
@@ -489,10 +489,10 @@ Test: **[TEST-PRES-RGB](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b18e
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/test_presentation.py::test_invalid_appearance&#91;#12345678&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/849f9d1c27f61ba7e70b0d4479620931a4b3d7da/step0104/tests/unit.xml) |
-| tests/unit/test_presentation.py::test_invalid_appearance&#91;#123&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/849f9d1c27f61ba7e70b0d4479620931a4b3d7da/step0104/tests/unit.xml) |
-| tests/unit/test_presentation.py::test_invalid_appearance&#91;None&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/849f9d1c27f61ba7e70b0d4479620931a4b3d7da/step0104/tests/unit.xml) |
-| tests/unit/test_presentation.py::test_invalid_appearance&#91;red&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/849f9d1c27f61ba7e70b0d4479620931a4b3d7da/step0104/tests/unit.xml) |
+| tests/unit/test_presentation.py::test_invalid_appearance&#91;#12345678&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d0742a176389d4fbdd9806dcf95cf2af833ce861/step0104/tests/unit.xml) |
+| tests/unit/test_presentation.py::test_invalid_appearance&#91;#123&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d0742a176389d4fbdd9806dcf95cf2af833ce861/step0104/tests/unit.xml) |
+| tests/unit/test_presentation.py::test_invalid_appearance&#91;None&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d0742a176389d4fbdd9806dcf95cf2af833ce861/step0104/tests/unit.xml) |
+| tests/unit/test_presentation.py::test_invalid_appearance&#91;red&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d0742a176389d4fbdd9806dcf95cf2af833ce861/step0104/tests/unit.xml) |
 
 {{< /forge-record >}}
 
@@ -514,7 +514,7 @@ Test: **[TEST-PRES-FINAL](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b1
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/test_presentation.py::test_presentation_before_boolean_rejected | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/849f9d1c27f61ba7e70b0d4479620931a4b3d7da/step0104/tests/unit.xml) |
+| tests/unit/test_presentation.py::test_presentation_before_boolean_rejected | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d0742a176389d4fbdd9806dcf95cf2af833ce861/step0104/tests/unit.xml) |
 
 {{< /forge-record >}}
 
@@ -536,7 +536,7 @@ Test: **[TEST-PRES-COPY-PLAN](https://github.com/brainboxemb/lib.py.cad.cbpf/blo
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/test_presentation.py::test_copy_source_is_annotated_before_copy | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/849f9d1c27f61ba7e70b0d4479620931a4b3d7da/step0104/tests/unit.xml) |
+| tests/unit/test_presentation.py::test_copy_source_is_annotated_before_copy | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d0742a176389d4fbdd9806dcf95cf2af833ce861/step0104/tests/unit.xml) |
 
 {{< /forge-record >}}
 
@@ -558,7 +558,7 @@ Test: **[TEST-PRES-REPLACE](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/test_presentation.py::test_repeated_annotation_replaces_only_its_category | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/849f9d1c27f61ba7e70b0d4479620931a4b3d7da/step0104/tests/unit.xml) |
+| tests/unit/test_presentation.py::test_repeated_annotation_replaces_only_its_category | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d0742a176389d4fbdd9806dcf95cf2af833ce861/step0104/tests/unit.xml) |
 
 {{< /forge-record >}}
 
@@ -580,7 +580,7 @@ Test: **[TEST-PRES-CONTEXT](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/test_component_presentation.py::test_context_and_fluent_defaults_match | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/849f9d1c27f61ba7e70b0d4479620931a4b3d7da/step0104/tests/unit.xml) |
+| tests/unit/test_component_presentation.py::test_context_and_fluent_defaults_match | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d0742a176389d4fbdd9806dcf95cf2af833ce861/step0104/tests/unit.xml) |
 
 {{< /forge-record >}}
 
@@ -602,7 +602,7 @@ Test: **[TEST-PRES-FACTORY](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/test_component_presentation.py::test_existing_factory_fields_not_intercepted | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/849f9d1c27f61ba7e70b0d4479620931a4b3d7da/step0104/tests/unit.xml) |
+| tests/unit/test_component_presentation.py::test_existing_factory_fields_not_intercepted | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d0742a176389d4fbdd9806dcf95cf2af833ce861/step0104/tests/unit.xml) |
 
 {{< /forge-record >}}
 
@@ -624,11 +624,11 @@ Test: **[TEST-PRES-EXPOSURE](https://github.com/brainboxemb/lib.py.cad.cbpf/blob
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/test_component_presentation.py::test_assignment_after_exposure_rejected&#91;child&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/849f9d1c27f61ba7e70b0d4479620931a4b3d7da/step0104/tests/unit.xml) |
-| tests/unit/test_component_presentation.py::test_assignment_after_exposure_rejected&#91;copy&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/849f9d1c27f61ba7e70b0d4479620931a4b3d7da/step0104/tests/unit.xml) |
-| tests/unit/test_component_presentation.py::test_assignment_after_exposure_rejected&#91;feature&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/849f9d1c27f61ba7e70b0d4479620931a4b3d7da/step0104/tests/unit.xml) |
-| tests/unit/test_component_presentation.py::test_assignment_after_exposure_rejected&#91;move&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/849f9d1c27f61ba7e70b0d4479620931a4b3d7da/step0104/tests/unit.xml) |
-| tests/unit/test_component_presentation.py::test_assignment_after_exposure_rejected&#91;to_ir&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/849f9d1c27f61ba7e70b0d4479620931a4b3d7da/step0104/tests/unit.xml) |
+| tests/unit/test_component_presentation.py::test_assignment_after_exposure_rejected&#91;child&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d0742a176389d4fbdd9806dcf95cf2af833ce861/step0104/tests/unit.xml) |
+| tests/unit/test_component_presentation.py::test_assignment_after_exposure_rejected&#91;copy&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d0742a176389d4fbdd9806dcf95cf2af833ce861/step0104/tests/unit.xml) |
+| tests/unit/test_component_presentation.py::test_assignment_after_exposure_rejected&#91;feature&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d0742a176389d4fbdd9806dcf95cf2af833ce861/step0104/tests/unit.xml) |
+| tests/unit/test_component_presentation.py::test_assignment_after_exposure_rejected&#91;move&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d0742a176389d4fbdd9806dcf95cf2af833ce861/step0104/tests/unit.xml) |
+| tests/unit/test_component_presentation.py::test_assignment_after_exposure_rejected&#91;to_ir&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d0742a176389d4fbdd9806dcf95cf2af833ce861/step0104/tests/unit.xml) |
 
 {{< /forge-record >}}
 
@@ -650,7 +650,7 @@ Test: **[TEST-PRES-LINK-INTENT](https://github.com/brainboxemb/lib.py.cad.cbpf/b
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/test_component_presentation.py::test_frozen_child_and_linked_definition_identity | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/849f9d1c27f61ba7e70b0d4479620931a4b3d7da/step0104/tests/unit.xml) |
+| tests/unit/test_component_presentation.py::test_frozen_child_and_linked_definition_identity | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d0742a176389d4fbdd9806dcf95cf2af833ce861/step0104/tests/unit.xml) |
 
 {{< /forge-record >}}
 
@@ -672,7 +672,7 @@ Test: **[TEST-PRES-PRECEDENCE-PLAN](https://github.com/brainboxemb/lib.py.cad.cb
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/test_component_presentation.py::test_plan_explicit_copy_annotations_and_default_precedence | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/849f9d1c27f61ba7e70b0d4479620931a4b3d7da/step0104/tests/unit.xml) |
+| tests/unit/test_component_presentation.py::test_plan_explicit_copy_annotations_and_default_precedence | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d0742a176389d4fbdd9806dcf95cf2af833ce861/step0104/tests/unit.xml) |
 
 {{< /forge-record >}}
 
@@ -694,7 +694,7 @@ Test: **[TEST-PRES-INVALID-COMPONENT](https://github.com/brainboxemb/lib.py.cad.
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/test_component_presentation.py::test_invalid_component_defaults_rejected | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/849f9d1c27f61ba7e70b0d4479620931a4b3d7da/step0104/tests/unit.xml) |
+| tests/unit/test_component_presentation.py::test_invalid_component_defaults_rejected | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d0742a176389d4fbdd9806dcf95cf2af833ce861/step0104/tests/unit.xml) |
 
 {{< /forge-record >}}
 
@@ -716,7 +716,7 @@ Test: **[TEST-PRES-CONFIG-SEAL](https://github.com/brainboxemb/lib.py.cad.cbpf/b
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/test_component_presentation.py::test_configuration_seals_component_defaults | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/849f9d1c27f61ba7e70b0d4479620931a4b3d7da/step0104/tests/unit.xml) |
+| tests/unit/test_component_presentation.py::test_configuration_seals_component_defaults | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d0742a176389d4fbdd9806dcf95cf2af833ce861/step0104/tests/unit.xml) |
 
 {{< /forge-record >}}
 
@@ -738,7 +738,7 @@ Test: **[TEST-PRES-MULTIBODY-GUARD](https://github.com/brainboxemb/lib.py.cad.cb
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/test_component_presentation.py::test_multi_body_pattern_defaults_fail_before_execution | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/849f9d1c27f61ba7e70b0d4479620931a4b3d7da/step0104/tests/unit.xml) |
+| tests/unit/test_component_presentation.py::test_multi_body_pattern_defaults_fail_before_execution | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d0742a176389d4fbdd9806dcf95cf2af833ce861/step0104/tests/unit.xml) |
 
 {{< /forge-record >}}
 
@@ -760,8 +760,8 @@ Test: **[TEST-PRES-BODY-NATIVE](https://github.com/brainboxemb/lib.py.cad.cbpf/b
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/native_legacy/test_presentation_native.py::test_public_final_body_presentation&#91;False&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/849f9d1c27f61ba7e70b0d4479620931a4b3d7da/step0104/native-workers/worker-1/tests/backend.xml) |
-| tests/native_legacy/test_presentation_native.py::test_public_final_body_presentation&#91;True&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/849f9d1c27f61ba7e70b0d4479620931a4b3d7da/step0104/native-workers/worker-1/tests/backend.xml) |
+| tests/native_legacy/test_presentation_native.py::test_public_final_body_presentation&#91;False&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d0742a176389d4fbdd9806dcf95cf2af833ce861/step0104/native-workers/worker-1/tests/backend.xml) |
+| tests/native_legacy/test_presentation_native.py::test_public_final_body_presentation&#91;True&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d0742a176389d4fbdd9806dcf95cf2af833ce861/step0104/native-workers/worker-1/tests/backend.xml) |
 
 {{< /forge-record >}}
 
@@ -783,7 +783,7 @@ Test: **[TEST-PRES-COPY-NATIVE](https://github.com/brainboxemb/lib.py.cad.cbpf/b
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/native_legacy/test_presentation_native.py::test_public_copy_material_reuse_and_saved_edit | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/849f9d1c27f61ba7e70b0d4479620931a4b3d7da/step0104/native-workers/worker-1/tests/backend.xml) |
+| tests/native_legacy/test_presentation_native.py::test_public_copy_material_reuse_and_saved_edit | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d0742a176389d4fbdd9806dcf95cf2af833ce861/step0104/native-workers/worker-1/tests/backend.xml) |
 
 {{< /forge-record >}}
 
@@ -805,7 +805,7 @@ Test: **[TEST-PRES-BODY-CONFLICT](https://github.com/brainboxemb/lib.py.cad.cbpf
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/native_legacy/test_presentation_native.py::test_public_conflicting_materials_fail_before_geometry | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/849f9d1c27f61ba7e70b0d4479620931a4b3d7da/step0104/native-workers/worker-1/tests/backend.xml) |
+| tests/native_legacy/test_presentation_native.py::test_public_conflicting_materials_fail_before_geometry | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d0742a176389d4fbdd9806dcf95cf2af833ce861/step0104/native-workers/worker-1/tests/backend.xml) |
 
 {{< /forge-record >}}
 
@@ -827,7 +827,7 @@ Test: **[TEST-PRES-BODY-EXAMPLE](https://github.com/brainboxemb/lib.py.cad.cbpf/
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/native_legacy/test_presentation_native.py::test_public_presentation_documented_example | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/849f9d1c27f61ba7e70b0d4479620931a4b3d7da/step0104/native-workers/worker-1/tests/backend.xml) |
+| tests/native_legacy/test_presentation_native.py::test_public_presentation_documented_example | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d0742a176389d4fbdd9806dcf95cf2af833ce861/step0104/native-workers/worker-1/tests/backend.xml) |
 
 {{< /forge-record >}}
 
@@ -849,7 +849,7 @@ Test: **[TEST-PRES-BODY-LINK](https://github.com/brainboxemb/lib.py.cad.cbpf/blo
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/native_legacy/test_presentation_native.py::test_public_linked_component_presentation | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/849f9d1c27f61ba7e70b0d4479620931a4b3d7da/step0104/native-workers/worker-1/tests/backend.xml) |
+| tests/native_legacy/test_presentation_native.py::test_public_linked_component_presentation | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d0742a176389d4fbdd9806dcf95cf2af833ce861/step0104/native-workers/worker-1/tests/backend.xml) |
 
 {{< /forge-record >}}
 
@@ -871,7 +871,7 @@ Test: **[TEST-PRES-COMPONENT-NATIVE](https://github.com/brainboxemb/lib.py.cad.c
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/integration/forge/test_component_presentation_native.py::test_component_presentation | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/849f9d1c27f61ba7e70b0d4479620931a4b3d7da/step0104/native-workers/worker-1/tests/backend.xml) |
+| tests/integration/forge/test_component_presentation_native.py::test_component_presentation | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d0742a176389d4fbdd9806dcf95cf2af833ce861/step0104/native-workers/worker-1/tests/backend.xml) |
 
 {{< /forge-record >}}
 
@@ -893,7 +893,7 @@ Test: **[TEST-PRES-COMPONENT-CONFLICT](https://github.com/brainboxemb/lib.py.cad
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/integration/forge/test_component_presentation_native.py::test_component_material_conflict_before_native_edits | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/849f9d1c27f61ba7e70b0d4479620931a4b3d7da/step0104/native-workers/worker-1/tests/backend.xml) |
+| tests/integration/forge/test_component_presentation_native.py::test_component_material_conflict_before_native_edits | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d0742a176389d4fbdd9806dcf95cf2af833ce861/step0104/native-workers/worker-1/tests/backend.xml) |
 
 {{< /forge-record >}}
 
@@ -915,7 +915,7 @@ Test: **[TEST-PRES-COMPONENT-COPY](https://github.com/brainboxemb/lib.py.cad.cbp
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/integration/forge/test_component_presentation_native.py::test_component_copy_default_override | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/849f9d1c27f61ba7e70b0d4479620931a4b3d7da/step0104/native-workers/worker-1/tests/backend.xml) |
+| tests/integration/forge/test_component_presentation_native.py::test_component_copy_default_override | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d0742a176389d4fbdd9806dcf95cf2af833ce861/step0104/native-workers/worker-1/tests/backend.xml) |
 
 {{< /forge-record >}}
 
@@ -937,13 +937,13 @@ Test: **[TEST-PRES-NAME-BOUNDS](https://github.com/brainboxemb/lib.py.cad.cbpf/b
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/frontend/test_material_name_bounds.py::test_material_name_bounds&#91;blank&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/849f9d1c27f61ba7e70b0d4479620931a4b3d7da/step0104/tests/unit.xml) |
-| tests/unit/frontend/test_material_name_bounds.py::test_material_name_bounds&#91;bool&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/849f9d1c27f61ba7e70b0d4479620931a4b3d7da/step0104/tests/unit.xml) |
-| tests/unit/frontend/test_material_name_bounds.py::test_material_name_bounds&#91;empty&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/849f9d1c27f61ba7e70b0d4479620931a4b3d7da/step0104/tests/unit.xml) |
-| tests/unit/frontend/test_material_name_bounds.py::test_material_name_bounds&#91;max&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/849f9d1c27f61ba7e70b0d4479620931a4b3d7da/step0104/tests/unit.xml) |
-| tests/unit/frontend/test_material_name_bounds.py::test_material_name_bounds&#91;min&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/849f9d1c27f61ba7e70b0d4479620931a4b3d7da/step0104/tests/unit.xml) |
-| tests/unit/frontend/test_material_name_bounds.py::test_material_name_bounds&#91;none&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/849f9d1c27f61ba7e70b0d4479620931a4b3d7da/step0104/tests/unit.xml) |
-| tests/unit/frontend/test_material_name_bounds.py::test_material_name_bounds&#91;too-long&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/849f9d1c27f61ba7e70b0d4479620931a4b3d7da/step0104/tests/unit.xml) |
+| tests/unit/frontend/test_material_name_bounds.py::test_material_name_bounds&#91;blank&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d0742a176389d4fbdd9806dcf95cf2af833ce861/step0104/tests/unit.xml) |
+| tests/unit/frontend/test_material_name_bounds.py::test_material_name_bounds&#91;bool&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d0742a176389d4fbdd9806dcf95cf2af833ce861/step0104/tests/unit.xml) |
+| tests/unit/frontend/test_material_name_bounds.py::test_material_name_bounds&#91;empty&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d0742a176389d4fbdd9806dcf95cf2af833ce861/step0104/tests/unit.xml) |
+| tests/unit/frontend/test_material_name_bounds.py::test_material_name_bounds&#91;max&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d0742a176389d4fbdd9806dcf95cf2af833ce861/step0104/tests/unit.xml) |
+| tests/unit/frontend/test_material_name_bounds.py::test_material_name_bounds&#91;min&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d0742a176389d4fbdd9806dcf95cf2af833ce861/step0104/tests/unit.xml) |
+| tests/unit/frontend/test_material_name_bounds.py::test_material_name_bounds&#91;none&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d0742a176389d4fbdd9806dcf95cf2af833ce861/step0104/tests/unit.xml) |
+| tests/unit/frontend/test_material_name_bounds.py::test_material_name_bounds&#91;too-long&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d0742a176389d4fbdd9806dcf95cf2af833ce861/step0104/tests/unit.xml) |
 
 {{< /forge-record >}}
 
@@ -965,7 +965,7 @@ Test: **[TEST-PRES-EXISTING-CONFLICT](https://github.com/brainboxemb/lib.py.cad.
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/integration/forge/test_component_presentation_native.py::test_existing_document_material_conflict | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/849f9d1c27f61ba7e70b0d4479620931a4b3d7da/step0104/native-workers/worker-1/tests/backend.xml) |
+| tests/integration/forge/test_component_presentation_native.py::test_existing_document_material_conflict | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d0742a176389d4fbdd9806dcf95cf2af833ce861/step0104/native-workers/worker-1/tests/backend.xml) |
 
 {{< /forge-record >}}
 
@@ -987,11 +987,11 @@ Test: **[TEST-PRES-BAD-OBSERVATION](https://github.com/brainboxemb/lib.py.cad.cb
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/backend/test_presentation_observation.py::test_invalid_assignment_observation&#91;appearance-body&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/849f9d1c27f61ba7e70b0d4479620931a4b3d7da/step0104/tests/unit.xml) |
-| tests/unit/backend/test_presentation_observation.py::test_invalid_assignment_observation&#91;color&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/849f9d1c27f61ba7e70b0d4479620931a4b3d7da/step0104/tests/unit.xml) |
-| tests/unit/backend/test_presentation_observation.py::test_invalid_assignment_observation&#91;material-body&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/849f9d1c27f61ba7e70b0d4479620931a4b3d7da/step0104/tests/unit.xml) |
-| tests/unit/backend/test_presentation_observation.py::test_invalid_assignment_observation&#91;material&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/849f9d1c27f61ba7e70b0d4479620931a4b3d7da/step0104/tests/unit.xml) |
-| tests/unit/backend/test_presentation_observation.py::test_invalid_assignment_observation&#91;missing-look&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/849f9d1c27f61ba7e70b0d4479620931a4b3d7da/step0104/tests/unit.xml) |
+| tests/unit/backend/test_presentation_observation.py::test_invalid_assignment_observation&#91;appearance-body&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d0742a176389d4fbdd9806dcf95cf2af833ce861/step0104/tests/unit.xml) |
+| tests/unit/backend/test_presentation_observation.py::test_invalid_assignment_observation&#91;color&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d0742a176389d4fbdd9806dcf95cf2af833ce861/step0104/tests/unit.xml) |
+| tests/unit/backend/test_presentation_observation.py::test_invalid_assignment_observation&#91;material-body&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d0742a176389d4fbdd9806dcf95cf2af833ce861/step0104/tests/unit.xml) |
+| tests/unit/backend/test_presentation_observation.py::test_invalid_assignment_observation&#91;material&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d0742a176389d4fbdd9806dcf95cf2af833ce861/step0104/tests/unit.xml) |
+| tests/unit/backend/test_presentation_observation.py::test_invalid_assignment_observation&#91;missing-look&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d0742a176389d4fbdd9806dcf95cf2af833ce861/step0104/tests/unit.xml) |
 
 {{< /forge-record >}}
 
@@ -1013,7 +1013,7 @@ Test: **[TEST-PRES-IMMUTABLE-FACTORY](https://github.com/brainboxemb/lib.py.cad.
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/frontend/test_component_instances.py::test_variants_are_immutable_and_normalized | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/849f9d1c27f61ba7e70b0d4479620931a4b3d7da/step0104/tests/unit.xml) |
+| tests/unit/frontend/test_component_instances.py::test_variants_are_immutable_and_normalized | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d0742a176389d4fbdd9806dcf95cf2af833ce861/step0104/tests/unit.xml) |
 
 {{< /forge-record >}}
 
@@ -1035,7 +1035,7 @@ Test: **[TEST-OCCURRENCE-INSTANCE-NATIVE](https://github.com/brainboxemb/lib.py.
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/integration/forge/test_component_instances_native.py::test_fresh_mirrored_instances_and_variants | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/849f9d1c27f61ba7e70b0d4479620931a4b3d7da/step0104/native-workers/worker-1/tests/backend.xml) |
+| tests/integration/forge/test_component_instances_native.py::test_fresh_mirrored_instances_and_variants | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d0742a176389d4fbdd9806dcf95cf2af833ce861/step0104/native-workers/worker-1/tests/backend.xml) |
 
 {{< /forge-record >}}
 
