@@ -175,6 +175,8 @@ verifications:
       - Exact owner-local target identities and nominal suppression states persist; equality is present.
       - Linked occurrences do not duplicate switches, and shared drivers do not duplicate parameter columns.
       - Fixed arguments do not introduce editable parameters or configuration columns.
+      - Dimensioned constants and constant arithmetic give equivalent canonical length and nominal state.
+      - The original imported M8 rail source retains two definitions, three occurrences, exact fixed switch targets, placements and positive pattern counts.
   - id: VER-CONFIG-SOURCE-INVALID-SHEET-SWITCH
     verifies: [SPEC-CONFIG-SHEET-INDEPENDENT-SWITCHES]
     owner: integration.source
