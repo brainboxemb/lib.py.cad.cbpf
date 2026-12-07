@@ -394,7 +394,9 @@ def _verify_size_table(backend, size):
 
 
 @pytest.mark.verifies("VER-PARAM-SET-SWITCH", id="TEST-PARAM-SET-SWITCH")
+@pytest.mark.parametrize("kind", ["cutter", "hole"])
 def test_public_optional_cut_set(
+    kind,
     native_case,
     forge_session,
     native_session,
@@ -406,10 +408,23 @@ def test_public_optional_cut_set(
     When: Set below the threshold and edit the saved native input back and forth.
     Then: The exact feature changes suppression with the physical volume.
     """
-    output, command = native_case("optional_cut_set")
+    case = "optional_cut_set" if kind == "cutter" else "optional_hole_set"
+    output, command = native_case(case)
     source = snapshot_examples / "optional_cut_set" / "model.py"
     with forge_session(output, command) as (forge, backend):
-        model = forge.load_file_model(source)
+        if kind == "cutter":
+            model = forge.load_file_model(source)
+        else:
+            model = forge.load_model(
+                "from cbpf import Box, Hole\n"
+                "size_mm = 80\n"
+                "body = Box(size_mm, 20, 4)\n"
+                "hole = Hole(d=5, through_all=True).on(body.top)\n"
+                "model = body + hole\n"
+                "model.feature_suppress_when(hole, size_mm, below=60)\n"
+                "model.set(size_mm=50)\n",
+                filename="optional_hole_set.py",
+            )
         result = forge.execute(model)
         table = native_query(backend, "config.table", {})
         (identity,) = (

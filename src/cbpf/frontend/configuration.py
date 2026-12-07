@@ -59,9 +59,7 @@ def suppression_configuration(
 ) -> ConfigurationIR:
     """Use a native nominal row as bookkeeping for one automatic cut switch."""
     if not isinstance(target, ShapeIR) or not isinstance(parameter, Parameter):
-        raise invalid_configuration(
-            "Expected an applied cut and editable Parameter."
-        )
+        raise invalid_configuration("Expected an applied cut and editable Parameter.")
     declaration = parameter.ir
     if not isinstance(declaration, ParameterIR) or not isinstance(
         declaration.expression, LiteralIR

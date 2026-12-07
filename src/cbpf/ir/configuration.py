@@ -109,9 +109,7 @@ class ConfigurationIR:
                 or self.columns[1] is not switch.feature
                 or self.rows[0][1] != (switch.parameter.expression.value, False)
             ):
-                raise invalid_configuration(
-                    "Expected an active nominal cut and input."
-                )
+                raise invalid_configuration("Expected an active nominal cut and input.")
 
     def validate(
         self, objects: tuple[object, ...], sources: dict[str, ParameterIR]
@@ -135,7 +133,10 @@ class ConfigurationIR:
                 raise invalid_configuration("Expected one exact named history feature.")
 
     def _automatic(self, column: Column) -> bool:
-        return any(switch.feature is column for switch in self.switches)
+        return any(
+            isinstance(switch, SuppressionSwitchIR) and switch.feature is column
+            for switch in self.switches
+        )
 
     def to_dict(self, objects: tuple[object, ...] = ()) -> dict[str, object]:
         """Serialize authored owner paths and cells, never native identities."""
