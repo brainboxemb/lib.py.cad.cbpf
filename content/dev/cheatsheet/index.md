@@ -4,11 +4,11 @@ title: "Cheatsheet"
 
 ## Syntax {#modeling-cheatsheet}
 
-Snapshot: **step0115**
+Snapshot: **step0116**
 
-Qualified source: `9f75c238bffd6df3d69f52ba80d0880a03876b96`
+Qualified source: `a0ad4a9671e7a16ed09b910b6077c0315fe8f391`
 
-Qualification: **passed (stale)**
+Qualification: **passed**
 
 
 ## Primitives 2D

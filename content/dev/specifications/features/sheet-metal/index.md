@@ -7,7 +7,7 @@ excludeSearch: true
 
 Create native sheet material from one closed blank.
 
-Snapshot **step0115** · passed (stale)
+Snapshot **step0116** · passed
 
 [API reference](../../../api/) · [Expected behavior](#expected-behavior) · [Verification evidence](#verification-evidence)
 
@@ -24,9 +24,9 @@ with Sketch("Blank") as blank:
 model = blank.sheet_metal(thickness=thickness_mm, bend_radius=2, k_factor=0.44)
 ```
 
-[Native model](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8fdc57120f9d883daf1ceca48ce4c1df99e1aa47/step0115/examples/sheet_blank/model.sc) · [Geometry verification](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8fdc57120f9d883daf1ceca48ce4c1df99e1aa47/step0115/examples/sheet_blank/verification.json) · [Native session trace](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8fdc57120f9d883daf1ceca48ce4c1df99e1aa47/step0115/examples/sheet_blank/session.json) · [IR](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8fdc57120f9d883daf1ceca48ce4c1df99e1aa47/step0115/examples/sheet_blank/ir.json) · [Execution evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8fdc57120f9d883daf1ceca48ce4c1df99e1aa47/step0115/examples/sheet_blank/execution.json)
+[Native model](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f9fce9bc7ece2805b3659049ed9687bfeb580c37/step0116/examples/sheet_blank/model.sc) · [Geometry verification](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f9fce9bc7ece2805b3659049ed9687bfeb580c37/step0116/examples/sheet_blank/verification.json) · [Native session trace](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f9fce9bc7ece2805b3659049ed9687bfeb580c37/step0116/examples/sheet_blank/session.json) · [IR](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f9fce9bc7ece2805b3659049ed9687bfeb580c37/step0116/examples/sheet_blank/ir.json) · [Execution evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f9fce9bc7ece2805b3659049ed9687bfeb580c37/step0116/examples/sheet_blank/execution.json)
 
-![Native model preview](https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/8fdc57120f9d883daf1ceca48ce4c1df99e1aa47/step0115/examples/sheet_blank/preview.png)
+![Native model preview](https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/f9fce9bc7ece2805b3659049ed9687bfeb580c37/step0116/examples/sheet_blank/preview.png)
 
 ## Expected behavior
 
@@ -42,6 +42,8 @@ model = blank.sheet_metal(thickness=thickness_mm, bend_radius=2, k_factor=0.44)
 | {{< forge-anchor "spec-sheet-cut-pattern" "Cut pattern" >}} | Cut physical disjoint through openings in one original flat sheet with one detached XY multi-profile extrusion. Repeat that exact applied cut as a native rectangular feature pattern, then fold the same receiver. Preserve rule, thickness and editable count and pitch; do not replace physical openings by a manufacturing annotation or whole-body copies.  |
 | {{< forge-anchor "spec-sheet-component" "Component" >}} | One supported linear sheet history shall be usable as the sole local sheet root of a reusable component. Linked occurrences shall retain the native sheet definition and independent rigid placement.  |
 | {{< forge-anchor "spec-sheet-physical-cut" "Physical cut" >}} | Existing ordinary Hole, CounterboreHole and direct cylinder and sketch extrusion cuts shall be usable on native sheet material in qualified sequences before or after forming. Preserve true cut and pocket geometry, the exact native sheet history and receiver ownership.  |
+| {{< forge-anchor "spec-sheet-independent-sketch-patterns" "Independent sketch patterns" >}} | Use independent original-inclusive linear sketch patterns in a direct full-depth cut on flat sheet stock. Preserve associative counts and exact physical profiles through later native folds and saved edits. |
+| {{< forge-anchor "spec-sheet-mixed-owner" "Mixed owner" >}} | Multiple independent native sheets and ordinary solids may share one functional component. Preserve each sheet's own rule, native linear history, final rigid placement and flat pattern. Linked occurrences share the definition without fusing its bodies. |
 
 {{< forge-details "API definition — signatures, parameters and examples" >}}
 
@@ -49,17 +51,17 @@ model = blank.sheet_metal(thickness=thickness_mm, bend_radius=2, k_factor=0.44)
 
 ## API definition
 
-Snapshot: **step0115**
+Snapshot: **step0116**
 
-Qualified source: `9f75c238bffd6df3d69f52ba80d0880a03876b96`
+Qualified source: `a0ad4a9671e7a16ed09b910b6077c0315fe8f391`
 
-Qualification: **passed (stale)**
+Qualification: **passed**
 
 ### Features
 
 #### sheet_metal {#features-sheet-metal}
 
-Create a sheet body with its explicit native sheet rule, not an ordinary solid extrusion. Use a completed unrotated and unshifted XY Sketch with one closed profile and no patterns, as a standalone sheet root or the sole local sheet root of a component. Thickness and bend radius are positive lengths; K-factor is a unitless ratio strictly between zero and one. Rule dimensions preserve editable parameters. Fold and other continuation features are separate capabilities. Standard Hole and CounterboreHole operations and direct finite sketch and cylinder cuts can be applied in the qualified linear sheet history; the native sheet is retained.
+Create a sheet body with its explicit native sheet rule, not an ordinary solid extrusion. Use a completed unrotated and unshifted XY Sketch with one closed profile and no patterns, as a standalone sheet root or an independent local sheet root of a component. A component may own multiple native sheets and ordinary solids. Thickness and bend radius are positive lengths; K-factor is a unitless ratio strictly between zero and one. Rule dimensions preserve editable parameters. Fold and other continuation features are separate capabilities. Standard Hole and CounterboreHole operations and direct finite sketch and cylinder cuts can be applied in the qualified linear sheet history; the native sheet is retained. Independent linear sketch patterns in full-depth XY cuts on the flat blank use the ordinary cut API; each count includes its original. Final body move/rotate is supported in a component, without further forming.
 
 
 ```python
@@ -111,10 +113,10 @@ model = blank.sheet_metal(thickness=thickness_mm, bend_radius=2, k_factor=0.44)
 | SolidCraft | observed |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8fdc57120f9d883daf1ceca48ce4c1df99e1aa47/step0115/examples/sheet_blank/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8fdc57120f9d883daf1ceca48ce4c1df99e1aa47/step0115/examples/sheet_blank/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8fdc57120f9d883daf1ceca48ce4c1df99e1aa47/step0115/examples/sheet_blank/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8fdc57120f9d883daf1ceca48ce4c1df99e1aa47/step0115/api-examples/features.sheet-metal/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f9fce9bc7ece2805b3659049ed9687bfeb580c37/step0116/examples/sheet_blank/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f9fce9bc7ece2805b3659049ed9687bfeb580c37/step0116/examples/sheet_blank/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f9fce9bc7ece2805b3659049ed9687bfeb580c37/step0116/examples/sheet_blank/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f9fce9bc7ece2805b3659049ed9687bfeb580c37/step0116/api-examples/features.sheet-metal/1.json)
 
 ### Sketch
 
@@ -183,10 +185,10 @@ model = contour.contour_flange(
 | SolidCraft | observed |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8fdc57120f9d883daf1ceca48ce4c1df99e1aa47/step0115/examples/sheet_contour/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8fdc57120f9d883daf1ceca48ce4c1df99e1aa47/step0115/examples/sheet_contour/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8fdc57120f9d883daf1ceca48ce4c1df99e1aa47/step0115/examples/sheet_contour/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8fdc57120f9d883daf1ceca48ce4c1df99e1aa47/step0115/api-examples/sketch.chain/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f9fce9bc7ece2805b3659049ed9687bfeb580c37/step0116/examples/sheet_contour/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f9fce9bc7ece2805b3659049ed9687bfeb580c37/step0116/examples/sheet_contour/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f9fce9bc7ece2805b3659049ed9687bfeb580c37/step0116/examples/sheet_contour/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f9fce9bc7ece2805b3659049ed9687bfeb580c37/step0116/api-examples/sketch.chain/1.json)
 
 #### line_to {#sketch-chain-line-to}
 
@@ -253,10 +255,10 @@ model = contour.contour_flange(
 | SolidCraft | observed |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8fdc57120f9d883daf1ceca48ce4c1df99e1aa47/step0115/examples/sheet_contour/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8fdc57120f9d883daf1ceca48ce4c1df99e1aa47/step0115/examples/sheet_contour/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8fdc57120f9d883daf1ceca48ce4c1df99e1aa47/step0115/examples/sheet_contour/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8fdc57120f9d883daf1ceca48ce4c1df99e1aa47/step0115/api-examples/sketch.chain-line-to/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f9fce9bc7ece2805b3659049ed9687bfeb580c37/step0116/examples/sheet_contour/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f9fce9bc7ece2805b3659049ed9687bfeb580c37/step0116/examples/sheet_contour/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f9fce9bc7ece2805b3659049ed9687bfeb580c37/step0116/examples/sheet_contour/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f9fce9bc7ece2805b3659049ed9687bfeb580c37/step0116/api-examples/sketch.chain-line-to/1.json)
 
 #### tangent_arc_to {#sketch-chain-tangent-arc-to}
 
@@ -323,10 +325,10 @@ model = contour.contour_flange(
 | SolidCraft | observed |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8fdc57120f9d883daf1ceca48ce4c1df99e1aa47/step0115/examples/sheet_contour/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8fdc57120f9d883daf1ceca48ce4c1df99e1aa47/step0115/examples/sheet_contour/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8fdc57120f9d883daf1ceca48ce4c1df99e1aa47/step0115/examples/sheet_contour/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8fdc57120f9d883daf1ceca48ce4c1df99e1aa47/step0115/api-examples/sketch.chain-tangent-arc-to/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f9fce9bc7ece2805b3659049ed9687bfeb580c37/step0116/examples/sheet_contour/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f9fce9bc7ece2805b3659049ed9687bfeb580c37/step0116/examples/sheet_contour/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f9fce9bc7ece2805b3659049ed9687bfeb580c37/step0116/examples/sheet_contour/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f9fce9bc7ece2805b3659049ed9687bfeb580c37/step0116/api-examples/sketch.chain-tangent-arc-to/1.json)
 
 #### finish {#sketch-chain-finish}
 
@@ -392,10 +394,10 @@ model = contour.contour_flange(
 | SolidCraft | observed |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8fdc57120f9d883daf1ceca48ce4c1df99e1aa47/step0115/examples/sheet_contour/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8fdc57120f9d883daf1ceca48ce4c1df99e1aa47/step0115/examples/sheet_contour/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8fdc57120f9d883daf1ceca48ce4c1df99e1aa47/step0115/examples/sheet_contour/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8fdc57120f9d883daf1ceca48ce4c1df99e1aa47/step0115/api-examples/sketch.chain-finish/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f9fce9bc7ece2805b3659049ed9687bfeb580c37/step0116/examples/sheet_contour/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f9fce9bc7ece2805b3659049ed9687bfeb580c37/step0116/examples/sheet_contour/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f9fce9bc7ece2805b3659049ed9687bfeb580c37/step0116/examples/sheet_contour/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f9fce9bc7ece2805b3659049ed9687bfeb580c37/step0116/api-examples/sketch.chain-finish/1.json)
 
 ### Features
 
@@ -470,10 +472,10 @@ model = contour.contour_flange(
 | SolidCraft | observed |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8fdc57120f9d883daf1ceca48ce4c1df99e1aa47/step0115/examples/sheet_contour/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8fdc57120f9d883daf1ceca48ce4c1df99e1aa47/step0115/examples/sheet_contour/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8fdc57120f9d883daf1ceca48ce4c1df99e1aa47/step0115/examples/sheet_contour/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8fdc57120f9d883daf1ceca48ce4c1df99e1aa47/step0115/api-examples/features.contour-flange/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f9fce9bc7ece2805b3659049ed9687bfeb580c37/step0116/examples/sheet_contour/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f9fce9bc7ece2805b3659049ed9687bfeb580c37/step0116/examples/sheet_contour/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f9fce9bc7ece2805b3659049ed9687bfeb580c37/step0116/examples/sheet_contour/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f9fce9bc7ece2805b3659049ed9687bfeb580c37/step0116/api-examples/features.contour-flange/1.json)
 
 ### Sketch
 
@@ -537,16 +539,16 @@ model = sheet.fold(line=line, angle=angle_deg, fixed=(-30, 0, 0))
 | SolidCraft | observed |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8fdc57120f9d883daf1ceca48ce4c1df99e1aa47/step0115/examples/sheet_fold/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8fdc57120f9d883daf1ceca48ce4c1df99e1aa47/step0115/examples/sheet_fold/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8fdc57120f9d883daf1ceca48ce4c1df99e1aa47/step0115/examples/sheet_fold/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8fdc57120f9d883daf1ceca48ce4c1df99e1aa47/step0115/api-examples/sketch.line/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f9fce9bc7ece2805b3659049ed9687bfeb580c37/step0116/examples/sheet_fold/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f9fce9bc7ece2805b3659049ed9687bfeb580c37/step0116/examples/sheet_fold/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f9fce9bc7ece2805b3659049ed9687bfeb580c37/step0116/examples/sheet_fold/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f9fce9bc7ece2805b3659049ed9687bfeb580c37/step0116/api-examples/sketch.line/1.json)
 
 ### Features
 
 #### fold {#features-fold}
 
-Consume a completed standalone Sketch.line or two fixed XY/XYZ points. Retain the native sheet rule and exact source body; angle is editable. One standalone linear sheet history, including a direct flat multi-profile cut and its rectangular feature pattern before folds. General solid compositions remain deferred.
+Consume a completed standalone Sketch.line or two fixed XY/XYZ points. Retain the native sheet rule and exact source body; angle is editable. Each sheet retains its own linear history, including direct flat cuts with independent linear sketch patterns or the existing rectangular feature pattern. General Boolean combinations of sheet bodies remain deferred.
 
 
 ```python
@@ -607,10 +609,10 @@ model = sheet.fold(line=line, angle=angle_deg, fixed=(-30, 0, 0))
 | SolidCraft | observed |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8fdc57120f9d883daf1ceca48ce4c1df99e1aa47/step0115/examples/sheet_fold/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8fdc57120f9d883daf1ceca48ce4c1df99e1aa47/step0115/examples/sheet_fold/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8fdc57120f9d883daf1ceca48ce4c1df99e1aa47/step0115/examples/sheet_fold/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8fdc57120f9d883daf1ceca48ce4c1df99e1aa47/step0115/api-examples/features.fold/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f9fce9bc7ece2805b3659049ed9687bfeb580c37/step0116/examples/sheet_fold/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f9fce9bc7ece2805b3659049ed9687bfeb580c37/step0116/examples/sheet_fold/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f9fce9bc7ece2805b3659049ed9687bfeb580c37/step0116/examples/sheet_fold/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f9fce9bc7ece2805b3659049ed9687bfeb580c37/step0116/api-examples/features.fold/1.json)
 
 #### flange {#features-flange}
 
@@ -670,10 +672,10 @@ model = sheet.flange(edges=[(40, 0, 2)], height=height_mm)
 | SolidCraft | observed |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8fdc57120f9d883daf1ceca48ce4c1df99e1aa47/step0115/examples/sheet_edge_flange/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8fdc57120f9d883daf1ceca48ce4c1df99e1aa47/step0115/examples/sheet_edge_flange/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8fdc57120f9d883daf1ceca48ce4c1df99e1aa47/step0115/examples/sheet_edge_flange/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8fdc57120f9d883daf1ceca48ce4c1df99e1aa47/step0115/api-examples/features.flange/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f9fce9bc7ece2805b3659049ed9687bfeb580c37/step0116/examples/sheet_edge_flange/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f9fce9bc7ece2805b3659049ed9687bfeb580c37/step0116/examples/sheet_edge_flange/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f9fce9bc7ece2805b3659049ed9687bfeb580c37/step0116/examples/sheet_edge_flange/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f9fce9bc7ece2805b3659049ed9687bfeb580c37/step0116/api-examples/features.flange/1.json)
 
 #### hem {#features-hem}
 
@@ -731,10 +733,10 @@ model = sheet.hem(edges=[(40, 0, 2)], length=length_mm, gap=4)
 | SolidCraft | observed |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8fdc57120f9d883daf1ceca48ce4c1df99e1aa47/step0115/examples/sheet_hem/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8fdc57120f9d883daf1ceca48ce4c1df99e1aa47/step0115/examples/sheet_hem/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8fdc57120f9d883daf1ceca48ce4c1df99e1aa47/step0115/examples/sheet_hem/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8fdc57120f9d883daf1ceca48ce4c1df99e1aa47/step0115/api-examples/features.hem/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f9fce9bc7ece2805b3659049ed9687bfeb580c37/step0116/examples/sheet_hem/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f9fce9bc7ece2805b3659049ed9687bfeb580c37/step0116/examples/sheet_hem/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f9fce9bc7ece2805b3659049ed9687bfeb580c37/step0116/examples/sheet_hem/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f9fce9bc7ece2805b3659049ed9687bfeb580c37/step0116/api-examples/features.hem/1.json)
 
 #### path_flange {#features-path-flange}
 
@@ -797,10 +799,10 @@ model = sheet.path_flange(edge=(40, 0, 2), path=path, radius=radius_mm)
 | SolidCraft | observed |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8fdc57120f9d883daf1ceca48ce4c1df99e1aa47/step0115/examples/sheet_path_flange/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8fdc57120f9d883daf1ceca48ce4c1df99e1aa47/step0115/examples/sheet_path_flange/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8fdc57120f9d883daf1ceca48ce4c1df99e1aa47/step0115/examples/sheet_path_flange/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8fdc57120f9d883daf1ceca48ce4c1df99e1aa47/step0115/api-examples/features.path-flange/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f9fce9bc7ece2805b3659049ed9687bfeb580c37/step0116/examples/sheet_path_flange/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f9fce9bc7ece2805b3659049ed9687bfeb580c37/step0116/examples/sheet_path_flange/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f9fce9bc7ece2805b3659049ed9687bfeb580c37/step0116/examples/sheet_path_flange/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f9fce9bc7ece2805b3659049ed9687bfeb580c37/step0116/api-examples/features.path-flange/1.json)
 
 #### perforate {#features-perforate}
 
@@ -858,10 +860,10 @@ model = sheet.perforate(diameter=diameter_mm, pitch=10, margin=5, pattern="squar
 | SolidCraft | observed |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8fdc57120f9d883daf1ceca48ce4c1df99e1aa47/step0115/examples/sheet_perforate/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8fdc57120f9d883daf1ceca48ce4c1df99e1aa47/step0115/examples/sheet_perforate/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8fdc57120f9d883daf1ceca48ce4c1df99e1aa47/step0115/examples/sheet_perforate/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8fdc57120f9d883daf1ceca48ce4c1df99e1aa47/step0115/api-examples/features.perforate/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f9fce9bc7ece2805b3659049ed9687bfeb580c37/step0116/examples/sheet_perforate/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f9fce9bc7ece2805b3659049ed9687bfeb580c37/step0116/examples/sheet_perforate/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f9fce9bc7ece2805b3659049ed9687bfeb580c37/step0116/examples/sheet_perforate/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f9fce9bc7ece2805b3659049ed9687bfeb580c37/step0116/api-examples/features.perforate/1.json)
 
 
 {{< /forge-details >}}
@@ -910,15 +912,27 @@ Reuse the ordinary native solid.hole, solid.cylinder and solid.extrude cut comma
 
 Realizes: [`SPEC-SHEET-PHYSICAL-CUT`](#spec-sheet-physical-cut)
 
+#### solidcraft · Independent sketch patterns {#bks-sc-sheet-independent-sketch-patterns}
+
+Reuse the native sketch pattern translator and direct all-profile cut on the exact flat sheet receiver. No detached tool or whole-body copy.
+
+Realizes: [`SPEC-SHEET-INDEPENDENT-SKETCH-PATTERNS`](#spec-sheet-independent-sketch-patterns)
+
+#### solidcraft · Mixed owner {#bks-sc-sheet-mixed-owner}
+
+Validate per-sheet receiver chains and native component membership. Retain explicit rules on collisions; final native rigid move and rotate preserve the sheet receiver. Reject unqualified cross-body sheet operations and forming after final placement.
+
+Realizes: [`SPEC-SHEET-MIXED-OWNER`](#spec-sheet-mixed-owner)
+
 {{< /forge-details >}}
 
 ## Verification evidence
 
-**14 verification obligations** · 10 functional specifications · 7 backend specifications
+**16 verification obligations** · 12 functional specifications · 9 backend specifications
 
-Snapshot: **step0115** · Qualification: **passed (stale)**
+Snapshot: **step0116** · Qualification: **passed**
 
-Qualified source: `9f75c238bffd6df3d69f52ba80d0880a03876b96`
+Qualified source: `a0ad4a9671e7a16ed09b910b6077c0315fe8f391`
 
 Expand a check to see its acceptance criteria, test implementation and observed cases. A declared test is not evidence that it passed or that its assertions are sufficient.
 
@@ -942,11 +956,11 @@ Verifies: [`SPEC-SHEET-BLANK`](#spec-sheet-blank), [`BKS-SC-SHEET-NATIVE`](#bks-
 
 Owner: integration.forge
 
-Test: **[TEST-SC-SHEET-BLANK-EDIT](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/9f75c238bffd6df3d69f52ba80d0880a03876b96/tests/integration/forge/test_sheet_metal_native.py#L11)**
+Test: **[TEST-SC-SHEET-BLANK-EDIT](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a0ad4a9671e7a16ed09b910b6077c0315fe8f391/tests/integration/forge/test_sheet_metal_native.py#L11)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/integration/forge/test_sheet_metal_native.py::test_sheet_blank_saved_edit | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8fdc57120f9d883daf1ceca48ce4c1df99e1aa47/step0115/native-workers/worker-1/tests/backend.xml) |
+| tests/integration/forge/test_sheet_metal_native.py::test_sheet_blank_saved_edit | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f9fce9bc7ece2805b3659049ed9687bfeb580c37/step0116/native-workers/worker-1/tests/backend.xml) |
 
 {{< /forge-record >}}
 
@@ -967,11 +981,11 @@ Verifies: [`SPEC-SHEET-CONTOUR`](#spec-sheet-contour), [`BKS-SC-SHEET-NATIVE`](#
 
 Owner: integration.forge
 
-Test: **[TEST-SC-SHEET-CONTOUR-EDIT](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/9f75c238bffd6df3d69f52ba80d0880a03876b96/tests/integration/forge/test_sheet_metal_native.py#L51)**
+Test: **[TEST-SC-SHEET-CONTOUR-EDIT](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a0ad4a9671e7a16ed09b910b6077c0315fe8f391/tests/integration/forge/test_sheet_metal_native.py#L51)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/integration/forge/test_sheet_metal_native.py::test_sheet_contour_saved_edit | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8fdc57120f9d883daf1ceca48ce4c1df99e1aa47/step0115/native-workers/worker-1/tests/backend.xml) |
+| tests/integration/forge/test_sheet_metal_native.py::test_sheet_contour_saved_edit | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f9fce9bc7ece2805b3659049ed9687bfeb580c37/step0116/native-workers/worker-1/tests/backend.xml) |
 
 {{< /forge-record >}}
 
@@ -991,12 +1005,12 @@ Verifies: `features.sheet-metal`, `features.contour-flange`, [`SPEC-SHEET-BLANK`
 
 Owner: integration.forge
 
-Test: **[TEST-SC-SHEET-EXAMPLE](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/9f75c238bffd6df3d69f52ba80d0880a03876b96/tests/integration/forge/test_sheet_metal_native.py#L103)**
+Test: **[TEST-SC-SHEET-EXAMPLE](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a0ad4a9671e7a16ed09b910b6077c0315fe8f391/tests/integration/forge/test_sheet_metal_native.py#L103)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/integration/forge/test_sheet_metal_native.py::test_documented_sheet_example&#91;sheet_blank&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8fdc57120f9d883daf1ceca48ce4c1df99e1aa47/step0115/native-workers/worker-1/tests/backend.xml) |
-| tests/integration/forge/test_sheet_metal_native.py::test_documented_sheet_example&#91;sheet_contour&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8fdc57120f9d883daf1ceca48ce4c1df99e1aa47/step0115/native-workers/worker-1/tests/backend.xml) |
+| tests/integration/forge/test_sheet_metal_native.py::test_documented_sheet_example&#91;sheet_blank&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f9fce9bc7ece2805b3659049ed9687bfeb580c37/step0116/native-workers/worker-1/tests/backend.xml) |
+| tests/integration/forge/test_sheet_metal_native.py::test_documented_sheet_example&#91;sheet_contour&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f9fce9bc7ece2805b3659049ed9687bfeb580c37/step0116/native-workers/worker-1/tests/backend.xml) |
 
 {{< /forge-record >}}
 
@@ -1016,12 +1030,12 @@ Verifies: [`SPEC-SHEET-FOLD`](#spec-sheet-fold), [`BKS-SC-SHEET-CONTINUATION`](#
 
 Owner: integration.backend
 
-Test: **[TEST-SC-SHEET-FOLD-EDIT](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/9f75c238bffd6df3d69f52ba80d0880a03876b96/tests/integration/backend/solidcraft/test_adapter_sheet_continuation.py#L277)**
+Test: **[TEST-SC-SHEET-FOLD-EDIT](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a0ad4a9671e7a16ed09b910b6077c0315fe8f391/tests/integration/backend/solidcraft/test_adapter_sheet_continuation.py#L279)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/integration/backend/solidcraft/test_adapter_sheet_continuation.py::test_adapter_fold_saved_edits&#91;fixed&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8fdc57120f9d883daf1ceca48ce4c1df99e1aa47/step0115/native-workers/worker-2/tests/backend.xml) |
-| tests/integration/backend/solidcraft/test_adapter_sheet_continuation.py::test_adapter_fold_saved_edits&#91;sketch&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8fdc57120f9d883daf1ceca48ce4c1df99e1aa47/step0115/native-workers/worker-2/tests/backend.xml) |
+| tests/integration/backend/solidcraft/test_adapter_sheet_continuation.py::test_adapter_fold_saved_edits&#91;fixed&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f9fce9bc7ece2805b3659049ed9687bfeb580c37/step0116/native-workers/worker-3/tests/backend.xml) |
+| tests/integration/backend/solidcraft/test_adapter_sheet_continuation.py::test_adapter_fold_saved_edits&#91;sketch&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f9fce9bc7ece2805b3659049ed9687bfeb580c37/step0116/native-workers/worker-3/tests/backend.xml) |
 
 {{< /forge-record >}}
 
@@ -1040,11 +1054,11 @@ Verifies: [`SPEC-SHEET-EDGE-FLANGE`](#spec-sheet-edge-flange), [`BKS-SC-SHEET-CO
 
 Owner: integration.backend
 
-Test: **[TEST-SC-SHEET-EDGE-EDIT](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/9f75c238bffd6df3d69f52ba80d0880a03876b96/tests/integration/backend/solidcraft/test_adapter_sheet_continuation.py#L335)**
+Test: **[TEST-SC-SHEET-EDGE-EDIT](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a0ad4a9671e7a16ed09b910b6077c0315fe8f391/tests/integration/backend/solidcraft/test_adapter_sheet_continuation.py#L337)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/integration/backend/solidcraft/test_adapter_sheet_continuation.py::test_adapter_edge_flange_saved_edits | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8fdc57120f9d883daf1ceca48ce4c1df99e1aa47/step0115/native-workers/worker-2/tests/backend.xml) |
+| tests/integration/backend/solidcraft/test_adapter_sheet_continuation.py::test_adapter_edge_flange_saved_edits | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f9fce9bc7ece2805b3659049ed9687bfeb580c37/step0116/native-workers/worker-3/tests/backend.xml) |
 
 {{< /forge-record >}}
 
@@ -1064,12 +1078,12 @@ Verifies: `sketch.line`, `features.fold`, `features.flange`, [`SPEC-SHEET-FOLD`]
 
 Owner: integration.forge
 
-Test: **[TEST-SC-SHEET-CONTINUATION-EXAMPLE](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/9f75c238bffd6df3d69f52ba80d0880a03876b96/tests/integration/forge/test_public_sheet_continuation.py#L13)**
+Test: **[TEST-SC-SHEET-CONTINUATION-EXAMPLE](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a0ad4a9671e7a16ed09b910b6077c0315fe8f391/tests/integration/forge/test_public_sheet_continuation.py#L13)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/integration/forge/test_public_sheet_continuation.py::test_documented_sheet_continuation&#91;sheet_edge_flange&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8fdc57120f9d883daf1ceca48ce4c1df99e1aa47/step0115/native-workers/worker-2/tests/backend.xml) |
-| tests/integration/forge/test_public_sheet_continuation.py::test_documented_sheet_continuation&#91;sheet_fold&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8fdc57120f9d883daf1ceca48ce4c1df99e1aa47/step0115/native-workers/worker-2/tests/backend.xml) |
+| tests/integration/forge/test_public_sheet_continuation.py::test_documented_sheet_continuation&#91;sheet_edge_flange&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f9fce9bc7ece2805b3659049ed9687bfeb580c37/step0116/native-workers/worker-2/tests/backend.xml) |
+| tests/integration/forge/test_public_sheet_continuation.py::test_documented_sheet_continuation&#91;sheet_fold&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f9fce9bc7ece2805b3659049ed9687bfeb580c37/step0116/native-workers/worker-2/tests/backend.xml) |
 
 {{< /forge-record >}}
 
@@ -1089,11 +1103,11 @@ Verifies: [`SPEC-SHEET-HEM`](#spec-sheet-hem), [`BKS-SC-SHEET-ADDITIONAL-CONTINU
 
 Owner: integration.backend
 
-Test: **[TEST-SC-SHEET-HEM-EDIT](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/9f75c238bffd6df3d69f52ba80d0880a03876b96/tests/integration/backend/solidcraft/test_adapter_sheet_continuation.py#L469)**
+Test: **[TEST-SC-SHEET-HEM-EDIT](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a0ad4a9671e7a16ed09b910b6077c0315fe8f391/tests/integration/backend/solidcraft/test_adapter_sheet_continuation.py#L471)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/integration/backend/solidcraft/test_adapter_sheet_continuation.py::test_adapter_hem_saved_edits | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8fdc57120f9d883daf1ceca48ce4c1df99e1aa47/step0115/native-workers/worker-2/tests/backend.xml) |
+| tests/integration/backend/solidcraft/test_adapter_sheet_continuation.py::test_adapter_hem_saved_edits | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f9fce9bc7ece2805b3659049ed9687bfeb580c37/step0116/native-workers/worker-3/tests/backend.xml) |
 
 {{< /forge-record >}}
 
@@ -1112,11 +1126,11 @@ Verifies: [`SPEC-SHEET-PATH-FLANGE`](#spec-sheet-path-flange), [`BKS-SC-SHEET-AD
 
 Owner: integration.backend
 
-Test: **[TEST-SC-SHEET-PATH-EDIT](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/9f75c238bffd6df3d69f52ba80d0880a03876b96/tests/integration/backend/solidcraft/test_adapter_sheet_continuation.py#L506)**
+Test: **[TEST-SC-SHEET-PATH-EDIT](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a0ad4a9671e7a16ed09b910b6077c0315fe8f391/tests/integration/backend/solidcraft/test_adapter_sheet_continuation.py#L508)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/integration/backend/solidcraft/test_adapter_sheet_continuation.py::test_adapter_path_flange_saved_edits | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8fdc57120f9d883daf1ceca48ce4c1df99e1aa47/step0115/native-workers/worker-2/tests/backend.xml) |
+| tests/integration/backend/solidcraft/test_adapter_sheet_continuation.py::test_adapter_path_flange_saved_edits | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f9fce9bc7ece2805b3659049ed9687bfeb580c37/step0116/native-workers/worker-3/tests/backend.xml) |
 
 {{< /forge-record >}}
 
@@ -1136,11 +1150,11 @@ Verifies: [`SPEC-SHEET-PERFORATE`](#spec-sheet-perforate), [`BKS-SC-SHEET-PERFOR
 
 Owner: integration.backend
 
-Test: **[TEST-SC-SHEET-PERFORATE-EDIT](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/9f75c238bffd6df3d69f52ba80d0880a03876b96/tests/integration/backend/solidcraft/test_adapter_sheet_continuation.py#L553)**
+Test: **[TEST-SC-SHEET-PERFORATE-EDIT](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a0ad4a9671e7a16ed09b910b6077c0315fe8f391/tests/integration/backend/solidcraft/test_adapter_sheet_continuation.py#L555)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/integration/backend/solidcraft/test_adapter_sheet_continuation.py::test_adapter_perforate_saved_edits | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8fdc57120f9d883daf1ceca48ce4c1df99e1aa47/step0115/native-workers/worker-2/tests/backend.xml) |
+| tests/integration/backend/solidcraft/test_adapter_sheet_continuation.py::test_adapter_perforate_saved_edits | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f9fce9bc7ece2805b3659049ed9687bfeb580c37/step0116/native-workers/worker-3/tests/backend.xml) |
 
 {{< /forge-record >}}
 
@@ -1160,13 +1174,13 @@ Verifies: `features.hem`, `features.path-flange`, `features.perforate`, [`SPEC-S
 
 Owner: integration.forge
 
-Test: **[TEST-SC-SHEET-ADDITIONAL-EXAMPLE](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/9f75c238bffd6df3d69f52ba80d0880a03876b96/tests/integration/forge/test_public_sheet_continuation.py#L58)**
+Test: **[TEST-SC-SHEET-ADDITIONAL-EXAMPLE](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a0ad4a9671e7a16ed09b910b6077c0315fe8f391/tests/integration/forge/test_public_sheet_continuation.py#L58)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/integration/forge/test_public_sheet_continuation.py::test_documented_additional_sheet_continuation&#91;sheet_hem&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8fdc57120f9d883daf1ceca48ce4c1df99e1aa47/step0115/native-workers/worker-2/tests/backend.xml) |
-| tests/integration/forge/test_public_sheet_continuation.py::test_documented_additional_sheet_continuation&#91;sheet_path_flange&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8fdc57120f9d883daf1ceca48ce4c1df99e1aa47/step0115/native-workers/worker-2/tests/backend.xml) |
-| tests/integration/forge/test_public_sheet_continuation.py::test_documented_additional_sheet_continuation&#91;sheet_perforate&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8fdc57120f9d883daf1ceca48ce4c1df99e1aa47/step0115/native-workers/worker-2/tests/backend.xml) |
+| tests/integration/forge/test_public_sheet_continuation.py::test_documented_additional_sheet_continuation&#91;sheet_hem&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f9fce9bc7ece2805b3659049ed9687bfeb580c37/step0116/native-workers/worker-2/tests/backend.xml) |
+| tests/integration/forge/test_public_sheet_continuation.py::test_documented_additional_sheet_continuation&#91;sheet_path_flange&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f9fce9bc7ece2805b3659049ed9687bfeb580c37/step0116/native-workers/worker-2/tests/backend.xml) |
+| tests/integration/forge/test_public_sheet_continuation.py::test_documented_additional_sheet_continuation&#91;sheet_perforate&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f9fce9bc7ece2805b3659049ed9687bfeb580c37/step0116/native-workers/worker-2/tests/backend.xml) |
 
 {{< /forge-record >}}
 
@@ -1186,11 +1200,11 @@ Verifies: [`SPEC-SHEET-CUT-PATTERN`](#spec-sheet-cut-pattern), [`BKS-SC-SHEET-CU
 
 Owner: integration.backend
 
-Test: **[TEST-SC-SHEET-CUT-PATTERN-EDIT](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/9f75c238bffd6df3d69f52ba80d0880a03876b96/tests/integration/backend/solidcraft/test_adapter_sheet_continuation.py#L607)**
+Test: **[TEST-SC-SHEET-CUT-PATTERN-EDIT](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a0ad4a9671e7a16ed09b910b6077c0315fe8f391/tests/integration/backend/solidcraft/test_adapter_sheet_continuation.py#L609)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/integration/backend/solidcraft/test_adapter_sheet_continuation.py::test_adapter_sheet_cut_pattern_fold_saved_edits | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8fdc57120f9d883daf1ceca48ce4c1df99e1aa47/step0115/native-workers/worker-2/tests/backend.xml) |
+| tests/integration/backend/solidcraft/test_adapter_sheet_continuation.py::test_adapter_sheet_cut_pattern_fold_saved_edits | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f9fce9bc7ece2805b3659049ed9687bfeb580c37/step0116/native-workers/worker-3/tests/backend.xml) |
 
 {{< /forge-record >}}
 
@@ -1210,12 +1224,12 @@ Verifies: [`SPEC-SHEET-COMPONENT`](#spec-sheet-component), [`BKS-SC-SHEET-COMPON
 
 Owner: integration.backend
 
-Test: **[TEST-SC-SHEET-COMPONENT-EDIT](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/9f75c238bffd6df3d69f52ba80d0880a03876b96/tests/integration/backend/solidcraft/test_adapter_sheet_continuation.py#L689)**
+Test: **[TEST-SC-SHEET-COMPONENT-EDIT](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a0ad4a9671e7a16ed09b910b6077c0315fe8f391/tests/integration/backend/solidcraft/test_adapter_sheet_continuation.py#L691)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/integration/backend/solidcraft/test_adapter_sheet_continuation.py::test_adapter_sheet_components_saved_edits&#91;1&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8fdc57120f9d883daf1ceca48ce4c1df99e1aa47/step0115/native-workers/worker-2/tests/backend.xml) |
-| tests/integration/backend/solidcraft/test_adapter_sheet_continuation.py::test_adapter_sheet_components_saved_edits&#91;2&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8fdc57120f9d883daf1ceca48ce4c1df99e1aa47/step0115/native-workers/worker-2/tests/backend.xml) |
+| tests/integration/backend/solidcraft/test_adapter_sheet_continuation.py::test_adapter_sheet_components_saved_edits&#91;1&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f9fce9bc7ece2805b3659049ed9687bfeb580c37/step0116/native-workers/worker-3/tests/backend.xml) |
+| tests/integration/backend/solidcraft/test_adapter_sheet_continuation.py::test_adapter_sheet_components_saved_edits&#91;2&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f9fce9bc7ece2805b3659049ed9687bfeb580c37/step0116/native-workers/worker-3/tests/backend.xml) |
 
 {{< /forge-record >}}
 
@@ -1235,12 +1249,12 @@ Verifies: [`SPEC-SHEET-PHYSICAL-CUT`](#spec-sheet-physical-cut), [`BKS-SC-SHEET-
 
 Owner: integration.backend
 
-Test: **[TEST-SC-SHEET-PHYSICAL-CUT-EDIT](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/9f75c238bffd6df3d69f52ba80d0880a03876b96/tests/integration/backend/solidcraft/test_adapter_sheet_continuation.py#L973)**
+Test: **[TEST-SC-SHEET-PHYSICAL-CUT-EDIT](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a0ad4a9671e7a16ed09b910b6077c0315fe8f391/tests/integration/backend/solidcraft/test_adapter_sheet_continuation.py#L975)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/integration/backend/solidcraft/test_adapter_sheet_continuation.py::test_adapter_sheet_counterbore_and_formed_cuts&#91;False&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8fdc57120f9d883daf1ceca48ce4c1df99e1aa47/step0115/native-workers/worker-2/tests/backend.xml) |
-| tests/integration/backend/solidcraft/test_adapter_sheet_continuation.py::test_adapter_sheet_counterbore_and_formed_cuts&#91;True&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8fdc57120f9d883daf1ceca48ce4c1df99e1aa47/step0115/native-workers/worker-2/tests/backend.xml) |
+| tests/integration/backend/solidcraft/test_adapter_sheet_continuation.py::test_adapter_sheet_counterbore_and_formed_cuts&#91;False&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f9fce9bc7ece2805b3659049ed9687bfeb580c37/step0116/native-workers/worker-3/tests/backend.xml) |
+| tests/integration/backend/solidcraft/test_adapter_sheet_continuation.py::test_adapter_sheet_counterbore_and_formed_cuts&#91;True&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f9fce9bc7ece2805b3659049ed9687bfeb580c37/step0116/native-workers/worker-3/tests/backend.xml) |
 
 {{< /forge-record >}}
 
@@ -1259,12 +1273,59 @@ Verifies: [`SPEC-SHEET-PHYSICAL-CUT`](#spec-sheet-physical-cut), [`BKS-SC-SHEET-
 
 Owner: integration.backend
 
-Test: **[TEST-SC-SHEET-CONTOUR-HOLE-EDIT](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/9f75c238bffd6df3d69f52ba80d0880a03876b96/tests/integration/backend/solidcraft/test_adapter_sheet_continuation.py#L1060)**
+Test: **[TEST-SC-SHEET-CONTOUR-HOLE-EDIT](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a0ad4a9671e7a16ed09b910b6077c0315fe8f391/tests/integration/backend/solidcraft/test_adapter_sheet_continuation.py#L1062)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/integration/backend/solidcraft/test_adapter_sheet_continuation.py::test_adapter_sheet_contour_ordinary_hole&#91;False&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8fdc57120f9d883daf1ceca48ce4c1df99e1aa47/step0115/native-workers/worker-2/tests/backend.xml) |
-| tests/integration/backend/solidcraft/test_adapter_sheet_continuation.py::test_adapter_sheet_contour_ordinary_hole&#91;True&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8fdc57120f9d883daf1ceca48ce4c1df99e1aa47/step0115/native-workers/worker-2/tests/backend.xml) |
+| tests/integration/backend/solidcraft/test_adapter_sheet_continuation.py::test_adapter_sheet_contour_ordinary_hole&#91;False&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f9fce9bc7ece2805b3659049ed9687bfeb580c37/step0116/native-workers/worker-3/tests/backend.xml) |
+| tests/integration/backend/solidcraft/test_adapter_sheet_continuation.py::test_adapter_sheet_contour_ordinary_hole&#91;True&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f9fce9bc7ece2805b3659049ed9687bfeb580c37/step0116/native-workers/worker-3/tests/backend.xml) |
+
+{{< /forge-record >}}
+
+{{< forge-record "ver-sc-sheet-independent-sketch-patterns" "Sheet independent sketch patterns" "SolidCraft native" "ok" "1 passed" >}}
+
+Native round, longitudinal and transverse sketch patterns, one direct cut and fold, saved count edits.
+
+**Acceptance criteria**
+
+- One exact sheet receiver and one native all-profile cut; no detached tool.
+- Independent mixed-profile volume and every round/slot station agree, including original-inclusive count one.
+- Flat size, rule and bend persist across reopen.
+
+Verification ID: `VER-SC-SHEET-INDEPENDENT-SKETCH-PATTERNS`
+
+Verifies: [`SPEC-SHEET-INDEPENDENT-SKETCH-PATTERNS`](#spec-sheet-independent-sketch-patterns), [`BKS-SC-SHEET-INDEPENDENT-SKETCH-PATTERNS`](#bks-sc-sheet-independent-sketch-patterns)
+
+Owner: integration.backend.solidcraft
+
+Test: **[TEST-SC-SHEET-INDEPENDENT-SKETCH-PATTERNS](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a0ad4a9671e7a16ed09b910b6077c0315fe8f391/tests/integration/backend/solidcraft/test_adapter_sheet_continuation.py#L1150)**
+
+| Exact pytest case | Outcome |
+| --- | --- |
+| tests/integration/backend/solidcraft/test_adapter_sheet_continuation.py::test_adapter_independent_sheet_sketch_patterns | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f9fce9bc7ece2805b3659049ed9687bfeb580c37/step0116/native-workers/worker-3/tests/backend.xml) |
+
+{{< /forge-record >}}
+
+{{< forge-record "ver-sc-sheet-mixed-owner" "Sheet mixed owner" "SolidCraft native" "ok" "1 passed" >}}
+
+Two independent sheets and a cylinder in one definition, final rotation/translation and linked occurrence.
+
+**Acceptance criteria**
+
+- Exact owner, six closed physical occurrence bodies, independent rules and world poses.
+- Both flat patterns and analytic volumes persist through saved thickness edits.
+
+Verification ID: `VER-SC-SHEET-MIXED-OWNER`
+
+Verifies: [`SPEC-SHEET-MIXED-OWNER`](#spec-sheet-mixed-owner), [`BKS-SC-SHEET-MIXED-OWNER`](#bks-sc-sheet-mixed-owner)
+
+Owner: integration.backend.solidcraft
+
+Test: **[TEST-SC-SHEET-MIXED-OWNER](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a0ad4a9671e7a16ed09b910b6077c0315fe8f391/tests/integration/backend/solidcraft/test_adapter_sheet_continuation.py#L1264)**
+
+| Exact pytest case | Outcome |
+| --- | --- |
+| tests/integration/backend/solidcraft/test_adapter_sheet_continuation.py::test_adapter_grouped_sheet_bodies_saved_edits | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f9fce9bc7ece2805b3659049ed9687bfeb580c37/step0116/native-workers/worker-3/tests/backend.xml) |
 
 {{< /forge-record >}}
 
@@ -1282,6 +1343,8 @@ Test: **[TEST-SC-SHEET-CONTOUR-HOLE-EDIT](https://github.com/brainboxemb/lib.py.
 | [`SPEC-SHEET-CUT-PATTERN`](#spec-sheet-cut-pattern) | Cut pattern | `REQ-013`, `REQ-014` |
 | [`SPEC-SHEET-COMPONENT`](#spec-sheet-component) | Component | `REQ-013`, `REQ-014` |
 | [`SPEC-SHEET-PHYSICAL-CUT`](#spec-sheet-physical-cut) | Physical cut | `REQ-013`, `REQ-014` |
+| [`SPEC-SHEET-INDEPENDENT-SKETCH-PATTERNS`](#spec-sheet-independent-sketch-patterns) | Independent sketch patterns | `REQ-013`, `REQ-014` |
+| [`SPEC-SHEET-MIXED-OWNER`](#spec-sheet-mixed-owner) | Mixed owner | `REQ-013`, `REQ-014`, `REQ-016` |
 | [`BKS-SC-SHEET-NATIVE`](#bks-sc-sheet-native) | Native | [`SPEC-SHEET-BLANK`](#spec-sheet-blank), [`SPEC-SHEET-CONTOUR`](#spec-sheet-contour) |
 | [`BKS-SC-SHEET-CONTINUATION`](#bks-sc-sheet-continuation) | Continuation | [`SPEC-SHEET-FOLD`](#spec-sheet-fold), [`SPEC-SHEET-EDGE-FLANGE`](#spec-sheet-edge-flange) |
 | [`BKS-SC-SHEET-ADDITIONAL-CONTINUATION`](#bks-sc-sheet-additional-continuation) | Additional continuation | [`SPEC-SHEET-HEM`](#spec-sheet-hem), [`SPEC-SHEET-PATH-FLANGE`](#spec-sheet-path-flange) |
@@ -1289,6 +1352,8 @@ Test: **[TEST-SC-SHEET-CONTOUR-HOLE-EDIT](https://github.com/brainboxemb/lib.py.
 | [`BKS-SC-SHEET-CUT-PATTERN`](#bks-sc-sheet-cut-pattern) | Cut pattern | [`SPEC-SHEET-CUT-PATTERN`](#spec-sheet-cut-pattern) |
 | [`BKS-SC-SHEET-COMPONENT`](#bks-sc-sheet-component) | Component | [`SPEC-SHEET-COMPONENT`](#spec-sheet-component) |
 | [`BKS-SC-SHEET-PHYSICAL-CUT`](#bks-sc-sheet-physical-cut) | Physical cut | [`SPEC-SHEET-PHYSICAL-CUT`](#spec-sheet-physical-cut) |
+| [`BKS-SC-SHEET-INDEPENDENT-SKETCH-PATTERNS`](#bks-sc-sheet-independent-sketch-patterns) | Independent sketch patterns | [`SPEC-SHEET-INDEPENDENT-SKETCH-PATTERNS`](#spec-sheet-independent-sketch-patterns) |
+| [`BKS-SC-SHEET-MIXED-OWNER`](#bks-sc-sheet-mixed-owner) | Mixed owner | [`SPEC-SHEET-MIXED-OWNER`](#spec-sheet-mixed-owner) |
 
 {{< /forge-details >}}
 
