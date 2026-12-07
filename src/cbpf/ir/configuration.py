@@ -132,12 +132,6 @@ class ConfigurationIR:
             elif id(column) not in features and not self._automatic(column):
                 raise invalid_configuration("Expected one exact named history feature.")
 
-    def _automatic(self, column: Column) -> bool:
-        return any(
-            isinstance(switch, SuppressionSwitchIR) and switch.feature is column
-            for switch in self.switches
-        )
-
     def to_dict(self, objects: tuple[object, ...] = ()) -> dict[str, object]:
         """Serialize authored owner paths and cells, never native identities."""
         features = feature_paths(objects)
@@ -171,6 +165,12 @@ class ConfigurationIR:
                 for switch in self.switches
             ]
         return result
+
+    def _automatic(self, column: Column) -> bool:
+        return any(
+            isinstance(switch, SuppressionSwitchIR) and switch.feature is column
+            for switch in self.switches
+        )
 
 
 def local_features(objects: tuple[object, ...]) -> tuple[ShapeIR, ...]:
