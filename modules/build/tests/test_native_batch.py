@@ -207,6 +207,7 @@ def test_runtime_owned_allowed_paths(workspace, monkeypatch):
     report = json.loads((output / "runtime-batch.json").read_text())
     assert report["solidcraft_allowed_paths"] == ["/usr/share/fonts"]
 
+
 def test_explicit_host_path_policy_uses_native_mcp_argv(workspace, monkeypatch):
     step, output, case = workspace
     key = "CBPF_SOLIDCRAFT_ALLOWED_PATHS"
@@ -232,7 +233,11 @@ def test_explicit_host_path_policy_uses_native_mcp_argv(workspace, monkeypatch):
             [*shell, *request], capture_output=True, text=True, check=True
         )
         assert result.stdout.splitlines() == [
-            *request, "--allow-path", roots[0], "--allow-path", roots[1]
+            *request,
+            "--allow-path",
+            roots[0],
+            "--allow-path",
+            roots[1],
         ]
         version = subprocess.run(
             [*shell, "--version"], capture_output=True, text=True, check=True

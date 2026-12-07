@@ -128,9 +128,7 @@ def test_solidcraft_connector_explicit_host_file_roots(tmp_path, monkeypatch):
     roots = (str(tmp_path / "fonts"), str(tmp_path / "second"))
     monkeypatch.setenv(key, os.pathsep.join(roots))
     assert SolidCraftConnector(("solidcraft-cli",), tmp_path)._command == expected
-    connector = SolidCraftConnector(
-        ("solidcraft-cli",), tmp_path, allowed_paths=roots
-    )
+    connector = SolidCraftConnector(("solidcraft-cli",), tmp_path, allowed_paths=roots)
     assert connector._command == (
         *expected,
         "--allow-path",

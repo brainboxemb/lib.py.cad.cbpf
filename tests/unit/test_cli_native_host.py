@@ -37,8 +37,18 @@ def test_cli_captures_host_paths_before_model_execution(tmp_path, monkeypatch, c
     monkeypatch.setattr(Forge, "load_file_model", load)
     monkeypatch.setattr(solidcraft, "SolidCraftConnector", connector)
     monkeypatch.setattr(
-        sys, "argv",
-        ["cbpf", str(model), "--backend", "solidcraft", "--workspace", str(tmp_path)],
+        sys,
+        "argv",
+        [
+            "cbpf",
+            str(model),
+            "--backend",
+            "solidcraft",
+            "--workspace",
+            str(tmp_path),
+            "--error-format",
+            "json",
+        ],
     )
     cli.main()
     assert observed == [(("solidcraft-cli",), tmp_path.resolve(), roots)]
