@@ -66,3 +66,18 @@ a temporary tool body followed by Combine; suppressing Combine can leave
 the tool body visible. Restrict this slice to the final directly applied
 cut, with no detached tool or later dependent operations. Generalized
 suppression belongs to roadmap #594.
+
+## Maintainer-approved final API refinement (2026-12-07)
+
+Replace the provisional suppress_when method with feature_suppress_when.
+Resolve an already-applied cutter or placed Hole by the same exact authored
+operation identity used by pattern selection. No explicit feature context,
+synthetic authored name, or name lookup by the modeler is needed. The
+first slice remains the final direct cut on a single ordinary solid body.
+Record its stable neutral receiver path and bind its observed native ID
+and name only at execution. Keep ordinary named configuration columns
+unchanged. Count zero remains invalid; optional cuts are separate from
+pattern counts. Requalify the public example, 50–2000 mm rail, negative
+source selection and existing configuration contracts. Document the
+construction/edit order, minimum size and complete opening threshold,
+including a working rail example and limits. No provisional API alias.
