@@ -160,7 +160,9 @@ class Component:
                     tuple(
                         obj if isinstance(obj, (PlacementIR, JointIR)) else obj.to_ir()
                         for obj in objects
-                        if isinstance(obj, (Shape, Component, Occurrence, PlacementIR, JointIR))
+                        if isinstance(
+                            obj, (Shape, Component, Occurrence, PlacementIR, JointIR)
+                        )
                     ),
                     self._occurrence_name,
                     self._material,
@@ -647,7 +649,8 @@ class Assembly(Component):
 
     def _validate_roots(self, objects: tuple[object, ...]) -> None:
         if not all(
-            isinstance(obj, (Component, Occurrence, PlacementIR, JointIR)) for obj in objects
+            isinstance(obj, (Component, Occurrence, PlacementIR, JointIR))
+            for obj in objects
         ):
             raise ForgeError(
                 "INVALID_ASSEMBLY_MEMBER",
@@ -659,7 +662,9 @@ class Assembly(Component):
         if result is None:
             return
         roots = {
-            id(obj) for obj in self._roots.values() if not isinstance(obj, (PlacementIR, JointIR))
+            id(obj)
+            for obj in self._roots.values()
+            if not isinstance(obj, (PlacementIR, JointIR))
         }
         if isinstance(result, (Component, Occurrence)) and roots == {
             id(member) for member in _assembly_members(result)

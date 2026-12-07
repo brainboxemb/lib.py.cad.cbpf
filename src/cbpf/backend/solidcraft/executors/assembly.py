@@ -76,7 +76,10 @@ class AssemblyExecutor:
         placements: list[PlacementResult] = []
         # Validate all solid plans before making any native edit.
         groups: list[
-            tuple[ComponentIR | OccurrenceIR | PlacementIR | JointIR | None, ModelIR | None]
+            tuple[
+                ComponentIR | OccurrenceIR | PlacementIR | JointIR | None,
+                ModelIR | None,
+            ]
         ] = []
         root_objects: list[ShapeIR | SketchIR | ProfileIR] = []
         for obj in model.objects:
@@ -240,7 +243,9 @@ class AssemblyExecutor:
         """Validate every solid/planar group before native edits."""
         if owner is None:
             for joint in plan_assembly(model.objects).joints:
-                if resolve_parameters((joint.parent_pose.position, joint.child_pose.position)):
+                if resolve_parameters(
+                    (joint.parent_pose.position, joint.child_pose.position)
+                ):
                     raise ForgeError(
                         "SYMBOLIC_JOINT_PLACEMENT_DEFERRED",
                         "Joint endpoints require fixed pre-joint placement.",

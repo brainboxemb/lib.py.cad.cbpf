@@ -90,9 +90,8 @@ def realize_joint(
         not isinstance(value, dict)
         or value.get("unit") != "deg"
         or not _near(value.get("value"), joint.value)
-        or value.get("limits") != (
-            list(joint.limits) if joint.limits is not None else None
-        )
+        or value.get("limits")
+        != (list(joint.limits) if joint.limits is not None else None)
     ):
         raise invalid_response("Native revolute value or limits differ from intent.")
     for key, occurrence, component, anchor in (
@@ -137,6 +136,11 @@ def _near(actual: object, expected: float) -> bool:
 
 
 def _vector_near(actual: object, expected: tuple[float, float, float]) -> bool:
-    return isinstance(actual, list) and len(actual) == 3 and all(
-        _near(value, reference) for value, reference in zip(actual, expected, strict=True)
+    return (
+        isinstance(actual, list)
+        and len(actual) == 3
+        and all(
+            _near(value, reference)
+            for value, reference in zip(actual, expected, strict=True)
+        )
     )

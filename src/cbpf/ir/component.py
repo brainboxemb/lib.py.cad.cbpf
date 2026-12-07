@@ -319,13 +319,16 @@ class JointIR:
         ):
             raise invalid_joint("Joint value must be within finite ordered limits.")
         for endpoint, anchor in (
-            (self.parent, self.parent_anchor), (self.child, self.child_anchor)
+            (self.parent, self.parent_anchor),
+            (self.child, self.child_anchor),
         ):
             definition = definition_of(endpoint)
             if definition.assembly or any(
                 not isinstance(obj, ShapeIR) for obj in definition.objects
             ):
-                raise invalid_joint("Revolute endpoints must be solid leaf occurrences.")
+                raise invalid_joint(
+                    "Revolute endpoints must be solid leaf occurrences."
+                )
             joint_frame(endpoint, anchor)
 
     def to_dict(self, indices: dict[int, int]) -> dict[str, object]:
@@ -335,9 +338,11 @@ class JointIR:
             "kind": "revolute",
             "parent": indices[id(self.parent)],
             "child": indices[id(self.child)],
-            "parent_anchor": self.parent_anchor if isinstance(self.parent_anchor, str)
+            "parent_anchor": self.parent_anchor
+            if isinstance(self.parent_anchor, str)
             else self.parent_anchor.to_dict(),
-            "child_anchor": self.child_anchor if isinstance(self.child_anchor, str)
+            "child_anchor": self.child_anchor
+            if isinstance(self.child_anchor, str)
             else self.child_anchor.to_dict(),
             "name": self.name,
             "value": self.value,
@@ -419,9 +424,12 @@ def validate_owner(
                 raise invalid_joint("Placement after attachment is deferred.")
             placed.add(id(obj.target))
         if isinstance(obj, OccurrenceIR) and (
-            id(obj.source) in joint_members or _contains_joint(definition_of(obj).objects)
+            id(obj.source) in joint_members
+            or _contains_joint(definition_of(obj).objects)
         ):
-            raise invalid_joint("Copying attached occurrences or joint assemblies is deferred.")
+            raise invalid_joint(
+                "Copying attached occurrences or joint assemblies is deferred."
+            )
         if isinstance(obj, PlacementIR) and id(obj.target) not in seen:
             raise ForgeError(
                 "INVALID_PLACEMENT_TARGET",

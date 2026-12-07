@@ -4,17 +4,11 @@ from cbpf import Anchor, AnchorFrame, Axis, Box, Cylinder, component
 @component
 class HingeLeaf:
     def anchors(self):
-        return {
-            "hinge_axis": AnchorFrame(
-                origin=(0, 33, 4), z=(1, 0, 0), x=(0, 0, -1)
-            )
-        }
+        return {"hinge_axis": AnchorFrame(origin=(0, 33, 4), z=(1, 0, 0), x=(0, 0, -1))}
 
     def build(self):
         plate = Box(40, 30, 3, anchor=Anchor.BOTTOM).move(x=20, y=15)
-        knuckle = Cylinder(d=8, h=40, axis=Axis.X, anchor=Anchor.LEFT).move(
-            y=33, z=4
-        )
+        knuckle = Cylinder(d=8, h=40, axis=Axis.X, anchor=Anchor.LEFT).move(y=33, z=4)
         return plate + knuckle
 
 
