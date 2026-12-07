@@ -12,3 +12,9 @@ specifications:
   - id: BKS-SC-SOLPAT-ADDITIVE
     realizes: [SPEC-SOLPAT-ADDITIVE, SPEC-SOLPAT-EDIT]
     statement: Lower immediate rectangular repetition of a direct cylinder join or exact face-attached sketch extrusion join to one target-bound native join and one feature pattern using its observed feature name, not body copies or a temporary combine. Native Boss repetition is unsupported in 0.54.1; other new source and mode combinations are not qualified.
+  - id: BKS-SC-SOLPAT-COUNT-ONE
+    realizes: [SPEC-SOLPAT-COUNT-ONE]
+    statement: >
+      Emit the native rectangular pattern even for one original,
+      preserve the exact body or feature source, and retain native
+      feature identity and parameter recomputation.

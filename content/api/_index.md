@@ -22,9 +22,9 @@ title: "API Reference"
 
 ## Operations {#modeling-api}
 
-Snapshot: **step0107**
+Snapshot: **step0121**
 
-Qualified source: `0d4f69f234c97413fb460565e2986ff6d9c7cb69`
+Qualified source: `eca2da5086faebd3f673f7f9fa9105c2e9893b32`
 
 Qualification: **passed**
 
@@ -112,6 +112,8 @@ Qualification: **passed**
 - {{< forge-anchor "components-assembly-decorator" "" >}} [assembly](components/#components-assembly-decorator)
 - {{< forge-anchor "components-at-component" "" >}} [at](components/#components-at-component)
 - {{< forge-anchor "components-at-occurrence" "" >}} [at](components/#components-at-occurrence)
+- {{< forge-anchor "components-attach-component" "" >}} [attach](components/#components-attach-component)
+- {{< forge-anchor "components-attach-occurrence" "" >}} [attach](components/#components-attach-occurrence)
 - {{< forge-anchor "components-child-component" "" >}} [child](components/#components-child-component)
 - {{< forge-anchor "components-child-occurrence" "" >}} [child](components/#components-child-occurrence)
 - {{< forge-anchor "components-child-reference" "" >}} [child](components/#components-child-reference)
@@ -124,6 +126,13 @@ Qualification: **passed**
 - {{< forge-anchor "components-datum-component" "" >}} [datum](components/#components-datum-component)
 - {{< forge-anchor "components-datum-occurrence" "" >}} [datum](components/#components-datum-occurrence)
 - {{< forge-anchor "components-decorator" "" >}} [component](components/#components-decorator)
+- {{< forge-anchor "components-drawing-dimension" "" >}} [DrawingDimension](components/#components-drawing-dimension)
+- {{< forge-anchor "components-drawing-faces" "" >}} [faces](components/#components-drawing-faces)
+- {{< forge-anchor "components-drawing-linear" "" >}} [linear](components/#components-drawing-linear)
+- {{< forge-anchor "components-drawing-note" "" >}} [DrawingNote](components/#components-drawing-note)
+- {{< forge-anchor "components-drawing-radial" "" >}} [radial](components/#components-drawing-radial)
+- {{< forge-anchor "components-drawing-revision" "" >}} [DrawingRevision](components/#components-drawing-revision)
+- {{< forge-anchor "components-drawing-view" "" >}} [DrawingView](components/#components-drawing-view)
 - {{< forge-anchor "components-feature-component" "" >}} [feature](components/#components-feature-component)
 - {{< forge-anchor "components-feature-occurrence" "" >}} [feature](components/#components-feature-occurrence)
 - {{< forge-anchor "components-feature-reference" "" >}} [feature](components/#components-feature-reference)
@@ -134,7 +143,9 @@ Qualification: **passed**
 - {{< forge-anchor "components-on-occurrence" "" >}} [on](components/#components-on-occurrence)
 - {{< forge-anchor "components-rotate-component" "" >}} [rotate](components/#components-rotate-component)
 - {{< forge-anchor "components-rotate-occurrence" "" >}} [rotate](components/#components-rotate-occurrence)
+- {{< forge-anchor "components-set" "" >}} [set](components/#components-set)
 - {{< forge-anchor "components-with-appearance" "" >}} [with_appearance](components/#components-with-appearance)
+- {{< forge-anchor "components-with-drawing" "" >}} [with_drawing](components/#components-with-drawing)
 - {{< forge-anchor "components-with-material" "" >}} [with_material](components/#components-with-material)
 
 ### Features
@@ -187,9 +198,11 @@ Qualification: **passed**
 - {{< forge-anchor "body-configure" "" >}} [configure](body/#body-configure)
 - {{< forge-anchor "body-copy" "" >}} [copy](body/#body-copy)
 - {{< forge-anchor "body-face" "" >}} [face](body/#body-face)
+- {{< forge-anchor "body-feature-suppress-when" "" >}} [feature_suppress_when](body/#body-feature-suppress-when)
 - {{< forge-anchor "body-name" "" >}} [name](body/#body-name)
 - {{< forge-anchor "body-rename" "" >}} [rename](body/#body-rename)
 - {{< forge-anchor "body-segments" "" >}} [segments](body/#body-segments)
+- {{< forge-anchor "body-set" "" >}} [set](body/#body-set)
 - {{< forge-anchor "body-vertices" "" >}} [vertices](body/#body-vertices)
 - {{< forge-anchor "body-with-appearance" "" >}} [with_appearance](body/#body-with-appearance)
 - {{< forge-anchor "body-with-material" "" >}} [with_material](body/#body-with-material)
@@ -224,6 +237,7 @@ Qualification: **passed**
 ### Geometry
 
 - {{< forge-anchor "geometry-anchor" "" >}} [Anchor](geometry/anchor/#geometry-anchor)
+- {{< forge-anchor "geometry-anchorframe" "" >}} [AnchorFrame](geometry/anchorframe/#geometry-anchorframe)
 - {{< forge-anchor "geometry-axis" "" >}} [Axis](geometry/axis/#geometry-axis)
 - {{< forge-anchor "geometry-axisline" "" >}} [AxisLine](geometry/axisline/#geometry-axisline)
 - {{< forge-anchor "geometry-direction" "" >}} [Direction](geometry/direction/#geometry-direction)

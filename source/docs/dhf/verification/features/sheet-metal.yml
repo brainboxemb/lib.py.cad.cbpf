@@ -78,3 +78,49 @@ verifications:
       - Authored IR matches the independently committed expected intent.
       - Native body and manufacturing measurements match independent geometry.
       - Retain model, execution, verification, saved design and preview.
+  - id: VER-SC-SHEET-CUT-PATTERN-EDIT
+    verifies: [SPEC-SHEET-CUT-PATTERN, BKS-SC-SHEET-CUT-PATTERN]
+    owner: integration.backend
+    method: Native physical mixed openings, rectangular feature pattern, fold and saved count/pitch edits.
+    criteria:
+      - One exact sheet receiver, one direct cut and one observed feature source; no annotation or tool bodies.
+      - Independent mixed-profile volume and every round/slot cylinder station agree.
+      - Native thickness, rule, bend and developed dimensions remain valid through saved edits.
+  - id: VER-SC-SHEET-COMPONENT-EDIT
+    verifies: [SPEC-SHEET-COMPONENT, BKS-SC-SHEET-COMPONENT]
+    owner: integration.backend
+    method: Native assembly with two independent sheet definitions, a linked copy, cut/pattern/fold and saved count edits.
+    criteria:
+      - Exact component membership, linked definition and independent physical rules.
+      - Three closed physical occurrences with analytic volumes and world bounds.
+      - Native thickness, developed dimensions and bend remain valid through edit and reopen.
+  - id: VER-SC-SHEET-PHYSICAL-CUT-EDIT
+    verifies: [SPEC-SHEET-PHYSICAL-CUT, BKS-SC-SHEET-PHYSICAL-CUT]
+    owner: integration.backend
+    method: Native ordinary underside counterbore before fold, then direct single-profile cut and cylinder cut of formed wall; saved edits.
+    criteria:
+      - Exact receiver remains closed and retains native sheet history in standalone and component-owned forms.
+      - Analytic removed volume, formed bounds, three physical openings and actual underside pocket depth agree.
+      - Parameter edit and restore, native save and reopen preserve the exact rule and bend.
+  - id: VER-SC-SHEET-CONTOUR-HOLE-EDIT
+    verifies: [SPEC-SHEET-PHYSICAL-CUT, BKS-SC-SHEET-PHYSICAL-CUT]
+    owner: integration.backend
+    method: Native contour with two rolls, ordinary physical through-hole, saved diameter edits and reopen.
+    criteria:
+      - Standalone and component-owned native sheet retains exact rule and two roll dimensions.
+      - Independent volume and developed opening radius and position follow the diameter edits.
+  - id: VER-SC-SHEET-INDEPENDENT-SKETCH-PATTERNS
+    verifies: [SPEC-SHEET-INDEPENDENT-SKETCH-PATTERNS, BKS-SC-SHEET-INDEPENDENT-SKETCH-PATTERNS]
+    owner: integration.backend.solidcraft
+    method: Native round, longitudinal and transverse sketch patterns, one direct cut and fold, saved count edits.
+    criteria:
+      - One exact sheet receiver and one native all-profile cut; no detached tool.
+      - Independent mixed-profile volume and every round/slot station agree, including original-inclusive count one.
+      - Flat size, rule and bend persist across reopen.
+  - id: VER-SC-SHEET-MIXED-OWNER
+    verifies: [SPEC-SHEET-MIXED-OWNER, BKS-SC-SHEET-MIXED-OWNER]
+    owner: integration.backend.solidcraft
+    method: Two independent sheets and a cylinder in one definition, final rotation/translation and linked occurrence.
+    criteria:
+      - Exact owner, six closed physical occurrence bodies, independent rules and world poses.
+      - Both flat patterns and analytic volumes persist through saved thickness edits.

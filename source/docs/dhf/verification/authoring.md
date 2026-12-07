@@ -78,4 +78,4 @@ summarizes VER targets, linked logical-test counts and observed case states;
 the family details list stable TEST IDs, exact pytest node IDs and source/JUnit
 links. Historical steps without these artifacts show no fabricated mappings.
 Trusted renderer changes follow normal reviewed infrastructure delivery; see
-[historical publication boundary](../history/design/specification-pages-publication.md).
+[historical publication boundary](../../notes/archive/infrastructure/specification-pages-publication.md).

@@ -1,4 +1,4 @@
-# Change 0265 — Independent incremental history publication
+# Change 0269 — Independent incremental history publication
 
 Issue #590. Maintainer direction 2026-12-06: history is a separate process, not part of baseline current documentation; accepted historic step data is immutable and only new steps should add data.
 
@@ -59,3 +59,5 @@ The current-only path also used a full Git fetch of the accumulated build/main a
 ## Live test-slot proof and trusted-main correction
 
 On 2026-12-07 the exclusive test slot was unclaimed. Temporarily labeled ready PR #599. The trusted reconciliation published waiting owner metadata to build/test and doc/test, then accepted exact full-primary run 47784703739 (artifact 16044761891, 40,413,149 compressed bytes, tested merge a006c006). Shared PR output run 47785497433 published build/test b59fd21a and the matching doc/test projection (source_available=true). However Pages dispatch 47785598789 rendered lane=test successfully and uploaded the HTML, but publish-lane was skipped. The implicit success() condition propagates the intentionally skipped document-generation ancestors of test rendering. Fix with always() and explicit success checks of BOTH direct dependencies, retaining the trusted-main/workflow_dispatch boundary and existing artifact validation. No permission increase. Regression asserts the exact workflow expression. The live test slot still needs a post-deployment static publish/release proof; a green workflow with skipped publish-lane is not success of the claim feature. Release the temporary claim before changing the candidate head.
+
+Current DEV administrative correction: originally allocated as Change 0265; S114 independently used 0265 for model-set. Retain the accepted model-set number and renumber only this maintenance record. Existing pinned source/snapshot revisions are unchanged. Stable main initially carries the earlier record name; reconcile on the next compatible documentation sync.

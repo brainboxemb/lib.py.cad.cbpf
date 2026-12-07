@@ -4,9 +4,9 @@ title: "Geometry"
 
 ## Reference {#modeling-api}
 
-Snapshot: **step0107**
+Snapshot: **step0121**
 
-Qualified source: `0d4f69f234c97413fb460565e2986ff6d9c7cb69`
+Qualified source: `eca2da5086faebd3f673f7f9fa9105c2e9893b32`
 
 Qualification: **passed**
 
@@ -68,6 +68,42 @@ Cardinal constants are aliases for the corresponding Anchor values.
 from cbpf import Box, FRONT, LEFT
 
 model = Box(60, 40, 10).fillet(1, edges=FRONT + LEFT)
+```
+
+#### AnchorFrame {#geometry-anchorframe}
+
+**Type:** Value object
+
+A fixed component-local origin, rotation axis Z and clocking axis X.
+
+```python
+AnchorFrame(origin: XYZ, z: XYZ, x: XYZ)
+```
+
+| Field | Type |
+| --- | --- |
+| `origin` | XYZ |
+| `z` | XYZ |
+| `x` | XYZ |
+
+```python
+AnchorFrame.to_frame() -> Frame
+```
+
+Use the shared right-handed Cartesian frame representation.
+
+```python
+AnchorFrame.to_dict() -> dict[str, object]
+```
+
+Serialize component-local coordinates, not native handles.
+
+Define the original hinge axis and clocking.
+
+```python
+from cbpf import AnchorFrame
+
+hinge_axis = AnchorFrame(origin=(0, 33, 4), z=(1, 0, 0), x=(0, 0, -1))
 ```
 
 #### Axis {#geometry-axis}

@@ -7,7 +7,7 @@ excludeSearch: true
 
 Compose two placed holes into an ordered, reusable drilling intent.
 
-Snapshot **step0107** · passed
+Snapshot **step0121** · passed
 
 [API reference](../../../api/) · [Expected behavior](#expected-behavior) · [Verification evidence](#verification-evidence)
 
@@ -22,9 +22,9 @@ seat = Hole(d=6, direction=Vector(0, 0, -1)).at(0, 0, 0) + Hole(
 model = Box(60, 40, 10, name="Plate") + seat.copy().at(0, -5, 5).rotate(z=90).move(x=5)
 ```
 
-[Native model](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/22d565d1acabcf4912c9486ca5a89f9daee0469f/step0107/examples/hole_composition/model.sc) · [Geometry verification](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/22d565d1acabcf4912c9486ca5a89f9daee0469f/step0107/examples/hole_composition/verification.json) · [Native session trace](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/22d565d1acabcf4912c9486ca5a89f9daee0469f/step0107/examples/hole_composition/session.json) · [IR](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/22d565d1acabcf4912c9486ca5a89f9daee0469f/step0107/examples/hole_composition/ir.json) · [Execution evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/22d565d1acabcf4912c9486ca5a89f9daee0469f/step0107/examples/hole_composition/execution.json)
+[Native model](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a3963726fae7c80777e016863be3df2d57b9b581/step0121/examples/hole_composition/model.sc) · [Geometry verification](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a3963726fae7c80777e016863be3df2d57b9b581/step0121/examples/hole_composition/verification.json) · [Native session trace](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a3963726fae7c80777e016863be3df2d57b9b581/step0121/examples/hole_composition/session.json) · [IR](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a3963726fae7c80777e016863be3df2d57b9b581/step0121/examples/hole_composition/ir.json) · [Execution evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a3963726fae7c80777e016863be3df2d57b9b581/step0121/examples/hole_composition/execution.json)
 
-![Native model preview](https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/22d565d1acabcf4912c9486ca5a89f9daee0469f/step0107/examples/hole_composition/preview.png)
+![Native model preview](https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/a3963726fae7c80777e016863be3df2d57b9b581/step0121/examples/hole_composition/preview.png)
 
 ## Expected behavior
 
@@ -42,9 +42,9 @@ model = Box(60, 40, 10, name="Plate") + seat.copy().at(0, -5, 5).rotate(z=90).mo
 
 ## API definition
 
-Snapshot: **step0107**
+Snapshot: **step0121**
 
-Qualified source: `0d4f69f234c97413fb460565e2986ff6d9c7cb69`
+Qualified source: `eca2da5086faebd3f673f7f9fa9105c2e9893b32`
 
 Qualification: **passed**
 
@@ -100,10 +100,10 @@ model = Box(60, 40, 10, name="Plate") + seat.copy().at(0, -5, 5).rotate(z=90).mo
 | SolidCraft | observed |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/22d565d1acabcf4912c9486ca5a89f9daee0469f/step0107/examples/hole_composition/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/22d565d1acabcf4912c9486ca5a89f9daee0469f/step0107/examples/hole_composition/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/22d565d1acabcf4912c9486ca5a89f9daee0469f/step0107/examples/hole_composition/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/22d565d1acabcf4912c9486ca5a89f9daee0469f/step0107/api-examples/primitives3d.hole-compose/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a3963726fae7c80777e016863be3df2d57b9b581/step0121/examples/hole_composition/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a3963726fae7c80777e016863be3df2d57b9b581/step0121/examples/hole_composition/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a3963726fae7c80777e016863be3df2d57b9b581/step0121/examples/hole_composition/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a3963726fae7c80777e016863be3df2d57b9b581/step0121/api-examples/primitives3d.hole-compose/1.json)
 
 #### copy {#primitives3d-hole-copy}
 
@@ -153,10 +153,10 @@ model = Box(60, 40, 10, name="Plate") + seat.copy().at(0, -5, 5).rotate(z=90).mo
 | SolidCraft | observed |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/22d565d1acabcf4912c9486ca5a89f9daee0469f/step0107/examples/hole_composition/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/22d565d1acabcf4912c9486ca5a89f9daee0469f/step0107/examples/hole_composition/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/22d565d1acabcf4912c9486ca5a89f9daee0469f/step0107/examples/hole_composition/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/22d565d1acabcf4912c9486ca5a89f9daee0469f/step0107/api-examples/primitives3d.hole-copy/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a3963726fae7c80777e016863be3df2d57b9b581/step0121/examples/hole_composition/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a3963726fae7c80777e016863be3df2d57b9b581/step0121/examples/hole_composition/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a3963726fae7c80777e016863be3df2d57b9b581/step0121/examples/hole_composition/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a3963726fae7c80777e016863be3df2d57b9b581/step0121/api-examples/primitives3d.hole-copy/1.json)
 
 #### rotate {#primitives3d-hole-rotate}
 
@@ -211,10 +211,10 @@ model = Box(60, 40, 10, name="Plate") + seat.copy().at(0, -5, 5).rotate(z=90).mo
 | SolidCraft | observed |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/22d565d1acabcf4912c9486ca5a89f9daee0469f/step0107/examples/hole_composition/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/22d565d1acabcf4912c9486ca5a89f9daee0469f/step0107/examples/hole_composition/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/22d565d1acabcf4912c9486ca5a89f9daee0469f/step0107/examples/hole_composition/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/22d565d1acabcf4912c9486ca5a89f9daee0469f/step0107/api-examples/primitives3d.hole-rotate/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a3963726fae7c80777e016863be3df2d57b9b581/step0121/examples/hole_composition/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a3963726fae7c80777e016863be3df2d57b9b581/step0121/examples/hole_composition/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a3963726fae7c80777e016863be3df2d57b9b581/step0121/examples/hole_composition/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a3963726fae7c80777e016863be3df2d57b9b581/step0121/api-examples/primitives3d.hole-rotate/1.json)
 
 #### at {#primitives3d-hole-placed-at}
 
@@ -267,10 +267,10 @@ model = Box(60, 40, 10, name="Plate") + seat.copy().at(0, -5, 5).rotate(z=90).mo
 | SolidCraft | observed |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/22d565d1acabcf4912c9486ca5a89f9daee0469f/step0107/examples/hole_composition/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/22d565d1acabcf4912c9486ca5a89f9daee0469f/step0107/examples/hole_composition/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/22d565d1acabcf4912c9486ca5a89f9daee0469f/step0107/examples/hole_composition/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/22d565d1acabcf4912c9486ca5a89f9daee0469f/step0107/api-examples/primitives3d.hole-placed-at/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a3963726fae7c80777e016863be3df2d57b9b581/step0121/examples/hole_composition/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a3963726fae7c80777e016863be3df2d57b9b581/step0121/examples/hole_composition/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a3963726fae7c80777e016863be3df2d57b9b581/step0121/examples/hole_composition/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a3963726fae7c80777e016863be3df2d57b9b581/step0121/api-examples/primitives3d.hole-placed-at/1.json)
 
 #### move {#primitives3d-hole-move}
 
@@ -323,10 +323,10 @@ model = Box(60, 40, 10, name="Plate") + seat.copy().at(0, -5, 5).rotate(z=90).mo
 | SolidCraft | observed |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/22d565d1acabcf4912c9486ca5a89f9daee0469f/step0107/examples/hole_composition/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/22d565d1acabcf4912c9486ca5a89f9daee0469f/step0107/examples/hole_composition/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/22d565d1acabcf4912c9486ca5a89f9daee0469f/step0107/examples/hole_composition/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/22d565d1acabcf4912c9486ca5a89f9daee0469f/step0107/api-examples/primitives3d.hole-move/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a3963726fae7c80777e016863be3df2d57b9b581/step0121/examples/hole_composition/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a3963726fae7c80777e016863be3df2d57b9b581/step0121/examples/hole_composition/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a3963726fae7c80777e016863be3df2d57b9b581/step0121/examples/hole_composition/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a3963726fae7c80777e016863be3df2d57b9b581/step0121/api-examples/primitives3d.hole-move/1.json)
 
 
 {{< /forge-details >}}
@@ -345,13 +345,13 @@ Realizes: [`SPEC-HOLE-COMPOSITION-ORDER`](#spec-hole-composition-order), [`SPEC-
 
 **8 verification obligations** · 5 functional specifications · 1 backend specifications
 
-Snapshot: **step0107** · Qualification: **passed**
+Snapshot: **step0121** · Qualification: **passed**
 
-Qualified source: `0d4f69f234c97413fb460565e2986ff6d9c7cb69`
+Qualified source: `eca2da5086faebd3f673f7f9fa9105c2e9893b32`
 
 Expand a check to see its acceptance criteria, test implementation and observed cases. A declared test is not evidence that it passed or that its assertions are sufficient.
 
-Native runtime: solidcraft-cli 0.54.1.
+Native runtime: solidcraft-cli 0.57.0.
 
 [Full verification matrix](../../verification-matrix/)
 
@@ -371,11 +371,11 @@ Verifies: [`SPEC-HOLE-COMPOSITION-ORDER`](#spec-hole-composition-order), [`SPEC-
 
 Owner: unit.legacy
 
-Test: **[TEST-HOLE-ORDER-POSE](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/0d4f69f234c97413fb460565e2986ff6d9c7cb69/tests/unit/test_hole_composition.py#L23)**
+Test: **[TEST-HOLE-ORDER-POSE](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/eca2da5086faebd3f673f7f9fa9105c2e9893b32/tests/unit/test_hole_composition.py#L23)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/test_hole_composition.py::test_composed_seat_order_rotation_and_copy | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/22d565d1acabcf4912c9486ca5a89f9daee0469f/step0107/tests/unit.xml) |
+| tests/unit/test_hole_composition.py::test_composed_seat_order_rotation_and_copy | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a3963726fae7c80777e016863be3df2d57b9b581/step0121/tests/unit.xml) |
 
 {{< /forge-record >}}
 
@@ -394,11 +394,11 @@ Verifies: [`SPEC-HOLE-ROTATION`](#spec-hole-rotation)
 
 Owner: unit.legacy
 
-Test: **[TEST-HOLE-MIXED-ROTATION](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/0d4f69f234c97413fb460565e2986ff6d9c7cb69/tests/unit/test_hole_composition.py#L58)**
+Test: **[TEST-HOLE-MIXED-ROTATION](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/eca2da5086faebd3f673f7f9fa9105c2e9893b32/tests/unit/test_hole_composition.py#L58)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/test_hole_composition.py::test_nonzero_pivot_and_mixed_axis_rotation | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/22d565d1acabcf4912c9486ca5a89f9daee0469f/step0107/tests/unit.xml) |
+| tests/unit/test_hole_composition.py::test_nonzero_pivot_and_mixed_axis_rotation | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a3963726fae7c80777e016863be3df2d57b9b581/step0121/tests/unit.xml) |
 
 {{< /forge-record >}}
 
@@ -417,11 +417,11 @@ Verifies: [`SPEC-HOLE-COMPOSITION-ORDER`](#spec-hole-composition-order), [`SPEC-
 
 Owner: unit.legacy
 
-Test: **[TEST-HOLE-OPTIONS-APPLICATION](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/0d4f69f234c97413fb460565e2986ff6d9c7cb69/tests/unit/test_hole_composition.py#L74)**
+Test: **[TEST-HOLE-OPTIONS-APPLICATION](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/eca2da5086faebd3f673f7f9fa9105c2e9893b32/tests/unit/test_hole_composition.py#L74)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/test_hole_composition.py::test_all_hole_options_and_duplicate_application | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/22d565d1acabcf4912c9486ca5a89f9daee0469f/step0107/tests/unit.xml) |
+| tests/unit/test_hole_composition.py::test_all_hole_options_and_duplicate_application | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a3963726fae7c80777e016863be3df2d57b9b581/step0121/tests/unit.xml) |
 
 {{< /forge-record >}}
 
@@ -441,12 +441,12 @@ Verifies: [`SPEC-HOLE-COPY-IDENTITY`](#spec-hole-copy-identity)
 
 Owner: unit.frontend
 
-Test: **[TEST-HOLE-COPY-IDENTITY](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/0d4f69f234c97413fb460565e2986ff6d9c7cb69/tests/unit/frontend/test_hole_copy.py#L10)**
+Test: **[TEST-HOLE-COPY-IDENTITY](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/eca2da5086faebd3f673f7f9fa9105c2e9893b32/tests/unit/frontend/test_hole_copy.py#L10)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/frontend/test_hole_copy.py::test_copy_renews_every_authored_identity_without_application&#91;False&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/22d565d1acabcf4912c9486ca5a89f9daee0469f/step0107/tests/unit.xml) |
-| tests/unit/frontend/test_hole_copy.py::test_copy_renews_every_authored_identity_without_application&#91;True&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/22d565d1acabcf4912c9486ca5a89f9daee0469f/step0107/tests/unit.xml) |
+| tests/unit/frontend/test_hole_copy.py::test_copy_renews_every_authored_identity_without_application&#91;False&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a3963726fae7c80777e016863be3df2d57b9b581/step0121/tests/unit.xml) |
+| tests/unit/frontend/test_hole_copy.py::test_copy_renews_every_authored_identity_without_application&#91;True&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a3963726fae7c80777e016863be3df2d57b9b581/step0121/tests/unit.xml) |
 
 {{< /forge-record >}}
 
@@ -464,11 +464,11 @@ Verifies: [`SPEC-HOLE-UNSUPPORTED`](#spec-hole-unsupported)
 
 Owner: unit.legacy
 
-Test: **[TEST-HOLE-INVALID-INTENT](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/0d4f69f234c97413fb460565e2986ff6d9c7cb69/tests/unit/test_hole_composition.py#L94)**
+Test: **[TEST-HOLE-INVALID-INTENT](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/eca2da5086faebd3f673f7f9fa9105c2e9893b32/tests/unit/test_hole_composition.py#L94)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/test_hole_composition.py::test_unsupported_intents_fail_explicitly | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/22d565d1acabcf4912c9486ca5a89f9daee0469f/step0107/tests/unit.xml) |
+| tests/unit/test_hole_composition.py::test_unsupported_intents_fail_explicitly | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a3963726fae7c80777e016863be3df2d57b9b581/step0121/tests/unit.xml) |
 
 {{< /forge-record >}}
 
@@ -486,18 +486,18 @@ Verifies: [`SPEC-HOLE-UNSUPPORTED`](#spec-hole-unsupported)
 
 Owner: unit.frontend
 
-Test: **[TEST-HOLE-UNSUPPORTED-PATTERN](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/0d4f69f234c97413fb460565e2986ff6d9c7cb69/tests/unit/frontend/test_hole_pattern_source.py#L12)**
+Test: **[TEST-HOLE-UNSUPPORTED-PATTERN](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/eca2da5086faebd3f673f7f9fa9105c2e9893b32/tests/unit/frontend/test_hole_pattern_source.py#L12)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/frontend/test_hole_pattern_source.py::test_composed_hole_is_not_a_native_pattern_source&#91;circular&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/22d565d1acabcf4912c9486ca5a89f9daee0469f/step0107/tests/unit.xml) |
-| tests/unit/frontend/test_hole_pattern_source.py::test_composed_hole_is_not_a_native_pattern_source&#91;linear&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/22d565d1acabcf4912c9486ca5a89f9daee0469f/step0107/tests/unit.xml) |
-| tests/unit/frontend/test_hole_pattern_source.py::test_composed_hole_is_not_a_native_pattern_source&#91;path&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/22d565d1acabcf4912c9486ca5a89f9daee0469f/step0107/tests/unit.xml) |
-| tests/unit/frontend/test_hole_pattern_source.py::test_composed_hole_is_not_a_native_pattern_source&#91;rectangular&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/22d565d1acabcf4912c9486ca5a89f9daee0469f/step0107/tests/unit.xml) |
+| tests/unit/frontend/test_hole_pattern_source.py::test_composed_hole_is_not_a_native_pattern_source&#91;circular&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a3963726fae7c80777e016863be3df2d57b9b581/step0121/tests/unit.xml) |
+| tests/unit/frontend/test_hole_pattern_source.py::test_composed_hole_is_not_a_native_pattern_source&#91;linear&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a3963726fae7c80777e016863be3df2d57b9b581/step0121/tests/unit.xml) |
+| tests/unit/frontend/test_hole_pattern_source.py::test_composed_hole_is_not_a_native_pattern_source&#91;path&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a3963726fae7c80777e016863be3df2d57b9b581/step0121/tests/unit.xml) |
+| tests/unit/frontend/test_hole_pattern_source.py::test_composed_hole_is_not_a_native_pattern_source&#91;rectangular&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a3963726fae7c80777e016863be3df2d57b9b581/step0121/tests/unit.xml) |
 
 {{< /forge-record >}}
 
-{{< forge-record "ver-sc-hole-native-seats" "Hole native seats" "Legacy native" "ok" "1 passed" >}}
+{{< forge-record "ver-sc-hole-native-seats" "Hole native seats" "Forge native" "ok" "1 passed" >}}
 
 Execute four reusable seats on perpendicular arms and reopen the saved model.
 
@@ -505,23 +505,25 @@ Execute four reusable seats on perpendicular arms and reopen the saved model.
 
 - Sixteen native hole commands target one receiver with ordered directions and no solid.combine.
 - Closed body bounds, independent analytic volume and four cylinder locations match expectations.
+- Sixteen observed cylindrical surfaces form four seats, each with the expected head, bore and two relief radii; four countersink cones have a 45 degree half-angle and the independently expected axial apex positions.
+- Each radius group and the cones have two X-axis and two Z-axis surfaces at the four independently expected transverse centers; compare coordinates, radii, axis components and angles with absolute tolerance 1e-6 in their corresponding units.
 - Geometry remains correct after eight sequential saved parameter changes.
 
 Verification ID: `VER-SC-HOLE-NATIVE-SEATS`
 
 Verifies: [`BKS-SC-HOLE-ORDERED-NATIVE`](#bks-sc-hole-ordered-native)
 
-Owner: native.legacy
+Owner: integration.forge
 
-Test: **[TEST-SC-HOLE-NATIVE-SEATS](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/0d4f69f234c97413fb460565e2986ff6d9c7cb69/tests/native_legacy/test_hole_composition_native.py#L27)**
+Test: **[TEST-SC-HOLE-NATIVE-SEATS](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/eca2da5086faebd3f673f7f9fa9105c2e9893b32/tests/integration/forge/test_hole_composition_native.py#L25)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/native_legacy/test_hole_composition_native.py::test_native_composed_seat_on_orthogonal_arms | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/22d565d1acabcf4912c9486ca5a89f9daee0469f/step0107/native-workers/worker-3/tests/backend.xml) |
+| tests/integration/forge/test_hole_composition_native.py::test_native_composed_seat_on_orthogonal_arms | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a3963726fae7c80777e016863be3df2d57b9b581/step0121/native-workers/worker-3/tests/backend.xml) |
 
 {{< /forge-record >}}
 
-{{< forge-record "ver-sc-hole-public-example" "Hole public example" "Legacy native" "ok" "1 passed" >}}
+{{< forge-record "ver-sc-hole-public-example" "Hole public example" "Forge native" "ok" "1 passed" >}}
 
 Execute the documented reusable pair example.
 
@@ -534,13 +536,13 @@ Verification ID: `VER-SC-HOLE-PUBLIC-EXAMPLE`
 
 Verifies: [`BKS-SC-HOLE-ORDERED-NATIVE`](#bks-sc-hole-ordered-native)
 
-Owner: native.legacy
+Owner: integration.forge
 
-Test: **[TEST-SC-HOLE-PUBLIC-EXAMPLE](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/0d4f69f234c97413fb460565e2986ff6d9c7cb69/tests/native_legacy/test_hole_composition_native.py#L110)**
+Test: **[TEST-SC-HOLE-PUBLIC-EXAMPLE](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/eca2da5086faebd3f673f7f9fa9105c2e9893b32/tests/integration/forge/test_hole_composition_native.py#L113)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/native_legacy/test_hole_composition_native.py::test_native_hole_composition_documented_example | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/22d565d1acabcf4912c9486ca5a89f9daee0469f/step0107/native-workers/worker-3/tests/backend.xml) |
+| tests/integration/forge/test_hole_composition_native.py::test_native_hole_composition_documented_example | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a3963726fae7c80777e016863be3df2d57b9b581/step0121/native-workers/worker-3/tests/backend.xml) |
 
 {{< /forge-record >}}
 

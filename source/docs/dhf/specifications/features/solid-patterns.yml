@@ -18,3 +18,9 @@ specifications:
   - id: SPEC-SOLPAT-ADDITIVE
     refines: [REQ-011, REQ-014]
     statement: Repeat a supported previously joined additive tool as a feature on the same receiver, without requiring a named feature context or native identity from the author. Backend capability limits are explicit.
+  - id: SPEC-SOLPAT-COUNT-ONE
+    refines: [REQ-013, REQ-014]
+    statement: >
+      Linear and rectangular pattern quantities include the original.
+      One original with zero added copies retains editable native pattern
+      intent; zero original-inclusive quantity remains invalid.

@@ -63,6 +63,14 @@ passing afterward. Do not change the expected result to make CI green.
 
 ### Cheap layer checks
 
+An ordinary draft PR needs no branch-local `build.yml`. Its automatic
+feedback runs source checks without CAD or a second tooling installation;
+affected infrastructure owners are tested independently. This is not
+installed-package or full primary evidence. Use a branch-local request
+only to select additional layers or targeted model collections; an explicit
+all-layer request deliberately runs every primary model. Full batch native
+runs use the existing parallel workers regardless of failure strategy.
+
 ```sh
 python -m forge_dev_tools --layer static --layer unit --run-strategy fail-fast
 ```
@@ -116,6 +124,21 @@ standard error and a nonzero exit code. This verifies authoring/intent,
 not native geometry. Inspect dimensions, parameter dependencies, anchor
 and root identity before starting the runtime. Never execute an untrusted
 Python model as part of this workflow.
+
+## Load reusable model files
+
+Use the host Forge import directory configuration rather than editing
+PYTHONPATH or introducing packages for a flat model library:
+
+~~~sh
+python -m cbpf models/assemblies/hub75-display2/cbpf/model.py --import-path "models/**/cbpf"
+~~~
+
+The model must use the actual reusable module filenames. The corresponding
+Python API is `Forge.set_import_paths([...])` before `load_model` or
+`load_file_model`. For loader-only changes, use the existing unit loader
+and source integration tests first; native CAD is not needed to prove
+Python import resolution.
 
 ## Probe an arbitrary trusted model
 
@@ -199,3 +222,17 @@ the current developer context. An absent trace is not reconstructed; use
 the native reproduction command for fresh evidence. Source-only previews
 do not contain observed evidence. A baseline from another revision is not
 a current pass, even when only documentation or tooling changed.
+
+## Scoped native installed fonts (SolidCraft 0.57.0)
+
+The Linux MCP file scope in 0.57.0 can reject an installed font name
+when the font directory is outside the model workspace. A trusted host
+may explicitly set `CBPF_SOLIDCRAFT_ALLOWED_PATHS` to a platform
+path-separated list of native-runtime directories before constructing
+the process connector. These become native `--allow-path` arguments;
+they grant general file access within the supplied roots, not a
+font-only permission. Leave unset by default; grant only deliberately
+approved roots. For the managed, non-root Linux Docker image the
+qualification pin explicitly allows `/usr/share/fonts`. Do not use
+`--allow-any-path` or change the authored font or geometry to hide
+the regression. Embedded/remote connectors own their own policy.

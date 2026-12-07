@@ -28,21 +28,21 @@ Modeling documentation for the published qualification of this lane.
 
 {{< /forge-routes >}}
 
-Latest published qualification: **[step0107](history/step0107/)**
+Latest published qualification: **[step0121](history/step0121/)**
 
 [Development history](history/)
 
-Qualified source: `0d4f69f234c97413fb460565e2986ff6d9c7cb69`
+Qualified source: `eca2da5086faebd3f673f7f9fa9105c2e9893b32`
 
 Lane: **Stable**
 
-Source revision: `0d4f69f234c97413fb460565e2986ff6d9c7cb69`
+Source revision: `eca2da5086faebd3f673f7f9fa9105c2e9893b32`
 
-Evidence revision: `22d565d1acabcf4912c9486ca5a89f9daee0469f`
+Evidence revision: `a3963726fae7c80777e016863be3df2d57b9b581`
 
 Only published qualification evidence is shown here. Failed candidate runs remain in GitHub Actions.
 
-Latest source step: **step0107**
+Latest source step: **step0121**
 
 
 ## Project documentation

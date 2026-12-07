@@ -1,0 +1,53 @@
+{
+  "id": "components.drawing-revision",
+  "name": "DrawingRevision",
+  "form": "constructor",
+  "parameters": [
+    {
+      "name": "revision",
+      "type": "str | None",
+      "description": "Drawing revision.",
+      "default": null
+    },
+    {
+      "name": "description",
+      "type": "str | None",
+      "description": "Drawing description.",
+      "default": null
+    },
+    {
+      "name": "designer",
+      "type": "str | None",
+      "description": "Drawing designer.",
+      "default": null
+    },
+    {
+      "name": "checker",
+      "type": "str | None",
+      "description": "Drawing checker.",
+      "default": null
+    },
+    {
+      "name": "date",
+      "type": "str | None",
+      "description": "Drawing date.",
+      "default": null
+    },
+    {
+      "name": "hidden",
+      "type": "bool",
+      "description": "Drawing hidden.",
+      "default": false
+    }
+  ],
+  "returns": "DrawingRevision",
+  "description": "Construct an immutable drawing revision presentation value.",
+  "return_description": "The DrawingRevision value.",
+  "examples": [
+    {
+      "name": "Technical plate drawing",
+      "file": "examples/technical_drawing/model.py",
+      "expected_file": "examples/technical_drawing/expected-ir.yml"
+    }
+  ]
+}
