@@ -11,7 +11,17 @@ on:
       - "site/history/**"
       - "site/shared/**"
       - ".github/workflows/history*.yml"
-      - ".github/workflows/archive.yml"
+  workflow_call:
+    inputs:
+      mode:
+        required: true
+        type: string
+      source_sha:
+        required: true
+        type: string
+      evidence_sha:
+        required: true
+        type: string
   workflow_dispatch:
     inputs:
       lane:
@@ -20,12 +30,20 @@ on:
         options: [dev, main]
         default: dev
       mode:
-        description: Append accepted step, bootstrap existing index, or validate read-only
+        description: Archive, append accepted step, bootstrap index, or validate read-only
         type: choice
-        options: [append, bootstrap, validate]
+        options: [append, bootstrap, validate, archive]
         default: append
       step:
         description: Accepted snapshot step (required for append)
+        type: string
+        required: false
+      source_sha:
+        description: Exact accepted DEV source SHA (archive only)
+        type: string
+        required: false
+      evidence_sha:
+        description: Exact published primary evidence SHA (archive only)
         type: string
         required: false
 
@@ -33,7 +51,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: ${{ github.event_name == 'pull_request' && format('history-qualification-{0}', github.ref) || inputs.mode == 'validate' && format('history-manual-validation-{0}', github.ref) || format('history-{0}', inputs.lane) }}
+  group: ${{ github.event_name == 'pull_request' && format('history-qualification-{0}', github.ref) || inputs.mode == 'archive' && 'archive-steps' || inputs.mode == 'validate' && format('history-manual-validation-{0}', github.ref) || format('history-{0}', inputs.lane) }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
@@ -177,3 +195,61 @@ jobs:
           python -m forge_dev_tools.pages.history_verify --root . --site site \
             --scratch build/history-proof/accepted --lane dev \
             --repository "$GITHUB_REPOSITORY" --accepted-step step0113
+
+  archive:
+    if: inputs.mode == 'archive' && github.ref_name == 'dev' && (github.event_name == 'workflow_dispatch' || github.event_name == 'push')
+    permissions:
+      contents: write
+      actions: write
+    runs-on: ubuntu-latest
+    steps:
+      - name: Validate immutable inputs
+        env:
+          SOURCE: ${{ inputs.source_sha }}
+          EVIDENCE: ${{ inputs.evidence_sha }}
+        run: |
+          [[ "$SOURCE" =~ ^[0-9a-f]{40}$ && "$EVIDENCE" =~ ^[0-9a-f]{40}$ ]]
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.source_sha }}
+          fetch-depth: 1
+          fetch-tags: false
+          filter: blob:none
+      - name: Fetch required archive ancestry only
+        run: |
+          git fetch --unshallow --no-tags --filter=blob:none origin \
+            +refs/heads/dev:refs/remotes/origin/dev \
+            +refs/heads/build/dev:refs/remotes/origin/build/dev \
+            +refs/heads/archive/steps:refs/remotes/origin/archive/steps
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Append verified snapshot and tags
+        id: archive
+        env:
+          SOURCE: ${{ inputs.source_sha }}
+          EVIDENCE: ${{ inputs.evidence_sha }}
+        run: |
+          if [[ -d modules/archive ]]; then
+            export PYTHONPATH=modules/common/src:modules/archive/src
+          else
+            export PYTHONPATH=tools/src
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          set -euo pipefail
+          step="$(cat step.txt)"
+          [[ "$step" =~ ^step[0-9]{4}$ ]]
+          prior="$(git ls-remote --refs origin "refs/tags/snapshot/$step")"
+          python -m forge_dev_tools.archive archive --source "$SOURCE" --evidence "$EVIDENCE"
+          if [[ -z "$prior" ]]; then echo "new_step=$step" >> "$GITHUB_OUTPUT"; fi
+      - name: Request independent history append for new acceptance
+        if: steps.archive.outputs.new_step != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          STEP: ${{ steps.archive.outputs.new_step }}
+        run: |
+          if ! gh workflow run history.yml --ref main --repo "$GITHUB_REPOSITORY" \
+            -f mode=append -f lane=dev -f step="$STEP"; then
+            echo "::warning::History dispatch failed; run Independent History Update for $STEP."
+          fi

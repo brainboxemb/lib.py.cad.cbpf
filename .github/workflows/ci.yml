@@ -155,8 +155,9 @@ jobs:
     permissions:
       contents: write
       actions: write
-    uses: ./.github/workflows/archive.yml
+    uses: ./.github/workflows/history.yml
     with:
+      mode: archive
       source_sha: ${{ github.sha }}
       evidence_sha: ${{ needs.qualify-and-publish.outputs.evidence_sha }}
 

@@ -185,11 +185,20 @@ def test_permanent_current_scope_is_consistent_and_independent():
 
 def test_history_is_independently_dispatched_from_new_acceptance():
     history = _workflow("history.yml")
-    assert set(history["on"]) == {"pull_request", "workflow_dispatch"}
+    assert set(history["on"]) == {
+        "pull_request",
+        "workflow_dispatch",
+        "workflow_call",
+    }
+    assert history["on"]["workflow_call"]["inputs"] == {
+        name: {"required": "true", "type": "string"}
+        for name in ("mode", "source_sha", "evidence_sha")
+    }
     assert history["on"]["workflow_dispatch"]["inputs"]["mode"]["options"] == [
         "append",
         "bootstrap",
         "validate",
+        "archive",
     ]
     assert history["permissions"] == {"contents": "read"}
     concurrency = history["concurrency"]
@@ -198,6 +207,7 @@ def test_history_is_independently_dispatched_from_new_acceptance():
     )
     assert "history-qualification-{0}" in concurrency["group"]
     assert "history-manual-validation-{0}" in concurrency["group"]
+    assert "inputs.mode == 'archive' && 'archive-steps'" in concurrency["group"]
     assert "format('history-{0}', inputs.lane)" in concurrency["group"]
     jobs = history["jobs"]
     assert jobs["prepare"]["permissions"] == {"contents": "read"}
@@ -220,14 +230,34 @@ def test_history_is_independently_dispatched_from_new_acceptance():
     assert validation["steps"][0]["with"]["persist-credentials"] == "false"
     assert "needs" not in validation
     assert not (WORKFLOWS / "history-validation.yml").exists()
-    archive = _workflow("archive.yml")["jobs"]["archive"]
+    assert not (WORKFLOWS / "archive.yml").exists()
+    archive = jobs["archive"]
+    assert archive["if"] == (
+        "inputs.mode == 'archive' && github.ref_name == 'dev' && "
+        "(github.event_name == 'workflow_dispatch' || github.event_name == 'push')"
+    )
+    assert archive["permissions"] == {"contents": "write", "actions": "write"}
+    assert archive["steps"][1]["with"]["ref"] == "${{ inputs.source_sha }}"
+    assert archive["steps"][0]["env"] == {
+        "SOURCE": "${{ inputs.source_sha }}",
+        "EVIDENCE": "${{ inputs.evidence_sha }}",
+    }
     dispatch = archive["steps"][-1]
     assert dispatch["if"] == "steps.archive.outputs.new_step != ''"
     assert "gh workflow run history.yml --ref main" in dispatch["run"]
     assert "-f lane=dev" in dispatch["run"]
     assert "git ls-remote --refs origin" in archive["steps"][-2]["run"]
     ci = _workflow("ci.yml")["jobs"]
-    assert ci["archive-accepted"]["permissions"]["actions"] == "write"
+    caller = ci["archive-accepted"]
+    assert caller["permissions"] == {"contents": "write", "actions": "write"}
+    assert caller["needs"] == "qualify-and-publish"
+    assert caller["uses"] == "./.github/workflows/history.yml"
+    assert caller["with"] == {
+        "mode": "archive",
+        "source_sha": "${{ github.sha }}",
+        "evidence_sha": "${{ needs.qualify-and-publish.outputs.evidence_sha }}",
+    }
+    assert ci["publish-agent"]["needs"] == ["qualify-and-publish", "archive-accepted"]
     stable = next(
         step
         for step in ci["qualify-and-publish"]["steps"]
