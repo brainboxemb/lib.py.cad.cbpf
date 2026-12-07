@@ -229,27 +229,6 @@ def feature_paths(
     return result
 
 
-def _sheet_switch_path(
-    objects: tuple[object, ...], target: ShapeIR, owner: tuple[int, ...] = ()
-) -> str | None:
-    """Find an exact optional flat cut in one authored final sheet history."""
-    if not is_optional_sheet_cut(target):
-        return None
-    matches = []
-    for index, obj in enumerate(objects):
-        path = (*owner, index)
-        if isinstance(obj, ComponentIR):
-            nested = _sheet_switch_path(obj.objects, target, path)
-            if nested is not None:
-                matches.append(nested)
-        elif isinstance(obj, ShapeIR) and valid_sheet_history(obj):
-            for offset, operation in enumerate(receiver_history(obj)):
-                if operation is target:
-                    prefix = "/".join(str(item) for item in path)
-                    matches.append(f"feature:@sheet:{prefix}:{offset}")
-    return matches[0] if len(matches) == 1 else None
-
-
 def column_key(column: Column, *, automatic: bool = False) -> str:
     """Return a stable semantic column key."""
     if isinstance(column, ParameterIR):
@@ -288,3 +267,24 @@ def validate_value(value: Cell) -> None:
 def invalid_configuration(message: str) -> ForgeError:
     """Return one actionable model-definition error."""
     return ForgeError("INVALID_CONFIGURATION", message, "model_definition")
+
+
+def _sheet_switch_path(
+    objects: tuple[object, ...], target: ShapeIR, owner: tuple[int, ...] = ()
+) -> str | None:
+    """Find an exact optional flat cut in one authored final sheet history."""
+    if not is_optional_sheet_cut(target):
+        return None
+    matches = []
+    for index, obj in enumerate(objects):
+        path = (*owner, index)
+        if isinstance(obj, ComponentIR):
+            nested = _sheet_switch_path(obj.objects, target, path)
+            if nested is not None:
+                matches.append(nested)
+        elif isinstance(obj, ShapeIR) and valid_sheet_history(obj):
+            for offset, operation in enumerate(receiver_history(obj)):
+                if operation is target:
+                    prefix = "/".join(str(item) for item in path)
+                    matches.append(f"feature:@sheet:{prefix}:{offset}")
+    return matches[0] if len(matches) == 1 else None
