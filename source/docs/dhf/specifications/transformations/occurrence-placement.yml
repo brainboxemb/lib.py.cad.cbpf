@@ -1,0 +1,15 @@
+title: Typed occurrence translation
+api: [components.at-component, components.at-occurrence, components.move-component, components.move-occurrence]
+specifications:
+  - id: SPEC-OCCURRENCE-EDITABLE-TRANSLATION
+    refines: [REQ-010, REQ-016]
+    statement: "Preserve typed length coordinates in occurrence placement. An editable first placement of an identity occurrence retains native translation dependencies with a literal rigid orientation. Fixed length constants retain the existing numeric path. Reject copying an editable pose or composing a subsequent placement until qualified."
+  - id: SPEC-OCCURRENCE-COPY-POSE
+    refines: [REQ-010, REQ-016]
+    statement: "A linked copy retains the source's logical parent-local pose at its authored copy point, with independent subsequent placement. Native execution order need not match authoring order; preserve relative/absolute actions and existing symbolic capability limits."
+  - id: SPEC-OCCURRENCE-OWNERSHIP
+    refines: [REQ-009, REQ-016]
+    statement: "A linked occurrence references the same component definition, retaining its exact owned bodies and distinct parent-local occurrence identity throughout realization and placement."
+  - id: SPEC-OCCURRENCE-INSTANCE
+    refines: [REQ-010, REQ-016]
+    statement: "Explicit factory instantiation reuses a compatible completed definition within one authoring owner; every fresh occurrence starts at identity regardless of an earlier occurrence's pose, while copy retains its source pose."

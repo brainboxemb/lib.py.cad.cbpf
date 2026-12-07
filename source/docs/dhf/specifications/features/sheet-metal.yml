@@ -1,0 +1,91 @@
+title: Native sheet creation
+api:
+  - features.sheet-metal
+  - sketch.chain
+  - sketch.chain-line-to
+  - sketch.chain-tangent-arc-to
+  - sketch.chain-finish
+  - features.contour-flange
+  - sketch.line
+  - features.fold
+  - features.flange
+  - features.hem
+  - features.path-flange
+  - features.perforate
+specifications:
+  - id: SPEC-SHEET-BLANK
+    refines: [REQ-013, REQ-014]
+    statement: >
+      Consume one completed standalone closed XY sketch as a sheet blank.
+      The thickness and default inside radius are positive length expressions;
+      the K-factor is a unitless expression strictly between zero and one.
+  - id: SPEC-SHEET-CONTOUR
+    refines: [REQ-013, REQ-014]
+    statement: >
+      Author one open connected chain with straight segments and tangent
+      arcs after a straight segment. A tangent arc endpoint is fixed numeric.
+      Create a contour flange along the completed chain with positive distance,
+      explicit rule and optional flip or reverse. Do not close the chain
+      or replace the sheet with an ordinary solid extrusion.
+  - id: SPEC-SHEET-FOLD
+    refines: [REQ-013, REQ-014]
+    statement: >
+      Fold existing sheet material along a completed one-line sketch or two
+      fixed points, with an editable angle and exact fixed-side intent.
+      Preserve the sheet receiver and native rule.
+  - id: SPEC-SHEET-EDGE-FLANGE
+    refines: [REQ-013, REQ-014]
+    statement: >
+      Add an edge flange to existing sheet material using fixed XYZ edge
+      picks, positive height and authored angle. Preserve native defaults
+      for omitted options and the exact receiver.
+  - id: SPEC-SHEET-HEM
+    refines: [REQ-013, REQ-014]
+    statement: >
+      Fold existing sheet edges back through 180 degrees with fixed XYZ
+      picks, positive length, optional gap and flip. Retain the receiver.
+  - id: SPEC-SHEET-PATH-FLANGE
+    refines: [REQ-013, REQ-014]
+    statement: >
+      Consume an exact completed line-only open sketch chain and fixed
+      XYZ edge pick, with optional positive bend radius. Retain the receiver.
+  - id: SPEC-SHEET-PERFORATE
+    refines: [REQ-013, REQ-014]
+    statement: >
+      Annotate manufacturing perforations with positive diameter, pitch,
+      optional margin and staggered or square pattern. Preserve the physical
+      boundary representation; report the net material and flat hole field.
+  - id: SPEC-SHEET-CUT-PATTERN
+    refines: [REQ-013, REQ-014]
+    statement: >
+      Cut physical disjoint through openings in one original flat sheet with
+      one detached XY multi-profile extrusion. Repeat that exact applied cut
+      as a native rectangular feature pattern, then fold the same receiver.
+      Preserve rule, thickness and editable count and pitch; do not replace
+      physical openings by a manufacturing annotation or whole-body copies.
+  - id: SPEC-SHEET-COMPONENT
+    refines: [REQ-013, REQ-014]
+    statement: >
+      One supported linear sheet history shall be usable as the sole local
+      sheet root of a reusable component. Linked occurrences shall retain
+      the native sheet definition and independent rigid placement.
+  - id: SPEC-SHEET-PHYSICAL-CUT
+    refines: [REQ-013, REQ-014]
+    statement: >
+      Existing ordinary Hole, CounterboreHole and direct cylinder and sketch
+      extrusion cuts shall be usable on native sheet material in qualified
+      sequences before or after forming. Preserve true cut and pocket
+      geometry, the exact native sheet history and receiver ownership.
+  - id: SPEC-SHEET-INDEPENDENT-SKETCH-PATTERNS
+    refines: [REQ-013, REQ-014]
+    statement: >-
+      Use independent original-inclusive linear sketch patterns in a direct
+      full-depth cut on flat sheet stock. Preserve associative counts and
+      exact physical profiles through later native folds and saved edits.
+  - id: SPEC-SHEET-MIXED-OWNER
+    refines: [REQ-013, REQ-014, REQ-016]
+    statement: >-
+      Multiple independent native sheets and ordinary solids may share one
+      functional component. Preserve each sheet's own rule, native linear
+      history, final rigid placement and flat pattern. Linked occurrences
+      share the definition without fusing its bodies.
