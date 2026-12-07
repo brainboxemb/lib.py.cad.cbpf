@@ -273,3 +273,12 @@ native strings.
   model_collections is invalid. Restored the previously proven source-only
   build request from fd1bbe7c. Avoidable branch-request configuration error;
   no CI infrastructure change or native execution.
+
+- 47887751341: two remaining Ruff formatting hunks in the scripted regression;
+  applied exact output in 6afde4d. No native run. Rechecked the actual archived
+  topology.json and confirmed all 128 edge observations have named adjacency
+  with no duplicate names within a receiver. The implementation uses one
+  current receiver query pair per operation and the shared adjacent_faces
+  and straight-direction helpers. Fixed tuples bypass topology queries.
+  No arbitrary length criterion, positional fallback or solid behavior change.
+  The initial binding slice still needs source and native qualification.

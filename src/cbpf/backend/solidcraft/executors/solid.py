@@ -17,7 +17,11 @@ from cbpf.backend.solidcraft.commands.naming import RenameBodyCommand
 from cbpf.backend.solidcraft.commands.pattern import PatternCommand
 from cbpf.backend.solidcraft.commands.plastic import PlasticCommand
 from cbpf.backend.solidcraft.commands.revolve import RevolveCommand
-from cbpf.backend.solidcraft.commands.sheet_metal import SheetPerforateCommand
+from cbpf.backend.solidcraft.commands.sheet_metal import (
+    SheetEdgeFlangeCommand,
+    SheetHemCommand,
+    SheetPerforateCommand,
+)
 from cbpf.backend.solidcraft.commands.shell import ShellCommand
 from cbpf.backend.solidcraft.configuration import ConfigurationCommand
 from cbpf.backend.solidcraft.executors.context import (
@@ -221,6 +225,8 @@ class SolidExecutor:
                 and command.selection.kind != "points"
             ):
                 command = self.topology.bind_edges(step, command, target)
+            if isinstance(command, (SheetEdgeFlangeCommand, SheetHemCommand)):
+                command = self.topology.bind_sheet_edges(command, target)
             shell_before = None
             if isinstance(command, ShellCommand):
                 command, shell_before = self.topology.bind_shell(command, target)

@@ -84,16 +84,7 @@ def translate_sheet_continuation(
     SketchIR | None,
 ]:
     """Lower one receiver-preserving operation without rule mutation."""
-    if isinstance(intent, (SheetEdgeFlangeIR, SheetHemIR)) and not isinstance(
-        intent.edges, tuple
-    ):
-        raise ForgeError(
-            "BACKEND_UNSUPPORTED_OPERATION",
-            "Native sheet edge selector binding is not qualified yet.",
-            "backend_translation",
-        )
     if isinstance(intent, SheetHemIR):
-        assert isinstance(intent.edges, tuple)
         return (
             SheetHemCommand(
                 intent.edges,
@@ -160,7 +151,6 @@ def translate_sheet_continuation(
             "Native edge flange requires a positive angle; signed parity is unqualified.",
             "backend_translation",
         )
-    assert isinstance(intent.edges, tuple)
     return (
         SheetEdgeFlangeCommand(
             intent.edges,

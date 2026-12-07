@@ -3,6 +3,7 @@
 from dataclasses import dataclass, replace
 
 from cbpf.backend.solidcraft.commands.command import Command
+from cbpf.shared.geometry import Edges
 
 
 @dataclass(frozen=True)
@@ -130,7 +131,7 @@ class SheetFoldCommand(Command):
 class SheetEdgeFlangeCommand(Command):
     """Add edge flanges without creating or changing the sheet rule."""
 
-    edges: tuple[tuple[float, float, float], ...]
+    edges: tuple[tuple[float, float, float], ...] | Edges
     height: float | str
     angle: float | str
     height_from: str | None = None
@@ -148,6 +149,8 @@ class SheetEdgeFlangeCommand(Command):
         """Keep omitted native defaults omitted."""
         if self.body is None:
             raise ValueError("Missing edge flange target.")
+        if isinstance(self.edges, Edges):
+            raise ValueError("Native sheet edge selection has not been bound.")
         params: dict[str, object] = {
             "type": "edge",
             "edges": [list(point) for point in self.edges],
@@ -168,7 +171,7 @@ class SheetEdgeFlangeCommand(Command):
 class SheetHemCommand(Command):
     """Fold back edges of an exact observed sheet."""
 
-    edges: tuple[tuple[float, float, float], ...]
+    edges: tuple[tuple[float, float, float], ...] | Edges
     length: float | str
     gap: float | str | None = None
     flip: bool = False
@@ -184,6 +187,8 @@ class SheetHemCommand(Command):
         """Emit native hem and preserve omitted defaults."""
         if self.body is None:
             raise ValueError("Missing hem target.")
+        if isinstance(self.edges, Edges):
+            raise ValueError("Native sheet edge selection has not been bound.")
         params: dict[str, object] = {
             "body": self.body,
             "edges": [list(point) for point in self.edges],

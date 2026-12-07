@@ -56,6 +56,7 @@ def test_layer_dependencies() -> None:
         "backend/solidcraft/commands/sheet_metal.py": {
             "dataclasses",
             "cbpf.backend.solidcraft.commands.command",
+            "cbpf.shared.geometry",
         },
         "backend/solidcraft/translators/sheet_metal.py": {
             "cbpf.shared.diagnostics",
@@ -1565,6 +1566,8 @@ def test_layer_dependencies() -> None:
             "__future__",
             "cbpf.backend.solidcraft.commands",
             "cbpf.backend.solidcraft.commands.edge_modifier",
+            "cbpf.backend.solidcraft.commands.sheet_metal",
+            "cbpf.shared.geometry",
             "cbpf.backend.solidcraft.commands.shell",
             "cbpf.backend.solidcraft.edges",
             "cbpf.backend.solidcraft.executors.context",
