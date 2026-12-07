@@ -1,15 +1,12 @@
-# Step0117 — Native host path policy and backend audit
+# Step0118 — Native backend simplification and workaround removal
 
-Change 0277, #611 and #597. S116 source 7d4ecf50, accepted snapshot
-516e7a0a and permanent qualification 47802869980. SolidCraft 0.57.0
-and the S115 font scope remain unchanged. Production SCPF reference
-538faa7e999b5b40c111d1a7c105bbceb15c7ce5; all authoring behavior,
-geometry, ownership, parameter edit and configuration semantics are
-preserved. Native host configuration explicitly owns directory grants;
-the connector only composes trusted startup arguments. Direct native
-Python hosts using the old implicit environment opt-in must migrate
-to explicit connector configuration; the standalone CLI retains host
-environment compatibility. Embedded execution does not read it.
-Broader backend audit and native workaround removal (#597) remain
-independent; sheet-metal semantic selection (#595) is deferred.
-No new model API or neutral IR changes.
+Change 0280, #618 and #597. Accepted S117 source 230e01352ee5bb603ff06154f0e02edd60b2a18f,
+permanent run 47827977257 and snapshot ff4778db. SolidCraft 0.57.0
+and explicit native host policy remain unchanged. Production SCPF parity
+pin 538faa7e999b5b40c111d1a7c105bbceb15c7ce5. Preserve public authoring,
+IR, ownership, configuration, geometry and saved parameter-edit contracts;
+no API extensions or breaking changes. Replace proven redundant native
+observations only; preserve exact identity and transition validation.
+Integrate #616 exact test-track payload; independent regression evidence
+remains mandatory. Broader native face fillets and topology reductions
+require equivalence evidence; sheet-metal semantic selection #595 deferred.
