@@ -1,0 +1,382 @@
+[
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "method": "initialize",
+      "params": {
+        "protocolVersion": "2025-06-18",
+        "capabilities": {},
+        "clientInfo": {
+          "name": "forge-dev",
+          "version": "0.1.0"
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 1,
+      "jsonrpc": "2.0",
+      "result": {
+        "capabilities": {
+          "completions": {},
+          "prompts": {
+            "listChanged": false
+          },
+          "resources": {
+            "listChanged": true,
+            "subscribe": true
+          },
+          "tools": {
+            "listChanged": false
+          }
+        },
+        "instructions": "SolidCraft is an independent parametric 3D CAD app, and these tools drive it: when its window is open the user watches the model appear, otherwise a headless session builds it. When asked to design or build a part, do it with these tools straight away. Units are millimetres and degrees in expressions, Z is up.\n\nStart: for anything beyond one primitive, call `skill_reference {\"skill\":\"solidcraft-modeling\"}` first (command shapes, ids, plane axes, worked examples and the known traps of this version; `file: \"SKILL.md\"` has the workflow). Then `inspect_design {\"measure\":false,\"sketches\":false}` to see what is already there.\n\nPlan: work the numbers out first (the parameters, the expected volume and bounding box after each stage, the world point you will use for each edge or face pick). Then build in a few `batch` calls (all-or-nothing; the reply names the failing step; `save`, `measure` and `set_parameter` can be steps). Use `verbose: false`. Name every feature. `find_commands {\"query\": words}` gives the matching command ids with their parameters; `call_command {\"id\", \"params\"}` runs one, checked against its schema first.\n\nRoutes: a plate, block, boss, standoff or hole is cheapest as a primitive with expression fields (`solid.box`, `solid.cylinder`, `solid.hole`, `solid.fillet`, `solid.shell`, patterns and mirror), no sketch. Sketch when the profile is not a box or a circle. Fillet outside edges before shelling, build inside features after the shell, then the holes and cuts through walls. Give a blind hole or a hole through one wall of a hollow part its depth.\n\nParametric: a size or position that must follow a parameter is an expression in a feature field (`\"L/2 - 10\"`), a sketch dimension to `\"origin\"` or an edge, or a pattern spacing; a plain number never follows a parameter. Every sketch must end at dof 0 (`sketch.solve` reports it). A pick (`edges: [[x,y,z]]`, `faces: [[x,y,z]]`) is a number that snaps to the nearest edge or face and follows it when parameters change.\n\nVerify: `measure {}` after each stage and compare volume and bbox with your numbers; `ok: true` alone proves nothing: a cut that leaves the volume unchanged has missed, a join that adds a body did not touch. Positions of holes and bosses come from `body_topology` (cylinder origin, axis and radius), not from the volume or the centre of mass of a symmetric part. To check that the design follows its parameters, change them in one `batch` with `coalesce_parameters: true` (one rebuild), `measure`, then set them back the same way before saving.\n\nFix, don't rebuild: a wrong number in a feature is changed with `timeline.edit` or `parameters.change` on its input (`parameters.list {\"filter\":\"feature\"}` names them); `edit.checkpoint` and `edit.restore_checkpoint` go back exactly.\n\nThe user's current selection comes with every reply; when they say 'this', 'these' or 'the selected', use it.\n\nA call whose error starts `still running:` was not cancelled: don't send it again; `pending` waits for its result.\n\nThese are the core tools: every other SolidCraft action is a command, found with `find_commands` and run with `call_command` or as a `batch` step. Backend: headless in-process SolidCraft session.",
+        "protocolVersion": "2025-06-18",
+        "serverInfo": {
+          "name": "solidcraft",
+          "title": "SolidCraft",
+          "version": "0.57.0"
+        }
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "method": "notifications/initialized"
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 2,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "doc.open",
+          "params": {
+            "path": "/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0121/native-workers/worker-3/examples/extrusion_hole_signed_caps/model.sc"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 2,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"errors\": 0,\n  \"features\": 9,\n  \"name\": \"model\",\n  \"path\": \"/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0121/native-workers/worker-3/examples/extrusion_hole_signed_caps/model.sc\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 3,
+      "method": "tools/call",
+      "params": {
+        "name": "measure",
+        "arguments": {
+          "summary": true
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 3,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    {\n      \"bbox\": {\n        \"max\": [\n          60.0,\n          60.00000000000001,\n          1.1370337639454605e-16\n        ],\n        \"min\": [\n          -7.105427357601002e-15,\n          0.0,\n          -5.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 7,\n      \"name\": \"Upper\",\n      \"volume_mm3\": 8810.849942315115\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          60.0,\n          60.00000000000001,\n          5.0\n        ],\n        \"min\": [\n          -7.105427357601002e-15,\n          0.0,\n          -1.6651411928006472e-16\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Lower\",\n      \"volume_mm3\": 8230.3097998705\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          22.0,\n          28.0,\n          23.0\n        ],\n        \"min\": [\n          10.0,\n          16.0,\n          17.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Neighbor\",\n      \"volume_mm3\": 864.0\n    }\n  ],\n  \"body_count\": 3,\n  \"total\": {\n    \"volume_mm3\": 17905.159742185613\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 4,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "model.faces",
+          "params": {
+            "body": "Upper"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 4,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"body\": \"Upper\",\n  \"faces\": [\n    {\n      \"area\": 88.8576587631673,\n      \"centroid\": [\n        15.999944636468957,\n        22.00001076810055,\n        -3.8801439066585934\n      ],\n      \"cone\": {\n        \"apex\": [\n          16.0,\n          22.0,\n          0.25000000000000266\n        ],\n        \"axis\": [\n          -0.0,\n          -0.0,\n          -1.0\n        ],\n        \"half_angle_deg\": 44.999999999999986\n      },\n      \"exact\": true,\n      \"index\": 0,\n      \"name\": \"F4:csink:side:0\",\n      \"plane_normal\": null,\n      \"point\": [\n        12.935247650258333,\n        18.165663726947948,\n        -4.658649673799278\n      ],\n      \"surface_type\": \"cone\"\n    },\n    {\n      \"area\": 1713.409852485432,\n      \"centroid\": [\n        20.19671212436889,\n        19.901643937815557,\n        -5.000000000000001\n      ],\n      \"exact\": true,\n      \"index\": 1,\n      \"name\": \"F2:bottom\",\n      \"plane_normal\": [\n        0.0,\n        0.0,\n        -1.0\n      ],\n      \"point\": [\n        19.687180905510548,\n        7.888230730033129,\n        -5.0\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 300.0,\n      \"centroid\": [\n        30.0,\n        0.0,\n        -2.5\n      ],\n      \"exact\": true,\n      \"index\": 2,\n      \"name\": \"F2:side:l1\",\n      \"plane_normal\": [\n        0.0,\n        -1.0,\n        0.0\n      ],\n      \"point\": [\n        2.396013553019261,\n        0.0,\n        -2.6039864469807386\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 1776.2417055572262,\n      \"centroid\": [\n        20.05211351087097,\n        19.973943244564516,\n        -6.136440471993687e-18\n      ],\n      \"exact\": true,\n      \"index\": 3,\n      \"name\": \"F2:start\",\n      \"plane_normal\": [\n        -7.864273074409283e-18,\n        -9.31317017509211e-34,\n        1.0\n      ],\n      \"point\": [\n        19.327389220803042,\n        8.770303291994285,\n        0.0\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 43.1968989868596,\n      \"centroid\": [\n        16.000066526178074,\n        22.00009896215765,\n        -1.2500059500522038\n      ],\n      \"cylinder\": {\n        \"axis\": [\n          -4.1346682325289504e-17,\n          0.0,\n          -1.0\n        ],\n        \"origin\": [\n          16.000000000000007,\n          22.0,\n          166.00000000000003\n        ],\n        \"radius\": 2.7499999999999982\n      },\n      \"exact\": true,\n      \"index\": 4,\n      \"name\": \"F4:bore:side:0\",\n      \"plane_normal\": null,\n      \"point\": [\n        14.288540174828272,\n        19.847465385452967,\n        -0.25182357566231417\n      ],\n      \"surface_type\": \"cylinder\"\n    },\n    {\n      \"area\": 300.0,\n      \"centroid\": [\n        -3.552713678800501e-15,\n        30.000000000000007,\n        -2.5\n      ],\n      \"exact\": true,\n      \"index\": 5,\n      \"name\": \"F2:side:l3\",\n      \"plane_normal\": [\n        -1.0,\n        -1.1842378929335e-16,\n        -0.0\n      ],\n      \"point\": [\n        0.0,\n        57.60398644698075,\n        -2.3960135530192614\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 424.2640687119288,\n      \"centroid\": [\n        29.999999999999996,\n        30.000000000000007,\n        -2.5\n      ],\n      \"exact\": true,\n      \"index\": 6,\n      \"name\": \"F2:side:l2\",\n      \"plane_normal\": [\n        0.7071067811865476,\n        0.7071067811865476,\n        0.0\n      ],\n      \"point\": [\n        58.2842712474619,\n        1.7157287525381066,\n        -2.5735931288071483\n      ],\n      \"surface_type\": \"plane\"\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 5,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "model.faces",
+          "params": {
+            "body": "Lower"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 5,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"body\": \"Lower\",\n  \"faces\": [\n    {\n      \"area\": 424.2640687119288,\n      \"centroid\": [\n        29.999999999999996,\n        30.000000000000007,\n        2.5\n      ],\n      \"exact\": true,\n      \"index\": 0,\n      \"name\": \"F6:side:l2\",\n      \"plane_normal\": [\n        0.7071067811865476,\n        0.7071067811865476,\n        0.0\n      ],\n      \"point\": [\n        58.2842712474619,\n        1.7157287525381066,\n        2.4264068711928513\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 1646.0619599740994,\n      \"centroid\": [\n        20.36361870601246,\n        19.818190646993767,\n        4.999999999999999\n      ],\n      \"exact\": true,\n      \"index\": 1,\n      \"name\": \"F6:top\",\n      \"plane_normal\": [\n        0.0,\n        0.0,\n        1.0\n      ],\n      \"point\": [\n        20.293539985437334,\n        7.301370650001035,\n        5.0\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 300.0,\n      \"centroid\": [\n        30.0,\n        0.0,\n        2.5\n      ],\n      \"exact\": true,\n      \"index\": 2,\n      \"name\": \"F6:side:l1\",\n      \"plane_normal\": [\n        0.0,\n        -1.0,\n        0.0\n      ],\n      \"point\": [\n        2.396013553019261,\n        0.0,\n        2.396013553019261\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 1646.0619599741008,\n      \"centroid\": [\n        20.363618706012463,\n        19.818190646993774,\n        1.001201861105629e-17\n      ],\n      \"exact\": true,\n      \"index\": 3,\n      \"name\": \"F6:start\",\n      \"plane_normal\": [\n        -1.2933466843415302e-17,\n        -1.4442024268042544e-33,\n        -1.0\n      ],\n      \"point\": [\n        20.293539985437334,\n        7.301370650001035,\n        0.0\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 300.0,\n      \"centroid\": [\n        -3.552713678800501e-15,\n        30.000000000000007,\n        2.5\n      ],\n      \"exact\": true,\n      \"index\": 4,\n      \"name\": \"F6:side:l3\",\n      \"plane_normal\": [\n        -1.0,\n        -1.1842378929335e-16,\n        -0.0\n      ],\n      \"point\": [\n        0.0,\n        57.60398644698075,\n        2.603986446980739\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 219.91148575128568,\n      \"centroid\": [\n        16.000000000000004,\n        22.000000000000004,\n        2.499999999999999\n      ],\n      \"cylinder\": {\n        \"axis\": [\n          -1.3685648516439859e-17,\n          1.9456597500829274e-17,\n          1.0\n        ],\n        \"origin\": [\n          16.000000000000007,\n          22.0,\n          -166.00000000000003\n        ],\n        \"radius\": 7.0\n      },\n      \"exact\": true,\n      \"index\": 5,\n      \"name\": \"F8:bore:side:0\",\n      \"plane_normal\": null,\n      \"point\": [\n        22.993974468805014,\n        21.709618992178065,\n        1.9720227743953558\n      ],\n      \"surface_type\": \"cylinder\"\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 6,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.change",
+          "params": {
+            "name": "gusset_mm",
+            "expression": 6
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 6,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"display_value\": 6.0,\n  \"errors\": [],\n  \"expression\": \"6\",\n  \"name\": \"gusset_mm\",\n  \"recomputed\": 6,\n  \"restored\": 2,\n  \"value\": 6.0\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 7,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.change",
+          "params": {
+            "name": "hole_x_mm",
+            "expression": 18
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 7,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"display_value\": 18.0,\n  \"errors\": [],\n  \"expression\": \"18\",\n  \"name\": \"hole_x_mm\",\n  \"recomputed\": 4,\n  \"restored\": 3,\n  \"value\": 18.0\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 8,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.change",
+          "params": {
+            "name": "hole_y_mm",
+            "expression": 21
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 8,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"display_value\": 21.0,\n  \"errors\": [],\n  \"expression\": \"21\",\n  \"name\": \"hole_y_mm\",\n  \"recomputed\": 4,\n  \"restored\": 3,\n  \"value\": 21.0\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 9,
+      "method": "tools/call",
+      "params": {
+        "name": "measure",
+        "arguments": {
+          "summary": true
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 9,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    {\n      \"bbox\": {\n        \"max\": [\n          60.0,\n          60.00000000000001,\n          8.954160059528568e-16\n        ],\n        \"min\": [\n          -7.105427357601002e-15,\n          0.0,\n          -6.000000000000007\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 7,\n      \"name\": \"Upper\",\n      \"volume_mm3\": 10587.091647872341\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          60.0,\n          60.00000000000001,\n          6.000000000000001\n        ],\n        \"min\": [\n          -7.105427357601002e-15,\n          0.0,\n          -9.036293223784868e-16\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Lower\",\n      \"volume_mm3\": 9876.3717598446\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          22.0,\n          28.0,\n          23.0\n        ],\n        \"min\": [\n          10.0,\n          16.0,\n          17.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Neighbor\",\n      \"volume_mm3\": 864.0\n    }\n  ],\n  \"body_count\": 3,\n  \"total\": {\n    \"volume_mm3\": 21327.46340771694\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 10,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "model.faces",
+          "params": {
+            "body": "Upper"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 10,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"body\": \"Upper\",\n  \"faces\": [\n    {\n      \"area\": 88.85765876316734,\n      \"centroid\": [\n        17.999944636468953,\n        21.000010768100566,\n        -4.880143906658605\n      ],\n      \"cone\": {\n        \"apex\": [\n          18.000000000000004,\n          21.0,\n          -0.7499999999999938\n        ],\n        \"axis\": [\n          -1.2802571815497302e-15,\n          -8.66359466909391e-31,\n          -1.0\n        ],\n        \"half_angle_deg\": 44.999999999999964\n      },\n      \"exact\": true,\n      \"index\": 0,\n      \"name\": \"F4:csink:side:0\",\n      \"plane_normal\": null,\n      \"point\": [\n        14.935247650258336,\n        17.16566372694794,\n        -5.658649673799276\n      ],\n      \"surface_type\": \"cone\"\n    },\n    {\n      \"area\": 1713.409852485432,\n      \"centroid\": [\n        20.098356062184447,\n        19.95082196890778,\n        -6.000000000000001\n      ],\n      \"exact\": true,\n      \"index\": 1,\n      \"name\": \"F2:bottom\",\n      \"plane_normal\": [\n        3.925540935304098e-16,\n        3.925540935304098e-16,\n        -1.0\n      ],\n      \"point\": [\n        21.223054165476874,\n        7.507366349047835,\n        -6.0\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 360.0,\n      \"centroid\": [\n        30.0,\n        0.0,\n        -3.0\n      ],\n      \"exact\": true,\n      \"index\": 2,\n      \"name\": \"F2:side:l1\",\n      \"plane_normal\": [\n        0.0,\n        -1.0,\n        0.0\n      ],\n      \"point\": [\n        2.8503731366373293,\n        0.0,\n        -3.1496268633626707\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 1776.2417055572264,\n      \"centroid\": [\n        20.02605675543548,\n        19.986971622282258,\n        -1.376274035194853e-17\n      ],\n      \"exact\": true,\n      \"index\": 3,\n      \"name\": \"F2:start\",\n      \"plane_normal\": [\n        1.4329628344507646e-17,\n        1.6969688877219896e-33,\n        1.0\n      ],\n      \"point\": [\n        20.77099698062073,\n        8.419321781416969,\n        0.0\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 60.47565858160393,\n      \"centroid\": [\n        18.000066532315078,\n        21.000098973012715,\n        -1.750008568763981\n      ],\n      \"cylinder\": {\n        \"axis\": [\n          -4.13154260436022e-17,\n          -3.2297397080004535e-16,\n          -1.0\n        ],\n        \"origin\": [\n          18.000000000000007,\n          21.0,\n          165.12936254509393\n        ],\n        \"radius\": 2.75\n      },\n      \"exact\": true,\n      \"index\": 4,\n      \"name\": \"F4:bore:side:0\",\n      \"plane_normal\": null,\n      \"point\": [\n        16.282197520844246,\n        18.85252365726498,\n        -0.2606242155155769\n      ],\n      \"surface_type\": \"cylinder\"\n    },\n    {\n      \"area\": 360.0,\n      \"centroid\": [\n        -3.552713678800501e-15,\n        30.000000000000007,\n        -3.0\n      ],\n      \"exact\": true,\n      \"index\": 5,\n      \"name\": \"F2:side:l3\",\n      \"plane_normal\": [\n        -1.0,\n        -1.1842378929335e-16,\n        -0.0\n      ],\n      \"point\": [\n        0.0,\n        57.14962686336267,\n        -2.8503731366373293\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 509.1168824543147,\n      \"centroid\": [\n        30.000000000000004,\n        30.00000000000001,\n        -3.0000000000000004\n      ],\n      \"exact\": true,\n      \"index\": 6,\n      \"name\": \"F2:side:l2\",\n      \"plane_normal\": [\n        0.7071067811865476,\n        0.7071067811865476,\n        0.0\n      ],\n      \"point\": [\n        57.95358614008549,\n        2.046413859914513,\n        -3.105933765080624\n      ],\n      \"surface_type\": \"plane\"\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 11,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "model.faces",
+          "params": {
+            "body": "Lower"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 11,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"body\": \"Lower\",\n  \"faces\": [\n    {\n      \"area\": 509.1168824543147,\n      \"centroid\": [\n        30.000000000000004,\n        30.00000000000001,\n        3.0000000000000004\n      ],\n      \"exact\": true,\n      \"index\": 0,\n      \"name\": \"F6:side:l2\",\n      \"plane_normal\": [\n        0.7071067811865476,\n        0.7071067811865476,\n        0.0\n      ],\n      \"point\": [\n        57.95358614008549,\n        2.046413859914513,\n        2.894066234919376\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 1646.061959974099,\n      \"centroid\": [\n        20.18180935300623,\n        19.90909532349689,\n        6.000000000000002\n      ],\n      \"exact\": true,\n      \"index\": 1,\n      \"name\": \"F6:top\",\n      \"plane_normal\": [\n        0.0,\n        0.0,\n        1.0\n      ],\n      \"point\": [\n        20.72188461461797,\n        6.705037108922321,\n        6.0\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 360.0,\n      \"centroid\": [\n        30.0,\n        0.0,\n        3.0\n      ],\n      \"exact\": true,\n      \"index\": 2,\n      \"name\": \"F6:side:l1\",\n      \"plane_normal\": [\n        0.0,\n        -1.0,\n        0.0\n      ],\n      \"point\": [\n        2.8503731366373293,\n        0.0,\n        2.8503731366373293\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 1646.0619599741008,\n      \"centroid\": [\n        20.181809353006226,\n        19.90909532349688,\n        6.600047230293489e-17\n      ],\n      \"exact\": true,\n      \"index\": 3,\n      \"name\": \"F6:start\",\n      \"plane_normal\": [\n        4.5964828847123986e-17,\n        5.443329206296707e-33,\n        -1.0\n      ],\n      \"point\": [\n        20.72188461461797,\n        6.705037108922321,\n        0.0\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 360.0,\n      \"centroid\": [\n        -3.552713678800501e-15,\n        30.000000000000007,\n        3.0\n      ],\n      \"exact\": true,\n      \"index\": 4,\n      \"name\": \"F6:side:l3\",\n      \"plane_normal\": [\n        -1.0,\n        -1.1842378929335e-16,\n        -0.0\n      ],\n      \"point\": [\n        0.0,\n        57.14962686336267,\n        3.1496268633626707\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 263.89378290154275,\n      \"centroid\": [\n        18.000000000000025,\n        21.00000000000001,\n        3.0000000000000004\n      ],\n      \"cylinder\": {\n        \"axis\": [\n          9.010526608820294e-17,\n          9.244048967073926e-17,\n          1.0\n        ],\n        \"origin\": [\n          18.000000000000007,\n          21.0,\n          -165.12936254509393\n        ],\n        \"radius\": 7.000000000000001\n      },\n      \"exact\": true,\n      \"index\": 5,\n      \"name\": \"F8:bore:side:0\",\n      \"plane_normal\": null,\n      \"point\": [\n        11.00728325541882,\n        21.31923741957001,\n        3.5567263816706713\n      ],\n      \"surface_type\": \"cylinder\"\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 12,
+      "method": "tools/call",
+      "params": {
+        "name": "save",
+        "arguments": {
+          "path": "/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0121/native-workers/worker-3/examples/extrusion_hole_signed_caps/edited.sc",
+          "overwrite": true
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 12,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bytes\": 51857,\n  \"name\": \"edited\",\n  \"path\": \"/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0121/native-workers/worker-3/examples/extrusion_hole_signed_caps/edited.sc\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  }
+]
