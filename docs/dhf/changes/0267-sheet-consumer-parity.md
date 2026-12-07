@@ -91,3 +91,15 @@ separately qualified #601 test migration payload at 3c1d87e3
 changes from that payload. Requalify the combined source before
 acceptance; do not close the test-track PR until combined evidence
 has been checked. Actual consumer witnesses remain required.
+
+## Accepted S116 — 2026-12-07
+
+Final ready qualification 47802119959 passed at faa58cb3; governed
+squash #606 accepted at a0ad4a9671e7a16ed09b910b6077c0315fe8f391. Permanent primary
+47802869980 passed and published evidence 6679dab108674d6f9d8dcdcf4aab2ac23f398cee.
+Immutable snapshot/step0116 516e7a0a8566bd3cfc1756946e321bea00ebd79c has the exact source tree.
+The maintainer clarified that actual consumer rail/MFT/Latch qualification
+follows accepted dev and is not a library pre-merge gate. This supersedes
+earlier candidate-pin suggestions and scope wording. The actual catalog
+models remain independent; do not rewrite the accepted S116 snapshot.
+See the [completion review](../history/reviews/step0116-sheet-consumer-parity.md).
