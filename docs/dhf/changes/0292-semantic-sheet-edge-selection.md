@@ -189,3 +189,11 @@ source regression; no product modification in this commit. Native topology
 and named-selector contracts remain unqualified. The fixture retains the
 actual catalog model blob 23072f33efa876038f56d6cb2ad0562550e3b611; only the semantic test
 variant changes the three selector arguments and adds imports.
+
+## S122 execution checkpoints
+
+- 17:30:47 UTC: draft #635 created with source regression before product fix.
+- 47879670712 failed at formatter, before integration and without CAD;
+  applied the exact two formatter hunks in the regression. Local Ruff and
+  mypy are not installed; attempted local Ruff install found no available
+  distribution. This was avoidable formatting churn, not the intended red.
