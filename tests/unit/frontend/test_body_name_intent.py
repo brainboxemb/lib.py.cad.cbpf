@@ -32,7 +32,7 @@ def test_name_propagation():
 def test_copy_and_rename_root_semantics():
     """Given: A named body in an active root collection.
     When: Copy the body and rename the copy.
-    Then: Copy and rename IR preserve source identity and replace only the intended root.
+    Then: Copy and rename IR preserve source identity and the intended roots.
     """
     with collect_roots() as roots:
         source = Box(10, 20, 30, name="Left")
