@@ -109,11 +109,18 @@ class ConfigurationIR:
                 or switch.feature.feature_suppressed
                 or type(switch.below) not in (int, float)
                 or not math.isfinite(switch.below)
-                or switch.parameter.expression.value < switch.below
+                or (
+                    switch.parameter.expression.value < switch.below
+                    and not is_optional_sheet_cut(switch.feature)
+                )
                 or len(self.columns) != 2
                 or self.columns[0] is not switch.parameter
                 or self.columns[1] is not switch.feature
-                or self.rows[0][1] != (switch.parameter.expression.value, False)
+                or self.rows[0][1]
+                != (
+                    switch.parameter.expression.value,
+                    switch.parameter.expression.value < switch.below,
+                )
             ):
                 raise invalid_configuration("Expected an active nominal cut and input.")
 

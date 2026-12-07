@@ -61,6 +61,7 @@ from cbpf.backend.solidcraft.commands.sketch_pattern import (
 from cbpf.backend.solidcraft.configuration import (
     ConfigurationCommand,
     apply_configuration,
+    record_suppressed_extrusion,
 )
 from cbpf.backend.solidcraft.connector import Connector, SolidCraftConnector
 from cbpf.backend.solidcraft.drawing import (
@@ -1375,8 +1376,17 @@ class SolidCraftBackend(Backend):
                         },
                     )
                 )
-            self._last_commands += (command,)
-            response = self._payload(session.call("execute", command.to_dict()))
+            suppressed_transition = None
+            if step.initially_suppressed:
+                if not step.sheet_receiver or not isinstance(command, ExtrudeCommand):
+                    raise self._invalid("Expected an optional direct sheet cut.")
+                name = self._physical_feature_name(f"CBPF Optional Cut {command.sketch}")
+                response, suppressed_transition = record_suppressed_extrusion(
+                    command, name, self._configuration_call, self.measure
+                )
+            else:
+                self._last_commands += (command,)
+                response = self._payload(session.call("execute", command.to_dict()))
             shell_observation: tuple[int, ShellFaceNames] | None = None
             generated_observation: frozenset[str] | None = None
             named_binding: tuple[int, str] | None = None
@@ -1461,7 +1471,7 @@ class SolidCraftBackend(Backend):
             ):
                 # Removal may rebuild only the immediately preceding mirror.
                 dependent = execution.operand(index - 1)
-            transition = validate_transition(
+            transition = suppressed_transition or validate_transition(
                 command,
                 response,
                 target=target,

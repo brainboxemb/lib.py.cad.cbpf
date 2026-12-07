@@ -1353,15 +1353,16 @@ def _verify_grouped_sheet_bodies(backend, query, owner, copy, rules, thickness):
         assert len(flat["bends"]) == bends
 
 
+@pytest.mark.parametrize("initial", [120, 50])
 def test_adapter_optional_cut_before_fold_in_linked_component(
-    native_case, native_session, native_query
+    initial, native_case, native_session, native_query
 ):
     """Given: A mandatory and optional patterned flat cut before a native fold.
     When: Compile one automatic switch, save absent, reopen and vary depth.
     Then: Both linked occurrences and exact native cut identity remain valid.
     """
-    output, command = native_case("optional_cut_before_fold_in_linked_component")
-    depth = ParameterIR("depth_mm", LiteralIR(120), "mm")
+    output, command = native_case(f"optional_cut_before_fold_{initial}")
+    depth = ParameterIR("depth_mm", LiteralIR(initial), "mm")
     required = SketchIR(
         "Required",
         Plane.XY,
@@ -1411,7 +1412,7 @@ def test_adapter_optional_cut_before_fold_in_linked_component(
     configuration = ConfigurationIR(
         "Default",
         (depth, switched),
-        (("Default", (120, False)),),
+        (("Default", (initial, initial < 100)),),
         switches=(SuppressionSwitchIR(switched, depth, 100),),
     )
     model = ModelIR((assembly,), configuration=configuration)
@@ -1428,12 +1429,24 @@ def test_adapter_optional_cut_before_fold_in_linked_component(
             if "suppress" in row["target"]
         ]
         assert identity in executed.created_features
-        _verify_linked_optional_cut(backend, query, owner, copy, identity, 120)
-        edit = query(
-            backend, "parameters.change", {"name": "depth_mm", "expression": 50}
-        )
-        assert edit["errors"] == []
-        _verify_linked_optional_cut(backend, query, owner, copy, identity, 50)
+        _verify_linked_optional_cut(backend, query, owner, copy, identity, initial)
+        inserted = [
+            c.to_dict()["params"]
+            for c in backend.last_commands
+            if c.to_dict()["command"] == "timeline.add"
+        ]
+        if initial < 100:
+            (entry,) = inserted
+            assert entry["feature"]["suppressed"] is True
+            assert entry["feature"]["targets"] == list(owner.bodies)
+        else:
+            assert inserted == []
+        for value in (120, 50):
+            edit = query(
+                backend, "parameters.change", {"name": "depth_mm", "expression": value}
+            )
+            assert edit["errors"] == []
+            _verify_linked_optional_cut(backend, query, owner, copy, identity, value)
         backend.save(design)
     with native_session(output, command, "reopen-session.json") as backend:
         query(backend, "doc.open", {"path": str(design)})

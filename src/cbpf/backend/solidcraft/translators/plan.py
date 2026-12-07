@@ -68,6 +68,7 @@ class PlannedCommand:
     join_edges: tuple[JoinEdgePlan | None, ...] = ()
     sheet: SheetPlan | None = None
     sheet_receiver: bool = False
+    initially_suppressed: bool = False
     sheet_continuation_sketch: SketchIR | None = None
 
     def bind(self, results: list[str]) -> Command:

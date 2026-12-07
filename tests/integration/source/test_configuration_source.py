@@ -114,7 +114,8 @@ def test_configuration_cannot_be_silently_discarded_by_later_geometry():
     assert caught.value.code == "INVALID_CONFIGURATION"
 
 
-def test_sheet_switch_propagates_through_linked_component():
+@pytest.mark.parametrize("initial", [120, 50])
+def test_sheet_switch_propagates_through_linked_component(initial):
     """Given: A finished sheet with a pre-fold optional cut inside a component.
     When: Compile the linked component assembly with an automatic switch.
     Then: Preserve the exact cut path and one editable input on the document.
@@ -135,9 +136,13 @@ with Assembly("Fixture") as model:
         sheet.feature_suppress_when(tool, depth_mm, below=100)
     rail.copy(name="Linked").at(x=100)
 """
+    source = source.replace(
+        'Parameter("depth_mm", 120)', f'Parameter("depth_mm", {initial})'
+    )
     model = compile_model_source(source, "sheet_switch.py")
     assert [parameter.name for parameter in model.parameters] == ["depth_mm"]
     config = model.to_dict()["configuration"]
+    assert config["rows"]["Default"] == [initial, initial < 100]
     assert config["columns"] == ["parameter:depth_mm", "feature:@sheet:0/0/0:1"]
     assert config["switches"] == [
         {

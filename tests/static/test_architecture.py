@@ -1097,6 +1097,7 @@ def test_layer_dependencies() -> None:
             "cbpf.shared.diagnostics",
         },
         "frontend/configuration.py": {
+            "cbpf.ir.sheet_metal",
             "cbpf.ir.shape",
             "cbpf.ir.scalar",
             "cbpf.frontend.features.feature",
@@ -1105,6 +1106,9 @@ def test_layer_dependencies() -> None:
             "cbpf.ir.parameter",
         },
         "backend/solidcraft/configuration.py": {
+            "cbpf.backend",
+            "cbpf.backend.solidcraft.commands.extrude",
+            "cbpf.backend.solidcraft.results",
             "collections.abc",
             "dataclasses",
             "typing",

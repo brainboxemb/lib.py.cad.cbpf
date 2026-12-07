@@ -401,7 +401,14 @@ class ShapeTranslator:
                 feature_target=shape,
             )
         if copies.switch is not None and shape is copies.switch.feature:
-            commands[index] = replace(commands[index], feature_target=shape)
+            commands[index] = replace(
+                commands[index],
+                feature_target=shape,
+                initially_suppressed=(
+                    is_optional_sheet_cut(shape)
+                    and copies.switch.parameter.evaluate() < copies.switch.below
+                ),
+            )
         if key in copies.pattern_sources:
             indices = copies.applied_results.get(key, (index,))
             geometry = shape.geometry

@@ -13,6 +13,7 @@ from cbpf.ir.configuration import (
 from cbpf.ir.parameter import ParameterIR
 from cbpf.ir.scalar import LiteralIR
 from cbpf.ir.shape import ShapeIR
+from cbpf.ir.sheet_metal import is_optional_sheet_cut
 
 
 def configuration(
@@ -65,9 +66,14 @@ def suppression_configuration(
         declaration.expression, LiteralIR
     ):
         raise invalid_configuration("Expected an editable input for suppression.")
+    suppressed = (
+        is_optional_sheet_cut(target)
+        and type(below) in (int, float)
+        and declaration.expression.value < below
+    )
     return ConfigurationIR(
         "Default",
         (declaration, target),
-        (("Default", (declaration.expression.value, False)),),
+        (("Default", (declaration.expression.value, suppressed)),),
         switches=(SuppressionSwitchIR(target, declaration, below),),
     )
