@@ -276,11 +276,60 @@ equivalent replacement evidence and qualification. Use actual measured
 cost and savings to prioritize the inventory with test workstream #374
 and catalog #10. No blanket removal, no unsupported performance claim.
 
-Status: historical artifact/trace inventory and catalog measurements
-reviewed. Controlled comparative benchmark has not executed; native
-runtime is not available in the local editing session. S123 remains
-blocked on S122 accepted archive. This is diagnostic work approved for
-S123, not a completed benchmark.
+### Supplementary controlled local benchmark — 2026-12-07
+
+Executed on the same local Python 3.13 / CadQuery 2.8 / OCCT environment,
+five warm repetitions per method with alternating ordering, first projection
+recorded separately. Two plates: 120 x 60 x 3 mm with 12 holes and
+120 x 110 x 3 mm with 100 holes, radius 2.5 mm. Candidate Boolean-cut
+solid; independent circular-wire profile extrusion exported/imported as
+the reference. Common-volume Boolean comparison is **not** SolidCraft
+inspect.compare. Actual top mask comes from projected B-rep tessellation,
+not a SolidCraft GPU screenshot. These are exploratory local measurements,
+not native qualification or a speed claim for SolidCraft.
+
+| Median operation (ms) | 12 holes | 100 holes |
+| --- | ---: | ---: |
+| Bounds and volume | 1.05 | 7.24 |
+| Cylinder/plane topology observations | 0.96 | 2.89 |
+| Actual mesh projection, warm | 38.13 | 276.93 |
+| Actual mesh projection, first (single observation) | 246.32 | 2940.39 |
+| Independent expected mask construction | 0.30 | 0.46 |
+| Build expected raster boundary band and compare | 145.61 | 150.65 |
+| Compare using already prepared boundary band | 1.15 | 0.80 |
+| STEP export | 4.88 | 29.33 |
+| STEP import | 12.49 | 86.65 |
+| 3D common-volume Boolean comparison to reference | 24.11 | 250.97 |
+
+STEP size 59,706 / 394,351 bytes. Cached boundary preparation itself
+cost 156.79 / 159.78 ms median. No geometry rebuild is included in
+operation times. The independent profile and candidate also agreed after
+STEP round trip. All positive witnesses passed.
+
+| Deliberate error | Bounds/volume | Cylinder centres and face counts | Top mask | 3D Boolean |
+| --- | --- | --- | --- | --- |
+| Shift one hole 3 mm (same bounds/volume) | Miss | Detect | Detect | Detect |
+| Width +1 mm | Detect | Miss | Detect | Detect |
+| Thickness +1 mm | Detect | Miss | Miss | Detect |
+
+The top mask uses 1400 x 1200 pixels at 0.1 mm/pixel. First 12-hole
+run with one-pixel tolerance failed on the correct raster (180 extra
+boundary pixels); a documented two-pixel raster boundary band accounts
+for both integer rasterizations and mesh approximation. This is a coarse
+visual verification bound (~0.2 mm), **not equivalent to 0.05 mm exact
+geometry tolerance**. Shifted-hole image has 1,190 missing and 1,179
+extra pixels outside the band for both plates. A top mask cannot
+detect thickness. Direct dimensions + analytic topology are both
+cheaper and more precise here. An already available screenshot with a
+fixed camera can be valuable because the incremental comparison is
+sub-millisecond to ~1 ms; obtaining the raster can dominate the cost.
+Never infer SolidCraft rendering time from local mesh projection.
+
+Status: actual local controlled supplementary benchmark completed;
+native SolidCraft phase still required. S122 merged by policy at
+5964128d; permanent qualification 47904612416 must finish and archive
+must be verified before S123 product implementation. No inherited
+checks have been removed or changed.
 
 ## Execution and acceptance
 
