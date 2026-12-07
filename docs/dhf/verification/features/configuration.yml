@@ -191,8 +191,9 @@ verifications:
   - id: VER-CONFIG-SC-INDEPENDENT-SHEET-SWITCHES
     verifies: [SPEC-CONFIG-SHEET-INDEPENDENT-SWITCHES, BKS-SC-CONFIG-INDEPENDENT-SHEET-SWITCHES]
     owner: integration.backend.solidcraft
-    method: Build independent dynamic and fixed folded definitions with a linked occurrence, edit each dynamic input, save and reopen.
+    method: Build mixed and fixed-only folded definitions with a linked occurrence, edit each dynamic input, save and reopen.
     criteria:
       - Two editable drivers yield four rules and distinct observed feature targets; fixed definitions yield no rules.
-      - Independent edits preserve unaffected feature state and exact linked ownership.
+      - Independent edits including equality preserve unaffected feature state and exact linked ownership.
+      - Fixed-only native construction emits no table, rule or parameter declaration and retains the exact fixed cut states after reopen.
       - Closed-body bounds and analytic volume, physical openings and flat bend dimensions agree before and after reopen.

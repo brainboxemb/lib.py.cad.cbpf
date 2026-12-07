@@ -1502,21 +1502,23 @@ def _verify_linked_optional_cut(backend, query, owner, copy, identity, depth):
     assert all(c["radius"] == pytest.approx(2) for c in circles)
 
 
+@pytest.mark.parametrize("fixed_only", [False, True])
 @pytest.mark.verifies(
     "VER-CONFIG-SC-INDEPENDENT-SHEET-SWITCHES",
     id="TEST-CONFIG-SC-INDEPENDENT-SHEET-SWITCHES",
 )
 def test_adapter_independent_sheet_switches_saved_edits(
-    native_case, native_session, native_query
+    fixed_only, native_case, native_session, native_query
 ):
-    """Given: Independent editable and fixed sheet cuts and a linked copy.
-    When: Edit each editable driver independently, save and reopen the model.
-    Then: Only its own definition switches; native folds and cut identities persist.
+    """Given: Independent fixed or editable sheet cuts and a linked copy.
+    When: Edit available drivers independently, save and reopen the model.
+    Then: Exact cut identities and folds persist without artificial parameters.
     """
-    output, command = native_case("independent_sheet_switches")
+    output, command = native_case(f"independent_sheet_switches_{fixed_only}")
     long = ParameterIR("long_mm", LiteralIR(120), "mm")
     short = ParameterIR("short_mm", LiteralIR(50), "mm")
-    drivers = (long, short, 50, 120)
+    drivers = (100, 50, 50, 120) if fixed_only else (long, short, 50, 120)
+    initial_a = 100 if fixed_only else 120
     definitions = []
     switches = []
     for index, depth in enumerate(drivers):
@@ -1555,10 +1557,9 @@ def test_adapter_independent_sheet_switches_saved_edits(
     model = ModelIR(
         (assembly,), configuration=ConfigurationIR.automatic(tuple(switches))
     )
-    assert {parameter.name for parameter in model.parameters} == {
-        "long_mm",
-        "short_mm",
-    }
+    assert {parameter.name for parameter in model.parameters} == (
+        set() if fixed_only else {"long_mm", "short_mm"}
+    )
     query = native_query
     path = output / "independent.sc"
     with native_session(output, command) as backend:
@@ -1566,16 +1567,33 @@ def test_adapter_independent_sheet_switches_saved_edits(
         owners = [item for item in executed.created_components if item.bodies]
         assert len(owners) == 4
         (copy,) = executed.created_occurrences
-        table = query(backend, "config.table", {})
-        targets = {
-            rule["condition"]["parameter"]: rule["effect"]["feature"]
-            for rule in table["rules"]
-        }
-        assert set(targets) == {"long_mm", "short_mm"}
-        assert len(set(targets.values())) == 2
-        assert set(targets.values()) <= set(executed.created_features)
-        assert len(table["rules"]) == 4
-        assert len(table["columns"]) == 4
+        targets = {}
+        commands = [c.to_dict() for c in backend.last_commands]
+        if fixed_only:
+            assert not any(
+                c["command"].startswith("config.") or c["command"] == "parameters.add"
+                for c in commands
+            )
+        else:
+            table = query(backend, "config.table", {})
+            targets = {
+                rule["condition"]["parameter"]: rule["effect"]["feature"]
+                for rule in table["rules"]
+            }
+            assert set(targets) == {"long_mm", "short_mm"}
+            assert len(set(targets.values())) == 2
+            assert set(targets.values()) <= set(executed.created_features)
+            assert len(table["rules"]) == 4
+            assert len(table["columns"]) == 4
+        fixed_depths = (100, 50, 50, 120) if fixed_only else (50, 120)
+        # The final recorded inspections are the fixed binding validations.
+        fixed_commands = commands[-len(fixed_depths) :]
+        assert all(c["command"] == "timeline.inspect" for c in fixed_commands)
+        fixed_ids = [c["params"]["feature"] for c in fixed_commands]
+        assert len(set(fixed_ids)) == len(fixed_depths)
+        assert set(fixed_ids) <= set(executed.created_features)
+        assert not set(fixed_ids) & set(targets.values())
+        fixed_states = dict(zip(fixed_ids, fixed_depths, strict=True))
         inserted = [
             c.to_dict()["params"]["feature"]
             for c in backend.last_commands
@@ -1588,44 +1606,54 @@ def test_adapter_independent_sheet_switches_saved_edits(
             owners[2].bodies,
         }
         _verify_independent_sheet_switches(
-            backend, query, owners, copy, targets, 120, 50
+            backend, query, owners, copy, targets, fixed_states, initial_a, 50
         )
-        for name, value, a, b in (
-            ("long_mm", 50, 50, 50),
-            ("short_mm", 120, 50, 120),
-            ("long_mm", 120, 120, 120),
-            ("short_mm", 50, 120, 50),
-        ):
-            edit = query(
-                backend, "parameters.change", {"name": name, "expression": value}
-            )
-            assert edit["errors"] == []
-            _verify_independent_sheet_switches(
-                backend, query, owners, copy, targets, a, b
-            )
+        if not fixed_only:
+            for name, value, a, b in (
+                ("long_mm", 50, 50, 50),
+                ("short_mm", 100, 50, 100),
+                ("short_mm", 120, 50, 120),
+                ("long_mm", 100, 100, 120),
+                ("long_mm", 120, 120, 120),
+                ("short_mm", 50, 120, 50),
+            ):
+                edit = query(
+                    backend, "parameters.change", {"name": name, "expression": value}
+                )
+                assert edit["errors"] == []
+                _verify_independent_sheet_switches(
+                    backend, query, owners, copy, targets, fixed_states, a, b
+                )
         backend.save(path)
     with native_session(output, command, "reopen-session.json") as backend:
         query(backend, "doc.open", {"path": str(path)})
         _verify_independent_sheet_switches(
-            backend, query, owners, copy, targets, 120, 50
+            backend, query, owners, copy, targets, fixed_states, initial_a, 50
         )
-        for name, value, a, b in (
-            ("long_mm", 50, 50, 50),
-            ("short_mm", 120, 50, 120),
-        ):
-            edit = query(
-                backend, "parameters.change", {"name": name, "expression": value}
-            )
-            assert edit["errors"] == []
-            _verify_independent_sheet_switches(
-                backend, query, owners, copy, targets, a, b
-            )
+        if not fixed_only:
+            for name, value, a, b in (
+                ("long_mm", 50, 50, 50),
+                ("short_mm", 120, 50, 120),
+            ):
+                edit = query(
+                    backend, "parameters.change", {"name": name, "expression": value}
+                )
+                assert edit["errors"] == []
+                _verify_independent_sheet_switches(
+                    backend, query, owners, copy, targets, fixed_states, a, b
+                )
         backend.save(output / "edited.sc")
 
 
-def _verify_independent_sheet_switches(backend, query, owners, copy, targets, a, b):
-    for name, depth in (("long_mm", a), ("short_mm", b)):
-        feature = query(backend, "timeline.inspect", {"feature": targets[name]})
+def _verify_independent_sheet_switches(
+    backend, query, owners, copy, targets, fixed_states, a, b
+):
+    states = dict(fixed_states)
+    if targets:
+        states.update({targets["long_mm"]: a, targets["short_mm"]: b})
+    for identity, depth in states.items():
+        feature = query(backend, "timeline.inspect", {"feature": identity})
+        assert feature["id"] == identity
         assert feature["error"] is None
         assert feature["suppressed"] is (depth < 100)
     nodes = {
