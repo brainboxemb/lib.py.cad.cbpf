@@ -5,8 +5,8 @@ from dataclasses import dataclass, field
 from cbpf.ir.component import (
     ComponentIR,
     JointIR,
-    OccurrenceIR,
     PlacementIR,
+    OwnerObject,
     owner_dict,
     validate_owner,
 )
@@ -20,16 +20,13 @@ from cbpf.ir.parameter_edits import (
 )
 from cbpf.ir.parameter_units import resolve_parameters
 from cbpf.ir.shape import ShapeIR
-from cbpf.ir.sketch import ProfileIR, SketchIR
 
 
 @dataclass(frozen=True)
 class ModelIR:
     """Ordered immutable collection of model geometry and placement actions."""
 
-    objects: tuple[
-        ShapeIR | SketchIR | ProfileIR | ComponentIR | OccurrenceIR | PlacementIR | JointIR, ...
-    ]
+    objects: tuple[OwnerObject, ...]
 
     configuration: ConfigurationIR | None = None
 

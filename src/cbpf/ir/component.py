@@ -307,11 +307,14 @@ class JointIR:
             or not math.isfinite(self.value)
         ):
             raise invalid_joint("Expected distinct endpoints and a finite named joint.")
+        object.__setattr__(self, "name", self.name.strip())
         if self.limits is not None and (
             not isinstance(self.limits, tuple)
             or len(self.limits) != 2
-            or any(type(value) not in (int, float) or not math.isfinite(value)
-                   for value in self.limits)
+            or any(
+                type(value) not in (int, float) or not math.isfinite(value)
+                for value in self.limits
+            )
             or not self.limits[0] <= self.value <= self.limits[1]
         ):
             raise invalid_joint("Joint value must be within finite ordered limits.")

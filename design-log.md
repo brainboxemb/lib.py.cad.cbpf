@@ -1,13 +1,13 @@
-# Step0119 — Independent automatic sheet switches
+# Step0120 — Native Hinge revolute joint
 
-Change 0283, #620. Accepted S118 ef237a47, permanent primary and archive
-47843387741, snapshot 98b99a93. SolidCraft 0.57.0 and production SCPF
-parity pin 538faa7e999b5b40c111d1a7c105bbceb15c7ce5 remain unchanged.
-SCPF explicit named child suppression and multiple table columns are
-preserved as parity contracts; automatic threshold-driven optional sheet
-cuts with fixed drivers and independent definitions are CBPF extensions.
-No breaking changes intended. Preserve exact applied cut identity, positive
-pattern counts, linked occurrences, native sheet history and saved edits.
-Fixed inputs require no hidden editable parameter or native rules.
-General manual/automatic combinations, Hinge #412 and selectors #595
-remain deferred. Native multi-definition saved-edit proof is required.
+Change 0284, #412. Accepted S119 180869b7, permanent run 47853121452,
+exact archive a0821354. SolidCraft 0.57.0 and production SCPF parity pin
+538faa7e999b5b40c111d1a7c105bbceb15c7ce5. Restore the actual catalog Hinge
+named AnchorFrame and explicit revolute attach behavior, using the existing
+component/occurrence owner model, neutral intent, plan and native commands.
+No change to existing joint-free placement or geometry. Initially support
+fixed explicit/named leaf frames, exact sibling endpoints and literal
+initial angle/limits. Rigid/as-built default parity, other joint kinds,
+topology anchors, symbolic frames, joint chains and copying attached
+assemblies remain deferred. Native original hinge geometry, independent
+motion oracle and reopen are acceptance obligations, not assumed proof.

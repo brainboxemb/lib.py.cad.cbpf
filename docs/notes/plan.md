@@ -47,8 +47,8 @@ Inspect live GitHub issues, PRs and accepted evidence before acting.
 | S116 | Sheet consumer parity: length-driven folded rail/MFT assembly (#594, #175), grouped Latch (#603) | Accepted #606 at `a0ad4a96`; final 47802119959, permanent 47802869980 primary/archive passed; exact `snapshot/step0116` at `516e7a0a`; [Review](../dhf/history/reviews/step0116-sheet-consumer-parity.md). Consumer qualification on accepted dev independent. |
 | S117 | Native host path policy separation (#611); backend and architecture audit (#597) | Accepted #614, `230e0135`, permanent 47827977257 passed, snapshot `ff4778db`. Runtime/Remote acceptance independent. |
 | S118 | Native backend simplification and workaround removal (#618, #597); integrate #616 | Accepted #619, ef237a47, primary 47842103478, permanent primary/archive 47843387741, snapshot 98b99a93; optional later test-track delta separate. |
-| S119 | Independent automatic sheet switches and fixed rail arguments (#620) | Active; Change 0283. Actual Simple MFT independent lengths; native proof pending. |
-| S120 | Native Hinge revolute joint (#412) | Planned after S119. |
+| S119 | Independent automatic sheet switches and fixed rail arguments (#620) | Accepted #624, 180869b7, primary 47848197638, permanent 47853121452 and archive a0821354 exact tree verified; catalog #102 independent. |
+| S120 | Native Hinge revolute joint (#412) | Active; Change 0284, actual Hinge source pose and native drive/reopen proof. |
 | S121 | Semantic sheet-metal edge selection (#595) | Planned after Hinge. |
 | Later | Sheet-metal semantic edge selection (#595) | After audit and necessary architecture improvements; no fixed step number. |
 | Deferred | Associative in-plane plastic feature placement (#210) | Maintainer decision 15:34 UTC: extra capability, not missing production parity; no reserved step. |

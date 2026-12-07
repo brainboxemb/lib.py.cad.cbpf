@@ -129,8 +129,10 @@ def _world_frame(anchor: AnchorFrame, pose: Pose) -> Frame:
 
 
 def _near(actual: object, expected: float) -> bool:
-    return type(actual) in (int, float) and math.isclose(
-        actual, expected, abs_tol=1e-8, rel_tol=1e-9
+    return (
+        isinstance(actual, (int, float))
+        and not isinstance(actual, bool)
+        and math.isclose(actual, expected, abs_tol=1e-8, rel_tol=1e-9)
     )
 
 
