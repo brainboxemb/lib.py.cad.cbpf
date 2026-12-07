@@ -12,7 +12,8 @@ jobs:
       !github.event.issue.pull_request &&
       github.event.comment.user.login == github.repository_owner &&
       (startsWith(github.event.comment.body, '/build ') ||
-       startsWith(github.event.comment.body, '/maintenance '))
+       startsWith(github.event.comment.body, '/maintenance ') ||
+       startsWith(github.event.comment.body, '/history '))
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
@@ -25,6 +26,28 @@ jobs:
           REQUEST: ${{ github.event.comment.body }}
         run: |
           set -euo pipefail
+          if [[ "$REQUEST" =~ ^/history\ bootstrap\ (main|dev)$ ]]; then
+            gh workflow run history.yml --repo "$GITHUB_REPOSITORY" --ref main \
+              -f mode=bootstrap -f lane="${BASH_REMATCH[1]}"
+            echo "History index bootstrap requested." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          if [[ "$REQUEST" =~ ^/history\ append\ (main|dev)\ (step[0-9]{4})$ ]]; then
+            gh workflow run history.yml --repo "$GITHUB_REPOSITORY" --ref main \
+              -f mode=append -f lane="${BASH_REMATCH[1]}" -f step="${BASH_REMATCH[2]}"
+            echo "Single accepted history step requested." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          if [[ "$REQUEST" =~ ^/history\ current\ (main|dev)$ ]]; then
+            gh workflow run pages.yml --repo "$GITHUB_REPOSITORY" --ref main \
+              -f lane="${BASH_REMATCH[1]}"
+            echo "Current Pages publication requested." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          if [[ "$REQUEST" == /history* ]]; then
+            echo "::error::Use /history bootstrap main|dev, /history append main|dev stepXXXX, or /history current main|dev."
+            exit 2
+          fi
           if [[ "$REQUEST" == "/maintenance contracts all" ]]; then
             gh workflow run historical-api-maintenance.yml --repo "$GITHUB_REPOSITORY" --ref main
             echo "Explicit legacy API corpus validation requested." >> "$GITHUB_STEP_SUMMARY"

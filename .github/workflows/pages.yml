@@ -24,9 +24,9 @@ on:
 permissions:
   contents: read
 
-# Enable only after the history index bootstrap and trusted-main migration.
+# Current Pages owns no history after the reviewed index bootstrap (Change 0272).
 env:
-  CURRENT_ONLY: ${{ github.event_name == 'workflow_dispatch' && inputs.lane != 'test' && vars.CBPF_INDEPENDENT_HISTORY == 'true' }}
+  CURRENT_ONLY: ${{ github.event_name == 'workflow_dispatch' && inputs.lane != 'test' }}
 
 concurrency:
   group: pages-${{ github.event_name == 'pull_request' && github.ref || inputs.lane }}
@@ -360,7 +360,9 @@ jobs:
 
   publish-lane:
     needs: [verify-publisher, render-lane]
-    if: github.event_name == 'workflow_dispatch' && github.ref_name == 'main'
+    # Test rendering deliberately skips document-generation ancestors.
+    # Bypass the implicit transitive success() gate, not our direct checks.
+    if: always() && github.event_name == 'workflow_dispatch' && github.ref_name == 'main' && needs.verify-publisher.result == 'success' && needs.render-lane.result == 'success'
     runs-on: ubuntu-latest
     permissions:
       contents: write
