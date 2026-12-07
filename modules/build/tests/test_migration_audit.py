@@ -11,8 +11,8 @@ import pytest
 from forge_dev_tools import runner
 from forge_dev_tools.checks import Check, CheckResult
 from forge_dev_tools.migration_audit import audit_migration, validate_primary_receipt
-from forge_dev_tools.selection import LAYERS, RunSelection
 from forge_dev_tools.native_parallel import junit_identity
+from forge_dev_tools.selection import LAYERS, RunSelection
 
 SHA = "a" * 40
 OTHER = "b" * 40
@@ -34,7 +34,13 @@ def _read(root: Path, name: str) -> dict:
 
 
 def _xml(root: Path, name: str, nodes: list[str], status: str = "passed") -> None:
-    suite = ET.Element("testsuite")
+    suite = ET.Element(
+        "testsuite",
+        tests=str(len(nodes)),
+        errors=str(len(nodes) if status == "error" else 0),
+        failures=str(len(nodes) if status == "failure" else 0),
+        skipped=str(len(nodes) if status == "skipped" else 0),
+    )
     for node in nodes:
         owner, member = junit_identity(node).split("::", 1)
         case = ET.SubElement(suite, "testcase", classname=owner, name=member)
@@ -343,7 +349,7 @@ def test_receipt_rejects_non_equivalent_evidence(receipt, name, key, value):
 
 
 @pytest.mark.parametrize(
-    "failure", ["missing", "extra", "duplicate", "nonpassing", "lost"]
+    "failure", ["missing", "extra", "duplicate", "nonpassing", "lost", "source-lost"]
 )
 def test_receipt_rejects_invalid_file_or_node_inventory(receipt, failure):
     root, output = receipt
@@ -356,6 +362,11 @@ def test_receipt_rejects_invalid_file_or_node_inventory(receipt, failure):
         _xml(output, "backend.xml", [node, node])
     elif failure == "nonpassing":
         _xml(output, "unit.xml", [node], "failure")
+    elif failure == "source-lost":
+        report = output / "tests/unit.xml"
+        document = ET.parse(report)
+        document.getroot().remove(document.getroot()[0])
+        document.write(report, encoding="utf-8")
     else:
         _xml(output, "backend.xml", [node])
     with pytest.raises((ValueError, RuntimeError)):

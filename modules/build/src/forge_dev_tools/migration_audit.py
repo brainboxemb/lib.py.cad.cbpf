@@ -180,7 +180,7 @@ def validate_primary_receipt(
         or not selected["selected"]
     ):
         raise ValueError("Expected full native selection")
-    suites = _suites(output, {})
+    suites = _suites(output, {}, require_counts=True)
     if any(
         not cases
         or any(
@@ -342,13 +342,35 @@ def _junit_name(name: str, moves: dict[str, str]) -> str:
     return owner + sep + member
 
 
-def _suites(root: Path, moves: dict[str, str]) -> dict[str, dict[str, str]]:
+def _suites(
+    root: Path, moves: dict[str, str], *, require_counts: bool = False
+) -> dict[str, dict[str, str]]:
     result = {}
     for report in sorted((root / "tests").glob("*.xml")):
         if report.name == "coverage.xml":
             continue
         cases = {}
-        for case in ET.parse(report).iter("testcase"):
+        document = ET.parse(report).getroot()
+        if require_counts:
+            groups = list(document.iter("testsuite"))
+            if not groups or sum(
+                len(list(group.iter("testcase"))) for group in groups
+            ) != len(list(document.iter("testcase"))):
+                raise ValueError("Invalid JUnit suite inventory")
+            for group in groups:
+                nodes = list(group.iter("testcase"))
+                totals = {"tests": len(nodes)}
+                for attribute, tag in (
+                    ("failures", "failure"),
+                    ("errors", "error"),
+                    ("skipped", "skipped"),
+                ):
+                    totals[attribute] = sum(node.find(tag) is not None for node in nodes)
+                if any(
+                    group.get(key) != str(value) for key, value in totals.items()
+                ):
+                    raise ValueError("JUnit declared totals differ from observed cases")
+        for case in document.iter("testcase"):
             name = _junit_name(
                 f"{case.attrib['classname']}::{case.attrib['name']}", moves
             )

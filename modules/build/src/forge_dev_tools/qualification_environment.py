@@ -1,7 +1,9 @@
 """Record actual qualification environments independently of PR status."""
 
+import csv
 import hashlib
 import importlib.metadata as metadata
+import io
 import json
 import os
 import platform
@@ -10,7 +12,7 @@ import subprocess
 import sys
 import sysconfig
 from collections.abc import Iterable
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 from typing import Any
 
 _RUNNER_KEYS = (
@@ -35,7 +37,9 @@ def capture(dev: str, clean: str) -> dict[str, Any]:
         runner = runner_identity()
         script = str(Path(__file__).resolve())
         interpreters = {
-            name: json.loads(subprocess.check_output([python, "-I", script], text=True))
+            name: json.loads(
+                subprocess.check_output([python, "-I", script], text=True)
+            )
             for name, python in (
                 ("host", sys.executable),
                 ("dev", dev),
@@ -90,12 +94,19 @@ def _distributions(
         if not isinstance(raw_name, str) or not raw_name:
             raise ValueError("Missing installed distribution name")
         name = re.sub(r"[-_.]+", "-", raw_name).lower()
-        records = dist.files
+        records = dist.read_text("RECORD")
         if name in result or not records:
             raise ValueError("Missing or duplicate installed distribution inventory")
         files = {}
-        for file in records:
-            relative = file.as_posix()
+        seen = set()
+        for row in csv.reader(io.StringIO(records)):
+            if len(row) != 3 or not row[0] or row[0] in seen:
+                raise ValueError("Invalid or duplicate installed file record")
+            relative = row[0]
+            seen.add(relative)
+            file = PurePosixPath(relative)
+            if file.is_absolute() or file.as_posix() != relative or "\\" in relative:
+                raise ValueError("Invalid installed file path")
             if file.suffix in {".pyc", ".pyo"}:
                 continue
             if file.parent.name.endswith(".dist-info") and file.name in {
@@ -108,8 +119,6 @@ def _distributions(
             path = Path(dist.locate_file(file)).resolve()
             if not path.is_relative_to(prefix) or not path.is_file():
                 raise ValueError("Installed file is missing or outside its interpreter")
-            if relative in files:
-                raise ValueError("Duplicate installed file record")
             files[relative] = _digest(path, normalize_prefix=prefix)
         if not files:
             raise ValueError("Empty installed distribution")
