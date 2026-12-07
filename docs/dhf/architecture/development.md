@@ -15,7 +15,7 @@ activate it for your shell). Docker and the pinned runtime in
 Install the existing product and tooling distributions in one command:
 
 ```sh
-python -m pip install -e . ./modules/common ./modules/verification ./modules/documentation ./modules/build ./modules/archive ./modules/pages
+python -m pip install -e . ./modules/common ./modules/verification ./modules/documentation ./modules/build
 ```
 
 This is the existing package closure from [modules](../../../modules/README.md)

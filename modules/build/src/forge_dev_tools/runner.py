@@ -682,11 +682,9 @@ def _checks(
                         "-m",
                         "pytest",
                         *stop,
-                        # Website tests belong to independent Pages CI.
                         *(
-                            str(path)
-                            for path in _tool_tests(root)
-                            if path != root / "modules/pages/tests"
+                            str(package / "tests")
+                            for package in _tool_packages(root)
                         ),
                         f"--ignore={_api_test_path(root)}",
                         f"--junitxml={tests / 'tooling.xml'}",
@@ -898,29 +896,28 @@ def _checks(
     return checks
 
 
-def _tool_packages(root: Path) -> tuple[Path, ...]:
-    """Resolve the current owners; retain the explicit legacy checkout layout."""
+def _tool_packages(
+    root: Path, *, include_publication: bool = False
+) -> tuple[Path, ...]:
+    """Resolve qualification owners; retain legacy and full static audit scope."""
     if not (root / "modules/build").is_dir():
         return (root / "tools",)
-    return tuple(
-        root / "modules" / name
-        for name in (
-            "common",
-            "verification",
-            "documentation",
-            "build",
-            "archive",
-            "pages",
-        )
-    )
+    names = ("common", "verification", "documentation", "build")
+    if include_publication:
+        names += ("archive", "pages")
+    return tuple(root / "modules" / name for name in names)
 
 
 def _tool_sources(root: Path) -> tuple[Path, ...]:
-    return tuple(package / "src" for package in _tool_packages(root))
+    return tuple(
+        package / "src" for package in _tool_packages(root, include_publication=True)
+    )
 
 
 def _tool_tests(root: Path) -> tuple[Path, ...]:
-    return tuple(package / "tests" for package in _tool_packages(root))
+    return tuple(
+        package / "tests" for package in _tool_packages(root, include_publication=True)
+    )
 
 
 def _api_test_path(root: Path) -> Path:

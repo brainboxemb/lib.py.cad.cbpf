@@ -431,8 +431,8 @@ def test_qualification_summary_retains_original_check_timings(
 
 
 @pytest.mark.parametrize("modern", [False, True])
-def test_qualification_leaves_website_tests_to_pages_ci(tmp_path, modern):
-    """Preserve legacy tests and separate modern website validation."""
+def test_qualification_excludes_publication_packages(tmp_path, modern):
+    """Retain static coverage but keep publication owners out of qualification."""
     if modern:
         (tmp_path / "modules/build").mkdir(parents=True)
     checks = _checks(
@@ -446,11 +446,19 @@ def test_qualification_leaves_website_tests_to_pages_ci(tmp_path, modern):
         tmp_path / "runtime",
     )
     by_name = {check.name: check for check in checks}
-    pages = tmp_path / "modules/pages/tests"
     tooling = by_name["tooling_tests"].command
+    installation = by_name["dev_install"].command
     if modern:
-        assert str(pages) not in tooling
-        assert str(pages) in by_name["lint"].command
-        assert str(tmp_path / "modules/build/tests") in tooling
+        for name in ("pages", "archive"):
+            package = tmp_path / "modules" / name
+            assert str(package / "tests") not in tooling
+            assert str(package) not in installation
+            assert str(package / "tests") in by_name["lint"].command
+            assert str(package / "src") in by_name["types"].command
+        for name in ("common", "verification", "documentation", "build"):
+            package = tmp_path / "modules" / name
+            assert str(package / "tests") in tooling
+            assert str(package) in installation
     else:
         assert str(tmp_path / "tools/tests") in tooling
+        assert str(tmp_path / "tools") in installation
