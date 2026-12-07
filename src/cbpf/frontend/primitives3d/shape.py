@@ -58,6 +58,8 @@ from cbpf.ir.sheet_metal import (
     SheetHemIR,
     SheetPathFlangeIR,
     SheetPerforateIR,
+    is_optional_sheet_cut,
+    valid_sheet_history,
 )
 from cbpf.shared.diagnostics import ForgeError
 from cbpf.shared.geometry import Anchor, Axis, Edges, Faces, Plane, Vector
@@ -105,7 +107,6 @@ class Shape:
         Returns:
             The same final shape with its automatic native switch.
         """
-        require_final_configuration(self)
         if self._configuration is not None:
             raise invalid_configuration("Final model already has a configuration.")
         if not isinstance(source, Operand):
@@ -113,6 +114,12 @@ class Shape:
         key = source._source_key()
         require_owned(self, key)
         target = resolve_applied(self._intent, key)
+        require_final_configuration(
+            self,
+            allow_local_sheet=(
+                is_optional_sheet_cut(target) and valid_sheet_history(self._intent)
+            ),
+        )
         self._configuration = suppression_configuration(target, parameter, below)
         return self
 

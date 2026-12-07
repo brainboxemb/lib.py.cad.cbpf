@@ -17,6 +17,7 @@ from cbpf.shared.geometry.frame import XYZ
 from cbpf.shared.geometry.plane import Plane
 
 if TYPE_CHECKING:
+    from cbpf.ir.extrude import ExtrudeIR
     from cbpf.ir.shape import BooleanIR, ShapeIR
 
 FixedPoint = tuple[float, float] | XYZ
@@ -436,9 +437,9 @@ def is_direct_sheet_cut(geometry: BooleanIR) -> bool:
         return True
     # Patterned direct cuts are qualified first on the original flat blank.
     # The existing sketch pattern and extrusion contracts own the counts.
-    blank = geometry.left.geometry
+    blank = _flat_sheet_base(geometry.left)
     if (
-        not isinstance(blank, SheetBaseIR)
+        blank is None
         or sketch.plane is not Plane.XY
         or not all(
             isinstance(pattern, RectangularPatternIR)
@@ -449,6 +450,44 @@ def is_direct_sheet_cut(geometry: BooleanIR) -> bool:
         )
     ):
         return False
+    return _full_depth_cut(cut, sketch, blank)
+
+
+def is_optional_sheet_cut(root: ShapeIR) -> bool:
+    """Bound a switch to an ordinary full-depth cut before forming the sheet."""
+    from cbpf.ir.extrude import ExtrudeIR
+    from cbpf.ir.shape import BooleanIR
+
+    geometry = root.geometry
+    if not isinstance(geometry, BooleanIR) or not is_direct_sheet_cut(geometry):
+        return False
+    blank = _flat_sheet_base(geometry.left)
+    cut = geometry.right.geometry
+    return (
+        blank is not None
+        and valid_sheet_history(geometry.left)
+        and isinstance(cut, ExtrudeIR)
+        and isinstance(cut.source, SketchIR)
+        and cut.source.plane is Plane.XY
+        and _full_depth_cut(cut, cut.source, blank)
+    )
+
+
+def _flat_sheet_base(root: ShapeIR) -> SheetBaseIR | None:
+    """Find the original blank through flat cuts, never through forming."""
+    from cbpf.ir.shape import BooleanIR
+
+    while root.position == (0, 0, 0):
+        geometry = root.geometry
+        if isinstance(geometry, SheetBaseIR):
+            return geometry
+        if not isinstance(geometry, BooleanIR) or geometry.operation != "cut":
+            break
+        root = geometry.left
+    return None
+
+
+def _full_depth_cut(cut: ExtrudeIR, sketch: SketchIR, blank: SheetBaseIR) -> bool:
     lower, upper = cut.authored_interval()
     thickness = scalar_value(blank.rule.thickness)
     return (

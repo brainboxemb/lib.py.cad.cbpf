@@ -4,10 +4,16 @@ import math
 from dataclasses import dataclass
 
 from cbpf.ir.component import ComponentIR, PlacementIR
-from cbpf.ir.operations.history import Relation, can_suppress, lineage_of
+from cbpf.ir.operations.history import (
+    Relation,
+    can_suppress,
+    lineage_of,
+    receiver_history,
+)
 from cbpf.ir.parameter import ParameterIR
 from cbpf.ir.scalar import LiteralIR
 from cbpf.ir.shape import ShapeIR
+from cbpf.ir.sheet_metal import is_optional_sheet_cut, valid_sheet_history
 from cbpf.shared.diagnostics import ForgeError
 
 Cell = int | float | str | bool
@@ -118,9 +124,14 @@ class ConfigurationIR:
         roots = tuple(obj for obj in objects if not isinstance(obj, PlacementIR))
         if len(roots) != 1 or not isinstance(roots[0], (ShapeIR, ComponentIR)):
             raise invalid_configuration("Configure one final body or component.")
-        if self.switches and roots[0] is not self.switches[0].feature:
+        if (
+            self.switches
+            and roots[0] is not self.switches[0].feature
+            and _sheet_switch_path(roots, self.switches[0].feature) is None
+        ):
             raise invalid_configuration(
-                "The optional cut must be the final ordinary solid operation."
+                "The optional cut must be the final ordinary solid operation "
+                "or an exact pre-fold sheet cut."
             )
         features = feature_paths(objects)
         for column in self.columns:
@@ -136,7 +147,9 @@ class ConfigurationIR:
         """Serialize authored owner paths and cells, never native identities."""
         features = feature_paths(objects)
         for switch in self.switches:
-            features[id(switch.feature)] = "feature:@final"
+            features[id(switch.feature)] = (
+                _sheet_switch_path(objects, switch.feature) or "feature:@final"
+            )
         result: dict[str, object] = {
             "active": self.active,
             "columns": [
@@ -207,6 +220,27 @@ def feature_paths(
         if isinstance(obj, ComponentIR):
             result.update(feature_paths(obj.objects, (*owner, index)))
     return result
+
+
+def _sheet_switch_path(
+    objects: tuple[object, ...], target: ShapeIR, owner: tuple[int, ...] = ()
+) -> str | None:
+    """Find an exact optional flat cut in one authored final sheet history."""
+    if not is_optional_sheet_cut(target):
+        return None
+    matches = []
+    for index, obj in enumerate(objects):
+        path = (*owner, index)
+        if isinstance(obj, ComponentIR):
+            nested = _sheet_switch_path(obj.objects, target, path)
+            if nested is not None:
+                matches.append(nested)
+        elif isinstance(obj, ShapeIR) and valid_sheet_history(obj):
+            for offset, operation in enumerate(receiver_history(obj)):
+                if operation is target:
+                    prefix = "/".join(str(item) for item in path)
+                    matches.append(f"feature:@sheet:{prefix}:{offset}")
+    return matches[0] if len(matches) == 1 else None
 
 
 def column_key(column: Column, *, automatic: bool = False) -> str:

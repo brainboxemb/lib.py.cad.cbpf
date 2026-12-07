@@ -122,11 +122,14 @@ def register_placement(target: object, action: object) -> None:
     register(action)
 
 
-def require_final_configuration(target: object) -> None:
-    """Configure only an unconsumed document root, outside a component build."""
+def require_final_configuration(
+    target: object, *, allow_local_sheet: bool = False
+) -> None:
+    """Configure a final root; only an automatic sheet switch may be local."""
     scope = _SCOPE.get()
     if scope is not None and (
-        scope.component or scope.roots.get(id(target)) is not target
+        (scope.component and not allow_local_sheet)
+        or scope.roots.get(id(target)) is not target
     ):
         raise ForgeError(
             "INVALID_CONFIGURATION",
