@@ -300,3 +300,36 @@ native strings.
 
 - 47888877325: native test source formatting failed before unit or CAD.
   Applied all three exact emitted hunks; no product behavior changed.
+
+- 47889109890: source qualification passed at 72cd8ff, including format,
+  types, architecture, API contracts, 1573 unit and 146 integration cases.
+  All ten scripted binding cases pass. The original XYZ translation and
+  ordinary solid selector cases remain green. Start the selected native
+  sheet collection using the existing request schema, not a workflow change.
+
+### Named selection contract gap (design review, not implemented)
+
+Existing Edges.from_profile(name, sides="both") selects the two solid
+extrusion cap boundaries. In SolidCraft v0.57.0 eval_more.rs, SheetFlange
+uses edge.far_face != flip to decide the bend direction; the two skins
+of a free sheet rim therefore have opposite direction intent. Passing
+both to flange is not equivalent to selecting one logical free edge:
+native evaluation resolves both against the pre-operation sheet and
+attempts each bend separately. Selecting only top without being asked
+changes the existing public selector contract. Vertex, at_start/end,
+and two adjacent profile names describe thickness-direction edges, not
+free panel boundaries. The documented from_operation selector identifies
+generated-face boundaries, not one authored sketch curve or one skin.
+
+Candidate extension for maintainer review: keep sides="both" unchanged
+for solids and add an explicit single cap/skin option, e.g.
+Edges.from_profile("edge_name", sides="top") / sides="bottom".
+Before implementation decide whether these denote cap normal or source
+sketch orientation; the latter is stable for a formed panel. Capture
+authored-to-native curve IDs from SketchExecutor.create, observed exact
+side/cap lineage at the base, and rebind against surviving current
+adjacency. Do not synthesize native face IDs from an author string,
+choose by distance or add a new selector class. Require negative tests
+for missing/foreign/consumed/split lineage and native direction/edit
+proof. A material public contract decision is still required; no named
+support or path-flange persistence claim in the present cardinal slice.
