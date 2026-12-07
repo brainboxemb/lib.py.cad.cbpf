@@ -116,3 +116,16 @@ frames, independent and linked endpoints, owner/placement validation,
 angle/limits and rejection cases. Native tests prove actual motion and
 geometry/reopen only. The fixed-driver correction #620 / Change 0288 is
 allocated to S121 after S120 acceptance and archive, not part of this step.
+
+## Applied implementation checklist
+
+| Condition | Layer / test identity | Expected result | Status |
+| --- | --- | --- | --- |
+| Original named hinge frames and real leaf construction | source / TEST-HINGE-SOURCE | Exact independent/linked endpoints, local frames and 60 degree angle | Pending source gate |
+| Explicit local frames, no limits and flipped intent | source / TEST-HINGE-EXPLICIT | Same frame semantics, optional values preserved | Pending source gate |
+| Invalid frame, invalid angle/limits, unsupported relationship and placement | source / TEST-HINGE-INVALID, TEST-HINGE-BAD-FRAME | Structured rejection before native execution | Pending source gate |
+| Source loading through full Forge and StubConnector | source / TEST-HINGE-STUB | Independently specified leaf construction, exact native occurrences and joint commands | Pending source gate |
+| Transformed owner and placed parent, native response faults | unit backend / TEST-HINGE-BINDING | Exact world origins and paths; invalid observed ground, solver, endpoint, value or frame rejected | Pending source gate |
+| Physical native Hinge and linked occurrence | native / TEST-HINGE-NATIVE | Full motion oracle, two closed leaves and save/reopen | Pending native gate |
+| Symbolic frame, topology anchor, rigid/as-built and joint chain | excluded | Outside this bounded S120 contract; do not silently substitute static placement | Deferred #412 |
+| S119 fixed scalar expression issue | excluded | Separate S121 Change 0288 | Not implemented in S120 |
