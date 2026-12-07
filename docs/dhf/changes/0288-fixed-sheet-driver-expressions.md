@@ -200,3 +200,14 @@ new regression results. Complete test IDs and evidence during implementation.
   declaration handling and the existing fixed-state IR/backend. Negative
   dimension/dependency cases and the editable display-unit witness added.
   The repair is a candidate until source qualification and later gates pass.
+
+- Run 47873547157 found two formatter diffs in the repair/test; applied both.
+- Run 47874303718 passed lint, format, API preflight and mypy; architecture
+  correctly rejected three newly introduced frontend dependency edges. Permit
+  only the existing neutral IR dependency traversal and unit resolver, plus
+  the shared diagnostic type, in the explicit module dependency inventory.
+  No frontend-to-backend edge or broad exception is introduced.
+- Added a source-to-StubConnector regression with independently captured S119
+  native responses and explicitly adapted symbolic geometry requests. It
+  checks distinct fixed feature IDs, linked ownership and absence of native
+  parameter/configuration commands. Replay has not yet been qualified.
