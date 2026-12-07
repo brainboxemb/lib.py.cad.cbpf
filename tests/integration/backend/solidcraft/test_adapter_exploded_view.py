@@ -147,7 +147,10 @@ def _assert_state(backend, query, ids, physical, displayed):
 def test_diagnostic_plate_verification(
     count, native_case, native_session, native_query, capsys
 ):
-    """Temporary diagnostic: compare warm RPC costs and sampled hole detection."""
+    """Given: A plate with 12 or 100 known circular through-holes.
+    When: Measure, inspect, project and round-trip the plate in a warm session.
+    Then: Analytic geometry agrees and the small negative controls discriminate.
+    """
     output, command = native_case(f"diagnostic_plate_{count}")
     centers, width = _plate_dimensions(count)
     expected = (120, width, 3)
@@ -171,7 +174,10 @@ def test_diagnostic_plate_verification(
                 (
                     "silhouette",
                     partial(
-                        query, backend, "inspect.silhouette", {"view": "top", "rows": 600}
+                        query,
+                        backend,
+                        "inspect.silhouette",
+                        {"view": "top", "rows": 600},
                     ),
                 ),
                 (
@@ -188,7 +194,10 @@ def test_diagnostic_plate_verification(
                 (
                     "step_export",
                     partial(
-                        query, backend, "file.export", {"path": str(target), "format": "step"}
+                        query,
+                        backend,
+                        "file.export",
+                        {"path": str(target), "format": "step"},
                     ),
                 ),
             )
@@ -320,7 +329,8 @@ def _plate_mask_matches(mask, centers, dimensions):
 
 def _compare_plate(backend, query, candidate, reference):
     return query(
-        backend, "inspect.compare",
+        backend,
+        "inspect.compare",
         {
             "a": candidate,
             "b": reference,
