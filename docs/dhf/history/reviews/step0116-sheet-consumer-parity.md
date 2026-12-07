@@ -45,7 +45,7 @@ Immutable snapshot/step0116 = 516e7a0a8566bd3cfc1756946e321bea00ebd79c.
 Candidate, accepted source and snapshot tree all
 c40434ae236a95c73782fc02a404ad3a4b76a3c5. Archive parents are S115
 snapshot 5664127525446fa4bc0b79365acf988a2e35e331 and exact accepted S116.
-No promotion to main.
+Agent publication and independent dev Pages request passed. No promotion to main.
 
 | Gate | Exact run / source | Result |
 | --- | --- | --- |
@@ -55,7 +55,7 @@ No promotion to main.
 | Combined focused | 47800692395 / faa58cb3 | 1526 unit, 95 source, 443 tooling, 512 native |
 | Final active-step PR | 47802119959 / faa58cb3 | All gates passed; same counts |
 | Permanent primary and archive | 47802869980 / a0ad4a96 | All gates passed; 1526 unit, 95 source, 443 tooling, 512 native; exact archive |
-| Extended | 47803763881 / a0ad4a96 | Dispatched independently; in progress at review preparation |
+| Extended | 47803763881 / a0ad4a96 | Passed independently; 3 native cases, 32.3 s native session |
 
 Primary: 2576 passed across the four reported test categories, plus
 separate static and API contract checks. 17 native cases remain omitted
