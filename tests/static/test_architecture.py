@@ -1377,6 +1377,7 @@ def test_layer_dependencies() -> None:
         },
         "backend/solidcraft/connector.py": {
             "__future__",
+            "os",
             "typing",
             "pathlib",
             "cbpf.backend.core.transport",

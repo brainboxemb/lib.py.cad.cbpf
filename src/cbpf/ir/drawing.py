@@ -31,17 +31,20 @@ class DrawingView:
     at: XY | None = None
     scale: str | None = None
     visual_style: str | None = None
+    tangent_edges: bool | None = None
 
     def __init__(
         self,
         at: XY | None = None,
         scale: str | None = None,
         visual_style: str | None = None,
+        tangent_edges: bool | None = None,
     ) -> None:
         """Initialize and validate the immutable drawing value."""
         object.__setattr__(self, "at", at)
         object.__setattr__(self, "scale", scale)
         object.__setattr__(self, "visual_style", visual_style)
+        object.__setattr__(self, "tangent_edges", tangent_edges)
         self.__post_init__()
 
     def __post_init__(self) -> None:
@@ -52,6 +55,8 @@ class DrawingView:
             object.__setattr__(self, "scale", _text(self.scale, "view scale"))
         if self.visual_style not in (None, "shaded"):
             raise invalid_drawing("The supported explicit view style is shaded.")
+        if self.tangent_edges is not None and type(self.tangent_edges) is not bool:
+            raise invalid_drawing("Tangent edges must be a bool or None.")
 
 
 @dataclass(frozen=True, init=False)
@@ -295,6 +300,7 @@ class DrawingIR:
     revision: DrawingRevision | None = None
     notes: tuple[DrawingNote, ...] = ()
     dimensions: tuple[DrawingDimension, ...] = ()
+    tangent_edges: bool | None = None
 
     def __post_init__(self) -> None:
         """Normalize the drawing declaration without native identities."""
@@ -306,6 +312,8 @@ class DrawingIR:
             raise invalid_drawing("Drawing name has no safe filename.")
         if self.scale is not None:
             object.__setattr__(self, "scale", _text(self.scale, "scale"))
+        if self.tangent_edges is not None and type(self.tangent_edges) is not bool:
+            raise invalid_drawing("Tangent edges must be a bool or None.")
         gap = _number(self.gap_mm)
         if not 0 <= gap <= 1000:
             raise invalid_drawing("Drawing gap_mm must be 0..1000.")
@@ -353,7 +361,21 @@ class DrawingIR:
             "sheet_name": self.sheet_name,
             "scale": self.scale,
             "gap_mm": self.gap_mm,
-            "views": {key: _value_dict(asdict(value)) for key, value in self.views},
+            "views": {
+                key: _value_dict(
+                    {
+                        field: item
+                        for field, item in asdict(value).items()
+                        if field != "tangent_edges" or item is not None
+                    }
+                )
+                for key, value in self.views
+            },
+            **(
+                {"tangent_edges": self.tangent_edges}
+                if self.tangent_edges is not None
+                else {}
+            ),
             "properties": dict(self.properties),
             "title_block": dict(self.title_block),
             "title_block_style": self.title_block_style,
