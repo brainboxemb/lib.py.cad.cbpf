@@ -15,6 +15,7 @@ Change 0297 records local OCCT and actual SolidCraft comparative results.
 Source-only run 47908702909 passed: 1592 unit, 149 integration, architecture,
 API contracts and docs. Native diagnostics 47921054587 and 47922042964
 passed. Sampled comparison dominates the plate verification time; temporary
-benchmark loops removed. Complete physical whole-assembly STEP/BOM and
-rotated nested occurrence witness, then full qualification.
-S123 is not accepted.
+benchmark loops removed. Physical whole-assembly STEP/BOM and rotated nested occurrence witnesses
+passed. S123 accepted at 7811650f; permanent qualification 47926198546,
+immutable snapshot 2d4c1da4 (identical tree). See the [completion review](docs/dhf/history/reviews/step0123-native-exploded-views.md).
+Actual MFT presentation and assembled interference acceptance remain separate.
