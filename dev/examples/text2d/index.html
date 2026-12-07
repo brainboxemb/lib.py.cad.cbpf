@@ -17,8 +17,8 @@ from cbpf import Box, Faces, Sketch, Text2D plate = Box(60, 40, 10, name=&#34;Pl
 No named model parameters declared.
 Expected model setup (IR) { &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;left&#34;: { &#34;geometry&#34;: { &#34;height&#34;: 10, &#34;length&#34;: 60, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: 40 }, &#34;name&#34;: &#34;Plate&#34;, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;operation&#34;: &#34;join&#34;, &#34;right&#34;: { &#34;geometry&#34;: { &#34;direction&#34;: null, &#34;distance&#34;: 1, &#34;source&#34;: { &#34;entities&#34;: [ { &#34;font&#34;: &#34;DejaVu Sans Bold&#34;, &#34;height&#34;: 6, &#34;position&#34;: [ -10, -3 ], &#34;text&#34;: &#34;IO&#34;, &#34;type&#34;: &#34;text2d&#34; } ], &#34;name&#34;: &#34;Label&#34;, &#34;plane&#34;: { &#34;owner&#34;: { &#34;geometry&#34;: { &#34;height&#34;: 10, &#34;length&#34;: 60, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: 40 }, &#34;name&#34;: &#34;Plate&#34;, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;selector&#34;: &#34;top&#34;, &#34;type&#34;: &#34;face&#34; }, &#34;type&#34;: &#34;sketch&#34; }, &#34;type&#34;: &#34;extrude&#34; }, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;type&#34;: &#34;boolean&#34; }, &#34;name&#34;: &#34;Plate&#34;, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 Body Closed Volume (mm³) Bounds (mm) Plate true 24030.941035840842 Min: [-30,-20,-5]
-Max: [30,20,6] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 30, 20, 6 ], &#34;minimum&#34;: [ -30, -20, -5 ], &#34;name&#34;: &#34;Plate&#34;, &#34;volume_mm3&#34;: 24030.941035840842 } ], &#34;execution_id&#34;: &#34;9389fa3d-9d2e-4f51-8fd4-48f9e9d2b860&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0118 · passed
-Source revision: ef237a47d2b0c41e32fa2d1aef39cc1b9d746f02" /><link rel="canonical" href="https://brainboxemb.github.io/lib.py.cad.cbpf/dev/examples/text2d/" itemprop="url" />
+Max: [30,20,6] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 30, 20, 6 ], &#34;minimum&#34;: [ -30, -20, -5 ], &#34;name&#34;: &#34;Plate&#34;, &#34;volume_mm3&#34;: 24030.941035840842 } ], &#34;execution_id&#34;: &#34;da4503d5-d721-4e4b-b67c-1b1a7661c611&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0119 · passed
+Source revision: 180869b7b147f2b4247e4c398eb98d3f3ceeaf30" /><link rel="canonical" href="https://brainboxemb.github.io/lib.py.cad.cbpf/dev/examples/text2d/" itemprop="url" />
 
 <meta property="og:title" content="Raised editable text">
 <meta
@@ -576,7 +576,7 @@ model = plate &#43; sketch.extrude(1)
       &#34;volume_mm3&#34;: 24030.941035840842
     }
   ],
-  &#34;execution_id&#34;: &#34;9389fa3d-9d2e-4f51-8fd4-48f9e9d2b860&#34;,
+  &#34;execution_id&#34;: &#34;da4503d5-d721-4e4b-b67c-1b1a7661c611&#34;,
   &#34;result&#34;: &#34;passed&#34;
 }
     
@@ -586,8 +586,8 @@ model = plate &#43; sketch.extrude(1)
     Execution evidenceGeometry verificationIRNative modelNative session trace
   
   Qualification context
-  step0118 · passed
-  Source revision: ef237a47d2b0c41e32fa2d1aef39cc1b9d746f02
+  step0119 · passed
+  Source revision: 180869b7b147f2b4247e4c398eb98d3f3ceeaf30
   
 
     
@@ -611,8 +611,8 @@ from cbpf import Box, Faces, Sketch, Text2D plate = Box(60, 40, 10, name=&#34;Pl
 No named model parameters declared.
 Expected model setup (IR) { &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;left&#34;: { &#34;geometry&#34;: { &#34;height&#34;: 10, &#34;length&#34;: 60, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: 40 }, &#34;name&#34;: &#34;Plate&#34;, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;operation&#34;: &#34;join&#34;, &#34;right&#34;: { &#34;geometry&#34;: { &#34;direction&#34;: null, &#34;distance&#34;: 1, &#34;source&#34;: { &#34;entities&#34;: [ { &#34;font&#34;: &#34;DejaVu Sans Bold&#34;, &#34;height&#34;: 6, &#34;position&#34;: [ -10, -3 ], &#34;text&#34;: &#34;IO&#34;, &#34;type&#34;: &#34;text2d&#34; } ], &#34;name&#34;: &#34;Label&#34;, &#34;plane&#34;: { &#34;owner&#34;: { &#34;geometry&#34;: { &#34;height&#34;: 10, &#34;length&#34;: 60, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: 40 }, &#34;name&#34;: &#34;Plate&#34;, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;selector&#34;: &#34;top&#34;, &#34;type&#34;: &#34;face&#34; }, &#34;type&#34;: &#34;sketch&#34; }, &#34;type&#34;: &#34;extrude&#34; }, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;type&#34;: &#34;boolean&#34; }, &#34;name&#34;: &#34;Plate&#34;, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 Body Closed Volume (mm³) Bounds (mm) Plate true 24030.941035840842 Min: [-30,-20,-5]
-Max: [30,20,6] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 30, 20, 6 ], &#34;minimum&#34;: [ -30, -20, -5 ], &#34;name&#34;: &#34;Plate&#34;, &#34;volume_mm3&#34;: 24030.941035840842 } ], &#34;execution_id&#34;: &#34;9389fa3d-9d2e-4f51-8fd4-48f9e9d2b860&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0118 · passed
-Source revision: ef237a47d2b0c41e32fa2d1aef39cc1b9d746f02">
+Max: [30,20,6] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 30, 20, 6 ], &#34;minimum&#34;: [ -30, -20, -5 ], &#34;name&#34;: &#34;Plate&#34;, &#34;volume_mm3&#34;: 24030.941035840842 } ], &#34;execution_id&#34;: &#34;da4503d5-d721-4e4b-b67c-1b1a7661c611&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0119 · passed
+Source revision: 180869b7b147f2b4247e4c398eb98d3f3ceeaf30">
 	<meta itemprop="wordCount" content="392">
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="Raised editable text">
@@ -624,8 +624,8 @@ from cbpf import Box, Faces, Sketch, Text2D plate = Box(60, 40, 10, name=&#34;Pl
 No named model parameters declared.
 Expected model setup (IR) { &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;left&#34;: { &#34;geometry&#34;: { &#34;height&#34;: 10, &#34;length&#34;: 60, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: 40 }, &#34;name&#34;: &#34;Plate&#34;, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;operation&#34;: &#34;join&#34;, &#34;right&#34;: { &#34;geometry&#34;: { &#34;direction&#34;: null, &#34;distance&#34;: 1, &#34;source&#34;: { &#34;entities&#34;: [ { &#34;font&#34;: &#34;DejaVu Sans Bold&#34;, &#34;height&#34;: 6, &#34;position&#34;: [ -10, -3 ], &#34;text&#34;: &#34;IO&#34;, &#34;type&#34;: &#34;text2d&#34; } ], &#34;name&#34;: &#34;Label&#34;, &#34;plane&#34;: { &#34;owner&#34;: { &#34;geometry&#34;: { &#34;height&#34;: 10, &#34;length&#34;: 60, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: 40 }, &#34;name&#34;: &#34;Plate&#34;, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;selector&#34;: &#34;top&#34;, &#34;type&#34;: &#34;face&#34; }, &#34;type&#34;: &#34;sketch&#34; }, &#34;type&#34;: &#34;extrude&#34; }, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;type&#34;: &#34;boolean&#34; }, &#34;name&#34;: &#34;Plate&#34;, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 Body Closed Volume (mm³) Bounds (mm) Plate true 24030.941035840842 Min: [-30,-20,-5]
-Max: [30,20,6] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 30, 20, 6 ], &#34;minimum&#34;: [ -30, -20, -5 ], &#34;name&#34;: &#34;Plate&#34;, &#34;volume_mm3&#34;: 24030.941035840842 } ], &#34;execution_id&#34;: &#34;9389fa3d-9d2e-4f51-8fd4-48f9e9d2b860&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0118 · passed
-Source revision: ef237a47d2b0c41e32fa2d1aef39cc1b9d746f02">
+Max: [30,20,6] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 30, 20, 6 ], &#34;minimum&#34;: [ -30, -20, -5 ], &#34;name&#34;: &#34;Plate&#34;, &#34;volume_mm3&#34;: 24030.941035840842 } ], &#34;execution_id&#34;: &#34;da4503d5-d721-4e4b-b67c-1b1a7661c611&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0119 · passed
+Source revision: 180869b7b147f2b4247e4c398eb98d3f3ceeaf30">
 
     <link rel="preload" href="/lib.py.cad.cbpf/dev/css/compiled/main.min.8a1acb7f3020d9db688a73bbffb16d15b8a7a2187a07afac9e748341bf684528.css" as="style" integrity="sha256-ihrLfzAg2dtoinO7/7FtFbinohh6B6&#43;snnSDQb9oRSg=" />
     <link href="/lib.py.cad.cbpf/dev/css/compiled/main.min.8a1acb7f3020d9db688a73bbffb16d15b8a7a2187a07afac9e748341bf684528.css" rel="stylesheet" integrity="sha256-ihrLfzAg2dtoinO7/7FtFbinohh6B6&#43;snnSDQb9oRSg=" />
@@ -1134,7 +1134,7 @@ Source revision: ef237a47d2b0c41e32fa2d1aef39cc1b9d746f02">
   <h2>Model</h2>
   
     <figure class="forge-example-preview">
-      <a href="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/40e2d1eebd88878b2b55f1563550fa649c0104e1/step0118/examples/text2d/preview.png"><img src="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/40e2d1eebd88878b2b55f1563550fa649c0104e1/step0118/examples/text2d/preview.png" alt="Native preview of Raised editable text" loading="lazy"></a>
+      <a href="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/f4ebd26bb0fc30fd7f647b75f12d36d4880eccb4/step0119/examples/text2d/preview.png"><img src="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/f4ebd26bb0fc30fd7f647b75f12d36d4880eccb4/step0119/examples/text2d/preview.png" alt="Native preview of Raised editable text" loading="lazy"></a>
       <figcaption>Published native model preview</figcaption>
     </figure>
   
@@ -1533,7 +1533,7 @@ Source revision: ef237a47d2b0c41e32fa2d1aef39cc1b9d746f02">
     
   
   <h2>Model source</h2>
-  <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ef237a47d2b0c41e32fa2d1aef39cc1b9d746f02/examples/text2d/model.py"><code>examples/text2d/model.py</code></a></p>
+  <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/180869b7b147f2b4247e4c398eb98d3f3ceeaf30/examples/text2d/model.py"><code>examples/text2d/model.py</code></a></p>
   <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">cbpf</span> <span class="kn">import</span> <span class="n">Box</span><span class="p">,</span> <span class="n">Faces</span><span class="p">,</span> <span class="n">Sketch</span><span class="p">,</span> <span class="n">Text2D</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="n">plate</span> <span class="o">=</span> <span class="n">Box</span><span class="p">(</span><span class="mi">60</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">&#34;Plate&#34;</span><span class="p">)</span>
@@ -1676,18 +1676,18 @@ Source revision: ef237a47d2b0c41e32fa2d1aef39cc1b9d746f02">
       "volume_mm3": 24030.941035840842
     }
   ],
-  "execution_id": "9389fa3d-9d2e-4f51-8fd4-48f9e9d2b860",
+  "execution_id": "da4503d5-d721-4e4b-b67c-1b1a7661c611",
   "result": "passed"
 }</pre>
     </details>
   
   <h2>Published files</h2>
   
-    <ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/40e2d1eebd88878b2b55f1563550fa649c0104e1/step0118/examples/text2d/execution.json">Execution evidence</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/40e2d1eebd88878b2b55f1563550fa649c0104e1/step0118/examples/text2d/verification.json">Geometry verification</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/40e2d1eebd88878b2b55f1563550fa649c0104e1/step0118/examples/text2d/ir.json">IR</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/40e2d1eebd88878b2b55f1563550fa649c0104e1/step0118/examples/text2d/model.sc">Native model</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/40e2d1eebd88878b2b55f1563550fa649c0104e1/step0118/examples/text2d/session.json">Native session trace</a></li></ul>
+    <ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f4ebd26bb0fc30fd7f647b75f12d36d4880eccb4/step0119/examples/text2d/execution.json">Execution evidence</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f4ebd26bb0fc30fd7f647b75f12d36d4880eccb4/step0119/examples/text2d/verification.json">Geometry verification</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f4ebd26bb0fc30fd7f647b75f12d36d4880eccb4/step0119/examples/text2d/ir.json">IR</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f4ebd26bb0fc30fd7f647b75f12d36d4880eccb4/step0119/examples/text2d/model.sc">Native model</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f4ebd26bb0fc30fd7f647b75f12d36d4880eccb4/step0119/examples/text2d/session.json">Native session trace</a></li></ul>
   
   <h2>Qualification context</h2>
-  <p>step0118 · passed</p>
-  <p>Source revision: <code>ef237a47d2b0c41e32fa2d1aef39cc1b9d746f02</code></p>
+  <p>step0119 · passed</p>
+  <p>Source revision: <code>180869b7b147f2b4247e4c398eb98d3f3ceeaf30</code></p>
   
 </section>
 
@@ -1840,7 +1840,7 @@ Source revision: ef237a47d2b0c41e32fa2d1aef39cc1b9d746f02">
     </div>
   </dialog>
     <script defer src="/lib.py.cad.cbpf/dev/js/main.min.6f37622a40baf1aea45e427d480317d57c6dffc9eba99e6fe42c4fb361e8c894.js" integrity="sha256-bzdiKkC68a6kXkJ9SAMX1Xxt/8nrqZ5v5CxPs2HoyJQ="></script>
-<script defer src="/lib.py.cad.cbpf/dev/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/dev/en.search.min.0abb893040a1105c42968358ac4d88d6d30b0e50ea8578be02d024b0ef4292f5.js" integrity="sha256-CruJMEChEFxCloNYrE2I1tMLDlDqhXi&#43;AtAksO9CkvU="></script>
+<script defer src="/lib.py.cad.cbpf/dev/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/dev/en.search.min.63359da39faec4da755e1e16980dbdbe6b48e39cffa71d6cc5038484c3f8f281.js" integrity="sha256-YzWdo5&#43;uxNp1Xh4WmA29vmtI45z/px1sxQOEhMP48oE="></script>
     <script defer src="/lib.py.cad.cbpf/dev/en.search-dialog.min.fda123910557b5b3a328696105af51f85abc3cfc6784387c49b11b5b857b256f.js" integrity="sha256-/aEjkQVXtbOjKGlhBa9R&#43;Fq8PPxnhDh8SbEbW4V7JW8="></script>
   </body>
 </html>
