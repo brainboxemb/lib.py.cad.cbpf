@@ -1,0 +1,92 @@
+{
+  "type": "model",
+  "objects": [
+    {
+      "geometry": {
+        "type": "boolean",
+        "operation": "cut",
+        "left": {
+          "geometry": {
+            "type": "box",
+            "length": {
+              "type": "parameter",
+              "name": "size_mm",
+              "unit": "mm",
+              "expression": {
+                "type": "literal",
+                "value": 80
+              }
+            },
+            "width": 20,
+            "height": 4
+          },
+          "position": [
+            0,
+            0,
+            0
+          ]
+        },
+        "right": {
+          "geometry": {
+            "type": "cylinder",
+            "diameter": 5,
+            "height": 20,
+            "axis": "Z"
+          },
+          "position": [
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "position": [
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "type": "parameter",
+      "name": "size_mm",
+      "unit": "mm",
+      "expression": {
+        "type": "literal",
+        "value": 80
+      }
+    }
+  ],
+  "configuration": {
+    "active": "Default",
+    "columns": [
+      "parameter:size_mm",
+      "feature:@final"
+    ],
+    "rows": {
+      "Default": [
+        80,
+        false
+      ]
+    },
+    "drives": [],
+    "switches": [
+      {
+        "feature": "feature:@final",
+        "parameter": "size_mm",
+        "below": 60
+      }
+    ]
+  },
+  "parameter_edits": [
+    {
+      "changes": {
+        "size_mm": {
+          "type": "literal",
+          "value": 50
+        }
+      }
+    }
+  ]
+}

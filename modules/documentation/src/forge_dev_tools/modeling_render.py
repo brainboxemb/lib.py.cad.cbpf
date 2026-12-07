@@ -11,6 +11,7 @@ def render_reference(
     include_geometry: bool = True,
     section_heading: str | None = None,
     selected_geometry: list[dict[str, Any]] | None = None,
+    example_links: dict[str, str] | None = None,
 ) -> str:
     """Render the public CAD API from normalized contract data."""
     heading = "##" if section_heading else "#"
@@ -76,6 +77,8 @@ def render_reference(
             lines.extend(
                 [f"**{_text(example['name'])}**", "", _code(example["code"]), ""]
             )
+            if link := (example_links or {}).get(example.get("file", "")):
+                lines.extend([link, ""])
         lines.extend(["**Support**", "", "| Layer | Status |", "| --- | --- |"])
         for name, status in op["support"].items():
             lines.append(f"| {_text(name)} | {_text(status)} |")

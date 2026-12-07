@@ -114,14 +114,30 @@ class Parameter(Expression):
             value: Literal or symbolic expression defining the parameter.
             unit: Optional explicit unit; otherwise infer from the name or use.
         """
-        super().__init__(
-            ParameterIR(
-                name, _scalar_ir(value), unit_from_name(name) if unit is None else unit
-            )
+        declaration = ParameterIR(
+            name, _scalar_ir(value), unit_from_name(name) if unit is None else unit
         )
+        super().__init__(declaration)
+        authored = _AUTHORED_PARAMETERS.get()
+        if authored is not None:
+            authored.append(declaration)
 
 
+_AUTHORED_PARAMETERS: ContextVar[list[ParameterIR] | None] = ContextVar(
+    "authored_parameters", default=None
+)
 _NUM_READS: ContextVar[set[str] | None] = ContextVar("num_reads", default=None)
+
+
+@contextmanager
+def track_parameter_declarations() -> Iterator[list[ParameterIR]]:
+    """Record exact declarations authored during one source compilation."""
+    declarations: list[ParameterIR] = []
+    token = _AUTHORED_PARAMETERS.set(declarations)
+    try:
+        yield declarations
+    finally:
+        _AUTHORED_PARAMETERS.reset(token)
 
 
 @contextmanager

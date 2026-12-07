@@ -50,8 +50,8 @@ jobs:
           extended: true
       - name: Install only documentation and Pages dependencies
         run: python -m pip install ./modules/{common,verification,documentation,archive,pages}
-      - name: Verify exact and stale developer evidence rendering (no CAD)
-        run: python -m pytest -q modules/pages/tests/test_developer_evidence_render.py
+      - name: Verify exact and stale reader evidence rendering (no CAD)
+        run: python -m pytest -q modules/pages/tests/test_developer_evidence_render.py modules/pages/tests/test_examples_render.py
       - name: Build current templates from source only (no history or CAD)
         shell: bash
         run: |
@@ -167,11 +167,57 @@ jobs:
               --projection "build/lane-proofs/$lane/projection" \
               --build "build/lane-proofs/$lane/render" --lane "$lane"
           done
+      - name: Extract the exact native preview for browser review
+        run: |
+          python site/tests/workspace_preview_fixture.py build/site/public \
+            build/workspace-preview-fixture "$GITHUB_REPOSITORY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: workspace-preview-fixture
+          path: build/workspace-preview-fixture/
+          if-no-files-found: error
       - uses: actions/upload-artifact@v4
         with:
           name: pages-preview
           path: build/site/public/
           include-hidden-files: true
+          if-no-files-found: error
+
+  verify-workspace-browser:
+    if: github.event_name == 'pull_request'
+    needs: render-preview
+    # Playwright 1.56 supports Ubuntu 24.04, not ubuntu-latest 26.04.
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          fetch-tags: false
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/download-artifact@v4
+        with:
+          name: pages-preview
+          path: build/site/public
+      - uses: actions/download-artifact@v4
+        with:
+          name: workspace-preview-fixture
+          path: build/workspace-preview-fixture
+      - name: Check actual rendered workspace in Chromium (no CAD)
+        run: |
+          python -m pip install playwright==1.56.0
+          python -m playwright install --with-deps chromium
+          python site/tests/workspace_browser.py build/site/public \
+            build/workspace-browser build/workspace-preview-fixture
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: workspace-browser-review
+          path: build/workspace-browser/
 
   generate-documents:
     if: github.event_name == 'workflow_dispatch' && github.ref_name == 'main' && inputs.lane != 'test'

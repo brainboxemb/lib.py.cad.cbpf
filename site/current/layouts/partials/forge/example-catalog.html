@@ -1,0 +1,85 @@
+{{- /* Project existing file-backed examples and exact, shared artifact links.
+       No API/family similarity is accepted as evidence of a test relation. */ -}}
+{{- $data := . -}}
+{{- $lookup := newScratch -}}
+{{- $lookup.Set "links" (dict) -}}
+{{- with $data.verification -}}
+  {{- if eq .source_sha $data.source_sha -}}
+    {{- range $test := .tests -}}
+      {{- range $case := $test.cases -}}
+        {{- range $case.artifacts -}}
+          {{- with .link -}}
+            {{- $previous := default (slice) (index ($lookup.Get "links") .) -}}
+            {{- $lookup.SetInMap "links" . ($previous | append (dict "test" $test "case" $case)) -}}
+          {{- end -}}
+        {{- end -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- $records := newScratch -}}
+{{- $records.Set "entries" (dict) -}}
+{{- range $operation := $data.operations -}}
+  {{- range $example := $operation.examples -}}
+    {{- with $example.file -}}
+      {{- if not (findRE "^examples/([a-zA-Z0-9_/-]+/)?model[.]py$" .) -}}
+        {{- errorf "Unexpected example source identity %q" . -}}
+      {{- end -}}
+      {{- $file := . -}}
+      {{- $slug := replace (replace (strings.TrimPrefix "examples/" $file) "/model.py" "") "/" "-" -}}
+      {{- $slug = replace $slug "_" "-" -}}
+      {{- if eq $file "examples/model.py" -}}{{- $slug = "root-model" -}}{{- end -}}
+      {{- $existing := index ($records.Get "entries") $slug -}}
+      {{- $entry := $example -}}
+      {{- $operations := slice -}}
+      {{- $category := index $operation.categories 0 -}}
+      {{- $artifacts := default (dict) $example.artifacts -}}
+      {{- if $existing -}}
+        {{- if or (ne $existing.file $file) (ne $existing.example.code $example.code) -}}
+          {{- errorf "Conflicting example identity %s" $slug -}}
+        {{- end -}}
+        {{- $entry = $existing.example -}}
+        {{- $operations = $existing.operations -}}
+        {{- $category = $existing.category -}}
+        {{- $artifacts = merge $artifacts $existing.artifacts -}}
+      {{- end -}}
+      {{- $operations = uniq ($operations | append $operation.id) -}}
+      {{- $records.SetInMap "entries" $slug (dict "slug" $slug "file" $file "example" $entry "category" $category "operations" $operations "artifacts" $artifacts) -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- $result := newScratch -}}
+{{- $result.Set "entries" (dict) -}}
+{{- $result.Set "categories" (dict) -}}
+{{- range $slug, $entry := $records.Get "entries" -}}
+  {{- $cases := newScratch -}}
+  {{- $cases.Set "items" (dict) -}}
+  {{- $verifications := slice -}}
+  {{- range $label, $link := $entry.artifacts -}}
+    {{- range index ($lookup.Get "links") $link -}}
+      {{- $key := printf "%s|%s" .test.id .case.nodeid -}}
+      {{- $cases.SetInMap "items" $key . -}}
+      {{- $verifications = union $verifications .test.verifies -}}
+    {{- end -}}
+  {{- end -}}
+  {{- $category := $entry.category -}}
+  {{- $classified := false -}}
+  {{- with hugo.Data.forge.example_categories -}}
+    {{- range $rule := .categories -}}
+      {{- if not $classified -}}
+        {{- $matches := false -}}
+        {{- with $rule.files -}}{{- if findRE . $entry.file -}}{{- $matches = true -}}{{- end -}}{{- end -}}
+        {{- with $rule.operations -}}
+          {{- $pattern := . -}}
+          {{- range $entry.operations -}}
+            {{- if findRE $pattern . -}}{{- $matches = true -}}{{- end -}}
+          {{- end -}}
+        {{- end -}}
+        {{- if $matches -}}{{- $category = $rule -}}{{- $classified = true -}}{{- end -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+  {{- $result.SetInMap "entries" $slug (dict "slug" $slug "file" $entry.file "example" $entry.example "category" $category "operations" $entry.operations "artifacts" $entry.artifacts "cases" ($cases.Get "items") "verifications" (sort $verifications)) -}}
+  {{- $result.SetInMap "categories" $category.id $category -}}
+{{- end -}}
+{{- return (dict "entries" ($result.Get "entries") "categories" ($result.Get "categories")) -}}

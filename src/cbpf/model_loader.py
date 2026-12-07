@@ -10,8 +10,14 @@ from cbpf.frontend.components.parameters import (
     is_component_factory,
     select_component_root,
 )
-from cbpf.frontend.parameters import Parameter, bind_parameter, track_num_reads
+from cbpf.frontend.parameters import (
+    Parameter,
+    bind_parameter,
+    track_num_reads,
+    track_parameter_declarations,
+)
 from cbpf.ir.model import ModelIR
+from cbpf.ir.parameter import ParameterIR
 from cbpf.model_parser import (
     explicit_instance_root_calls,
     imported_root_calls,
@@ -53,6 +59,7 @@ class LoadedSource:
     namespace: dict[str, object]
     declarations: dict[str, Parameter]
     num_reads: set[str]
+    authored_parameters: tuple[ParameterIR, ...] = ()
 
     def report_parameters(self, model: ModelIR, logger: WarningSink) -> None:
         """Report declarations that have no or only partial native dependencies."""
@@ -166,7 +173,7 @@ def load_source_bytes(data: str | bytes, filename: str) -> LoadedSource:
         filename,
         "exec",
     )
-    with track_num_reads() as reads:
+    with track_num_reads() as reads, track_parameter_declarations() as authored:
         exec(code, namespace)
     for name, declaration in module_declarations.items():
         if namespace.get(name) is not declaration:
@@ -180,4 +187,4 @@ def load_source_bytes(data: str | bytes, filename: str) -> LoadedSource:
     namespace.pop(COMPONENT_ROOT_BINDING_NAME, None)
     namespace.pop(IMPORTED_ROOT_BINDING_NAME, None)
     namespace.pop(INSTANCE_ROOT_BINDING_NAME, None)
-    return LoadedSource(namespace, declarations, reads)
+    return LoadedSource(namespace, declarations, reads, tuple(authored))

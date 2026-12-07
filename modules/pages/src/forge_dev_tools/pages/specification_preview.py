@@ -73,6 +73,7 @@ def render_preview(
         data,
         native_specifications=data_root is not None,
         compact_reference=True,
+        example_lane="candidate" if data_root is not None else None,
     )
     lines = [
         status,
@@ -80,7 +81,10 @@ def render_preview(
         f"Source revision: `{source_sha}`",
         "",
         *_reader_routes(
-            walkthroughs=walkthroughs, authoring=False, specifications=True
+            walkthroughs=walkthroughs,
+            authoring=False,
+            specifications=True,
+            examples=data_root is not None,
         ),
     ]
     if developer_preview:

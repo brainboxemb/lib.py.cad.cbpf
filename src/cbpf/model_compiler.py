@@ -11,13 +11,17 @@ from cbpf.frontend.components.component import (
     Occurrence,
     ordered_occurrence_roots,
 )
+from cbpf.frontend.parameters import Parameter
 from cbpf.frontend.primitives2d.shape import Shape2D
 from cbpf.frontend.primitives3d.shape import Shape
 from cbpf.frontend.sketch import Sketch
 from cbpf.ir.component import PlacementIR
 from cbpf.ir.drawing import DrawingIR
 from cbpf.ir.model import ModelIR
-from cbpf.model_loader import WarningSink, load_source_bytes
+from cbpf.ir.parameter import ParameterIR
+from cbpf.ir.parameter_edits import invalid_edit, parameter_references
+from cbpf.ir.parameter_units import resolve_parameters
+from cbpf.model_loader import LoadedSource, WarningSink, load_source_bytes
 from cbpf.shared.diagnostics import ForgeError
 
 
@@ -63,6 +67,18 @@ def _compile(data: str | bytes, filename: str, logger: WarningSink | None) -> Mo
             "model_definition",
         )
     configuration = configured[0]._configuration if configured else None
+    edited = [
+        obj
+        for obj in roots.values()
+        if isinstance(obj, (Shape, Component)) and obj._parameter_edits
+    ]
+    if edited and (
+        len(edited) != 1
+        or sum(not isinstance(obj, PlacementIR) for obj in roots.values()) != 1
+        or ("model" in namespace and namespace["model"] is not edited[0])
+    ):
+        raise invalid_edit("Select one final design for parameter edits.")
+    parameter_edits = edited[0]._parameter_edits if edited else ()
     if "model" not in namespace and roots:
         result = ModelIR(
             tuple(
@@ -81,8 +97,10 @@ def _compile(data: str | bytes, filename: str, logger: WarningSink | None) -> Mo
                 )
             ),
             configuration=configuration,
+            parameter_edits=parameter_edits,
             drawings=_drawings(tuple(roots.values())),
         )
+        _validate_edit_scope(result, loaded)
         if logger is not None:
             loaded.report_parameters(result, logger)
         return result
@@ -97,8 +115,10 @@ def _compile(data: str | bytes, filename: str, logger: WarningSink | None) -> Mo
         result = ModelIR(
             ordered_occurrence_roots(roots.values(), selected=model._members),
             configuration=configuration,
+            parameter_edits=parameter_edits,
             drawings=_drawings(model._members),
         )
+        _validate_edit_scope(result, loaded)
         if logger is not None:
             loaded.report_parameters(result, logger)
         return result
@@ -128,11 +148,37 @@ def _compile(data: str | bytes, filename: str, logger: WarningSink | None) -> Mo
         if isinstance(obj, PlacementIR) and obj.target is intent
     )
     result = ModelIR(
-        (intent, *actions), configuration=configuration, drawings=_drawings((model,))
+        (intent, *actions),
+        configuration=configuration,
+        drawings=_drawings((model,)),
+        parameter_edits=parameter_edits,
     )
+    _validate_edit_scope(result, loaded)
     if logger is not None:
         loaded.report_parameters(result, logger)
     return result
+
+
+def _validate_edit_scope(model: ModelIR, loaded: LoadedSource) -> None:
+    if not model.parameter_edits:
+        return
+    geometry: dict[str, ParameterIR] = {}
+    resolve_parameters(model.objects, sources=geometry)
+    allowed = {id(value) for value in geometry.values()}
+    allowed.update(id(value.ir) for value in loaded.declarations.values())
+    allowed.update(id(value) for value in loaded.authored_parameters)
+    allowed.update(
+        id(value.ir)
+        for value in loaded.namespace.values()
+        if isinstance(value, Parameter)
+    )
+    for edit in model.parameter_edits:
+        for _, value in edit.changes:
+            for reference in parameter_references(value):
+                if id(reference) not in allowed:
+                    raise invalid_edit(
+                        f"Foreign parameter reference: {reference.name}."
+                    )
 
 
 def _drawings(roots: tuple[object, ...]) -> tuple[DrawingIR, ...]:

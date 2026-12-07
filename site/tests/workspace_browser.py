@@ -1,0 +1,192 @@
+"""Check the real rendered workspace, not a synthetic browser page."""
+
+import contextlib
+import functools
+import hashlib
+import http.server
+import json
+import sys
+import tempfile
+import threading
+from pathlib import Path
+
+from playwright.sync_api import expect, sync_playwright
+
+
+def main(public: Path, output: Path, fixture: Path) -> None:
+    """Check desktop/mobile navigation, persistence and static fallback."""
+    output.mkdir(parents=True, exist_ok=True)
+    manifest = json.loads((fixture / "manifest.json").read_text(encoding="utf-8"))
+    preview = (fixture / "preview.png").read_bytes()
+    assert hashlib.sha256(preview).hexdigest() == manifest["preview_sha256"]
+    relative = manifest["example"]
+    assert (public / relative / "index.html").is_file()
+    with tempfile.TemporaryDirectory() as temporary:
+        root = Path(temporary)
+        # Match the GitHub project Pages base path without a remote server.
+        (root / "lib.py.cad.cbpf").symlink_to(
+            public.resolve(), target_is_directory=True
+        )
+        handler = functools.partial(http.server.SimpleHTTPRequestHandler, directory=root)
+        with http.server.ThreadingHTTPServer(("127.0.0.1", 0), handler) as server:
+            thread = threading.Thread(target=server.serve_forever, daemon=True)
+            thread.start()
+            origin = f"http://127.0.0.1:{server.server_port}"
+            url = f"{origin}/lib.py.cad.cbpf/{relative}"
+            try:
+                _check_browser(
+                    url, origin, root / "profile", output, manifest["preview_url"], preview
+                )
+            finally:
+                server.shutdown()
+                thread.join()
+
+
+def _check_browser(
+    url: str, origin: str, profile: Path, output: Path, preview_url: str, preview: bytes
+) -> None:
+    def route_request(route):
+        if route.request.url == preview_url:
+            route.fulfill(status=200, content_type="image/png", body=preview)
+        elif route.request.url.startswith(origin + "/"):
+            route.continue_()
+        else:
+            route.abort()
+
+    with sync_playwright() as playwright:
+        def launch():
+            context = playwright.chromium.launch_persistent_context(
+                profile, viewport={"width": 1600, "height": 1000}
+            )
+            # Serve the exact pinned native image from the render job, not a mock.
+            context.route("**/*", route_request)
+            return context
+
+        with contextlib.closing(launch()) as context:
+            page = context.pages[0]
+            page.goto(url, wait_until="domcontentloaded")
+            divider = page.locator("[data-forge-divider]")
+            expect(divider).to_be_visible()
+            page.wait_for_function(
+                "() => document.querySelector('.forge-example-preview img').naturalWidth > 0"
+            )
+            page.screenshot(path=str(output / "desktop-model.png"))
+            panes = page.locator(".forge-workspace-pane")
+            left, right = panes.nth(0), panes.nth(1)
+            assert left.bounding_box()["x"] < right.bounding_box()["x"]
+            assert abs(left.bounding_box()["y"] - right.bounding_box()["y"]) < 3
+            divider.focus()
+            divider.press("Home")
+            divider.press("ArrowRight")
+            expect(divider).to_have_attribute("aria-valuenow", "27")
+            divider.press("End")
+            expect(divider).to_have_attribute("aria-valuenow", "75")
+            divider.press("Home")
+            for _ in range(10):
+                divider.press("ArrowRight")
+            expect(divider).to_have_attribute("aria-valuenow", "45")
+            box = divider.bounding_box()
+            assert box is not None
+            x, y = box["x"] + box["width"] / 2, box["y"] + 20
+            page.mouse.move(x, y)
+            page.mouse.down()
+            page.mouse.move(x + 70, y, steps=5)
+            page.mouse.up()
+            assert int(divider.get_attribute("aria-valuenow")) > 45
+            divider.press("Home")
+            for _ in range(10):
+                divider.press("ArrowRight")
+
+            select = page.locator("#forge-related-select")
+            expect(select).to_be_visible()
+            options = select.locator("option").evaluate_all(
+                "(options) => options.map(option => option.value).filter(Boolean)"
+            )
+            assert len(options) >= 2, options
+            spec = next(value for value in options if value.startswith("example-spec-"))
+            req = next(value for value in options if value.startswith("example-req-"))
+            left.evaluate("(pane) => { pane.scrollTop = 80; }")
+            left_scroll = left.evaluate("(pane) => pane.scrollTop")
+            assert left_scroll > 0, "Selected model must exercise actual scrolling"
+            select.select_option(options[0])
+            assert page.evaluate("location.hash") == "#" + options[0]
+            select.select_option(options[-1])
+            assert page.evaluate("location.hash") == "#" + options[-1]
+            assert left.evaluate("(pane) => pane.scrollTop") == left_scroll
+            assert page.locator(f'[id="{options[-1]}"]').evaluate(
+                "(record) => record.open"
+            )
+            page.go_back()
+            expect(select).to_have_value(options[0])
+            page.go_forward()
+            expect(select).to_have_value(options[-1])
+            spec_link = right.locator("[data-forge-record-link]").first
+            assert spec_link.count() == 1
+            target = spec_link.get_attribute("href").removeprefix("#")
+            spec_link.click()
+            expect(select).to_have_value(target)
+            assert left.evaluate("(pane) => pane.scrollTop") == left_scroll
+            select.select_option(options[-1])
+            primary = page.locator("#forge-primary-select")
+            expect(primary).to_be_visible()
+            right_scroll = right.evaluate("(pane) => pane.scrollTop")
+            primary.select_option(options[0])
+            expect(primary).to_have_value(options[0])
+            expect(select).to_have_value(options[-1])
+            assert right.evaluate("(pane) => pane.scrollTop") == right_scroll
+            expect(left.locator("[data-forge-model-content]")).not_to_be_visible()
+            expect(left.locator("[data-forge-primary-record]")).to_be_visible()
+            assert page.evaluate(
+                "new URL(location.href).searchParams.get('left')"
+            ) == options[0]
+            assert page.locator(f'[id="{options[0]}"]').count() == 1
+            primary.select_option("")
+            assert left.evaluate("(pane) => pane.scrollTop") == left_scroll
+            assert right.evaluate("(pane) => pane.scrollTop") == right_scroll
+            page.go_back()
+            expect(primary).to_have_value(options[0])
+            page.go_forward()
+            expect(primary).to_have_value("")
+            primary.select_option(options[0])
+            page.reload(wait_until="domcontentloaded")
+            expect(primary).to_have_value(options[0])
+            expect(select).to_have_value(options[-1])
+            primary.select_option("")
+            page.screenshot(path=str(output / "desktop.png"))
+            primary.select_option(spec)
+            select.select_option(req)
+            page.screenshot(path=str(output / "desktop-records.png"))
+
+        # Reopening the browser with the same profile exercises real storage.
+        with contextlib.closing(launch()) as context:
+            page = context.pages[0]
+            page.goto(url, wait_until="domcontentloaded")
+            divider = page.locator("[data-forge-divider]")
+            expect(divider).to_have_attribute("aria-valuenow", "45")
+            page.set_viewport_size({"width": 390, "height": 844})
+            panes = page.locator(".forge-workspace-pane")
+            first, second = panes.nth(0).bounding_box(), panes.nth(1).bounding_box()
+            assert second["y"] > first["y"] + first["height"] - 2
+            assert abs(second["x"] - first["x"]) < 3
+            expect(divider).not_to_be_visible()
+            page.screenshot(path=str(output / "mobile.png"))
+            panes.nth(1).scroll_into_view_if_needed()
+            page.screenshot(path=str(output / "mobile-related.png"))
+
+        browser = playwright.chromium.launch()
+        try:
+            page = browser.new_page(java_script_enabled=False)
+            page.route("**/*", route_request)
+            page.goto(url, wait_until="domcontentloaded")
+            assert page.locator(".forge-workspace-pane").count() == 2
+            assert page.locator("[data-example-verification]").count() > 0
+            expect(page.get_by_role("link", name="Open normal example page")).to_be_visible()
+            expect(page.locator("[data-forge-record-picker]")).not_to_be_visible()
+            expect(page.locator("[data-forge-primary-picker]")).not_to_be_visible()
+            expect(page.locator("[data-forge-model-content]")).to_be_visible()
+        finally:
+            browser.close()
+
+
+if __name__ == "__main__":
+    main(Path(sys.argv[1]), Path(sys.argv[2]), Path(sys.argv[3]))
