@@ -5,9 +5,9 @@ title: "Plastic"
 
 ## Reference {#modeling-api}
 
-Snapshot: **step0117**
+Snapshot: **step0118**
 
-Qualified source: `230e01352ee5bb603ff06154f0e02edd60b2a18f`
+Qualified source: `ef237a47d2b0c41e32fa2d1aef39cc1b9d746f02`
 
 Qualification: **passed**
 
@@ -59,7 +59,7 @@ model = Box(50, 40, 8, anchor=BOTTOM) + Boss(d=10, h=8, hole_d=3).at(0, 0, 8)
 | SolidCraft | not verified |
 | Stub | not verified |
 
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c2a242acf16953a1a7e0c7282caf523398bc0222/step0117/api-examples/features.boss/1.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/40e2d1eebd88878b2b55f1563550fa649c0104e1/step0118/api-examples/features.boss/1.json)
 
 #### Lip {#features-lip}
 
@@ -107,7 +107,7 @@ model = body + Lip(width=2, height=3).at(0, -18.5, 20)
 | SolidCraft | not verified |
 | Stub | not verified |
 
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c2a242acf16953a1a7e0c7282caf523398bc0222/step0117/api-examples/features.lip/1.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/40e2d1eebd88878b2b55f1563550fa649c0104e1/step0118/api-examples/features.lip/1.json)
 
 #### at {#features-plastic-at}
 
@@ -152,7 +152,7 @@ model = Box(50, 40, 8, anchor=BOTTOM) + Boss(d=10, h=8).at(0, 0, 8)
 | SolidCraft | not verified |
 | Stub | not verified |
 
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c2a242acf16953a1a7e0c7282caf523398bc0222/step0117/api-examples/features.plastic-at/1.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/40e2d1eebd88878b2b55f1563550fa649c0104e1/step0118/api-examples/features.plastic-at/1.json)
 
 #### on {#features-plastic-on}
 
@@ -201,7 +201,7 @@ model = tray + Boss(d=6, h=4).on(tray.face(Faces.INNER_BOTTOM), x=10, y=-5)
 | SolidCraft | not verified |
 | Stub | not verified |
 
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c2a242acf16953a1a7e0c7282caf523398bc0222/step0117/api-examples/features.plastic-on/1.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/40e2d1eebd88878b2b55f1563550fa649c0104e1/step0118/api-examples/features.plastic-on/1.json)
 
 #### Rest {#features-rest}
 
@@ -250,7 +250,7 @@ model = Box(60, 60, 3, anchor=BOTTOM) + Rest(width=10, height=4, length=20, alon
 | SolidCraft | not verified |
 | Stub | not verified |
 
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c2a242acf16953a1a7e0c7282caf523398bc0222/step0117/api-examples/features.rest/1.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/40e2d1eebd88878b2b55f1563550fa649c0104e1/step0118/api-examples/features.rest/1.json)
 
 #### SnapFit {#features-snap-fit}
 
@@ -301,5 +301,5 @@ model = Box(40, 40, 4, anchor=BOTTOM) + SnapFit(length=15, thickness=1.5, width=
 | SolidCraft | not verified |
 | Stub | not verified |
 
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c2a242acf16953a1a7e0c7282caf523398bc0222/step0117/api-examples/features.snap-fit/1.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/40e2d1eebd88878b2b55f1563550fa649c0104e1/step0118/api-examples/features.snap-fit/1.json)
 
