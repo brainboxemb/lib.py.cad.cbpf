@@ -178,31 +178,43 @@ def test_timeline_inspection_preserves_nullable_feature_diagnostics():
     [
         ("sc", {}, "save", {"overwrite": True}, b"native bytes"),
         (
-            "step", {}, "execute",
+            "step",
+            {},
+            "execute",
             {"command": "file.export", "params": {"format": "step"}},
             b"ISO-10303-21;",
         ),
         (
-            "stl", {"quality": "fine"}, "execute",
+            "stl",
+            {"quality": "fine"},
+            "execute",
             {"command": "file.export", "params": {"format": "stl", "quality": "fine"}},
             b"mesh bytes",
         ),
         (
-            "png", {"view": "top", "width": 320, "height": 200}, "screenshot",
+            "png",
+            {"view": "top", "width": 320, "height": 200},
+            "screenshot",
             {"view": "top", "width": 320, "height": 200, "grid": False, "axes": False},
             b"\x89PNG\r\n\x1a\nimage",
         ),
     ],
 )
-def test_embedded_design_export_returns_exact_host_bytes(kind, options, tool, args, data):
+def test_embedded_design_export_returns_exact_host_bytes(
+    kind, options, tool, args, data
+):
     """Given an active embedded design, export through the host without a path."""
     calls = []
 
     def host(command, params):
         assert command == "solid.box"
         return json.dumps(
-            {"created_bodies": ["Box"], "changed_bodies": [],
-             "removed_bodies": [], "bodies": ["Box"]}
+            {
+                "created_bodies": ["Box"],
+                "changed_bodies": [],
+                "removed_bodies": [],
+                "bodies": ["Box"],
+            }
         )
 
     def artifact(name, arguments, format):

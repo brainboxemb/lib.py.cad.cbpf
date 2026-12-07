@@ -59,9 +59,7 @@ class EmbeddedConnector:
         """Whether the host supplied an explicit artifact service."""
         return self._memory_export is not None
 
-    def export_memory(
-        self, tool: str, arguments: dict[str, Any], format: str
-    ) -> bytes:
+    def export_memory(self, tool: str, arguments: dict[str, Any], format: str) -> bytes:
         """Request artifact bytes from the active host session, not a local file."""
         if not self._active:
             raise ForgeError(
