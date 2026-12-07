@@ -1,4 +1,4 @@
-# Change 0288 — Consolidate historical contracts and developer diagnostics
+# Change 0290 — Consolidate historical contracts and developer diagnostics
 
 Refs #622, approved simplification. Base S119 maintenance 17a71d77 (#627).
 Independent of #629 history-validation work. No modeling step.
@@ -24,3 +24,13 @@ tests and developer instructions. After actual PR diagnostic proof,
 qualify and integrate on the current accepted DEV base. Verify manual
 dispatch at MAIN cutover, and retain prior entrypoints in the previous
 stable tree for rollback. No snapshot/evidence rewrite.
+
+## Actual transferred job evidence
+
+Run 47858858918 passed all three read-only diagnostic jobs. Pinned legacy
+contracts: 97 passed; source route: 152.251 s with seeded regression and
+restoration verified; native Box/reproduction and impossible-shell proof
+passed (expected failure detected, two independent acceptance tests).
+Archive select/qualify/publish skipped. Draft primary and all independently
+installed modules green in 47858858855. Reconciled onto #629 DEV
+28b40240; renumbered to avoid S120 Change 0288. Fresh acceptance required.
