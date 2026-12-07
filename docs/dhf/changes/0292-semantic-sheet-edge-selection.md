@@ -268,3 +268,8 @@ then run the actual bracket with semantic neutral IR and saved edits.
 Named selector semantics and path flange remain unqualified; do not
 silently collapse two skin boundaries or interpret author names as
 native strings.
+
+- 47884808466: draft failed before any test, because a risk_reason without
+  model_collections is invalid. Restored the previously proven source-only
+  build request from fd1bbe7c. Avoidable branch-request configuration error;
+  no CI infrastructure change or native execution.

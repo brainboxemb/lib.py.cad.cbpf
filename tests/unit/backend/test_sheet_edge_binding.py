@@ -20,9 +20,7 @@ from cbpf.shared.geometry import Anchor, Edges, Plane
 
 
 @pytest.mark.parametrize("stage", [0, 1, 2])
-@pytest.mark.verifies(
-    "VER-SC-SHEET-EDGE-BINDING", id="TEST-SC-SHEET-EDGE-BINDING"
-)
+@pytest.mark.verifies("VER-SC-SHEET-EDGE-BINDING", id="TEST-SC-SHEET-EDGE-BINDING")
 def test_bind_observed_sheet_edge(stage):
     """Given: Projected native bracket topology from CI 47882099552.
     When: Bind the three original cardinal continuation requests.
@@ -41,9 +39,7 @@ def test_bind_observed_sheet_edge(stage):
     assert wire["params"]["body"] == "Sheet"
     assert wire["params"]["edges"] == points
     assert context.session.call.call_count == 2
-    assert [
-        call.args for call in context.session.call.call_args_list
-    ] == [
+    assert [call.args for call in context.session.call.call_args_list] == [
         ("execute", {"command": "model.edges", "params": {"body": "Sheet"}}),
         ("execute", {"command": "model.faces", "params": {"body": "Sheet"}}),
     ]
@@ -79,9 +75,7 @@ def test_sheet_binding_rejects_invalid_observation(failure):
     command, _ = translate_sheet_continuation(operation)
     context = _context(faces, edges, body="Other" if failure == "foreign" else "Sheet")
     with pytest.raises(ForgeError):
-        TopologyExecutor(context).bind_sheet_edges(
-            command.bind("Sheet", None), "Sheet"
-        )
+        TopologyExecutor(context).bind_sheet_edges(command.bind("Sheet", None), "Sheet")
     context.execute.assert_not_called()
 
 
