@@ -6,6 +6,7 @@ import pytest
 
 from cbpf.ir import ModelIR, ShapeIR
 from cbpf.ir.component import ComponentIR, OccurrenceIR, PlacementIR
+from cbpf.ir.configuration import ConfigurationIR, SuppressionSwitchIR
 from cbpf.ir.extrude import ExtrudeIR
 from cbpf.ir.parameter import ParameterIR
 from cbpf.ir.primitives2d.contour import LineSegmentIR
@@ -1350,3 +1351,131 @@ def _verify_grouped_sheet_bodies(backend, query, owner, copy, rules, thickness):
         assert flat["thickness"] == pytest.approx(gauge)
         assert sorted(flat["flat_size_mm"][:2]) == pytest.approx(size)
         assert len(flat["bends"]) == bends
+
+
+def test_adapter_optional_cut_before_fold_in_linked_component(
+    native_case, native_session, native_query
+):
+    """Given: A mandatory and optional patterned flat cut before a native fold.
+    When: Compile one automatic switch, save absent, reopen and vary depth.
+    Then: Both linked occurrences and exact native cut identity remain valid.
+    """
+    output, command = native_case("optional_cut_before_fold_in_linked_component")
+    depth = ParameterIR("depth_mm", LiteralIR(120), "mm")
+    required = SketchIR(
+        "Required",
+        Plane.XY,
+        (Circle2DIR(4, (-15, 0)),),
+        offset=2,
+    )
+    cut = ShapeIR(BooleanIR(_blank(depth), ShapeIR(ExtrudeIR(required, -4)), "cut"))
+    optional = SketchIR(
+        "Optional",
+        Plane.XY,
+        (Circle2DIR(4, (-15, 35)),),
+        patterns=(
+            RectangularPatternIR(
+                PatternSourceIR(0),
+                2,
+                10,
+                1,
+                None,
+                (0, 1),
+                None,
+                "start",
+                "start",
+                False,
+                False,
+            ),
+        ),
+        offset=2,
+    )
+    switched = ShapeIR(BooleanIR(cut, ShapeIR(ExtrudeIR(optional, -4)), "cut"))
+    line = SketchIR(
+        "Fold line",
+        Plane.XY,
+        (),
+        open_chain=OpenChainIR(
+            ((20, scale_scalar(depth, -0.5)), (20, scale_scalar(depth, 0.5))),
+            (LineSegmentIR("fold_line"),),
+        ),
+    )
+    folded = ShapeIR(SheetFoldIR(switched, line, 90, (-30, 0, 0)), name="Sheet")
+    part = ComponentIR("Rail", (folded,))
+    linked = OccurrenceIR(part, "Linked")
+    assembly = ComponentIR(
+        "Fixture",
+        (part, linked, PlacementIR(linked, "at", (100, 0, 0))),
+        assembly=True,
+    )
+    configuration = ConfigurationIR(
+        "Default",
+        (depth, switched),
+        (("Default", (120, False)),),
+        switches=(SuppressionSwitchIR(switched, depth, 100),),
+    )
+    model = ModelIR((assembly,), configuration=configuration)
+    design = output / "absent.sc"
+    query = native_query
+    with native_session(output, command) as backend:
+        executed = backend.execute(model)
+        (owner,) = [item for item in executed.created_components if item.bodies]
+        (copy,) = executed.created_occurrences
+        table = query(backend, "config.table", {})
+        (identity,) = [
+            row["target"]["suppress"]
+            for row in table["targets"]
+            if "suppress" in row["target"]
+        ]
+        assert identity in executed.created_features
+        _verify_linked_optional_cut(backend, query, owner, copy, identity, 120)
+        edit = query(
+            backend, "parameters.change", {"name": "depth_mm", "expression": 50}
+        )
+        assert edit["errors"] == []
+        _verify_linked_optional_cut(backend, query, owner, copy, identity, 50)
+        backend.save(design)
+    with native_session(output, command, "reopen-session.json") as backend:
+        query(backend, "doc.open", {"path": str(design)})
+        _verify_linked_optional_cut(backend, query, owner, copy, identity, 50)
+        for value in (120, 50):
+            edit = query(
+                backend, "parameters.change", {"name": "depth_mm", "expression": value}
+            )
+            assert edit["errors"] == []
+            _verify_linked_optional_cut(backend, query, owner, copy, identity, value)
+        backend.save(output / "edited.sc")
+
+
+def _verify_linked_optional_cut(backend, query, owner, copy, identity, depth):
+    present = depth >= 100
+    feature = query(backend, "timeline.inspect", {"feature": identity})
+    assert feature["error"] is None
+    assert feature["suppressed"] is not present
+    nodes = {
+        item["id"]: item for item in query(backend, "component.list", {})["components"]
+    }
+    assert nodes[owner.component]["bodies"] == list(owner.bodies)
+    assert {item["id"] for item in nodes[owner.component]["occurrences"]} == {
+        owner.occurrence,
+        copy.occurrence,
+    }
+    measured = sorted(backend.measure(), key=lambda body: body.minimum)
+    assert len(measured) == 2 and all(body.closed for body in measured)
+    limit = 24 - 1.5 * math.pi / 2
+    for body, x in zip(measured, (0, 100), strict=True):
+        assert body.minimum == pytest.approx((x - 40, -depth / 2, 0), abs=1e-4)
+        assert body.maximum == pytest.approx((x + limit, depth / 2, limit), abs=1e-4)
+        assert body.volume_mm3 == pytest.approx(
+            2 * (80 * depth - (3 if present else 1) * 4 * math.pi)
+        )
+    (name,) = owner.bodies
+    flat = query(backend, "sheet.flat_pattern", {"body": name})
+    assert sorted(flat["flat_size_mm"][:2]) == pytest.approx(sorted([80, depth]))
+    (bend,) = flat["bends"]
+    assert bend["length"] == pytest.approx(depth)
+    circles = [shape["circle"] for shape in flat["cutout_shapes"]]
+    expected = {(-15, 0), (-15, 35), (-15, 45)} if present else {(-15, 0)}
+    assert len(circles) == len(expected)
+    assert {tuple(round(v, 6) for v in c["center"]) for c in circles} == expected
+    assert all(c["radius"] == pytest.approx(2) for c in circles)
