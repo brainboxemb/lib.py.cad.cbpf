@@ -297,3 +297,6 @@ native strings.
   saved and reopened too. Initial test hypotheses for large-edit extension
   and developed bounding size remain unverified until native execution.
   No extra native suite requested until source gates pass.
+
+- 47888877325: native test source formatting failed before unit or CAD.
+  Applied all three exact emitted hunks; no product behavior changed.

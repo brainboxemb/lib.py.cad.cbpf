@@ -1785,9 +1785,7 @@ def test_adapter_bracket_semantic_edge_names(native_case, native_session, native
     height = ParameterIR("long_flange_height_mm", LiteralIR(30), "mm")
     front = Edges.from_anchor(Anchor.TOP + Anchor.FRONT)
     back = Edges.from_anchor(Anchor.TOP + Anchor.BACK)
-    long = ShapeIR(
-        SheetEdgeFlangeIR(blank, front + back, height, position="inside")
-    )
+    long = ShapeIR(SheetEdgeFlangeIR(blank, front + back, height, position="inside"))
     end = ShapeIR(
         SheetEdgeFlangeIR(
             long,
@@ -1813,11 +1811,15 @@ def test_adapter_bracket_semantic_edge_names(native_case, native_session, native
             hem_id: [f"F{base}:side:l4|F{base}:top"],
         }
         commands = [c.to_dict() for c in backend.last_commands]
-        assert [
-            c["params"]["edges"] for c in commands if "edges" in c["params"]
-        ] == [[[60, 0, 2], [60, 60, 2]], [[120, 30, 2]], [[0, 30, 2]]]
+        assert [c["params"]["edges"] for c in commands if "edges" in c["params"]] == [
+            [[60, 0, 2], [60, 60, 2]],
+            [[120, 30, 2]],
+            [[0, 30, 2]],
+        ]
         _verify_bracket_shape(backend, query, name, 120, 60)
-        _verify_bracket_names(backend, query, output / "semantic-initial.json", expected)
+        _verify_bracket_names(
+            backend, query, output / "semantic-initial.json", expected
+        )
         backend.save(saved)
     with native_session(output, command, "reopen-session.json") as backend:
         query(backend, "doc.open", {"path": str(saved)})
