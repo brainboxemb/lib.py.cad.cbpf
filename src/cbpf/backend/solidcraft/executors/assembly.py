@@ -216,45 +216,6 @@ class AssemblyExecutor:
             tuple(placements),
         )
 
-    def _realize_assembly_copies(
-        self,
-        plan: AssemblyPlan,
-        native_instances: dict[int, tuple[int, int]],
-    ) -> list[OccurrenceResult]:
-        """Bind linked copies in dependency order after all definitions exist."""
-        session = self._context.session
-        occurrences: list[OccurrenceResult] = []
-        for intent in plan.copies:
-            target = intent.target
-            source_component, source_occurrence = native_instances[id(target.source)]
-            parent = (
-                0 if intent.owner is None else native_instances[id(intent.owner)][0]
-            )
-            copy = CopyOccurrenceCommand(source_occurrence)
-            self._context.record(copy)
-            observed = native_payload(session.call("execute", copy.to_dict()))
-            new_id = observed.get("occurrence")
-            if (
-                type(observed.get("component")) is not int
-                or observed["component"] != source_component
-                or type(new_id) is not int
-                or new_id <= 0
-                or any(new_id == item[1] for item in native_instances.values())
-            ):
-                raise invalid_response("Invalid linked occurrence identity.")
-            assert isinstance(new_id, int)
-            native_instances[id(target)] = (source_component, new_id)
-            occurrences.append(
-                OccurrenceResult(
-                    source_component,
-                    new_id,
-                    source_occurrence,
-                    parent,
-                    target.name,
-                )
-            )
-        return occurrences
-
     def validate_plans(
         self,
         model: ModelIR,
@@ -302,6 +263,45 @@ class AssemblyExecutor:
         self._shape_translator.validate_copy_groups(groups)
         for group in groups:
             self._shape_translator.plan_model(group, owner=owner, switch=switch)
+
+    def _realize_assembly_copies(
+        self,
+        plan: AssemblyPlan,
+        native_instances: dict[int, tuple[int, int]],
+    ) -> list[OccurrenceResult]:
+        """Bind linked copies in dependency order after all definitions exist."""
+        session = self._context.session
+        occurrences: list[OccurrenceResult] = []
+        for intent in plan.copies:
+            target = intent.target
+            source_component, source_occurrence = native_instances[id(target.source)]
+            parent = (
+                0 if intent.owner is None else native_instances[id(intent.owner)][0]
+            )
+            copy = CopyOccurrenceCommand(source_occurrence)
+            self._context.record(copy)
+            observed = native_payload(session.call("execute", copy.to_dict()))
+            new_id = observed.get("occurrence")
+            if (
+                type(observed.get("component")) is not int
+                or observed["component"] != source_component
+                or type(new_id) is not int
+                or new_id <= 0
+                or any(new_id == item[1] for item in native_instances.values())
+            ):
+                raise invalid_response("Invalid linked occurrence identity.")
+            assert isinstance(new_id, int)
+            native_instances[id(target)] = (source_component, new_id)
+            occurrences.append(
+                OccurrenceResult(
+                    source_component,
+                    new_id,
+                    source_occurrence,
+                    parent,
+                    target.name,
+                )
+            )
+        return occurrences
 
     def _place_occurrence(
         self,

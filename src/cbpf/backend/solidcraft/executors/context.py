@@ -101,6 +101,11 @@ def native_payload(result: dict[str, Any]) -> dict[str, Any]:
     raise invalid_response("Missing JSON tool result.")
 
 
+def invalid_response(message: str) -> ForgeError:
+    """Create the stable invalid-response diagnostic."""
+    return ForgeError("BACKEND_INVALID_RESPONSE", message, "backend_execution")
+
+
 def _measurement(body: dict[str, Any]) -> BodyMeasurement:
     name = body["name"]
     closed = body["closed"]
@@ -124,8 +129,3 @@ def _measurement(body: dict[str, Any]) -> BodyMeasurement:
         (minimum[0], minimum[1], minimum[2]),
         (maximum[0], maximum[1], maximum[2]),
     )
-
-
-def invalid_response(message: str) -> ForgeError:
-    """Create the stable invalid-response diagnostic."""
-    return ForgeError("BACKEND_INVALID_RESPONSE", message, "backend_execution")
