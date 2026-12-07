@@ -105,7 +105,9 @@ def test_native_exploded_views(native_case, native_session, native_query):
         exported = output / "assembled.step"
         backend.export(executed, exported)
         (output / "exploded.png").write_bytes(
-            backend.screenshot(view="iso", width=800, height=600, grid=False, axes=False)
+            backend.screenshot(
+                view="iso", width=800, height=600, grid=False, axes=False
+            )
         )
         _assert_state(backend, query, ids, assembled, manual)
 
@@ -114,11 +116,14 @@ def test_native_exploded_views(native_case, native_session, native_query):
         query(backend, "explode.show", {"view": None})
         _assert_state(backend, query, ids, assembled, assembled)
         assert query(backend, "assembly.bom", {}) == bom
-        assert query(
-            backend, "occurrence.properties", {"occurrence": ids[2]}
-        ) == properties
+        assert (
+            query(backend, "occurrence.properties", {"occurrence": ids[2]})
+            == properties
+        )
         (output / "assembled.png").write_bytes(
-            backend.screenshot(view="iso", width=800, height=600, grid=False, axes=False)
+            backend.screenshot(
+                view="iso", width=800, height=600, grid=False, axes=False
+            )
         )
         query(backend, "explode.show", {"view": by_name["Manual"]["id"]})
         backend.save(path)
@@ -158,9 +163,7 @@ def test_native_nested_exploded_view(native_case, native_session, native_query):
     Then: The pin moves along world X and the frame remains unchanged.
     """
     output, command = native_case("exploded_nested")
-    pin = ComponentIR(
-        "Pin", (ShapeIR(BoxIR(10, 10, 30), position=(30, 10, 25)),)
-    )
+    pin = ComponentIR("Pin", (ShapeIR(BoxIR(10, 10, 30), position=(30, 10, 25)),))
     frame = ComponentIR(
         "Frame", (ShapeIR(BoxIR(60, 20, 10), position=(30, 10, 5)), pin)
     )
