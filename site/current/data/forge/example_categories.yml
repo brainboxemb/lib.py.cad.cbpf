@@ -12,7 +12,106 @@ categories:
   - id: configurations
     title: Configurations
     order: 90
-    operations: '^(components|body)\.configure$'
+    operations: '^(components|body)\.configure$|^body\.feature-suppress-when
+  - id: patterns-mirrors
+    title: Patterns and mirrors
+    order: 40
+    operations: '(^|[.-])(pattern|mirror)([.-]|$)'
+  - id: associative-relationships
+    title: Associative relationships
+    order: 80
+    operations: '^transformations\.(attach|on)$|^components\.(child-reference|feature-reference|datum-child)$'
+  - id: anchors-local-frames
+    title: Anchors and local frames
+    order: 70
+    files: '^examples/(anchor_|anchored_|parametric_bottom_box|construction_plane|absolute_)'
+    operations: '^transformations\.(at|move|move2d|rotate|align)$'
+  - id: parameters-dependencies
+    title: Parameters and dependencies
+    order: 50
+    files: '^examples/(parameter_|dimensioned_constants)'
+    operations: '^(parameters|cadmath)\.|^(components|body)\.set
+  - id: components-assemblies
+    title: Components and assemblies
+    order: 60
+    operations: '^components\.'
+  - id: boolean-operations
+    title: Boolean operations
+    order: 35
+    operations: '^booleans\.'
+  - id: features-faces
+    title: Features and faces
+    order: 30
+    operations: '^(features|body)\.|^primitives3d\..*hole'
+  - id: basic-geometry
+    title: Basic geometry
+    order: 10
+    operations: '^primitives3d\.'
+  - id: sketches-profiles
+    title: Sketches and profiles
+    order: 20
+    operations: '^(primitives2d|shape2d|sketch)\.'
+
+  - id: patterns-mirrors
+    title: Patterns and mirrors
+    order: 40
+    operations: '(^|[.-])(pattern|mirror)([.-]|$)'
+  - id: associative-relationships
+    title: Associative relationships
+    order: 80
+    operations: '^transformations\.(attach|on)$|^components\.(child-reference|feature-reference|datum-child)$'
+  - id: anchors-local-frames
+    title: Anchors and local frames
+    order: 70
+    files: '^examples/(anchor_|anchored_|parametric_bottom_box|construction_plane|absolute_)'
+    operations: '^transformations\.(at|move|move2d|rotate|align)$'
+  - id: parameters-dependencies
+    title: Parameters and dependencies
+    order: 50
+    files: '^examples/(parameter_|dimensioned_constants)'
+    operations: '^(parameters|cadmath)\.'
+  - id: components-assemblies
+    title: Components and assemblies
+    order: 60
+    operations: '^components\.'
+  - id: boolean-operations
+    title: Boolean operations
+    order: 35
+    operations: '^booleans\.'
+  - id: features-faces
+    title: Features and faces
+    order: 30
+    operations: '^(features|body)\.|^primitives3d\..*hole'
+  - id: basic-geometry
+    title: Basic geometry
+    order: 10
+    operations: '^primitives3d\.'
+  - id: sketches-profiles
+    title: Sketches and profiles
+    order: 20
+    operations: '^(primitives2d|shape2d|sketch)\.'
+
+  - id: components-assemblies
+    title: Components and assemblies
+    order: 60
+    operations: '^components\.'
+  - id: boolean-operations
+    title: Boolean operations
+    order: 35
+    operations: '^booleans\.'
+  - id: features-faces
+    title: Features and faces
+    order: 30
+    operations: '^(features|body)\.|^primitives3d\..*hole'
+  - id: basic-geometry
+    title: Basic geometry
+    order: 10
+    operations: '^primitives3d\.'
+  - id: sketches-profiles
+    title: Sketches and profiles
+    order: 20
+    operations: '^(primitives2d|shape2d|sketch)\.'
+
   - id: patterns-mirrors
     title: Patterns and mirrors
     order: 40

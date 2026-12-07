@@ -38,3 +38,13 @@ the authored label as a native feature name, which the runtime rejected.
 Use the actual observed configuration target ID, also present in the
 execution's created features, for the reopened identity checks. This is a
 test binding correction, not a change to the expected physical result.
+
+## S114 final authoring refinement
+
+The owner approved automatic applied-cut selection and the explicit name
+`feature_suppress_when` on 2026-12-07. The public pattern count stays >= 1;
+no zero-count API or implicit suppression of arbitrary failures. Native
+50–2000 mm flat-rail qualification passed on 8d573ea (run 47709533749)
+with the provisional named API; the new automatic selector requires fresh
+qualification. See the worked example in the API reference and
+`examples/mounting_rail_m8_optional_set/model.py`.

@@ -41,16 +41,16 @@ verifications:
       - Native failure yields no successful result, measurement or saved artifact.
   - id: VER-PARAM-SET-SWITCH
     title: Save and reopen a model with an automatic cut switch
-    verifies: [SPEC-PARAM-SET-SWITCH, BKS-SC-PARAM-SET-SWITCH, body.suppress-when]
+    verifies: [SPEC-PARAM-SET-SWITCH, BKS-SC-PARAM-SET-SWITCH, body.feature-suppress-when]
     owner: integration.forge
     method: Execute the public optional cut example, then edit the reopened native parameter.
     criteria:
-      - Initial final size has no cut, with the original named native feature suppressed.
+      - Initial final size has no cut, with the original native feature suppressed.
       - Ordinary saved edits restore and suppress the same feature with independent volume and bounds.
   - id: VER-PARAM-SET-SWITCH-INVALID
     title: Reject unrelated or invalid suppression conditions
     verifies: [SPEC-PARAM-SET-SWITCH]
     owner: integration.source
-    method: Compile unrelated, initially inactive and boolean threshold variations.
+    method: Compile unrelated inputs, initially inactive and boolean thresholds, and unapplied, joined or nonfinal sources.
     criteria:
       - Invalid switches are rejected before any native operation.

@@ -50,8 +50,8 @@ of SCPF feature parity; no production SCPF changes are needed.
 ## S114 minimum optional cut rule
 
 The existing flat rail requires an absent transverse opening group at 50 mm.
-Use a separate named cut with a positive sketch-pattern count and explicit
-`model.suppress_when(cut, length_mm, below=91.7)`, then `model.set(length_mm=50)`.
+Use a separate applied cut with a positive sketch-pattern count and explicit
+`model.feature_suppress_when(cutter, length_mm, below=91.7)`, then `model.set(length_mm=50)`.
 The threshold is the complete opening boundary. The physical group is
 suppressed, not clamped or clipped. Pinned SolidCraft config.rs requires a
 configuration row for rules, so the narrow implementation generates one
