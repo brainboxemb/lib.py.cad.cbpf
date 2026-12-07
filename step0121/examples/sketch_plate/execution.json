@@ -1,0 +1,59 @@
+{
+  "status": "passed",
+  "backend": "solidcraft",
+  "simulated": false,
+  "execution_id": "9d2c847d-94dc-4036-944c-5adb08cd6e8b",
+  "translated_commands": [
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Plate",
+        "plane": "XY"
+      }
+    },
+    {
+      "command": "sketch.rectangle.center",
+      "params": {
+        "center": [
+          0,
+          0
+        ],
+        "corner": [
+          30.0,
+          20.0
+        ]
+      }
+    },
+    {
+      "command": "sketch.circle.center",
+      "params": {
+        "center": [
+          -20,
+          0
+        ],
+        "diameter": 8.0
+      }
+    },
+    {
+      "command": "sketch.circle.center",
+      "params": {
+        "center": [
+          20,
+          0
+        ],
+        "diameter": 8.0
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    }
+  ],
+  "command_types": [
+    "SketchCreateCommand",
+    "SketchRectangleCommand",
+    "SketchCircleCommand",
+    "SketchCircleCommand",
+    "SketchFinishCommand"
+  ]
+}
