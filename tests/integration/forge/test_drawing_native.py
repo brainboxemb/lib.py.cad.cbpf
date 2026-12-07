@@ -62,7 +62,9 @@ def test_public_drawing_saved_dimension(
             native_query(backend, "drawing.close", {})
 
 
-@pytest.mark.verifies("VER-DRAWING-SC-TANGENT-EDGES", id="TEST-DRAWING-SC-TANGENT-EDGES")
+@pytest.mark.verifies(
+    "VER-DRAWING-SC-TANGENT-EDGES", id="TEST-DRAWING-SC-TANGENT-EDGES"
+)
 def test_public_drawing_tangent_edges(native_case, forge_session, native_query):
     """Given: A 40x20 plate with R5 vertical rounds and three drawing intents.
     When: Create default, visible and explicitly overridden tangent-edge views.
@@ -110,7 +112,11 @@ model.with_drawing(
                     outline = native_query(
                         backend,
                         "drawing.scene.line",
-                        {"sheet": sheet["id"], "point_mm": [silhouette, 110], "band_mm": 0.1},
+                        {
+                            "sheet": sheet["id"],
+                            "point_mm": [silhouette, 110],
+                            "band_mm": 0.1,
+                        },
                     )["line"]
                     assert outline is not None
                     tangent = native_query(
