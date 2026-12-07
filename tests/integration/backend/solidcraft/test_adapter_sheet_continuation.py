@@ -13,7 +13,7 @@ from cbpf.ir.primitives2d.open_chain import OpenChainIR, TangentArcSegmentIR
 from cbpf.ir.primitives3d import CylinderIR
 from cbpf.ir.primitives3d.hole import CounterboreIR, Depth, HoleIR
 from cbpf.ir.scalar import LiteralIR, scale_scalar
-from cbpf.ir.shape import BodyPatternIR, BooleanIR
+from cbpf.ir.shape import BodyMoveIR, BodyPatternIR, BodyRotateIR, BooleanIR
 from cbpf.ir.sheet_metal import (
     SheetBaseIR,
     SheetContourFlangeIR,
@@ -1253,3 +1253,100 @@ def _verify_independent_openings(backend, query, counts):
         if (cyl := face.get("cylinder")) and cyl["origin"][0] < 0
     }
     assert observed == expected
+
+
+def test_adapter_grouped_sheet_bodies_saved_edits(
+    native_case, native_session, native_query
+):
+    """Given: A folded foot, a rotated sheet and a pin in one component.
+    When: Create a linked occurrence, save, reopen and edit a sheet rule.
+    Then: All three exact body identities, flat patterns and poses persist.
+    """
+    output, command = native_case("grouped_sheet_bodies_saved_edits")
+    thickness = ParameterIR("spring_thickness_mm", LiteralIR(3), "mm")
+    foot = ShapeIR(
+        SheetFoldIR(_blank(120), ((20, -60), (20, 60)), 90, (-30, 0, 0)),
+        name="Sheet",
+    )
+    spring = ShapeIR(
+        SheetBaseIR(
+            SketchIR("Spring blank", Plane.XY, (Rectangle2DIR(20, 30),)),
+            SheetRuleIR("Sheet Rule", thickness, 3),
+        ),
+        name="Spring",
+    )
+    rotated = ShapeIR(BodyRotateIR(spring, (180, 0, 0)), name="Spring")
+    placed = ShapeIR(BodyMoveIR(rotated, (0, 100, 0)), name="Spring")
+    pin = ShapeIR(CylinderIR(4, 8), position=(60, 100, 0), name="Pin")
+    part = ComponentIR("Base", (foot, placed, pin))
+    linked = OccurrenceIR(part, "Linked")
+    assembly = ComponentIR(
+        "Fixture",
+        (
+            part,
+            linked,
+            PlacementIR(part, "at", (-100, 0, 0)),
+            PlacementIR(linked, "at", (100, 0, 0)),
+        ),
+        assembly=True,
+    )
+    design = output / "model.sc"
+    with native_session(output, command) as backend:
+        result = backend.execute(ModelIR((assembly,)))
+        (owner,) = [item for item in result.created_components if item.bodies]
+        (copy,) = result.created_occurrences
+        assert owner.bodies == ("Sheet", "Spring", "Pin")
+        assert copy.component == owner.component
+        assert copy.occurrence != owner.occurrence
+        rules = [
+            c.to_dict()["params"]
+            for c in backend.last_commands
+            if c.to_dict()["command"] == "sheet.manage_rules"
+        ]
+        assert len(rules) == 2 and rules[0]["name"] != rules[1]["name"]
+        _verify_grouped_sheet_bodies(backend, native_query, owner, copy, rules, 3)
+        backend.save(design)
+    with native_session(output, command, "reopen-session.json") as backend:
+        native_query(backend, "doc.open", {"path": str(design)})
+        _verify_grouped_sheet_bodies(backend, native_query, owner, copy, rules, 3)
+        for value in (2.5, 3):
+            _edit(backend, native_query, "spring_thickness_mm", value)
+            _verify_grouped_sheet_bodies(
+                backend, native_query, owner, copy, rules, value
+            )
+        backend.save(output / "edited.sc")
+
+
+def _verify_grouped_sheet_bodies(backend, query, owner, copy, rules, thickness):
+    nodes = {
+        item["id"]: item for item in query(backend, "component.list", {})["components"]
+    }
+    assert nodes[owner.component]["bodies"] == list(owner.bodies)
+    assert {item["id"] for item in nodes[owner.component]["occurrences"]} == {
+        owner.occurrence,
+        copy.occurrence,
+    }
+    bodies = sorted(backend.measure(), key=lambda body: body.minimum)
+    assert len(bodies) == 6 and all(body.closed for body in bodies)
+    limit = 24 - 1.5 * math.pi / 2
+    for (foot, spring, pin), x in zip(
+        (bodies[:3], bodies[3:]), (-100, 100), strict=True
+    ):
+        assert foot.minimum == pytest.approx((x - 40, -60, 0), abs=1e-4)
+        assert foot.maximum == pytest.approx((x + limit, 60, limit), abs=1e-4)
+        assert foot.volume_mm3 == pytest.approx(80 * 120 * 2)
+        assert spring.minimum == pytest.approx((x - 10, 85, -thickness), abs=1e-4)
+        assert spring.maximum == pytest.approx((x + 10, 115, 0), abs=1e-4)
+        assert spring.volume_mm3 == pytest.approx(20 * 30 * thickness)
+        assert pin.minimum == pytest.approx((x + 58, 98, -4), abs=1e-4)
+        assert pin.maximum == pytest.approx((x + 62, 102, 4), abs=1e-4)
+        assert pin.volume_mm3 == pytest.approx(32 * math.pi)
+    for name, rule, size, gauge, bends in (
+        ("Sheet", rules[0], [80, 120], 2, 1),
+        ("Spring", rules[1], [20, 30], thickness, 0),
+    ):
+        flat = query(backend, "sheet.flat_pattern", {"body": name})
+        assert flat["rule"] == rule["name"]
+        assert flat["thickness"] == pytest.approx(gauge)
+        assert sorted(flat["flat_size_mm"][:2]) == pytest.approx(size)
+        assert len(flat["bends"]) == bends
