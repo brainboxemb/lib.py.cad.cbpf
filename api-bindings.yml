@@ -471,6 +471,16 @@ operations:
     evidence: cbpf.ir.ShapeIR
     evidence_case: presentation
     stub: not verified
+  body.feature-suppress-when:
+    symbols: [cbpf.frontend.primitives3d.shape.Shape.feature_suppress_when]
+    evidence: cbpf.ir.ShapeIR
+    evidence_case: optional_cut_set
+    stub: not verified
+  body.set:
+    symbols: [cbpf.frontend.primitives3d.shape.Shape.set]
+    evidence: cbpf.ir.ShapeIR
+    evidence_case: model_set_literal
+    stub: not verified
   body.configure:
     symbols: [cbpf.frontend.primitives3d.shape.Shape.configure]
     evidence: cbpf.ir.ShapeIR
@@ -884,6 +894,13 @@ operations:
     native: not verified
     stub: not verified
 
+  components.set:
+    symbols: [cbpf.Component.set]
+    owner: cbpf.Component
+    return_type: cbpf.Component
+    evidence: cbpf.Component
+    evidence_case: model_set_component
+    stub: not verified
   components.configure:
     symbols: [cbpf.Component.configure]
     owner: cbpf.Component

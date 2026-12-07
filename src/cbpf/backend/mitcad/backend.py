@@ -90,6 +90,12 @@ class MitcadBackend(Backend):
 
     def execute(self, model: ModelIR) -> ExecutionResult:
         """Execute a preflighted shape chain using observed native identities."""
+        if model.parameter_edits:
+            raise ForgeError(
+                "BACKEND_UNSUPPORTED_OPERATION",
+                "Post-construction parameter edits require SolidCraft.",
+                "backend_translation",
+            )
         if model.configuration is not None:
             raise ForgeError(
                 "BACKEND_UNSUPPORTED_OPERATION",

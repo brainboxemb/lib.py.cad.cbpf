@@ -391,3 +391,70 @@ def _verify_size_table(backend, size):
     assert body.minimum == pytest.approx((-size / 2, -10, -2))
     assert body.maximum == pytest.approx((size / 2, 10, 2))
     assert body.volume_mm3 == pytest.approx(size * 80)
+
+
+@pytest.mark.verifies("VER-PARAM-SET-SWITCH", id="TEST-PARAM-SET-SWITCH")
+@pytest.mark.parametrize("kind", ["cutter", "hole"])
+def test_public_optional_cut_set(
+    kind,
+    native_case,
+    forge_session,
+    native_session,
+    native_query,
+    snapshot_examples,
+    write_model_evidence,
+):
+    """Given: A nominal cut and an explicit parameter threshold.
+    When: Set below the threshold and edit the saved native input back and forth.
+    Then: The exact feature changes suppression with the physical volume.
+    """
+    case = "optional_cut_set" if kind == "cutter" else "optional_hole_set"
+    output, command = native_case(case)
+    source = snapshot_examples / "optional_cut_set" / "model.py"
+    with forge_session(output, command) as (forge, backend):
+        if kind == "cutter":
+            model = forge.load_file_model(source)
+        else:
+            model = forge.load_model(
+                "from cbpf import Box, Hole\n"
+                "size_mm = 80\n"
+                "body = Box(size_mm, 20, 4)\n"
+                "hole = Hole(d=5, through_all=True).on(body.top)\n"
+                "model = body + hole\n"
+                "model.feature_suppress_when(hole, size_mm, below=60)\n"
+                "model.set(size_mm=50)\n",
+                filename="optional_hole_set.py",
+            )
+        result = forge.execute(model)
+        table = native_query(backend, "config.table", {})
+        (identity,) = (
+            row["target"]["suppress"]
+            for row in table["targets"]
+            if "suppress" in row["target"]
+        )
+        assert identity in result.created_features
+        body = _verify_optional_cut(backend, native_query, identity, 50, True)
+        forge.save(output / "model.sc")
+        write_model_evidence(output, model, result, body, backend)
+    with native_session(output, command, "reopen-session.json") as backend:
+        native_query(backend, "doc.open", {"path": str(output / "model.sc")})
+        for size, suppressed in ((80, False), (50, True)):
+            response = native_query(
+                backend, "parameters.change", {"name": "size_mm", "expression": size}
+            )
+            assert response["errors"] == []
+            _verify_optional_cut(backend, native_query, identity, size, suppressed)
+
+
+def _verify_optional_cut(backend, query, identity, size, suppressed):
+    (body,) = backend.measure()
+    assert body.closed
+    assert body.minimum == pytest.approx((-size / 2, -10, -2))
+    assert body.maximum == pytest.approx((size / 2, 10, 2))
+    area = size * 20 - (0 if suppressed else math.pi * 2.5**2)
+    assert body.volume_mm3 == pytest.approx(area * 4)
+    feature = query(backend, "timeline.inspect", {"feature": identity})
+    assert feature["id"] == identity
+    assert feature["suppressed"] is suppressed
+    assert feature["error"] is None
+    return body

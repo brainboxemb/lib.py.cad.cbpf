@@ -6,6 +6,19 @@ SOURCE = Path(__file__).resolve().parents[2] / "src/cbpf"
 
 def test_layer_dependencies() -> None:
     allowed = {
+        "frontend/parameter_edits.py": {
+            "cbpf.frontend.authoring",
+            "cbpf.frontend.parameters",
+            "cbpf.ir.parameter_edits",
+            "cbpf.ir.scalar",
+        },
+        "ir/parameter_edits.py": {
+            "dataclasses",
+            "cbpf.ir.parameter",
+            "cbpf.ir.parameter_units",
+            "cbpf.ir.scalar",
+            "cbpf.shared.diagnostics",
+        },
         "frontend/coordinates.py": {
             "math",
             "cbpf.frontend.parameters",
@@ -330,6 +343,7 @@ def test_layer_dependencies() -> None:
             "cbpf.backend.solidcraft.commands.command",
         },
         "backend/solidcraft/translators/parameters.py": {
+            "cbpf.ir.parameter_edits",
             "cbpf.backend.solidcraft.commands.parameters",
             "cbpf.ir.parameter",
             "cbpf.ir.parameter_units",
@@ -337,6 +351,10 @@ def test_layer_dependencies() -> None:
             "cbpf.shared.diagnostics",
         },
         "model_compiler.py": {
+            "cbpf.frontend.parameters",
+            "cbpf.ir.parameter",
+            "cbpf.ir.parameter_edits",
+            "cbpf.ir.parameter_units",
             "cbpf.ir.drawing",
             "__future__",
             "re",
@@ -351,6 +369,7 @@ def test_layer_dependencies() -> None:
             "cbpf.shared.diagnostics",
         },
         "model_loader.py": {
+            "cbpf.ir.parameter",
             "__future__",
             "typing",
             "logging",
@@ -559,6 +578,8 @@ def test_layer_dependencies() -> None:
         "frontend/features/__init__.py": set(),
         "frontend/transformations/__init__.py": set(),
         "frontend/components/component.py": {
+            "cbpf.frontend.parameter_edits",
+            "cbpf.ir.parameter_edits",
             "cbpf.ir.drawing",
             "cbpf.ir.assembly_placement",
             "cbpf.ir.shape",
@@ -844,6 +865,8 @@ def test_layer_dependencies() -> None:
             "cbpf.shared.geometry",
         },
         "frontend/primitives3d/shape.py": {
+            "cbpf.frontend.parameter_edits",
+            "cbpf.ir.parameter_edits",
             "cbpf.ir.sheet_metal",
             "cbpf.shared.geometry.frame",
             "cbpf.frontend.operations",
@@ -1072,6 +1095,8 @@ def test_layer_dependencies() -> None:
             "cbpf.shared.diagnostics",
         },
         "frontend/configuration.py": {
+            "cbpf.ir.shape",
+            "cbpf.ir.scalar",
             "cbpf.frontend.features.feature",
             "cbpf.frontend.parameters",
             "cbpf.ir.configuration",
@@ -1087,6 +1112,7 @@ def test_layer_dependencies() -> None:
             "cbpf.shared.diagnostics",
         },
         "ir/model.py": {
+            "cbpf.ir.parameter_edits",
             "cbpf.ir.drawing",
             "cbpf.ir.configuration",
             "cbpf.ir.parameter_units",

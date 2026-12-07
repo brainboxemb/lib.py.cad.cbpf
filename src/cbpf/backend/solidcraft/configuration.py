@@ -91,6 +91,34 @@ def apply_configuration(
         }
         expected_rules.append(rule)
         send(ConfigurationCommand("config.rule", {"rule": rule}))
+    switch_rules = []
+    for index, switch in enumerate(config.switches):
+        identity, _ = names[id(switch.feature)]
+        for operator, suppressed in (("lt", True), ("ge", False)):
+            identifier = f"switch_{index}_{operator}"
+            switch_rules.append(
+                {
+                    "id": identifier,
+                    "name": identifier,
+                    "enabled": True,
+                    "condition": {
+                        "type": "parameter",
+                        "parameter": switch.parameter.name,
+                        "operator": operator,
+                        "expression": _expression(
+                            switch.below, units[switch.parameter.name]
+                        ),
+                    },
+                    "effect": {
+                        "type": "drive_suppression",
+                        "feature": identity,
+                        "value": suppressed,
+                    },
+                }
+            )
+    if switch_rules:
+        send(ConfigurationCommand("config.rule", {"rules": switch_rules}))
+        expected_rules.extend(switch_rules)
     active = send(ConfigurationCommand("config.activate", {"row": config.active}))
     if (
         active.get("errors") != []
@@ -105,7 +133,7 @@ def apply_configuration(
         or [row["name"] for row in table.get("rows", [])]
         != [row for row, _ in config.rows]
         or [rule["name"] for rule in table.get("rules", [])]
-        != [drive.name for drive in config.drives]
+        != [rule["name"] for rule in expected_rules]
         or {row["name"]: row["values"] for row in table.get("rows", [])}
         != expected_rows
         or [
