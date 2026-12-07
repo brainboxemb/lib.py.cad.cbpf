@@ -1,0 +1,140 @@
+{
+  "execution_id": "ffc176f3-16a0-4106-b87b-2468b3e60f4f",
+  "backend": "solidcraft",
+  "created_bodies": [
+    "Box"
+  ],
+  "simulated": false,
+  "created_sketches": [],
+  "created_features": [
+    2
+  ],
+  "created_components": [],
+  "created_occurrences": [],
+  "placements": [],
+  "status": "passed",
+  "commands": [
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "width_mm",
+        "expression": 60.0,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "limited_mm",
+        "expression": "min(width_mm, 50 mm, 70 mm)",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "signed_mm",
+        "expression": -8.0,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "large_mm",
+        "expression": "max(abs(signed_mm), 6 mm)",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "thickness_mm",
+        "expression": 10.0,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "scale_ratio",
+        "expression": 4.0,
+        "unit": ""
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "root_ratio",
+        "expression": "sqrt(scale_ratio)",
+        "unit": ""
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "rounded_ratio",
+        "expression": "round(scale_ratio)",
+        "unit": ""
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "floored_ratio",
+        "expression": "floor(scale_ratio)",
+        "unit": ""
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "rise_ratio",
+        "expression": 1.0,
+        "unit": ""
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "angle_deg",
+        "expression": "atan(rise_ratio)",
+        "unit": "deg"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "length": "limited_mm",
+        "width": "large_mm",
+        "height": "(((thickness_mm * root_ratio) / rounded_ratio) * floored_ratio)",
+        "operation": "new",
+        "center": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "body_name": "Box"
+      }
+    },
+    {
+      "command": "solid.move",
+      "params": {
+        "bodies": [
+          "Box"
+        ],
+        "axis": [
+          0,
+          0,
+          1
+        ],
+        "angle": "angle_deg",
+        "origin": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    }
+  ]
+}
