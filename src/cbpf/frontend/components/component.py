@@ -668,7 +668,9 @@ class Assembly(Component):
                 else:
                     raise invalid_exploded("Select an exact component occurrence.")
                 if self._members is None and intent is objects[0]:
-                    raise invalid_exploded("Move assembly members, not the document root.")
+                    raise invalid_exploded(
+                        "Move assembly members, not the document root."
+                    )
                 items.append(ExplodedMoveIR(intent, translate))
             resolved = tuple(items)
         views = (*self._exploded_views, ExplodedViewIR(name, scale, resolved))

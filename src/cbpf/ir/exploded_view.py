@@ -76,7 +76,9 @@ class ExplodedViewIR:
             or not math.isfinite(self.scale)
             or not 0 < self.scale <= 100
         ):
-            raise invalid_exploded("Automatic scale must be greater than 0 and at most 100.")
+            raise invalid_exploded(
+                "Automatic scale must be greater than 0 and at most 100."
+            )
         if self.moves is not None:
             if (
                 self.scale is not None

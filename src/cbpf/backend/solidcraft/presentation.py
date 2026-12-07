@@ -142,7 +142,9 @@ def apply_exploded_views(
         ids[view.name] = identity
     selected = ids[active] if active is not None else None
     shown = call(PresentationCommand("explode.show", {"view": selected}))
-    if shown.get("view") != selected or (active is not None and shown.get("name") != active):
+    if shown.get("view") != selected or (
+        active is not None and shown.get("name") != active
+    ):
         raise _invalid("Unexpected active exploded view.")
 
 
