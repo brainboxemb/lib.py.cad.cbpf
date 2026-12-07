@@ -1397,7 +1397,11 @@ class SolidCraftBackend(Backend):
                 generated_observation = generated_faces(
                     before_faces, after_faces, identity
                 )
-            if step.named_feature is not None or step.pattern_source:
+            if (
+                step.named_feature is not None
+                or step.pattern_source
+                or step.feature_target is not None
+            ):
                 identity = feature_identity(
                     response, "Missing named native feature identity."
                 )

@@ -25,7 +25,7 @@ class DriveIR:
 
 @dataclass(frozen=True)
 class SuppressionSwitchIR:
-    """A named cut switches off below one existing input threshold."""
+    """An applied cut switches off below one existing input threshold."""
 
     feature: ShapeIR
     parameter: ParameterIR
@@ -53,7 +53,7 @@ class ConfigurationIR:
             for column in self.columns
         )
         for column in self.columns:
-            column_key(column)
+            column_key(column, automatic=self._automatic(column))
         if len(set(keys)) != len(keys):
             raise invalid_configuration("Duplicate configuration column.")
         names = [name for name, _ in self.rows]
@@ -110,7 +110,7 @@ class ConfigurationIR:
                 or self.rows[0][1] != (switch.parameter.expression.value, False)
             ):
                 raise invalid_configuration(
-                    "Expected an active nominal named cut and input."
+                    "Expected an active nominal cut and input."
                 )
 
     def validate(
@@ -131,16 +131,24 @@ class ConfigurationIR:
                     column.expression, LiteralIR
                 ):
                     raise invalid_configuration("Expected an editable model parameter.")
-            elif id(column) not in features:
+            elif id(column) not in features and not self._automatic(column):
                 raise invalid_configuration("Expected one exact named history feature.")
+
+    def _automatic(self, column: Column) -> bool:
+        return any(switch.feature is column for switch in self.switches)
 
     def to_dict(self, objects: tuple[object, ...] = ()) -> dict[str, object]:
         """Serialize authored owner paths and cells, never native identities."""
         features = feature_paths(objects)
+        for switch in self.switches:
+            features[id(switch.feature)] = "feature:@final"
         result: dict[str, object] = {
             "active": self.active,
             "columns": [
-                features.get(id(column), column_key(column)) for column in self.columns
+                features.get(
+                    id(column), column_key(column, automatic=self._automatic(column))
+                )
+                for column in self.columns
             ],
             "rows": {name: list(cells) for name, cells in self.rows},
             "drives": [
@@ -200,10 +208,12 @@ def feature_paths(
     return result
 
 
-def column_key(column: Column) -> str:
+def column_key(column: Column, *, automatic: bool = False) -> str:
     """Return a stable semantic column key."""
     if isinstance(column, ParameterIR):
         return f"parameter:{column.name}"
+    if automatic and isinstance(column, ShapeIR) and can_suppress(column):
+        return "feature:@final"
     if (
         isinstance(column, ShapeIR)
         and column.feature_name is not None

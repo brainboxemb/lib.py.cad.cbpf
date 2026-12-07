@@ -12,6 +12,7 @@ from cbpf.ir.configuration import (
 )
 from cbpf.ir.parameter import ParameterIR
 from cbpf.ir.scalar import LiteralIR
+from cbpf.ir.shape import ShapeIR
 
 
 def configuration(
@@ -54,19 +55,18 @@ def configuration(
 
 
 def suppression_configuration(
-    feature: Feature, parameter: Parameter, below: float
+    target: ShapeIR, parameter: Parameter, below: float
 ) -> ConfigurationIR:
     """Use a native nominal row as bookkeeping for one automatic cut switch."""
-    if not isinstance(feature, Feature) or not isinstance(parameter, Parameter):
+    if not isinstance(target, ShapeIR) or not isinstance(parameter, Parameter):
         raise invalid_configuration(
-            "Expected a completed Feature and editable Parameter."
+            "Expected an applied cut and editable Parameter."
         )
     declaration = parameter.ir
     if not isinstance(declaration, ParameterIR) or not isinstance(
         declaration.expression, LiteralIR
     ):
         raise invalid_configuration("Expected an editable input for suppression.")
-    target = feature._configuration_target()
     return ConfigurationIR(
         "Default",
         (declaration, target),

@@ -92,13 +92,13 @@ class Shape:
         self._parameter_edits += (parameter_edit(self, changes),)
         return self
 
-    def suppress_when(
-        self, feature: Feature, parameter: Parameter, *, below: float
+    def feature_suppress_when(
+        self, source: Shape | PlacedHole, parameter: Parameter, *, below: float
     ) -> Shape:
-        """Switch one named cut below an existing parameter threshold.
+        """Switch the final applied cut below an existing parameter threshold.
 
         Args:
-            feature: Exact completed named cut in this final body's history.
+            source: Exact previously applied cutter or placed Hole.
             parameter: Existing editable input.
             below: Threshold in the declared input unit.
 
@@ -108,7 +108,12 @@ class Shape:
         require_final_configuration(self)
         if self._configuration is not None:
             raise invalid_configuration("Final model already has a configuration.")
-        self._configuration = suppression_configuration(feature, parameter, below)
+        if not isinstance(source, Operand):
+            raise invalid_configuration("Expected an applied cut source.")
+        key = source._source_key()
+        require_owned(self, key)
+        target = resolve_applied(self._intent, key)
+        self._configuration = suppression_configuration(target, parameter, below)
         return self
 
     def configure(

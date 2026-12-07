@@ -234,6 +234,10 @@ class ShapeTranslator:
                 raise _copy_error(
                     "Optional suppression requires a direct cut without a tool body."
                 )
+            index = roots[0]
+            commands[index] = replace(
+                commands[index], feature_target=model.configuration.switches[0].feature
+            )
         if any(not _available(index, commands) for index in roots):
             raise _copy_error("A final body was consumed by a later operation.")
         expected = {
