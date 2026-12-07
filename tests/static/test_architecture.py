@@ -33,6 +33,8 @@ def test_layer_dependencies() -> None:
             "cbpf.ir.scalar",
         },
         "ir/sheet_metal.py": {
+            "cbpf.shared.geometry",
+            "cbpf.shared.geometry.faces",
             "cbpf.ir.sketch_pattern",
             "cbpf.ir.primitives3d.cylinder",
             "cbpf.ir.primitives3d.hole",

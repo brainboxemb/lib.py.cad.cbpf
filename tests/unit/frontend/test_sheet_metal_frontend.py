@@ -3,6 +3,7 @@
 import pytest
 
 from cbpf import (
+    Anchor,
     Box,
     Circle2D,
     CounterboreHole,
@@ -273,3 +274,22 @@ def test_ordinary_counterbore_and_hole_on_native_sheet():
         assert tuple(roots.values()) == (result,)
     assert result.to_ir().geometry.source is folded.to_ir()
     assert folded.to_ir().geometry.source is bored.to_ir()
+
+
+@pytest.mark.parametrize(
+    "anchor", [Anchor.TOP, Anchor.TOP + Anchor.LEFT + Anchor.FRONT]
+)
+def test_sheet_invalid_anchor_keeps_receiver(anchor):
+    """Given: A sheet and an anchor that does not identify an edge.
+    When: Attempt to flange or hem.
+    Then: Reject without replacing the original root.
+    """
+    with collect_roots() as roots:
+        with Sketch("Blank") as blank:
+            Rectangle2D(80, 40)
+        sheet = blank.sheet_metal(thickness=2, bend_radius=2)
+        with pytest.raises(ForgeError, match="two orthogonal"):
+            sheet.flange(edges=anchor, height=20)
+        with pytest.raises(ForgeError, match="two orthogonal"):
+            sheet.hem(edges=anchor, length=12)
+        assert tuple(roots.values()) == (sheet,)

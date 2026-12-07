@@ -773,7 +773,7 @@ class Shape:
     def flange(
         self,
         *,
-        edges: list[XYZ] | tuple[XYZ, ...],
+        edges: list[XYZ] | tuple[XYZ, ...] | Anchor | Edges,
         height: Scalar,
         angle: Scalar = 90,
         height_from: str | None = None,
@@ -783,7 +783,7 @@ class Shape:
         """Add native edge flanges to existing sheet material.
 
         Args:
-            edges: Fixed XYZ points on sheet edges.
+            edges: Fixed XYZ picks or cardinal edge-pair selectors.
             height: Positive flange height in mm.
             angle: Signed authored bend angle in degrees.
             height_from: Optional outer, inner or tangent height origin.
@@ -794,15 +794,10 @@ class Shape:
             The same sheet body with its authored flange history.
         """
         require_application(self)
-        if not isinstance(edges, (tuple, list)):
-            raise ForgeError(
-                "INVALID_SHEET_METAL",
-                "Sheet flange requires nonempty fixed XYZ edge picks.",
-                "model_definition",
-            )
+        selection = Edges.from_anchor(edges) if isinstance(edges, Anchor) else edges
         intent = SheetEdgeFlangeIR(
             self._intent,
-            tuple(edges),
+            tuple(selection) if isinstance(selection, (tuple, list)) else selection,
             dimension_value(height),
             dimension_value(angle),
             height_from,
@@ -816,7 +811,7 @@ class Shape:
     def hem(
         self,
         *,
-        edges: list[XYZ] | tuple[XYZ, ...],
+        edges: list[XYZ] | tuple[XYZ, ...] | Anchor | Edges,
         length: Scalar,
         gap: Scalar | None = None,
         flip: bool = False,
@@ -824,7 +819,7 @@ class Shape:
         """Fold native sheet edges back through 180 degrees.
 
         Args:
-            edges: Fixed XYZ points on sheet edges.
+            edges: Fixed XYZ picks or cardinal edge-pair selectors.
             length: Positive hem length in mm.
             gap: Optional positive gap in mm.
             flip: Reverse the hem direction.
@@ -833,15 +828,10 @@ class Shape:
             The same sheet body with its authored hem history.
         """
         require_application(self)
-        if not isinstance(edges, (tuple, list)):
-            raise ForgeError(
-                "INVALID_SHEET_METAL",
-                "Sheet hem requires nonempty fixed XYZ edge picks.",
-                "model_definition",
-            )
+        selection = Edges.from_anchor(edges) if isinstance(edges, Anchor) else edges
         intent = SheetHemIR(
             self._intent,
-            tuple(edges),
+            tuple(selection) if isinstance(selection, (tuple, list)) else selection,
             dimension_value(length),
             None if gap is None else dimension_value(gap),
             flip,

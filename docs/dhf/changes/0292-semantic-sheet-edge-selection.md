@@ -197,3 +197,12 @@ variant changes the three selector arguments and adds imports.
   applied the exact two formatter hunks in the regression. Local Ruff and
   mypy are not installed; attempted local Ruff install found no available
   distribution. This was avoidable formatting churn, not the intended red.
+
+- 47879993089: static/architecture and 1556 unit passed; original fixed
+  bracket source passed. Semantic actual bracket failed at the first flange
+  with INVALID_SHEET_METAL (shape.py:798); 93 passed before fail-fast, one
+  intended failure, no native execution. This is the preserved regression.
+- First product slice: normalize existing Anchor pairs and Edges unions into
+  neutral IR, retaining fixed XYZ wire form. Other selector kinds fail closed.
+  Native translation explicitly rejects unresolved semantic intent until the
+  live topology binder is qualified. This intermediate draft is not ready.

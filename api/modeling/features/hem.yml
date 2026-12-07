@@ -16,7 +16,7 @@ usage:
       sheet = blank.sheet_metal(thickness=2, bend_radius=2)
       model = sheet.hem(edges=[(40, 0, 2)], length=length_mm, gap=4)
 parameters:
-  - {name: edges, type: "list[XYZ] | tuple[XYZ, ...]", kind: keyword-only, description: "Fixed XYZ edge picks."}
+  - {name: edges, type: "list[XYZ] | tuple[XYZ, ...] | Anchor | Edges", kind: keyword-only, description: "Fixed XYZ picks or cardinal edge-pair intent; native selector binding pending qualification."}
   - {name: length, type: Scalar, kind: keyword-only, unit: mm, description: "Positive hem length."}
   - {name: gap, type: "Scalar | None", kind: keyword-only, default: null, unit: mm, description: "Optional positive gap."}
   - {name: flip, type: bool, kind: keyword-only, default: false, description: "Reverse hem direction."}
