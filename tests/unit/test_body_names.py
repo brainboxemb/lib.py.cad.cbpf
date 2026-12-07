@@ -5,10 +5,16 @@ import pytest
 
 from cbpf import Box, Component, Cylinder, ForgeError, Plane, Rectangle2D, Sphere
 from cbpf.backend.solidcraft import SolidCraftBackend, StubConnector
+from cbpf.backend.solidcraft.executors.context import ExecutionContext
+from cbpf.backend.solidcraft.executors.sketch import SketchExecutor
+from cbpf.backend.solidcraft.executors.solid import SolidExecutor
+from cbpf.backend.solidcraft.session import SolidCraftSession
+from cbpf.backend.solidcraft.translators import SketchTranslator
 from cbpf.backend.solidcraft.translators.shape import ShapeTranslator
 from cbpf.forge import Forge
 from cbpf.frontend.authoring import collect_roots
 from cbpf.ir import BodyCopyIR, BodyRenameIR, ModelIR
+from cbpf.shared.logging import get_logger
 
 
 def test_authored_names_without_backend():
@@ -176,15 +182,17 @@ def test_copy_within_component_is_one_native_source():
 
 
 def test_component_rename_reserves_free_physical_name():
-    backend = SolidCraftBackend()
-    backend._completed_body_names.update({"Corner", "corner (2)"})
-    assert backend._available_body_name("Corner", "Stock", {"Stock"}) == "Corner (3)"
-    assert backend._available_body_name("Stock", "Stock", {"Stock"}) == "Stock"
+    logger = get_logger(__name__)
+    context = ExecutionContext(SolidCraftSession(StubConnector([]), logger), logger)
+    executor = SolidExecutor(
+        context, ShapeTranslator(), SketchExecutor(context, SketchTranslator())
+    )
+    context.completed_body_names.update({"Corner", "corner (2)"})
+    assert executor._available_body_name("Corner", "Stock", {"Stock"}) == "Corner (3)"
+    assert executor._available_body_name("Stock", "Stock", {"Stock"}) == "Stock"
 
 
-def test_component_fallback_checks_exact_native_owner(monkeypatch):
-    backend = SolidCraftBackend()
-
+def test_component_fallback_checks_exact_native_owner():
     class Session:
         def call(self, name, arguments):
             assert name == "execute"
@@ -205,8 +213,11 @@ def test_component_fallback_checks_exact_native_owner(monkeypatch):
                 ]
             }
 
-    monkeypatch.setattr(backend, "_require_session", Session)
-    backend._verify_native_body_owner(2, "Body8")
+    context = ExecutionContext(Session(), get_logger(__name__))
+    executor = SolidExecutor(
+        context, ShapeTranslator(), SketchExecutor(context, SketchTranslator())
+    )
+    executor._verify_native_body_owner(2, "Body8")
     for owner, body in [(1, "Body8"), (2, "Corner"), (2, "Missing")]:
         with pytest.raises(ForgeError, match="does not belong"):
-            backend._verify_native_body_owner(owner, body)
+            executor._verify_native_body_owner(owner, body)
