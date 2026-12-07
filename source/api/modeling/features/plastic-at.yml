@@ -1,0 +1,81 @@
+{
+  "id": "features.plastic-at",
+  "name": "at",
+  "form": "method",
+  "receiver": "plasticfeature",
+  "summary": "Place a plastic feature on its receiver.",
+  "description": "Literal XYZ point on the actual receiver surface; dimensions remain editable. For the shell inner-bottom Boss placement, use on().",
+  "parameters": [
+    {
+      "name": "x",
+      "type": "float",
+      "kind": "positional or keyword",
+      "description": "Support X coordinate in mm."
+    },
+    {
+      "name": "y",
+      "type": "float",
+      "kind": "positional or keyword",
+      "description": "Support Y coordinate in mm."
+    },
+    {
+      "name": "z",
+      "type": "float",
+      "kind": "positional or keyword",
+      "description": "Support Z coordinate in mm."
+    }
+  ],
+  "returns": "PlacedPlasticFeature",
+  "return_description": "Placed feature to apply with +.",
+  "usage": [
+    {
+      "description": "Add a boss.",
+      "code": "from cbpf import BOTTOM, Boss, Box\nmodel = Box(50, 40, 8, anchor=BOTTOM) + Boss(d=10, h=8).at(0, 0, 8)\n"
+    }
+  ],
+  "examples": [
+    {
+      "name": "Add a boss.",
+      "code": "from cbpf import BOTTOM, Boss, Box\nmodel = Box(50, 40, 8, anchor=BOTTOM) + Boss(d=10, h=8).at(0, 0, 8)\n",
+      "expected": {
+        "type": "model",
+        "objects": [
+          {
+            "geometry": {
+              "type": "plastic",
+              "source": {
+                "geometry": {
+                  "type": "box",
+                  "length": 50,
+                  "width": 40,
+                  "height": 8
+                },
+                "position": [
+                  0,
+                  0,
+                  0
+                ],
+                "anchor": "bottom"
+              },
+              "kind": "boss",
+              "feature": {
+                "diameter": 10,
+                "height": 8
+              },
+              "position": [
+                0,
+                0,
+                8
+              ]
+            },
+            "position": [
+              0,
+              0,
+              0
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

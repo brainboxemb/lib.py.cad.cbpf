@@ -1,0 +1,50 @@
+{
+  "id": "components.configure",
+  "name": "configure",
+  "form": "method",
+  "receiver": "component",
+  "summary": "Attach native configurations to the completed final component.",
+  "description": "Configure editable parameters and named history features on a completed final component. Linked occurrences share definition history.",
+  "usage": [
+    {
+      "description": "Configure a reusable child feature from the final component.",
+      "code": "from cbpf import Box, Component, Cylinder, Parameter, feature\n\nsize_mm = Parameter(\"size_mm\", 80)\nwith Component(\"Assembly\") as model:\n    with Component(\"Coupler\", occurrence_name=\"Left\") as left:\n        body = Box(size_mm, 20, 4)\n        cutter = Cylinder(d=5, h=20)\n        with feature(\"panel_pin\"):\n            body = body - cutter\n    right = left.copy(name=\"Right\")\n    right.at(x=120)\npin = model.child(\"Right\").feature(\"panel_pin\")\nassert pin is not None\nassert left.feature(\"panel_pin\") is not None\nassert right.feature(\"panel_pin\") is not None\nmodel.configure(active=\"Medium\", columns=(size_mm, pin),\n    rows={\"Small\": (60, True), \"Medium\": (80, True), \"Large\": (100, False)})\n"
+    }
+  ],
+  "parameters": [
+    {
+      "name": "active",
+      "type": "str",
+      "kind": "keyword-only",
+      "description": "Default named row."
+    },
+    {
+      "name": "columns",
+      "type": "tuple[Parameter | Feature, ...]",
+      "kind": "keyword-only",
+      "description": "Exact parameter and feature handles."
+    },
+    {
+      "name": "rows",
+      "type": "dict[str, tuple[Cell, ...]]",
+      "kind": "keyword-only",
+      "description": "Ordered row values."
+    },
+    {
+      "name": "drives",
+      "type": "dict[str, tuple[Parameter, Cell]] | None",
+      "kind": "keyword-only",
+      "default": null,
+      "description": "Independent checkbox overrides."
+    }
+  ],
+  "returns": "Component",
+  "return_description": "Same completed component.",
+  "examples": [
+    {
+      "name": "Configured child definition",
+      "file": "examples/configured_component/model.py",
+      "expected_file": "examples/configured_component/expected-ir.yml"
+    }
+  ]
+}

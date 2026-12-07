@@ -1,0 +1,43 @@
+{
+  "id": "primitives2d.text",
+  "name": "Text2D",
+  "form": "constructor",
+  "summary": "Create editable native text in an attached sketch.",
+  "description": "Use one text entity in an attached face sketch for finite engraving or raised text. Height is capital height in mm and move offsets the baseline. Preserves native counters. Standalone multi-body extrusion is deferred (#298).",
+  "usage": [
+    {
+      "description": "Raise text on a plate.",
+      "code": "from cbpf import Box, Faces, Sketch, Text2D\n\nplate = Box(60, 40, 10, name=\"Plate\")\nwith Sketch(\"Label\", plane=plate.face(Faces.TOP)) as sketch:\n    Text2D(\"IO\").move(x=-10, y=-3)\nmodel = plate + sketch.extrude(1)\n"
+    }
+  ],
+  "parameters": [
+    {
+      "name": "text",
+      "type": "str",
+      "description": "Nonblank printable ASCII single-line text."
+    },
+    {
+      "name": "height",
+      "type": "Scalar",
+      "kind": "keyword-only",
+      "default": 6,
+      "description": "Positive capital height in mm."
+    },
+    {
+      "name": "font",
+      "type": "str",
+      "kind": "keyword-only",
+      "default": "DejaVu Sans Bold",
+      "description": "Installed native font family."
+    }
+  ],
+  "returns": "Text2D",
+  "return_description": "The authored sketch entity.",
+  "examples": [
+    {
+      "name": "Raised editable text",
+      "file": "examples/text2d/model.py",
+      "expected_file": "examples/text2d/expected-ir.yml"
+    }
+  ]
+}
