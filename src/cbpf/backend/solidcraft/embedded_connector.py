@@ -25,9 +25,16 @@ class EmbeddedConnector:
         run: Callable[[str, str], str],
         *,
         logger: Logger | None = None,
+        memory_export: Callable[[str, dict[str, Any], str], bytes] | None = None,
     ) -> None:
-        """Inject the native command runner, for example WIT commands.run."""
+        """Inject the native command runner and optional host artifact service.
+
+        The export callback receives a native tool, its arguments without a
+        physical output path, and the requested format. The host chooses the
+        private destination, authorizes the operation and returns actual bytes.
+        """
         self._run = run
+        self._memory_export = memory_export
         self._logger = logger or get_logger(__name__)
         self._active = False
         self.document_generation = 0
@@ -46,6 +53,57 @@ class EmbeddedConnector:
     def close(self) -> None:
         """Release the guest session without closing the host document."""
         self._active = False
+
+    @property
+    def supports_memory_export(self) -> bool:
+        """Whether the host supplied an explicit artifact service."""
+        return self._memory_export is not None
+
+    def export_memory(
+        self, tool: str, arguments: dict[str, Any], format: str
+    ) -> bytes:
+        """Request artifact bytes from the active host session, not a local file."""
+        if not self._active:
+            raise ForgeError(
+                "BACKEND_NOT_OPEN",
+                "Open the embedded connector first.",
+                "backend_execution",
+            )
+        if self._memory_export is None:
+            raise ForgeError(
+                "BACKEND_UNSUPPORTED_OPERATION",
+                "The host did not supply a memory export service.",
+                "backend_execution",
+            )
+        details = {"backend": "solidcraft", "operation": tool, "format": format}
+        try:
+            data = self._memory_export(tool, arguments, format)
+        except Exception as error:
+            code = (
+                "BACKEND_PERMISSION_DENIED"
+                if isinstance(error, PermissionError)
+                else "BACKEND_COMMAND_FAILED"
+            )
+            raise ForgeError(
+                code, str(error), "backend_execution", details=details
+            ) from error
+        if not isinstance(data, bytes) or not data:
+            raise ForgeError(
+                "BACKEND_INVALID_RESPONSE",
+                "Expected nonempty artifact bytes.",
+                "backend_execution",
+                details=details,
+            )
+        if (format == "png" and not data.startswith(b"\x89PNG\r\n\x1a\n")) or (
+            format == "pdf" and not data.startswith(b"%PDF-")
+        ):
+            raise ForgeError(
+                "BACKEND_INVALID_RESPONSE",
+                "Invalid native export file signature.",
+                "backend_execution",
+                details=details,
+            )
+        return data
 
     def call(self, name: str, arguments: dict[str, Any]) -> dict[str, Any]:
         """Adapt a native result to the backend's existing tool-result contract."""

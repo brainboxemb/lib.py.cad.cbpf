@@ -222,16 +222,33 @@ def inspect_native_drawing(
 
 
 def export_native_drawing(
-    native: NativeDrawing, path: str, format: str, call: DrawingCall
-) -> None:
-    """Write a PDF or PNG of the observed native sheet in the current session."""
+    native: NativeDrawing,
+    path: str | None,
+    format: str,
+    call: DrawingCall,
+    *,
+    write: Callable[[DrawingCommand], bytes] | None = None,
+) -> bytes | None:
+    """Export the observed native sheet with the same open/close lifecycle.
+
+    A standalone export supplies its authorized path. An embedded export
+    supplies a host artifact writer instead, without a guest physical path.
+    """
+    if (path is None) == (write is None):
+        raise ValueError("Supply exactly one drawing export destination.")
     opened = call(DrawingCommand("drawing.open", {"drawing": native.drawing}))
     with _close_drawing(call):
         _validate_sheet(opened, native.drawing, native.sheet)
-        params: dict[str, Any] = {"sheet": native.sheet, "format": format, "path": path}
+        params: dict[str, Any] = {"sheet": native.sheet, "format": format}
+        if path is not None:
+            params["path"] = path
         if format == "png":
             params["dpi"] = 144
-        call(DrawingCommand("drawing.export", params))
+        command = DrawingCommand("drawing.export", params)
+        if write is not None:
+            return write(command)
+        call(command)
+    return None
 
 
 @contextmanager

@@ -9,6 +9,7 @@ import pytest
 
 from cbpf import ForgeError
 from cbpf.backend.solidcraft import EmbeddedConnector, SolidCraftBackend
+from cbpf.backend.solidcraft.drawing import NativeDrawing, export_native_drawing
 from cbpf.forge import Forge
 
 STEP = Path(__file__).resolve().parents[2]
@@ -133,6 +134,18 @@ with f:
             assert error.code == 'BACKEND_UNSUPPORTED_OPERATION'
         else:
             raise AssertionError('Host-owned export was not rejected')
+def artifact(tool, args, kind):
+    assert kind == 'step'
+    assert tool == 'execute'
+    assert args == {'command':'file.export', 'params':{'format':'step'}}
+    return b'ISO-10303-21;'
+f = Forge()
+f.configure_backend(SolidCraftBackend(
+    connector=EmbeddedConnector(host, memory_export=artifact)))
+ir = f.load_model('from cbpf import Box\\nmodel = Box(60,40,10)')
+with f:
+    design = f.execute(ir)
+    assert f.export(design, format='step') == b'ISO-10303-21;'
 """
     subprocess.run([sys.executable, "-c", script], check=True)
 
@@ -158,3 +171,118 @@ def test_timeline_inspection_preserves_nullable_feature_diagnostics():
         assert connector.trace[-1] == {"native_response": native}
     finally:
         connector.close()
+
+
+@pytest.mark.parametrize(
+    "kind, options, tool, args, data",
+    [
+        ("sc", {}, "save", {"overwrite": True}, b"native bytes"),
+        (
+            "step", {}, "execute",
+            {"command": "file.export", "params": {"format": "step"}},
+            b"ISO-10303-21;",
+        ),
+        (
+            "stl", {"quality": "fine"}, "execute",
+            {"command": "file.export", "params": {"format": "stl", "quality": "fine"}},
+            b"mesh bytes",
+        ),
+        (
+            "png", {"view": "top", "width": 320, "height": 200}, "screenshot",
+            {"view": "top", "width": 320, "height": 200, "grid": False, "axes": False},
+            b"\x89PNG\r\n\x1a\nimage",
+        ),
+    ],
+)
+def test_embedded_design_export_returns_exact_host_bytes(kind, options, tool, args, data):
+    """Given an active embedded design, export through the host without a path."""
+    calls = []
+
+    def host(command, params):
+        assert command == "solid.box"
+        return json.dumps(
+            {"created_bodies": ["Box"], "changed_bodies": [],
+             "removed_bodies": [], "bodies": ["Box"]}
+        )
+
+    def artifact(name, arguments, format):
+        calls.append((name, arguments, format))
+        return data
+
+    forge = Forge()
+    forge.configure_backend(
+        SolidCraftBackend(connector=EmbeddedConnector(host, memory_export=artifact))
+    )
+    model = forge.load_model("from cbpf import Box\nmodel = Box(60,40,10)")
+    with forge:
+        result = forge.execute(model)
+        assert forge.export(result, format=kind, **options) == data
+        with pytest.raises(ForgeError) as caught:
+            forge.export(result, path=f"output.{kind}")
+        assert caught.value.code == "BACKEND_UNSUPPORTED_OPERATION"
+    assert calls == [(tool, args, kind)]
+
+
+@pytest.mark.parametrize(
+    "kind, data",
+    [("step", b""), ("step", "not bytes"), ("png", b"bad"), ("pdf", b"bad")],
+)
+def test_embedded_artifact_service_rejects_invalid_bytes(kind, data):
+    connector = EmbeddedConnector(lambda *_: "{}", memory_export=lambda *_: data)
+    connector.open()
+    with pytest.raises(ForgeError) as caught:
+        connector.export_memory("execute", {}, kind)
+    assert caught.value.code == "BACKEND_INVALID_RESPONSE"
+
+
+def test_embedded_artifact_service_requires_active_grant_and_preserves_denial():
+    def denied(*args):
+        raise PermissionError("host denied")
+
+    connector = EmbeddedConnector(lambda *_: "{}", memory_export=denied)
+    with pytest.raises(ForgeError) as caught:
+        connector.export_memory("execute", {}, "step")
+    assert caught.value.code == "BACKEND_NOT_OPEN"
+    connector.open()
+    with pytest.raises(ForgeError) as caught:
+        connector.export_memory("execute", {}, "step")
+    assert caught.value.code == "BACKEND_PERMISSION_DENIED"
+    connector.close()
+
+
+@pytest.mark.parametrize("kind", ["png", "pdf"])
+def test_embedded_drawing_export_preserves_observed_sheet_and_closes(kind):
+    calls = []
+
+    def call(command):
+        calls.append(command.to_dict())
+        return {"id": "drawing-id", "sheets": [{"id": "sheet-id"}]}
+
+    def write(command):
+        calls.append(command.to_dict())
+        return b"host bytes"
+
+    data = export_native_drawing(
+        NativeDrawing("drawing-id", "sheet-id"), None, kind, call, write=write
+    )
+    params = {"sheet": "sheet-id", "format": kind}
+    if kind == "png":
+        params["dpi"] = 144
+    assert data == b"host bytes"
+    assert calls == [
+        {"command": "drawing.open", "params": {"drawing": "drawing-id"}},
+        {"command": "drawing.export", "params": params},
+        {"command": "drawing.close", "params": {}},
+    ]
+
+    calls.clear()
+
+    def fail(command):
+        calls.append(command.to_dict())
+        raise PermissionError("host denied")
+
+    with pytest.raises(PermissionError):
+        export_native_drawing(
+            NativeDrawing("drawing-id", "sheet-id"), None, kind, call, write=fail
+        )
+    assert calls[-1] == {"command": "drawing.close", "params": {}}

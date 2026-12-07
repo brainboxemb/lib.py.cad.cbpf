@@ -348,11 +348,40 @@ class SolidCraftBackend(Backend):
             if chord_mm is not None:
                 mesh_options["chord"] = chord_mm
         if isinstance(self._connector, EmbeddedConnector):
-            raise ForgeError(
-                "BACKEND_UNSUPPORTED_OPERATION",
-                "Export belongs to the host application in embedded mode.",
-                "backend_execution",
-            )
+            if path is not None or not self._connector.supports_memory_export:
+                raise ForgeError(
+                    "BACKEND_UNSUPPORTED_OPERATION",
+                    "Embedded export requires a host memory export service "
+                    "and no physical destination.",
+                    "backend_execution",
+                )
+            connector = self._connector
+            if native is not None:
+                return export_native_drawing(
+                    native,
+                    None,
+                    kind,
+                    self._drawing_call,
+                    write=lambda command: connector.export_memory(
+                        "execute", command.to_dict(), kind
+                    ),
+                )
+            if render:
+                return connector.export_memory(
+                    "screenshot",
+                    {
+                        "view": view,
+                        "width": width,
+                        "height": height,
+                        "grid": grid,
+                        "axes": axes,
+                    },
+                    kind,
+                )
+            if kind == "sc":
+                return connector.export_memory("save", {"overwrite": True}, kind)
+            command = DrawingCommand("file.export", {"format": kind, **mesh_options})
+            return connector.export_memory("execute", command.to_dict(), kind)
         if render:
             data = self.screenshot(
                 view=view, width=width, height=height, grid=grid, axes=axes
