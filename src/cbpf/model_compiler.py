@@ -17,6 +17,7 @@ from cbpf.frontend.primitives3d.shape import Shape
 from cbpf.frontend.sketch import Sketch
 from cbpf.ir.component import JointIR, PlacementIR
 from cbpf.ir.drawing import DrawingIR
+from cbpf.ir.exploded_view import invalid_exploded
 from cbpf.ir.model import ModelIR
 from cbpf.ir.parameter import ParameterIR
 from cbpf.ir.parameter_edits import invalid_edit, parameter_references
@@ -81,6 +82,18 @@ def _compile(data: str | bytes, filename: str, logger: WarningSink | None) -> Mo
     ):
         raise invalid_edit("Select one final design for parameter edits.")
     parameter_edits = edited[0]._parameter_edits if edited else ()
+    view_models = {
+        id(obj): obj
+        for obj in (*namespace.values(), *roots.values())
+        if isinstance(obj, Assembly) and obj._exploded_views
+    }
+    selected = namespace.get("model")
+    if view_models and (
+        len(view_models) != 1 or view_models.get(id(selected)) is not selected
+    ):
+        raise invalid_exploded("Select the final view-bearing assembly as model.")
+    views = selected._exploded_views if isinstance(selected, Assembly) else ()
+    active = selected._active_exploded_view if isinstance(selected, Assembly) else None
     if "model" not in namespace and roots:
         result = ModelIR(
             tuple(
@@ -120,6 +133,8 @@ def _compile(data: str | bytes, filename: str, logger: WarningSink | None) -> Mo
             configuration=configuration,
             parameter_edits=parameter_edits,
             drawings=_drawings(model._members),
+            exploded_views=views,
+            active_exploded_view=active,
         )
         _validate_edit_scope(result, loaded)
         if logger is not None:
@@ -162,6 +177,8 @@ def _compile(data: str | bytes, filename: str, logger: WarningSink | None) -> Mo
         configuration=configuration,
         drawings=_drawings((model,)),
         parameter_edits=parameter_edits,
+        exploded_views=views,
+        active_exploded_view=active,
     )
     _validate_edit_scope(result, loaded)
     if logger is not None:
