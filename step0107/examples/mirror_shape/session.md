@@ -97,7 +97,7 @@ Complete payloads: session.json.
   "result": {
     "content": [
       {
-        "text": "{\n  \"bodies\": [\n    \"Box\"\n  ],\n  \"changed_bodies\": [],\n  \"created_bodies\": [\n    \"Box\"\n  ],\n  \"feature\": 1,\n  \"ms\": 3.267592,\n  \"name\": \"Box1\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
+        "text": "{\n  \"bodies\": [\n    \"Box\"\n  ],\n  \"changed_bodies\": [],\n  \"created_bodies\": [\n    \"Box\"\n  ],\n  \"feature\": 1,\n  \"ms\": 4.412084999999999,\n  \"name\": \"Box1\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
         "type": "text"
       }
     ]
@@ -153,7 +153,7 @@ Complete payloads: session.json.
   "result": {
     "content": [
       {
-        "text": "{\n  \"bodies\": [\n    \"Box\"\n  ],\n  \"changed_bodies\": [\n    \"Box\"\n  ],\n  \"created_bodies\": [],\n  \"feature\": 2,\n  \"ms\": 14.32574,\n  \"name\": \"Cylinder1\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
+        "text": "{\n  \"bodies\": [\n    \"Box\"\n  ],\n  \"changed_bodies\": [\n    \"Box\"\n  ],\n  \"created_bodies\": [],\n  \"feature\": 2,\n  \"ms\": 15.247755999999999,\n  \"name\": \"Cylinder1\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
         "type": "text"
       }
     ]
@@ -202,7 +202,7 @@ Complete payloads: session.json.
   "result": {
     "content": [
       {
-        "text": "{\n  \"bodies\": [\n    \"Box\",\n    \"Box (2)\"\n  ],\n  \"changed_bodies\": [],\n  \"created_bodies\": [\n    \"Box (2)\"\n  ],\n  \"feature\": 3,\n  \"ms\": 11.083996,\n  \"name\": \"Mirror1\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
+        "text": "{\n  \"bodies\": [\n    \"Box\",\n    \"Box (2)\"\n  ],\n  \"changed_bodies\": [],\n  \"created_bodies\": [\n    \"Box (2)\"\n  ],\n  \"feature\": 3,\n  \"ms\": 12.990934000000001,\n  \"name\": \"Mirror1\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
         "type": "text"
       }
     ]
@@ -249,7 +249,7 @@ Complete payloads: session.json.
   "result": {
     "content": [
       {
-        "text": "{\n  \"bodies\": [\n    \"Box (2)\"\n  ],\n  \"changed_bodies\": [],\n  \"created_bodies\": [],\n  \"feature\": 4,\n  \"ms\": 0.009594,\n  \"name\": \"Remove1\",\n  \"removed_bodies\": [\n    \"Box\"\n  ],\n  \"warning\": null\n}",
+        "text": "{\n  \"bodies\": [\n    \"Box (2)\"\n  ],\n  \"changed_bodies\": [],\n  \"created_bodies\": [],\n  \"feature\": 4,\n  \"ms\": 0.008343,\n  \"name\": \"Remove1\",\n  \"removed_bodies\": [\n    \"Box\"\n  ],\n  \"warning\": null\n}",
         "type": "text"
       }
     ]
@@ -325,7 +325,7 @@ Complete payloads: session.json.
   "result": {
     "content": [
       {
-        "text": "{\n  \"bytes\": 43615,\n  \"name\": \"model\",\n  \"path\": \"/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0107/native-workers/worker-1/examples/mirror_shape/model.sc\"\n}",
+        "text": "{\n  \"bytes\": 43626,\n  \"name\": \"model\",\n  \"path\": \"/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0107/native-workers/worker-1/examples/mirror_shape/model.sc\"\n}",
         "type": "text"
       }
     ]
