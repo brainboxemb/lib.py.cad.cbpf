@@ -160,7 +160,7 @@ def plan_named_edges(
         else:
             if name not in contour.segment_names():
                 raise _unsupported()
-            extents = (lower, upper)
+            extents: tuple[float, ...] = (lower, upper)
             if selection.sides != "both":
                 extents = (upper if selection.sides == "top" else lower,)
             for extent in extents:

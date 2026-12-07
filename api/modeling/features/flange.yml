@@ -6,6 +6,9 @@ description: |
   Select straight sheet boundaries with a cardinal pair such as
   Anchor.TOP + Anchor.RIGHT, or combine pairs with Edges.from_anchor.
   Each pair must resolve to one exact skin/rim edge on the current sheet.
+  Named original straight profile segments use Edges.from_profile with
+  sides="top" or sides="bottom" relative to the source sketch normal.
+  Both skins of the same rim cannot be selected in one operation.
   Ambiguous or unsupported selections fail; fixed XYZ picks remain valid.
   Native edge angles must be positive in this qualified backend slice;
   unprovided options retain native defaults.
@@ -30,8 +33,17 @@ usage:
           Rectangle2D(80, 40)
       sheet = blank.sheet_metal(thickness=2, bend_radius=2)
       model = sheet.flange(edges=Anchor.TOP + Anchor.RIGHT, height=height_mm)
+  - description: Select the original named right rim on the top skin.
+    code: |
+      from cbpf import Edges, Polygon2D, Sketch
+
+      with Sketch("Blank") as blank:
+          Polygon2D([("front", (0, 0)), ("right", (80, 0)),
+                     ("back", (80, 40)), ("left", (0, 40))])
+      sheet = blank.sheet_metal(thickness=2, bend_radius=2)
+      model = sheet.flange(edges=Edges.from_profile("right", sides="top"), height=20)
 parameters:
-  - {name: edges, type: "list[XYZ] | tuple[XYZ, ...] | Anchor | Edges", kind: keyword-only, description: "Fixed XYZ picks or exact cardinal Anchor/Edges pairs; unions resolve on the same receiver. Named selectors are not yet supported."}
+  - {name: edges, type: "list[XYZ] | tuple[XYZ, ...] | Anchor | Edges", kind: keyword-only, description: "Fixed XYZ picks, exact cardinal pairs, or named straight base segments with explicit top/bottom skin; ordered unions on one receiver."}
   - {name: height, type: Scalar, kind: keyword-only, unit: mm, description: "Positive flange height."}
   - {name: angle, type: Scalar, kind: keyword-only, default: 90, unit: deg, description: "Bend angle."}
   - {name: height_from, type: "str | None", kind: keyword-only, default: null, description: "Outer, inner or tangent."}

@@ -368,7 +368,11 @@ class SolidExecutor:
                     step.appearance,
                 )
             self.topology.observe_named(
-                index, source_sketch, source_bindings, identities
+                index,
+                source_sketch,
+                source_bindings,
+                identities,
+                sheet=step.sheet is not None,
             )
         bodies = execution.final(tuple(roots))
         if native_owner is not None and any(step.sheet is not None for step in plan):

@@ -425,3 +425,12 @@ extension. Path-flange persistent selection remains outside this claim.
   native bracket replay, explicit opposite skin direction witness, and cheap
   negative lineage/owner cases. Native direction bounds remain test hypotheses
   pending qualification.
+
+- 47894396822: cheap formatting gate rejected seven wrapping hunks;
+  applied the emitted changes in ddbd2d9. 47894635005 passed lint and
+  format, then rejected the inferred fixed-length extent tuple in typing.
+  Correct its variable-length annotation; do not bypass the gate.
+  Extend owner regression to independently authored named base segments
+  on overlapping components, using the same analytic volume and exact
+  saved maker ownership checks. Preserve the existing both-cap solid
+  contract with a cheap single-extent plan test.

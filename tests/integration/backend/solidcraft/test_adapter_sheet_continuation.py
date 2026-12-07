@@ -1948,25 +1948,43 @@ def _verify_bracket_names(backend, query, path, expected):
     assert actual == expected
 
 
+@pytest.mark.parametrize("named", [False, True], ids=["cardinal", "named"])
 @pytest.mark.verifies("VER-SC-SHEET-EDGE-OWNER", id="TEST-SC-SHEET-EDGE-OWNER")
-def test_adapter_semantic_sheet_owner(native_case, native_session, native_query):
+def test_adapter_semantic_sheet_owner(named, native_case, native_session, native_query):
     """Given: Overlapping sheets with identical local names and a linked occurrence.
     When: Form opposing sides, save, reopen and edit only the first flange.
     Then: Each native history belongs to its exact body and owner.
     """
-    output, command = native_case("sheet_edge_owner")
+    output, command = native_case("sheet_named_owner" if named else "sheet_edge_owner")
     height = ParameterIR("owner_height_mm", LiteralIR(20), "mm")
     parts = []
     for label, direction, size in (
         ("Right", Anchor.RIGHT, height),
         ("Left", Anchor.LEFT, 25),
     ):
-        model = ShapeIR(
-            SheetEdgeFlangeIR(
-                _blank(40), Edges.from_anchor(Anchor.TOP + direction), size
-            ),
-            name="Sheet",
-        )
+        blank = _blank(40)
+        selection = Edges.from_anchor(Anchor.TOP + direction)
+        if named:
+            contour = ContourIR(
+                tuple(
+                    ContourVertexIR(point, f"v{i}")
+                    for i, point in enumerate(
+                        ((-40, -20), (40, -20), (40, 20), (-40, 20)), start=1
+                    )
+                ),
+                tuple(LineSegmentIR(f"side{i}") for i in range(1, 5)),
+            )
+            blank = ShapeIR(
+                SheetBaseIR(
+                    SketchIR("Blank", Plane.XY, (contour,)),
+                    SheetRuleIR("Sheet Rule", 2, 2),
+                ),
+                name="Sheet",
+            )
+            selection = Edges.from_profile(
+                "side2" if direction == Anchor.RIGHT else "side4", sides="top"
+            )
+        model = ShapeIR(SheetEdgeFlangeIR(blank, selection, size), name="Sheet")
         parts.append(ComponentIR(label, (model,)))
     first, second = parts
     linked = OccurrenceIR(first, "Linked")
@@ -2057,6 +2075,7 @@ def _verify_sheet_edge_owners(backend, query, owners, copy, height):
 
 
 @pytest.mark.parametrize("side", ["top", "bottom"])
+@pytest.mark.verifies("VER-SC-SHEET-NAMED-SKIN", id="TEST-SC-SHEET-NAMED-SKIN")
 def test_adapter_named_sheet_skin_direction(
     side, native_case, native_session, native_query
 ):

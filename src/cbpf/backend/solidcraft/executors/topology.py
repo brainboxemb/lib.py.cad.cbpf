@@ -400,6 +400,8 @@ class TopologyExecutor:
         source_sketch: int | None,
         source_bindings: dict[str, str],
         identities: tuple[str, ...],
+        *,
+        sheet: bool = False,
     ) -> None:
         """Capture exact profile boundaries for demanded downstream selectors."""
         session = self._context.session
@@ -426,6 +428,10 @@ class TopologyExecutor:
                     "execute", {"command": "model.faces", "params": {"body": name}}
                 )
             )
+            if sheet and (
+                edge_data.get("body") != name or face_data.get("body") != name
+            ):
+                raise invalid_response("Missing exact named sheet base topology.")
             self._named_observed[index] = observe_named_edges(
                 self._required[index],
                 source_bindings,

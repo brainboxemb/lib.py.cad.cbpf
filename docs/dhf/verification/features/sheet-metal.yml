@@ -145,7 +145,7 @@ verifications:
   - id: VER-SC-SHEET-BRACKET-SEMANTIC
     verifies: [SPEC-SHEET-EDGE-FLANGE, SPEC-SHEET-HEM, BKS-SC-SHEET-CONTINUATION]
     owner: integration.backend
-    method: Native cardinal bracket with saved large blank extensions and thickness edit.
+    method: Native cardinal and mixed named/cardinal bracket with saved large blank extensions and thickness edit.
     criteria:
       - Exact native continuation commands and four persistent source-edge identities agree with the retained fixed-pick control.
       - Formed bounds, volume, developed size, bend direction and analytic allowance agree with the retained independent source.
@@ -154,7 +154,7 @@ verifications:
   - id: VER-SC-SHEET-EDGE-OWNER
     verifies: [SPEC-SHEET-EDGE-FLANGE, SPEC-SHEET-COMPONENT, BKS-SC-SHEET-CONTINUATION]
     owner: integration.backend
-    method: Overlapping local sheet definitions, opposite cardinal flange picks and linked occurrence.
+    method: Overlapping local sheet definitions, opposite cardinal or named flange picks and linked occurrence.
     criteria:
       - Native commands, component membership and persisted edge maker identities remain owner-local.
       - Independent developed length and analytic volume agree for both definitions and linked occurrence.
@@ -168,3 +168,11 @@ verifications:
       - Fixed and semantic sources emit identical manufacturing commands with all ten parameter identities.
       - Only the semantic source queries the exact live receiver topology before each operation.
       - Exact observed native body and feature identities remain bound without CAD execution.
+
+  - id: VER-SC-SHEET-NAMED-SKIN
+    verifies: [SPEC-SHEET-EDGE-FLANGE, SPEC-SHEET-HEM, BKS-SC-SHEET-CONTINUATION]
+    owner: integration.backend
+    method: Form the same original named rim from each explicit source skin.
+    criteria:
+      - Native feature records the exact requested source-skin edge identity.
+      - Opposite skins form opposite directions with independently expected formed bounds.
