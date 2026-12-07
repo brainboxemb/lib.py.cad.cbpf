@@ -93,9 +93,7 @@ def test_assembly_executor_without_backend():
             ShapeIR(CylinderIR(10, 20), position=(45, 0, 0)),
         ),
     )
-    model = ModelIR(
-        (bracket, ShapeIR(BoxIR(10, 10, 10), position=(-50, 0, 0)))
-    )
+    model = ModelIR((bracket, ShapeIR(BoxIR(10, 10, 10), position=(-50, 0, 0))))
     try:
         result = executor.execute(model, "direct-assembly")
     finally:
