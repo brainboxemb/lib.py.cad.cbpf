@@ -82,7 +82,7 @@ jobs:
       - name: Install shared tools
         run: |
           if [[ -d modules/build ]]; then
-            python -m pip install ./modules/{common,verification,documentation,build}
+            python -m pip install ./modules/{common,verification,documentation,build,archive,pages}
           else
             python -m pip install ./tools
           fi

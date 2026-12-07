@@ -8,7 +8,7 @@ import pytest
 
 from forge_dev_tools.checks import Check, CheckResult, CheckRunner
 from forge_dev_tools.runner import _checks, _job_summary, run
-from forge_dev_tools.selection import RunSelection
+from forge_dev_tools.selection import LAYERS, RunSelection
 
 
 @pytest.mark.parametrize("strategy", ["fail-fast", "continue-on-error"])
@@ -505,3 +505,52 @@ def test_modern_tooling_overlap_preserves_native_failure_barrier(
     blocked = "blocked" if overlap else "not_run"
     assert result["runtime_health"].status == blocked
     assert result["backend"].status == blocked
+
+
+@pytest.mark.parametrize("failure", [None, "lint", "tooling_tests", "runtime_health"])
+def test_full_modern_runtime_preparation_overlaps_install_but_gates_geometry(
+    tmp_path, monkeypatch, failure
+):
+    """Image preparation can overlap setup; geometry requires all source gates."""
+    (tmp_path / "modules/build").mkdir(parents=True)
+    (tmp_path / "composition.yml").touch()
+    checks = _checks(
+        tmp_path,
+        tmp_path,
+        tmp_path / "output",
+        list(LAYERS),
+        tmp_path / "dev",
+        tmp_path / "clean",
+        "continue-on-error",
+        tmp_path / "runtime",
+    )
+    by_name = {check.name: check for check in checks}
+    assert by_name["runtime_health"].overlap
+    assert "lint" in by_name["runtime_health"].needs
+    for name in ("backend", "composition_evidence"):
+        assert {"tooling_tests", "unit", "integration", "runtime_health"} <= set(
+            by_name[name].needs
+        )
+    runtime_started = Event()
+    install_started = Event()
+    runner = CheckRunner("continue-on-error", tmp_path, dict(os.environ))
+
+    def execute(check):
+        if check.name == "runtime_health":
+            runtime_started.set()
+            assert install_started.wait(5)
+        elif check.name == "dev_install":
+            install_started.set()
+            if failure != "lint":
+                assert runtime_started.wait(5)
+        elif check.name in {"backend", "composition_evidence"}:
+            assert failure is None, "Geometry ran despite a failed prerequisite"
+        return CheckResult("failed" if check.name == failure else "passed")
+
+    monkeypatch.setattr(runner, "_execute", execute)
+    result = runner.run(checks)
+    assert result["unit"].status == "passed"
+    assert runtime_started.is_set() == (failure != "lint")
+    expected = "passed" if failure is None else "blocked"
+    assert result["backend"].status == expected
+    assert result["composition_evidence"].status == expected
