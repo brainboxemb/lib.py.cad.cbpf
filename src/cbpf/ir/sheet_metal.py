@@ -11,6 +11,7 @@ from cbpf.ir.operations.origin import SourceOperationIR
 from cbpf.ir.primitives2d.contour import LineSegmentIR
 from cbpf.ir.scalar import ScalarIR, scalar_value
 from cbpf.ir.sketch import SketchIR, Text2DIR
+from cbpf.ir.sketch_pattern import RectangularPatternIR
 from cbpf.shared.diagnostics import ForgeError
 from cbpf.shared.geometry.frame import XYZ
 from cbpf.shared.geometry.plane import Plane
@@ -423,13 +424,37 @@ def is_direct_sheet_cut(geometry: BooleanIR) -> bool:
     ):
         return False
     sketch = cut.source
-    return (
+    if not (
         isinstance(sketch.plane, Plane)
         and sketch.origin is None
         and sketch.rotation is None
-        and not sketch.patterns
         and bool(sketch.entities)
         and not any(isinstance(entity, Text2DIR) for entity in sketch.entities)
+    ):
+        return False
+    if not sketch.patterns:
+        return True
+    # Patterned direct cuts are qualified first on the original flat blank.
+    # The existing sketch pattern and extrusion contracts own the counts.
+    blank = geometry.left.geometry
+    if (
+        not isinstance(blank, SheetBaseIR)
+        or sketch.plane is not Plane.XY
+        or not all(
+            isinstance(pattern, RectangularPatternIR)
+            and pattern.count2 == 1
+            and not pattern.source.pattern
+            and not pattern.suppress
+            for pattern in sketch.patterns
+        )
+    ):
+        return False
+    lower, upper = cut.authored_interval()
+    thickness = scalar_value(blank.rule.thickness)
+    return (
+        scalar_value(sketch.offset) == thickness
+        and scalar_value(upper) == 0
+        and scalar_value(lower) <= -thickness
     )
 
 

@@ -25,6 +25,7 @@ from cbpf.ir.sheet_metal import (
     SheetRuleIR,
 )
 from cbpf.ir.sketch import Circle2DIR, Rectangle2DIR, SketchIR, StraightSlot2DIR
+from cbpf.ir.sketch_pattern import PatternSourceIR, RectangularPatternIR
 from cbpf.shared.geometry import Axis, Plane
 
 
@@ -1139,3 +1140,116 @@ def _verify_sheet_contour_hole(backend, query, name, diameter):
     assert hole["circle"]["radius"] == pytest.approx(diameter / 2)
     assert hole["circle"]["center"] == pytest.approx((2.5, -4.2))
     assert flat["pockets"] == []
+
+
+def test_adapter_independent_sheet_sketch_patterns(
+    native_case, native_session, native_query
+):
+    """Given: Three independent sketch patterns of rounds and two slot kinds.
+    When: Cut one flat sheet, fold it, save, reopen and edit each native count.
+    Then: Exact physical openings and independent sheet identity survive.
+    """
+    output, command = native_case("independent_sheet_sketch_patterns")
+    counts = tuple(
+        ParameterIR(name, LiteralIR(value), "")
+        for name, value in (("round_count", 3), ("long_count", 2), ("cross_count", 2))
+    )
+    sketch = SketchIR(
+        "Independent openings",
+        Plane.XY,
+        (
+            Circle2DIR(4, (-25, -45)),
+            StraightSlot2DIR("center_to_center", (-15, -40), (-15, -36), 2),
+            StraightSlot2DIR("center_to_center", (-7, -18), (-3, -18), 2),
+        ),
+        patterns=tuple(
+            RectangularPatternIR(
+                PatternSourceIR(index),
+                count,
+                pitch,
+                1,
+                None,
+                (0, 1),
+                None,
+                "start",
+                "start",
+                False,
+                False,
+            )
+            for index, (count, pitch) in enumerate(zip(counts, (20, 35, 35), strict=True))
+        ),
+        offset=2,
+    )
+    cut = ShapeIR(BooleanIR(_blank(120), ShapeIR(ExtrudeIR(sketch, -4)), "cut"))
+    folded = ShapeIR(
+        SheetFoldIR(cut, ((20, -60), (20, 60)), 90, (-30, 0, 0)),
+        name="Sheet",
+    )
+    design = output / "model.sc"
+    with native_session(output, command) as backend:
+        backend.execute(ModelIR((folded,)))
+        commands = [c.to_dict() for c in backend.last_commands]
+        (extrusion,) = [
+            c["params"] for c in commands if c["command"] == "solid.extrude"
+        ]
+        assert extrusion["operation"] == "cut"
+        assert extrusion["targets"] == ["Sheet"]
+        assert extrusion["profiles"] == "all"
+        assert not any(c["command"] == "solid.combine" for c in commands)
+        _verify_independent_openings(backend, native_query, (3, 2, 2))
+        backend.save(design)
+    with native_session(output, command, "reopen-session.json") as backend:
+        native_query(backend, "doc.open", {"path": str(design)})
+        _verify_independent_openings(backend, native_query, (3, 2, 2))
+        for name, value, expected in (
+            ("round_count", 5, (5, 2, 2)),
+            ("long_count", 1, (5, 1, 2)),
+            ("cross_count", 1, (5, 1, 1)),
+            ("round_count", 3, (3, 1, 1)),
+            ("long_count", 2, (3, 2, 1)),
+            ("cross_count", 2, (3, 2, 2)),
+        ):
+            edit = native_query(
+                backend, "parameters.change", {"name": name, "expression": value}
+            )
+            assert edit["errors"] == []
+            _verify_independent_openings(backend, native_query, expected)
+        backend.save(output / "edited.sc")
+
+
+def _verify_independent_openings(backend, query, counts):
+    rounds, longitudinal, transverse = counts
+    (body,) = backend.measure()
+    assert body.closed and body.name == "Sheet"
+    removed = rounds * 4 * math.pi + (longitudinal + transverse) * (8 + math.pi)
+    assert body.volume_mm3 == pytest.approx(80 * 120 * 2 - 2 * removed)
+    flat = query(backend, "sheet.flat_pattern", {"body": "Sheet"})
+    assert flat["rule"] == "Sheet Rule"
+    assert flat["thickness"] == pytest.approx(2)
+    assert sorted(flat["flat_size_mm"][:2]) == pytest.approx([80, 120])
+    (bend,) = flat["bends"]
+    assert abs(bend["angle_deg"]) == pytest.approx(90)
+    assert bend["radius"] == pytest.approx(2)
+    assert bend["length"] == pytest.approx(120)
+    expected = {
+        (-25, -45 + 20 * index, 2) for index in range(rounds)
+    } | {
+        (-15, y + 35 * index, 1)
+        for index in range(longitudinal)
+        for y in (-40, -36)
+    } | {
+        (x, -18 + 35 * index, 1)
+        for index in range(transverse)
+        for x in (-7, -3)
+    }
+    faces = query(backend, "model.faces", {"body": "Sheet"})["faces"]
+    observed = {
+        (
+            round(cyl["origin"][0], 6),
+            round(cyl["origin"][1], 6),
+            round(cyl["radius"], 6),
+        )
+        for face in faces
+        if (cyl := face.get("cylinder")) and cyl["origin"][0] < 0
+    }
+    assert observed == expected

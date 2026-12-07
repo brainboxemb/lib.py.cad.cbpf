@@ -32,6 +32,7 @@ from cbpf.ir.sheet_metal import (
     SheetRuleIR,
 )
 from cbpf.ir.sketch import Circle2DIR, Rectangle2DIR, SketchIR
+from cbpf.ir.sketch_pattern import PatternSourceIR, RectangularPatternIR
 from cbpf.shared.diagnostics import ForgeError
 from cbpf.shared.geometry import Plane
 
@@ -590,5 +591,54 @@ def test_standard_sheet_cuts_keep_one_receiver_before_and_after_fold():
     assert steps[3].command.operation == "cut"
     assert steps[4].command.operation == "cut"
     assert steps[4].command.bind("Sheet", None).to_dict()["params"]["targets"] == [
+        "Sheet"
+    ]
+
+
+def test_sheet_direct_sketch_patterns_keep_one_cut_receiver():
+    """Given: A flat sheet and two independently patterned circle profiles.
+    When: Apply their sketch as one full-depth cut and fold the sheet.
+    Then: Plan one native all-profile extrusion on the exact sheet receiver.
+    """
+    blank = ShapeIR(
+        SheetBaseIR(
+            SketchIR("Blank", Plane.XY, (Rectangle2DIR(80, 120),)),
+            SheetRuleIR("Rule", 2, 2),
+        ),
+        name="Sheet",
+    )
+    count = ParameterIR("round_count", LiteralIR(2), "")
+    sketch = SketchIR(
+        "Independent patterns",
+        Plane.XY,
+        (Circle2DIR(4, (-20, -40)), Circle2DIR(3, (-10, -35))),
+        patterns=tuple(
+            RectangularPatternIR(
+                PatternSourceIR(index),
+                quantity,
+                pitch,
+                1,
+                None,
+                (0, 1),
+                None,
+                "start",
+                "start",
+                False,
+                False,
+            )
+            for index, quantity, pitch in ((0, count, 20), (1, 3, 25))
+        ),
+        offset=2,
+    )
+    cut = ShapeIR(BooleanIR(blank, ShapeIR(ExtrudeIR(sketch, -4)), "cut"))
+    folded = ShapeIR(SheetFoldIR(cut, ((20, -60), (20, 60)), 90))
+    steps, roots = ShapeTranslator().plan_model(ModelIR((folded,)))
+    assert roots == (2,)
+    assert [step.target for step in steps] == [None, 0, 1]
+    assert all(step.tool is None for step in steps)
+    assert steps[1].extrusion.sketch is sketch
+    assert steps[1].command.operation == "cut"
+    assert steps[1].command.all_profiles
+    assert steps[1].command.bind("Sheet", None).to_dict()["params"]["targets"] == [
         "Sheet"
     ]
