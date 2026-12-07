@@ -104,6 +104,85 @@ def test_rename_keeps_semantic_test_identity(tmp_path: Path) -> None:
     ]
 
 
+def test_observed_case_loss_is_visible_without_losing_test_link(tmp_path: Path) -> None:
+    baseline, candidate = _pair(tmp_path)
+    for folder in (baseline, candidate):
+        path = folder / "tests/verification.json"
+        report = json.loads(path.read_text())
+        report["tests"][0]["cases"] = [
+            {"test_id": "TEST-A", "nodeid": "test_A[1]", "status": "passed"}
+        ]
+        if folder == baseline:
+            report["tests"][0]["cases"].append(
+                {"test_id": "TEST-A", "nodeid": "test_A[2]", "status": "passed"}
+            )
+        path.write_text(json.dumps(report))
+    result = compare_verification(baseline, candidate, SHA)
+    assert result["observed_case_changes"] == [
+        {
+            "test_id": "TEST-A",
+            "before_passing": 2,
+            "after_passing": 1,
+            "removed_nodes": ["test_A[2]"],
+            "added_nodes": [],
+            "changed_status": [],
+        }
+    ]
+    assert "TEST-A" not in result["removed_test_ids"]
+    assert "VER-A" not in result["mapped_without_passing_cases"]
+    assert result["candidate"]["full_primary"] is False
+    assert result["advisory_only"] is True
+
+
+def test_observed_case_move_and_changed_outcome_are_distinct(tmp_path: Path) -> None:
+    baseline, candidate = _pair(tmp_path)
+    for folder in (baseline, candidate):
+        path = folder / "tests/verification.json"
+        report = json.loads(path.read_text())
+        cases = report["tests"][0]["cases"]
+        cases[0]["nodeid"] = (
+            "old.py::test_a" if folder == baseline else "new.py::test_a"
+        )
+        cases.append(
+            {
+                "test_id": "TEST-A",
+                "nodeid": "test_A[2]",
+                "status": "passed" if folder == baseline else "failed",
+            }
+        )
+        path.write_text(json.dumps(report))
+    result = compare_verification(baseline, candidate, SHA)
+    assert result["observed_case_changes"] == [
+        {
+            "test_id": "TEST-A",
+            "before_passing": 2,
+            "after_passing": 1,
+            "removed_nodes": ["old.py::test_a"],
+            "added_nodes": ["new.py::test_a"],
+            "changed_status": [
+                {"nodeid": "test_A[2]", "before": "passed", "after": "failed"}
+            ],
+        }
+    ]
+    assert "TEST-A" not in result["removed_test_ids"]
+
+
+def test_owner_only_change_distinct_from_criteria_change(tmp_path: Path) -> None:
+    baseline, candidate = _pair(tmp_path)
+    for folder in (baseline, candidate):
+        path = folder / "docs/specifications.json"
+        data = json.loads(path.read_text())
+        for record in data["verifications"]:
+            if record["id"] in {"VER-A", "VER-B"}:
+                record["owner"] = "legacy" if folder == baseline else "frontend"
+        path.write_text(json.dumps(data))
+    result = compare_verification(baseline, candidate, SHA)
+    assert result["ownership_only_verification_changes"] == ["VER-B"]
+    assert result["other_verification_changes"] == ["VER-A"]
+    assert result["changed_verifications"] == ["VER-A", "VER-B"]
+    assert result["observed_case_changes"] == []
+
+
 @pytest.mark.parametrize("reason", ["wrong-pin", "focused", "nonpermanent", "dirty"])
 def test_baseline_requires_pinned_clean_full_permanent_evidence(
     tmp_path: Path, reason: str
