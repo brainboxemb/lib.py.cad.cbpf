@@ -318,7 +318,7 @@ class SiteGenerator:
                 lane, history, steps, head, build, source_files, evidence
             )
         else:
-            lines[0:0] = ["**Current-only preview: historical pages omitted.**", ""]
+            lines[0:0] = ["**History is published independently.**", ""]
         lines.extend(["", "## Project documentation", ""])
         if head:
             for name in ("requirements", "architecture", "design-impact", "plan"):
