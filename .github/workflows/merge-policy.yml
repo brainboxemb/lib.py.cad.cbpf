@@ -7,9 +7,10 @@ on:
 permissions:
   contents: read
 
-# Serialize the entire caller, including qualification dispatch.
+# Only actual owner merge commands share the serialized merge caller.
+# Independent requests and unrelated comments cannot replace pending merges.
 concurrency:
-  group: forge-merge-caller-${{ github.repository }}
+  group: ${{ github.event.issue.pull_request && github.actor == github.repository_owner && (github.event.comment.body == '/merge' || startsWith(github.event.comment.body, '/merge-resolved')) && format('forge-merge-caller-{0}', github.repository) || format('forge-command-{0}', github.event.comment.id) }}
   cancel-in-progress: false
 
 jobs:
@@ -99,3 +100,77 @@ jobs:
           fi
           test "$(gh api "repos/$REPO/git/ref/heads/$TARGET" --jq .object.sha)" = "$EXPECTED"
           gh workflow run ci.yml --repo "$REPO" --ref "$TARGET" -f mode=qualification
+
+  dispatch:
+    if: >-
+      !github.event.issue.pull_request &&
+      github.actor == github.repository_owner &&
+      github.event.comment.user.login == github.repository_owner &&
+      (startsWith(github.event.comment.body, '/build ') ||
+       startsWith(github.event.comment.body, '/maintenance ') ||
+       startsWith(github.event.comment.body, '/history '))
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: write
+    steps:
+      - name: Validate and dispatch qualification or regression
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REQUEST: ${{ github.event.comment.body }}
+        run: |
+          set -euo pipefail
+          if [[ "$REQUEST" =~ ^/history\ bootstrap\ (main|dev)$ ]]; then
+            gh workflow run history.yml --repo "$GITHUB_REPOSITORY" --ref main \
+              -f mode=bootstrap -f lane="${BASH_REMATCH[1]}"
+            echo "History index bootstrap requested." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          if [[ "$REQUEST" =~ ^/history\ append\ (main|dev)\ (step[0-9]{4})$ ]]; then
+            gh workflow run history.yml --repo "$GITHUB_REPOSITORY" --ref main \
+              -f mode=append -f lane="${BASH_REMATCH[1]}" -f step="${BASH_REMATCH[2]}"
+            echo "Single accepted history step requested." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          if [[ "$REQUEST" =~ ^/history\ current\ (main|dev)$ ]]; then
+            gh workflow run pages.yml --repo "$GITHUB_REPOSITORY" --ref main \
+              -f lane="${BASH_REMATCH[1]}"
+            echo "Current Pages publication requested." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          if [[ "$REQUEST" == /history* ]]; then
+            echo "::error::Use /history bootstrap main|dev, /history append main|dev stepXXXX, or /history current main|dev."
+            exit 2
+          fi
+          if [[ "$REQUEST" == "/maintenance contracts all" ]]; then
+            gh workflow run maintenance.yml --repo "$GITHUB_REPOSITORY" --ref main -f operation=contracts
+            echo "Explicit legacy API corpus validation requested." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          if [[ "$REQUEST" =~ ^/maintenance\ (verify|qualify|publish)\ (all|step[0-9]{4})$ ]]; then
+            gh workflow run maintenance.yml --repo "$GITHUB_REPOSITORY" --ref main \
+              -f operation="${BASH_REMATCH[1]}" -f step="${BASH_REMATCH[2]}"
+            echo "Explicit historical maintenance requested." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          if [[ "$REQUEST" == "/build main qualification" ]]; then
+            gh workflow run ci.yml --repo "$GITHUB_REPOSITORY" --ref main -f mode=qualification
+            echo "Explicit stable qualification requested." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          case "$REQUEST" in
+            '/build dev all-steps')
+              gh workflow run maintenance.yml --repo "$GITHUB_REPOSITORY" --ref main \
+                -f operation=qualify -f step=all
+              exit 0
+              ;;
+            '/build main all-steps')
+              gh workflow run maintenance.yml --repo "$GITHUB_REPOSITORY" --ref main -f operation=qualify -f step=all
+              exit 0
+              ;;
+            *)
+              echo "::error::Unsupported request. Use /maintenance verify|qualify|publish all|stepXXXX or /maintenance contracts all."
+              exit 2
+              ;;
+          esac

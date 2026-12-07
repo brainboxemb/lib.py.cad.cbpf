@@ -8,7 +8,7 @@ from pathlib import Path
 import pytest
 import yaml
 
-WORKFLOW = Path(__file__).resolve().parents[3] / ".github/workflows/build-request.yml"
+WORKFLOW = Path(__file__).resolve().parents[3] / ".github/workflows/merge-policy.yml"
 
 
 def _job() -> dict:
@@ -19,6 +19,7 @@ def test_history_request_retains_owner_only_non_pr_gate():
     job = _job()
     assert " ".join(job["if"].split()) == (
         "!github.event.issue.pull_request && "
+        "github.actor == github.repository_owner && "
         "github.event.comment.user.login == github.repository_owner && "
         "(startsWith(github.event.comment.body, '/build ') || "
         "startsWith(github.event.comment.body, '/maintenance ') || "
@@ -29,6 +30,19 @@ def test_history_request_retains_owner_only_non_pr_gate():
     assert "uses" not in job["steps"][0]
     assert job["steps"][0]["env"]["REQUEST"] == "${{ github.event.comment.body }}"
     assert set(job["steps"][0]["env"]) == {"GH_TOKEN", "REQUEST"}
+    workflow = yaml.load(WORKFLOW.read_text(), Loader=yaml.BaseLoader)
+    assert workflow["on"] == {"issue_comment": {"types": ["created"]}}
+    assert workflow["concurrency"]["cancel-in-progress"] == "false"
+    group = workflow["concurrency"]["group"]
+    assert (
+        "github.event.issue.pull_request && github.actor == github.repository_owner"
+        in group
+    )
+    assert "format('forge-merge-caller-{0}', github.repository)" in group
+    assert "format('forge-command-{0}', github.event.comment.id)" in group
+    assert "needs" not in job
+    assert workflow["jobs"]["qualification"]["needs"] == "merge"
+    assert not (WORKFLOW.parent / "build-request.yml").exists()
 
 
 @pytest.fixture
@@ -127,6 +141,21 @@ def test_invalid_history_commands_dispatch_nothing(dispatch, request_text):
     [
         ("/build main qualification", "ci.yml", ["-f", "mode=qualification"]),
         (
+            "/build dev all-steps",
+            "maintenance.yml",
+            ["-f", "operation=qualify", "-f", "step=all"],
+        ),
+        (
+            "/build main all-steps",
+            "maintenance.yml",
+            ["-f", "operation=qualify", "-f", "step=all"],
+        ),
+        (
+            "/maintenance publish all",
+            "maintenance.yml",
+            ["-f", "operation=publish", "-f", "step=all"],
+        ),
+        (
             "/maintenance verify step0115",
             "maintenance.yml",
             ["-f", "operation=verify", "-f", "step=step0115"],
@@ -159,10 +188,9 @@ def test_existing_request_routes_are_preserved(
 
 def test_history_commands_do_not_require_repository_configuration():
     for name in (
-        "build-request.yml",
+        "merge-policy.yml",
         "pages.yml",
         "history.yml",
-        "archive.yml",
         "ci.yml",
     ):
         content = (WORKFLOW.parent / name).read_text()
