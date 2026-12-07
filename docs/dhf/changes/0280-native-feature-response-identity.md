@@ -31,3 +31,33 @@ Native reference: tool.cad.reference/dev, reference/solidcraft/versions/0.57.0/d
 The published output schema defines name as the new feature's name.
 The S117 audit and independent trace corpus (#597) provide candidate
 evidence, not acceptance. Configuration's name-to-ID verification remains.
+
+## Maintainer scope correction — 2026-12-07
+
+Executor decomposition is a primary S118 acceptance criterion, not a later
+milestone. The maintainer explicitly confirmed this after the first native
+response slice qualified (head 3f24316b, run 47833550408). Net source line
+reduction is **not** an acceptance criterion.
+
+Ordered work packages:
+1. Separate native execution context (session, typed command evidence and
+   owner-local namespace) from the backend lifecycle. No dependency on the
+   backend object or generic delegation/mixin.
+2. Extract cohesive sketch, solid, assembly and parameter executors. Each
+   receives explicit execution context and any actual dependent executor.
+   Solid execution owns its shell lineage and per-plan body ledger; assembly
+   owns traversal and native occurrence bindings. Keep the existing
+   configuration, drawing and presentation command/validation owners rather
+   than duplicate them merely for file symmetry.
+3. Examine the remaining solid loop for separable sheet, topology and
+   feature-binding responsibilities; extract cohesive handlers where they
+   own real invariants. Preserve command order, exact native observations,
+   parameter failure invalidation, drawing identity and embedded transport.
+4. Verify one-way dependency graph and independent executor entry points;
+   retain existing tests and exact #616 payload. Requalify all layers on
+   current head/base. Native simplifications remain independently justified;
+   face fillets require saved-edit and selector equivalence before replacement.
+
+S118 is not complete merely because one native optimization passes.
+No change to the public API, neutral IR or accepted S117. Do not mark the
+PR ready or merge until executor boundaries are implemented and qualified.
