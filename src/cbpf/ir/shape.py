@@ -940,9 +940,10 @@ class BodyPatternIR(SourceOperationIR):
                 "model_definition",
             )
         counts = [float(scalar_value(v)) for v in self.counts]
+        minimum = 1 if self.kind in ("linear", "rectangular") else 2
         if (
             any(not math.isfinite(v) or not v.is_integer() or v < 1 for v in counts)
-            or not 2 <= math.prod(counts) <= 500
+            or not minimum <= math.prod(counts) <= 500
             or any(
                 not math.isfinite(scalar_value(v)) or scalar_value(v) <= 0
                 for v in self.spacing
