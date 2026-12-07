@@ -190,15 +190,40 @@ def test_invalid_suppression_switch(driver, threshold):
     Then: Reject the invalid rule before native execution.
     """
     source = (
-        "from cbpf import Box, Cylinder, feature\n"
+        "from cbpf import Box, Cylinder\n"
         "length_mm = 250\n"
         "other_mm = 250\n"
         "body = Box(length_mm, 27, 4)\n"
         "cutter = Cylinder(d=5, h=20)\n"
-        "with feature('hole') as cut:\n"
-        "    model = body - cutter\n"
-        f"model.suppress_when(cut, {driver}, below={threshold})\n"
+        "model = body - cutter\n"
+        f"model.feature_suppress_when(cutter, {driver}, below={threshold})\n"
         "model.set(length_mm=50)\n"
     )
     with pytest.raises(ForgeError, match="editable|nominal"):
+        compile_model_source(source, "model.py")
+
+
+@pytest.mark.verifies("VER-PARAM-SET-SWITCH-INVALID", id="TEST-PARAM-SET-SWITCH-SOURCE")
+@pytest.mark.parametrize(
+    ("geometry", "target"),
+    [
+        ("model = body - cutter", "Cylinder(d=5, h=20)"),
+        ("model = body + cutter", "cutter"),
+        ("model = body - cutter - Cylinder(d=3, h=20).move(x=10)", "cutter"),
+    ],
+)
+def test_optional_cut_requires_exact_final_application(geometry, target):
+    """Given: A nominal stock and a cutter.
+    When: Select an unapplied source, join, or nonfinal cut.
+    Then: Reject the unsupported operation without executing CAD.
+    """
+    source = (
+        "from cbpf import Box, Cylinder\n"
+        "length_mm = 250\n"
+        "body = Box(length_mm, 27, 4)\n"
+        "cutter = Cylinder(d=5, h=20)\n"
+        f"{geometry}\n"
+        f"model.feature_suppress_when({target}, length_mm, below=60)\n"
+    )
+    with pytest.raises(ForgeError):
         compile_model_source(source, "model.py")

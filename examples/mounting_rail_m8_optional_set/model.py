@@ -7,7 +7,6 @@ from cbpf import (
     Sketch,
     SlotOverall2D,
     cadmath,
-    feature,
     num,
 )
 
@@ -45,8 +44,7 @@ with Sketch("Transverse openings", plane=rail.face(Faces.TOP)) as transverse:
         slot, count=transverse_count, spacing=REPEAT_PITCH_MM, direction=Axis.Y
     )
 tool = transverse.extrude(through_all=True)
-with feature("Transverse cut") as cut:
-    model = rail - tool
+model = rail - tool
 
-model.suppress_when(cut, length_mm, below=num(TRANSVERSE_END_MM))
+model.feature_suppress_when(tool, length_mm, below=num(TRANSVERSE_END_MM))
 model.set(length_mm=50)
