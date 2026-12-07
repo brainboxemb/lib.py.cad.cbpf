@@ -1,0 +1,1853 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr"><head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="robots" content="index, follow" />
+  <link rel="icon shortcut" href="/lib.py.cad.cbpf/dev/history/favicon.ico" sizes="32x32" />
+<link rel="icon" href="/lib.py.cad.cbpf/dev/history/favicon.svg" type="image/svg+xml" id="favicon-svg" />
+<link rel="icon" href="/lib.py.cad.cbpf/dev/history/favicon-16x16.png" type="image/png" sizes="16x16" />
+<link rel="icon" href="/lib.py.cad.cbpf/dev/history/favicon-32x32.png" type="image/png" sizes="32x32" />
+<link rel="apple-touch-icon" href="/lib.py.cad.cbpf/dev/history/apple-touch-icon.png" sizes="180x180" />
+<link fetchpriority="low" href="/lib.py.cad.cbpf/dev/history/site.webmanifest" rel="manifest" />
+<title>Named Boolean join-edge provenance – CBPF history</title>
+  <meta name="description" content="Snapshot step0121 · passed
+API reference · Expected behavior · Verification evidence
+Expected behavior Behavior What Forge must do Intent With keyword-only faces, Edges.between retains distinct exact receiver and tool names and two ordered cardinal directions in owning component coordinates after operand placement and before consumption. Compose selectors without changing the original receiver identity. Compat Without faces, preserve the existing two-name and two-Faces semantics and serialization. A scoped pair may use the same direction for distinct operands. Roles Resolve names on the authored ordered join spine, not globally or by inherited intermediate receiver names. A copied tool uses its own visible name. Reject missing, repeated and unrelated roles. Scope Support only an uninterrupted ordered join spine with independently realized operands; do not force materialization of directly lowered primitive or face-extrusion tools. Cuts, intersections and intervening topology operations are outside the scope. Edit Supported named join-root modifiers survive later joins and saved parameter edits with the selected exact material edges retained. API definition — signatures, parameters and examples Standalone API Reference
+API definition Snapshot: step0121
+Qualified source: 378aacfef98f915b5409a44dd865249019ebe2f8
+Qualification: passed
+Geometry Edges Type: Value object
+Semantic edge selection in the owning component’s coordinates.
+Edges(kind: Literal[&#39;vertical&#39;, &#39;horizontal&#39;, &#39;all&#39;, &#39;parallel&#39;, &#39;faces&#39;, &#39;pair&#39;, &#39;points&#39;, &#39;vertices&#39;, &#39;profile&#39;, &#39;between&#39;, &#39;join_between&#39;, &#39;at_start&#39;, &#39;at_end&#39;, &#39;union&#39;, &#39;operation&#39;], faces: tuple[Faces, ...], points: tuple[tuple[float, float, float], ...], direction: tuple[float, float, float] | None, names: tuple[str | VertexReference | SegmentReference, ...], sides: Literal[&#39;both&#39;], members: tuple[Edges, ...], VERTICAL: Edges, HORIZONTAL: Edges, ALL: Edges) Field Type kind Literal[‘vertical’, ‘horizontal’, ‘all’, ‘parallel’, ‘faces’, ‘pair’, ‘points’, ‘vertices’, ‘profile’, ‘between’, ‘join_between’, ‘at_start’, ‘at_end’, ‘union’, ‘operation’] faces tuple[Faces, …] points tuple[tuple[float, float, float], …] direction tuple[float, float, float] | None names tuple[str | VertexReference | SegmentReference, …] sides Literal[‘both’] members tuple[Edges, …] VERTICAL Edges HORIZONTAL Edges ALL Edges Edges.from_faces(cls, faces: Faces) -&gt; Edges Select all boundary edges of unique planar faces.
+Edges.parallel(cls, direction: Axis | Vector) -&gt; Edges Select straight edges parallel or antiparallel to a direction.
+Edges.from_anchor(cls, anchor: Anchor) -&gt; Edges Normalize an orthogonal two-direction edge selector.
+Edges.from_vertices(cls, names: str | VertexReference) -&gt; Edges Select extrusion edges from named theoretical vertices.
+Edges.from_profile(cls, names: str | SegmentReference, sides: Literal[&#39;both&#39;]) -&gt; Edges Select profile boundary edges at the extrusion’s extent ends.
+Edges.between(cls, first: str | Faces, second: str | Faces, faces: tuple[Faces, Faces] | None) -&gt; Edges Select an exact boundary between named or explicit planar faces.
+With faces, the names identify the original receiver and one separately realized join tool. Each cardinal is scoped to its operand in component coordinates, before the tool is consumed.
+Edges.at_start(cls, segment: str) -&gt; Edges Select the extrusion edge at the authored segment start vertex.
+Edges.at_end(cls, segment: str) -&gt; Edges Select the extrusion edge at the authored segment end vertex.
+Edges.from_operation(cls, name: str, faces: tuple[Faces, ...]) -&gt; Edges Select current generated-face boundaries of a named operation.
+Edges.constituents() -&gt; tuple[Edges, ...] Return the flat ordered selectors composing this selection.
+Edges.to_dict() -&gt; dict[str, object] Retain the semantic selection for inspection.
+Select groups relative to the owning component.
+from cbpf import Axis, Box, Edges, Faces model = Box(80, 50, 15).fillet(2, edges=Edges.VERTICAL) model = Box(80, 50, 15).fillet(2, edges=Edges.HORIZONTAL) model = Box(80, 50, 15).fillet(2, edges=Edges.ALL) model = Box(80, 50, 15).fillet(2, edges=Edges.parallel(Axis.X)) model = Box(80, 50, 15).fillet(2, edges=Edges.from_faces(Faces.TOP)) Select the single shared boundary of two cardinal faces.
+from cbpf import Box, FRONT, LEFT model = Box(80, 50, 15).fillet(2, edges=FRONT &#43; LEFT) Select authored extrusion edges by names or typed references.
+from cbpf import Edges, Polygon2D body = Polygon2D([(&#34;a&#34;, (0, 0)), (&#34;b&#34;, (60, 0)), (&#34;c&#34;, (60, 40)), (&#34;d&#34;, (0, 40))]).extrude(15) vertex = body.vertices[&#34;b&#34;] model = body.fillet(2, edges=Edges.from_vertices(vertex)) Select matching profile boundary edges on both extrusion ends.
+from cbpf import Edges, Polygon2D body = Polygon2D([(&#34;a&#34;, (0, 0)), (&#34;b&#34;, (60, 0)), (&#34;c&#34;, (60, 40)), (&#34;d&#34;, (0, 40))]).extrude(15) model = body.chamfer(1, edges=Edges.from_profile(&#34;a&#34;, sides=&#34;both&#34;)) Named selections follow qualified surviving material edges, not arbitrary 3D topology. Unknown or removed names and ambiguous native lineage fail explicitly.
+from cbpf import Cylinder, Edges, Polygon2D body = Polygon2D([(&#34;a&#34;, (0, 0)), (&#34;b&#34;, (60, 0)), (&#34;c&#34;, (60, 40)), (&#34;d&#34;, (0, 40))]).extrude(15) body = body - Cylinder(d=8, h=30).move(30, 20, 7.5) model = body.fillet(2, edges=Edges.from_vertices(&#34;b&#34;)) Select the extrusion edge generated by the unique shared vertex of two named profile segments. Segment order is irrelevant; neither name is a wildcard. Actual surviving edge identity is resolved by the backend.
+from cbpf import Edges, Polygon2D body = Polygon2D([(&#34;a&#34;, (0, 0)), (&#34;b&#34;, (60, 0)), (&#34;c&#34;, (60, 40)), (&#34;d&#34;, (0, 40))]).extrude(15) model = body.fillet(2, edges=Edges.between(&#34;a&#34;, &#34;b&#34;)) Select the extrusion edge at a directed segment endpoint. Combine selectors with &#43; for one native feature; overlapping selections resolve to one native edge. Exact names only. Fixed point lists are not composable.
+from cbpf import Edges, Polygon2D body = Polygon2D([(&#34;a&#34;, (0, 0)), (&#34;b&#34;, (60, 0)), (&#34;c&#34;, (60, 40)), (&#34;d&#34;, (0, 40))]).extrude(15) model = body.fillet(2, edges=Edges.at_start(&#34;a&#34;) &#43; Edges.at_end(&#34;b&#34;)) Select generated cap boundaries of a named modifier operation. The body name stays unchanged.
+from cbpf import Box, Edges, Faces, FRONT, RIGHT body = Box(60, 40, 24).chamfer(4, edges=FRONT &#43; RIGHT, name=&#34;outer_corner&#34;) model = body.chamfer(0.5, edges=Edges.from_operation(&#34;outer_corner&#34;, faces=(Faces.TOP,))) Select actual shared edges between a named modifier’s generated faces and the surviving side face of an original profile segment. Both operands must resolve on the same material history; stale, colliding or nonadjacent names fail explicitly.
+from cbpf import Edges, Polygon2D body = Polygon2D([(&#34;a&#34;, (0, 0)), (&#34;b&#34;, (60, 0)), (&#34;c&#34;, (60, 40)), (&#34;d&#34;, (0, 40))]).extrude(15) body = body.chamfer(2, edges=Edges.between(&#34;a&#34;, &#34;b&#34;), name=&#34;bevel&#34;) model = body.chamfer(0.5, edges=Edges.between(&#34;bevel&#34;, &#34;a&#34;)) Select the single outer rear rim edge of an open shell by exact source-face lineage. Both selectors are Faces values; mixing names and Faces is invalid.
+from cbpf import Box, Edges, Faces tray = Box(95, 66, 24).shell(2, open=Faces.TOP) model = tray.fillet(1, edges=Edges.between(Faces.OUTER_BACK, Faces.RIM_TOP)) Select one exact new join edge using the original named receiver and independently realized named tool. The ordered cardinal directions are scoped to the two operands in component coordinates, not to the final composite. Only an uninterrupted ordered join history of separately realized operands is supported; missing, ambiguous or split lineage fails explicitly.
+from cbpf import Edges, Faces, Rectangle2D base = Rectangle2D(10, 10).move(-5, -5).extrude(20, name=&#34;Base&#34;) lip = Rectangle2D(6, 3).move(2, -6.5).extrude(16, name=&#34;Lip&#34;).move(z=2) model = (base &#43; lip).fillet(0.8, edges=Edges.between(&#34;Base&#34;, &#34;Lip&#34;, faces=(Faces.RIGHT, Faces.BACK))) " /><link rel="canonical" href="https://brainboxemb.github.io/lib.py.cad.cbpf/dev/history/step0121/specifications/features/boolean-join-edges/" itemprop="url" />
+
+<meta property="og:title" content="Named Boolean join-edge provenance">
+<meta
+  property="og:description"
+  content="
+    
+      Snapshot step0121 · passed
+API reference · Expected behavior · Verification evidence
+Expected behavior
+    
+	
+			
+					Behavior
+					What Forge must do
+			
+	
+	
+			
+					Intent
+					With keyword-only faces, Edges.between retains distinct exact receiver and tool names and two ordered cardinal directions in owning component coordinates after operand placement and before consumption. Compose selectors without changing the original receiver identity.
+			
+			
+					Compat
+					Without faces, preserve the existing two-name and two-Faces semantics and serialization. A scoped pair may use the same direction for distinct operands.
+			
+			
+					Roles
+					Resolve names on the authored ordered join spine, not globally or by inherited intermediate receiver names. A copied tool uses its own visible name. Reject missing, repeated and unrelated roles.
+			
+			
+					Scope
+					Support only an uninterrupted ordered join spine with independently realized operands; do not force materialization of directly lowered primitive or face-extrusion tools. Cuts, intersections and intervening topology operations are outside the scope.
+			
+			
+					Edit
+					Supported named join-root modifiers survive later joins and saved parameter edits with the selected exact material edges retained.
+			
+	
+
+
+  API definition — signatures, parameters and examples
+  
+    Standalone API Reference
+API definition
+    Snapshot: step0121
+Qualified source: 378aacfef98f915b5409a44dd865249019ebe2f8
+Qualification: passed
+Geometry
+    Edges
+    Type: Value object
+Semantic edge selection in the owning component&rsquo;s coordinates.
+
+
+Edges(kind: Literal[&#39;vertical&#39;, &#39;horizontal&#39;, &#39;all&#39;, &#39;parallel&#39;, &#39;faces&#39;, &#39;pair&#39;, &#39;points&#39;, &#39;vertices&#39;, &#39;profile&#39;, &#39;between&#39;, &#39;join_between&#39;, &#39;at_start&#39;, &#39;at_end&#39;, &#39;union&#39;, &#39;operation&#39;], faces: tuple[Faces, ...], points: tuple[tuple[float, float, float], ...], direction: tuple[float, float, float] | None, names: tuple[str | VertexReference | SegmentReference, ...], sides: Literal[&#39;both&#39;], members: tuple[Edges, ...], VERTICAL: Edges, HORIZONTAL: Edges, ALL: Edges)
+  
+    
+
+  
+
+
+
+	
+			
+					Field
+					Type
+			
+	
+	
+			
+					kind
+					Literal[&lsquo;vertical&rsquo;, &lsquo;horizontal&rsquo;, &lsquo;all&rsquo;, &lsquo;parallel&rsquo;, &lsquo;faces&rsquo;, &lsquo;pair&rsquo;, &lsquo;points&rsquo;, &lsquo;vertices&rsquo;, &lsquo;profile&rsquo;, &lsquo;between&rsquo;, &lsquo;join_between&rsquo;, &lsquo;at_start&rsquo;, &lsquo;at_end&rsquo;, &lsquo;union&rsquo;, &lsquo;operation&rsquo;]
+			
+			
+					faces
+					tuple[Faces, &hellip;]
+			
+			
+					points
+					tuple[tuple[float, float, float], &hellip;]
+			
+			
+					direction
+					tuple[float, float, float] | None
+			
+			
+					names
+					tuple[str | VertexReference | SegmentReference, &hellip;]
+			
+			
+					sides
+					Literal[&lsquo;both&rsquo;]
+			
+			
+					members
+					tuple[Edges, &hellip;]
+			
+			
+					VERTICAL
+					Edges
+			
+			
+					HORIZONTAL
+					Edges
+			
+			
+					ALL
+					Edges
+			
+	
+
+
+
+Edges.from_faces(cls, faces: Faces) -&gt; Edges
+  
+    
+
+  
+
+
+Select all boundary edges of unique planar faces.
+
+
+Edges.parallel(cls, direction: Axis | Vector) -&gt; Edges
+  
+    
+
+  
+
+
+Select straight edges parallel or antiparallel to a direction.
+
+
+Edges.from_anchor(cls, anchor: Anchor) -&gt; Edges
+  
+    
+
+  
+
+
+Normalize an orthogonal two-direction edge selector.
+
+
+Edges.from_vertices(cls, names: str | VertexReference) -&gt; Edges
+  
+    
+
+  
+
+
+Select extrusion edges from named theoretical vertices.
+
+
+Edges.from_profile(cls, names: str | SegmentReference, sides: Literal[&#39;both&#39;]) -&gt; Edges
+  
+    
+
+  
+
+
+Select profile boundary edges at the extrusion&rsquo;s extent ends.
+
+
+Edges.between(cls, first: str | Faces, second: str | Faces, faces: tuple[Faces, Faces] | None) -&gt; Edges
+  
+    
+
+  
+
+
+Select an exact boundary between named or explicit planar faces.
+With faces, the names identify the original receiver and one separately realized join tool. Each cardinal is scoped to its operand in component coordinates, before the tool is consumed.
+
+
+Edges.at_start(cls, segment: str) -&gt; Edges
+  
+    
+
+  
+
+
+Select the extrusion edge at the authored segment start vertex.
+
+
+Edges.at_end(cls, segment: str) -&gt; Edges
+  
+    
+
+  
+
+
+Select the extrusion edge at the authored segment end vertex.
+
+
+Edges.from_operation(cls, name: str, faces: tuple[Faces, ...]) -&gt; Edges
+  
+    
+
+  
+
+
+Select current generated-face boundaries of a named operation.
+
+
+Edges.constituents() -&gt; tuple[Edges, ...]
+  
+    
+
+  
+
+
+Return the flat ordered selectors composing this selection.
+
+
+Edges.to_dict() -&gt; dict[str, object]
+  
+    
+
+  
+
+
+Retain the semantic selection for inspection.
+Select groups relative to the owning component.
+
+
+from cbpf import Axis, Box, Edges, Faces
+model = Box(80, 50, 15).fillet(2, edges=Edges.VERTICAL)
+model = Box(80, 50, 15).fillet(2, edges=Edges.HORIZONTAL)
+model = Box(80, 50, 15).fillet(2, edges=Edges.ALL)
+model = Box(80, 50, 15).fillet(2, edges=Edges.parallel(Axis.X))
+model = Box(80, 50, 15).fillet(2, edges=Edges.from_faces(Faces.TOP))
+  
+    
+
+  
+
+
+Select the single shared boundary of two cardinal faces.
+
+
+from cbpf import Box, FRONT, LEFT
+model = Box(80, 50, 15).fillet(2, edges=FRONT &#43; LEFT)
+  
+    
+
+  
+
+
+Select authored extrusion edges by names or typed references.
+
+
+from cbpf import Edges, Polygon2D
+body = Polygon2D([(&#34;a&#34;, (0, 0)), (&#34;b&#34;, (60, 0)), (&#34;c&#34;, (60, 40)), (&#34;d&#34;, (0, 40))]).extrude(15)
+vertex = body.vertices[&#34;b&#34;]
+model = body.fillet(2, edges=Edges.from_vertices(vertex))
+  
+    
+
+  
+
+
+Select matching profile boundary edges on both extrusion ends.
+
+
+from cbpf import Edges, Polygon2D
+body = Polygon2D([(&#34;a&#34;, (0, 0)), (&#34;b&#34;, (60, 0)), (&#34;c&#34;, (60, 40)), (&#34;d&#34;, (0, 40))]).extrude(15)
+model = body.chamfer(1, edges=Edges.from_profile(&#34;a&#34;, sides=&#34;both&#34;))
+  
+    
+
+  
+
+
+Named selections follow qualified surviving material edges, not arbitrary 3D topology. Unknown or removed names and ambiguous native lineage fail explicitly.
+
+
+from cbpf import Cylinder, Edges, Polygon2D
+body = Polygon2D([(&#34;a&#34;, (0, 0)), (&#34;b&#34;, (60, 0)), (&#34;c&#34;, (60, 40)), (&#34;d&#34;, (0, 40))]).extrude(15)
+body = body - Cylinder(d=8, h=30).move(30, 20, 7.5)
+model = body.fillet(2, edges=Edges.from_vertices(&#34;b&#34;))
+  
+    
+
+  
+
+
+Select the extrusion edge generated by the unique shared vertex of two named profile segments. Segment order is irrelevant; neither name is a wildcard. Actual surviving edge identity is resolved by the backend.
+
+
+from cbpf import Edges, Polygon2D
+body = Polygon2D([(&#34;a&#34;, (0, 0)), (&#34;b&#34;, (60, 0)), (&#34;c&#34;, (60, 40)), (&#34;d&#34;, (0, 40))]).extrude(15)
+model = body.fillet(2, edges=Edges.between(&#34;a&#34;, &#34;b&#34;))
+  
+    
+
+  
+
+
+Select the extrusion edge at a directed segment endpoint. Combine selectors with &#43; for one native feature; overlapping selections resolve to one native edge. Exact names only. Fixed point lists are not composable.
+
+
+from cbpf import Edges, Polygon2D
+body = Polygon2D([(&#34;a&#34;, (0, 0)), (&#34;b&#34;, (60, 0)), (&#34;c&#34;, (60, 40)), (&#34;d&#34;, (0, 40))]).extrude(15)
+model = body.fillet(2, edges=Edges.at_start(&#34;a&#34;) &#43; Edges.at_end(&#34;b&#34;))
+  
+    
+
+  
+
+
+Select generated cap boundaries of a named modifier operation. The body name stays unchanged.
+
+
+from cbpf import Box, Edges, Faces, FRONT, RIGHT
+body = Box(60, 40, 24).chamfer(4, edges=FRONT &#43; RIGHT, name=&#34;outer_corner&#34;)
+model = body.chamfer(0.5, edges=Edges.from_operation(&#34;outer_corner&#34;, faces=(Faces.TOP,)))
+  
+    
+
+  
+
+
+Select actual shared edges between a named modifier&rsquo;s generated faces and the surviving side face of an original profile segment. Both operands must resolve on the same material history; stale, colliding or nonadjacent names fail explicitly.
+
+
+from cbpf import Edges, Polygon2D
+body = Polygon2D([(&#34;a&#34;, (0, 0)), (&#34;b&#34;, (60, 0)), (&#34;c&#34;, (60, 40)), (&#34;d&#34;, (0, 40))]).extrude(15)
+body = body.chamfer(2, edges=Edges.between(&#34;a&#34;, &#34;b&#34;), name=&#34;bevel&#34;)
+model = body.chamfer(0.5, edges=Edges.between(&#34;bevel&#34;, &#34;a&#34;))
+  
+    
+
+  
+
+
+Select the single outer rear rim edge of an open shell by exact source-face lineage. Both selectors are Faces values; mixing names and Faces is invalid.
+
+
+from cbpf import Box, Edges, Faces
+tray = Box(95, 66, 24).shell(2, open=Faces.TOP)
+model = tray.fillet(1, edges=Edges.between(Faces.OUTER_BACK, Faces.RIM_TOP))
+  
+    
+
+  
+
+
+Select one exact new join edge using the original named receiver and independently realized named tool. The ordered cardinal directions are scoped to the two operands in component coordinates, not to the final composite. Only an uninterrupted ordered join history of separately realized operands is supported; missing, ambiguous or split lineage fails explicitly.
+
+
+from cbpf import Edges, Faces, Rectangle2D
+base = Rectangle2D(10, 10).move(-5, -5).extrude(20, name=&#34;Base&#34;)
+lip = Rectangle2D(6, 3).move(2, -6.5).extrude(16, name=&#34;Lip&#34;).move(z=2)
+model = (base &#43; lip).fillet(0.8, edges=Edges.between(&#34;Base&#34;, &#34;Lip&#34;, faces=(Faces.RIGHT, Faces.BACK)))
+  
+    
+
+  
+
+
+
+  
+
+    
+  ">
+<meta
+  property="og:type"
+  content="
+    article
+  ">
+<meta property="og:url" content="https://brainboxemb.github.io/lib.py.cad.cbpf/dev/history/step0121/specifications/features/boolean-join-edges/"><meta property="article:section" content="step0121">
+
+
+
+
+	<meta itemprop="name" content="Named Boolean join-edge provenance">
+	<meta itemprop="description" content="Snapshot step0121 · passed
+API reference · Expected behavior · Verification evidence
+Expected behavior Behavior What Forge must do Intent With keyword-only faces, Edges.between retains distinct exact receiver and tool names and two ordered cardinal directions in owning component coordinates after operand placement and before consumption. Compose selectors without changing the original receiver identity. Compat Without faces, preserve the existing two-name and two-Faces semantics and serialization. A scoped pair may use the same direction for distinct operands. Roles Resolve names on the authored ordered join spine, not globally or by inherited intermediate receiver names. A copied tool uses its own visible name. Reject missing, repeated and unrelated roles. Scope Support only an uninterrupted ordered join spine with independently realized operands; do not force materialization of directly lowered primitive or face-extrusion tools. Cuts, intersections and intervening topology operations are outside the scope. Edit Supported named join-root modifiers survive later joins and saved parameter edits with the selected exact material edges retained. API definition — signatures, parameters and examples Standalone API Reference
+API definition Snapshot: step0121
+Qualified source: 378aacfef98f915b5409a44dd865249019ebe2f8
+Qualification: passed
+Geometry Edges Type: Value object
+Semantic edge selection in the owning component’s coordinates.
+Edges(kind: Literal[&#39;vertical&#39;, &#39;horizontal&#39;, &#39;all&#39;, &#39;parallel&#39;, &#39;faces&#39;, &#39;pair&#39;, &#39;points&#39;, &#39;vertices&#39;, &#39;profile&#39;, &#39;between&#39;, &#39;join_between&#39;, &#39;at_start&#39;, &#39;at_end&#39;, &#39;union&#39;, &#39;operation&#39;], faces: tuple[Faces, ...], points: tuple[tuple[float, float, float], ...], direction: tuple[float, float, float] | None, names: tuple[str | VertexReference | SegmentReference, ...], sides: Literal[&#39;both&#39;], members: tuple[Edges, ...], VERTICAL: Edges, HORIZONTAL: Edges, ALL: Edges) Field Type kind Literal[‘vertical’, ‘horizontal’, ‘all’, ‘parallel’, ‘faces’, ‘pair’, ‘points’, ‘vertices’, ‘profile’, ‘between’, ‘join_between’, ‘at_start’, ‘at_end’, ‘union’, ‘operation’] faces tuple[Faces, …] points tuple[tuple[float, float, float], …] direction tuple[float, float, float] | None names tuple[str | VertexReference | SegmentReference, …] sides Literal[‘both’] members tuple[Edges, …] VERTICAL Edges HORIZONTAL Edges ALL Edges Edges.from_faces(cls, faces: Faces) -&gt; Edges Select all boundary edges of unique planar faces.
+Edges.parallel(cls, direction: Axis | Vector) -&gt; Edges Select straight edges parallel or antiparallel to a direction.
+Edges.from_anchor(cls, anchor: Anchor) -&gt; Edges Normalize an orthogonal two-direction edge selector.
+Edges.from_vertices(cls, names: str | VertexReference) -&gt; Edges Select extrusion edges from named theoretical vertices.
+Edges.from_profile(cls, names: str | SegmentReference, sides: Literal[&#39;both&#39;]) -&gt; Edges Select profile boundary edges at the extrusion’s extent ends.
+Edges.between(cls, first: str | Faces, second: str | Faces, faces: tuple[Faces, Faces] | None) -&gt; Edges Select an exact boundary between named or explicit planar faces.
+With faces, the names identify the original receiver and one separately realized join tool. Each cardinal is scoped to its operand in component coordinates, before the tool is consumed.
+Edges.at_start(cls, segment: str) -&gt; Edges Select the extrusion edge at the authored segment start vertex.
+Edges.at_end(cls, segment: str) -&gt; Edges Select the extrusion edge at the authored segment end vertex.
+Edges.from_operation(cls, name: str, faces: tuple[Faces, ...]) -&gt; Edges Select current generated-face boundaries of a named operation.
+Edges.constituents() -&gt; tuple[Edges, ...] Return the flat ordered selectors composing this selection.
+Edges.to_dict() -&gt; dict[str, object] Retain the semantic selection for inspection.
+Select groups relative to the owning component.
+from cbpf import Axis, Box, Edges, Faces model = Box(80, 50, 15).fillet(2, edges=Edges.VERTICAL) model = Box(80, 50, 15).fillet(2, edges=Edges.HORIZONTAL) model = Box(80, 50, 15).fillet(2, edges=Edges.ALL) model = Box(80, 50, 15).fillet(2, edges=Edges.parallel(Axis.X)) model = Box(80, 50, 15).fillet(2, edges=Edges.from_faces(Faces.TOP)) Select the single shared boundary of two cardinal faces.
+from cbpf import Box, FRONT, LEFT model = Box(80, 50, 15).fillet(2, edges=FRONT &#43; LEFT) Select authored extrusion edges by names or typed references.
+from cbpf import Edges, Polygon2D body = Polygon2D([(&#34;a&#34;, (0, 0)), (&#34;b&#34;, (60, 0)), (&#34;c&#34;, (60, 40)), (&#34;d&#34;, (0, 40))]).extrude(15) vertex = body.vertices[&#34;b&#34;] model = body.fillet(2, edges=Edges.from_vertices(vertex)) Select matching profile boundary edges on both extrusion ends.
+from cbpf import Edges, Polygon2D body = Polygon2D([(&#34;a&#34;, (0, 0)), (&#34;b&#34;, (60, 0)), (&#34;c&#34;, (60, 40)), (&#34;d&#34;, (0, 40))]).extrude(15) model = body.chamfer(1, edges=Edges.from_profile(&#34;a&#34;, sides=&#34;both&#34;)) Named selections follow qualified surviving material edges, not arbitrary 3D topology. Unknown or removed names and ambiguous native lineage fail explicitly.
+from cbpf import Cylinder, Edges, Polygon2D body = Polygon2D([(&#34;a&#34;, (0, 0)), (&#34;b&#34;, (60, 0)), (&#34;c&#34;, (60, 40)), (&#34;d&#34;, (0, 40))]).extrude(15) body = body - Cylinder(d=8, h=30).move(30, 20, 7.5) model = body.fillet(2, edges=Edges.from_vertices(&#34;b&#34;)) Select the extrusion edge generated by the unique shared vertex of two named profile segments. Segment order is irrelevant; neither name is a wildcard. Actual surviving edge identity is resolved by the backend.
+from cbpf import Edges, Polygon2D body = Polygon2D([(&#34;a&#34;, (0, 0)), (&#34;b&#34;, (60, 0)), (&#34;c&#34;, (60, 40)), (&#34;d&#34;, (0, 40))]).extrude(15) model = body.fillet(2, edges=Edges.between(&#34;a&#34;, &#34;b&#34;)) Select the extrusion edge at a directed segment endpoint. Combine selectors with &#43; for one native feature; overlapping selections resolve to one native edge. Exact names only. Fixed point lists are not composable.
+from cbpf import Edges, Polygon2D body = Polygon2D([(&#34;a&#34;, (0, 0)), (&#34;b&#34;, (60, 0)), (&#34;c&#34;, (60, 40)), (&#34;d&#34;, (0, 40))]).extrude(15) model = body.fillet(2, edges=Edges.at_start(&#34;a&#34;) &#43; Edges.at_end(&#34;b&#34;)) Select generated cap boundaries of a named modifier operation. The body name stays unchanged.
+from cbpf import Box, Edges, Faces, FRONT, RIGHT body = Box(60, 40, 24).chamfer(4, edges=FRONT &#43; RIGHT, name=&#34;outer_corner&#34;) model = body.chamfer(0.5, edges=Edges.from_operation(&#34;outer_corner&#34;, faces=(Faces.TOP,))) Select actual shared edges between a named modifier’s generated faces and the surviving side face of an original profile segment. Both operands must resolve on the same material history; stale, colliding or nonadjacent names fail explicitly.
+from cbpf import Edges, Polygon2D body = Polygon2D([(&#34;a&#34;, (0, 0)), (&#34;b&#34;, (60, 0)), (&#34;c&#34;, (60, 40)), (&#34;d&#34;, (0, 40))]).extrude(15) body = body.chamfer(2, edges=Edges.between(&#34;a&#34;, &#34;b&#34;), name=&#34;bevel&#34;) model = body.chamfer(0.5, edges=Edges.between(&#34;bevel&#34;, &#34;a&#34;)) Select the single outer rear rim edge of an open shell by exact source-face lineage. Both selectors are Faces values; mixing names and Faces is invalid.
+from cbpf import Box, Edges, Faces tray = Box(95, 66, 24).shell(2, open=Faces.TOP) model = tray.fillet(1, edges=Edges.between(Faces.OUTER_BACK, Faces.RIM_TOP)) Select one exact new join edge using the original named receiver and independently realized named tool. The ordered cardinal directions are scoped to the two operands in component coordinates, not to the final composite. Only an uninterrupted ordered join history of separately realized operands is supported; missing, ambiguous or split lineage fails explicitly.
+from cbpf import Edges, Faces, Rectangle2D base = Rectangle2D(10, 10).move(-5, -5).extrude(20, name=&#34;Base&#34;) lip = Rectangle2D(6, 3).move(2, -6.5).extrude(16, name=&#34;Lip&#34;).move(z=2) model = (base &#43; lip).fillet(0.8, edges=Edges.between(&#34;Base&#34;, &#34;Lip&#34;, faces=(Faces.RIGHT, Faces.BACK)))">
+	<meta itemprop="wordCount" content="1941">
+	<meta name="twitter:card" content="summary">
+	<meta name="twitter:title" content="Named Boolean join-edge provenance">
+	<meta name="twitter:description" content="Snapshot step0121 · passed
+API reference · Expected behavior · Verification evidence
+Expected behavior Behavior What Forge must do Intent With keyword-only faces, Edges.between retains distinct exact receiver and tool names and two ordered cardinal directions in owning component coordinates after operand placement and before consumption. Compose selectors without changing the original receiver identity. Compat Without faces, preserve the existing two-name and two-Faces semantics and serialization. A scoped pair may use the same direction for distinct operands. Roles Resolve names on the authored ordered join spine, not globally or by inherited intermediate receiver names. A copied tool uses its own visible name. Reject missing, repeated and unrelated roles. Scope Support only an uninterrupted ordered join spine with independently realized operands; do not force materialization of directly lowered primitive or face-extrusion tools. Cuts, intersections and intervening topology operations are outside the scope. Edit Supported named join-root modifiers survive later joins and saved parameter edits with the selected exact material edges retained. API definition — signatures, parameters and examples Standalone API Reference
+API definition Snapshot: step0121
+Qualified source: 378aacfef98f915b5409a44dd865249019ebe2f8
+Qualification: passed
+Geometry Edges Type: Value object
+Semantic edge selection in the owning component’s coordinates.
+Edges(kind: Literal[&#39;vertical&#39;, &#39;horizontal&#39;, &#39;all&#39;, &#39;parallel&#39;, &#39;faces&#39;, &#39;pair&#39;, &#39;points&#39;, &#39;vertices&#39;, &#39;profile&#39;, &#39;between&#39;, &#39;join_between&#39;, &#39;at_start&#39;, &#39;at_end&#39;, &#39;union&#39;, &#39;operation&#39;], faces: tuple[Faces, ...], points: tuple[tuple[float, float, float], ...], direction: tuple[float, float, float] | None, names: tuple[str | VertexReference | SegmentReference, ...], sides: Literal[&#39;both&#39;], members: tuple[Edges, ...], VERTICAL: Edges, HORIZONTAL: Edges, ALL: Edges) Field Type kind Literal[‘vertical’, ‘horizontal’, ‘all’, ‘parallel’, ‘faces’, ‘pair’, ‘points’, ‘vertices’, ‘profile’, ‘between’, ‘join_between’, ‘at_start’, ‘at_end’, ‘union’, ‘operation’] faces tuple[Faces, …] points tuple[tuple[float, float, float], …] direction tuple[float, float, float] | None names tuple[str | VertexReference | SegmentReference, …] sides Literal[‘both’] members tuple[Edges, …] VERTICAL Edges HORIZONTAL Edges ALL Edges Edges.from_faces(cls, faces: Faces) -&gt; Edges Select all boundary edges of unique planar faces.
+Edges.parallel(cls, direction: Axis | Vector) -&gt; Edges Select straight edges parallel or antiparallel to a direction.
+Edges.from_anchor(cls, anchor: Anchor) -&gt; Edges Normalize an orthogonal two-direction edge selector.
+Edges.from_vertices(cls, names: str | VertexReference) -&gt; Edges Select extrusion edges from named theoretical vertices.
+Edges.from_profile(cls, names: str | SegmentReference, sides: Literal[&#39;both&#39;]) -&gt; Edges Select profile boundary edges at the extrusion’s extent ends.
+Edges.between(cls, first: str | Faces, second: str | Faces, faces: tuple[Faces, Faces] | None) -&gt; Edges Select an exact boundary between named or explicit planar faces.
+With faces, the names identify the original receiver and one separately realized join tool. Each cardinal is scoped to its operand in component coordinates, before the tool is consumed.
+Edges.at_start(cls, segment: str) -&gt; Edges Select the extrusion edge at the authored segment start vertex.
+Edges.at_end(cls, segment: str) -&gt; Edges Select the extrusion edge at the authored segment end vertex.
+Edges.from_operation(cls, name: str, faces: tuple[Faces, ...]) -&gt; Edges Select current generated-face boundaries of a named operation.
+Edges.constituents() -&gt; tuple[Edges, ...] Return the flat ordered selectors composing this selection.
+Edges.to_dict() -&gt; dict[str, object] Retain the semantic selection for inspection.
+Select groups relative to the owning component.
+from cbpf import Axis, Box, Edges, Faces model = Box(80, 50, 15).fillet(2, edges=Edges.VERTICAL) model = Box(80, 50, 15).fillet(2, edges=Edges.HORIZONTAL) model = Box(80, 50, 15).fillet(2, edges=Edges.ALL) model = Box(80, 50, 15).fillet(2, edges=Edges.parallel(Axis.X)) model = Box(80, 50, 15).fillet(2, edges=Edges.from_faces(Faces.TOP)) Select the single shared boundary of two cardinal faces.
+from cbpf import Box, FRONT, LEFT model = Box(80, 50, 15).fillet(2, edges=FRONT &#43; LEFT) Select authored extrusion edges by names or typed references.
+from cbpf import Edges, Polygon2D body = Polygon2D([(&#34;a&#34;, (0, 0)), (&#34;b&#34;, (60, 0)), (&#34;c&#34;, (60, 40)), (&#34;d&#34;, (0, 40))]).extrude(15) vertex = body.vertices[&#34;b&#34;] model = body.fillet(2, edges=Edges.from_vertices(vertex)) Select matching profile boundary edges on both extrusion ends.
+from cbpf import Edges, Polygon2D body = Polygon2D([(&#34;a&#34;, (0, 0)), (&#34;b&#34;, (60, 0)), (&#34;c&#34;, (60, 40)), (&#34;d&#34;, (0, 40))]).extrude(15) model = body.chamfer(1, edges=Edges.from_profile(&#34;a&#34;, sides=&#34;both&#34;)) Named selections follow qualified surviving material edges, not arbitrary 3D topology. Unknown or removed names and ambiguous native lineage fail explicitly.
+from cbpf import Cylinder, Edges, Polygon2D body = Polygon2D([(&#34;a&#34;, (0, 0)), (&#34;b&#34;, (60, 0)), (&#34;c&#34;, (60, 40)), (&#34;d&#34;, (0, 40))]).extrude(15) body = body - Cylinder(d=8, h=30).move(30, 20, 7.5) model = body.fillet(2, edges=Edges.from_vertices(&#34;b&#34;)) Select the extrusion edge generated by the unique shared vertex of two named profile segments. Segment order is irrelevant; neither name is a wildcard. Actual surviving edge identity is resolved by the backend.
+from cbpf import Edges, Polygon2D body = Polygon2D([(&#34;a&#34;, (0, 0)), (&#34;b&#34;, (60, 0)), (&#34;c&#34;, (60, 40)), (&#34;d&#34;, (0, 40))]).extrude(15) model = body.fillet(2, edges=Edges.between(&#34;a&#34;, &#34;b&#34;)) Select the extrusion edge at a directed segment endpoint. Combine selectors with &#43; for one native feature; overlapping selections resolve to one native edge. Exact names only. Fixed point lists are not composable.
+from cbpf import Edges, Polygon2D body = Polygon2D([(&#34;a&#34;, (0, 0)), (&#34;b&#34;, (60, 0)), (&#34;c&#34;, (60, 40)), (&#34;d&#34;, (0, 40))]).extrude(15) model = body.fillet(2, edges=Edges.at_start(&#34;a&#34;) &#43; Edges.at_end(&#34;b&#34;)) Select generated cap boundaries of a named modifier operation. The body name stays unchanged.
+from cbpf import Box, Edges, Faces, FRONT, RIGHT body = Box(60, 40, 24).chamfer(4, edges=FRONT &#43; RIGHT, name=&#34;outer_corner&#34;) model = body.chamfer(0.5, edges=Edges.from_operation(&#34;outer_corner&#34;, faces=(Faces.TOP,))) Select actual shared edges between a named modifier’s generated faces and the surviving side face of an original profile segment. Both operands must resolve on the same material history; stale, colliding or nonadjacent names fail explicitly.
+from cbpf import Edges, Polygon2D body = Polygon2D([(&#34;a&#34;, (0, 0)), (&#34;b&#34;, (60, 0)), (&#34;c&#34;, (60, 40)), (&#34;d&#34;, (0, 40))]).extrude(15) body = body.chamfer(2, edges=Edges.between(&#34;a&#34;, &#34;b&#34;), name=&#34;bevel&#34;) model = body.chamfer(0.5, edges=Edges.between(&#34;bevel&#34;, &#34;a&#34;)) Select the single outer rear rim edge of an open shell by exact source-face lineage. Both selectors are Faces values; mixing names and Faces is invalid.
+from cbpf import Box, Edges, Faces tray = Box(95, 66, 24).shell(2, open=Faces.TOP) model = tray.fillet(1, edges=Edges.between(Faces.OUTER_BACK, Faces.RIM_TOP)) Select one exact new join edge using the original named receiver and independently realized named tool. The ordered cardinal directions are scoped to the two operands in component coordinates, not to the final composite. Only an uninterrupted ordered join history of separately realized operands is supported; missing, ambiguous or split lineage fails explicitly.
+from cbpf import Edges, Faces, Rectangle2D base = Rectangle2D(10, 10).move(-5, -5).extrude(20, name=&#34;Base&#34;) lip = Rectangle2D(6, 3).move(2, -6.5).extrude(16, name=&#34;Lip&#34;).move(z=2) model = (base &#43; lip).fillet(0.8, edges=Edges.between(&#34;Base&#34;, &#34;Lip&#34;, faces=(Faces.RIGHT, Faces.BACK)))">
+
+    <link rel="preload" href="/lib.py.cad.cbpf/dev/history/css/compiled/main.min.8a1acb7f3020d9db688a73bbffb16d15b8a7a2187a07afac9e748341bf684528.css" as="style" integrity="sha256-ihrLfzAg2dtoinO7/7FtFbinohh6B6&#43;snnSDQb9oRSg=" />
+    <link href="/lib.py.cad.cbpf/dev/history/css/compiled/main.min.8a1acb7f3020d9db688a73bbffb16d15b8a7a2187a07afac9e748341bf684528.css" rel="stylesheet" integrity="sha256-ihrLfzAg2dtoinO7/7FtFbinohh6B6&#43;snnSDQb9oRSg=" />
+
+  
+
+
+
+
+
+
+<script src="/lib.py.cad.cbpf/dev/history/js/main-head.min.2af169268bdbd71475da0b4c30f443604e43a5b3abd3fa24691aada97fab46cf.js" integrity="sha256-KvFpJovb1xR12gtMMPRDYE5DpbOr0/okaRqtqX&#43;rRs8="></script>
+
+  
+  
+  </head>
+<body>
+    <a href="#content" class="hx:sr-only hx:focus-visible:not-sr-only hx:focus-visible:fixed hx:focus-visible:z-50 hx:focus-visible:top-2 hx:focus-visible:left-2 hx:focus-visible:bg-primary-500 hx:focus-visible:text-white hx:focus-visible:px-4 hx:focus-visible:py-2 hx:focus-visible:rounded-md hx:focus-visible:text-sm hx:focus-visible:font-medium">Skip to content</a><div class="hextra-nav-container hx:sticky hx:top-0 hx:z-20 hx:w-full hx:bg-transparent hx:print:hidden">
+  <div
+    class="hextra-nav-container-blur hx:pointer-events-none hx:absolute hx:z-[-1] hx:h-full hx:w-full hx:bg-white hx:dark:bg-dark hx:shadow-[0_2px_4px_rgba(0,0,0,.02),0_1px_0_rgba(0,0,0,.06)] hx:contrast-more:shadow-[0_0_0_1px_#000] hx:dark:shadow-[0_-1px_0_rgba(255,255,255,.1)_inset] hx:contrast-more:dark:shadow-[0_0_0_1px_#fff]"
+  ></div>
+
+  <nav class="hextra-max-navbar-width hx:mx-auto hx:flex hx:items-center hx:justify-end hx:gap-1 hx:md:gap-2 hx:h-[var(--hextra-navbar-height)] hx:px-6">
+    <a class="hx:flex hx:items-center hx:hover:opacity-75 hx:ltr:mr-auto hx:rtl:ml-auto" href="/lib.py.cad.cbpf/dev/history/">
+    <span class="hx:mr-2 hx:font-extrabold hx:inline hx:select-none">CBPF history</span>
+</a>
+<a
+  title=""
+  href="/lib.py.cad.cbpf/dev/history/"
+  
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:text-gray-600 hx:hover:text-gray-800 hx:dark:text-gray-400 hx:dark:hover:text-gray-200"
+><span class="hx:text-center">History overview</span>
+</a><a
+  title=""
+  href="https://brainboxemb.github.io/lib.py.cad.cbpf/"
+  target="_blank" rel="noreferrer"
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:text-gray-600 hx:hover:text-gray-800 hx:dark:text-gray-400 hx:dark:hover:text-gray-200"
+><span class="hx:text-center">Current stable documentation</span>
+</a><a
+  title=""
+  href="https://brainboxemb.github.io/lib.py.cad.cbpf/dev/"
+  target="_blank" rel="noreferrer"
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:text-gray-600 hx:hover:text-gray-800 hx:dark:text-gray-400 hx:dark:hover:text-gray-200"
+><span class="hx:text-center">Current development documentation</span>
+</a><button type="button" aria-label="Menu" aria-expanded="false" class="hextra-hamburger-menu hx:cursor-pointer hx:-mr-1 hx:rounded-sm hx:p-1 hx:active:bg-gray-400/20 hx:md:hidden hx:hextra-focus-visible-inset"><svg height=24 fill="none" viewBox="0 0 24 24" stroke="currentColor"><g><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8H20"></path></g><g><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16H20"></path></g></svg></button>
+  </nav>
+</div>
+
+  <div class="hx:mx-auto hx:flex hextra-max-page-width">
+    <aside class="hextra-sidebar-container hx:flex hx:flex-col hx:print:hidden hx:md:top-[var(--hextra-navbar-height)] hx:md:shrink-0 hx:md:w-64 hx:md:self-start hx:max-md:[transform:translate3d(0,-100%,0)] hx:md:hidden hx:xl:block">
+  <div class="hextra-scrollbar hx:overflow-y-auto hx:overflow-x-hidden hx:p-4 hx:grow hx:md:h-[calc(100vh-var(--hextra-navbar-height)-var(--menu-height))]">
+    <ul class="hx:flex hx:flex-col hx:gap-1 hx:md:hidden">
+      
+      
+              <li class="open"><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:ltr:pr-8 hx:rtl:pl-8 hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/lib.py.cad.cbpf/dev/history/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">History overview</span>
+    </a>
+      <button type="button" class="hextra-sidebar-collapsible-button hx:absolute hx:top-1/2 hx:-translate-y-1/2 hx:ltr:right-2 hx:rtl:left-2 hx:shrink-0 hx:cursor-pointer hx:p-0 hx:text-gray-500 hx:dark:text-neutral-400 hx:group-hover:text-gray-900 hx:dark:group-hover:text-gray-50 hx:group-data-[active=true]:text-primary-800 hx:group-data-[active=true]:dark:text-primary-600 hx:hextra-focus-visible-inset" aria-label="Toggle section" aria-expanded="true"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true" focusable="false" class="hx:h-[18px] hx:min-w-[18px] hx:rounded-xs hx:p-0.5 hx:hover:bg-gray-800/5 hx:dark:hover:bg-gray-100/5"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" class="hx:origin-center hx:transition-transform hx:rtl:-rotate-180"></path></svg></button>
+  </div></li><li><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="https://brainboxemb.github.io/lib.py.cad.cbpf/"
+      target="_blank" rel="noreferrer"
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">Current stable documentation</span>
+    </a>
+  </div></li><li><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="https://brainboxemb.github.io/lib.py.cad.cbpf/dev/"
+      target="_blank" rel="noreferrer"
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">Current development documentation</span>
+    </a>
+  </div></li>
+    </ul>
+
+    <div class="hx:max-xl:hidden hx:h-0 hx:w-64 hx:shrink-0"></div></div>
+  
+  
+    <div class="hx:md:hidden  hx:sticky hx:bottom-0 hx:max-h-(--menu-height) hx:bg-white hx:dark:bg-dark hx:mx-4 hx:py-4 hx:shadow-[0_-12px_16px_#fff] hx:flex hx:items-center hx:gap-2 hx:border-gray-200 hx:dark:border-neutral-800 hx:dark:shadow-[0_-12px_16px_#111] hx:contrast-more:border-neutral-400 hx:contrast-more:shadow-none hx:contrast-more:dark:shadow-none hx:border-t" data-toggle-animation="show"><div class="hx:flex hx:grow hx:flex-col"><div class="hx:flex hx:justify-items-start hx:group" data-theme="light">
+  <button
+    title="Change theme"
+    data-state="closed"
+    data-location="bottom"
+    class="hextra-theme-toggle hx:cursor-pointer hx:rounded-md hx:text-left hx:font-medium hx:h-7 hx:px-2 hx:text-xs hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:font-medium hx:text-gray-600 hx:transition-colors hx:dark:text-gray-400 hx:grow"
+    type="button"
+    aria-label="Change theme"
+    aria-expanded="false"
+    aria-haspopup="menu"
+  >
+    <div class="hx:flex hx:items-center hx:gap-2 hx:capitalize"><svg height=12 class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=system]:hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg><span class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=system]:hidden">Light</span><svg height=12 class="hx:group-data-[theme=light]:hidden hx:group-data-[theme=system]:hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg><span class="hx:group-data-[theme=light]:hidden hx:group-data-[theme=system]:hidden">Dark</span><svg height=12 class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=light]:hidden" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"  fill="currentColor">
+  <path d="M 11.996094,2 C 6.4986225,2.0192368 2.03125,6.5024993 2.03125,12 c 0,5.497501 4.4673725,9.980763 9.964844,10 H 12 12.0039 c 5.497471,-0.01924 9.964844,-4.502499 9.964844,-10 0,-5.4975007 -4.467373,-9.9807632 -9.964844,-10 H 12 Z M 12,4 c 4.417218,0.017598 7.96875,3.5822356 7.96875,8 0,4.417764 -3.551532,7.982402 -7.96875,8 z" />
+</svg>
+<span class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=light]:hidden">System</span></div>
+  </button>
+  <ul
+    class="hextra-theme-toggle-options hx:hidden hx:z-20 hx:max-h-64 hx:overflow-auto hx:rounded-lg hx:border hx:border-gray-200 hx:bg-white hx:p-1 hx:text-sm hx:shadow-lg hx:dark:border-neutral-700 hx:dark:bg-neutral-900"
+    style="position: fixed; inset: auto auto 0px 0px; margin: 0px; min-width: 100px;"
+    data-theme="light"
+    role="menu"
+  >
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="true"
+        tabindex="-1"
+        data-item="light"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        Light
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=dark]:hidden hx:group-data-[theme=system]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="false"
+        tabindex="-1"
+        data-item="dark"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        Dark
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=light]:hidden hx:group-data-[theme=system]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="false"
+        tabindex="-1"
+        data-item="system"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        System
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=dark]:hidden hx:group-data-[theme=light]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+  </ul>
+</div>
+</div></div></aside>
+    
+<nav class="hextra-toc hx:order-last hx:hidden hx:w-64 hx:shrink-0 hx:xl:block hx:print:hidden hx:px-4" aria-label="Table of contents">
+    <div class="hextra-scrollbar hx:sticky hx:top-[var(--hextra-navbar-height)] hx:overflow-y-auto hx:pr-4 hx:pt-6 hx:text-sm [hyphens:auto] hx:max-h-[calc(100vh-var(--hextra-navbar-height)-env(safe-area-inset-bottom))] hx:ltr:-mr-4 hx:rtl:-ml-4"><p class="hx:mb-4 hx:font-semibold hx:tracking-tight">On this page</p><ul>
+      <li class="hx:my-2 hx:scroll-my-6 hx:scroll-py-6">
+        <a class="hx:font-medium hx:inline-block hx:rounded-sm hx:text-gray-500 hx:hover:text-gray-900 hx:dark:text-gray-400 hx:dark:hover:text-gray-300 hx:contrast-more:text-gray-900 hx:contrast-more:underline hx:contrast-more:dark:text-gray-50 hx:w-full hx:wrap-break-word hx:hextra-focus-visible-inset" href="#expected-behavior">Expected behavior
+        </a>
+      </li>
+      <li class="hx:my-2 hx:scroll-my-6 hx:scroll-py-6">
+        <a class="hx:font-medium hx:inline-block hx:rounded-sm hx:text-gray-500 hx:hover:text-gray-900 hx:dark:text-gray-400 hx:dark:hover:text-gray-300 hx:contrast-more:text-gray-900 hx:contrast-more:underline hx:contrast-more:dark:text-gray-50 hx:w-full hx:wrap-break-word hx:hextra-focus-visible-inset" href="#verification-evidence">Verification evidence
+        </a>
+      </li></ul>
+      <div class="hx:mt-8 hx:border-t hx:bg-white hx:pt-8 hx:shadow-[0_-12px_16px_white] hx:dark:bg-dark hx:dark:shadow-[0_-12px_16px_#111] hx:sticky hx:bottom-0 hx:flex hx:flex-col hx:items-start hx:gap-2 hx:pb-8 hx:border-gray-200 hx:dark:border-neutral-800 hx:contrast-more:border-t hx:contrast-more:border-neutral-400 hx:contrast-more:shadow-none hx:contrast-more:dark:border-neutral-400">
+        <button id="backToTop" tabindex="-1" class="hx:cursor-pointer hx:transition-all hx:duration-75 hx:opacity-0 hx:text-xs hx:font-medium hx:text-gray-500 hx:hover:text-gray-900 hx:dark:text-gray-400 hx:dark:hover:text-gray-100 hx:contrast-more:text-gray-800 hx:contrast-more:dark:text-gray-50">
+          <span>Scroll to top</span>
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" focusable="false" class="hx:inline hx:ltr:ml-1 hx:rtl:mr-1 hx:h-3.5 hx:w-3.5 hx:rounded-full hx:border hx:border-gray-500 hx:hover:border-gray-900 hx:dark:border-gray-400 hx:dark:hover:border-gray-100 hx:contrast-more:border-gray-800 hx:contrast-more:dark:border-gray-50">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 15.75l7.5-7.5 7.5 7.5" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+
+    <article class="hx:w-full hx:break-words hx:flex hx:min-h-[calc(100vh-var(--hextra-navbar-height))] hx:min-w-0 hx:justify-center hx:pb-8 hx:pr-[calc(env(safe-area-inset-right)-1.5rem)]">
+      <main id="content" class="hx:w-full hx:min-w-0 hextra-max-content-width hx:px-6 hx:pt-4 hx:md:px-12">
+        
+        
+        <br class="hx:mt-1.5 hx:text-sm" />
+        <h1 class="hx:text-center hx:mt-2 hx:text-4xl hx:font-bold hx:tracking-tight hx:text-slate-900 hx:dark:text-slate-100">Named Boolean join-edge provenance</h1>
+        <div class="hx:mb-16"></div>
+        <div class="content">
+          <nav class="forge-history-nav" aria-label="Step documentation">
+      <a href="/lib.py.cad.cbpf/dev/history/">History overview</a>
+      <a href="/lib.py.cad.cbpf/dev/history/step0121/">step0121 overview</a>
+        <a href="/lib.py.cad.cbpf/dev/history/step0121/api/">API Reference</a>
+        <a href="/lib.py.cad.cbpf/dev/history/step0121/cheatsheet/">Cheatsheet</a>
+        <a href="/lib.py.cad.cbpf/dev/history/step0121/concepts/">Developer Concepts</a>
+        <a href="/lib.py.cad.cbpf/dev/history/step0121/reference/">Developer Reference</a>
+        <a href="/lib.py.cad.cbpf/dev/history/step0121/model-authoring/">Model Authoring Guide</a>
+        <a href="/lib.py.cad.cbpf/dev/history/step0121/modeling-guide/">Modeling Guide</a>
+        <a href="/lib.py.cad.cbpf/dev/history/step0121/specifications/">Specifications</a>
+    </nav>
+          <p>Snapshot <strong>step0121</strong> · passed</p>
+<p><a href="../../../api/">API reference</a> · <a href="#expected-behavior">Expected behavior</a> · <a href="#verification-evidence">Verification evidence</a></p>
+<h2 data-hextra-search-id="expected-behavior">Expected behavior<span class="hx:absolute hx:-mt-20" id="expected-behavior"></span>
+    <a href="#expected-behavior" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><table>
+	<thead>
+			<tr>
+					<th>Behavior</th>
+					<th>What Forge must do</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><span id="spec-joinedge-intent" class="forge-contract-anchor">Intent</span></td>
+					<td>With keyword-only faces, Edges.between retains distinct exact receiver and tool names and two ordered cardinal directions in owning component coordinates after operand placement and before consumption. Compose selectors without changing the original receiver identity.</td>
+			</tr>
+			<tr>
+					<td><span id="spec-joinedge-compat" class="forge-contract-anchor">Compat</span></td>
+					<td>Without faces, preserve the existing two-name and two-Faces semantics and serialization. A scoped pair may use the same direction for distinct operands.</td>
+			</tr>
+			<tr>
+					<td><span id="spec-joinedge-roles" class="forge-contract-anchor">Roles</span></td>
+					<td>Resolve names on the authored ordered join spine, not globally or by inherited intermediate receiver names. A copied tool uses its own visible name. Reject missing, repeated and unrelated roles.</td>
+			</tr>
+			<tr>
+					<td><span id="spec-joinedge-scope" class="forge-contract-anchor">Scope</span></td>
+					<td>Support only an uninterrupted ordered join spine with independently realized operands; do not force materialization of directly lowered primitive or face-extrusion tools. Cuts, intersections and intervening topology operations are outside the scope.</td>
+			</tr>
+			<tr>
+					<td><span id="spec-joinedge-edit" class="forge-contract-anchor">Edit</span></td>
+					<td>Supported named join-root modifiers survive later joins and saved parameter edits with the selected exact material edges retained.</td>
+			</tr>
+	</tbody>
+</table>
+<details class="forge-details">
+  <summary>API definition — signatures, parameters and examples</summary>
+  <div class="forge-details-body">
+    <p><a href="../../../api/">Standalone API Reference</a></p>
+<h2 data-hextra-search-id="api-definition">API definition<span class="hx:absolute hx:-mt-20" id="api-definition"></span>
+    <a href="#api-definition" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>Snapshot: <strong>step0121</strong></p>
+<p>Qualified source: <code>378aacfef98f915b5409a44dd865249019ebe2f8</code></p>
+<p>Qualification: <strong>passed</strong></p>
+<h3 data-hextra-search-id="geometry">Geometry<span class="hx:absolute hx:-mt-20" id="geometry"></span>
+    <a href="#geometry" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><h4 data-hextra-search-id="geometry-edges">Edges<span class="hx:absolute hx:-mt-20" id="geometry-edges"></span>
+    <a href="#geometry-edges" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p><strong>Type:</strong> Value object</p>
+<p>Semantic edge selection in the owning component&rsquo;s coordinates.</p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="n">Edges</span><span class="p">(</span><span class="n">kind</span><span class="p">:</span> <span class="n">Literal</span><span class="p">[</span><span class="s1">&#39;vertical&#39;</span><span class="p">,</span> <span class="s1">&#39;horizontal&#39;</span><span class="p">,</span> <span class="s1">&#39;all&#39;</span><span class="p">,</span> <span class="s1">&#39;parallel&#39;</span><span class="p">,</span> <span class="s1">&#39;faces&#39;</span><span class="p">,</span> <span class="s1">&#39;pair&#39;</span><span class="p">,</span> <span class="s1">&#39;points&#39;</span><span class="p">,</span> <span class="s1">&#39;vertices&#39;</span><span class="p">,</span> <span class="s1">&#39;profile&#39;</span><span class="p">,</span> <span class="s1">&#39;between&#39;</span><span class="p">,</span> <span class="s1">&#39;join_between&#39;</span><span class="p">,</span> <span class="s1">&#39;at_start&#39;</span><span class="p">,</span> <span class="s1">&#39;at_end&#39;</span><span class="p">,</span> <span class="s1">&#39;union&#39;</span><span class="p">,</span> <span class="s1">&#39;operation&#39;</span><span class="p">],</span> <span class="n">faces</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">Faces</span><span class="p">,</span> <span class="o">...</span><span class="p">],</span> <span class="n">points</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">],</span> <span class="o">...</span><span class="p">],</span> <span class="n">direction</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span> <span class="n">names</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span> <span class="o">|</span> <span class="n">VertexReference</span> <span class="o">|</span> <span class="n">SegmentReference</span><span class="p">,</span> <span class="o">...</span><span class="p">],</span> <span class="n">sides</span><span class="p">:</span> <span class="n">Literal</span><span class="p">[</span><span class="s1">&#39;both&#39;</span><span class="p">],</span> <span class="n">members</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">Edges</span><span class="p">,</span> <span class="o">...</span><span class="p">],</span> <span class="n">VERTICAL</span><span class="p">:</span> <span class="n">Edges</span><span class="p">,</span> <span class="n">HORIZONTAL</span><span class="p">:</span> <span class="n">Edges</span><span class="p">,</span> <span class="n">ALL</span><span class="p">:</span> <span class="n">Edges</span><span class="p">)</span></span></span></code></pre></div></div><div class="hextra-code-copy-btn-container  hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<table>
+	<thead>
+			<tr>
+					<th>Field</th>
+					<th>Type</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>kind</code></td>
+					<td>Literal[&lsquo;vertical&rsquo;, &lsquo;horizontal&rsquo;, &lsquo;all&rsquo;, &lsquo;parallel&rsquo;, &lsquo;faces&rsquo;, &lsquo;pair&rsquo;, &lsquo;points&rsquo;, &lsquo;vertices&rsquo;, &lsquo;profile&rsquo;, &lsquo;between&rsquo;, &lsquo;join_between&rsquo;, &lsquo;at_start&rsquo;, &lsquo;at_end&rsquo;, &lsquo;union&rsquo;, &lsquo;operation&rsquo;]</td>
+			</tr>
+			<tr>
+					<td><code>faces</code></td>
+					<td>tuple[Faces, &hellip;]</td>
+			</tr>
+			<tr>
+					<td><code>points</code></td>
+					<td>tuple[tuple[float, float, float], &hellip;]</td>
+			</tr>
+			<tr>
+					<td><code>direction</code></td>
+					<td>tuple[float, float, float] | None</td>
+			</tr>
+			<tr>
+					<td><code>names</code></td>
+					<td>tuple[str | VertexReference | SegmentReference, &hellip;]</td>
+			</tr>
+			<tr>
+					<td><code>sides</code></td>
+					<td>Literal[&lsquo;both&rsquo;]</td>
+			</tr>
+			<tr>
+					<td><code>members</code></td>
+					<td>tuple[Edges, &hellip;]</td>
+			</tr>
+			<tr>
+					<td><code>VERTICAL</code></td>
+					<td>Edges</td>
+			</tr>
+			<tr>
+					<td><code>HORIZONTAL</code></td>
+					<td>Edges</td>
+			</tr>
+			<tr>
+					<td><code>ALL</code></td>
+					<td>Edges</td>
+			</tr>
+	</tbody>
+</table>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="n">Edges</span><span class="o">.</span><span class="n">from_faces</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">faces</span><span class="p">:</span> <span class="n">Faces</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Edges</span></span></span></code></pre></div></div><div class="hextra-code-copy-btn-container  hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p>Select all boundary edges of unique planar faces.</p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="n">Edges</span><span class="o">.</span><span class="n">parallel</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">direction</span><span class="p">:</span> <span class="n">Axis</span> <span class="o">|</span> <span class="n">Vector</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Edges</span></span></span></code></pre></div></div><div class="hextra-code-copy-btn-container  hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p>Select straight edges parallel or antiparallel to a direction.</p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="n">Edges</span><span class="o">.</span><span class="n">from_anchor</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">anchor</span><span class="p">:</span> <span class="n">Anchor</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Edges</span></span></span></code></pre></div></div><div class="hextra-code-copy-btn-container  hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p>Normalize an orthogonal two-direction edge selector.</p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="n">Edges</span><span class="o">.</span><span class="n">from_vertices</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">names</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">VertexReference</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Edges</span></span></span></code></pre></div></div><div class="hextra-code-copy-btn-container  hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p>Select extrusion edges from named theoretical vertices.</p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="n">Edges</span><span class="o">.</span><span class="n">from_profile</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">names</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">SegmentReference</span><span class="p">,</span> <span class="n">sides</span><span class="p">:</span> <span class="n">Literal</span><span class="p">[</span><span class="s1">&#39;both&#39;</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">Edges</span></span></span></code></pre></div></div><div class="hextra-code-copy-btn-container  hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p>Select profile boundary edges at the extrusion&rsquo;s extent ends.</p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="n">Edges</span><span class="o">.</span><span class="n">between</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">first</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Faces</span><span class="p">,</span> <span class="n">second</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Faces</span><span class="p">,</span> <span class="n">faces</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">Faces</span><span class="p">,</span> <span class="n">Faces</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Edges</span></span></span></code></pre></div></div><div class="hextra-code-copy-btn-container  hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p>Select an exact boundary between named or explicit planar faces.</p>
+<p>With faces, the names identify the original receiver and one separately realized join tool. Each cardinal is scoped to its operand in component coordinates, before the tool is consumed.</p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="n">Edges</span><span class="o">.</span><span class="n">at_start</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">segment</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Edges</span></span></span></code></pre></div></div><div class="hextra-code-copy-btn-container  hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p>Select the extrusion edge at the authored segment start vertex.</p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="n">Edges</span><span class="o">.</span><span class="n">at_end</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">segment</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Edges</span></span></span></code></pre></div></div><div class="hextra-code-copy-btn-container  hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p>Select the extrusion edge at the authored segment end vertex.</p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="n">Edges</span><span class="o">.</span><span class="n">from_operation</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">faces</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">Faces</span><span class="p">,</span> <span class="o">...</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">Edges</span></span></span></code></pre></div></div><div class="hextra-code-copy-btn-container  hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p>Select current generated-face boundaries of a named operation.</p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="n">Edges</span><span class="o">.</span><span class="n">constituents</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">Edges</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span></span></span></code></pre></div></div><div class="hextra-code-copy-btn-container  hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p>Return the flat ordered selectors composing this selection.</p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="n">Edges</span><span class="o">.</span><span class="n">to_dict</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">object</span><span class="p">]</span></span></span></code></pre></div></div><div class="hextra-code-copy-btn-container  hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p>Retain the semantic selection for inspection.</p>
+<p>Select groups relative to the owning component.</p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">cbpf</span> <span class="kn">import</span> <span class="n">Axis</span><span class="p">,</span> <span class="n">Box</span><span class="p">,</span> <span class="n">Edges</span><span class="p">,</span> <span class="n">Faces</span>
+</span></span><span class="line"><span class="cl"><span class="n">model</span> <span class="o">=</span> <span class="n">Box</span><span class="p">(</span><span class="mi">80</span><span class="p">,</span> <span class="mi">50</span><span class="p">,</span> <span class="mi">15</span><span class="p">)</span><span class="o">.</span><span class="n">fillet</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="n">edges</span><span class="o">=</span><span class="n">Edges</span><span class="o">.</span><span class="n">VERTICAL</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="n">model</span> <span class="o">=</span> <span class="n">Box</span><span class="p">(</span><span class="mi">80</span><span class="p">,</span> <span class="mi">50</span><span class="p">,</span> <span class="mi">15</span><span class="p">)</span><span class="o">.</span><span class="n">fillet</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="n">edges</span><span class="o">=</span><span class="n">Edges</span><span class="o">.</span><span class="n">HORIZONTAL</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="n">model</span> <span class="o">=</span> <span class="n">Box</span><span class="p">(</span><span class="mi">80</span><span class="p">,</span> <span class="mi">50</span><span class="p">,</span> <span class="mi">15</span><span class="p">)</span><span class="o">.</span><span class="n">fillet</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="n">edges</span><span class="o">=</span><span class="n">Edges</span><span class="o">.</span><span class="n">ALL</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="n">model</span> <span class="o">=</span> <span class="n">Box</span><span class="p">(</span><span class="mi">80</span><span class="p">,</span> <span class="mi">50</span><span class="p">,</span> <span class="mi">15</span><span class="p">)</span><span class="o">.</span><span class="n">fillet</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="n">edges</span><span class="o">=</span><span class="n">Edges</span><span class="o">.</span><span class="n">parallel</span><span class="p">(</span><span class="n">Axis</span><span class="o">.</span><span class="n">X</span><span class="p">))</span>
+</span></span><span class="line"><span class="cl"><span class="n">model</span> <span class="o">=</span> <span class="n">Box</span><span class="p">(</span><span class="mi">80</span><span class="p">,</span> <span class="mi">50</span><span class="p">,</span> <span class="mi">15</span><span class="p">)</span><span class="o">.</span><span class="n">fillet</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="n">edges</span><span class="o">=</span><span class="n">Edges</span><span class="o">.</span><span class="n">from_faces</span><span class="p">(</span><span class="n">Faces</span><span class="o">.</span><span class="n">TOP</span><span class="p">))</span></span></span></code></pre></div></div><div class="hextra-code-copy-btn-container  hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p>Select the single shared boundary of two cardinal faces.</p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">cbpf</span> <span class="kn">import</span> <span class="n">Box</span><span class="p">,</span> <span class="n">FRONT</span><span class="p">,</span> <span class="n">LEFT</span>
+</span></span><span class="line"><span class="cl"><span class="n">model</span> <span class="o">=</span> <span class="n">Box</span><span class="p">(</span><span class="mi">80</span><span class="p">,</span> <span class="mi">50</span><span class="p">,</span> <span class="mi">15</span><span class="p">)</span><span class="o">.</span><span class="n">fillet</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="n">edges</span><span class="o">=</span><span class="n">FRONT</span> <span class="o">+</span> <span class="n">LEFT</span><span class="p">)</span></span></span></code></pre></div></div><div class="hextra-code-copy-btn-container  hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p>Select authored extrusion edges by names or typed references.</p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">cbpf</span> <span class="kn">import</span> <span class="n">Edges</span><span class="p">,</span> <span class="n">Polygon2D</span>
+</span></span><span class="line"><span class="cl"><span class="n">body</span> <span class="o">=</span> <span class="n">Polygon2D</span><span class="p">([(</span><span class="s2">&#34;a&#34;</span><span class="p">,</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">)),</span> <span class="p">(</span><span class="s2">&#34;b&#34;</span><span class="p">,</span> <span class="p">(</span><span class="mi">60</span><span class="p">,</span> <span class="mi">0</span><span class="p">)),</span> <span class="p">(</span><span class="s2">&#34;c&#34;</span><span class="p">,</span> <span class="p">(</span><span class="mi">60</span><span class="p">,</span> <span class="mi">40</span><span class="p">)),</span> <span class="p">(</span><span class="s2">&#34;d&#34;</span><span class="p">,</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">40</span><span class="p">))])</span><span class="o">.</span><span class="n">extrude</span><span class="p">(</span><span class="mi">15</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="n">vertex</span> <span class="o">=</span> <span class="n">body</span><span class="o">.</span><span class="n">vertices</span><span class="p">[</span><span class="s2">&#34;b&#34;</span><span class="p">]</span>
+</span></span><span class="line"><span class="cl"><span class="n">model</span> <span class="o">=</span> <span class="n">body</span><span class="o">.</span><span class="n">fillet</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="n">edges</span><span class="o">=</span><span class="n">Edges</span><span class="o">.</span><span class="n">from_vertices</span><span class="p">(</span><span class="n">vertex</span><span class="p">))</span></span></span></code></pre></div></div><div class="hextra-code-copy-btn-container  hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p>Select matching profile boundary edges on both extrusion ends.</p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">cbpf</span> <span class="kn">import</span> <span class="n">Edges</span><span class="p">,</span> <span class="n">Polygon2D</span>
+</span></span><span class="line"><span class="cl"><span class="n">body</span> <span class="o">=</span> <span class="n">Polygon2D</span><span class="p">([(</span><span class="s2">&#34;a&#34;</span><span class="p">,</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">)),</span> <span class="p">(</span><span class="s2">&#34;b&#34;</span><span class="p">,</span> <span class="p">(</span><span class="mi">60</span><span class="p">,</span> <span class="mi">0</span><span class="p">)),</span> <span class="p">(</span><span class="s2">&#34;c&#34;</span><span class="p">,</span> <span class="p">(</span><span class="mi">60</span><span class="p">,</span> <span class="mi">40</span><span class="p">)),</span> <span class="p">(</span><span class="s2">&#34;d&#34;</span><span class="p">,</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">40</span><span class="p">))])</span><span class="o">.</span><span class="n">extrude</span><span class="p">(</span><span class="mi">15</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="n">model</span> <span class="o">=</span> <span class="n">body</span><span class="o">.</span><span class="n">chamfer</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">edges</span><span class="o">=</span><span class="n">Edges</span><span class="o">.</span><span class="n">from_profile</span><span class="p">(</span><span class="s2">&#34;a&#34;</span><span class="p">,</span> <span class="n">sides</span><span class="o">=</span><span class="s2">&#34;both&#34;</span><span class="p">))</span></span></span></code></pre></div></div><div class="hextra-code-copy-btn-container  hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p>Named selections follow qualified surviving material edges, not arbitrary 3D topology. Unknown or removed names and ambiguous native lineage fail explicitly.</p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">cbpf</span> <span class="kn">import</span> <span class="n">Cylinder</span><span class="p">,</span> <span class="n">Edges</span><span class="p">,</span> <span class="n">Polygon2D</span>
+</span></span><span class="line"><span class="cl"><span class="n">body</span> <span class="o">=</span> <span class="n">Polygon2D</span><span class="p">([(</span><span class="s2">&#34;a&#34;</span><span class="p">,</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">)),</span> <span class="p">(</span><span class="s2">&#34;b&#34;</span><span class="p">,</span> <span class="p">(</span><span class="mi">60</span><span class="p">,</span> <span class="mi">0</span><span class="p">)),</span> <span class="p">(</span><span class="s2">&#34;c&#34;</span><span class="p">,</span> <span class="p">(</span><span class="mi">60</span><span class="p">,</span> <span class="mi">40</span><span class="p">)),</span> <span class="p">(</span><span class="s2">&#34;d&#34;</span><span class="p">,</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">40</span><span class="p">))])</span><span class="o">.</span><span class="n">extrude</span><span class="p">(</span><span class="mi">15</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="n">body</span> <span class="o">=</span> <span class="n">body</span> <span class="o">-</span> <span class="n">Cylinder</span><span class="p">(</span><span class="n">d</span><span class="o">=</span><span class="mi">8</span><span class="p">,</span> <span class="n">h</span><span class="o">=</span><span class="mi">30</span><span class="p">)</span><span class="o">.</span><span class="n">move</span><span class="p">(</span><span class="mi">30</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mf">7.5</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="n">model</span> <span class="o">=</span> <span class="n">body</span><span class="o">.</span><span class="n">fillet</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="n">edges</span><span class="o">=</span><span class="n">Edges</span><span class="o">.</span><span class="n">from_vertices</span><span class="p">(</span><span class="s2">&#34;b&#34;</span><span class="p">))</span></span></span></code></pre></div></div><div class="hextra-code-copy-btn-container  hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p>Select the extrusion edge generated by the unique shared vertex of two named profile segments. Segment order is irrelevant; neither name is a wildcard. Actual surviving edge identity is resolved by the backend.</p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">cbpf</span> <span class="kn">import</span> <span class="n">Edges</span><span class="p">,</span> <span class="n">Polygon2D</span>
+</span></span><span class="line"><span class="cl"><span class="n">body</span> <span class="o">=</span> <span class="n">Polygon2D</span><span class="p">([(</span><span class="s2">&#34;a&#34;</span><span class="p">,</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">)),</span> <span class="p">(</span><span class="s2">&#34;b&#34;</span><span class="p">,</span> <span class="p">(</span><span class="mi">60</span><span class="p">,</span> <span class="mi">0</span><span class="p">)),</span> <span class="p">(</span><span class="s2">&#34;c&#34;</span><span class="p">,</span> <span class="p">(</span><span class="mi">60</span><span class="p">,</span> <span class="mi">40</span><span class="p">)),</span> <span class="p">(</span><span class="s2">&#34;d&#34;</span><span class="p">,</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">40</span><span class="p">))])</span><span class="o">.</span><span class="n">extrude</span><span class="p">(</span><span class="mi">15</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="n">model</span> <span class="o">=</span> <span class="n">body</span><span class="o">.</span><span class="n">fillet</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="n">edges</span><span class="o">=</span><span class="n">Edges</span><span class="o">.</span><span class="n">between</span><span class="p">(</span><span class="s2">&#34;a&#34;</span><span class="p">,</span> <span class="s2">&#34;b&#34;</span><span class="p">))</span></span></span></code></pre></div></div><div class="hextra-code-copy-btn-container  hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p>Select the extrusion edge at a directed segment endpoint. Combine selectors with + for one native feature; overlapping selections resolve to one native edge. Exact names only. Fixed point lists are not composable.</p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">cbpf</span> <span class="kn">import</span> <span class="n">Edges</span><span class="p">,</span> <span class="n">Polygon2D</span>
+</span></span><span class="line"><span class="cl"><span class="n">body</span> <span class="o">=</span> <span class="n">Polygon2D</span><span class="p">([(</span><span class="s2">&#34;a&#34;</span><span class="p">,</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">)),</span> <span class="p">(</span><span class="s2">&#34;b&#34;</span><span class="p">,</span> <span class="p">(</span><span class="mi">60</span><span class="p">,</span> <span class="mi">0</span><span class="p">)),</span> <span class="p">(</span><span class="s2">&#34;c&#34;</span><span class="p">,</span> <span class="p">(</span><span class="mi">60</span><span class="p">,</span> <span class="mi">40</span><span class="p">)),</span> <span class="p">(</span><span class="s2">&#34;d&#34;</span><span class="p">,</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">40</span><span class="p">))])</span><span class="o">.</span><span class="n">extrude</span><span class="p">(</span><span class="mi">15</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="n">model</span> <span class="o">=</span> <span class="n">body</span><span class="o">.</span><span class="n">fillet</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="n">edges</span><span class="o">=</span><span class="n">Edges</span><span class="o">.</span><span class="n">at_start</span><span class="p">(</span><span class="s2">&#34;a&#34;</span><span class="p">)</span> <span class="o">+</span> <span class="n">Edges</span><span class="o">.</span><span class="n">at_end</span><span class="p">(</span><span class="s2">&#34;b&#34;</span><span class="p">))</span></span></span></code></pre></div></div><div class="hextra-code-copy-btn-container  hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p>Select generated cap boundaries of a named modifier operation. The body name stays unchanged.</p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">cbpf</span> <span class="kn">import</span> <span class="n">Box</span><span class="p">,</span> <span class="n">Edges</span><span class="p">,</span> <span class="n">Faces</span><span class="p">,</span> <span class="n">FRONT</span><span class="p">,</span> <span class="n">RIGHT</span>
+</span></span><span class="line"><span class="cl"><span class="n">body</span> <span class="o">=</span> <span class="n">Box</span><span class="p">(</span><span class="mi">60</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="mi">24</span><span class="p">)</span><span class="o">.</span><span class="n">chamfer</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="n">edges</span><span class="o">=</span><span class="n">FRONT</span> <span class="o">+</span> <span class="n">RIGHT</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">&#34;outer_corner&#34;</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="n">model</span> <span class="o">=</span> <span class="n">body</span><span class="o">.</span><span class="n">chamfer</span><span class="p">(</span><span class="mf">0.5</span><span class="p">,</span> <span class="n">edges</span><span class="o">=</span><span class="n">Edges</span><span class="o">.</span><span class="n">from_operation</span><span class="p">(</span><span class="s2">&#34;outer_corner&#34;</span><span class="p">,</span> <span class="n">faces</span><span class="o">=</span><span class="p">(</span><span class="n">Faces</span><span class="o">.</span><span class="n">TOP</span><span class="p">,)))</span></span></span></code></pre></div></div><div class="hextra-code-copy-btn-container  hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p>Select actual shared edges between a named modifier&rsquo;s generated faces and the surviving side face of an original profile segment. Both operands must resolve on the same material history; stale, colliding or nonadjacent names fail explicitly.</p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">cbpf</span> <span class="kn">import</span> <span class="n">Edges</span><span class="p">,</span> <span class="n">Polygon2D</span>
+</span></span><span class="line"><span class="cl"><span class="n">body</span> <span class="o">=</span> <span class="n">Polygon2D</span><span class="p">([(</span><span class="s2">&#34;a&#34;</span><span class="p">,</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">)),</span> <span class="p">(</span><span class="s2">&#34;b&#34;</span><span class="p">,</span> <span class="p">(</span><span class="mi">60</span><span class="p">,</span> <span class="mi">0</span><span class="p">)),</span> <span class="p">(</span><span class="s2">&#34;c&#34;</span><span class="p">,</span> <span class="p">(</span><span class="mi">60</span><span class="p">,</span> <span class="mi">40</span><span class="p">)),</span> <span class="p">(</span><span class="s2">&#34;d&#34;</span><span class="p">,</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">40</span><span class="p">))])</span><span class="o">.</span><span class="n">extrude</span><span class="p">(</span><span class="mi">15</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="n">body</span> <span class="o">=</span> <span class="n">body</span><span class="o">.</span><span class="n">chamfer</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="n">edges</span><span class="o">=</span><span class="n">Edges</span><span class="o">.</span><span class="n">between</span><span class="p">(</span><span class="s2">&#34;a&#34;</span><span class="p">,</span> <span class="s2">&#34;b&#34;</span><span class="p">),</span> <span class="n">name</span><span class="o">=</span><span class="s2">&#34;bevel&#34;</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="n">model</span> <span class="o">=</span> <span class="n">body</span><span class="o">.</span><span class="n">chamfer</span><span class="p">(</span><span class="mf">0.5</span><span class="p">,</span> <span class="n">edges</span><span class="o">=</span><span class="n">Edges</span><span class="o">.</span><span class="n">between</span><span class="p">(</span><span class="s2">&#34;bevel&#34;</span><span class="p">,</span> <span class="s2">&#34;a&#34;</span><span class="p">))</span></span></span></code></pre></div></div><div class="hextra-code-copy-btn-container  hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p>Select the single outer rear rim edge of an open shell by exact source-face lineage. Both selectors are Faces values; mixing names and Faces is invalid.</p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">cbpf</span> <span class="kn">import</span> <span class="n">Box</span><span class="p">,</span> <span class="n">Edges</span><span class="p">,</span> <span class="n">Faces</span>
+</span></span><span class="line"><span class="cl"><span class="n">tray</span> <span class="o">=</span> <span class="n">Box</span><span class="p">(</span><span class="mi">95</span><span class="p">,</span> <span class="mi">66</span><span class="p">,</span> <span class="mi">24</span><span class="p">)</span><span class="o">.</span><span class="n">shell</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="nb">open</span><span class="o">=</span><span class="n">Faces</span><span class="o">.</span><span class="n">TOP</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="n">model</span> <span class="o">=</span> <span class="n">tray</span><span class="o">.</span><span class="n">fillet</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">edges</span><span class="o">=</span><span class="n">Edges</span><span class="o">.</span><span class="n">between</span><span class="p">(</span><span class="n">Faces</span><span class="o">.</span><span class="n">OUTER_BACK</span><span class="p">,</span> <span class="n">Faces</span><span class="o">.</span><span class="n">RIM_TOP</span><span class="p">))</span></span></span></code></pre></div></div><div class="hextra-code-copy-btn-container  hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p>Select one exact new join edge using the original named receiver and independently realized named tool. The ordered cardinal directions are scoped to the two operands in component coordinates, not to the final composite. Only an uninterrupted ordered join history of separately realized operands is supported; missing, ambiguous or split lineage fails explicitly.</p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">cbpf</span> <span class="kn">import</span> <span class="n">Edges</span><span class="p">,</span> <span class="n">Faces</span><span class="p">,</span> <span class="n">Rectangle2D</span>
+</span></span><span class="line"><span class="cl"><span class="n">base</span> <span class="o">=</span> <span class="n">Rectangle2D</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">10</span><span class="p">)</span><span class="o">.</span><span class="n">move</span><span class="p">(</span><span class="o">-</span><span class="mi">5</span><span class="p">,</span> <span class="o">-</span><span class="mi">5</span><span class="p">)</span><span class="o">.</span><span class="n">extrude</span><span class="p">(</span><span class="mi">20</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">&#34;Base&#34;</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="n">lip</span> <span class="o">=</span> <span class="n">Rectangle2D</span><span class="p">(</span><span class="mi">6</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span><span class="o">.</span><span class="n">move</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="o">-</span><span class="mf">6.5</span><span class="p">)</span><span class="o">.</span><span class="n">extrude</span><span class="p">(</span><span class="mi">16</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">&#34;Lip&#34;</span><span class="p">)</span><span class="o">.</span><span class="n">move</span><span class="p">(</span><span class="n">z</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="n">model</span> <span class="o">=</span> <span class="p">(</span><span class="n">base</span> <span class="o">+</span> <span class="n">lip</span><span class="p">)</span><span class="o">.</span><span class="n">fillet</span><span class="p">(</span><span class="mf">0.8</span><span class="p">,</span> <span class="n">edges</span><span class="o">=</span><span class="n">Edges</span><span class="o">.</span><span class="n">between</span><span class="p">(</span><span class="s2">&#34;Base&#34;</span><span class="p">,</span> <span class="s2">&#34;Lip&#34;</span><span class="p">,</span> <span class="n">faces</span><span class="o">=</span><span class="p">(</span><span class="n">Faces</span><span class="o">.</span><span class="n">RIGHT</span><span class="p">,</span> <span class="n">Faces</span><span class="o">.</span><span class="n">BACK</span><span class="p">)))</span></span></span></code></pre></div></div><div class="hextra-code-copy-btn-container  hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+
+  </div>
+</details>
+
+<details class="forge-details">
+  <summary>Backend specification — how the contract is realized</summary>
+  <div class="forge-details-body">
+    <h4 data-hextra-search-id="bks-sc-joinedge-plan">solidcraft · Plan<span class="hx:absolute hx:-mt-20" id="bks-sc-joinedge-plan"></span>
+    <a href="#bks-sc-joinedge-plan" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p>Bind exact ordered Combine join command indices and operand cardinals. Preserve direct primitive lowering for ordinary selectors and omit join-edge requests when not demanded.</p>
+<p>Realizes: <a href="#spec-joinedge-intent"><code>SPEC-JOINEDGE-INTENT</code></a>, <a href="#spec-joinedge-roles"><code>SPEC-JOINEDGE-ROLES</code></a>, <a href="#spec-joinedge-scope"><code>SPEC-JOINEDGE-SCOPE</code></a></p>
+<h4 data-hextra-search-id="bks-sc-joinedge-observe">solidcraft · Observe<span class="hx:absolute hx:-mt-20" id="bks-sc-joinedge-observe"></span>
+    <a href="#bks-sc-joinedge-observe" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p>Capture unique exact receiver faces before the first join and exact tool faces before consumption. Reject missing, ambiguous, nonexact or overlapping input identities.</p>
+<p>Realizes: <a href="#spec-joinedge-intent"><code>SPEC-JOINEDGE-INTENT</code></a>, <a href="#spec-joinedge-roles"><code>SPEC-JOINEDGE-ROLES</code></a></p>
+<h4 data-hextra-search-id="bks-sc-joinedge-survive">solidcraft · Survive<span class="hx:absolute hx:-mt-20" id="bks-sc-joinedge-survive"></span>
+    <a href="#bks-sc-joinedge-survive" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p>Bind each requested singleton adjacency by its exact observed source faces through later joins, using the current native index only to bind the modifier. Reject missing, split, nonexact or unrelated adjacency instead of falling back.</p>
+<p>Realizes: <a href="#spec-joinedge-intent"><code>SPEC-JOINEDGE-INTENT</code></a>, <a href="#spec-joinedge-edit"><code>SPEC-JOINEDGE-EDIT</code></a></p>
+<h4 data-hextra-search-id="bks-sc-joinedge-demand">solidcraft · Demand<span class="hx:absolute hx:-mt-20" id="bks-sc-joinedge-demand"></span>
+    <a href="#bks-sc-joinedge-demand" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p>Do not issue join-provenance topology queries on ordinary join histories without the scoped selector.</p>
+<p>Realizes: <a href="#spec-joinedge-scope"><code>SPEC-JOINEDGE-SCOPE</code></a>, <a href="#spec-joinedge-compat"><code>SPEC-JOINEDGE-COMPAT</code></a></p>
+
+  </div>
+</details>
+
+<h2 data-hextra-search-id="verification-evidence">Verification evidence<span class="hx:absolute hx:-mt-20" id="verification-evidence"></span>
+    <a href="#verification-evidence" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p><strong>14 verification obligations</strong> · 5 functional specifications · 4 backend specifications</p>
+<p>Snapshot: <strong>step0121</strong> · Qualification: <strong>passed</strong></p>
+<p>Qualified source: <code>378aacfef98f915b5409a44dd865249019ebe2f8</code></p>
+<p>Expand a check to see its acceptance criteria, test implementation and observed cases. A declared test is not evidence that it passed or that its assertions are sufficient.</p>
+<p>Native runtime: solidcraft-cli 0.57.0.</p>
+<p><a href="../../verification-matrix/">Full verification matrix</a></p>
+<details class="forge-record">
+  <summary>
+    <span class="forge-record-title">Intent</span>
+    <span class="forge-record-owner">Frontend unit</span>
+    <span class="forge-status forge-status-ok">1 passed</span>
+  </summary>
+  <div class="forge-record-body" id="ver-joinedge-intent">
+    <p>Build the named join spine with moved and mirrored copied tools and combine two scoped selectors.</p>
+<p><strong>Acceptance criteria</strong></p>
+<ul>
+<li>Receiver name is Base; exact first serialized selector and ordered member serialization agree.</li>
+</ul>
+<p>Verification ID: <code>VER-JOINEDGE-INTENT</code></p>
+<p>Verifies: <a href="#spec-joinedge-intent"><code>SPEC-JOINEDGE-INTENT</code></a></p>
+<p>Owner: unit.frontend</p>
+<p>Test: <strong><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/378aacfef98f915b5409a44dd865249019ebe2f8/tests/unit/frontend/test_join_edge_intent.py#L9" target="_blank" rel="noopener">TEST-JOINEDGE-INTENT</a></strong></p>
+<table>
+	<thead>
+			<tr>
+					<th>Exact pytest case</th>
+					<th>Outcome</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>tests/unit/frontend/test_join_edge_intent.py::test_join_between_retains_order_and_original_receiver</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2b8c9329ac282cf53b0cca89448e35e714e49358/step0121/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+	</tbody>
+</table>
+
+  </div>
+</details>
+
+<details class="forge-record">
+  <summary>
+    <span class="forge-record-title">Overloads</span>
+    <span class="forge-record-owner">Frontend unit</span>
+    <span class="forge-status forge-status-ok">1 passed</span>
+  </summary>
+  <div class="forge-record-body" id="ver-joinedge-overloads">
+    <p>Construct old name/name and cardinal/cardinal selectors and a scoped pair of equal directions.</p>
+<p><strong>Acceptance criteria</strong></p>
+<ul>
+<li>Both old serializations are unchanged and the scoped selector retains equal cardinal directions.</li>
+</ul>
+<p>Verification ID: <code>VER-JOINEDGE-OVERLOADS</code></p>
+<p>Verifies: <a href="#spec-joinedge-compat"><code>SPEC-JOINEDGE-COMPAT</code></a></p>
+<p>Owner: unit.frontend</p>
+<p>Test: <strong><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/378aacfef98f915b5409a44dd865249019ebe2f8/tests/unit/frontend/test_join_edge_intent.py#L36" target="_blank" rel="noopener">TEST-JOINEDGE-OVERLOADS</a></strong></p>
+<table>
+	<thead>
+			<tr>
+					<th>Exact pytest case</th>
+					<th>Outcome</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>tests/unit/frontend/test_join_edge_intent.py::test_old_between_overloads_are_unchanged</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2b8c9329ac282cf53b0cca89448e35e714e49358/step0121/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+	</tbody>
+</table>
+
+  </div>
+</details>
+
+<details class="forge-record">
+  <summary>
+    <span class="forge-record-title">Invalid</span>
+    <span class="forge-record-owner">Frontend unit</span>
+    <span class="forge-status forge-status-ok">8 passed</span>
+  </summary>
+  <div class="forge-record-body" id="ver-joinedge-invalid">
+    <p>Construct eight invalid scoped names and cardinal combinations.</p>
+<p><strong>Acceptance criteria</strong></p>
+<ul>
+<li>Every combination raises the expected ForgeError.</li>
+</ul>
+<p>Verification ID: <code>VER-JOINEDGE-INVALID</code></p>
+<p>Verifies: <a href="#spec-joinedge-intent"><code>SPEC-JOINEDGE-INTENT</code></a></p>
+<p>Owner: unit.frontend</p>
+<p>Test: <strong><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/378aacfef98f915b5409a44dd865249019ebe2f8/tests/unit/frontend/test_join_edge_intent.py#L71" target="_blank" rel="noopener">TEST-JOINEDGE-INVALID</a></strong></p>
+<table>
+	<thead>
+			<tr>
+					<th>Exact pytest case</th>
+					<th>Outcome</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>tests/unit/frontend/test_join_edge_intent.py::test_invalid_scoped_selector_fails[ Base-Lip-faces2]</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2b8c9329ac282cf53b0cca89448e35e714e49358/step0121/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+			<tr>
+					<td>tests/unit/frontend/test_join_edge_intent.py::test_invalid_scoped_selector_fails[-Lip-faces1]</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2b8c9329ac282cf53b0cca89448e35e714e49358/step0121/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+			<tr>
+					<td>tests/unit/frontend/test_join_edge_intent.py::test_invalid_scoped_selector_fails[Base-Base-faces0]</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2b8c9329ac282cf53b0cca89448e35e714e49358/step0121/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+			<tr>
+					<td>tests/unit/frontend/test_join_edge_intent.py::test_invalid_scoped_selector_fails[Base-Faces.BACK-faces7]</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2b8c9329ac282cf53b0cca89448e35e714e49358/step0121/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+			<tr>
+					<td>tests/unit/frontend/test_join_edge_intent.py::test_invalid_scoped_selector_fails[Base-Lip-faces3]</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2b8c9329ac282cf53b0cca89448e35e714e49358/step0121/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+			<tr>
+					<td>tests/unit/frontend/test_join_edge_intent.py::test_invalid_scoped_selector_fails[Base-Lip-faces4]</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2b8c9329ac282cf53b0cca89448e35e714e49358/step0121/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+			<tr>
+					<td>tests/unit/frontend/test_join_edge_intent.py::test_invalid_scoped_selector_fails[Base-Lip-faces5]</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2b8c9329ac282cf53b0cca89448e35e714e49358/step0121/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+			<tr>
+					<td>tests/unit/frontend/test_join_edge_intent.py::test_invalid_scoped_selector_fails[Faces.RIGHT-Lip-faces6]</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2b8c9329ac282cf53b0cca89448e35e714e49358/step0121/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+	</tbody>
+</table>
+
+  </div>
+</details>
+
+<details class="forge-record">
+  <summary>
+    <span class="forge-record-title">Roles</span>
+    <span class="forge-record-owner">Frontend unit</span>
+    <span class="forge-status forge-status-ok">3 passed</span>
+  </summary>
+  <div class="forge-record-body" id="ver-joinedge-roles">
+    <p>Request three reversed, missing or unrelated receiver/tool pairs.</p>
+<p><strong>Acceptance criteria</strong></p>
+<ul>
+<li>Every request raises the unique named receiver and tool diagnostic.</li>
+</ul>
+<p>Verification ID: <code>VER-JOINEDGE-ROLES</code></p>
+<p>Verifies: <a href="#spec-joinedge-roles"><code>SPEC-JOINEDGE-ROLES</code></a></p>
+<p>Owner: unit.frontend</p>
+<p>Test: <strong><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/378aacfef98f915b5409a44dd865249019ebe2f8/tests/unit/frontend/test_join_edge_intent.py#L85" target="_blank" rel="noopener">TEST-JOINEDGE-ROLES</a></strong></p>
+<table>
+	<thead>
+			<tr>
+					<th>Exact pytest case</th>
+					<th>Outcome</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>tests/unit/frontend/test_join_edge_intent.py::test_join_requires_exact_source_roles[Base-Missing]</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2b8c9329ac282cf53b0cca89448e35e714e49358/step0121/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+			<tr>
+					<td>tests/unit/frontend/test_join_edge_intent.py::test_join_requires_exact_source_roles[Lip-Base]</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2b8c9329ac282cf53b0cca89448e35e714e49358/step0121/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+			<tr>
+					<td>tests/unit/frontend/test_join_edge_intent.py::test_join_requires_exact_source_roles[Other-Lip]</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2b8c9329ac282cf53b0cca89448e35e714e49358/step0121/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+	</tbody>
+</table>
+
+  </div>
+</details>
+
+<details class="forge-record">
+  <summary>
+    <span class="forge-record-title">History</span>
+    <span class="forge-record-owner">Frontend unit</span>
+    <span class="forge-status forge-status-ok">1 passed</span>
+  </summary>
+  <div class="forge-record-body" id="ver-joinedge-history">
+    <p>Request a repeated tool label and a join followed by a cut.</p>
+<p><strong>Acceptance criteria</strong></p>
+<ul>
+<li>Each fails with its explicit identity or uninterrupted-history diagnostic.</li>
+</ul>
+<p>Verification ID: <code>VER-JOINEDGE-HISTORY</code></p>
+<p>Verifies: <a href="#spec-joinedge-roles"><code>SPEC-JOINEDGE-ROLES</code></a>, <a href="#spec-joinedge-scope"><code>SPEC-JOINEDGE-SCOPE</code></a></p>
+<p>Owner: unit.frontend</p>
+<p>Test: <strong><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/378aacfef98f915b5409a44dd865249019ebe2f8/tests/unit/frontend/test_join_edge_intent.py#L101" target="_blank" rel="noopener">TEST-JOINEDGE-HISTORY</a></strong></p>
+<table>
+	<thead>
+			<tr>
+					<th>Exact pytest case</th>
+					<th>Outcome</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>tests/unit/frontend/test_join_edge_intent.py::test_join_rejects_repeated_roles_and_intervening_cut</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2b8c9329ac282cf53b0cca89448e35e714e49358/step0121/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+	</tbody>
+</table>
+
+  </div>
+</details>
+
+<details class="forge-record">
+  <summary>
+    <span class="forge-record-title">Plan</span>
+    <span class="forge-record-owner">Backend unit</span>
+    <span class="forge-status forge-status-ok">1 passed</span>
+  </summary>
+  <div class="forge-record-body" id="ver-joinedge-plan">
+    <p>Plan three separately realized joins and two root selectors, then plan an ordinary selector.</p>
+<p><strong>Acceptance criteria</strong></p>
+<ul>
+<li>Exact join ordinals, predecessor targets and ordered cardinals agree; no named picks; ordinary plan has no join-edge requests.</li>
+</ul>
+<p>Verification ID: <code>VER-JOINEDGE-PLAN</code></p>
+<p>Verifies: <a href="#bks-sc-joinedge-plan"><code>BKS-SC-JOINEDGE-PLAN</code></a></p>
+<p>Owner: unit.backend</p>
+<p>Test: <strong><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/378aacfef98f915b5409a44dd865249019ebe2f8/tests/unit/backend/test_join_edge_binding.py#L15" target="_blank" rel="noopener">TEST-JOINEDGE-PLAN</a></strong></p>
+<table>
+	<thead>
+			<tr>
+					<th>Exact pytest case</th>
+					<th>Outcome</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>tests/unit/backend/test_join_edge_binding.py::test_join_plan_binds_ordered_command_dependencies</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2b8c9329ac282cf53b0cca89448e35e714e49358/step0121/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+	</tbody>
+</table>
+
+  </div>
+</details>
+
+<details class="forge-record">
+  <summary>
+    <span class="forge-record-title">Direct</span>
+    <span class="forge-record-owner">Backend unit</span>
+    <span class="forge-status forge-status-ok">1 passed</span>
+  </summary>
+  <div class="forge-record-body" id="ver-joinedge-direct">
+    <p>Plan scoped and ordinary selectors on a directly lowered primitive join.</p>
+<p><strong>Acceptance criteria</strong></p>
+<ul>
+<li>Scoped selector fails with the separately realized operands diagnostic; ordinary lowering has no CombineCommand.</li>
+</ul>
+<p>Verification ID: <code>VER-JOINEDGE-DIRECT</code></p>
+<p>Verifies: <a href="#spec-joinedge-scope"><code>SPEC-JOINEDGE-SCOPE</code></a>, <a href="#bks-sc-joinedge-plan"><code>BKS-SC-JOINEDGE-PLAN</code></a></p>
+<p>Owner: unit.backend</p>
+<p>Test: <strong><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/378aacfef98f915b5409a44dd865249019ebe2f8/tests/unit/backend/test_join_edge_binding.py#L56" target="_blank" rel="noopener">TEST-JOINEDGE-DIRECT</a></strong></p>
+<table>
+	<thead>
+			<tr>
+					<th>Exact pytest case</th>
+					<th>Outcome</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>tests/unit/backend/test_join_edge_binding.py::test_direct_primitive_join_does_not_change_existing_lowering</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2b8c9329ac282cf53b0cca89448e35e714e49358/step0121/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+	</tbody>
+</table>
+
+  </div>
+</details>
+
+<details class="forge-record">
+  <summary>
+    <span class="forge-record-title">Observe</span>
+    <span class="forge-record-owner">Backend unit</span>
+    <span class="forge-status forge-status-ok">1 passed</span>
+  </summary>
+  <div class="forge-record-body" id="ver-joinedge-observe">
+    <p>Observe two operand pairs and their topology through two joins with a mirrored identity and distractor.</p>
+<p><strong>Acceptance criteria</strong></p>
+<ul>
+<li>Exact receiver and tool identities survive, pending pair remains unresolved before its join, and each pair binds its current expected index.</li>
+</ul>
+<p>Verification ID: <code>VER-JOINEDGE-OBSERVE</code></p>
+<p>Verifies: <a href="#bks-sc-joinedge-observe"><code>BKS-SC-JOINEDGE-OBSERVE</code></a>, <a href="#bks-sc-joinedge-survive"><code>BKS-SC-JOINEDGE-SURVIVE</code></a></p>
+<p>Owner: unit.backend</p>
+<p>Test: <strong><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/378aacfef98f915b5409a44dd865249019ebe2f8/tests/unit/backend/test_join_edge_binding.py#L75" target="_blank" rel="noopener">TEST-JOINEDGE-OBSERVE</a></strong></p>
+<table>
+	<thead>
+			<tr>
+					<th>Exact pytest case</th>
+					<th>Outcome</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>tests/unit/backend/test_join_edge_binding.py::test_observation_retains_original_face_through_later_join</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2b8c9329ac282cf53b0cca89448e35e714e49358/step0121/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+	</tbody>
+</table>
+
+  </div>
+</details>
+
+<details class="forge-record">
+  <summary>
+    <span class="forge-record-title">Bad input</span>
+    <span class="forge-record-owner">Backend unit</span>
+    <span class="forge-status forge-status-ok">4 passed</span>
+  </summary>
+  <div class="forge-record-body" id="ver-joinedge-bad-input">
+    <p>Supply four invalid pre-join source-face observations.</p>
+<p><strong>Acceptance criteria</strong></p>
+<ul>
+<li>Missing, ambiguous, nonexact and overlapping identities all raise ForgeError.</li>
+</ul>
+<p>Verification ID: <code>VER-JOINEDGE-BAD-INPUT</code></p>
+<p>Verifies: <a href="#bks-sc-joinedge-observe"><code>BKS-SC-JOINEDGE-OBSERVE</code></a></p>
+<p>Owner: unit.backend</p>
+<p>Test: <strong><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/378aacfef98f915b5409a44dd865249019ebe2f8/tests/unit/backend/test_join_edge_binding.py#L108" target="_blank" rel="noopener">TEST-JOINEDGE-BAD-INPUT</a></strong></p>
+<table>
+	<thead>
+			<tr>
+					<th>Exact pytest case</th>
+					<th>Outcome</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>tests/unit/backend/test_join_edge_binding.py::test_observation_rejects_invalid_original_operand[ambiguous]</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2b8c9329ac282cf53b0cca89448e35e714e49358/step0121/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+			<tr>
+					<td>tests/unit/backend/test_join_edge_binding.py::test_observation_rejects_invalid_original_operand[missing]</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2b8c9329ac282cf53b0cca89448e35e714e49358/step0121/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+			<tr>
+					<td>tests/unit/backend/test_join_edge_binding.py::test_observation_rejects_invalid_original_operand[nonexact]</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2b8c9329ac282cf53b0cca89448e35e714e49358/step0121/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+			<tr>
+					<td>tests/unit/backend/test_join_edge_binding.py::test_observation_rejects_invalid_original_operand[overlap]</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2b8c9329ac282cf53b0cca89448e35e714e49358/step0121/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+	</tbody>
+</table>
+
+  </div>
+</details>
+
+<details class="forge-record">
+  <summary>
+    <span class="forge-record-title">Bad result</span>
+    <span class="forge-record-owner">Backend unit</span>
+    <span class="forge-status forge-status-ok">4 passed</span>
+  </summary>
+  <div class="forge-record-body" id="ver-joinedge-bad-result">
+    <p>Supply four invalid subsequent topology results.</p>
+<p><strong>Acceptance criteria</strong></p>
+<ul>
+<li>Missing, split, nonexact and unrelated adjacency all raise ForgeError.</li>
+</ul>
+<p>Verification ID: <code>VER-JOINEDGE-BAD-RESULT</code></p>
+<p>Verifies: <a href="#bks-sc-joinedge-survive"><code>BKS-SC-JOINEDGE-SURVIVE</code></a></p>
+<p>Owner: unit.backend</p>
+<p>Test: <strong><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/378aacfef98f915b5409a44dd865249019ebe2f8/tests/unit/backend/test_join_edge_binding.py#L133" target="_blank" rel="noopener">TEST-JOINEDGE-BAD-RESULT</a></strong></p>
+<table>
+	<thead>
+			<tr>
+					<th>Exact pytest case</th>
+					<th>Outcome</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>tests/unit/backend/test_join_edge_binding.py::test_observed_join_pair_must_survive_exactly_once[missing]</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2b8c9329ac282cf53b0cca89448e35e714e49358/step0121/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+			<tr>
+					<td>tests/unit/backend/test_join_edge_binding.py::test_observed_join_pair_must_survive_exactly_once[nonexact]</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2b8c9329ac282cf53b0cca89448e35e714e49358/step0121/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+			<tr>
+					<td>tests/unit/backend/test_join_edge_binding.py::test_observed_join_pair_must_survive_exactly_once[split]</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2b8c9329ac282cf53b0cca89448e35e714e49358/step0121/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+			<tr>
+					<td>tests/unit/backend/test_join_edge_binding.py::test_observed_join_pair_must_survive_exactly_once[unrelated]</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2b8c9329ac282cf53b0cca89448e35e714e49358/step0121/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+	</tbody>
+</table>
+
+  </div>
+</details>
+
+<details class="forge-record">
+  <summary>
+    <span class="forge-record-title">Native fillet</span>
+    <span class="forge-record-owner">Forge native</span>
+    <span class="forge-status forge-status-ok">1 passed</span>
+  </summary>
+  <div class="forge-record-body" id="ver-joinedge-native-fillet">
+    <p>Execute two root fillets after four joins, reopen and edit height from 20 to 22.</p>
+<p><strong>Acceptance criteria</strong></p>
+<ul>
+<li>One modifier has exactly two references; one closed named body retains independent volume and bounds and two radius 0.8 cylinders with exact expected centers and vertical axes throughout.</li>
+</ul>
+<p>Verification ID: <code>VER-JOINEDGE-NATIVE-FILLET</code></p>
+<p>Verifies: <a href="#spec-joinedge-intent"><code>SPEC-JOINEDGE-INTENT</code></a>, <a href="#spec-joinedge-edit"><code>SPEC-JOINEDGE-EDIT</code></a>, <a href="#bks-sc-joinedge-survive"><code>BKS-SC-JOINEDGE-SURVIVE</code></a></p>
+<p>Owner: integration.forge</p>
+<p>Test: <strong><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/378aacfef98f915b5409a44dd865249019ebe2f8/tests/integration/forge/test_boolean_join_edges_native.py#L13" target="_blank" rel="noopener">TEST-JOINEDGE-NATIVE-FILLET</a></strong></p>
+<table>
+	<thead>
+			<tr>
+					<th>Exact pytest case</th>
+					<th>Outcome</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>tests/integration/forge/test_boolean_join_edges_native.py::test_mirrored_join_roots_survive_later_joins_and_saved_edit</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2b8c9329ac282cf53b0cca89448e35e714e49358/step0121/native-workers/worker-1/tests/backend.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+	</tbody>
+</table>
+
+  </div>
+</details>
+
+<details class="forge-record">
+  <summary>
+    <span class="forge-record-title">Demand runtime</span>
+    <span class="forge-record-owner">Backend unit</span>
+    <span class="forge-status forge-status-ok">1 passed</span>
+  </summary>
+  <div class="forge-record-body" id="ver-joinedge-demand-runtime">
+    <p>Execute an ordinary join history with a scripted runtime and inspect the join-provenance observation calls.</p>
+<p><strong>Acceptance criteria</strong></p>
+<ul>
+<li>No join-provenance topology query is issued; the existing pure planning assertion alone is not runtime proof.</li>
+</ul>
+<p>Verification ID: <code>VER-JOINEDGE-DEMAND-RUNTIME</code></p>
+<p>Verifies: <a href="#bks-sc-joinedge-demand"><code>BKS-SC-JOINEDGE-DEMAND</code></a></p>
+<p>Owner: unit.backend</p>
+<p>Test: <strong><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/378aacfef98f915b5409a44dd865249019ebe2f8/tests/unit/backend/test_join_demand_runtime.py#L13" target="_blank" rel="noopener">TEST-JOINEDGE-DEMAND-RUNTIME</a></strong></p>
+<table>
+	<thead>
+			<tr>
+					<th>Exact pytest case</th>
+					<th>Outcome</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>tests/unit/backend/test_join_demand_runtime.py::test_ordinary_combine_does_not_query_join_provenance</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2b8c9329ac282cf53b0cca89448e35e714e49358/step0121/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+	</tbody>
+</table>
+
+  </div>
+</details>
+
+<details class="forge-record">
+  <summary>
+    <span class="forge-record-title">Native chamfer</span>
+    <span class="forge-record-owner">Forge native</span>
+    <span class="forge-status forge-status-ok">1 passed</span>
+  </summary>
+  <div class="forge-record-body" id="ver-joinedge-native-chamfer">
+    <p>Execute a scoped native chamfer with independent asymmetric join-edge geometry expectations.</p>
+<p><strong>Acceptance criteria</strong></p>
+<ul>
+<li>The exact selected root bevel is independently measured; the native fillet test is not a chamfer proof.</li>
+</ul>
+<p>Verification ID: <code>VER-JOINEDGE-NATIVE-CHAMFER</code></p>
+<p>Verifies: <a href="#spec-joinedge-intent"><code>SPEC-JOINEDGE-INTENT</code></a>, <a href="#bks-sc-joinedge-survive"><code>BKS-SC-JOINEDGE-SURVIVE</code></a></p>
+<p>Owner: integration.forge</p>
+<p>Test: <strong><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/378aacfef98f915b5409a44dd865249019ebe2f8/tests/integration/forge/test_boolean_join_edges_native.py#L67" target="_blank" rel="noopener">TEST-JOINEDGE-NATIVE-CHAMFER</a></strong></p>
+<table>
+	<thead>
+			<tr>
+					<th>Exact pytest case</th>
+					<th>Outcome</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>tests/integration/forge/test_boolean_join_edges_native.py::test_scoped_join_root_chamfer</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2b8c9329ac282cf53b0cca89448e35e714e49358/step0121/native-workers/worker-1/tests/backend.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+	</tbody>
+</table>
+
+  </div>
+</details>
+
+<details class="forge-record">
+  <summary>
+    <span class="forge-record-title">Pair intent</span>
+    <span class="forge-record-owner">Frontend unit</span>
+    <span class="forge-status forge-status-ok">1 passed</span>
+  </summary>
+  <div class="forge-record-body" id="ver-shell-pair-intent">
+    <p>Construct the neutral shell-relative edge pair.</p>
+<p><strong>Acceptance criteria</strong></p>
+<ul>
+<li>Exact pair is retained and invalid cardinal-only usage raises ForgeError.</li>
+</ul>
+<p>Verification ID: <code>VER-SHELL-PAIR-INTENT</code></p>
+<p>Verifies: <code>geometry.edges</code>, <code>SPEC-SHELL-RIM-EDGE</code></p>
+<p>Owner: unit.frontend</p>
+<p>Test: <strong><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/378aacfef98f915b5409a44dd865249019ebe2f8/tests/unit/frontend/test_shell.py#L53" target="_blank" rel="noopener">TEST-SHELL-PAIR-INTENT</a></strong></p>
+<table>
+	<thead>
+			<tr>
+					<th>Exact pytest case</th>
+					<th>Outcome</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>tests/unit/frontend/test_shell.py::test_shell_relative_edge_pair_is_explicit</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2b8c9329ac282cf53b0cca89448e35e714e49358/step0121/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+	</tbody>
+</table>
+
+  </div>
+</details>
+
+<details class="forge-details">
+  <summary>Controlled specification references</summary>
+  <div class="forge-details-body">
+    <table>
+	<thead>
+			<tr>
+					<th>Identity</th>
+					<th>Contract</th>
+					<th>Refines / realizes</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><a href="#spec-joinedge-intent"><code>SPEC-JOINEDGE-INTENT</code></a></td>
+					<td>Intent</td>
+					<td><code>REQ-002</code>, <code>REQ-012</code></td>
+			</tr>
+			<tr>
+					<td><a href="#spec-joinedge-compat"><code>SPEC-JOINEDGE-COMPAT</code></a></td>
+					<td>Compat</td>
+					<td>—</td>
+			</tr>
+			<tr>
+					<td><a href="#spec-joinedge-roles"><code>SPEC-JOINEDGE-ROLES</code></a></td>
+					<td>Roles</td>
+					<td><code>REQ-014</code></td>
+			</tr>
+			<tr>
+					<td><a href="#spec-joinedge-scope"><code>SPEC-JOINEDGE-SCOPE</code></a></td>
+					<td>Scope</td>
+					<td>—</td>
+			</tr>
+			<tr>
+					<td><a href="#spec-joinedge-edit"><code>SPEC-JOINEDGE-EDIT</code></a></td>
+					<td>Edit</td>
+					<td><code>REQ-013</code></td>
+			</tr>
+			<tr>
+					<td><a href="#bks-sc-joinedge-plan"><code>BKS-SC-JOINEDGE-PLAN</code></a></td>
+					<td>Plan</td>
+					<td><a href="#spec-joinedge-intent"><code>SPEC-JOINEDGE-INTENT</code></a>, <a href="#spec-joinedge-roles"><code>SPEC-JOINEDGE-ROLES</code></a>, <a href="#spec-joinedge-scope"><code>SPEC-JOINEDGE-SCOPE</code></a></td>
+			</tr>
+			<tr>
+					<td><a href="#bks-sc-joinedge-observe"><code>BKS-SC-JOINEDGE-OBSERVE</code></a></td>
+					<td>Observe</td>
+					<td><a href="#spec-joinedge-intent"><code>SPEC-JOINEDGE-INTENT</code></a>, <a href="#spec-joinedge-roles"><code>SPEC-JOINEDGE-ROLES</code></a></td>
+			</tr>
+			<tr>
+					<td><a href="#bks-sc-joinedge-survive"><code>BKS-SC-JOINEDGE-SURVIVE</code></a></td>
+					<td>Survive</td>
+					<td><a href="#spec-joinedge-intent"><code>SPEC-JOINEDGE-INTENT</code></a>, <a href="#spec-joinedge-edit"><code>SPEC-JOINEDGE-EDIT</code></a></td>
+			</tr>
+			<tr>
+					<td><a href="#bks-sc-joinedge-demand"><code>BKS-SC-JOINEDGE-DEMAND</code></a></td>
+					<td>Demand</td>
+					<td><a href="#spec-joinedge-scope"><code>SPEC-JOINEDGE-SCOPE</code></a>, <a href="#spec-joinedge-compat"><code>SPEC-JOINEDGE-COMPAT</code></a></td>
+			</tr>
+	</tbody>
+</table>
+
+  </div>
+</details>
+
+
+          
+        </div>
+        <div class="hx:mt-16"></div>
+        
+        
+      </main>
+    </article>
+  </div>
+
+      <footer class="hextra-footer hx:bg-gray-100 hx:pb-[env(safe-area-inset-bottom)] hx:dark:bg-neutral-900 hx:print:bg-transparent"><div class="hx:mx-auto hx:flex hx:gap-2 hx:py-2 hx:px-4 hextra-max-footer-width"><div class="hx:flex hx:justify-items-start hx:group" data-theme="light">
+  <button
+    title="Change theme"
+    data-state="closed"
+    data-location="bottom"
+    class="hextra-theme-toggle hx:cursor-pointer hx:rounded-md hx:text-left hx:font-medium hx:h-7 hx:px-2 hx:text-xs hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:font-medium hx:text-gray-600 hx:transition-colors hx:dark:text-gray-400 hx:grow"
+    type="button"
+    aria-label="Change theme"
+    aria-expanded="false"
+    aria-haspopup="menu"
+  >
+    <div class="hx:flex hx:items-center hx:gap-2 hx:capitalize"><svg height=12 class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=system]:hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg><span class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=system]:hidden">Light</span><svg height=12 class="hx:group-data-[theme=light]:hidden hx:group-data-[theme=system]:hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg><span class="hx:group-data-[theme=light]:hidden hx:group-data-[theme=system]:hidden">Dark</span><svg height=12 class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=light]:hidden" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"  fill="currentColor">
+  <path d="M 11.996094,2 C 6.4986225,2.0192368 2.03125,6.5024993 2.03125,12 c 0,5.497501 4.4673725,9.980763 9.964844,10 H 12 12.0039 c 5.497471,-0.01924 9.964844,-4.502499 9.964844,-10 0,-5.4975007 -4.467373,-9.9807632 -9.964844,-10 H 12 Z M 12,4 c 4.417218,0.017598 7.96875,3.5822356 7.96875,8 0,4.417764 -3.551532,7.982402 -7.96875,8 z" />
+</svg>
+<span class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=light]:hidden">System</span></div>
+  </button>
+  <ul
+    class="hextra-theme-toggle-options hx:hidden hx:z-20 hx:max-h-64 hx:overflow-auto hx:rounded-lg hx:border hx:border-gray-200 hx:bg-white hx:p-1 hx:text-sm hx:shadow-lg hx:dark:border-neutral-700 hx:dark:bg-neutral-900"
+    style="position: fixed; inset: auto auto 0px 0px; margin: 0px; min-width: 100px;"
+    data-theme="light"
+    role="menu"
+  >
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="true"
+        tabindex="-1"
+        data-item="light"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        Light
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=dark]:hidden hx:group-data-[theme=system]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="false"
+        tabindex="-1"
+        data-item="dark"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        Dark
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=light]:hidden hx:group-data-[theme=system]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="false"
+        tabindex="-1"
+        data-item="system"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        System
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=dark]:hidden hx:group-data-[theme=light]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+  </ul>
+</div>
+</div><hr class="hx:border-gray-200 hx:dark:border-neutral-800" /><div class="hextra-custom-footer hextra-max-footer-width hx:mx-auto hx:pl-[max(env(safe-area-inset-left),1.5rem)] hx:pr-[max(env(safe-area-inset-right),1.5rem)] hx:text-gray-600 hx:dark:text-gray-400"></div></footer>
+    
+    
+    <script defer src="/lib.py.cad.cbpf/dev/history/js/main.min.242b7f7c54e85fa407fd319256a2776da69234c4cf27cde3876528992a10e2a9.js" integrity="sha256-JCt/fFToX6QH/TGSVqJ3baaSNMTPJ83jh2UomSoQ4qk="></script>
+
+  </body>
+</html>
