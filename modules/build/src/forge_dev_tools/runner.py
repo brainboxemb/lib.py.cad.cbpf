@@ -682,10 +682,7 @@ def _checks(
                         "-m",
                         "pytest",
                         *stop,
-                        *(
-                            str(package / "tests")
-                            for package in _tool_packages(root)
-                        ),
+                        *(str(package / "tests") for package in _tool_packages(root)),
                         f"--ignore={_api_test_path(root)}",
                         f"--junitxml={tests / 'tooling.xml'}",
                     ),
@@ -902,7 +899,7 @@ def _tool_packages(
     """Resolve qualification owners; retain legacy and full static audit scope."""
     if not (root / "modules/build").is_dir():
         return (root / "tools",)
-    names = ("common", "verification", "documentation", "build")
+    names: tuple[str, ...] = ("common", "verification", "documentation", "build")
     if include_publication:
         names += ("archive", "pages")
     return tuple(root / "modules" / name for name in names)
