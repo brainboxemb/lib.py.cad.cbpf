@@ -36,7 +36,7 @@ from cbpf.backend.solidcraft.results import result_bodies
 from cbpf.backend.solidcraft.session import SolidCraftSession
 from cbpf.backend.solidcraft.translators import ShapeTranslator, SketchTranslator
 from cbpf.backend.solidcraft.translators.datum import plan_extrusion_datum
-from cbpf.ir.component import ComponentIR, OccurrenceIR, PlacementIR
+from cbpf.ir.component import ComponentIR, JointIR, OccurrenceIR, PlacementIR
 from cbpf.ir.model import ModelIR
 from cbpf.ir.presentation import MaterialIR
 from cbpf.ir.shape import Face, Reference
@@ -180,7 +180,7 @@ class SolidCraftBackend(Backend):
                 )
             names: dict[int, tuple[int, str]] = {}
             if any(
-                isinstance(obj, (ComponentIR, OccurrenceIR, PlacementIR))
+                isinstance(obj, (ComponentIR, OccurrenceIR, PlacementIR, JointIR))
                 for obj in model.objects
             ):
                 result = assembly.execute(
@@ -533,7 +533,7 @@ class SolidCraftBackend(Backend):
         self, model: ModelIR, assembly: AssemblyExecutor
     ) -> None:
         if any(
-            isinstance(obj, (ComponentIR, OccurrenceIR, PlacementIR))
+            isinstance(obj, (ComponentIR, OccurrenceIR, PlacementIR, JointIR))
             for obj in model.objects
         ):
             assembly.validate_plans(model)

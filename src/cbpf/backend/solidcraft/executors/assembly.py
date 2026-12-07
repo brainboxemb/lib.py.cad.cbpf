@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import math
+from dataclasses import replace
 
 from cbpf.backend import ComponentResult, Design, OccurrenceResult, PlacementResult
 from cbpf.backend.core.assembly import AssemblyPlan, plan_assembly
@@ -19,9 +20,10 @@ from cbpf.backend.solidcraft.executors.context import (
     native_payload,
 )
 from cbpf.backend.solidcraft.executors.solid import SolidExecutor
+from cbpf.backend.solidcraft.joints import realize_joint
 from cbpf.backend.solidcraft.translators import ShapeTranslator
 from cbpf.backend.solidcraft.translators.parameters import native_scalar
-from cbpf.ir.component import ComponentIR, OccurrenceIR, PlacementIR
+from cbpf.ir.component import ComponentIR, JointIR, OccurrenceIR, PlacementIR
 from cbpf.ir.configuration import SuppressionSwitchIR
 from cbpf.ir.model import ModelIR
 from cbpf.ir.parameter_units import resolve_parameters
@@ -74,11 +76,11 @@ class AssemblyExecutor:
         placements: list[PlacementResult] = []
         # Validate all solid plans before making any native edit.
         groups: list[
-            tuple[ComponentIR | OccurrenceIR | PlacementIR | None, ModelIR | None]
+            tuple[ComponentIR | OccurrenceIR | PlacementIR | JointIR | None, ModelIR | None]
         ] = []
         root_objects: list[ShapeIR | SketchIR | ProfileIR] = []
         for obj in model.objects:
-            if isinstance(obj, (ComponentIR, OccurrenceIR, PlacementIR)):
+            if isinstance(obj, (ComponentIR, OccurrenceIR, PlacementIR, JointIR)):
                 if root_objects:
                     groups.append((None, ModelIR(tuple(root_objects))))
                     root_objects = []
@@ -95,7 +97,7 @@ class AssemblyExecutor:
         if parent == 0:
             self.validate_plans(model, switches=switches)
         for component, group in groups:
-            if isinstance(component, (OccurrenceIR, PlacementIR)):
+            if isinstance(component, (OccurrenceIR, PlacementIR, JointIR)):
                 continue
             assert group is not None
             if component is not None:
@@ -202,6 +204,18 @@ class AssemblyExecutor:
                     placements.append(PlacementResult(occurrence, observed_pose))
             if occurrences and plan.placements:
                 self._verify_assembly_ownership(components, occurrences)
+            grounded: dict[int, bool] = {}
+            for joint in plan.joints:
+                realize_joint(joint, native_instances, self._context.execute)
+                grounded[native_instances[id(joint.action.parent)][1]] = True
+                grounded[native_instances[id(joint.action.child)][1]] = False
+            if grounded:
+                components = [
+                    replace(part, grounded=grounded[part.occurrence])
+                    if part.occurrence in grounded
+                    else part
+                    for part in components
+                ]
         if root:
             self.instances = native_instances
         return Design(
@@ -224,6 +238,14 @@ class AssemblyExecutor:
         switches: tuple[SuppressionSwitchIR, ...] = (),
     ) -> None:
         """Validate every solid/planar group before native edits."""
+        if owner is None:
+            for joint in plan_assembly(model.objects).joints:
+                if resolve_parameters((joint.parent_pose.position, joint.child_pose.position)):
+                    raise ForgeError(
+                        "SYMBOLIC_JOINT_PLACEMENT_DEFERRED",
+                        "Joint endpoints require fixed pre-joint placement.",
+                        "backend_translation",
+                    )
         roots: list[ShapeIR | SketchIR | ProfileIR] = []
         groups: list[ModelIR] = []
         placed: set[int] = set()
@@ -250,7 +272,7 @@ class AssemblyExecutor:
                 if editable:
                     symbolic.add(key)
                 placed.add(key)
-            if isinstance(obj, (ComponentIR, OccurrenceIR, PlacementIR)):
+            if isinstance(obj, (ComponentIR, OccurrenceIR, PlacementIR, JointIR)):
                 if roots:
                     groups.append(ModelIR(tuple(roots)))
                     roots = []

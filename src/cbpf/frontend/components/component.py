@@ -47,6 +47,7 @@ from cbpf.ir.component import (
     definition_of,
     label_of,
     occurrence_label,
+    validate_owner,
 )
 from cbpf.ir.configuration import Cell, ConfigurationIR, invalid_configuration
 from cbpf.ir.drawing import (
@@ -962,8 +963,6 @@ def _attach(
     joint = JointIR(
         target.to_ir(), moving.to_ir(), parent, child, name, value, limits, flip
     )
-    from cbpf.ir.component import validate_owner
-
     validate_owner((*ordered_occurrence_roots(active_owner_roots()), joint))
     register(joint)
 

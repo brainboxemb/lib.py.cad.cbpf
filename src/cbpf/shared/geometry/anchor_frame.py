@@ -23,8 +23,10 @@ class AnchorFrame:
             if (
                 not isinstance(vector, tuple)
                 or len(vector) != 3
-                or any(type(value) not in (int, float) or not math.isfinite(value)
-                       for value in vector)
+                or any(
+                    type(value) not in (int, float) or not math.isfinite(value)
+                    for value in vector
+                )
             ):
                 raise invalid_joint("Expected finite literal XYZ frame coordinates.")
         if (

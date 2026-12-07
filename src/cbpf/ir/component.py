@@ -345,7 +345,9 @@ class JointIR:
         return result
 
 
-OwnerObject = ShapeIR | SketchIR | ProfileIR | ComponentIR | OccurrenceIR | PlacementIR | JointIR
+OwnerObject = (
+    ShapeIR | SketchIR | ProfileIR | ComponentIR | OccurrenceIR | PlacementIR | JointIR
+)
 
 
 def joint_frame(
