@@ -550,11 +550,14 @@ def _require_sheet(source: ShapeIR) -> None:
 def _sheet_edges(edges: object) -> tuple[XYZ, ...] | Edges:
     if isinstance(edges, Edges):
         if not all(
-            member.kind == "pair"
-            and all(face in CARDINAL_FACES for face in member.faces)
+            (
+                member.kind == "pair"
+                and all(face in CARDINAL_FACES for face in member.faces)
+            )
+            or (member.kind == "profile" and member.sides in ("top", "bottom"))
             for member in edges.constituents()
         ):
-            raise _invalid("Expected cardinal sheet edge pairs.")
+            raise _invalid("Expected cardinal sheet edge pairs or explicit single-skin profiles.")
         return edges
     if not isinstance(edges, (list, tuple)) or not edges:
         raise _invalid(

@@ -147,8 +147,12 @@ class SolidExecutor:
                 self._validate_hole_entry(target, command)
             if step.sheet is not None:
                 command, sketch_id = self._sheets.bind_base(
-                    step.sheet, command, native_owner
+                    step.sheet,
+                    command,
+                    native_owner,
+                    source_bindings if self.topology.requires_named_source(index) else None,
                 )
+                source_sketch = sketch_id
                 sketches.append(sketch_id)
             if step.sheet_continuation_sketch is not None:
                 command, sketch_id = self._sheets.bind_continuation(
@@ -226,7 +230,7 @@ class SolidExecutor:
             ):
                 command = self.topology.bind_edges(step, command, target)
             if isinstance(command, (SheetEdgeFlangeCommand, SheetHemCommand)):
-                command = self.topology.bind_sheet_edges(command, target)
+                command = self.topology.bind_sheet_edges(command, target, step)
             shell_before = None
             if isinstance(command, ShellCommand):
                 command, shell_before = self.topology.bind_shell(command, target)

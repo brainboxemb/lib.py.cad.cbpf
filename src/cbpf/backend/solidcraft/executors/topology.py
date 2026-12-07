@@ -233,6 +233,7 @@ class TopologyExecutor:
         self,
         command: SheetEdgeFlangeCommand | SheetHemCommand,
         target: str | None,
+        step: PlannedCommand | None = None,
     ) -> SheetEdgeFlangeCommand | SheetHemCommand:
         """Resolve sheet boundary intent on the same live topology owner."""
         if target is None or command.body != target:
@@ -257,7 +258,21 @@ class TopologyExecutor:
             or not isinstance(faces.get("faces"), list)
         ):
             raise invalid_response("Expected topology of the exact sheet receiver.")
-        points = select_sheet_edge_points(command.edges, edges["edges"], faces["faces"])
+        groups: tuple[tuple[str, ...], ...] = ()
+        if step is not None and step.named_source is not None:
+            observed = self._named_observed.get(step.named_source, {})
+            if any(
+                pick not in observed or observed[pick].edge_name is None
+                for pick in step.named_picks
+            ):
+                raise invalid_response("Missing exact named sheet source edge.")
+            groups = tuple(
+                tuple(str(observed[pick].edge_name) for pick in group)
+                for group in step.named_groups
+            )
+        points = select_sheet_edge_points(
+            command.edges, edges["edges"], faces["faces"], groups
+        )
         return replace(command, edges=points)
 
     def bind_shell(

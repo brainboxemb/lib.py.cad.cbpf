@@ -99,7 +99,10 @@ def select_edges(
 
 
 def select_sheet_edge_points(
-    selection: Edges, edges: list[dict[str, Any]], faces: list[dict[str, Any]]
+    selection: Edges,
+    edges: list[dict[str, Any]],
+    faces: list[dict[str, Any]],
+    named_groups: tuple[tuple[str, ...], ...] = (),
 ) -> tuple[tuple[float, float, float], ...]:
     """Bind exact cardinal skin/rim boundaries, not across-thickness edges."""
     if any(not isinstance(face, dict) for face in faces):
@@ -125,48 +128,64 @@ def select_sheet_edge_points(
             adjacent.append((edge, pair))
 
     selected: dict[int, tuple[float, float, float]] = {}
-    for member in selection.constituents():
-        if member.kind != "pair" or any(face not in _NORMALS for face in member.faces):
-            raise _invalid("Expected a cardinal sheet edge pair.")
-        candidates = []
-        for edge, pair in adjacent:
-            if not all(
-                any(
-                    _matches_normal(records[name].get("plane_normal"), _NORMALS[face])
-                    for name in pair
-                )
-                for face in member.faces
+    rims: dict[str, int] = {}
+    members = selection.constituents()
+    groups = named_groups or ((),) * len(members)
+    for member, group in zip(members, groups, strict=True):
+        if member.kind == "profile" and group:
+            requests = [(name, ()) for name in group]
+        elif member.kind == "pair" and all(face in _NORMALS for face in member.faces):
+            requests = [("", member.faces)]
+        else:
+            raise _invalid("Expected a cardinal pair or observed single-skin profile.")
+        for name, cardinals in requests:
+            candidates = []
+            for edge, pair in adjacent:
+                if name:
+                    if edge["name"] != name:
+                        continue
+                elif not all(
+                    any(
+                        _matches_normal(records[item].get("plane_normal"), _NORMALS[face])
+                        for item in pair
+                    )
+                    for face in cardinals
+                ):
+                    continue
+                if any(records[item].get("exact") is not True for item in pair):
+                    raise _invalid("Expected exact adjacent sheet faces.")
+                roles = {item: _sheet_face_role(item) for item in pair}
+                if set(roles.values()) != {"skin", "rim"}:
+                    continue
+                if _straight_direction(edge) is None:
+                    raise _invalid("Expected a straight sheet boundary.")
+                rim = next(item for item, role in roles.items() if role == "rim")
+                candidates.append((edge, rim))
+            if len(candidates) != 1:
+                raise _invalid("Expected one exact sheet boundary for each selection.")
+            ((chosen, rim),) = candidates
+            index = chosen["index"]
+            if rim in rims and rims[rim] != index:
+                raise _invalid("Cannot select both skins of one sheet rim.")
+            rims[rim] = index
+            mid = chosen.get("mid")
+            if (
+                not isinstance(mid, list)
+                or len(mid) != 3
+                or any(type(v) not in (int, float) or not math.isfinite(v) for v in mid)
             ):
-                continue
-            if any(records[name].get("exact") is not True for name in pair):
-                raise _invalid("Expected exact adjacent sheet faces.")
-            roles = {_sheet_face_role(name) for name in pair}
-            if roles != {"skin", "rim"}:
-                continue
-            if _straight_direction(edge) is None:
-                raise _invalid("Expected a straight sheet boundary.")
-            candidates.append(edge)
-        if len(candidates) != 1:
-            raise _invalid("Expected one exact sheet boundary for each cardinal pair.")
-        (chosen,) = candidates
-        mid = chosen.get("mid")
-        if (
-            not isinstance(mid, list)
-            or len(mid) != 3
-            or any(type(v) not in (int, float) or not math.isfinite(v) for v in mid)
-        ):
-            raise _invalid("Missing finite native sheet edge midpoint.")
-        if not all(
-            math.isclose(
-                math.dist(mid, chosen[key]),
-                chosen["length"] / 2,
-                rel_tol=_TOL,
-                abs_tol=_TOL,
-            )
-            for key in ("start", "end")
-        ):
-            raise _invalid("Native midpoint is not on the selected straight edge.")
-        selected[chosen["index"]] = (float(mid[0]), float(mid[1]), float(mid[2]))
+                raise _invalid("Missing finite native sheet edge midpoint.")
+            if not all(
+                math.isclose(
+                    math.dist(mid, chosen[key]),
+                    chosen["length"] / 2,
+                    rel_tol=_TOL,
+                    abs_tol=_TOL,
+                )
+                for key in ("start", "end")
+            ):
+                raise _invalid("Native midpoint is not on the selected straight edge.")
+            selected[index] = (float(mid[0]), float(mid[1]), float(mid[2]))
     if len(set(selected.values())) != len(selected):
         raise _invalid("Coincident native sheet edge picks.")
     return tuple(selected.values())

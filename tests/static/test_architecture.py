@@ -327,6 +327,7 @@ def test_layer_dependencies() -> None:
             "cbpf.shared.geometry.contour_reference",
         },
         "frontend/provenance.py": {
+            "cbpf.ir.sheet_metal",
             "cbpf.ir.operations.history",
             "cbpf.ir.extrude",
             "cbpf.ir.shape",
@@ -334,6 +335,7 @@ def test_layer_dependencies() -> None:
         },
         "shared/geometry/contour_reference.py": {"dataclasses"},
         "backend/solidcraft/named_edges.py": {
+            "cbpf.ir.primitives2d.contour",
             "cbpf.backend.solidcraft.edges",
             "__future__",
             "collections.abc",

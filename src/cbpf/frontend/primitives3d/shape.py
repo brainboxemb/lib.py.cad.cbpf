@@ -795,6 +795,8 @@ class Shape:
         """
         require_application(self)
         selection = Edges.from_anchor(edges) if isinstance(edges, Anchor) else edges
+        if isinstance(selection, Edges):
+            selection = self._normalize_edges(selection)
         intent = SheetEdgeFlangeIR(
             self._intent,
             tuple(selection) if isinstance(selection, (tuple, list)) else selection,
@@ -829,6 +831,8 @@ class Shape:
         """
         require_application(self)
         selection = Edges.from_anchor(edges) if isinstance(edges, Anchor) else edges
+        if isinstance(selection, Edges):
+            selection = self._normalize_edges(selection)
         intent = SheetHemIR(
             self._intent,
             tuple(selection) if isinstance(selection, (tuple, list)) else selection,
