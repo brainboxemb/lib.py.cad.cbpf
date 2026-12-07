@@ -45,3 +45,19 @@ and check actual resolved environment identity and archive service digest;
 validate the full evidence and exact tested tree/parents; retain original
 artifact unchanged and emit an auditable receipt. No new gate or skipped
 qualification is authorized by this preparatory helper.
+
+## Artifact integrity
+
+The GitHub artifact service supplies digest, size, run ID, repository IDs,
+head branch and head SHA. For the first reuse implementation require exactly
+one nonexpired step-evidence artifact from a successful first run attempt;
+reject reruns until attempt-specific artifact provenance is established.
+The archive is fetched by validated numeric ID, never by event-provided URL.
+Verify actual ZIP byte count and SHA256 against service metadata before
+reading any report. Bound the compressed size to the existing PR evidence
+limit (100 MiB). Validate tree and full evidence separately; an authentic
+archive is not by itself a complete qualification. Use read-only helpers,
+no changes to merge eligibility or workflow behavior in preparation.
+Actual combined S120 artifact 16086152076: 41,917,214 bytes, service digest
+sha256:1fbf199e72ba6ab2149da99c5d78769f2b7b47597039f8bf87f8f2e145cf9453,
+verified by direct downloaded-byte SHA256. Unpacked 91,315,366 bytes.
