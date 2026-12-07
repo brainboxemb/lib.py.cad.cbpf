@@ -203,3 +203,32 @@ Existing dataclass fields declare exceptional dimension roles; generic parameter
 Change 0213 keeps existing Path elements responsible for their segment intent, with one internal normalized record and unchanged contour/native batching. Symbolic coincident closure now uses the same exact declaration-identity comparison as relative snapshots. The backend shares text-sketch capability checks while retaining caller diagnostics and extrusion-specific restrictions.
 
 Plastic spec fields own dimension/vector role and optionality; the adapter owns explicit native kind mapping. Existing Hole options own receiver applicability without a new public feature class. Component placement and selected-root compilation share ordered occurrence conversion, and function/component root binding shares the existing parameter-publication rule. No new public modeling API, serialized field, native capability or global state. See [Change 0213](../changes/0213-residual-family-and-component-ownership.md); qualification pending.
+
+## S118 SolidCraft execution owners (Change 0280, #618)
+
+The SolidCraft adapter retains lifecycle, public result handles and export
+coordination. At model execution it constructs one explicit execution context
+and separate sketch, solid, assembly and parameter executors.
+
+~~~text
+SolidCraftBackend
+  |-- ParameterExecutor ----+
+  |-- AssemblyExecutor      |
+  |     |-- SolidExecutor   |
+  |           |-- SketchExecutor
+  |                         |
+  +----------------------> ExecutionContext --> native session
+~~~
+
+The context records attempted typed commands, owner-local naming state and
+parameter-edit invalidation. The solid executor owns the neutral body ledger,
+shell lineage and demanded topology; the assembly executor owns traversal,
+observed native occurrence IDs and placement. Sketch execution validates
+native curve, construction and profile evidence; parameter execution validates
+declarations and edits. The existing command, translator, configuration,
+drawing, presentation and response-validation modules retain their contracts.
+The dependency graph is one-way: no executor imports or receives the backend.
+Private native inspection tests address the actual executor that owns the
+observed state; public APIs and native geometry expectations do not change.
+The architecture acceptance criterion is responsibility separation, not a
+net source line-count target. See Change 0280.

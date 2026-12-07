@@ -73,6 +73,7 @@ class SolidCraftBackend(Backend):
         self._logger = get_logger(__name__)
         self._execution_sequence = 0
         self._context: ExecutionContext | None = None
+        self._solid_executor: SolidExecutor | None = None
         self._executed_model: ModelIR | None = None
         self._execution_result: Design | None = None
         self._document_generation = -1
@@ -124,6 +125,7 @@ class SolidCraftBackend(Backend):
                 session = SolidCraftSession(self._connector, self._logger)
             self._session = session
             self._context = ExecutionContext(session, self._logger)
+            self._solid_executor = None
             session.open()
             self._active = True
 
@@ -151,6 +153,7 @@ class SolidCraftBackend(Backend):
         self._context = context
         sketches = SketchExecutor(context, self._sketch_translator)
         solids = SolidExecutor(context, self._shape_translator, sketches)
+        self._solid_executor = solids
         assembly = AssemblyExecutor(
             context, self._shape_translator, solids, self._connector.simulated
         )
