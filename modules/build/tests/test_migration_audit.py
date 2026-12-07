@@ -6,7 +6,7 @@ from pathlib import Path
 
 import pytest
 
-from forge_dev_tools.migration_audit import audit_migration
+from forge_dev_tools.migration_audit import audit_migration, validate_primary_receipt
 from forge_dev_tools.native_parallel import junit_identity
 
 SHA = "a" * 40
@@ -226,3 +226,140 @@ def test_reject_duplicate_case(pair: tuple[Path, Path]) -> None:
     _xml(after, "backend.xml", [COMMON, COMMON])
     with pytest.raises(ValueError, match="Duplicate JUnit"):
         audit_migration(*pair, SHA, OTHER, {OLD: NEW})
+
+
+CHECKS = {
+    "lint": "static",
+    "unit": "unit",
+    "integration": "integration",
+    "docs": "docs",
+    "backend": "backend",
+    "install": "setup",
+}
+
+
+@pytest.fixture
+def receipt(pair, tmp_path):
+    _, after = pair
+    root = tmp_path / "receipt"
+    root.mkdir()
+    output = root / "step0089"
+    after.rename(output)
+    model = {"requested": [], "effective": [], "feedback_only": False}
+    selection = _read(output, "tests/model-selection.json")
+    _write(
+        output,
+        "tests/model-selection.json",
+        {**selection, **model, "native_scope": "primary"},
+    )
+    record = "examples/example/session.json"
+    _write(output, record, {})
+    _write(
+        output,
+        "runtime-batch.json",
+        {
+            "mode": "batch",
+            "runtimes": {"solidcraft": RUNTIME},
+            "cleanup_errors": [],
+            "preparation_errors": {},
+            "incomplete_sessions": [],
+            "sessions": [{"record": record}],
+            "observed_cli_launches": 1,
+        },
+    )
+    manifest = _read(output, "manifest.json")
+    manifest.update(
+        docs_scope="evidence",
+        contract_scope="active",
+        source_feedback=False,
+        aggregate_tooling=True,
+        model_collections=model,
+        checks={name: {"status": "passed"} for name in CHECKS},
+        check_plan={name: {"layer": layer} for name, layer in CHECKS.items()},
+        artifacts=sorted(
+            p.relative_to(output).as_posix()
+            for p in output.rglob("*")
+            if p.is_file() and p.name != "manifest.json"
+        ),
+    )
+    _write(output, "manifest.json", manifest)
+    _write(
+        root,
+        "summary.json",
+        {
+            "source_sha": OTHER,
+            "mode": "qualification",
+            "scope": "active-step",
+            "result": "passed",
+            "steps": [manifest],
+        },
+    )
+    return root, output
+
+
+def test_validate_complete_receipt(receipt):
+    root, _ = receipt
+    result = validate_primary_receipt(root, "step0089", OTHER, "candidate", CHECKS)
+    assert result["checks"] == len(CHECKS)
+    assert result["test_counts"]["backend.xml"] == 2
+    assert result["composition_cases"] == result["native_sessions"] == 1
+    assert result["runtime"] == RUNTIME
+
+
+@pytest.mark.parametrize(
+    ("name", "key", "value"),
+    [
+        ("summary.json", "scope", "selected"),
+        ("summary.json", "mode", "focused"),
+        ("manifest.json", "branch", "wrong"),
+        ("manifest.json", "source_feedback", True),
+        ("manifest.json", "aggregate_tooling", False),
+        ("manifest.json", "exploratory", True),
+        ("manifest.json", "checks", {"backend": {"status": "passed"}}),
+        ("tests/model-selection.json", "requested", ["core"]),
+        ("tests/model-selection.json", "native_scope", "extended"),
+        ("runtime-batch.json", "cleanup_errors", ["not clean"]),
+        ("runtime-batch.json", "observed_cli_launches", 2),
+        ("composition.json", "require_all", False),
+    ],
+)
+def test_receipt_rejects_non_equivalent_evidence(receipt, name, key, value):
+    root, output = receipt
+    owner = root if name == "summary.json" else output
+    data = _read(owner, name)
+    data[key] = value
+    _write(owner, name, data)
+    if name == "manifest.json":
+        summary = _read(root, "summary.json")
+        summary["steps"] = [data]
+        _write(root, "summary.json", summary)
+    with pytest.raises(ValueError):
+        validate_primary_receipt(root, "step0089", OTHER, "candidate", CHECKS)
+
+
+@pytest.mark.parametrize(
+    "failure", ["missing", "extra", "duplicate", "nonpassing", "lost"]
+)
+def test_receipt_rejects_invalid_file_or_node_inventory(receipt, failure):
+    root, output = receipt
+    node = NEW + "::test_case[one]"
+    if failure == "missing":
+        (output / "tests/unit.xml").unlink()
+    elif failure == "extra":
+        (output / "unexpected.json").write_text("{}")
+    elif failure == "duplicate":
+        _xml(output, "backend.xml", [node, node])
+    elif failure == "nonpassing":
+        _xml(output, "unit.xml", [node], "failure")
+    else:
+        _xml(output, "backend.xml", [node])
+    with pytest.raises((ValueError, RuntimeError)):
+        validate_primary_receipt(root, "step0089", OTHER, "candidate", CHECKS)
+
+
+def test_receipt_cannot_replace_a_changed_check_plan(receipt):
+    root, _ = receipt
+    with pytest.raises(ValueError, match="check plan"):
+        validate_primary_receipt(
+            root, "step0089", OTHER, "candidate", {**CHECKS, "extra": "static"}
+        )
