@@ -239,6 +239,7 @@ class Component:
         revision: DrawingRevision | None = None,
         notes: Iterable[DrawingNote] | None = None,
         dimensions: Iterable[DrawingDimension] | None = None,
+        tangent_edges: bool | None = None,
     ) -> Component:
         """Declare a technical drawing of a final occurrence without creating it.
 
@@ -276,6 +277,7 @@ class Component:
             revision=revision,
             notes=tuple(notes or ()),
             dimensions=tuple(dimensions or ()),
+            tangent_edges=tangent_edges,
         )
         if any(
             old.name == drawing.name or old.artifact_stem == drawing.artifact_stem
