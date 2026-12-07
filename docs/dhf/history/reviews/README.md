@@ -7,3 +7,5 @@ in the issue/PR. The document records scope, chronology, measured and unknown
 durations, failures, decisions, qualification, snapshot and improvements.
 
 - [Step0108 — Native drawing and unified export](step0108-native-drawing.md)
+- [Step0109 — Physical sheet cut and pattern composition](step0109-sheet-cut-pattern.md)
+- [Step0110 — Configurable model import paths](step0110-import-paths.md)

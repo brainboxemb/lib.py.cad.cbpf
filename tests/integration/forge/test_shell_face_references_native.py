@@ -180,7 +180,7 @@ def _verify_cuts(backend, query, width, depth, height, wall, radius, *, rim):
         # Straight R1 segment removes this cross-section, with corner transitions.
         straight = (width - 2 * radius) * (1 - math.pi / 4)
         assert straight <= remaining - body.volume_mm3 <= straight + 2 * radius
-        _verify_rim(backend, query, width, depth, height, wall, radius)
+        _verify_rim(backend, query, width, depth, height, wall, radius, body=body)
     else:
         assert body.volume_mm3 == pytest.approx(remaining, abs=1e-4, rel=0)
     for name, axis, coordinate in (
@@ -196,8 +196,9 @@ def _verify_cuts(backend, query, width, depth, height, wall, radius, *, rim):
             assert link["source"]["font"] == "DejaVu Sans Bold"
 
 
-def _verify_rim(backend, query, width, depth, height, wall, radius):
-    (body,) = backend.measure()
+def _verify_rim(backend, query, width, depth, height, wall, radius, *, body=None):
+    if body is None:
+        (body,) = backend.measure()
     assert body.closed and body.name == "Tray"
     assert 0 < body.volume_mm3 < _shell_volume(width, depth, height, wall, radius)
     rays = [

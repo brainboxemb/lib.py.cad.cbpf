@@ -108,8 +108,22 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         shell: bash
         run: |
-          if ! gh workflow run pages.yml --ref main --repo "$GITHUB_REPOSITORY"; then
+          if ! gh workflow run pages.yml --ref main --repo "$GITHUB_REPOSITORY" -f lane=main; then
             echo "::warning::Pages dispatch unavailable; use Pages workflow manually after bootstrap."
+          fi
+      - name: Request independent stable history for newly promoted milestone
+        if: github.ref_name == 'main' && steps.publish.outputs.evidence_sha != '' && vars.CBPF_INDEPENDENT_HISTORY == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          step="$(cat step.txt)"
+          previous="$(git show HEAD^1:step.txt 2>/dev/null || true)"
+          if [[ "$step" == "$previous" ]]; then exit 0; fi
+          [[ "$step" =~ ^step[0-9]{4}$ ]]
+          if ! gh workflow run history.yml --ref main --repo "$GITHUB_REPOSITORY" \
+            -f mode=append -f lane=main -f step="$step"; then
+            echo "::warning::Stable history dispatch failed; run Independent History Update for $step."
           fi
       - name: Request independent extended model qualification
         if: steps.publish.outputs.evidence_sha != ''
@@ -135,6 +149,7 @@ jobs:
     if: github.ref_name == 'dev' && needs.qualify-and-publish.outputs.evidence_sha != ''
     permissions:
       contents: write
+      actions: write
     uses: ./.github/workflows/archive.yml
     with:
       source_sha: ${{ github.sha }}
@@ -174,6 +189,6 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         shell: bash
         run: |
-          if ! gh workflow run pages.yml --ref main --repo "$GITHUB_REPOSITORY"; then
+          if ! gh workflow run pages.yml --ref main --repo "$GITHUB_REPOSITORY" -f lane=dev; then
             echo "::warning::Pages dispatch unavailable; use Pages workflow manually after bootstrap."
           fi

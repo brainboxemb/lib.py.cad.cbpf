@@ -147,7 +147,15 @@ def test_publish_rejects_invalid_evidence(checkout, defect):
     assert not _git(origin, "branch", "--list", "build/dev")
 
 
-def test_frozen_maintenance_preserves_accepted_evidence(checkout):
+@pytest.mark.parametrize(
+    "rejected_path",
+    [
+        "source.txt",
+        ".github/workflows/unknown.yml",
+        ".github/workflows/history-unapproved.yml",
+    ],
+)
+def test_frozen_maintenance_preserves_accepted_evidence(checkout, rejected_path):
     origin, seed, repo, previous = checkout
     shutil.rmtree(seed / "step0001")
     shutil.rmtree(seed / "step0002")
@@ -205,6 +213,11 @@ def test_frozen_maintenance_preserves_accepted_evidence(checkout):
     workflows.mkdir(parents=True)
     (workflows / "agent-docs.yml").write_text("name: Agent documentation preview\n")
     (workflows / "build-request.yml").write_text("name: Build request\n")
+    (workflows / "pr-claim-change.yml").write_text("name: PR claim change\n")
+    (workflows / "history.yml").write_text("name: Independent History Update\n")
+    (workflows / "history-validation.yml").write_text(
+        "name: Independent History Qualification\n"
+    )
     _git(seed, "add", ".")
     _git(seed, "commit", "-m", "maintenance")
     _git(seed, "push", "origin", "dev")
@@ -215,13 +228,15 @@ def test_frozen_maintenance_preserves_accepted_evidence(checkout):
     assert _git(origin, "rev-parse", "build/dev") == evidence
     assert _git(origin, "rev-parse", "snapshot/step0002") == snapshot
 
-    (seed / "source.txt").write_text("product changed")
-    _git(seed, "commit", "-am", "unsafe change")
+    (seed / rejected_path).write_text("unapproved change")
+    _git(seed, "add", rejected_path)
+    _git(seed, "commit", "-m", "unsafe change")
     _git(seed, "push", "origin", "dev")
     _git(repo, "pull", "--ff-only")
     prepare(_git(repo, "rev-parse", "HEAD"))
-    with pytest.raises(ValueError, match="requires a new step"):
+    with pytest.raises(ValueError, match="requires a new step") as error:
         publish(repo, "dev", _git(repo, "rev-parse", "HEAD"))
+    assert rejected_path in str(error.value)
     assert _git(origin, "rev-parse", "build/dev") == evidence
     assert _git(origin, "rev-parse", "snapshot/step0002") == snapshot
 

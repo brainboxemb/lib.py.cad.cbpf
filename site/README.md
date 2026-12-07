@@ -1,51 +1,65 @@
 # CBPF evidence site
 
 Hugo extended 0.169.0, Go 1.25 and Hextra 0.13.0 match the CAD library
-template. The generator reads exact Git refs and stages normalized evidence data plus
-legacy Markdown. Hugo owns new website page composition; it does not
-execute Forge models or tests.
+template. No model execution or CAD qualification is performed by Pages.
 
-For an exact current document-only render, use a shallow checkout of the
-current trusted main revision:
+## Independent publication (Change 0242)
+
+| Lane | Evidence | Documents | Published route |
+| --- | --- | --- | --- |
+| Stable | build/main | doc/main | / |
+| Development | build/dev | doc/dev | /dev/ |
+| Shared test | build/test | doc/test | /test/ |
+
+The existing Pages workflow on trusted main selects one lane. Main and dev
+generate a document projection and render HTML using their own exact source
+revision in read-only jobs. Trusted publication jobs accept only data and
+static files, never run the selected source's code, and advance only that
+lane's document/output tree. Test is produced by the existing shared claim
+publisher from exact evidence, never by executing arbitrary PR code.
+
+The static publisher owns the route boundary, not the document structure.
+It checks only the lane's source/evidence/document identities, preserves
+other lane trees and uses exact Git target leases. Disjoint concurrent
+updates may retry; a changed same-lane output must not be overwritten.
+A dev reader or template change does not require promotion to main.
+During migration only, stable retains missing old fingerprinted shared
+assets until the old dev and PR trees have moved to independent output.
+
+Manual recovery: Actions → Pages → Run workflow (main), select the desired
+lane. The qualification workflow requests its own lane after durable
+evidence delivery. Shared PR output requests only test after reconciliation.
+If hosting refresh is unavailable, the gh-pages branch still retains the
+published output. GitHub Pages should use branch gh-pages, folder /(root).
+
+For a read-only local projection on the selected source checkout (dev shown):
 
 ```sh
-python -m pip install ./modules/common ./modules/verification ./modules/documentation ./modules/archive ./modules/pages
-python -m forge_dev_tools.pages.doc_compose --root . --out build/site --repository brainboxemb/lib.py.cad.cbpf
-python -m forge_dev_tools.pages.site_build --site site --build build/site
+python -m pip install ./modules/{common,verification,documentation,archive,pages}
+python -m forge_dev_tools.pages.prepare_checkout --repo . --lane dev
+python -m forge_dev_tools.pages.doc_projection --root . --out build/projection --repository brainboxemb/lib.py.cad.cbpf --lane dev --independent
+python -m forge_dev_tools.pages.site_build --site site --projection build/projection --build build/lane --lane dev
 ```
 
-The stable landing is /; development is /dev/. The separate history projects
-render at /history/ and /dev/history/. Raw evidence links target
-the exact build commit, and source examples target the qualified commit.
-If a build branch is absent, the page says so.
+This does not advance output refs. The production renderer consumes the
+committed doc projection and resolves copied agent reader links against
+that exact document commit, retaining raw evidence at the original build
+commit. For stable use main on the main checkout.
 
-Pages uses the same render action for read-only PR previews and trusted main publication. No separate renderer commit is pinned. The Pages workflow is independent of CI. It publishes the generated site to
-`gh-pages`, including `.nojekyll`, even before hosting is enabled. Configure
-Settings → Pages → Build and deployment → Source = Deploy from a branch,
-branch = gh-pages, folder = /(root). After pages.yml is on main, use
-Actions → Pages → Run workflow (main) to rebuild the branch. CI sends a
-dispatch after durable publication but does not wait for Pages. A separate
-REST build request refreshes hosting when enabled, because GITHUB_TOKEN
-branch pushes do not automatically trigger Pages. The branch remains
-available if that hosting request is rejected.
+## Shared test preview
 
-## Shared PR preview
-
-There is one shared /pr/ lane backed by doc/test and build/test.
-The old build/pr ref is retired from active publication. Apply the pr-output label
-to one open same-repository PR targeting main or dev. Remove it or close
-the PR to release the slot. Two claims cause a conflict rather than
-choosing a winner. The trusted Shared PR output workflow publishes the
+There is one /test/ lane backed by doc/test and build/test. /pr/ is only a
+legacy HTML redirect namespace. The old build/pr ref is not an active input.
+Apply the pr-output label to one open same-repository PR targeting main or
+dev. Remove it or close the PR to release the slot. Two claims cause a
+conflict, rather than choosing a winner. Shared PR output selects the
 current claimant's latest completed matching qualification (including
-failure), or a status-only snapshot if no current evidence exists. Other
-PRs retain their normal Actions artifacts. A read-only PR claim change
-workflow signals label and lifecycle changes; the same trusted publisher
-reconciles live state on completion without consuming signal data or
-running CAD. Manual recovery uses Shared PR output → Run workflow (main).
-The publisher runs only main
-code and does not execute candidate artifacts. Pages independently renders
-candidate evidence, including session logs and native preview, with source
-and run provenance. Never use PR evidence as a permanent qualification.
+failure), or a status-only snapshot if no current evidence is available.
+Other PRs retain ordinary Actions artifacts. Claim lifecycle notifications
+and successful permanent main/dev qualification trigger reconciliation
+using live metadata. Test freshness includes its own claimed base where
+applicable. For manual recovery, first run Shared PR output (main), then
+Pages (main, lane test) if needed. PR evidence is not permanent qualification.
 
 ## Reader navigation
 
@@ -55,59 +69,72 @@ the selected revision has authored family guide metadata and a linked example.
 Its cards lead to the same generated family pages; there is no second set of
 model scripts or copied contracts. No guide is inferred from old snapshots.
 
-## Independent Hugo roots (Change 0194)
+## Examples and optional Workspace
 
-`site/current/hugo.toml` owns the current site and its search;
-`site/history/hugo.toml` owns the independent, non-searchable archive.
-`site/shared/` owns the pinned Hextra module, styles, shortcodes and common
-configuration. The build tool stages the two projects from these sources
-without copying generated files back to source. It builds stable and dev
-history using the same history project with their own base URLs and content.
-Current Markdown contains no historical step pages. Legacy HTML routes
-under /steps/ and /dev/steps/ redirect to the corresponding history routes,
-preserving query strings and fragments when JavaScript is enabled. Both
-history outputs and current content are validated before the existing
-atomic publisher is allowed to replace gh-pages. History lanes can be reused independently from the resolved published
-`origin/gh-pages` commit when the exact generated content, project, runtime,
-base URL and renderer match the lane manifest. No shared Actions cache or
-PR output is used as publication input.
+Current modeling data already contains API example declarations, source,
+native previews and qualified artifact identities. The native Hugo
+`forge/example-catalog.html` partial groups file-backed declarations by
+canonical source path; inline snippets remain in the API Reference.
+`example_categories.yml` defines presentation-only modeling topic rules.
+Multiple operation declarations for the same file produce one canonical
+Examples page. The detail view reads declared parameter expressions and configuration
+rows from the expected model IR without evaluating them or claiming live
+backend values. Current publication enriches those records with existing
+geometry reports and session/IR/execution links from the pinned build;
+the historical renderer keeps its previous behavior.
 
-History navigation is step-local. The step roots are excluded from
-Hextra's global sidebar tree, not from the site; the overview table
-and compact step navigation are the entry points. Historical RSS is
-disabled because it repeated archived documentation and test tables.
-The legacy compatibility routes cover HTML documents and anchors, not
-retired RSS feed URLs.
+A test case is associated with an example only when an explicitly
+recorded artifact link matches an artifact published for that example
+at the same source revision. All its declared VER IDs are displayed,
+together with linked specifications and observed case status; unrelated
+test cases and missing links are not promoted to evidence. The
+Verification Matrix links back to the same canonical example. The root
+requirements table remains authoritative; parent IDs link to its pinned
+source where available.
 
-Pass `--repo .` to enable published-output reuse. Missing or incompatible
-manifests, incomplete HTML or output digest mismatches trigger a fresh lane
-render. Current is always rebuilt, redirects regenerated, and the publication
-freshness guard remains authoritative. A new accepted evidence revision can
-invalidate the entire history lane; no per-step cache is assumed.
+The separate Workspace renders the same records in two independently
+scrollable panes. Its scoped JavaScript adds a persistent keyboard/pointer
+split and model picker. A related-record picker selects an API, VER, SPEC,
+BKS or REQ detail within the right pane using a stable URL fragment. The
+left pane can independently show the original model or one of those records
+using a separate URL query parameter. Returning to the model restores its
+scroll position. Linked requirements come from the pinned controlled source. Regular pages, static links and
+small-screen stacking remain usable without JavaScript. Workspace pages are excluded from
+search; they do not replace the ordinary documentation or alter History.
+No model execution is added to Pages. The rendered reader audit checks
+canonical example identities, exact VER joins, direct API links, and
+both reading routes. The Pages preview runs an independent Chromium job against its own rendered
+artifact (no CAD). A failed browser job can be retried without another Hugo
+render. It checks the real development lane, retaining
+screenshots as a separate review artifact. Reproduce after rendering:
+`python -m pip install playwright==1.56.0`,
+`python -m playwright install chromium`, then
+`python site/tests/workspace_preview_fixture.py build/site/public build/workspace-preview-fixture brainboxemb/lib.py.cad.cbpf`,
+then `python site/tests/workspace_browser.py build/site/public build/workspace-browser build/workspace-preview-fixture`.
+The fixture contains only the selected real native PNG extracted from the
+exact already-fetched build commit. Chromium receives those bytes locally;
+no external network is needed for the screenshot review.
 
-## Publication inputs (Changes 0226, 0228–0231)
+## Current and history sites
 
-Trusted main refreshes doc/main and doc/dev from the exact source and build
-identities only when their manifests are stale or missing. The existing
-shared PR publisher refreshes build/test and doc/test in one Git transaction.
-Pages then fetches just the three doc branches and the previous gh-pages
-snapshot for history reuse. The source/build branch identities are checked
-without downloading their trees into the renderer. The same Hugo action
-renders current and history roots. A stale input aborts publication rather
-than overwriting the current website with mixed revisions.
+Each lane has its own current Hugo base URL, navigation, assets and search.
+Stable and development independently render non-searchable history at
+/history/ and /dev/history/. Legacy /steps/ and /dev/steps/ HTML routes
+redirect to the corresponding history routes, preserving query and fragment.
+History navigation is step-local; historical RSS is disabled. Test evidence
+is excluded from search. Raw evidence links target exact build commits,
+and source examples target the qualified commit. No live plan or other
+mutable source from dev is fetched by the stable producer.
 
-The agent reading surface lives at `doc/dev:agent/index.json`; source_sha
-must still match the active checkout. Raw qualification and source links
-stay pinned to their original immutable commits. The copied agent baseline
-records are unchanged: resolve their relative raw paths against the original
-`agent.build_sha` in the same doc/dev projection manifest, not the doc branch.
-The composed developer page exposes both the projection and raw evidence root.
+The current candidate preview and historical combined renderer remain
+read-only during migration. The existing published-history reuse mechanism
+in that combined renderer is not yet used by the independent lane render;
+measure lane publication before deciding whether to reuse that optimization.
+Production does not run the combined renderer after cutover.
 
-Read-only PR previews retain the source/evidence preparation command
-`python -m forge_dev_tools.pages.prepare_checkout --repo .` followed by
-`python -m forge_dev_tools.pages --root . --out build/site/content --history-out build/site/history-content --data-out build/site/data`.
-The active production workflow always renders doc/*. Historical snapshots
-retain their original bootstrap.
+The agent reading surface lives at doc/dev:agent/index.json; match its
+source_sha to the active checkout. Copied agent baseline raw paths resolve
+against agent.build_sha in the same projection manifest, not doc/dev.
 
 ## Native current presentation (Change 0201)
 

@@ -5,10 +5,25 @@ from pathlib import Path
 import pytest
 
 from forge_dev_tools.modeling_render import render_cheatsheet, render_reference
-from forge_dev_tools.pages.generator import SiteGenerator, _modeling_pages
+from forge_dev_tools.pages.generator import (
+    SiteGenerator,
+    _modeling_pages,
+    _reader_routes,
+)
 from forge_dev_tools.pages.git_source import GitSource
 from forge_dev_tools.pages.test_reports import TestReport as JUnitReport
 from forge_dev_tools.pages.test_reports import coverage_percent
+
+
+def test_primary_reference_routes_keep_exact_names_and_order() -> None:
+    for optional in (False, True):
+        lines = _reader_routes(
+            walkthroughs=optional, authoring=optional, specifications=optional
+        )
+        cards = [line for line in lines if line.startswith("{{< forge-route ")]
+        assert cards[0].startswith('{{< forge-route "api/" "API Reference" ')
+        assert cards[1].startswith('{{< forge-route "cheatsheet/" "Cheatsheet" ')
+        assert len(cards) == (6 if optional else 2)
 
 
 def test_junit_totals() -> None:
@@ -332,6 +347,26 @@ def test_geometry_pages_from_dev_evidence(tmp_path: Path) -> None:
         in (api / "geometry/vector/index.md").read_text()
     )
 
+    compact = tmp_path / "compact"
+    _modeling_pages(compact, data, compact_reference=True)
+    root = (compact / "api/_index.md").read_text()
+    cheat = (compact / "cheatsheet/index.md").read_text()
+    detail = (compact / "api/primitives/_index.md").read_text()
+    assert '{{< forge-anchor "primitives-cylinder" "" >}}' in root
+    assert "[Cylinder](primitives/#primitives-cylinder)" in root
+    assert '{{< forge-anchor "geometry-axis" "" >}}' in root
+    assert "[Axis](geometry/axis/#geometry-axis)" in root
+    assert "[Cylinder](../api/primitives/#primitives-cylinder)" in cheat
+    assert "[Axis](../api/geometry/axis/#geometry-axis)" in cheat
+    assert "## Examples" in cheat
+    assert "```python" not in root and "```python" not in cheat
+    assert "#### Cylinder {#primitives-cylinder}" in detail
+    assert "Cylinder(axis=Axis.Z)" in detail
+    assert "**Complete examples**" in detail
+    assert "## Reference {#modeling-api}" in detail
+    assert "# Modeling API\n" not in detail
+    assert "# Modeling API\n" in (api / "_index.md").read_text()
+
 
 def test_historical_tree_qualification(tmp_path: Path) -> None:
     subprocess.run(["git", "init", "-b", "main", str(tmp_path)], check=True)
@@ -469,6 +504,16 @@ def test_planar_move_is_a_transformation(tmp_path: Path) -> None:
     index = (api / "_index.md").read_text()
     assert "[Shape](shape/)" in index
     assert "[Shape2D](shape2d/)" in index
+
+    compact = tmp_path / "compact"
+    _modeling_pages(compact, data, compact_reference=True)
+    index = (compact / "api/_index.md").read_text()
+    cheat = (compact / "cheatsheet/index.md").read_text()
+    primitives = (compact / "api/primitives2d/_index.md").read_text()
+    assert '{{< forge-anchor "primitives2d-move" "" >}}' in index
+    assert "(transformations/#primitives2d-move)" in index
+    assert "(../api/transformations/#primitives2d-move)" in cheat
+    assert "(../transformations/#primitives2d-move)" in primitives
 
 
 def test_model_authoring_uses_qualified_snapshot(tmp_path: Path, monkeypatch) -> None:
@@ -744,3 +789,31 @@ def test_dhf_project_guides_link_controlled_sources_without_publishing_notes(
         assert "Unapproved research." not in "\n".join(
             item.read_text() for item in lane.glob("guide/*/index.md")
         )
+
+
+def test_current_only_preview_omits_history_without_changing_full_default(
+    tmp_path: Path, monkeypatch
+) -> None:
+    reader = GitSource(tmp_path)
+    monkeypatch.setattr(reader, "revision", lambda ref: None)
+    generator = SiteGenerator(reader, "owner/repo")
+    calls = []
+
+    def history_lane(*args):
+        calls.append(args[0])
+
+    monkeypatch.setattr(generator, "_history_lane", history_lane)
+    generator.generate(tmp_path / "draft", include_history=False)
+    assert not calls
+    assert not (tmp_path / "history-content").exists()
+    for path in ("_index.md", "dev/_index.md"):
+        assert (
+            "History is published independently."
+            in (tmp_path / "draft" / path).read_text()
+        )
+    generator.generate(tmp_path / "ready")
+    assert calls == ["main", "dev"]
+    assert (
+        "History is published independently"
+        not in (tmp_path / "ready/_index.md").read_text()
+    )

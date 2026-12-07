@@ -18,12 +18,27 @@ def main() -> None:
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--lane", choices=("main", "dev"), required=True)
     parser.add_argument("--repository", required=True)
+    parser.add_argument("--independent", action="store_true")
+    parser.add_argument("--current-only", action="store_true")
     args = parser.parse_args()
-    project_lane(GitSource(args.root), args.repository, args.lane, args.out)
+    project_lane(
+        GitSource(args.root),
+        args.repository,
+        args.lane,
+        args.out,
+        independent=args.independent,
+        current_only=args.current_only,
+    )
 
 
 def project_lane(
-    reader: GitSource, repository: str, lane: str, output: Path
+    reader: GitSource,
+    repository: str,
+    lane: str,
+    output: Path,
+    *,
+    independent: bool = False,
+    current_only: bool = False,
 ) -> dict[str, object]:
     """Stage exact text inputs and existing generated Pages content.
 
@@ -34,10 +49,16 @@ def project_lane(
         raise ValueError(f"Unknown stable documentation lane: {lane}")
     if output.exists() or output.is_symlink():
         raise ValueError("Documentation destination must not exist")
-    refs = _inputs(reader, lane)
+    refs = _inputs(reader, lane, independent=independent)
     source = refs[lane]
-    if source is None or refs["dev"] is None or refs["renderer"] is None:
+    if source is None or refs["renderer"] is None:
         raise ValueError("Missing documentation source or renderer identity")
+    if current_only and not independent:
+        raise ValueError("Current-only projection requires an independent lane")
+    if independent and refs["renderer"] != source:
+        raise ValueError("Independent projection requires its own source checkout")
+    if not independent and refs["dev"] is None:
+        raise ValueError("Missing development source identity")
     build = refs[f"build/{lane}"]
     output.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(
@@ -50,6 +71,8 @@ def project_lane(
             staged / "content",
             staged / "history-content",
             data_root=staged / "data",
+            independent=independent,
+            include_history=not current_only,
         )
         for path in sorted(reader.files(source)):
             if _controlled(path):
@@ -80,10 +103,12 @@ def project_lane(
             "inputs": refs,
             "agent": agent,
         }
+        if current_only:
+            manifest["scope"] = "current"
         (staged / "manifest.json").write_text(
             json.dumps(manifest, indent=2, sort_keys=True) + "\n", encoding="utf-8"
         )
-        if refs != _inputs(reader, lane):
+        if refs != _inputs(reader, lane, independent=independent):
             raise RuntimeError("Documentation inputs moved during projection")
         if output.exists() or output.is_symlink():
             raise ValueError("Documentation destination appeared during projection")
@@ -132,6 +157,7 @@ def project_test(
         output / "content",
         output / "history-content",
         test_build=build,
+        independent=True,
     )
     source_available = False
     if owner["status"] == "published":
@@ -159,8 +185,12 @@ def project_test(
     return manifest
 
 
-def _inputs(reader: GitSource, lane: str) -> dict[str, str | None]:
-    names = {lane, "dev", f"build/{lane}"}
+def _inputs(
+    reader: GitSource, lane: str, *, independent: bool = False
+) -> dict[str, str | None]:
+    names = {lane, f"build/{lane}"}
+    if not independent:
+        names.add("dev")
     refs = {
         name: reader.revision(f"refs/remotes/origin/{name}") for name in sorted(names)
     }

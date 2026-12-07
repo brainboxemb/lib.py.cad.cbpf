@@ -64,7 +64,12 @@ def read_chapters(path: Path) -> list[dict[str, Any]]:
 
 
 def audit_chapters(
-    data: Path, public: Path, config: Path, *, base_path: str | None = None
+    data: Path,
+    public: Path,
+    config: Path,
+    *,
+    base_path: str | None = None,
+    lane: str | None = None,
 ) -> None:
     """Audit the native chapter routes, examples, compatibility and search."""
     chapters = read_chapters(config)
@@ -81,7 +86,8 @@ def audit_chapters(
         )
         if has_current_data and not search:
             raise ValueError("Current search index missing or empty")
-    for lane, prefix in _ROUTES.items():
+    routes = _ROUTES if lane is None else {lane: ""}
+    for lane, prefix in routes.items():
         source = data / "forge/modeling" / f"{lane}.json"
         payload = (
             json.loads(source.read_text(encoding="utf-8")) if source.is_file() else None

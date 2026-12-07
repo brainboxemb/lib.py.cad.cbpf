@@ -95,6 +95,7 @@ from cbpf.backend.solidcraft.presentation import (
     validate_existing_material,
 )
 from cbpf.backend.solidcraft.results import (
+    allocate_component_sheet_rule,
     feature_identity,
     result_bodies,
     validate_new_sheet_rule,
@@ -121,6 +122,7 @@ from cbpf.backend.solidcraft.translators.datum import (
 )
 from cbpf.backend.solidcraft.translators.parameters import (
     native_scalar,
+    translate_parameter_edit,
     translate_parameters,
 )
 from cbpf.ir.component import ComponentIR, OccurrenceIR, PlacementIR
@@ -162,6 +164,7 @@ class SolidCraftBackend(Backend):
         self._sketch_translator = SketchTranslator()
         self._session: SolidCraftSession | EmbeddedConnector | None = None
         self._active = False
+        self._parameter_edit_failed = False
         self._logger = get_logger(__name__)
         self._execution_sequence = 0
         self._last_commands: tuple[Command, ...] = ()
@@ -220,6 +223,7 @@ class SolidCraftBackend(Backend):
             self._session = session
             self._last_commands = ()
             session.open()
+            self._parameter_edit_failed = False
             self._active = True
 
     def close(self) -> None:
@@ -281,6 +285,7 @@ class SolidCraftBackend(Backend):
                         names,
                         self._configuration_call,
                     )
+                self._apply_parameter_edits(model)
                 return self._remember_execution(model, result)
             bodies, sketches, features = self._execute_solids(
                 model,
@@ -293,6 +298,7 @@ class SolidCraftBackend(Backend):
                     names,
                     self._configuration_call,
                 )
+            self._apply_parameter_edits(model)
             return self._remember_execution(
                 model,
                 Design(
@@ -938,6 +944,40 @@ class SolidCraftBackend(Backend):
             ):
                 raise self._invalid("Native parameter differs from authored intent.")
 
+    def _apply_parameter_edits(self, model: ModelIR) -> None:
+        """Apply validated final edits; a failed rebuild invalidates this session."""
+        if not model.parameter_edits:
+            return
+        try:
+            session = self._require_session()
+            for edit, expected in zip(
+                model.parameter_edits, model.parameter_edit_values, strict=True
+            ):
+                command = translate_parameter_edit(edit, model.parameters)
+                self._last_commands += (command,)
+                observed = self._payload(session.call("execute", command.to_dict()))
+                changed = observed.get("changed")
+                if (
+                    observed.get("errors") != []
+                    or not isinstance(changed, dict)
+                    or set(changed) != {name for name, _ in expected}
+                    or any(
+                        type(changed[name]) not in (int, float)
+                        or not math.isclose(
+                            changed[name], value, rel_tol=1e-8, abs_tol=1e-8
+                        )
+                        for name, value in expected
+                    )
+                ):
+                    raise ForgeError(
+                        "BACKEND_PARAMETER_EDIT_FAILED",
+                        f"Native parameter edit failed: {observed!r}.",
+                        "backend_execution",
+                    )
+        except Exception:
+            self._parameter_edit_failed = True
+            raise
+
     def _configuration_call(self, command: ConfigurationCommand) -> dict[str, Any]:
         self._last_commands += (command,)
         return self._payload(self._require_session().call("execute", command.to_dict()))
@@ -953,6 +993,7 @@ class SolidCraftBackend(Backend):
         """Execute one local solid plan using existing body identity binding."""
         session = self._require_session()
         plan, roots = self._shape_translator.plan_model(model, owner=owner)
+        sheet_history = any(step.sheet is not None for step in plan)
         self._shell_faces.clear()
         if self._component_feature_names is not None:
             self._component_feature_names.clear()
@@ -1079,6 +1120,9 @@ class SolidCraftBackend(Backend):
                 existing = self._payload(
                     session.call("execute", {"command": "sheet.rules", "params": {}})
                 )
+                if native_owner is not None:
+                    rule = allocate_component_sheet_rule(rule, existing, native_owner)
+                    command = replace(command, rule=rule.name)
                 validate_new_sheet_rule(rule, existing)
                 self._last_commands += (rule,)
                 response = self._payload(session.call("execute", rule.to_dict()))
@@ -1353,7 +1397,11 @@ class SolidCraftBackend(Backend):
                 generated_observation = generated_faces(
                     before_faces, after_faces, identity
                 )
-            if step.named_feature is not None or step.pattern_source:
+            if (
+                step.named_feature is not None
+                or step.pattern_source
+                or step.feature_target is not None
+            ):
                 identity = feature_identity(
                     response, "Missing named native feature identity."
                 )
@@ -1409,6 +1457,7 @@ class SolidCraftBackend(Backend):
                 dependent=dependent,
                 named_feature=step.named_feature is not None,
                 join_required=bool(join_requests),
+                sheet_history=sheet_history,
             )
             identities = transition.identities
             if isinstance(command, SheetPerforateCommand):
@@ -1509,6 +1558,9 @@ class SolidCraftBackend(Backend):
                     face_data["faces"],
                 )
         bodies = execution.final(tuple(roots))
+        if native_owner is not None and any(step.sheet is not None for step in plan):
+            for body in bodies:
+                self._verify_native_body_owner(native_owner, body)
         for identity in suppressed_features:
             suppressed = self._configuration_call(
                 ConfigurationCommand(
@@ -2166,6 +2218,12 @@ class SolidCraftBackend(Backend):
         if not self._active or self._session is None:
             raise ForgeError(
                 "BACKEND_NOT_OPEN", "Open the backend first.", "backend_execution"
+            )
+        if self._parameter_edit_failed:
+            raise ForgeError(
+                "BACKEND_SESSION_FAILED",
+                "Parameter edit failed. Close the invalidated native session.",
+                "backend_execution",
             )
         return self._session
 

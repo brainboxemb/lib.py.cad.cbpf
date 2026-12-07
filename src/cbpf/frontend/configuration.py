@@ -7,9 +7,12 @@ from cbpf.ir.configuration import (
     Column,
     ConfigurationIR,
     DriveIR,
+    SuppressionSwitchIR,
     invalid_configuration,
 )
 from cbpf.ir.parameter import ParameterIR
+from cbpf.ir.scalar import LiteralIR
+from cbpf.ir.shape import ShapeIR
 
 
 def configuration(
@@ -48,4 +51,23 @@ def configuration(
         tuple(normalized),
         tuple((name, tuple(cells)) for name, cells in rows.items()),
         tuple(rules),
+    )
+
+
+def suppression_configuration(
+    target: ShapeIR, parameter: Parameter, below: float
+) -> ConfigurationIR:
+    """Use a native nominal row as bookkeeping for one automatic cut switch."""
+    if not isinstance(target, ShapeIR) or not isinstance(parameter, Parameter):
+        raise invalid_configuration("Expected an applied cut and editable Parameter.")
+    declaration = parameter.ir
+    if not isinstance(declaration, ParameterIR) or not isinstance(
+        declaration.expression, LiteralIR
+    ):
+        raise invalid_configuration("Expected an editable input for suppression.")
+    return ConfigurationIR(
+        "Default",
+        (declaration, target),
+        (("Default", (declaration.expression.value, False)),),
+        switches=(SuppressionSwitchIR(target, declaration, below),),
     )

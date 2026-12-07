@@ -6,8 +6,9 @@ specifications:
       Use native sheet.manage_rules and sheet.flange, with explicit rule
       and observed sketch identity. For a contour, bind the ordered observed
       curve IDs and resolve tangent arcs from the observed preceding line.
-      Validate the rule and exact new-body transition. Qualify standalone
-      single-sheet roots first; shared document rule ownership remains deferred.
+      Validate the rule and exact new-body transition. A component-owned
+      sheet uses the observed active definition. Separate physical rules
+      on document-name collisions without changing existing rules.
   - id: BKS-SC-SHEET-CONTINUATION
     realizes: [SPEC-SHEET-FOLD, SPEC-SHEET-EDGE-FLANGE]
     statement: >
@@ -29,3 +30,24 @@ specifications:
       not greater than diameter before execution. Require retained body
       inventory, no geometric effects, and one new flat-pattern field with
       exact feature identity and dimensions before recording the transition.
+  - id: BKS-SC-SHEET-CUT-PATTERN
+    realizes: [SPEC-SHEET-CUT-PATTERN]
+    statement: >
+      Reuse the direct native solid.extrude cut and exact observed feature
+      identity for one rectangular feature pattern, then sheet.fold on the
+      same linear receiver. Preserve the existing single-body response gates.
+      Reject unrelated Boolean, detached tool body and whole-body histories.
+  - id: BKS-SC-SHEET-COMPONENT
+    realizes: [SPEC-SHEET-COMPONENT]
+    statement: >
+      Native sheet creation shall bind its explicit rule and observed sketch
+      in the active component definition. Verify exact native body membership,
+      preserve independent document rules on collisions, and retain the same
+      body through cut, feature pattern, fold and linked occurrences.
+  - id: BKS-SC-SHEET-PHYSICAL-CUT
+    realizes: [SPEC-SHEET-PHYSICAL-CUT]
+    statement: >
+      Reuse the ordinary native solid.hole, solid.cylinder and solid.extrude
+      cut commands with the exact observed sheet target and existing feature
+      identity gates. Require one changed receiver and no created or removed
+      body; retain sheet rule, formed and flat geometry and parameter edits.

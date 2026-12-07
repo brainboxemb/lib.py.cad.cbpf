@@ -11,6 +11,7 @@ def render_reference(
     include_geometry: bool = True,
     section_heading: str | None = None,
     selected_geometry: list[dict[str, Any]] | None = None,
+    example_links: dict[str, str] | None = None,
 ) -> str:
     """Render the public CAD API from normalized contract data."""
     heading = "##" if section_heading else "#"
@@ -76,6 +77,8 @@ def render_reference(
             lines.extend(
                 [f"**{_text(example['name'])}**", "", _code(example["code"]), ""]
             )
+            if link := (example_links or {}).get(example.get("file", "")):
+                lines.extend([link, ""])
         lines.extend(["**Support**", "", "| Layer | Status |", "| --- | --- |"])
         for name, status in op["support"].items():
             lines.append(f"| {_text(name)} | {_text(status)} |")
@@ -100,9 +103,19 @@ def render_geometry(entry: dict[str, Any]) -> str:
     return "\n".join(_geometry_lines(entry))
 
 
-def render_cheatsheet(data: dict[str, Any], reference: str = "modeling.md") -> str:
-    """Render one compact row per operation, using the same category hierarchy."""
-    lines = ["# Modeling cheatsheet", "", *_provenance(data)]
+def render_cheatsheet(
+    data: dict[str, Any],
+    reference: str = "modeling.md",
+    *,
+    compact_destinations: dict[str, str] | None = None,
+) -> str:
+    """Render syntax rows; current Pages link to examples in the detailed API."""
+    heading = (
+        "## Syntax {#modeling-cheatsheet}"
+        if compact_destinations is not None
+        else "# Modeling cheatsheet"
+    )
+    lines = [heading, "", *_provenance(data)]
     current = None
     for op in data["operations"]:
         category = " / ".join(c["title"] for c in op["categories"])
@@ -120,20 +133,36 @@ def render_cheatsheet(data: dict[str, Any], reference: str = "modeling.md") -> s
         syntax = op["syntax"].replace("\n", " / ").replace("|", r"\|")
         if not re.fullmatch(r"[a-zA-Z0-9_.,=+&|/()* \\'\"-]+", syntax):
             raise ValueError(f"Invalid operation syntax: {op['id']}")
+        target = (
+            compact_destinations[op["id"]]
+            if compact_destinations is not None
+            else f"#{operation_anchor(op['id'])}"
+        )
         lines.append(
-            f"| [{_text(op['name'])}]({reference}#{operation_anchor(op['id'])}) | "
+            f"| [{_text(op['name'])}]({reference}{target}) | "
             f"`{syntax}` | {_text(op.get('summary', op['description']))} |"
         )
     if data.get("geometry_types"):
         lines.extend(["", "## Geometry", "", "| Type | Usage |", "| --- | --- |"])
         for entry in data["geometry_types"]:
             name = entry["name"]
-            link = f"{reference}#geometry-{name.lower()}"
+            anchor = f"geometry-{name.lower()}"
+            target = (
+                compact_destinations[anchor]
+                if compact_destinations is not None
+                else f"#{anchor}"
+            )
+            link = f"{reference}{target}"
             syntax = entry.get("constructor", name)
             if entry.get("values"):
                 syntax = f"{name}.{entry['values'][0]['name']}"
             lines.append(f"| [{name}]({link}) | `{syntax}` |")
     lines.extend(["", "## Examples", ""])
+    if compact_destinations is not None:
+        lines.append(
+            "Open an operation in the API Reference for its complete examples."
+        )
+        return "\n".join(lines)
     for op in data["operations"]:
         if op.get("usage"):
             usage = op["usage"][0]

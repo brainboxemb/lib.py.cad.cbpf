@@ -158,6 +158,8 @@ def _verify_frozen_maintenance(
         ".github/merge-policy/test_merge.py",
         ".github/workflows/module-checks.yml",
         ".github/workflows/pages.yml",
+        ".github/workflows/history.yml",
+        ".github/workflows/history-validation.yml",
         ".github/workflows/agent-docs.yml",
         ".github/workflows/developer-workflow-pilot.yml",
         ".github/workflows/native-reproduction-pilot.yml",
@@ -170,6 +172,7 @@ def _verify_frozen_maintenance(
         ".github/workflows/extended-models.yml",
         ".github/workflows/maintenance.yml",
         ".github/workflows/pr-output.yml",
+        ".github/workflows/pr-claim-change.yml",
     }
     rejected = [
         path

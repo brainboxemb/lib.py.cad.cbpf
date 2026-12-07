@@ -1,7 +1,11 @@
 """Render neutral expressions only at the SolidCraft translation boundary."""
 
-from cbpf.backend.solidcraft.commands.parameters import AddParameterCommand
+from cbpf.backend.solidcraft.commands.parameters import (
+    AddParameterCommand,
+    ChangeParametersCommand,
+)
 from cbpf.ir.parameter import DimensionedLiteralIR, ParameterIR, unit_role
+from cbpf.ir.parameter_edits import ParameterEditIR
 from cbpf.ir.parameter_units import function_units, operand_units
 from cbpf.ir.scalar import (
     BinaryIR,
@@ -36,6 +40,24 @@ def translate_parameters(
             AddParameterCommand(item.name, expression, unit, item.evaluate())
         )
     return tuple(commands)
+
+
+def translate_parameter_edit(
+    edit: ParameterEditIR, parameters: tuple[ParameterIR, ...]
+) -> ChangeParametersCommand:
+    """Preserve native input identity and the declared unit of a numeric edit."""
+    units = {parameter.name: parameter.unit or "" for parameter in parameters}
+    return ChangeParametersCommand(
+        tuple(
+            (
+                name,
+                f"{_number(value.value)} {units[name]}".rstrip()
+                if isinstance(value, LiteralIR)
+                else _expression(value, unit_role(units[name])),
+            )
+            for name, value in edit.changes
+        )
+    )
 
 
 def native_scalar(value: float | ScalarIR, unit: str = "mm") -> float | str:

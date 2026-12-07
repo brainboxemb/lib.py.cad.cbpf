@@ -5,12 +5,14 @@ receiver: sketch
 summary: Create native sheet material from one closed blank.
 description: |
   Create a sheet body with its explicit native sheet rule, not an ordinary
-  solid extrusion. The first parity slice requires a completed standalone
-  unrotated and unshifted XY Sketch with one closed profile, no patterns,
-  and one standalone sheet root. Thickness and bend radius are positive
+  solid extrusion. Use a completed unrotated and unshifted XY Sketch
+  with one closed profile and no patterns, as a standalone sheet root
+  or the sole local sheet root of a component. Thickness and bend radius are positive
   lengths; K-factor is a unitless ratio strictly between zero and one.
   Rule dimensions preserve editable parameters. Fold and other continuation
-  features are separate capabilities.
+  features are separate capabilities. Standard Hole and CounterboreHole
+  operations and direct finite sketch and cylinder cuts can be applied
+  in the qualified linear sheet history; the native sheet is retained.
 usage:
   - description: Create a rectangular sheet blank.
     code: |

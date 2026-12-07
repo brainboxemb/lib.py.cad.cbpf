@@ -23,6 +23,8 @@ def test_compare_reports_specific_debt_links_and_clause_changes(tmp_path: Path) 
     assert result["review_related_verifications"] == ["VER-A"]
     assert result["resolved_baseline_debt"] == ["VER-B"]
     assert result["new_unmapped"] == ["VER-E"]
+    assert result["changed_remaining_baseline_debt"] == []
+    assert result["mapped_without_passing_cases"] == ["VER-B", "VER-F"]
     assert result["lost_mapping"] == ["VER-C"]
     assert result["removed_test_ids"] == ["TEST-C"]
     assert result["removed_links"] == [
@@ -37,6 +39,55 @@ def test_compare_reports_specific_debt_links_and_clause_changes(tmp_path: Path) 
     assert result["nonpassing_cases"] == [
         {"test_id": "TEST-F", "nodeid": "test_F", "status": "omitted"}
     ]
+
+
+def test_mapped_verification_has_passing_evidence_from_any_link(tmp_path: Path) -> None:
+    baseline, candidate = _pair(tmp_path)
+    path = candidate / "tests/verification.json"
+    data = json.loads(path.read_text())
+    data["tests"].extend([_test("B-PASS", ["B"]), _test("A-OMIT", ["A"], "omitted")])
+    path.write_text(json.dumps(data))
+    result = compare_verification(baseline, candidate, SHA)
+    assert result["mapped_without_passing_cases"] == ["VER-F"]
+    assert result["tests_without_passing_cases"] == [
+        "TEST-A-OMIT",
+        "TEST-B",
+        "TEST-F",
+    ]
+
+
+def test_changed_remaining_debt_reports_direct_and_linked_changes(
+    tmp_path: Path,
+) -> None:
+    baseline, candidate = _pair(tmp_path)
+    for folder in (baseline, candidate):
+        path = folder / "docs/specifications.json"
+        data = json.loads(path.read_text())
+        data["verifications"].extend(
+            [
+                {
+                    "id": "VER-G",
+                    "verifies": ["api.box"],
+                    "criteria": ["old" if folder == baseline else "new"],
+                },
+                {
+                    "id": "VER-H",
+                    "verifies": ["BKS-A"],
+                    "criteria": ["same"],
+                },
+                {
+                    "id": "VER-I",
+                    "verifies": ["api.box"],
+                    "criteria": ["same"],
+                    "source": str(folder / "verification.yml"),
+                },
+            ]
+        )
+        path.write_text(json.dumps(data))
+    result = compare_verification(baseline, candidate, SHA)
+    assert result["remaining_baseline_debt"] == ["VER-G", "VER-H", "VER-I"]
+    assert result["changed_remaining_baseline_debt"] == ["VER-G", "VER-H"]
+    assert "VER-I" not in result["changed_verifications"]
 
 
 def test_rename_keeps_semantic_test_identity(tmp_path: Path) -> None:
