@@ -36,7 +36,7 @@ def test_hinge_source(linked):
     assert joint.value == 60 and joint.limits == (0, 180) and not joint.flip
     assert dict(parent.anchors)["hinge_axis"].to_dict() == {
         "origin": [0, 33, 4],
-        "z": [1, 0, 0],
+        "z": [-1, 0, 0],
         "x": [0, 0, -1],
     }
     assert model.to_dict()["objects"][-1] == {
@@ -57,7 +57,7 @@ def test_hinge_source(linked):
     ("old", "new"),
     [
         ("value=60", "value=181"),
-        ("z=(1, 0, 0)", "z=(0, 0, 0)"),
+        ("z=(-1, 0, 0)", "z=(0, 0, 0)"),
         ('parent="hinge_axis"', 'parent="missing"'),
         ('kind="revolute"', 'kind="rigid"'),
         ("model = leaf_a + leaf_b", "model = leaf_b"),
@@ -89,7 +89,7 @@ def test_hinge_explicit_frames(linked):
     source = EXAMPLE.read_text()
     if linked:
         source = source.replace("HingeLeaf(name=", "HingeLeaf.instance(name=")
-    frame = "AnchorFrame(origin=(0, 33, 4), z=(1, 0, 0), x=(0, 0, -1))"
+    frame = "AnchorFrame(origin=(0, 33, 4), z=(-1, 0, 0), x=(0, 0, -1))"
     source = source.replace('parent="hinge_axis"', f"parent={frame}")
     source = source.replace('child="hinge_axis"', f"child={frame}")
     source = source.replace("limits=(0, 180)", "limits=None, flip=True")
@@ -100,7 +100,7 @@ def test_hinge_explicit_frames(linked):
     assert (
         joint.parent_anchor
         == joint.child_anchor
-        == AnchorFrame((0, 33, 4), (1, 0, 0), (0, 0, -1))
+        == AnchorFrame((0, 33, 4), (-1, 0, 0), (0, 0, -1))
     )
     assert joint.limits is None and joint.flip
     assert model.parameters == ()
@@ -113,7 +113,7 @@ def test_hinge_explicit_frames(linked):
         ("value=60", "value=float('inf')"),
         ("limits=(0, 180)", "limits=(180, 0)"),
         ("limits=(0, 180)", "limits=(0, float('nan'))"),
-        ("z=(1, 0, 0)", "z=(2, 0, 0)"),
+        ("z=(-1, 0, 0)", "z=(2, 0, 0)"),
         ("x=(0, 0, -1)", "x=(1, 0, 0)"),
         ("origin=(0, 33, 4)", "origin=(0, True, 4)"),
         ('name="Hinge"', 'name=" "'),

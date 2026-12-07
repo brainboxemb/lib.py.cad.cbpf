@@ -37,7 +37,7 @@ def test_hinge_source_to_stub(case, form, tmp_path):
         forge.set_import_paths([str(tmp_path)])
     elif form == "explicit":
         source = source_path.read_text()
-        frame = "AnchorFrame(origin=(0, 33, 4), z=(1, 0, 0), x=(0, 0, -1))"
+        frame = "AnchorFrame(origin=(0, 33, 4), z=(-1, 0, 0), x=(0, 0, -1))"
         source = source.replace('parent="hinge_axis"', f"parent={frame}")
         source = source.replace('child="hinge_axis"', f"child={frame}")
         source_path = tmp_path / "model.py"
@@ -45,7 +45,7 @@ def test_hinge_source_to_stub(case, form, tmp_path):
         for key in ("parent_anchor", "child_anchor"):
             expected["objects"][-1][key] = {
                 "origin": [0, 33, 4],
-                "z": [1, 0, 0],
+                "z": [-1, 0, 0],
                 "x": [0, 0, -1],
             }
     model = forge.load_file_model(source_path)

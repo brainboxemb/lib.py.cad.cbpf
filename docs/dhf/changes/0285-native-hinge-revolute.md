@@ -76,7 +76,7 @@ finite literal frames and angles, not unproven parametric frame updates.
    diameter-8, length-40 cylinder along +X at (0,33,4). One closed
    leaf volume 5576.40676623066 mm^3, bounds (0,0,0)..(40,37,8),
    independently proven in catalog #88. Actual hinge frame is origin
-   (0,33,4), z=(1,0,0), x=(0,0,-1). Verify two physical leaves and
+   (0,33,4), z=(-1,0,0), x=(0,0,-1): outward normal of the bottom rim. Verify two physical leaves and
    exact owner/endpoint identities; fixed A, moving B; native Hinge
    joint with 1 DOF and source non-flipped 60-degree pose.
    Drive 0, 60, 90, 180 and beyond limits (-1,181), verify actual
@@ -135,3 +135,28 @@ Source-only 47862187015: lint/format, mypy (292 files), architecture (6),
 34 new cheap Hinge cases passed (19 source, 6 source-to-stub, 9 binding).
 Native tests not collected in that run. Refresh exact accepted independent
 history policy from dev before focused native feedback. No changes to S121.
+
+## Native feedback and source-frame correction
+
+Focused run 47862677679 at 9497bd84 passed all cheap checks again but
+failed the first native transform comparison: source column 2 contains
++0.8660254037844386, actual -0.8660254037844386. Joint identity,
+60-degree value, 0..180 limits, grounding and one DOF passed. The linked
+case was not reached (fail-fast). Do not change the independent pose oracle.
+The original [Hinge Assembly.json](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/f1a9716cde10e0b494a48ee8704a5a76554b83b9/models/basic/hinge/reference/Hinge%20Assembly.json)
+specifies circle_center snaps on F4:bottom and F8:bottom with pick near
+x=1. The cylinder axis is +X, but the selected bottom rim normal is -X.
+The exact [SolidCraft 0.57.0 source](https://github.com/tangency-labs/solidcraft/blob/7e2995b7b28dc8bde00ff9159c191839a95634f6/crates/doc/src/joints_face.rs#L313-L366)
+defines ends as (start,-1), (end,+1) and Round.z = cylinder.axis * dir;
+[joints.rs](https://github.com/tangency-labs/solidcraft/blob/7e2995b7b28dc8bde00ff9159c191839a95634f6/crates/doc/src/joints.rs#L1875-L1885)
+uses that outward axis in the circle-center joint frame. Therefore correct
+the representative authoring and neutral test frames to -X, including
+independent stub expectations; keep source rotation/translation, angle,
+limits, clocking, backend lowering and geometry unchanged. The earlier
++X inference was a source-authoring error, not evidence of a backend defect.
+Add the original JSON as a pinned read-only reference in the native witness
+and assert the 60-degree source matrix directly. Carry this lesson into
+future topology-to-explicit-frame migrations: verify oriented face normals,
+not just the unsigned primitive axis. The downstream catalog example must
+also use the correct oriented frame when adopted, with original reference
+unchanged. Native verification pending.

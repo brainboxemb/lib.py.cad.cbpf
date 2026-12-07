@@ -4,6 +4,7 @@ import itertools
 import json
 import math
 from dataclasses import asdict
+from pathlib import Path
 
 import pytest
 
@@ -18,7 +19,7 @@ from cbpf.shared.geometry.anchor_frame import AnchorFrame
 @pytest.mark.parametrize("linked", [False, True])
 @pytest.mark.verifies("VER-OCCURRENCE-REVOLUTE-NATIVE", id="TEST-HINGE-NATIVE")
 def test_native_hinge_motion(linked, native_case, native_session, native_query):
-    """Given: Actual two fused Hinge leaves, local +X axis and source clocking.
+    """Given: Actual two fused Hinge leaves, bottom-rim outward -X axis and source clocking.
     When: Execute neutral IR, drive limits and intermediate angles, save/reopen.
     Then: Preserve source transforms, exact identities, volume and native motion.
     """
@@ -107,7 +108,7 @@ def _leaf(name):
         "HingeLeaf",
         (ShapeIR(BooleanIR(plate, knuckle)),),
         occurrence_name=name,
-        anchors=(("hinge_axis", AnchorFrame((0, 33, 4), (1, 0, 0), (0, 0, -1))),),
+        anchors=(("hinge_axis", AnchorFrame((0, 33, 4), (-1, 0, 0), (0, 0, -1))),),
     )
 
 
@@ -162,6 +163,16 @@ def _verify(backend, query, a, b, identity, angle):
     )
     for actual, expected in zip(occurrences[b]["transform"], matrix, strict=True):
         assert actual == pytest.approx(expected, abs=1e-7)
+    if angle == 60:
+        source_path = (
+            Path(__file__).resolve().parents[4]
+            / "examples/hinge/reference/hinge-assembly.json"
+        )
+        source = json.loads(source_path.read_text())
+        for actual, expected in zip(
+            occurrences[b]["transform"], source["occurrences"][1]["transform"], strict=True
+        ):
+            assert actual == pytest.approx(expected, abs=1e-7)
     for side in ("a", "b"):
         assert joint[side]["frame"]["origin"] == pytest.approx((0, 33, 4), abs=1e-7)
 
