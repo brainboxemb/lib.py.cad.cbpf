@@ -382,3 +382,15 @@ midpoint. Source feedback before another native qualification.
   observations with the unit tests rather than keeping two handwritten
   topology witnesses. The native tests retain full independent
   geometric and saved-history evidence; this regression is not geometry.
+
+- 47891506894: formatting-only rejection (three wrapping hunks in the two
+  shared replay test files), corrected in 3ba39ba. 47891887541 then passed
+  source qualification: 1574 unit and 148 integration cases, including
+  fixed and semantic actual catalog source replay. Both variants verify
+  exact command requests; only semantic requests perform the three
+  receiver-specific pairs of topology reads. No native CAD needed for
+  this regression. The last selected native run 47890636816 passed
+  112 native cases (424 deselected), including bracket and owner evidence.
+- Request complete active-step native regression for the cardinal slice,
+  not final acceptance. The named-selection public contract remains an
+  explicit maintainer decision; the PR must remain draft pending resolution.
