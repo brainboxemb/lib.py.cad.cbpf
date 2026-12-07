@@ -13,5 +13,7 @@ view switching or STEP-specific workaround.
 
 Change 0297 records comparative OCCT measurements and the native silhouette
 API discovery. Local OCCT results are not SolidCraft qualification. Start with
-cheap authoring and command validation; native witness and targeted timing follow
-after source qualification. S123 is not accepted.
+cheap authoring and command validation. Source-only run 47908702909 passed:
+1592 unit, 149 integration, architecture, API contracts and docs. Request the
+single native witness; comparative SolidCraft plate timing remains outstanding.
+S123 is not accepted.
