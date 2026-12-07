@@ -151,7 +151,7 @@ def compose_append(
         ):
             raise ValueError(f"Migrated historical step tree differs: {name}")
 
-    updated = append_record(records, record)
+    updated = append_record(records, record, contiguous=lane == "dev")
     if updated is records:
         return _write_tree(repo, previous)
     step = record["step"].encode()

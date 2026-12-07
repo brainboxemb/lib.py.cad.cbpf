@@ -308,6 +308,7 @@ jobs:
       contents: read
     outputs:
       expected-refs: ${{ steps.render.outputs.expected-refs }}
+      scope: ${{ steps.render.outputs.scope }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -338,7 +339,12 @@ jobs:
           args=()
           if [[ -n "$DOC_SHA" ]]; then args=(--doc-sha "$DOC_SHA"); fi
           scope=()
-          if [[ "$CURRENT_ONLY" == true ]]; then scope=(--current-only); fi
+          render_scope=full
+          if [[ "$CURRENT_ONLY" == true ]]; then
+            scope=(--current-only)
+            render_scope=current
+          fi
+          echo "scope=$render_scope" >> "$GITHUB_OUTPUT"
           refs="$(python -m forge_dev_tools.pages.doc_compose --root . \
             --out build/projection --repository "$GITHUB_REPOSITORY" \
             --lane "$LANE" "${args[@]}" "${scope[@]}")"
@@ -377,12 +383,28 @@ jobs:
           PYTHONPATH: modules/pages/src
           LANE: ${{ inputs.lane }}
           EXPECTED_REFS: ${{ needs.render-lane.outputs.expected-refs }}
+          RENDER_SCOPE: ${{ needs.render-lane.outputs.scope }}
         shell: bash
         run: |
           set -euo pipefail
           test -n "$EXPECTED_REFS"
           scope=()
-          if [[ "$CURRENT_ONLY" == true ]]; then scope=(--current-only); fi
+          case "$RENDER_SCOPE" in
+            current)
+              [[ "$LANE" != test && "$CURRENT_ONLY" == true ]]
+              test ! -e "$RUNNER_TEMP/lane-site/history"
+              test ! -e "$RUNNER_TEMP/lane-site/steps"
+              scope=(--current-only)
+              ;;
+            full)
+              [[ "$CURRENT_ONLY" != true ]]
+              if [[ "$LANE" != test ]]; then
+                test -f "$RUNNER_TEMP/lane-site/history/index.html"
+                test -f "$RUNNER_TEMP/lane-site/steps/index.html"
+              fi
+              ;;
+            *) echo "::error::Missing or invalid render scope"; exit 1 ;;
+          esac
           python -m forge_dev_tools.pages.publish --repo . --site "$RUNNER_TEMP/lane-site" \
             --lane "$LANE" --expected-refs-json "$EXPECTED_REFS" "${scope[@]}"
       - name: Request Pages hosting refresh if enabled

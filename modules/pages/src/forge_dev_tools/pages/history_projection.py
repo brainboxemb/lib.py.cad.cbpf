@@ -93,7 +93,10 @@ def project_accepted_step(
 
 
 def append_record(
-    records: dict[str, dict[str, str]], record: dict[str, str]
+    records: dict[str, dict[str, str]],
+    record: dict[str, str],
+    *,
+    contiguous: bool = False,
 ) -> dict[str, dict[str, str]]:
     """Append an immutable overview row, or accept an identical retry."""
     step = record["step"]
@@ -114,4 +117,10 @@ def append_record(
         return records
     if records and step <= max(records):
         raise ValueError("History update must append a new accepted step")
+    if contiguous and records:
+        number = int(max(records)[4:]) + 1
+        while f"step{number:04d}" in PARKED_STEPS:
+            number += 1
+        if step != f"step{number:04d}":
+            raise ValueError("Development history has a missing accepted step")
     return {**records, step: dict(record)}

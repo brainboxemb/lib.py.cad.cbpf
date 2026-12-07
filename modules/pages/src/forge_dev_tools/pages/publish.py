@@ -23,6 +23,7 @@ from forge_dev_tools.pages.git_snapshot import (
 
 _INPUT_REFS = ("main", "dev", "build/main", "build/dev", "build/test")
 _HISTORY_ROUTES = {b"history", b"steps"}
+_HISTORY_INDEX = ".forge-history-records.json"
 
 
 def main() -> None:
@@ -89,6 +90,12 @@ def publish(
                 )
                 if _git(repo, "rev-parse", "FETCH_HEAD") != previous:
                     raise RuntimeError("Published Pages tip moved during fetch")
+                if any(
+                    _history_initialized(repo, previous, lane) for lane in ("main", "dev")
+                ):
+                    raise RuntimeError(
+                        "Independent history initialized; combined publication disabled"
+                    )
                 print(
                     f"Pages publication tip fetched in {perf_counter() - started:.3f}s",
                     flush=True,
@@ -196,6 +203,14 @@ def publish_lane(
                 continue
             raise
         previous = _tree_entries(repo, parent)
+        if (
+            not current_only
+            and lane != "test"
+            and _history_initialized(repo, parent, lane)
+        ):
+            raise RuntimeError(
+                "Independent history initialized; full-lane publication disabled"
+            )
         own = _owned_entries(previous, lane)
         history: dict[bytes, bytes] = {}
         if current_only:
@@ -286,6 +301,15 @@ def _write_tree(repo: Path, entries: dict[bytes, bytes]) -> str:
         .decode()
         .strip()
     )
+
+
+def _history_initialized(repo: Path, parent: str | None, lane: str) -> bool:
+    """Reject obsolete full publication once a history index has been installed."""
+    if parent is None:
+        return False
+    prefix = "dev/" if lane == "dev" else ""
+    route = f"{prefix}history/{_HISTORY_INDEX}"
+    return bool(_git(repo, "ls-tree", parent, "--", route))
 
 
 def _split_history(

@@ -30,7 +30,7 @@ def render_append(
     """Render a new step and overview only; historic pages are not Hugo inputs."""
     if lane not in {"main", "dev"} or build.exists() or build.is_symlink():
         raise ValueError("Invalid history append destination")
-    updated = append_record(records, record)
+    updated = append_record(records, record, contiguous=lane == "dev")
     if updated is records:
         return records
     step = record["step"]
@@ -70,6 +70,12 @@ def _overview(content: Path, lane: str, records: dict[str, dict[str, str]]) -> N
         "| Step | Scope | Qualification | Passed | Failed/errors | Skipped |",
         "| --- | --- | --- | ---: | ---: | ---: |",
     ]
+    if lane == "main":
+        lines[4:4] = [
+            "New entries link to immutable development acceptance evidence "
+            "for milestones qualified and promoted to stable.",
+            "",
+        ]
     parked = {step for step in PARKED_STEPS if records and step <= max(records)}
     for step in sorted(set(records) | parked, reverse=True):
         if not _STEP.fullmatch(step):

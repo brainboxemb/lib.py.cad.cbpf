@@ -442,3 +442,21 @@ def test_current_only_retries_after_concurrent_history_update(
             _git(origin, "show", f"gh-pages:{prefix}{route}/step0114/index.html")
             == f"{route} step0114"
         )
+
+
+@pytest.mark.parametrize("lane", ["main", "dev"])
+def test_initialized_history_rejects_obsolete_full_publisher(
+    tmp_path, lane_repository, lane
+):
+    origin, repo, refs = lane_repository
+    full = _lane_output(tmp_path, "full")
+    _history_output(full)
+    (full / "history/.forge-history-records.json").write_text("{}")
+    expected = _lane_refs(refs, lane)
+    assert publish_lane(repo, full, lane, expected)
+    before = _git(origin, "rev-parse", "gh-pages")
+    with pytest.raises(RuntimeError, match="full-lane publication disabled"):
+        publish_lane(repo, full, lane, expected)
+    assert _git(origin, "rev-parse", "gh-pages") == before
+    current = _lane_output(tmp_path, "current")
+    assert publish_lane(repo, current, lane, expected, current_only=True)
