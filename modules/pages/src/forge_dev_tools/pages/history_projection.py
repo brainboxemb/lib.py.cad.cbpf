@@ -1,6 +1,7 @@
 """Project one accepted archive step without revisiting historical snapshots."""
 
 import json
+import os
 import re
 import shutil
 import subprocess
@@ -37,7 +38,7 @@ def project_accepted_step(
     validate_accepted_step(reader, repo, step, snapshot, source, evidence)
     # Read the selected step only. Previous history is neither read nor rendered.
     files = set(reader.files(source))
-    artifacts = {path for path in reader.files(evidence) if path.startswith(f"{step}/")}
+    artifacts = set(_step_blobs(repo, evidence, step))
     output.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(
         prefix=".history-step-", dir=output.parent
@@ -61,6 +62,80 @@ def project_accepted_step(
             raise ValueError("History step destination appeared during projection")
         shutil.move(str(staged), str(output))
     return record
+
+
+def _step_blobs(repo: Path, evidence: str, step: str) -> dict[str, str]:
+    if not _STEP.fullmatch(step) or not _SHA.fullmatch(evidence):
+        raise ValueError("Invalid history evidence selection")
+    raw = subprocess.check_output(
+        ["git", "ls-tree", "-r", "-z", evidence, "--", step], cwd=repo
+    )
+    blobs = {}
+    for entry in raw.split(b"\0"):
+        if not entry:
+            continue
+        header, name = entry.split(b"\t", 1)
+        mode, kind, sha = header.decode().split()
+        path = name.decode("utf-8")
+        if (
+            mode != "100644"
+            or kind != "blob"
+            or not _SHA.fullmatch(sha)
+            or not path.startswith(step + "/")
+        ):
+            raise ValueError("Invalid selected evidence entry")
+        blobs[path] = sha
+    return blobs
+
+
+def prefetch_step_evidence(repo: Path, evidence: str, step: str) -> None:
+    """Batch-fetch only missing selected-step text, not the historic build corpus."""
+    blobs = _step_blobs(repo, evidence, step)
+    identities = sorted(
+        {
+            sha
+            for path, sha in blobs.items()
+            if Path(path).suffix.lower() in {".json", ".md", ".xml"}
+        }
+    )
+    if not identities:
+        raise ValueError("Selected step has no documentation evidence")
+    requested = "\n".join(identities) + "\n"
+    results = subprocess.check_output(
+        ["git", "cat-file", "--batch-check=%(objectname) %(objecttype)"],
+        cwd=repo,
+        input=requested,
+        text=True,
+        env={**os.environ, "GIT_NO_LAZY_FETCH": "1"},
+    )
+    missing = []
+    for line in results.splitlines():
+        sha, kind = line.split()
+        if sha not in identities or kind not in {"blob", "missing"}:
+            raise ValueError("Invalid selected evidence blob identity")
+        if kind == "missing":
+            missing.append(sha)
+    if missing:
+        subprocess.run(
+            [
+                "git",
+                "fetch",
+                "--stdin",
+                "--no-tags",
+                "--no-write-fetch-head",
+                "--filter=blob:none",
+                "origin",
+            ],
+            cwd=repo,
+            input="\n".join(missing) + "\n",
+            text=True,
+            check=True,
+        )
+    print(
+        f"{step}: selected {len(identities)} unique text blobs; "
+        f"fetched {len(missing)} missing blobs in one batch.",
+        flush=True,
+    )
 
 
 def validate_accepted_step(

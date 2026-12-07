@@ -1,6 +1,7 @@
 """Exercise standalone history orchestration against a real Git origin."""
 
 import json
+import os
 import subprocess
 from pathlib import Path
 
@@ -62,6 +63,9 @@ def history_origin(tmp_path):
     _git(repo, "remote", "add", "origin", origin.as_uri())
     _git(repo, "push", "origin", "HEAD:main", "HEAD:dev")
     _git(repo, "switch", "--orphan", "dev-evidence")
+    _commit(repo, "step0113/prior.json", '{"old": "unique prior evidence"}')
+    _commit(repo, "step0114/docs/current.json", '{"new": "selected text"}')
+    _commit(repo, "step0114/examples/preview.png", "unique binary placeholder")
     evidence = _commit(repo, "step0114/manifest.json", _manifest(source, "dev"))
     _git(repo, "push", "origin", "HEAD:build/dev")
     _git(repo, "switch", "--orphan", "main-evidence")
@@ -177,3 +181,30 @@ def test_stable_visibility_requires_exact_primary_qualification(history_origin):
     _git(origin, "update-ref", "refs/heads/build/main", identity[2])
     with pytest.raises(ValueError, match="not fully qualified"):
         history_update.stable_visibility(checkout, "step0114")
+
+
+def test_history_fetch_excludes_previous_evidence_and_unread_binary(history_origin):
+    origin, checkout, identity, _ = history_origin
+    _, _, evidence = history_update.resolve_accepted(checkout, "step0114")
+    assert evidence == identity[2]
+
+    def available(path):
+        oid = _git(origin, "rev-parse", f"{evidence}:{path}")
+        return (
+            subprocess.run(
+                ["git", "cat-file", "-e", oid],
+                cwd=checkout,
+                env={**os.environ, "GIT_NO_LAZY_FETCH": "1"},
+                capture_output=True,
+                check=False,
+            ).returncode
+            == 0
+        )
+
+    assert not available("step0113/prior.json")
+    assert not available("step0114/docs/current.json")
+    assert not available("step0114/examples/preview.png")
+    history_update.prefetch_step_evidence(checkout, evidence, "step0114")
+    assert available("step0114/docs/current.json")
+    assert not available("step0113/prior.json")
+    assert not available("step0114/examples/preview.png")

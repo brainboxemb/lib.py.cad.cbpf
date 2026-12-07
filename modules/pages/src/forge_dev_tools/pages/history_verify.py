@@ -3,16 +3,22 @@
 import argparse
 import subprocess
 from pathlib import Path
+from time import perf_counter
 
 from forge_dev_tools.archive import PARKED_STEPS
 from forge_dev_tools.pages.git_snapshot import fetch_tips, remote_refs, stage
 from forge_dev_tools.pages.history_bootstrap import bootstrap_index
+from forge_dev_tools.pages.history_projection import (
+    prefetch_step_evidence,
+    project_accepted_step,
+)
 from forge_dev_tools.pages.history_publish import (
     compose_append,
     history_identity,
     read_history_records,
 )
 from forge_dev_tools.pages.history_render import render_append
+from forge_dev_tools.pages.history_update import resolve_accepted
 from forge_dev_tools.pages.publish import _tree_entries
 
 _TARGET = "refs/heads/gh-pages"
@@ -90,6 +96,61 @@ def verify_published_history(repo: Path, site: Path, scratch: Path, lane: str) -
     )
 
 
+def verify_accepted_history(
+    repo: Path, site: Path, scratch: Path, repository: str, step: str
+) -> None:
+    """Project and render a real archived milestone with its exact evidence."""
+    if scratch.exists():
+        raise ValueError("Invalid history validation destination")
+    started = perf_counter()
+    snapshot, source, evidence = resolve_accepted(repo, step)
+    prefetch_step_evidence(repo, evidence, step)
+    fetched = perf_counter()
+    projection = scratch / "projection"
+    record = project_accepted_step(
+        repo, repository, step, snapshot, source, evidence, projection
+    )
+    generated = perf_counter()
+    if record["row"].split(" | ")[1] != "passed":
+        raise ValueError("Archived step is not rendered as accepted")
+    observed = remote_refs(repo, (_TARGET,))
+    parent = observed[_TARGET]
+    if parent is None:
+        raise RuntimeError("Published history unavailable")
+    fetch_tips(repo, observed)
+    bootstrap = bootstrap_index(repo, parent, "dev")
+    records = {
+        name: row
+        for name, row in read_history_records(repo, bootstrap, "dev").items()
+        if name < step
+    }
+    build = scratch / "render"
+    render_started = perf_counter()
+    render_append(site, projection, build, "dev", records, record)
+    elapsed = perf_counter() - render_started
+    folder = build / "public/history" / step
+    page = (folder / "index.html").read_text(encoding="utf-8")
+    if (
+        source not in page
+        or evidence not in page
+        or "Qualification checks" not in page
+        or "Test results" not in page
+        or not (folder / "api/index.html").is_file()
+        or not (folder / "cheatsheet/index.html").is_file()
+    ):
+        raise ValueError("Real archived source/evidence output is incomplete")
+    if (build / "public/history" / max(records)).exists():
+        raise ValueError("Previous step was rendered again")
+    count = sum(1 for _ in folder.rglob("index.html"))
+    print(
+        f"{step}: accepted archive {snapshot}, source {source}, evidence {evidence}; "
+        f"{count} HTML pages, {record['row']}; "
+        f"input {fetched - started:.2f}s, generation {generated - fetched:.2f}s, "
+        f"render {elapsed:.2f}s; no publication performed.",
+        flush=True,
+    )
+
+
 def main() -> None:
     """Run the read-only migration and append qualification."""
     parser = argparse.ArgumentParser(description=__doc__)
@@ -97,10 +158,23 @@ def main() -> None:
     parser.add_argument("--site", type=Path, default=Path("site"))
     parser.add_argument("--scratch", type=Path, required=True)
     parser.add_argument("--lane", choices=("main", "dev"), required=True)
+    parser.add_argument("--accepted-step")
+    parser.add_argument("--repository")
     args = parser.parse_args()
-    verify_published_history(
-        args.root.resolve(), args.site.resolve(), args.scratch.resolve(), args.lane
-    )
+    if args.accepted_step:
+        if args.lane != "dev" or not args.repository:
+            parser.error("Accepted archive validation requires dev and repository")
+        verify_accepted_history(
+            args.root.resolve(),
+            args.site.resolve(),
+            args.scratch.resolve(),
+            args.repository,
+            args.accepted_step,
+        )
+    else:
+        verify_published_history(
+            args.root.resolve(), args.site.resolve(), args.scratch.resolve(), args.lane
+        )
 
 
 def _git(repo: Path, *args: str) -> str:

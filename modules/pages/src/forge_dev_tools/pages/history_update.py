@@ -13,6 +13,7 @@ from forge_dev_tools.pages.git_snapshot import fetch_tips, push_snapshots, remot
 from forge_dev_tools.pages.git_source import GitSource
 from forge_dev_tools.pages.history_bootstrap import bootstrap_index
 from forge_dev_tools.pages.history_projection import (
+    prefetch_step_evidence,
     project_accepted_step,
     validate_accepted_step,
 )
@@ -78,9 +79,20 @@ def resolve_accepted(repo: Path, step: str) -> tuple[str, str, str]:
     if match is None:
         raise ValueError("Snapshot does not bind accepted source and evidence")
     source, evidence = match.groups()
-    missing = [sha for sha in (source, evidence) if reader.revision(sha) != sha]
-    if missing:
-        _git(repo, "fetch", "--depth=1", "--no-tags", "origin", *missing)
+    if reader.revision(source) != source:
+        _git(repo, "fetch", "--depth=1", "--no-tags", "origin", source)
+    if reader.revision(evidence) != evidence:
+        # The evidence commit contains all previous steps. Fetch tree metadata
+        # first; the producer subsequently batches only selected-step text.
+        _git(
+            repo,
+            "fetch",
+            "--depth=1",
+            "--no-tags",
+            "--filter=blob:none",
+            "origin",
+            evidence,
+        )
     if any(reader.revision(sha) != sha for sha in (source, evidence)):
         raise ValueError("Accepted source or evidence is unavailable")
     validate_accepted_step(reader, repo, step, snapshot, source, evidence)
@@ -154,6 +166,7 @@ def prepare_update(
             raise ValueError("Existing history identity differs")
     else:
         projection = bundle / "projection"
+        prefetch_step_evidence(repo, evidence, step)
         record = project_accepted_step(
             repo, repository, step, snapshot, source, evidence, projection
         )

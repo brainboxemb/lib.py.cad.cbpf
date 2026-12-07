@@ -50,3 +50,8 @@ jobs:
             python -m forge_dev_tools.pages.history_verify --root . --site site \
               --scratch "build/history-proof/$lane" --lane "$lane"
           done
+      - name: Verify real accepted S113 projection and render
+        run: |
+          python -m forge_dev_tools.pages.history_verify --root . --site site \
+            --scratch build/history-proof/accepted --lane dev \
+            --repository "$GITHUB_REPOSITORY" --accepted-step step0113
