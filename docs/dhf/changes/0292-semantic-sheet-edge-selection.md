@@ -434,3 +434,8 @@ extension. Path-flange persistent selection remains outside this claim.
   on overlapping components, using the same analytic volume and exact
   saved maker ownership checks. Preserve the existing both-cap solid
   contract with a cheap single-extent plan test.
+
+- 47895159060: source qualification at cd7eef1 passed lint, format, typing,
+  architecture, active API, 1582 unit and 148 integration tests. Request
+  the focused native sheet-metal collection with the new named bracket,
+  both source skins and overlapping owner cases. No acceptance claim yet.
