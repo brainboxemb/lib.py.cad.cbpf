@@ -8,12 +8,20 @@ from pathlib import Path
 import pytest
 
 from forge_dev_tools.pages.git_source import GitSource
-from forge_dev_tools.pages.prepare_checkout import prepare_checkout
+from forge_dev_tools.pages.prepare_checkout import archive_index_path, prepare_checkout
 from forge_dev_tools.pages.publish import publish
 
 
-def test_exact_refs_and_historical_sources(tmp_path: Path) -> None:
-    repo, checkout, qualified, snapshot, unrelated = _repositories(tmp_path)
+@pytest.mark.parametrize(
+    "index_path",
+    [
+        "docs/history/snapshots.json",
+        "docs/dhf/history/snapshots.json",
+        "modules/archive/data/legacy-snapshots.json",
+    ],
+)
+def test_exact_refs_and_historical_sources(tmp_path: Path, index_path: str) -> None:
+    repo, checkout, qualified, snapshot, unrelated = _repositories(tmp_path, index_path)
     head = _git(checkout, "rev-parse", "HEAD")
     prepare_checkout(checkout)
     reader = GitSource(checkout)
@@ -85,7 +93,9 @@ def test_publish_from_shallow_checkout_preserves_history(tmp_path: Path) -> None
     assert _git(remote, "show", "gh-pages:dev/index.html") == "updated"
 
 
-def _repositories(tmp_path: Path) -> tuple[Path, Path, str, str, str]:
+def _repositories(
+    tmp_path: Path, index_path: str = "docs/dhf/history/snapshots.json"
+) -> tuple[Path, Path, str, str, str]:
     repo = tmp_path / "source"
     repo.mkdir()
     _git(repo, "init", "-q", "-b", "main")
@@ -97,7 +107,7 @@ def _repositories(tmp_path: Path) -> tuple[Path, Path, str, str, str]:
     _commit(repo, "step.txt", "step0002")
     _commit(
         repo,
-        "docs/dhf/history/snapshots.json",
+        index_path,
         json.dumps({"steps": {"step0001": {"commit": snapshot}}}),
     )
     _git(repo, "branch", "dev")
@@ -215,3 +225,41 @@ def test_current_inputs_leave_old_and_binary_evidence_unfetched(tmp_path):
     assert reader.read(evidence, "step0002/current.json") == (
         '{"new": "selected current evidence"}'
     )
+
+
+def test_archive_index_path_rejects_mixed_indices() -> None:
+    assert archive_index_path(set()) is None
+    with pytest.raises(ValueError, match="Mixed historical archive indices"):
+        archive_index_path(
+            {
+                "docs/dhf/history/snapshots.json",
+                "modules/archive/data/legacy-snapshots.json",
+            }
+        )
+
+
+@pytest.mark.parametrize(
+    "index_path",
+    [
+        "docs/history/snapshots.json",
+        "docs/dhf/history/snapshots.json",
+        "modules/archive/data/legacy-snapshots.json",
+    ],
+)
+def test_current_inputs_resolve_only_selected_legacy_index_step(tmp_path, index_path):
+    repo, checkout, qualified, snapshot, _ = _repositories(tmp_path, index_path)
+    _git(repo, "checkout", "-q", "build/main")
+    _commit(
+        repo,
+        "step0001/manifest.json",
+        json.dumps({"source_sha": qualified, "result": "passed"}),
+    )
+    _git(repo, "push", "-q", "origin", "build/main")
+    # The legacy register binds the needed comparison source even without its tag.
+    _git(repo, "push", "-q", "origin", ":refs/tags/snapshot/step0001")
+    prepare_checkout(checkout, current_only=True)
+    reader = GitSource(checkout)
+    assert reader.revision(qualified) == qualified
+    assert reader.revision(snapshot) == snapshot
+    assert reader.revision("refs/tags/snapshot/step0001") is None
+    assert reader.revision("refs/remotes/origin/gh-pages") is None

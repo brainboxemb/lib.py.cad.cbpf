@@ -11,7 +11,11 @@ from forge_dev_tools.pages.evidence_fetch import prefetch_evidence_text
 from forge_dev_tools.pages.git_source import GitSource
 
 _BRANCHES = ("main", "dev", "build/main", "build/dev", "build/test", "gh-pages")
-_INDICES = ("docs/history/snapshots.json", "docs/dhf/history/snapshots.json")
+_INDICES = (
+    "modules/archive/data/legacy-snapshots.json",
+    "docs/history/snapshots.json",
+    "docs/dhf/history/snapshots.json",
+)
 _SHA = re.compile(r"[0-9a-f]{40}")
 _MANIFEST = re.compile(r"step[0-9]{4}/manifest\.json")
 
@@ -125,6 +129,14 @@ def _advertised_refs(
     return refs
 
 
+def archive_index_path(files: set[str]) -> str | None:
+    """Resolve the single archive register in an exact Git source inventory."""
+    paths = files.intersection(_INDICES)
+    if len(paths) > 1:
+        raise ValueError("Mixed historical archive indices")
+    return next(iter(paths), None)
+
+
 def _required_sources(
     reader: GitSource, *, lanes: tuple[str, ...] = ("main", "dev")
 ) -> set[str]:
@@ -133,11 +145,11 @@ def _required_sources(
         source = reader.revision(f"refs/remotes/origin/{lane}")
         if source is not None:
             files = set(reader.files(source))
-            for path in _INDICES:
-                if path in files:
-                    data = json.loads(reader.read(source, path))
-                    for row in data["steps"].values():
-                        required.add(_source_sha(row["commit"]))
+            path = archive_index_path(files)
+            if path is not None:
+                data = json.loads(reader.read(source, path))
+                for row in data["steps"].values():
+                    required.add(_source_sha(row["commit"]))
         evidence = reader.revision(f"refs/remotes/origin/build/{lane}")
         if evidence is not None:
             for path in reader.files(evidence):
@@ -184,12 +196,14 @@ def _current_sources(reader: GitSource, repo: Path, lanes: tuple[str, ...]) -> s
             active = reader.read(source, "step.txt").strip()
             if step >= active or reader.tree(source, step):
                 break
-            for index in _INDICES:
-                if index in files:
-                    data = json.loads(reader.read(source, index))
-                    if row := data["steps"].get(step):
-                        required.add(_source_sha(row["commit"]))
-                        break
+            index = archive_index_path(files)
+            row = (
+                json.loads(reader.read(source, index))["steps"].get(step)
+                if index is not None
+                else None
+            )
+            if row:
+                required.add(_source_sha(row["commit"]))
             else:
                 # Legacy archives can lack an index row. Resolve only this tag.
                 tag = f"refs/tags/snapshot/{step}"
