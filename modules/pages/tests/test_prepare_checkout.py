@@ -1,6 +1,7 @@
 """Prove the Pages input fetch against an actual shallow Git checkout."""
 
 import json
+import os
 import subprocess
 from pathlib import Path
 
@@ -111,6 +112,7 @@ def _repositories(tmp_path: Path) -> tuple[Path, Path, str, str, str]:
     remote = tmp_path / "remote.git"
     _git(tmp_path, "clone", "-q", "--bare", str(repo), str(remote))
     _git(remote, "config", "uploadpack.allowReachableSHA1InWant", "true")
+    _git(remote, "config", "uploadpack.allowFilter", "true")
     _git(repo, "remote", "add", "origin", remote.as_uri())
     checkout = tmp_path / "checkout"
     _git(
@@ -171,3 +173,45 @@ def test_current_preview_fetches_only_latest_qualified_source(tmp_path: Path) ->
     assert reader.revision(snapshot) is None
     assert reader.revision("refs/tags/snapshot/step0001") is None
     assert reader.revision("refs/remotes/origin/gh-pages") is None
+
+
+def test_current_inputs_leave_old_and_binary_evidence_unfetched(tmp_path):
+    repo, checkout, qualified, _, _ = _repositories(tmp_path)
+    _git(repo, "checkout", "-q", "build/main")
+    _commit(repo, "step0001/prior.json", '{"old": "unique prior evidence"}')
+    _commit(repo, "step0002/current.json", '{"new": "selected current evidence"}')
+    _commit(repo, "step0002/preview.png", "unique current binary")
+    evidence = _commit(
+        repo,
+        "step0002/manifest.json",
+        json.dumps({"source_sha": qualified, "result": "passed"}),
+    )
+    _git(repo, "push", "-q", "origin", "build/main")
+    _git(repo, "checkout", "-qb", "build/dev", evidence)
+    dev = _commit(repo, "agent/index.md", "Current agent documentation")
+    _git(repo, "push", "-q", "origin", "build/dev")
+    prepare_checkout(checkout, current_only=True)
+    reader = GitSource(checkout)
+    assert reader.revision("refs/remotes/origin/build/main") == evidence
+    assert reader.revision("refs/remotes/origin/build/dev") == dev
+
+    def available(revision, path):
+        oid = _git(repo, "rev-parse", f"{revision}:{path}")
+        return (
+            subprocess.run(
+                ["git", "cat-file", "-e", oid],
+                cwd=checkout,
+                env={**os.environ, "GIT_NO_LAZY_FETCH": "1"},
+                capture_output=True,
+                check=False,
+            ).returncode
+            == 0
+        )
+
+    assert available(evidence, "step0002/current.json")
+    assert available(dev, "agent/index.md")
+    assert not available(evidence, "step0001/prior.json")
+    assert not available(evidence, "step0002/preview.png")
+    assert reader.read(evidence, "step0002/current.json") == (
+        '{"new": "selected current evidence"}'
+    )

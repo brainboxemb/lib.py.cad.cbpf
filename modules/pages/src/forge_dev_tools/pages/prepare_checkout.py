@@ -7,6 +7,7 @@ import subprocess
 import time
 from pathlib import Path
 
+from forge_dev_tools.pages.evidence_fetch import prefetch_evidence_text
 from forge_dev_tools.pages.git_source import GitSource
 
 _BRANCHES = ("main", "dev", "build/main", "build/dev", "build/test", "gh-pages")
@@ -50,7 +51,21 @@ def prepare_checkout(
         else ref
         for ref in refs
     }
-    _fetch(repo, [f"+{ref}:{destinations[ref]}" for ref in sorted(refs)])
+    if current_only:
+        # The stable/development build refs contain historical binaries and
+        # reports. Fetch their metadata, not their complete blob corpus.
+        builds = {"refs/heads/build/main", "refs/heads/build/dev"}
+        _fetch(
+            repo,
+            [f"+{ref}:{destinations[ref]}" for ref in sorted(refs.keys() - builds)],
+        )
+        _fetch(
+            repo,
+            [f"+{ref}:{destinations[ref]}" for ref in sorted(refs.keys() & builds)],
+            partial=True,
+        )
+    else:
+        _fetch(repo, [f"+{ref}:{destinations[ref]}" for ref in sorted(refs)])
     for ref, sha in refs.items():
         if _git(repo, "rev-parse", destinations[ref]) != sha:
             raise RuntimeError(f"Pages input moved during fetch: {ref}")
@@ -142,6 +157,8 @@ def _current_sources(reader: GitSource, repo: Path, lanes: tuple[str, ...]) -> s
         evidence = reader.revision(f"refs/remotes/origin/build/{lane}")
         if source is None or evidence is None:
             continue
+        if lane == "dev":
+            prefetch_evidence_text(repo, evidence, "agent", required=False)
         manifests = sorted(
             (path for path in reader.files(evidence) if _MANIFEST.fullmatch(path)),
             reverse=True,
@@ -160,6 +177,7 @@ def _current_sources(reader: GitSource, repo: Path, lanes: tuple[str, ...]) -> s
             if isinstance(sha, str) and _SHA.fullmatch(sha):
                 required.add(sha)
             step = path.split("/")[0]
+            prefetch_evidence_text(repo, evidence, step)
             files = set(reader.files(source))
             if "step.txt" not in files:
                 break
@@ -210,10 +228,16 @@ def _optional_candidate(reader: GitSource, repo: Path) -> None:
             )
 
 
-def _fetch(repo: Path, refspecs: list[str]) -> None:
+def _fetch(repo: Path, refspecs: list[str], *, partial: bool = False) -> None:
     if refspecs:
         _git(
-            repo, "fetch", "--depth=1", "--no-tags", "--no-filter", "origin", *refspecs
+            repo,
+            "fetch",
+            "--depth=1",
+            "--no-tags",
+            "--filter=blob:none" if partial else "--no-filter",
+            "origin",
+            *refspecs,
         )
 
 
