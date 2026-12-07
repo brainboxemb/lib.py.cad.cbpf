@@ -1,0 +1,426 @@
+{
+  "execution_id": "2f9602af-c7d8-42ed-a8ee-55a808c4fa15",
+  "backend": "solidcraft",
+  "created_bodies": [
+    "Default",
+    "Metal",
+    "Wood",
+    "Colored",
+    "IndependentBody"
+  ],
+  "simulated": false,
+  "created_sketches": [],
+  "created_features": [],
+  "created_components": [
+    {
+      "component": 7,
+      "occurrence": 8,
+      "name": "Child",
+      "bodies": [
+        "Wood"
+      ],
+      "grounded": false,
+      "parent": 3,
+      "occurrence_name": null
+    },
+    {
+      "component": 3,
+      "occurrence": 4,
+      "name": "Bracket",
+      "bodies": [
+        "Default",
+        "Metal",
+        "Colored"
+      ],
+      "grounded": false,
+      "parent": 1,
+      "occurrence_name": null
+    },
+    {
+      "component": 11,
+      "occurrence": 12,
+      "name": "Independent",
+      "bodies": [
+        "IndependentBody"
+      ],
+      "grounded": false,
+      "parent": 1,
+      "occurrence_name": null
+    },
+    {
+      "component": 1,
+      "occurrence": 2,
+      "name": "Assembly",
+      "bodies": [],
+      "grounded": true,
+      "parent": 0,
+      "occurrence_name": null
+    }
+  ],
+  "created_occurrences": [
+    {
+      "component": 3,
+      "occurrence": 14,
+      "source": 4,
+      "parent": 1,
+      "name": "Linked"
+    }
+  ],
+  "placements": [
+    {
+      "occurrence": 14,
+      "transform": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          100.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    }
+  ],
+  "status": "passed",
+  "commands": [
+    {
+      "command": "material.list",
+      "params": {}
+    },
+    {
+      "command": "material.list",
+      "params": {}
+    },
+    {
+      "command": "material.list",
+      "params": {}
+    },
+    {
+      "command": "material.list",
+      "params": {}
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "height_mm",
+        "expression": 5.0,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "component.create",
+      "params": {
+        "name": "Assembly",
+        "parent": 0,
+        "activate": true
+      }
+    },
+    {
+      "command": "component.create",
+      "params": {
+        "name": "Bracket",
+        "parent": 1,
+        "activate": true
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "length": 10.0,
+        "width": 10.0,
+        "height": "height_mm",
+        "operation": "new",
+        "center": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "body_name": "Default"
+      }
+    },
+    {
+      "command": "material.list",
+      "params": {}
+    },
+    {
+      "command": "material.create",
+      "params": {
+        "name": "PETG prototype",
+        "density_g_cm3": 1.27,
+        "color": "#30343B"
+      }
+    },
+    {
+      "command": "material.assign",
+      "params": {
+        "bodies": [
+          "Default"
+        ],
+        "material": "PETG prototype"
+      }
+    },
+    {
+      "command": "appearance.assign",
+      "params": {
+        "bodies": [
+          "Default"
+        ],
+        "color": "#202020"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "length": 10.0,
+        "width": 10.0,
+        "height": 6.0,
+        "operation": "new",
+        "corner": [
+          15.0,
+          -5.0,
+          -3.0
+        ],
+        "body_name": "Metal"
+      }
+    },
+    {
+      "command": "material.list",
+      "params": {}
+    },
+    {
+      "command": "material.create",
+      "params": {
+        "name": "Aluminum prototype",
+        "density_g_cm3": 2.7,
+        "color": "#AABBCC"
+      }
+    },
+    {
+      "command": "material.assign",
+      "params": {
+        "bodies": [
+          "Metal"
+        ],
+        "material": "Aluminum prototype"
+      }
+    },
+    {
+      "command": "appearance.assign",
+      "params": {
+        "bodies": [
+          "Metal"
+        ],
+        "color": "#202020"
+      }
+    },
+    {
+      "command": "component.create",
+      "params": {
+        "name": "Child",
+        "parent": 3,
+        "activate": true
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "length": 10.0,
+        "width": 10.0,
+        "height": 8.0,
+        "operation": "new",
+        "corner": [
+          25.0,
+          -5.0,
+          -4.0
+        ],
+        "body_name": "Wood"
+      }
+    },
+    {
+      "command": "material.list",
+      "params": {}
+    },
+    {
+      "command": "material.create",
+      "params": {
+        "name": "Wood prototype",
+        "density_g_cm3": 0.7,
+        "color": "#B08040"
+      }
+    },
+    {
+      "command": "material.assign",
+      "params": {
+        "bodies": [
+          "Wood"
+        ],
+        "material": "Wood prototype"
+      }
+    },
+    {
+      "command": "component.activate",
+      "params": {
+        "component": 3
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "length": 10.0,
+        "width": 10.0,
+        "height": 7.0,
+        "operation": "new",
+        "corner": [
+          35.0,
+          -5.0,
+          -3.5
+        ],
+        "body_name": "Colored"
+      }
+    },
+    {
+      "command": "material.list",
+      "params": {}
+    },
+    {
+      "command": "material.inspect",
+      "params": {
+        "material": "PETG prototype"
+      }
+    },
+    {
+      "command": "material.assign",
+      "params": {
+        "bodies": [
+          "Colored"
+        ],
+        "material": "PETG prototype"
+      }
+    },
+    {
+      "command": "appearance.assign",
+      "params": {
+        "bodies": [
+          "Colored"
+        ],
+        "color": "#FF8000"
+      }
+    },
+    {
+      "command": "component.activate",
+      "params": {
+        "component": 1
+      }
+    },
+    {
+      "command": "component.create",
+      "params": {
+        "name": "Independent",
+        "parent": 1,
+        "activate": true
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "length": 10.0,
+        "width": 10.0,
+        "height": 9.0,
+        "operation": "new",
+        "corner": [
+          195.0,
+          -5.0,
+          -4.5
+        ],
+        "body_name": "IndependentBody"
+      }
+    },
+    {
+      "command": "material.list",
+      "params": {}
+    },
+    {
+      "command": "material.inspect",
+      "params": {
+        "material": "Aluminum prototype"
+      }
+    },
+    {
+      "command": "material.assign",
+      "params": {
+        "bodies": [
+          "IndependentBody"
+        ],
+        "material": "Aluminum prototype"
+      }
+    },
+    {
+      "command": "component.activate",
+      "params": {
+        "component": 1
+      }
+    },
+    {
+      "command": "component.activate",
+      "params": {
+        "component": 0
+      }
+    },
+    {
+      "command": "occurrence.copy",
+      "params": {
+        "occurrence": 4
+      }
+    },
+    {
+      "command": "occurrence.move",
+      "params": {
+        "occurrence": 14,
+        "capture": true,
+        "move_grounded": true,
+        "to_matrix": [
+          [
+            1,
+            0,
+            0,
+            100
+          ],
+          [
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1
+          ]
+        ]
+      }
+    }
+  ]
+}

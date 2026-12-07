@@ -1,0 +1,48 @@
+{
+  "type": "model",
+  "objects": [
+    {
+      "geometry": {
+        "type": "shell",
+        "source": {
+          "geometry": {
+            "type": "extrude",
+            "source": {
+              "type": "sketch",
+              "name": "Oval tube profile",
+              "plane": "XY",
+              "entities": [
+                {
+                  "type": "ellipse2d",
+                  "length": 60.0,
+                  "width": 40.0,
+                  "position": [
+                    0,
+                    0
+                  ]
+                }
+              ]
+            },
+            "distance": 30,
+            "direction": "both"
+          },
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "thickness": 2.0,
+        "open": [
+          "bottom",
+          "top"
+        ]
+      },
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  ]
+}
