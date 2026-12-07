@@ -28,9 +28,9 @@ right.at(x=120, rotation=(0, 0, 0))
 bracket.at(x=-120)
 ```
 
-[Native model](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/84391cd22e9489b1ddf4c300c80d51f959d2f031/step0107/examples/occurrence_placement/model.sc) · [Geometry verification](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/84391cd22e9489b1ddf4c300c80d51f959d2f031/step0107/examples/occurrence_placement/verification.json) · [Saved-edit trace](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/84391cd22e9489b1ddf4c300c80d51f959d2f031/step0107/examples/occurrence_placement/reopen-session.json) · [Native session trace](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/84391cd22e9489b1ddf4c300c80d51f959d2f031/step0107/examples/occurrence_placement/session.json) · [IR](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/84391cd22e9489b1ddf4c300c80d51f959d2f031/step0107/examples/occurrence_placement/ir.json) · [Execution evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/84391cd22e9489b1ddf4c300c80d51f959d2f031/step0107/examples/occurrence_placement/execution.json)
+[Native model](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e18baa920d4d8c51ff4f1844ac769f1d6e0d9f87/step0107/examples/occurrence_placement/model.sc) · [Geometry verification](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e18baa920d4d8c51ff4f1844ac769f1d6e0d9f87/step0107/examples/occurrence_placement/verification.json) · [Saved-edit trace](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e18baa920d4d8c51ff4f1844ac769f1d6e0d9f87/step0107/examples/occurrence_placement/reopen-session.json) · [Native session trace](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e18baa920d4d8c51ff4f1844ac769f1d6e0d9f87/step0107/examples/occurrence_placement/session.json) · [IR](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e18baa920d4d8c51ff4f1844ac769f1d6e0d9f87/step0107/examples/occurrence_placement/ir.json) · [Execution evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e18baa920d4d8c51ff4f1844ac769f1d6e0d9f87/step0107/examples/occurrence_placement/execution.json)
 
-![Native model preview](https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/84391cd22e9489b1ddf4c300c80d51f959d2f031/step0107/examples/occurrence_placement/preview.png)
+![Native model preview](https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/e18baa920d4d8c51ff4f1844ac769f1d6e0d9f87/step0107/examples/occurrence_placement/preview.png)
 
 ## Expected behavior
 
@@ -49,7 +49,7 @@ bracket.at(x=-120)
 
 Snapshot: **step0107**
 
-Qualified source: `a6c9644cb286d2f9f93d42f5aa0fa57f9f1ce1fd`
+Qualified source: `f28ef5ec3b5f0c96a75c3d2d145048a030a8b88d`
 
 Qualification: **passed**
 
@@ -119,11 +119,11 @@ bracket.at(x=-120)
 | SolidCraft | observed |
 | Stub | simulated |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/84391cd22e9489b1ddf4c300c80d51f959d2f031/step0107/examples/occurrence_placement/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/84391cd22e9489b1ddf4c300c80d51f959d2f031/step0107/examples/occurrence_placement/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/84391cd22e9489b1ddf4c300c80d51f959d2f031/step0107/examples/occurrence_placement/verification.json)
-- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/84391cd22e9489b1ddf4c300c80d51f959d2f031/step0107/examples/stub_occurrence_placement/execution.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/84391cd22e9489b1ddf4c300c80d51f959d2f031/step0107/api-examples/components.at-component/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e18baa920d4d8c51ff4f1844ac769f1d6e0d9f87/step0107/examples/occurrence_placement/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e18baa920d4d8c51ff4f1844ac769f1d6e0d9f87/step0107/examples/occurrence_placement/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e18baa920d4d8c51ff4f1844ac769f1d6e0d9f87/step0107/examples/occurrence_placement/verification.json)
+- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e18baa920d4d8c51ff4f1844ac769f1d6e0d9f87/step0107/examples/stub_occurrence_placement/execution.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e18baa920d4d8c51ff4f1844ac769f1d6e0d9f87/step0107/api-examples/components.at-component/1.json)
 
 #### at {#components-at-occurrence}
 
@@ -189,11 +189,11 @@ bracket.at(x=-120)
 | SolidCraft | observed |
 | Stub | simulated |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/84391cd22e9489b1ddf4c300c80d51f959d2f031/step0107/examples/occurrence_placement/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/84391cd22e9489b1ddf4c300c80d51f959d2f031/step0107/examples/occurrence_placement/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/84391cd22e9489b1ddf4c300c80d51f959d2f031/step0107/examples/occurrence_placement/verification.json)
-- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/84391cd22e9489b1ddf4c300c80d51f959d2f031/step0107/examples/stub_occurrence_placement/execution.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/84391cd22e9489b1ddf4c300c80d51f959d2f031/step0107/api-examples/components.at-occurrence/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e18baa920d4d8c51ff4f1844ac769f1d6e0d9f87/step0107/examples/occurrence_placement/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e18baa920d4d8c51ff4f1844ac769f1d6e0d9f87/step0107/examples/occurrence_placement/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e18baa920d4d8c51ff4f1844ac769f1d6e0d9f87/step0107/examples/occurrence_placement/verification.json)
+- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e18baa920d4d8c51ff4f1844ac769f1d6e0d9f87/step0107/examples/stub_occurrence_placement/execution.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e18baa920d4d8c51ff4f1844ac769f1d6e0d9f87/step0107/api-examples/components.at-occurrence/1.json)
 
 #### move {#components-move-component}
 
@@ -258,11 +258,11 @@ bracket.at(x=-120)
 | SolidCraft | observed |
 | Stub | simulated |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/84391cd22e9489b1ddf4c300c80d51f959d2f031/step0107/examples/occurrence_placement/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/84391cd22e9489b1ddf4c300c80d51f959d2f031/step0107/examples/occurrence_placement/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/84391cd22e9489b1ddf4c300c80d51f959d2f031/step0107/examples/occurrence_placement/verification.json)
-- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/84391cd22e9489b1ddf4c300c80d51f959d2f031/step0107/examples/stub_occurrence_placement/execution.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/84391cd22e9489b1ddf4c300c80d51f959d2f031/step0107/api-examples/components.move-component/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e18baa920d4d8c51ff4f1844ac769f1d6e0d9f87/step0107/examples/occurrence_placement/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e18baa920d4d8c51ff4f1844ac769f1d6e0d9f87/step0107/examples/occurrence_placement/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e18baa920d4d8c51ff4f1844ac769f1d6e0d9f87/step0107/examples/occurrence_placement/verification.json)
+- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e18baa920d4d8c51ff4f1844ac769f1d6e0d9f87/step0107/examples/stub_occurrence_placement/execution.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e18baa920d4d8c51ff4f1844ac769f1d6e0d9f87/step0107/api-examples/components.move-component/1.json)
 
 #### move {#components-move-occurrence}
 
@@ -327,11 +327,11 @@ bracket.at(x=-120)
 | SolidCraft | observed |
 | Stub | simulated |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/84391cd22e9489b1ddf4c300c80d51f959d2f031/step0107/examples/occurrence_placement/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/84391cd22e9489b1ddf4c300c80d51f959d2f031/step0107/examples/occurrence_placement/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/84391cd22e9489b1ddf4c300c80d51f959d2f031/step0107/examples/occurrence_placement/verification.json)
-- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/84391cd22e9489b1ddf4c300c80d51f959d2f031/step0107/examples/stub_occurrence_placement/execution.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/84391cd22e9489b1ddf4c300c80d51f959d2f031/step0107/api-examples/components.move-occurrence/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e18baa920d4d8c51ff4f1844ac769f1d6e0d9f87/step0107/examples/occurrence_placement/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e18baa920d4d8c51ff4f1844ac769f1d6e0d9f87/step0107/examples/occurrence_placement/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e18baa920d4d8c51ff4f1844ac769f1d6e0d9f87/step0107/examples/occurrence_placement/verification.json)
+- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e18baa920d4d8c51ff4f1844ac769f1d6e0d9f87/step0107/examples/stub_occurrence_placement/execution.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e18baa920d4d8c51ff4f1844ac769f1d6e0d9f87/step0107/api-examples/components.move-occurrence/1.json)
 
 
 {{< /forge-details >}}
@@ -370,7 +370,7 @@ Realizes: [`SPEC-OCCURRENCE-INSTANCE`](#spec-occurrence-instance)
 
 Snapshot: **step0107** · Qualification: **passed**
 
-Qualified source: `a6c9644cb286d2f9f93d42f5aa0fa57f9f1ce1fd`
+Qualified source: `f28ef5ec3b5f0c96a75c3d2d145048a030a8b88d`
 
 Expand a check to see its acceptance criteria, test implementation and observed cases. A declared test is not evidence that it passed or that its assertions are sufficient.
 
@@ -392,11 +392,11 @@ Verifies: [`SPEC-OCCURRENCE-EDITABLE-TRANSLATION`](#spec-occurrence-editable-tra
 
 Owner: unit.legacy
 
-Test: **[TEST-OCCURRENCE-EDITABLE-IR](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a6c9644cb286d2f9f93d42f5aa0fa57f9f1ce1fd/tests/unit/test_placement.py#L128)**
+Test: **[TEST-OCCURRENCE-EDITABLE-IR](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f28ef5ec3b5f0c96a75c3d2d145048a030a8b88d/tests/unit/test_placement.py#L128)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/test_placement.py::test_symbolic_occurrence_position_intent | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/84391cd22e9489b1ddf4c300c80d51f959d2f031/step0107/tests/unit.xml) |
+| tests/unit/test_placement.py::test_symbolic_occurrence_position_intent | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e18baa920d4d8c51ff4f1844ac769f1d6e0d9f87/step0107/tests/unit.xml) |
 
 {{< /forge-record >}}
 
@@ -414,11 +414,11 @@ Verifies: [`SPEC-OCCURRENCE-EDITABLE-TRANSLATION`](#spec-occurrence-editable-tra
 
 Owner: integration.forge
 
-Test: **[TEST-OCCURRENCE-EDITABLE-NATIVE](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a6c9644cb286d2f9f93d42f5aa0fa57f9f1ce1fd/tests/integration/forge/test_mirror_occurrence_native.py#L118)**
+Test: **[TEST-OCCURRENCE-EDITABLE-NATIVE](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f28ef5ec3b5f0c96a75c3d2d145048a030a8b88d/tests/integration/forge/test_mirror_occurrence_native.py#L118)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/integration/forge/test_mirror_occurrence_native.py::test_first_editable_occurrence_placement | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/84391cd22e9489b1ddf4c300c80d51f959d2f031/step0107/native-workers/worker-1/tests/backend.xml) |
+| tests/integration/forge/test_mirror_occurrence_native.py::test_first_editable_occurrence_placement | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e18baa920d4d8c51ff4f1844ac769f1d6e0d9f87/step0107/native-workers/worker-1/tests/backend.xml) |
 
 {{< /forge-record >}}
 
@@ -436,11 +436,11 @@ Verifies: [`SPEC-OCCURRENCE-COPY-POSE`](#spec-occurrence-copy-pose)
 
 Owner: unit.backend
 
-Test: **[TEST-OCCURRENCE-COPY-POSE](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a6c9644cb286d2f9f93d42f5aa0fa57f9f1ce1fd/tests/unit/backend/test_assembly_execution_planning.py#L15)**
+Test: **[TEST-OCCURRENCE-COPY-POSE](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f28ef5ec3b5f0c96a75c3d2d145048a030a8b88d/tests/unit/backend/test_assembly_execution_planning.py#L15)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/backend/test_assembly_execution_planning.py::test_copy_pose_is_snapshotted_before_later_source_motion | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/84391cd22e9489b1ddf4c300c80d51f959d2f031/step0107/tests/unit.xml) |
+| tests/unit/backend/test_assembly_execution_planning.py::test_copy_pose_is_snapshotted_before_later_source_motion | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e18baa920d4d8c51ff4f1844ac769f1d6e0d9f87/step0107/tests/unit.xml) |
 
 {{< /forge-record >}}
 
@@ -458,14 +458,14 @@ Verifies: [`SPEC-OCCURRENCE-OWNERSHIP`](#spec-occurrence-ownership), [`BKS-SC-OC
 
 Owner: unit.backend
 
-Test: **[TEST-OCCURRENCE-OWNERSHIP](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a6c9644cb286d2f9f93d42f5aa0fa57f9f1ce1fd/tests/unit/backend/test_assembly_ownership.py#L63)**
+Test: **[TEST-OCCURRENCE-OWNERSHIP](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f28ef5ec3b5f0c96a75c3d2d145048a030a8b88d/tests/unit/backend/test_assembly_ownership.py#L63)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/backend/test_assembly_ownership.py::test_observed_tree_rejects_valid_reply_with_wrong_membership&#91;duplicate-body&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/84391cd22e9489b1ddf4c300c80d51f959d2f031/step0107/tests/unit.xml) |
-| tests/unit/backend/test_assembly_ownership.py::test_observed_tree_rejects_valid_reply_with_wrong_membership&#91;lost-copy&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/84391cd22e9489b1ddf4c300c80d51f959d2f031/step0107/tests/unit.xml) |
-| tests/unit/backend/test_assembly_ownership.py::test_observed_tree_rejects_valid_reply_with_wrong_membership&#91;parent&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/84391cd22e9489b1ddf4c300c80d51f959d2f031/step0107/tests/unit.xml) |
-| tests/unit/backend/test_assembly_ownership.py::test_observed_tree_rejects_valid_reply_with_wrong_membership&#91;reparent&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/84391cd22e9489b1ddf4c300c80d51f959d2f031/step0107/tests/unit.xml) |
+| tests/unit/backend/test_assembly_ownership.py::test_observed_tree_rejects_valid_reply_with_wrong_membership&#91;duplicate-body&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e18baa920d4d8c51ff4f1844ac769f1d6e0d9f87/step0107/tests/unit.xml) |
+| tests/unit/backend/test_assembly_ownership.py::test_observed_tree_rejects_valid_reply_with_wrong_membership&#91;lost-copy&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e18baa920d4d8c51ff4f1844ac769f1d6e0d9f87/step0107/tests/unit.xml) |
+| tests/unit/backend/test_assembly_ownership.py::test_observed_tree_rejects_valid_reply_with_wrong_membership&#91;parent&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e18baa920d4d8c51ff4f1844ac769f1d6e0d9f87/step0107/tests/unit.xml) |
+| tests/unit/backend/test_assembly_ownership.py::test_observed_tree_rejects_valid_reply_with_wrong_membership&#91;reparent&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e18baa920d4d8c51ff4f1844ac769f1d6e0d9f87/step0107/tests/unit.xml) |
 
 {{< /forge-record >}}
 
@@ -483,11 +483,11 @@ Verifies: [`SPEC-OCCURRENCE-OWNERSHIP`](#spec-occurrence-ownership), [`BKS-SC-OC
 
 Owner: integration.forge
 
-Test: **[TEST-OCCURRENCE-DEFERRED-NATIVE](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a6c9644cb286d2f9f93d42f5aa0fa57f9f1ce1fd/tests/integration/forge/test_mirror_occurrence_native.py#L172)**
+Test: **[TEST-OCCURRENCE-DEFERRED-NATIVE](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f28ef5ec3b5f0c96a75c3d2d145048a030a8b88d/tests/integration/forge/test_mirror_occurrence_native.py#L172)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/integration/forge/test_mirror_occurrence_native.py::test_interleaved_nested_mirror_copy | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/84391cd22e9489b1ddf4c300c80d51f959d2f031/step0107/native-workers/worker-1/tests/backend.xml) |
+| tests/integration/forge/test_mirror_occurrence_native.py::test_interleaved_nested_mirror_copy | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e18baa920d4d8c51ff4f1844ac769f1d6e0d9f87/step0107/native-workers/worker-1/tests/backend.xml) |
 
 {{< /forge-record >}}
 
@@ -505,11 +505,11 @@ Verifies: [`SPEC-OCCURRENCE-COPY-POSE`](#spec-occurrence-copy-pose), [`BKS-SC-OC
 
 Owner: integration.forge
 
-Test: **[TEST-OCCURRENCE-COPY-INHERITED-NATIVE](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a6c9644cb286d2f9f93d42f5aa0fa57f9f1ce1fd/tests/integration/forge/test_mirror_occurrence_native.py#L281)**
+Test: **[TEST-OCCURRENCE-COPY-INHERITED-NATIVE](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f28ef5ec3b5f0c96a75c3d2d145048a030a8b88d/tests/integration/forge/test_mirror_occurrence_native.py#L281)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/integration/forge/test_mirror_occurrence_native.py::test_untouched_linked_copy_keeps_earlier_pose | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/84391cd22e9489b1ddf4c300c80d51f959d2f031/step0107/native-workers/worker-1/tests/backend.xml) |
+| tests/integration/forge/test_mirror_occurrence_native.py::test_untouched_linked_copy_keeps_earlier_pose | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e18baa920d4d8c51ff4f1844ac769f1d6e0d9f87/step0107/native-workers/worker-1/tests/backend.xml) |
 
 {{< /forge-record >}}
 
@@ -527,13 +527,13 @@ Verifies: [`BKS-SC-OCCURRENCE-REALIZATION-ORDER`](#bks-sc-occurrence-realization
 
 Owner: integration.forge
 
-Test: **[TEST-OCCURRENCE-COPY-ORDER](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a6c9644cb286d2f9f93d42f5aa0fa57f9f1ce1fd/tests/integration/forge/test_mirror_occurrence_native.py#L352)**
+Test: **[TEST-OCCURRENCE-COPY-ORDER](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f28ef5ec3b5f0c96a75c3d2d145048a030a8b88d/tests/integration/forge/test_mirror_occurrence_native.py#L352)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/integration/forge/test_mirror_occurrence_native.py::test_unrelated_copy_order_preserves_mirrored_definition&#91;after-copy&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/84391cd22e9489b1ddf4c300c80d51f959d2f031/step0107/native-workers/worker-1/tests/backend.xml) |
-| tests/integration/forge/test_mirror_occurrence_native.py::test_unrelated_copy_order_preserves_mirrored_definition&#91;before-copy&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/84391cd22e9489b1ddf4c300c80d51f959d2f031/step0107/native-workers/worker-1/tests/backend.xml) |
-| tests/integration/forge/test_mirror_occurrence_native.py::test_unrelated_copy_order_preserves_mirrored_definition&#91;before-definition&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/84391cd22e9489b1ddf4c300c80d51f959d2f031/step0107/native-workers/worker-1/tests/backend.xml) |
+| tests/integration/forge/test_mirror_occurrence_native.py::test_unrelated_copy_order_preserves_mirrored_definition&#91;after-copy&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e18baa920d4d8c51ff4f1844ac769f1d6e0d9f87/step0107/native-workers/worker-1/tests/backend.xml) |
+| tests/integration/forge/test_mirror_occurrence_native.py::test_unrelated_copy_order_preserves_mirrored_definition&#91;before-copy&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e18baa920d4d8c51ff4f1844ac769f1d6e0d9f87/step0107/native-workers/worker-1/tests/backend.xml) |
+| tests/integration/forge/test_mirror_occurrence_native.py::test_unrelated_copy_order_preserves_mirrored_definition&#91;before-definition&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e18baa920d4d8c51ff4f1844ac769f1d6e0d9f87/step0107/native-workers/worker-1/tests/backend.xml) |
 
 {{< /forge-record >}}
 
@@ -551,11 +551,11 @@ Verifies: [`SPEC-OCCURRENCE-INSTANCE`](#spec-occurrence-instance)
 
 Owner: unit.frontend
 
-Test: **[TEST-OCCURRENCE-INSTANCE-REUSE](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a6c9644cb286d2f9f93d42f5aa0fa57f9f1ce1fd/tests/unit/frontend/test_component_instances.py#L22)**
+Test: **[TEST-OCCURRENCE-INSTANCE-REUSE](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f28ef5ec3b5f0c96a75c3d2d145048a030a8b88d/tests/unit/frontend/test_component_instances.py#L22)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/frontend/test_component_instances.py::test_instances_share_canonical_arguments_but_not_placement | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/84391cd22e9489b1ddf4c300c80d51f959d2f031/step0107/tests/unit.xml) |
+| tests/unit/frontend/test_component_instances.py::test_instances_share_canonical_arguments_but_not_placement | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e18baa920d4d8c51ff4f1844ac769f1d6e0d9f87/step0107/tests/unit.xml) |
 
 {{< /forge-record >}}
 
@@ -573,11 +573,11 @@ Verifies: [`SPEC-OCCURRENCE-INSTANCE`](#spec-occurrence-instance), [`BKS-SC-OCCU
 
 Owner: integration.forge
 
-Test: **[TEST-OCCURRENCE-INSTANCE-NATIVE](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a6c9644cb286d2f9f93d42f5aa0fa57f9f1ce1fd/tests/integration/forge/test_component_instances_native.py#L11)**
+Test: **[TEST-OCCURRENCE-INSTANCE-NATIVE](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f28ef5ec3b5f0c96a75c3d2d145048a030a8b88d/tests/integration/forge/test_component_instances_native.py#L11)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/integration/forge/test_component_instances_native.py::test_fresh_mirrored_instances_and_variants | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/84391cd22e9489b1ddf4c300c80d51f959d2f031/step0107/native-workers/worker-2/tests/backend.xml) |
+| tests/integration/forge/test_component_instances_native.py::test_fresh_mirrored_instances_and_variants | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e18baa920d4d8c51ff4f1844ac769f1d6e0d9f87/step0107/native-workers/worker-2/tests/backend.xml) |
 
 {{< /forge-record >}}
 
@@ -595,11 +595,11 @@ Verifies: [`SPEC-OCCURRENCE-INSTANCE`](#spec-occurrence-instance), [`BKS-SC-OCCU
 
 Owner: integration.forge
 
-Test: **[TEST-OCCURRENCE-INSTANCE-EDITABLE](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a6c9644cb286d2f9f93d42f5aa0fa57f9f1ce1fd/tests/integration/forge/test_component_instances_native.py#L70)**
+Test: **[TEST-OCCURRENCE-INSTANCE-EDITABLE](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f28ef5ec3b5f0c96a75c3d2d145048a030a8b88d/tests/integration/forge/test_component_instances_native.py#L70)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/integration/forge/test_component_instances_native.py::test_fresh_instances_after_editable_pose_and_atomic_edits | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/84391cd22e9489b1ddf4c300c80d51f959d2f031/step0107/native-workers/worker-2/tests/backend.xml) |
+| tests/integration/forge/test_component_instances_native.py::test_fresh_instances_after_editable_pose_and_atomic_edits | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e18baa920d4d8c51ff4f1844ac769f1d6e0d9f87/step0107/native-workers/worker-2/tests/backend.xml) |
 
 {{< /forge-record >}}
 

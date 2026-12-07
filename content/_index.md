@@ -30,13 +30,13 @@ Latest published qualification: **[step0107](history/step0107/)**
 
 [Development history](history/)
 
-Qualified source: `a6c9644cb286d2f9f93d42f5aa0fa57f9f1ce1fd`
+Qualified source: `f28ef5ec3b5f0c96a75c3d2d145048a030a8b88d`
 
 Lane: **Stable**
 
-Source revision: `a6c9644cb286d2f9f93d42f5aa0fa57f9f1ce1fd`
+Source revision: `f28ef5ec3b5f0c96a75c3d2d145048a030a8b88d`
 
-Evidence revision: `84391cd22e9489b1ddf4c300c80d51f959d2f031`
+Evidence revision: `e18baa920d4d8c51ff4f1844ac769f1d6e0d9f87`
 
 Only published qualification evidence is shown here. Failed candidate runs remain in GitHub Actions.
 
