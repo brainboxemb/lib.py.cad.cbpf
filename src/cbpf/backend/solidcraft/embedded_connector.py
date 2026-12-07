@@ -73,7 +73,11 @@ class EmbeddedConnector:
                 "The host did not supply a memory export service.",
                 "backend_execution",
             )
-        details = {"backend": "solidcraft", "operation": tool, "format": format}
+        details: dict[str, object] = {
+            "backend": "solidcraft",
+            "operation": tool,
+            "format": format,
+        }
         try:
             data = self._memory_export(tool, arguments, format)
         except Exception as error:
