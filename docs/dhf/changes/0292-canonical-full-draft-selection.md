@@ -61,3 +61,23 @@ no changes to merge eligibility or workflow behavior in preparation.
 Actual combined S120 artifact 16086152076: 41,917,214 bytes, service digest
 sha256:1fbf199e72ba6ab2149da99c5d78769f2b7b47597039f8bf87f8f2e145cf9453,
 verified by direct downloaded-byte SHA256. Unpacked 91,315,366 bytes.
+
+## Full evidence validation and staged activation
+
+Reuse migration_audit's existing clean full-primary manifest, selection,
+JUnit and composition readers. Validate a single active-step summary and
+its identical retained manifest, all current planned check names/layers
+and successful outcomes, complete file inventory, no duplicate paths,
+nonempty reports, exact native selected nodes and lifecycle evidence.
+The failure strategy may differ; compare required check membership and
+layer, not scheduling overlap. Permit existing tooling skips only; do not
+promote an unknown product skip to reusable evidence. Reject focused,
+missing, inconsistent or nonpassing evidence. Reuse is initially limited
+to the same tested merge SHA, head/base and workflow, not merely the same
+Git tree. This also keeps existing Pages evidence readers compatible.
+
+The next actual activation must compare the host, development and clean
+installed environments and current native image identity before skipping
+execution; missing environment fingerprints force a normal full run. The
+current retained artifacts cannot retroactively satisfy that requirement.
+No merge or publication gate is relaxed by the evidence reader alone.
