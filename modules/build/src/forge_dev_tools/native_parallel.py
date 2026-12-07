@@ -274,7 +274,9 @@ def _worker(
         if stop_file is not None:
             stop_file.touch()
         code = (
-            error.returncode if isinstance(error, subprocess.CalledProcessError) else None
+            error.returncode
+            if isinstance(error, subprocess.CalledProcessError)
+            else None
         )
         return WorkerOutcome(time.monotonic() - started, code, str(error))
     return WorkerOutcome(time.monotonic() - started, 0)

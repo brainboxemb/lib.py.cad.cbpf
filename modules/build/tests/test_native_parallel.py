@@ -185,9 +185,7 @@ def test_real_pytest_stop_preserves_teardown_and_does_not_run_next_case(
         "def lifecycle():\n"
         "    yield\n"
         "    (ROOT / 'teardown').touch()\n"
-        "def test_first():\n"
-        + first
-        + "def test_second():\n"
+        "def test_first():\n" + first + "def test_second():\n"
         "    (ROOT / 'unexpected').touch()\n"
     )
     report = tmp_path / "junit.xml"
@@ -238,7 +236,9 @@ def test_parallel_scheduler_publishes_only_complete_passing_evidence(
         for letter in "abc"
     }
     collected = list(nodes.values())
-    monkeypatch.setattr(native_parallel, "load_scope", lambda _: {"primary": set(nodes)})
+    monkeypatch.setattr(
+        native_parallel, "load_scope", lambda _: {"primary": set(nodes)}
+    )
     monkeypatch.setattr(native_parallel, "_weights", lambda _: {})
     monkeypatch.setenv("FORGE_STEP", str(step))
     monkeypatch.setenv("FORGE_EVIDENCE", str(output))

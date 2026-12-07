@@ -906,7 +906,9 @@ def _job_summary(summary: dict[str, Any]) -> None:
         if step.get("source_feedback"):
             lines.append("Source feedback uses the prepared tooling interpreter.")
         if step.get("aggregate_tooling") is False:
-            lines.append("Aggregate tooling deferred; affected modules run independently.")
+            lines.append(
+                "Aggregate tooling deferred; affected modules run independently."
+            )
         if execution := step.get("native_execution_plan"):
             lines.append(
                 f"Native execution plan: {execution['workers']} workers; "

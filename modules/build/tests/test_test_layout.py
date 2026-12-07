@@ -298,15 +298,18 @@ def test_source_feedback_reuses_tools_and_keeps_source_contracts(snapshot, tmp_p
         "test_contracts",
         "api_preflight",
     } <= plan.keys()
-    assert not {
-        "dev_env",
-        "dev_install",
-        "clean_install",
-        "tooling_tests",
-        "runtime_health",
-        "backend",
-        "api_validate",
-    } & plan.keys()
+    assert (
+        not {
+            "dev_env",
+            "dev_install",
+            "clean_install",
+            "tooling_tests",
+            "runtime_health",
+            "backend",
+            "api_validate",
+        }
+        & plan.keys()
+    )
     for name in ("types", "unit"):
         assert plan[name].command[0] == sys.executable
         assert not plan[name].needs
