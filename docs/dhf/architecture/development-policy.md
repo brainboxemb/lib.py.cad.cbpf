@@ -141,6 +141,14 @@ qualified evidence or immutable snapshots. See
 Do not merge the pre-repair backup branches into dev. Rebase any old work onto
 the repaired dev ancestry, preserving its changes and original backup.
 
+The trusted command workflow also owns the existing non-PR owner issue
+commands `/build`, `/maintenance`, and `/history`. Its independent
+dispatch job has actions-only write authority, no checkout, and no
+candidate execution. Only owner PR merge commands share the serialized
+merge group. Unrelated comments and explicit requests use distinct
+comment groups. The default-branch workflow remains authoritative until
+reviewed promotion; all required primary qualification rules are unchanged.
+
 ## Step completion retrospective
 
 Maintainer requirement 2026-12-04, refined 2026-12-06 (#547): record working
