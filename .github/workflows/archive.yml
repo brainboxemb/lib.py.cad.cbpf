@@ -74,7 +74,7 @@ jobs:
           python -m forge_dev_tools.archive archive --source "$SOURCE" --evidence "$EVIDENCE"
           if [[ -z "$prior" ]]; then echo "new_step=$step" >> "$GITHUB_OUTPUT"; fi
       - name: Request independent history append for new acceptance
-        if: steps.archive.outputs.new_step != '' && vars.CBPF_INDEPENDENT_HISTORY == 'true'
+        if: steps.archive.outputs.new_step != ''
         env:
           GH_TOKEN: ${{ github.token }}
           STEP: ${{ steps.archive.outputs.new_step }}

@@ -28,9 +28,7 @@ def test_history_request_retains_owner_only_non_pr_gate():
     assert len(job["steps"]) == 1
     assert "uses" not in job["steps"][0]
     assert job["steps"][0]["env"]["REQUEST"] == "${{ github.event.comment.body }}"
-    assert job["steps"][0]["env"]["HISTORY_ACTIVE"] == (
-        "${{ vars.CBPF_INDEPENDENT_HISTORY }}"
-    )
+    assert set(job["steps"][0]["env"]) == {"GH_TOKEN", "REQUEST"}
 
 
 @pytest.fixture
@@ -47,17 +45,17 @@ def dispatch(tmp_path):
     log = tmp_path / "dispatch.jsonl"
     summary = tmp_path / "summary.txt"
 
-    def run(request, active="true"):
+    def run(request):
         env = {
             **os.environ,
             "REQUEST": request,
-            "HISTORY_ACTIVE": active,
             "GITHUB_REPOSITORY": "example/repository",
             "GITHUB_STEP_SUMMARY": str(summary),
             "DISPATCH_LOG": str(log),
             "PATH": f"{tmp_path}{os.pathsep}{os.environ['PATH']}",
         }
         env.pop("GH_TOKEN", None)
+        env.pop("HISTORY_ACTIVE", None)
         result = subprocess.run(
             ["bash", "-c", _job()["steps"][0]["run"]],
             env=env,
@@ -155,17 +153,13 @@ def test_existing_request_routes_are_preserved(
     ]
 
 
-@pytest.mark.parametrize(
-    "request_text", ["/history append dev step0115", "/history current main"]
-)
-def test_history_commands_fail_closed_until_activation(dispatch, request_text):
-    result, calls = dispatch(request_text, active="false")
-    assert result.returncode == 2
-    assert calls == []
-
-
-def test_bootstrap_does_not_require_activation(dispatch):
-    result, calls = dispatch("/history bootstrap dev", active="false")
-    assert result.returncode == 0, result.stderr
-    assert len(calls) == 1
-    assert calls[0][-4:] == ["-f", "mode=bootstrap", "-f", "lane=dev"]
+def test_history_commands_do_not_require_repository_configuration():
+    for name in (
+        "build-request.yml",
+        "pages.yml",
+        "history.yml",
+        "archive.yml",
+        "ci.yml",
+    ):
+        content = (WORKFLOW.parent / name).read_text()
+        assert "CBPF_INDEPENDENT_HISTORY" not in content
