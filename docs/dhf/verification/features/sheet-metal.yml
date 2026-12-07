@@ -132,3 +132,12 @@ verifications:
       - Original blank side and top edge identities are visible before each continuation.
       - Native feature history saves the exact original nonempty edge names.
       - Closed body, independent retained volume, bounds and four bend angles agree.
+
+  - id: VER-SC-SHEET-EDGE-BINDING
+    verifies: [SPEC-SHEET-EDGE-FLANGE, SPEC-SHEET-HEM, BKS-SC-SHEET-CONTINUATION]
+    owner: unit.backend
+    method: Scripted projections of the fixed bracket native receiver topology.
+    criteria:
+      - Exact owner-local cardinal cap/rim edge midpoint binds once per ordered union member.
+      - Through-thickness rim/rim edges do not masquerade as sheet boundary edges.
+      - Missing, ambiguous, malformed, nonexact or foreign observations fail before native mutation.

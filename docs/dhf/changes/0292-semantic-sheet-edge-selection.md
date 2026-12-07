@@ -223,3 +223,48 @@ variant changes the three selector arguments and adds imports.
 - 47881780412 failed on two formatter hunks in the native witness before
   backend execution. Applied exact hunks, and synchronized with accepted
   S121 review and maintenance on dev without changing their files.
+
+### Observed topology and implementation decision
+
+CI 47882099552 passed 110 selected native cases in 51.25 s; downloaded
+step-evidence artifact 16086493651 and inspected the actual three receiver
+snapshots, not just the green status. The blank has 12 edges / 6 faces,
+after the long flanges 44 / 22, and after the end flange 72 / 34.
+All edge names are present. The adjacency-only hypothesis is insufficient:
+
+| Stage | Cardinal pair | Actual candidate indices / lengths (mm) |
+| --- | --- | --- |
+| Blank | TOP + FRONT | 4 / 120 |
+| Blank | TOP + BACK | 6 / 120 |
+| Two flanges | TOP + RIGHT | 6 / 52, 20 / 2, 32 / 2 |
+| Third flange | TOP + LEFT | 4 / 52, 23 / 2, 36 / 2 |
+
+The intended surviving base cap/rim pairs are F2:side:l2|F2:top and
+F2:side:l4|F2:top. The other candidates are F3:end0/end1 and F3:far
+rim/rim intersections, i.e. across the thickness. They are B-rep edges,
+not the longitudinal sheet boundary on which to place another bend.
+Choosing longest, highest, original feature, nearest or first would be
+an unjustified heuristic. SolidCraft v0.57.0 source
+crates/doc/src/lineage.rs (sheet_role) and sheet_surface_convert.rs
+(RimEdge::role) explicitly distinguish panel cap top/bottom from rim
+side/far/end/past roles. Use this documented native role evidence only
+at the backend boundary, with exact cardinal normals, actual adjacency,
+a straight skin/rim edge, a unique candidate per member, and observed
+midpoint. Reject unknown matching lineage, duplicate/invalid observations
+and ambiguous candidates; do not broaden ordinary solid selection.
+Both query envelopes must identify the exact live receiver.
+The native free_edge_at implementation uses panel outline/rip geometry;
+model.edges does not publish that eligibility flag, so cap/rim selection
+is a bounded candidate rule, not a proof of arbitrary sheet free-edge
+eligibility. Native saved history must independently confirm the exact
+nonempty selected identities; unsupported cases remain explicit gaps.
+
+First add scripted executor regression using the projected, literal
+observations above, including both false thickness-edge candidates.
+Then lower semantic intent into the existing commands and resolve it
+in TopologyExecutor; only bound points serialize. Preserve all fixed
+wire commands. Keep source-only feedback for the first binding slice,
+then run the actual bracket with semantic neutral IR and saved edits.
+Named selector semantics and path flange remain unqualified; do not
+silently collapse two skin boundaries or interpret author names as
+native strings.
