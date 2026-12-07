@@ -394,3 +394,28 @@ midpoint. Source feedback before another native qualification.
 - Request complete active-step native regression for the cardinal slice,
   not final acceptance. The named-selection public contract remains an
   explicit maintainer decision; the PR must remain draft pending resolution.
+
+## Approved single-skin extension — 2026-12-07
+
+Maintainer explicitly accepted the proposed top/bottom selector extension.
+Keep the default sides="both" and its existing solid contract. Top/bottom
+refer to the upper/lower original extent along the source sketch normal,
+not current global Z. For sheet flange/hem require exactly one explicit
+skin per named profile member. Start with straight named closed-base
+segments and surviving exact native face-pair lineage after forming.
+Reject unsupported curved, removed, split or ambiguous lineage rather
+than guessing. Do not select both skins of the same rim in one operation.
+Reuse existing NamedPick, sketch curve bindings, observed base adjacency,
+PlannedCommand named groups and TopologyExecutor; no new selector family.
+For ordinary solid named profiles the explicit single extent is the
+corresponding subset of the existing two-extent selection.
+
+Ordered work: extend selector/IR and ownership normalization; plan demanded
+base observations and reuse existing native sketch/edge evidence; resolve
+current exact named skin/rim identities alongside cardinal members; add
+cheap source/IR/binding tests (including foreign, missing, ambiguous and
+opposite-skin requests); qualify native named bracket and opposite skin
+direction, saved edits and owner isolation. Curved edges and generated
+flange boundaries are outside this first named base-profile slice.
+Full cardinal regression 47892350117 completed successfully before this
+extension. Path-flange persistent selection remains outside this claim.
