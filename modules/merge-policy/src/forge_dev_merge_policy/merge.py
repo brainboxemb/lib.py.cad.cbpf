@@ -12,6 +12,7 @@ import os
 import re
 import subprocess
 import sys
+import tempfile
 import time
 from pathlib import Path
 from urllib.parse import urlencode
@@ -220,6 +221,78 @@ def primary_evidence(repo, pr):
         repo, f"actions/runs/{run['id']}/jobs?filter=latest&per_page=100", "jobs",
     )
     return run, jobs
+
+
+
+def prepare_reuse():
+    """Fetch exact previous PR evidence without executing it or modifying refs."""
+    try:
+        if (
+            os.environ["GITHUB_EVENT_NAME"] != "pull_request"
+            or os.environ["GITHUB_RUN_ATTEMPT"] != "1"
+        ):
+            raise Refused("Reuse is restricted to first-attempt PR readiness.")
+        event = json.loads(Path(os.environ["GITHUB_EVENT_PATH"]).read_text())
+        pr = event["pull_request"]
+        repo = os.environ["GITHUB_REPOSITORY"]
+        if event["action"] != "ready_for_review" or pr["draft"]:
+            raise Refused("Not a ready transition.")
+        require_same_repo(repo, pr)
+        source = exact_sha(os.environ["GITHUB_SHA"])
+        live = request(repo, f"pulls/{pr['number']}")
+        if (
+            live["state"] != "open" or live["draft"]
+            or live["merge_commit_sha"] != source
+            or pr["merge_commit_sha"] != source
+            or any(live[side][key] != pr[side][key]
+                   for side in ("base", "head") for key in ("sha", "ref"))
+        ):
+            raise Refused("Live PR or tested revision changed.")
+        commit = request(repo, f"git/commits/{source}")
+        if [p["sha"] for p in commit["parents"]] != [
+            pr["base"]["sha"], pr["head"]["sha"],
+        ]:
+            raise Refused("Tested merge parents differ.")
+        query = urlencode({
+            "event": "pull_request", "head_sha": pr["head"]["sha"], "per_page": 100,
+        })
+        runs = collection(repo, f"actions/workflows/ci.yml/runs?{query}", "workflow_runs")
+        current_id = int(os.environ["GITHUB_RUN_ID"])
+        prior = previous_primary_run(runs, pr, current_id, repo)
+        jobs = collection(
+            repo, f"actions/runs/{prior['id']}/jobs?filter=latest&per_page=100", "jobs",
+        )
+        require_primary_job(jobs, prior)
+        artifacts = collection(
+            repo, f"actions/runs/{prior['id']}/artifacts?per_page=100", "artifacts",
+        )
+        if any(item.get("name") == "qualification-reuse" for item in artifacts):
+            raise Refused("Reused evidence cannot be a new reuse source.")
+        artifact = qualification_artifact(artifacts, prior)
+        archive = subprocess.check_output([
+            "gh", "api", f"repos/{repo}/actions/artifacts/{artifact['id']}/zip",
+        ])
+        verify_artifact_digest(artifact, archive)
+        provenance = {
+            "schema": 1,
+            "source_sha": source, "tree": exact_sha(commit["tree"]["sha"]),
+            "head_sha": exact_sha(pr["head"]["sha"]),
+            "base_sha": exact_sha(pr["base"]["sha"]),
+            "pr": pr["number"], "repository": repo,
+            "workflow_id": prior["workflow_id"],
+            "run_id": prior["id"], "run_attempt": prior["run_attempt"],
+            "artifact_id": artifact["id"], "digest": artifact["digest"],
+            "size_in_bytes": artifact["size_in_bytes"], "current_run_id": current_id,
+        }
+        directory = Path(tempfile.mkdtemp(prefix="forge-reuse-", dir=os.environ["RUNNER_TEMP"]))
+        (directory / "artifact.zip").write_bytes(archive)
+        (directory / "provenance.json").write_text(json.dumps(provenance))
+        with Path(os.environ["GITHUB_OUTPUT"]).open("a", encoding="utf-8") as stream:
+            stream.write(f"candidate={directory}\n")
+        print(f"Prior qualification candidate: run {prior['id']}, artifact {artifact['id']}.")
+    except (Refused, ApiError, KeyError, TypeError, ValueError, OSError,
+            subprocess.SubprocessError) as error:
+        print(f"Qualification reuse unavailable: {type(error).__name__}: {error}")
 
 
 def verify_live_context():
