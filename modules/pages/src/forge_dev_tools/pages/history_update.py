@@ -1,0 +1,276 @@
+"""Run history maintenance independently from current Pages publication."""
+
+import argparse
+import json
+import os
+import re
+import shutil
+import subprocess
+from pathlib import Path
+from typing import Any
+
+from forge_dev_tools.pages.git_snapshot import fetch_tips, push_snapshots, remote_refs
+from forge_dev_tools.pages.git_source import GitSource
+from forge_dev_tools.pages.history_bootstrap import bootstrap_index
+from forge_dev_tools.pages.history_projection import project_accepted_step
+from forge_dev_tools.pages.history_publish import history_identity, publish_append
+from forge_dev_tools.pages.history_render import render_append
+from forge_dev_tools.pages.site_build import _tree_digest
+
+_TARGET = "refs/heads/gh-pages"
+_STEP = re.compile(r"step[0-9]{4}")
+_SHA = re.compile(r"[0-9a-f]{40}")
+
+
+def main() -> None:
+    """Prepare or publish a single history update using trusted renderer code."""
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("mode", choices=("prepare", "publish", "bootstrap"))
+    parser.add_argument("--root", type=Path, default=Path("."))
+    parser.add_argument("--lane", choices=("main", "dev"), required=True)
+    parser.add_argument("--step")
+    parser.add_argument("--repository", required=True)
+    parser.add_argument("--bundle", type=Path)
+    args = parser.parse_args()
+    if args.mode == "bootstrap":
+        if args.step or args.bundle:
+            parser.error("Bootstrap does not take a step or bundle")
+        print(f"History index changed: {publish_bootstrap(args.root, args.lane)}")
+        return
+    if args.step is None or args.bundle is None:
+        parser.error("Prepare and publish require a step and bundle")
+    if args.mode == "prepare":
+        prepare_update(args.root, args.repository, args.lane, args.step, args.bundle)
+    else:
+        print(
+            "History changed:",
+            publish_update(args.root, args.lane, args.step, args.bundle),
+        )
+
+
+def resolve_accepted(repo: Path, step: str) -> tuple[str, str, str]:
+    """Fetch one immutable tag and its exact source/evidence, never all tags."""
+    if not _STEP.fullmatch(step):
+        raise ValueError("Invalid history step")
+    tag = f"refs/tags/snapshot/{step}"
+    snapshot = remote_refs(repo, (tag,))[tag]
+    if snapshot is None:
+        raise ValueError("Accepted snapshot tag is missing")
+    _git(repo, "fetch", "--depth=1", "--no-tags", "origin", f"{tag}:{tag}")
+    reader = GitSource(repo)
+    if reader.revision(tag) != snapshot:
+        raise RuntimeError("Accepted snapshot tag moved")
+    message = _git(repo, "show", "-s", "--format=%B", snapshot)
+    match = re.fullmatch(
+        rf"Archive {step}\n\nAccepted source ([0-9a-f]{{40}})\n"
+        r"Evidence ([0-9a-f]{40})",
+        message,
+    )
+    if match is None:
+        raise ValueError("Snapshot does not bind accepted source and evidence")
+    source, evidence = match.groups()
+    missing = [sha for sha in (source, evidence) if reader.revision(sha) != sha]
+    if missing:
+        _git(repo, "fetch", "--depth=1", "--no-tags", "origin", *missing)
+    if any(reader.revision(sha) != sha for sha in (source, evidence)):
+        raise ValueError("Accepted source or evidence is unavailable")
+    return snapshot, source, evidence
+
+
+def stable_visibility(repo: Path, step: str) -> dict[str, str]:
+    """Require a primary stable qualification before exposing a step on main."""
+    names = ("refs/heads/main", "refs/heads/build/main")
+    refs = remote_refs(repo, names)
+    fetch_tips(repo, refs)
+    source, evidence = (refs[name] for name in names)
+    if source is None or evidence is None:
+        raise ValueError("Stable qualification unavailable")
+    reader = GitSource(repo)
+    if reader.read(source, "step.txt").strip() != step:
+        raise ValueError("Step is not the current stable milestone")
+    manifest = json.loads(reader.read(evidence, f"{step}/manifest.json"))
+    gates = {"static", "unit", "integration", "docs", "backend"}
+    if (
+        manifest.get("step") != step
+        or manifest.get("branch") != "main"
+        or manifest.get("source_sha") != source
+        or manifest.get("result") != "passed"
+        or manifest.get("exploratory") is not False
+        or manifest.get("native_scope") != "primary"
+        or set(manifest.get("gates", {})) != gates
+        or set(manifest["gates"].values()) != {"passed"}
+    ):
+        raise ValueError("Stable step is not fully qualified at the exact source")
+    if remote_refs(repo, names) != refs:
+        raise RuntimeError("Stable visibility inputs moved")
+    return {"source": source, "evidence": evidence}
+
+
+def _published(repo: Path, lane: str) -> tuple[str, tuple[str, str], dict[str, Any]]:
+    refs = remote_refs(repo, (_TARGET,))
+    parent = refs[_TARGET]
+    if parent is None:
+        raise RuntimeError("History bootstrap required")
+    fetch_tips(repo, refs)
+    lease = history_identity(repo, parent, lane)
+    prefix = "dev/" if lane == "dev" else ""
+    records = json.loads(
+        GitSource(repo).read(parent, prefix + "history/.forge-history-records.json")
+    )
+    if not isinstance(records, dict):
+        raise ValueError("Invalid history index")
+    return parent, lease, records
+
+
+def prepare_update(
+    repo: Path, repository: str, lane: str, step: str, bundle: Path
+) -> None:
+    """Render a read-only bundle, containing exactly one new step."""
+    if bundle.exists() or bundle.is_symlink():
+        raise ValueError("History bundle destination exists")
+    if lane not in {"main", "dev"}:
+        raise ValueError("Invalid history lane")
+    snapshot, source, evidence = resolve_accepted(repo, step)
+    visibility = stable_visibility(repo, step) if lane == "main" else None
+    _, lease, records = _published(repo, lane)
+    bundle.mkdir(parents=True)
+    # Bootstrap records describe already-published HTML, not newly generated data.
+    old = records.get(step)
+    record: dict[str, str] | None = None
+    if old is not None:
+        if old.get("legacy") is not True and any(
+            old.get(key) != value
+            for key, value in (
+                ("snapshot", snapshot),
+                ("source", source),
+                ("evidence", evidence),
+            )
+        ):
+            raise ValueError("Existing history identity differs")
+    else:
+        projection = bundle / "projection"
+        record = project_accepted_step(
+            repo, repository, step, snapshot, source, evidence, projection
+        )
+        build = bundle / "build"
+        render_append(repo / "site", projection, build, lane, records, record)
+        shutil.move(str(build / "public"), str(bundle / "public"))
+        shutil.rmtree(projection)
+        shutil.rmtree(build)
+    metadata = {
+        "schema": 1,
+        "lane": lane,
+        "step": step,
+        "snapshot": snapshot,
+        "source": source,
+        "evidence": evidence,
+        "visibility": visibility,
+        "lease": list(lease),
+        "record": record,
+        "digest": _tree_digest(bundle / "public") if record else None,
+    }
+    (bundle / "manifest.json").write_text(
+        json.dumps(metadata, sort_keys=True) + "\n", encoding="utf-8"
+    )
+
+
+def publish_update(repo: Path, lane: str, step: str, bundle: Path) -> bool:
+    """Validate a read-only render bundle and publish only its history scope."""
+    if bundle.is_symlink() or any(
+        path.is_symlink() or path.name.lower() == ".git" for path in bundle.rglob("*")
+    ):
+        raise ValueError("Unsafe history bundle")
+    metadata = json.loads((bundle / "manifest.json").read_text(encoding="utf-8"))
+    snapshot, source, evidence = resolve_accepted(repo, step)
+    visibility = stable_visibility(repo, step) if lane == "main" else None
+    if (
+        metadata.get("schema") != 1
+        or metadata.get("lane") != lane
+        or metadata.get("step") != step
+        or metadata.get("snapshot") != snapshot
+        or metadata.get("source") != source
+        or metadata.get("evidence") != evidence
+        or metadata.get("visibility") != visibility
+    ):
+        raise ValueError("History bundle input identities differ")
+    record = metadata.get("record")
+    if record is None:
+        _, _, records = _published(repo, lane)
+        old = records.get(step)
+        if old is None or (
+            old.get("legacy") is not True
+            and any(
+                old.get(key) != metadata[key]
+                for key in ("snapshot", "source", "evidence")
+            )
+        ):
+            raise ValueError("History no-op does not match published record")
+        if {path.name for path in bundle.iterdir()} != {"manifest.json"}:
+            raise ValueError("Unexpected history no-op payload")
+        return False
+    if (
+        not isinstance(record, dict)
+        or any(
+            record.get(key) != metadata[key]
+            for key in ("step", "snapshot", "source", "evidence")
+        )
+        or {path.name for path in bundle.iterdir()} != {"manifest.json", "public"}
+        or metadata.get("digest") != _tree_digest(bundle / "public")
+    ):
+        raise ValueError("History bundle output identities differ")
+    lease = metadata.get("lease")
+    if (
+        not isinstance(lease, list)
+        or len(lease) != 2
+        or not all(isinstance(sha, str) and _SHA.fullmatch(sha) for sha in lease)
+    ):
+        raise ValueError("Invalid history bundle lease")
+    return publish_append(repo, bundle / "public", lane, record, (lease[0], lease[1]))
+
+
+def publish_bootstrap(repo: Path, lane: str) -> bool:
+    """Publish only the one-time index, retaining all existing HTML Git trees."""
+    for _ in range(3):
+        observed = remote_refs(repo, (_TARGET,))
+        parent = observed[_TARGET]
+        if parent is None:
+            raise RuntimeError("Existing historical publication required")
+        fetch_tips(repo, observed)
+        tree = bootstrap_index(repo, parent, lane)
+        if tree == _git(repo, "rev-parse", f"{parent}^{{tree}}"):
+            return False
+        env = {
+            **os.environ,
+            "GIT_AUTHOR_NAME": "github-actions[bot]",
+            "GIT_AUTHOR_EMAIL": "41898282+github-actions[bot]@users.noreply.github.com",
+            "GIT_COMMITTER_NAME": "github-actions[bot]",
+            "GIT_COMMITTER_EMAIL": "41898282+github-actions[bot]@users.noreply.github.com",
+        }
+        commit = subprocess.check_output(
+            [
+                "git",
+                "commit-tree",
+                tree,
+                "-p",
+                parent,
+                "-m",
+                f"pages: index {lane} history",
+            ],
+            cwd=repo,
+            env=env,
+            text=True,
+        ).strip()
+        try:
+            return push_snapshots(repo, observed, {_TARGET: commit})
+        except (RuntimeError, subprocess.CalledProcessError):
+            if remote_refs(repo, (_TARGET,)) == observed:
+                raise
+    raise RuntimeError("History bootstrap target moved repeatedly")
+
+
+def _git(repo: Path, *args: str) -> str:
+    return subprocess.check_output(["git", *args], cwd=repo, text=True).strip()
+
+
+if __name__ == "__main__":
+    main()
