@@ -131,7 +131,11 @@ def test_invalid_history_commands_dispatch_nothing(dispatch, request_text):
             "maintenance.yml",
             ["-f", "operation=verify", "-f", "step=step0115"],
         ),
-        ("/maintenance contracts all", "historical-api-maintenance.yml", []),
+        (
+            "/maintenance contracts all",
+            "maintenance.yml",
+            ["-f", "operation=contracts"],
+        ),
     ],
 )
 def test_existing_request_routes_are_preserved(

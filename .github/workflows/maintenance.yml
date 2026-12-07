@@ -1,12 +1,16 @@
 name: Historical snapshot maintenance
 
 on:
+  pull_request:
+    branches: [main, dev]
+    paths:
+      - ".github/workflows/maintenance.yml"
   workflow_dispatch:
     inputs:
       operation:
-        description: Verify immutable source, requalify explicitly, or republish existing evidence
+        description: Historical maintenance or explicit developer diagnostic
         type: choice
-        options: [verify, qualify, publish]
+        options: [verify, qualify, publish, contracts, developer-source, developer-native]
         default: verify
       step:
         description: Exact step identifier or all (publish rebuilds the site from existing evidence)
@@ -17,12 +21,12 @@ permissions:
   contents: read
 
 concurrency:
-  group: historical-maintenance
-  cancel-in-progress: false
+  group: ${{ github.event_name == 'pull_request' && format('maintenance-proof-{0}', github.ref) || 'historical-maintenance' }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   select:
-    if: github.ref_name == 'dev' || github.ref_name == 'main'
+    if: github.event_name == 'workflow_dispatch' && (github.ref_name == 'dev' || github.ref_name == 'main') && contains(fromJSON('["verify", "qualify", "publish"]'), inputs.operation)
     runs-on: ubuntu-latest
     outputs:
       matrix: ${{ steps.select.outputs.matrix }}
@@ -54,7 +58,7 @@ jobs:
 
   qualify:
     needs: select
-    if: inputs.operation == 'qualify'
+    if: github.event_name == 'workflow_dispatch' && inputs.operation == 'qualify'
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
@@ -112,7 +116,7 @@ jobs:
 
   publish:
     needs: select
-    if: inputs.operation == 'publish'
+    if: github.event_name == 'workflow_dispatch' && inputs.operation == 'publish'
     runs-on: ubuntu-latest
     permissions:
       actions: write
@@ -121,3 +125,98 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh workflow run pages.yml --ref main --repo "$GITHUB_REPOSITORY" -f lane="$GITHUB_REF_NAME"
+
+  contracts:
+    if: github.event_name == 'pull_request' || (github.event_name == 'workflow_dispatch' && inputs.operation == 'contracts')
+    permissions:
+      contents: read
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # Exact last legacy corpus, including its own validation tooling.
+          ref: 1d27a6109fb659420ae7bffe3d06c7004fe9c839
+          persist-credentials: false
+          fetch-depth: 1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: tools/pyproject.toml
+      - name: Install shared contract tooling
+        run: python -m pip install ./tools
+      - name: Validate historical API corpus
+        env:
+          FORGE_CONTRACT_SCOPE: all
+        run: |
+          git rev-parse HEAD
+          python -m pytest tools/tests/test_api_contracts.py tools/tests/test_modeling_api.py --junitxml=historical-api.xml
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: historical-api-evidence
+          path: historical-api.xml
+          if-no-files-found: warn
+
+  source-route:
+    if: github.event_name == 'pull_request' || (github.event_name == 'workflow_dispatch' && inputs.operation == 'developer-source')
+    permissions:
+      contents: read
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          fetch-tags: false
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Execute the documented source-only change route
+        env:
+          PYTHONPATH: modules/build/src
+        run: python -m forge_dev_tools.developer_smoke --out build/developer-pilot
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: developer-workflow-pilot
+          path: build/developer-pilot/
+          if-no-files-found: error
+
+  native-case:
+    if: github.event_name == 'pull_request' || (github.event_name == 'workflow_dispatch' && inputs.operation == 'developer-native')
+    permissions:
+      contents: read
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          fetch-tags: false
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install existing developer packages
+        run: python -m pip install -e . ./modules/{common,verification,documentation,build,archive,pages}
+      - name: Reproduce exact native Box node
+        run: python -m forge_dev_tools.native_case tests/integration/backend/solidcraft/test_adapter_box.py::test_adapter_box_geometry --out build/developer/native-box
+      - name: Probe model through actual native backend
+        run: python -m forge_dev_tools.model_probe examples/parametric_bottom_box/model.py --out build/developer/model-probe --native --save --screenshot
+      - name: Reproduce actual impossible native shell
+        shell: bash
+        run: |
+          set +e
+          python -m forge_dev_tools.model_probe modules/build/tests/fixtures/probe_impossible_shell.py --out build/developer/impossible-shell --native
+          result=$?
+          set -e
+          test "$result" = 1
+      - name: Verify independent probe expectations
+        run: python -m pytest -q modules/build/tests/model_probe_acceptance.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: native-reproduction-pilot
+          path: build/developer/
+          if-no-files-found: error
