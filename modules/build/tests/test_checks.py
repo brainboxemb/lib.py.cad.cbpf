@@ -7,7 +7,7 @@ from threading import Event, Thread
 import pytest
 
 from forge_dev_tools.checks import Check, CheckResult, CheckRunner
-from forge_dev_tools.runner import _checks, run
+from forge_dev_tools.runner import _checks, _job_summary, run
 from forge_dev_tools.selection import RunSelection
 
 
@@ -386,3 +386,45 @@ def test_clean_install_failure_blocks_integration_and_native(tmp_path, monkeypat
     assert result["integration"].status == "blocked"
     assert result["runtime_health"].status == "blocked"
     assert result["backend"].status == "blocked"
+
+
+@pytest.mark.parametrize("reused", [False, True])
+def test_qualification_summary_retains_original_check_timings(
+    tmp_path, monkeypatch, capsys, reused
+):
+    """Reuse must report provenance without changing original evidence."""
+    destination = tmp_path / "summary.md"
+    monkeypatch.setenv("GITHUB_STEP_SUMMARY", str(destination))
+    summary = {
+        "mode": "qualification",
+        "result": "passed",
+        "run_strategy": "continue-on-error",
+        "strategy_source": "default",
+        "duration_seconds": 216.2,
+        "steps": [
+            {
+                "step": "step0121",
+                "layer_status": {"backend": "passed"},
+                "result": "passed",
+                "checks": {
+                    "backend": {"status": "passed", "duration_seconds": 100.0}
+                },
+                "check_plan": {"backend": {"layer": "backend"}},
+            }
+        ],
+    }
+    original = json.dumps(summary)
+    receipt = {"run_id": 123, "validation_seconds": 37.54}
+    _job_summary(summary, reuse=receipt if reused else None)
+    report = destination.read_text(encoding="utf-8")
+    assert report == capsys.readouterr().out
+    assert "| backend | backend | passed | 100.0 |" in report
+    if reused:
+        assert "Reused exact qualification from run 123." in report
+        assert "Validation duration: 37.5 seconds" in report
+        assert "Original execution duration: 216.2 seconds" in report
+        assert "No tests re-executed." in report
+    else:
+        assert "Duration: 216.2 seconds" in report
+        assert "Validation duration" not in report
+    assert json.dumps(summary) == original

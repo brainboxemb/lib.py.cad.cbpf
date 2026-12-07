@@ -504,14 +504,8 @@ def _reuse_primary(
             }
             copied.append(build / "qualification-reuse.json")
             _write_json(build / "qualification-reuse.json", receipt)
-        message = (
-            f"Reused exact qualification from run {provenance['run_id']} "
-            f"in {receipt['validation_seconds']:.1f}s; no tests re-executed."
-        )
-        print(message, flush=True)
-        if summary := os.environ.get("GITHUB_STEP_SUMMARY"):
-            with Path(summary).open("a", encoding="utf-8") as stream:
-                stream.write(message + "\n")
+        summary = json.loads((build / "summary.json").read_text(encoding="utf-8"))
+        _job_summary(summary, reuse=receipt)
         return True
     except (
         OSError,
@@ -1038,15 +1032,29 @@ def _write_json(path: Path, value: dict[str, Any]) -> None:
     path.write_text(json.dumps(value, indent=2) + "\n", encoding="utf-8")
 
 
-def _job_summary(summary: dict[str, Any]) -> None:
-    lines = [
-        f"## Forge {summary['mode']}: {summary['result']}",
-        f"Strategy: {summary['run_strategy']} ({summary['strategy_source']})",
-        f"Duration: {summary['duration_seconds']:.1f} seconds",
-        "",
-        "| Step | Static | Unit | Integration | Docs | Backend | Result |",
-        "| --- | --- | --- | --- | --- | --- | --- |",
-    ]
+def _job_summary(
+    summary: dict[str, Any], *, reuse: dict[str, Any] | None = None
+) -> None:
+    lines = [f"## Forge {summary['mode']}: {summary['result']}"]
+    if reuse is not None:
+        lines.extend(
+            [
+                f"Reused exact qualification from run {reuse['run_id']}.",
+                f"Validation duration: {reuse['validation_seconds']:.1f} seconds",
+                "No tests re-executed. The results and check timings below "
+                "describe the original execution.",
+            ]
+        )
+    duration_label = "Original execution duration" if reuse is not None else "Duration"
+    lines.extend(
+        [
+            f"Strategy: {summary['run_strategy']} ({summary['strategy_source']})",
+            f"{duration_label}: {summary['duration_seconds']:.1f} seconds",
+            "",
+            "| Step | Static | Unit | Integration | Docs | Backend | Result |",
+            "| --- | --- | --- | --- | --- | --- | --- |",
+        ]
+    )
     for step in summary["steps"]:
         values = [
             step["step"],
