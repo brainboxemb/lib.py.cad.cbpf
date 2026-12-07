@@ -65,7 +65,8 @@ jobs:
           cp -R modules/pages/tests/fixtures/current-content/. build/site/content/
           python -m forge_dev_tools.pages.specification_preview --root . \
             --out build/site/content/candidate-specification-preview \
-            --data-out build/site/data --repository "$GITHUB_REPOSITORY" --developer-preview
+            --data-out build/site/data --repository "$GITHUB_REPOSITORY" --developer-preview \
+            --agent-out build/agent
           python -m forge_dev_tools.pages.site_build --site site --build build/site --current-only
           python -m forge_dev_tools.pages.chapter_audit \
             --data build/site/data --public build/site/public \
@@ -101,6 +102,11 @@ jobs:
         with:
           name: current-template-preview
           path: build/site/public/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: agent-documentation
+          path: build/agent/
+          if-no-files-found: error
 
   verify-publisher:
     runs-on: ubuntu-latest
