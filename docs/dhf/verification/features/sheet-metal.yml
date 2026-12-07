@@ -141,3 +141,12 @@ verifications:
       - Exact owner-local cardinal cap/rim edge midpoint binds once per ordered union member.
       - Through-thickness rim/rim edges do not masquerade as sheet boundary edges.
       - Missing, ambiguous, malformed, nonexact or foreign observations fail before native mutation.
+
+  - id: VER-SC-SHEET-BRACKET-SEMANTIC
+    verifies: [SPEC-SHEET-EDGE-FLANGE, SPEC-SHEET-HEM, BKS-SC-SHEET-CONTINUATION]
+    owner: integration.backend
+    method: Native cardinal bracket with saved large blank extensions and thickness edit.
+    criteria:
+      - Exact native continuation commands and four persistent source-edge identities agree with the retained fixed-pick control.
+      - Formed bounds, volume, developed size, bend direction and analytic allowance agree with the retained independent source.
+      - Width, depth and thickness edits after reopen preserve the original feature IDs and edge names without Python replay.

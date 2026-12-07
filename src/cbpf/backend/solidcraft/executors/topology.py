@@ -257,9 +257,7 @@ class TopologyExecutor:
             or not isinstance(faces.get("faces"), list)
         ):
             raise invalid_response("Expected topology of the exact sheet receiver.")
-        points = select_sheet_edge_points(
-            command.edges, edges["edges"], faces["faces"]
-        )
+        points = select_sheet_edge_points(command.edges, edges["edges"], faces["faces"])
         return replace(command, edges=points)
 
     def bind_shell(

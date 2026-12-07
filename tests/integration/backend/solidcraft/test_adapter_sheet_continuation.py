@@ -28,7 +28,7 @@ from cbpf.ir.sheet_metal import (
 )
 from cbpf.ir.sketch import Circle2DIR, Rectangle2DIR, SketchIR, StraightSlot2DIR
 from cbpf.ir.sketch_pattern import PatternSourceIR, RectangularPatternIR
-from cbpf.shared.geometry import Axis, Plane
+from cbpf.shared.geometry import Anchor, Axis, Edges, Plane
 
 
 @pytest.mark.verifies(
@@ -1700,25 +1700,7 @@ def test_adapter_bracket_fixed_edge_names(native_case, native_session, native_qu
     Then: The original blank boundary names persist and geometry agrees.
     """
     output, command = native_case("sheet_bracket_fixed_edge_names")
-    width = ParameterIR("width_mm", LiteralIR(120), "mm")
-    depth = ParameterIR("depth_mm", LiteralIR(60), "mm")
-    thickness = ParameterIR("thickness_mm", LiteralIR(2), "mm")
-    contour = ContourIR(
-        tuple(
-            ContourVertexIR(point, f"v{i}")
-            for i, point in enumerate(
-                ((0, 0), (width, 0), (width, depth), (0, depth)), start=1
-            )
-        ),
-        tuple(LineSegmentIR(f"side{i}") for i in range(1, 5)),
-    )
-    blank = ShapeIR(
-        SheetBaseIR(
-            SketchIR("Base", Plane.XY, (contour,)),
-            SheetRuleIR("Steel 2mm", thickness, 2, 0.44),
-        ),
-        name="Sheet",
-    )
+    blank = _bracket_blank()
     stages = (
         (
             "sheet.flange",
@@ -1788,3 +1770,156 @@ def test_adapter_bracket_fixed_edge_names(native_case, native_session, native_qu
             [90, 90, 60, 180]
         )
         backend.save(output / "fixed-bracket.sc")
+
+
+@pytest.mark.verifies(
+    "VER-SC-SHEET-BRACKET-SEMANTIC", id="TEST-SC-SHEET-BRACKET-SEMANTIC"
+)
+def test_adapter_bracket_semantic_edge_names(native_case, native_session, native_query):
+    """Given: The retained bracket with cardinal selectors and editable dimensions.
+    When: Form, save, reopen and change dimensions beyond the original picks.
+    Then: The exact edge identities, bends and independently expected geometry survive.
+    """
+    output, command = native_case("sheet_bracket_semantic_edge_names")
+    blank = _bracket_blank()
+    height = ParameterIR("long_flange_height_mm", LiteralIR(30), "mm")
+    front = Edges.from_anchor(Anchor.TOP + Anchor.FRONT)
+    back = Edges.from_anchor(Anchor.TOP + Anchor.BACK)
+    long = ShapeIR(
+        SheetEdgeFlangeIR(blank, front + back, height, position="inside")
+    )
+    end = ShapeIR(
+        SheetEdgeFlangeIR(
+            long,
+            Edges.from_anchor(Anchor.TOP + Anchor.RIGHT),
+            20,
+            60,
+            position="inside",
+        )
+    )
+    model = ShapeIR(
+        SheetHemIR(end, Edges.from_anchor(Anchor.TOP + Anchor.LEFT), 8),
+        name="Sheet",
+    )
+    query = native_query
+    saved = output / "semantic-bracket.sc"
+    with native_session(output, command) as backend:
+        executed = backend.execute(ModelIR((model,)))
+        (name,) = executed.created_bodies
+        base, long_id, end_id, hem_id = executed.created_features
+        expected = {
+            long_id: [f"F{base}:side:l1|F{base}:top", f"F{base}:side:l3|F{base}:top"],
+            end_id: [f"F{base}:side:l2|F{base}:top"],
+            hem_id: [f"F{base}:side:l4|F{base}:top"],
+        }
+        commands = [c.to_dict() for c in backend.last_commands]
+        assert [
+            c["params"]["edges"] for c in commands if "edges" in c["params"]
+        ] == [[[60, 0, 2], [60, 60, 2]], [[120, 30, 2]], [[0, 30, 2]]]
+        _verify_bracket_shape(backend, query, name, 120, 60)
+        _verify_bracket_names(backend, query, output / "semantic-initial.json", expected)
+        backend.save(saved)
+    with native_session(output, command, "reopen-session.json") as backend:
+        query(backend, "doc.open", {"path": str(saved)})
+        _verify_bracket_shape(backend, query, name, 120, 60)
+        # The old right and back XYZ picks are now far from their intended edges.
+        for parameter, value, width, depth in (
+            ("width_mm", 220, 220, 60),
+            ("depth_mm", 140, 220, 140),
+            ("width_mm", 120, 120, 140),
+            ("depth_mm", 60, 120, 60),
+        ):
+            edit = query(
+                backend, "parameters.change", {"name": parameter, "expression": value}
+            )
+            assert edit["errors"] == []
+            _verify_bracket_shape(backend, query, name, width, depth)
+            _verify_bracket_names(
+                backend, query, output / f"{parameter}-{value}.json", expected
+            )
+        edit = query(
+            backend, "parameters.change", {"name": "thickness_mm", "expression": 2.5}
+        )
+        assert edit["errors"] == []
+        (thicker,) = backend.measure()
+        assert thicker.closed and thicker.volume_mm3 > 30855.259738561967
+        flat = query(backend, "sheet.flat_pattern", {"body": name})
+        assert flat["thickness"] == pytest.approx(2.5)
+        assert [bend["angle_deg"] for bend in flat["bends"]] == pytest.approx(
+            [90, 90, 60, 180]
+        )
+        _verify_bracket_names(backend, query, output / "thicker.json", expected)
+        backend.save(output / "thicker.sc")
+    with native_session(output, command, "reopen-thicker.json") as backend:
+        query(backend, "doc.open", {"path": str(output / "thicker.sc")})
+        (reopened,) = backend.measure()
+        assert reopened.closed
+        assert reopened.volume_mm3 == pytest.approx(thicker.volume_mm3, abs=0.05)
+        edit = query(
+            backend, "parameters.change", {"name": "thickness_mm", "expression": 2}
+        )
+        assert edit["errors"] == []
+        _verify_bracket_shape(backend, query, name, 120, 60)
+        _verify_bracket_names(backend, query, output / "restored.json", expected)
+
+
+def _bracket_blank():
+    width = ParameterIR("width_mm", LiteralIR(120), "mm")
+    depth = ParameterIR("depth_mm", LiteralIR(60), "mm")
+    thickness = ParameterIR("thickness_mm", LiteralIR(2), "mm")
+    contour = ContourIR(
+        tuple(
+            ContourVertexIR(point, f"v{i}")
+            for i, point in enumerate(
+                ((0, 0), (width, 0), (width, depth), (0, depth)), start=1
+            )
+        ),
+        tuple(LineSegmentIR(f"side{i}") for i in range(1, 5)),
+    )
+    return ShapeIR(
+        SheetBaseIR(
+            SketchIR("Base", Plane.XY, (contour,)),
+            SheetRuleIR("Steel 2mm", thickness, 2, 0.44),
+        ),
+        name="Sheet",
+    )
+
+
+def _verify_bracket_shape(backend, query, name, width, depth):
+    (body,) = backend.measure()
+    assert body.name == name and body.closed
+    assert body.minimum == pytest.approx((-2.005, 0, -2.01), abs=1e-4)
+    assert body.maximum == pytest.approx(
+        (133.378113837 + width - 120, depth, 30), abs=1e-4
+    )
+    if (width, depth) == (120, 60):
+        assert body.volume_mm3 == pytest.approx(30855.259738561967, abs=0.05)
+    else:
+        assert body.volume_mm3 > 30855.259738561967
+    flat = query(backend, "sheet.flat_pattern", {"body": name})
+    assert flat["rule"] == "Steel 2mm" and flat["thickness"] == pytest.approx(2)
+    assert flat["flat_size_mm"] == pytest.approx(
+        (147.172436292 + width - 120, 113.047786842 + depth - 60, 2), abs=1e-4
+    )
+    assert [bend["direction"] for bend in flat["bends"]] == ["up", "up", "up", "down"]
+    for bend, angle, radius in zip(
+        flat["bends"], (90, 90, 60, 180), (2, 2, 2, 0.005), strict=True
+    ):
+        assert bend["angle_deg"] == pytest.approx(angle)
+        assert bend["radius"] == pytest.approx(radius)
+        assert bend["allowance"] == pytest.approx(math.radians(angle) * (radius + 0.88))
+
+
+def _verify_bracket_names(backend, query, path, expected):
+    query(
+        backend,
+        "file.save",
+        {"path": str(path.resolve()), "format": "json", "overwrite": True},
+    )
+    design = json.loads(path.read_text(encoding="utf-8"))
+    actual = {
+        feature["id"]: feature["edge_names"]
+        for feature in design["features"]
+        if feature["id"] in expected
+    }
+    assert actual == expected

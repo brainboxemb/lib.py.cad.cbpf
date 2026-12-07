@@ -282,3 +282,18 @@ native strings.
   and straight-direction helpers. Fixed tuples bypass topology queries.
   No arbitrary length criterion, positional fallback or solid behavior change.
   The initial binding slice still needs source and native qualification.
+
+- 47888172520: intended regression red after format/static passed; 144 unit
+  cases passed before fail-fast, test_bind_observed_sheet_edge[0] failed
+  precisely at the native translator's unsupported semantic binding guard.
+  No native runtime started. Product slice 79fb7f5 removes that guard only
+  after retaining intent until the existing topology executor.
+- 47888488867: one product formatter hunk, corrected verbatim. Added the
+  actual semantic bracket native test using the retained independent
+  catalog dimensions, volume, flat bounding size and analytic bend allowance.
+  Width 120→220 and depth 60→140 deliberately move old picks away from their
+  original edges. Reopen, change, save history JSON and restore; independently
+  check nonempty exact edge names and feature IDs. Thickness 2→2.5 is
+  saved and reopened too. Initial test hypotheses for large-edit extension
+  and developed bounding size remain unverified until native execution.
+  No extra native suite requested until source gates pass.
