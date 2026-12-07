@@ -134,11 +134,11 @@ unrelated production compatibility decisions.
 
 S119 accepted archive, existing scalar and configuration infrastructure,
 original catalog source and verification references, SolidCraft 0.57.0.
-S120 remains the active modeling branch; this record is future-step design
-preparation only. Start the S121 implementation on its own issue branch from
-accepted and archived S120, after checking the live change allocation and
-approved design. No rail source or regression edits in S120. Do not claim a
-passing regression or completed fix.
+S120 is accepted and archived; S121 implementation proceeds on its own
+issue branch (PR #633). No rail source or regression edits in S120. The
+first positive regression reproduced the expected frontend error before
+product modification. Candidate implementation and complete evidence remain
+subject to the ordered acceptance checkpoints.
 
 ## S119 test inventory and missed coverage
 
@@ -176,3 +176,27 @@ new regression results. Complete test IDs and evidence during implementation.
 | Short/equal/long fixed values, both representations | unit/source | Exact nominal suppression state | Literal cases green; expression cases pending |
 | Linked 1000/1000 and independent 519 through loader and backend | source/stub | Two rail definitions, three occurrences; no extra parameters/rules | Pending |
 | Actual physical rail geometry, edits, reopen | native/consumer | Original openings, bodies, identity and STEP oracle | Actual consumer not yet qualified |
+
+
+## S121 execution checkpoints (UTC, 2026-12-07)
+
+- 16:54:50: draft PR #633 opened with unchanged catalog module fixtures and
+  six fixed-expression source cases plus the original three-rail source
+  extraction. No product implementation.
+- First source-only run 47872289656 failed on two formatter diffs; both
+  corrected exactly in one commit. No native CAD was selected.
+- Run 47872520340 passed 1556 unit and static checks, but automatic draft
+  defaults omit source integration; this is not red/green regression evidence.
+- Run 47872806906 rejected a branch-local override because risk_reason is
+  valid only with a backend collection selection. Inspected the existing
+  selection parser and removed the invalid field, without changing CI policy.
+- Red run 47873071963 on b1989d58: static/unit passed, source integration
+  failed at the first new fixed constant (50 mm) with the original
+  frontend/configuration.py:73 diagnostic. No native worker. Fail-fast did not
+  execute the subsequent new cases; original full consumer failure remains
+  independently recorded.
+- Repair: reuse dependency traversal, length-role validation and canonical
+  evaluation at suppression_configuration; preserve direct editable
+  declaration handling and the existing fixed-state IR/backend. Negative
+  dimension/dependency cases and the editable display-unit witness added.
+  The repair is a candidate until source qualification and later gates pass.

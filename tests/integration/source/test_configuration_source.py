@@ -3,6 +3,7 @@
 import pytest
 
 from cbpf.ir.configuration import ConfigurationIR
+from cbpf.ir.parameter import ParameterIR
 from cbpf.model_compiler import compile_model_source
 from cbpf.shared.diagnostics import ForgeError
 
@@ -360,3 +361,55 @@ def test_fixed_expression_arguments_preserve_switch_intent(
     assert switches[2]["value"] == expected
     assert len({switch["feature"] for switch in switches}) == 3
     assert config.rows == (("Default", (120, False, 50, True)),)
+
+
+@pytest.mark.parametrize(
+    ("declarations", "driver"),
+    [
+        ("FIXED_DEG = 50", "FIXED_DEG"),
+        ("LENGTH_MM = 100\nWIDTH_MM = 2", "LENGTH_MM / WIDTH_MM"),
+        ("LENGTH_MM = 100", "LENGTH_MM / 0"),
+        ("LENGTH_MM = 100", "LENGTH_MM * 1e308"),
+        ("", "self.depth_mm + 1"),
+        ("", 'Parameter("derived_mm", self.depth_mm + 1)'),
+    ],
+)
+@pytest.mark.verifies(
+    "VER-CONFIG-SOURCE-INVALID-SHEET-SWITCH",
+    id="TEST-CONFIG-SOURCE-INVALID-EXPRESSION-SHEET-SWITCH",
+)
+def test_invalid_expression_sheet_switch_driver(declarations, driver):
+    """Given: A valid sheet cut with an incompatible or dependent driver.
+    When: Author the automatic cut switch.
+    Then: Reject it rather than freeze a dependency or create a native rule.
+    """
+    source = (
+        declarations
+        + "\n"
+        + _INDEPENDENT_SHEET_SOURCE.replace(
+            "self.depth_mm, below=100", f"{driver}, below=100"
+        ).replace("FIXED_VALUE", "120")
+    )
+    with pytest.raises(ForgeError) as caught:
+        compile_model_source(source, "invalid_expression_switch.py")
+    assert caught.value.code == "INVALID_CONFIGURATION"
+
+
+def test_editable_sheet_switch_threshold_retains_display_unit():
+    """Given: An editable cm input and equivalent canonical length.
+    When: Compile its automatic switch at a 10 cm threshold.
+    Then: Preserve the exact declaration and display-unit comparison.
+    """
+    source = _INDEPENDENT_SHEET_SOURCE.replace(
+        'Parameter("long_mm", 120)', 'Parameter("long_mm", 10, unit="cm")'
+    ).replace("below=100", "below=10").replace("FIXED_VALUE", "120")
+    model = compile_model_source(source, "editable_display_unit.py")
+    config = model.configuration
+    assert config is not None
+    driver = config.switches[0].parameter
+    assert isinstance(driver, ParameterIR)
+    assert driver.name == "long_mm"
+    assert driver.unit == "cm"
+    assert driver.evaluate() == 100
+    assert config.switches[0].nominal_value == 10
+    assert not config.switches[0].initially_suppressed

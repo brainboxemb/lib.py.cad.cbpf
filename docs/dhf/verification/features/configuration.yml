@@ -183,6 +183,7 @@ verifications:
     method: Compile invalid fixed drivers and attempt duplicate automatic target binding.
     criteria:
       - Boolean and nonfinite drivers and duplicate targets raise INVALID_CONFIGURATION.
+      - Incompatible dimensions, invalid scalar evaluation and derived parameter-dependent drivers raise INVALID_CONFIGURATION.
   - id: VER-CONFIG-SC-FIXED-SHEET-SWITCH
     verifies: [BKS-SC-CONFIG-INDEPENDENT-SHEET-SWITCHES]
     owner: unit.backend

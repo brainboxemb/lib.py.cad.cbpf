@@ -70,8 +70,12 @@ specifications:
     refines: [REQ-014, REQ-016, REQ-017]
     statement: >-
       Each independently authored sheet definition may declare an automatic
-      cut switch with an exact editable parameter or finite fixed numeric
-      driver. Below the threshold the cut is suppressed; equality is present.
+      cut switch with an exact editable parameter or finite parameter-free fixed
+      length driver, including dimensioned constants and constant arithmetic.
+      Fixed thresholds use canonical millimeters; editable thresholds use
+      the declared input unit. Below the threshold the cut is suppressed;
+      equality is present. Reject derived parameter-dependent drivers and
+      incompatible dimensions.
       Linked occurrences share the definition target. Shared editable drivers
       retain one declaration, while independent targets remain distinct.
       Fixed drivers retain the cut without creating an editable parameter.
