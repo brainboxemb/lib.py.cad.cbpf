@@ -95,13 +95,13 @@ class Shape:
         return self
 
     def feature_suppress_when(
-        self, source: Shape | PlacedHole, parameter: Parameter, *, below: float
+        self, source: Shape | PlacedHole, parameter: Parameter | float, *, below: float
     ) -> Shape:
         """Switch the final applied cut below an existing parameter threshold.
 
         Args:
             source: Exact previously applied cutter or placed Hole.
-            parameter: Existing editable input.
+            parameter: Existing editable input or fixed numeric sheet input.
             below: Threshold in the declared input unit.
 
         Returns:

@@ -140,14 +140,19 @@ class Component:
                 ]
                 if switches:
                     if (
-                        len(switches) != 1
-                        or not switches[0].switches
+                        any(not config.switches for config in switches)
                         or self._configuration is not None
                     ):
                         raise invalid_configuration(
-                            "One automatic sheet switch per document is supported."
+                            "Cannot combine automatic switches and manual configurations."
                         )
-                    self._configuration = switches[0]
+                    self._configuration = ConfigurationIR.automatic(
+                        tuple(
+                            switch
+                            for config in switches
+                            for switch in config.switches
+                        )
+                    )
                 self._intent = ComponentIR(
                     self._name,
                     tuple(

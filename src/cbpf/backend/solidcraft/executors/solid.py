@@ -69,12 +69,12 @@ class SolidExecutor:
         configuration_names: dict[int, tuple[int, str]] | None = None,
         owner: ComponentIR | None = None,
         native_owner: int | None = None,
-        switch: SuppressionSwitchIR | None = None,
+        switches: tuple[SuppressionSwitchIR, ...] = (),
     ) -> tuple[tuple[str, ...], tuple[int, ...], tuple[int, ...]]:
         """Execute one local solid plan using existing body identity binding."""
         session = self._context.session
         plan, roots = self._shape_translator.plan_model(
-            model, owner=owner, switch=switch
+            model, owner=owner, switches=switches
         )
         if self._context.component_feature_names is not None:
             self._context.component_feature_names.clear()

@@ -189,11 +189,10 @@ class SolidCraftBackend(Backend):
                     configuration_names=names
                     if model.configuration is not None
                     else None,
-                    switch=(
-                        model.configuration.switches[0]
+                    switches=(
+                        model.configuration.switches
                         if model.configuration is not None
-                        and model.configuration.switches
-                        else None
+                        else ()
                     ),
                 )
                 self._drawing_instances = assembly.instances
