@@ -50,7 +50,8 @@ Inspect live GitHub issues, PRs and accepted evidence before acting.
 | S119 | Independent automatic sheet switches and fixed rail arguments (#620) | Accepted #624, 180869b7, primary 47848197638, permanent 47853121452 and archive a0821354 exact tree verified; catalog #102 independent. |
 | S120 | Native Hinge revolute joint (#412) | Accepted #628 at fe922819, permanent 47866438559 and archive be0183bf; Extended 47867655182 passed. |
 | S121 | Fixed scalar expressions in automatic sheet switches (#620) | Accepted #633 at 378aacfe; permanent 47877954744 and exact archive 84e95338 verified. [Review](../dhf/history/reviews/step0121-fixed-sheet-driver-expressions.md). Actual Simple MFT consumer acceptance remains open. |
-| S122 | Semantic sheet-metal edge selection (#595) | Active draft #635, Change 0292; actual catalog regression red, first cardinal source/IR slice in progress. Native binding and saved-name proof outstanding. |
+| S122 | Semantic sheet-metal edge selection (#595) | Accepted #635 at 5964128d; permanent 47904612416 passed, exact snapshot ec5d60a1 verified. [Review](../dhf/history/reviews/step0122-semantic-sheet-edge-selection.md). Catalog bracket acceptance separate. |
+| S123 | Native exploded views and bounded verification-cost pilot (#604) | Maintainer approved; implementation branch prepared, Change 0297. Reuse native view commands and existing occurrence identities. |
 | Deferred | Associative in-plane plastic feature placement (#210) | Maintainer decision 15:34 UTC: extra capability, not missing production parity; no reserved step. |
 | Later | Sheet-metal manufacturing/export and unfold/refold (#413) | Existing verification evidence retained; new public API deferred for separate review. |
 | Later | Stabilization and release qualification | Recheck production parity after Assembly and sheet metal; stable public contract |
