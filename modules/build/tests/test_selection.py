@@ -238,9 +238,11 @@ def test_automatic_draft_without_request_is_cheap_and_exploratory(draft_root):
     result = select(draft_root, "issue/1", False, auto_focus=True)
     assert result.mode == "focused" and result.strategy == "fail-fast"
     assert result.strategy_source == "automatic draft default"
+    assert result.automatic_draft
     assert result.steps == {"step0080": ["static", "unit", "docs"]}
     final = select(draft_root, "issue/1", False, active_step=True)
     assert final.mode == "qualification"
+    assert not final.automatic_draft
     assert final.steps == {
         "step0080": ["static", "unit", "integration", "docs", "backend"]
     }
@@ -311,3 +313,19 @@ def test_single_active_source_selection(tmp_path: Path) -> None:
     (old / "pyproject.toml").touch()
     with pytest.raises(ValueError, match="Mixed"):
         select(tmp_path, "dev", False, active_step=True)
+
+
+@pytest.mark.parametrize("strategy", ["fail-fast", "continue-on-error"])
+def test_automatic_draft_respects_explicit_full_request(draft_root, strategy):
+    (draft_root / "build.yml").write_text(
+        "schema: 1\nbranch: issue/1\nsteps: [step0080]\n"
+        "layers: [static, unit, integration, docs, backend]\n"
+        f"run_strategy: {strategy}\n"
+    )
+    result = select(draft_root, "issue/1", False, auto_focus=True)
+    assert result.automatic_draft
+    assert result.mode == "focused"
+    assert result.strategy == strategy
+    assert result.steps == {
+        "step0080": ["static", "unit", "integration", "docs", "backend"]
+    }
