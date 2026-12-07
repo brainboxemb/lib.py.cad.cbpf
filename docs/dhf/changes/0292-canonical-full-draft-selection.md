@@ -21,3 +21,27 @@ preparatory slice is not yet reuse and does not avoid the ready rerun.
 Add independent selection tests for exact full and negative cases; validate
 full real evidence before integrating with the later receipt validator.
 No new workflow or modeling step; no snapshot changes.
+
+## Prior run and environment identity (preparation only)
+
+Reuse the existing merge policy's primary_run and require_primary_job,
+not a second definition of current PR head/base. A ready event may consider
+only the immediately preceding matching primary run, after verifying the
+current run is latest, both belong to the same repository and workflow,
+and the previous run completed successfully. Reject duplicate run records,
+wrong base, newer runs, failed/cancelled/skipped prior results and missing
+metadata; verify the exact previous primary job attempt before artifact
+validation. No fallback to an older successful run after a newer failure.
+The helper is read-only and does not change the current merge gate.
+
+The evidence audit of S120 accepted artifact 16081855699 confirms 22
+passing check records, 7 JUnit reports plus coverage and 3 native shards,
+4382 manifest-listed files, and pinned image digest and dev pip freeze.
+It does NOT record a full host/clean environment fingerprint or wheel
+hashes. The permanent manifest scope is all-steps even with one root;
+ready scope is active-step. Reuse must explicitly verify that equivalence,
+not silently relabel permanent evidence. Before enabling reuse, capture
+and check actual resolved environment identity and archive service digest;
+validate the full evidence and exact tested tree/parents; retain original
+artifact unchanged and emit an auditable receipt. No new gate or skipped
+qualification is authorized by this preparatory helper.
