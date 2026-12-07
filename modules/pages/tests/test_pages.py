@@ -776,3 +776,31 @@ def test_dhf_project_guides_link_controlled_sources_without_publishing_notes(
         assert "Unapproved research." not in "\n".join(
             item.read_text() for item in lane.glob("guide/*/index.md")
         )
+
+
+def test_current_only_preview_omits_history_without_changing_full_default(
+    tmp_path: Path, monkeypatch
+) -> None:
+    reader = GitSource(tmp_path)
+    monkeypatch.setattr(reader, "revision", lambda ref: None)
+    generator = SiteGenerator(reader, "owner/repo")
+    calls = []
+
+    def history_lane(*args):
+        calls.append(args[0])
+
+    monkeypatch.setattr(generator, "_history_lane", history_lane)
+    generator.generate(tmp_path / "draft", include_history=False)
+    assert not calls
+    assert not (tmp_path / "history-content").exists()
+    for path in ("_index.md", "dev/_index.md"):
+        assert (
+            "History is published independently."
+            in (tmp_path / "draft" / path).read_text()
+        )
+    generator.generate(tmp_path / "ready")
+    assert calls == ["main", "dev"]
+    assert (
+        "History is published independently"
+        not in (tmp_path / "ready/_index.md").read_text()
+    )

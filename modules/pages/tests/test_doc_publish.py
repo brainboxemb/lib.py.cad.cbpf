@@ -171,3 +171,44 @@ def test_accept_and_compose_one_lane_while_other_source_is_missing(tmp_path):
     with pytest.raises(RuntimeError, match="source or evidence moved"):
         doc_publish.accept_projection(checkout, "owner/repo", "main", projection)
     assert _git(origin, "rev-parse", "doc/main") == revision
+
+
+def test_current_projection_is_scoped_end_to_end(tmp_path):
+    from forge_dev_tools.pages.doc_compose import compose_lane
+    from forge_dev_tools.pages.doc_projection import project_lane
+    from forge_dev_tools.pages.git_source import GitSource
+    from forge_dev_tools.pages.prepare_checkout import prepare_checkout
+
+    origin, _, checkout = _repository(tmp_path)
+    prepare_checkout(checkout, lane="main", current_only=True)
+    projection = tmp_path / "projection"
+    manifest = project_lane(
+        GitSource(checkout),
+        "owner/repo",
+        "main",
+        projection,
+        independent=True,
+        current_only=True,
+    )
+    assert manifest["scope"] == "current"
+    assert not (projection / "history-content").exists()
+    with pytest.raises(ValueError, match="scope differs"):
+        doc_publish.accept_projection(checkout, "owner/repo", "main", projection)
+    source, revision = doc_publish.accept_projection(
+        checkout, "owner/repo", "main", projection, current_only=True
+    )
+    with pytest.raises(ValueError, match="scope differs"):
+        compose_lane(checkout, "owner/repo", "main", tmp_path / "full")
+    out = tmp_path / "current"
+    refs = compose_lane(checkout, "owner/repo", "main", out, current_only=True)
+    assert refs == {"main": source, "doc/main": revision, "build/main": ""}
+    assert not (out / "history-content").exists()
+    assert (out / "content/_index.md").is_file()
+    history = projection / "history-content/main"
+    history.mkdir(parents=True)
+    (history / "_index.md").write_text("Unexpected history")
+    with pytest.raises(ValueError, match="overlaps history"):
+        doc_publish.accept_projection(
+            checkout, "owner/repo", "main", projection, current_only=True
+        )
+    assert _git(origin, "rev-parse", "doc/main") == revision

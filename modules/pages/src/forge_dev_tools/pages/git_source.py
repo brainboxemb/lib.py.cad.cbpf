@@ -1,5 +1,6 @@
 """Read immutable Git snapshots without checking out or executing them."""
 
+import os
 import re
 import subprocess
 from pathlib import Path
@@ -20,6 +21,7 @@ class GitSource:
             capture_output=True,
             text=True,
             check=False,
+            env={**os.environ, "GIT_NO_LAZY_FETCH": "1"},
         )
         return result.stdout.strip() if result.returncode == 0 else None
 

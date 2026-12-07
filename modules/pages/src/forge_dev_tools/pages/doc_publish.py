@@ -30,12 +30,19 @@ def main() -> None:
     parser.add_argument("--repository", required=True)
     parser.add_argument("--lane", choices=LANES)
     parser.add_argument("--projection", type=Path)
+    parser.add_argument("--current-only", action="store_true")
     args = parser.parse_args()
+    if args.current_only and not args.lane:
+        parser.error("--current-only requires --lane")
     if args.lane:
         if args.projection is None:
             parser.error("--lane requires --projection")
         source, revision = accept_projection(
-            args.root, args.repository, args.lane, args.projection
+            args.root,
+            args.repository,
+            args.lane,
+            args.projection,
+            current_only=args.current_only,
         )
         print(json.dumps({"source_sha": source, "doc_sha": revision}))
         return
@@ -109,7 +116,12 @@ def refresh(repo: Path, repository: str) -> bool:
 
 
 def accept_projection(
-    repo: Path, repository: str, lane: str, projection: Path
+    repo: Path,
+    repository: str,
+    lane: str,
+    projection: Path,
+    *,
+    current_only: bool = False,
 ) -> tuple[str, str]:
     """Publish a read-only producer artifact as data, never importing its code."""
     if lane not in LANES or not projection.is_dir() or projection.is_symlink():
@@ -151,13 +163,20 @@ def accept_projection(
         )
     ):
         raise ValueError("Invalid independent documentation manifest")
+    if manifest.get("scope", "full") != ("current" if current_only else "full"):
+        raise ValueError("Documentation projection scope differs")
     folder = projection / "content"
     if lane == "dev":
         folder /= "dev"
-    if (
-        not (folder / "_index.md").is_file()
-        or not (projection / "history-content" / lane / "_index.md").is_file()
-    ):
+    if not (folder / "_index.md").is_file():
+        raise ValueError("Missing documentation lane output")
+    history = projection / "history-content"
+    if current_only:
+        if history.exists() or any(
+            (folder / route).exists() for route in ("history", "steps")
+        ):
+            raise ValueError("Current projection overlaps history")
+    elif not (history / lane / "_index.md").is_file():
         raise ValueError("Missing documentation lane output")
     source_refs = {
         f"refs/heads/{name}": inputs[name] for name in (lane, f"build/{lane}")

@@ -22,6 +22,8 @@ from forge_dev_tools.pages.git_snapshot import (
 )
 
 _INPUT_REFS = ("main", "dev", "build/main", "build/dev", "build/test")
+_HISTORY_ROUTES = {b"history", b"steps"}
+_HISTORY_INDEX = ".forge-history-records.json"
 
 
 def main() -> None:
@@ -31,12 +33,19 @@ def main() -> None:
     parser.add_argument("--site", type=Path, required=True)
     parser.add_argument("--expected-refs-json")
     parser.add_argument("--lane", choices=("main", "dev", "test"))
+    parser.add_argument("--current-only", action="store_true")
     args = parser.parse_args()
+    if args.current_only and args.lane not in {"main", "dev"}:
+        parser.error("--current-only requires main or dev lane")
     if args.lane:
         if args.expected_refs_json is None:
             parser.error("--lane requires --expected-refs-json")
         publish_lane(
-            args.repo, args.site, args.lane, json.loads(args.expected_refs_json)
+            args.repo,
+            args.site,
+            args.lane,
+            json.loads(args.expected_refs_json),
+            current_only=args.current_only,
         )
         return
     expected = None
@@ -81,6 +90,13 @@ def publish(
                 )
                 if _git(repo, "rev-parse", "FETCH_HEAD") != previous:
                     raise RuntimeError("Published Pages tip moved during fetch")
+                if any(
+                    _history_initialized(repo, previous, lane)
+                    for lane in ("main", "dev")
+                ):
+                    raise RuntimeError(
+                        "Independent history initialized; combined publication disabled"
+                    )
                 print(
                     f"Pages publication tip fetched in {perf_counter() - started:.3f}s",
                     flush=True,
@@ -138,9 +154,14 @@ def publish(
 
 
 def publish_lane(
-    repo: Path, site: Path, lane: str, expected_refs: dict[str, str]
+    repo: Path,
+    site: Path,
+    lane: str,
+    expected_refs: dict[str, str],
+    *,
+    current_only: bool = False,
 ) -> bool:
-    """Replace only one static lane and retain all other published Git trees."""
+    """Replace a static lane, or only its current pages after history bootstrap."""
     _validate_lane_refs(lane, expected_refs)
     repo, site = repo.resolve(), site.absolute()
     if site.is_symlink() or not (site / "index.html").is_file():
@@ -157,6 +178,14 @@ def publish_lane(
         for path in site.iterdir()
     ):
         raise ValueError("Stable output contains a reserved route")
+
+    if current_only:
+        if lane not in {"main", "dev"}:
+            raise ValueError("Current-only publication requires main or dev")
+        if any(
+            path.name.lower().encode() in _HISTORY_ROUTES for path in site.iterdir()
+        ):
+            raise ValueError("Current-only output overlaps history routes")
 
     target = "refs/heads/gh-pages"
     _require_fresh(repo, expected_refs)
@@ -175,7 +204,18 @@ def publish_lane(
                 continue
             raise
         previous = _tree_entries(repo, parent)
+        if (
+            not current_only
+            and lane != "test"
+            and _history_initialized(repo, parent, lane)
+        ):
+            raise RuntimeError(
+                "Independent history initialized; full-lane publication disabled"
+            )
         own = _owned_entries(previous, lane)
+        history: dict[bytes, bytes] = {}
+        if current_only:
+            own, history = _split_history(repo, parent, previous, lane)
         if original is None:
             original = own
         elif own != original:
@@ -184,16 +224,10 @@ def publish_lane(
         lane_tree = tree
         if lane == "main" and parent:
             lane_tree = _retain_legacy_assets(repo, parent, tree, previous)
+        if current_only:
+            lane_tree = _write_tree(repo, {**_tree_entries(repo, lane_tree), **history})
         entries = _replace_lane_entries(repo, previous, lane_tree, lane, alias=alias)
-        combined = (
-            subprocess.check_output(
-                ["git", "mktree", "-z", "--missing"],
-                cwd=repo,
-                input=b"".join(entries.values()),
-            )
-            .decode()
-            .strip()
-        )
+        combined = _write_tree(repo, entries)
         if parent and combined == _git(repo, "rev-parse", f"{parent}^{{tree}}"):
             _require_fresh(repo, expected_refs)
             if remote_refs(repo, (target,)) == observed:
@@ -255,6 +289,47 @@ def _tree_entries(
     return {
         entry.split(b"\t", 1)[1]: entry + b"\0" for entry in raw.split(b"\0") if entry
     }
+
+
+def _write_tree(repo: Path, entries: dict[bytes, bytes]) -> str:
+    """Compose existing Git tree entries without reading historic blobs."""
+    return (
+        subprocess.check_output(
+            ["git", "mktree", "-z", "--missing"],
+            cwd=repo,
+            input=b"".join(entries.values()),
+        )
+        .decode()
+        .strip()
+    )
+
+
+def _history_initialized(repo: Path, parent: str | None, lane: str) -> bool:
+    """Reject obsolete full publication once a history index has been installed."""
+    if parent is None:
+        return False
+    prefix = "dev/" if lane == "dev" else ""
+    route = f"{prefix}history/{_HISTORY_INDEX}"
+    return bool(_git(repo, "ls-tree", parent, "--", route))
+
+
+def _split_history(
+    repo: Path,
+    parent: str | None,
+    previous: dict[bytes, bytes],
+    lane: str,
+) -> tuple[dict[bytes, bytes], dict[bytes, bytes]]:
+    """Partition current and historical ownership inside an existing lane."""
+    owned = _owned_entries(previous, lane)
+    if lane == "dev" and parent and b"dev" in owned:
+        owned = _tree_entries(repo, f"{parent}:dev")
+    history = {name: owned[name] for name in _HISTORY_ROUTES if name in owned}
+    if set(history) != _HISTORY_ROUTES or any(
+        not entry.startswith(b"040000 tree ") for entry in history.values()
+    ):
+        raise RuntimeError("History bootstrap required before current-only publication")
+    current = {name: entry for name, entry in owned.items() if name not in history}
+    return current, history
 
 
 def _owned_entries(entries: dict[bytes, bytes], lane: str) -> dict[bytes, bytes]:

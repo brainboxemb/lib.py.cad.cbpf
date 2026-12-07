@@ -37,6 +37,7 @@ def test_drawing_duplicate_artifact_paths():
     [
         lambda: DrawingView(at=(0, float("inf"))),
         lambda: DrawingView(visual_style="unknown"),
+        lambda: DrawingView(tangent_edges=1),
         lambda: DrawingNote("", (0, 0)),
         lambda: DrawingDimension.faces("front", (0, 0, 0), (1, 0, 0), decimals=7),
         lambda: DrawingDimension.radial("side", (0, 0, 0)),
@@ -49,3 +50,25 @@ def test_invalid_drawing_value(construct):
     """
     with pytest.raises(ForgeError, match="."):
         construct()
+
+
+def test_drawing_tangent_edge_intent():
+    """Given: Inherited, explicit true and explicit false drawing settings.
+    When: Serialize the neutral drawing and its views.
+    Then: Preserve booleans and omit only the unset new fields.
+    """
+    target = ComponentIR("Plate", (ShapeIR(BoxIR(40, 20, 10)),))
+    inherited = DrawingIR(target, "Default", views=(("front", DrawingView()),))
+    encoded = inherited.to_dict(0)
+    assert "tangent_edges" not in encoded
+    assert "tangent_edges" not in encoded["views"]["front"]
+    explicit = DrawingIR(
+        target,
+        "Explicit",
+        tangent_edges=False,
+        views=(("front", DrawingView(tangent_edges=True)),),
+    ).to_dict(0)
+    assert explicit["tangent_edges"] is False
+    assert explicit["views"]["front"]["tangent_edges"] is True
+    with pytest.raises(ForgeError, match="Tangent edges"):
+        DrawingIR(target, "Invalid", tangent_edges="show")

@@ -98,3 +98,113 @@ def test_publication_workflow_runs_lane_tools_without_write_authority():
         assert "github.ref_name == 'main'" in jobs[name]["if"]
     assert "refresh-documents" not in jobs
     assert "refresh-test" not in jobs
+
+
+def test_pages_prs_keep_current_checks_without_history():
+    workflow = _workflow("pages.yml")
+    assert workflow["on"]["pull_request"]["types"] == [
+        "opened",
+        "synchronize",
+        "reopened",
+        "ready_for_review",
+    ]
+    jobs = workflow["jobs"]
+    render = jobs["render-preview"]
+    action = next(
+        step for step in render["steps"] if "render-pages" in step.get("uses", "")
+    )
+    assert action["with"]["current-only"] == "true"
+    fetch = next(
+        step
+        for step in render["steps"]
+        if step.get("name") == "Fetch exact preview inputs"
+    )
+    assert "--current-only" in fetch["run"]
+    proof = next(
+        step
+        for step in render["steps"]
+        if step.get("name") == "Verify actual lane-local rendering"
+    )
+    assert proof["if"] == "!github.event.pull_request.draft"
+    assert '--lane "$lane" --current-only' in proof["run"]
+    assert "history-content" not in proof["run"]
+    publish = next(
+        step
+        for step in jobs["render-lane"]["steps"]
+        if step.get("name") == "Render exactly this lane's own document projection"
+    )
+    assert 'if [[ "$CURRENT_ONLY" == true ]]' in publish["run"]
+    assert '--lane "$LANE" "${scope[@]}"' in publish["run"]
+    assert (
+        jobs["verify-current-templates"]["if"] == "github.event_name == 'pull_request'"
+    )
+    browser = jobs["verify-workspace-browser"]
+    assert browser["if"] == "github.event_name == 'pull_request'"
+    assert browser["needs"] == "render-preview"
+    composite = yaml.load(
+        (WORKFLOWS.parent / "actions/render-pages/action.yml").read_text(),
+        Loader=yaml.BaseLoader,
+    )
+    assert composite["inputs"]["current-only"]["default"] == "false"
+    commands = "\n".join(step.get("run", "") for step in composite["runs"]["steps"])
+    assert commands.count("args=(--current-only)") == 2
+    assert "forge_dev_tools.pages.chapter_audit" in commands
+
+
+def test_permanent_current_scope_is_consistent_and_opt_in():
+    workflow = _workflow("pages.yml")
+    gate = workflow["env"]["CURRENT_ONLY"]
+    assert "github.event_name == 'workflow_dispatch'" in gate
+    assert "inputs.lane != 'test'" in gate
+    assert "vars.CBPF_INDEPENDENT_HISTORY == 'true'" in gate
+    stages = {
+        "generate-documents": ("prepare_checkout", "doc_projection"),
+        "publish-documents": ("doc_publish",),
+        "render-lane": ("doc_compose", "site_build"),
+        "publish-lane": ("pages.publish",),
+    }
+    for name, commands in stages.items():
+        steps = workflow["jobs"][name]["steps"]
+        scoped = [
+            step["run"]
+            for step in steps
+            if "scope=(--current-only)" in step.get("run", "")
+        ]
+        assert len(scoped) == 1
+        if name == "publish-lane":
+            assert 'case "$RENDER_SCOPE" in' in scoped[0]
+            assert 'test -f "$RUNNER_TEMP/lane-site/history/index.html"' in scoped[0]
+            assert "needs.render-lane.outputs.scope" in str(steps)
+        else:
+            assert 'if [[ "$CURRENT_ONLY" == true ]]' in scoped[0]
+        assert all(command in scoped[0] for command in commands)
+        assert scoped[0].count('"${scope[@]}"') == len(commands)
+
+
+def test_history_is_independently_dispatched_from_new_acceptance():
+    history = _workflow("history.yml")
+    assert set(history["on"]) == {"workflow_dispatch"}
+    assert history["concurrency"]["group"] == "history-${{ inputs.lane }}"
+    jobs = history["jobs"]
+    assert jobs["prepare"]["permissions"] == {"contents": "read"}
+    assert jobs["prepare"]["steps"][0]["with"]["persist-credentials"] == "false"
+    assert jobs["publish"]["needs"] == "prepare"
+    for job in jobs.values():
+        assert "github.ref_name == 'main'" in job["if"]
+        assert job["steps"][0]["with"]["ref"] == "${{ github.sha }}"
+    archive = _workflow("archive.yml")["jobs"]["archive"]
+    dispatch = archive["steps"][-1]
+    assert "steps.archive.outputs.new_step != ''" in dispatch["if"]
+    assert "gh workflow run history.yml --ref main" in dispatch["run"]
+    assert "-f lane=dev" in dispatch["run"]
+    assert "git ls-remote --refs origin" in archive["steps"][-2]["run"]
+    ci = _workflow("ci.yml")["jobs"]
+    assert ci["archive-accepted"]["permissions"]["actions"] == "write"
+    stable = next(
+        step
+        for step in ci["qualify-and-publish"]["steps"]
+        if "stable history" in step.get("name", "")
+    )
+    assert 'if [[ "$step" == "$previous" ]]' in stable["run"]
+    assert "-f lane=main" in stable["run"]
+    assert "history" not in str(ci["request-dev-pages"]["needs"])
