@@ -439,3 +439,16 @@ extension. Path-flange persistent selection remains outside this claim.
   architecture, active API, 1582 unit and 148 integration tests. Request
   the focused native sheet-metal collection with the new named bracket,
   both source skins and overlapping owner cases. No acceptance claim yet.
+
+### Cheap actual named source replay preparation
+
+Extend the existing exact catalog source replay with the polygon's default
+line1–line4 authored names; all four edges are explicitly top. The fixture
+adds the full original base edge/face inventory from retained fixed-pick
+artifact 16090473375 and an independent projection of its saved sketch
+feature (ID 1, actual l1–l4 native curves and point IDs, XY frame) into the
+existing sketch.inspect reply shape. The saved source, not the new
+selector, owns the fixture geometry. Verify sketch identity as well as
+body identity during named source observation. The additional replay
+must pass without a CAD process and is not a substitute for the native
+named and direction tests.

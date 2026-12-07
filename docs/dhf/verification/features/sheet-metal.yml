@@ -163,10 +163,10 @@ verifications:
   - id: VER-SC-SHEET-BRACKET-STUB
     verifies: [SPEC-SHEET-EDGE-FLANGE, SPEC-SHEET-HEM, BKS-SC-SHEET-CONTINUATION, BKS-SC-SHEET-ADDITIONAL-CONTINUATION]
     owner: integration.source
-    method: Actual retained source through scripted native transport with fixed-pick topology observations.
+    method: Actual retained source through scripted native transport with independent fixed-pick base sketch and topology observations.
     criteria:
-      - Fixed and semantic sources emit identical manufacturing commands with all ten parameter identities.
-      - Only the semantic source queries the exact live receiver topology before each operation.
+      - Fixed, cardinal and named sources emit identical manufacturing commands with all ten parameter identities.
+      - Semantic sources query the exact live receiver topology before each operation; the named source additionally observes the original sketch and base boundaries.
       - Exact observed native body and feature identities remain bound without CAD execution.
 
   - id: VER-SC-SHEET-NAMED-SKIN

@@ -61,7 +61,9 @@ def test_actual_bracket_selection_intent(tmp_path, semantic):
     }
 
 
-@pytest.mark.parametrize("semantic", [False, True], ids=["fixed", "semantic"])
+@pytest.mark.parametrize(
+    "semantic", [False, True, "named"], ids=["fixed", "cardinal", "named"]
+)
 @pytest.mark.verifies("VER-SC-SHEET-BRACKET-STUB", id="TEST-SC-SHEET-BRACKET-STUB")
 def test_actual_bracket_executes_scripted_native(tmp_path, semantic):
     """Given: The retained source and independent fixed-pick native observations.
@@ -103,6 +105,22 @@ def _bracket_source(tmp_path, semantic):
             .replace(
                 "edges=[(0, 30, 2)]",
                 "edges=Anchor.TOP + Anchor.LEFT",
+            )
+        )
+    if semantic == "named":
+        source = (
+            source.replace(
+                "Edges.from_anchor(Anchor.TOP + Anchor.FRONT)"
+                " + Edges.from_anchor(Anchor.TOP + Anchor.BACK)",
+                'Edges.from_profile("line1", "line3", sides="top")',
+            )
+            .replace(
+                "Anchor.TOP + Anchor.RIGHT",
+                'Edges.from_profile("line2", sides="top")',
+            )
+            .replace(
+                "Anchor.TOP + Anchor.LEFT",
+                'Edges.from_profile("line4", sides="top")',
             )
         )
     path = tmp_path / "model.py"
@@ -213,6 +231,14 @@ def _bracket_exchanges(semantic):
         {"type": "base", "sketch": 1, "rule": "Steel 2mm"},
         _feature_result(2),
     )
+    if semantic == "named":
+        call("sketch.inspect", {"sketch": 1}, topology[0]["sketch"])
+        for key in ("edges", "faces"):
+            call(
+                f"model.{key}",
+                {"body": "Sheet"},
+                {"body": "Sheet", key: topology[0][key]},
+            )
     stages = (
         (
             "sheet.flange",

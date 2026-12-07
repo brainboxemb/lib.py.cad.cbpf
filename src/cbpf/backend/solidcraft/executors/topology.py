@@ -429,7 +429,9 @@ class TopologyExecutor:
                 )
             )
             if sheet and (
-                edge_data.get("body") != name or face_data.get("body") != name
+                sketch_data.get("id") != source_sketch
+                or edge_data.get("body") != name
+                or face_data.get("body") != name
             ):
                 raise invalid_response("Missing exact named sheet base topology.")
             self._named_observed[index] = observe_named_edges(
