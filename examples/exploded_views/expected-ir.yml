@@ -1,0 +1,86 @@
+{
+  "type": "model",
+  "objects": [
+    {
+      "type": "component",
+      "name": "Cube",
+      "objects": [
+        {
+          "geometry": {
+            "type": "box",
+            "length": 10,
+            "width": 10,
+            "height": 10
+          },
+          "position": [
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "type": "occurrence",
+      "source": 0,
+      "name": "Second"
+    },
+    {
+      "type": "placement",
+      "target": 1,
+      "operation": "at",
+      "xyz": [
+        30,
+        0,
+        0
+      ]
+    },
+    {
+      "type": "occurrence",
+      "source": 0,
+      "name": "Third"
+    },
+    {
+      "type": "placement",
+      "target": 3,
+      "operation": "at",
+      "xyz": [
+        60,
+        0,
+        0
+      ]
+    }
+  ],
+  "exploded_views": [
+    {
+      "name": "Automatic",
+      "scale": 1.5
+    },
+    {
+      "name": "Manual",
+      "moves": [
+        {
+          "path": [
+            1
+          ],
+          "translate": [
+            0,
+            25,
+            0
+          ]
+        },
+        {
+          "path": [
+            3
+          ],
+          "translate": [
+            0,
+            50,
+            10
+          ]
+        }
+      ]
+    }
+  ],
+  "active_exploded_view": "Manual"
+}
