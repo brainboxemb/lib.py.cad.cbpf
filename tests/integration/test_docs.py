@@ -72,6 +72,8 @@ def test_public_api_and_qualified_evidence() -> None:
         "components.assembly-decorator",
         "components.at-component",
         "components.at-occurrence",
+        "components.attach-component",
+        "components.attach-occurrence",
         "components.child-component",
         "components.child-occurrence",
         "components.child-reference",
@@ -84,6 +86,13 @@ def test_public_api_and_qualified_evidence() -> None:
         "components.datum-component",
         "components.datum-occurrence",
         "components.decorator",
+        "components.drawing-dimension",
+        "components.drawing-faces",
+        "components.drawing-linear",
+        "components.drawing-note",
+        "components.drawing-radial",
+        "components.drawing-revision",
+        "components.drawing-view",
         "components.feature-component",
         "components.feature-occurrence",
         "components.feature-reference",
@@ -94,7 +103,9 @@ def test_public_api_and_qualified_evidence() -> None:
         "components.on-occurrence",
         "components.rotate-component",
         "components.rotate-occurrence",
+        "components.set",
         "components.with-appearance",
+        "components.with-drawing",
         "components.with-material",
         "features.boss",
         "features.chamfer",
@@ -132,9 +143,11 @@ def test_public_api_and_qualified_evidence() -> None:
         "body.configure",
         "body.copy",
         "body.face",
+        "body.feature-suppress-when",
         "body.name",
         "body.rename",
         "body.segments",
+        "body.set",
         "body.vertices",
         "body.with-appearance",
         "body.with-material",
@@ -197,6 +210,7 @@ def test_public_api_and_qualified_evidence() -> None:
     assert "shape.on(target, *, x=0, y=0)" in reference
     assert {item["name"] for item in data["geometry_types"]} == {
         "Anchor",
+        "AnchorFrame",
         "Axis",
         "AxisLine",
         "Direction",
@@ -213,6 +227,8 @@ def test_public_api_and_qualified_evidence() -> None:
     )
     assert "entity.move(x=0, y=0)" in reference
     assert "shape.face(selector)" in reference
+    assert "shape.set(**changes)" in reference
+    assert "shape.feature_suppress_when(source, parameter, *, below)" in reference
     assert "shape.copy(*, name=None)" in reference
     assert "shape.rename(name)" in reference
     assert "shape.with_material(name, *, density_g_cm3, color=None)" in reference

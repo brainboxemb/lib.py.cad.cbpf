@@ -1,11 +1,10 @@
 schema: 1
 id: build
 kind: python
-impact: full
+impact: self
 watch:
   - .github/actions/qualify/action.yml
   - .github/workflows/ci.yml
   - build.yml
   - ci.yml
-  - .github/workflows/developer-workflow-pilot.yml
-  - .github/workflows/native-reproduction-pilot.yml
+  - .github/workflows/maintenance.yml

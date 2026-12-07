@@ -76,7 +76,7 @@ not necessary to ask again for routine implementation choices.
   qualification, diagnosis and repair, review of evidence, and merge to dev.
   Merge only when the required current-head checks pass and acceptance criteria
   are met. Preserve the existing review requirement for promotion to main.
-- Every change document contains an ordered work plan, dependencies, expected evidence and acceptance checkpoints. Configure build.yml when creating the branch; use ci.yml for final active-only acceptance. Historical qualification/publication is explicit maintenance, never part of routine CI. While CI runs, continue independent approved work packages, rather than repeatedly polling. Wait only for decisions that genuinely depend on a result.
+- Every change document contains an ordered work plan, dependencies, expected evidence and acceptance checkpoints. Leave inherited build.yml unchanged for ordinary draft feedback; author a branch-local request only for an intentional selection override. Use ci.yml for final active-only acceptance. Historical qualification/publication is explicit maintenance, never part of routine CI. While CI runs, continue independent approved work packages, rather than repeatedly polling. Wait only for decisions that genuinely depend on a result.
 - Ordinary Markdown-only changes, including AGENTS.md, do not execute software qualification on any track. Executable contracts, test inputs, code and CI configuration remain build-relevant. A triggered workflow may report that there is nothing to build. Final acceptance must still qualify a code-changing PR at its current head.
 - Use substantial coherent work batches. Do not stop merely because a commit
   was created, a PR was opened, or CI is running. Correct ordinary bugs,
@@ -137,13 +137,26 @@ to bypass the policy.
 
 The S94/S95 development ancestry was repaired without changing source trees,
 qualified evidence or immutable snapshots. See
-[history repair record](../history/development-history-repair-20261205.md).
+[history repair record](../../notes/archive/migrations/development-history-repair-20261205.md).
 Do not merge the pre-repair backup branches into dev. Rebase any old work onto
 the repaired dev ancestry, preserving its changes and original backup.
 
+The trusted command workflow also owns the existing non-PR owner issue
+commands `/build`, `/maintenance`, and `/history`. Its independent
+dispatch job has actions-only write authority, no checkout, and no
+candidate execution. Only owner PR merge commands share the serialized
+merge group. Unrelated comments and explicit requests use distinct
+comment groups. The default-branch workflow remains authoritative until
+reviewed promotion; all required primary qualification rules are unchanged.
+
 ## Step completion retrospective
 
-Maintainer requirement 2026-12-04: report each accepted step's actual scope,
+Maintainer requirement 2026-12-04, refined 2026-12-06 (#547): record working
+checkpoints in the issue/PR during implementation. Only after permanent
+primary qualification and immutable archive are verified, write one final
+review at `docs/dhf/history/reviews/stepNNNN-topic.md` on a Markdown-only
+follow-up. Do not write a premature final report, republish qualified software,
+or alter its snapshot. Report each accepted step's actual scope,
 public/architecture changes, reuse, exact revision and snapshot, verified
 qualification and remaining blockers. Separately report execution efficiency:
 measured elapsed and CI times where available, failed/repeated runs and causes,

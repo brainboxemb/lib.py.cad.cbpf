@@ -3,6 +3,7 @@
 import pytest
 
 from cbpf.backend.solidcraft.results import (
+    allocate_component_sheet_rule,
     validate_new_sheet_rule,
     validate_sheet_perforation,
     validate_sheet_rule,
@@ -10,13 +11,16 @@ from cbpf.backend.solidcraft.results import (
 )
 from cbpf.backend.solidcraft.translators.shape import ShapeTranslator
 from cbpf.backend.solidcraft.translators.sketch import SketchTranslator
+from cbpf.ir.component import ComponentIR, OccurrenceIR
+from cbpf.ir.extrude import ExtrudeIR
 from cbpf.ir.model import ModelIR
 from cbpf.ir.parameter import ParameterIR
 from cbpf.ir.primitives2d.contour import LineSegmentIR
 from cbpf.ir.primitives2d.open_chain import OpenChainIR, TangentArcSegmentIR
-from cbpf.ir.primitives3d import BoxIR
+from cbpf.ir.primitives3d import BoxIR, CylinderIR
+from cbpf.ir.primitives3d.hole import CounterboreIR, Depth, HoleIR
 from cbpf.ir.scalar import LiteralIR
-from cbpf.ir.shape import ShapeIR
+from cbpf.ir.shape import BodyMoveIR, BodyPatternIR, BodyRotateIR, BooleanIR, ShapeIR
 from cbpf.ir.sheet_metal import (
     SheetBaseIR,
     SheetContourFlangeIR,
@@ -27,7 +31,8 @@ from cbpf.ir.sheet_metal import (
     SheetPerforateIR,
     SheetRuleIR,
 )
-from cbpf.ir.sketch import Rectangle2DIR, SketchIR
+from cbpf.ir.sketch import Circle2DIR, Rectangle2DIR, SketchIR
+from cbpf.ir.sketch_pattern import PatternSourceIR, RectangularPatternIR
 from cbpf.shared.diagnostics import ForgeError
 from cbpf.shared.geometry import Plane
 
@@ -412,3 +417,261 @@ def test_perforation_requires_metadata_only_effect_and_new_field():
     ):
         with pytest.raises(ForgeError):
             validate_sheet_perforation(command, 11, before, wrong)
+
+
+def test_sheet_cut_pattern_fold_reuses_direct_feature_plan():
+    """Given: A flat blank and two disjoint physical through cuts.
+    When: Pattern that exact applied extrusion, then fold the same sheet.
+    Then: Plan one linear receiver with one observed cut feature source.
+    """
+    blank = ShapeIR(
+        SheetBaseIR(
+            SketchIR("Blank", Plane.XY, (Rectangle2DIR(80, 120),)),
+            SheetRuleIR("Rule", 2, 2),
+        ),
+        name="Sheet",
+    )
+    sketch = SketchIR(
+        "Openings",
+        Plane.XY,
+        (Circle2DIR(4, (-15, -40)), Circle2DIR(4, (-15, -30))),
+        offset=2,
+    )
+    tool = ShapeIR(ExtrudeIR(sketch, -4))
+    cut = ShapeIR(BooleanIR(blank, tool, "cut"))
+    pattern = ShapeIR(
+        BodyPatternIR(
+            cut,
+            "rectangular",
+            (1, 2),
+            (10, 40),
+            (1, 0, 0),
+            (0, 1, 0),
+            alignment=("start", "start"),
+            reversed=(False, False),
+            source_step=0,
+        )
+    )
+    root = ShapeIR(SheetFoldIR(pattern, ((20, -60), (20, 60)), 90))
+    steps = ShapeTranslator().translate(ModelIR((root,)))
+    assert len(steps) == 4
+    assert [step.target for step in steps] == [None, 0, 1, 2]
+    assert all(step.tool is None for step in steps)
+    assert steps[0].sheet.sketch is blank.geometry.blank
+    assert steps[1].extrusion.sketch is sketch
+    assert steps[1].command.operation == "cut"
+    assert steps[1].pattern_source
+    assert steps[2].command.feature_sources == (1,)
+    assert steps[3].command.bind("Sheet", None).to_dict()["command"] == "sheet.fold"
+
+
+@pytest.mark.parametrize("operation", ["join", "intersect", "cut"])
+def test_sheet_rejects_unqualified_solid_boolean(operation):
+    """Given: An existing sheet and an independent solid tool.
+    When: Compose and try to fold that result.
+    Then: Reject before any native execution or sheet rule mutation.
+    """
+    blank = ShapeIR(
+        SheetBaseIR(
+            SketchIR("Blank", Plane.XY, (Rectangle2DIR(80, 40),)),
+            SheetRuleIR("Rule", 2, 2),
+        )
+    )
+    result = ShapeIR(BooleanIR(blank, ShapeIR(BoxIR(5, 5, 5)), operation))
+    with pytest.raises(ForgeError, match="existing sheet material"):
+        SheetFoldIR(result, ((20, -20), (20, 20)))
+    with pytest.raises(ForgeError, match="one standalone sheet root"):
+        ShapeTranslator().translate(ModelIR((result,)))
+
+
+def test_component_sheet_scope_preserves_linear_local_history():
+    """Given: A sheet component, a linked copy and a separate solid component.
+    When: Preflight the assembly and plan the sheet definition locally.
+    Then: Preserve the native receiver and reject mixed raw sheet roots.
+    """
+    blank = SketchIR("Blank", Plane.XY, (Rectangle2DIR(80, 40),))
+    sheet = ShapeIR(SheetBaseIR(blank, SheetRuleIR("Rule", 2, 2)))
+    folded = ShapeIR(SheetFoldIR(sheet, ((20, -20), (20, 20))))
+    part = ComponentIR("Sheet part", (folded,))
+    copy = OccurrenceIR(part)
+    other = ComponentIR("Solid part", (ShapeIR(BoxIR(5, 5, 5)),))
+    translator = ShapeTranslator()
+    translator.validate_sheet_scope(
+        ModelIR((ComponentIR("Assembly", (part, copy, other), assembly=True),))
+    )
+    plan, roots = translator.plan_model(ModelIR(part.objects), owner=part)
+    assert roots == (1,)
+    assert plan[0].sheet is not None
+    assert plan[1].target == 0
+    mixed = ComponentIR("Mixed", (sheet, other))
+    with pytest.raises(ForgeError, match="one local sheet root"):
+        translator.validate_sheet_scope(ModelIR((mixed,)))
+
+
+def test_component_sheet_rule_collision_preserves_independent_expressions():
+    """Given: An existing rule with the same authored name in another owner.
+    When: Allocate a physical rule for a separate component.
+    Then: Preserve the source expression and avoid editing the existing rule.
+    """
+    thickness = ParameterIR("thickness_mm", LiteralIR(2))
+    blank = SketchIR("Blank", Plane.XY, (Rectangle2DIR(80, 40),))
+    sheet = ShapeIR(SheetBaseIR(blank, SheetRuleIR("Rule", thickness, 2)))
+    (step,) = ShapeTranslator().translate(ModelIR((sheet,)))
+    assert step.sheet is not None
+    rule = step.sheet.rule
+    existing = {"rules": [{"rule": {"name": "Rule"}}]}
+    allocated = allocate_component_sheet_rule(rule, existing, 7)
+    assert allocated.name == "Rule (component 7)"
+    assert allocated.thickness == rule.thickness == "thickness_mm"
+    assert allocated.expected == rule.expected
+    assert rule.name == "Rule"
+    validate_new_sheet_rule(allocated, existing)
+    assert allocate_component_sheet_rule(rule, {"rules": []}, 7) is rule
+
+
+def test_component_sheet_creation_checks_owner_even_with_exact_name():
+    """Given: A native sheet flange returns the requested physical name.
+    When: Validate creation inside an observed component.
+    Then: Require an independent check of actual body ownership.
+    """
+    blank = SketchIR("Blank", Plane.XY, (Rectangle2DIR(80, 40),))
+    sheet = ShapeIR(SheetBaseIR(blank, SheetRuleIR("Rule", 2, 2)), name="Sheet")
+    (step,) = ShapeTranslator().translate(ModelIR((sheet,)))
+    transition = validate_transition(
+        step.command.bind_sketch(17),
+        {
+            "bodies": ["Sheet"],
+            "created_bodies": ["Sheet"],
+            "changed_bodies": [],
+            "removed_bodies": [],
+            "feature": 11,
+        },
+        target=None,
+        tool=None,
+        live=set(),
+        completed=set(),
+        expected_name="Sheet",
+        native_owner=7,
+    )
+    assert transition.owner_check == "Sheet"
+
+
+def test_standard_sheet_cuts_keep_one_receiver_before_and_after_fold():
+    """Given: A sheet with an underside counterbore and later ordinary cuts.
+    When: Plan the existing hole, fold, extrusion and cylinder operations.
+    Then: Every feature binds to the same native material lineage.
+    """
+    blank = ShapeIR(
+        SheetBaseIR(
+            SketchIR("Blank", Plane.XY, (Rectangle2DIR(80, 40),)),
+            SheetRuleIR("Rule", 2, 2),
+        )
+    )
+    bore = ShapeIR(
+        HoleIR(
+            blank,
+            3.2,
+            Depth.THROUGH_ALL,
+            (-20, 0, 0),
+            (0, 0, 1),
+            CounterboreIR(4, 0.4),
+        )
+    )
+    folded = ShapeIR(SheetFoldIR(bore, ((20, -20), (20, 20)), 90, (-30, 0, 0)))
+    sketch = SketchIR("Trim", Plane.XY, (Circle2DIR(4, (0, 0)),), offset=2)
+    cut = ShapeIR(BooleanIR(folded, ShapeIR(ExtrudeIR(sketch, -4)), "cut"))
+    result = ShapeIR(
+        BooleanIR(cut, ShapeIR(CylinderIR(3, 4), position=(-10, 0, 1)), "cut")
+    )
+    steps, roots = ShapeTranslator().plan_model(ModelIR((result,)))
+    assert roots == (4,)
+    assert [step.target for step in steps] == [None, 0, 1, 2, 3]
+    assert all(step.tool is None for step in steps)
+    assert steps[1].command.bind("Sheet", None).to_dict()["command"] == "solid.hole"
+    assert steps[3].command.operation == "cut"
+    assert steps[4].command.operation == "cut"
+    assert steps[4].command.bind("Sheet", None).to_dict()["params"]["targets"] == [
+        "Sheet"
+    ]
+
+
+def test_sheet_direct_sketch_patterns_keep_one_cut_receiver():
+    """Given: A flat sheet and two independently patterned circle profiles.
+    When: Apply their sketch as one full-depth cut and fold the sheet.
+    Then: Plan one native all-profile extrusion on the exact sheet receiver.
+    """
+    blank = ShapeIR(
+        SheetBaseIR(
+            SketchIR("Blank", Plane.XY, (Rectangle2DIR(80, 120),)),
+            SheetRuleIR("Rule", 2, 2),
+        ),
+        name="Sheet",
+    )
+    count = ParameterIR("round_count", LiteralIR(2), "")
+    sketch = SketchIR(
+        "Independent patterns",
+        Plane.XY,
+        (Circle2DIR(4, (-20, -40)), Circle2DIR(3, (-10, -35))),
+        patterns=tuple(
+            RectangularPatternIR(
+                PatternSourceIR(index),
+                quantity,
+                pitch,
+                1,
+                None,
+                (0, 1),
+                None,
+                "start",
+                "start",
+                False,
+                False,
+            )
+            for index, quantity, pitch in ((0, count, 20), (1, 3, 25))
+        ),
+        offset=2,
+    )
+    cut = ShapeIR(BooleanIR(blank, ShapeIR(ExtrudeIR(sketch, -4)), "cut"))
+    folded = ShapeIR(SheetFoldIR(cut, ((20, -60), (20, 60)), 90))
+    steps, roots = ShapeTranslator().plan_model(ModelIR((folded,)))
+    assert roots == (2,)
+    assert [step.target for step in steps] == [None, 0, 1]
+    assert all(step.tool is None for step in steps)
+    assert steps[1].extrusion.sketch is sketch
+    assert steps[1].command.operation == "cut"
+    assert steps[1].command.all_profiles
+    bound = steps[1].command.bind("Sheet", None).bind_sketch(17, ())
+    assert bound.to_dict()["params"]["targets"] == ["Sheet"]
+    assert bound.to_dict()["params"]["profiles"] == "all"
+
+
+def test_component_independent_sheet_and_solid_roots():
+    """Given: Two local sheets, one finally placed, and an ordinary solid.
+    When: Plan the same functional component without creating child owners.
+    Then: Preserve the individual sheet receiver chains and ordinary solid.
+    """
+    first = ShapeIR(
+        SheetBaseIR(
+            SketchIR("Foot", Plane.XY, (Rectangle2DIR(80, 40),)),
+            SheetRuleIR("Rule", 2, 2),
+        ),
+        name="Foot",
+    )
+    second = ShapeIR(
+        SheetBaseIR(
+            SketchIR("Spring", Plane.XY, (Rectangle2DIR(20, 30),)),
+            SheetRuleIR("Rule", 3, 3),
+        ),
+        name="Spring",
+    )
+    rotated = ShapeIR(BodyRotateIR(second, (180, 0, 0)), name="Spring")
+    placed = ShapeIR(BodyMoveIR(rotated, (0, 60, 0)), name="Spring")
+    pin = ShapeIR(CylinderIR(4, 8), name="Pin")
+    owner = ComponentIR("Base", (first, placed, pin))
+    translator = ShapeTranslator()
+    translator.validate_sheet_scope(ModelIR((owner,)))
+    plan, roots = translator.plan_model(ModelIR(owner.objects), owner=owner)
+    assert roots == (0, 3, 4)
+    assert [step.target for step in plan] == [None, None, 1, 2, None]
+    assert [step.sheet_receiver for step in plan] == [True, True, True, True, False]
+    assert plan[0].sheet is not None and plan[1].sheet is not None
+    assert all(step.tool is None for step in plan)

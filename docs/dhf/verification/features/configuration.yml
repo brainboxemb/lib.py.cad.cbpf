@@ -133,3 +133,70 @@ verifications:
       - "The valid sequence matches independent literal native command payloads including typed row expressions, rule and target IDs."
       - "Missing binding, wrong feature ID, wrong columns, activation errors, wrong row value, wrong rule expression and wrong target ID raise BACKEND_CONFIGURATION_FAILED in backend_execution."
       - "The adapter issues no further commands after detecting the mismatch; no rollback is asserted."
+  - id: VER-CONFIG-SC-SHEET-PATTERN-SWITCH
+    title: Explore native conditional switching of a folded sheet pattern
+    verifies: [BKS-SC-CONFIG-SUPPRESSION]
+    owner: integration.backend.solidcraft
+    method: Install native paired suppression rules on an existing cut and its pattern; edit length, save absent and reopen.
+    criteria:
+      - "Ordinary length edits switch both exact feature identities without explicit row activation."
+      - "The closed body, flat size, thickness, bend and independent volume agree when the openings are present or absent."
+      - "Exact round opening centers and radii return after reopening the absent state."
+  - id: VER-CONFIG-SC-SHEET-INITIAL-ABSENT
+    title: Explore initially suppressed recorded cut and pattern
+    verifies: [BKS-SC-CONFIG-SUPPRESSION]
+    owner: integration.backend.solidcraft
+    method: Create short flat stock and add the two native recorded features initially suppressed; save, reopen and edit.
+    criteria:
+      - "The initial 50 mm blank is built at the requested length, without a temporary longer stock."
+      - "Both native recorded features are retained without errors and the first saved sheet has no openings."
+      - "An ordinary length edit restores the exact four holes and the same feature IDs, and a return to short stock removes both."
+  - id: VER-CONFIG-SOURCE-SHEET-PRE-FOLD-SWITCH
+    verifies: [SPEC-CONFIG-SHEET-PRE-FOLD-SWITCH]
+    owner: integration.source
+    method: Compile an automatic pre-fold cut switch in a linked component for active and absent nominal inputs.
+    criteria:
+      - Exact authored owner/history path and one editable input persist.
+      - Nominal row records the correct suppression state.
+  - id: VER-CONFIG-SC-SHEET-PRE-FOLD-SWITCH
+    verifies: [SPEC-CONFIG-SHEET-PRE-FOLD-SWITCH, BKS-SC-CONFIG-SHEET-PRE-FOLD-SWITCH]
+    owner: integration.backend.solidcraft
+    method: Create a folded sheet with a required cut and optional patterned cut in one linked definition at both initial lengths.
+    criteria:
+      - Initially absent cut is recorded suppressed at the requested short length.
+      - Native feature and linked owner identities remain unchanged during saved length edits.
+      - Exact physical openings, analytic volumes, formed bounds and flat bend dimensions agree in both states.
+
+  - id: VER-CONFIG-SOURCE-INDEPENDENT-SHEET-SWITCHES
+    verifies: [SPEC-CONFIG-SHEET-INDEPENDENT-SWITCHES]
+    owner: integration.source
+    method: Compile reusable sheet definitions with fixed, independent and shared editable drivers and linked occurrences.
+    criteria:
+      - Exact owner-local target identities and nominal suppression states persist; equality is present.
+      - Linked occurrences do not duplicate switches, and shared drivers do not duplicate parameter columns.
+      - Fixed arguments do not introduce editable parameters or configuration columns.
+      - Dimensioned constants and constant arithmetic give equivalent canonical length and nominal state.
+      - The original imported M8 rail source retains two definitions, three occurrences, exact fixed switch targets, placements and positive pattern counts.
+  - id: VER-CONFIG-SOURCE-INVALID-SHEET-SWITCH
+    verifies: [SPEC-CONFIG-SHEET-INDEPENDENT-SWITCHES]
+    owner: integration.source
+    method: Compile invalid fixed drivers and attempt duplicate automatic target binding.
+    criteria:
+      - Boolean and nonfinite drivers and duplicate targets raise INVALID_CONFIGURATION.
+      - Incompatible dimensions, invalid scalar evaluation and derived parameter-dependent drivers raise INVALID_CONFIGURATION.
+  - id: VER-CONFIG-SC-FIXED-SHEET-SWITCH
+    verifies: [BKS-SC-CONFIG-INDEPENDENT-SHEET-SWITCHES]
+    owner: unit.backend
+    method: Verify fixed cut states below, at and above threshold using scripted native observations.
+    criteria:
+      - The exact native feature is inspected and no table or rule command is issued.
+      - Missing identity and inconsistent suppression observations fail closed.
+  - id: VER-CONFIG-SC-INDEPENDENT-SHEET-SWITCHES
+    verifies: [SPEC-CONFIG-SHEET-INDEPENDENT-SWITCHES, BKS-SC-CONFIG-INDEPENDENT-SHEET-SWITCHES]
+    owner: integration.backend.solidcraft
+    method: Build mixed and fixed-only folded definitions with a linked occurrence, edit each dynamic input, save and reopen.
+    criteria:
+      - Two editable drivers yield four rules and distinct observed feature targets; fixed definitions yield no rules.
+      - Independent edits including equality preserve unaffected feature state and exact linked ownership.
+      - Fixed-only native construction emits no table, rule or parameter declaration and retains the exact fixed cut states after reopen.
+      - Closed-body bounds and analytic volume, physical openings and flat bend dimensions agree before and after reopen.

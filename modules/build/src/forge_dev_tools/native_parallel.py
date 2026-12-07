@@ -1,5 +1,6 @@
 """Execute an exact primary inventory in independent native worker processes."""
 
+import argparse
 import json
 import os
 import shutil
@@ -9,23 +10,91 @@ import time
 import xml.etree.ElementTree as ET
 from collections import Counter, defaultdict
 from concurrent.futures import ThreadPoolExecutor
+from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
+import pytest
+
 from forge_dev_tools.junit_identity import junit_identity
 from forge_dev_tools.qualification_scope import load_scope
+from forge_dev_tools.selection import STRATEGIES
 from forge_dev_tools.test_layout import native_roots
+
+_STOP_ENV = "FORGE_NATIVE_STOP_FILE"
+
+
+@dataclass(frozen=True)
+class WorkerOutcome:
+    """Observed process completion; None means no process exit code."""
+
+    elapsed_seconds: float
+    returncode: int | None
+    error: str = ""
+
+
+def primary_worker_count(
+    *,
+    native_scope: str,
+    mode: str,
+    backend_selected: bool,
+    model_requested: bool,
+    batch_mode: str,
+    configured: str,
+) -> tuple[int, str]:
+    """Resolve execution prerequisites independently of failure strategy."""
+    if not backend_selected:
+        return 0, "Backend not selected"
+    if native_scope != "primary" or mode not in {"qualification", "focused"}:
+        return 1, "Non-primary or maintenance scope"
+    if model_requested:
+        return 1, "Requested model collection retains ordered execution"
+    if batch_mode != "batch":
+        return 1, "Parallel execution requires batch runtime"
+    workers = int(configured)
+    if not 1 <= workers <= 4:
+        raise ValueError("Expected one to four native workers")
+    reason = "Full primary inventory" if workers > 1 else "Explicit single worker"
+    return workers, reason
+
+
+def _stop_path() -> Path | None:
+    raw = os.environ.get(_STOP_ENV)
+    return Path(raw) if raw else None
+
+
+def pytest_runtest_logreport(report: pytest.TestReport) -> None:
+    """Signal peer workers on actual setup, call or teardown failure."""
+    if report.failed and (stop := _stop_path()) is not None:
+        stop.touch()
+
+
+@pytest.hookimpl(tryfirst=True)
+def pytest_runtest_protocol(
+    item: pytest.Item, nextitem: pytest.Item | None
+) -> bool | None:
+    """Stop before starting another case, without inventing a test outcome."""
+    if (stop := _stop_path()) is not None and stop.exists():
+        item.session.shouldstop = "Native fail-fast: peer worker failed"
+        return True
+    return None
 
 
 def main() -> None:
     """Collect once, partition complete modules, and prove combined evidence."""
-    count = int(sys.argv[1])
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("count", type=int)
+    parser.add_argument("--strategy", choices=STRATEGIES, default="continue-on-error")
+    args = parser.parse_args()
+    count, strategy = args.count, args.strategy
     step = Path(os.environ["FORGE_STEP"])
     output = Path(os.environ["FORGE_EVIDENCE"])
     if (
         not 2 <= count <= 4
         or os.environ["FORGE_NATIVE_SCOPE"] != "primary"
         or os.environ.get("FORGE_NATIVE_SHARD")
+        or os.environ.get("FORGE_NATIVE_BATCH_MODE", "batch") != "batch"
+        or json.loads(os.environ["FORGE_MODEL_PLAN"])["requested"]
     ):
         raise ValueError("Parallel execution requires full primary qualification")
     inventory = load_scope(step)
@@ -53,12 +122,42 @@ def main() -> None:
     for root in roots:
         (root / "tests").mkdir(parents=True)
         shutil.copyfile(output / "runtime.json", root / "runtime.json")
+    stop_file = work / "stop" if strategy == "fail-fast" else None
     with ThreadPoolExecutor(max_workers=len(roots)) as pool:
         futures = [
-            pool.submit(_worker, step, root, paths)
+            pool.submit(_worker, step, root, paths, stop_file=stop_file)
             for root, paths in zip(roots, partitions, strict=True)
         ]
-        times = [future.result() for future in futures]
+        outcomes = [future.result() for future in futures]
+    summary = {
+        "schema": 1,
+        "workers": len(roots),
+        "test_count": len(nodes),
+        "duration_seconds": time.monotonic() - started,
+        "strategy": strategy,
+        "identical_inventory": False,
+        "all_passed": False,
+        "partitions": [
+            {
+                "worker": root.name,
+                "modules": paths,
+                "test_count": sum(len(modules[path]) for path in paths),
+                "estimated_seconds": sum(
+                    weights.get(path, len(modules[path])) for path in paths
+                ),
+                "elapsed_seconds": outcome.elapsed_seconds,
+                "returncode": outcome.returncode,
+                "error": outcome.error,
+            }
+            for root, paths, outcome in zip(roots, partitions, outcomes, strict=True)
+        ],
+    }
+    # Keep raw shard evidence on failure; never present a partial root report
+    # as a successful combined qualification.
+    _write(output / "native-parallel.json", summary)
+    if any(outcome.returncode != 0 for outcome in outcomes):
+        print(json.dumps(summary, indent=2), flush=True)
+        raise RuntimeError("Native worker failed or stopped; inspect shard evidence")
     suites = ET.Element("testsuites")
     observed: set[str] = set()
     reports = []
@@ -91,26 +190,7 @@ def main() -> None:
     batch = _combined_batch(reports, elapsed)
     _write(output / "runtime-batch.json", batch)
     ET.ElementTree(suites).write(output / "tests/backend.xml", encoding="utf-8")
-    summary = {
-        "schema": 1,
-        "workers": len(roots),
-        "test_count": len(nodes),
-        "duration_seconds": elapsed,
-        "identical_inventory": True,
-        "all_passed": True,
-        "partitions": [
-            {
-                "worker": root.name,
-                "modules": paths,
-                "test_count": sum(len(modules[path]) for path in paths),
-                "estimated_seconds": sum(
-                    weights.get(path, len(modules[path])) for path in paths
-                ),
-                "elapsed_seconds": duration,
-            }
-            for root, paths, duration in zip(roots, partitions, times, strict=True)
-        ],
-    }
+    summary.update(duration_seconds=elapsed, identical_inventory=True, all_passed=True)
     _write(output / "native-parallel.json", summary)
     print(json.dumps(summary, indent=2), flush=True)
 
@@ -147,9 +227,15 @@ def verify_junit(root: ET.Element, expected: set[str]) -> None:
 
 
 def _pytest(
-    step: Path, output: Path, paths: list[str] | None, *, collect_only: bool = False
+    step: Path,
+    output: Path,
+    paths: list[str] | None,
+    *,
+    collect_only: bool = False,
+    stop_file: Path | None = None,
 ) -> None:
     env = {**os.environ, "FORGE_EVIDENCE": str(output), "PYTHONUNBUFFERED": "1"}
+    env.pop(_STOP_ENV, None)
     if paths is not None:
         env["FORGE_NATIVE_SHARD"] = json.dumps(paths)
     args = [
@@ -167,14 +253,33 @@ def _pytest(
         if collect_only
         else ["-v", f"--junitxml={output / 'tests/backend.xml'}"]
     )
+    if stop_file is not None:
+        if collect_only or paths is None:
+            raise ValueError("Stop marker is only valid for a running shard")
+        env[_STOP_ENV] = str(stop_file)
+        args.extend(("-x", "-p", "forge_dev_tools.native_parallel"))
     subprocess.run(args, env=env, check=True)
 
 
-def _worker(step: Path, output: Path, paths: list[str]) -> float:
+def _worker(
+    step: Path, output: Path, paths: list[str], *, stop_file: Path | None = None
+) -> WorkerOutcome:
     started = time.monotonic()
+    if stop_file is not None and stop_file.exists():
+        return WorkerOutcome(0.0, None, "Stopped before launch by peer failure")
     print(f"Starting {output.name}: {len(paths)} modules", flush=True)
-    _pytest(step, output, paths)
-    return time.monotonic() - started
+    try:
+        _pytest(step, output, paths, stop_file=stop_file)
+    except (OSError, subprocess.CalledProcessError) as error:
+        if stop_file is not None:
+            stop_file.touch()
+        code = (
+            error.returncode
+            if isinstance(error, subprocess.CalledProcessError)
+            else None
+        )
+        return WorkerOutcome(time.monotonic() - started, code, str(error))
+    return WorkerOutcome(time.monotonic() - started, 0)
 
 
 def _plan(output: Path) -> dict[str, Any]:

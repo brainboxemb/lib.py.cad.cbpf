@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 import os
 import re
+import shlex
 import subprocess
 import time
 from collections.abc import Iterator
@@ -28,6 +29,7 @@ record=$(mktemp "$records/launch.XXXXXX")
 printf '%s\n%s\n' "$1" "$(date +%s%N)" > "$record"
 home=$(mktemp -d /tmp/forge-native.XXXXXX)
 export HOME="$home" TMPDIR="$home"
+{host_policy}
 status=0
 "$@" || status=$?
 rm -rf "$home"
@@ -47,10 +49,22 @@ def native_batch(step: Path, output: Path, *, mode: str = "batch") -> Iterator[N
         raise RuntimeError("Nested native runtime batches are not supported")
     batch = RuntimeBatch(step, output, mode=mode)
     _active = batch
+    key = "CBPF_SOLIDCRAFT_ALLOWED_PATHS"
+    previous = os.environ.get(key)
     try:
+        # The selected immutable runtime owns this policy, not model code
+        # or ambient developer settings. The Docker UID is non-root.
+        if batch.legacy_path_policy and batch.solidcraft_allowed_paths:
+            os.environ[key] = os.pathsep.join(batch.solidcraft_allowed_paths)
+        else:
+            os.environ.pop(key, None)
         yield
     finally:
         _active = None
+        if previous is None:
+            os.environ.pop(key, None)
+        else:
+            os.environ[key] = previous
         batch.close()
 
 
@@ -73,6 +87,18 @@ class RuntimeBatch:
         self._config = yaml.safe_load(
             (step / "runtime.yml").read_text(encoding="utf-8")
         )
+        paths = self._config.get("solidcraft_allowed_paths", [])
+        if (
+            not isinstance(paths, list)
+            or not all(isinstance(path, str) and path.startswith("/") for path in paths)
+            or any(os.pathsep in path for path in paths)
+        ):
+            raise ValueError("Invalid SolidCraft runtime allowed paths")
+        self.solidcraft_allowed_paths = tuple(paths)
+        policy = self._config.get("solidcraft_path_policy", "connector-env")
+        if policy not in ("connector-env", "host"):
+            raise ValueError("Invalid SolidCraft runtime path policy")
+        self.legacy_path_policy = policy == "connector-env"
         self._runtimes: dict[str, dict[str, Any]] = {}
         self._containers: dict[str, str] = {}
         self._failures: dict[str, str] = {}
@@ -103,11 +129,26 @@ class RuntimeBatch:
             prefix = ("docker", "exec", "-i", self._containers[role])
         else:
             prefix = self._isolated(runtime["image_id"], workspace)
+        host_policy = ""
+        if role == "solidcraft" and not self.legacy_path_policy:
+            flags = [
+                value
+                for path in self.solidcraft_allowed_paths
+                for value in ("--allow-path", path)
+            ]
+            if flags:
+                # The host owns the runtime's native grants. Append only to MCP
+                # startup, using quoted argv rather than guest environment.
+                host_policy = (
+                    'if [ "${2:-}" = mcp ]; then\n'
+                    f'    set -- "$@" {shlex.join(flags)}\n'
+                    "fi"
+                )
         return (
             *prefix,
             "sh",
             "-c",
-            _SESSION_SCRIPT,
+            _SESSION_SCRIPT.format(host_policy=host_policy),
             "forge-native",
             str(workspace),
             _EXECUTABLES[role],
@@ -131,6 +172,10 @@ class RuntimeBatch:
             "schema": 1,
             "mode": self._mode,
             "runtimes": self._runtimes,
+            "solidcraft_allowed_paths": list(self.solidcraft_allowed_paths),
+            "solidcraft_path_policy": (
+                "connector-env" if self.legacy_path_policy else "host"
+            ),
             "batch_container_starts": len(self._starts),
             "container_start_seconds": self._starts,
             "observed_cli_launches": len(sessions) + len(incomplete),

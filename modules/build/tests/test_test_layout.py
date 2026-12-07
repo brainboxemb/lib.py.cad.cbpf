@@ -271,3 +271,73 @@ def test_legacy_native_inventory_is_explicit_and_never_waives_execution(snapshot
     row = next(row for row in review_inventory(step) if row["owner"] == "native.legacy")
     assert row["documentation_status"] == "legacy-pending"
     assert row["scope"] == "primary"
+
+
+def test_source_feedback_reuses_tools_and_keeps_source_contracts(snapshot, tmp_path):
+    step, _ = snapshot
+    checks = _checks(
+        tmp_path,
+        step,
+        tmp_path / "output",
+        ["static", "unit", "docs"],
+        tmp_path / "dev",
+        tmp_path / "clean",
+        "fail-fast",
+        tmp_path / "runtime",
+        complete_docs=False,
+        fast_source=True,
+        aggregate_tooling=False,
+    )
+    plan = {check.name: check for check in checks}
+    assert {
+        "lint",
+        "format",
+        "types",
+        "architecture",
+        "unit",
+        "test_contracts",
+        "api_preflight",
+    } <= plan.keys()
+    assert (
+        not {
+            "dev_env",
+            "dev_install",
+            "clean_install",
+            "tooling_tests",
+            "runtime_health",
+            "backend",
+            "api_validate",
+        }
+        & plan.keys()
+    )
+    for name in ("types", "unit"):
+        assert plan[name].command[0] == sys.executable
+        assert not plan[name].needs
+
+
+def test_full_qualification_retains_isolated_install_and_aggregate_tools(
+    snapshot, tmp_path
+):
+    step, _ = snapshot
+    checks = _checks(
+        tmp_path,
+        step,
+        tmp_path / "output",
+        ["static", "unit", "integration", "docs", "backend"],
+        tmp_path / "dev",
+        tmp_path / "clean",
+        "continue-on-error",
+        tmp_path / "runtime",
+    )
+    plan = {check.name: check for check in checks}
+    assert {
+        "dev_env",
+        "dev_install",
+        "clean_install",
+        "tooling_tests",
+        "runtime_health",
+        "backend",
+        "api_validate",
+    } <= plan.keys()
+    assert "tooling_tests" in plan["runtime_health"].needs
+    assert plan["unit"].needs == ("dev_install",)

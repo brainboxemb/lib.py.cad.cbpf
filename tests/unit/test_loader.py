@@ -1,4 +1,6 @@
+import sys
 from pathlib import Path
+from types import ModuleType
 
 import pytest
 
@@ -117,3 +119,134 @@ def test_num_diagnostics_and_dependency(
     assert [item.name for item in model.parameters] == ["width_mm"]
     assert "width_mm also read via num(); partial dependency" in caplog.text
     assert "depth_mm read via num(); no native dependency" in caplog.text
+
+
+def test_import_paths_nested_catalog(tmp_path, monkeypatch):
+    """Given: Flat reusable files in the actual catalog's nested cbpf layout.
+    When: Configure explicit, single-level and recursive patterns and load
+    a module-qualified component through the ordinary Python import.
+    Then: The exact component parameters and dependent helper are available.
+    """
+    panel = tmp_path / "models/components/hub75_panel/cbpf"
+    materials = tmp_path / "models/assemblies/hub75_wood_frame/cbpf"
+    nested = tmp_path / "models/components/hub75_panel/detailed/cbpf"
+    for folder in (panel, materials, nested):
+        folder.mkdir(parents=True)
+    (panel / "HubPanel.py").write_text(
+        "from cbpf import Box, component\n"
+        "import HubMaterials\n"
+        "@component\n"
+        "class Hub75Panel:\n"
+        "    length_mm = 160\n"
+        "    def build(self):\n"
+        "        return Box(self.length_mm, HubMaterials.WIDTH, 3)\n",
+        encoding="utf-8",
+    )
+    (materials / "HubMaterials.py").write_text("WIDTH = 40\n", encoding="utf-8")
+    (nested / "HubDetail.py").write_text("HEIGHT = 3\n", encoding="utf-8")
+    source = (
+        "import HubPanel\n"
+        "import HubDetail\n"
+        "assert HubDetail.HEIGHT == 3\n"
+        "model = HubPanel.Hub75Panel(length_mm=170)\n"
+    )
+    script = tmp_path / "model.py"
+    script.write_text(source, encoding="utf-8")
+    monkeypatch.chdir(tmp_path)
+    forge = Forge()
+    forge.set_import_paths(["models/components/*/cbpf", "models/**/cbpf", panel])
+    assert forge.get_import_paths() == (panel, materials, nested)
+    old_path = sys.path[:]
+    old_bytecode = sys.dont_write_bytecode
+    model = forge.load_model(source)
+    assert {p.name: p.evaluate() for p in model.parameters} == {"length_mm": 170}
+    assert forge.load_file_model(script).to_dict() == model.to_dict()
+    assert sys.path == old_path
+    assert sys.dont_write_bytecode == old_bytecode
+    assert "HubPanel" not in sys.modules
+    assert "HubMaterials" not in sys.modules
+    assert "HubDetail" not in sys.modules
+    assert not list(tmp_path.rglob("__pycache__"))
+
+
+def test_import_paths_isolate_same_module_name(tmp_path, monkeypatch):
+    """Given: Two projects and a pre-existing module of the same name.
+    When: Load models in both projects and change lookup precedence.
+    Then: Each load uses its own source and restores the caller's cache.
+    """
+    first = tmp_path / "first"
+    second = tmp_path / "second"
+    for directory, width in ((first, 12), (second, 24)):
+        directory.mkdir()
+        (directory / "SharedPart.py").write_text(f"WIDTH = {width}\n", encoding="utf-8")
+    original = ModuleType("SharedPart")
+    original.WIDTH = 99
+    monkeypatch.setitem(sys.modules, "SharedPart", original)
+    source = (
+        "import SharedPart\nfrom cbpf import Box\nmodel = Box(SharedPart.WIDTH, 4, 3)\n"
+    )
+    a, b = Forge(), Forge()
+    a.set_import_paths([first, second])
+    b.set_import_paths([second, first])
+    for forge, width in ((a, 12), (b, 24), (a, 12)):
+        assert forge.load_model(source) == ModelIR((ShapeIR(BoxIR(width, 4, 3)),))
+        assert sys.modules["SharedPart"] is original
+    (first / "SharedPart.py").write_text("WIDTH = 36\n", encoding="utf-8")
+    assert a.load_model(source) == ModelIR((ShapeIR(BoxIR(36, 4, 3)),))
+    a.set_import_paths([])
+    assert a.get_import_paths() == ()
+    assert a.load_model(source) == ModelIR((ShapeIR(BoxIR(99, 4, 3)),))
+
+
+def test_import_paths_cleanup_on_model_failure(tmp_path, monkeypatch):
+    """Given: A configured module and pre-existing same-name caller module.
+    When: A model imports it and raises an exception.
+    Then: Restore both the search path and caller module identity.
+    """
+    (tmp_path / "BrokenPart.py").write_text("VALUE = 1\n", encoding="utf-8")
+    original = ModuleType("BrokenPart")
+    monkeypatch.setitem(sys.modules, "BrokenPart", original)
+    old_path = sys.path[:]
+    old_bytecode = sys.dont_write_bytecode
+    forge = Forge()
+    forge.set_import_paths([tmp_path])
+    with pytest.raises(ForgeError, match="deliberate"):
+        forge.load_model(
+            "import BrokenPart\nassert BrokenPart.VALUE == 1\n"
+            "raise RuntimeError('deliberate')"
+        )
+    assert sys.modules["BrokenPart"] is original
+    assert sys.path == old_path
+    assert sys.dont_write_bytecode == old_bytecode
+
+
+def test_import_paths_validation_is_atomic(tmp_path):
+    """Given: One valid configured directory.
+    When: An unmatched glob or file is configured instead.
+    Then: Reject with a structured error without losing the previous paths.
+    """
+    forge = Forge()
+    literal = tmp_path / "library[1]"
+    literal.mkdir()
+    forge.set_import_paths([literal])
+    file = tmp_path / "part.py"
+    file.touch()
+    for bad in ([tmp_path / "missing"], [tmp_path / "*.py"], [file], "bad"):
+        with pytest.raises(ForgeError) as caught:
+            forge.set_import_paths(bad)
+        assert caught.value.code == "INVALID_IMPORT_PATH"
+        assert forge.get_import_paths() == (literal,)
+
+
+def test_import_paths_refuse_core_module_shadowing(tmp_path):
+    """Given: A configured flat file named cbpf.py.
+    When: Load trusted model source.
+    Then: Reject before replacing the library's own module.
+    """
+    (tmp_path / "cbpf.py").touch()
+    forge = Forge()
+    forge.set_import_paths([tmp_path])
+    original = sys.modules["cbpf"]
+    with pytest.raises(ForgeError, match="Reserved Python module name"):
+        forge.load_model("from cbpf import Box\nmodel = Box(1, 2, 3)")
+    assert sys.modules["cbpf"] is original

@@ -4,29 +4,40 @@ from dataclasses import dataclass, field
 
 from cbpf.ir.component import (
     ComponentIR,
-    OccurrenceIR,
+    JointIR,
+    OwnerObject,
     PlacementIR,
     owner_dict,
     validate_owner,
 )
 from cbpf.ir.configuration import ConfigurationIR
+from cbpf.ir.drawing import DrawingIR, invalid_drawing
 from cbpf.ir.parameter import ParameterIR
+from cbpf.ir.parameter_edits import (
+    ParameterEditIR,
+    invalid_edit,
+    resolve_parameter_edits,
+)
 from cbpf.ir.parameter_units import resolve_parameters
 from cbpf.ir.shape import ShapeIR
-from cbpf.ir.sketch import ProfileIR, SketchIR
 
 
 @dataclass(frozen=True)
 class ModelIR:
     """Ordered immutable collection of model geometry and placement actions."""
 
-    objects: tuple[
-        ShapeIR | SketchIR | ProfileIR | ComponentIR | OccurrenceIR | PlacementIR, ...
-    ]
+    objects: tuple[OwnerObject, ...]
 
     configuration: ConfigurationIR | None = None
 
+    drawings: tuple[DrawingIR, ...] = ()
+
+    parameter_edits: tuple[ParameterEditIR, ...] = ()
+
     parameters: tuple[ParameterIR, ...] = field(init=False, default=())
+    parameter_edit_values: tuple[tuple[tuple[str, float], ...], ...] = field(
+        init=False, default=(), repr=False, compare=False
+    )
 
     def __post_init__(self) -> None:
         """Validate local identities recursively before execution."""
@@ -36,6 +47,32 @@ class ModelIR:
         object.__setattr__(self, "parameters", parameters)
         if self.configuration is not None:
             self.configuration.validate(self.objects, sources)
+        if self.parameter_edits:
+            roots = tuple(
+                obj
+                for obj in self.objects
+                if not isinstance(obj, (PlacementIR, JointIR))
+            )
+            if len(roots) != 1 or not isinstance(roots[0], (ShapeIR, ComponentIR)):
+                raise invalid_edit("Set parameters on one final body or component.")
+            if self.configuration is not None and not self.configuration.switches:
+                raise invalid_edit("Combining configuration rows and set is deferred.")
+            parameters, values = resolve_parameter_edits(
+                self.objects, self.parameter_edits
+            )
+            object.__setattr__(self, "parameters", parameters)
+            object.__setattr__(self, "parameter_edit_values", values)
+        names: set[str] = set()
+        stems: set[str] = set()
+        for drawing in self.drawings:
+            if not isinstance(drawing, DrawingIR) or not any(
+                drawing.target is obj for obj in self.objects
+            ):
+                raise invalid_drawing("Drawing target must be an exact final root.")
+            if drawing.name in names or drawing.artifact_stem in stems:
+                raise invalid_drawing("Duplicate drawing name or artifact path.")
+            names.add(drawing.name)
+            stems.add(drawing.artifact_stem)
 
     def to_dict(self) -> dict[str, object]:
         """Return inspection data with owner-local references."""
@@ -49,4 +86,14 @@ class ModelIR:
             ]
         if self.configuration is not None:
             result["configuration"] = self.configuration.to_dict(self.objects)
+        if self.parameter_edits:
+            result["parameter_edits"] = [
+                edit.to_dict() for edit in self.parameter_edits
+            ]
+        if self.drawings:
+            indices = {id(obj): index for index, obj in enumerate(self.objects)}
+            result["drawings"] = [
+                drawing.to_dict(indices[id(drawing.target)])
+                for drawing in self.drawings
+            ]
         return result

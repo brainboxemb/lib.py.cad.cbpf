@@ -3,6 +3,7 @@
 import argparse
 import json
 import logging
+import os
 import sys
 from contextlib import redirect_stdout
 from dataclasses import asdict
@@ -19,6 +20,7 @@ def main() -> None:
     parser.add_argument("--error-format", choices=("text", "json"), default="text")
     parser.add_argument("--debug", action="store_true")
     parser.add_argument("--log-dir", type=Path)
+    parser.add_argument("--import-path", action="append", default=[], metavar="GLOB")
     parser.add_argument(
         "--log-level", choices=("DEBUG", "INFO", "WARNING", "ERROR"), default="INFO"
     )
@@ -34,6 +36,18 @@ def main() -> None:
         parser.error("Backend options require --backend")
     if args.connector_fixture and (args.save or args.screenshot):
         parser.error("Scripted connector cannot produce native artifacts")
+    # Capture trusted native host configuration before running model code.
+    workspace = args.workspace
+    allowed_paths: tuple[str, ...] = ()
+    if args.backend == "solidcraft" and args.connector_fixture is None:
+        workspace = (workspace or Path.cwd()).resolve()
+        allowed_paths = tuple(
+            path
+            for path in os.environ.get("CBPF_SOLIDCRAFT_ALLOWED_PATHS", "").split(
+                os.pathsep
+            )
+            if path
+        )
     logging.getLogger("cbpf").addHandler(logging.NullHandler())
     if args.error_format == "text":
         logger = logging.getLogger("cbpf")
@@ -47,11 +61,17 @@ def main() -> None:
         with redirect_stdout(sys.stderr):
             if args.log_dir is not None:
                 forge.configure_logging(args.log_dir, level=args.log_level)
+            if args.import_path:
+                forge.set_import_paths(args.import_path)
             ir = forge.load_file_model(args.model)
             if args.backend == "solidcraft":
-                from cbpf.backend.solidcraft import SolidCraftBackend
+                from cbpf.backend.solidcraft import (
+                    Connector,
+                    SolidCraftBackend,
+                    SolidCraftConnector,
+                )
 
-                connector = None
+                connector: Connector
                 if args.connector_fixture:
                     from cbpf.backend.solidcraft import StubConnector
 
@@ -66,8 +86,13 @@ def main() -> None:
                             "backend_configuration",
                         ) from error
                     connector = StubConnector(exchanges)
+                else:
+                    assert workspace is not None
+                    connector = SolidCraftConnector(
+                        ("solidcraft-cli",), workspace, allowed_paths=allowed_paths
+                    )
                 forge.configure_backend(
-                    SolidCraftBackend(workspace=args.workspace, connector=connector)
+                    SolidCraftBackend(workspace=workspace, connector=connector)
                 )
             if args.backend:
                 with forge as active:

@@ -95,16 +95,25 @@ def test_permission_denial_and_guest_scope():
 
 
 def test_embedded_backend_import_and_execute_without_os_adapters():
+    """Given: A host with no CBPF-accessible OS or native process adapters.
+    When: Import and execute a model using an injected direct connector.
+    Then: The embedded result remains valid without host OS policy access.
+    """
     script = """
 import builtins
 import json
 original = builtins.__import__
-def restricted(name, *args, **kwargs):
-    if name.split('.')[0] in ('logging', 'pathlib', 'subprocess', 'tempfile',
-                              'queue', 'threading', 'uuid'):
+def restricted(name, globals=None, locals=None, fromlist=(), level=0):
+    root = name.split('.')[0]
+    caller = (globals or {}).get('__name__', '')
+    if root in ('logging', 'pathlib', 'subprocess', 'tempfile',
+                'queue', 'threading', 'uuid') or (
+        root == 'os' and (caller == 'cbpf' or caller.startswith('cbpf.'))
+    ):
         raise AssertionError('Standalone import: ' + name)
-    return original(name, *args, **kwargs)
+    return original(name, globals, locals, fromlist, level)
 builtins.__import__ = restricted
+from cbpf import ForgeError
 from cbpf.forge import Forge
 from cbpf.backend.solidcraft import EmbeddedConnector, SolidCraftBackend
 def host(command, args):
@@ -115,7 +124,15 @@ f = Forge()
 f.configure_backend(SolidCraftBackend(connector=EmbeddedConnector(host)))
 ir = f.load_model('from cbpf import Box\\nmodel = Box(60,40,10)')
 with f:
-    assert f.execute(ir).created_bodies == ('HostBody',)
+    design = f.execute(ir)
+    assert design.created_bodies == ('HostBody',)
+    for format in ('sc', 'step', 'stl', 'png'):
+        try:
+            f.export(design, format=format)
+        except ForgeError as error:
+            assert error.code == 'BACKEND_UNSUPPORTED_OPERATION'
+        else:
+            raise AssertionError('Host-owned export was not rejected')
 """
     subprocess.run([sys.executable, "-c", script], check=True)
 

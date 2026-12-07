@@ -111,7 +111,7 @@ def test_shell_exact_face_attachment(rim, native_case, native_session, native_qu
             result = forge.execute(model)
             assert result.created_bodies == ("Tray",)
             _verify_cuts(backend, native_query, *_INITIAL, rim=rim)
-            _verify_selectors(backend, model.objects[0], *_INITIAL[:-1])
+            _verify_selectors(backend, native_query, model.objects[0], *_INITIAL[:-1])
             forge.save(output / "model.sc")
         finally:
             (output / "session.json").write_text(json.dumps(backend.trace, indent=2))
@@ -123,7 +123,7 @@ def test_shell_exact_face_attachment(rim, native_case, native_session, native_qu
         backend.save(output / "edited.sc")
 
 
-def _verify_selectors(backend, owner, width, depth, height, wall):
+def _verify_selectors(backend, query, owner, width, depth, height, wall):
     expected = {
         Faces.OUTER_BOTTOM: (2, 0),
         Faces.OUTER_FRONT: (1, -depth / 2),
@@ -136,11 +136,19 @@ def _verify_selectors(backend, owner, width, depth, height, wall):
         Faces.INNER_RIGHT: (0, width / 2 - wall),
         Faces.RIM_TOP: (2, height),
     }
+    # The geometry remains unchanged throughout these selector checks.
+    topology = query(backend, "model.faces", {"body": "Tray"})
     names = set()
     failures = {}
     for selector, (axis, coordinate) in expected.items():
         try:
-            face = backend._resolve_face(Face(owner, selector), "Tray")
+            reference = Face(owner, selector)
+            if selector is Faces.OUTER_BOTTOM:
+                face = backend._solid_executor.topology.resolve_face(reference, "Tray")
+            else:
+                face = backend._solid_executor.topology.select_face(
+                    reference, "Tray", topology
+                )
         except ForgeError as error:
             failures[selector.name] = str(error)
             continue
@@ -152,7 +160,7 @@ def _verify_selectors(backend, owner, width, depth, height, wall):
             json.dumps(
                 {
                     "failures": failures,
-                    "planes": _responses(backend, "model.faces")[-1]["faces"],
+                    "planes": topology["faces"],
                 }
             )
         )
@@ -160,11 +168,15 @@ def _verify_selectors(backend, owner, width, depth, height, wall):
     # The O counter creates a second disconnected face on the original floor.
     # Both carry exact source lineage; a unique face cannot be chosen silently.
     with pytest.raises(ForgeError) as caught:
-        backend._resolve_face(Face(owner, Faces.INNER_BOTTOM), "Tray")
+        backend._solid_executor.topology.resolve_face(
+            Face(owner, Faces.INNER_BOTTOM), "Tray"
+        )
     assert caught.value.code == "AMBIGUOUS_FACE"
     for selector in (Faces.INNER_TOP, Faces.OUTER_TOP, Faces.RIM_BOTTOM):
         with pytest.raises(ForgeError) as caught:
-            backend._resolve_face(Face(owner, selector), "Tray")
+            backend._solid_executor.topology.select_face(
+                Face(owner, selector), "Tray", topology
+            )
         assert caught.value.code == "FACE_NOT_FOUND"
 
 
@@ -180,7 +192,7 @@ def _verify_cuts(backend, query, width, depth, height, wall, radius, *, rim):
         # Straight R1 segment removes this cross-section, with corner transitions.
         straight = (width - 2 * radius) * (1 - math.pi / 4)
         assert straight <= remaining - body.volume_mm3 <= straight + 2 * radius
-        _verify_rim(backend, query, width, depth, height, wall, radius)
+        _verify_rim(backend, query, width, depth, height, wall, radius, body=body)
     else:
         assert body.volume_mm3 == pytest.approx(remaining, abs=1e-4, rel=0)
     for name, axis, coordinate in (
@@ -196,8 +208,9 @@ def _verify_cuts(backend, query, width, depth, height, wall, radius, *, rim):
             assert link["source"]["font"] == "DejaVu Sans Bold"
 
 
-def _verify_rim(backend, query, width, depth, height, wall, radius):
-    (body,) = backend.measure()
+def _verify_rim(backend, query, width, depth, height, wall, radius, *, body=None):
+    if body is None:
+        (body,) = backend.measure()
     assert body.closed and body.name == "Tray"
     assert 0 < body.volume_mm3 < _shell_volume(width, depth, height, wall, radius)
     rays = [
@@ -254,4 +267,5 @@ def _topology_diagnostic(backend):
         ]
         for response in observations[:3] + observations[-1:]
     ]
-    return backend._shell_faces, planes
+    executor = backend._solid_executor
+    return (executor.topology.shell_faces if executor is not None else {}), planes

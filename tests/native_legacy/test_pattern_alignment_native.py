@@ -124,6 +124,9 @@ def test_sketch_circular_and_rectangular_alignment():
         commands = [
             c for c in backend.last_commands if isinstance(c, SketchPatternCommand)
         ]
+        assert [command.kind for command in commands] == [
+            "sketch.pattern.circular"
+        ] * len(rows) + ["sketch.pattern.rectangular"]
         for i, native in enumerate(commands[:-1]):
             (source,) = native.entities
             assert circles[source] == (150 * i + 30, 0)

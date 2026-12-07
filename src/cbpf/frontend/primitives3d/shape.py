@@ -15,7 +15,7 @@ from cbpf.frontend.authoring import (
     require_owned,
     track_owned,
 )
-from cbpf.frontend.configuration import configuration
+from cbpf.frontend.configuration import configuration, suppression_configuration
 from cbpf.frontend.features.feature import Feature, capture_feature, prepare_capture
 from cbpf.frontend.named_references import (
     NamedReferences,
@@ -25,6 +25,7 @@ from cbpf.frontend.named_references import (
     vertices,
 )
 from cbpf.frontend.operations import Application, Operand
+from cbpf.frontend.parameter_edits import parameter_edit
 from cbpf.frontend.parameters import Parameter, Scalar, dimension_value
 from cbpf.frontend.primitives3d.hole import Hole, PlacedHole
 from cbpf.frontend.primitives3d.plastic import PlacedPlasticFeature, PlasticFeature
@@ -33,6 +34,7 @@ from cbpf.frontend.transformations.rotation import rotation_arguments
 from cbpf.ir.configuration import Cell, ConfigurationIR, invalid_configuration
 from cbpf.ir.operations.history import Relation, history_offset, resolve_applied
 from cbpf.ir.operations.origin import SourceOperationIR
+from cbpf.ir.parameter_edits import ParameterEditIR
 from cbpf.ir.presentation import MaterialIR, rgb_color
 from cbpf.ir.shape import (
     AlignmentIR,
@@ -56,6 +58,8 @@ from cbpf.ir.sheet_metal import (
     SheetHemIR,
     SheetPathFlangeIR,
     SheetPerforateIR,
+    is_optional_sheet_cut,
+    valid_sheet_history,
 )
 from cbpf.shared.diagnostics import ForgeError
 from cbpf.shared.geometry import Anchor, Axis, Edges, Faces, Plane, Vector
@@ -74,8 +78,54 @@ class Shape:
     def __init__(self, intent: ShapeIR) -> None:
         """Own one immutable backend-neutral shape definition."""
         self._configuration: ConfigurationIR | None = None
+        self._parameter_edits: tuple[ParameterEditIR, ...] = ()
         self._intent = capture_feature(intent)
         register(self, intent=self._intent)
+
+    def set(self, **changes: Scalar) -> Shape:
+        """Change existing model parameters after native construction.
+
+        Args:
+            **changes: Named numeric or symbolic parameter values.
+
+        Returns:
+            The same completed shape.
+        """
+        self._parameter_edits += (parameter_edit(self, changes),)
+        return self
+
+    def feature_suppress_when(
+        self,
+        source: Shape | PlacedHole,
+        parameter: Scalar,
+        *,
+        below: float,
+    ) -> Shape:
+        """Switch the final applied cut below an existing parameter threshold.
+
+        Args:
+            source: Exact previously applied cutter or placed Hole.
+            parameter: Editable input or parameter-free fixed sheet length.
+            below: Threshold in the declared input unit, or mm for fixed lengths.
+
+        Returns:
+            The same final shape with its automatic native switch.
+        """
+        if self._configuration is not None:
+            raise invalid_configuration("Final model already has a configuration.")
+        if not isinstance(source, Operand):
+            raise invalid_configuration("Expected an applied cut source.")
+        key = source._source_key()
+        require_owned(self, key)
+        target = resolve_applied(self._intent, key)
+        require_final_configuration(
+            self,
+            allow_local_sheet=(
+                is_optional_sheet_cut(target) and valid_sheet_history(self._intent)
+            ),
+        )
+        self._configuration = suppression_configuration(target, parameter, below)
+        return self
 
     def configure(
         self,
@@ -1019,6 +1069,7 @@ class Shape:
         for intent in intents:
             result = Shape.__new__(Shape)
             result._configuration = None
+            result._parameter_edits = ()
             result._intent = intent
             results.append(result)
         final = results[-1]
