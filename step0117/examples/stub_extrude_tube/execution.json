@@ -1,0 +1,253 @@
+{
+  "execution_id": "cb6f6a31-8482-4b97-8a65-fc3538054958",
+  "backend": "solidcraft",
+  "created_bodies": [
+    "ObservedBody"
+  ],
+  "simulated": true,
+  "created_sketches": [
+    71
+  ],
+  "created_features": [
+    93
+  ],
+  "created_components": [],
+  "created_occurrences": [],
+  "placements": [],
+  "status": "passed",
+  "connector": "stub",
+  "trace": [
+    {
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "initialize",
+        "params": {
+          "protocolVersion": "2025-06-18",
+          "capabilities": {},
+          "clientInfo": {
+            "name": "forge-dev",
+            "version": "0.1.0"
+          }
+        }
+      }
+    },
+    {
+      "response": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "result": {
+          "protocolVersion": "2025-06-18"
+        }
+      }
+    },
+    {
+      "request": {
+        "jsonrpc": "2.0",
+        "method": "notifications/initialized"
+      }
+    },
+    {
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 2,
+        "method": "tools/call",
+        "params": {
+          "name": "execute",
+          "arguments": {
+            "command": "sketch.create",
+            "params": {
+              "name": "Tube",
+              "plane": "XY"
+            }
+          }
+        }
+      }
+    },
+    {
+      "response": {
+        "jsonrpc": "2.0",
+        "id": 2,
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"sketch\": 71, \"name\": \"Tube\"}"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 3,
+        "method": "tools/call",
+        "params": {
+          "name": "execute",
+          "arguments": {
+            "command": "sketch.circle.center",
+            "params": {
+              "center": [
+                0,
+                0
+              ],
+              "diameter": 10.0
+            }
+          }
+        }
+      }
+    },
+    {
+      "response": {
+        "jsonrpc": "2.0",
+        "id": 3,
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"curves\": [\"c21\"]}"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 4,
+        "method": "tools/call",
+        "params": {
+          "name": "execute",
+          "arguments": {
+            "command": "sketch.circle.center",
+            "params": {
+              "center": [
+                0,
+                0
+              ],
+              "diameter": 8.0
+            }
+          }
+        }
+      }
+    },
+    {
+      "response": {
+        "jsonrpc": "2.0",
+        "id": 4,
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"curves\": [\"c31\"]}"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 5,
+        "method": "tools/call",
+        "params": {
+          "name": "execute",
+          "arguments": {
+            "command": "sketch.finish",
+            "params": {}
+          }
+        }
+      }
+    },
+    {
+      "response": {
+        "jsonrpc": "2.0",
+        "id": 5,
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"sketch\": 71, \"profiles\": 2}"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 6,
+        "method": "tools/call",
+        "params": {
+          "name": "execute",
+          "arguments": {
+            "command": "solid.extrude",
+            "params": {
+              "sketch": 71,
+              "direction": "positive",
+              "operation": "new",
+              "distance": 40
+            }
+          }
+        }
+      }
+    },
+    {
+      "response": {
+        "jsonrpc": "2.0",
+        "id": 6,
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"feature\": 93, \"created_bodies\": [\"ObservedBody\"], \"changed_bodies\": [], \"removed_bodies\": [], \"bodies\": [\"ObservedBody\"]}"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "translated_commands": [
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Tube",
+        "plane": "XY"
+      }
+    },
+    {
+      "command": "sketch.circle.center",
+      "params": {
+        "center": [
+          0,
+          0
+        ],
+        "diameter": 10.0
+      }
+    },
+    {
+      "command": "sketch.circle.center",
+      "params": {
+        "center": [
+          0,
+          0
+        ],
+        "diameter": 8.0
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": 71,
+        "direction": "positive",
+        "operation": "new",
+        "distance": 40
+      }
+    }
+  ]
+}
