@@ -41,6 +41,12 @@ def compare_verification(
         if changed_clauses.intersection(record.get("realizes", []))
     }
     changed_verifications = {key for key in shared if old[key] != new[key]}
+    ownership_only = {
+        key
+        for key in changed_verifications
+        if {k: v for k, v in old[key].items() if k != "owner"}
+        == {k: v for k, v in new[key].items() if k != "owner"}
+    }
     related_changes = {
         key for key, record in new.items() if affected.intersection(record["verifies"])
     }
@@ -59,18 +65,8 @@ def compare_verification(
         "new_verifications": sorted(new.keys() - old.keys()),
         "removed_verifications": sorted(old.keys() - new.keys()),
         "changed_verifications": sorted(changed_verifications),
-        "ownership_only_verification_changes": sorted(
-            key
-            for key in changed_verifications
-            if {k: v for k, v in old[key].items() if k != "owner"}
-            == {k: v for k, v in new[key].items() if k != "owner"}
-        ),
-        "other_verification_changes": sorted(
-            key
-            for key in changed_verifications
-            if {k: v for k, v in old[key].items() if k != "owner"}
-            != {k: v for k, v in new[key].items() if k != "owner"}
-        ),
+        "ownership_only_verification_changes": sorted(ownership_only),
+        "other_verification_changes": sorted(changed_verifications - ownership_only),
         "observed_case_changes": _case_changes(old_tests, new_tests),
         "changed_functional_or_backend_clauses": sorted(changed_clauses),
         "review_related_verifications": sorted(related_changes),
@@ -100,8 +96,8 @@ def compare_verification(
             "The caller selects the retained accepted baseline; no publication is inferred.",
             "A declared link or passing case does not prove assertion adequacy.",
             "Missing passing cases in focused evidence are diagnostic only.",
-            "Observed node changes are review hints, not lost semantic TEST identities.",
-            "Equal case counts or outcomes do not prove unchanged assertions or inputs.",
+            "Observed node changes are review hints, not lost TEST identities.",
+            "Equal case outcomes do not prove unchanged assertions or inputs.",
             "API content, dependency closure and unmapped legacy tests are not compared.",
             "No gate, exception policy or test selection is applied.",
         ],
