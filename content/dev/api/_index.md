@@ -26,7 +26,7 @@ Snapshot: **step0119**
 
 Qualified source: `180869b7b147f2b4247e4c398eb98d3f3ceeaf30`
 
-Qualification: **passed**
+Qualification: **passed (stale)**
 
 
 
