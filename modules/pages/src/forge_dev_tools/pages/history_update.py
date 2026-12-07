@@ -39,19 +39,21 @@ def main() -> None:
     parser.add_argument("--repository", required=True)
     parser.add_argument("--bundle", type=Path)
     args = parser.parse_args()
+    repo = args.root.resolve()
     if args.mode == "bootstrap":
         if args.step or args.bundle:
             parser.error("Bootstrap does not take a step or bundle")
-        print(f"History index changed: {publish_bootstrap(args.root, args.lane)}")
+        print(f"History index changed: {publish_bootstrap(repo, args.lane)}")
         return
     if args.step is None or args.bundle is None:
         parser.error("Prepare and publish require a step and bundle")
+    bundle = args.bundle.resolve()
     if args.mode == "prepare":
-        prepare_update(args.root, args.repository, args.lane, args.step, args.bundle)
+        prepare_update(repo, args.repository, args.lane, args.step, bundle)
     else:
         print(
             "History changed:",
-            publish_update(args.root, args.lane, args.step, args.bundle),
+            publish_update(repo, args.lane, args.step, bundle),
         )
 
 

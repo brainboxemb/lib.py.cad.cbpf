@@ -100,7 +100,9 @@ def main() -> None:
     parser.add_argument("--scratch", type=Path, required=True)
     parser.add_argument("--lane", choices=("main", "dev"), required=True)
     args = parser.parse_args()
-    verify_published_history(args.root, args.site, args.scratch, args.lane)
+    verify_published_history(
+        args.root.resolve(), args.site.resolve(), args.scratch.resolve(), args.lane
+    )
 
 
 def _git(repo: Path, *args: str) -> str:
