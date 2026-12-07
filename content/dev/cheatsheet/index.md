@@ -8,7 +8,7 @@ Snapshot: **step0115**
 
 Qualified source: `9f75c238bffd6df3d69f52ba80d0880a03876b96`
 
-Qualification: **passed**
+Qualification: **passed (stale)**
 
 
 ## Primitives 2D
