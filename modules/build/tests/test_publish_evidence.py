@@ -148,7 +148,12 @@ def test_publish_rejects_invalid_evidence(checkout, defect):
 
 
 @pytest.mark.parametrize(
-    "rejected_path", ["source.txt", ".github/workflows/unknown.yml"]
+    "rejected_path",
+    [
+        "source.txt",
+        ".github/workflows/unknown.yml",
+        ".github/workflows/history-unapproved.yml",
+    ],
 )
 def test_frozen_maintenance_preserves_accepted_evidence(checkout, rejected_path):
     origin, seed, repo, previous = checkout
@@ -209,6 +214,10 @@ def test_frozen_maintenance_preserves_accepted_evidence(checkout, rejected_path)
     (workflows / "agent-docs.yml").write_text("name: Agent documentation preview\n")
     (workflows / "build-request.yml").write_text("name: Build request\n")
     (workflows / "pr-claim-change.yml").write_text("name: PR claim change\n")
+    (workflows / "history.yml").write_text("name: Independent History Update\n")
+    (workflows / "history-validation.yml").write_text(
+        "name: Independent History Qualification\n"
+    )
     _git(seed, "add", ".")
     _git(seed, "commit", "-m", "maintenance")
     _git(seed, "push", "origin", "dev")

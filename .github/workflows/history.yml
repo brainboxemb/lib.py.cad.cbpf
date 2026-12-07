@@ -1,0 +1,130 @@
+name: Independent History Update
+
+on:
+  workflow_dispatch:
+    inputs:
+      lane:
+        description: Historical visibility lane
+        type: choice
+        options: [dev, main]
+        default: dev
+      mode:
+        description: Append accepted step or explicitly bootstrap existing index
+        type: choice
+        options: [append, bootstrap]
+        default: append
+      step:
+        description: Accepted snapshot step (required for append)
+        type: string
+        required: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: history-${{ inputs.lane }}
+  cancel-in-progress: false
+
+jobs:
+  prepare:
+    if: github.ref_name == 'main' && inputs.mode == 'append' && vars.CBPF_INDEPENDENT_HISTORY == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 1
+          fetch-tags: false
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.25"
+          cache: false
+      - uses: peaceiris/actions-hugo@v3
+        with:
+          hugo-version: "0.169.0"
+          extended: true
+      - run: python -m pip install ./modules/{common,verification,documentation,archive,pages}
+      - name: Render only the selected accepted step and overview
+        env:
+          LANE: ${{ inputs.lane }}
+          STEP: ${{ inputs.step }}
+        run: |
+          set -euo pipefail
+          python -m forge_dev_tools.pages.history_update prepare --root . \
+            --repository "$GITHUB_REPOSITORY" --lane "$LANE" --step "$STEP" \
+            --bundle build/history-update
+      - uses: actions/upload-artifact@v4
+        with:
+          name: history-update
+          path: build/history-update/
+          if-no-files-found: error
+          include-hidden-files: true
+
+  publish:
+    needs: prepare
+    if: github.ref_name == 'main' && inputs.mode == 'append' && vars.CBPF_INDEPENDENT_HISTORY == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pages: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 1
+          fetch-tags: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install ./modules/{common,verification,documentation,archive,pages}
+      - uses: actions/download-artifact@v4
+        with:
+          name: history-update
+          path: ${{ runner.temp }}/history-update
+      - name: Publish only historical trees from trusted main
+        env:
+          LANE: ${{ inputs.lane }}
+          STEP: ${{ inputs.step }}
+        run: |
+          set -euo pipefail
+          python -m forge_dev_tools.pages.history_update publish --root . \
+            --repository "$GITHUB_REPOSITORY" --lane "$LANE" --step "$STEP" \
+            --bundle "$RUNNER_TEMP/history-update"
+      - name: Request Pages hosting refresh if enabled
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if ! gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"; then
+            echo "::warning::Hosting refresh unavailable. History Git trees are published."
+          fi
+
+  bootstrap:
+    if: github.ref_name == 'main' && inputs.mode == 'bootstrap'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 1
+          fetch-tags: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install ./modules/{common,verification,documentation,archive,pages}
+      - name: Index existing immutable history without rerendering
+        env:
+          LANE: ${{ inputs.lane }}
+          STEP: ${{ inputs.step }}
+        run: |
+          set -euo pipefail
+          test -z "$STEP"
+          python -m forge_dev_tools.pages.history_update bootstrap --root . \
+            --repository "$GITHUB_REPOSITORY" --lane "$LANE"
