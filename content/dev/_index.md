@@ -2,6 +2,8 @@
 title: "Development"
 ---
 
+**History is published independently.**
+
 Modeling documentation for the published qualification of this lane.
 
 [Developer workflow](developer/) — change, review and debug the library.
