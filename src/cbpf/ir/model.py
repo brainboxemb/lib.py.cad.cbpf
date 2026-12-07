@@ -4,6 +4,7 @@ from dataclasses import dataclass, field
 
 from cbpf.ir.component import (
     ComponentIR,
+    JointIR,
     OccurrenceIR,
     PlacementIR,
     owner_dict,
@@ -27,7 +28,7 @@ class ModelIR:
     """Ordered immutable collection of model geometry and placement actions."""
 
     objects: tuple[
-        ShapeIR | SketchIR | ProfileIR | ComponentIR | OccurrenceIR | PlacementIR, ...
+        ShapeIR | SketchIR | ProfileIR | ComponentIR | OccurrenceIR | PlacementIR | JointIR, ...
     ]
 
     configuration: ConfigurationIR | None = None
@@ -51,7 +52,7 @@ class ModelIR:
             self.configuration.validate(self.objects, sources)
         if self.parameter_edits:
             roots = tuple(
-                obj for obj in self.objects if not isinstance(obj, PlacementIR)
+                obj for obj in self.objects if not isinstance(obj, (PlacementIR, JointIR))
             )
             if len(roots) != 1 or not isinstance(roots[0], (ShapeIR, ComponentIR)):
                 raise invalid_edit("Set parameters on one final body or component.")
