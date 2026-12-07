@@ -341,8 +341,8 @@ def test_fixed_expression_arguments_preserve_switch_intent(
     When: Compile length constants and arithmetic at the actual entrypoint.
     Then: Preserve canonical length, exact target identity and editable inputs.
     """
-    source = declarations + "\n" + _INDEPENDENT_SHEET_SOURCE.replace(
-        "FIXED_VALUE", driver
+    source = (
+        declarations + "\n" + _INDEPENDENT_SHEET_SOURCE.replace("FIXED_VALUE", driver)
     )
     model = compile_model_source(source, "fixed_expression_switches.py")
     assert {parameter.name for parameter in model.parameters} == {

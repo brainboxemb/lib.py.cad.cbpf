@@ -67,22 +67,16 @@ def test_actual_fixed_rail_argument_binding(tmp_path):
     assert model.parameters == ()
     (assembly,) = model.objects
     assert isinstance(assembly, ComponentIR)
-    definitions = [
-        item for item in assembly.objects if isinstance(item, ComponentIR)
-    ]
+    definitions = [item for item in assembly.objects if isinstance(item, ComponentIR)]
     (upper, left) = definitions
-    (lower,) = [
-        item for item in assembly.objects if isinstance(item, OccurrenceIR)
-    ]
+    (lower,) = [item for item in assembly.objects if isinstance(item, OccurrenceIR)]
     assert lower.source is upper
     assert (upper.occurrence_name, lower.name, left.occurrence_name) == (
         "Upper rail",
         "Lower rail",
         "Left rail",
     )
-    placements = [
-        item for item in assembly.objects if isinstance(item, PlacementIR)
-    ]
+    placements = [item for item in assembly.objects if isinstance(item, PlacementIR)]
     assert len(placements) == 3
     for action, target, xyz, rotation in zip(
         placements,
@@ -111,8 +105,7 @@ def test_actual_fixed_rail_argument_binding(tmp_path):
         cuts = [
             node
             for node in receiver_history(body)
-            if isinstance(node.geometry, BooleanIR)
-            and node.geometry.operation == "cut"
+            if isinstance(node.geometry, BooleanIR) and node.geometry.operation == "cut"
         ]
         optional, required = cuts
         assert switch.feature is optional
