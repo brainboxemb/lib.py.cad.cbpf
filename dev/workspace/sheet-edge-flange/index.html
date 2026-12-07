@@ -10,14 +10,14 @@
 <link fetchpriority="low" href="/lib.py.cad.cbpf/dev/site.webmanifest" rel="manifest" />
 <title>Edge flange – CBPF</title>
   <meta name="description" content="Workspace index · Open normal example page
-Example Cone Mixed diameter and radius frustum Arbitrary direction Diagonal cylinder Negative direction Cylinder by radius Scaled vector Cylinder X Cylinder Y Cylinder Z Moved sphere Simple box Sphere Sphere by diameter TaperedBox example Torus OvalTube example RectTube example Tube example SlotArcCenter2D cut in plate SlotArcThreePoint2D cut in plate SlotCenterPoint2D cut in plate SlotCenterToCenter2D cut in plate Ellipse2D SlotOverall2D cut in plate Connected profile Connected profile profile_grid_exclude profile_grid_select RegularPolygon2D Individual native corner radii RoundedRectangle2D Plate sketch with radius and diameter circles Raised editable text Independent named copy Asymmetric chamfer Vertical edges extrude_cut extrude_intersection extrude_interval extrude_negative extrude_positive extrude_symmetric extrude_tube extrude_union extrude_xz Countersink on negative extrusion bottom Native planar face selection Face-attached through cut Hole rim Top face edges Vertical edges Copy, rotate and place a hole composition hole_counterbore hole_countersink hole_simple hole_threaded Circular frustum Named polygon Material and independent appearance Entire rectangle without a hole Only the circular disk Plate with a hole Turned cylinder Open tray composite intersect containing intersect curved intersect cut Cut 2D Face hole intersect Intersect 2D Stack two boxes moved cut nested cut Overlapping boxes round boss round through hole Chain three boxes unchanged cut Union 2D Direct consumer Plate Independent rounded contours Mirror an asymmetric body circular pattern Legacy named cut pattern linear pattern Closed contour pattern rectangular pattern Create an associative circular sketch pattern. Linear holes Mirror sketch curves with native symmetry constraints. Create an associative rectangular sketch pattern. Dimensioned constant in native pattern count and spacing Editable centered box Native mathematical dependencies Editable path width and corner radius Function-based editable plate Editable polygon width and corner radius Static assembly context Static assembly decorator Component context Component decorator Editable class-based plate Component material and appearance Linked component copy Ordered occurrence placement Absolute box Absolute placement of a right-nested union Absolute sphere with explicit anchor align top Box with corner origin Horizontal cylinder resting on Z zero Explicit oblique sketch frame Move a box Move, cut, then move again Move a composite Boolean tool Move the result of a nested union Editable plate with movable hole Parametric bottom anchor (consumer regression) Rotate the same body using axis and angle Rotate an asymmetric body Plate sketch Nested assembly placement Attached cutter Side attachment Top attachment of an oriented cylinder Nested named components on center on side on top Size table Configured child definition Editable sheet blank Contour flange Edge flange Native fold Hem Path flange Perforate Technical plate drawing Open Primary record Model and source Model Published native model preview Design information Authored API example description (exact same model source):
+Example Cone Mixed diameter and radius frustum Arbitrary direction Diagonal cylinder Negative direction Cylinder by radius Scaled vector Cylinder X Cylinder Y Cylinder Z Moved sphere Simple box Sphere Sphere by diameter TaperedBox example Torus OvalTube example RectTube example Tube example SlotArcCenter2D cut in plate SlotArcThreePoint2D cut in plate SlotCenterPoint2D cut in plate SlotCenterToCenter2D cut in plate Ellipse2D SlotOverall2D cut in plate Connected profile Connected profile profile_grid_exclude profile_grid_select RegularPolygon2D Individual native corner radii RoundedRectangle2D Plate sketch with radius and diameter circles Raised editable text Independent named copy Asymmetric chamfer Vertical edges extrude_cut extrude_intersection extrude_interval extrude_negative extrude_positive extrude_symmetric extrude_tube extrude_union extrude_xz Countersink on negative extrusion bottom Native planar face selection Face-attached through cut Hole rim Top face edges Vertical edges Copy, rotate and place a hole composition hole_counterbore hole_countersink hole_simple hole_threaded Circular frustum Named polygon Material and independent appearance Entire rectangle without a hole Only the circular disk Plate with a hole Turned cylinder Open tray composite intersect containing intersect curved intersect cut Cut 2D Face hole intersect Intersect 2D Stack two boxes moved cut nested cut Overlapping boxes round boss round through hole Chain three boxes unchanged cut Union 2D Direct consumer Plate Independent rounded contours Mirror an asymmetric body circular pattern Legacy named cut pattern linear pattern Closed contour pattern rectangular pattern Create an associative circular sketch pattern. Linear holes Mirror sketch curves with native symmetry constraints. Create an associative rectangular sketch pattern. Dimensioned constant in native pattern count and spacing Post-construction length Post-construction length Editable centered box Native mathematical dependencies Editable path width and corner radius Function-based editable plate Editable polygon width and corner radius Static assembly context Static assembly decorator Component context Component decorator Editable class-based plate Component material and appearance Linked component copy Ordered occurrence placement Absolute box Absolute placement of a right-nested union Absolute sphere with explicit anchor align top Box with corner origin Horizontal cylinder resting on Z zero Explicit oblique sketch frame Move a box Move, cut, then move again Move a composite Boolean tool Move the result of a nested union Editable plate with movable hole Parametric bottom anchor (consumer regression) Rotate the same body using axis and angle Rotate an asymmetric body Plate sketch Nested assembly placement Attached cutter Side attachment Top attachment of an oriented cylinder Nested named components on center on side on top Size table Configured child definition Optional native cut Editable sheet blank Contour flange Edge flange Native fold Hem Path flange Perforate Technical plate drawing Open Primary record Model and source Model Published native model preview Design information Authored API example description (exact same model source):
 Add an edge flange.
 Model source examples/sheet_edge_flange/model.py
 from cbpf import Rectangle2D, Sketch height_mm = 20 with Sketch(&#34;Blank&#34;) as blank: Rectangle2D(80, 40) sheet = blank.sheet_metal(thickness=2, bend_radius=2) model = sheet.flange(edges=[(40, 0, 2)], height=height_mm) Model parameters Declared parameters from the expected model IR; not measured backend values.
 Name Declared expression Unit height_mm 20 mm Expected model setup (IR) { &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;angle&#34;: 90, &#34;edges&#34;: [ [ 40, 0, 2 ] ], &#34;flip&#34;: false, &#34;height&#34;: { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 20 }, &#34;name&#34;: &#34;height_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; }, &#34;height_from&#34;: null, &#34;position&#34;: null, &#34;source&#34;: { &#34;geometry&#34;: { &#34;blank&#34;: { &#34;entities&#34;: [ { &#34;length&#34;: 80, &#34;position&#34;: [ 0, 0 ], &#34;type&#34;: &#34;rectangle2d&#34;, &#34;width&#34;: 40 } ], &#34;name&#34;: &#34;Blank&#34;, &#34;plane&#34;: &#34;XY&#34;, &#34;type&#34;: &#34;sketch&#34; }, &#34;rule&#34;: { &#34;bend_radius&#34;: 2, &#34;k_factor&#34;: 0.5, &#34;name&#34;: &#34;Forge Sheet&#34;, &#34;thickness&#34;: 2 }, &#34;type&#34;: &#34;sheet_base&#34; }, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;type&#34;: &#34;sheet_edge_flange&#34; }, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;parameters&#34;: [ { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 20 }, &#34;name&#34;: &#34;height_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 Body Closed Volume (mm³) Bounds (mm) Body1 true 7736.991118400001 Min: [-40,-20,-2.220446049250313e-15]
-Max: [40,20,19.999999999615312] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 40, 20, 19.999999999615312 ], &#34;minimum&#34;: [ -40, -20, -2.220446049250313e-15 ], &#34;name&#34;: &#34;Body1&#34;, &#34;volume_mm3&#34;: 7736.991118400001 } ], &#34;execution_id&#34;: &#34;abc8e537-3049-4345-903c-17d8a4361823&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0113 · passed (stale)
-Source revision: da542ecdb8bf229dcaa35ea695b9ebb6873f2e4e
+Max: [40,20,19.999999999615312] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 40, 20, 19.999999999615312 ], &#34;minimum&#34;: [ -40, -20, -2.220446049250313e-15 ], &#34;name&#34;: &#34;Body1&#34;, &#34;volume_mm3&#34;: 7736.991118400001 } ], &#34;execution_id&#34;: &#34;1e7c4c01-caca-4037-9169-7fa89fcd2a0c&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0114 · passed
+Source revision: b22cb6dbb3c3739d75e4f807c307fa544dd6b9e7
 Related record Overview API Reference flange Add native edge flanges to existing sheet material.
 shape.flange(*, edges, height, angle=90, height_from=None, position=None, flip=False)
 Use fixed XYZ picks on the sheet edges and positive height. Native edge angles must be positive in this qualified backend slice; signed production parity remains under investigation. Unprovided options retain native defaults. Parameters edges · list[XYZ] | tuple[XYZ, ...] Fixed XYZ edge picks. height · Scalar (mm) Positive flange height. angle · Scalar (deg) Bend angle. height_from · str | None Outer, inner or tangent. position · str | None Inside, outside, middle, material_outside or tangent. flip · bool Reverse bend direction. Full API Reference
@@ -224,7 +224,13 @@ Pinned requirements source" /><link rel="canonical" href="https://brainboxemb.gi
             
           
             
+          
+            
+          
+            
               Moved sphere
+            
+          
             
           
             
@@ -473,6 +479,12 @@ Pinned requirements source" /><link rel="canonical" href="https://brainboxemb.gi
           
             
               Ellipse2D
+            
+          
+            
+          
+            
+          
             
           
             
@@ -932,6 +944,12 @@ Pinned requirements source" /><link rel="canonical" href="https://brainboxemb.gi
             
           
             
+          
+            
+          
+            
+          
+            
               Named polygon
             
           
@@ -1212,6 +1230,10 @@ Pinned requirements source" /><link rel="canonical" href="https://brainboxemb.gi
             
           
             
+          
+            
+          
+            
               moved cut
             
           
@@ -1223,6 +1245,8 @@ Pinned requirements source" /><link rel="canonical" href="https://brainboxemb.gi
           
             
               nested cut
+            
+          
             
           
             
@@ -1594,6 +1618,12 @@ Pinned requirements source" /><link rel="canonical" href="https://brainboxemb.gi
             
           
             
+          
+            
+          
+            
+          
+            
               circular pattern
             
           
@@ -1819,6 +1849,16 @@ Pinned requirements source" /><link rel="canonical" href="https://brainboxemb.gi
           
             
           
+            
+          
+            
+          
+            
+              Post-construction length
+            
+          
+            
+              Post-construction length
             
           
             
@@ -2152,7 +2192,13 @@ Pinned requirements source" /><link rel="canonical" href="https://brainboxemb.gi
             
           
             
+          
+            
+          
+            
               Ordered occurrence placement
+            
+          
             
           
             
@@ -2440,6 +2486,10 @@ Pinned requirements source" /><link rel="canonical" href="https://brainboxemb.gi
             
           
             
+          
+            
+          
+            
               Move a box
             
           
@@ -2455,6 +2505,8 @@ Pinned requirements source" /><link rel="canonical" href="https://brainboxemb.gi
           
             
               Move the result of a nested union
+            
+          
             
           
             
@@ -2766,6 +2818,10 @@ Pinned requirements source" /><link rel="canonical" href="https://brainboxemb.gi
             
           
             
+          
+            
+          
+            
               Nested named components
             
           
@@ -2783,6 +2839,8 @@ Pinned requirements source" /><link rel="canonical" href="https://brainboxemb.gi
           
             
               on top
+            
+          
             
           
             
@@ -3082,6 +3140,14 @@ Pinned requirements source" /><link rel="canonical" href="https://brainboxemb.gi
             
           
             
+              Optional native cut
+            
+          
+            
+          
+            
+          
+            
           
             
           
@@ -3196,6 +3262,12 @@ Pinned requirements source" /><link rel="canonical" href="https://brainboxemb.gi
         
       
         
+          
+            
+          
+            
+          
+            
           
             
           
@@ -3766,6 +3838,12 @@ Pinned requirements source" /><link rel="canonical" href="https://brainboxemb.gi
             
           
             
+          
+            
+          
+            
+          
+            
               Technical plate drawing
             
           
@@ -3864,8 +3942,12 @@ Pinned requirements source" /><link rel="canonical" href="https://brainboxemb.gi
   
     
   
+    
+  
   
     
+    
+      
     
       
     
@@ -4081,6 +4163,10 @@ Pinned requirements source" /><link rel="canonical" href="https://brainboxemb.gi
             
           
         
+      
+    
+      
+    
       
     
       
@@ -4348,7 +4434,7 @@ model = sheet.flange(edges=[(40, 0, 2)], height=height_mm)
       &#34;volume_mm3&#34;: 7736.991118400001
     }
   ],
-  &#34;execution_id&#34;: &#34;abc8e537-3049-4345-903c-17d8a4361823&#34;,
+  &#34;execution_id&#34;: &#34;1e7c4c01-caca-4037-9169-7fa89fcd2a0c&#34;,
   &#34;result&#34;: &#34;passed&#34;
 }
     
@@ -4358,8 +4444,8 @@ model = sheet.flange(edges=[(40, 0, 2)], height=height_mm)
     Execution evidenceGeometry verificationIRNative modelNative session trace
   
   Qualification context
-  step0113 · passed (stale)
-  Source revision: da542ecdb8bf229dcaa35ea695b9ebb6873f2e4e
+  step0114 · passed
+  Source revision: b22cb6dbb3c3739d75e4f807c307fa544dd6b9e7
   
 
 
@@ -4540,19 +4626,13 @@ parity remains under investigation. Unprovided options retain native defaults.
             
               
             
+              
+            
+              
+            
+              
             
             
-              
-                
-              
-                
-              
-                
-              
-                
-              
-                
-              
             
               
                 
@@ -4573,6 +4653,18 @@ parity remains under investigation. Unprovided options retain native defaults.
               
                 
               
+                
+              
+                
+              
+            
+              
+                
+              
+                
+              
+                
+              
             
               
                 
@@ -4584,6 +4676,14 @@ parity remains under investigation. Unprovided options retain native defaults.
                 
               
                 
+              
+                
+              
+                
+              
+                
+              
+            
               
                 
               
@@ -4686,6 +4786,8 @@ parity remains under investigation. Unprovided options retain native defaults.
                 
               
             
+              
+                
               
                 
               
@@ -4978,6 +5080,12 @@ parity remains under investigation. Unprovided options retain native defaults.
     
       
     
+      
+    
+      
+    
+      
+    
     
       
         
@@ -5021,6 +5129,14 @@ parity remains under investigation. Unprovided options retain native defaults.
         
       
         
+      
+        
+      
+        
+      
+        
+      
+    
       
         
       
@@ -5131,6 +5247,8 @@ parity remains under investigation. Unprovided options retain native defaults.
         
       
     
+      
+        
       
         
       
@@ -5321,14 +5439,14 @@ parity remains under investigation. Unprovided options retain native defaults.
 
 	<meta itemprop="name" content="Edge flange">
 	<meta itemprop="description" content="Workspace index · Open normal example page
-Example Cone Mixed diameter and radius frustum Arbitrary direction Diagonal cylinder Negative direction Cylinder by radius Scaled vector Cylinder X Cylinder Y Cylinder Z Moved sphere Simple box Sphere Sphere by diameter TaperedBox example Torus OvalTube example RectTube example Tube example SlotArcCenter2D cut in plate SlotArcThreePoint2D cut in plate SlotCenterPoint2D cut in plate SlotCenterToCenter2D cut in plate Ellipse2D SlotOverall2D cut in plate Connected profile Connected profile profile_grid_exclude profile_grid_select RegularPolygon2D Individual native corner radii RoundedRectangle2D Plate sketch with radius and diameter circles Raised editable text Independent named copy Asymmetric chamfer Vertical edges extrude_cut extrude_intersection extrude_interval extrude_negative extrude_positive extrude_symmetric extrude_tube extrude_union extrude_xz Countersink on negative extrusion bottom Native planar face selection Face-attached through cut Hole rim Top face edges Vertical edges Copy, rotate and place a hole composition hole_counterbore hole_countersink hole_simple hole_threaded Circular frustum Named polygon Material and independent appearance Entire rectangle without a hole Only the circular disk Plate with a hole Turned cylinder Open tray composite intersect containing intersect curved intersect cut Cut 2D Face hole intersect Intersect 2D Stack two boxes moved cut nested cut Overlapping boxes round boss round through hole Chain three boxes unchanged cut Union 2D Direct consumer Plate Independent rounded contours Mirror an asymmetric body circular pattern Legacy named cut pattern linear pattern Closed contour pattern rectangular pattern Create an associative circular sketch pattern. Linear holes Mirror sketch curves with native symmetry constraints. Create an associative rectangular sketch pattern. Dimensioned constant in native pattern count and spacing Editable centered box Native mathematical dependencies Editable path width and corner radius Function-based editable plate Editable polygon width and corner radius Static assembly context Static assembly decorator Component context Component decorator Editable class-based plate Component material and appearance Linked component copy Ordered occurrence placement Absolute box Absolute placement of a right-nested union Absolute sphere with explicit anchor align top Box with corner origin Horizontal cylinder resting on Z zero Explicit oblique sketch frame Move a box Move, cut, then move again Move a composite Boolean tool Move the result of a nested union Editable plate with movable hole Parametric bottom anchor (consumer regression) Rotate the same body using axis and angle Rotate an asymmetric body Plate sketch Nested assembly placement Attached cutter Side attachment Top attachment of an oriented cylinder Nested named components on center on side on top Size table Configured child definition Editable sheet blank Contour flange Edge flange Native fold Hem Path flange Perforate Technical plate drawing Open Primary record Model and source Model Published native model preview Design information Authored API example description (exact same model source):
+Example Cone Mixed diameter and radius frustum Arbitrary direction Diagonal cylinder Negative direction Cylinder by radius Scaled vector Cylinder X Cylinder Y Cylinder Z Moved sphere Simple box Sphere Sphere by diameter TaperedBox example Torus OvalTube example RectTube example Tube example SlotArcCenter2D cut in plate SlotArcThreePoint2D cut in plate SlotCenterPoint2D cut in plate SlotCenterToCenter2D cut in plate Ellipse2D SlotOverall2D cut in plate Connected profile Connected profile profile_grid_exclude profile_grid_select RegularPolygon2D Individual native corner radii RoundedRectangle2D Plate sketch with radius and diameter circles Raised editable text Independent named copy Asymmetric chamfer Vertical edges extrude_cut extrude_intersection extrude_interval extrude_negative extrude_positive extrude_symmetric extrude_tube extrude_union extrude_xz Countersink on negative extrusion bottom Native planar face selection Face-attached through cut Hole rim Top face edges Vertical edges Copy, rotate and place a hole composition hole_counterbore hole_countersink hole_simple hole_threaded Circular frustum Named polygon Material and independent appearance Entire rectangle without a hole Only the circular disk Plate with a hole Turned cylinder Open tray composite intersect containing intersect curved intersect cut Cut 2D Face hole intersect Intersect 2D Stack two boxes moved cut nested cut Overlapping boxes round boss round through hole Chain three boxes unchanged cut Union 2D Direct consumer Plate Independent rounded contours Mirror an asymmetric body circular pattern Legacy named cut pattern linear pattern Closed contour pattern rectangular pattern Create an associative circular sketch pattern. Linear holes Mirror sketch curves with native symmetry constraints. Create an associative rectangular sketch pattern. Dimensioned constant in native pattern count and spacing Post-construction length Post-construction length Editable centered box Native mathematical dependencies Editable path width and corner radius Function-based editable plate Editable polygon width and corner radius Static assembly context Static assembly decorator Component context Component decorator Editable class-based plate Component material and appearance Linked component copy Ordered occurrence placement Absolute box Absolute placement of a right-nested union Absolute sphere with explicit anchor align top Box with corner origin Horizontal cylinder resting on Z zero Explicit oblique sketch frame Move a box Move, cut, then move again Move a composite Boolean tool Move the result of a nested union Editable plate with movable hole Parametric bottom anchor (consumer regression) Rotate the same body using axis and angle Rotate an asymmetric body Plate sketch Nested assembly placement Attached cutter Side attachment Top attachment of an oriented cylinder Nested named components on center on side on top Size table Configured child definition Optional native cut Editable sheet blank Contour flange Edge flange Native fold Hem Path flange Perforate Technical plate drawing Open Primary record Model and source Model Published native model preview Design information Authored API example description (exact same model source):
 Add an edge flange.
 Model source examples/sheet_edge_flange/model.py
 from cbpf import Rectangle2D, Sketch height_mm = 20 with Sketch(&#34;Blank&#34;) as blank: Rectangle2D(80, 40) sheet = blank.sheet_metal(thickness=2, bend_radius=2) model = sheet.flange(edges=[(40, 0, 2)], height=height_mm) Model parameters Declared parameters from the expected model IR; not measured backend values.
 Name Declared expression Unit height_mm 20 mm Expected model setup (IR) { &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;angle&#34;: 90, &#34;edges&#34;: [ [ 40, 0, 2 ] ], &#34;flip&#34;: false, &#34;height&#34;: { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 20 }, &#34;name&#34;: &#34;height_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; }, &#34;height_from&#34;: null, &#34;position&#34;: null, &#34;source&#34;: { &#34;geometry&#34;: { &#34;blank&#34;: { &#34;entities&#34;: [ { &#34;length&#34;: 80, &#34;position&#34;: [ 0, 0 ], &#34;type&#34;: &#34;rectangle2d&#34;, &#34;width&#34;: 40 } ], &#34;name&#34;: &#34;Blank&#34;, &#34;plane&#34;: &#34;XY&#34;, &#34;type&#34;: &#34;sketch&#34; }, &#34;rule&#34;: { &#34;bend_radius&#34;: 2, &#34;k_factor&#34;: 0.5, &#34;name&#34;: &#34;Forge Sheet&#34;, &#34;thickness&#34;: 2 }, &#34;type&#34;: &#34;sheet_base&#34; }, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;type&#34;: &#34;sheet_edge_flange&#34; }, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;parameters&#34;: [ { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 20 }, &#34;name&#34;: &#34;height_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 Body Closed Volume (mm³) Bounds (mm) Body1 true 7736.991118400001 Min: [-40,-20,-2.220446049250313e-15]
-Max: [40,20,19.999999999615312] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 40, 20, 19.999999999615312 ], &#34;minimum&#34;: [ -40, -20, -2.220446049250313e-15 ], &#34;name&#34;: &#34;Body1&#34;, &#34;volume_mm3&#34;: 7736.991118400001 } ], &#34;execution_id&#34;: &#34;abc8e537-3049-4345-903c-17d8a4361823&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0113 · passed (stale)
-Source revision: da542ecdb8bf229dcaa35ea695b9ebb6873f2e4e
+Max: [40,20,19.999999999615312] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 40, 20, 19.999999999615312 ], &#34;minimum&#34;: [ -40, -20, -2.220446049250313e-15 ], &#34;name&#34;: &#34;Body1&#34;, &#34;volume_mm3&#34;: 7736.991118400001 } ], &#34;execution_id&#34;: &#34;1e7c4c01-caca-4037-9169-7fa89fcd2a0c&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0114 · passed
+Source revision: b22cb6dbb3c3739d75e4f807c307fa544dd6b9e7
 Related record Overview API Reference flange Add native edge flanges to existing sheet material.
 shape.flange(*, edges, height, angle=90, height_from=None, position=None, flip=False)
 Use fixed XYZ picks on the sheet edges and positive height. Native edge angles must be positive in this qualified backend slice; signed production parity remains under investigation. Unprovided options retain native defaults. Parameters edges · list[XYZ] | tuple[XYZ, ...] Fixed XYZ edge picks. height · Scalar (mm) Positive flange height. angle · Scalar (deg) Bend angle. height_from · str | None Outer, inner or tangent. position · str | None Inside, outside, middle, material_outside or tangent. flip · bool Reverse bend direction. Full API Reference
@@ -5347,18 +5465,18 @@ Pinned requirements source
 REQ-014 — Feature history First proof: Later
 Acceptance criterion Preserve ordered model intent and distinguish feature identity from backend handles.
 Pinned requirements source">
-	<meta itemprop="wordCount" content="1101">
+	<meta itemprop="wordCount" content="1107">
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="Edge flange">
 	<meta name="twitter:description" content="Workspace index · Open normal example page
-Example Cone Mixed diameter and radius frustum Arbitrary direction Diagonal cylinder Negative direction Cylinder by radius Scaled vector Cylinder X Cylinder Y Cylinder Z Moved sphere Simple box Sphere Sphere by diameter TaperedBox example Torus OvalTube example RectTube example Tube example SlotArcCenter2D cut in plate SlotArcThreePoint2D cut in plate SlotCenterPoint2D cut in plate SlotCenterToCenter2D cut in plate Ellipse2D SlotOverall2D cut in plate Connected profile Connected profile profile_grid_exclude profile_grid_select RegularPolygon2D Individual native corner radii RoundedRectangle2D Plate sketch with radius and diameter circles Raised editable text Independent named copy Asymmetric chamfer Vertical edges extrude_cut extrude_intersection extrude_interval extrude_negative extrude_positive extrude_symmetric extrude_tube extrude_union extrude_xz Countersink on negative extrusion bottom Native planar face selection Face-attached through cut Hole rim Top face edges Vertical edges Copy, rotate and place a hole composition hole_counterbore hole_countersink hole_simple hole_threaded Circular frustum Named polygon Material and independent appearance Entire rectangle without a hole Only the circular disk Plate with a hole Turned cylinder Open tray composite intersect containing intersect curved intersect cut Cut 2D Face hole intersect Intersect 2D Stack two boxes moved cut nested cut Overlapping boxes round boss round through hole Chain three boxes unchanged cut Union 2D Direct consumer Plate Independent rounded contours Mirror an asymmetric body circular pattern Legacy named cut pattern linear pattern Closed contour pattern rectangular pattern Create an associative circular sketch pattern. Linear holes Mirror sketch curves with native symmetry constraints. Create an associative rectangular sketch pattern. Dimensioned constant in native pattern count and spacing Editable centered box Native mathematical dependencies Editable path width and corner radius Function-based editable plate Editable polygon width and corner radius Static assembly context Static assembly decorator Component context Component decorator Editable class-based plate Component material and appearance Linked component copy Ordered occurrence placement Absolute box Absolute placement of a right-nested union Absolute sphere with explicit anchor align top Box with corner origin Horizontal cylinder resting on Z zero Explicit oblique sketch frame Move a box Move, cut, then move again Move a composite Boolean tool Move the result of a nested union Editable plate with movable hole Parametric bottom anchor (consumer regression) Rotate the same body using axis and angle Rotate an asymmetric body Plate sketch Nested assembly placement Attached cutter Side attachment Top attachment of an oriented cylinder Nested named components on center on side on top Size table Configured child definition Editable sheet blank Contour flange Edge flange Native fold Hem Path flange Perforate Technical plate drawing Open Primary record Model and source Model Published native model preview Design information Authored API example description (exact same model source):
+Example Cone Mixed diameter and radius frustum Arbitrary direction Diagonal cylinder Negative direction Cylinder by radius Scaled vector Cylinder X Cylinder Y Cylinder Z Moved sphere Simple box Sphere Sphere by diameter TaperedBox example Torus OvalTube example RectTube example Tube example SlotArcCenter2D cut in plate SlotArcThreePoint2D cut in plate SlotCenterPoint2D cut in plate SlotCenterToCenter2D cut in plate Ellipse2D SlotOverall2D cut in plate Connected profile Connected profile profile_grid_exclude profile_grid_select RegularPolygon2D Individual native corner radii RoundedRectangle2D Plate sketch with radius and diameter circles Raised editable text Independent named copy Asymmetric chamfer Vertical edges extrude_cut extrude_intersection extrude_interval extrude_negative extrude_positive extrude_symmetric extrude_tube extrude_union extrude_xz Countersink on negative extrusion bottom Native planar face selection Face-attached through cut Hole rim Top face edges Vertical edges Copy, rotate and place a hole composition hole_counterbore hole_countersink hole_simple hole_threaded Circular frustum Named polygon Material and independent appearance Entire rectangle without a hole Only the circular disk Plate with a hole Turned cylinder Open tray composite intersect containing intersect curved intersect cut Cut 2D Face hole intersect Intersect 2D Stack two boxes moved cut nested cut Overlapping boxes round boss round through hole Chain three boxes unchanged cut Union 2D Direct consumer Plate Independent rounded contours Mirror an asymmetric body circular pattern Legacy named cut pattern linear pattern Closed contour pattern rectangular pattern Create an associative circular sketch pattern. Linear holes Mirror sketch curves with native symmetry constraints. Create an associative rectangular sketch pattern. Dimensioned constant in native pattern count and spacing Post-construction length Post-construction length Editable centered box Native mathematical dependencies Editable path width and corner radius Function-based editable plate Editable polygon width and corner radius Static assembly context Static assembly decorator Component context Component decorator Editable class-based plate Component material and appearance Linked component copy Ordered occurrence placement Absolute box Absolute placement of a right-nested union Absolute sphere with explicit anchor align top Box with corner origin Horizontal cylinder resting on Z zero Explicit oblique sketch frame Move a box Move, cut, then move again Move a composite Boolean tool Move the result of a nested union Editable plate with movable hole Parametric bottom anchor (consumer regression) Rotate the same body using axis and angle Rotate an asymmetric body Plate sketch Nested assembly placement Attached cutter Side attachment Top attachment of an oriented cylinder Nested named components on center on side on top Size table Configured child definition Optional native cut Editable sheet blank Contour flange Edge flange Native fold Hem Path flange Perforate Technical plate drawing Open Primary record Model and source Model Published native model preview Design information Authored API example description (exact same model source):
 Add an edge flange.
 Model source examples/sheet_edge_flange/model.py
 from cbpf import Rectangle2D, Sketch height_mm = 20 with Sketch(&#34;Blank&#34;) as blank: Rectangle2D(80, 40) sheet = blank.sheet_metal(thickness=2, bend_radius=2) model = sheet.flange(edges=[(40, 0, 2)], height=height_mm) Model parameters Declared parameters from the expected model IR; not measured backend values.
 Name Declared expression Unit height_mm 20 mm Expected model setup (IR) { &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;angle&#34;: 90, &#34;edges&#34;: [ [ 40, 0, 2 ] ], &#34;flip&#34;: false, &#34;height&#34;: { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 20 }, &#34;name&#34;: &#34;height_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; }, &#34;height_from&#34;: null, &#34;position&#34;: null, &#34;source&#34;: { &#34;geometry&#34;: { &#34;blank&#34;: { &#34;entities&#34;: [ { &#34;length&#34;: 80, &#34;position&#34;: [ 0, 0 ], &#34;type&#34;: &#34;rectangle2d&#34;, &#34;width&#34;: 40 } ], &#34;name&#34;: &#34;Blank&#34;, &#34;plane&#34;: &#34;XY&#34;, &#34;type&#34;: &#34;sketch&#34; }, &#34;rule&#34;: { &#34;bend_radius&#34;: 2, &#34;k_factor&#34;: 0.5, &#34;name&#34;: &#34;Forge Sheet&#34;, &#34;thickness&#34;: 2 }, &#34;type&#34;: &#34;sheet_base&#34; }, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;type&#34;: &#34;sheet_edge_flange&#34; }, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;parameters&#34;: [ { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 20 }, &#34;name&#34;: &#34;height_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 Body Closed Volume (mm³) Bounds (mm) Body1 true 7736.991118400001 Min: [-40,-20,-2.220446049250313e-15]
-Max: [40,20,19.999999999615312] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 40, 20, 19.999999999615312 ], &#34;minimum&#34;: [ -40, -20, -2.220446049250313e-15 ], &#34;name&#34;: &#34;Body1&#34;, &#34;volume_mm3&#34;: 7736.991118400001 } ], &#34;execution_id&#34;: &#34;abc8e537-3049-4345-903c-17d8a4361823&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0113 · passed (stale)
-Source revision: da542ecdb8bf229dcaa35ea695b9ebb6873f2e4e
+Max: [40,20,19.999999999615312] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 40, 20, 19.999999999615312 ], &#34;minimum&#34;: [ -40, -20, -2.220446049250313e-15 ], &#34;name&#34;: &#34;Body1&#34;, &#34;volume_mm3&#34;: 7736.991118400001 } ], &#34;execution_id&#34;: &#34;1e7c4c01-caca-4037-9169-7fa89fcd2a0c&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0114 · passed
+Source revision: b22cb6dbb3c3739d75e4f807c307fa544dd6b9e7
 Related record Overview API Reference flange Add native edge flanges to existing sheet material.
 shape.flange(*, edges, height, angle=90, height_from=None, position=None, flip=False)
 Use fixed XYZ picks on the sheet edges and positive height. Native edge angles must be positive in this qualified backend slice; signed production parity remains under investigation. Unprovided options retain native defaults. Parameters edges · list[XYZ] | tuple[XYZ, ...] Fixed XYZ edge picks. height · Scalar (mm) Positive flange height. angle · Scalar (deg) Bend angle. height_from · str | None Outer, inner or tangent. position · str | None Inside, outside, middle, material_outside or tangent. flip · bool Reverse bend direction. Full API Reference
@@ -6058,7 +6176,13 @@ Pinned requirements source">
             
           
             
+          
+            
+          
+            
               <option value="moved-sphere">Moved sphere</option>
+            
+          
             
           
             
@@ -6307,6 +6431,12 @@ Pinned requirements source">
           
             
               <option value="ellipse2d">Ellipse2D</option>
+            
+          
+            
+          
+            
+          
             
           
             
@@ -6766,6 +6896,12 @@ Pinned requirements source">
             
           
             
+          
+            
+          
+            
+          
+            
               <option value="polygon">Named polygon</option>
             
           
@@ -7046,6 +7182,10 @@ Pinned requirements source">
             
           
             
+          
+            
+          
+            
               <option value="moved-cut">moved cut</option>
             
           
@@ -7057,6 +7197,8 @@ Pinned requirements source">
           
             
               <option value="nested-cut">nested cut</option>
+            
+          
             
           
             
@@ -7428,6 +7570,12 @@ Pinned requirements source">
             
           
             
+          
+            
+          
+            
+          
+            
               <option value="shape-pattern-circular">circular pattern</option>
             
           
@@ -7653,6 +7801,16 @@ Pinned requirements source">
           
             
           
+            
+          
+            
+          
+            
+              <option value="model-set-component">Post-construction length</option>
+            
+          
+            
+              <option value="model-set-literal">Post-construction length</option>
             
           
             
@@ -7986,7 +8144,13 @@ Pinned requirements source">
             
           
             
+          
+            
+          
+            
               <option value="occurrence-placement">Ordered occurrence placement</option>
+            
+          
             
           
             
@@ -8274,6 +8438,10 @@ Pinned requirements source">
             
           
             
+          
+            
+          
+            
               <option value="move">Move a box</option>
             
           
@@ -8289,6 +8457,8 @@ Pinned requirements source">
           
             
               <option value="moved-join">Move the result of a nested union</option>
+            
+          
             
           
             
@@ -8600,6 +8770,10 @@ Pinned requirements source">
             
           
             
+          
+            
+          
+            
               <option value="nested-components">Nested named components</option>
             
           
@@ -8617,6 +8791,8 @@ Pinned requirements source">
           
             
               <option value="on-top">on top</option>
+            
+          
             
           
             
@@ -8916,6 +9092,14 @@ Pinned requirements source">
             
           
             
+              <option value="optional-cut-set">Optional native cut</option>
+            
+          
+            
+          
+            
+          
+            
           
             
           
@@ -9030,6 +9214,12 @@ Pinned requirements source">
         </optgroup>
       
         <optgroup label="Sheet metal">
+          
+            
+          
+            
+          
+            
           
             
           
@@ -9600,6 +9790,12 @@ Pinned requirements source">
             
           
             
+          
+            
+          
+            
+          
+            
               <option value="technical-drawing">Technical plate drawing</option>
             
           
@@ -9638,7 +9834,7 @@ Pinned requirements source">
   <h2>Model</h2>
   
     <figure class="forge-example-preview">
-      <a href="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/950e170ae11ebf0d97a1ac055aa0d60a13fa9aee/step0113/examples/sheet_edge_flange/preview.png"><img src="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/950e170ae11ebf0d97a1ac055aa0d60a13fa9aee/step0113/examples/sheet_edge_flange/preview.png" alt="Native preview of Edge flange" loading="lazy"></a>
+      <a href="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/849f9d1c27f61ba7e70b0d4479620931a4b3d7da/step0114/examples/sheet_edge_flange/preview.png"><img src="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/849f9d1c27f61ba7e70b0d4479620931a4b3d7da/step0114/examples/sheet_edge_flange/preview.png" alt="Native preview of Edge flange" loading="lazy"></a>
       <figcaption>Published native model preview</figcaption>
     </figure>
   
@@ -9698,8 +9894,12 @@ Pinned requirements source">
   
     
   
+    
+  
   
     
+    
+      
     
       
     
@@ -9915,6 +10115,10 @@ Pinned requirements source">
             
           
         
+      
+    
+      
+    
       
     
       
@@ -10029,7 +10233,7 @@ Pinned requirements source">
     
   
   <h2>Model source</h2>
-  <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/da542ecdb8bf229dcaa35ea695b9ebb6873f2e4e/examples/sheet_edge_flange/model.py"><code>examples/sheet_edge_flange/model.py</code></a></p>
+  <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b22cb6dbb3c3739d75e4f807c307fa544dd6b9e7/examples/sheet_edge_flange/model.py"><code>examples/sheet_edge_flange/model.py</code></a></p>
   <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">cbpf</span> <span class="kn">import</span> <span class="n">Rectangle2D</span><span class="p">,</span> <span class="n">Sketch</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="n">height_mm</span> <span class="o">=</span> <span class="mi">20</span>
@@ -10182,18 +10386,18 @@ Pinned requirements source">
       "volume_mm3": 7736.991118400001
     }
   ],
-  "execution_id": "abc8e537-3049-4345-903c-17d8a4361823",
+  "execution_id": "1e7c4c01-caca-4037-9169-7fa89fcd2a0c",
   "result": "passed"
 }</pre>
     </details>
   
   <h2>Published files</h2>
   
-    <ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/950e170ae11ebf0d97a1ac055aa0d60a13fa9aee/step0113/examples/sheet_edge_flange/execution.json">Execution evidence</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/950e170ae11ebf0d97a1ac055aa0d60a13fa9aee/step0113/examples/sheet_edge_flange/verification.json">Geometry verification</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/950e170ae11ebf0d97a1ac055aa0d60a13fa9aee/step0113/examples/sheet_edge_flange/ir.json">IR</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/950e170ae11ebf0d97a1ac055aa0d60a13fa9aee/step0113/examples/sheet_edge_flange/model.sc">Native model</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/950e170ae11ebf0d97a1ac055aa0d60a13fa9aee/step0113/examples/sheet_edge_flange/session.json">Native session trace</a></li></ul>
+    <ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/849f9d1c27f61ba7e70b0d4479620931a4b3d7da/step0114/examples/sheet_edge_flange/execution.json">Execution evidence</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/849f9d1c27f61ba7e70b0d4479620931a4b3d7da/step0114/examples/sheet_edge_flange/verification.json">Geometry verification</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/849f9d1c27f61ba7e70b0d4479620931a4b3d7da/step0114/examples/sheet_edge_flange/ir.json">IR</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/849f9d1c27f61ba7e70b0d4479620931a4b3d7da/step0114/examples/sheet_edge_flange/model.sc">Native model</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/849f9d1c27f61ba7e70b0d4479620931a4b3d7da/step0114/examples/sheet_edge_flange/session.json">Native session trace</a></li></ul>
   
   <h2>Qualification context</h2>
-  <p>step0113 · passed (stale)</p>
-  <p>Source revision: <code>da542ecdb8bf229dcaa35ea695b9ebb6873f2e4e</code></p>
+  <p>step0114 · passed</p>
+  <p>Source revision: <code>b22cb6dbb3c3739d75e4f807c307fa544dd6b9e7</code></p>
   
 </section>
 </div>
@@ -10374,19 +10578,13 @@ parity remains under investigation. Unprovided options retain native defaults.
             
               
             
+              
+            
+              
+            
+              
             
             
-              
-                
-              
-                
-              
-                
-              
-                
-              
-                
-              
             
               
                 
@@ -10407,6 +10605,18 @@ parity remains under investigation. Unprovided options retain native defaults.
               
                 
               
+                
+              
+                
+              
+            
+              
+                
+              
+                
+              
+                
+              
             
               
                 
@@ -10418,6 +10628,14 @@ parity remains under investigation. Unprovided options retain native defaults.
                 
               
                 
+              
+                
+              
+                
+              
+                
+              
+            
               
                 
               
@@ -10520,6 +10738,8 @@ parity remains under investigation. Unprovided options retain native defaults.
                 
               
             
+              
+                
               
                 
               
@@ -10666,15 +10886,15 @@ parity remains under investigation. Unprovided options retain native defaults.
             
             <p>Direct verification targets: sketch.line, features.fold, features.flange, SPEC-SHEET-FOLD, SPEC-SHEET-EDGE-FLANGE</p>
             
-              <p>Parent requirements (refines): <a href="#example-req-013" data-forge-record-link>REQ-013</a> <a href="#example-req-014" data-forge-record-link>REQ-014</a> . These are traceability links, not claims of complete requirement satisfaction. <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/da542ecdb8bf229dcaa35ea695b9ebb6873f2e4e/docs/dhf/requirements/README.md">Read the pinned requirement definitions</a>.</p>
+              <p>Parent requirements (refines): <a href="#example-req-013" data-forge-record-link>REQ-013</a> <a href="#example-req-014" data-forge-record-link>REQ-014</a> . These are traceability links, not claims of complete requirement satisfaction. <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b22cb6dbb3c3739d75e4f807c307fa544dd6b9e7/docs/dhf/requirements/README.md">Read the pinned requirement definitions</a>.</p>
             
             <h3>Observed cases for this example</h3>
             
               
-                <p><code>TEST-SC-SHEET-CONTINUATION-EXAMPLE</code> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/da542ecdb8bf229dcaa35ea695b9ebb6873f2e4e/tests/integration/forge/test_public_sheet_continuation.py#L13">Test source</a></p>
-                <code>tests/integration/forge/test_public_sheet_continuation.py::test_documented_sheet_continuation[sheet_edge_flange]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/950e170ae11ebf0d97a1ac055aa0d60a13fa9aee/step0113/native-workers/worker-2/tests/backend.xml">Report</a>
+                <p><code>TEST-SC-SHEET-CONTINUATION-EXAMPLE</code> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b22cb6dbb3c3739d75e4f807c307fa544dd6b9e7/tests/integration/forge/test_public_sheet_continuation.py#L13">Test source</a></p>
+                <code>tests/integration/forge/test_public_sheet_continuation.py::test_documented_sheet_continuation[sheet_edge_flange]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/849f9d1c27f61ba7e70b0d4479620931a4b3d7da/step0114/native-workers/worker-2/tests/backend.xml">Report</a>
 
- · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/950e170ae11ebf0d97a1ac055aa0d60a13fa9aee/step0113/examples/sheet_edge_flange/session.json">Wire trace</a>
+ · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/849f9d1c27f61ba7e70b0d4479620931a4b3d7da/step0114/examples/sheet_edge_flange/session.json">Wire trace</a>
 
 
               
@@ -10812,6 +11032,12 @@ parity remains under investigation. Unprovided options retain native defaults.
     
       
     
+      
+    
+      
+    
+      
+    
     
       
         
@@ -10855,6 +11081,14 @@ parity remains under investigation. Unprovided options retain native defaults.
         
       
         
+      
+        
+      
+        
+      
+        
+      
+    
       
         
       
@@ -10965,6 +11199,8 @@ parity remains under investigation. Unprovided options retain native defaults.
         
       
     
+      
+        
       
         
       
@@ -11121,7 +11357,7 @@ parity remains under investigation. Unprovided options retain native defaults.
           <h3>Acceptance criterion</h3>
           <p>Change a parameter and verify dependent geometry.</p>
         
-        <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/da542ecdb8bf229dcaa35ea695b9ebb6873f2e4e/docs/dhf/requirements/README.md">Pinned requirements source</a></p>
+        <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b22cb6dbb3c3739d75e4f807c307fa544dd6b9e7/docs/dhf/requirements/README.md">Pinned requirements source</a></p>
       </details>
     
       
@@ -11133,7 +11369,7 @@ parity remains under investigation. Unprovided options retain native defaults.
           <h3>Acceptance criterion</h3>
           <p>Preserve ordered model intent and distinguish feature identity from backend handles.</p>
         
-        <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/da542ecdb8bf229dcaa35ea695b9ebb6873f2e4e/docs/dhf/requirements/README.md">Pinned requirements source</a></p>
+        <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b22cb6dbb3c3739d75e4f807c307fa544dd6b9e7/docs/dhf/requirements/README.md">Pinned requirements source</a></p>
       </details>
     
   
@@ -11260,7 +11496,7 @@ parity remains under investigation. Unprovided options retain native defaults.
     </div>
   </dialog>
     <script defer src="/lib.py.cad.cbpf/dev/js/main.min.6f37622a40baf1aea45e427d480317d57c6dffc9eba99e6fe42c4fb361e8c894.js" integrity="sha256-bzdiKkC68a6kXkJ9SAMX1Xxt/8nrqZ5v5CxPs2HoyJQ="></script>
-<script defer src="/lib.py.cad.cbpf/dev/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/dev/en.search.min.307ba724e8f0dc48cbceaeb5773dc38e2e664d5d367a1d01553989f1e2189266.js" integrity="sha256-MHunJOjw3EjLzq61dz3Dji5mTV02eh0BVTmJ8eIYkmY="></script>
+<script defer src="/lib.py.cad.cbpf/dev/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/dev/en.search.min.b4fa6b20fa21836296603f3277311303da74788e58942f4040589c12ab9d07a0.js" integrity="sha256-tPprIPohg2KWYD8ydzETA9p0eI5YlC9AQFicEqudB6A="></script>
     <script defer src="/lib.py.cad.cbpf/dev/en.search-dialog.min.fda123910557b5b3a328696105af51f85abc3cfc6784387c49b11b5b857b256f.js" integrity="sha256-/aEjkQVXtbOjKGlhBa9R&#43;Fq8PPxnhDh8SbEbW4V7JW8="></script>
   </body>
 </html>
