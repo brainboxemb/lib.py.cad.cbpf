@@ -73,6 +73,7 @@ def select(
     if "active_step" in config and "active_steps" in config:
         raise ValueError("Choose active_step or active_steps, not both")
     _validate(active_names, tuple(steps))
+    full_active = {name: steps[name] for name in active_names}
     selected_strategy = config.get("run_strategy", "continue-on-error")
     _validate_strategy(selected_strategy)
     source = "ci.yml"
@@ -148,6 +149,24 @@ def select(
             name: selected_layers if selected_layers is not None else steps[name]
             for name in names
         }
+    # A complete automatic draft on the modern root is the same execution
+    # scope as ready qualification, not an exploratory subset. This does
+    # not permit merging a draft or publishing a PR's evidence.
+    if (
+        auto_focus
+        and (root / "step.txt").is_file()
+        and len(full_active) == 1
+        and not models
+        and steps.keys() == full_active.keys()
+        and all(
+            set(layers) == set(LAYERS) == set(steps[name])
+            for name, layers in full_active.items()
+        )
+    ):
+        steps = full_active
+        focus = False
+        active_step = True
+        targeted_feedback = False
     if (focus or explicit) and source == "ci.yml":
         selected_strategy = "fail-fast"
         source = "focused default"

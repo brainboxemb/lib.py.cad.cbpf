@@ -329,3 +329,60 @@ def test_automatic_draft_respects_explicit_full_request(draft_root, strategy):
     assert result.steps == {
         "step0080": ["static", "unit", "integration", "docs", "backend"]
     }
+
+
+@pytest.mark.parametrize("strategy", ["fail-fast", "continue-on-error"])
+def test_modern_complete_draft_uses_canonical_ready_scope(tmp_path, strategy):
+    (tmp_path / "step.txt").write_text("step0119\n")
+    (tmp_path / "pyproject.toml").touch()
+    (tmp_path / "ci.yml").write_text(
+        "schema: 1\nactive_step: step0119\n"
+        "steps: {step0119: [static, unit, integration, docs, backend]}\n"
+    )
+    request = tmp_path / "build.yml"
+    request.write_text(
+        "schema: 1\nbranch: issue/623\nsteps: [step0119]\n"
+        "layers: [backend, docs, unit, static, integration]\n"
+        f"run_strategy: {strategy}\n"
+    )
+    draft = select(tmp_path, "issue/623", False, auto_focus=True)
+    ready = select(tmp_path, "issue/623", False, active_step=True)
+    assert draft.steps == ready.steps
+    assert draft.mode == ready.mode == "qualification"
+    assert draft.scope == ready.scope == "active-step"
+    assert draft.strategy == strategy
+    assert draft.automatic_draft
+    assert not draft.model_collections and not draft.targeted_feedback
+    assert select(tmp_path, "issue/623", True).mode == "focused"
+
+    request.write_text(
+        request.read_text() + "model_collections: [core]\nrisk_reason: targeted\n"
+    )
+    targeted = select(tmp_path, "issue/623", False, auto_focus=True)
+    assert targeted.mode == "focused" and targeted.scope == "selected"
+    assert targeted.model_collections == ("core",)
+    assert targeted.targeted_feedback
+
+    request.write_text(
+        "schema: 1\nbranch: issue/623\nsteps: [step0119]\n"
+        "layers: [static, unit, docs]\n"
+    )
+    partial = select(tmp_path, "issue/623", False, auto_focus=True)
+    assert partial.mode == "focused" and partial.scope == "selected"
+    request.unlink()
+    default = select(tmp_path, "issue/623", False, auto_focus=True)
+    assert default.mode == "focused" and default.scope == "selected"
+    assert default.steps == partial.steps
+
+
+def test_incomplete_configured_gates_are_never_canonical_full_draft(tmp_path):
+    (tmp_path / "step.txt").write_text("step0119\n")
+    (tmp_path / "pyproject.toml").touch()
+    (tmp_path / "ci.yml").write_text(
+        "schema: 1\nactive_step: step0119\nsteps: {step0119: [static, unit, docs]}\n"
+    )
+    (tmp_path / "build.yml").write_text(
+        "schema: 1\nbranch: issue/623\nsteps: [step0119]\n"
+        "layers: [static, unit, docs]\n"
+    )
+    assert select(tmp_path, "issue/623", False, auto_focus=True).mode == "focused"
