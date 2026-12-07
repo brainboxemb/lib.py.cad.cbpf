@@ -130,12 +130,12 @@ Shared internal child placements remain a documented native limitation.
 
 ### Cost discipline and review
 
-- No STEP round-trip, mesh/distance comparison, repeated renders, full
-  catalog, parameter edit matrix or separate feasibility run in the normal
-  exploded-view verification. STEP is only a direct witness of a specific
-  export requirement, not an indirect witness of physical placement. If
-  that contract needs independent verification later, use one tiny explicit
-  export probe and document the reason separately.
+- No recurring STEP round-trip, mesh/distance comparison, repeated renders,
+  full catalog, parameter edit matrix or separate feasibility run in the
+  normal exploded-view verification. STEP is a direct witness of an export
+  or independent migration-reference requirement, not a universal proxy
+  for physical placement. The separate comparative benchmark below is an
+  explicit exception for measuring verification cost, not a permanent gate.
 - Screenshot only if needed for existing executable API example evidence;
   never use image comparison as a substitute for numeric assertions.
 - Keep trace and numeric expected/actual observations in the existing
@@ -151,6 +151,97 @@ Shared internal child placements remain a documented native limitation.
   other modeling features in coordination with test workstream #374.
   Do not modify shared testing policy or CI in this feature branch merely
   to demonstrate the approach.
+
+## Comparative verification benchmark (maintainer direction 2026-12-07)
+
+Do not assume STEP serialization is the bottleneck, and do not replace
+existing tests solely on that assumption. Distinguish exporting a STEP
+file, importing an independent reference, sampled geometric comparison,
+and direct verification of intended properties. Measure cost and
+discrimination separately.
+
+### Measured baseline from S122
+
+Audit of full qualification artifact 16093339260 (run 47896867678):
+703 unique recorded JSON-RPC session traces (byte-identical duplicates
+excluded), across 438 example directories. Observed 1121 measure calls,
+265 component.list, 462 model.faces, 149 model.edges, 577 saves,
+265 doc.open and 209 screenshots. There are four STEP export requests
+across three example directories, one file.insert_step and one
+inspect.compare (the retained HUB75 seam-loft case). Three STEP files
+remain in the artifact. These are counts of retained trace requests,
+not an exhaustive source inventory or per-operation timings. The 523
+native JUnit cases have elapsed case durations, but the JSON-RPC traces
+do not record individual request durations. This evidence does not
+support attributing CBPF's overall native runtime to STEP export.
+
+Catalog evidence is different: catalog issue #10, accepted display
+profile changes #111 and #112, recorded 21 -> 9 sampled comparison
+calls and 246,960,528 -> 108,262,968 sample points, with 26 independently
+verified profile pairs, 0.1473 s profile phase and 102.69 s remaining
+sampled comparisons versus 246.37 s original summed compare time.
+Different runs/runners, not a controlled speed ratio. MFT diagnostic
+47882457668 records 7 -> 4 compare calls and 62.837 -> 29.675 s summed
+comparison, with retained edit checks. These are evidence that dense
+surface comparisons are a real optimization target, not a measurement
+of STEP serialization alone. Preserve the existing reference oracle
+and model-specific coverage. Coordinate catalog changes with its owner.
+
+### Controlled experiment
+
+Use the S123 three-cube assembly and a second modest representative
+profile with asymmetric holes/slots (independently authored dimensions).
+Use the same pinned runtime, runner, model, tolerances and warm
+persistent session for comparable methods. No new framework. For each
+method, use monotonic elapsed time around existing native calls, excluding
+build/setup from the measured operation. Record warm-up separately,
+at least five paired repetitions (alternate order where meaningful),
+median and range, query count, reference bytes/sample count where
+available, and any process/session launches. Reset imported reference
+state between repetitions without charging an unrelated model rebuild
+to one method only; disclose reset/setup time separately.
+
+| Method | Timed phases | Requirement it can prove |
+| --- | --- | --- |
+| Direct native placement/measure | component.list or direct pose query; measure; assertions | Identity, transforms, bounds, volume, displayed offset |
+| Complete independent profile/topology | model.faces, model.edges; analytic assertions | Specified supported profile geometry, positions and holes |
+| STEP export only | file.export with format step | Export completion and output bytes; not geometric equivalence |
+| Independent reference comparison | file.insert_step; inspect.compare; assertions (separate times) | Agreement with independently sourced geometry |
+| STEP round trip | export; import; compare (separate times) | Exchange fidelity; self-export is not an independent design oracle |
+
+Use correct geometry and deliberately incorrect witnesses: moved
+occurrence, shifted hole with unchanged volume/bounds, and altered
+dimension. Record which method detects each error. Do not equate bounds
+and volume with arbitrary geometric equivalence. A failed/discriminating
+check must remain mandatory in the corresponding requirement.
+A timed self-export/round-trip measures exchange cost, not design
+verification strength. Compare against an independently authored profile
+or retained reference for design correctness. Use established compare
+spacing/tolerance; do not lower accuracy to obtain a speedup.
+
+Run this as a bounded diagnostic, outside recurring qualification cost
+where the existing infrastructure permits; no new CI lane. No repeated
+large production comparison merely to benchmark a known slow operation.
+If the small model does not expose scaling, use existing catalog phase
+measurements and one representative focused profile, not a whole catalog.
+
+### Action after results
+
+Classify existing expensive verification by requirement and evidence,
+not filename or command alone. Replace a recurring STEP/compare check
+only if a cheaper independent oracle demonstrably covers the same
+failure modes. Keep exchange tests for export fidelity and immutable
+STEP references for unresolved migration parity or unsupported complex
+geometry. Preserve all test IDs/assertions or explicitly document
+equivalent replacement evidence and qualification. Use actual measured
+cost and savings to prioritize the inventory with test workstream #374
+and catalog #10. No blanket removal, no unsupported performance claim.
+
+Status: historical artifact/trace inventory and catalog measurements
+reviewed. Controlled comparative benchmark has not executed; native
+runtime is not available in the local editing session. S123 remains
+blocked on S122 accepted archive. This is diagnostic work approved for
+S123, not a completed benchmark.
 
 ## Execution and acceptance
 
