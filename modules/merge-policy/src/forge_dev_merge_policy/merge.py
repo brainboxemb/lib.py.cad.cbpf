@@ -6,6 +6,7 @@ CAD CI dependency and no execution of code from the proposed PR.
 
 from __future__ import annotations
 
+import hashlib
 import json
 import os
 import re
@@ -97,6 +98,48 @@ def previous_primary_run(runs, pr, current_id, repo):
     ):
         raise Refused("Previous primary run is not eligible for evidence reuse.")
     return prior
+
+
+def qualification_artifact(artifacts, run):
+    """Require one exact, first-attempt service artifact before downloading."""
+    if run.get("run_attempt") != 1:
+        raise Refused("Rerun artifact provenance is not established.")
+    matches = [item for item in artifacts if item.get("name") == "step-evidence"]
+    if len(matches) != 1:
+        raise Refused("Expected exactly one step-evidence artifact.")
+    artifact = matches[0]
+    origin = artifact.get("workflow_run") or {}
+    repository = (run.get("repository") or {}).get("id")
+    head_repository = (run.get("head_repository") or {}).get("id")
+    size = artifact.get("size_in_bytes")
+    identifier = artifact.get("id")
+    digest = artifact.get("digest")
+    if (
+        artifact.get("expired") is not False
+        or type(identifier) is not int or identifier < 1
+        or type(size) is not int or not 0 < size <= 100 * 1024 * 1024
+        or not isinstance(digest, str)
+        or not re.fullmatch(r"sha256:[a-f0-9]{64}", digest)
+        or type(repository) is not int or repository < 1
+        or repository != head_repository
+        or origin.get("id") != run["id"]
+        or origin.get("repository_id") != repository
+        or origin.get("head_repository_id") != head_repository
+        or origin.get("head_branch") != run.get("head_branch")
+        or not run.get("head_branch")
+        or origin.get("head_sha") != exact_sha(run.get("head_sha"))
+    ):
+        raise Refused("Artifact service provenance differs.")
+    return artifact
+
+
+def verify_artifact_digest(artifact, archive):
+    """Verify bytes before parsing evidence; never infer digest from ZIP contents."""
+    if (
+        len(archive) != artifact["size_in_bytes"]
+        or "sha256:" + hashlib.sha256(archive).hexdigest() != artifact["digest"]
+    ):
+        raise Refused("Artifact byte count or digest differs.")
 
 
 def require_primary_job(jobs, run):

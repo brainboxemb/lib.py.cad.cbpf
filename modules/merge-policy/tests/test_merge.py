@@ -1,6 +1,7 @@
 """Offline behavioral tests for the repository-owned merge gate."""
 
 from copy import deepcopy
+import hashlib
 import os
 from pathlib import Path
 import tempfile
@@ -146,6 +147,47 @@ class QualificationTests(unittest.TestCase):
         ]:
             with self.assertRaises(policy.Refused):
                 policy.previous_primary_run(runs, pr_fixture(), 102, REPO)
+
+    def test_exact_artifact_service_digest_and_provenance(self):
+        archive = b"immutable qualification zip fixture"
+        run = dict(run_fixture(), repository={"id": 123},
+                   head_repository={"id": 123}, head_branch="step/0097")
+        artifact = {
+            "id": 500, "name": "step-evidence", "expired": False,
+            "size_in_bytes": len(archive),
+            "digest": "sha256:" + hashlib.sha256(archive).hexdigest(),
+            "workflow_run": {
+                "id": run["id"], "repository_id": 123, "head_repository_id": 123,
+                "head_branch": run["head_branch"], "head_sha": run["head_sha"],
+            },
+        }
+        selected = policy.qualification_artifact([artifact], run)
+        self.assertIs(selected, artifact)
+        policy.verify_artifact_digest(selected, archive)
+        for data in (archive + b"x", b"x" + archive[1:]):
+            with self.assertRaises(policy.Refused):
+                policy.verify_artifact_digest(selected, data)
+        for changes in [
+            {"expired": True}, {"expired": None}, {"digest": None},
+            {"digest": "sha256:invalid"}, {"id": 0}, {"size_in_bytes": 0},
+            {"size_in_bytes": 100 * 1024 * 1024 + 1}, {"workflow_run": None},
+        ]:
+            with self.subTest(changes=changes):
+                with self.assertRaises(policy.Refused):
+                    policy.qualification_artifact([dict(artifact, **changes)], run)
+        for changes in [
+            {"id": 99}, {"repository_id": 124}, {"head_repository_id": 124},
+            {"head_sha": "f" * 40}, {"head_branch": "step/0098"},
+        ]:
+            invalid = dict(artifact, workflow_run=dict(artifact["workflow_run"], **changes))
+            with self.subTest(changes=changes):
+                with self.assertRaises(policy.Refused):
+                    policy.qualification_artifact([invalid], run)
+        for artifacts in ([], [artifact, artifact]):
+            with self.assertRaises(policy.Refused):
+                policy.qualification_artifact(artifacts, run)
+        with self.assertRaises(policy.Refused):
+            policy.qualification_artifact([artifact], dict(run, run_attempt=2))
 
     def test_qualify_fetches_only_ci_workflow_and_binds_test_merge_parents(self):
         with patch.object(policy, "collection", side_effect=[
