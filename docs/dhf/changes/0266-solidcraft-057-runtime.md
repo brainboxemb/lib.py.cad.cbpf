@@ -41,3 +41,30 @@ Non-scope: general backend restructuring, sheet-metal semantic selector
 implementation, automatic manufacturing compensation, production SCPF
 changes. The initial candidate changes runtime pins and milestone
 metadata only; it is not acceptance of 0.57.0.
+
+## First upgrade qualification and temporary diagnostic
+
+Run 47778765629, job 146492332191: 1517 unit, 93 source integration,
+417 tooling (13 skipped), 502 native passes (131 + 174 + 197), five
+native failures. All five originate at sketch.text with the identical
+rejection of "DejaVu Sans Bold". Two shell attachment cases, two text
+edit cases and the documented Text2D example fail. The downstream
+documentation evidence check correctly rejects the unverified cases.
+Do not change the default font or geometric expectations.
+
+Source comparison: 0.57.0 crates/sketch/src/fonts.rs now checks path
+scope when enumerating installed fonts and reading cached names/data.
+crates/io/src/vfs.rs installs a special font-read grant only for
+Windows installed font directories; the CBPF headless CLI grants only
+the model workspace. Native docs/mcp.md still says installed font
+families work. This suggests a Linux scoped installed-font lookup
+regression, not five unrelated modeling regressions. Confirm with a
+temporary independent probe in the existing Text2D test using the
+same authored IR and original independent geometry check, adding only
+/usr/share/fonts to the path scope of its non-root, network-isolated
+CI container. Keep the original default-scope case and assertions
+unchanged and still gating. Retain the actual diagnostic wire trace.
+Remove this probe before acceptance; do not broaden the production
+connector's filesystem access or use --allow-any-path as a workaround.
+Determine whether a host-authorized narrowly scoped font resource or
+an upstream correction is needed after observing the result.

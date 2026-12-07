@@ -8,9 +8,11 @@ import pytest
 from test_parameters_native import _query, _runtime
 
 from cbpf import Box, Faces, Parameter, Sketch, Text2D
+from cbpf.backend.core.transport import ProcessConnector
 from cbpf.backend.solidcraft import SolidCraftBackend
 from cbpf.forge import Forge
 from cbpf.ir.model import ModelIR
+from cbpf.shared.diagnostics import ForgeError
 
 
 @pytest.mark.parametrize("cut", [False, True])
@@ -26,6 +28,8 @@ def test_native_editable_text_and_counters(cut):
         )
     body = plate - sketch.extrude(-1) if cut else plate + sketch.extrude(1)
     model = ModelIR((body.to_ir(),))
+    if not cut:
+        _probe_font_scope(output, command, model)
     with forge:
         result = forge.execute(model)
         _check(forge, backend, 6, -10, cut)
@@ -118,3 +122,34 @@ def _check(forge, backend, height, x, cut):
     )["hits"]
     assert hits[0]["point"][2] == pytest.approx(4 if cut else 6)
     assert hits[1]["point"][2] == pytest.approx(5)
+
+
+def _probe_font_scope(output, command, model):
+    """Temporary S115 diagnostic: same geometry with a scoped font directory."""
+    connector = ProcessConnector(
+        (
+            *command,
+            "mcp",
+            "--headless",
+            "--allow-path",
+            str(output),
+            "--allow-path",
+            "/usr/share/fonts",
+        ),
+        label="SolidCraft",
+    )
+    backend = SolidCraftBackend(connector=connector, workspace=output)
+    probe = Forge()
+    probe.configure_backend(backend)
+    try:
+        with probe:
+            probe.execute(model)
+            _check(probe, backend, 6, -10, False)
+    except (ForgeError, AssertionError) as error:
+        print(f"S115 FONT SCOPE PROBE failed: {error!r}")
+    else:
+        print("S115 FONT SCOPE PROBE passed: original font and geometry")
+    finally:
+        (output / "font-scope-probe.json").write_text(
+            json.dumps(backend.trace, indent=2)
+        )
