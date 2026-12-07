@@ -107,9 +107,7 @@ def _stage(stage):
         faces = [top, ("F2:side:l1", [0, -1, 0]), ("F2:side:l3", [0, 1, 0])]
         edges = [
             _edge(4, "F2:side:l1|F2:top", [0, 0, 2], [120, 0, 2], [60, 0, 2], 120),
-            _edge(
-                6, "F2:side:l3|F2:top", [120, 60, 2], [0, 60, 2], [60, 60, 2], 120
-            ),
+            _edge(6, "F2:side:l3|F2:top", [120, 60, 2], [0, 60, 2], [60, 60, 2], 120),
         ]
         operation, name, points = long, "sheet.flange", [[60, 0, 2], [60, 60, 2]]
     else:
@@ -153,8 +151,7 @@ def _stage(stage):
             hem = SheetHemIR(end, Edges.from_anchor(Anchor.TOP + Anchor.LEFT), 8)
             operation, name, points = hem, "sheet.hem", [[0, 30, 2]]
     records = [
-        {"name": name, "plane_normal": normal, "exact": True}
-        for name, normal in faces
+        {"name": name, "plane_normal": normal, "exact": True} for name, normal in faces
     ]
     return operation, name, records, edges, points
 
