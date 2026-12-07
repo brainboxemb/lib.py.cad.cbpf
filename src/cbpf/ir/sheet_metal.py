@@ -13,6 +13,8 @@ from cbpf.ir.scalar import ScalarIR, scalar_value
 from cbpf.ir.sketch import SketchIR, Text2DIR
 from cbpf.ir.sketch_pattern import RectangularPatternIR
 from cbpf.shared.diagnostics import ForgeError
+from cbpf.shared.geometry import Edges
+from cbpf.shared.geometry.faces import CARDINAL_FACES
 from cbpf.shared.geometry.frame import XYZ
 from cbpf.shared.geometry.plane import Plane
 
@@ -182,10 +184,10 @@ class SheetFoldIR(SourceOperationIR):
 
 @dataclass(frozen=True)
 class SheetEdgeFlangeIR(SourceOperationIR):
-    """Add native flanges on fixed edge picks of an existing sheet."""
+    """Add native flanges on authored edge picks of an existing sheet."""
 
     source: ShapeIR
-    edges: tuple[XYZ, ...]
+    edges: tuple[XYZ, ...] | Edges
     height: ScalarValue
     angle: ScalarValue = field(default=90, metadata={"unit_role": "deg"})
     height_from: str | None = None
@@ -193,13 +195,9 @@ class SheetEdgeFlangeIR(SourceOperationIR):
     flip: bool = False
 
     def __post_init__(self) -> None:
-        """Retain production's fixed picks and signed authored angle domain."""
+        """Retain authored edge intent and signed angle domain."""
         _require_sheet(self.source)
-        if not isinstance(self.edges, (list, tuple)) or not self.edges:
-            raise _invalid("Sheet flange requires nonempty fixed XYZ edge picks.")
-        object.__setattr__(
-            self, "edges", tuple(_fixed_point(p, xyz=True) for p in self.edges)
-        )
+        object.__setattr__(self, "edges", _sheet_edges(self.edges))
         object.__setattr__(
             self, "height", positive_scalar_dimension(self.height, "height")
         )
@@ -223,7 +221,11 @@ class SheetEdgeFlangeIR(SourceOperationIR):
         return {
             "type": "sheet_edge_flange",
             "source": self.source.to_dict(),
-            "edges": [list(point) for point in self.edges],
+            "edges": (
+                self.edges.to_dict()
+                if isinstance(self.edges, Edges)
+                else [list(point) for point in self.edges]
+            ),
             "height": dimension_dict(self.height),
             "angle": dimension_dict(self.angle),
             "height_from": self.height_from,
@@ -237,19 +239,15 @@ class SheetHemIR(SourceOperationIR):
     """Fold existing sheet edges back through 180 degrees."""
 
     source: ShapeIR
-    edges: tuple[XYZ, ...]
+    edges: tuple[XYZ, ...] | Edges
     length: ScalarValue
     gap: ScalarValue | None = None
     flip: bool = False
 
     def __post_init__(self) -> None:
-        """Keep fixed edge picks and positive associative dimensions."""
+        """Keep authored edge intent and positive associative dimensions."""
         _require_sheet(self.source)
-        if not isinstance(self.edges, (list, tuple)) or not self.edges:
-            raise _invalid("Sheet hem requires nonempty fixed XYZ edge picks.")
-        object.__setattr__(
-            self, "edges", tuple(_fixed_point(p, xyz=True) for p in self.edges)
-        )
+        object.__setattr__(self, "edges", _sheet_edges(self.edges))
         object.__setattr__(
             self, "length", positive_scalar_dimension(self.length, "length")
         )
@@ -263,7 +261,11 @@ class SheetHemIR(SourceOperationIR):
         return {
             "type": "sheet_hem",
             "source": self.source.to_dict(),
-            "edges": [list(point) for point in self.edges],
+            "edges": (
+                self.edges.to_dict()
+                if isinstance(self.edges, Edges)
+                else [list(point) for point in self.edges]
+            ),
             "length": dimension_dict(self.length),
             "gap": None if self.gap is None else dimension_dict(self.gap),
             "flip": self.flip,
@@ -543,6 +545,27 @@ def _is_flat_sheet_cut(geometry: BooleanIR) -> bool:
 def _require_sheet(source: ShapeIR) -> None:
     if not valid_sheet_history(source):
         raise _invalid("Sheet continuation requires existing sheet material.")
+
+
+def _sheet_edges(edges: object) -> tuple[XYZ, ...] | Edges:
+    if isinstance(edges, Edges):
+        if not all(
+            (
+                member.kind == "pair"
+                and all(face in CARDINAL_FACES for face in member.faces)
+            )
+            or (member.kind == "profile" and member.sides in ("top", "bottom"))
+            for member in edges.constituents()
+        ):
+            raise _invalid(
+                "Expected cardinal sheet edge pairs or explicit single-skin profiles."
+            )
+        return edges
+    if not isinstance(edges, (list, tuple)) or not edges:
+        raise _invalid(
+            "Expected nonempty fixed XYZ picks or cardinal sheet edge pairs."
+        )
+    return tuple(_fixed_point(point, xyz=True) for point in edges)
 
 
 def _fixed_point(point: object, *, xyz: bool = False) -> XYZ:

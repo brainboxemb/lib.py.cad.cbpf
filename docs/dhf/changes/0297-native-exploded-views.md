@@ -1,9 +1,9 @@
 # Change 0297 — Native exploded views
 
-Status: maintainer approved 2026-12-07; S123 design preparation only.
+Status: maintainer approved 2026-12-07; S122 accepted; S123 implementation started.
 Issue [#604](https://github.com/brainboxemb/lib.py.cad.cbpf/issues/604).
 Integration dependency: accepted S122 source and immutable archive.
-No active milestone or product edits in this preparation.
+S122 permanent qualification and exact snapshot verified before implementation.
 
 ## Scope and parity
 
@@ -226,6 +226,21 @@ large production comparison merely to benchmark a known slow operation.
 If the small model does not expose scaling, use existing catalog phase
 measurements and one representative focused profile, not a whole catalog.
 
+### Native silhouette API discovery
+
+SolidCraft 0.57.0 already implements `inspect.silhouette` in
+cmd/silhouette.rs and schema/silhouette.rs. This returns a calibrated
+world-plane `box_mm`, right/up vectors, mm_per_px, dimensions, and
+run-length mask rows of projected body meshes, including visible holes.
+No GPU screenshot, PNG decoding or additional process required. Benchmark
+this before developing a visual verification helper. Verify both absolute
+world bounds and the mask; the raster is tightly framed and resolution
+is capped at 1024 rows, so a pixel tolerance is not an exact 3D tolerance.
+`inspect.compare_picture` is **not** equivalent: it fills holes,
+auto-fits scale and slides to best overlap, losing absolute placement
+and hole checks. Use silhouette with independent world-coordinate
+expectations, not compare_picture for dimensional regression.
+
 ### Existing visual verification method
 
 Maintainer recalled the earlier direction-specific screenshot and overlay
@@ -326,9 +341,8 @@ sub-millisecond to ~1 ms; obtaining the raster can dominate the cost.
 Never infer SolidCraft rendering time from local mesh projection.
 
 Status: actual local controlled supplementary benchmark completed;
-native SolidCraft phase still required. S122 merged by policy at
-5964128d; permanent qualification 47904612416 must finish and archive
-must be verified before S123 product implementation. No inherited
+native SolidCraft phase still required. S122 permanent qualification 47904612416 passed; source 5964128d
+and immutable snapshot ec5d60a1 have identical Git tree. No inherited
 checks have been removed or changed.
 
 ## Execution and acceptance

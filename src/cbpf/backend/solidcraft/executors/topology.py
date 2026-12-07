@@ -2,11 +2,15 @@
 
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from typing import Any
 
 from cbpf.backend.solidcraft.commands import CombineCommand, Command
 from cbpf.backend.solidcraft.commands.edge_modifier import EdgeModifierCommand
+from cbpf.backend.solidcraft.commands.sheet_metal import (
+    SheetEdgeFlangeCommand,
+    SheetHemCommand,
+)
 from cbpf.backend.solidcraft.commands.shell import ShellCommand
 from cbpf.backend.solidcraft.edges import (
     generated_faces,
@@ -14,6 +18,7 @@ from cbpf.backend.solidcraft.edges import (
     select_edges,
     select_operation_edges,
     select_provenance_edges,
+    select_sheet_edge_points,
     validate_join_result,
 )
 from cbpf.backend.solidcraft.executors.context import (
@@ -37,6 +42,7 @@ from cbpf.backend.solidcraft.shell_faces import (
 )
 from cbpf.backend.solidcraft.translators.plan import JoinEdgePlan, PlannedCommand
 from cbpf.ir.shape import Face
+from cbpf.shared.geometry import Edges
 from cbpf.shared.geometry.faces import CARDINAL_FACES
 
 
@@ -223,6 +229,52 @@ class TopologyExecutor:
             selected_edges.extend(indices)
         return command.bind_edges(tuple(dict.fromkeys(selected_edges)))
 
+    def bind_sheet_edges(
+        self,
+        command: SheetEdgeFlangeCommand | SheetHemCommand,
+        target: str | None,
+        step: PlannedCommand | None = None,
+    ) -> SheetEdgeFlangeCommand | SheetHemCommand:
+        """Resolve sheet boundary intent on the same live topology owner."""
+        if target is None or command.body != target:
+            raise invalid_response("Missing exact sheet edge receiver.")
+        if not isinstance(command.edges, Edges):
+            return command
+        session = self._context.session
+        edges = native_payload(
+            session.call(
+                "execute", {"command": "model.edges", "params": {"body": target}}
+            )
+        )
+        faces = native_payload(
+            session.call(
+                "execute", {"command": "model.faces", "params": {"body": target}}
+            )
+        )
+        if (
+            edges.get("body") != target
+            or faces.get("body") != target
+            or not isinstance(edges.get("edges"), list)
+            or not isinstance(faces.get("faces"), list)
+        ):
+            raise invalid_response("Expected topology of the exact sheet receiver.")
+        groups: tuple[tuple[str, ...], ...] = ()
+        if step is not None and step.named_source is not None:
+            observed = self._named_observed.get(step.named_source, {})
+            if any(
+                pick not in observed or observed[pick].edge_name is None
+                for pick in step.named_picks
+            ):
+                raise invalid_response("Missing exact named sheet source edge.")
+            groups = tuple(
+                tuple(str(observed[pick].edge_name) for pick in group)
+                for group in step.named_groups
+            )
+        points = select_sheet_edge_points(
+            command.edges, edges["edges"], faces["faces"], groups
+        )
+        return replace(command, edges=points)
+
     def bind_shell(
         self, command: ShellCommand, target: str | None
     ) -> tuple[ShellCommand, dict[str, Any]]:
@@ -348,6 +400,8 @@ class TopologyExecutor:
         source_sketch: int | None,
         source_bindings: dict[str, str],
         identities: tuple[str, ...],
+        *,
+        sheet: bool = False,
     ) -> None:
         """Capture exact profile boundaries for demanded downstream selectors."""
         session = self._context.session
@@ -374,6 +428,12 @@ class TopologyExecutor:
                     "execute", {"command": "model.faces", "params": {"body": name}}
                 )
             )
+            if sheet and (
+                sketch_data.get("id") != source_sketch
+                or edge_data.get("body") != name
+                or face_data.get("body") != name
+            ):
+                raise invalid_response("Missing exact named sheet base topology.")
             self._named_observed[index] = observe_named_edges(
                 self._required[index],
                 source_bindings,

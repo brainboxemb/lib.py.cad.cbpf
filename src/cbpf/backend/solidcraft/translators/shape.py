@@ -20,6 +20,7 @@ from cbpf.backend.solidcraft.commands.sheet_metal import (
     SheetPathFlangeCommand,
     SheetPerforateCommand,
 )
+from cbpf.backend.solidcraft.named_edges import NamedPick, plan_sheet_profile
 from cbpf.backend.solidcraft.presentation import presentation_owners
 from cbpf.backend.solidcraft.translators.booleans import plan_boolean
 from cbpf.backend.solidcraft.translators.extrude import ExtrudeTranslator
@@ -90,7 +91,7 @@ from cbpf.ir.sheet_metal import (
 )
 from cbpf.ir.sketch import SketchIR
 from cbpf.shared.diagnostics import ForgeError
-from cbpf.shared.geometry import Faces
+from cbpf.shared.geometry import Edges, Faces
 from cbpf.shared.geometry.frame import Frame
 
 
@@ -526,12 +527,37 @@ class ShapeTranslator:
                 raise _copy_error("Sheet continuation requires unshifted geometry.")
             command, sheet_continuation_sketch = translate_sheet_continuation(geometry)
             source = self._realize(geometry.source, position, commands, copies)
+            named_source = None
+            groups: tuple[tuple[NamedPick, ...], ...] = ()
+            if isinstance(command, (SheetEdgeFlangeCommand, SheetHemCommand)):
+                if isinstance(command.edges, Edges):
+                    members = command.edges.constituents()
+                    if any(member.kind == "profile" for member in members):
+                        named_source = source
+                        while commands[named_source].sheet is None:
+                            target = commands[named_source].target
+                            if target is None:
+                                raise _copy_error("Missing named sheet base.")
+                            named_source = target
+                        base = commands[named_source].sheet
+                        assert base is not None
+                        groups = tuple(
+                            plan_sheet_profile(
+                                base.sketch, base.rule.expected[0], member
+                            )
+                            for member in members
+                        )
             commands.append(
                 PlannedCommand(
                     command,
                     source,
                     expected_name=shape.name,
                     sheet_continuation_sketch=sheet_continuation_sketch,
+                    named_source=named_source,
+                    named_groups=groups,
+                    named_picks=tuple(
+                        dict.fromkeys(pick for group in groups for pick in group)
+                    ),
                 )
             )
             return len(commands) - 1

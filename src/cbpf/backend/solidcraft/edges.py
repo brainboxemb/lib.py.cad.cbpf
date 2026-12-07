@@ -98,6 +98,108 @@ def select_edges(
     return tuple(result)
 
 
+def select_sheet_edge_points(
+    selection: Edges,
+    edges: list[dict[str, Any]],
+    faces: list[dict[str, Any]],
+    named_groups: tuple[tuple[str, ...], ...] = (),
+) -> tuple[tuple[float, float, float], ...]:
+    """Bind exact cardinal skin/rim boundaries, not across-thickness edges."""
+    if any(not isinstance(face, dict) for face in faces):
+        raise _invalid("Invalid native sheet face record.")
+    records = _face_records(faces)
+    adjacent: list[tuple[dict[str, Any], frozenset[str]]] = []
+    observed: set[int] = set()
+    names: set[str] = set()
+    for edge in edges:
+        if not isinstance(edge, dict):
+            raise _invalid("Invalid native sheet edge record.")
+        index, name = edge.get("index"), edge.get("name")
+        if type(index) is not int or index < 0 or index in observed:
+            raise _invalid("Invalid native edge index.")
+        observed.add(index)
+        if not isinstance(name, str) or name in names:
+            raise _invalid("Missing or repeated native sheet edge name.")
+        names.add(name)
+        pair = adjacent_faces(name, set(records))
+        if pair is None:
+            raise _invalid("Unresolved native sheet edge adjacency.")
+        if len(pair) == 2:
+            adjacent.append((edge, pair))
+
+    selected: dict[int, tuple[float, float, float]] = {}
+    rims: dict[str, int] = {}
+    members = selection.constituents()
+    groups = named_groups or ((),) * len(members)
+    for member, group in zip(members, groups, strict=True):
+        requests: list[tuple[str, tuple[Faces, ...]]]
+        if member.kind == "profile" and group:
+            requests = [(name, ()) for name in group]
+        elif member.kind == "pair" and all(face in _NORMALS for face in member.faces):
+            requests = [("", member.faces)]
+        else:
+            raise _invalid("Expected a cardinal pair or observed single-skin profile.")
+        for name, cardinals in requests:
+            candidates = []
+            named_pair = adjacent_faces(name, set(records)) if name else None
+            if name and (
+                named_pair is None
+                or sum(pair == named_pair for _, pair in adjacent) != 1
+            ):
+                raise _invalid("Missing or split named sheet edge lineage.")
+            for edge, pair in adjacent:
+                if name:
+                    if edge["name"] != name:
+                        continue
+                elif not all(
+                    any(
+                        _matches_normal(
+                            records[item].get("plane_normal"), _NORMALS[face]
+                        )
+                        for item in pair
+                    )
+                    for face in cardinals
+                ):
+                    continue
+                if any(records[item].get("exact") is not True for item in pair):
+                    raise _invalid("Expected exact adjacent sheet faces.")
+                roles = {item: _sheet_face_role(item) for item in pair}
+                if set(roles.values()) != {"skin", "rim"}:
+                    continue
+                if _straight_direction(edge) is None:
+                    raise _invalid("Expected a straight sheet boundary.")
+                rim = next(item for item, role in roles.items() if role == "rim")
+                candidates.append((edge, rim))
+            if len(candidates) != 1:
+                raise _invalid("Expected one exact sheet boundary for each selection.")
+            ((chosen, rim),) = candidates
+            index = chosen["index"]
+            if rim in rims and rims[rim] != index:
+                raise _invalid("Cannot select both skins of one sheet rim.")
+            rims[rim] = index
+            mid = chosen.get("mid")
+            if (
+                not isinstance(mid, list)
+                or len(mid) != 3
+                or any(type(v) not in (int, float) or not math.isfinite(v) for v in mid)
+            ):
+                raise _invalid("Missing finite native sheet edge midpoint.")
+            if not all(
+                math.isclose(
+                    math.dist(mid, chosen[key]),
+                    chosen["length"] / 2,
+                    rel_tol=_TOL,
+                    abs_tol=_TOL,
+                )
+                for key in ("start", "end")
+            ):
+                raise _invalid("Native midpoint is not on the selected straight edge.")
+            selected[index] = (float(mid[0]), float(mid[1]), float(mid[2]))
+    if len(set(selected.values())) != len(selected):
+        raise _invalid("Coincident native sheet edge picks.")
+    return tuple(selected.values())
+
+
 def generated_faces(
     before: list[dict[str, Any]], after: list[dict[str, Any]], feature: int
 ) -> frozenset[str]:
@@ -330,6 +432,22 @@ def _straight_direction(edge: dict[str, Any]) -> tuple[float, float, float] | No
     ):
         return None
     return (x / chord, y / chord, z / chord)
+
+
+def _sheet_face_role(name: str) -> str:
+    # SolidCraft sheet_role distinguishes cap, rim and bend provenance.
+    # A rim/rim intersection is an edge across thickness, not a fold line.
+    feature, separator, tail = name.partition(":")
+    if not separator or not feature.startswith("F") or not feature[1:].isdigit():
+        raise _invalid("Unknown native sheet face lineage.")
+    role = tail.split(":", 1)[0]
+    if role in ("top", "bottom"):
+        return "skin"
+    if role in ("side", "far", "end0", "end1", "past0", "past1"):
+        return "rim"
+    if role in ("bend.inner", "bend.outer", "bend.end0", "bend.end1"):
+        return "bend"
+    raise _invalid("Unknown native sheet face role.")
 
 
 def _horizontal(edge: dict[str, Any], faces: list[dict[str, Any]]) -> bool:
