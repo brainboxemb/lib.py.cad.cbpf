@@ -215,20 +215,11 @@ def test_permanent_current_scope_is_consistent_and_independent():
 
 def test_history_is_independently_dispatched_from_new_acceptance():
     history = _workflow("history.yml")
-    assert set(history["on"]) == {
-        "pull_request",
-        "workflow_dispatch",
-        "workflow_call",
-    }
-    assert history["on"]["workflow_call"]["inputs"] == {
-        name: {"required": "true", "type": "string"}
-        for name in ("mode", "source_sha", "evidence_sha")
-    }
+    assert set(history["on"]) == {"pull_request", "workflow_dispatch"}
     assert history["on"]["workflow_dispatch"]["inputs"]["mode"]["options"] == [
         "append",
         "bootstrap",
         "validate",
-        "archive",
     ]
     assert history["permissions"] == {"contents": "read"}
     concurrency = history["concurrency"]
@@ -237,7 +228,6 @@ def test_history_is_independently_dispatched_from_new_acceptance():
     )
     assert "history-qualification-{0}" in concurrency["group"]
     assert "history-manual-validation-{0}" in concurrency["group"]
-    assert "inputs.mode == 'archive' && 'archive-steps'" in concurrency["group"]
     assert "format('history-{0}', inputs.lane)" in concurrency["group"]
     jobs = history["jobs"]
     assert jobs["prepare"]["permissions"] == {"contents": "read"}
@@ -261,33 +251,37 @@ def test_history_is_independently_dispatched_from_new_acceptance():
     assert "needs" not in validation
     assert not (WORKFLOWS / "history-validation.yml").exists()
     assert not (WORKFLOWS / "archive.yml").exists()
-    archive = jobs["archive"]
-    assert archive["if"] == (
-        "inputs.mode == 'archive' && github.ref_name == 'dev' && "
-        "(github.event_name == 'workflow_dispatch' || github.event_name == 'push')"
-    )
+    workflow = _workflow("ci.yml")
+    ci = workflow["jobs"]
+    archive = ci["archive-accepted"]
+    assert archive["needs"] == "qualify-and-publish"
     assert archive["permissions"] == {"contents": "write", "actions": "write"}
-    assert archive["steps"][1]["with"]["ref"] == "${{ inputs.source_sha }}"
-    assert archive["steps"][0]["env"] == {
-        "SOURCE": "${{ inputs.source_sha }}",
-        "EVIDENCE": "${{ inputs.evidence_sha }}",
+    assert archive["concurrency"] == {
+        "group": "archive-steps",
+        "cancel-in-progress": "false",
     }
+    guard = " ".join(archive["if"].split())
+    assert guard.startswith("always() && github.ref_name == 'dev' && ")
+    assert "needs.qualify-and-publish.result == 'success'" in guard
+    assert (
+        "github.event_name == 'workflow_dispatch' && inputs.mode == 'archive'" in guard
+    )
+    assert "inputs.mode != 'archive'" in ci["qualify-read-only"]["if"]
+    assert "inputs.mode == 'qualification'" in ci["qualify-and-publish"]["if"]
+    assert archive["steps"][1]["with"]["ref"] == (
+        "${{ steps.identity.outputs.source }}"
+    )
+    assert archive["steps"][0]["id"] == "identity"
+    assert 'SOURCE="$MANUAL_SOURCE"' in archive["steps"][0]["run"]
+    assert 'EVIDENCE="$MANUAL_EVIDENCE"' in archive["steps"][0]["run"]
+    assert 'SOURCE="$AUTO_SOURCE"' in archive["steps"][0]["run"]
+    assert 'EVIDENCE="$AUTO_EVIDENCE"' in archive["steps"][0]["run"]
+    assert ci["publish-agent"]["needs"] == ["qualify-and-publish", "archive-accepted"]
     dispatch = archive["steps"][-1]
     assert dispatch["if"] == "steps.archive.outputs.new_step != ''"
     assert "gh workflow run history.yml --ref main" in dispatch["run"]
     assert "-f lane=dev" in dispatch["run"]
     assert "git ls-remote --refs origin" in archive["steps"][-2]["run"]
-    ci = _workflow("ci.yml")["jobs"]
-    caller = ci["archive-accepted"]
-    assert caller["permissions"] == {"contents": "write", "actions": "write"}
-    assert caller["needs"] == "qualify-and-publish"
-    assert caller["uses"] == "./.github/workflows/history.yml"
-    assert caller["with"] == {
-        "mode": "archive",
-        "source_sha": "${{ github.sha }}",
-        "evidence_sha": "${{ needs.qualify-and-publish.outputs.evidence_sha }}",
-    }
-    assert ci["publish-agent"]["needs"] == ["qualify-and-publish", "archive-accepted"]
     stable = next(
         step
         for step in ci["qualify-and-publish"]["steps"]
