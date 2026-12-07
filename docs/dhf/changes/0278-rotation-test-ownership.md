@@ -1,4 +1,4 @@
-# Change 0277 — Rotation source-test ownership
+# Change 0278 — Rotation source-test ownership
 
 Refs #374 (T09). Baseline DEV 7d4ecf50; accepted S116 remains immutable.
 Independent of #610, #612 and modeling architecture audit #597. No public
