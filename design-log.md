@@ -22,6 +22,6 @@ coverage and the finite midpoint guard have green source qualification
 Maintainer approved explicit sides="top"/"bottom" along the original
 source sketch normal. Reuse existing named contour observations and
 exact surviving native skin/rim identities. Existing both-cap solid
-contract remains intact. Named direction/owner/native evidence is
-being qualified; path flange remains fixed-only. See Change 0292.
+contract remains intact. Named direction/owner/native evidence passed in 47895517910
+(116 selected native cases); path flange remains fixed-only. See Change 0292.
 S122 is not accepted.

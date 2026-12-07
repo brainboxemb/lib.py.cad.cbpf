@@ -452,3 +452,13 @@ selector, owns the fixture geometry. Verify sketch identity as well as
 body identity during named source observation. The additional replay
 must pass without a CAD process and is not a substitute for the native
 named and direction tests.
+
+- 47895517910: native selected qualification at e479d9d passed 116 cases
+  (424 deselected), including both cardinal and mixed named brackets with
+  saved edits, both overlapping owner/linked-occurrence cases, and both
+  explicit skin direction tests. Native runtime layer 73.9 s. Exact
+  named top and bottom picks form opposite directions and persist the
+  intended native face-pair names. Source 1582 unit / 148 integration.
+  Evidence artifact 16091889639. Sync the issue branch to the independently
+  merged DEV CI consolidation 549076de (no overlapping changed paths),
+  then qualify the prepared cheap named replay and exact sketch-ID guard.
