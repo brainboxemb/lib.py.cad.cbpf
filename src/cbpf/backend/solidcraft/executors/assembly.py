@@ -57,7 +57,7 @@ class AssemblyExecutor:
         configuration_names: dict[int, tuple[int, str]] | None = None,
         owner: ComponentIR | None = None,
         native_instances: dict[int, tuple[int, int]] | None = None,
-        switch: SuppressionSwitchIR | None = None,
+        switches: tuple[SuppressionSwitchIR, ...] = (),
     ) -> Design:
         """Realize all definitions before any linked copies or captured placements."""
         session = self._context.session
@@ -93,7 +93,7 @@ class AssemblyExecutor:
         if root_objects:
             groups.append((None, ModelIR(tuple(root_objects))))
         if parent == 0:
-            self.validate_plans(model, switch=switch)
+            self.validate_plans(model, switches=switches)
         for component, group in groups:
             if isinstance(component, (OccurrenceIR, PlacementIR)):
                 continue
@@ -141,7 +141,7 @@ class AssemblyExecutor:
                     configuration_names,
                     component,
                     native_instances,
-                    switch,
+                    switches,
                 )
                 local = nested.created_bodies
                 owned = tuple(child_bodies)
@@ -154,7 +154,7 @@ class AssemblyExecutor:
                     configuration_names=configuration_names,
                     owner=owner,
                     native_owner=parent if owner is not None else None,
-                    switch=switch,
+                    switches=switches,
                 )
                 self._context.completed_body_names.update(local)
                 owned = local
@@ -221,7 +221,7 @@ class AssemblyExecutor:
         model: ModelIR,
         owner: ComponentIR | None = None,
         *,
-        switch: SuppressionSwitchIR | None = None,
+        switches: tuple[SuppressionSwitchIR, ...] = (),
     ) -> None:
         """Validate every solid/planar group before native edits."""
         roots: list[ShapeIR | SketchIR | ProfileIR] = []
@@ -255,14 +255,14 @@ class AssemblyExecutor:
                     groups.append(ModelIR(tuple(roots)))
                     roots = []
                 if isinstance(obj, ComponentIR):
-                    self.validate_plans(ModelIR(obj.objects), obj, switch=switch)
+                    self.validate_plans(ModelIR(obj.objects), obj, switches=switches)
             else:
                 roots.append(obj)
         if roots:
             groups.append(ModelIR(tuple(roots)))
         self._shape_translator.validate_copy_groups(groups)
         for group in groups:
-            self._shape_translator.plan_model(group, owner=owner, switch=switch)
+            self._shape_translator.plan_model(group, owner=owner, switches=switches)
 
     def _realize_assembly_copies(
         self,
