@@ -23,6 +23,7 @@ from forge_dev_tools.layout import (
 from forge_dev_tools.model_collections import plan_models
 from forge_dev_tools.modeling_api import load_contract, specification_api_ids
 from forge_dev_tools.native_parallel import primary_worker_count
+from forge_dev_tools.qualification_environment import capture
 from forge_dev_tools.qualification_scope import load_scope
 from forge_dev_tools.selection import LAYERS, STRATEGIES, RunSelection, select
 from forge_dev_tools.specifications import load_specifications
@@ -300,6 +301,18 @@ def run_step(
             for test in evidence["tests"]:
                 outcomes = ", ".join(case["status"] for case in test["cases"])
                 print(f"Verification {test['id']}: {outcomes or 'not collected'}")
+        if (
+            status == "passed"
+            and modern_root
+            and selection.mode == "qualification"
+            and set(layers) == set(LAYERS)
+            and native_scope == "primary"
+            and not models.requested
+            and os.environ.get("GITHUB_ACTIONS") == "true"
+        ):
+            environment = capture(_python(dev), _python(clean))
+            _write_json(output / "qualification-environment.json", environment)
+            print(f"Qualification environment captured: {environment['available']}")
         manifest = {
             "step": name,
             "source_sha": source,

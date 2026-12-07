@@ -1,0 +1,124 @@
+"""Record actual qualification environments independently of PR status."""
+
+import hashlib
+import importlib.metadata as metadata
+import json
+import os
+import platform
+import re
+import subprocess
+import sys
+import sysconfig
+from collections.abc import Iterable
+from pathlib import Path
+from typing import Any
+
+_RUNNER_KEYS = (
+    "ImageOS", "ImageVersion", "RUNNER_OS", "RUNNER_ARCH", "GITHUB_WORKFLOW_SHA"
+)
+_AMBIENT_KEYS = (
+    "PYTHONPATH", "PYTHONHOME", "PYTEST_ADDOPTS", "PYTEST_PLUGINS",
+    "PYTEST_DISABLE_PLUGIN_AUTOLOAD",
+)
+
+
+def capture(dev: str, clean: str) -> dict[str, Any]:
+    """Capture installed host/dev/clean environments; unavailable is not reusable."""
+    try:
+        runner = {key: os.environ[key] for key in _RUNNER_KEYS}
+        if (
+            not all(runner.values())
+            or not re.fullmatch(r"[a-f0-9]{40}", runner["GITHUB_WORKFLOW_SHA"])
+            or any(os.environ.get(key) for key in _AMBIENT_KEYS)
+        ):
+            raise ValueError("Unidentified runner or ambient Python/test overrides")
+        script = str(Path(__file__).resolve())
+        interpreters = {
+            name: json.loads(
+                subprocess.check_output([python, "-I", script], text=True)
+            )
+            for name, python in (
+                ("host", sys.executable), ("dev", dev), ("clean", clean)
+            )
+        }
+        return {
+            "schema": 1,
+            "available": True,
+            "runner": runner,
+            "kernel": platform.release(),
+            "interpreters": interpreters,
+        }
+    except (OSError, KeyError, ValueError, subprocess.SubprocessError) as error:
+        return {"schema": 1, "available": False, "reason": type(error).__name__}
+
+
+def python_identity() -> dict[str, Any]:
+    """Describe the actual isolated interpreter and installed package contents."""
+    return {
+        "version": sys.version,
+        "platform": sysconfig.get_platform(),
+        "implementation": sys.implementation.name,
+        "executable_sha256": _digest(Path(sys.executable).resolve()),
+        "distributions": _distributions(
+            metadata.distributions(), Path(sys.prefix).resolve()
+        ),
+    }
+
+
+def _distributions(
+    distributions: Iterable[metadata.Distribution], prefix: Path
+) -> dict[str, Any]:
+    result: dict[str, Any] = {}
+    for dist in distributions:
+        name = re.sub(r"[-_.]+", "-", dist.metadata["Name"]).lower()
+        if not name or name in result or not dist.files:
+            raise ValueError("Missing or duplicate installed distribution inventory")
+        files = {}
+        for file in dist.files:
+            relative = file.as_posix()
+            if file.suffix in {".pyc", ".pyo"}:
+                continue
+            if file.parent.name.endswith(".dist-info") and file.name in {
+                "RECORD", "direct_url.json"
+            }:
+                # RECORD is an index, direct_url may contain a checkout path.
+                # Actual contents and the exact tested source tree bind identity.
+                continue
+            path = Path(dist.locate_file(file)).resolve()
+            if not path.is_relative_to(prefix) or not path.is_file():
+                raise ValueError("Installed file is missing or outside its interpreter")
+            if relative in files:
+                raise ValueError("Duplicate installed file record")
+            files[relative] = _digest(path, normalize_prefix=prefix)
+        if not files:
+            raise ValueError("Empty installed distribution")
+        result[name] = {
+            "version": dist.version,
+            "files": len(files),
+            "sha256": hashlib.sha256(
+                json.dumps(files, sort_keys=True).encode()
+            ).hexdigest(),
+        }
+    if not result:
+        raise ValueError("No installed distribution inventory")
+    return result
+
+
+def _digest(path: Path, *, normalize_prefix: Path | None = None) -> str:
+    digest = hashlib.sha256()
+    with path.open("rb") as stream:
+        first = stream.read(4096)
+        if normalize_prefix is not None and first.startswith(b"#!"):
+            line, separator, rest = first.partition(b"\n")
+            prefix = os.fsencode(normalize_prefix)
+            if line.startswith(b"#!" + prefix + b"/bin/python"):
+                line = b"#!<interpreter>" + line[len(b"#!" + prefix + b"/bin/python"):]
+            first = line + separator + rest
+        digest.update(first)
+        while chunk := stream.read(1024 * 1024):
+            digest.update(chunk)
+    return digest.hexdigest()
+
+
+if __name__ == "__main__":
+    print(json.dumps(python_identity(), sort_keys=True))
