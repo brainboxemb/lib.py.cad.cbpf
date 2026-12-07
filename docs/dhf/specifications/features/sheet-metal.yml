@@ -76,3 +76,16 @@ specifications:
       extrusion cuts shall be usable on native sheet material in qualified
       sequences before or after forming. Preserve true cut and pocket
       geometry, the exact native sheet history and receiver ownership.
+  - id: SPEC-SHEET-INDEPENDENT-SKETCH-PATTERNS
+    refines: [REQ-013, REQ-014]
+    statement: >-
+      Use independent original-inclusive linear sketch patterns in a direct
+      full-depth cut on flat sheet stock. Preserve associative counts and
+      exact physical profiles through later native folds and saved edits.
+  - id: SPEC-SHEET-MIXED-OWNER
+    refines: [REQ-013, REQ-014, REQ-016]
+    statement: >-
+      Multiple independent native sheets and ordinary solids may share one
+      functional component. Preserve each sheet's own rule, native linear
+      history, final rigid placement and flat pattern. Linked occurrences
+      share the definition without fusing its bodies.
