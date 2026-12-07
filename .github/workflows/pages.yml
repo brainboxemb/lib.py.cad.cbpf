@@ -24,9 +24,9 @@ on:
 permissions:
   contents: read
 
-# Enable only after the history index bootstrap and trusted-main migration.
+# Current Pages owns no history after the reviewed index bootstrap (Change 0272).
 env:
-  CURRENT_ONLY: ${{ github.event_name == 'workflow_dispatch' && inputs.lane != 'test' && vars.CBPF_INDEPENDENT_HISTORY == 'true' }}
+  CURRENT_ONLY: ${{ github.event_name == 'workflow_dispatch' && inputs.lane != 'test' }}
 
 concurrency:
   group: pages-${{ github.event_name == 'pull_request' && github.ref || inputs.lane }}
