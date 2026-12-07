@@ -1,0 +1,743 @@
+[
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "method": "initialize",
+      "params": {
+        "protocolVersion": "2025-06-18",
+        "capabilities": {},
+        "clientInfo": {
+          "name": "forge-dev",
+          "version": "0.1.0"
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 1,
+      "jsonrpc": "2.0",
+      "result": {
+        "capabilities": {
+          "completions": {},
+          "prompts": {
+            "listChanged": false
+          },
+          "resources": {
+            "listChanged": true,
+            "subscribe": true
+          },
+          "tools": {
+            "listChanged": false
+          }
+        },
+        "instructions": "SolidCraft is an independent parametric 3D CAD app, and these tools drive it: when its window is open the user watches the model appear, otherwise a headless session builds it. When asked to design or build a part, do it with these tools straight away. Units are millimetres and degrees in expressions, Z is up.\n\nStart: for anything beyond one primitive, call `skill_reference {\"skill\":\"solidcraft-modeling\"}` first (command shapes, ids, plane axes, worked examples and the known traps of this version; `file: \"SKILL.md\"` has the workflow). Then `inspect_design {\"measure\":false,\"sketches\":false}` to see what is already there.\n\nPlan: work the numbers out first (the parameters, the expected volume and bounding box after each stage, the world point you will use for each edge or face pick). Then build in a few `batch` calls (all-or-nothing; the reply names the failing step; `save`, `measure` and `set_parameter` can be steps). Use `verbose: false`. Name every feature. `find_commands {\"query\": words}` gives the matching command ids with their parameters; `call_command {\"id\", \"params\"}` runs one, checked against its schema first.\n\nRoutes: a plate, block, boss, standoff or hole is cheapest as a primitive with expression fields (`solid.box`, `solid.cylinder`, `solid.hole`, `solid.fillet`, `solid.shell`, patterns and mirror), no sketch. Sketch when the profile is not a box or a circle. Fillet outside edges before shelling, build inside features after the shell, then the holes and cuts through walls. Give a blind hole or a hole through one wall of a hollow part its depth.\n\nParametric: a size or position that must follow a parameter is an expression in a feature field (`\"L/2 - 10\"`), a sketch dimension to `\"origin\"` or an edge, or a pattern spacing; a plain number never follows a parameter. Every sketch must end at dof 0 (`sketch.solve` reports it). A pick (`edges: [[x,y,z]]`, `faces: [[x,y,z]]`) is a number that snaps to the nearest edge or face and follows it when parameters change.\n\nVerify: `measure {}` after each stage and compare volume and bbox with your numbers; `ok: true` alone proves nothing: a cut that leaves the volume unchanged has missed, a join that adds a body did not touch. Positions of holes and bosses come from `body_topology` (cylinder origin, axis and radius), not from the volume or the centre of mass of a symmetric part. To check that the design follows its parameters, change them in one `batch` with `coalesce_parameters: true` (one rebuild), `measure`, then set them back the same way before saving.\n\nFix, don't rebuild: a wrong number in a feature is changed with `timeline.edit` or `parameters.change` on its input (`parameters.list {\"filter\":\"feature\"}` names them); `edit.checkpoint` and `edit.restore_checkpoint` go back exactly.\n\nThe user's current selection comes with every reply; when they say 'this', 'these' or 'the selected', use it.\n\nA call whose error starts `still running:` was not cancelled: don't send it again; `pending` waits for its result.\n\nThese are the core tools: every other SolidCraft action is a command, found with `find_commands` and run with `call_command` or as a `batch` step. Backend: headless in-process SolidCraft session.",
+        "protocolVersion": "2025-06-18",
+        "serverInfo": {
+          "name": "solidcraft",
+          "title": "SolidCraft",
+          "version": "0.57.0"
+        }
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "method": "notifications/initialized"
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 2,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "sketch.create",
+          "params": {
+            "name": "Alignment matrix",
+            "plane": "XY"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 2,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"attachment\": \"fixed\",\n  \"created\": {\n    \"constraints\": [],\n    \"curves\": [],\n    \"dimensions\": [],\n    \"points\": []\n  },\n  \"name\": \"Alignment matrix\",\n  \"projected\": null,\n  \"sketch\": 1,\n  \"sketching_view\": 1\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 3,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "sketch.circle.center",
+          "params": {
+            "center": [
+              0,
+              0
+            ],
+            "diameter": 4.0
+          }
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 3,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"constraints\": [\n    \"k1\"\n  ],\n  \"created\": {\n    \"constraints\": [\n      \"k1\"\n    ],\n    \"curves\": [\n      \"c1\"\n    ],\n    \"dimensions\": [],\n    \"points\": [\n      \"c1.center\"\n    ]\n  },\n  \"curves\": [\n    \"c1\"\n  ],\n  \"sketch\": {\n    \"dof\": 1,\n    \"solved\": true\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 4,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "sketch.circle.center",
+          "params": {
+            "center": [
+              0,
+              40
+            ],
+            "diameter": 4.0
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 4,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"constraints\": [],\n  \"created\": {\n    \"constraints\": [],\n    \"curves\": [\n      \"c2\"\n    ],\n    \"dimensions\": [],\n    \"points\": [\n      \"c2.center\"\n    ]\n  },\n  \"curves\": [\n    \"c2\"\n  ],\n  \"sketch\": {\n    \"dof\": 4,\n    \"solved\": true\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 5,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "sketch.circle.center",
+          "params": {
+            "center": [
+              0,
+              80
+            ],
+            "diameter": 4.0
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 5,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"constraints\": [],\n  \"created\": {\n    \"constraints\": [],\n    \"curves\": [\n      \"c3\"\n    ],\n    \"dimensions\": [],\n    \"points\": [\n      \"c3.center\"\n    ]\n  },\n  \"curves\": [\n    \"c3\"\n  ],\n  \"sketch\": {\n    \"dof\": 7,\n    \"solved\": true\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 6,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "sketch.circle.center",
+          "params": {
+            "center": [
+              0,
+              120
+            ],
+            "diameter": 4.0
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 6,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"constraints\": [],\n  \"created\": {\n    \"constraints\": [],\n    \"curves\": [\n      \"c4\"\n    ],\n    \"dimensions\": [],\n    \"points\": [\n      \"c4.center\"\n    ]\n  },\n  \"curves\": [\n    \"c4\"\n  ],\n  \"sketch\": {\n    \"dof\": 10,\n    \"solved\": true\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 7,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "sketch.circle.center",
+          "params": {
+            "center": [
+              0,
+              160
+            ],
+            "diameter": 4.0
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 7,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"constraints\": [],\n  \"created\": {\n    \"constraints\": [],\n    \"curves\": [\n      \"c5\"\n    ],\n    \"dimensions\": [],\n    \"points\": [\n      \"c5.center\"\n    ]\n  },\n  \"curves\": [\n    \"c5\"\n  ],\n  \"sketch\": {\n    \"dof\": 13,\n    \"solved\": true\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 8,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "sketch.circle.center",
+          "params": {
+            "center": [
+              0,
+              200
+            ],
+            "diameter": 4.0
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 8,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"constraints\": [],\n  \"created\": {\n    \"constraints\": [],\n    \"curves\": [\n      \"c6\"\n    ],\n    \"dimensions\": [],\n    \"points\": [\n      \"c6.center\"\n    ]\n  },\n  \"curves\": [\n    \"c6\"\n  ],\n  \"sketch\": {\n    \"dof\": 16,\n    \"solved\": true\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 9,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "sketch.circle.center",
+          "params": {
+            "center": [
+              0,
+              240
+            ],
+            "diameter": 4.0
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 9,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"constraints\": [],\n  \"created\": {\n    \"constraints\": [],\n    \"curves\": [\n      \"c7\"\n    ],\n    \"dimensions\": [],\n    \"points\": [\n      \"c7.center\"\n    ]\n  },\n  \"curves\": [\n    \"c7\"\n  ],\n  \"sketch\": {\n    \"dof\": 19,\n    \"solved\": true\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 10,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "sketch.pattern.rectangular",
+          "params": {
+            "entities": [
+              "c1"
+            ],
+            "count": 4,
+            "spacing": 10,
+            "count2": 1,
+            "dir": [
+              1,
+              0
+            ],
+            "alignment": "right",
+            "alignment2": "right",
+            "reversed": false,
+            "reversed2": false
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 10,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"center\": null,\n  \"constraints\": [\n    \"k2\",\n    \"k3\",\n    \"k4\",\n    \"k5\",\n    \"k6\",\n    \"k7\"\n  ],\n  \"created\": {\n    \"constraints\": [\n      \"k2\",\n      \"k3\",\n      \"k4\",\n      \"k5\",\n      \"k6\",\n      \"k7\"\n    ],\n    \"curves\": [\n      \"c8\",\n      \"c9\",\n      \"c10\"\n    ],\n    \"dimensions\": [],\n    \"points\": [\n      \"p1\",\n      \"p2\",\n      \"p3\"\n    ]\n  },\n  \"curves\": [\n    \"c8\",\n    \"c9\",\n    \"c10\"\n  ],\n  \"pattern\": \"pat1\",\n  \"sketch\": {\n    \"dof\": 19,\n    \"solved\": true\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 11,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "sketch.pattern.rectangular",
+          "params": {
+            "entities": [
+              "c2"
+            ],
+            "count": 4,
+            "spacing": 10,
+            "count2": 1,
+            "dir": [
+              1,
+              0
+            ],
+            "alignment": "left",
+            "alignment2": "right",
+            "reversed": false,
+            "reversed2": false
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 11,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"center\": null,\n  \"constraints\": [\n    \"k8\",\n    \"k9\",\n    \"k10\",\n    \"k11\",\n    \"k12\",\n    \"k13\"\n  ],\n  \"created\": {\n    \"constraints\": [\n      \"k8\",\n      \"k9\",\n      \"k10\",\n      \"k11\",\n      \"k12\",\n      \"k13\"\n    ],\n    \"curves\": [\n      \"c11\",\n      \"c12\",\n      \"c13\"\n    ],\n    \"dimensions\": [],\n    \"points\": [\n      \"p4\",\n      \"p5\",\n      \"p6\"\n    ]\n  },\n  \"curves\": [\n    \"c11\",\n    \"c12\",\n    \"c13\"\n  ],\n  \"pattern\": \"pat2\",\n  \"sketch\": {\n    \"dof\": 19,\n    \"solved\": true\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 12,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "sketch.pattern.rectangular",
+          "params": {
+            "entities": [
+              "c3"
+            ],
+            "count": 5,
+            "spacing": 10,
+            "count2": 1,
+            "dir": [
+              1,
+              0
+            ],
+            "alignment": "center",
+            "alignment2": "right",
+            "reversed": false,
+            "reversed2": false
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 12,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"center\": null,\n  \"constraints\": [\n    \"k14\",\n    \"k15\",\n    \"k16\",\n    \"k17\",\n    \"k18\",\n    \"k19\",\n    \"k20\",\n    \"k21\"\n  ],\n  \"created\": {\n    \"constraints\": [\n      \"k14\",\n      \"k15\",\n      \"k16\",\n      \"k17\",\n      \"k18\",\n      \"k19\",\n      \"k20\",\n      \"k21\"\n    ],\n    \"curves\": [\n      \"c14\",\n      \"c15\",\n      \"c16\",\n      \"c17\"\n    ],\n    \"dimensions\": [],\n    \"points\": [\n      \"p7\",\n      \"p8\",\n      \"p9\",\n      \"p10\"\n    ]\n  },\n  \"curves\": [\n    \"c14\",\n    \"c15\",\n    \"c16\",\n    \"c17\"\n  ],\n  \"pattern\": \"pat3\",\n  \"sketch\": {\n    \"dof\": 19,\n    \"solved\": true\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 13,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "sketch.pattern.rectangular",
+          "params": {
+            "entities": [
+              "c4"
+            ],
+            "count": 4,
+            "spacing": 10,
+            "count2": 1,
+            "dir": [
+              1,
+              0
+            ],
+            "alignment": "center",
+            "alignment2": "right",
+            "reversed": false,
+            "reversed2": false
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 13,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"center\": null,\n  \"constraints\": [\n    \"k22\",\n    \"k23\",\n    \"k24\",\n    \"k25\",\n    \"k26\",\n    \"k27\"\n  ],\n  \"created\": {\n    \"constraints\": [\n      \"k22\",\n      \"k23\",\n      \"k24\",\n      \"k25\",\n      \"k26\",\n      \"k27\"\n    ],\n    \"curves\": [\n      \"c18\",\n      \"c19\",\n      \"c20\"\n    ],\n    \"dimensions\": [],\n    \"points\": [\n      \"p11\",\n      \"p12\",\n      \"p13\"\n    ]\n  },\n  \"curves\": [\n    \"c18\",\n    \"c19\",\n    \"c20\"\n  ],\n  \"pattern\": \"pat4\",\n  \"sketch\": {\n    \"dof\": 19,\n    \"solved\": true\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 14,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "sketch.pattern.rectangular",
+          "params": {
+            "entities": [
+              "c5"
+            ],
+            "count": 4,
+            "spacing": 10,
+            "count2": 1,
+            "dir": [
+              1,
+              0
+            ],
+            "alignment": "center",
+            "alignment2": "right",
+            "reversed": true,
+            "reversed2": false
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 14,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"center\": null,\n  \"constraints\": [\n    \"k28\",\n    \"k29\",\n    \"k30\",\n    \"k31\",\n    \"k32\",\n    \"k33\"\n  ],\n  \"created\": {\n    \"constraints\": [\n      \"k28\",\n      \"k29\",\n      \"k30\",\n      \"k31\",\n      \"k32\",\n      \"k33\"\n    ],\n    \"curves\": [\n      \"c21\",\n      \"c22\",\n      \"c23\"\n    ],\n    \"dimensions\": [],\n    \"points\": [\n      \"p14\",\n      \"p15\",\n      \"p16\"\n    ]\n  },\n  \"curves\": [\n    \"c21\",\n    \"c22\",\n    \"c23\"\n  ],\n  \"pattern\": \"pat5\",\n  \"sketch\": {\n    \"dof\": 19,\n    \"solved\": true\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 15,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "sketch.pattern.rectangular",
+          "params": {
+            "entities": [
+              "c6"
+            ],
+            "count": 4,
+            "spacing": -10,
+            "count2": 1,
+            "dir": [
+              1,
+              0
+            ],
+            "alignment": "right",
+            "alignment2": "right",
+            "reversed": false,
+            "reversed2": false
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 15,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"center\": null,\n  \"constraints\": [\n    \"k34\",\n    \"k35\",\n    \"k36\",\n    \"k37\",\n    \"k38\",\n    \"k39\"\n  ],\n  \"created\": {\n    \"constraints\": [\n      \"k34\",\n      \"k35\",\n      \"k36\",\n      \"k37\",\n      \"k38\",\n      \"k39\"\n    ],\n    \"curves\": [\n      \"c24\",\n      \"c25\",\n      \"c26\"\n    ],\n    \"dimensions\": [],\n    \"points\": [\n      \"p17\",\n      \"p18\",\n      \"p19\"\n    ]\n  },\n  \"curves\": [\n    \"c24\",\n    \"c25\",\n    \"c26\"\n  ],\n  \"pattern\": \"pat6\",\n  \"sketch\": {\n    \"dof\": 19,\n    \"solved\": true\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 16,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "sketch.pattern.rectangular",
+          "params": {
+            "entities": [
+              "c7"
+            ],
+            "count": 4,
+            "spacing": 10,
+            "count2": 1,
+            "dir": [
+              1,
+              0
+            ],
+            "alignment": "left",
+            "alignment2": "right",
+            "reversed": true,
+            "reversed2": false
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 16,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"center\": null,\n  \"constraints\": [\n    \"k40\",\n    \"k41\",\n    \"k42\",\n    \"k43\",\n    \"k44\",\n    \"k45\"\n  ],\n  \"created\": {\n    \"constraints\": [\n      \"k40\",\n      \"k41\",\n      \"k42\",\n      \"k43\",\n      \"k44\",\n      \"k45\"\n    ],\n    \"curves\": [\n      \"c27\",\n      \"c28\",\n      \"c29\"\n    ],\n    \"dimensions\": [],\n    \"points\": [\n      \"p20\",\n      \"p21\",\n      \"p22\"\n    ]\n  },\n  \"curves\": [\n    \"c27\",\n    \"c28\",\n    \"c29\"\n  ],\n  \"pattern\": \"pat7\",\n  \"sketch\": {\n    \"dof\": 19,\n    \"solved\": true\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 17,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "sketch.finish",
+          "params": {}
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 17,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"profiles\": 29,\n  \"sketch\": 1\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 18,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "sketch.inspect",
+          "params": {
+            "sketch": 1
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 18,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"constraints\": [\n    {\n      \"id\": \"k1\",\n      \"name\": \"Coincident\",\n      \"p\": 0,\n      \"q\": 1,\n      \"type\": \"coincident\"\n    },\n    {\n      \"angle\": 0.0,\n      \"center\": null,\n      \"directions\": [\n        null,\n        null\n      ],\n      \"id\": \"k2\",\n      \"name\": \"Pattern\",\n      \"offset\": [\n        10.0,\n        0.0\n      ],\n      \"p\": 1,\n      \"q\": 8,\n      \"type\": \"pattern_point\"\n    },\n    {\n      \"a\": 0,\n      \"b\": 7,\n      \"id\": \"k3\",\n      \"name\": \"Pattern\",\n      \"type\": \"pattern_radius\"\n    },\n    {\n      \"angle\": 0.0,\n      \"center\": null,\n      \"directions\": [\n        null,\n        null\n      ],\n      \"id\": \"k4\",\n      \"name\": \"Pattern\",\n      \"offset\": [\n        20.0,\n        0.0\n      ],\n      \"p\": 1,\n      \"q\": 9,\n      \"type\": \"pattern_point\"\n    },\n    {\n      \"a\": 0,\n      \"b\": 8,\n      \"id\": \"k5\",\n      \"name\": \"Pattern\",\n      \"type\": \"pattern_radius\"\n    },\n    {\n      \"angle\": 0.0,\n      \"center\": null,\n      \"directions\": [\n        null,\n        null\n      ],\n      \"id\": \"k6\",\n      \"name\": \"Pattern\",\n      \"offset\": [\n        30.0,\n        0.0\n      ],\n      \"p\": 1,\n      \"q\": 10,\n      \"type\": \"pattern_point\"\n    },\n    {\n      \"a\": 0,\n      \"b\": 9,\n      \"id\": \"k7\",\n      \"name\": \"Pattern\",\n      \"type\": \"pattern_radius\"\n    },\n    {\n      \"angle\": 0.0,\n      \"center\": null,\n      \"directions\": [\n        null,\n        null\n      ],\n      \"id\": \"k8\",\n      \"name\": \"Pattern\",\n      \"offset\": [\n        -10.0,\n        0.0\n      ],\n      \"p\": 2,\n      \"q\": 11,\n      \"type\": \"pattern_point\"\n    },\n    {\n      \"a\": 1,\n      \"b\": 10,\n      \"id\": \"k9\",\n      \"name\": \"Pattern\",\n      \"type\": \"pattern_radius\"\n    },\n    {\n      \"angle\": 0.0,\n      \"center\": null,\n      \"directions\": [\n        null,\n        null\n      ],\n      \"id\": \"k10\",\n      \"name\": \"Pattern\",\n      \"offset\": [\n        -20.0,\n        0.0\n      ],\n      \"p\": 2,\n      \"q\": 12,\n      \"type\": \"pattern_point\"\n    },\n    {\n      \"a\": 1,\n      \"b\": 11,\n      \"id\": \"k11\",\n      \"name\": \"Pattern\",\n      \"type\": \"pattern_radius\"\n    },\n    {\n      \"angle\": 0.0,\n      \"center\": null,\n      \"directions\": [\n        null,\n        null\n      ],\n      \"id\": \"k12\",\n      \"name\": \"Pattern\",\n      \"offset\": [\n        -30.0,\n        0.0\n      ],\n      \"p\": 2,\n      \"q\": 13,\n      \"type\": \"pattern_point\"\n    },\n    {\n      \"a\": 1,\n      \"b\": 12,\n      \"id\": \"k13\",\n      \"name\": \"Pattern\",\n      \"type\": \"pattern_radius\"\n    },\n    {\n      \"angle\": 0.0,\n      \"center\": null,\n      \"directions\": [\n        null,\n        null\n      ],\n      \"id\": \"k14\",\n      \"name\": \"Pattern\",\n      \"offset\": [\n        10.0,\n        0.0\n      ],\n      \"p\": 3,\n      \"q\": 14,\n      \"type\": \"pattern_point\"\n    },\n    {\n      \"a\": 2,\n      \"b\": 13,\n      \"id\": \"k15\",\n      \"name\": \"Pattern\",\n      \"type\": \"pattern_radius\"\n    },\n    {\n      \"angle\": 0.0,\n      \"center\": null,\n      \"directions\": [\n        null,\n        null\n      ],\n      \"id\": \"k16\",\n      \"name\": \"Pattern\",\n      \"offset\": [\n        -10.0,\n        0.0\n      ],\n      \"p\": 3,\n      \"q\": 15,\n      \"type\": \"pattern_point\"\n    },\n    {\n      \"a\": 2,\n      \"b\": 14,\n      \"id\": \"k17\",\n      \"name\": \"Pattern\",\n      \"type\": \"pattern_radius\"\n    },\n    {\n      \"angle\": 0.0,\n      \"center\": null,\n      \"directions\": [\n        null,\n        null\n      ],\n      \"id\": \"k18\",\n      \"name\": \"Pattern\",\n      \"offset\": [\n        20.0,\n        0.0\n      ],\n      \"p\": 3,\n      \"q\": 16,\n      \"type\": \"pattern_point\"\n    },\n    {\n      \"a\": 2,\n      \"b\": 15,\n      \"id\": \"k19\",\n      \"name\": \"Pattern\",\n      \"type\": \"pattern_radius\"\n    },\n    {\n      \"angle\": 0.0,\n      \"center\": null,\n      \"directions\": [\n        null,\n        null\n      ],\n      \"id\": \"k20\",\n      \"name\": \"Pattern\",\n      \"offset\": [\n        -20.0,\n        0.0\n      ],\n      \"p\": 3,\n      \"q\": 17,\n      \"type\": \"pattern_point\"\n    },\n    {\n      \"a\": 2,\n      \"b\": 16,\n      \"id\": \"k21\",\n      \"name\": \"Pattern\",\n      \"type\": \"pattern_radius\"\n    },\n    {\n      \"angle\": 0.0,\n      \"center\": null,\n      \"directions\": [\n        null,\n        null\n      ],\n      \"id\": \"k22\",\n      \"name\": \"Pattern\",\n      \"offset\": [\n        10.0,\n        0.0\n      ],\n      \"p\": 4,\n      \"q\": 18,\n      \"type\": \"pattern_point\"\n    },\n    {\n      \"a\": 3,\n      \"b\": 17,\n      \"id\": \"k23\",\n      \"name\": \"Pattern\",\n      \"type\": \"pattern_radius\"\n    },\n    {\n      \"angle\": 0.0,\n      \"center\": null,\n      \"directions\": [\n        null,\n        null\n      ],\n      \"id\": \"k24\",\n      \"name\": \"Pattern\",\n      \"offset\": [\n        -10.0,\n        0.0\n      ],\n      \"p\": 4,\n      \"q\": 19,\n      \"type\": \"pattern_point\"\n    },\n    {\n      \"a\": 3,\n      \"b\": 18,\n      \"id\": \"k25\",\n      \"name\": \"Pattern\",\n      \"type\": \"pattern_radius\"\n    },\n    {\n      \"angle\": 0.0,\n      \"center\": null,\n      \"directions\": [\n        null,\n        null\n      ],\n      \"id\": \"k26\",\n      \"name\": \"Pattern\",\n      \"offset\": [\n        20.0,\n        0.0\n      ],\n      \"p\": 4,\n      \"q\": 20,\n      \"type\": \"pattern_point\"\n    },\n    {\n      \"a\": 3,\n      \"b\": 19,\n      \"id\": \"k27\",\n      \"name\": \"Pattern\",\n      \"type\": \"pattern_radius\"\n    },\n    {\n      \"angle\": 0.0,\n      \"center\": null,\n      \"directions\": [\n        null,\n        null\n      ],\n      \"id\": \"k28\",\n      \"name\": \"Pattern\",\n      \"offset\": [\n        -10.0,\n        0.0\n      ],\n      \"p\": 5,\n      \"q\": 21,\n      \"type\": \"pattern_point\"\n    },\n    {\n      \"a\": 4,\n      \"b\": 20,\n      \"id\": \"k29\",\n      \"name\": \"Pattern\",\n      \"type\": \"pattern_radius\"\n    },\n    {\n      \"angle\": 0.0,\n      \"center\": null,\n      \"directions\": [\n        null,\n        null\n      ],\n      \"id\": \"k30\",\n      \"name\": \"Pattern\",\n      \"offset\": [\n        10.0,\n        0.0\n      ],\n      \"p\": 5,\n      \"q\": 22,\n      \"type\": \"pattern_point\"\n    },\n    {\n      \"a\": 4,\n      \"b\": 21,\n      \"id\": \"k31\",\n      \"name\": \"Pattern\",\n      \"type\": \"pattern_radius\"\n    },\n    {\n      \"angle\": 0.0,\n      \"center\": null,\n      \"directions\": [\n        null,\n        null\n      ],\n      \"id\": \"k32\",\n      \"name\": \"Pattern\",\n      \"offset\": [\n        -20.0,\n        0.0\n      ],\n      \"p\": 5,\n      \"q\": 23,\n      \"type\": \"pattern_point\"\n    },\n    {\n      \"a\": 4,\n      \"b\": 22,\n      \"id\": \"k33\",\n      \"name\": \"Pattern\",\n      \"type\": \"pattern_radius\"\n    },\n    {\n      \"angle\": 0.0,\n      \"center\": null,\n      \"directions\": [\n        null,\n        null\n      ],\n      \"id\": \"k34\",\n      \"name\": \"Pattern\",\n      \"offset\": [\n        -10.0,\n        0.0\n      ],\n      \"p\": 6,\n      \"q\": 24,\n      \"type\": \"pattern_point\"\n    },\n    {\n      \"a\": 5,\n      \"b\": 23,\n      \"id\": \"k35\",\n      \"name\": \"Pattern\",\n      \"type\": \"pattern_radius\"\n    },\n    {\n      \"angle\": 0.0,\n      \"center\": null,\n      \"directions\": [\n        null,\n        null\n      ],\n      \"id\": \"k36\",\n      \"name\": \"Pattern\",\n      \"offset\": [\n        -20.0,\n        0.0\n      ],\n      \"p\": 6,\n      \"q\": 25,\n      \"type\": \"pattern_point\"\n    },\n    {\n      \"a\": 5,\n      \"b\": 24,\n      \"id\": \"k37\",\n      \"name\": \"Pattern\",\n      \"type\": \"pattern_radius\"\n    },\n    {\n      \"angle\": 0.0,\n      \"center\": null,\n      \"directions\": [\n        null,\n        null\n      ],\n      \"id\": \"k38\",\n      \"name\": \"Pattern\",\n      \"offset\": [\n        -30.0,\n        0.0\n      ],\n      \"p\": 6,\n      \"q\": 26,\n      \"type\": \"pattern_point\"\n    },\n    {\n      \"a\": 5,\n      \"b\": 25,\n      \"id\": \"k39\",\n      \"name\": \"Pattern\",\n      \"type\": \"pattern_radius\"\n    },\n    {\n      \"angle\": 0.0,\n      \"center\": null,\n      \"directions\": [\n        null,\n        null\n      ],\n      \"id\": \"k40\",\n      \"name\": \"Pattern\",\n      \"offset\": [\n        10.0,\n        0.0\n      ],\n      \"p\": 7,\n      \"q\": 27,\n      \"type\": \"pattern_point\"\n    },\n    {\n      \"a\": 6,\n      \"b\": 26,\n      \"id\": \"k41\",\n      \"name\": \"Pattern\",\n      \"type\": \"pattern_radius\"\n    },\n    {\n      \"angle\": 0.0,\n      \"center\": null,\n      \"directions\": [\n        null,\n        null\n      ],\n      \"id\": \"k42\",\n      \"name\": \"Pattern\",\n      \"offset\": [\n        20.0,\n        0.0\n      ],\n      \"p\": 7,\n      \"q\": 28,\n      \"type\": \"pattern_point\"\n    },\n    {\n      \"a\": 6,\n      \"b\": 27,\n      \"id\": \"k43\",\n      \"name\": \"Pattern\",\n      \"type\": \"pattern_radius\"\n    },\n    {\n      \"angle\": 0.0,\n      \"center\": null,\n      \"directions\": [\n        null,\n        null\n      ],\n      \"id\": \"k44\",\n      \"name\": \"Pattern\",\n      \"offset\": [\n        30.0,\n        0.0\n      ],\n      \"p\": 7,\n      \"q\": 29,\n      \"type\": \"pattern_point\"\n    },\n    {\n      \"a\": 6,\n      \"b\": 28,\n      \"id\": \"k45\",\n      \"name\": \"Pattern\",\n      \"type\": \"pattern_radius\"\n    }\n  ],\n  \"curves\": [\n    {\n      \"center\": \"c1.center\",\n      \"center_at\": [\n        0.0,\n        0.0\n      ],\n      \"construction\": false,\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"c1\",\n      \"radius\": 2.0,\n      \"type\": \"circle\"\n    },\n    {\n      \"center\": \"c2.center\",\n      \"center_at\": [\n        0.0,\n        40.0\n      ],\n      \"construction\": false,\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"c2\",\n      \"radius\": 2.0,\n      \"type\": \"circle\"\n    },\n    {\n      \"center\": \"c3.center\",\n      \"center_at\": [\n        0.0,\n        80.0\n      ],\n      \"construction\": false,\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"c3\",\n      \"radius\": 2.0,\n      \"type\": \"circle\"\n    },\n    {\n      \"center\": \"c4.center\",\n      \"center_at\": [\n        0.0,\n        120.0\n      ],\n      \"construction\": false,\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"c4\",\n      \"radius\": 2.0,\n      \"type\": \"circle\"\n    },\n    {\n      \"center\": \"c5.center\",\n      \"center_at\": [\n        0.0,\n        160.0\n      ],\n      \"construction\": false,\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"c5\",\n      \"radius\": 2.0,\n      \"type\": \"circle\"\n    },\n    {\n      \"center\": \"c6.center\",\n      \"center_at\": [\n        0.0,\n        200.0\n      ],\n      \"construction\": false,\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"c6\",\n      \"radius\": 2.0,\n      \"type\": \"circle\"\n    },\n    {\n      \"center\": \"c7.center\",\n      \"center_at\": [\n        0.0,\n        240.0\n      ],\n      \"construction\": false,\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"c7\",\n      \"radius\": 2.0,\n      \"type\": \"circle\"\n    },\n    {\n      \"center\": \"p1\",\n      \"center_at\": [\n        10.0,\n        0.0\n      ],\n      \"construction\": false,\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"c8\",\n      \"radius\": 2.0,\n      \"type\": \"circle\"\n    },\n    {\n      \"center\": \"p2\",\n      \"center_at\": [\n        20.0,\n        0.0\n      ],\n      \"construction\": false,\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"c9\",\n      \"radius\": 2.0,\n      \"type\": \"circle\"\n    },\n    {\n      \"center\": \"p3\",\n      \"center_at\": [\n        30.0,\n        0.0\n      ],\n      \"construction\": false,\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"c10\",\n      \"radius\": 2.0,\n      \"type\": \"circle\"\n    },\n    {\n      \"center\": \"p4\",\n      \"center_at\": [\n        -10.0,\n        40.0\n      ],\n      \"construction\": false,\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"c11\",\n      \"radius\": 2.0,\n      \"type\": \"circle\"\n    },\n    {\n      \"center\": \"p5\",\n      \"center_at\": [\n        -20.0,\n        40.0\n      ],\n      \"construction\": false,\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"c12\",\n      \"radius\": 2.0,\n      \"type\": \"circle\"\n    },\n    {\n      \"center\": \"p6\",\n      \"center_at\": [\n        -30.0,\n        40.0\n      ],\n      \"construction\": false,\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"c13\",\n      \"radius\": 2.0,\n      \"type\": \"circle\"\n    },\n    {\n      \"center\": \"p7\",\n      \"center_at\": [\n        10.0,\n        80.0\n      ],\n      \"construction\": false,\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"c14\",\n      \"radius\": 2.0,\n      \"type\": \"circle\"\n    },\n    {\n      \"center\": \"p8\",\n      \"center_at\": [\n        -10.0,\n        80.0\n      ],\n      \"construction\": false,\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"c15\",\n      \"radius\": 2.0,\n      \"type\": \"circle\"\n    },\n    {\n      \"center\": \"p9\",\n      \"center_at\": [\n        20.0,\n        80.0\n      ],\n      \"construction\": false,\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"c16\",\n      \"radius\": 2.0,\n      \"type\": \"circle\"\n    },\n    {\n      \"center\": \"p10\",\n      \"center_at\": [\n        -20.0,\n        80.0\n      ],\n      \"construction\": false,\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"c17\",\n      \"radius\": 2.0,\n      \"type\": \"circle\"\n    },\n    {\n      \"center\": \"p11\",\n      \"center_at\": [\n        10.0,\n        120.0\n      ],\n      \"construction\": false,\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"c18\",\n      \"radius\": 2.0,\n      \"type\": \"circle\"\n    },\n    {\n      \"center\": \"p12\",\n      \"center_at\": [\n        -10.0,\n        120.0\n      ],\n      \"construction\": false,\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"c19\",\n      \"radius\": 2.0,\n      \"type\": \"circle\"\n    },\n    {\n      \"center\": \"p13\",\n      \"center_at\": [\n        20.0,\n        120.0\n      ],\n      \"construction\": false,\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"c20\",\n      \"radius\": 2.0,\n      \"type\": \"circle\"\n    },\n    {\n      \"center\": \"p14\",\n      \"center_at\": [\n        -10.0,\n        160.0\n      ],\n      \"construction\": false,\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"c21\",\n      \"radius\": 2.0,\n      \"type\": \"circle\"\n    },\n    {\n      \"center\": \"p15\",\n      \"center_at\": [\n        10.0,\n        160.0\n      ],\n      \"construction\": false,\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"c22\",\n      \"radius\": 2.0,\n      \"type\": \"circle\"\n    },\n    {\n      \"center\": \"p16\",\n      \"center_at\": [\n        -20.0,\n        160.0\n      ],\n      \"construction\": false,\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"c23\",\n      \"radius\": 2.0,\n      \"type\": \"circle\"\n    },\n    {\n      \"center\": \"p17\",\n      \"center_at\": [\n        -10.0,\n        200.0\n      ],\n      \"construction\": false,\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"c24\",\n      \"radius\": 2.0,\n      \"type\": \"circle\"\n    },\n    {\n      \"center\": \"p18\",\n      \"center_at\": [\n        -20.0,\n        200.0\n      ],\n      \"construction\": false,\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"c25\",\n      \"radius\": 2.0,\n      \"type\": \"circle\"\n    },\n    {\n      \"center\": \"p19\",\n      \"center_at\": [\n        -30.0,\n        200.0\n      ],\n      \"construction\": false,\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"c26\",\n      \"radius\": 2.0,\n      \"type\": \"circle\"\n    },\n    {\n      \"center\": \"p20\",\n      \"center_at\": [\n        10.0,\n        240.0\n      ],\n      \"construction\": false,\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"c27\",\n      \"radius\": 2.0,\n      \"type\": \"circle\"\n    },\n    {\n      \"center\": \"p21\",\n      \"center_at\": [\n        20.0,\n        240.0\n      ],\n      \"construction\": false,\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"c28\",\n      \"radius\": 2.0,\n      \"type\": \"circle\"\n    },\n    {\n      \"center\": \"p22\",\n      \"center_at\": [\n        30.0,\n        240.0\n      ],\n      \"construction\": false,\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"c29\",\n      \"radius\": 2.0,\n      \"type\": \"circle\"\n    }\n  ],\n  \"dof\": 19,\n  \"failing\": [],\n  \"fully_constrained\": false,\n  \"id\": 1,\n  \"links\": [],\n  \"name\": \"Alignment matrix\",\n  \"planar_dof\": 19,\n  \"plane\": {\n    \"origin\": [\n      0.0,\n      0.0,\n      0.0\n    ],\n    \"x_dir\": [\n      1.0,\n      0.0,\n      0.0\n    ],\n    \"y_dir\": [\n      0.0,\n      1.0,\n      0.0\n    ]\n  },\n  \"points\": [\n    {\n      \"at\": [\n        0.0,\n        0.0\n      ],\n      \"fixed\": true,\n      \"fully_constrained\": true,\n      \"id\": \"origin\",\n      \"link\": null,\n      \"world\": [\n        0.0,\n        0.0,\n        0.0\n      ]\n    },\n    {\n      \"at\": [\n        0.0,\n        0.0\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": true,\n      \"id\": \"c1.center\",\n      \"link\": null,\n      \"world\": [\n        0.0,\n        0.0,\n        0.0\n      ]\n    },\n    {\n      \"at\": [\n        0.0,\n        40.0\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"c2.center\",\n      \"link\": null,\n      \"world\": [\n        0.0,\n        40.0,\n        0.0\n      ]\n    },\n    {\n      \"at\": [\n        0.0,\n        80.0\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"c3.center\",\n      \"link\": null,\n      \"world\": [\n        0.0,\n        80.0,\n        0.0\n      ]\n    },\n    {\n      \"at\": [\n        0.0,\n        120.0\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"c4.center\",\n      \"link\": null,\n      \"world\": [\n        0.0,\n        120.0,\n        0.0\n      ]\n    },\n    {\n      \"at\": [\n        0.0,\n        160.0\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"c5.center\",\n      \"link\": null,\n      \"world\": [\n        0.0,\n        160.0,\n        0.0\n      ]\n    },\n    {\n      \"at\": [\n        0.0,\n        200.0\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"c6.center\",\n      \"link\": null,\n      \"world\": [\n        0.0,\n        200.0,\n        0.0\n      ]\n    },\n    {\n      \"at\": [\n        0.0,\n        240.0\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"c7.center\",\n      \"link\": null,\n      \"world\": [\n        0.0,\n        240.0,\n        0.0\n      ]\n    },\n    {\n      \"at\": [\n        10.0,\n        0.0\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": true,\n      \"id\": \"p1\",\n      \"link\": null,\n      \"world\": [\n        10.0,\n        0.0,\n        0.0\n      ]\n    },\n    {\n      \"at\": [\n        20.0,\n        0.0\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": true,\n      \"id\": \"p2\",\n      \"link\": null,\n      \"world\": [\n        20.0,\n        0.0,\n        0.0\n      ]\n    },\n    {\n      \"at\": [\n        30.0,\n        0.0\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": true,\n      \"id\": \"p3\",\n      \"link\": null,\n      \"world\": [\n        30.0,\n        0.0,\n        0.0\n      ]\n    },\n    {\n      \"at\": [\n        -10.0,\n        40.0\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"p4\",\n      \"link\": null,\n      \"world\": [\n        -10.0,\n        40.0,\n        0.0\n      ]\n    },\n    {\n      \"at\": [\n        -20.0,\n        40.0\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"p5\",\n      \"link\": null,\n      \"world\": [\n        -20.0,\n        40.0,\n        0.0\n      ]\n    },\n    {\n      \"at\": [\n        -30.0,\n        40.0\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"p6\",\n      \"link\": null,\n      \"world\": [\n        -30.0,\n        40.0,\n        0.0\n      ]\n    },\n    {\n      \"at\": [\n        10.0,\n        80.0\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"p7\",\n      \"link\": null,\n      \"world\": [\n        10.0,\n        80.0,\n        0.0\n      ]\n    },\n    {\n      \"at\": [\n        -10.0,\n        80.0\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"p8\",\n      \"link\": null,\n      \"world\": [\n        -10.0,\n        80.0,\n        0.0\n      ]\n    },\n    {\n      \"at\": [\n        20.0,\n        80.0\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"p9\",\n      \"link\": null,\n      \"world\": [\n        20.0,\n        80.0,\n        0.0\n      ]\n    },\n    {\n      \"at\": [\n        -20.0,\n        80.0\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"p10\",\n      \"link\": null,\n      \"world\": [\n        -20.0,\n        80.0,\n        0.0\n      ]\n    },\n    {\n      \"at\": [\n        10.0,\n        120.0\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"p11\",\n      \"link\": null,\n      \"world\": [\n        10.0,\n        120.0,\n        0.0\n      ]\n    },\n    {\n      \"at\": [\n        -10.0,\n        120.0\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"p12\",\n      \"link\": null,\n      \"world\": [\n        -10.0,\n        120.0,\n        0.0\n      ]\n    },\n    {\n      \"at\": [\n        20.0,\n        120.0\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"p13\",\n      \"link\": null,\n      \"world\": [\n        20.0,\n        120.0,\n        0.0\n      ]\n    },\n    {\n      \"at\": [\n        -10.0,\n        160.0\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"p14\",\n      \"link\": null,\n      \"world\": [\n        -10.0,\n        160.0,\n        0.0\n      ]\n    },\n    {\n      \"at\": [\n        10.0,\n        160.0\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"p15\",\n      \"link\": null,\n      \"world\": [\n        10.0,\n        160.0,\n        0.0\n      ]\n    },\n    {\n      \"at\": [\n        -20.0,\n        160.0\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"p16\",\n      \"link\": null,\n      \"world\": [\n        -20.0,\n        160.0,\n        0.0\n      ]\n    },\n    {\n      \"at\": [\n        -10.0,\n        200.0\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"p17\",\n      \"link\": null,\n      \"world\": [\n        -10.0,\n        200.0,\n        0.0\n      ]\n    },\n    {\n      \"at\": [\n        -20.0,\n        200.0\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"p18\",\n      \"link\": null,\n      \"world\": [\n        -20.0,\n        200.0,\n        0.0\n      ]\n    },\n    {\n      \"at\": [\n        -30.0,\n        200.0\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"p19\",\n      \"link\": null,\n      \"world\": [\n        -30.0,\n        200.0,\n        0.0\n      ]\n    },\n    {\n      \"at\": [\n        10.0,\n        240.0\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"p20\",\n      \"link\": null,\n      \"world\": [\n        10.0,\n        240.0,\n        0.0\n      ]\n    },\n    {\n      \"at\": [\n        20.0,\n        240.0\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"p21\",\n      \"link\": null,\n      \"world\": [\n        20.0,\n        240.0,\n        0.0\n      ]\n    },\n    {\n      \"at\": [\n        30.0,\n        240.0\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"p22\",\n      \"link\": null,\n      \"world\": [\n        30.0,\n        240.0,\n        0.0\n      ]\n    }\n  ],\n  \"profiles\": [\n    {\n      \"area_mm2\": 12.566370614359172,\n      \"centroid_sketch\": [\n        -2.946896635955944e-17,\n        -6.989670458408005e-17\n      ],\n      \"curves\": [\n        \"c1\"\n      ],\n      \"holes\": [],\n      \"index\": 0\n    },\n    {\n      \"area_mm2\": 12.566370614359172,\n      \"centroid_sketch\": [\n        -2.6116871436159622e-15,\n        40.000000000000135\n      ],\n      \"curves\": [\n        \"c2\"\n      ],\n      \"holes\": [],\n      \"index\": 1\n    },\n    {\n      \"area_mm2\": 12.566370614359172,\n      \"centroid_sketch\": [\n        -4.779866343520538e-15,\n        80.0000000000001\n      ],\n      \"curves\": [\n        \"c3\"\n      ],\n      \"holes\": [],\n      \"index\": 2\n    },\n    {\n      \"area_mm2\": 12.566370614359172,\n      \"centroid_sketch\": [\n        2.964578015771691e-15,\n        120.0000000000007\n      ],\n      \"curves\": [\n        \"c4\"\n      ],\n      \"holes\": [],\n      \"index\": 3\n    },\n    {\n      \"area_mm2\": 12.566370614359172,\n      \"centroid_sketch\": [\n        3.668886311765216e-15,\n        160.00000000000418\n      ],\n      \"curves\": [\n        \"c5\"\n      ],\n      \"holes\": [],\n      \"index\": 4\n    },\n    {\n      \"area_mm2\": 12.566370614359172,\n      \"centroid_sketch\": [\n        -2.0569338518972205e-15,\n        200.00000000000009\n      ],\n      \"curves\": [\n        \"c6\"\n      ],\n      \"holes\": [],\n      \"index\": 5\n    },\n    {\n      \"area_mm2\": 12.566370614359172,\n      \"centroid_sketch\": [\n        4.950786348406025e-16,\n        240.00000000000466\n      ],\n      \"curves\": [\n        \"c7\"\n      ],\n      \"holes\": [],\n      \"index\": 6\n    },\n    {\n      \"area_mm2\": 12.566370614359169,\n      \"centroid_sketch\": [\n        9.999999999999998,\n        -4.932368244431253e-16\n      ],\n      \"curves\": [\n        \"c8\"\n      ],\n      \"holes\": [],\n      \"index\": 7\n    },\n    {\n      \"area_mm2\": 12.566370614359167,\n      \"centroid_sketch\": [\n        20.000000000000004,\n        1.0247833051536782e-15\n      ],\n      \"curves\": [\n        \"c9\"\n      ],\n      \"holes\": [],\n      \"index\": 8\n    },\n    {\n      \"area_mm2\": 12.566370614359165,\n      \"centroid_sketch\": [\n        30.000000000000007,\n        1.687098324084775e-15\n      ],\n      \"curves\": [\n        \"c10\"\n      ],\n      \"holes\": [],\n      \"index\": 9\n    },\n    {\n      \"area_mm2\": 12.566370614359172,\n      \"centroid_sketch\": [\n        -10.000000000000016,\n        40.00000000000006\n      ],\n      \"curves\": [\n        \"c11\"\n      ],\n      \"holes\": [],\n      \"index\": 10\n    },\n    {\n      \"area_mm2\": 12.566370614359172,\n      \"centroid_sketch\": [\n        -19.99999999999989,\n        39.9999999999998\n      ],\n      \"curves\": [\n        \"c12\"\n      ],\n      \"holes\": [],\n      \"index\": 11\n    },\n    {\n      \"area_mm2\": 12.566370614359172,\n      \"centroid_sketch\": [\n        -29.999999999999947,\n        39.99999999999994\n      ],\n      \"curves\": [\n        \"c13\"\n      ],\n      \"holes\": [],\n      \"index\": 12\n    },\n    {\n      \"area_mm2\": 12.566370614359172,\n      \"centroid_sketch\": [\n        10.000000000000021,\n        79.99999999999997\n      ],\n      \"curves\": [\n        \"c14\"\n      ],\n      \"holes\": [],\n      \"index\": 13\n    },\n    {\n      \"area_mm2\": 12.566370614359172,\n      \"centroid_sketch\": [\n        -9.999999999999993,\n        80.0000000000001\n      ],\n      \"curves\": [\n        \"c15\"\n      ],\n      \"holes\": [],\n      \"index\": 14\n    },\n    {\n      \"area_mm2\": 12.566370614359172,\n      \"centroid_sketch\": [\n        20.00000000000057,\n        80.00000000000242\n      ],\n      \"curves\": [\n        \"c16\"\n      ],\n      \"holes\": [],\n      \"index\": 15\n    },\n    {\n      \"area_mm2\": 12.566370614359172,\n      \"centroid_sketch\": [\n        -20.00000000000075,\n        80.00000000000279\n      ],\n      \"curves\": [\n        \"c17\"\n      ],\n      \"holes\": [],\n      \"index\": 16\n    },\n    {\n      \"area_mm2\": 12.566370614359172,\n      \"centroid_sketch\": [\n        9.999999999999895,\n        119.99999999999902\n      ],\n      \"curves\": [\n        \"c18\"\n      ],\n      \"holes\": [],\n      \"index\": 17\n    },\n    {\n      \"area_mm2\": 12.566370614359172,\n      \"centroid_sketch\": [\n        -9.999999999999927,\n        119.99999999999865\n      ],\n      \"curves\": [\n        \"c19\"\n      ],\n      \"holes\": [],\n      \"index\": 18\n    },\n    {\n      \"area_mm2\": 12.566370614359172,\n      \"centroid_sketch\": [\n        20.000000000000668,\n        120.00000000000381\n      ],\n      \"curves\": [\n        \"c20\"\n      ],\n      \"holes\": [],\n      \"index\": 19\n    },\n    {\n      \"area_mm2\": 12.566370614359172,\n      \"centroid_sketch\": [\n        -9.999999999999876,\n        159.9999999999979\n      ],\n      \"curves\": [\n        \"c21\"\n      ],\n      \"holes\": [],\n      \"index\": 20\n    },\n    {\n      \"area_mm2\": 12.566370614359172,\n      \"centroid_sketch\": [\n        9.99999999999975,\n        159.99999999999505\n      ],\n      \"curves\": [\n        \"c22\"\n      ],\n      \"holes\": [],\n      \"index\": 21\n    },\n    {\n      \"area_mm2\": 12.566370614359172,\n      \"centroid_sketch\": [\n        -20.00000000000042,\n        160.0000000000051\n      ],\n      \"curves\": [\n        \"c23\"\n      ],\n      \"holes\": [],\n      \"index\": 22\n    },\n    {\n      \"area_mm2\": 12.566370614359172,\n      \"centroid_sketch\": [\n        -9.999999999999899,\n        200.00000000000247\n      ],\n      \"curves\": [\n        \"c24\"\n      ],\n      \"holes\": [],\n      \"index\": 23\n    },\n    {\n      \"area_mm2\": 12.566370614359172,\n      \"centroid_sketch\": [\n        -19.999999999999147,\n        199.99999999999335\n      ],\n      \"curves\": [\n        \"c25\"\n      ],\n      \"holes\": [],\n      \"index\": 24\n    },\n    {\n      \"area_mm2\": 12.566370614359172,\n      \"centroid_sketch\": [\n        -30.00000000000099,\n        200.00000000001108\n      ],\n      \"curves\": [\n        \"c26\"\n      ],\n      \"holes\": [],\n      \"index\": 25\n    },\n    {\n      \"area_mm2\": 12.566370614359172,\n      \"centroid_sketch\": [\n        10.000000000000195,\n        240.00000000000406\n      ],\n      \"curves\": [\n        \"c27\"\n      ],\n      \"holes\": [],\n      \"index\": 26\n    },\n    {\n      \"area_mm2\": 12.566370614359172,\n      \"centroid_sketch\": [\n        20.000000000000462,\n        240.00000000000455\n      ],\n      \"curves\": [\n        \"c28\"\n      ],\n      \"holes\": [],\n      \"index\": 27\n    },\n    {\n      \"area_mm2\": 12.566370614359172,\n      \"centroid_sketch\": [\n        29.999999999998927,\n        239.9999999999933\n      ],\n      \"curves\": [\n        \"c29\"\n      ],\n      \"holes\": [],\n      \"index\": 28\n    }\n  ],\n  \"profiles_3d\": [],\n  \"status\": \"solved\",\n  \"visible\": true,\n  \"wire_constraints\": [],\n  \"wires\": [],\n  \"wires_solve\": null,\n  \"world_plane\": {\n    \"origin\": [\n      0.0,\n      0.0,\n      0.0\n    ],\n    \"x_dir\": [\n      1.0,\n      0.0,\n      0.0\n    ],\n    \"y_dir\": [\n      0.0,\n      1.0,\n      0.0\n    ]\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 19,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "sketch.inspect",
+          "params": {
+            "sketch": 1
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 19,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"constraints\": [\n    {\n      \"id\": \"k1\",\n      \"name\": \"Coincident\",\n      \"p\": 0,\n      \"q\": 1,\n      \"type\": \"coincident\"\n    },\n    {\n      \"angle\": 0.0,\n      \"center\": null,\n      \"directions\": [\n        null,\n        null\n      ],\n      \"id\": \"k2\",\n      \"name\": \"Pattern\",\n      \"offset\": [\n        10.0,\n        0.0\n      ],\n      \"p\": 1,\n      \"q\": 8,\n      \"type\": \"pattern_point\"\n    },\n    {\n      \"a\": 0,\n      \"b\": 7,\n      \"id\": \"k3\",\n      \"name\": \"Pattern\",\n      \"type\": \"pattern_radius\"\n    },\n    {\n      \"angle\": 0.0,\n      \"center\": null,\n      \"directions\": [\n        null,\n        null\n      ],\n      \"id\": \"k4\",\n      \"name\": \"Pattern\",\n      \"offset\": [\n        20.0,\n        0.0\n      ],\n      \"p\": 1,\n      \"q\": 9,\n      \"type\": \"pattern_point\"\n    },\n    {\n      \"a\": 0,\n      \"b\": 8,\n      \"id\": \"k5\",\n      \"name\": \"Pattern\",\n      \"type\": \"pattern_radius\"\n    },\n    {\n      \"angle\": 0.0,\n      \"center\": null,\n      \"directions\": [\n        null,\n        null\n      ],\n      \"id\": \"k6\",\n      \"name\": \"Pattern\",\n      \"offset\": [\n        30.0,\n        0.0\n      ],\n      \"p\": 1,\n      \"q\": 10,\n      \"type\": \"pattern_point\"\n    },\n    {\n      \"a\": 0,\n      \"b\": 9,\n      \"id\": \"k7\",\n      \"name\": \"Pattern\",\n      \"type\": \"pattern_radius\"\n    },\n    {\n      \"angle\": 0.0,\n      \"center\": null,\n      \"directions\": [\n        null,\n        null\n      ],\n      \"id\": \"k8\",\n      \"name\": \"Pattern\",\n      \"offset\": [\n        -10.0,\n        0.0\n      ],\n      \"p\": 2,\n      \"q\": 11,\n      \"type\": \"pattern_point\"\n    },\n    {\n      \"a\": 1,\n      \"b\": 10,\n      \"id\": \"k9\",\n      \"name\": \"Pattern\",\n      \"type\": \"pattern_radius\"\n    },\n    {\n      \"angle\": 0.0,\n      \"center\": null,\n      \"directions\": [\n        null,\n        null\n      ],\n      \"id\": \"k10\",\n      \"name\": \"Pattern\",\n      \"offset\": [\n        -20.0,\n        0.0\n      ],\n      \"p\": 2,\n      \"q\": 12,\n      \"type\": \"pattern_point\"\n    },\n    {\n      \"a\": 1,\n      \"b\": 11,\n      \"id\": \"k11\",\n      \"name\": \"Pattern\",\n      \"type\": \"pattern_radius\"\n    },\n    {\n      \"angle\": 0.0,\n      \"center\": null,\n      \"directions\": [\n        null,\n        null\n      ],\n      \"id\": \"k12\",\n      \"name\": \"Pattern\",\n      \"offset\": [\n        -30.0,\n        0.0\n      ],\n      \"p\": 2,\n      \"q\": 13,\n      \"type\": \"pattern_point\"\n    },\n    {\n      \"a\": 1,\n      \"b\": 12,\n      \"id\": \"k13\",\n      \"name\": \"Pattern\",\n      \"type\": \"pattern_radius\"\n    },\n    {\n      \"angle\": 0.0,\n      \"center\": null,\n      \"directions\": [\n        null,\n        null\n      ],\n      \"id\": \"k14\",\n      \"name\": \"Pattern\",\n      \"offset\": [\n        10.0,\n        0.0\n      ],\n      \"p\": 3,\n      \"q\": 14,\n      \"type\": \"pattern_point\"\n    },\n    {\n      \"a\": 2,\n      \"b\": 13,\n      \"id\": \"k15\",\n      \"name\": \"Pattern\",\n      \"type\": \"pattern_radius\"\n    },\n    {\n      \"angle\": 0.0,\n      \"center\": null,\n      \"directions\": [\n        null,\n        null\n      ],\n      \"id\": \"k16\",\n      \"name\": \"Pattern\",\n      \"offset\": [\n        -10.0,\n        0.0\n      ],\n      \"p\": 3,\n      \"q\": 15,\n      \"type\": \"pattern_point\"\n    },\n    {\n      \"a\": 2,\n      \"b\": 14,\n      \"id\": \"k17\",\n      \"name\": \"Pattern\",\n      \"type\": \"pattern_radius\"\n    },\n    {\n      \"angle\": 0.0,\n      \"center\": null,\n      \"directions\": [\n        null,\n        null\n      ],\n      \"id\": \"k18\",\n      \"name\": \"Pattern\",\n      \"offset\": [\n        20.0,\n        0.0\n      ],\n      \"p\": 3,\n      \"q\": 16,\n      \"type\": \"pattern_point\"\n    },\n    {\n      \"a\": 2,\n      \"b\": 15,\n      \"id\": \"k19\",\n      \"name\": \"Pattern\",\n      \"type\": \"pattern_radius\"\n    },\n    {\n      \"angle\": 0.0,\n      \"center\": null,\n      \"directions\": [\n        null,\n        null\n      ],\n      \"id\": \"k20\",\n      \"name\": \"Pattern\",\n      \"offset\": [\n        -20.0,\n        0.0\n      ],\n      \"p\": 3,\n      \"q\": 17,\n      \"type\": \"pattern_point\"\n    },\n    {\n      \"a\": 2,\n      \"b\": 16,\n      \"id\": \"k21\",\n      \"name\": \"Pattern\",\n      \"type\": \"pattern_radius\"\n    },\n    {\n      \"angle\": 0.0,\n      \"center\": null,\n      \"directions\": [\n        null,\n        null\n      ],\n      \"id\": \"k22\",\n      \"name\": \"Pattern\",\n      \"offset\": [\n        10.0,\n        0.0\n      ],\n      \"p\": 4,\n      \"q\": 18,\n      \"type\": \"pattern_point\"\n    },\n    {\n      \"a\": 3,\n      \"b\": 17,\n      \"id\": \"k23\",\n      \"name\": \"Pattern\",\n      \"type\": \"pattern_radius\"\n    },\n    {\n      \"angle\": 0.0,\n      \"center\": null,\n      \"directions\": [\n        null,\n        null\n      ],\n      \"id\": \"k24\",\n      \"name\": \"Pattern\",\n      \"offset\": [\n        -10.0,\n        0.0\n      ],\n      \"p\": 4,\n      \"q\": 19,\n      \"type\": \"pattern_point\"\n    },\n    {\n      \"a\": 3,\n      \"b\": 18,\n      \"id\": \"k25\",\n      \"name\": \"Pattern\",\n      \"type\": \"pattern_radius\"\n    },\n    {\n      \"angle\": 0.0,\n      \"center\": null,\n      \"directions\": [\n        null,\n        null\n      ],\n      \"id\": \"k26\",\n      \"name\": \"Pattern\",\n      \"offset\": [\n        20.0,\n        0.0\n      ],\n      \"p\": 4,\n      \"q\": 20,\n      \"type\": \"pattern_point\"\n    },\n    {\n      \"a\": 3,\n      \"b\": 19,\n      \"id\": \"k27\",\n      \"name\": \"Pattern\",\n      \"type\": \"pattern_radius\"\n    },\n    {\n      \"angle\": 0.0,\n      \"center\": null,\n      \"directions\": [\n        null,\n        null\n      ],\n      \"id\": \"k28\",\n      \"name\": \"Pattern\",\n      \"offset\": [\n        -10.0,\n        0.0\n      ],\n      \"p\": 5,\n      \"q\": 21,\n      \"type\": \"pattern_point\"\n    },\n    {\n      \"a\": 4,\n      \"b\": 20,\n      \"id\": \"k29\",\n      \"name\": \"Pattern\",\n      \"type\": \"pattern_radius\"\n    },\n    {\n      \"angle\": 0.0,\n      \"center\": null,\n      \"directions\": [\n        null,\n        null\n      ],\n      \"id\": \"k30\",\n      \"name\": \"Pattern\",\n      \"offset\": [\n        10.0,\n        0.0\n      ],\n      \"p\": 5,\n      \"q\": 22,\n      \"type\": \"pattern_point\"\n    },\n    {\n      \"a\": 4,\n      \"b\": 21,\n      \"id\": \"k31\",\n      \"name\": \"Pattern\",\n      \"type\": \"pattern_radius\"\n    },\n    {\n      \"angle\": 0.0,\n      \"center\": null,\n      \"directions\": [\n        null,\n        null\n      ],\n      \"id\": \"k32\",\n      \"name\": \"Pattern\",\n      \"offset\": [\n        -20.0,\n        0.0\n      ],\n      \"p\": 5,\n      \"q\": 23,\n      \"type\": \"pattern_point\"\n    },\n    {\n      \"a\": 4,\n      \"b\": 22,\n      \"id\": \"k33\",\n      \"name\": \"Pattern\",\n      \"type\": \"pattern_radius\"\n    },\n    {\n      \"angle\": 0.0,\n      \"center\": null,\n      \"directions\": [\n        null,\n        null\n      ],\n      \"id\": \"k34\",\n      \"name\": \"Pattern\",\n      \"offset\": [\n        -10.0,\n        0.0\n      ],\n      \"p\": 6,\n      \"q\": 24,\n      \"type\": \"pattern_point\"\n    },\n    {\n      \"a\": 5,\n      \"b\": 23,\n      \"id\": \"k35\",\n      \"name\": \"Pattern\",\n      \"type\": \"pattern_radius\"\n    },\n    {\n      \"angle\": 0.0,\n      \"center\": null,\n      \"directions\": [\n        null,\n        null\n      ],\n      \"id\": \"k36\",\n      \"name\": \"Pattern\",\n      \"offset\": [\n        -20.0,\n        0.0\n      ],\n      \"p\": 6,\n      \"q\": 25,\n      \"type\": \"pattern_point\"\n    },\n    {\n      \"a\": 5,\n      \"b\": 24,\n      \"id\": \"k37\",\n      \"name\": \"Pattern\",\n      \"type\": \"pattern_radius\"\n    },\n    {\n      \"angle\": 0.0,\n      \"center\": null,\n      \"directions\": [\n        null,\n        null\n      ],\n      \"id\": \"k38\",\n      \"name\": \"Pattern\",\n      \"offset\": [\n        -30.0,\n        0.0\n      ],\n      \"p\": 6,\n      \"q\": 26,\n      \"type\": \"pattern_point\"\n    },\n    {\n      \"a\": 5,\n      \"b\": 25,\n      \"id\": \"k39\",\n      \"name\": \"Pattern\",\n      \"type\": \"pattern_radius\"\n    },\n    {\n      \"angle\": 0.0,\n      \"center\": null,\n      \"directions\": [\n        null,\n        null\n      ],\n      \"id\": \"k40\",\n      \"name\": \"Pattern\",\n      \"offset\": [\n        10.0,\n        0.0\n      ],\n      \"p\": 7,\n      \"q\": 27,\n      \"type\": \"pattern_point\"\n    },\n    {\n      \"a\": 6,\n      \"b\": 26,\n      \"id\": \"k41\",\n      \"name\": \"Pattern\",\n      \"type\": \"pattern_radius\"\n    },\n    {\n      \"angle\": 0.0,\n      \"center\": null,\n      \"directions\": [\n        null,\n        null\n      ],\n      \"id\": \"k42\",\n      \"name\": \"Pattern\",\n      \"offset\": [\n        20.0,\n        0.0\n      ],\n      \"p\": 7,\n      \"q\": 28,\n      \"type\": \"pattern_point\"\n    },\n    {\n      \"a\": 6,\n      \"b\": 27,\n      \"id\": \"k43\",\n      \"name\": \"Pattern\",\n      \"type\": \"pattern_radius\"\n    },\n    {\n      \"angle\": 0.0,\n      \"center\": null,\n      \"directions\": [\n        null,\n        null\n      ],\n      \"id\": \"k44\",\n      \"name\": \"Pattern\",\n      \"offset\": [\n        30.0,\n        0.0\n      ],\n      \"p\": 7,\n      \"q\": 29,\n      \"type\": \"pattern_point\"\n    },\n    {\n      \"a\": 6,\n      \"b\": 28,\n      \"id\": \"k45\",\n      \"name\": \"Pattern\",\n      \"type\": \"pattern_radius\"\n    }\n  ],\n  \"curves\": [\n    {\n      \"center\": \"c1.center\",\n      \"center_at\": [\n        0.0,\n        0.0\n      ],\n      \"construction\": false,\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"c1\",\n      \"radius\": 2.0,\n      \"type\": \"circle\"\n    },\n    {\n      \"center\": \"c2.center\",\n      \"center_at\": [\n        0.0,\n        40.0\n      ],\n      \"construction\": false,\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"c2\",\n      \"radius\": 2.0,\n      \"type\": \"circle\"\n    },\n    {\n      \"center\": \"c3.center\",\n      \"center_at\": [\n        0.0,\n        80.0\n      ],\n      \"construction\": false,\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"c3\",\n      \"radius\": 2.0,\n      \"type\": \"circle\"\n    },\n    {\n      \"center\": \"c4.center\",\n      \"center_at\": [\n        0.0,\n        120.0\n      ],\n      \"construction\": false,\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"c4\",\n      \"radius\": 2.0,\n      \"type\": \"circle\"\n    },\n    {\n      \"center\": \"c5.center\",\n      \"center_at\": [\n        0.0,\n        160.0\n      ],\n      \"construction\": false,\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"c5\",\n      \"radius\": 2.0,\n      \"type\": \"circle\"\n    },\n    {\n      \"center\": \"c6.center\",\n      \"center_at\": [\n        0.0,\n        200.0\n      ],\n      \"construction\": false,\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"c6\",\n      \"radius\": 2.0,\n      \"type\": \"circle\"\n    },\n    {\n      \"center\": \"c7.center\",\n      \"center_at\": [\n        0.0,\n        240.0\n      ],\n      \"construction\": false,\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"c7\",\n      \"radius\": 2.0,\n      \"type\": \"circle\"\n    },\n    {\n      \"center\": \"p1\",\n      \"center_at\": [\n        10.0,\n        0.0\n      ],\n      \"construction\": false,\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"c8\",\n      \"radius\": 2.0,\n      \"type\": \"circle\"\n    },\n    {\n      \"center\": \"p2\",\n      \"center_at\": [\n        20.0,\n        0.0\n      ],\n      \"construction\": false,\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"c9\",\n      \"radius\": 2.0,\n      \"type\": \"circle\"\n    },\n    {\n      \"center\": \"p3\",\n      \"center_at\": [\n        30.0,\n        0.0\n      ],\n      \"construction\": false,\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"c10\",\n      \"radius\": 2.0,\n      \"type\": \"circle\"\n    },\n    {\n      \"center\": \"p4\",\n      \"center_at\": [\n        -10.0,\n        40.0\n      ],\n      \"construction\": false,\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"c11\",\n      \"radius\": 2.0,\n      \"type\": \"circle\"\n    },\n    {\n      \"center\": \"p5\",\n      \"center_at\": [\n        -20.0,\n        40.0\n      ],\n      \"construction\": false,\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"c12\",\n      \"radius\": 2.0,\n      \"type\": \"circle\"\n    },\n    {\n      \"center\": \"p6\",\n      \"center_at\": [\n        -30.0,\n        40.0\n      ],\n      \"construction\": false,\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"c13\",\n      \"radius\": 2.0,\n      \"type\": \"circle\"\n    },\n    {\n      \"center\": \"p7\",\n      \"center_at\": [\n        10.0,\n        80.0\n      ],\n      \"construction\": false,\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"c14\",\n      \"radius\": 2.0,\n      \"type\": \"circle\"\n    },\n    {\n      \"center\": \"p8\",\n      \"center_at\": [\n        -10.0,\n        80.0\n      ],\n      \"construction\": false,\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"c15\",\n      \"radius\": 2.0,\n      \"type\": \"circle\"\n    },\n    {\n      \"center\": \"p9\",\n      \"center_at\": [\n        20.0,\n        80.0\n      ],\n      \"construction\": false,\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"c16\",\n      \"radius\": 2.0,\n      \"type\": \"circle\"\n    },\n    {\n      \"center\": \"p10\",\n      \"center_at\": [\n        -20.0,\n        80.0\n      ],\n      \"construction\": false,\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"c17\",\n      \"radius\": 2.0,\n      \"type\": \"circle\"\n    },\n    {\n      \"center\": \"p11\",\n      \"center_at\": [\n        10.0,\n        120.0\n      ],\n      \"construction\": false,\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"c18\",\n      \"radius\": 2.0,\n      \"type\": \"circle\"\n    },\n    {\n      \"center\": \"p12\",\n      \"center_at\": [\n        -10.0,\n        120.0\n      ],\n      \"construction\": false,\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"c19\",\n      \"radius\": 2.0,\n      \"type\": \"circle\"\n    },\n    {\n      \"center\": \"p13\",\n      \"center_at\": [\n        20.0,\n        120.0\n      ],\n      \"construction\": false,\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"c20\",\n      \"radius\": 2.0,\n      \"type\": \"circle\"\n    },\n    {\n      \"center\": \"p14\",\n      \"center_at\": [\n        -10.0,\n        160.0\n      ],\n      \"construction\": false,\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"c21\",\n      \"radius\": 2.0,\n      \"type\": \"circle\"\n    },\n    {\n      \"center\": \"p15\",\n      \"center_at\": [\n        10.0,\n        160.0\n      ],\n      \"construction\": false,\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"c22\",\n      \"radius\": 2.0,\n      \"type\": \"circle\"\n    },\n    {\n      \"center\": \"p16\",\n      \"center_at\": [\n        -20.0,\n        160.0\n      ],\n      \"construction\": false,\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"c23\",\n      \"radius\": 2.0,\n      \"type\": \"circle\"\n    },\n    {\n      \"center\": \"p17\",\n      \"center_at\": [\n        -10.0,\n        200.0\n      ],\n      \"construction\": false,\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"c24\",\n      \"radius\": 2.0,\n      \"type\": \"circle\"\n    },\n    {\n      \"center\": \"p18\",\n      \"center_at\": [\n        -20.0,\n        200.0\n      ],\n      \"construction\": false,\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"c25\",\n      \"radius\": 2.0,\n      \"type\": \"circle\"\n    },\n    {\n      \"center\": \"p19\",\n      \"center_at\": [\n        -30.0,\n        200.0\n      ],\n      \"construction\": false,\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"c26\",\n      \"radius\": 2.0,\n      \"type\": \"circle\"\n    },\n    {\n      \"center\": \"p20\",\n      \"center_at\": [\n        10.0,\n        240.0\n      ],\n      \"construction\": false,\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"c27\",\n      \"radius\": 2.0,\n      \"type\": \"circle\"\n    },\n    {\n      \"center\": \"p21\",\n      \"center_at\": [\n        20.0,\n        240.0\n      ],\n      \"construction\": false,\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"c28\",\n      \"radius\": 2.0,\n      \"type\": \"circle\"\n    },\n    {\n      \"center\": \"p22\",\n      \"center_at\": [\n        30.0,\n        240.0\n      ],\n      \"construction\": false,\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"c29\",\n      \"radius\": 2.0,\n      \"type\": \"circle\"\n    }\n  ],\n  \"dof\": 19,\n  \"failing\": [],\n  \"fully_constrained\": false,\n  \"id\": 1,\n  \"links\": [],\n  \"name\": \"Alignment matrix\",\n  \"planar_dof\": 19,\n  \"plane\": {\n    \"origin\": [\n      0.0,\n      0.0,\n      0.0\n    ],\n    \"x_dir\": [\n      1.0,\n      0.0,\n      0.0\n    ],\n    \"y_dir\": [\n      0.0,\n      1.0,\n      0.0\n    ]\n  },\n  \"points\": [\n    {\n      \"at\": [\n        0.0,\n        0.0\n      ],\n      \"fixed\": true,\n      \"fully_constrained\": true,\n      \"id\": \"origin\",\n      \"link\": null,\n      \"world\": [\n        0.0,\n        0.0,\n        0.0\n      ]\n    },\n    {\n      \"at\": [\n        0.0,\n        0.0\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": true,\n      \"id\": \"c1.center\",\n      \"link\": null,\n      \"world\": [\n        0.0,\n        0.0,\n        0.0\n      ]\n    },\n    {\n      \"at\": [\n        0.0,\n        40.0\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"c2.center\",\n      \"link\": null,\n      \"world\": [\n        0.0,\n        40.0,\n        0.0\n      ]\n    },\n    {\n      \"at\": [\n        0.0,\n        80.0\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"c3.center\",\n      \"link\": null,\n      \"world\": [\n        0.0,\n        80.0,\n        0.0\n      ]\n    },\n    {\n      \"at\": [\n        0.0,\n        120.0\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"c4.center\",\n      \"link\": null,\n      \"world\": [\n        0.0,\n        120.0,\n        0.0\n      ]\n    },\n    {\n      \"at\": [\n        0.0,\n        160.0\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"c5.center\",\n      \"link\": null,\n      \"world\": [\n        0.0,\n        160.0,\n        0.0\n      ]\n    },\n    {\n      \"at\": [\n        0.0,\n        200.0\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"c6.center\",\n      \"link\": null,\n      \"world\": [\n        0.0,\n        200.0,\n        0.0\n      ]\n    },\n    {\n      \"at\": [\n        0.0,\n        240.0\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"c7.center\",\n      \"link\": null,\n      \"world\": [\n        0.0,\n        240.0,\n        0.0\n      ]\n    },\n    {\n      \"at\": [\n        10.0,\n        0.0\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": true,\n      \"id\": \"p1\",\n      \"link\": null,\n      \"world\": [\n        10.0,\n        0.0,\n        0.0\n      ]\n    },\n    {\n      \"at\": [\n        20.0,\n        0.0\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": true,\n      \"id\": \"p2\",\n      \"link\": null,\n      \"world\": [\n        20.0,\n        0.0,\n        0.0\n      ]\n    },\n    {\n      \"at\": [\n        30.0,\n        0.0\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": true,\n      \"id\": \"p3\",\n      \"link\": null,\n      \"world\": [\n        30.0,\n        0.0,\n        0.0\n      ]\n    },\n    {\n      \"at\": [\n        -10.0,\n        40.0\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"p4\",\n      \"link\": null,\n      \"world\": [\n        -10.0,\n        40.0,\n        0.0\n      ]\n    },\n    {\n      \"at\": [\n        -20.0,\n        40.0\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"p5\",\n      \"link\": null,\n      \"world\": [\n        -20.0,\n        40.0,\n        0.0\n      ]\n    },\n    {\n      \"at\": [\n        -30.0,\n        40.0\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"p6\",\n      \"link\": null,\n      \"world\": [\n        -30.0,\n        40.0,\n        0.0\n      ]\n    },\n    {\n      \"at\": [\n        10.0,\n        80.0\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"p7\",\n      \"link\": null,\n      \"world\": [\n        10.0,\n        80.0,\n        0.0\n      ]\n    },\n    {\n      \"at\": [\n        -10.0,\n        80.0\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"p8\",\n      \"link\": null,\n      \"world\": [\n        -10.0,\n        80.0,\n        0.0\n      ]\n    },\n    {\n      \"at\": [\n        20.0,\n        80.0\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"p9\",\n      \"link\": null,\n      \"world\": [\n        20.0,\n        80.0,\n        0.0\n      ]\n    },\n    {\n      \"at\": [\n        -20.0,\n        80.0\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"p10\",\n      \"link\": null,\n      \"world\": [\n        -20.0,\n        80.0,\n        0.0\n      ]\n    },\n    {\n      \"at\": [\n        10.0,\n        120.0\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"p11\",\n      \"link\": null,\n      \"world\": [\n        10.0,\n        120.0,\n        0.0\n      ]\n    },\n    {\n      \"at\": [\n        -10.0,\n        120.0\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"p12\",\n      \"link\": null,\n      \"world\": [\n        -10.0,\n        120.0,\n        0.0\n      ]\n    },\n    {\n      \"at\": [\n        20.0,\n        120.0\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"p13\",\n      \"link\": null,\n      \"world\": [\n        20.0,\n        120.0,\n        0.0\n      ]\n    },\n    {\n      \"at\": [\n        -10.0,\n        160.0\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"p14\",\n      \"link\": null,\n      \"world\": [\n        -10.0,\n        160.0,\n        0.0\n      ]\n    },\n    {\n      \"at\": [\n        10.0,\n        160.0\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"p15\",\n      \"link\": null,\n      \"world\": [\n        10.0,\n        160.0,\n        0.0\n      ]\n    },\n    {\n      \"at\": [\n        -20.0,\n        160.0\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"p16\",\n      \"link\": null,\n      \"world\": [\n        -20.0,\n        160.0,\n        0.0\n      ]\n    },\n    {\n      \"at\": [\n        -10.0,\n        200.0\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"p17\",\n      \"link\": null,\n      \"world\": [\n        -10.0,\n        200.0,\n        0.0\n      ]\n    },\n    {\n      \"at\": [\n        -20.0,\n        200.0\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"p18\",\n      \"link\": null,\n      \"world\": [\n        -20.0,\n        200.0,\n        0.0\n      ]\n    },\n    {\n      \"at\": [\n        -30.0,\n        200.0\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"p19\",\n      \"link\": null,\n      \"world\": [\n        -30.0,\n        200.0,\n        0.0\n      ]\n    },\n    {\n      \"at\": [\n        10.0,\n        240.0\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"p20\",\n      \"link\": null,\n      \"world\": [\n        10.0,\n        240.0,\n        0.0\n      ]\n    },\n    {\n      \"at\": [\n        20.0,\n        240.0\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"p21\",\n      \"link\": null,\n      \"world\": [\n        20.0,\n        240.0,\n        0.0\n      ]\n    },\n    {\n      \"at\": [\n        30.0,\n        240.0\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"p22\",\n      \"link\": null,\n      \"world\": [\n        30.0,\n        240.0,\n        0.0\n      ]\n    }\n  ],\n  \"profiles\": [\n    {\n      \"area_mm2\": 12.566370614359172,\n      \"centroid_sketch\": [\n        -2.946896635955944e-17,\n        -6.989670458408005e-17\n      ],\n      \"curves\": [\n        \"c1\"\n      ],\n      \"holes\": [],\n      \"index\": 0\n    },\n    {\n      \"area_mm2\": 12.566370614359172,\n      \"centroid_sketch\": [\n        -2.6116871436159622e-15,\n        40.000000000000135\n      ],\n      \"curves\": [\n        \"c2\"\n      ],\n      \"holes\": [],\n      \"index\": 1\n    },\n    {\n      \"area_mm2\": 12.566370614359172,\n      \"centroid_sketch\": [\n        -4.779866343520538e-15,\n        80.0000000000001\n      ],\n      \"curves\": [\n        \"c3\"\n      ],\n      \"holes\": [],\n      \"index\": 2\n    },\n    {\n      \"area_mm2\": 12.566370614359172,\n      \"centroid_sketch\": [\n        2.964578015771691e-15,\n        120.0000000000007\n      ],\n      \"curves\": [\n        \"c4\"\n      ],\n      \"holes\": [],\n      \"index\": 3\n    },\n    {\n      \"area_mm2\": 12.566370614359172,\n      \"centroid_sketch\": [\n        3.668886311765216e-15,\n        160.00000000000418\n      ],\n      \"curves\": [\n        \"c5\"\n      ],\n      \"holes\": [],\n      \"index\": 4\n    },\n    {\n      \"area_mm2\": 12.566370614359172,\n      \"centroid_sketch\": [\n        -2.0569338518972205e-15,\n        200.00000000000009\n      ],\n      \"curves\": [\n        \"c6\"\n      ],\n      \"holes\": [],\n      \"index\": 5\n    },\n    {\n      \"area_mm2\": 12.566370614359172,\n      \"centroid_sketch\": [\n        4.950786348406025e-16,\n        240.00000000000466\n      ],\n      \"curves\": [\n        \"c7\"\n      ],\n      \"holes\": [],\n      \"index\": 6\n    },\n    {\n      \"area_mm2\": 12.566370614359169,\n      \"centroid_sketch\": [\n        9.999999999999998,\n        -4.932368244431253e-16\n      ],\n      \"curves\": [\n        \"c8\"\n      ],\n      \"holes\": [],\n      \"index\": 7\n    },\n    {\n      \"area_mm2\": 12.566370614359167,\n      \"centroid_sketch\": [\n        20.000000000000004,\n        1.0247833051536782e-15\n      ],\n      \"curves\": [\n        \"c9\"\n      ],\n      \"holes\": [],\n      \"index\": 8\n    },\n    {\n      \"area_mm2\": 12.566370614359165,\n      \"centroid_sketch\": [\n        30.000000000000007,\n        1.687098324084775e-15\n      ],\n      \"curves\": [\n        \"c10\"\n      ],\n      \"holes\": [],\n      \"index\": 9\n    },\n    {\n      \"area_mm2\": 12.566370614359172,\n      \"centroid_sketch\": [\n        -10.000000000000016,\n        40.00000000000006\n      ],\n      \"curves\": [\n        \"c11\"\n      ],\n      \"holes\": [],\n      \"index\": 10\n    },\n    {\n      \"area_mm2\": 12.566370614359172,\n      \"centroid_sketch\": [\n        -19.99999999999989,\n        39.9999999999998\n      ],\n      \"curves\": [\n        \"c12\"\n      ],\n      \"holes\": [],\n      \"index\": 11\n    },\n    {\n      \"area_mm2\": 12.566370614359172,\n      \"centroid_sketch\": [\n        -29.999999999999947,\n        39.99999999999994\n      ],\n      \"curves\": [\n        \"c13\"\n      ],\n      \"holes\": [],\n      \"index\": 12\n    },\n    {\n      \"area_mm2\": 12.566370614359172,\n      \"centroid_sketch\": [\n        10.000000000000021,\n        79.99999999999997\n      ],\n      \"curves\": [\n        \"c14\"\n      ],\n      \"holes\": [],\n      \"index\": 13\n    },\n    {\n      \"area_mm2\": 12.566370614359172,\n      \"centroid_sketch\": [\n        -9.999999999999993,\n        80.0000000000001\n      ],\n      \"curves\": [\n        \"c15\"\n      ],\n      \"holes\": [],\n      \"index\": 14\n    },\n    {\n      \"area_mm2\": 12.566370614359172,\n      \"centroid_sketch\": [\n        20.00000000000057,\n        80.00000000000242\n      ],\n      \"curves\": [\n        \"c16\"\n      ],\n      \"holes\": [],\n      \"index\": 15\n    },\n    {\n      \"area_mm2\": 12.566370614359172,\n      \"centroid_sketch\": [\n        -20.00000000000075,\n        80.00000000000279\n      ],\n      \"curves\": [\n        \"c17\"\n      ],\n      \"holes\": [],\n      \"index\": 16\n    },\n    {\n      \"area_mm2\": 12.566370614359172,\n      \"centroid_sketch\": [\n        9.999999999999895,\n        119.99999999999902\n      ],\n      \"curves\": [\n        \"c18\"\n      ],\n      \"holes\": [],\n      \"index\": 17\n    },\n    {\n      \"area_mm2\": 12.566370614359172,\n      \"centroid_sketch\": [\n        -9.999999999999927,\n        119.99999999999865\n      ],\n      \"curves\": [\n        \"c19\"\n      ],\n      \"holes\": [],\n      \"index\": 18\n    },\n    {\n      \"area_mm2\": 12.566370614359172,\n      \"centroid_sketch\": [\n        20.000000000000668,\n        120.00000000000381\n      ],\n      \"curves\": [\n        \"c20\"\n      ],\n      \"holes\": [],\n      \"index\": 19\n    },\n    {\n      \"area_mm2\": 12.566370614359172,\n      \"centroid_sketch\": [\n        -9.999999999999876,\n        159.9999999999979\n      ],\n      \"curves\": [\n        \"c21\"\n      ],\n      \"holes\": [],\n      \"index\": 20\n    },\n    {\n      \"area_mm2\": 12.566370614359172,\n      \"centroid_sketch\": [\n        9.99999999999975,\n        159.99999999999505\n      ],\n      \"curves\": [\n        \"c22\"\n      ],\n      \"holes\": [],\n      \"index\": 21\n    },\n    {\n      \"area_mm2\": 12.566370614359172,\n      \"centroid_sketch\": [\n        -20.00000000000042,\n        160.0000000000051\n      ],\n      \"curves\": [\n        \"c23\"\n      ],\n      \"holes\": [],\n      \"index\": 22\n    },\n    {\n      \"area_mm2\": 12.566370614359172,\n      \"centroid_sketch\": [\n        -9.999999999999899,\n        200.00000000000247\n      ],\n      \"curves\": [\n        \"c24\"\n      ],\n      \"holes\": [],\n      \"index\": 23\n    },\n    {\n      \"area_mm2\": 12.566370614359172,\n      \"centroid_sketch\": [\n        -19.999999999999147,\n        199.99999999999335\n      ],\n      \"curves\": [\n        \"c25\"\n      ],\n      \"holes\": [],\n      \"index\": 24\n    },\n    {\n      \"area_mm2\": 12.566370614359172,\n      \"centroid_sketch\": [\n        -30.00000000000099,\n        200.00000000001108\n      ],\n      \"curves\": [\n        \"c26\"\n      ],\n      \"holes\": [],\n      \"index\": 25\n    },\n    {\n      \"area_mm2\": 12.566370614359172,\n      \"centroid_sketch\": [\n        10.000000000000195,\n        240.00000000000406\n      ],\n      \"curves\": [\n        \"c27\"\n      ],\n      \"holes\": [],\n      \"index\": 26\n    },\n    {\n      \"area_mm2\": 12.566370614359172,\n      \"centroid_sketch\": [\n        20.000000000000462,\n        240.00000000000455\n      ],\n      \"curves\": [\n        \"c28\"\n      ],\n      \"holes\": [],\n      \"index\": 27\n    },\n    {\n      \"area_mm2\": 12.566370614359172,\n      \"centroid_sketch\": [\n        29.999999999998927,\n        239.9999999999933\n      ],\n      \"curves\": [\n        \"c29\"\n      ],\n      \"holes\": [],\n      \"index\": 28\n    }\n  ],\n  \"profiles_3d\": [],\n  \"status\": \"solved\",\n  \"visible\": true,\n  \"wire_constraints\": [],\n  \"wires\": [],\n  \"wires_solve\": null,\n  \"world_plane\": {\n    \"origin\": [\n      0.0,\n      0.0,\n      0.0\n    ],\n    \"x_dir\": [\n      1.0,\n      0.0,\n      0.0\n    ],\n    \"y_dir\": [\n      0.0,\n      1.0,\n      0.0\n    ]\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 20,
+      "method": "tools/call",
+      "params": {
+        "name": "save",
+        "arguments": {
+          "path": "/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0123/native-workers/worker-1/examples/sketch_alignment_matrix/model.sc",
+          "overwrite": true
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 20,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bytes\": 14400,\n  \"cache_not_saved\": \"Model cache not saved: there are no evaluated bodies to cache; opening this design will rebuild its model.\",\n  \"name\": \"model\",\n  \"path\": \"/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0123/native-workers/worker-1/examples/sketch_alignment_matrix/model.sc\",\n  \"warnings\": [\n    \"Model cache not saved: there are no evaluated bodies to cache; opening this design will rebuild its model.\"\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  }
+]
