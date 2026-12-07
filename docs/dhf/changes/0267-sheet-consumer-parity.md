@@ -74,3 +74,20 @@ of exact applied cuts to pre-fold sheet histories, including one local
 switch propagated through a linked component to the final document.
 First test nominal present -> absent -> restored. Direct initially
 absent construction and full-length rail acceptance remain required.
+
+## Conditional cut and integration checkpoint — 2026-12-07
+
+Candidate ec45b6ac passed primary qualification 47798312805: 1522
+unit, 95 source integration, 418 tooling, 512 native. Both initial
+length cases of the optional cut before a fold passed, including
+native feature identity, direct short-stock construction, linked
+occurrences, closed volume and exact restored openings after reopen.
+These are bounded generic witnesses, not the actual four-fold rail.
+Integrate prepared contract documentation and observation checks from
+365e6c29. Refresh against dev 91843912 (#602 independent history
+publication), preserving its exact infrastructure. Incorporate the
+separately qualified #601 test migration payload at 3c1d87e3
+(47799517213 passed), with no overlapping changed paths or product
+changes from that payload. Requalify the combined source before
+acceptance; do not close the test-track PR until combined evidence
+has been checked. Actual consumer witnesses remain required.

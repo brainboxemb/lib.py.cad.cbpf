@@ -27,7 +27,7 @@ concurrency:
 
 jobs:
   prepare:
-    if: github.ref_name == 'main' && inputs.mode == 'append' && vars.CBPF_INDEPENDENT_HISTORY == 'true'
+    if: github.ref_name == 'main' && inputs.mode == 'append'
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -68,7 +68,7 @@ jobs:
 
   publish:
     needs: prepare
-    if: github.ref_name == 'main' && inputs.mode == 'append' && vars.CBPF_INDEPENDENT_HISTORY == 'true'
+    if: github.ref_name == 'main' && inputs.mode == 'append'
     runs-on: ubuntu-latest
     permissions:
       contents: write

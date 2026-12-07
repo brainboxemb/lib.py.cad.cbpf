@@ -65,16 +65,16 @@ def test_native_component_parameter_scope():
                 {"name": "shared_mm", "expression": 80},
             )
             assert changed["errors"] == []
-            _verify(fresh, 80, 40, 30)
-            evidence["shared_edit"] = [asdict(body) for body in fresh.measure()]
+            bodies = _verify(fresh, 80, 40, 30)
+            evidence["shared_edit"] = [asdict(body) for body in bodies]
             changed = _query(
                 reopened,
                 "parameters.change",
                 {"name": "left__depth_mm", "expression": 50},
             )
             assert changed["errors"] == []
-            _verify(fresh, 80, 50, 30)
-            evidence["local_edit"] = [asdict(body) for body in fresh.measure()]
+            bodies = _verify(fresh, 80, 50, 30)
+            evidence["local_edit"] = [asdict(body) for body in bodies]
             evidence["after"] = _tree(reopened)
             evidence["parameters"] = _table(reopened)
             fresh.save(output / "edited.sc")
@@ -86,15 +86,17 @@ def test_native_component_parameter_scope():
 
 
 def _verify(forge, width, left_depth, right_depth):
-    bodies = sorted(forge.measure(), key=lambda body: body.minimum)
+    bodies = forge.measure()
+    ordered = sorted(bodies, key=lambda body: body.minimum)
     assert len(bodies) == 3
     for body, x, depth in zip(
-        bodies, (-100, 0, 100), (left_depth, left_depth, right_depth), strict=True
+        ordered, (-100, 0, 100), (left_depth, left_depth, right_depth), strict=True
     ):
         assert body.closed
         assert body.volume_mm3 == pytest.approx(width * depth * 10)
         assert body.minimum == pytest.approx((x - width / 2, -depth / 2, -5))
         assert body.maximum == pytest.approx((x + width / 2, depth / 2, 5))
+    return bodies
 
 
 @pytest.mark.parametrize(
