@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import math
 from dataclasses import dataclass
 
 from cbpf.ir.coordinates import ScalarValue, ScalarXYZ, scalar_coordinates
@@ -12,6 +13,7 @@ from cbpf.ir.shape import ShapeIR
 from cbpf.ir.sketch import ProfileIR, SketchIR
 from cbpf.shared.diagnostics import ForgeError
 from cbpf.shared.geometry.anchor import Anchor
+from cbpf.shared.geometry.anchor_frame import AnchorFrame, invalid_joint
 from cbpf.shared.geometry.vector import Vector
 
 
@@ -20,11 +22,12 @@ class ComponentIR:
     """A local solid definition with one implicit identity occurrence."""
 
     name: str
-    objects: tuple[ShapeIR | ComponentIR | OccurrenceIR | PlacementIR, ...]
+    objects: tuple[ShapeIR | ComponentIR | OccurrenceIR | PlacementIR | JointIR, ...]
     occurrence_name: str | None = None
     material: MaterialIR | None = None
     appearance: str | None = None
     assembly: bool = False
+    anchors: tuple[tuple[str, AnchorFrame], ...] = ()
 
     def __post_init__(self) -> None:
         """Validate the limited first component contract."""
@@ -38,7 +41,7 @@ class ComponentIR:
             self, "occurrence_name", occurrence_label(self.occurrence_name)
         )
         if not self.objects or not all(
-            isinstance(obj, (ShapeIR, ComponentIR, OccurrenceIR, PlacementIR))
+            isinstance(obj, (ShapeIR, ComponentIR, OccurrenceIR, PlacementIR, JointIR))
             for obj in self.objects
         ):
             raise ForgeError(
@@ -50,7 +53,7 @@ class ComponentIR:
         if type(self.assembly) is not bool or (
             self.assembly
             and not all(
-                isinstance(obj, (ComponentIR, OccurrenceIR, PlacementIR))
+                isinstance(obj, (ComponentIR, OccurrenceIR, PlacementIR, JointIR))
                 for obj in self.objects
             )
         ):
@@ -66,6 +69,19 @@ class ComponentIR:
             )
         if self.appearance is not None:
             object.__setattr__(self, "appearance", rgb_color(self.appearance))
+        if not isinstance(self.anchors, tuple):
+            raise invalid_joint("Expected immutable named anchor frames.")
+        names: set[str] = set()
+        for name, frame in self.anchors:
+            if (
+                not isinstance(name, str)
+                or not name.isidentifier()
+                or name in names
+                or name in {anchor.value for anchor in Anchor}
+                or not isinstance(frame, AnchorFrame)
+            ):
+                raise invalid_joint("Invalid or duplicate component anchor name.")
+            names.add(name)
         validate_owner(self.objects)
 
     def to_dict(self) -> dict[str, object]:
@@ -75,6 +91,8 @@ class ComponentIR:
             "name": self.name,
             "objects": owner_dict(self.objects),
         }
+        if self.anchors:
+            result["anchors"] = {name: frame.to_dict() for name, frame in self.anchors}
         if self.assembly:
             result["assembly"] = True
         if self.occurrence_name is not None:
@@ -263,7 +281,94 @@ class PlacementIR:
         return result
 
 
-OwnerObject = ShapeIR | SketchIR | ProfileIR | ComponentIR | OccurrenceIR | PlacementIR
+@dataclass(frozen=True)
+class JointIR:
+    """One native revolute relationship between exact sibling occurrences."""
+
+    parent: ComponentIR | OccurrenceIR
+    child: ComponentIR | OccurrenceIR
+    parent_anchor: str | AnchorFrame
+    child_anchor: str | AnchorFrame
+    name: str
+    value: float = 0
+    limits: tuple[float, float] | None = None
+    flip: bool = False
+
+    def __post_init__(self) -> None:
+        """Validate the bounded explicit revolute authoring contract."""
+        if (
+            not isinstance(self.parent, (ComponentIR, OccurrenceIR))
+            or not isinstance(self.child, (ComponentIR, OccurrenceIR))
+            or self.parent is self.child
+            or not isinstance(self.name, str)
+            or not self.name.strip()
+            or type(self.flip) is not bool
+            or type(self.value) not in (int, float)
+            or not math.isfinite(self.value)
+        ):
+            raise invalid_joint("Expected distinct endpoints and a finite named joint.")
+        object.__setattr__(self, "name", self.name.strip())
+        if self.limits is not None and (
+            not isinstance(self.limits, tuple)
+            or len(self.limits) != 2
+            or any(
+                type(value) not in (int, float) or not math.isfinite(value)
+                for value in self.limits
+            )
+            or not self.limits[0] <= self.value <= self.limits[1]
+        ):
+            raise invalid_joint("Joint value must be within finite ordered limits.")
+        for endpoint, anchor in (
+            (self.parent, self.parent_anchor),
+            (self.child, self.child_anchor),
+        ):
+            definition = definition_of(endpoint)
+            if definition.assembly or any(
+                not isinstance(obj, ShapeIR) for obj in definition.objects
+            ):
+                raise invalid_joint(
+                    "Revolute endpoints must be solid leaf occurrences."
+                )
+            joint_frame(endpoint, anchor)
+
+    def to_dict(self, indices: dict[int, int]) -> dict[str, object]:
+        """Serialize exact sibling indices and local anchor provenance."""
+        result: dict[str, object] = {
+            "type": "joint",
+            "kind": "revolute",
+            "parent": indices[id(self.parent)],
+            "child": indices[id(self.child)],
+            "parent_anchor": self.parent_anchor
+            if isinstance(self.parent_anchor, str)
+            else self.parent_anchor.to_dict(),
+            "child_anchor": self.child_anchor
+            if isinstance(self.child_anchor, str)
+            else self.child_anchor.to_dict(),
+            "name": self.name,
+            "value": self.value,
+            "flip": self.flip,
+        }
+        if self.limits is not None:
+            result["limits"] = list(self.limits)
+        return result
+
+
+OwnerObject = (
+    ShapeIR | SketchIR | ProfileIR | ComponentIR | OccurrenceIR | PlacementIR | JointIR
+)
+
+
+def joint_frame(
+    endpoint: ComponentIR | OccurrenceIR, anchor: str | AnchorFrame
+) -> AnchorFrame:
+    """Resolve the exact definition-local frame of a physical occurrence."""
+    if isinstance(anchor, AnchorFrame):
+        return anchor
+    if isinstance(anchor, str):
+        for name, frame in definition_of(endpoint).anchors:
+            if name == anchor:
+                return frame
+    raise invalid_joint("Expected an explicit or named component-local AnchorFrame.")
 
 
 def occurrence_label(name: str | None) -> str | None:
@@ -296,7 +401,28 @@ def validate_owner(
     identities = set() if used is None else used
     seen: set[int] = set()
     labels: set[str] = set()
+    joint_names: set[str] = set()
+    joint_members: set[int] = set()
+    placed: set[int] = set()
     for index, obj in enumerate(objects):
+        if isinstance(obj, JointIR):
+            endpoints = {id(obj.parent), id(obj.child)}
+            if (
+                not endpoints <= seen
+                or endpoints & joint_members
+                or id(obj.child) in placed
+                or obj.name in joint_names
+            ):
+                raise invalid_joint(
+                    "Joint requires earlier siblings, unique name and an unplaced child; "
+                    "joint chains are deferred."
+                )
+            joint_members.update(endpoints)
+            joint_names.add(obj.name)
+        if isinstance(obj, PlacementIR):
+            if id(obj.target) in joint_members:
+                raise invalid_joint("Placement after attachment is deferred.")
+            placed.add(id(obj.target))
         if isinstance(obj, PlacementIR) and id(obj.target) not in seen:
             raise ForgeError(
                 "INVALID_PLACEMENT_TARGET",
@@ -324,6 +450,13 @@ def validate_owner(
                 "INVALID_OCCURRENCE_SOURCE",
                 "An occurrence must refer to an earlier root in the same owner.",
                 "model_definition",
+            )
+        if isinstance(obj, OccurrenceIR) and (
+            id(obj.source) in joint_members
+            or _contains_joint(definition_of(obj).objects)
+        ):
+            raise invalid_joint(
+                "Copying attached occurrences or joint assemblies is deferred."
             )
         if isinstance(obj, (ComponentIR, OccurrenceIR)):
             if id(obj) in identities:
@@ -355,9 +488,19 @@ def owner_dict(objects: tuple[OwnerObject, ...]) -> list[dict[str, object]]:
         if isinstance(obj, OccurrenceIR)
         else obj.to_dict(indices[id(obj.target)], indices)
         if isinstance(obj, PlacementIR)
+        else obj.to_dict(indices)
+        if isinstance(obj, JointIR)
         else obj.to_dict()
         for obj in objects
     ]
+
+
+def _contains_joint(objects: tuple[OwnerObject, ...]) -> bool:
+    return any(
+        isinstance(obj, JointIR)
+        or (isinstance(obj, ComponentIR) and _contains_joint(obj.objects))
+        for obj in objects
+    )
 
 
 def _identity_index(objects: tuple[OwnerObject, ...], target: object) -> int:

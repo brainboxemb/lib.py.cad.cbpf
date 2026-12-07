@@ -46,7 +46,7 @@ constructors:
   - cbpf.Box
   - cbpf.Cylinder
   - cbpf.Sphere
-auxiliary_types: [cbpf.Anchor, cbpf.Axis, cbpf.AxisLine, cbpf.Vector, cbpf.Reference, cbpf.Plane, cbpf.Direction, cbpf.Faces, cbpf.Edges]
+auxiliary_types: [cbpf.Anchor, cbpf.AnchorFrame, cbpf.Axis, cbpf.AxisLine, cbpf.Vector, cbpf.Reference, cbpf.Plane, cbpf.Direction, cbpf.Faces, cbpf.Edges]
 value_aliases:
   cbpf.TOP: cbpf.Anchor.TOP
   cbpf.BOTTOM: cbpf.Anchor.BOTTOM
@@ -335,6 +335,18 @@ operations:
     return_type: cbpf.OccurrenceDatum
     evidence: cbpf.OccurrenceDatum
     evidence_case: assembly_alignment
+  components.attach-component:
+    symbols: [cbpf.Component.attach]
+    owner: cbpf.Component
+    return_type: cbpf.Component
+    evidence: cbpf.Component
+    evidence_case: hinge
+  components.attach-occurrence:
+    symbols: [cbpf.Occurrence.attach]
+    owner: cbpf.Occurrence
+    return_type: cbpf.Occurrence
+    evidence: cbpf.Occurrence
+    evidence_case: hinge_linked
   components.align-component:
     symbols: [cbpf.Component.align]
     owner: cbpf.Component

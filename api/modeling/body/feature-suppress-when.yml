@@ -3,7 +3,7 @@
   "name": "feature_suppress_when",
   "form": "method",
   "summary": "Automatically suppress an applied cut below an input threshold.",
-  "description": "Pass the exact previously applied cutter or placed Hole, just as for applied feature patterns. No explicit feature context or name is needed. On an ordinary solid, the cut must be the final direct operation and active in the nominal design. On native sheet metal, an ordinary full-depth XY cut on flat stock may precede folds; declare the switch on the completed sheet, including within a reusable component. Initially absent sheet cuts are recorded suppressed at the requested length. Independent sheet definitions can each declare one automatic switch; linked occurrences share the definition. A fixed numeric sheet input selects the native feature's nominal state without adding an editable parameter or a rule. The threshold is in the input's declared unit. Below it the cut is suppressed; at or above it the same native cut is restored. Keep pattern counts positive. For editable inputs SolidCraft stores complementary native rules and a nominal row; normal edits rebuild without Python replay. Combined with set, the final edit happens after the rules are installed. Combining automatic switches with manual configurations remains deferred.",
+  "description": "Pass the exact previously applied cutter or placed Hole, just as for applied feature patterns. No explicit feature context or name is needed. On an ordinary solid, the cut must be the final direct operation and active in the nominal design. On native sheet metal, an ordinary full-depth XY cut on flat stock may precede folds; declare the switch on the completed sheet, including within a reusable component. Initially absent sheet cuts are recorded suppressed at the requested length. Independent sheet definitions can each declare one automatic switch; linked occurrences share the definition. A fixed numeric or parameter-free length expression for sheet metal selects the native feature's nominal state without adding an editable parameter or a rule. The threshold is in the editable input's declared unit, or canonical millimeters for a fixed length. Derived parameter-dependent expressions are not supported as switch drivers. Below it the cut is suppressed; at or above it the same native cut is restored. Keep pattern counts positive. For editable inputs SolidCraft stores complementary native rules and a nominal row; normal edits rebuild without Python replay. Combined with set, the final edit happens after the rules are installed. Combining automatic switches with manual configurations remains deferred.",
   "usage": [
     {
       "description": "Construct with the cut present, then set the length below its threshold.",
@@ -22,14 +22,14 @@
     },
     {
       "name": "parameter",
-      "type": "Parameter | float",
-      "description": "Existing editable input or fixed numeric sheet input."
+      "type": "Scalar",
+      "description": "Editable input or parameter-free fixed sheet length."
     },
     {
       "name": "below",
       "type": "float",
       "kind": "keyword-only",
-      "description": "Threshold in the input's declared unit."
+      "description": "Threshold in the editable input's declared unit, or mm for fixed lengths."
     }
   ],
   "returns": "Shape",

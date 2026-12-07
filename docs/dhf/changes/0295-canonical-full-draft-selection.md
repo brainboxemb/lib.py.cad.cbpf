@@ -1,4 +1,4 @@
-# Change 0292 — Canonical complete draft selection
+# Change 0295 — Canonical complete draft selection
 
 Refs #623, approved qualification-reuse investigation. Base S119
 maintenance 28b40240; preparation independent of #622 consolidation.
@@ -81,3 +81,20 @@ installed environments and current native image identity before skipping
 execution; missing environment fingerprints force a normal full run. The
 current retained artifacts cannot retroactively satisfy that requirement.
 No merge or publication gate is relaxed by the evidence reader alone.
+
+## S121 reconciliation and environment witness
+
+Reconciled the isolated preparation onto #636 DEV b4c46544, with no
+product/step/qualification inventory changes. Change number 0295 avoids
+S122's 0292. Capture actual host/dev/clean interpreter and distribution
+identity for successful full modern primary qualification on GitHub Actions.
+Use Python's existing installed distribution inventory, hash installed
+files (normalize generated interpreter shebangs and exclude RECORD,
+path-specific direct_url metadata and bytecode), record exact runner image
+and workflow identity. Source tree binds local package inputs. Capture is
+advisory until reuse activation: if environment cannot be captured, report
+unavailable and keep normal qualification. Do not incur capture overhead
+in source-only, targeted, historical or extended development.
+The next ready-path validator must compare all three actual environments
+and current runtime pin before accepting the unchanged prior evidence;
+any mismatch runs ordinary qualification. No gate change in this slice.

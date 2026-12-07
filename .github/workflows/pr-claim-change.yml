@@ -11,6 +11,11 @@ permissions: {}
 
 jobs:
   notify:
+    if: >-
+      ((github.event.action == 'labeled' || github.event.action == 'unlabeled') &&
+       github.event.label.name == 'pr-output') ||
+      (contains(fromJSON('["closed", "reopened", "synchronize"]'), github.event.action) &&
+       contains(github.event.pull_request.labels.*.name, 'pr-output'))
     runs-on: ubuntu-latest
     timeout-minutes: 2
     steps:
