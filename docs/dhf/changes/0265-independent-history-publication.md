@@ -21,3 +21,7 @@ No model/API changes. No full-history regeneration on ordinary PRs (#588).
 - History tree composer appends the new HTML and redirect trees, retains old step and asset identities, merges sitemap URLs, and rejects replacement of existing asset blobs. The trusted append publisher checks the captured history tree lease and immutable snapshot tag, and retries disjoint current publication.
 
 The published history currently has 84 stable and 113 development step directories but no record index. Explicit bootstrap/migration is still required; no normal workflow has been switched to these primitives. Actual Hugo output validation, source/ref authority, independent dispatch, projection scope migration and promotion behavior remain integration work.
+
+## Current publication scope
+
+PR #593 integrates the qualified #589 dependency without overlapping files. The independent current document producer emits an explicit scope=current manifest and no history-content. Trusted acceptance and composition check that scope and reject historical route overlap, missing full-history output, or a scope mismatch. The same explicit current-only switch is passed through input preparation, projection, acceptance, composition, rendering and static publication. Legacy full-lane operation remains available for migration. The workflow switch CBPF_INDEPENDENT_HISTORY is opt-in; do not enable it until both lane tools and trusted main support the scope and the independent history index/update path has been qualified and bootstrapped. Test-lane publication remains unchanged.

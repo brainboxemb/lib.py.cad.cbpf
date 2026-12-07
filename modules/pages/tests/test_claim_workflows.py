@@ -133,7 +133,8 @@ def test_pages_prs_keep_current_checks_without_history():
         for step in jobs["render-lane"]["steps"]
         if step.get("name") == "Render exactly this lane's own document projection"
     )
-    assert "--current-only" not in publish["run"]
+    assert 'if [[ "$CURRENT_ONLY" == true ]]' in publish["run"]
+    assert '--lane "$LANE" "${scope[@]}"' in publish["run"]
     assert (
         jobs["verify-current-templates"]["if"] == "github.event_name == 'pull_request'"
     )
@@ -148,3 +149,29 @@ def test_pages_prs_keep_current_checks_without_history():
     commands = "\n".join(step.get("run", "") for step in composite["runs"]["steps"])
     assert commands.count("args=(--current-only)") == 2
     assert "forge_dev_tools.pages.chapter_audit" in commands
+
+
+
+def test_permanent_current_scope_is_consistent_and_opt_in():
+    workflow = _workflow("pages.yml")
+    gate = workflow["env"]["CURRENT_ONLY"]
+    assert "github.event_name == 'workflow_dispatch'" in gate
+    assert "inputs.lane != 'test'" in gate
+    assert "vars.CBPF_INDEPENDENT_HISTORY == 'true'" in gate
+    stages = {
+        "generate-documents": ("prepare_checkout", "doc_projection"),
+        "publish-documents": ("doc_publish",),
+        "render-lane": ("doc_compose", "site_build"),
+        "publish-lane": ("pages.publish",),
+    }
+    for name, commands in stages.items():
+        steps = workflow["jobs"][name]["steps"]
+        scoped = [
+            step["run"]
+            for step in steps
+            if "scope=(--current-only)" in step.get("run", "")
+        ]
+        assert len(scoped) == 1
+        assert 'if [[ "$CURRENT_ONLY" == true ]]' in scoped[0]
+        assert all(command in scoped[0] for command in commands)
+        assert scoped[0].count('"${scope[@]}"') == len(commands)

@@ -24,6 +24,10 @@ on:
 permissions:
   contents: read
 
+# Enable only after the history index bootstrap and trusted-main migration.
+env:
+  CURRENT_ONLY: ${{ github.event_name == 'workflow_dispatch' && inputs.lane != 'test' && vars.CBPF_INDEPENDENT_HISTORY == 'true' }}
+
 concurrency:
   group: pages-${{ github.event_name == 'pull_request' && github.ref || inputs.lane }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
@@ -243,9 +247,11 @@ jobs:
           LANE: ${{ inputs.lane }}
         run: |
           set -euo pipefail
-          python -m forge_dev_tools.pages.prepare_checkout --repo . --lane "$LANE"
+          scope=()
+          if [[ "$CURRENT_ONLY" == true ]]; then scope=(--current-only); fi
+          python -m forge_dev_tools.pages.prepare_checkout --repo . --lane "$LANE" "${scope[@]}"
           python -m forge_dev_tools.pages.doc_projection --root . --out build/projection \
-            --repository "$GITHUB_REPOSITORY" --lane "$LANE" --independent
+            --repository "$GITHUB_REPOSITORY" --lane "$LANE" --independent "${scope[@]}"
       - uses: actions/upload-artifact@v4
         with:
           name: lane-documents
@@ -283,9 +289,11 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          scope=()
+          if [[ "$CURRENT_ONLY" == true ]]; then scope=(--current-only); fi
           result="$(python -m forge_dev_tools.pages.doc_publish --root . \
             --repository "$GITHUB_REPOSITORY" --lane "$LANE" \
-            --projection "$RUNNER_TEMP/lane-documents")"
+            --projection "$RUNNER_TEMP/lane-documents" "${scope[@]}")"
           for name in source_sha doc_sha; do
             sha="$(jq -er --arg key "$name" '.[$key]' <<< "$result")"
             [[ "$sha" =~ ^[0-9a-f]{40}$ ]]
@@ -329,12 +337,14 @@ jobs:
           set -euo pipefail
           args=()
           if [[ -n "$DOC_SHA" ]]; then args=(--doc-sha "$DOC_SHA"); fi
+          scope=()
+          if [[ "$CURRENT_ONLY" == true ]]; then scope=(--current-only); fi
           refs="$(python -m forge_dev_tools.pages.doc_compose --root . \
             --out build/projection --repository "$GITHUB_REPOSITORY" \
-            --lane "$LANE" "${args[@]}")"
+            --lane "$LANE" "${args[@]}" "${scope[@]}")"
           echo "expected-refs=$refs" >> "$GITHUB_OUTPUT"
           python -m forge_dev_tools.pages.site_build --site site \
-            --projection build/projection --build build/lane --lane "$LANE"
+            --projection build/projection --build build/lane --lane "$LANE" "${scope[@]}"
       - uses: actions/upload-artifact@v4
         with:
           name: lane-site
@@ -371,8 +381,10 @@ jobs:
         run: |
           set -euo pipefail
           test -n "$EXPECTED_REFS"
+          scope=()
+          if [[ "$CURRENT_ONLY" == true ]]; then scope=(--current-only); fi
           python -m forge_dev_tools.pages.publish --repo . --site "$RUNNER_TEMP/lane-site" \
-            --lane "$LANE" --expected-refs-json "$EXPECTED_REFS"
+            --lane "$LANE" --expected-refs-json "$EXPECTED_REFS" "${scope[@]}"
       - name: Request Pages hosting refresh if enabled
         env:
           GH_TOKEN: ${{ github.token }}
