@@ -38,9 +38,9 @@ Qualified source: `180869b7b147f2b4247e4c398eb98d3f3ceeaf30`
 
 Lane: **Development**
 
-Source revision: `2b36b8ced3461f033c2380aba81b6a01ee79aaf6`
+Source revision: `17a71d7771058c211d90b86deaa00779a35b46ee`
 
-Evidence revision: `bb03f28878776aabcc2fd7cfb8106820131b923b`
+Evidence revision: `d0675730c86f391167a6c411414fe3b9541fbf38`
 
 Only published qualification evidence is shown here. Failed candidate runs remain in GitHub Actions.
 
