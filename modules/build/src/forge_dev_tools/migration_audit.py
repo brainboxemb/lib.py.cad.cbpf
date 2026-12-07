@@ -365,10 +365,10 @@ def _suites(
                     ("errors", "error"),
                     ("skipped", "skipped"),
                 ):
-                    totals[attribute] = sum(node.find(tag) is not None for node in nodes)
-                if any(
-                    group.get(key) != str(value) for key, value in totals.items()
-                ):
+                    totals[attribute] = sum(
+                        node.find(tag) is not None for node in nodes
+                    )
+                if any(group.get(key) != str(value) for key, value in totals.items()):
                     raise ValueError("JUnit declared totals differ from observed cases")
         for case in document.iter("testcase"):
             name = _junit_name(

@@ -485,7 +485,9 @@ def ready_candidate(receipt, tmp_path, monkeypatch):
     return source, retained, candidate, selection, executions
 
 
-def test_ready_reuses_original_bytes_without_running_tests(ready_candidate, monkeypatch):
+def test_ready_reuses_original_bytes_without_running_tests(
+    ready_candidate, monkeypatch
+):
     source, retained, _, selection, executions = ready_candidate
 
     def unexpected(*args):
@@ -502,7 +504,9 @@ def test_ready_reuses_original_bytes_without_running_tests(ready_candidate, monk
     assert receipt["validated"]["test_counts"]["backend.xml"] == 2
     for path in retained.rglob("*"):
         if path.is_file():
-            assert (build / path.relative_to(retained)).read_bytes() == path.read_bytes()
+            assert (
+                build / path.relative_to(retained)
+            ).read_bytes() == path.read_bytes()
 
 
 @pytest.mark.parametrize(
@@ -531,9 +535,7 @@ def test_ready_rejects_non_equivalent_candidate(ready_candidate, monkeypatch, fa
         )
     assert not runner._reuse_primary(source, selection, OTHER, "candidate")
     assert list((source / "build").iterdir()) == []
-    assert executions == (
-        ["install"] if failure in {"environment", "runtime"} else []
-    )
+    assert executions == (["install"] if failure in {"environment", "runtime"} else [])
 
 
 def test_declined_reuse_falls_back_to_normal_runner(ready_candidate, monkeypatch):

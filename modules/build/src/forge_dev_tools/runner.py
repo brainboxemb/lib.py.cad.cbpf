@@ -480,7 +480,10 @@ def _reuse_primary(
             if environment != prior:
                 raise ValueError("Installed environments are not equivalent")
             prepare(step, output)
-            if json.loads((output / "runtime.json").read_text()) != validated["runtime"]:
+            if (
+                json.loads((output / "runtime.json").read_text())
+                != validated["runtime"]
+            ):
                 raise ValueError("Current native runtime differs")
             if not _source_clean(root, source):
                 raise ValueError("Source changed during reuse validation")

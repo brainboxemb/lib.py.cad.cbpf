@@ -37,9 +37,7 @@ def capture(dev: str, clean: str) -> dict[str, Any]:
         runner = runner_identity()
         script = str(Path(__file__).resolve())
         interpreters = {
-            name: json.loads(
-                subprocess.check_output([python, "-I", script], text=True)
-            )
+            name: json.loads(subprocess.check_output([python, "-I", script], text=True))
             for name, python in (
                 ("host", sys.executable),
                 ("dev", dev),
@@ -142,9 +140,7 @@ def _digest(path: Path, *, normalize_prefix: Path | None = None) -> str:
             line, separator, rest = first.partition(b"\n")
             prefix = os.fsencode(normalize_prefix)
             if line.startswith(b"#!" + prefix + b"/bin/python"):
-                line = b"#!<interpreter>" + line[
-                    len(b"#!" + prefix + b"/bin/python") :
-                ]
+                line = b"#!<interpreter>" + line[len(b"#!" + prefix + b"/bin/python") :]
             first = line + separator + rest
         digest.update(first)
         while chunk := stream.read(1024 * 1024):
