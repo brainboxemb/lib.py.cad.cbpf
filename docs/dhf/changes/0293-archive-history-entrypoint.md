@@ -24,3 +24,21 @@ Real next-milestone archive proof is required at the subsequent accepted
 modeling boundary; old frozen snapshot tags and evidence must not change.
 Do not start a new milestone just to test archiving. Keep recovery through
 the previous stable workflow revision until cutover is verified.
+
+## Revision after actual workflow startup failure
+
+Combined #636 primary workflow 47880911109 failed at startup, before
+any jobs. The connector does not expose the startup annotation. The
+mixed reusable history workflow includes unrelated pages:write jobs,
+which are incompatible with the narrower archive caller permission
+ceiling (likely static validation cause). Do not increase caller
+permissions to force that architecture. Instead keep the synchronous
+archive barrier inside ci.yml as its existing archive-accepted job;
+history.yml owns only independent history rendering and validation.
+Retire archive.yml, with exact manual recovery via ci.yml on DEV,
+mode=archive and source_sha/evidence_sha. Select manual inputs explicitly,
+validate both SHA values before checkout, preserve exact commands and
+archive-steps concurrency. Manual archive skips primary, agent and
+publication paths; read-only PRs cannot enter the archive job. No
+second archive implementation or extra reusable workflow. This still
+removes one workflow while preserving the original permission boundary.
