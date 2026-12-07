@@ -17,3 +17,7 @@ S122 full draft 47896867678: runner 269.1 s, 523 native cases (131.9 s, three wo
 ## Initial scope
 
 First candidate is reporting/documentation only: annotate workflow jobs and reuse the original full summary renderer with explicit execution/reuse provenance. Subsequent performance changes need measured evidence and tests. The 120-second target is not yet demonstrated.
+
+## Separate Pages validation from product qualification
+
+Maintainer clarification: product qualification generates and verifies its API/evidence documents, but does not render or publish the website. The Pages module owns website, history rendering and publication checks. Its 232 tests consumed about 36 seconds in the S122 aggregate tooling suite and also ran in the independent Pages module job. Exclude these tests from the modern product runner's aggregate pytest command; leave the independently selected Pages module suite and Pages workflow unchanged. Keep existing static lint/type coverage and installation closure initially, until a separate dependency audit proves safe reduction. Preserve legacy snapshot layout behavior. The remaining tooling JUnit report still covers qualification-related suites and existing evidence validation. Verify actual primary and Pages results independently before acceptance; do not claim a measured speedup until qualified.
