@@ -162,9 +162,9 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          # Only an intentional change of the active milestone on the
-          # integrated first-parent revision requests step acceptance.
-          accept_step="$(python -c 'from pathlib import Path; from forge_dev_tools.layout import revision_step; root=Path.cwd(); current=revision_step(root, "HEAD"); previous=revision_step(root, "HEAD^1"); assert current; print(str(current != previous).lower())')"
+          # Only a forward milestone transition requests historical acceptance.
+          # A rollback publishes current evidence without replacing a snapshot.
+          accept_step="$(python -c 'from pathlib import Path; from forge_dev_tools.layout import advances_step; print(str(advances_step(Path.cwd(), "HEAD")).lower())')"
           args=()
           if [[ "$accept_step" == true ]]; then args+=(--accept-step); fi
           evidence_sha="$(python -m forge_dev_tools.publish_evidence "${args[@]}")"

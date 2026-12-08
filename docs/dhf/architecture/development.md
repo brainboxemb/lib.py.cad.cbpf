@@ -66,7 +66,7 @@ passing afterward. Do not change the expected result to make CI green.
 Ordinary changes integrate through an issue branch into DEV. Stable
 promotion (DEV → MAIN) and synchronization (MAIN → DEV) use the same
 draft/ready acceptance stages. A functional milestone is independent of
-PR integration; only an intentional active-step change requests archive
+PR integration; only a forward active-step transition requests archive
 acceptance, as specified by Change 0319.
 
 | Stage | Checks and outcome |
@@ -75,7 +75,7 @@ acceptance, as specified by Change 0319.
 | Draft with explicit request | A valid temporary-branch `build.yml` selects additional or targeted checks; an explicit all-layer request deliberately runs every primary model. Permanent MAIN/DEV source lanes ignore old issue requests and use light feedback. |
 | Ready for review | Classify the complete proposed change, not only the latest commit. Markdown-only changes need the successful classification job; software changes require the complete active qualification configured in `ci.yml`. |
 | Merge | Use the owner-authorized repository policy. The required `qualify-read-only` job must succeed for the current PR head/base and tested merge tree. Wait for the current Ready acceptance result; an ordinary draft pass is exploratory, not acceptance. |
-| Permanent MAIN/DEV integration | The trusted merge command dispatches qualification for software changes (permanent pushes also qualify). The same active scope is required; eligible ordinary DEV integrations may validate and adopt the original Ready evidence after the trusted policy rollout. Otherwise execute a fresh qualification. Ordinary integration publishes under `current/`; only an intentional milestone transition can request historical acceptance. Markdown-only integration skips software qualification. |
+| Permanent MAIN/DEV integration | The trusted merge command dispatches qualification for software changes (permanent pushes also qualify). The same active scope is required; eligible ordinary DEV integrations may validate and adopt the original Ready evidence after the trusted policy rollout. Otherwise execute a fresh qualification. Ordinary integration publishes under `current/`; only a forward milestone transition can request historical acceptance. Markdown-only integration skips software qualification. |
 
 ```text
 Draft --> light feedback / explicit request

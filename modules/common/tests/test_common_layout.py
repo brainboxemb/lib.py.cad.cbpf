@@ -4,6 +4,7 @@ from pathlib import Path
 import pytest
 
 from forge_dev_tools.layout import (
+    advances_step,
     discover_steps,
     documentation_root,
     package_name,
@@ -82,7 +83,14 @@ def test_removing_legacy_marker_does_not_offer_new_step(tmp_path: Path) -> None:
     git("add", "-A")
     git("commit", "-m", "ordinary layout migration")
     assert revision_step(tmp_path, "HEAD") == revision_step(tmp_path, "HEAD^1")
+    assert not advances_step(tmp_path, "HEAD")
     config.write_text(config.read_text().replace("step0125", "step0126"))
     git("commit", "-am", "explicit next step")
     assert revision_step(tmp_path, "HEAD") == "step0126"
     assert revision_step(tmp_path, "HEAD^1") == "step0125"
+
+    assert advances_step(tmp_path, "HEAD")
+    config.write_text(config.read_text().replace("step0126", "step0125"))
+    git("commit", "-am", "revert milestone")
+    assert revision_step(tmp_path, "HEAD") == "step0125"
+    assert not advances_step(tmp_path, "HEAD")

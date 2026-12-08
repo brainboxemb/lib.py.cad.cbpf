@@ -68,6 +68,15 @@ def revision_step(root: Path, revision: str) -> str | None:
     return None
 
 
+def advances_step(root: Path, revision: str) -> bool:
+    """Return whether a revision advances the active milestone for acceptance."""
+    current = revision_step(root, revision)
+    if current is None:
+        raise ValueError("Expected an active milestone for publication")
+    previous = revision_step(root, f"{revision}^1")
+    return previous is None or current > previous
+
+
 def step_name(step: Path) -> str:
     """Return the milestone ID independently of its checkout directory."""
     return active_step_name(step) or step.name
