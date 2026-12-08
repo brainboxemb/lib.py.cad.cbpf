@@ -12,6 +12,7 @@ from forge_dev_tools.modeling_render import (
     operation_anchor,
     operation_kind,
     operation_label,
+    operation_sections,
     render_cheatsheet,
     render_geometry,
     render_reference,
@@ -1300,8 +1301,7 @@ def _compact_api_index(data: dict[str, Any], destinations: dict[str, str]) -> st
         "",
     ]
     current = None
-    for op in data["operations"]:
-        category = " / ".join(item["title"] for item in op["categories"])
+    for category, op in operation_sections(data["operations"], reader=True):
         if category != current:
             lines.extend(["", f"### {_cell(category)}", ""])
             current = category

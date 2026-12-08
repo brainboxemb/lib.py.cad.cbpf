@@ -352,8 +352,14 @@ def test_current_reader_distinguishes_creators_and_receivers(tmp_path: Path) -> 
     assert "[Shape operations](../shape/)" in primitive
     assert "#### Box {#primitives3d-box}" in primitive
     assert "**Constructor** —" in primitive
-    assert "forge-api-reference-marker" in primitive
-    assert "forge-api-cheatsheet-marker" in cheat
+    assert '{{< forge-anchor "forge-api-reference-marker" "" >}}' in primitive
+    assert '{{< forge-anchor "forge-api-cheatsheet-marker" "" >}}' in cheat
+    assert primitive.index("Primitives 3D — Standalone calls") < primitive.index(
+        "Primitives 3D — Methods and operators"
+    )
+    assert primitive.index("#### Tube {#primitives3d-tube}") < primitive.index(
+        "#### Hole.on {#primitives3d-hole-on}"
+    )
     assert "[Shape.on](../api/transformations/#transformations-on) | Method |" in cheat
     assert "[Box](../api/primitives3d/#primitives3d-box) | Constructor |" in cheat
 

@@ -86,3 +86,17 @@ No canonical API YAML or native example bytes changed. The misleading
 on_center example caption remains a canonical-contract wording follow-up,
 not a new geometry capability. Final exact-head qualification and rendered
 mobile review remain required.
+
+
+Second head 486068abfe5d8c175a98bf16d72b85eae3576f87: all affected
+isolated owner suites passed, exact source formatting passed in
+48014696285; type gate found one incorrect optional form argument to
+dict.get. Fix the type narrowing. Current-template job passed again;
+downloaded artifact 16145879098 revealed that Goldmark strips raw span
+markers even though the CSS was compiled. Use the existing forge-anchor
+shortcode for explicit reader markers rather than enabling unsafe HTML.
+Re-render and visually inspect the actual generated HTML again.
+Separate mixed categories (e.g. primitives with Hole methods) into
+standalone calls and methods/operators, using the same operation form
+metadata for the three reader surfaces, not additional API records.
+No historical render changes.

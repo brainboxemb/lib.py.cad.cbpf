@@ -22,10 +22,9 @@ def render_reference(
         *_provenance(data),
     ]
     if reader:
-        lines.extend(['<span class="forge-api-reference-marker" hidden></span>', ""])
+        lines.extend(['{{< forge-anchor "forge-api-reference-marker" "" >}}', ""])
     current = None
-    for op in data["operations"]:
-        category = " / ".join(c["title"] for c in op["categories"])
+    for category, op in operation_sections(data["operations"], reader=reader):
         if category != current:
             lines.extend([f"{heading}# {_text(category)}", ""])
             current = category
@@ -135,14 +134,13 @@ def render_cheatsheet(
     current = None
     compact = compact_destinations is not None
     if compact:
-        lines.extend(['<span class="forge-api-cheatsheet-marker" hidden></span>', ""])
+        lines.extend(['{{< forge-anchor "forge-api-cheatsheet-marker" "" >}}', ""])
     table_header = (
         ["| Operation | Kind | Syntax | Description |", "| --- | --- | --- | --- |"]
         if compact
         else ["| Operation | Syntax | Description |", "| --- | --- | --- |"]
     )
-    for op in data["operations"]:
-        category = " / ".join(c["title"] for c in op["categories"])
+    for category, op in operation_sections(data["operations"], reader=compact):
         if category != current:
             lines.extend(["", f"## {_text(category)}", "", *table_header])
             current = category
@@ -209,6 +207,9 @@ def operation_label(op: dict[str, Any]) -> str:
 
 def operation_kind(op: dict[str, Any]) -> str:
     """Describe the public calling form, not a guessed geometry type."""
+    form = op.get("form")
+    if not isinstance(form, str):
+        return ""
     return {
         "constructor": "Constructor",
         "function": "Function",
@@ -216,7 +217,32 @@ def operation_kind(op: dict[str, Any]) -> str:
         "property": "Property",
         "binary": "Operator",
         "decorator": "Decorator",
-    }.get(op.get("form"), "")
+    }.get(form, "")
+
+
+def operation_sections(
+    operations: list[dict[str, Any]], *, reader: bool = False
+) -> list[tuple[str, dict[str, Any]]]:
+    """Separate standalone calls and receiver operations in mixed reader categories."""
+    entries = [
+        (" / ".join(c["title"] for c in op["categories"]), op) for op in operations
+    ]
+    if not reader:
+        return entries
+    categories: dict[str, list[dict[str, Any]]] = {}
+    for category, op in entries:
+        categories.setdefault(category, []).append(op)
+    result = []
+    standalone_forms = {"constructor", "function", "decorator"}
+    for category, members in categories.items():
+        standalone = [op for op in members if op.get("form") in standalone_forms]
+        methods = [op for op in members if op.get("form") not in standalone_forms]
+        if standalone and methods:
+            result.extend((f"{category} — Standalone calls", op) for op in standalone)
+            result.extend((f"{category} — Methods and operators", op) for op in methods)
+        else:
+            result.extend((category, op) for op in members)
+    return result
 
 
 def operation_anchor(value: str) -> str:
