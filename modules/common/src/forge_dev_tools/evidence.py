@@ -62,8 +62,7 @@ def adopted_qualification(
                     binding["policy_sha"],
                 )
             )
-            or len({execution, accepted, binding["base_sha"], binding["head_sha"]})
-            != 4
+            or len({execution, accepted, binding["base_sha"], binding["head_sha"]}) != 4
             or not re.fullmatch(r"sha256:[a-f0-9]{64}", binding["digest"])
             or not re.fullmatch(r"sha256:[a-f0-9]{64}", record["binding_digest"])
             or manifest["source_sha"] != execution
@@ -80,7 +79,8 @@ def adopted_qualification(
             or observed["step"] != manifest["step"]
             or observed["runtime"] != verification["runtime"]
             or record["manifest_digest"] != qualification_document_digest(manifest)
-            or record["verification_digest"] != qualification_document_digest(verification)
+            or record["verification_digest"]
+            != qualification_document_digest(verification)
         ):
             raise ValueError("Incompatible adoption identity")
     except (AttributeError, KeyError, TypeError) as error:

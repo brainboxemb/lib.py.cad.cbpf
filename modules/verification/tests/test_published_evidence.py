@@ -250,6 +250,8 @@ def test_adopted_baseline_refuses_invalid_identity(defect):
         data[path]["validation"]["artifact_id"] = 501
     else:
         data = {key.removeprefix("current/"): value for key, value in data.items()}
-    index, observed = published_baseline(set(data), lambda p: json.dumps(data[p]), OTHER)
+    index, observed = published_baseline(
+        set(data), lambda p: json.dumps(data[p]), OTHER
+    )
     assert index["status"] == "unavailable"
     assert observed == {}
