@@ -680,9 +680,8 @@ def test_adoption_validates_original_bytes_without_relabeling(adoption_candidate
     assert result["validated"]["test_counts"]["backend.xml"] == 2
     for path in original.rglob("*"):
         if path.is_file():
-            assert path.read_bytes() == (
-                retained / path.relative_to(original)
-            ).read_bytes()
+            other = retained / path.relative_to(original)
+            assert path.read_bytes() == other.read_bytes()
 
 
 @pytest.mark.parametrize(

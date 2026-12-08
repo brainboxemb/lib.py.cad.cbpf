@@ -248,11 +248,13 @@ def validate_adoption_receipt(
     Original execution records are never rewritten to the accepted SHA.
     """
     if (
-        binding.get("schema") != 1
+        type(binding.get("schema")) is not int
+        or binding["schema"] != 1
         or binding.get("base_ref") != "dev"
         or not isinstance(binding.get("head_ref"), str)
         or not binding["head_ref"].startswith("issue/")
-        or binding.get("run_attempt") != 1
+        or type(binding.get("run_attempt")) is not int
+        or binding["run_attempt"] != 1
         or binding.get("source_sha") != tested_commit.get("sha")
         or binding.get("accepted_sha") != accepted_commit.get("sha")
         or binding.get("tree") != tested_commit.get("tree", {}).get("sha")
