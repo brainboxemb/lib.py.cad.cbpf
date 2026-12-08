@@ -19,9 +19,7 @@ def native_query():
     return lambda backend, command, params: backend.query(command)
 
 
-def test_persistent_native_roles_and_failure_cleanup(
-    request, monkeypatch, tmp_path
-):
+def test_persistent_native_roles_and_failure_cleanup(request, monkeypatch, tmp_path):
     """Given: A controlled native adapter and worker evidence tree.
     When: Reuse build, reopen separately, fail a phase, and request isolation.
     Then: Reset and trace ownership are per case, roles are independent,
