@@ -110,3 +110,11 @@ no claim is made about protection-level enforcement of the interval before
 a ready-event workflow becomes visible. No merge-policy or ruleset change
 in I002. Any demonstrated readiness race needs an explicit coordinated
 trusted-policy repair, not an additional speculative CI system.
+
+The route-alignment draft run 48074354956 passed the source feedback
+(25.6 s runner, 1635 unit tests, no native); the actual live GitHub
+primary workflow metadata verification passed for PR #680. Independent
+build job 147505447438: 226 passed/2 skipped; merge-policy 21 and CI
+13 passed. README and handoff contained the deleted step.txt marker
+and the handoff implied a mandatory build.yml. Correct these current
+entry points and link to the lifecycle instead of duplicating it.
