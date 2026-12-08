@@ -75,7 +75,9 @@ def test_native_hinge_motion(linked, native_case, native_session, native_query):
             _drive(backend, query, identity, requested, expected)
             _verify(backend, query, a, b, identity, expected)
         backend.save(path)
-    with native_session(output, command, "reopen-session.json", role="verify") as backend:
+    with native_session(
+        output, command, "reopen-session.json", role="verify"
+    ) as backend:
         query(backend, "doc.open", {"path": str(path)})
         _verify(backend, query, a, b, identity, 90)
         for value in (0, 180, 60):
