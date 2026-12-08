@@ -1,4 +1,4 @@
-# Change 0304 — Restore SCPF-style landing pages
+# Change 0306 — Restore SCPF-style landing pages
 
 Refs #656, maintainer request 2026-12-08. Independent Pages work on dev,
 based on 6f4e72cf63fd227087a2be6ff56c1777c420b137. No modeling step.
@@ -53,7 +53,8 @@ revision facts; no false retirement notice, release or backend claim.
 Review the final rendered actions again.
 
 DEV advanced through #653 to 0309054d7b38b6d3f1d3857d19b9366d9ce94ad2.
-Its Change 0302 occupied the same number; renumber this record to 0304.
+Its Change 0302 occupied the same number; #657 independently reserved
+0304. This record uses 0306 to keep both candidates distinct.
 The two PRs' changed file sets are disjoint. Refresh the work branch against
 that DEV tip, preserving #653 unchanged. Fresh qualification and browser
 checks remain required for the revised candidate.
