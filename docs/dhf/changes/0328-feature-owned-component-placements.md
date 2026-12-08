@@ -84,3 +84,48 @@ primitive is a history feature which creates a placement of an existing
 component definition without an always-active seed, or equivalent native
 per-occurrence activation. The native characterization remains pending.
 No CBPF API change, new public contract or native pass is claimed.
+
+## Iteration 1 — native characterization
+
+Focused qualification [48141282916](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/48141282916)
+passed on candidate 75d6dd58334fa720f4642b9bf0b89d50d3e5da1c:
+1656 unit tests, 160 integration tests, 91 selected native tests, all five
+qualification layers. The native test selection ran in 37.48 seconds.
+Evidence artifact 16206025387 retains the native files and observations.
+TEST-CONFIG-SC-PATTERN-PLACEMENT passed, including repeated activation after
+reopening the saved Front row.
+
+| Row | Bodies | Volume (mm3) | Steel mass (g) | Plate BOM quantity |
+| --- | ---: | ---: | ---: | ---: |
+| Front | 2 | 48000 | 376.8 | 1 |
+| Both | 3 | 56000 | 439.6 | 2 |
+
+The restored rear placement has the original occurrence identity. The
+screen and front seed are present in both rows. These are physical
+observations, not display visibility checks.
+
+Additional source inspection:
+- `crates/doc/src/eval.rs` lines 20995–21165 reconciles direct component
+  patterns against an existing seed and records only newly made occurrences
+  as feature-owned copies. Chained patterns still depend on earlier seeds.
+- `crates/engine/src/cmd/features.rs` lines 268–335 and 4534–4654 restrict
+  pattern exclusions to copies; the original is retained. Mirror and body
+  patterns do not create shared component placements.
+- `crates/doc/src/document.rs` lines 7640–7658 creates a first occurrence
+  with every public component creation. Internal unplaced components do not
+  provide a public placement feature. `component_removal.rs` lines 236–270
+  removes identity and joints rather than suppressing them.
+- `component.insert_design` with reuse links the same file and selected
+  configuration to an existing definition, then adds a direct occurrence
+  (native `component_link.rs` lines 3301–3460). Different selected source
+  configurations do not supply independent activation of a shared placement.
+- CBPF `src/cbpf/ir/configuration.py` accepts parameters and named shape
+  features, not occurrence identities. Extending this without a native
+  placement primitive would introduce an unsupported contract.
+
+No valid native seed-suppression route was identified in the pinned
+source. Rear-only and None remain unproved. A second candidate extends
+the native test to STEP export and fresh reimport of the two supported
+rows; its qualification is not included in the first result.
+The I006 integration is independent and pending. No public API change,
+active-step promotion, merge, permanent qualification or archive is claimed.
