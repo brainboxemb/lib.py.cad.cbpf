@@ -4,6 +4,12 @@
 {{ if eq .Title "PR preview" }}{{ $lane = "test" }}{{ end }}
 {{ with site.Data.forge.publication }}{{ $lane = .lane }}{{ end }}
 <main id="content" class="forge-home" data-forge-home="{{ $lane }}">
+  <div class="forge-development-warning" role="status" data-forge-development-warning>
+    <strong>Development version.</strong>
+    CBPF is under active development and testing. APIs, behaviour, coverage and
+    verification results may be incomplete or change without notice; published
+    PASS results are not a support guarantee or production-readiness claim.
+  </div>
   <section class="forge-home-hero" aria-labelledby="forge-home-title">
     <p class="forge-home-eyebrow">CAD-Bridge Python Forge</p>
     {{ if eq $lane "test" }}
