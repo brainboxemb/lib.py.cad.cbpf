@@ -97,7 +97,7 @@ Complete payloads: session.json.
   "result": {
     "content": [
       {
-        "text": "{\n  \"bodies\": [\n    \"Box\"\n  ],\n  \"changed_bodies\": [],\n  \"created_bodies\": [\n    \"Box\"\n  ],\n  \"feature\": 1,\n  \"ms\": 4.398344,\n  \"name\": \"Box1\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
+        "text": "{\n  \"bodies\": [\n    \"Box\"\n  ],\n  \"changed_bodies\": [],\n  \"created_bodies\": [\n    \"Box\"\n  ],\n  \"feature\": 1,\n  \"ms\": 4.721972,\n  \"name\": \"Box1\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
         "type": "text"
       }
     ]
@@ -146,7 +146,7 @@ Complete payloads: session.json.
   "result": {
     "content": [
       {
-        "text": "{\n  \"bodies\": [\n    \"Box\",\n    \"Box (2)\"\n  ],\n  \"changed_bodies\": [],\n  \"created_bodies\": [\n    \"Box (2)\"\n  ],\n  \"feature\": 2,\n  \"ms\": 0.166307,\n  \"name\": \"Mirror1\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
+        "text": "{\n  \"bodies\": [\n    \"Box\",\n    \"Box (2)\"\n  ],\n  \"changed_bodies\": [],\n  \"created_bodies\": [\n    \"Box (2)\"\n  ],\n  \"feature\": 2,\n  \"ms\": 0.165597,\n  \"name\": \"Mirror1\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
         "type": "text"
       }
     ]
@@ -193,7 +193,7 @@ Complete payloads: session.json.
   "result": {
     "content": [
       {
-        "text": "{\n  \"bodies\": [\n    \"Box (2)\"\n  ],\n  \"changed_bodies\": [],\n  \"created_bodies\": [],\n  \"feature\": 3,\n  \"ms\": 0.012978,\n  \"name\": \"Remove1\",\n  \"removed_bodies\": [\n    \"Box\"\n  ],\n  \"warning\": null\n}",
+        "text": "{\n  \"bodies\": [\n    \"Box (2)\"\n  ],\n  \"changed_bodies\": [],\n  \"created_bodies\": [],\n  \"feature\": 3,\n  \"ms\": 0.013789,\n  \"name\": \"Remove1\",\n  \"removed_bodies\": [\n    \"Box\"\n  ],\n  \"warning\": null\n}",
         "type": "text"
       }
     ]
