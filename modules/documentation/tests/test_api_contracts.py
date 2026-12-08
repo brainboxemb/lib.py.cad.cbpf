@@ -31,6 +31,12 @@ def test_real_contracts_and_bindings(step: Path, capsys) -> None:
     operations = load_contract(step)
     parsed = time.perf_counter()
     if step == ROOT and os.environ.get("FORGE_CONTRACT_SCOPE") == "active":
+        # The independent ordered inventory also guards the generated document
+        # after native evidence is collected. Reject a stale expectation here.
+        expected = (
+            step / "tests/integration/fixtures/modeling-operation-ids.txt"
+        ).read_text(encoding="utf-8").splitlines()
+        assert [operation["id"] for operation in operations] == expected
         # A comma in unquoted flow YAML can parse prose as a null mapping key.
         # Apply the regression only to the current source, not historical YAML.
         for operation in operations:
