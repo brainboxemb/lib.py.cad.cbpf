@@ -50,6 +50,7 @@ def automatic_pattern_configuration(
     collect(objects)
     switches: list[SuppressionSwitchIR] = []
     seen: set[int] = set()
+    bound: set[int] = set()
 
     def visit(value: object, parent: object = None) -> None:
         if isinstance(value, SketchIR):
@@ -73,8 +74,9 @@ def automatic_pattern_configuration(
                         "final or pre-fold cut of one linear row."
                     )
                 target = candidates[0]
-                if id(parent) in seen:
+                if id(parent) in bound:
                     return
+                bound.add(id(parent))
                 count = opted[0].count
                 if isinstance(count, ScalarIR):
                     drivers = [
