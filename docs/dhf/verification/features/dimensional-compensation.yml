@@ -29,6 +29,13 @@ verifications:
     method: Lower independent neutral scalar trees with fixed clamp bounds and a separate correction.
     criteria:
       - Exact native expressions retain the nominal, correction and dimensional roles.
+  - id: VER-COMPENSATION-SOURCE
+    title: Compile exact compensation example
+    verifies: [SPEC-COMPENSATION-DEPENDENCIES]
+    owner: integration.source
+    method: Compile the documented source and compare with independent expected IR.
+    criteria:
+      - Exact bounded expression and single original parameter match the authored oracle.
   - id: VER-COMPENSATION-SC-NATIVE
     title: Native saved compensation edits
     verifies: [SPEC-COMPENSATION-DEPENDENCIES, BKS-SC-COMPENSATION]

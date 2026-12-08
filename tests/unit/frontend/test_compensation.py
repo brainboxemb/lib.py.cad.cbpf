@@ -99,7 +99,9 @@ def test_policy_is_immutable_and_zero_is_identity():
     assert c_shrink(nominal, 0) is nominal
 
 
-@pytest.mark.verifies("VER-COMPENSATION-DEPENDENCIES", id="TEST-COMPENSATION-DEPENDENCIES")
+@pytest.mark.verifies(
+    "VER-COMPENSATION-DEPENDENCIES", id="TEST-COMPENSATION-DEPENDENCIES"
+)
 def test_symbolic_policy_and_explicit_scalar_keep_dependencies():
     """Given: One editable nominal and one explicit editable correction.
     When: Use a bounded policy and direct scalar correction in a Box.
