@@ -4,12 +4,14 @@ import hashlib
 import subprocess
 from pathlib import Path
 
+from forge_dev_tools.layout import active_step_name
+
 
 def require_root(root: Path) -> None:
     """Require the active Git checkout and product package root."""
     if Path(_git(root, "rev-parse", "--show-toplevel")).resolve() != root.resolve():
         raise ValueError("Use the active source checkout root")
-    if not (root / "step.txt").is_file() or not (root / "src/cbpf").is_dir():
+    if active_step_name(root) is None or not (root / "src/cbpf").is_dir():
         raise ValueError("Expected the active Forge product root")
 
 

@@ -15,6 +15,8 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 from typing import Any
 
+from forge_dev_tools.layout import step_name
+
 _GUIDE = Path("docs/dhf/architecture/development.md")
 _VALIDATOR = Path("src/cbpf/ir/dimensions.py")
 
@@ -216,7 +218,7 @@ def _run_test(
 
 
 def _retain_manifest(checkout: Path, output: Path, name: str, gates: set[str]) -> None:
-    step = (checkout / "step.txt").read_text().strip()
+    step = step_name(checkout)
     path = checkout / "build" / step / "manifest.json"
     manifest = json.loads(path.read_text())
     if (

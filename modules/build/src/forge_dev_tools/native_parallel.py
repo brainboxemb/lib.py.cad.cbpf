@@ -17,6 +17,7 @@ from typing import Any
 import pytest
 
 from forge_dev_tools.junit_identity import junit_identity
+from forge_dev_tools.layout import active_step_name
 from forge_dev_tools.qualification_scope import load_scope
 from forge_dev_tools.selection import STRATEGIES
 from forge_dev_tools.test_layout import native_roots
@@ -287,7 +288,7 @@ def _plan(output: Path) -> dict[str, Any]:
 
 
 def _weights(step: Path) -> dict[str, float]:
-    root = step if (step / "step.txt").is_file() else step.parent
+    root = step if active_step_name(step) is not None else step.parent
     path = root / "modules/build/native-test-weights.json"
     if not path.is_file():
         path = root / "tools/native-test-weights.json"
