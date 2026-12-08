@@ -113,7 +113,17 @@ def _check(browser, origin: str, url: str, lane: str, output: Path) -> None:
                     "(dark) => document.documentElement.classList.toggle('dark', dark)",
                     theme == "dark",
                 )
-                page.screenshot(path=str(output / f"home-{lane}-{size}-{theme}.png"))
+                if size == "mobile":
+                    menu = navbar.get_by_role("button", name="Menu", exact=True)
+                    expect(menu).to_be_visible()
+                    expect(menu).to_have_css(
+                        "color",
+                        "rgb(230, 238, 249)" if theme == "dark" else "rgb(24, 34, 53)",
+                    )
+                page.screenshot(
+                    path=str(output / f"home-{lane}-{size}-{theme}.png"),
+                    animations="disabled",
+                )
     finally:
         page.close()
 

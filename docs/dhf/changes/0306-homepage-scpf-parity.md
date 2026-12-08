@@ -59,5 +59,25 @@ The two PRs' changed file sets are disjoint. Refresh the work branch against
 that DEV tip, preserving #653 unchanged. Fresh qualification and browser
 checks remain required for the revised candidate.
 
-Status: initial implementation and evidence verified; final revised
-candidate acceptance and governed integration pending.
+## Revised candidate evidence
+
+Head a594ed81 passed Pages 48016814899, primary qualification
+48016814935, all eight independently selected module jobs and History
+48016814845. The Pages owner suite reports 227 passed, 11 skipped.
+Downloaded artifact 16147674864 and visually checked the actual revised
+desktop/mobile hero; all 12 screenshots and the alignment, overflow and
+conditional quick-start link assertions passed. The independent HTML
+artifact 16148577148 confirms the exact main/dev route prefixes and no
+quick-start links for TEST.
+
+Visual review identified an almost invisible mobile hamburger in the
+light screenshot and different navbar typography between themes. Apply
+only landing-scoped consistent font weights/sizes and explicit menu
+color, and verify computed color before screenshots. No new feature or
+CAD change.
+
+DEV moved to 6c91a60ba2427c987c24ddbee93674114a1edaef through #659,
+which changes only its existing Change 0302 Markdown record. Refresh
+against that exact base without overwriting #659. Do not reuse stale
+qualification as a merge gate. Final candidate remains subject to fresh
+primary and Pages checks before governed integration.

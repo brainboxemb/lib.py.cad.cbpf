@@ -328,6 +328,21 @@ main:has(.forge-record) > h1 + div { margin-bottom: 1.25rem !important; }
   color: var(--cad-ink);
   min-width: 0;
 }
+/* Keep the landing navbar typography and menu icon readable in both themes. */
+body:has(.forge-home) .hextra-max-navbar-width > a:first-of-type {
+  font-size: 1.19rem !important;
+  font-weight: 800 !important;
+}
+body:has(.forge-home) .hextra-max-navbar-width > a:not(:first-of-type) {
+  font-size: 1rem !important;
+  font-weight: 600 !important;
+}
+html.dark body:has(.forge-home) .hextra-max-navbar-width > a {
+  color: var(--cad-ink) !important;
+}
+body:has(.forge-home) .hextra-hamburger-menu {
+  color: var(--cad-ink) !important;
+}
 .forge-home-hero {
   margin: 1rem 0 1.25rem;
   padding: 40px 44px;
