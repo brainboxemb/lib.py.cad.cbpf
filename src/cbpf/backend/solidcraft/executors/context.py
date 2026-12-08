@@ -29,6 +29,7 @@ class ExecutionContext:
         self.commands: tuple[Command, ...] = ()
         self.component_feature_names: set[str] | None = None
         self.completed_body_names: set[str] = set()
+        self.removed_body_names: set[str] = set()
         self.parameter_edit_failed = False
         self.plane_owner: int | None = None
         self._planes: dict[tuple[int | None, ConstructionPlaneIR], int] = {}
