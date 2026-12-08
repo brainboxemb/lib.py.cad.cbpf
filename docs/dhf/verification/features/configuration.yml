@@ -220,4 +220,5 @@ verifications:
     criteria:
       - "Front, Rear, Both and None contain 2, 2, 3 and 1 closed bodies with exact independent bounds and volumes."
       - "Physical mass membership and default BOM include only the active bodies."
-      - "Saved row activation persists after reopen; retained empty component records are recorded separately."
+      - "Saved row activation persists after reopen; the same component and occurrence IDs retain only active definition bodies."
+      - "Each STEP export reimports with exactly the active closed geometry."

@@ -346,6 +346,14 @@ def test_native_optional_components(native_case, native_session, native_query):
             observations.append(observed)
             query(backend, "file.export_step", {"path": str(output / f"{row}.step")})
         backend.save(output / "restored.sc")
+    for row, states in rows.items():
+        with native_session(output, command, f"step-{row}.json") as backend:
+            query(
+                backend,
+                "file.insert_step",
+                {"path": str(output / f"{row}.step"), "flatten": True},
+            )
+            _check_optional_geometry(backend, parts, _active_parts(states))
     (output / "optional-rows.json").write_text(json.dumps(observations, indent=2))
 
 
@@ -353,13 +361,42 @@ def _check_optional_row(backend, query, row, states, parts, features, placements
     result = query(backend, "config.activate", {"row": row})
     assert result["active"] == row and result["matches"]
     assert result["errors"] == []
-    active = {"Screen"}
+    active = _active_parts(states)
     for name, suppressed in zip(("FrontPlate", "RearPlate"), states, strict=True):
         info = query(backend, "timeline.inspect", {"feature": features[name]})
+        assert info["id"] == features[name]
         assert info["suppressed"] is suppressed
-        if not suppressed:
-            active.add(name)
 
+    total = _check_optional_geometry(backend, parts, active)
+    mass = query(backend, "assembly.mass_properties", {"every_placement": True})
+    physical = {
+        item["occurrence"]: item["bodies"]
+        for item in mass["occurrences"]
+        if item["bodies"]
+    }
+    assert set(physical) == {placements[name]["occurrence"] for name in active}
+    bom = query(backend, "assembly.bom", {"mass": True})
+    assert {item["definition"]: item["count"] for item in bom["rows"]} == {
+        name: 1 for name in active
+    }
+    assert bom["total_mass_g"] == pytest.approx(total * 7.85 / 1000)
+    components = query(backend, "component.list", {})["components"]
+    for name, part in placements.items():
+        node = next(item for item in components if item["id"] == part["component"])
+        assert node["bodies"] == ([f"{name}Body"] if name in active else [])
+        assert {item["id"] for item in node["occurrences"]} == {part["occurrence"]}
+    return {"row": row, "mass": mass, "bom": bom, "components": components}
+
+
+def _active_parts(states):
+    return {"Screen"} | {
+        name
+        for name, suppressed in zip(("FrontPlate", "RearPlate"), states, strict=True)
+        if not suppressed
+    }
+
+
+def _check_optional_geometry(backend, parts, active):
     expected = sorted(
         ((-40, y - width / 2, -25), (40, y + width / 2, 25), 4000 * width)
         for name, width, y in parts
@@ -373,18 +410,4 @@ def _check_optional_row(backend, query, row, states, parts, features, placements
         assert body.maximum == pytest.approx(high, abs=0.001, rel=0)
         assert body.volume_mm3 == pytest.approx(volume, abs=0.001, rel=0)
 
-    mass = query(backend, "assembly.mass_properties", {"every_placement": True})
-    physical = {
-        item["occurrence"]: item["bodies"]
-        for item in mass["occurrences"]
-        if item["bodies"]
-    }
-    assert set(physical) == {placements[name]["occurrence"] for name in active}
-    bom = query(backend, "assembly.bom", {"mass": True})
-    assert {item["definition"]: item["count"] for item in bom["rows"]} == {
-        name: 1 for name in active
-    }
-    total = sum(volume for _, _, volume in expected)
-    assert bom["total_mass_g"] == pytest.approx(total * 7.85 / 1000)
-    components = query(backend, "component.list", {})["components"]
-    return {"row": row, "mass": mass, "bom": bom, "components": components}
+    return sum(volume for _, _, volume in expected)
