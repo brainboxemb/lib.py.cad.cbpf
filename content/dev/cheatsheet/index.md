@@ -4,11 +4,11 @@ title: "Cheatsheet"
 
 ## Syntax {#modeling-cheatsheet}
 
-Snapshot: **step0129**
+Snapshot: **step0130**
 
-Qualified source: `6d34f389bd88c584d22a1de525b72533b3831adb`
+Qualified source: `e97048af94b6437e0db173be2c4f7f747fea2e09`
 
-Qualification: **passed (adopted)**
+Qualification: **passed**
 
 {{< forge-anchor "forge-api-cheatsheet-marker" "" >}}
 
