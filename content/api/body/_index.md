@@ -5,22 +5,19 @@ title: "Body operations"
 
 ## Reference {#modeling-api}
 
-Snapshot: **step0121**
+Snapshot: **step0125**
 
-Qualified source: `eca2da5086faebd3f673f7f9fa9105c2e9893b32`
+Qualified source: `20b2909086ba56a103bfe82b9af16d69975cf00c`
 
 Qualification: **passed**
 
+{{< forge-anchor "forge-api-reference-marker" "" >}}
+
 ### Body operations
 
-#### configure {#body-configure}
+#### Shape.configure {#body-configure}
 
-One final body, ordered parameter and named Feature columns, rows and independent drives. Numeric cells use declared units; expression text is validated by the native backend. True suppresses a feature. The active row is applied after native geometry is built.
-
-
-```python
-shape.configure(*, active, columns, rows, drives=None)
-```
+**Method** — Attach native editable configurations to a final body.
 
 **Usage**
 
@@ -34,6 +31,12 @@ model = Box(size_mm, 20, 4)
 model.configure(active="Medium", columns=(size_mm,), rows={"Medium": (80,), "Small": (60,)})
 ```
 
+**Syntax**
+
+```python
+shape.configure(*, active, columns, rows, drives=None)
+```
+
 | Parameter | Type | Unit | Default | Description |
 | --- | --- | --- | --- | --- |
 | active | str | — | Required | Default named row.  |
@@ -42,6 +45,10 @@ model.configure(active="Medium", columns=(size_mm,), rows={"Medium": (80,), "Sma
 | drives | dict&#91;str, tuple&#91;Parameter, Cell&#93;&#93; &#124; None | — | None | Independent checkbox overrides.  |
 
 **Returns:** Shape. The same final shape.
+
+**Behavior and limitations**
+
+One final body, ordered parameter and named Feature columns, rows and independent drives. Numeric cells use declared units; expression text is validated by the native backend. True suppresses a feature. The active row is applied after native geometry is built.
 
 **Complete examples**
 
@@ -67,19 +74,14 @@ model.configure(
 | SolidCraft | observed |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ca47a447d0f10618a4de19591e99b7288f379f84/step0121/examples/configured_body/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ca47a447d0f10618a4de19591e99b7288f379f84/step0121/examples/configured_body/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ca47a447d0f10618a4de19591e99b7288f379f84/step0121/examples/configured_body/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ca47a447d0f10618a4de19591e99b7288f379f84/step0121/api-examples/body.configure/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9405f9999509feceacb9153277e20bd75829633/step0125/examples/configured_body/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9405f9999509feceacb9153277e20bd75829633/step0125/examples/configured_body/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9405f9999509feceacb9153277e20bd75829633/step0125/examples/configured_body/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9405f9999509feceacb9153277e20bd75829633/step0125/api-examples/body.configure/1.json)
 
-#### copy {#body-copy}
+#### Shape.copy {#body-copy}
 
-Create an independent copy of the exact source body and retain the source in an active authoring context. The new shape can be moved or cut independently. This is not a linked occurrence. Use explicit model selection to keep only the returned copy. Source must be a current body root in its active owner.
-
-
-```python
-shape.copy(*, name=None)
-```
+**Method** — Create an independent native copy without rebuilding the source.
 
 **Usage**
 
@@ -92,11 +94,21 @@ left = Box(60, 40, 10, name="Left")
 right = left.copy(name="Right").move(x=100)
 ```
 
+**Syntax**
+
+```python
+shape.copy(*, name=None)
+```
+
 | Parameter | Type | Unit | Default | Description |
 | --- | --- | --- | --- | --- |
 | name | str &#124; None | — | None | Optional authored copy name.  |
 
 **Returns:** Shape. A new independent body shape.
+
+**Behavior and limitations**
+
+Create an independent copy of the exact source body and retain the source in an active authoring context. The new shape can be moved or cut independently. This is not a linked occurrence. Use explicit model selection to keep only the returned copy. Source must be a current body root in its active owner.
 
 **Complete examples**
 
@@ -123,20 +135,15 @@ assert right.name == "RightPlate"
 | SolidCraft | observed |
 | Stub | simulated |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ca47a447d0f10618a4de19591e99b7288f379f84/step0121/examples/body_copy/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ca47a447d0f10618a4de19591e99b7288f379f84/step0121/examples/body_copy/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ca47a447d0f10618a4de19591e99b7288f379f84/step0121/examples/body_copy/verification.json)
-- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ca47a447d0f10618a4de19591e99b7288f379f84/step0121/examples/stub_body_copy/execution.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ca47a447d0f10618a4de19591e99b7288f379f84/step0121/api-examples/body.copy/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9405f9999509feceacb9153277e20bd75829633/step0125/examples/body_copy/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9405f9999509feceacb9153277e20bd75829633/step0125/examples/body_copy/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9405f9999509feceacb9153277e20bd75829633/step0125/examples/body_copy/verification.json)
+- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9405f9999509feceacb9153277e20bd75829633/step0125/examples/stub_body_copy/execution.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9405f9999509feceacb9153277e20bd75829633/step0125/api-examples/body.copy/1.json)
 
-#### face {#body-face}
+#### Shape.face {#body-face}
 
-Return a neutral reference to the exact Shape snapshot, not a native face index or a bounds datum. Resolution requires one planar match in the owning component frame. Ambiguous and missing matches fail. Unlike a local TOP datum (body.top), this selector does not choose the highest of multiple parallel faces. Use as Sketch(plane=plate.face(Faces.TOP)) for exact native attachment. After an inward shell, INNER_* identifies the offset of the original source face, OUTER_* its surviving exterior, and RIM_* the opening rim. These require observed exact native lineage; missing or changed lineage fails rather than falling back to an arbitrary parallel face.
-
-
-```python
-shape.face(selector)
-```
+**Method** — Select an actual planar cardinal or shell-relative surface.
 
 **Usage**
 
@@ -149,11 +156,21 @@ plate = Box(60, 40, 10).move(x=20)
 face = plate.face(Faces.TOP)
 ```
 
+**Syntax**
+
+```python
+shape.face(selector)
+```
+
 | Parameter | Type | Unit | Default | Description |
 | --- | --- | --- | --- | --- |
 | selector | [Faces](../geometry/#geometry-faces) | — | Required | Cardinal outward normal or explicit shell-relative lineage.  |
 
 **Returns:** Face. An unresolved native topology reference.
+
+**Behavior and limitations**
+
+Return a neutral reference to the exact Shape snapshot, not a native face index or a bounds datum. Resolution requires one planar match in the owning component frame. Ambiguous and missing matches fail. Unlike a local TOP datum (body.top), this selector does not choose the highest of multiple parallel faces. Use as Sketch(plane=plate.face(Faces.TOP)) for exact native attachment. After an inward shell, INNER_* identifies the offset of the original source face, OUTER_* its surviving exterior, and RIM_* the opening rim. These require observed exact native lineage; missing or changed lineage fails rather than falling back to an arbitrary parallel face.
 
 **Complete examples**
 
@@ -192,21 +209,16 @@ model = plate
 | SolidCraft | not verified |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ca47a447d0f10618a4de19591e99b7288f379f84/step0121/examples/face_through/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ca47a447d0f10618a4de19591e99b7288f379f84/step0121/examples/face_through/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ca47a447d0f10618a4de19591e99b7288f379f84/step0121/examples/face_through/verification.json)
-- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ca47a447d0f10618a4de19591e99b7288f379f84/step0121/examples/stub_face_through/execution.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ca47a447d0f10618a4de19591e99b7288f379f84/step0121/api-examples/body.face/1.json)
-- [Example 2 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ca47a447d0f10618a4de19591e99b7288f379f84/step0121/api-examples/body.face/2.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9405f9999509feceacb9153277e20bd75829633/step0125/examples/face_through/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9405f9999509feceacb9153277e20bd75829633/step0125/examples/face_through/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9405f9999509feceacb9153277e20bd75829633/step0125/examples/face_through/verification.json)
+- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9405f9999509feceacb9153277e20bd75829633/step0125/examples/stub_face_through/execution.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9405f9999509feceacb9153277e20bd75829633/step0125/api-examples/body.face/1.json)
+- [Example 2 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9405f9999509feceacb9153277e20bd75829633/step0125/api-examples/body.face/2.json)
 
-#### feature_suppress_when {#body-feature-suppress-when}
+#### Shape.feature_suppress_when {#body-feature-suppress-when}
 
-Pass the exact previously applied cutter or placed Hole, just as for applied feature patterns. No explicit feature context or name is needed. On an ordinary solid, the cut must be the final direct operation and active in the nominal design. On native sheet metal, an ordinary full-depth XY cut on flat stock may precede folds; declare the switch on the completed sheet, including within a reusable component. Initially absent sheet cuts are recorded suppressed at the requested length. Independent sheet definitions can each declare one automatic switch; linked occurrences share the definition. A fixed numeric or parameter-free length expression for sheet metal selects the native feature's nominal state without adding an editable parameter or a rule. The threshold is in the editable input's declared unit, or canonical millimeters for a fixed length. Derived parameter-dependent expressions are not supported as switch drivers. Below it the cut is suppressed; at or above it the same native cut is restored. Keep pattern counts positive. For editable inputs SolidCraft stores complementary native rules and a nominal row; normal edits rebuild without Python replay. Combined with set, the final edit happens after the rules are installed. Combining automatic switches with manual configurations remains deferred.
-
-
-```python
-shape.feature_suppress_when(source, parameter, *, below)
-```
+**Method** — Automatically suppress an applied cut below an input threshold.
 
 **Usage**
 
@@ -279,6 +291,12 @@ model.feature_suppress_when(tool, length_mm, below=num(TRANSVERSE_END_MM))
 model.set(length_mm=50)
 ```
 
+**Syntax**
+
+```python
+shape.feature_suppress_when(source, parameter, *, below)
+```
+
 | Parameter | Type | Unit | Default | Description |
 | --- | --- | --- | --- | --- |
 | source | Shape &#124; PlacedHole | — | Required | Exact previously applied cutter or placed Hole.  |
@@ -286,6 +304,10 @@ model.set(length_mm=50)
 | below | float | — | Required | Threshold in the editable input's declared unit, or mm for fixed lengths.  |
 
 **Returns:** Shape. The same final body.
+
+**Behavior and limitations**
+
+Pass the exact previously applied cutter or placed Hole, just as for applied feature patterns. No explicit feature context or name is needed. On an ordinary solid, the cut must be the final direct operation and active in the nominal design. On native sheet metal, an ordinary full-depth XY cut on flat stock may precede folds; declare the switch on the completed sheet, including within a reusable component. Initially absent sheet cuts are recorded suppressed at the requested length. Independent sheet definitions can each declare one automatic switch; linked occurrences share the definition. A fixed numeric or parameter-free length expression for sheet metal selects the native feature's nominal state without adding an editable parameter or a rule. The threshold is in the editable input's declared unit, or canonical millimeters for a fixed length. Derived parameter-dependent expressions are not supported as switch drivers. Below it the cut is suppressed; at or above it the same native cut is restored. Keep pattern counts positive. For editable inputs SolidCraft stores complementary native rules and a nominal row; normal edits rebuild without Python replay. Combined with set, the final edit happens after the rules are installed. Combining automatic switches with manual configurations remains deferred.
 
 **Complete examples**
 
@@ -313,19 +335,14 @@ model.set(size_mm=50)
 | SolidCraft | observed |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ca47a447d0f10618a4de19591e99b7288f379f84/step0121/examples/optional_cut_set/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ca47a447d0f10618a4de19591e99b7288f379f84/step0121/examples/optional_cut_set/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ca47a447d0f10618a4de19591e99b7288f379f84/step0121/examples/optional_cut_set/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ca47a447d0f10618a4de19591e99b7288f379f84/step0121/api-examples/body.feature-suppress-when/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9405f9999509feceacb9153277e20bd75829633/step0125/examples/optional_cut_set/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9405f9999509feceacb9153277e20bd75829633/step0125/examples/optional_cut_set/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9405f9999509feceacb9153277e20bd75829633/step0125/examples/optional_cut_set/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9405f9999509feceacb9153277e20bd75829633/step0125/api-examples/body.feature-suppress-when/1.json)
 
-#### name {#body-name}
+#### Shape.name {#body-name}
 
-Read the explicitly authored body name, or None when no name was provided. Native automatically assigned body identities remain backend-owned.
-
-
-```python
-shape.name
-```
+**Property** — Read the authored name without consulting a backend.
 
 **Usage**
 
@@ -338,10 +355,20 @@ plate = Box(60, 40, 10, name="BasePlate")
 assert plate.name == "BasePlate"
 ```
 
+**Syntax**
+
+```python
+shape.name
+```
+
 | Parameter | Type | Unit | Default | Description |
 | --- | --- | --- | --- | --- |
 
 **Returns:** str &#124; None. The authored name, or None.
+
+**Behavior and limitations**
+
+Read the explicitly authored body name, or None when no name was provided. Native automatically assigned body identities remain backend-owned.
 
 **Complete examples**
 
@@ -368,20 +395,15 @@ assert right.name == "RightPlate"
 | SolidCraft | observed |
 | Stub | simulated |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ca47a447d0f10618a4de19591e99b7288f379f84/step0121/examples/body_copy/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ca47a447d0f10618a4de19591e99b7288f379f84/step0121/examples/body_copy/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ca47a447d0f10618a4de19591e99b7288f379f84/step0121/examples/body_copy/verification.json)
-- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ca47a447d0f10618a4de19591e99b7288f379f84/step0121/examples/stub_body_copy/execution.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ca47a447d0f10618a4de19591e99b7288f379f84/step0121/api-examples/body.name/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9405f9999509feceacb9153277e20bd75829633/step0125/examples/body_copy/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9405f9999509feceacb9153277e20bd75829633/step0125/examples/body_copy/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9405f9999509feceacb9153277e20bd75829633/step0125/examples/body_copy/verification.json)
+- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9405f9999509feceacb9153277e20bd75829633/step0125/examples/stub_body_copy/execution.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9405f9999509feceacb9153277e20bd75829633/step0125/api-examples/body.name/1.json)
 
-#### rename {#body-rename}
+#### Shape.rename {#body-rename}
 
-Return a new immutable handle with a different name. Within authoring contexts the new handle replaces the source among final roots. Assign the result when using it in subsequent Python expressions.
-
-
-```python
-shape.rename(name)
-```
+**Method** — Change the authored and native body name.
 
 **Usage**
 
@@ -394,11 +416,21 @@ plate = Box(60, 40, 10)
 plate = plate.rename("BasePlate")
 ```
 
+**Syntax**
+
+```python
+shape.rename(name)
+```
+
 | Parameter | Type | Unit | Default | Description |
 | --- | --- | --- | --- | --- |
 | name | str | — | Required | Nonempty new body name.  |
 
 **Returns:** Shape. A new named shape with unchanged geometry.
+
+**Behavior and limitations**
+
+Return a new immutable handle with a different name. Within authoring contexts the new handle replaces the source among final roots. Assign the result when using it in subsequent Python expressions.
 
 **Complete examples**
 
@@ -425,20 +457,15 @@ assert right.name == "RightPlate"
 | SolidCraft | observed |
 | Stub | simulated |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ca47a447d0f10618a4de19591e99b7288f379f84/step0121/examples/body_copy/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ca47a447d0f10618a4de19591e99b7288f379f84/step0121/examples/body_copy/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ca47a447d0f10618a4de19591e99b7288f379f84/step0121/examples/body_copy/verification.json)
-- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ca47a447d0f10618a4de19591e99b7288f379f84/step0121/examples/stub_body_copy/execution.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ca47a447d0f10618a4de19591e99b7288f379f84/step0121/api-examples/body.rename/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9405f9999509feceacb9153277e20bd75829633/step0125/examples/body_copy/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9405f9999509feceacb9153277e20bd75829633/step0125/examples/body_copy/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9405f9999509feceacb9153277e20bd75829633/step0125/examples/body_copy/verification.json)
+- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9405f9999509feceacb9153277e20bd75829633/step0125/examples/stub_body_copy/execution.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9405f9999509feceacb9153277e20bd75829633/step0125/api-examples/body.rename/1.json)
 
-#### segments {#body-segments}
+#### Shape.segments {#body-segments}
 
-Ordered read-only mapping. Use .names for the immutable name tuple, or &#91;"name"&#93; for a typed reference. These are authored contour references, not live native topology. A removed edge may no longer be selectable.
-
-
-```python
-shape.segments
-```
+**Property** — Read authored named segments without a backend.
 
 **Usage**
 
@@ -453,10 +480,20 @@ reference = body.segments["b"]
 model = body
 ```
 
+**Syntax**
+
+```python
+shape.segments
+```
+
 | Parameter | Type | Unit | Default | Description |
 | --- | --- | --- | --- | --- |
 
 **Returns:** NamedReferences&#91;SegmentReference&#93;. Named read-only collection of authored references.
+
+**Behavior and limitations**
+
+Ordered read-only mapping. Use .names for the immutable name tuple, or &#91;"name"&#93; for a typed reference. These are authored contour references, not live native topology. A removed edge may no longer be selectable.
 
 **Complete examples**
 
@@ -490,20 +527,15 @@ model = sketch
 | SolidCraft | not verified |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ca47a447d0f10618a4de19591e99b7288f379f84/step0121/examples/polygon/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ca47a447d0f10618a4de19591e99b7288f379f84/step0121/examples/polygon/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ca47a447d0f10618a4de19591e99b7288f379f84/step0121/examples/polygon/verification.json)
-- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ca47a447d0f10618a4de19591e99b7288f379f84/step0121/examples/stub_polygon/execution.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ca47a447d0f10618a4de19591e99b7288f379f84/step0121/api-examples/body.segments/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9405f9999509feceacb9153277e20bd75829633/step0125/examples/polygon/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9405f9999509feceacb9153277e20bd75829633/step0125/examples/polygon/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9405f9999509feceacb9153277e20bd75829633/step0125/examples/polygon/verification.json)
+- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9405f9999509feceacb9153277e20bd75829633/step0125/examples/stub_polygon/execution.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9405f9999509feceacb9153277e20bd75829633/step0125/api-examples/body.segments/1.json)
 
-#### set {#body-set}
+#### Shape.set {#body-set}
 
-Apply one final-model batch after geometry has been constructed. Numeric values use declared units; symbolic values retain native dependencies. The source construction values remain intact.
-
-
-```python
-shape.set(**changes)
-```
+**Method** — Change existing parameters after native construction.
 
 **Usage**
 
@@ -517,11 +549,21 @@ model = Box(length_mm, 27, 4)
 model.set(length_mm=50)
 ```
 
+**Syntax**
+
+```python
+shape.set(**changes)
+```
+
 | Parameter | Type | Unit | Default | Description |
 | --- | --- | --- | --- | --- |
 | changes | Scalar | — | Required | Named numeric or symbolic parameter values.  |
 
 **Returns:** Shape. The same completed model.
+
+**Behavior and limitations**
+
+Apply one final-model batch after geometry has been constructed. Numeric values use declared units; symbolic values retain native dependencies. The source construction values remain intact.
 
 **Complete examples**
 
@@ -546,19 +588,14 @@ model.set(length_mm=50, width_mm=30)
 | SolidCraft | observed |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ca47a447d0f10618a4de19591e99b7288f379f84/step0121/examples/model_set_literal/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ca47a447d0f10618a4de19591e99b7288f379f84/step0121/examples/model_set_literal/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ca47a447d0f10618a4de19591e99b7288f379f84/step0121/examples/model_set_literal/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ca47a447d0f10618a4de19591e99b7288f379f84/step0121/api-examples/body.set/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9405f9999509feceacb9153277e20bd75829633/step0125/examples/model_set_literal/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9405f9999509feceacb9153277e20bd75829633/step0125/examples/model_set_literal/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9405f9999509feceacb9153277e20bd75829633/step0125/examples/model_set_literal/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9405f9999509feceacb9153277e20bd75829633/step0125/api-examples/body.set/1.json)
 
-#### vertices {#body-vertices}
+#### Shape.vertices {#body-vertices}
 
-Ordered read-only mapping. Use .names for the immutable name tuple, or &#91;"name"&#93; for a typed reference. These are authored contour references, not live native topology. A removed edge may no longer be selectable.
-
-
-```python
-shape.vertices
-```
+**Property** — Read authored named vertices without a backend.
 
 **Usage**
 
@@ -573,10 +610,20 @@ reference = body.vertices["b"]
 model = body
 ```
 
+**Syntax**
+
+```python
+shape.vertices
+```
+
 | Parameter | Type | Unit | Default | Description |
 | --- | --- | --- | --- | --- |
 
 **Returns:** NamedReferences&#91;VertexReference&#93;. Named read-only collection of authored references.
+
+**Behavior and limitations**
+
+Ordered read-only mapping. Use .names for the immutable name tuple, or &#91;"name"&#93; for a typed reference. These are authored contour references, not live native topology. A removed edge may no longer be selectable.
 
 **Complete examples**
 
@@ -610,20 +657,15 @@ model = sketch
 | SolidCraft | not verified |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ca47a447d0f10618a4de19591e99b7288f379f84/step0121/examples/polygon/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ca47a447d0f10618a4de19591e99b7288f379f84/step0121/examples/polygon/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ca47a447d0f10618a4de19591e99b7288f379f84/step0121/examples/polygon/verification.json)
-- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ca47a447d0f10618a4de19591e99b7288f379f84/step0121/examples/stub_polygon/execution.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ca47a447d0f10618a4de19591e99b7288f379f84/step0121/api-examples/body.vertices/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9405f9999509feceacb9153277e20bd75829633/step0125/examples/polygon/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9405f9999509feceacb9153277e20bd75829633/step0125/examples/polygon/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9405f9999509feceacb9153277e20bd75829633/step0125/examples/polygon/verification.json)
+- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9405f9999509feceacb9153277e20bd75829633/step0125/examples/stub_polygon/execution.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9405f9999509feceacb9153277e20bd75829633/step0125/api-examples/body.vertices/1.json)
 
-#### with_appearance {#body-with-appearance}
+#### Shape.with_appearance {#body-with-appearance}
 
-Apply an opaque RGB hex color without modifying physical material or geometry. Apply after geometry; explicit appearance wins over the material default.
-
-
-```python
-shape.with_appearance(color)
-```
+**Method** — Set an independent final-body display color.
 
 **Usage**
 
@@ -635,11 +677,21 @@ from cbpf import Box
 body = Box(20, 10, 5).with_appearance("#B80D0A")
 ```
 
+**Syntax**
+
+```python
+shape.with_appearance(color)
+```
+
 | Parameter | Type | Unit | Default | Description |
 | --- | --- | --- | --- | --- |
 | color | str | — | Required | Opaque RGB hex color.  |
 
 **Returns:** Shape. A new shape with unchanged geometry.
+
+**Behavior and limitations**
+
+Apply an opaque RGB hex color without modifying physical material or geometry. Apply after geometry; explicit appearance wins over the material default.
 
 **Complete examples**
 
@@ -664,19 +716,14 @@ body = body.with_appearance("#B80D0A")
 | SolidCraft | observed |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ca47a447d0f10618a4de19591e99b7288f379f84/step0121/examples/presentation/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ca47a447d0f10618a4de19591e99b7288f379f84/step0121/examples/presentation/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ca47a447d0f10618a4de19591e99b7288f379f84/step0121/examples/presentation/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ca47a447d0f10618a4de19591e99b7288f379f84/step0121/api-examples/body.with-appearance/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9405f9999509feceacb9153277e20bd75829633/step0125/examples/presentation/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9405f9999509feceacb9153277e20bd75829633/step0125/examples/presentation/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9405f9999509feceacb9153277e20bd75829633/step0125/examples/presentation/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9405f9999509feceacb9153277e20bd75829633/step0125/api-examples/body.with-appearance/1.json)
 
-#### with_material {#body-with-material}
+#### Shape.with_material {#body-with-material}
 
-Define a design-owned material with fixed density and optional default color. Apply after geometry. Explicit body appearance overrides the material color.
-
-
-```python
-shape.with_material(name, *, density_g_cm3, color=None)
-```
+**Method** — Assign a physical material to the final body.
 
 **Usage**
 
@@ -688,6 +735,12 @@ from cbpf import Box
 body = Box(20, 10, 5).with_material("PETG prototype", density_g_cm3=1.27)
 ```
 
+**Syntax**
+
+```python
+shape.with_material(name, *, density_g_cm3, color=None)
+```
+
 | Parameter | Type | Unit | Default | Description |
 | --- | --- | --- | --- | --- |
 | name | str | — | Required | Design-owned material name.  |
@@ -695,6 +748,10 @@ body = Box(20, 10, 5).with_material("PETG prototype", density_g_cm3=1.27)
 | color | str &#124; None | — | None | Optional opaque RGB hex color.  |
 
 **Returns:** Shape. A new shape with unchanged geometry.
+
+**Behavior and limitations**
+
+Define a design-owned material with fixed density and optional default color. Apply after geometry. Explicit body appearance overrides the material color.
 
 **Complete examples**
 
@@ -719,8 +776,8 @@ body = body.with_appearance("#B80D0A")
 | SolidCraft | observed |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ca47a447d0f10618a4de19591e99b7288f379f84/step0121/examples/presentation/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ca47a447d0f10618a4de19591e99b7288f379f84/step0121/examples/presentation/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ca47a447d0f10618a4de19591e99b7288f379f84/step0121/examples/presentation/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ca47a447d0f10618a4de19591e99b7288f379f84/step0121/api-examples/body.with-material/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9405f9999509feceacb9153277e20bd75829633/step0125/examples/presentation/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9405f9999509feceacb9153277e20bd75829633/step0125/examples/presentation/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9405f9999509feceacb9153277e20bd75829633/step0125/examples/presentation/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9405f9999509feceacb9153277e20bd75829633/step0125/api-examples/body.with-material/1.json)
 

@@ -15,7 +15,7 @@ activate it for your shell). Docker and the pinned runtime in
 Install the existing product and tooling distributions in one command:
 
 ```sh
-python -m pip install -e . ./modules/common ./modules/verification ./modules/documentation ./modules/build ./modules/archive ./modules/pages
+python -m pip install -e . ./modules/common ./modules/verification ./modules/documentation ./modules/build
 ```
 
 This is the existing package closure from [modules](../../../modules/README.md)
@@ -70,6 +70,12 @@ installed-package or full primary evidence. Use a branch-local request
 only to select additional layers or targeted model collections; an explicit
 all-layer request deliberately runs every primary model. Full batch native
 runs use the existing parallel workers regardless of failure strategy.
+Independent clean-environment setup, installation and modern tooling checks
+also overlap under either strategy. Fail-fast stops dispatching after an
+observed failure; already dispatched independent commands finish and retain
+their actual results. Continue-on-error runs independent checks and blocks
+unmet dependencies. Native execution still waits for the required source
+checks to pass.
 
 ```sh
 python -m forge_dev_tools --layer static --layer unit --run-strategy fail-fast

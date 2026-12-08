@@ -5,9 +5,9 @@ sidebar:
 excludeSearch: true
 ---
 
-Declare a drawing on a completed final occurrence. Execute geometry first, then explicitly create the sheet using Forge.create_drawings(model).
+Declare a technical drawing of a completed component or selected occurrence.
 
-Snapshot **step0121** · passed
+Snapshot **step0125** · passed
 
 [API reference](../../../api/) · [Expected behavior](#expected-behavior) · [Verification evidence](#verification-evidence)
 
@@ -52,7 +52,7 @@ model.with_drawing(
 )
 ```
 
-[Native model](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ca47a447d0f10618a4de19591e99b7288f379f84/step0121/examples/technical_drawing/model.sc) · [Geometry verification](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ca47a447d0f10618a4de19591e99b7288f379f84/step0121/examples/technical_drawing/verification.json) · [Saved-edit trace](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ca47a447d0f10618a4de19591e99b7288f379f84/step0121/examples/technical_drawing/reopen-session.json) · [Native session trace](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ca47a447d0f10618a4de19591e99b7288f379f84/step0121/examples/technical_drawing/session.json) · [IR](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ca47a447d0f10618a4de19591e99b7288f379f84/step0121/examples/technical_drawing/ir.json) · [Execution evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ca47a447d0f10618a4de19591e99b7288f379f84/step0121/examples/technical_drawing/execution.json)
+[Native model](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9405f9999509feceacb9153277e20bd75829633/step0125/examples/technical_drawing/model.sc) · [Geometry verification](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9405f9999509feceacb9153277e20bd75829633/step0125/examples/technical_drawing/verification.json) · [Saved-edit trace](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9405f9999509feceacb9153277e20bd75829633/step0125/examples/technical_drawing/reopen-session.json) · [Native session trace](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9405f9999509feceacb9153277e20bd75829633/step0125/examples/technical_drawing/session.json) · [IR](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9405f9999509feceacb9153277e20bd75829633/step0125/examples/technical_drawing/ir.json) · [Execution evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9405f9999509feceacb9153277e20bd75829633/step0125/examples/technical_drawing/execution.json)
 
 ## Expected behavior
 
@@ -69,9 +69,9 @@ model.with_drawing(
 
 ## API definition
 
-Snapshot: **step0121**
+Snapshot: **step0125**
 
-Qualified source: `eca2da5086faebd3f673f7f9fa9105c2e9893b32`
+Qualified source: `20b2909086ba56a103bfe82b9af16d69975cf00c`
 
 Qualification: **passed**
 
@@ -86,21 +86,37 @@ Declare a drawing on a completed final occurrence. Execute geometry first, then 
 component.with_drawing(target=None, *, name=None, template='iso-a4-part', sheet_name='Sheet 1', scale=None, gap_mm=20, views=None, properties=None, title_block=None, title_block_style=None, revision=None, notes=None, dimensions=None, tangent_edges=None)
 ```
 
+**Usage**
+
+Build the part first, then declare its sheet and views. This records drawing intent; actual sheet creation and export are separate Forge operations.
+
+```python
+from cbpf import Box, Component, DrawingView
+
+with Component("SamplePlate") as model:
+    Box(80, 50, 8, name="Plate")
+
+model.with_drawing(
+    name="SamplePlate", scale="1:1",
+    views={"front": DrawingView(at=(65, 110))},
+)
+```
+
 | Parameter | Type | Unit | Default | Description |
 | --- | --- | --- | --- | --- |
-| target | Component &#124; Occurrence &#124; None | — | None | Exact final root occurrence.  |
-| name | str &#124; None | — | None | Drawing name.  |
-| template | str | — | iso-a4-part | Drawing template.  |
-| sheet_name | str | — | Sheet 1 | Drawing sheet name.  |
-| scale | str &#124; None | — | None | Paper to model scale.  |
-| gap_mm | float | — | 20 | Drawing gap mm.  |
-| views | dict&#91;str, DrawingView&#93; &#124; None | — | None | Drawing views.  |
-| properties | dict&#91;str, str&#93; &#124; None | — | None | Drawing properties.  |
-| title_block | dict&#91;str, str &#124; None&#93; &#124; None | — | None | Drawing title block.  |
-| title_block_style | str &#124; None | — | None | Drawing title block style.  |
-| revision | DrawingRevision &#124; None | — | None | Drawing revision.  |
-| notes | Iterable&#91;DrawingNote&#93; &#124; None | — | None | Drawing notes.  |
-| dimensions | Iterable&#91;DrawingDimension&#93; &#124; None | — | None | Drawing dimensions.  |
+| target | Component &#124; Occurrence &#124; None | — | None | Exact final root occurrence; omit for a standalone component.  |
+| name | str &#124; None | — | None | Drawing name, used to identify the drawing and derive its artifact filename.  |
+| template | str | — | iso-a4-part | Native sheet template identifier.  |
+| sheet_name | str | — | Sheet 1 | Name of the drawing sheet.  |
+| scale | str &#124; None | — | None | Default paper-to-model scale, for example 1:1.  |
+| gap_mm | float | — | 20 | Gap for automatic view placement, in paper mm (0 to 1000).  |
+| views | dict&#91;str, DrawingView&#93; &#124; None | — | None | Standard view names mapped to DrawingView settings.  |
+| properties | dict&#91;str, str&#93; &#124; None | — | None | Drawing properties, such as project, part_number, revision or author.  |
+| title_block | dict&#91;str, str &#124; None&#93; &#124; None | — | None | Title block cells mapped to text or None.  |
+| title_block_style | str &#124; None | — | None | Native title block style: built-in, compact or None for the template setting.  |
+| revision | DrawingRevision &#124; None | — | None | Optional DrawingRevision value.  |
+| notes | Iterable&#91;DrawingNote&#93; &#124; None | — | None | DrawingNote values to place on the sheet.  |
+| dimensions | Iterable&#91;DrawingDimension&#93; &#124; None | — | None | DrawingDimension values identifying native model measurements.  |
 | tangent_edges | bool &#124; None | — | None | Show or hide tangent edges for the drawing; None preserves the template setting.  |
 
 **Returns:** Component. The Component value.
@@ -156,11 +172,11 @@ model.with_drawing(
 | SolidCraft | not verified |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ca47a447d0f10618a4de19591e99b7288f379f84/step0121/examples/component_context/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ca47a447d0f10618a4de19591e99b7288f379f84/step0121/examples/component_context/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ca47a447d0f10618a4de19591e99b7288f379f84/step0121/examples/component_context/verification.json)
-- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ca47a447d0f10618a4de19591e99b7288f379f84/step0121/examples/stub_component_context/execution.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ca47a447d0f10618a4de19591e99b7288f379f84/step0121/api-examples/components.with-drawing/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9405f9999509feceacb9153277e20bd75829633/step0125/examples/component_context/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9405f9999509feceacb9153277e20bd75829633/step0125/examples/component_context/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9405f9999509feceacb9153277e20bd75829633/step0125/examples/component_context/verification.json)
+- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9405f9999509feceacb9153277e20bd75829633/step0125/examples/stub_component_context/execution.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9405f9999509feceacb9153277e20bd75829633/step0125/api-examples/components.with-drawing/1.json)
 
 #### DrawingView {#components-drawing-view}
 
@@ -171,11 +187,24 @@ Construct an immutable drawing view presentation value.
 DrawingView(at=None, scale=None, visual_style=None, tangent_edges=None)
 ```
 
+**Usage**
+
+Set the front view at a paper coordinate and make the isometric view shaded. Pass the values through Component.with_drawing(views=...).
+
+```python
+from cbpf import DrawingView
+
+views = {
+    "front": DrawingView(at=(65, 110)),
+    "iso": DrawingView(at=(220, 150), visual_style="shaded"),
+}
+```
+
 | Parameter | Type | Unit | Default | Description |
 | --- | --- | --- | --- | --- |
-| at | XY &#124; None | — | None | Paper coordinate in millimeters.  |
-| scale | str &#124; None | — | None | Paper to model scale.  |
-| visual_style | str &#124; None | — | None | Drawing visual style.  |
+| at | XY &#124; None | — | None | View position as paper XY coordinates in mm; None leaves automatic placement.  |
+| scale | str &#124; None | — | None | Paper-to-model scale, for example 1:1; None inherits the drawing setting.  |
+| visual_style | str &#124; None | — | None | Use shaded for an explicit shaded view; None retains the inherited style.  |
 | tangent_edges | bool &#124; None | — | None | Show or hide tangent edges for this view; None preserves inherited settings.  |
 
 **Returns:** DrawingView. The DrawingView value.
@@ -231,10 +260,10 @@ model.with_drawing(
 | SolidCraft | not verified |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ca47a447d0f10618a4de19591e99b7288f379f84/step0121/examples/technical_drawing/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ca47a447d0f10618a4de19591e99b7288f379f84/step0121/examples/technical_drawing/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ca47a447d0f10618a4de19591e99b7288f379f84/step0121/examples/technical_drawing/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ca47a447d0f10618a4de19591e99b7288f379f84/step0121/api-examples/components.drawing-view/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9405f9999509feceacb9153277e20bd75829633/step0125/examples/technical_drawing/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9405f9999509feceacb9153277e20bd75829633/step0125/examples/technical_drawing/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9405f9999509feceacb9153277e20bd75829633/step0125/examples/technical_drawing/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9405f9999509feceacb9153277e20bd75829633/step0125/api-examples/components.drawing-view/1.json)
 
 #### DrawingNote {#components-drawing-note}
 
@@ -245,12 +274,22 @@ Construct an immutable drawing note presentation value.
 DrawingNote(content, at, cap_mm=3.5, align='left')
 ```
 
+**Usage**
+
+Create a note at a paper coordinate, then pass it to Component.with_drawing(notes=...).
+
+```python
+from cbpf import DrawingNote
+
+note = DrawingNote("All dimensions in mm", (20, 25))
+```
+
 | Parameter | Type | Unit | Default | Description |
 | --- | --- | --- | --- | --- |
-| content | str | — | Required | Drawing content.  |
-| at | XY | — | Required | Paper coordinate in millimeters.  |
-| cap_mm | float | — | 3.5 | Drawing cap mm.  |
-| align | str | — | left | Drawing align.  |
+| content | str | — | Required | Text to display on the sheet.  |
+| at | XY | — | Required | Note position as paper XY coordinates in mm.  |
+| cap_mm | float | — | 3.5 | Height of capital letters on paper in mm, from 0.5 to 100.  |
+| align | str | — | left | Text alignment relative to at: left, centre or right.  |
 
 **Returns:** DrawingNote. The DrawingNote value.
 
@@ -305,10 +344,10 @@ model.with_drawing(
 | SolidCraft | not verified |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ca47a447d0f10618a4de19591e99b7288f379f84/step0121/examples/technical_drawing/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ca47a447d0f10618a4de19591e99b7288f379f84/step0121/examples/technical_drawing/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ca47a447d0f10618a4de19591e99b7288f379f84/step0121/examples/technical_drawing/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ca47a447d0f10618a4de19591e99b7288f379f84/step0121/api-examples/components.drawing-note/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9405f9999509feceacb9153277e20bd75829633/step0125/examples/technical_drawing/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9405f9999509feceacb9153277e20bd75829633/step0125/examples/technical_drawing/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9405f9999509feceacb9153277e20bd75829633/step0125/examples/technical_drawing/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9405f9999509feceacb9153277e20bd75829633/step0125/api-examples/components.drawing-note/1.json)
 
 #### DrawingRevision {#components-drawing-revision}
 
@@ -319,14 +358,24 @@ Construct an immutable drawing revision presentation value.
 DrawingRevision(revision=None, description=None, designer=None, checker=None, date=None, hidden=False)
 ```
 
+**Usage**
+
+Set revision A and hide the revision row on the sheet, as in the technical drawing example. Pass the value through Component.with_drawing(revision=...).
+
+```python
+from cbpf import DrawingRevision
+
+revision = DrawingRevision(revision="A", hidden=True)
+```
+
 | Parameter | Type | Unit | Default | Description |
 | --- | --- | --- | --- | --- |
-| revision | str &#124; None | — | None | Drawing revision.  |
-| description | str &#124; None | — | None | Drawing description.  |
-| designer | str &#124; None | — | None | Drawing designer.  |
-| checker | str &#124; None | — | None | Drawing checker.  |
-| date | str &#124; None | — | None | Drawing date.  |
-| hidden | bool | — | False | Drawing hidden.  |
+| revision | str &#124; None | — | None | Revision identifier, for example A.  |
+| description | str &#124; None | — | None | Revision description.  |
+| designer | str &#124; None | — | None | Designer name.  |
+| checker | str &#124; None | — | None | Checker name.  |
+| date | str &#124; None | — | None | Revision date text.  |
+| hidden | bool | — | False | Hide this revision row on the sheet when True.  |
 
 **Returns:** DrawingRevision. The DrawingRevision value.
 
@@ -381,10 +430,10 @@ model.with_drawing(
 | SolidCraft | not verified |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ca47a447d0f10618a4de19591e99b7288f379f84/step0121/examples/technical_drawing/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ca47a447d0f10618a4de19591e99b7288f379f84/step0121/examples/technical_drawing/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ca47a447d0f10618a4de19591e99b7288f379f84/step0121/examples/technical_drawing/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ca47a447d0f10618a4de19591e99b7288f379f84/step0121/api-examples/components.drawing-revision/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9405f9999509feceacb9153277e20bd75829633/step0125/examples/technical_drawing/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9405f9999509feceacb9153277e20bd75829633/step0125/examples/technical_drawing/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9405f9999509feceacb9153277e20bd75829633/step0125/examples/technical_drawing/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9405f9999509feceacb9153277e20bd75829633/step0125/api-examples/components.drawing-revision/1.json)
 
 #### DrawingDimension {#components-drawing-dimension}
 
@@ -395,19 +444,32 @@ Construct an immutable drawing dimension presentation value.
 DrawingDimension(view, kind, a=None, b=None, edge=None, direction='aligned', diameter=None, offset_mm=10, override_text=None, decimals=2, line_through_mm=None)
 ```
 
+**Usage**
+
+For an 80 mm wide centered plate, select its two parallel side faces. Pass the value through Component.with_drawing(dimensions=...). The faces, linear and radial factories below are shorter ways to express a particular kind.
+
+```python
+from cbpf import DrawingDimension
+
+width = DrawingDimension(
+    "front", "faces", (-40, 0, 0), (40, 0, 0),
+    direction="horizontal",
+)
+```
+
 | Parameter | Type | Unit | Default | Description |
 | --- | --- | --- | --- | --- |
-| view | str | — | Required | Drawing view.  |
-| kind | str | — | Required | Drawing kind.  |
-| a | XYZ &#124; None | — | None | First model-space pick.  |
-| b | XYZ &#124; None | — | None | Second model-space pick.  |
-| edge | XYZ &#124; None | — | None | Circular model-space edge pick.  |
-| direction | str | — | aligned | Dimension orientation.  |
-| diameter | bool &#124; None | — | None | Drawing diameter.  |
-| offset_mm | float | — | 10 | Drawing offset mm.  |
-| override_text | str &#124; None | — | None | Drawing override text.  |
-| decimals | int | — | 2 | Drawing decimals.  |
-| line_through_mm | XY &#124; None | — | None | Drawing line through mm.  |
+| view | str | — | Required | Standard drawing view: front, top, right or iso.  |
+| kind | str | — | Required | Dimension kind: linear, faces or radial. Linear/faces require a and b; radial requires edge.  |
+| a | XYZ &#124; None | — | None | First model-space XYZ pick for a linear or face dimension.  |
+| b | XYZ &#124; None | — | None | Second model-space XYZ pick for a linear or face dimension.  |
+| edge | XYZ &#124; None | — | None | Model-space XYZ pick on a circular edge for a radial dimension.  |
+| direction | str | — | aligned | Dimension orientation: aligned, horizontal or vertical (linear and face dimensions).  |
+| diameter | bool &#124; None | — | None | For a radial dimension: request diameter (True), radius (False), or leave the native choice (None).  |
+| offset_mm | float | — | 10 | Signed distance of the dimension line from what it measures, in paper mm. Ignored when line_through_mm is supplied.  |
+| override_text | str &#124; None | — | None | Optional displayed text instead of the measured number; the native measurement is still evaluated.  |
+| decimals | int | — | 2 | Number of decimal places, 0 to 6.  |
+| line_through_mm | XY &#124; None | — | None | Paper XY coordinate in mm through which the dimension line or leader passes; takes precedence over offset_mm.  |
 
 **Returns:** DrawingDimension. The DrawingDimension value.
 
@@ -462,10 +524,10 @@ model.with_drawing(
 | SolidCraft | not verified |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ca47a447d0f10618a4de19591e99b7288f379f84/step0121/examples/technical_drawing/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ca47a447d0f10618a4de19591e99b7288f379f84/step0121/examples/technical_drawing/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ca47a447d0f10618a4de19591e99b7288f379f84/step0121/examples/technical_drawing/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ca47a447d0f10618a4de19591e99b7288f379f84/step0121/api-examples/components.drawing-dimension/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9405f9999509feceacb9153277e20bd75829633/step0125/examples/technical_drawing/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9405f9999509feceacb9153277e20bd75829633/step0125/examples/technical_drawing/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9405f9999509feceacb9153277e20bd75829633/step0125/examples/technical_drawing/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9405f9999509feceacb9153277e20bd75829633/step0125/api-examples/components.drawing-dimension/1.json)
 
 #### linear {#components-drawing-linear}
 
@@ -476,16 +538,29 @@ Declare a native associative linear dimension from model-space picks.
 DrawingDimension.linear(view, a, b, *, direction='aligned', offset_mm=10, override_text=None, decimals=2, line_through_mm=None)
 ```
 
+**Usage**
+
+For a centered 80 × 50 × 8 mm plate, pick the two corners of its top front edge. The picks are model coordinates, not paper coordinates.
+
+```python
+from cbpf import DrawingDimension
+
+width = DrawingDimension.linear(
+    "top", (-40, -25, 4), (40, -25, 4),
+    direction="horizontal",
+)
+```
+
 | Parameter | Type | Unit | Default | Description |
 | --- | --- | --- | --- | --- |
-| view | str | — | Required | Drawing view.  |
-| a | XYZ | — | Required | First model-space pick.  |
-| b | XYZ | — | Required | Second model-space pick.  |
-| direction | str | — | aligned | Dimension orientation.  |
-| offset_mm | float | — | 10 | Drawing offset mm.  |
-| override_text | str &#124; None | — | None | Drawing override text.  |
-| decimals | int | — | 2 | Drawing decimals.  |
-| line_through_mm | XY &#124; None | — | None | Drawing line through mm.  |
+| view | str | — | Required | Standard drawing view: front, top, right or iso.  |
+| a | XYZ | — | Required | First model-space XYZ point.  |
+| b | XYZ | — | Required | Second model-space XYZ point.  |
+| direction | str | — | aligned | Dimension orientation: aligned, horizontal or vertical.  |
+| offset_mm | float | — | 10 | Signed distance of the dimension line from what it measures, in paper mm. Ignored when line_through_mm is supplied.  |
+| override_text | str &#124; None | — | None | Optional displayed text instead of the measured number; the native measurement is still evaluated.  |
+| decimals | int | — | 2 | Number of decimal places, 0 to 6.  |
+| line_through_mm | XY &#124; None | — | None | Paper XY coordinate in mm through which the dimension line or leader passes; takes precedence over offset_mm.  |
 
 **Returns:** DrawingDimension. The DrawingDimension value.
 
@@ -540,10 +615,10 @@ model.with_drawing(
 | SolidCraft | not verified |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ca47a447d0f10618a4de19591e99b7288f379f84/step0121/examples/technical_drawing/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ca47a447d0f10618a4de19591e99b7288f379f84/step0121/examples/technical_drawing/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ca47a447d0f10618a4de19591e99b7288f379f84/step0121/examples/technical_drawing/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ca47a447d0f10618a4de19591e99b7288f379f84/step0121/api-examples/components.drawing-linear/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9405f9999509feceacb9153277e20bd75829633/step0125/examples/technical_drawing/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9405f9999509feceacb9153277e20bd75829633/step0125/examples/technical_drawing/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9405f9999509feceacb9153277e20bd75829633/step0125/examples/technical_drawing/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9405f9999509feceacb9153277e20bd75829633/step0125/api-examples/components.drawing-linear/1.json)
 
 #### faces {#components-drawing-faces}
 
@@ -554,16 +629,29 @@ Declare a native associative faces dimension from model-space picks.
 DrawingDimension.faces(view, a, b, *, direction='aligned', offset_mm=10, override_text=None, decimals=2, line_through_mm=None)
 ```
 
+**Usage**
+
+Measure the width between the side faces of a centered 80 mm wide plate in the front view.
+
+```python
+from cbpf import DrawingDimension
+
+width = DrawingDimension.faces(
+    "front", (-40, 0, 0), (40, 0, 0),
+    direction="horizontal",
+)
+```
+
 | Parameter | Type | Unit | Default | Description |
 | --- | --- | --- | --- | --- |
-| view | str | — | Required | Drawing view.  |
-| a | XYZ | — | Required | First model-space pick.  |
-| b | XYZ | — | Required | Second model-space pick.  |
-| direction | str | — | aligned | Dimension orientation.  |
-| offset_mm | float | — | 10 | Drawing offset mm.  |
-| override_text | str &#124; None | — | None | Drawing override text.  |
-| decimals | int | — | 2 | Drawing decimals.  |
-| line_through_mm | XY &#124; None | — | None | Drawing line through mm.  |
+| view | str | — | Required | Standard drawing view: front, top, right or iso.  |
+| a | XYZ | — | Required | Model-space XYZ point on the first planar face.  |
+| b | XYZ | — | Required | Model-space XYZ point on the second parallel planar face.  |
+| direction | str | — | aligned | Dimension orientation: aligned, horizontal or vertical.  |
+| offset_mm | float | — | 10 | Signed distance of the dimension line from what it measures, in paper mm. Ignored when line_through_mm is supplied.  |
+| override_text | str &#124; None | — | None | Optional displayed text instead of the measured number; the native measurement is still evaluated.  |
+| decimals | int | — | 2 | Number of decimal places, 0 to 6.  |
+| line_through_mm | XY &#124; None | — | None | Paper XY coordinate in mm through which the dimension line or leader passes; takes precedence over offset_mm.  |
 
 **Returns:** DrawingDimension. The DrawingDimension value.
 
@@ -618,10 +706,10 @@ model.with_drawing(
 | SolidCraft | not verified |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ca47a447d0f10618a4de19591e99b7288f379f84/step0121/examples/technical_drawing/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ca47a447d0f10618a4de19591e99b7288f379f84/step0121/examples/technical_drawing/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ca47a447d0f10618a4de19591e99b7288f379f84/step0121/examples/technical_drawing/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ca47a447d0f10618a4de19591e99b7288f379f84/step0121/api-examples/components.drawing-faces/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9405f9999509feceacb9153277e20bd75829633/step0125/examples/technical_drawing/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9405f9999509feceacb9153277e20bd75829633/step0125/examples/technical_drawing/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9405f9999509feceacb9153277e20bd75829633/step0125/examples/technical_drawing/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9405f9999509feceacb9153277e20bd75829633/step0125/api-examples/components.drawing-faces/1.json)
 
 #### radial {#components-drawing-radial}
 
@@ -632,15 +720,28 @@ Declare a native associative radial dimension from model-space picks.
 DrawingDimension.radial(view, edge, *, diameter=None, offset_mm=10, override_text=None, decimals=2, line_through_mm=None)
 ```
 
+**Usage**
+
+For a centered 10 mm bore in an 8 mm thick plate, pick a point on the top circular edge. The top view must see the edge face-on.
+
+```python
+from cbpf import DrawingDimension
+
+bore = DrawingDimension.radial(
+    "top", (3, 4, 4), diameter=True,
+    line_through_mm=(115, 165),
+)
+```
+
 | Parameter | Type | Unit | Default | Description |
 | --- | --- | --- | --- | --- |
-| view | str | — | Required | Drawing view.  |
-| edge | XYZ | — | Required | Circular model-space edge pick.  |
-| diameter | bool &#124; None | — | None | Drawing diameter.  |
-| offset_mm | float | — | 10 | Drawing offset mm.  |
-| override_text | str &#124; None | — | None | Drawing override text.  |
-| decimals | int | — | 2 | Drawing decimals.  |
-| line_through_mm | XY &#124; None | — | None | Drawing line through mm.  |
+| view | str | — | Required | Standard drawing view: front, top, right or iso.  |
+| edge | XYZ | — | Required | Model-space XYZ point on a circular edge seen face-on in the selected view.  |
+| diameter | bool &#124; None | — | None | For a radial dimension: request diameter (True), radius (False), or leave the native choice (None).  |
+| offset_mm | float | — | 10 | Signed distance of the dimension line from what it measures, in paper mm. Ignored when line_through_mm is supplied.  |
+| override_text | str &#124; None | — | None | Optional displayed text instead of the measured number; the native measurement is still evaluated.  |
+| decimals | int | — | 2 | Number of decimal places, 0 to 6.  |
+| line_through_mm | XY &#124; None | — | None | Paper XY coordinate in mm through which the dimension line or leader passes; takes precedence over offset_mm.  |
 
 **Returns:** DrawingDimension. The DrawingDimension value.
 
@@ -695,10 +796,10 @@ model.with_drawing(
 | SolidCraft | not verified |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ca47a447d0f10618a4de19591e99b7288f379f84/step0121/examples/technical_drawing/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ca47a447d0f10618a4de19591e99b7288f379f84/step0121/examples/technical_drawing/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ca47a447d0f10618a4de19591e99b7288f379f84/step0121/examples/technical_drawing/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ca47a447d0f10618a4de19591e99b7288f379f84/step0121/api-examples/components.drawing-radial/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9405f9999509feceacb9153277e20bd75829633/step0125/examples/technical_drawing/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9405f9999509feceacb9153277e20bd75829633/step0125/examples/technical_drawing/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9405f9999509feceacb9153277e20bd75829633/step0125/examples/technical_drawing/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9405f9999509feceacb9153277e20bd75829633/step0125/api-examples/components.drawing-radial/1.json)
 
 
 {{< /forge-details >}}
@@ -723,9 +824,9 @@ Realizes: [`SPEC-DRAWING-ASSOCIATIVE`](#spec-drawing-associative), [`SPEC-DRAWIN
 
 **4 verification obligations** · 4 functional specifications · 2 backend specifications
 
-Snapshot: **step0121** · Qualification: **passed**
+Snapshot: **step0125** · Qualification: **passed**
 
-Qualified source: `eca2da5086faebd3f673f7f9fa9105c2e9893b32`
+Qualified source: `20b2909086ba56a103bfe82b9af16d69975cf00c`
 
 Expand a check to see its acceptance criteria, test implementation and observed cases. A declared test is not evidence that it passed or that its assertions are sufficient.
 
@@ -747,11 +848,11 @@ Verifies: [`SPEC-DRAWING-FINAL-TARGET`](#spec-drawing-final-target)
 
 Owner: integration.source
 
-Test: **[TEST-DRAWING-SOURCE-TARGET](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/eca2da5086faebd3f673f7f9fa9105c2e9893b32/tests/integration/source/test_drawing_source.py#L19)**
+Test: **[TEST-DRAWING-SOURCE-TARGET](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/20b2909086ba56a103bfe82b9af16d69975cf00c/tests/integration/source/test_drawing_source.py#L19)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/integration/source/test_drawing_source.py::test_final_drawing_declaration | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ca47a447d0f10618a4de19591e99b7288f379f84/step0121/tests/integration.xml) |
+| tests/integration/source/test_drawing_source.py::test_final_drawing_declaration | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9405f9999509feceacb9153277e20bd75829633/step0125/tests/integration.xml) |
 
 {{< /forge-record >}}
 
@@ -773,11 +874,11 @@ Verifies: [`BKS-SC-DRAWING-OCCURRENCE`](#bks-sc-drawing-occurrence), [`SPEC-DRAW
 
 Owner: integration.backend.solidcraft
 
-Test: **[TEST-DRAWING-SC-EXPORT](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/eca2da5086faebd3f673f7f9fa9105c2e9893b32/tests/integration/backend/solidcraft/test_adapter_drawing.py#L21)**
+Test: **[TEST-DRAWING-SC-EXPORT](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/20b2909086ba56a103bfe82b9af16d69975cf00c/tests/integration/backend/solidcraft/test_adapter_drawing.py#L21)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/integration/backend/solidcraft/test_adapter_drawing.py::test_native_drawing_and_export | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ca47a447d0f10618a4de19591e99b7288f379f84/step0121/native-workers/worker-2/tests/backend.xml) |
+| tests/integration/backend/solidcraft/test_adapter_drawing.py::test_native_drawing_and_export | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9405f9999509feceacb9153277e20bd75829633/step0125/native-workers/worker-2/tests/backend.xml) |
 
 {{< /forge-record >}}
 
@@ -795,11 +896,11 @@ Verifies: [`BKS-SC-DRAWING-DIMENSIONS`](#bks-sc-drawing-dimensions)
 
 Owner: integration.forge
 
-Test: **[TEST-DRAWING-SC-SAVED-DIMENSION](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/eca2da5086faebd3f673f7f9fa9105c2e9893b32/tests/integration/forge/test_drawing_native.py#L13)**
+Test: **[TEST-DRAWING-SC-SAVED-DIMENSION](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/20b2909086ba56a103bfe82b9af16d69975cf00c/tests/integration/forge/test_drawing_native.py#L13)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/integration/forge/test_drawing_native.py::test_public_drawing_saved_dimension | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ca47a447d0f10618a4de19591e99b7288f379f84/step0121/native-workers/worker-2/tests/backend.xml) |
+| tests/integration/forge/test_drawing_native.py::test_public_drawing_saved_dimension | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9405f9999509feceacb9153277e20bd75829633/step0125/native-workers/worker-2/tests/backend.xml) |
 
 {{< /forge-record >}}
 
@@ -819,11 +920,11 @@ Verifies: [`SPEC-DRAWING-TANGENT-EDGES`](#spec-drawing-tangent-edges)
 
 Owner: integration.forge
 
-Test: **[TEST-DRAWING-SC-TANGENT-EDGES](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/eca2da5086faebd3f673f7f9fa9105c2e9893b32/tests/integration/forge/test_drawing_native.py#L68)**
+Test: **[TEST-DRAWING-SC-TANGENT-EDGES](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/20b2909086ba56a103bfe82b9af16d69975cf00c/tests/integration/forge/test_drawing_native.py#L68)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/integration/forge/test_drawing_native.py::test_public_drawing_tangent_edges | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ca47a447d0f10618a4de19591e99b7288f379f84/step0121/native-workers/worker-2/tests/backend.xml) |
+| tests/integration/forge/test_drawing_native.py::test_public_drawing_tangent_edges | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9405f9999509feceacb9153277e20bd75829633/step0125/native-workers/worker-2/tests/backend.xml) |
 
 {{< /forge-record >}}
 
