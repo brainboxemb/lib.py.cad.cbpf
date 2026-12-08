@@ -52,10 +52,10 @@ Inspect live GitHub issues, PRs and accepted evidence before acting.
 | S121 | Fixed scalar expressions in automatic sheet switches (#620) | Accepted #633 at 378aacfe; permanent 47877954744 and exact archive 84e95338 verified. [Review](../dhf/history/reviews/step0121-fixed-sheet-driver-expressions.md). Actual Simple MFT consumer acceptance remains open. |
 | S122 | Semantic sheet-metal edge selection (#595) | Accepted #635 at 5964128d; permanent 47904612416 passed, exact snapshot ec5d60a1 verified. [Review](../dhf/history/reviews/step0122-semantic-sheet-edge-selection.md). Catalog bracket acceptance separate. |
 | S123 | Native exploded views and bounded verification-cost pilot (#604) | Accepted #644 at 7811650f; permanent 47926198546 passed, exact snapshot 2d4c1da4 verified. [Review](../dhf/history/reviews/step0123-native-exploded-views.md). Actual Simple MFT presentation/interference acceptance independent. |
-| S124 | Native backend simplification and topology inspection reuse (#647) | Approved 2026-12-08; Change 0298. No public API change. |
+| S124 | Native backend simplification and topology inspection reuse (#647); integrate #649 | Accepted #648 at be7e40e2; permanent 48008933132 passed, exact snapshot 31622656 verified. [Review](../dhf/history/reviews/step0124-native-backend-simplification.md). No public API change. |
+| S125 | Stabilization, public API readability and release readiness (#654) | Active candidate on recovered DEV 1d2dcf5a (#668); Changes 0315/0304. Reapply #657/#660/#665, preserve independent CI/homepage work, unchanged public behavior. Exact full primary qualification, permanent DEV evidence, immutable archive, review and MAIN promotion pending. |
 | Deferred | Associative in-plane plastic feature placement (#210) | Maintainer decision 15:34 UTC: extra capability, not missing production parity; no reserved step. |
 | Later | Sheet-metal manufacturing/export and unfold/refold (#413) | Existing verification evidence retained; new public API deferred for separate review. |
-| Later | Stabilization and release qualification | Recheck production parity after Assembly and sheet metal; stable public contract |
 | Later joint phase | Native rigid/as-built/revolute relationships (#412) | Separate delivery after static assemblies; exact milestone position remains for review. |
 | Later | Remaining requirements | See open issues |
 

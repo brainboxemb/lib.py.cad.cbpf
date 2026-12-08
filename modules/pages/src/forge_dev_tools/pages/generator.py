@@ -10,6 +10,9 @@ from urllib.parse import quote
 from forge_dev_tools.archive import PARKED_STEPS
 from forge_dev_tools.modeling_render import (
     operation_anchor,
+    operation_kind,
+    operation_label,
+    operation_sections,
     render_cheatsheet,
     render_geometry,
     render_reference,
@@ -92,7 +95,7 @@ class SiteGenerator:
         build = build or self._source.revision("refs/remotes/origin/build/test")
         evidence = set(self._source.files(build)) if build else set()
         lines = [
-            "# Shared PR preview",
+            "{{< forge-home-info >}}",
             "",
             "Claim this single slot using the pr-output label on an open PR.",
             "",
@@ -135,6 +138,8 @@ class SiteGenerator:
                         "",
                         "Candidate evidence only; not a qualified main/dev release.",
                         "",
+                        "{{< /forge-home-info >}}",
+                        "",
                         "| Step | Qualification | Passed | Failed/errors | Skipped |",
                         "| --- | --- | ---: | ---: | ---: |",
                     ]
@@ -158,9 +163,17 @@ class SiteGenerator:
                     )
                     lines.append(f"| [{step}](steps/{step}/) | {result} |")
             else:
-                lines.append("No current candidate evidence is published.")
+                lines.extend(
+                    [
+                        "No current candidate evidence is published.",
+                        "",
+                        "{{< /forge-home-info >}}",
+                    ]
+                )
         else:
-            lines.append("No PR output has been published.")
+            lines.extend(
+                ["No PR output has been published.", "", "{{< /forge-home-info >}}"]
+            )
         _page(folder / "_index.md", "PR preview", "\n".join(lines))
         _page(
             folder / "steps/_index.md", "PR steps", "Candidate qualification evidence."
@@ -192,9 +205,8 @@ class SiteGenerator:
             step_ids.add(active)
             step_ids.update(self._archive_index(head, source_files))
         steps = sorted(step_ids)
-        lines = [
-            "Modeling documentation for the published qualification of this lane.",
-            "",
+        lines: list[str] = []
+        information = [
             f"Lane: **{'Stable' if lane == 'main' else 'Development'}**",
             "",
             f"Source revision: `{head or 'Unavailable'}`",
@@ -206,9 +218,11 @@ class SiteGenerator:
             "",
         ]
         if steps:
-            lines.extend([f"Latest source step: **{steps[-1]}**", ""])
+            information.extend([f"Latest source step: **{steps[-1]}**", ""])
         if not build:
-            lines.extend(["**No qualified build is published for this lane yet.**", ""])
+            information.extend(
+                ["**No qualified build is published for this lane yet.**", ""]
+            )
         latest = None
         if build:
             for step in reversed(steps):
@@ -226,14 +240,15 @@ class SiteGenerator:
                     latest = step
                     break
         if latest and build:
-            lines[2:2] = [
-                f"Latest published qualification: **[{latest}](history/{latest}/)**",
-                "",
-                "[Development history](history/)",
-                "",
-                f"Qualified source: `{_cell(manifest.get('source_sha', 'Unavailable'))}`",
-                "",
-            ]
+            information.extend(
+                [
+                    f"Latest published qualification: **[{latest}](history/{latest}/)**",
+                    "",
+                    f"Qualified source: `{_cell(manifest.get('source_sha', 'Unavailable'))}`",
+                    "",
+                ]
+            )
+            lines.extend(["[Development history](history/)", ""])
             data = self._modeling_data(
                 build, latest, evidence, head=head, catalog=data_root is not None
             )
@@ -250,7 +265,7 @@ class SiteGenerator:
                 revision = data.get("source_sha", "")
                 guide_source = self._source.revision(revision) if revision else None
                 has_guide = self._authoring_page(folder, latest, guide_source)
-                lines[2:2] = _reader_routes(
+                lines[0:0] = _reader_routes(
                     walkthroughs=walkthroughs,
                     authoring=has_guide,
                     specifications=bool(data.get("specifications")),
@@ -308,18 +323,32 @@ class SiteGenerator:
                             build, "agent/evidence/index.json"
                         )
             write_developer_data(data_root, lane, developer, head=head, build=build)
-            lines[2:2] = [
+            lines[0:0] = [
                 "[Developer workflow](developer/) — change, review and debug the library.",
                 "",
             ]
         if latest is None:
+            if build:
+                information.extend(
+                    ["**No passed qualification is available for this lane.**", ""]
+                )
             lines.extend(["[Development history](history/)", ""])
         if include_history:
             self._history_lane(
                 lane, history, steps, head, build, source_files, evidence
             )
         else:
-            lines[0:0] = ["**History is published independently.**", ""]
+            information.extend(["History is published independently.", ""])
+        # Navigation is the reader's first task; publication facts follow it.
+        route_end = "{{< /forge-routes >}}"
+        position = lines.index(route_end) + 2 if route_end in lines else len(lines)
+        lines[position:position] = [
+            "{{< forge-home-info >}}",
+            "",
+            *information,
+            "{{< /forge-home-info >}}",
+            "",
+        ]
         lines.extend(["", "## Project documentation", ""])
         if head:
             for name in ("requirements", "architecture", "design-impact", "plan"):
@@ -1160,6 +1189,12 @@ def _modeling_pages(
     else:
         reference = render_reference(data, geometry_path="geometry/")
     navigation = "\n".join(["## Categories", "", *links, ""])
+    if compact_reference:
+        reader_routes = {key: titles[key] for key in categories if "/" not in key}
+        reader_routes.update({slug: title for slug, (title, _) in overviews.items()})
+        if geometry:
+            reader_routes["geometry"] = "Geometry"
+        navigation = _api_task_navigation(reader_routes)
     _page(folder / "api/_index.md", "API Reference", navigation + "\n" + reference)
     legacy_features = []
     if compact_reference:
@@ -1187,9 +1222,18 @@ def _modeling_pages(
                     include_geometry=False,
                     section_heading=section_heading,
                     example_links=example_links,
+                    reader=compact_reference,
                 ),
             ]
         )
+        if compact_reference:
+            shared = {"primitives3d": "shape", "primitives2d": "shape2d"}.get(key)
+            if shared and shared in overviews:
+                title = overviews[shared][0]
+                body = (
+                    f"Create geometry here. For methods on existing objects, "
+                    f"see [{title} operations](../{shared}/).\n\n" + body
+                )
         if key == "primitives2d" and any(
             op["id"] == "primitives2d.move" for op in data["operations"]
         ):
@@ -1216,25 +1260,83 @@ def _modeling_pages(
     return walkthroughs
 
 
+def _api_task_navigation(routes: dict[str, str]) -> str:
+    """Group existing category routes by the reader's modeling task."""
+    groups = (
+        (
+            "Create geometry",
+            "Start with a constructor or factory, or draw a profile in a sketch.",
+            ("primitives", "primitives2d", "primitives3d", "sketch"),
+        ),
+        (
+            "Work with existing geometry",
+            "Use methods on a Shape or Shape2D to position, modify or repeat it. "
+            "Use operators to combine solid shapes.",
+            ("shape", "shape2d", "transformations", "features", "booleans", "body"),
+        ),
+        (
+            "Model specialized parts",
+            "Use material-specific modeling operations.",
+            ("sheet-metal", "plastic"),
+        ),
+        (
+            "Assemble and present",
+            "Keep component placement, native joints and presentation distinct.",
+            ("components",),
+        ),
+        (
+            "Define parameters and references",
+            "Use dimensions, math, anchors, axes and other supporting values.",
+            ("parameters", "cadmath", "geometry"),
+        ),
+    )
+    remaining = dict(routes)
+    lines = [
+        "Choose what you want to do. Method names include the receiver type, "
+        "such as Shape.on. A method is not another kind of primitive.",
+        "",
+        "## Categories",
+        "",
+    ]
+    for title, description, keys in groups:
+        links = [
+            f"- [{_cell(remaining.pop(key))}]({key}/)"
+            for key in keys
+            if key in remaining
+        ]
+        if links:
+            lines.extend([f"### {title}", "", description, "", *links, ""])
+    if remaining:
+        lines.extend(["### Other categories", ""])
+        lines.extend(f"- [{_cell(title)}]({key}/)" for key, title in remaining.items())
+        lines.append("")
+    return "\n".join(lines)
+
+
 def _compact_api_index(data: dict[str, Any], destinations: dict[str, str]) -> str:
     """Retain old root fragments as direct links, without duplicating details."""
     lines = [
         render_reference(
             {**data, "operations": []},
             include_geometry=False,
-            section_heading="Operations {#modeling-api}",
+            section_heading="Complete operation index {#modeling-api}",
         ),
+        "",
+        "Use this index for exact operations. Constructors and functions are "
+        "standalone calls; methods and properties belong to their receiver.",
         "",
     ]
     current = None
-    for op in data["operations"]:
-        category = " / ".join(item["title"] for item in op["categories"])
+    for category, op in operation_sections(data["operations"], reader=True):
         if category != current:
             lines.extend(["", f"### {_cell(category)}", ""])
             current = category
         anchor = operation_anchor(op["id"])
         marker = f'{{{{< forge-anchor "{anchor}" "" >}}}}'
-        lines.append(f"- {marker} [{_cell(op['name'])}]({destinations[op['id']]})")
+        label = _cell(operation_label(op))
+        kind = operation_kind(op)
+        suffix = f" — {kind}" if kind else ""
+        lines.append(f"- {marker} [{label}]({destinations[op['id']]}){suffix}")
     if geometry := data.get("geometry_types"):
         lines.extend(["", "### Geometry", ""])
         for entry in geometry:
