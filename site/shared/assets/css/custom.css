@@ -447,3 +447,42 @@ body:has(.forge-home) .hextra-hamburger-menu {
   .forge-home-hero { margin-top: .5rem; padding: 1.5rem 1.2rem; }
   .forge-home-info { padding: .75rem .85rem; }
 }
+
+
+/* Current API reader: keep semantic table markup but use readable stacked
+ * rows when the desktop columns no longer fit. Historical pages have no
+ * reader marker and retain their existing layout.
+ */
+@media (max-width: 680px) {
+  .content:has(#forge-api-reference-marker) table:has(th:nth-child(5)),
+  .content:has(#forge-api-cheatsheet-marker) table:has(th:nth-child(4)) {
+    display: block; width: 100%; max-width: 100%; overflow: visible;
+  }
+  .content:has(#forge-api-reference-marker) table:has(th:nth-child(5)) thead,
+  .content:has(#forge-api-cheatsheet-marker) table:has(th:nth-child(4)) thead {
+    position: absolute; width: 1px; height: 1px; overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .content:has(#forge-api-reference-marker) table:has(th:nth-child(5)) :is(tbody, tr, td),
+  .content:has(#forge-api-cheatsheet-marker) table:has(th:nth-child(4)) :is(tbody, tr, td) {
+    display: block; width: 100%; box-sizing: border-box;
+  }
+  .content:has(#forge-api-reference-marker) table:has(th:nth-child(5)) tbody tr,
+  .content:has(#forge-api-cheatsheet-marker) table:has(th:nth-child(4)) tbody tr {
+    margin: .55rem 0; padding: .6rem .75rem; background: var(--cad-card);
+    border: 1px solid var(--cad-line); border-radius: 8px;
+  }
+  .content:has(#forge-api-reference-marker) table:has(th:nth-child(5)) td,
+  .content:has(#forge-api-cheatsheet-marker) table:has(th:nth-child(4)) td {
+    border: 0; padding: .15rem 0; overflow-wrap: break-word;
+  }
+  .content:has(#forge-api-reference-marker) table:has(th:nth-child(5)) td:first-child,
+  .content:has(#forge-api-cheatsheet-marker) table:has(th:nth-child(4)) td:first-child {
+    font-weight: 650;
+  }
+  .content:has(#forge-api-reference-marker) table:has(th:nth-child(5)) td:nth-child(2)::before { content: "Type: "; }
+  .content:has(#forge-api-reference-marker) table:has(th:nth-child(5)) td:nth-child(3)::before { content: "Unit: "; }
+  .content:has(#forge-api-reference-marker) table:has(th:nth-child(5)) td:nth-child(4)::before { content: "Default: "; }
+  .content:has(#forge-api-cheatsheet-marker) table:has(th:nth-child(4)) td:nth-child(2) { color: var(--cad-muted); font-size: .82rem; }
+  .content:has(#forge-api-cheatsheet-marker) table:has(th:nth-child(4)) code { white-space: normal; }
+}
