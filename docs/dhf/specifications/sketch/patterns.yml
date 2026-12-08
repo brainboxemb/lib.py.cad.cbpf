@@ -18,3 +18,14 @@ specifications:
   - id: SPEC-SKPAT-SAVED
     refines: [REQ-013, REQ-014]
     statement: Supported native patterns and mirrors retain associative geometry across save, reopen and parameter edits. A chained operation binds initial observed curve identities, not an automatically growing set.
+  - id: SPEC-SKPAT-AUTO-SUPPRESSION
+    refines: [REQ-013, REQ-014, REQ-017]
+    statement: >-
+      A linear pattern with explicit auto_suppress=True still requires a valid
+      positive original-inclusive initial count. For a final ordinary cut or
+      eligible pre-fold sheet cut whose extrusion consumes only that original
+      and its row, a later count of zero suppresses the applied cut and a
+      positive count restores it. Separate mandatory cuts remain active.
+      Do not require another public statement or count parameter. Reject mixed
+      sketches, chains, explicit selected profiles and unsupported dependencies.
+      Fixed positive counts need no switch. Invalid nonzero counts remain errors.

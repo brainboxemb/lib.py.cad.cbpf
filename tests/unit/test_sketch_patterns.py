@@ -2,7 +2,17 @@
 
 import pytest
 
-from cbpf import Axis, Circle2D, ForgeError, Parameter, Sketch, Vector, cadmath
+from cbpf import (
+    Axis,
+    Box,
+    Circle2D,
+    Faces,
+    ForgeError,
+    Parameter,
+    Sketch,
+    Vector,
+    cadmath,
+)
 from cbpf.backend.solidcraft.translators.sketch import SketchTranslator
 from cbpf.backend.solidcraft.translators.sketch_pattern import translate_pattern
 from cbpf.ir.model import ModelIR
@@ -213,3 +223,71 @@ def test_old_public_alignment_is_rejected(old):
         with Sketch() as sketch:
             seed = Circle2D(d=4)
             sketch.linear_pattern(seed, count=4, spacing=10, alignment=old)
+
+
+@pytest.mark.verifies("VER-SKPAT-AUTO-IR", id="TEST-SKPAT-AUTO-IR")
+def test_automatic_pattern_binds_exclusive_cut():
+    """Given: One opted-in row with an inline length-driven count.
+    When: Resolve the final applied cut and lower the pattern.
+    Then: Keep the exact expression and driver and derive one switch.
+    """
+    length = Parameter("length_mm", 250)
+    count = cadmath.max(0, cadmath.floor((length - 91.7) / 100) + 1)
+    plate = Box(80, length, 4)
+    with Sketch("Optional", plane=plate.face(Faces.TOP)) as sketch:
+        seed = Circle2D(d=4)
+        sketch.linear_pattern(seed, count=count, spacing=100, auto_suppress=True)
+    shape = plate - sketch.extrude(through_all=True)
+    model = ModelIR((shape.to_ir(),))
+    assert model.configuration is not None
+    (switch,) = model.configuration.switches
+    assert switch.feature is shape.to_ir()
+    assert switch.parameter is length.ir
+    assert switch.count_expression is count.ir
+    assert not switch.initially_suppressed
+    assert [p.name for p in model.parameters] == ["length_mm"]
+    pattern = sketch.to_ir().patterns[0]
+    assert pattern.to_dict()["auto_suppress"] is True
+    command = translate_pattern(pattern).bind_source([["seed"]], [])
+    native_count = command.to_dict()["params"]["count"]
+    assert isinstance(native_count, str) and native_count.startswith("if(")
+    assert native_count.count("length_mm") == 2
+
+
+@pytest.mark.verifies("VER-SKPAT-AUTO-INVALID", id="TEST-SKPAT-AUTO-INVALID")
+@pytest.mark.parametrize("count", [0, -1, 0.5, 2.5, 501])
+def test_automatic_pattern_rejects_invalid_initial_count(count):
+    """Given: An invalid nominal count.
+    When: Construct an opted-in row.
+    Then: Reject it before execution.
+    """
+    with pytest.raises(ForgeError):
+        with Sketch() as sketch:
+            seed = Circle2D(d=4)
+            sketch.linear_pattern(seed, count=count, spacing=20, auto_suppress=True)
+
+
+@pytest.mark.verifies("VER-SKPAT-AUTO-INVALID", id="TEST-SKPAT-AUTO-CONTEXT")
+@pytest.mark.parametrize("kind", ["mixed", "selection", "unapplied", "join"])
+def test_automatic_pattern_rejects_unsupported_context(kind):
+    """Given: An opted-in row without exclusive cut ownership.
+    When: Resolve the final model.
+    Then: Reject the unsupported use before execution.
+    """
+    count = Parameter("count_count", 2)
+    plate = Box(80, 80, 4)
+    with Sketch() as sketch:
+        seed = Circle2D(d=4)
+        sketch.linear_pattern(seed, count=count, spacing=10, auto_suppress=True)
+        if kind == "mixed":
+            Circle2D(d=4).move(x=-20)
+    tool = sketch.extrude(4, profiles=[(0, 0)] if kind == "selection" else None)
+    root = (
+        tool
+        if kind == "unapplied"
+        else plate + tool
+        if kind == "join"
+        else plate - tool
+    )
+    with pytest.raises(ForgeError, match="exclusive"):
+        ModelIR((root.to_ir(),))
