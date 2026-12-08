@@ -212,14 +212,12 @@ verifications:
       - The same two child occurrence IDs persist, the native table matches every requested row, and Front is restored.
       - Save the native document, row previews and measured geometry evidence.
 
-  - id: VER-CONFIG-SC-PATTERN-PLACEMENT
-    title: Characterize saved component-pattern suppression
-    verifies: [BKS-SC-CONFIG-TABLE]
+  - id: VER-CONFIG-SC-OPTIONAL-COMPONENTS
+    title: Configure two independently created plate components
+    verifies: [BKS-SC-CONFIG-TABLE, BKS-SC-CONFIG-SUPPRESSION]
     owner: integration.backend.solidcraft
-    method: Activate Front and Both rows for a plate seed and its pattern-owned rear copy, including save and reopen of Front.
+    method: Suppress each component's named Box feature using four saved rows and reopen the saved design.
     criteria:
-      - "Exactly two or three closed physical bodies match independent bounds and volume; the front seed remains in both rows."
-      - "The same pattern feature and rear occurrence identity return after restoration."
-      - "Physical mass membership and BOM quantities agree with the active placements."
-      - "STEP exports of both rows reimport as the exact active closed geometry."
-      - "The result characterizes the two supported states only; independent seed suppression is not asserted."
+      - "Front, Rear, Both and None contain 2, 2, 3 and 1 closed bodies with exact independent bounds and volumes."
+      - "Physical mass membership and default BOM include only the active bodies."
+      - "Saved row activation persists after reopen; retained empty component records are recorded separately."
