@@ -1,0 +1,364 @@
+{
+  "execution_id": "688f65b2-30d6-49dd-b96c-6083922f0420",
+  "backend": "solidcraft",
+  "created_bodies": [
+    "Left",
+    "RightPlate"
+  ],
+  "simulated": true,
+  "created_sketches": [],
+  "created_features": [
+    73
+  ],
+  "created_components": [],
+  "created_occurrences": [],
+  "placements": [],
+  "status": "passed",
+  "connector": "stub",
+  "trace": [
+    {
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "initialize",
+        "params": {
+          "protocolVersion": "2025-06-18",
+          "capabilities": {},
+          "clientInfo": {
+            "name": "forge-dev",
+            "version": "0.1.0"
+          }
+        }
+      }
+    },
+    {
+      "response": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "result": {
+          "protocolVersion": "2025-06-18"
+        }
+      }
+    },
+    {
+      "request": {
+        "jsonrpc": "2.0",
+        "method": "notifications/initialized"
+      }
+    },
+    {
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 2,
+        "method": "tools/call",
+        "params": {
+          "name": "execute",
+          "arguments": {
+            "command": "solid.box",
+            "params": {
+              "length": 60.0,
+              "width": 40.0,
+              "height": 10.0,
+              "operation": "new",
+              "corner": [
+                -30.0,
+                -20.0,
+                -5.0
+              ],
+              "body_name": "Left"
+            }
+          }
+        }
+      }
+    },
+    {
+      "response": {
+        "jsonrpc": "2.0",
+        "id": 2,
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"created_bodies\":[\"Left\"],\"changed_bodies\":[],\"removed_bodies\":[],\"bodies\":[\"Left\"]}"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 3,
+        "method": "tools/call",
+        "params": {
+          "name": "execute",
+          "arguments": {
+            "command": "solid.cylinder",
+            "params": {
+              "diameter": 8.0,
+              "height": 20.0,
+              "base": [
+                15.0,
+                8.0,
+                -10.0
+              ],
+              "axis": "Z",
+              "operation": "cut",
+              "targets": [
+                "Left"
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "response": {
+        "jsonrpc": "2.0",
+        "id": 3,
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"created_bodies\":[],\"changed_bodies\":[\"Left\"],\"removed_bodies\":[],\"bodies\":[\"Left\"]}"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 4,
+        "method": "tools/call",
+        "params": {
+          "name": "execute",
+          "arguments": {
+            "command": "solid.move",
+            "params": {
+              "bodies": [
+                "Left"
+              ],
+              "copy": true,
+              "translate": [
+                0,
+                0,
+                0
+              ],
+              "body_name": "Right"
+            }
+          }
+        }
+      }
+    },
+    {
+      "response": {
+        "jsonrpc": "2.0",
+        "id": 4,
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"created_bodies\":[\"Right\"],\"changed_bodies\":[],\"removed_bodies\":[],\"bodies\":[\"Left\",\"Right\"],\"feature\":73}"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 5,
+        "method": "tools/call",
+        "params": {
+          "name": "execute",
+          "arguments": {
+            "command": "body.rename",
+            "params": {
+              "body": "Right",
+              "name": "RightPlate"
+            }
+          }
+        }
+      }
+    },
+    {
+      "response": {
+        "jsonrpc": "2.0",
+        "id": 5,
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"body\":\"Right\",\"name\":\"RightPlate\"}"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 6,
+        "method": "tools/call",
+        "params": {
+          "name": "execute",
+          "arguments": {
+            "command": "solid.move",
+            "params": {
+              "bodies": [
+                "RightPlate"
+              ],
+              "translate": [
+                100.0,
+                0.0,
+                0.0
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "response": {
+        "jsonrpc": "2.0",
+        "id": 6,
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"created_bodies\":[],\"changed_bodies\":[\"RightPlate\"],\"removed_bodies\":[],\"bodies\":[\"Left\",\"RightPlate\"]}"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 7,
+        "method": "tools/call",
+        "params": {
+          "name": "execute",
+          "arguments": {
+            "command": "solid.cylinder",
+            "params": {
+              "diameter": 4.0,
+              "height": 20.0,
+              "base": [
+                85.0,
+                -8.0,
+                -10.0
+              ],
+              "axis": "Z",
+              "operation": "cut",
+              "targets": [
+                "RightPlate"
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "response": {
+        "jsonrpc": "2.0",
+        "id": 7,
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"created_bodies\":[],\"changed_bodies\":[\"RightPlate\"],\"removed_bodies\":[],\"bodies\":[\"Left\",\"RightPlate\"]}"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "translated_commands": [
+    {
+      "command": "solid.box",
+      "params": {
+        "length": 60.0,
+        "width": 40.0,
+        "height": 10.0,
+        "operation": "new",
+        "corner": [
+          -30.0,
+          -20.0,
+          -5.0
+        ],
+        "body_name": "Left"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": 8.0,
+        "height": 20.0,
+        "base": [
+          15.0,
+          8.0,
+          -10.0
+        ],
+        "axis": "Z",
+        "operation": "cut",
+        "targets": [
+          "Left"
+        ]
+      }
+    },
+    {
+      "command": "solid.move",
+      "params": {
+        "bodies": [
+          "Left"
+        ],
+        "copy": true,
+        "translate": [
+          0,
+          0,
+          0
+        ],
+        "body_name": "Right"
+      }
+    },
+    {
+      "command": "body.rename",
+      "params": {
+        "body": "Right",
+        "name": "RightPlate"
+      }
+    },
+    {
+      "command": "solid.move",
+      "params": {
+        "bodies": [
+          "RightPlate"
+        ],
+        "translate": [
+          100.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": 4.0,
+        "height": 20.0,
+        "base": [
+          85.0,
+          -8.0,
+          -10.0
+        ],
+        "axis": "Z",
+        "operation": "cut",
+        "targets": [
+          "RightPlate"
+        ]
+      }
+    }
+  ]
+}
