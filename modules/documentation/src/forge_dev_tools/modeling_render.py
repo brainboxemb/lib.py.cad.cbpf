@@ -232,7 +232,7 @@ def operation_sections(
     categories: dict[str, list[dict[str, Any]]] = {}
     for category, op in entries:
         categories.setdefault(category, []).append(op)
-    result = []
+    result: list[tuple[str, dict[str, Any]]] = []
     standalone_forms = {"constructor", "function", "decorator"}
     for category, members in categories.items():
         standalone = [op for op in members if op.get("form") in standalone_forms]
