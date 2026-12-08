@@ -196,7 +196,12 @@ def _reset_for_probe(backend, query):
     assert not any(
         roots[0][key]
         for key in (
-            "bodies", "features", "sketches", "construction", "occurrences", "children"
+            "bodies",
+            "features",
+            "sketches",
+            "construction",
+            "occurrences",
+            "children",
         )
     )
 
