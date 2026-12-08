@@ -185,8 +185,15 @@ def test_ordinary_integration_preserves_accepted_step(checkout):
     prepare(accepted)
     evidence = publish(repo, "dev", accepted, accept_step=True)
     snapshot = _git(
-        seed, "commit-tree", f"{accepted}^{{tree}}",
-        "-p", previous, "-p", accepted, "-m", "Archive step0002",
+        seed,
+        "commit-tree",
+        f"{accepted}^{{tree}}",
+        "-p",
+        previous,
+        "-p",
+        accepted,
+        "-m",
+        "Archive step0002",
     )
     _git(seed, "tag", "snapshot/step0002", snapshot)
     _git(seed, "push", "origin", "refs/tags/snapshot/step0002")
@@ -204,7 +211,10 @@ def test_ordinary_integration_preserves_accepted_step(checkout):
         source = _git(repo, "rev-parse", "HEAD")
         prepare(source)
         result = publish(repo, "dev", source, accept_step=False)
-        assert _git(origin, "show", f"{result}:step0002/manifest.json") == original_manifest
+        assert (
+            _git(origin, "show", f"{result}:step0002/manifest.json")
+            == original_manifest
+        )
         current = json.loads(
             _git(origin, "show", f"{result}:current/step0002/manifest.json")
         )
