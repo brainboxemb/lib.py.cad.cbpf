@@ -1,0 +1,58 @@
+# Change 0304 — API reader hierarchy and comprehensibility
+
+Refs #654 (maintainer-approved 2026-12-08), #562 (engineering writing),
+documentation architecture. Baseline S124, DEV 6f4e72cf63fd227087a2be6ff56c1777c420b137.
+S124 accepted geometry and 165 canonical operation IDs remain unchanged.
+
+## Problem and design
+
+A constructor or factory creates a model value; a method acts on a
+receiver. The current reader already has Shape and Shape2D overview
+pages, but the index, category pages and cheatsheet present bare names.
+For instance Box, on and attach are not interchangeable operations.
+The detailed reference starts with lengthy contract prose rather than
+purpose and usage. The authoring guide incorrectly describes pre-S97
+component placement. Improve the existing reader, not the API or data
+schema. Use the existing implementation owner metadata and operation
+form; do not infer receiver type from the return type or a variable
+name. Distinguish functions, constructors, methods, properties and
+operators. Keep canonical category routes and all operation anchors.
+
+## Ordered implementation
+
+1. Correct the current model authoring guide with a short create/position/
+   combine example and explicit Shape vs Component/Occurrence placement,
+   including native revolute attach and its limits.
+2. In current compact Pages only, label operation methods with their
+   public receiver type(s) from existing implementation metadata; retain
+   names for standalone creators and distinguish kind. Provide shared
+   Shape/Shape2D overview links from primitive category pages. Keep
+   old snapshots' non-compact rendering unchanged. Lead current detail
+   with summary and usage, then signature, parameters, return semantics
+   and full contract, examples and evidence. Preserve the complete text.
+3. Add source-only reader regression with actual current contracts and
+   independently specified Box/Shape.on/Component.on/Occurrence.on/
+   attach expectations. Check links/anchors, original descriptions and
+   usage order, unchanged input data and historical rendering. Check
+   all 165 IDs and existing tests, not just the pilot.
+4. Use existing documentation and Pages owner CI, including source-only
+   candidate rendering and link audits. Inspect rendered desktop/mobile
+   reference and cheatsheet before final acceptance; a Markdown or
+   template inspection alone does not establish visual quality. Extend
+   task-based grouping only after the pilot; no new renderer or registry.
+5. Reconcile current guide and stable entry points, remaining consumer
+   issues and release readiness within #654. Do not advance step.txt or
+   republish S124 for reader-only maintenance. If a change touches
+   executable contracts or product behavior, coordinate next milestone
+   and full qualification per development policy.
+
+## Scope and dependencies
+
+No public signature, export, example fixture, verification ID, native
+geometry, runtime, requirement or architecture change. Existing Markdown
+renderer remains the single reference renderer for this bounded pilot;
+native Hugo guide navigation remains authoritative. No new dependency,
+test job or duplicate contract. Parallel #622/#374 infrastructure and
+catalog remediation remain independently owned.
+
+Status: approved objective, implementation and verification pending.
