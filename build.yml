@@ -1,7 +1,5 @@
 schema: 1
-branch: issue/374-composite-reference-ownership
+branch: issue/700-step0130-component-placement
 steps: [step0130]
 layers: [static, unit, docs, integration, backend]
-run_strategy: fail-fast
-model_collections: [composite-reference]
-risk_reason: "T09 composite reference path and fixture migration; all four primary cases and full Ready scope retained."
+run_strategy: continue-on-error
