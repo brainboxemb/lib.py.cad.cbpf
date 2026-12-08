@@ -48,3 +48,35 @@ First bounded candidate:
 
 No new framework, artifact policy switch, new public API or permanent
 workflow. Broader no-reopen inventory is a subsequent source-led review.
+
+## Full candidate evidence
+
+Draft #664, head `77ed5e26d1c183540b5485279e4521b7febc3b3a`,
+tested merge `5b548a454c09b0abbd3b1fa9e9b6473082844ac5`,
+[run 48025613549](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/48025613549),
+artifact 16151724654. Full primary fail-fast passed; 156.3 s runner,
+97.0 s native, four workers and 821 real CLI sessions.
+
+Independent ZIP comparison with accepted S124 artifact 16144579513:
+
+- Exact JUnit product node IDs and outcomes: 1599 unit, 149 integration,
+  525 native, 6 static, 1 active API and 1 docs unchanged. Tooling 304 to
+  310 is the already accepted #653 policy correction; shared outcomes match.
+- Exact 305 TEST IDs, 700 VER/case/status/native/trace-path mappings, runtime
+  digest and all 165 modeling operations' support and evidence links unchanged.
+  Every modeling evidence path resolves inside both artifacts.
+- Native wire request inventory 9141 to 9088. Exactly 53 save calls removed
+  (583 to 530 canonical saves); **all other command counts identical**.
+  All 274 observed canonical doc.open requests and 273 distinct paths
+  unchanged. 48 shared example copies and five terminal edited copies removed.
+- Exactly 53 fewer .sc files (635 to 582), 2,264,838 uncompressed bytes
+  removed. single_box, initial shell and parameter-edit model.sc files
+  retained; no reopened file missing. New current downloads absent by design.
+- Cross-host S124 permanent 150.4 s native vs candidate 97.0 s is NOT a causal
+  performance comparison. No 120-second full qualification claim. Need
+  same-host comparison or direct per-call timings to quantify the savings.
+- Pages current generator is conditional on actual retained artifacts; full
+  docs gate passed. No current site publication/link-audit execution yet.
+
+Restore inherited build.yml before integration. Keep candidate unmerged
+until the compatible step boundary; do not rewrite S124 archive.
