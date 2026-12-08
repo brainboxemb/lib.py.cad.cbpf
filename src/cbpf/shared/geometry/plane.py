@@ -2,10 +2,22 @@
 
 from __future__ import annotations
 
+import math
 from dataclasses import dataclass
 from enum import Enum
+from typing import Protocol, runtime_checkable
 
+from cbpf.shared.diagnostics import ForgeError
 from cbpf.shared.geometry.frame import Frame
+
+
+@runtime_checkable
+class _ScalarExpression(Protocol):
+    @property
+    def ir(self) -> object: ...
+
+
+PlaneArgument = float | _ScalarExpression
 
 
 class Plane(str, Enum):
@@ -15,12 +27,14 @@ class Plane(str, Enum):
     XZ = "XZ"
     YZ = "YZ"
 
-    def move(self, x: object = 0, y: object = 0, z: object = 0) -> ConstructionPlane:
+    def move(
+        self, x: PlaneArgument = 0, y: PlaneArgument = 0, z: PlaneArgument = 0
+    ) -> ConstructionPlane:
         """Return a plane translated along owner-local XYZ axes in mm."""
         return ConstructionPlane(self).move(x, y, z)
 
     def rotate(
-        self, x: object = 0, y: object = 0, z: object = 0
+        self, x: PlaneArgument = 0, y: PlaneArgument = 0, z: PlaneArgument = 0
     ) -> ConstructionPlane:
         """Return a plane rotated in degrees about its own origin."""
         return ConstructionPlane(self).rotate(x, y, z)
@@ -31,18 +45,45 @@ class ConstructionPlane:
     """Immutable authoring value; scalar inputs are normalized by the frontend."""
 
     base: Plane
-    moves: tuple[tuple[object, object, object], ...] = ()
-    rotations: tuple[tuple[object, object, object], ...] = ()
+    moves: tuple[tuple[PlaneArgument, PlaneArgument, PlaneArgument], ...] = ()
+    rotations: tuple[tuple[PlaneArgument, PlaneArgument, PlaneArgument], ...] = ()
 
-    def move(self, x: object = 0, y: object = 0, z: object = 0) -> ConstructionPlane:
+    def __post_init__(self) -> None:
+        """Reject invalid literals and mutable or malformed coordinate groups."""
+        if not isinstance(self.base, Plane):
+            raise _invalid_plane()
+        for groups in (self.moves, self.rotations):
+            if not isinstance(groups, tuple):
+                raise _invalid_plane()
+            for values in groups:
+                if not isinstance(values, tuple) or len(values) != 3:
+                    raise _invalid_plane()
+                for value in values:
+                    if isinstance(value, (int, float)):
+                        if isinstance(value, bool) or not math.isfinite(value):
+                            raise _invalid_plane()
+                    elif not isinstance(value, _ScalarExpression):
+                        raise _invalid_plane()
+
+    def move(
+        self, x: PlaneArgument = 0, y: PlaneArgument = 0, z: PlaneArgument = 0
+    ) -> ConstructionPlane:
         """Translate along owner-local axes without rotating the basis."""
         return ConstructionPlane(self.base, (*self.moves, (x, y, z)), self.rotations)
 
     def rotate(
-        self, x: object = 0, y: object = 0, z: object = 0
+        self, x: PlaneArgument = 0, y: PlaneArgument = 0, z: PlaneArgument = 0
     ) -> ConstructionPlane:
         """Apply X, then Y, then Z about the current plane origin."""
         return ConstructionPlane(self.base, self.moves, (*self.rotations, (x, y, z)))
+
+
+def _invalid_plane() -> ForgeError:
+    return ForgeError(
+        "INVALID_PLANE",
+        "Expected finite numeric or symbolic plane coordinates.",
+        "model_definition",
+    )
 
 
 def standard_frame(plane: Plane) -> Frame:

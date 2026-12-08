@@ -5,7 +5,6 @@ from dataclasses import dataclass, field
 from cbpf.ir.coordinates import (
     ScalarValue,
     ScalarXYZ,
-    add_xyz,
     rotate_vector,
     scalar_coordinates,
     scalar_rotation_angles,
@@ -37,7 +36,9 @@ class ConstructionPlaneIR:
     def __post_init__(self) -> None:
         """Validate all coordinates and angles without discarding expressions."""
         if not isinstance(self.base, Plane):
-            raise ForgeError("INVALID_PLANE", "Expected standard base.", "model_definition")
+            raise ForgeError(
+                "INVALID_PLANE", "Expected standard base.", "model_definition"
+            )
         object.__setattr__(self, "origin", scalar_coordinates(*self.origin))
         object.__setattr__(
             self,

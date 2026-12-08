@@ -508,6 +508,7 @@ def test_layer_dependencies() -> None:
             "cbpf.shared.diagnostics",
         },
         "__init__.py": {
+            "cbpf.shared.geometry.plane",
             "cbpf.frontend.compensation",
             "cbpf.frontend.components.properties",
             "cbpf.shared.geometry.anchor_frame",
@@ -1076,6 +1077,9 @@ def test_layer_dependencies() -> None:
         "shared/geometry/plane.py": {
             "__future__",
             "dataclasses",
+            "math",
+            "typing",
+            "cbpf.shared.diagnostics",
             "enum", "cbpf.shared.geometry.frame",
         },
         "shared/geometry/frame.py": {"__future__", "math", "dataclasses"},

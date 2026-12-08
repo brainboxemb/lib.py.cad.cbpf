@@ -20,7 +20,7 @@ usage:
       diagonal = Plane.XZ.rotate(z=45)
       model = seed.copy(name="Reflected").mirror(diagonal)
 parameters:
-  - {name: plane, type: Plane, description: Owner-local reflection plane., constraint: Standard or transformed Plane.}
+  - {name: plane, type: "Plane | ConstructionPlane", description: Owner-local reflection plane., constraint: Standard or transformed Plane.}
 returns: Shape
 return_description: The reflected shape with source history preserved.
 examples:

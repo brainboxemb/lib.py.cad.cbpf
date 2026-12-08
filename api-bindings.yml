@@ -1,6 +1,6 @@
 explicit_enum_values: true
 shape: cbpf.frontend.primitives3d.shape.Shape
-method_owners: [cbpf.DrawingDimension, cbpf.OccurrenceDatum, cbpf.frontend.primitives2d.contour.Contour2D, cbpf.frontend.primitives2d.shape.Shape2D, cbpf.Sketch, cbpf.SketchChain, cbpf.OpenSketchChain, cbpf.Component, cbpf.Assembly, cbpf.Occurrence, cbpf.ChildReference, cbpf.Face, cbpf.SketchPattern, cbpf.SketchProfileSelection, cbpf.Feature, cbpf.Hole, cbpf.PlacedHole, cbpf.PlasticFeature, cbpf.PlacedPlasticFeature]
+method_owners: [cbpf.Plane, cbpf.ConstructionPlane, cbpf.DrawingDimension, cbpf.OccurrenceDatum, cbpf.frontend.primitives2d.contour.Contour2D, cbpf.frontend.primitives2d.shape.Shape2D, cbpf.Sketch, cbpf.SketchChain, cbpf.OpenSketchChain, cbpf.Component, cbpf.Assembly, cbpf.Occurrence, cbpf.ChildReference, cbpf.Face, cbpf.SketchPattern, cbpf.SketchProfileSelection, cbpf.Feature, cbpf.Hole, cbpf.PlacedHole, cbpf.PlasticFeature, cbpf.PlacedPlasticFeature]
 result_types: [cbpf.SketchChain, cbpf.OpenSketchChain, cbpf.OccurrenceDatum, cbpf.Occurrence, cbpf.ChildReference, cbpf.Face, cbpf.SketchPattern, cbpf.SketchProfileSelection, cbpf.Feature, cbpf.PlacedHole, cbpf.PlasticFeature, cbpf.PlacedPlasticFeature]
 decorators: [cbpf.component, cbpf.assembly]
 function_modules: [cbpf.cadmath]
@@ -48,7 +48,7 @@ constructors:
   - cbpf.Box
   - cbpf.Cylinder
   - cbpf.Sphere
-auxiliary_types: [cbpf.Anchor, cbpf.AnchorFrame, cbpf.Axis, cbpf.AxisLine, cbpf.Vector, cbpf.Reference, cbpf.Plane, cbpf.Direction, cbpf.Faces, cbpf.Edges]
+auxiliary_types: [cbpf.ConstructionPlane, cbpf.Anchor, cbpf.AnchorFrame, cbpf.Axis, cbpf.AxisLine, cbpf.Vector, cbpf.Reference, cbpf.Plane, cbpf.Direction, cbpf.Faces, cbpf.Edges]
 value_aliases:
   cbpf.TOP: cbpf.Anchor.TOP
   cbpf.BOTTOM: cbpf.Anchor.BOTTOM
@@ -1050,4 +1050,32 @@ operations:
     return_type: cbpf.Assembly
     evidence: cbpf.Assembly
     evidence_case: exploded_views
+    stub: not verified
+  transformations.plane-move:
+    symbols: [cbpf.Plane.move]
+    owner: cbpf.Plane
+    return_type: cbpf.ConstructionPlane
+    evidence: cbpf.Plane
+    native: not verified
+    stub: not verified
+  transformations.plane-rotate:
+    symbols: [cbpf.Plane.rotate]
+    owner: cbpf.Plane
+    return_type: cbpf.ConstructionPlane
+    evidence: cbpf.Plane
+    native: not verified
+    stub: not verified
+  transformations.construction-plane-move:
+    symbols: [cbpf.ConstructionPlane.move]
+    owner: cbpf.ConstructionPlane
+    return_type: cbpf.ConstructionPlane
+    evidence: cbpf.ConstructionPlane
+    native: not verified
+    stub: not verified
+  transformations.construction-plane-rotate:
+    symbols: [cbpf.ConstructionPlane.rotate]
+    owner: cbpf.ConstructionPlane
+    return_type: cbpf.ConstructionPlane
+    evidence: cbpf.ConstructionPlane
+    native: not verified
     stub: not verified
