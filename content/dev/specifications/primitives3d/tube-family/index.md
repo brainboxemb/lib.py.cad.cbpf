@@ -7,7 +7,7 @@ excludeSearch: true
 
 Create a native round hollow section.
 
-Snapshot **step0124** · passed
+Snapshot **step0124** · passed (stale)
 
 [API reference](../../../api/) · [Expected behavior](#expected-behavior) · [Verification evidence](#verification-evidence)
 
@@ -39,7 +39,7 @@ Snapshot: **step0124**
 
 Qualified source: `be7e40e2573c721c8b01c52f374de479cc5ca1d0`
 
-Qualification: **passed**
+Qualification: **passed (stale)**
 
 ### Primitives 3D
 
@@ -90,7 +90,7 @@ model = Tube(d=40, wall=2, h=30)
 | SolidCraft | not verified |
 | Stub | not verified |
 
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6203620a83af8bad69175fd51a3808dbd422528a/step0124/api-examples/primitives3d.tube/1.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/7011ab1f3a103050f8d5e18c4387cf1f5d2bde4c/step0124/api-examples/primitives3d.tube/1.json)
 
 #### RectTube {#primitives3d-rect-tube}
 
@@ -139,7 +139,7 @@ model = RectTube(80, 50, 2, 30)
 | SolidCraft | not verified |
 | Stub | not verified |
 
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6203620a83af8bad69175fd51a3808dbd422528a/step0124/api-examples/primitives3d.rect-tube/1.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/7011ab1f3a103050f8d5e18c4387cf1f5d2bde4c/step0124/api-examples/primitives3d.rect-tube/1.json)
 
 #### OvalTube {#primitives3d-oval-tube}
 
@@ -188,7 +188,7 @@ model = OvalTube(60, 40, 2, 30)
 | SolidCraft | not verified |
 | Stub | not verified |
 
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6203620a83af8bad69175fd51a3808dbd422528a/step0124/api-examples/primitives3d.oval-tube/1.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/7011ab1f3a103050f8d5e18c4387cf1f5d2bde4c/step0124/api-examples/primitives3d.oval-tube/1.json)
 
 
 {{< /forge-details >}}
@@ -207,7 +207,7 @@ Realizes: [`SPEC-TUBE-ROUND`](#spec-tube-round), [`SPEC-TUBE-RECT`](#spec-tube-r
 
 **6 verification obligations** · 5 functional specifications · 1 backend specifications
 
-Snapshot: **step0124** · Qualification: **passed**
+Snapshot: **step0124** · Qualification: **passed (stale)**
 
 Qualified source: `be7e40e2573c721c8b01c52f374de479cc5ca1d0`
 
@@ -236,9 +236,9 @@ Test: **[TEST-TUBE-ROUND-INTENT](https://github.com/brainboxemb/lib.py.cad.cbpf/
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/frontend/test_tube_family.py::test_round_tube_axis_and_parameter_dependencies&#91;X-faces0&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6203620a83af8bad69175fd51a3808dbd422528a/step0124/tests/unit.xml) |
-| tests/unit/frontend/test_tube_family.py::test_round_tube_axis_and_parameter_dependencies&#91;Y-faces1&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6203620a83af8bad69175fd51a3808dbd422528a/step0124/tests/unit.xml) |
-| tests/unit/frontend/test_tube_family.py::test_round_tube_axis_and_parameter_dependencies&#91;Z-faces2&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6203620a83af8bad69175fd51a3808dbd422528a/step0124/tests/unit.xml) |
+| tests/unit/frontend/test_tube_family.py::test_round_tube_axis_and_parameter_dependencies&#91;X-faces0&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/7011ab1f3a103050f8d5e18c4387cf1f5d2bde4c/step0124/tests/unit.xml) |
+| tests/unit/frontend/test_tube_family.py::test_round_tube_axis_and_parameter_dependencies&#91;Y-faces1&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/7011ab1f3a103050f8d5e18c4387cf1f5d2bde4c/step0124/tests/unit.xml) |
+| tests/unit/frontend/test_tube_family.py::test_round_tube_axis_and_parameter_dependencies&#91;Z-faces2&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/7011ab1f3a103050f8d5e18c4387cf1f5d2bde4c/step0124/tests/unit.xml) |
 
 {{< /forge-record >}}
 
@@ -261,7 +261,7 @@ Test: **[TEST-TUBE-RECT-INTENT](https://github.com/brainboxemb/lib.py.cad.cbpf/b
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/frontend/test_tube_family.py::test_rect_tube_keeps_box_anchor_and_parameters | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6203620a83af8bad69175fd51a3808dbd422528a/step0124/tests/unit.xml) |
+| tests/unit/frontend/test_tube_family.py::test_rect_tube_keeps_box_anchor_and_parameters | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/7011ab1f3a103050f8d5e18c4387cf1f5d2bde4c/step0124/tests/unit.xml) |
 
 {{< /forge-record >}}
 
@@ -284,7 +284,7 @@ Test: **[TEST-TUBE-OVAL-ANCHOR](https://github.com/brainboxemb/lib.py.cad.cbpf/b
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/frontend/test_tube_family.py::test_oval_keeps_own_origin_and_symbolic_anchor | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6203620a83af8bad69175fd51a3808dbd422528a/step0124/tests/unit.xml) |
+| tests/unit/frontend/test_tube_family.py::test_oval_keeps_own_origin_and_symbolic_anchor | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/7011ab1f3a103050f8d5e18c4387cf1f5d2bde4c/step0124/tests/unit.xml) |
 
 {{< /forge-record >}}
 
@@ -306,12 +306,12 @@ Test: **[TEST-TUBE-INVALID](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/frontend/test_tube_family.py::test_invalid_tube_dimensions&#91;circular-ellipse&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6203620a83af8bad69175fd51a3808dbd422528a/step0124/tests/unit.xml) |
-| tests/unit/frontend/test_tube_family.py::test_invalid_tube_dimensions&#91;oval-curvature-limit&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6203620a83af8bad69175fd51a3808dbd422528a/step0124/tests/unit.xml) |
-| tests/unit/frontend/test_tube_family.py::test_invalid_tube_dimensions&#91;rect-wall-limit&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6203620a83af8bad69175fd51a3808dbd422528a/step0124/tests/unit.xml) |
-| tests/unit/frontend/test_tube_family.py::test_invalid_tube_dimensions&#91;round-wall-limit&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6203620a83af8bad69175fd51a3808dbd422528a/step0124/tests/unit.xml) |
-| tests/unit/frontend/test_tube_family.py::test_invalid_tube_dimensions&#91;swapped-ellipse-axes&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6203620a83af8bad69175fd51a3808dbd422528a/step0124/tests/unit.xml) |
-| tests/unit/frontend/test_tube_family.py::test_invalid_tube_dimensions&#91;zero-height&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6203620a83af8bad69175fd51a3808dbd422528a/step0124/tests/unit.xml) |
+| tests/unit/frontend/test_tube_family.py::test_invalid_tube_dimensions&#91;circular-ellipse&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/7011ab1f3a103050f8d5e18c4387cf1f5d2bde4c/step0124/tests/unit.xml) |
+| tests/unit/frontend/test_tube_family.py::test_invalid_tube_dimensions&#91;oval-curvature-limit&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/7011ab1f3a103050f8d5e18c4387cf1f5d2bde4c/step0124/tests/unit.xml) |
+| tests/unit/frontend/test_tube_family.py::test_invalid_tube_dimensions&#91;rect-wall-limit&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/7011ab1f3a103050f8d5e18c4387cf1f5d2bde4c/step0124/tests/unit.xml) |
+| tests/unit/frontend/test_tube_family.py::test_invalid_tube_dimensions&#91;round-wall-limit&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/7011ab1f3a103050f8d5e18c4387cf1f5d2bde4c/step0124/tests/unit.xml) |
+| tests/unit/frontend/test_tube_family.py::test_invalid_tube_dimensions&#91;swapped-ellipse-axes&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/7011ab1f3a103050f8d5e18c4387cf1f5d2bde4c/step0124/tests/unit.xml) |
+| tests/unit/frontend/test_tube_family.py::test_invalid_tube_dimensions&#91;zero-height&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/7011ab1f3a103050f8d5e18c4387cf1f5d2bde4c/step0124/tests/unit.xml) |
 
 {{< /forge-record >}}
 
