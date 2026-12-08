@@ -131,7 +131,9 @@ second.at(x=50)
         )
         for offset in (3, -2, 0):
             edit = native_query(
-                backend, "parameters.change", {"name": "offset_mm", "expression": offset}
+                backend,
+                "parameters.change",
+                {"name": "offset_mm", "expression": offset},
             )
             assert edit["errors"] == []
             bodies = sorted(forge.measure(), key=lambda body: body.minimum[0])
