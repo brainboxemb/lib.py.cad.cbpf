@@ -1,7 +1,7 @@
 verifications:
   - id: VER-COMPENSATION-ARITHMETIC
     title: Per-side signed arithmetic
-    verifies: [SPEC-COMPENSATION-ARITHMETIC, parameters.compensation, parameters.c-grow, parameters.c-shrink]
+    verifies: [SPEC-COMPENSATION-ARITHMETIC, parameters.compensation, parameters.grow, parameters.shrink]
     owner: unit.frontend
     method: Compare literal results with independent numerical expectations.
     criteria:
@@ -46,3 +46,13 @@ verifications:
       - At nominal 35 mm length is 35.35 mm and width is 34.8 mm.
       - At nominal 60 mm length is 60.4 mm and width is 59.8 mm.
       - Return to original nominal restores measured geometry, with one editable user parameter.
+  - id: VER-COMPENSATION-PROPERTIES
+    title: Explicit profile selection and instance identity
+    verifies: [SPEC-COMPENSATION-PROPERTIES, components.component-properties]
+    owner: integration.source
+    method: Compile opted-in and legacy model variants and inspect independent neutral dimensions and occurrence identities.
+    criteria:
+      - Default width is 10 mm; compensated width is 9.8 mm; other dimensions stay 6 and 4 mm.
+      - Grouped and chained equivalent profiles reuse one definition, unequal corrections create independent definitions.
+      - Whole profile replacement clears presentation defaults; no implicit child inheritance.
+      - Standalone variant preserves one editable nominal; policy is not a native parameter.

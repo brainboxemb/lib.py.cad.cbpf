@@ -6,7 +6,7 @@ from collections.abc import Callable, Iterable
 from contextlib import AbstractContextManager
 from dataclasses import dataclass, replace
 from functools import wraps
-from inspect import signature
+from inspect import getattr_static, signature
 from types import TracebackType
 from typing import Protocol, TypeVar, cast, overload
 
@@ -23,6 +23,7 @@ from cbpf.frontend.authoring import (
     require_final_drawing,
     require_final_exploded,
 )
+from cbpf.frontend.compensation import Compensation
 from cbpf.frontend.components.parameters import (
     Declaration,
     instance_arguments,
@@ -30,6 +31,7 @@ from cbpf.frontend.components.parameters import (
     mark_component_factory,
     take_root_binding,
 )
+from cbpf.frontend.components.properties import ComponentProperties
 from cbpf.frontend.configuration import configuration
 from cbpf.frontend.features.feature import Feature, feature_reference
 from cbpf.frontend.parameter_edits import parameter_edit
@@ -864,6 +866,18 @@ class ComponentFactory(Protocol[_FactoryT]):
         """Return a definition variant with a normalized display color."""
         ...
 
+    def with_properties(
+        self, properties: ComponentProperties
+    ) -> ComponentFactory[_FactoryT]:
+        """Replace the complete immutable profile before building geometry."""
+        ...
+
+    def with_compensation(
+        self, compensation: Compensation
+    ) -> ComponentFactory[_FactoryT]:
+        """Replace only the selected per-side compensation policy."""
+        ...
+
 
 def ordered_occurrence_roots(
     roots: Iterable[object],
@@ -922,7 +936,22 @@ def _component_factory(
             "model_definition",
         )
 
-    return _definition_variant(cls, definition_name, owner_type, object())
+    defaults = getattr_static(cls, "properties", None)
+    opted_in = isinstance(defaults, ComponentProperties)
+    if opted_in and "properties" in signature(cls).parameters:
+        raise ForgeError(
+            "INVALID_COMPONENT_PROPERTIES",
+            "A declared property profile is not a constructor argument.",
+            "model_definition",
+        )
+    return _definition_variant(
+        cls,
+        definition_name,
+        owner_type,
+        object(),
+        defaults if isinstance(defaults, ComponentProperties) else ComponentProperties(),
+        opted_in,
+    )
 
 
 def _definition_variant(
@@ -930,8 +959,8 @@ def _definition_variant(
     definition_name: str | None,
     owner_type: type[_ComponentT],
     identity: object,
-    material: MaterialIR | None = None,
-    appearance: str | None = None,
+    properties: ComponentProperties,
+    opted_in: bool,
 ) -> ComponentFactory[_ComponentT]:
     def build(
         args: tuple[object, ...],
@@ -942,6 +971,21 @@ def _definition_variant(
         part = owner_type(definition_name or cls.__name__, occurrence_name=name)
         with part:
             model = instantiate_component(cls, args, kwargs, declare)
+            if opted_in:
+                if "properties" in getattr(model, "__dict__", {}):
+                    raise ForgeError(
+                        "INVALID_COMPONENT_PROPERTIES",
+                        "Do not shadow the declared property profile in the constructor.",
+                        "model_definition",
+                    )
+                try:
+                    model.properties = properties
+                except AttributeError as error:
+                    raise ForgeError(
+                        "INVALID_COMPONENT_PROPERTIES",
+                        "The model must allow binding its declared properties.",
+                        "model_definition",
+                    ) from error
             part._validate_build_result(model.build())
             provider = getattr(model, "anchors", None)
             if provider is not None:
@@ -949,10 +993,10 @@ def _definition_variant(
                 if not isinstance(frames, dict):
                     raise invalid_joint("Component anchors must be a mapping.")
                 part._anchors = tuple(frames.items())
-        if material is not None:
-            part.with_material(material)
-        if appearance is not None:
-            part.with_appearance(appearance)
+        if properties.material is not None:
+            part.with_material(properties.material)
+        if properties.appearance is not None:
+            part.with_appearance(properties.appearance)
         return part
 
     @wraps(cls, updated=())
@@ -970,7 +1014,7 @@ def _definition_variant(
                 "Instantiate components outside a Sketch.",
                 "model_definition",
             )
-        key = (identity, material, appearance, *instance_arguments(cls, args, kwargs))
+        key = (identity, properties, *instance_arguments(cls, args, kwargs))
         declare = take_root_binding(instance)
         source = find_definition(key) if declare is None else None
         if source is not None:
@@ -986,29 +1030,53 @@ def _definition_variant(
                 remember_definition(key, part)
         return part
 
+    def with_properties(profile: ComponentProperties) -> ComponentFactory[_ComponentT]:
+        if not isinstance(profile, ComponentProperties):
+            raise ForgeError(
+                "INVALID_COMPONENT_PROPERTIES",
+                "Expected a ComponentProperties value.",
+                "model_definition",
+            )
+        if not opted_in and profile.compensation != Compensation():
+            raise ForgeError(
+                "INVALID_COMPONENT_PROPERTIES",
+                "Declare properties = ComponentProperties() before using compensation.",
+                "model_definition",
+            )
+        return _definition_variant(
+            cls, definition_name, owner_type, identity, profile, opted_in
+        )
+
     def with_material(material: MaterialIR) -> ComponentFactory[_ComponentT]:
         if not isinstance(material, MaterialIR):
             raise ForgeError(
                 "INVALID_MATERIAL", "Expected a Material value.", "model_definition"
             )
-        return _definition_variant(
-            cls, definition_name, owner_type, identity, material, appearance
-        )
+        return with_properties(replace(properties, material=material))
 
     def with_appearance(color: str) -> ComponentFactory[_ComponentT]:
-        palette = {"red": "#FF0000", "blue": "#0000FF"}
-        normalized = (
-            palette.get(color.casefold(), color) if isinstance(color, str) else color
-        )
-        return _definition_variant(
-            cls, definition_name, owner_type, identity, material, rgb_color(normalized)
-        )
+        if color is None:
+            raise ForgeError(
+                "INVALID_APPEARANCE", "Expected #RRGGBB.", "model_definition"
+            )
+        return with_properties(replace(properties, appearance=color))
+
+    def with_compensation(compensation: Compensation) -> ComponentFactory[_ComponentT]:
+        if not isinstance(compensation, Compensation):
+            raise ForgeError(
+                "INVALID_COMPENSATION",
+                "Expected a Compensation policy.",
+                "model_definition",
+            )
+        return with_properties(replace(properties, compensation=compensation))
 
     mark_component_factory(factory)
     mark_component_factory(instance)
     setattr(factory, "instance", instance)
     setattr(factory, "with_material", with_material)
     setattr(factory, "with_appearance", with_appearance)
+    setattr(factory, "with_properties", with_properties)
+    setattr(factory, "with_compensation", with_compensation)
     return cast(ComponentFactory[_ComponentT], factory)
 
 

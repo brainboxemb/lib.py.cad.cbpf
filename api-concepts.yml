@@ -462,15 +462,15 @@ symbols:
     execution_evidence: ../examples/parameter_box/execution.json
     verification_evidence: ../examples/parameter_box/verification.json
     stub_evidence: ../examples/stub_parameter_box/execution.json
-  cbpf.c_grow:
-    concept: parameters.c-grow
+  cbpf.grow:
+    concept: parameters.grow
     group: Parameters
     example: examples/dimensional_compensation/model.py
     ir_evidence: ../examples/dimensional_compensation/ir.json
     execution_evidence: ../examples/dimensional_compensation/execution.json
     verification_evidence: ../examples/dimensional_compensation/verification.json
-  cbpf.c_shrink:
-    concept: parameters.c-shrink
+  cbpf.shrink:
+    concept: parameters.shrink
     group: Parameters
     example: examples/dimensional_compensation/model.py
     ir_evidence: ../examples/dimensional_compensation/ir.json
@@ -483,6 +483,13 @@ symbols:
     ir_evidence: ../examples/dimensional_compensation/ir.json
     execution_evidence: ../examples/dimensional_compensation/execution.json
     verification_evidence: ../examples/dimensional_compensation/verification.json
+  cbpf.ComponentProperties:
+    concept: components.component-properties
+    group: Components
+    example: examples/component_properties/model.py
+    ir_evidence: ../examples/component_properties/ir.json
+    execution_evidence: ../examples/component_properties/execution.json
+    verification_evidence: ../examples/component_properties/verification.json
   cbpf.half:
     concept: parameters.half
     group: Parameters

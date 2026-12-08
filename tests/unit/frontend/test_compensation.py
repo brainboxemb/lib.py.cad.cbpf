@@ -4,7 +4,7 @@ from dataclasses import FrozenInstanceError
 
 import pytest
 
-from cbpf import Box, Compensation, ForgeError, Parameter, c_grow, c_shrink, num
+from cbpf import Box, Compensation, ForgeError, Parameter, grow, shrink, num
 from cbpf.frontend.parameters import Expression
 from cbpf.ir.model import ModelIR
 
@@ -34,8 +34,8 @@ def test_compensation_arithmetic(nominal, policy, faces, grown, shrunk):
     When: Grow and shrink the nominal with one or two affected sides.
     Then: Clamp before multiplication and preserve signed scalar arithmetic.
     """
-    assert c_grow(nominal, policy, faces=faces) == pytest.approx(grown)
-    assert c_shrink(nominal, policy, faces=faces) == pytest.approx(shrunk)
+    assert grow(nominal, policy, faces=faces) == pytest.approx(grown)
+    assert shrink(nominal, policy, faces=faces) == pytest.approx(shrunk)
 
 
 @pytest.mark.verifies("VER-COMPENSATION-INVALID", id="TEST-COMPENSATION-POLICY")
@@ -68,9 +68,9 @@ def test_invalid_faces(faces):
     Then: Reject the side count with a structured diagnostic.
     """
     with pytest.raises(ForgeError, match="faces must be"):
-        c_grow(10, 0.1, faces=faces)
+        grow(10, 0.1, faces=faces)
     with pytest.raises(ForgeError, match="faces must be"):
-        c_shrink(10, 0.1, faces=faces)
+        shrink(10, 0.1, faces=faces)
 
 
 @pytest.mark.verifies("VER-COMPENSATION-INVALID", id="TEST-COMPENSATION-SCALAR")
@@ -81,9 +81,9 @@ def test_invalid_scalar(value):
     Then: Reject it rather than silently computing a dimension.
     """
     with pytest.raises(ForgeError):
-        c_grow(value, 0.1)
+        grow(value, 0.1)
     with pytest.raises(ForgeError):
-        c_shrink(10, value)
+        shrink(10, value)
 
 
 def test_policy_is_immutable_and_zero_is_identity():
@@ -95,8 +95,8 @@ def test_policy_is_immutable_and_zero_is_identity():
     with pytest.raises(FrozenInstanceError):
         policy.fixed = 1
     nominal = Parameter("nominal_mm", 10)
-    assert c_grow(nominal, policy) is nominal
-    assert c_shrink(nominal, 0) is nominal
+    assert grow(nominal, policy) is nominal
+    assert shrink(nominal, 0) is nominal
 
 
 @pytest.mark.verifies(
@@ -109,8 +109,8 @@ def test_symbolic_policy_and_explicit_scalar_keep_dependencies():
     """
     nominal = Parameter("nominal_mm", 10)
     clearance = Parameter("clearance_mm", 0.1)
-    grown = c_grow(nominal, Compensation(relative=0.005, minimum=0.15, maximum=0.2))
-    shrunk = c_shrink(nominal, clearance, faces=1)
+    grown = grow(nominal, Compensation(relative=0.005, minimum=0.15, maximum=0.2))
+    shrunk = shrink(nominal, clearance, faces=1)
     assert isinstance(grown, Expression)
     assert isinstance(shrunk, Expression)
     assert num(grown) == pytest.approx(10.3)
@@ -130,7 +130,7 @@ def test_compensation_uses_canonical_length():
     Then: Preserve the display unit and return the canonical length.
     """
     nominal = Parameter("nominal_cm", 1)
-    result = c_grow(nominal, Compensation(fixed=0.1, relative=0.005))
+    result = grow(nominal, Compensation(fixed=0.1, relative=0.005))
     assert num(result) == pytest.approx(10.3)
     model = ModelIR((Box(result, 10, 4).to_ir(),))
     assert model.parameters[0].unit == "cm"

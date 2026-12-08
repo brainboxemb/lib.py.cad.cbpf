@@ -3,7 +3,8 @@
 import math
 from dataclasses import dataclass
 
-from cbpf import cadmath
+from cbpf.cadmath import max as scalar_max
+from cbpf.cadmath import min as scalar_min
 from cbpf.frontend.parameters import Expression, Scalar
 from cbpf.shared.diagnostics import ForgeError
 
@@ -56,14 +57,14 @@ class Compensation:
             if self.fixed != 0:
                 value = self.fixed + value
         if self.minimum is not None:
-            value = cadmath.max(value, self.minimum)
+            value = scalar_max(value, self.minimum)
         if self.maximum is not None:
-            value = cadmath.min(value, self.maximum)
+            value = scalar_min(value, self.maximum)
         _validate_scalar(value)
         return value
 
 
-def c_grow(nominal: Scalar, corr: Compensation | Scalar, *, faces: int = 2) -> Scalar:
+def grow(nominal: Scalar, corr: Compensation | Scalar, *, faces: int = 2) -> Scalar:
     """Add a signed per-side correction to an explicitly chosen dimension.
 
     Args:
@@ -74,7 +75,7 @@ def c_grow(nominal: Scalar, corr: Compensation | Scalar, *, faces: int = 2) -> S
     return _adjust(nominal, corr, faces, grow=True)
 
 
-def c_shrink(nominal: Scalar, corr: Compensation | Scalar, *, faces: int = 2) -> Scalar:
+def shrink(nominal: Scalar, corr: Compensation | Scalar, *, faces: int = 2) -> Scalar:
     """Subtract a signed per-side correction from a chosen dimension.
 
     Args:

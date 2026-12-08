@@ -104,8 +104,8 @@ def test_public_api_and_qualified_evidence() -> None:
         if item["id"].startswith("parameters."):
             assert item["support"]["SolidCraft"] == "observed"
             if item["id"] in {
-                "parameters.c-grow",
-                "parameters.c-shrink",
+                "parameters.grow",
+                "parameters.shrink",
                 "parameters.compensation",
             }:
                 assert item["support"]["Stub"] == "not verified"

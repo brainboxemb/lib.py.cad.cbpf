@@ -118,8 +118,18 @@ def imported_root_calls(
 def explicit_instance_root_calls(
     tree: ast.Module,
 ) -> tuple[tuple[ast.Call, int, bool], ...]:
-    """Find explicit instance roots; verify callable identity at runtime."""
+    """Find explicit instance and property variant roots; verify identity at runtime."""
     writes = module_writes(tree)
+    variant_methods = (
+        "with_material", "with_appearance", "with_properties", "with_compensation"
+    )
+    variants = {
+        node.targets[0].id if isinstance(node, ast.Assign) else node.target.id
+        for node in parameter_candidates(tree)
+        if isinstance(node.value, ast.Call)
+        and isinstance(node.value.func, ast.Attribute)
+        and node.value.func.attr in variant_methods
+    }
     candidates: list[tuple[ast.Call, int, bool]] = []
     for node in parameter_candidates(tree):
         target = node.targets[0] if isinstance(node, ast.Assign) else node.target
@@ -128,15 +138,24 @@ def explicit_instance_root_calls(
             not isinstance(target, ast.Name)
             or target.id != "model"
             or call is None
-            or not isinstance(call.func, ast.Attribute)
-            or call.func.attr != "instance"
         ):
             continue
-        receiver = call.func.value
+        if isinstance(call.func, ast.Attribute) and call.func.attr == "instance":
+            receiver = call.func.value
+        elif isinstance(call.func, ast.Name) and call.func.id in variants:
+            receiver = call.func
+        elif (
+            isinstance(call.func, ast.Call)
+            and isinstance(call.func.func, ast.Attribute)
+            and call.func.func.attr in variant_methods
+        ):
+            receiver = call.func
+        else:
+            continue
         while isinstance(receiver, ast.Call) and isinstance(
             receiver.func, ast.Attribute
         ):
-            if receiver.func.attr not in ("with_material", "with_appearance"):
+            if receiver.func.attr not in variant_methods:
                 break
             receiver = receiver.func.value
         name = _import_base_name(receiver)

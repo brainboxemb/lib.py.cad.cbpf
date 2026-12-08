@@ -26,3 +26,7 @@ No automatic geometry change, global state, or new public joiner primitives.
 Status: scalar candidate authored, source-only qualification not yet green;
 component-property design/implementation and qualification pending. Native
 witnesses, examples and permanent S126 acceptance pending. Coupon optional.
+
+Approved explicit class opt-in and full-profile replacement; see Change 0318.
+Initial property implementation and canonical contract authored. Full source,
+native and compatibility evidence still pending.

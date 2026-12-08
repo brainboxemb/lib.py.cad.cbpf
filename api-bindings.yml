@@ -4,8 +4,9 @@ method_owners: [cbpf.DrawingDimension, cbpf.OccurrenceDatum, cbpf.frontend.primi
 result_types: [cbpf.SketchChain, cbpf.OpenSketchChain, cbpf.OccurrenceDatum, cbpf.Occurrence, cbpf.ChildReference, cbpf.Face, cbpf.SketchPattern, cbpf.SketchProfileSelection, cbpf.Feature, cbpf.PlacedHole, cbpf.PlasticFeature, cbpf.PlacedPlasticFeature]
 decorators: [cbpf.component, cbpf.assembly]
 function_modules: [cbpf.cadmath]
-functions: [cbpf.c_grow, cbpf.c_shrink, cbpf.Material, cbpf.Boss, cbpf.Lip, cbpf.Rest, cbpf.SnapFit, cbpf.Loft, cbpf.Tube, cbpf.RectTube, cbpf.OvalTube, cbpf.TaperedBox, cbpf.feature, cbpf.half, cbpf.midpoint, cbpf.num, cbpf.cadmath.min, cbpf.cadmath.max, cbpf.cadmath.sqrt, cbpf.cadmath.abs, cbpf.cadmath.round, cbpf.cadmath.floor, cbpf.cadmath.atan]
+functions: [cbpf.grow, cbpf.shrink, cbpf.Material, cbpf.Boss, cbpf.Lip, cbpf.Rest, cbpf.SnapFit, cbpf.Loft, cbpf.Tube, cbpf.RectTube, cbpf.OvalTube, cbpf.TaperedBox, cbpf.feature, cbpf.half, cbpf.midpoint, cbpf.num, cbpf.cadmath.min, cbpf.cadmath.max, cbpf.cadmath.sqrt, cbpf.cadmath.abs, cbpf.cadmath.round, cbpf.cadmath.floor, cbpf.cadmath.atan]
 constructors:
+  - cbpf.ComponentProperties
   - cbpf.Compensation
   - cbpf.DrawingView
   - cbpf.DrawingNote
@@ -580,16 +581,16 @@ operations:
     return_type: cbpf.Up
     evidence: cbpf.Up
     evidence_case: path_mixed
-  parameters.c-grow:
-    symbols: [cbpf.c_grow]
+  parameters.grow:
+    symbols: [cbpf.grow]
     value_return: Scalar
-    evidence: cbpf.c_grow
+    evidence: cbpf.grow
     evidence_case: dimensional_compensation
     stub: not verified
-  parameters.c-shrink:
-    symbols: [cbpf.c_shrink]
+  parameters.shrink:
+    symbols: [cbpf.shrink]
     value_return: Scalar
-    evidence: cbpf.c_shrink
+    evidence: cbpf.shrink
     evidence_case: dimensional_compensation
     stub: not verified
   parameters.compensation:
@@ -597,6 +598,12 @@ operations:
     return_type: cbpf.Compensation
     evidence: cbpf.Compensation
     evidence_case: dimensional_compensation
+    stub: not verified
+  components.component-properties:
+    symbols: [cbpf.ComponentProperties.__init__]
+    return_type: cbpf.ComponentProperties
+    evidence: cbpf.ComponentProperties
+    evidence_case: component_properties
     stub: not verified
   parameters.parameter:
     symbols: [cbpf.Parameter.__init__]

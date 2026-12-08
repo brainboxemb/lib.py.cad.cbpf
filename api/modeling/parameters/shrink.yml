@@ -1,13 +1,13 @@
 {
-  "id": "parameters.c-grow",
-  "name": "c_grow",
+  "id": "parameters.shrink",
+  "name": "shrink",
   "form": "function",
-  "summary": "Add a per-side correction to a chosen dimension.",
+  "summary": "Subtract a per-side correction from a chosen dimension.",
   "description": "Apply an explicit signed correction without choosing geometry faces, changing anchors or offsetting a contour. Preserve scalar dependencies; clamp a policy correction before multiplying by the number of sides. A negative correction reverses the direction. Geometry validity remains with the geometry constructor.",
   "usage": [
     {
-      "description": "Add a per-side correction to a chosen dimension.",
-      "code": "from cbpf import Compensation, c_grow\n\nPRINT = Compensation(fixed=0.1)\n_size = c_grow(10, PRINT)\n"
+      "description": "Subtract a per-side correction from a chosen dimension.",
+      "code": "from cbpf import Compensation, shrink\n\nPRINT = Compensation(fixed=0.1)\n_size = shrink(10, PRINT)\n"
     }
   ],
   "parameters": [

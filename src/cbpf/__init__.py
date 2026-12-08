@@ -43,13 +43,14 @@ from cbpf.frontend import (
     Up,
 )
 from cbpf.frontend.axis_line import AxisLine
-from cbpf.frontend.compensation import Compensation, c_grow, c_shrink
+from cbpf.frontend.compensation import Compensation, grow, shrink
 from cbpf.frontend.components.component import (
     ChildReference,
     Occurrence,
     assembly,
     component,
 )
+from cbpf.frontend.components.properties import ComponentProperties
 from cbpf.frontend.features.feature import Feature, feature
 from cbpf.frontend.loft import Loft
 from cbpf.frontend.parameters import Parameter, half, midpoint, num
@@ -123,6 +124,7 @@ __all__ = [
     "ChildReference",
     "Circle2D",
     "Component",
+    "ComponentProperties",
     "Compensation",
     "Cone",
     "Cylinder",
@@ -176,8 +178,8 @@ __all__ = [
     "RectTube",
     "OvalTube",
     "Vector",
-    "c_grow",
-    "c_shrink",
+    "grow",
+    "shrink",
     "cadmath",
     "assembly",
     "component",
