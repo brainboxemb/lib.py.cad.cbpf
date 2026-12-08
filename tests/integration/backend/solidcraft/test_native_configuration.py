@@ -265,7 +265,8 @@ def test_native_component_pattern_configuration(
 ):
     """Given: A screen, one plate definition and one pattern-owned placement.
     When: Switch the pattern feature in saved Front and Both rows.
-    Then: The rear copy disappears physically and returns with the same ID.
+    Then: The rear copy disappears physically, returns with the same ID,
+    and only active geometry survives STEP export.
     """
     output, command = native_case("component_pattern_configuration")
     query = native_query
@@ -357,6 +358,17 @@ def test_native_component_pattern_configuration(
             )
             observations.append(observed)
         backend.save(output / "restored.sc")
+        for row in ("Front", "Both"):
+            _verify_pattern_row(backend, query, screen, plate, rear, identity, row)
+            query(backend, "file.export_step", {"path": str(output / f"{row}.step")})
+    for row in ("Front", "Both"):
+        with native_session(output, command, f"step-{row}.json") as backend:
+            query(
+                backend,
+                "file.insert_step",
+                {"path": str(output / f"{row}.step"), "flatten": True},
+            )
+            _verify_pattern_geometry(backend, row == "Front")
     (output / "pattern-rows.json").write_text(json.dumps(observations, indent=2))
 
 
@@ -368,19 +380,7 @@ def _verify_pattern_row(backend, query, screen, plate, rear, identity, row):
     feature = query(backend, "timeline.inspect", {"feature": identity})
     assert feature["id"] == identity and feature["suppressed"] is suppressed
 
-    expected = [
-        ((-40, -5, -25), (40, 5, 25), 40000),
-        ((-40, 7, -25), (40, 9, 25), 8000),
-    ]
-    if not suppressed:
-        expected.insert(0, ((-40, -9, -25), (40, -7, 25), 8000))
-    measured = sorted(backend.measure(), key=lambda body: body.minimum)
-    assert len(measured) == len(expected)
-    for body, (low, high, volume) in zip(measured, expected, strict=True):
-        assert body.closed
-        assert body.minimum == pytest.approx(low, abs=0.001, rel=0)
-        assert body.maximum == pytest.approx(high, abs=0.001, rel=0)
-        assert body.volume_mm3 == pytest.approx(volume, abs=0.001, rel=0)
+    _verify_pattern_geometry(backend, suppressed)
 
     mass = query(backend, "assembly.mass_properties", {"every_placement": True})
     placements = {
@@ -404,3 +404,19 @@ def _verify_pattern_row(backend, query, screen, plate, rear, identity, row):
     }
     assert bom["total_mass_g"] == pytest.approx(sum(wanted.values()) * 7.85 / 1000)
     return {"row": row, "feature": feature, "mass": mass, "bom": bom}
+
+
+def _verify_pattern_geometry(backend, suppressed):
+    expected = [
+        ((-40, -5, -25), (40, 5, 25), 40000),
+        ((-40, 7, -25), (40, 9, 25), 8000),
+    ]
+    if not suppressed:
+        expected.insert(0, ((-40, -9, -25), (40, -7, 25), 8000))
+    measured = sorted(backend.measure(), key=lambda body: body.minimum)
+    assert len(measured) == len(expected)
+    for body, (low, high, volume) in zip(measured, expected, strict=True):
+        assert body.closed
+        assert body.minimum == pytest.approx(low, abs=0.001, rel=0)
+        assert body.maximum == pytest.approx(high, abs=0.001, rel=0)
+        assert body.volume_mm3 == pytest.approx(volume, abs=0.001, rel=0)
