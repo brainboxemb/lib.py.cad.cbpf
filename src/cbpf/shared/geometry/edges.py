@@ -40,7 +40,7 @@ class Edges:
     direction: tuple[float, float, float] | None = None
 
     names: tuple[str | VertexReference | SegmentReference, ...] = ()
-    sides: Literal["both"] = "both"
+    sides: Literal["both", "top", "bottom"] = "both"
     members: tuple[Edges, ...] = ()
 
     VERTICAL: ClassVar[Edges]
@@ -127,7 +127,11 @@ class Edges:
                     or isinstance(name, reference_type)
                     for name in self.names
                 )
-                and self.sides == "both"
+                and (
+                    self.sides == "both"
+                    or self.kind == "profile"
+                    and self.sides in ("top", "bottom")
+                )
             )
         elif self.kind in ("at_start", "at_end"):
             valid = (
@@ -243,9 +247,9 @@ class Edges:
     def from_profile(
         cls,
         *names: str | SegmentReference,
-        sides: Literal["both"] = "both",
+        sides: Literal["both", "top", "bottom"] = "both",
     ) -> Edges:
-        """Select profile boundary edges at the extrusion's extent ends."""
+        """Select both or one original extent along the source sketch normal."""
         return cls("profile", names=names, sides=sides)
 
     @classmethod

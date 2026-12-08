@@ -3,13 +3,16 @@
 import pytest
 
 from cbpf import (
+    Anchor,
     Box,
     Circle2D,
     CounterboreHole,
+    Edges,
     ForgeError,
     Hole,
     Parameter,
     Plane,
+    Polygon2D,
     Rectangle2D,
     Sketch,
     Vector,
@@ -273,3 +276,53 @@ def test_ordinary_counterbore_and_hole_on_native_sheet():
         assert tuple(roots.values()) == (result,)
     assert result.to_ir().geometry.source is folded.to_ir()
     assert folded.to_ir().geometry.source is bored.to_ir()
+
+
+@pytest.mark.parametrize(
+    "anchor", [Anchor.TOP, Anchor.TOP + Anchor.LEFT + Anchor.FRONT]
+)
+def test_sheet_invalid_anchor_keeps_receiver(anchor):
+    """Given: A sheet and an anchor that does not identify an edge.
+    When: Attempt to flange or hem.
+    Then: Reject without replacing the original root.
+    """
+    with collect_roots() as roots:
+        with Sketch("Blank") as blank:
+            Rectangle2D(80, 40)
+        sheet = blank.sheet_metal(thickness=2, bend_radius=2)
+        with pytest.raises(ForgeError, match="two orthogonal"):
+            sheet.flange(edges=anchor, height=20)
+        with pytest.raises(ForgeError, match="two orthogonal"):
+            sheet.hem(edges=anchor, length=12)
+        assert tuple(roots.values()) == (sheet,)
+
+
+def test_named_sheet_skin_owner():
+    """Given: A named blank and an independent identical contour.
+    When: Form a flange and a hem using original typed segment references.
+    Then: Preserve the explicit skin and reject a foreign or implicit skin.
+    """
+    with collect_roots() as roots:
+        points = [("a", (0, 0)), ("b", (60, 0)), ("c", (60, 40)), ("d", (0, 40))]
+        with Sketch("Blank") as blank:
+            Polygon2D(points)
+        sheet = blank.sheet_metal(thickness=2, bend_radius=2)
+        assert sheet.segments.names == ("a", "b", "c", "d")
+        foreign = Polygon2D(points)
+        with pytest.raises(ForgeError, match="another contour"):
+            sheet.flange(
+                edges=Edges.from_profile(foreign.segments["a"], sides="top"),
+                height=20,
+            )
+        with pytest.raises(ForgeError, match="single-skin"):
+            sheet.hem(edges=Edges.from_profile("a"), length=8)
+        selected = Edges.from_profile(sheet.segments["a"], sides="top")
+        flange = sheet.flange(edges=selected, height=20)
+        result = flange.hem(
+            edges=Edges.from_profile(sheet.segments["c"], sides="bottom"),
+            length=8,
+        )
+        assert flange.to_ir().geometry.edges.to_dict()["sides"] == "top"
+        assert result.to_ir().geometry.edges.to_dict()["sides"] == "bottom"
+        assert result.to_ir().geometry.edges.names == ("c",)
+        assert result in roots.values()

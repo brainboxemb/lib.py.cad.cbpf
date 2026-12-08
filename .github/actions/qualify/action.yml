@@ -29,7 +29,7 @@ runs:
       shell: bash
       run: |
         if [[ -d modules/build ]]; then
-          python -m pip install ./modules/{common,verification,documentation,build,archive,pages}
+          python -m pip install ./modules/{common,verification,documentation,build}
         else
           python -m pip install ./tools
         fi
@@ -37,6 +37,8 @@ runs:
       shell: bash
       env:
         FORGE_REUSE_CANDIDATE: ${{ inputs.reuse-candidate }}
+        # Four existing native workers on the hosted qualification runner.
+        FORGE_NATIVE_WORKERS: "4"
         SOURCE_BRANCH: ${{ github.head_ref || github.ref_name }}
         RUN_MODE: ${{ inputs.mode }}
         RUN_STRATEGY: ${{ inputs.run_strategy }}

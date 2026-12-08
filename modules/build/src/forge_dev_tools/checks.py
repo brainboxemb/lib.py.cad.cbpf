@@ -28,7 +28,7 @@ class CheckResult:
 
 
 class CheckRunner:
-    """Execute independent checks or stop at the first required failure."""
+    """Overlap independent checks; fail-fast stops after an observed failure."""
 
     def __init__(self, strategy: str, logs: Path, env: dict[str, str]) -> None:
         """Configure failure handling and command evidence."""
@@ -46,11 +46,25 @@ class CheckRunner:
             seen.add(check.name)
         results: dict[str, CheckResult] = {}
         pending: dict[str, Future[CheckResult]] = {}
+
+        def record(name: str, result: CheckResult) -> None:
+            nonlocal stopped
+            results[name] = result
+            if result.status == "failed" and self._strategy == "fail-fast":
+                stopped = True
+
+        def collect(name: str) -> None:
+            record(name, pending.pop(name).result())
+
         with ThreadPoolExecutor(max_workers=1) as pool:
             for check in checks:
-                for name in check.needs:
-                    if name in pending:
-                        results[name] = pending.pop(name).result()
+                # Observe finished work before dispatching another command.
+                for name in tuple(pending):
+                    if pending[name].done() or name in check.needs:
+                        collect(name)
+                if check.overlap and not stopped and pending:
+                    # One background slot, not a queue of unstarted commands.
+                    collect(next(iter(pending)))
                 unmet = [n for n in check.needs if results[n].status != "passed"]
                 if stopped:
                     result = CheckResult("not_run", "Stopped by fail-fast")
@@ -58,16 +72,15 @@ class CheckRunner:
                     result = CheckResult(
                         "blocked", "Prerequisites: " + ", ".join(unmet)
                     )
-                elif check.overlap and self._strategy == "continue-on-error":
+                elif check.overlap:
                     pending[check.name] = pool.submit(self._execute, check)
                     continue
                 else:
                     result = self._execute(check)
-                results[check.name] = result
-                if result.status == "failed" and self._strategy == "fail-fast":
-                    stopped = True
-            for name, future in pending.items():
-                results[name] = future.result()
+                record(check.name, result)
+            # Already dispatched independent work keeps its actual outcome.
+            for name in tuple(pending):
+                collect(name)
         return {check.name: results[check.name] for check in checks}
 
     def _execute(self, check: Check) -> CheckResult:

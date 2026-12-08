@@ -24,6 +24,7 @@ from cbpf.ir.parameter import ParameterIR
 from cbpf.ir.parameter_edits import ParameterEditIR
 from cbpf.ir.primitives3d import CylinderIR
 from cbpf.ir.scalar import LiteralIR
+from cbpf.ir.shape import EdgeModifierIR
 from cbpf.ir.sheet_metal import SheetBaseIR, SheetRuleIR
 from cbpf.ir.sketch import Circle2DIR, Rectangle2DIR, SketchIR
 from cbpf.shared.diagnostics import ForgeError
@@ -261,12 +262,145 @@ def test_topology_executor_stages_and_resets_generated_faces():
         )
         assert observation.generated == frozenset({"F7:side"})
         executor.commit(0, observation)
-        assert executor.bind_edges(consumer, modifier, "Body").references == (5,)
+        bound, faces = executor.bind_edges(consumer, modifier, "Body")
+        assert bound.references == (5,)
+        assert faces["faces"] == after
         executor.begin([source])
         assert executor.before_operation(0, "Body") is None
     finally:
         context.session.close()
     assert context.commands == ()
+
+
+def test_solid_reuses_only_current_edge_binding_faces():
+    """Given: Two consecutive chamfers, the second using the first's lineage.
+    When: Execute neutral IR with strict pre/post-mutation native exchanges.
+    Then: The first pre-state is queried once and the second binds fresh edges.
+    """
+    base = ShapeIR(BoxIR(10, 10, 10), name="Body")
+    first = ShapeIR(
+        EdgeModifierIR(base, 1, Edges.ALL, kind="chamfer"),
+        name="Body",
+        operation_name="outer",
+    )
+    second = ShapeIR(
+        EdgeModifierIR(first, 0.5, Edges.from_operation("outer"), kind="chamfer"),
+        name="Body",
+    )
+    original = [
+        {"name": "F1:top", "exact": True},
+        {"name": "F1:side", "exact": True},
+    ]
+    changed = original + [{"name": "F7:bevel", "exact": True}]
+    exchanges = _fixture()[:2] + [
+        _exchange(
+            2,
+            "solid.box",
+            {
+                "length": 10,
+                "width": 10,
+                "height": 10,
+                "corner": [-5, -5, -5],
+                "operation": "new",
+                "body_name": "Body",
+            },
+            {
+                "created_bodies": ["Body"],
+                "changed_bodies": [],
+                "removed_bodies": [],
+                "bodies": ["Body"],
+            },
+        ),
+        _exchange(
+            3,
+            "model.edges",
+            {"body": "Body"},
+            {"edges": [{"index": 3, "name": "F1:top|F1:side"}]},
+        ),
+        _exchange(
+            4, "model.faces", {"body": "Body"}, {"body": "Body", "faces": original}
+        ),
+        _exchange(
+            5,
+            "solid.chamfer",
+            {
+                "body": "Body",
+                "edges": [{"body": "Body", "index": 3}],
+                "tangent_chain": False,
+                "name": "outer",
+                "distance": 1,
+            },
+            {
+                "feature": 7,
+                "created_bodies": [],
+                "changed_bodies": ["Body"],
+                "removed_bodies": [],
+                "bodies": ["Body"],
+            },
+        ),
+        _exchange(
+            6, "model.faces", {"body": "Body"}, {"body": "Body", "faces": changed}
+        ),
+        _exchange(
+            7,
+            "model.edges",
+            {"body": "Body"},
+            {"edges": [{"index": 19, "name": "F1:top|F7:bevel"}]},
+        ),
+        _exchange(
+            8, "model.faces", {"body": "Body"}, {"body": "Body", "faces": changed}
+        ),
+        _exchange(
+            9,
+            "solid.chamfer",
+            {
+                "body": "Body",
+                "edges": [{"body": "Body", "index": 19}],
+                "tangent_chain": False,
+                "distance": 0.5,
+            },
+            {
+                "feature": 8,
+                "created_bodies": [],
+                "changed_bodies": ["Body"],
+                "removed_bodies": [],
+                "bodies": ["Body"],
+            },
+        ),
+    ]
+    context = _context(exchanges)
+    executor = SolidExecutor(
+        context, ShapeTranslator(), SketchExecutor(context, SketchTranslator())
+    )
+    try:
+        assert executor.execute(ModelIR((second,))) == (("Body",), (), (7, 8))
+    finally:
+        context.session.close()
+
+
+def test_reused_prior_faces_reject_foreign_receiver():
+    """Given: A demanded modifier and a face response from a different body.
+    When: Attempt to reuse the response as the pre-mutation observation.
+    Then: Reject the foreign identity without any additional native request.
+    """
+    context = _context(_fixture()[:2])
+    executor = TopologyExecutor(context)
+    source = PlannedCommand(
+        EdgeModifierCommand(1, Edges.ALL, body="Body", name="outer")
+    )
+    consumer = PlannedCommand(
+        EdgeModifierCommand(1, Edges.from_operation("outer"), body="Body"),
+        target=0,
+        named_groups=((),),
+        operation_sources=(0,),
+        face_pairs=(None,),
+    )
+    try:
+        executor.begin([source, consumer])
+        with pytest.raises(ForgeError, match="exact receiver"):
+            executor.before_operation(0, "Body", {"body": "Other", "faces": []})
+    finally:
+        context.session.close()
 
 
 def _exchange(identity, command, params, response):

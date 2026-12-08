@@ -1,0 +1,23 @@
+{
+  "id": "components.show-exploded",
+  "name": "show_exploded",
+  "form": "method",
+  "receiver": "assembly",
+  "parameters": [
+    {
+      "name": "name",
+      "type": "str",
+      "description": "Previously declared exploded view name."
+    }
+  ],
+  "returns": "Assembly",
+  "description": "Select one declared view as the final displayed presentation. Physical assembly placements are unchanged.",
+  "return_description": "The same final Assembly handle.",
+  "examples": [
+    {
+      "name": "Three linked cubes with automatic and manual views",
+      "file": "examples/exploded_views/model.py",
+      "expected_file": "examples/exploded_views/expected-ir.yml"
+    }
+  ]
+}

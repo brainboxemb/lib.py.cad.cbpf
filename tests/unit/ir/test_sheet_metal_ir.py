@@ -17,7 +17,7 @@ from cbpf.ir.sheet_metal import (
 )
 from cbpf.ir.sketch import Rectangle2DIR, SketchIR
 from cbpf.shared.diagnostics import ForgeError
-from cbpf.shared.geometry import Plane
+from cbpf.shared.geometry import Anchor, Edges, Faces, Plane
 
 
 def test_sheet_rule_parameter_roles_and_identity():
@@ -179,3 +179,50 @@ def test_sheet_perforate_rejects_invalid_pattern(pattern):
     )
     with pytest.raises(ForgeError, match="pattern"):
         SheetPerforateIR(blank, 5, 10, pattern=pattern)
+
+
+def test_sheet_cardinal_edge_intent():
+    """Given: A typed blank and two existing cardinal edge selectors.
+    When: Author flange and hem without native topology.
+    Then: Preserve the selector union and exact receiver chain.
+    """
+    blank = ShapeIR(
+        SheetBaseIR(
+            SketchIR("Blank", Plane.XY, (Rectangle2DIR(80, 40),)),
+            SheetRuleIR("Rule", 2, 2),
+        )
+    )
+    pair = Edges.from_anchor(Anchor.TOP + Anchor.RIGHT)
+    union = pair + Edges.between(Faces.TOP, Faces.LEFT)
+    flange = SheetEdgeFlangeIR(blank, union, 20)
+    folded = ShapeIR(flange)
+    hem = SheetHemIR(folded, pair, 12)
+    assert flange.edges is union
+    assert hem.edges is pair
+    assert hem.source is folded
+    assert flange.to_dict()["edges"] == union.to_dict()
+
+
+@pytest.mark.parametrize(
+    "edges",
+    [
+        Edges.ALL,
+        Edges.from_profile("side"),
+        Edges.between(Faces.INNER_TOP, Faces.RIGHT),
+        Edges.between(Faces.TOP, Faces.RIGHT) + Edges.VERTICAL,
+    ],
+)
+def test_sheet_rejects_unqualified_edge_kinds(edges):
+    """Given: Existing edge selectors outside the cardinal sheet slice.
+    When: Author flange or hem.
+    Then: Reject before native translation instead of guessing an edge.
+    """
+    blank = ShapeIR(
+        SheetBaseIR(
+            SketchIR("Blank", Plane.XY, (Rectangle2DIR(80, 40),)),
+            SheetRuleIR("Rule", 2, 2),
+        )
+    )
+    for operation in (SheetEdgeFlangeIR, SheetHemIR):
+        with pytest.raises(ForgeError, match="cardinal sheet edge pairs"):
+            operation(blank, edges, 12)

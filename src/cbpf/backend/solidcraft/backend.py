@@ -29,6 +29,7 @@ from cbpf.backend.solidcraft.executors.parameters import ParameterExecutor
 from cbpf.backend.solidcraft.executors.sketch import SketchExecutor
 from cbpf.backend.solidcraft.executors.solid import SolidExecutor
 from cbpf.backend.solidcraft.presentation import (
+    apply_exploded_views,
     presentation_owners,
     validate_existing_material,
 )
@@ -204,6 +205,12 @@ class SolidCraftBackend(Backend):
                         context.execute,
                     )
                 parameters.apply_edits(model)
+                apply_exploded_views(
+                    context.execute,
+                    model.exploded_views,
+                    model.active_exploded_view,
+                    assembly.instances,
+                )
                 return self._remember_execution(model, result)
             bodies, sketch_ids, features = solids.execute(
                 model,
