@@ -64,6 +64,11 @@ jobs:
           from pathlib import Path
           step = os.environ["STEP"]
           path = Path("primary-evidence") / step
+          current = Path("primary-evidence") / "current" / step
+          if (current / "manifest.json").is_file():
+              candidate = json.loads((current / "manifest.json").read_text())
+              if candidate.get("source_sha") == os.environ["SOURCE_SHA"]:
+                  path = current
           manifest = json.loads((path / "manifest.json").read_text())
           assert manifest["source_sha"] == os.environ["SOURCE_SHA"]
           assert manifest["step"] == step

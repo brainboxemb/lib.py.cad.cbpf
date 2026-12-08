@@ -23,10 +23,11 @@ appearance methods. Use grow/shrink as proposed final scalar names. See
 Change 0318 for lifecycle, opt-in and instance identity design constraints.
 No automatic geometry change, global state, or new public joiner primitives.
 
-Status: scalar candidate authored, source-only qualification not yet green;
-component-property design/implementation and qualification pending. Native
-witnesses, examples and permanent S126 acceptance pending. Coupon optional.
-
-Approved explicit class opt-in and full-profile replacement; see Change 0318.
-Initial property implementation and canonical contract authored. Full source,
-native and compatibility evidence still pending.
+Status: combined implementation fully qualified before I001 integration,
+run 48051215455 at original head df618be9 against S125. All five primary
+layers and eight affected owner modules passed; 1635 unit, 159 integration,
+530 native, 169 operations. Maintainer released the merge hold on
+2026-12-08 12:34 UTC. Reconcile onto I001-integrated DEV f7f2d739,
+retain the ci.yml active_step authority and deleted step.txt. No changes
+to the previously qualified product/test contracts. New exact-head
+qualification, permanent publication and snapshot acceptance pending.

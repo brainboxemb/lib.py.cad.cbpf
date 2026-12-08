@@ -181,3 +181,16 @@ passed after the dependency and test collection correction. Now request all
 five active layers on the S126 draft; this is premerge evidence, not an
 authorization to merge, publish, or archive. No independent integration
 track changes.
+
+## Integration clearance and I001 reconciliation — 2026-12-08 12:34 UTC
+
+Maintainer authorizes S126 completion. Previous full premerge 48051215455
+passed on df618be9 / 20b29090; evidence recorded in #674. I001 #676 is
+integrated at f7f2d739; permanent 48057666313 passed without a new archive.
+Preserve the complete I001 tree, including removal of step.txt; only ci.yml
+advances active_step to step0126. Retain the intentional branch-owned S126
+build request for all five layers. Three-way tree comparison found only
+build.yml and step.txt overlap. Preserve exact prior S126 product/test blobs
+and prior candidate ancestry. Requalify exact current head/base, then
+merge through trusted policy, verify permanent evidence and immutable
+snapshot, and record final review. No MAIN promotion authorized here.

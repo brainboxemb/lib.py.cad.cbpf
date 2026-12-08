@@ -127,6 +127,7 @@ jobs:
       actions: write
     outputs:
       evidence_sha: ${{ steps.publish.outputs.evidence_sha }}
+      accept_step: ${{ steps.publish.outputs.accept_step }}
       software: ${{ steps.changes.outputs.software }}
     steps:
       - uses: actions/checkout@v4
@@ -147,8 +148,14 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          evidence_sha="$(python -m forge_dev_tools.publish_evidence)"
+          # Only an intentional change of the active milestone on the
+          # integrated first-parent revision requests step acceptance.
+          accept_step="$(python -c 'from pathlib import Path; from forge_dev_tools.layout import revision_step; root=Path.cwd(); current=revision_step(root, "HEAD"); previous=revision_step(root, "HEAD^1"); assert current; print(str(current != previous).lower())')"
+          args=()
+          if [[ "$accept_step" == true ]]; then args+=(--accept-step); fi
+          evidence_sha="$(python -m forge_dev_tools.publish_evidence "${args[@]}")"
           echo "evidence_sha=$evidence_sha" >> "$GITHUB_OUTPUT"
+          echo "accept_step=$accept_step" >> "$GITHUB_OUTPUT"
       - name: Request independent Pages publication
         if: github.ref_name == 'main'
         env:
@@ -159,14 +166,12 @@ jobs:
             echo "::warning::Pages dispatch unavailable; use the owner-authorized /history current main request."
           fi
       - name: Request independent stable history for newly promoted milestone
-        if: github.ref_name == 'main' && steps.publish.outputs.evidence_sha != ''
+        if: github.ref_name == 'main' && steps.publish.outputs.accept_step == 'true' && steps.publish.outputs.evidence_sha != ''
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          step="$(cat step.txt)"
-          previous="$(git show HEAD^1:step.txt 2>/dev/null || true)"
-          if [[ "$step" == "$previous" ]]; then exit 0; fi
+          step="$(python -c 'from pathlib import Path; from forge_dev_tools.layout import step_name; print(step_name(Path.cwd()))')"
           [[ "$step" =~ ^step[0-9]{4}$ ]]
           if ! gh workflow run history.yml --ref main --repo "$GITHUB_REPOSITORY" \
             -f mode=append -f lane=main -f step="$step"; then
@@ -196,7 +201,7 @@ jobs:
     needs: qualify-and-publish
     if: >-
       always() && github.ref_name == 'dev' &&
-      ((needs.qualify-and-publish.result == 'success' && needs.qualify-and-publish.outputs.evidence_sha != '') ||
+      ((needs.qualify-and-publish.result == 'success' && needs.qualify-and-publish.outputs.accept_step == 'true' && needs.qualify-and-publish.outputs.evidence_sha != '') ||
        (github.event_name == 'workflow_dispatch' && inputs.mode == 'archive' && (inputs.module == '' || inputs.module == 'none')))
     runs-on: ubuntu-latest
     permissions:
@@ -255,7 +260,14 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           set -euo pipefail
-          step="$(cat step.txt)"
+          if [[ -d modules/common ]]; then
+            python -m pip install ./modules/common >&2
+          fi
+          if [[ -f step.txt ]]; then
+            step="$(cat step.txt)"
+          else
+            step="$(python -c 'from pathlib import Path; from forge_dev_tools.layout import step_name; print(step_name(Path.cwd()))')"
+          fi
           [[ "$step" =~ ^step[0-9]{4}$ ]]
           prior="$(git ls-remote --refs origin "refs/tags/snapshot/$step")"
           python -m forge_dev_tools.archive archive --source "$SOURCE" --evidence "$EVIDENCE"

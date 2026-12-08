@@ -8,7 +8,7 @@ from pathlib import Path
 
 import yaml
 
-from forge_dev_tools.layout import discover_steps
+from forge_dev_tools.layout import active_step_name, discover_steps
 
 STRATEGIES = ("fail-fast", "continue-on-error")
 LAYERS = ("static", "unit", "integration", "docs", "backend")
@@ -154,7 +154,7 @@ def select(
     # not permit merging a draft or publishing a PR's evidence.
     if (
         auto_focus
-        and (root / "step.txt").is_file()
+        and active_step_name(root) is not None
         and len(full_active) == 1
         and not models
         and steps.keys() == full_active.keys()
