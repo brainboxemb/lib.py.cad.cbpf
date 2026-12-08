@@ -94,6 +94,16 @@ def test_composed_cut_pattern_saved_edits(native_case, native_session, native_qu
                 assert "pitch_mm" in params[count_key]
                 assert params[pitch_key] == "pitch_mm"
             assert len(names) == len(set(names)) == 8
+            # The eight immediate mutation replies own the pattern names.
+            # Check the real MCP trace, not just translated geometry commands.
+            requests = [
+                event["request"]["params"]["arguments"]
+                for event in backend.trace
+                if event.get("request", {}).get("method") == "tools/call"
+            ]
+            assert not any(
+                request["command"] == "timeline.inspect" for request in requests
+            )
             _verify(backend, query, 80, 3, 10, 7.5)
             forge.save(output / "model.sc")
         finally:
@@ -102,21 +112,31 @@ def test_composed_cut_pattern_saved_edits(native_case, native_session, native_qu
     with native_session(output, command, "reopen-session.json") as backend:
         query(backend, "doc.open", {"path": str(output / "model.sc")})
         _verify(backend, query, 80, 3, 10, 7.5)
-        for size, depth, pitch, lane in (
-            (60, 2.4, 10, 7.5),
-            (100, 3.2, 11, 8),
-            (80, 3, 10, 7.5),
+        # Keep the first transition as an independent sequential edit witness.
+        for name, value in (
+            ("size_mm", 60),
+            ("base_depth_mm", 2.4),
+            ("pitch_mm", 10),
+            ("lane_mm", 7.5),
         ):
-            for name, value in (
-                ("size_mm", size),
-                ("base_depth_mm", depth),
-                ("pitch_mm", pitch),
-                ("lane_mm", lane),
-            ):
-                change = query(
-                    backend, "parameters.change", {"name": name, "expression": value}
-                )
-                assert change["errors"] == [], (name, change)
+            change = query(
+                backend, "parameters.change", {"name": name, "expression": value}
+            )
+            assert change["errors"] == [], (name, change)
+        _verify(backend, query, 60, 2.4, 10, 7.5)
+
+        # The remaining transitions assert complete configurations, not the
+        # unobserved intermediate rebuilds of individual parameter writes.
+        for size, depth, pitch, lane in ((100, 3.2, 11, 8), (80, 3, 10, 7.5)):
+            changes = {
+                "size_mm": size,
+                "base_depth_mm": depth,
+                "pitch_mm": pitch,
+                "lane_mm": lane,
+            }
+            change = query(backend, "parameters.change", {"changes": changes})
+            assert change["errors"] == [], change
+            assert change["changed"] == pytest.approx(changes)
             _verify(backend, query, size, depth, pitch, lane)
         backend.save(output / "edited.sc")
 

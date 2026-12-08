@@ -8,6 +8,7 @@ from cbpf.backend import BodyMeasurement
 from cbpf.backend.solidcraft.commands.command import Command
 from cbpf.backend.solidcraft.commands.extrude import ExtrudeCommand
 from cbpf.backend.solidcraft.results import ValidatedTransition, feature_identity
+from cbpf.backend.solidcraft.translators.parameters import native_scalar
 from cbpf.ir.configuration import Cell, ConfigurationIR
 from cbpf.ir.parameter import ParameterIR
 from cbpf.shared.diagnostics import ForgeError
@@ -32,6 +33,10 @@ def apply_configuration(
     send: Callable[[ConfigurationCommand], dict[str, Any]],
 ) -> None:
     """Create one table, apply rules and activate the requested native row."""
+    _verify_fixed_switches(config, names, send)
+    if not config.columns:
+        # Fixed drivers retain native history without a configuration table.
+        return
     units = {parameter.name: parameter.unit or "" for parameter in parameters}
     params = []
     features = []
@@ -96,7 +101,17 @@ def apply_configuration(
         send(ConfigurationCommand("config.rule", {"rule": rule}))
     switch_rules = []
     for index, switch in enumerate(config.switches):
+        if not isinstance(switch.parameter, ParameterIR):
+            continue
         identity, _ = names[id(switch.feature)]
+        threshold = _expression(switch.below, units[switch.parameter.name])
+        if switch.count_expression is not None:
+            count = native_scalar(switch.count_expression, "")
+            driver = switch.parameter.name
+            one = _expression(1, units[driver])
+            # Rules compare a named parameter to an expression. Reuse an
+            # authored dependency as the operand, not a new user parameter.
+            threshold = f"if({count}, {driver}, {driver} + max(abs({driver}), {one}))"
         for operator, suppressed in (("lt", True), ("ge", False)):
             identifier = f"switch_{index}_{operator}"
             switch_rules.append(
@@ -108,9 +123,7 @@ def apply_configuration(
                         "type": "parameter",
                         "parameter": switch.parameter.name,
                         "operator": operator,
-                        "expression": _expression(
-                            switch.below, units[switch.parameter.name]
-                        ),
+                        "expression": threshold,
                     },
                     "effect": {
                         "type": "drive_suppression",
@@ -151,6 +164,7 @@ def apply_configuration(
             f"Native configuration state differs from authored intent: "
             f"{table!r}; expected rows {expected_rows!r}, rules {expected_rules!r}."
         )
+    _verify_fixed_switches(config, names, send)
 
 
 def record_suppressed_extrusion(
@@ -214,6 +228,28 @@ def record_suppressed_extrusion(
     return response, ValidatedTransition(
         (command.target,), (command.target,), None, None
     )
+
+
+def _verify_fixed_switches(
+    config: ConfigurationIR,
+    names: dict[int, tuple[int, str]],
+    send: Callable[[ConfigurationCommand], dict[str, Any]],
+) -> None:
+    for switch in config.switches:
+        if isinstance(switch.parameter, ParameterIR):
+            continue
+        binding = names.get(id(switch.feature))
+        if binding is None:
+            raise _invalid("Missing native fixed cut binding.")
+        identity, name = binding
+        observed = send(ConfigurationCommand("timeline.inspect", {"feature": identity}))
+        if (
+            observed.get("id") != identity
+            or observed.get("name") != name
+            or observed.get("error") is not None
+            or observed.get("suppressed") is not switch.initially_suppressed
+        ):
+            raise _invalid("Native fixed cut state differs from authored intent.")
 
 
 def _expression(value: Cell, unit: str) -> str:

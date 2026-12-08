@@ -6,6 +6,7 @@ from pathlib import Path
 
 import pytest
 
+from forge_dev_tools.layout import active_step_name
 from forge_dev_tools.model_collections import load_config, plan_models
 from forge_dev_tools.test_layout import native_modules
 
@@ -222,9 +223,44 @@ def test_layered_shared_support_changes_escalate(
 def test_active_root_model_collections_cover_native_inventory():
     """Detect unmapped native modules before requesting a focused CAD run."""
     root = Path(__file__).resolve().parents[3]
-    if not (root / "step.txt").is_file():
+    if active_step_name(root) is None:
         pytest.skip("Active-root collection check is not a historical gate")
-    groups, _ = load_config(root)
+    groups, dependencies = load_config(root)
+    assert dependencies == {}, "Active-root dependency inference is not used"
     members = {module for group in groups.values() for module in group}
     expected = set(native_modules(root))
     assert members == expected, f"Unmapped model test modules: {members ^ expected}"
+
+
+@pytest.mark.parametrize("feedback_only", [False, True])
+def test_active_root_model_selection_does_not_infer_dependencies(
+    tmp_path, monkeypatch, feedback_only
+):
+    """Preserve explicit feedback and conservative qualification on the active root."""
+    root = tmp_path
+    (root / "tests/backend").mkdir(parents=True)
+    for name in ("core", "edges", "heavy", "smoke"):
+        (root / f"tests/backend/test_{name}.py").touch()
+    (root / "model-collections.yml").write_text(
+        "schema: 1\ncollections:\n"
+        "  core: [test_core.py]\n  edges: [test_edges.py]\n"
+        "  heavy: [test_heavy.py]\n  primary-smoke: [test_smoke.py]\n"
+        "dependencies: {}\n"
+    )
+
+    def unexpected(*args):
+        pytest.fail("Active-root feedback must not infer snapshot dependencies")
+
+    for name in ("_isolated_pr", "_changed_paths", "step_name"):
+        monkeypatch.setattr(f"forge_dev_tools.model_collections.{name}", unexpected)
+    plan = plan_models(root, root, ("edges",), "local", feedback_only=feedback_only)
+    assert plan.requested == ("edges",)
+    assert plan.reason == "local"
+    assert plan.feedback_only is feedback_only
+    assert plan.effective == (
+        ("core", "edges", "primary-smoke") if feedback_only else ()
+    )
+    assert "active root" in plan.escalation
+    assert not plan_models(root, root, (), "").effective
+    with pytest.raises(ValueError, match="Unknown"):
+        plan_models(root, root, ("unknown",), "local", feedback_only=feedback_only)

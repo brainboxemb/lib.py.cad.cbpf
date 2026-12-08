@@ -4,7 +4,7 @@
   "form": "method",
   "receiver": "component",
   "summary": "Attach native configurations to the completed final component.",
-  "description": "Configure editable parameters and named history features on a completed final component. Linked occurrences share definition history.",
+  "description": "Configure editable parameters and named history features on a completed final component. Parameter columns can change occurrence positions. Linked occurrences share definition history; independent occurrence suppression is not supported.",
   "usage": [
     {
       "description": "Configure a reusable child feature from the final component.",
@@ -45,6 +45,11 @@
       "name": "Configured child definition",
       "file": "examples/configured_component/model.py",
       "expected_file": "examples/configured_component/expected-ir.yml"
+    },
+    {
+      "name": "Display plate positions",
+      "file": "examples/configuration_position/model.py",
+      "expected_file": "examples/configuration_position/expected-ir.yml"
     }
   ]
 }

@@ -253,7 +253,8 @@ def expected_examples(data: dict[str, Any]) -> dict[str, tuple[str, set[str]]]:
     """Independently join observed tests using the exact published artifact URL."""
     by_link: dict[str, set[str]] = {}
     observed = data.get("verification") or {}
-    if observed.get("source_sha") == data.get("source_sha"):
+    execution_sha = data.get("execution_source_sha") or data.get("source_sha")
+    if observed.get("source_sha") == execution_sha:
         for test in observed.get("tests", []):
             for case in test.get("cases", []):
                 for artifact in case.get("artifacts", []):

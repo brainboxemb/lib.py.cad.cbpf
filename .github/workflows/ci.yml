@@ -1,3 +1,12 @@
+# Entry points and ownership:
+# - Draft PR: fast automatic feedback, or the explicitly selected build.yml scope.
+# - Ready PR: complete active-step acceptance; exact prior evidence may be reused.
+# - MAIN/DEV push or qualification dispatch: qualify and publish durable evidence.
+# - Focused dispatch / non-permanent branch: read-only qualification.
+# - Module dispatch: independently installed module checks, no CAD qualification.
+# - DEV archive dispatch: recover an accepted snapshot using exact source/evidence SHAs.
+# Required PR context: qualify-read-only. Module checks supplement this context.
+# Only permanent-lane publication jobs receive write permissions.
 name: Step qualification
 
 on:
@@ -8,11 +17,28 @@ on:
     branches: [main, dev]
   workflow_dispatch:
     inputs:
+      module:
+        description: Run independent module tests only (none runs qualification)
+        type: choice
+        default: none
+        options: [none, all, common, verification, documentation, build, archive, pages, ci, merge-policy]
       mode:
         description: Full active qualification or focused work
         type: choice
-        options: [focused, qualification]
+        options: [focused, qualification, archive]
         default: qualification
+      source_sha:
+        description: Exact accepted DEV source SHA (archive only)
+        type: string
+        required: false
+      evidence_sha:
+        description: Exact published primary evidence SHA (archive only)
+        type: string
+        required: false
+      adoption_artifact_id:
+        description: Optional trusted merge-policy binding artifact (ordinary DEV integration)
+        type: string
+        required: false
       step:
         description: Focused active step; empty uses build.yml
         type: string
@@ -36,8 +62,17 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
+  # Required PR acceptance context; never publish from a candidate checkout.
   qualify-read-only:
-    if: github.event_name == 'pull_request' || (github.event_name == 'workflow_dispatch' && (inputs.mode != 'qualification' || (github.ref_name != 'main' && github.ref_name != 'dev')))
+    if: >-
+      github.event_name == 'pull_request' ||
+      (github.event_name == 'workflow_dispatch' &&
+      (inputs.module == '' ||
+      inputs.module == 'none') &&
+      inputs.mode != 'archive' &&
+      (inputs.mode != 'qualification' ||
+      (github.ref_name != 'main' &&
+      github.ref_name != 'dev')))
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -64,22 +99,39 @@ jobs:
           PYTHONPATH=modules/merge-policy/src python3 -c 'from forge_dev_merge_policy.merge import verify_live_context; verify_live_context()'
       - id: changes
         uses: ./.github/actions/software-changes
+      - name: Locate previous exact qualification
+        id: reuse
+        if: steps.changes.outputs.software == 'true' && github.event_name == 'pull_request' && github.event.action == 'ready_for_review'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PYTHONPATH: modules/merge-policy/src
+        run: python3 -c 'from forge_dev_merge_policy.merge import prepare_reuse; prepare_reuse()'
       - uses: ./.github/actions/qualify
         if: steps.changes.outputs.software == 'true'
         with:
-          mode: ${{ github.event_name == 'pull_request' && github.event.pull_request.draft && 'auto-focus' || inputs.mode || 'active-step' }}
+          reuse-candidate: ${{ steps.reuse.outputs.candidate || '' }}
+          mode: ${{ github.event_name == 'pull_request' && github.event.pull_request.draft && 'auto-focus' || inputs.mode == 'focused' && 'focused' || 'active-step' }}
           step: ${{ inputs.step || '' }}
           layer: ${{ inputs.layer || 'all' }}
           run_strategy: ${{ inputs.run_strategy || 'default' }}
 
+  # Permanent-lane qualification and evidence publication. Pages/history/extended work is dispatched independently.
   qualify-and-publish:
-    if: (github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.mode == 'qualification')) && (github.ref_name == 'main' || github.ref_name == 'dev')
+    if: >-
+      (github.event_name == 'push' ||
+      (github.event_name == 'workflow_dispatch' &&
+      (inputs.module == '' ||
+      inputs.module == 'none') &&
+      inputs.mode == 'qualification')) &&
+      (github.ref_name == 'main' ||
+      github.ref_name == 'dev')
     runs-on: ubuntu-latest
     permissions:
       contents: write
       actions: write
     outputs:
       evidence_sha: ${{ steps.publish.outputs.evidence_sha }}
+      accept_step: ${{ steps.publish.outputs.accept_step }}
       software: ${{ steps.changes.outputs.software }}
     steps:
       - uses: actions/checkout@v4
@@ -87,10 +139,20 @@ jobs:
           fetch-depth: 2
       - id: changes
         uses: ./.github/actions/software-changes
+      - name: Locate trusted permanent qualification candidate
+        id: adoption
+        continue-on-error: true
+        if: steps.changes.outputs.software == 'true' && github.event_name == 'workflow_dispatch' && github.ref_name == 'dev' && inputs.adoption_artifact_id != '' && (inputs.run_strategy == '' || inputs.run_strategy == 'default')
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PYTHONPATH: modules/merge-policy/src
+          FORGE_ADOPTION_ARTIFACT_ID: ${{ inputs.adoption_artifact_id }}
+        run: python3 -c 'from forge_dev_merge_policy.merge import prepare_permanent_reuse; prepare_permanent_reuse()'
       - uses: ./.github/actions/qualify
         if: steps.changes.outputs.software == 'true'
         with:
-          mode: ${{ inputs.mode || 'active-step' }}
+          adoption-candidate: ${{ steps.adoption.outcome == 'success' && steps.adoption.outputs.candidate || '' }}
+          mode: active-step
           step: ${{ inputs.step || '' }}
           layer: ${{ inputs.layer || 'all' }}
           run_strategy: ${{ inputs.run_strategy || 'default' }}
@@ -100,8 +162,14 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          evidence_sha="$(python -m forge_dev_tools.publish_evidence)"
+          # Only an intentional change of the active milestone on the
+          # integrated first-parent revision requests step acceptance.
+          accept_step="$(python -c 'from pathlib import Path; from forge_dev_tools.layout import revision_step; root=Path.cwd(); current=revision_step(root, "HEAD"); previous=revision_step(root, "HEAD^1"); assert current; print(str(current != previous).lower())')"
+          args=()
+          if [[ "$accept_step" == true ]]; then args+=(--accept-step); fi
+          evidence_sha="$(python -m forge_dev_tools.publish_evidence "${args[@]}")"
           echo "evidence_sha=$evidence_sha" >> "$GITHUB_OUTPUT"
+          echo "accept_step=$accept_step" >> "$GITHUB_OUTPUT"
       - name: Request independent Pages publication
         if: github.ref_name == 'main'
         env:
@@ -112,14 +180,12 @@ jobs:
             echo "::warning::Pages dispatch unavailable; use the owner-authorized /history current main request."
           fi
       - name: Request independent stable history for newly promoted milestone
-        if: github.ref_name == 'main' && steps.publish.outputs.evidence_sha != ''
+        if: github.ref_name == 'main' && steps.publish.outputs.accept_step == 'true' && steps.publish.outputs.evidence_sha != ''
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          step="$(cat step.txt)"
-          previous="$(git show HEAD^1:step.txt 2>/dev/null || true)"
-          if [[ "$step" == "$previous" ]]; then exit 0; fi
+          step="$(python -c 'from pathlib import Path; from forge_dev_tools.layout import step_name; print(step_name(Path.cwd()))')"
           [[ "$step" =~ ^step[0-9]{4}$ ]]
           if ! gh workflow run history.yml --ref main --repo "$GITHUB_REPOSITORY" \
             -f mode=append -f lane=main -f step="$step"; then
@@ -144,20 +210,102 @@ jobs:
             fi
           done
 
+  # Archive accepted DEV evidence only; explicit recovery uses the same verified archive path.
   archive-accepted:
     needs: qualify-and-publish
-    if: github.ref_name == 'dev' && needs.qualify-and-publish.outputs.evidence_sha != ''
+    if: >-
+      always() && github.ref_name == 'dev' &&
+      ((needs.qualify-and-publish.result == 'success' && needs.qualify-and-publish.outputs.accept_step == 'true' && needs.qualify-and-publish.outputs.evidence_sha != '') ||
+       (github.event_name == 'workflow_dispatch' && inputs.mode == 'archive' && (inputs.module == '' || inputs.module == 'none')))
+    runs-on: ubuntu-latest
     permissions:
       contents: write
       actions: write
-    uses: ./.github/workflows/archive.yml
-    with:
-      source_sha: ${{ github.sha }}
-      evidence_sha: ${{ needs.qualify-and-publish.outputs.evidence_sha }}
+    concurrency:
+      group: archive-steps
+      cancel-in-progress: false
+    steps:
+      - name: Validate immutable inputs
+        id: identity
+        env:
+          MODE: ${{ inputs.mode }}
+          MANUAL_SOURCE: ${{ inputs.source_sha }}
+          MANUAL_EVIDENCE: ${{ inputs.evidence_sha }}
+          AUTO_SOURCE: ${{ github.sha }}
+          AUTO_EVIDENCE: ${{ needs.qualify-and-publish.outputs.evidence_sha }}
+        run: |
+          set -euo pipefail
+          if [[ "$MODE" == archive ]]; then
+            SOURCE="$MANUAL_SOURCE"
+            EVIDENCE="$MANUAL_EVIDENCE"
+          else
+            SOURCE="$AUTO_SOURCE"
+            EVIDENCE="$AUTO_EVIDENCE"
+          fi
+          [[ "$SOURCE" =~ ^[0-9a-f]{40}$ && "$EVIDENCE" =~ ^[0-9a-f]{40}$ ]]
+          echo "source=$SOURCE" >> "$GITHUB_OUTPUT"
+          echo "evidence=$EVIDENCE" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ steps.identity.outputs.source }}
+          fetch-depth: 1
+          fetch-tags: false
+          filter: blob:none
+      - name: Fetch required archive ancestry only
+        run: |
+          git fetch --unshallow --no-tags --filter=blob:none origin \
+            +refs/heads/dev:refs/remotes/origin/dev \
+            +refs/heads/build/dev:refs/remotes/origin/build/dev \
+            +refs/heads/archive/steps:refs/remotes/origin/archive/steps
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Append verified snapshot and tags
+        id: archive
+        env:
+          SOURCE: ${{ steps.identity.outputs.source }}
+          EVIDENCE: ${{ steps.identity.outputs.evidence }}
+        run: |
+          if [[ -d modules/archive ]]; then
+            export PYTHONPATH=modules/common/src:modules/archive/src
+          else
+            export PYTHONPATH=tools/src
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          set -euo pipefail
+          if [[ -d modules/common ]]; then
+            python -m pip install ./modules/common >&2
+          fi
+          if [[ -f step.txt ]]; then
+            step="$(cat step.txt)"
+          else
+            step="$(python -c 'from pathlib import Path; from forge_dev_tools.layout import step_name; print(step_name(Path.cwd()))')"
+          fi
+          [[ "$step" =~ ^step[0-9]{4}$ ]]
+          prior="$(git ls-remote --refs origin "refs/tags/snapshot/$step")"
+          python -m forge_dev_tools.archive archive --source "$SOURCE" --evidence "$EVIDENCE"
+          if [[ -z "$prior" ]]; then echo "new_step=$step" >> "$GITHUB_OUTPUT"; fi
+      - name: Request independent history append for new acceptance
+        if: steps.archive.outputs.new_step != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          STEP: ${{ steps.archive.outputs.new_step }}
+        run: |
+          if ! gh workflow run history.yml --ref main --repo "$GITHUB_REPOSITORY" \
+            -f mode=append -f lane=dev -f step="$STEP"; then
+            echo "::warning::History dispatch failed; run Independent History Update for $STEP."
+          fi
 
+  # Publish the DEV agent view after qualification and any required archive.
   publish-agent:
     needs: [qualify-and-publish, archive-accepted]
-    if: always() && github.ref_name == 'dev' && needs.qualify-and-publish.result == 'success' && (needs.archive-accepted.result == 'success' || needs.archive-accepted.result == 'skipped')
+    if: >-
+      always() &&
+      github.ref_name == 'dev' &&
+      needs.qualify-and-publish.result == 'success' &&
+      (needs.archive-accepted.result == 'success' ||
+      needs.archive-accepted.result == 'skipped')
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -178,7 +326,12 @@ jobs:
     # Let agent publication settle before Pages pins build/dev. A failed
     # agent job must not prevent the existing independent Pages delivery.
     needs: [qualify-and-publish, publish-agent]
-    if: always() && github.ref_name == 'dev' && needs.qualify-and-publish.result == 'success' && (needs.qualify-and-publish.outputs.software == 'true' || needs.publish-agent.result == 'success')
+    if: >-
+      always() &&
+      github.ref_name == 'dev' &&
+      needs.qualify-and-publish.result == 'success' &&
+      (needs.qualify-and-publish.outputs.software == 'true' ||
+      needs.publish-agent.result == 'success')
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -192,3 +345,81 @@ jobs:
           if ! gh workflow run pages.yml --ref main --repo "$GITHUB_REPOSITORY" -f lane=dev; then
             echo "::warning::Pages dispatch unavailable; use Pages workflow manually after bootstrap."
           fi
+
+  # Select affected owners and reverse dependencies from the exact PR diff or manual request.
+  module-select:
+    if: >-
+      (github.event_name == 'pull_request' && contains(fromJSON('["opened", "synchronize", "reopened"]'), github.event.action)) ||
+      (github.event_name == 'workflow_dispatch' &&
+      inputs.module != '' &&
+      inputs.module != 'none')
+    name: Select affected modules
+    runs-on: ubuntu-latest
+    outputs:
+      run: ${{ steps.selection.outputs.run }}
+      matrix: ${{ steps.selection.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install selection owner
+        run: python -m pip install ./modules/ci
+      - id: selection
+        run: python -m forge_dev_ci.module_selection
+
+  # Validate each selected module in an isolated installation, without CAD.
+  module-tests:
+    needs: module-select
+    if: needs.module-select.outputs.run == 'true'
+    name: ${{ matrix.module }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.module-select.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install only module and its dependency closure
+        shell: bash
+        env:
+          MODULE: ${{ matrix.module }}
+          PACKAGES: ${{ matrix.packages }}
+        run: |
+          set -euo pipefail
+          python -m venv "$RUNNER_TEMP/module-venv"
+          source "$RUNNER_TEMP/module-venv/bin/activate"
+          read -r -a packages <<< "$PACKAGES"
+          python -m pip install "${packages[@]}"
+          python -m pip check
+          if [[ "$MODULE" == pages ]]; then
+            python -c 'from importlib.util import find_spec; assert find_spec("forge_dev_tools.runner") is None'
+          fi
+      - name: Execute owned tests without CAD
+        shell: bash
+        env:
+          MODULE: ${{ matrix.module }}
+          RUNNER: ${{ matrix.runner }}
+        run: |
+          set -euo pipefail
+          source "$RUNNER_TEMP/module-venv/bin/activate"
+          mkdir -p build/module-tests
+          if [[ "$RUNNER" == unittest ]]; then
+            python -m unittest discover -s "modules/$MODULE/tests" -p 'test_*.py' -v 2>&1 | tee "build/module-tests/$MODULE.log"
+          else
+            python -m pytest "modules/$MODULE/tests" -q --junitxml="build/module-tests/$MODULE.xml"
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: module-${{ matrix.module }}
+          path: build/module-tests/
+          if-no-files-found: warn

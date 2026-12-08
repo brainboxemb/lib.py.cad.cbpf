@@ -26,3 +26,13 @@ runtime, API or archive changes.
 4. Review inventory documented +15 / legacy pending -15. Incorporate at
    a compatible new modeling boundary after combined qualification; never
    merge onto a frozen milestone or delay S118.
+
+## Refresh after I008
+
+Refresh this existing T09 candidate on DEV dded55b9. Preserve the later
+mixed body-name witnesses using ExecutionContext and SolidExecutor.
+The five moved frontend functions remain unchanged. The other six
+candidate paths retain their original scope. Under the current I001
+integration policy, ordinary test-only DEV qualification does not advance
+or replace the accepted modeling snapshot. Coordinate integration with
+S130; retain draft status until the refreshed candidate is qualified.

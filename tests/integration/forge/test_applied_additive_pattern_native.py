@@ -87,6 +87,11 @@ def test_applied_additive_pattern_native(
         (pattern,) = [
             item for item in commands if item["command"] == "solid.pattern.rectangular"
         ]
+        assert not any(
+            row.get("request", {}).get("params", {}).get("arguments", {}).get("command")
+            == "timeline.inspect"
+            for row in backend.trace
+        )
         observed = native_query(
             backend, "timeline.inspect", {"feature": _feature(backend, seed_command)}
         )
@@ -237,11 +242,15 @@ plate = plate - port.extrude(-wall_mm)
             (Faces.OUTER_BOTTOM, 2, 0),
             (Faces.RIM_TOP, 2, 24),
         ):
-            face = backend._resolve_face(Face(owner, selector), "Tray")
+            face = backend._solid_executor.topology.resolve_face(
+                Face(owner, selector), "Tray"
+            )
             assert face.exact and face.name
             assert face.point[axis] == pytest.approx(coordinate)
         with pytest.raises(ForgeError) as caught:
-            backend._resolve_face(Face(owner, Faces.INNER_BOTTOM), "Tray")
+            backend._solid_executor.topology.resolve_face(
+                Face(owner, Faces.INNER_BOTTOM), "Tray"
+            )
         assert caught.value.code == "AMBIGUOUS_FACE"
         _verify(forge, backend, native_query, "tray-annulus", 4, 58, 49, port=True)
         forge.save(design)

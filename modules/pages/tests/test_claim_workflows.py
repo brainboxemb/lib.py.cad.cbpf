@@ -24,7 +24,9 @@ def test_claim_notification_has_no_publication_authority() -> None:
     assert signal["permissions"] == {}
     assert set(signal["jobs"]) == {"notify"}
     job = signal["jobs"]["notify"]
-    assert set(job) == {"runs-on", "timeout-minutes", "steps"}
+    assert set(job) == {"if", "runs-on", "timeout-minutes", "steps"}
+    assert "github.event.label.name == 'pr-output'" in job["if"]
+    assert "github.event.pull_request.labels.*.name" in job["if"]
     assert job["steps"] == [
         {
             "name": "Signal claim reconciliation",
@@ -34,8 +36,9 @@ def test_claim_notification_has_no_publication_authority() -> None:
 
 
 def test_claim_notification_wakes_only_the_existing_trusted_publisher() -> None:
-    publisher = _workflow("pr-output.yml")
+    publisher = _workflow("pages.yml")
     assert set(publisher["on"]) == {
+        "pull_request",
         "workflow_run",
         "workflow_dispatch",
     }
@@ -44,29 +47,47 @@ def test_claim_notification_wakes_only_the_existing_trusted_publisher() -> None:
         "types": ["completed"],
     }
     assert publisher["permissions"] == {"contents": "read"}
-    assert publisher["concurrency"]["group"] == "shared-pr-output"
-    assert set(publisher["jobs"]) == {"publish"}
-    job = publisher["jobs"]["publish"]
-    assert job["if"] == (
-        "github.event_name != 'workflow_run' || "
-        "github.event.workflow_run.event == 'pull_request' || "
-        "(github.event.workflow_run.name == 'Step qualification' && "
-        "github.event.workflow_run.conclusion == 'success' && "
-        "(github.event.workflow_run.event == 'push' || "
-        "github.event.workflow_run.event == 'workflow_dispatch') && "
-        "(github.event.workflow_run.head_branch == 'main' || "
-        "github.event.workflow_run.head_branch == 'dev') && "
-        "github.event.workflow_run.head_repository.full_name == github.repository)"
-    )
+    assert "'shared-pr-output'" in publisher["concurrency"]["group"]
+    assert "format('pages-{0}'" in publisher["concurrency"]["group"]
+    assert not (WORKFLOWS / "pr-output.yml").exists()
+    job = publisher["jobs"]["reconcile-test-claim"]
+    guard = " ".join(job["if"].split())
+    assert guard.startswith("github.ref_name == 'main' && ")
+    assert (
+        "github.event_name == 'workflow_dispatch' && inputs.lane == 'claim'"
+    ) in guard
+    assert "github.event_name == 'workflow_run'" in guard
+    assert (
+        "github.event.workflow_run.name == 'PR claim change' && "
+        "github.event.workflow_run.event == 'pull_request' && "
+        "github.event.workflow_run.conclusion == 'success'"
+    ) in guard
+    assert "github.event.workflow_run.name == 'Step qualification'" in guard
+    assert (
+        "github.event.workflow_run.head_repository.full_name == github.repository"
+    ) in guard
+    assert guard.count("(") == guard.count(")")
+    assert "inputs.lane != 'claim'" in publisher["jobs"]["verify-publisher"]["if"]
     assert job["permissions"] == {
         "contents": "write",
         "actions": "write",
         "pull-requests": "read",
     }
     steps = job["steps"]
-    assert steps[0]["uses"].startswith("actions/checkout@")
-    assert steps[0]["with"]["ref"] == "main"
-    assert [step["run"] for step in steps if "run" in step] == [
+    notification = steps[0]
+    assert notification["id"] == "notification"
+    assert "github.event.workflow_run.name == 'PR claim change'" in notification["if"]
+    assert "attempts/$ATTEMPT/jobs" in notification["run"]
+    assert '.name == "notify" and .conclusion == "success"' in notification["run"]
+    assert 'echo "reconcile=false"' in notification["run"]
+    assert notification["env"]["RUN_ID"] == "${{ github.event.workflow_run.id }}"
+    assert steps[1]["uses"].startswith("actions/checkout@")
+    assert steps[1]["with"]["ref"] == "main"
+    assert all(
+        "steps.notification.outputs.reconcile != 'false'" in step["if"]
+        for step in steps[1:]
+    )
+    assert [step["run"] for step in steps[1:] if "run" in step] == [
         "python -m pip install ./modules/{common,verification,documentation,archive,pages}",
         "python -m forge_dev_tools.pr_output",
         'gh workflow run pages.yml --ref main --repo "$GITHUB_REPOSITORY" -f lane=test',
@@ -87,6 +108,7 @@ def test_publication_workflow_runs_lane_tools_without_write_authority():
         "main",
         "dev",
         "test",
+        "claim",
     ]
     jobs = workflow["jobs"]
     for name in ("generate-documents", "render-lane"):
@@ -138,6 +160,14 @@ def test_pages_prs_keep_current_checks_without_history():
     assert (
         jobs["verify-current-templates"]["if"] == "github.event_name == 'pull_request'"
     )
+    assert not (WORKFLOWS / "agent-docs.yml").exists()
+    template_steps = jobs["verify-current-templates"]["steps"]
+    commands = "\n".join(step.get("run", "") for step in template_steps)
+    assert commands.count("--agent-out build/agent") == 1
+    assert any(
+        step.get("with", {}).get("name") == "agent-documentation"
+        for step in template_steps
+    )
     browser = jobs["verify-workspace-browser"]
     assert browser["if"] == "github.event_name == 'pull_request'"
     assert browser["needs"] == "render-preview"
@@ -155,9 +185,9 @@ def test_permanent_current_scope_is_consistent_and_independent():
     workflow = _workflow("pages.yml")
     gate = workflow["env"]["CURRENT_ONLY"]
     assert "github.event_name == 'workflow_dispatch'" in gate
-    assert "inputs.lane != 'test'" in gate
     assert gate == (
-        "${{ github.event_name == 'workflow_dispatch' && inputs.lane != 'test' }}"
+        "${{ github.event_name == 'workflow_dispatch' && "
+        "(inputs.lane == 'main' || inputs.lane == 'dev') }}"
     )
     stages = {
         "generate-documents": ("prepare_checkout", "doc_projection"),
@@ -185,36 +215,91 @@ def test_permanent_current_scope_is_consistent_and_independent():
 
 def test_history_is_independently_dispatched_from_new_acceptance():
     history = _workflow("history.yml")
-    assert set(history["on"]) == {"workflow_dispatch"}
-    assert history["concurrency"]["group"] == "history-${{ inputs.lane }}"
+    assert set(history["on"]) == {"pull_request", "workflow_dispatch"}
+    assert history["on"]["workflow_dispatch"]["inputs"]["mode"]["options"] == [
+        "append",
+        "bootstrap",
+        "validate",
+    ]
+    assert history["permissions"] == {"contents": "read"}
+    concurrency = history["concurrency"]
+    assert concurrency["cancel-in-progress"] == (
+        "${{ github.event_name == 'pull_request' }}"
+    )
+    assert "history-qualification-{0}" in concurrency["group"]
+    assert "history-manual-validation-{0}" in concurrency["group"]
+    assert "format('history-{0}', inputs.lane)" in concurrency["group"]
     jobs = history["jobs"]
     assert jobs["prepare"]["permissions"] == {"contents": "read"}
     assert jobs["prepare"]["steps"][0]["with"]["persist-credentials"] == "false"
     assert jobs["publish"]["needs"] == "prepare"
-    for name in ("prepare", "publish"):
-        assert jobs[name]["if"] == (
-            "github.ref_name == 'main' && inputs.mode == 'append'"
+    for name in ("prepare", "publish", "bootstrap"):
+        job = jobs[name]
+        mode = "bootstrap" if name == "bootstrap" else "append"
+        assert job["if"] == (
+            "github.event_name == 'workflow_dispatch' && "
+            f"github.ref_name == 'main' && inputs.mode == '{mode}'"
         )
-    for job in jobs.values():
-        assert "github.ref_name == 'main'" in job["if"]
         assert job["steps"][0]["with"]["ref"] == "${{ github.sha }}"
-    archive = _workflow("archive.yml")["jobs"]["archive"]
+    validation = jobs["verify-history"]
+    assert validation["if"] == (
+        "github.event_name == 'pull_request' || "
+        "(github.event_name == 'workflow_dispatch' && inputs.mode == 'validate')"
+    )
+    assert validation["permissions"] == {"contents": "read"}
+    assert validation["steps"][0]["with"]["persist-credentials"] == "false"
+    assert "needs" not in validation
+    assert not (WORKFLOWS / "history-validation.yml").exists()
+    assert not (WORKFLOWS / "archive.yml").exists()
+    workflow = _workflow("ci.yml")
+    ci = workflow["jobs"]
+    archive = ci["archive-accepted"]
+    assert archive["needs"] == "qualify-and-publish"
+    assert archive["permissions"] == {"contents": "write", "actions": "write"}
+    assert archive["concurrency"] == {
+        "group": "archive-steps",
+        "cancel-in-progress": "false",
+    }
+    guard = " ".join(archive["if"].split())
+    assert guard.startswith("always() && github.ref_name == 'dev' && ")
+    assert "needs.qualify-and-publish.result == 'success'" in guard
+    assert "needs.qualify-and-publish.outputs.accept_step == 'true'" in guard
+    assert (
+        "github.event_name == 'workflow_dispatch' && inputs.mode == 'archive'" in guard
+    )
+    assert "inputs.mode != 'archive'" in ci["qualify-read-only"]["if"]
+    assert "inputs.mode == 'qualification'" in ci["qualify-and-publish"]["if"]
+    assert archive["steps"][1]["with"]["ref"] == (
+        "${{ steps.identity.outputs.source }}"
+    )
+    assert archive["steps"][0]["id"] == "identity"
+    assert 'SOURCE="$MANUAL_SOURCE"' in archive["steps"][0]["run"]
+    assert 'EVIDENCE="$MANUAL_EVIDENCE"' in archive["steps"][0]["run"]
+    assert 'SOURCE="$AUTO_SOURCE"' in archive["steps"][0]["run"]
+    assert 'EVIDENCE="$AUTO_EVIDENCE"' in archive["steps"][0]["run"]
+    assert ci["publish-agent"]["needs"] == ["qualify-and-publish", "archive-accepted"]
     dispatch = archive["steps"][-1]
     assert dispatch["if"] == "steps.archive.outputs.new_step != ''"
     assert "gh workflow run history.yml --ref main" in dispatch["run"]
     assert "-f lane=dev" in dispatch["run"]
     assert "git ls-remote --refs origin" in archive["steps"][-2]["run"]
-    ci = _workflow("ci.yml")["jobs"]
-    assert ci["archive-accepted"]["permissions"]["actions"] == "write"
     stable = next(
         step
         for step in ci["qualify-and-publish"]["steps"]
         if "stable history" in step.get("name", "")
     )
     assert stable["if"] == (
-        "github.ref_name == 'main' && steps.publish.outputs.evidence_sha != ''"
+        "github.ref_name == 'main' && steps.publish.outputs.accept_step == 'true' "
+        "&& steps.publish.outputs.evidence_sha != ''"
     )
-    assert 'if [[ "$step" == "$previous" ]]' in stable["run"]
+    publish = next(
+        step
+        for step in ci["qualify-and-publish"]["steps"]
+        if step.get("id") == "publish"
+    )
+    assert 'revision_step(root, "HEAD^1")' in publish["run"]
+    assert "current != previous" in publish["run"]
+    assert 'if [[ "$accept_step" == true ]]' in publish["run"]
     assert "-f lane=main" in stable["run"]
     assert "history" not in str(ci["request-dev-pages"]["needs"])
 
@@ -228,7 +313,7 @@ def test_test_lane_publication_accepts_skipped_document_ancestors():
     assert publish["needs"] == ["verify-publisher", "render-lane"]
     assert publish["if"] == (
         "always() && github.event_name == 'workflow_dispatch' && "
-        "github.ref_name == 'main' && "
+        "github.ref_name == 'main' && inputs.lane != 'claim' && "
         "needs.verify-publisher.result == 'success' && "
         "needs.render-lane.result == 'success'"
     )

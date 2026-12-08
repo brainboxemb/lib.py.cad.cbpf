@@ -238,9 +238,11 @@ def test_automatic_draft_without_request_is_cheap_and_exploratory(draft_root):
     result = select(draft_root, "issue/1", False, auto_focus=True)
     assert result.mode == "focused" and result.strategy == "fail-fast"
     assert result.strategy_source == "automatic draft default"
+    assert result.automatic_draft
     assert result.steps == {"step0080": ["static", "unit", "docs"]}
     final = select(draft_root, "issue/1", False, active_step=True)
     assert final.mode == "qualification"
+    assert not final.automatic_draft
     assert final.steps == {
         "step0080": ["static", "unit", "integration", "docs", "backend"]
     }
@@ -311,3 +313,152 @@ def test_single_active_source_selection(tmp_path: Path) -> None:
     (old / "pyproject.toml").touch()
     with pytest.raises(ValueError, match="Mixed"):
         select(tmp_path, "dev", False, active_step=True)
+
+
+@pytest.mark.parametrize("strategy", ["fail-fast", "continue-on-error"])
+def test_automatic_draft_respects_explicit_full_request(draft_root, strategy):
+    (draft_root / "build.yml").write_text(
+        "schema: 1\nbranch: issue/1\nsteps: [step0080]\n"
+        "layers: [static, unit, integration, docs, backend]\n"
+        f"run_strategy: {strategy}\n"
+    )
+    result = select(draft_root, "issue/1", False, auto_focus=True)
+    assert result.automatic_draft
+    assert result.mode == "focused"
+    assert result.strategy == strategy
+    assert result.steps == {
+        "step0080": ["static", "unit", "integration", "docs", "backend"]
+    }
+
+
+@pytest.mark.parametrize("strategy", ["fail-fast", "continue-on-error"])
+def test_modern_complete_draft_uses_canonical_ready_scope(tmp_path, strategy):
+    (tmp_path / "step.txt").write_text("step0119\n")
+    (tmp_path / "pyproject.toml").touch()
+    (tmp_path / "ci.yml").write_text(
+        "schema: 1\nactive_step: step0119\n"
+        "steps: {step0119: [static, unit, integration, docs, backend]}\n"
+    )
+    request = tmp_path / "build.yml"
+    request.write_text(
+        "schema: 1\nbranch: issue/623\nsteps: [step0119]\n"
+        "layers: [backend, docs, unit, static, integration]\n"
+        f"run_strategy: {strategy}\n"
+    )
+    draft = select(tmp_path, "issue/623", False, auto_focus=True)
+    ready = select(tmp_path, "issue/623", False, active_step=True)
+    assert draft.steps == ready.steps
+    assert draft.mode == ready.mode == "qualification"
+    assert draft.scope == ready.scope == "active-step"
+    assert draft.strategy == strategy
+    assert draft.automatic_draft
+    assert not draft.model_collections and not draft.targeted_feedback
+    assert select(tmp_path, "issue/623", True).mode == "focused"
+
+    request.write_text(
+        request.read_text() + "model_collections: [core]\nrisk_reason: targeted\n"
+    )
+    targeted = select(tmp_path, "issue/623", False, auto_focus=True)
+    assert targeted.mode == "focused" and targeted.scope == "selected"
+    assert targeted.model_collections == ("core",)
+    assert targeted.targeted_feedback
+
+    request.write_text(
+        "schema: 1\nbranch: issue/623\nsteps: [step0119]\n"
+        "layers: [static, unit, docs]\n"
+    )
+    partial = select(tmp_path, "issue/623", False, auto_focus=True)
+    assert partial.mode == "focused" and partial.scope == "selected"
+    request.unlink()
+    default = select(tmp_path, "issue/623", False, auto_focus=True)
+    assert default.mode == "focused" and default.scope == "selected"
+    assert default.steps == partial.steps
+
+
+def test_incomplete_configured_gates_are_never_canonical_full_draft(tmp_path):
+    (tmp_path / "step.txt").write_text("step0119\n")
+    (tmp_path / "pyproject.toml").touch()
+    (tmp_path / "ci.yml").write_text(
+        "schema: 1\nactive_step: step0119\nsteps: {step0119: [static, unit, docs]}\n"
+    )
+    (tmp_path / "build.yml").write_text(
+        "schema: 1\nbranch: issue/623\nsteps: [step0119]\n"
+        "layers: [static, unit, docs]\n"
+    )
+    assert select(tmp_path, "issue/623", False, auto_focus=True).mode == "focused"
+
+
+@pytest.mark.parametrize("branch", ["dev", "main"])
+@pytest.mark.parametrize("request_kind", ["absent", "stale", "malformed", "owned"])
+def test_permanent_draft_keeps_light_feedback(tmp_path, branch, request_kind):
+    """Permanent-lane drafts never consume a temporary build request."""
+    (tmp_path / "pyproject.toml").touch()
+    (tmp_path / "ci.yml").write_text(
+        "schema: 1\nactive_step: step0126\nrun_strategy: continue-on-error\n"
+        "steps: {step0126: [static, unit, integration, docs, backend]}\n"
+    )
+    requests = {
+        "stale": (
+            "schema: 1\nbranch: issue/old\nsteps: [step0125]\nlayers: [backend]\n"
+        ),
+        "malformed": "invalid: [",
+        "owned": (
+            f"schema: 1\nbranch: {branch}\nsteps: [step0126]\nlayers: [backend]\n"
+        ),
+    }
+    if request_kind != "absent":
+        (tmp_path / "build.yml").write_text(requests[request_kind])
+
+    draft = select(tmp_path, branch, False, auto_focus=True)
+    ready = select(tmp_path, branch, False, active_step=True)
+    assert draft.steps == {"step0126": ["static", "unit", "docs"]}
+    assert draft.mode == "focused" and draft.scope == "selected"
+    assert draft.strategy == "fail-fast"
+    assert draft.strategy_source == "automatic draft default"
+    assert draft.automatic_draft
+    assert not draft.model_collections and not draft.targeted_feedback
+    assert ready.steps == {
+        "step0126": ["static", "unit", "integration", "docs", "backend"]
+    }
+    assert ready.mode == "qualification" and ready.scope == "active-step"
+    assert ready.strategy == "continue-on-error"
+    assert not ready.automatic_draft
+
+
+def test_active_root_priority_from_ci_and_owned_build(tmp_path):
+    (tmp_path / "modules/build").mkdir(parents=True)
+    (tmp_path / "pyproject.toml").touch()
+    (tmp_path / "ci.yml").write_text(
+        "schema: 1\nactive_step: step0128\n"
+        "steps: {step0128: [static, unit, docs, integration, backend]}\n"
+    )
+    request = tmp_path / "build.yml"
+    request.write_text(
+        "schema: 1\nbranch: issue/698\nsteps: [step0128]\n"
+        "layers: [unit, static, docs, integration, backend]\n"
+    )
+    ready = select(tmp_path, "issue/698", False, active_step=True)
+    draft = select(tmp_path, "issue/698", False, auto_focus=True)
+    assert ready.steps == {
+        "step0128": ["static", "unit", "docs", "integration", "backend"]
+    }
+    assert draft.steps == {
+        "step0128": ["unit", "static", "docs", "integration", "backend"]
+    }
+    assert draft.mode == "focused"
+    request.write_text(request.read_text().replace("unit, static", "static, unit"))
+    matching = select(tmp_path, "issue/698", False, auto_focus=True)
+    assert matching.steps == ready.steps
+    assert matching.mode == "qualification"
+    request.write_text(
+        request.read_text().replace(
+            "static, unit, docs, integration, backend", "backend, docs"
+        )
+    )
+    with pytest.raises(ValueError, match="backend must follow"):
+        select(tmp_path, "issue/698", False, auto_focus=True)
+    request.write_text(request.read_text().replace("backend, docs", "backend"))
+    assert select(tmp_path, "issue/698", False, auto_focus=True).steps == {
+        "step0128": ["backend"]
+    }
+    assert select(tmp_path, "dev", False, active_step=True).steps == ready.steps

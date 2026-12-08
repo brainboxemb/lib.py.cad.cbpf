@@ -1,0 +1,25 @@
+id: transformations.construction-plane-move
+name: move
+form: method
+receiver: construction_plane
+summary: Translate along the owner-local XYZ axes without rotating the plane.
+description: |
+  Translate along the owner-local XYZ axes without rotating the plane.
+  Return a new immutable construction-plane value. Literal and symbolic inputs
+  are retained; the original plane remains unchanged.
+usage:
+  - description: Define a reusable translated and rotated sketch support.
+    code: |
+      from cbpf import Plane
+
+      plane = Plane.XY.move(z=20).rotate(x=30)
+parameters:
+  - {name: x, type: PlaneArgument, default: 0, unit: mm, description: Owner X component.}
+  - {name: y, type: PlaneArgument, default: 0, unit: mm, description: Owner Y component.}
+  - {name: z, type: PlaneArgument, default: 0, unit: mm, description: Owner Z component.}
+returns: ConstructionPlane
+return_description: New reusable plane with the authored transform retained.
+examples:
+  - name: Reusable angled sketch support
+    file: examples/reusable_construction_plane/model.py
+    expected_file: examples/reusable_construction_plane/expected-ir.yml

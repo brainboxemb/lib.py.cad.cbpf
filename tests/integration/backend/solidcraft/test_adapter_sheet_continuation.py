@@ -1,5 +1,6 @@
 """Native sheet history from neutral intent with independent saved-edit geometry."""
 
+import json
 import math
 
 import pytest
@@ -9,7 +10,7 @@ from cbpf.ir.component import ComponentIR, OccurrenceIR, PlacementIR
 from cbpf.ir.configuration import ConfigurationIR, SuppressionSwitchIR
 from cbpf.ir.extrude import ExtrudeIR
 from cbpf.ir.parameter import ParameterIR
-from cbpf.ir.primitives2d.contour import LineSegmentIR
+from cbpf.ir.primitives2d.contour import ContourIR, ContourVertexIR, LineSegmentIR
 from cbpf.ir.primitives2d.open_chain import OpenChainIR, TangentArcSegmentIR
 from cbpf.ir.primitives3d import CylinderIR
 from cbpf.ir.primitives3d.hole import CounterboreIR, Depth, HoleIR
@@ -27,7 +28,7 @@ from cbpf.ir.sheet_metal import (
 )
 from cbpf.ir.sketch import Circle2DIR, Rectangle2DIR, SketchIR, StraightSlot2DIR
 from cbpf.ir.sketch_pattern import PatternSourceIR, RectangularPatternIR
-from cbpf.shared.geometry import Axis, Plane
+from cbpf.shared.geometry import Anchor, Axis, Edges, Plane
 
 
 @pytest.mark.verifies(
@@ -74,7 +75,7 @@ def test_adapter_sheet_pattern_suppression_saved_edits(
     folded = ShapeIR(SheetFoldIR(repeated, line, 90, (-30, 0, 0)), name="Sheet")
     design = output / "absent.sc"
     query = native_query
-    with native_session(output, command) as backend:
+    with native_session(output, command, role="build") as backend:
         executed = backend.execute(ModelIR((folded,)))
         commands = [c.to_dict() for c in backend.last_commands]
         (pattern,) = [
@@ -93,7 +94,9 @@ def test_adapter_sheet_pattern_suppression_saved_edits(
         rules = _install_optional_sheet_rules(backend, query, targets)
         _switch_optional_sheet_group(backend, query, targets, 50, False)
         backend.save(design)
-    with native_session(output, command, "reopen-session.json") as backend:
+    with native_session(
+        output, command, "reopen-session.json", role="verify"
+    ) as backend:
         query(backend, "doc.open", {"path": str(design)})
         table = query(backend, "config.table", {})
         assert {rule["id"] for rule in table["rules"]} == {rule["id"] for rule in rules}
@@ -118,7 +121,7 @@ def test_adapter_sheet_pattern_initial_absence(
     depth = ParameterIR("depth_mm", LiteralIR(50), "mm")
     query = native_query
     design = output / "short.sc"
-    with native_session(output, command) as backend:
+    with native_session(output, command, role="build") as backend:
         backend.execute(ModelIR((_blank(depth),)))
         sketch = query(
             backend,
@@ -183,7 +186,9 @@ def test_adapter_sheet_pattern_initial_absence(
             assert observed["error"] is None
         _verify_optional_sheet_group(backend, query, 50, False, folded=False)
         backend.save(design)
-    with native_session(output, command, "reopen-session.json") as backend:
+    with native_session(
+        output, command, "reopen-session.json", role="verify"
+    ) as backend:
         query(backend, "doc.open", {"path": str(design)})
         _verify_optional_sheet_group(backend, query, 50, False, folded=False)
         for value, present in ((120, True), (50, False)):
@@ -301,7 +306,7 @@ def test_adapter_fold_saved_edits(line_kind, native_case, native_session, native
         (ShapeIR(SheetFoldIR(source, line, angle, (-30, 0, 0)), name="Sheet"),)
     )
     design = output / "model.sc"
-    with native_session(output, command) as backend:
+    with native_session(output, command, role="build") as backend:
         backend.execute(model)
         commands = [c.to_dict() for c in backend.last_commands]
         assert sum(c["command"] == "sheet.manage_rules" for c in commands) == 1
@@ -316,7 +321,9 @@ def test_adapter_fold_saved_edits(line_kind, native_case, native_session, native
             assert "points" not in fold
         _verify_fold(backend, native_query, 40, 20, 90)
         backend.save(design)
-    with native_session(output, command, "reopen-session.json") as backend:
+    with native_session(
+        output, command, "reopen-session.json", role="verify"
+    ) as backend:
         native_query(backend, "doc.open", {"path": str(design)})
         _verify_fold(backend, native_query, 40, 20, 90)
         _edit(backend, native_query, "angle_deg", 75)
@@ -351,7 +358,7 @@ def test_adapter_edge_flange_saved_edits(native_case, native_session, native_que
         )
     )
     design = output / "model.sc"
-    with native_session(output, command) as backend:
+    with native_session(output, command, role="build") as backend:
         backend.execute(model)
         commands = [c.to_dict() for c in backend.last_commands]
         assert sum(c["command"] == "sheet.manage_rules" for c in commands) == 1
@@ -367,7 +374,9 @@ def test_adapter_edge_flange_saved_edits(native_case, native_session, native_que
         }
         _verify_edge(backend, native_query, 20, 90)
         backend.save(design)
-    with native_session(output, command, "reopen-session.json") as backend:
+    with native_session(
+        output, command, "reopen-session.json", role="verify"
+    ) as backend:
         native_query(backend, "doc.open", {"path": str(design)})
         _verify_edge(backend, native_query, 20, 90)
         for parameter, value, h, a in (
@@ -480,7 +489,7 @@ def test_adapter_hem_saved_edits(native_case, native_session, native_query):
         (ShapeIR(SheetHemIR(_blank(40), ((40, 0, 2),), length, gap), name="Sheet"),)
     )
     design = output / "model.sc"
-    with native_session(output, command) as backend:
+    with native_session(output, command, role="build") as backend:
         backend.execute(model)
         commands = [c.to_dict() for c in backend.last_commands]
         assert sum(c["command"] == "sheet.manage_rules" for c in commands) == 1
@@ -493,7 +502,9 @@ def test_adapter_hem_saved_edits(native_case, native_session, native_query):
         }
         _verify_hem(backend, native_query, 12, 4)
         backend.save(design)
-    with native_session(output, command, "reopen-session.json") as backend:
+    with native_session(
+        output, command, "reopen-session.json", role="verify"
+    ) as backend:
         native_query(backend, "doc.open", {"path": str(design)})
         _verify_hem(backend, native_query, 12, 4)
         _edit(backend, native_query, "length_mm", 16)
@@ -527,7 +538,7 @@ def test_adapter_path_flange_saved_edits(native_case, native_session, native_que
         )
     )
     design = output / "model.sc"
-    with native_session(output, command) as backend:
+    with native_session(output, command, role="build") as backend:
         backend.execute(model)
         commands = [c.to_dict() for c in backend.last_commands]
         assert sum(c["command"] == "sheet.manage_rules" for c in commands) == 1
@@ -540,7 +551,9 @@ def test_adapter_path_flange_saved_edits(native_case, native_session, native_que
         assert type(flange["sketch"]) is int and len(flange["curves"]) == 1
         _verify_path_flange(backend, native_query, 12, 3)
         backend.save(design)
-    with native_session(output, command, "reopen-session.json") as backend:
+    with native_session(
+        output, command, "reopen-session.json", role="verify"
+    ) as backend:
         native_query(backend, "doc.open", {"path": str(design)})
         _verify_path_flange(backend, native_query, 12, 3)
         _edit(backend, native_query, "endpoint_mm", 18)
@@ -577,7 +590,7 @@ def test_adapter_perforate_saved_edits(native_case, native_session, native_query
         )
     )
     design = output / "model.sc"
-    with native_session(output, command) as backend:
+    with native_session(output, command, role="build") as backend:
         backend.execute(model)
         commands = [c.to_dict() for c in backend.last_commands]
         (field,) = [c["params"] for c in commands if c["command"] == "sheet.perforate"]
@@ -590,7 +603,9 @@ def test_adapter_perforate_saved_edits(native_case, native_session, native_query
         }
         _verify_perforation(backend, native_query, 5, 10, 5, 15)
         backend.save(design)
-    with native_session(output, command, "reopen-session.json") as backend:
+    with native_session(
+        output, command, "reopen-session.json", role="verify"
+    ) as backend:
         native_query(backend, "doc.open", {"path": str(design)})
         _verify_perforation(backend, native_query, 5, 10, 5, 15)
         _edit(backend, native_query, "diameter_mm", 6)
@@ -1500,3 +1515,612 @@ def _verify_linked_optional_cut(backend, query, owner, copy, identity, depth):
     assert len(circles) == len(expected)
     assert {tuple(round(v, 6) for v in c["center"]) for c in circles} == expected
     assert all(c["radius"] == pytest.approx(2) for c in circles)
+
+
+@pytest.mark.parametrize("fixed_only", [False, True])
+@pytest.mark.verifies(
+    "VER-CONFIG-SC-INDEPENDENT-SHEET-SWITCHES",
+    id="TEST-CONFIG-SC-INDEPENDENT-SHEET-SWITCHES",
+)
+def test_adapter_independent_sheet_switches_saved_edits(
+    fixed_only, native_case, native_session, native_query
+):
+    """Given: Independent fixed or editable sheet cuts and a linked copy.
+    When: Edit available drivers independently, save and reopen the model.
+    Then: Exact cut identities and folds persist without artificial parameters.
+    """
+    output, command = native_case(f"independent_sheet_switches_{fixed_only}")
+    long = ParameterIR("long_mm", LiteralIR(120), "mm")
+    short = ParameterIR("short_mm", LiteralIR(50), "mm")
+    drivers = (100, 50, 50, 120) if fixed_only else (long, short, 50, 120)
+    initial_a = 100 if fixed_only else 120
+    definitions = []
+    switches = []
+    for index, depth in enumerate(drivers):
+        required = SketchIR("Required", Plane.XY, (Circle2DIR(4, (-15, 0)),), offset=2)
+        cut = ShapeIR(BooleanIR(_blank(depth), ShapeIR(ExtrudeIR(required, -4)), "cut"))
+        optional = SketchIR("Optional", Plane.XY, (Circle2DIR(4, (-15, 35)),), offset=2)
+        switched = ShapeIR(BooleanIR(cut, ShapeIR(ExtrudeIR(optional, -4)), "cut"))
+        line = SketchIR(
+            "Fold line",
+            Plane.XY,
+            (),
+            open_chain=OpenChainIR(
+                ((20, scale_scalar(depth, -0.5)), (20, scale_scalar(depth, 0.5))),
+                (LineSegmentIR("fold_line"),),
+            ),
+        )
+        folded = ShapeIR(SheetFoldIR(switched, line, 90, (-30, 0, 0)), name="Sheet")
+        definitions.append(ComponentIR(f"Rail{index}", (folded,)))
+        switches.append(SuppressionSwitchIR(switched, depth, 100))
+    linked = OccurrenceIR(definitions[0], "Linked")
+    assembly = ComponentIR(
+        "Fixture",
+        (
+            definitions[0],
+            linked,
+            PlacementIR(linked, "at", (100, 0, 0)),
+            definitions[1],
+            PlacementIR(definitions[1], "at", (200, 0, 0)),
+            definitions[2],
+            PlacementIR(definitions[2], "at", (300, 0, 0)),
+            definitions[3],
+            PlacementIR(definitions[3], "at", (400, 0, 0)),
+        ),
+        assembly=True,
+    )
+    model = ModelIR(
+        (assembly,), configuration=ConfigurationIR.automatic(tuple(switches))
+    )
+    assert {parameter.name for parameter in model.parameters} == (
+        set() if fixed_only else {"long_mm", "short_mm"}
+    )
+    query = native_query
+    path = output / "independent.sc"
+    with native_session(output, command) as backend:
+        executed = backend.execute(model)
+        owners = [item for item in executed.created_components if item.bodies]
+        assert len(owners) == 4
+        (copy,) = executed.created_occurrences
+        targets = {}
+        commands = [c.to_dict() for c in backend.last_commands]
+        if fixed_only:
+            assert not any(
+                c["command"].startswith("config.") or c["command"] == "parameters.add"
+                for c in commands
+            )
+        else:
+            table = query(backend, "config.table", {})
+            targets = {
+                rule["condition"]["parameter"]: rule["effect"]["feature"]
+                for rule in table["rules"]
+            }
+            assert set(targets) == {"long_mm", "short_mm"}
+            assert len(set(targets.values())) == 2
+            assert set(targets.values()) <= set(executed.created_features)
+            assert len(table["rules"]) == 4
+            assert len(table["columns"]) == 4
+        fixed_depths = (100, 50, 50, 120) if fixed_only else (50, 120)
+        # The final recorded inspections are the fixed binding validations.
+        fixed_commands = commands[-len(fixed_depths) :]
+        assert all(c["command"] == "timeline.inspect" for c in fixed_commands)
+        fixed_ids = [c["params"]["feature"] for c in fixed_commands]
+        assert len(set(fixed_ids)) == len(fixed_depths)
+        assert set(fixed_ids) <= set(executed.created_features)
+        assert not set(fixed_ids) & set(targets.values())
+        fixed_states = dict(zip(fixed_ids, fixed_depths, strict=True))
+        inserted = [
+            c.to_dict()["params"]["feature"]
+            for c in backend.last_commands
+            if c.to_dict()["command"] == "timeline.add"
+        ]
+        assert len(inserted) == 2
+        assert all(entry["suppressed"] is True for entry in inserted)
+        assert {tuple(entry["targets"]) for entry in inserted} == {
+            owners[1].bodies,
+            owners[2].bodies,
+        }
+        _verify_independent_sheet_switches(
+            backend, query, owners, copy, targets, fixed_states, initial_a, 50
+        )
+        if not fixed_only:
+            for name, value, a, b in (
+                ("long_mm", 50, 50, 50),
+                ("short_mm", 100, 50, 100),
+                ("short_mm", 120, 50, 120),
+                ("long_mm", 100, 100, 120),
+                ("long_mm", 120, 120, 120),
+                ("short_mm", 50, 120, 50),
+            ):
+                edit = query(
+                    backend, "parameters.change", {"name": name, "expression": value}
+                )
+                assert edit["errors"] == []
+                _verify_independent_sheet_switches(
+                    backend, query, owners, copy, targets, fixed_states, a, b
+                )
+        backend.save(path)
+    with native_session(output, command, "reopen-session.json") as backend:
+        query(backend, "doc.open", {"path": str(path)})
+        _verify_independent_sheet_switches(
+            backend, query, owners, copy, targets, fixed_states, initial_a, 50
+        )
+        if not fixed_only:
+            for name, value, a, b in (
+                ("long_mm", 50, 50, 50),
+                ("short_mm", 120, 50, 120),
+            ):
+                edit = query(
+                    backend, "parameters.change", {"name": name, "expression": value}
+                )
+                assert edit["errors"] == []
+                _verify_independent_sheet_switches(
+                    backend, query, owners, copy, targets, fixed_states, a, b
+                )
+        backend.save(output / "edited.sc")
+
+
+def _verify_independent_sheet_switches(
+    backend, query, owners, copy, targets, fixed_states, a, b
+):
+    states = dict(fixed_states)
+    if targets:
+        states.update({targets["long_mm"]: a, targets["short_mm"]: b})
+    for identity, depth in states.items():
+        feature = query(backend, "timeline.inspect", {"feature": identity})
+        assert feature["id"] == identity
+        assert feature["error"] is None
+        assert feature["suppressed"] is (depth < 100)
+    nodes = {
+        item["id"]: item for item in query(backend, "component.list", {})["components"]
+    }
+    for index, (owner, depth) in enumerate(zip(owners, (a, b, 50, 120), strict=True)):
+        node = nodes[owner.component]
+        assert node["bodies"] == list(owner.bodies)
+        expected = (
+            {owner.occurrence, copy.occurrence} if index == 0 else {owner.occurrence}
+        )
+        assert {item["id"] for item in node["occurrences"]} == expected
+        flat = query(backend, "sheet.flat_pattern", {"body": owner.bodies[0]})
+        assert sorted(flat["flat_size_mm"][:2]) == pytest.approx(sorted([80, depth]))
+        (bend,) = flat["bends"]
+        assert bend["length"] == pytest.approx(depth)
+        circles = [shape["circle"] for shape in flat["cutout_shapes"]]
+        expected_centers = {(-15, 0), (-15, 35)} if depth >= 100 else {(-15, 0)}
+        assert len(circles) == len(expected_centers)
+        assert {
+            tuple(round(v, 6) for v in c["center"]) for c in circles
+        } == expected_centers
+        assert all(c["radius"] == pytest.approx(2) for c in circles)
+    measured = sorted(backend.measure(), key=lambda body: body.minimum)
+    assert len(measured) == 5 and all(body.closed for body in measured)
+    limit = 24 - 1.5 * math.pi / 2
+    for body, x, depth in zip(
+        measured, (0, 100, 200, 300, 400), (a, a, b, 50, 120), strict=True
+    ):
+        assert body.minimum == pytest.approx((x - 40, -depth / 2, 0), abs=1e-4)
+        assert body.maximum == pytest.approx((x + limit, depth / 2, limit), abs=1e-4)
+        assert body.volume_mm3 == pytest.approx(
+            2 * (80 * depth - (2 if depth >= 100 else 1) * 4 * math.pi)
+        )
+
+
+@pytest.mark.verifies(
+    "VER-SC-SHEET-BRACKET-EDGE-NAMES", id="TEST-SC-SHEET-BRACKET-EDGE-NAMES"
+)
+def test_adapter_bracket_fixed_edge_names(native_case, native_session, native_query):
+    """Given: The retained bracket dimensions and original fixed picks.
+    When: Form three successive features and save the native design as JSON.
+    Then: The original blank boundary names persist and geometry agrees.
+    """
+    output, command = native_case("sheet_bracket_fixed_edge_names")
+    blank = _bracket_blank()
+    stages = (
+        (
+            "sheet.flange",
+            {
+                "type": "edge",
+                "edges": [[60, 0, 2], [60, 60, 2]],
+                "height": 30,
+                "angle": 90,
+                "position": "inside",
+            },
+            (1, 3),
+        ),
+        (
+            "sheet.flange",
+            {
+                "type": "edge",
+                "edges": [[120, 30, 2]],
+                "height": 20,
+                "angle": 60,
+                "position": "inside",
+            },
+            (2,),
+        ),
+        ("sheet.hem", {"edges": [[0, 30, 2]], "length": 8}, (4,)),
+    )
+    observations = []
+    saved = output / "fixed-bracket.json"
+    with native_session(output, command) as backend:
+        executed = backend.execute(ModelIR((blank,)))
+        (body_name,) = executed.created_bodies
+        base = executed.created_features[-1]
+        expected = {}
+        for operation, params, sides in stages:
+            edges = native_query(backend, "model.edges", {"body": body_name})
+            faces = native_query(backend, "model.faces", {"body": body_name})
+            observations.append(
+                {"operation": operation, "edges": edges, "faces": faces}
+            )
+            (output / "topology.json").write_text(
+                json.dumps(observations, indent=2), encoding="utf-8"
+            )
+            names = [f"F{base}:side:l{i}|F{base}:top" for i in sides]
+            assert set(names) <= {edge["name"] for edge in edges["edges"]}
+            response = native_query(backend, operation, {**params, "body": body_name})
+            assert response.get("error") is None
+            expected[response["feature"]] = names
+        native_query(
+            backend,
+            "file.save",
+            {"path": str(saved.resolve()), "format": "json", "overwrite": True},
+        )
+        design = json.loads(saved.read_text(encoding="utf-8"))
+        actual = {
+            feature["id"]: feature["edge_names"]
+            for feature in design["features"]
+            if feature["id"] in expected
+        }
+        assert actual == expected
+        (body,) = backend.measure()
+        assert body.name == body_name and body.closed
+        # Independently retained catalog reference, not the current adapter.
+        assert body.volume_mm3 == pytest.approx(30855.259738561967, abs=0.05)
+        assert body.minimum == pytest.approx((-2.005, 0, -2.01), abs=1e-4)
+        assert body.maximum == pytest.approx((133.378113837, 60, 30), abs=1e-4)
+        flat = native_query(backend, "sheet.flat_pattern", {"body": body_name})
+        assert [abs(bend["angle_deg"]) for bend in flat["bends"]] == pytest.approx(
+            [90, 90, 60, 180]
+        )
+        backend.save(output / "fixed-bracket.sc")
+
+
+@pytest.mark.parametrize("named", [False, True], ids=["cardinal", "named"])
+@pytest.mark.verifies(
+    "VER-SC-SHEET-BRACKET-SEMANTIC", id="TEST-SC-SHEET-BRACKET-SEMANTIC"
+)
+def test_adapter_bracket_semantic_edge_names(
+    named, native_case, native_session, native_query
+):
+    """Given: The retained bracket with cardinal selectors and editable dimensions.
+    When: Form, save, reopen and change dimensions beyond the original picks.
+    Then: The exact edge identities, bends and independently expected geometry survive.
+    """
+    output, command = native_case(
+        "sheet_bracket_named_edge_names"
+        if named
+        else "sheet_bracket_semantic_edge_names"
+    )
+    blank = _bracket_blank()
+    height = ParameterIR("long_flange_height_mm", LiteralIR(30), "mm")
+    front = (
+        Edges.from_profile("side1", sides="top")
+        if named
+        else Edges.from_anchor(Anchor.TOP + Anchor.FRONT)
+    )
+    back = Edges.from_anchor(Anchor.TOP + Anchor.BACK)
+    right = (
+        Edges.from_profile("side2", sides="top")
+        if named
+        else Edges.from_anchor(Anchor.TOP + Anchor.RIGHT)
+    )
+    left = (
+        Edges.from_profile("side4", sides="top")
+        if named
+        else Edges.from_anchor(Anchor.TOP + Anchor.LEFT)
+    )
+    long = ShapeIR(SheetEdgeFlangeIR(blank, front + back, height, position="inside"))
+    end = ShapeIR(
+        SheetEdgeFlangeIR(
+            long,
+            right,
+            20,
+            60,
+            position="inside",
+        )
+    )
+    model = ShapeIR(
+        SheetHemIR(end, left, 8),
+        name="Sheet",
+    )
+    query = native_query
+    saved = output / "semantic-bracket.sc"
+    with native_session(output, command) as backend:
+        executed = backend.execute(ModelIR((model,)))
+        (name,) = executed.created_bodies
+        base, long_id, end_id, hem_id = executed.created_features
+        expected = {
+            long_id: [f"F{base}:side:l1|F{base}:top", f"F{base}:side:l3|F{base}:top"],
+            end_id: [f"F{base}:side:l2|F{base}:top"],
+            hem_id: [f"F{base}:side:l4|F{base}:top"],
+        }
+        commands = [c.to_dict() for c in backend.last_commands]
+        assert [c["params"]["edges"] for c in commands if "edges" in c["params"]] == [
+            [[60, 0, 2], [60, 60, 2]],
+            [[120, 30, 2]],
+            [[0, 30, 2]],
+        ]
+        _verify_bracket_shape(backend, query, name, 120, 60)
+        _verify_bracket_names(
+            backend, query, output / "semantic-initial.json", expected
+        )
+        backend.save(saved)
+    with native_session(output, command, "reopen-session.json") as backend:
+        query(backend, "doc.open", {"path": str(saved)})
+        _verify_bracket_shape(backend, query, name, 120, 60)
+        # The old right and back XYZ picks are now far from their intended edges.
+        for parameter, value, width, depth in (
+            ("width_mm", 220, 220, 60),
+            ("depth_mm", 140, 220, 140),
+            ("width_mm", 120, 120, 140),
+            ("depth_mm", 60, 120, 60),
+        ):
+            edit = query(
+                backend, "parameters.change", {"name": parameter, "expression": value}
+            )
+            assert edit["errors"] == []
+            _verify_bracket_shape(backend, query, name, width, depth)
+            _verify_bracket_names(
+                backend, query, output / f"{parameter}-{value}.json", expected
+            )
+        edit = query(
+            backend, "parameters.change", {"name": "thickness_mm", "expression": 2.5}
+        )
+        assert edit["errors"] == []
+        (thicker,) = backend.measure()
+        assert thicker.closed and thicker.volume_mm3 > 30855.259738561967
+        flat = query(backend, "sheet.flat_pattern", {"body": name})
+        assert flat["thickness"] == pytest.approx(2.5)
+        assert [bend["angle_deg"] for bend in flat["bends"]] == pytest.approx(
+            [90, 90, 60, 180]
+        )
+        _verify_bracket_names(backend, query, output / "thicker.json", expected)
+        backend.save(output / "thicker.sc")
+    with native_session(output, command, "reopen-thicker.json") as backend:
+        query(backend, "doc.open", {"path": str(output / "thicker.sc")})
+        (reopened,) = backend.measure()
+        assert reopened.closed
+        assert reopened.volume_mm3 == pytest.approx(thicker.volume_mm3, abs=0.05)
+        edit = query(
+            backend, "parameters.change", {"name": "thickness_mm", "expression": 2}
+        )
+        assert edit["errors"] == []
+        _verify_bracket_shape(backend, query, name, 120, 60)
+        _verify_bracket_names(backend, query, output / "restored.json", expected)
+
+
+def _bracket_blank():
+    width = ParameterIR("width_mm", LiteralIR(120), "mm")
+    depth = ParameterIR("depth_mm", LiteralIR(60), "mm")
+    thickness = ParameterIR("thickness_mm", LiteralIR(2), "mm")
+    contour = ContourIR(
+        tuple(
+            ContourVertexIR(point, f"v{i}")
+            for i, point in enumerate(
+                ((0, 0), (width, 0), (width, depth), (0, depth)), start=1
+            )
+        ),
+        tuple(LineSegmentIR(f"side{i}") for i in range(1, 5)),
+    )
+    return ShapeIR(
+        SheetBaseIR(
+            SketchIR("Base", Plane.XY, (contour,)),
+            SheetRuleIR("Steel 2mm", thickness, 2, 0.44),
+        ),
+        name="Sheet",
+    )
+
+
+def _verify_bracket_shape(backend, query, name, width, depth):
+    (body,) = backend.measure()
+    assert body.name == name and body.closed
+    assert body.minimum == pytest.approx((-2.005, 0, -2.01), abs=1e-4)
+    assert body.maximum == pytest.approx(
+        (133.378113837 + width - 120, depth, 30), abs=1e-4
+    )
+    if (width, depth) == (120, 60):
+        assert body.volume_mm3 == pytest.approx(30855.259738561967, abs=0.05)
+    else:
+        assert body.volume_mm3 > 30855.259738561967
+    flat = query(backend, "sheet.flat_pattern", {"body": name})
+    assert flat["rule"] == "Steel 2mm" and flat["thickness"] == pytest.approx(2)
+    assert flat["flat_size_mm"] == pytest.approx(
+        (147.172436292 + width - 120, 113.047786842 + depth - 60, 2), abs=1e-4
+    )
+    assert [bend["direction"] for bend in flat["bends"]] == ["up", "up", "up", "down"]
+    for bend, angle, radius in zip(
+        flat["bends"], (90, 90, 60, 180), (2, 2, 2, 0.005), strict=True
+    ):
+        assert bend["angle_deg"] == pytest.approx(angle)
+        assert bend["radius"] == pytest.approx(radius)
+        assert bend["allowance"] == pytest.approx(math.radians(angle) * (radius + 0.88))
+
+
+def _verify_bracket_names(backend, query, path, expected):
+    query(
+        backend,
+        "file.save",
+        {"path": str(path.resolve()), "format": "json", "overwrite": True},
+    )
+    design = json.loads(path.read_text(encoding="utf-8"))
+    actual = {
+        feature["id"]: feature["edge_names"]
+        for feature in design["features"]
+        if feature["id"] in expected
+    }
+    assert actual == expected
+
+
+@pytest.mark.parametrize("named", [False, True], ids=["cardinal", "named"])
+@pytest.mark.verifies("VER-SC-SHEET-EDGE-OWNER", id="TEST-SC-SHEET-EDGE-OWNER")
+def test_adapter_semantic_sheet_owner(named, native_case, native_session, native_query):
+    """Given: Overlapping sheets with identical local names and a linked occurrence.
+    When: Form opposing sides, save, reopen and edit only the first flange.
+    Then: Each native history belongs to its exact body and owner.
+    """
+    output, command = native_case("sheet_named_owner" if named else "sheet_edge_owner")
+    height = ParameterIR("owner_height_mm", LiteralIR(20), "mm")
+    parts = []
+    for label, direction, size in (
+        ("Right", Anchor.RIGHT, height),
+        ("Left", Anchor.LEFT, 25),
+    ):
+        blank = _blank(40)
+        selection = Edges.from_anchor(Anchor.TOP + direction)
+        if named:
+            contour = ContourIR(
+                tuple(
+                    ContourVertexIR(point, f"v{i}")
+                    for i, point in enumerate(
+                        ((-40, -20), (40, -20), (40, 20), (-40, 20)), start=1
+                    )
+                ),
+                tuple(LineSegmentIR(f"side{i}") for i in range(1, 5)),
+            )
+            blank = ShapeIR(
+                SheetBaseIR(
+                    SketchIR("Blank", Plane.XY, (contour,)),
+                    SheetRuleIR("Sheet Rule", 2, 2),
+                ),
+                name="Sheet",
+            )
+            selection = Edges.from_profile(
+                "side2" if direction == Anchor.RIGHT else "side4", sides="top"
+            )
+        model = ShapeIR(SheetEdgeFlangeIR(blank, selection, size), name="Sheet")
+        parts.append(ComponentIR(label, (model,)))
+    first, second = parts
+    linked = OccurrenceIR(first, "Linked")
+    assembly = ComponentIR(
+        "Fixture",
+        (first, second, linked, PlacementIR(linked, "at", (200, 0, 0))),
+        assembly=True,
+    )
+    query = native_query
+    saved = output / "owners.sc"
+    with native_session(output, command) as backend:
+        executed = backend.execute(ModelIR((assembly,)))
+        owners = [item for item in executed.created_components if item.bodies]
+        (copy,) = executed.created_occurrences
+        assert len(owners) == 2 and copy.component == owners[0].component
+        assert owners[0].bodies != owners[1].bodies
+        edge_commands = [
+            c.to_dict()["params"]
+            for c in backend.last_commands
+            if c.to_dict()["command"] == "sheet.flange"
+            and c.to_dict()["params"]["type"] == "edge"
+        ]
+        assert [c["body"] for c in edge_commands] == [o.bodies[0] for o in owners]
+        assert [c["edges"] for c in edge_commands] == [[[40, 0, 2]], [[-40, 0, 2]]]
+        path = output / "owners.json"
+        query(
+            backend,
+            "file.save",
+            {"path": str(path.resolve()), "format": "json", "overwrite": True},
+        )
+        features = json.loads(path.read_text(encoding="utf-8"))["features"]
+        expected = {}
+        for owner in owners:
+            (base,) = [
+                f
+                for f in features
+                if f["type"] == "sheet_base" and f["component"] == owner.component
+            ]
+            (flange,) = [
+                f
+                for f in features
+                if f["type"] == "sheet_flange" and f["component"] == owner.component
+            ]
+            assert flange["body"] == owner.bodies[0]
+            (edge_name,) = flange["edge_names"]
+            assert edge_name.startswith(f"F{base['id']}:")
+            assert edge_name.endswith(f"|F{base['id']}:top")
+            expected[flange["id"]] = [edge_name]
+        _verify_sheet_edge_owners(backend, query, owners, copy, 20)
+        backend.save(saved)
+    with native_session(output, command, "reopen-session.json") as backend:
+        query(backend, "doc.open", {"path": str(saved)})
+        for value in (20, 32, 20):
+            _edit(backend, query, "owner_height_mm", value)
+            _verify_sheet_edge_owners(backend, query, owners, copy, value)
+            _verify_bracket_names(
+                backend, query, output / f"owners-{value}.json", expected
+            )
+
+
+def _verify_sheet_edge_owners(backend, query, owners, copy, height):
+    nodes = {
+        item["id"]: item for item in query(backend, "component.list", {})["components"]
+    }
+    for index, owner in enumerate(owners):
+        node = nodes[owner.component]
+        assert node["bodies"] == list(owner.bodies)
+        expected = {owner.occurrence}
+        if index == 0:
+            expected.add(copy.occurrence)
+        assert {item["id"] for item in node["occurrences"]} == expected
+        flat = query(backend, "sheet.flat_pattern", {"body": owner.bodies[0]})
+        size = height if index == 0 else 25
+        developed = 80 + size - 8 + 1.5 * math.pi
+        assert sorted(flat["flat_size_mm"][:2]) == pytest.approx([40, developed])
+        (bend,) = flat["bends"]
+        assert bend["length"] == pytest.approx(40)
+        assert bend["angle_deg"] == pytest.approx(90)
+    measured = backend.measure()
+    assert len(measured) == 3 and all(body.closed for body in measured)
+    actual = sorted(body.volume_mm3 for body in measured)
+    expected_volumes = sorted(
+        80 * (80 + size - 8 + 1.5 * math.pi) for size in (height, 25, height)
+    )
+    assert actual == pytest.approx(expected_volumes, rel=1e-6)
+    origins = sorted(body.minimum[0] for body in measured)
+    assert origins == pytest.approx([-40, -40, 160], abs=1e-4)
+
+
+@pytest.mark.parametrize("side", ["top", "bottom"])
+@pytest.mark.verifies("VER-SC-SHEET-NAMED-SKIN", id="TEST-SC-SHEET-NAMED-SKIN")
+def test_adapter_named_sheet_skin_direction(
+    side, native_case, native_session, native_query
+):
+    """Given: The same named source rim on opposite original skins.
+    When: Add a native flange and save its feature history.
+    Then: The exact native skin name and direction agree with the explicit pick.
+    """
+    output, command = native_case(f"sheet_named_skin_{side}")
+    blank = _bracket_blank()
+    model = ShapeIR(
+        SheetEdgeFlangeIR(blank, Edges.from_profile("side2", sides=side), 20),
+        name="Sheet",
+    )
+    with native_session(output, command) as backend:
+        executed = backend.execute(ModelIR((model,)))
+        base, flange = executed.created_features
+        (name,) = executed.created_bodies
+        expected = (
+            f"F{base}:side:l2|F{base}:top"
+            if side == "top"
+            else f"F{base}:bottom|F{base}:side:l2"
+        )
+        _verify_bracket_names(
+            backend, native_query, output / "skin.json", {flange: [expected]}
+        )
+        flat = native_query(backend, "sheet.flat_pattern", {"body": name})
+        (bend,) = flat["bends"]
+        assert bend["direction"] == ("up" if side == "top" else "down")
+        (body,) = backend.measure()
+        assert body.closed
+        if side == "top":
+            assert body.maximum[2] == pytest.approx(20)
+        else:
+            assert body.minimum[2] == pytest.approx(-18)

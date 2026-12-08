@@ -16,6 +16,7 @@ from cbpf.frontend.authoring import (
     track_owned,
 )
 from cbpf.frontend.configuration import configuration, suppression_configuration
+from cbpf.frontend.construction_plane import plane_intent
 from cbpf.frontend.features.feature import Feature, capture_feature, prepare_capture
 from cbpf.frontend.named_references import (
     NamedReferences,
@@ -64,6 +65,7 @@ from cbpf.ir.sheet_metal import (
 from cbpf.shared.diagnostics import ForgeError
 from cbpf.shared.geometry import Anchor, Axis, Edges, Faces, Plane, Vector
 from cbpf.shared.geometry.frame import XYZ
+from cbpf.shared.geometry.plane import ConstructionPlane
 
 if TYPE_CHECKING:
     from cbpf.frontend.sketch import OpenSketchChain, Sketch
@@ -95,14 +97,18 @@ class Shape:
         return self
 
     def feature_suppress_when(
-        self, source: Shape | PlacedHole, parameter: Parameter, *, below: float
+        self,
+        source: Shape | PlacedHole,
+        parameter: Scalar,
+        *,
+        below: float,
     ) -> Shape:
         """Switch the final applied cut below an existing parameter threshold.
 
         Args:
             source: Exact previously applied cutter or placed Hole.
-            parameter: Existing editable input.
-            below: Threshold in the declared input unit.
+            parameter: Editable input or parameter-free fixed sheet length.
+            below: Threshold in the declared input unit, or mm for fixed lengths.
 
         Returns:
             The same final shape with its automatic native switch.
@@ -243,17 +249,18 @@ class Shape:
         register(result, self)
         return result
 
-    def mirror(self, plane: Plane) -> Shape:
-        """Reflect this shape across a named plane of its owning component.
+    def mirror(self, plane: Plane | ConstructionPlane) -> Shape:
+        """Reflect this shape across a plane of its owning component.
 
         Args:
-            plane: XY, XZ or YZ plane through the owner origin.
+            plane: Standard or transformed owner-local plane.
 
         Returns:
             A new reflected shape replacing the source among authored roots.
         """
         require_owned(self)
-        result = Shape(ShapeIR(BodyMirrorIR(self._intent, plane), name=self.name))
+        support = plane_intent(plane) if isinstance(plane, ConstructionPlane) else plane
+        result = Shape(ShapeIR(BodyMirrorIR(self._intent, support), name=self.name))
         register(result, self)
         return result
 
@@ -769,7 +776,7 @@ class Shape:
     def flange(
         self,
         *,
-        edges: list[XYZ] | tuple[XYZ, ...],
+        edges: list[XYZ] | tuple[XYZ, ...] | Anchor | Edges,
         height: Scalar,
         angle: Scalar = 90,
         height_from: str | None = None,
@@ -779,7 +786,7 @@ class Shape:
         """Add native edge flanges to existing sheet material.
 
         Args:
-            edges: Fixed XYZ points on sheet edges.
+            edges: Fixed XYZ picks or cardinal edge-pair selectors.
             height: Positive flange height in mm.
             angle: Signed authored bend angle in degrees.
             height_from: Optional outer, inner or tangent height origin.
@@ -790,15 +797,12 @@ class Shape:
             The same sheet body with its authored flange history.
         """
         require_application(self)
-        if not isinstance(edges, (tuple, list)):
-            raise ForgeError(
-                "INVALID_SHEET_METAL",
-                "Sheet flange requires nonempty fixed XYZ edge picks.",
-                "model_definition",
-            )
+        selection = Edges.from_anchor(edges) if isinstance(edges, Anchor) else edges
+        if isinstance(selection, Edges):
+            selection = self._normalize_edges(selection)
         intent = SheetEdgeFlangeIR(
             self._intent,
-            tuple(edges),
+            tuple(selection) if isinstance(selection, (tuple, list)) else selection,
             dimension_value(height),
             dimension_value(angle),
             height_from,
@@ -812,7 +816,7 @@ class Shape:
     def hem(
         self,
         *,
-        edges: list[XYZ] | tuple[XYZ, ...],
+        edges: list[XYZ] | tuple[XYZ, ...] | Anchor | Edges,
         length: Scalar,
         gap: Scalar | None = None,
         flip: bool = False,
@@ -820,7 +824,7 @@ class Shape:
         """Fold native sheet edges back through 180 degrees.
 
         Args:
-            edges: Fixed XYZ points on sheet edges.
+            edges: Fixed XYZ picks or cardinal edge-pair selectors.
             length: Positive hem length in mm.
             gap: Optional positive gap in mm.
             flip: Reverse the hem direction.
@@ -829,15 +833,12 @@ class Shape:
             The same sheet body with its authored hem history.
         """
         require_application(self)
-        if not isinstance(edges, (tuple, list)):
-            raise ForgeError(
-                "INVALID_SHEET_METAL",
-                "Sheet hem requires nonempty fixed XYZ edge picks.",
-                "model_definition",
-            )
+        selection = Edges.from_anchor(edges) if isinstance(edges, Anchor) else edges
+        if isinstance(selection, Edges):
+            selection = self._normalize_edges(selection)
         intent = SheetHemIR(
             self._intent,
-            tuple(edges),
+            tuple(selection) if isinstance(selection, (tuple, list)) else selection,
             dimension_value(length),
             None if gap is None else dimension_value(gap),
             flip,

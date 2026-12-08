@@ -15,8 +15,9 @@ from cbpf.frontend.parameters import Parameter
 from cbpf.frontend.primitives2d.shape import Shape2D
 from cbpf.frontend.primitives3d.shape import Shape
 from cbpf.frontend.sketch import Sketch
-from cbpf.ir.component import PlacementIR
+from cbpf.ir.component import JointIR, PlacementIR
 from cbpf.ir.drawing import DrawingIR
+from cbpf.ir.exploded_view import invalid_exploded
 from cbpf.ir.model import ModelIR
 from cbpf.ir.parameter import ParameterIR
 from cbpf.ir.parameter_edits import invalid_edit, parameter_references
@@ -58,7 +59,8 @@ def _compile(data: str | bytes, filename: str, logger: WarningSink | None) -> Mo
     ]
     if configured and (
         len(configured) != 1
-        or sum(not isinstance(obj, PlacementIR) for obj in roots.values()) != 1
+        or sum(not isinstance(obj, (PlacementIR, JointIR)) for obj in roots.values())
+        != 1
         or ("model" in namespace and namespace["model"] is not configured[0])
     ):
         raise ForgeError(
@@ -74,15 +76,28 @@ def _compile(data: str | bytes, filename: str, logger: WarningSink | None) -> Mo
     ]
     if edited and (
         len(edited) != 1
-        or sum(not isinstance(obj, PlacementIR) for obj in roots.values()) != 1
+        or sum(not isinstance(obj, (PlacementIR, JointIR)) for obj in roots.values())
+        != 1
         or ("model" in namespace and namespace["model"] is not edited[0])
     ):
         raise invalid_edit("Select one final design for parameter edits.")
     parameter_edits = edited[0]._parameter_edits if edited else ()
+    view_models = {
+        id(obj): obj
+        for obj in (*namespace.values(), *roots.values())
+        if isinstance(obj, Assembly) and obj._exploded_views
+    }
+    selected = namespace.get("model")
+    if view_models and (
+        len(view_models) != 1 or view_models.get(id(selected)) is not selected
+    ):
+        raise invalid_exploded("Select the final view-bearing assembly as model.")
+    views = selected._exploded_views if isinstance(selected, Assembly) else ()
+    active = selected._active_exploded_view if isinstance(selected, Assembly) else None
     if "model" not in namespace and roots:
         result = ModelIR(
             tuple(
-                obj if isinstance(obj, PlacementIR) else obj.to_ir()
+                obj if isinstance(obj, (PlacementIR, JointIR)) else obj.to_ir()
                 for obj in roots.values()
                 if isinstance(
                     obj,
@@ -93,6 +108,7 @@ def _compile(data: str | bytes, filename: str, logger: WarningSink | None) -> Mo
                         Component,
                         Occurrence,
                         PlacementIR,
+                        JointIR,
                     ),
                 )
             ),
@@ -117,6 +133,8 @@ def _compile(data: str | bytes, filename: str, logger: WarningSink | None) -> Mo
             configuration=configuration,
             parameter_edits=parameter_edits,
             drawings=_drawings(model._members),
+            exploded_views=views,
+            active_exploded_view=active,
         )
         _validate_edit_scope(result, loaded)
         if logger is not None:
@@ -142,6 +160,13 @@ def _compile(data: str | bytes, filename: str, logger: WarningSink | None) -> Mo
             "model_load",
         )
     intent = model.to_ir()
+    if any(
+        isinstance(obj, JointIR) and (obj.parent is intent or obj.child is intent)
+        for obj in roots.values()
+    ):
+        raise ForgeError(
+            "INVALID_JOINT", "Select both attached occurrences.", "model_load"
+        )
     actions = tuple(
         obj
         for obj in roots.values()
@@ -152,6 +177,8 @@ def _compile(data: str | bytes, filename: str, logger: WarningSink | None) -> Mo
         configuration=configuration,
         drawings=_drawings((model,)),
         parameter_edits=parameter_edits,
+        exploded_views=views,
+        active_exploded_view=active,
     )
     _validate_edit_scope(result, loaded)
     if logger is not None:

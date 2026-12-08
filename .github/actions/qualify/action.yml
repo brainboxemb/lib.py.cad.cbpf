@@ -1,6 +1,12 @@
 name: Qualify Forge steps
 description: Shared qualification and evidence collection on the caller's runner.
 inputs:
+  reuse-candidate:
+    description: Optional read-only exact previous qualification candidate
+    default: ""
+  adoption-candidate:
+    description: Optional trusted permanent qualification candidate
+    default: ""
   mode:
     description: Run mode
     default: qualification
@@ -26,13 +32,17 @@ runs:
       shell: bash
       run: |
         if [[ -d modules/build ]]; then
-          python -m pip install ./modules/{common,verification,documentation,build,archive,pages}
+          python -m pip install ./modules/{common,verification,documentation,build}
         else
           python -m pip install ./tools
         fi
     - name: Run selected checks
       shell: bash
       env:
+        FORGE_REUSE_CANDIDATE: ${{ inputs.reuse-candidate }}
+        FORGE_ADOPTION_CANDIDATE: ${{ inputs.adoption-candidate }}
+        # Four existing native workers on the hosted qualification runner.
+        FORGE_NATIVE_WORKERS: "4"
         SOURCE_BRANCH: ${{ github.head_ref || github.ref_name }}
         RUN_MODE: ${{ inputs.mode }}
         RUN_STRATEGY: ${{ inputs.run_strategy }}
@@ -66,3 +76,9 @@ runs:
           build/summary.json
           build/step*/**
         if-no-files-found: warn
+    - uses: actions/upload-artifact@v4
+      if: always() && hashFiles('build/qualification-reuse.json') != ''
+      with:
+        name: qualification-reuse
+        path: build/qualification-reuse.json
+        if-no-files-found: error

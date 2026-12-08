@@ -36,14 +36,16 @@ def test_adapter_shell_saved_edits(kind, native_case, native_session, native_que
         (ShapeIR(ShellIR(source, wall, (Faces.TOP, Faces.BOTTOM)), name="Tube"),)
     )
 
-    with native_session(output, command) as backend:
+    with native_session(output, command, role="build") as backend:
         backend.execute(model)
         (body,) = backend.measure()
         assert body.closed and body.name == "Tube"
         assert body.volume_mm3 == pytest.approx(_shell_volume(kind, 30, 2))
         backend.save(output / "model.sc")
 
-    with native_session(output, command, "reopen-session.json") as backend:
+    with native_session(
+        output, command, "reopen-session.json", role="verify"
+    ) as backend:
         native_query(backend, "doc.open", {"path": str(output / "model.sc")})
         (body,) = backend.measure()
         assert body.closed and body.name == "Tube"
@@ -58,7 +60,6 @@ def test_adapter_shell_saved_edits(kind, native_case, native_session, native_que
         (body,) = backend.measure()
         assert body.closed and body.name == "Tube"
         assert body.volume_mm3 == pytest.approx(_shell_volume(kind, 36, 3))
-        backend.save(output / "edited.sc")
 
 
 @pytest.mark.verifies("VER-SC-SHELL-IMPOSSIBLE", id="TEST-SC-SHELL-IMPOSSIBLE")

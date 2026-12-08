@@ -8,8 +8,12 @@ from typing import Any
 from urllib.parse import quote
 
 from forge_dev_tools.archive import PARKED_STEPS
+from forge_dev_tools.evidence import adopted_qualification
 from forge_dev_tools.modeling_render import (
     operation_anchor,
+    operation_kind,
+    operation_label,
+    operation_sections,
     render_cheatsheet,
     render_geometry,
     render_reference,
@@ -92,7 +96,7 @@ class SiteGenerator:
         build = build or self._source.revision("refs/remotes/origin/build/test")
         evidence = set(self._source.files(build)) if build else set()
         lines = [
-            "# Shared PR preview",
+            "{{< forge-home-info >}}",
             "",
             "Claim this single slot using the pr-output label on an open PR.",
             "",
@@ -135,6 +139,8 @@ class SiteGenerator:
                         "",
                         "Candidate evidence only; not a qualified main/dev release.",
                         "",
+                        "{{< /forge-home-info >}}",
+                        "",
                         "| Step | Qualification | Passed | Failed/errors | Skipped |",
                         "| --- | --- | ---: | ---: | ---: |",
                     ]
@@ -158,9 +164,17 @@ class SiteGenerator:
                     )
                     lines.append(f"| [{step}](steps/{step}/) | {result} |")
             else:
-                lines.append("No current candidate evidence is published.")
+                lines.extend(
+                    [
+                        "No current candidate evidence is published.",
+                        "",
+                        "{{< /forge-home-info >}}",
+                    ]
+                )
         else:
-            lines.append("No PR output has been published.")
+            lines.extend(
+                ["No PR output has been published.", "", "{{< /forge-home-info >}}"]
+            )
         _page(folder / "_index.md", "PR preview", "\n".join(lines))
         _page(
             folder / "steps/_index.md", "PR steps", "Candidate qualification evidence."
@@ -185,16 +199,13 @@ class SiteGenerator:
             for path in source_files | evidence
             if re.match(r"^step[0-9]{4}/", path)
         }
-        if head and "step.txt" in source_files:
-            active = self._source.read(head, "step.txt").strip()
-            if not re.fullmatch(r"step[0-9]{4}", active):
-                raise ValueError("Invalid active source step")
+        active = self._source.active_step(head) if head else None
+        if head and active:
             step_ids.add(active)
             step_ids.update(self._archive_index(head, source_files))
         steps = sorted(step_ids)
-        lines = [
-            "Modeling documentation for the published qualification of this lane.",
-            "",
+        lines: list[str] = []
+        information = [
             f"Lane: **{'Stable' if lane == 'main' else 'Development'}**",
             "",
             f"Source revision: `{head or 'Unavailable'}`",
@@ -206,11 +217,23 @@ class SiteGenerator:
             "",
         ]
         if steps:
-            lines.extend([f"Latest source step: **{steps[-1]}**", ""])
+            information.extend([f"Latest source step: **{steps[-1]}**", ""])
         if not build:
-            lines.extend(["**No qualified build is published for this lane yet.**", ""])
+            information.extend(
+                ["**No qualified build is published for this lane yet.**", ""]
+            )
         latest = None
-        if build:
+        current_root = None
+        if build and active and f"current/{active}/manifest.json" in evidence:
+            current_root = f"current/{active}"
+            manifest = json.loads(
+                self._source.read(build, f"{current_root}/manifest.json")
+            )
+            if manifest.get("step") == active and manifest.get("result") == "passed":
+                latest = active
+            else:
+                raise ValueError("Invalid current qualification manifest")
+        if build and latest is None:
             for step in reversed(steps):
                 manifest_path = f"{step}/manifest.json"
                 if manifest_path not in evidence:
@@ -226,16 +249,37 @@ class SiteGenerator:
                     latest = step
                     break
         if latest and build:
-            lines[2:2] = [
-                f"Latest published qualification: **[{latest}](history/{latest}/)**",
-                "",
-                "[Development history](history/)",
-                "",
-                f"Qualified source: `{_cell(manifest.get('source_sha', 'Unavailable'))}`",
-                "",
-            ]
+            qualified_source = manifest.get("source_sha", "Unavailable")
+            if current_root and f"{current_root}/adoption.json" in evidence:
+                identity = self._adopted_identity(build, current_root, manifest)
+                qualified_source = identity["source_sha"]
+                information.extend(
+                    [
+                        f"Original execution: `{identity['execution_source_sha']}` "
+                        "(adopted evidence; no tests re-executed).",
+                        "",
+                    ]
+                )
+            information.extend(
+                [
+                    (
+                        f"Latest published qualification: **{latest} (current revision)**"
+                        if current_root
+                        else f"Latest published qualification: **[{latest}](history/{latest}/)**"
+                    ),
+                    "",
+                    f"Qualified source: `{_cell(qualified_source)}`",
+                    "",
+                ]
+            )
+            lines.extend(["[Development history](history/)", ""])
             data = self._modeling_data(
-                build, latest, evidence, head=head, catalog=data_root is not None
+                build,
+                latest,
+                evidence,
+                head=head,
+                catalog=data_root is not None,
+                evidence_root=current_root,
             )
             if data is not None:
                 if data_root is not None:
@@ -250,7 +294,7 @@ class SiteGenerator:
                 revision = data.get("source_sha", "")
                 guide_source = self._source.revision(revision) if revision else None
                 has_guide = self._authoring_page(folder, latest, guide_source)
-                lines[2:2] = _reader_routes(
+                lines[0:0] = _reader_routes(
                     walkthroughs=walkthroughs,
                     authoring=has_guide,
                     specifications=bool(data.get("specifications")),
@@ -258,7 +302,7 @@ class SiteGenerator:
                 )
             else:
                 for name in ("reference", "concepts"):
-                    document = f"{latest}/docs/{name}.md"
+                    document = f"{current_root or latest}/docs/{name}.md"
                     if document in evidence:
                         label = (
                             "Developer Reference"
@@ -266,7 +310,10 @@ class SiteGenerator:
                             else "Developer Concepts"
                         )
                         text = self._evidence_links(
-                            self._source.read(build, document), latest, build, evidence
+                            self._source.read(build, document),
+                            current_root or latest,
+                            build,
+                            evidence,
                         )
                         _page(folder / name / "index.md", label, text)
                         lines.append(f"- [{label}]({name}/)")
@@ -308,18 +355,32 @@ class SiteGenerator:
                             build, "agent/evidence/index.json"
                         )
             write_developer_data(data_root, lane, developer, head=head, build=build)
-            lines[2:2] = [
+            lines[0:0] = [
                 "[Developer workflow](developer/) — change, review and debug the library.",
                 "",
             ]
         if latest is None:
+            if build:
+                information.extend(
+                    ["**No passed qualification is available for this lane.**", ""]
+                )
             lines.extend(["[Development history](history/)", ""])
         if include_history:
             self._history_lane(
                 lane, history, steps, head, build, source_files, evidence
             )
         else:
-            lines[0:0] = ["**History is published independently.**", ""]
+            information.extend(["History is published independently.", ""])
+        # Navigation is the reader's first task; publication facts follow it.
+        route_end = "{{< /forge-routes >}}"
+        position = lines.index(route_end) + 2 if route_end in lines else len(lines)
+        lines[position:position] = [
+            "{{< forge-home-info >}}",
+            "",
+            *information,
+            "{{< /forge-home-info >}}",
+            "",
+        ]
         lines.extend(["", "## Project documentation", ""])
         if head:
             for name in ("requirements", "architecture", "design-impact", "plan"):
@@ -743,37 +804,51 @@ class SiteGenerator:
         head: str | None,
         candidate: bool = False,
         catalog: bool = False,
+        evidence_root: str | None = None,
     ) -> dict[str, Any] | None:
-        path = f"{step}/docs/modeling.json"
+        root = evidence_root or step
+        path = f"{root}/docs/modeling.json"
         if path not in evidence:
             return None
         data = json.loads(self._source.read(build, path))
         if data.get("schema") != 1 or data.get("step") != step:
             raise ValueError("Invalid modeling evidence metadata")
-        manifest = json.loads(self._source.read(build, f"{step}/manifest.json"))
+        manifest = json.loads(self._source.read(build, f"{root}/manifest.json"))
         revision = manifest.get("source_sha", "")
+        execution = revision
+        adopted = f"{root}/adoption.json" in evidence
+        if adopted:
+            if candidate or not root.startswith("current/"):
+                raise ValueError("Adoption is restricted to current durable evidence")
+            identity = self._adopted_identity(build, root, manifest)
+            revision = identity["source_sha"]
+            execution = identity["execution_source_sha"]
+            data["execution_source_sha"] = execution
+            data["adoption_link"] = self._link(build, f"{root}/adoption.json")
         data["source_sha"] = revision
         result = manifest.get("result", "unavailable")
         if candidate:
             result = f"Candidate — {result}; not an accepted release"
+        elif adopted:
+            result = f"{result} (adopted)" if revision == head else f"{result} (stale)"
         elif not self._matches_step(
             step, self._source.revision(revision) if revision else None, head, False
         ):
             result = f"{result} (stale)"
         data["qualification"] = result
-        spec_path = f"{step}/docs/specifications.json"
+        spec_path = f"{root}/docs/specifications.json"
         if spec_path in evidence:
             specs = json.loads(self._source.read(build, spec_path))
             if specs.get("schema") != 1 or specs.get("step") != step:
                 raise ValueError("Invalid specification evidence metadata")
             data["specifications"] = specs
-            verification_path = f"{step}/tests/verification.json"
+            verification_path = f"{root}/tests/verification.json"
             if verification_path in evidence:
                 observed = json.loads(self._source.read(build, verification_path))
                 if (
                     observed.get("schema") != 1
                     or observed.get("step") != step
-                    or observed.get("source_sha") != revision
+                    or observed.get("source_sha") != execution
                 ):
                     data["verification_warning"] = (
                         "Stale or incompatible test evidence."
@@ -786,9 +861,9 @@ class SiteGenerator:
                                 + f"#L{int(test['line'])}"
                             )
                         for case in test["cases"]:
-                            self._case_evidence_links(case, step, build, evidence)
+                            self._case_evidence_links(case, root, build, evidence)
                     for case in observed.get("diagnostic_cases", []):
-                        self._case_evidence_links(case, step, build, evidence)
+                        self._case_evidence_links(case, root, build, evidence)
                     data["verification"] = observed
         source_ref = self._source.revision(revision) if catalog and revision else None
         source_files = set(self._source.files(source_ref)) if source_ref else set()
@@ -805,7 +880,7 @@ class SiteGenerator:
         for op in data["operations"]:
             links = {}
             for name, relative in op["evidence"].items():
-                target = f"{step}/{relative.removeprefix('../')}"
+                target = f"{root}/{relative.removeprefix('../')}"
                 if target in evidence:
                     links[name] = self._link(build, target)
             op["evidence"] = links
@@ -816,10 +891,10 @@ class SiteGenerator:
                     or re.fullmatch(r"examples/[a-zA-Z0-9_/-]+/model\.py", filename)
                 ):
                     continue
-                prefix = f"{step}/{filename.removesuffix('model.py')}"
+                prefix = f"{root}/{filename.removesuffix('model.py')}"
                 if catalog and filename == "examples/model.py":
                     # The root example has always been published as single_box.
-                    prefix = f"{step}/examples/single_box/"
+                    prefix = f"{root}/examples/single_box/"
                 artifacts = {}
                 for name, label in (
                     ("model.sc", "Native model"),
@@ -889,6 +964,15 @@ class SiteGenerator:
                     ]
         return data
 
+    def _adopted_identity(
+        self, build: str, root: str, manifest: dict[str, Any]
+    ) -> dict[str, str]:
+        verification = json.loads(
+            self._source.read(build, f"{root}/tests/verification.json")
+        )
+        record = json.loads(self._source.read(build, f"{root}/adoption.json"))
+        return adopted_qualification(manifest, verification, record)
+
     def _case_evidence_links(
         self, case: dict[str, Any], step: str, build: str, evidence: set[str]
     ) -> None:
@@ -917,10 +1001,8 @@ class SiteGenerator:
             tree = self._source.tree(current, step) or self._source.root_tree(current)
             return original == tree
         if (
-            "step.txt" in self._source.files(qualified)
-            and "step.txt" in self._source.files(current)
-            and self._source.read(qualified, "step.txt").strip() == step
-            and self._source.read(current, "step.txt").strip() == step
+            self._source.active_step(qualified) == step
+            and self._source.active_step(current) == step
         ):
             return self._source.active_signature(qualified) == (
                 self._source.active_signature(current)
@@ -946,9 +1028,9 @@ class SiteGenerator:
         if self._source.tree(head, step):
             return head
         files = set(self._source.files(head))
-        if "step.txt" not in files:
+        active = self._source.active_step(head)
+        if active is None:
             return None
-        active = self._source.read(head, "step.txt").strip()
         if step == active:
             return head
         if step > active:
@@ -960,11 +1042,7 @@ class SiteGenerator:
                 return revision
             return None
         revision = self._source.revision(f"refs/tags/snapshot/{step}")
-        if (
-            revision
-            and "step.txt" in self._source.files(revision)
-            and self._source.read(revision, "step.txt").strip() == step
-        ):
+        if revision and self._source.active_step(revision) == step:
             return revision
         return None
 
@@ -1160,6 +1238,12 @@ def _modeling_pages(
     else:
         reference = render_reference(data, geometry_path="geometry/")
     navigation = "\n".join(["## Categories", "", *links, ""])
+    if compact_reference:
+        reader_routes = {key: titles[key] for key in categories if "/" not in key}
+        reader_routes.update({slug: title for slug, (title, _) in overviews.items()})
+        if geometry:
+            reader_routes["geometry"] = "Geometry"
+        navigation = _api_task_navigation(reader_routes)
     _page(folder / "api/_index.md", "API Reference", navigation + "\n" + reference)
     legacy_features = []
     if compact_reference:
@@ -1187,9 +1271,18 @@ def _modeling_pages(
                     include_geometry=False,
                     section_heading=section_heading,
                     example_links=example_links,
+                    reader=compact_reference,
                 ),
             ]
         )
+        if compact_reference:
+            shared = {"primitives3d": "shape", "primitives2d": "shape2d"}.get(key)
+            if shared and shared in overviews:
+                title = overviews[shared][0]
+                body = (
+                    f"Create geometry here. For methods on existing objects, "
+                    f"see [{title} operations](../{shared}/).\n\n" + body
+                )
         if key == "primitives2d" and any(
             op["id"] == "primitives2d.move" for op in data["operations"]
         ):
@@ -1216,25 +1309,83 @@ def _modeling_pages(
     return walkthroughs
 
 
+def _api_task_navigation(routes: dict[str, str]) -> str:
+    """Group existing category routes by the reader's modeling task."""
+    groups = (
+        (
+            "Create geometry",
+            "Start with a constructor or factory, or draw a profile in a sketch.",
+            ("primitives", "primitives2d", "primitives3d", "sketch"),
+        ),
+        (
+            "Work with existing geometry",
+            "Use methods on a Shape or Shape2D to position, modify or repeat it. "
+            "Use operators to combine solid shapes.",
+            ("shape", "shape2d", "transformations", "features", "booleans", "body"),
+        ),
+        (
+            "Model specialized parts",
+            "Use material-specific modeling operations.",
+            ("sheet-metal", "plastic"),
+        ),
+        (
+            "Assemble and present",
+            "Keep component placement, native joints and presentation distinct.",
+            ("components",),
+        ),
+        (
+            "Define parameters and references",
+            "Use dimensions, math, anchors, axes and other supporting values.",
+            ("parameters", "cadmath", "geometry"),
+        ),
+    )
+    remaining = dict(routes)
+    lines = [
+        "Choose what you want to do. Method names include the receiver type, "
+        "such as Shape.on. A method is not another kind of primitive.",
+        "",
+        "## Categories",
+        "",
+    ]
+    for title, description, keys in groups:
+        links = [
+            f"- [{_cell(remaining.pop(key))}]({key}/)"
+            for key in keys
+            if key in remaining
+        ]
+        if links:
+            lines.extend([f"### {title}", "", description, "", *links, ""])
+    if remaining:
+        lines.extend(["### Other categories", ""])
+        lines.extend(f"- [{_cell(title)}]({key}/)" for key, title in remaining.items())
+        lines.append("")
+    return "\n".join(lines)
+
+
 def _compact_api_index(data: dict[str, Any], destinations: dict[str, str]) -> str:
     """Retain old root fragments as direct links, without duplicating details."""
     lines = [
         render_reference(
             {**data, "operations": []},
             include_geometry=False,
-            section_heading="Operations {#modeling-api}",
+            section_heading="Complete operation index {#modeling-api}",
         ),
+        "",
+        "Use this index for exact operations. Constructors and functions are "
+        "standalone calls; methods and properties belong to their receiver.",
         "",
     ]
     current = None
-    for op in data["operations"]:
-        category = " / ".join(item["title"] for item in op["categories"])
+    for category, op in operation_sections(data["operations"], reader=True):
         if category != current:
             lines.extend(["", f"### {_cell(category)}", ""])
             current = category
         anchor = operation_anchor(op["id"])
         marker = f'{{{{< forge-anchor "{anchor}" "" >}}}}'
-        lines.append(f"- {marker} [{_cell(op['name'])}]({destinations[op['id']]})")
+        label = _cell(operation_label(op))
+        kind = operation_kind(op)
+        suffix = f" — {kind}" if kind else ""
+        lines.append(f"- {marker} [{label}]({destinations[op['id']]}){suffix}")
     if geometry := data.get("geometry_types"):
         lines.extend(["", "### Geometry", ""])
         for entry in geometry:

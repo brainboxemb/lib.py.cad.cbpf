@@ -17,7 +17,7 @@ Engineering text is English; user interaction follows the user's language.
 - Document changes and design impact before implementation; obtain explicit approval before implementing the change.
 - Public/high-level definitions first; private helpers later. No unnecessary wrappers or speculative managers. Use type hints and Google-style public docstrings.
 - Keep frontend and IR free of engine/backend dependencies. Forge Engine owns execution, not frontend semantics.
-- Maintain exactly one active root package (`src/cbpf`, `tests`, `examples`, `api`); `step.txt` identifies its milestone. Never create a new step directory. Each accepted milestone is an immutable standalone Git snapshot on `archive/steps`, tagged `snapshot/stepXXXX`; never merge that lane back or rewrite tags.
+- Maintain exactly one active root package (`src/cbpf`, `tests`, `examples`, `api`); `ci.yml` identifies its milestone through `active_step` (historical snapshots retain their original marker). Never create a new step directory. Each accepted milestone is an immutable standalone Git snapshot on `archive/steps`, tagged `snapshot/stepXXXX`; never merge that lane back or rewrite tags.
 - Maintain root `design-log.md` for the active milestone, separating accepted decisions, temporary limitations and deferred questions. Link unresolved items to issues and review triggers in the active-track plan; carry them forward explicitly until resolved or superseded. Historical logs are retrospective documentation, not permission to change frozen implementation.
 - Each new step's design log must compare public contracts against a pinned production Forge revision: preserved behavior, extensions, deferred compatibility gaps and breaking changes. Do not silently equate deferred features with compatibility or change production Forge.
 - Prove contracts at the cheapest reliable layer. Use executable user examples and retain useful evidence. Batch compatible expensive runtime tests.
@@ -76,7 +76,7 @@ not necessary to ask again for routine implementation choices.
   qualification, diagnosis and repair, review of evidence, and merge to dev.
   Merge only when the required current-head checks pass and acceptance criteria
   are met. Preserve the existing review requirement for promotion to main.
-- Every change document contains an ordered work plan, dependencies, expected evidence and acceptance checkpoints. Configure build.yml when creating the branch; use ci.yml for final active-only acceptance. Historical qualification/publication is explicit maintenance, never part of routine CI. While CI runs, continue independent approved work packages, rather than repeatedly polling. Wait only for decisions that genuinely depend on a result.
+- Every change document contains an ordered work plan, dependencies, expected evidence and acceptance checkpoints. Leave inherited build.yml unchanged for ordinary draft feedback; author a branch-local request only for an intentional selection override. Use ci.yml for final active-only acceptance. Historical qualification/publication is explicit maintenance, never part of routine CI. While CI runs, continue independent approved work packages, rather than repeatedly polling. Wait only for decisions that genuinely depend on a result.
 - Ordinary Markdown-only changes, including AGENTS.md, do not execute software qualification on any track. Executable contracts, test inputs, code and CI configuration remain build-relevant. A triggered workflow may report that there is nothing to build. Final acceptance must still qualify a code-changing PR at its current head.
 - Use substantial coherent work batches. Do not stop merely because a commit
   was created, a PR was opened, or CI is running. Correct ordinary bugs,
@@ -115,6 +115,9 @@ not necessary to ask again for routine implementation choices.
 
 ## Merge policy — maintainer-directed 2026-12-05
 
+For the practical qualification and integration sequence, see the
+[PR integration lifecycle](development.md#pr-integration-lifecycle).
+
 All merges remain explicit, evidence-based repository actions. Use the
 [Forge-owned merge-policy workflow on main](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/main/.github/workflows/merge-policy.yml)
 via the owner-authorized `/merge` command on the PR. Never choose a merge method
@@ -141,6 +144,14 @@ qualified evidence or immutable snapshots. See
 Do not merge the pre-repair backup branches into dev. Rebase any old work onto
 the repaired dev ancestry, preserving its changes and original backup.
 
+The trusted command workflow also owns the existing non-PR owner issue
+commands `/build`, `/maintenance`, and `/history`. Its independent
+dispatch job has actions-only write authority, no checkout, and no
+candidate execution. Only owner PR merge commands share the serialized
+merge group. Unrelated comments and explicit requests use distinct
+comment groups. The default-branch workflow remains authoritative until
+reviewed promotion; all required primary qualification rules are unchanged.
+
 ## Step completion retrospective
 
 Maintainer requirement 2026-12-04, refined 2026-12-06 (#547): record working
@@ -162,6 +173,6 @@ is normal step completion reporting, not a separate milestone or CI gate.
 Maintainer-approved 2026-12-04; see [test infrastructure program](../../notes/planning/test-infrastructure-program.md) and #374. The modeling and test-infrastructure chats are separate continuing workstreams on the same authoritative dev branch. A continuation request resumes the assigned workstream; do not switch tracks or assume responsibility for the other chat's PRs.
 
 - Modeling owns production source, API, new feature tests, step numbers, and accepted snapshot publication. The test track owns shared fixtures, test tooling, traceability and explicitly scoped migration of existing tests. Neither track waits for the entire backlog of the other.
-- Use short-lived issue PRs, inspect live PRs before editing shared files, coordinate overlapping test families, and refresh against current dev before acceptance. Test-only software merges must not race a modeling step's permanent qualification/archive; agree a compatible integration boundary. Never advance step.txt or overwrite an accepted snapshot from the test track. Change 0196 permits fully qualified read-only documentation/infrastructure integration after archive, with unchanged product source, tests and qualification configuration. Retain the accepted evidence and snapshot; other software changes require the next milestone.
+- Use short-lived issue PRs, inspect live PRs before editing shared files, coordinate overlapping test families, and refresh against current dev before acceptance. Test-only software merges must not race a modeling step's permanent qualification/archive; agree a compatible integration boundary. Never advance the functional active_step or overwrite an accepted snapshot from the test track. I001 (Change 0319) supersedes the Change 0196 maintenance-only restriction: ordinary approved software changes may integrate after full current-revision qualification without a new functional step. Retain historical evidence and snapshot; ordinary qualification publishes separately under current/ in the build branch. Only an intentional active-step transition requests functional archive acceptance. Post-step reports remain documentation-only.
 - New infrastructure is initially additive/advisory. Keep existing qualification gates, unique assertions and independent geometric expectations. Gradually enforce approved contracts for new or migrated tests; existing legacy debt is not a reason to block unrelated modeling.
 - In both chats, "ga verder en probeer 30 minuten door te gaan" invokes the autonomous workflow above. Use the approximately 30-minute productive-work target when the session permits it. Continue approved independent work during CI, record progress in issue/change documentation, and report actual completion, evidence, waits, decisions and next action. Do not promise unattended work or invent elapsed time.

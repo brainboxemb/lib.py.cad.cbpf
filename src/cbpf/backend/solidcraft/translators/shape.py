@@ -20,6 +20,7 @@ from cbpf.backend.solidcraft.commands.sheet_metal import (
     SheetPathFlangeCommand,
     SheetPerforateCommand,
 )
+from cbpf.backend.solidcraft.named_edges import NamedPick, plan_sheet_profile
 from cbpf.backend.solidcraft.presentation import presentation_owners
 from cbpf.backend.solidcraft.translators.booleans import plan_boolean
 from cbpf.backend.solidcraft.translators.extrude import ExtrudeTranslator
@@ -90,7 +91,7 @@ from cbpf.ir.sheet_metal import (
 )
 from cbpf.ir.sketch import SketchIR
 from cbpf.shared.diagnostics import ForgeError
-from cbpf.shared.geometry import Faces
+from cbpf.shared.geometry import Edges, Faces
 from cbpf.shared.geometry.frame import Frame
 
 
@@ -121,7 +122,10 @@ class ShapeTranslator:
             return
         if model.configuration is not None and not (
             model.configuration.switches
-            and is_optional_sheet_cut(model.configuration.switches[0].feature)
+            and all(
+                is_optional_sheet_cut(switch.feature)
+                for switch in model.configuration.switches
+            )
         ):
             raise _copy_error("Sheet configuration is not supported.")
         _validate_sheet_owner(model.objects, local=owner is not None)
@@ -131,15 +135,15 @@ class ShapeTranslator:
         model: ModelIR,
         *,
         owner: ComponentIR | None = None,
-        switch: SuppressionSwitchIR | None = None,
+        switches: tuple[SuppressionSwitchIR, ...] = (),
     ) -> tuple[list[PlannedCommand], tuple[int, ...]]:
         """Return ordered commands and the final result index of each root."""
         self.validate_sheet_scope(model, owner=owner)
         commands: list[PlannedCommand] = []
         roots: list[int] = []
         if model.configuration is not None and model.configuration.switches:
-            switch = model.configuration.switches[0]
-        copies = _CopyPlan(switch=switch)
+            switches = model.configuration.switches
+        copies = _CopyPlan(switches={id(switch.feature): switch for switch in switches})
         names = set()
         for obj in model.objects:
             if isinstance(obj, ShapeIR):
@@ -199,7 +203,9 @@ class ShapeTranslator:
                         "Body pattern results are terminal; multi-body operations are deferred."
                     )
         _validate_sheet_plan(commands, roots)
-        if switch is not None and id(switch.feature) in copies.seen:
+        for switch in switches:
+            if id(switch.feature) not in copies.seen:
+                continue
             matched = [
                 (index, step)
                 for index, step in enumerate(commands)
@@ -400,13 +406,13 @@ class ShapeTranslator:
                 feature_suppressed=shape.feature_suppressed,
                 feature_target=shape,
             )
-        if copies.switch is not None and shape is copies.switch.feature:
+        switch = copies.switches.get(key)
+        if switch is not None:
             commands[index] = replace(
                 commands[index],
                 feature_target=shape,
                 initially_suppressed=(
-                    is_optional_sheet_cut(shape)
-                    and copies.switch.parameter.evaluate() < copies.switch.below
+                    is_optional_sheet_cut(shape) and switch.initially_suppressed
                 ),
             )
         if key in copies.pattern_sources:
@@ -521,12 +527,37 @@ class ShapeTranslator:
                 raise _copy_error("Sheet continuation requires unshifted geometry.")
             command, sheet_continuation_sketch = translate_sheet_continuation(geometry)
             source = self._realize(geometry.source, position, commands, copies)
+            named_source = None
+            groups: tuple[tuple[NamedPick, ...], ...] = ()
+            if isinstance(command, (SheetEdgeFlangeCommand, SheetHemCommand)):
+                if isinstance(command.edges, Edges):
+                    members = command.edges.constituents()
+                    if any(member.kind == "profile" for member in members):
+                        named_source = source
+                        while commands[named_source].sheet is None:
+                            target = commands[named_source].target
+                            if target is None:
+                                raise _copy_error("Missing named sheet base.")
+                            named_source = target
+                        base = commands[named_source].sheet
+                        assert base is not None
+                        groups = tuple(
+                            plan_sheet_profile(
+                                base.sketch, base.rule.expected[0], member
+                            )
+                            for member in members
+                        )
             commands.append(
                 PlannedCommand(
                     command,
                     source,
                     expected_name=shape.name,
                     sheet_continuation_sketch=sheet_continuation_sketch,
+                    named_source=named_source,
+                    named_groups=groups,
+                    named_picks=tuple(
+                        dict.fromkeys(pick for group in groups for pick in group)
+                    ),
                 )
             )
             return len(commands) - 1
@@ -588,7 +619,7 @@ class _CopyPlan:
     pattern_sources: set[int] = field(default_factory=set)
     direct_pattern_sources: set[int] = field(default_factory=set)
     applied_results: dict[int, tuple[int, ...]] = field(default_factory=dict)
-    switch: SuppressionSwitchIR | None = None
+    switches: dict[int, SuppressionSwitchIR] = field(default_factory=dict)
 
     def collect(self, shape: ShapeIR) -> None:
         if id(shape) in self.seen:

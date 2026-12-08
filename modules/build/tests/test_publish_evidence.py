@@ -8,6 +8,7 @@ from pathlib import Path
 import pytest
 
 from forge_dev_tools import publish_evidence
+from forge_dev_tools.evidence import qualification_document_digest
 from forge_dev_tools.publish_evidence import publish
 
 
@@ -147,19 +148,10 @@ def test_publish_rejects_invalid_evidence(checkout, defect):
     assert not _git(origin, "branch", "--list", "build/dev")
 
 
-@pytest.mark.parametrize(
-    "rejected_path",
-    [
-        "source.txt",
-        ".github/workflows/unknown.yml",
-        ".github/workflows/history-unapproved.yml",
-    ],
-)
-def test_frozen_maintenance_preserves_accepted_evidence(checkout, rejected_path):
+def test_ordinary_integration_preserves_accepted_step(checkout):
     origin, seed, repo, previous = checkout
     shutil.rmtree(seed / "step0001")
     shutil.rmtree(seed / "step0002")
-    (seed / "step.txt").write_text("step0002\n")
     (seed / "pyproject.toml").touch()
     (seed / "ci.yml").write_text(
         json.dumps(
@@ -191,7 +183,7 @@ def test_frozen_maintenance_preserves_accepted_evidence(checkout, rejected_path)
         (repo / "build/step0002/manifest.json").write_text(json.dumps(row))
 
     prepare(accepted)
-    evidence = publish(repo, "dev", accepted)
+    evidence = publish(repo, "dev", accepted, accept_step=True)
     snapshot = _git(
         seed,
         "commit-tree",
@@ -205,41 +197,229 @@ def test_frozen_maintenance_preserves_accepted_evidence(checkout, rejected_path)
     )
     _git(seed, "tag", "snapshot/step0002", snapshot)
     _git(seed, "push", "origin", "refs/tags/snapshot/step0002")
+    original_manifest = _git(origin, "show", f"{evidence}:step0002/manifest.json")
+    assert publish(repo, "dev", accepted, accept_step=True) == ""
 
-    assert publish(repo, "dev", accepted) == ""
-    (seed / "docs").mkdir()
-    (seed / "docs/README.md").write_text("new organization")
-    workflows = seed / ".github/workflows"
-    workflows.mkdir(parents=True)
-    (workflows / "agent-docs.yml").write_text("name: Agent documentation preview\n")
-    (workflows / "build-request.yml").write_text("name: Build request\n")
-    (workflows / "pr-claim-change.yml").write_text("name: PR claim change\n")
-    (workflows / "history.yml").write_text("name: Independent History Update\n")
-    (workflows / "history-validation.yml").write_text(
-        "name: Independent History Qualification\n"
+    for filename in ("docs/report.md", "tests/test_fixture.py", "source.txt"):
+        target = seed / filename
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_text("ordinary integration")
+        _git(seed, "add", ".")
+        _git(seed, "commit", "-m", filename)
+        _git(seed, "push", "origin", "dev")
+        _git(repo, "pull", "--ff-only")
+        source = _git(repo, "rev-parse", "HEAD")
+        prepare(source)
+        result = publish(repo, "dev", source, accept_step=False)
+        assert (
+            _git(origin, "show", f"{result}:step0002/manifest.json")
+            == original_manifest
+        )
+        current = json.loads(
+            _git(origin, "show", f"{result}:current/step0002/manifest.json")
+        )
+        assert current["source_sha"] == source
+        assert _git(origin, "rev-parse", "snapshot/step0002") == snapshot
+        assert publish(repo, "dev", source, accept_step=False) == result
+        with pytest.raises(ValueError, match="archived"):
+            publish(repo, "dev", source, accept_step=True)
+
+
+def test_main_ordinary_integration_preserves_historical_evidence(checkout):
+    origin, seed, repo, _ = checkout
+    shutil.rmtree(seed / "step0001")
+    shutil.rmtree(seed / "step0002")
+    (seed / "pyproject.toml").touch()
+    gates = dict.fromkeys(
+        ("static", "unit", "integration", "docs", "backend"), "passed"
+    )
+    (seed / "ci.yml").write_text(
+        json.dumps(
+            {
+                "schema": 1,
+                "active_step": "step0002",
+                "steps": {"step0002": list(gates)},
+            }
+        )
     )
     _git(seed, "add", ".")
-    _git(seed, "commit", "-m", "maintenance")
-    _git(seed, "push", "origin", "dev")
-    _git(repo, "pull", "--ff-only")
-    maintenance = _git(repo, "rev-parse", "HEAD")
-    prepare(maintenance)
-    assert publish(repo, "dev", maintenance) == ""
-    assert _git(origin, "rev-parse", "build/dev") == evidence
-    assert _git(origin, "rev-parse", "snapshot/step0002") == snapshot
+    _git(seed, "commit", "-m", "stable source")
+    _git(seed, "push", "origin", "HEAD:main")
+    _git(repo, "fetch", "origin", "main")
+    _git(repo, "checkout", "-b", "main", "FETCH_HEAD")
 
-    (seed / rejected_path).write_text("unapproved change")
-    _git(seed, "add", rejected_path)
-    _git(seed, "commit", "-m", "unsafe change")
-    _git(seed, "push", "origin", "dev")
-    _git(repo, "pull", "--ff-only")
-    prepare(_git(repo, "rev-parse", "HEAD"))
-    with pytest.raises(ValueError, match="requires a new step") as error:
-        publish(repo, "dev", _git(repo, "rev-parse", "HEAD"))
-    assert rejected_path in str(error.value)
-    assert _git(origin, "rev-parse", "build/dev") == evidence
-    assert _git(origin, "rev-parse", "snapshot/step0002") == snapshot
+    def prepare():
+        source = _git(repo, "rev-parse", "HEAD")
+        _prepare(repo, source)
+        summary_path = repo / "build/summary.json"
+        summary = json.loads(summary_path.read_text())
+        row = summary["steps"][0]
+        row.update(branch="main", gates=gates, native_scope="primary")
+        summary_path.write_text(json.dumps(summary))
+        (repo / "build/step0002/manifest.json").write_text(json.dumps(row))
+        return source
+
+    stable = prepare()
+    historical = publish(repo, "main", stable, accept_step=True)
+    tree = _git(origin, "rev-parse", f"{historical}:step0002")
+    (seed / "source.txt").write_text("infrastructure maintenance")
+    _git(seed, "commit", "-am", "maintenance")
+    _git(seed, "push", "origin", "HEAD:main")
+    _git(repo, "fetch", "origin", "main")
+    _git(repo, "merge", "--ff-only", "FETCH_HEAD")
+    source = prepare()
+    current = publish(repo, "main", source, accept_step=False)
+    assert source != stable
+    assert _git(origin, "rev-parse", f"{current}:step0002") == tree
+    manifest = json.loads(
+        _git(origin, "show", f"{current}:current/step0002/manifest.json")
+    )
+    assert manifest["source_sha"] == source
+    assert manifest["branch"] == "main"
+    assert publish(repo, "main", source, accept_step=False) == current
 
 
 def _git(repo: Path, *args: str) -> str:
     return subprocess.check_output(["git", *args], cwd=repo, text=True).strip()
+
+
+def test_adoption_publishes_only_current_and_preserves_original_execution(
+    checkout, monkeypatch
+):
+    origin, seed, repo, _ = checkout
+    shutil.rmtree(seed / "step0001")
+    shutil.rmtree(seed / "step0002")
+    (seed / "pyproject.toml").touch()
+    gates = dict.fromkeys(
+        ("static", "unit", "integration", "docs", "backend"), "passed"
+    )
+    (seed / "ci.yml").write_text(
+        json.dumps(
+            {
+                "schema": 1,
+                "active_step": "step0002",
+                "steps": {"step0002": list(gates)},
+            }
+        )
+    )
+    _git(seed, "add", ".")
+    _git(seed, "commit", "-m", "modern root")
+    _git(seed, "push", "origin", "dev")
+    _git(repo, "pull", "--ff-only")
+    base = _git(repo, "rev-parse", "HEAD")
+    _prepare(repo, base)
+    folder = repo / "build/step0002"
+    summary_path = repo / "build/summary.json"
+    manifest_path = folder / "manifest.json"
+    summary = json.loads(summary_path.read_text())
+    manifest = summary["steps"][0]
+    manifest.update(gates=gates, native_scope="primary")
+    summary_path.write_text(json.dumps(summary))
+    manifest_path.write_text(json.dumps(manifest))
+    history = publish(repo, "dev", base, accept_step=True)
+    history_tree = _git(origin, "rev-parse", f"{history}:step0002")
+    (seed / "source.txt").write_text("ordinary integration")
+    _git(seed, "commit", "-am", "ordinary")
+    _git(seed, "push", "origin", "dev")
+    _git(repo, "pull", "--ff-only")
+    accepted = _git(repo, "rev-parse", "HEAD")
+    tree = _git(repo, "rev-parse", "HEAD^{tree}")
+    head = _git(seed, "commit-tree", tree, "-p", base, "-m", "issue head")
+    execution = _git(seed, "commit-tree", tree, "-p", base, "-p", head, "-m", "tested")
+    manifest.update(
+        source_sha=execution,
+        branch="issue/7",
+        artifacts=["runtime.json", "tests/verification.json"],
+    )
+    summary.update(source_sha=execution)
+    summary_path.write_text(json.dumps(summary))
+    manifest_path.write_text(json.dumps(manifest))
+    verification = {
+        "schema": 1,
+        "step": "step0002",
+        "source_sha": execution,
+        "source_clean": True,
+        "native_scope": "primary",
+        "exploratory": False,
+        "runtime": {"cli_version": "0.57.0"},
+    }
+    (folder / "tests").mkdir()
+    verification_path = folder / "tests/verification.json"
+    verification_path.write_text(json.dumps(verification))
+    (folder / "runtime.json").write_text(json.dumps(verification["runtime"]))
+    binding = {
+        "source_sha": execution,
+        "accepted_sha": accepted,
+        "base_sha": base,
+        "head_sha": head,
+        "tree": tree,
+        "policy_sha": "f" * 40,
+        "repository": "owner/repo",
+        "base_ref": "dev",
+        "head_ref": "issue/7",
+        "run_id": 100,
+        "artifact_id": 500,
+        "policy_run_id": 300,
+        "run_attempt": 1,
+        "policy_run_attempt": 1,
+        "digest": "sha256:" + "1" * 64,
+    }
+    receipt = {
+        "schema": 1,
+        "kind": "qualification-adoption",
+        "binding": binding,
+        "validation_run_id": 400,
+        "binding_artifact_id": 600,
+        "binding_digest": "sha256:" + "2" * 64,
+        "test_executions": 0,
+        "setup_checks": {"install": {"status": "passed"}},
+        "environment": {"runner": {"GITHUB_WORKFLOW_SHA": accepted}},
+        "validation": {
+            "execution_source_sha": execution,
+            "accepted_source_sha": accepted,
+            "tree": tree,
+            "run_id": 100,
+            "artifact_id": 500,
+            "digest": binding["digest"],
+            "validated": {
+                "source_sha": execution,
+                "step": "step0002",
+                "runtime": verification["runtime"],
+            },
+        },
+        "manifest_digest": qualification_document_digest(manifest),
+        "verification_digest": qualification_document_digest(verification),
+    }
+    (folder / "adoption.json").write_text(json.dumps(receipt))
+    for key, value in {
+        "GITHUB_ACTIONS": "true",
+        "GITHUB_EVENT_NAME": "workflow_dispatch",
+        "GITHUB_RUN_ATTEMPT": "1",
+        "GITHUB_REF_NAME": "dev",
+        "GITHUB_SHA": accepted,
+        "GITHUB_RUN_ID": "400",
+        "GITHUB_REPOSITORY": "owner/repo",
+    }.items():
+        monkeypatch.setenv(key, value)
+    result = publish(repo, "dev", accepted, accept_step=False)
+    assert _git(origin, "rev-parse", f"{result}:step0002") == history_tree
+    assert _git(origin, "show", f"{result}:current/step0002/manifest.json") == (
+        manifest_path.read_text()
+    )
+    assert _git(
+        origin, "show", f"{result}:current/step0002/tests/verification.json"
+    ) == (verification_path.read_text())
+    assert (
+        json.loads(_git(origin, "show", f"{result}:current/step0002/adoption.json"))
+        == receipt
+    )
+    with pytest.raises(ValueError, match="ordinary current DEV"):
+        publish(repo, "dev", accepted, accept_step=True)
+    (folder / "runtime.json").unlink()
+    with pytest.raises(ValueError, match="Incomplete adopted"):
+        publish(repo, "dev", accepted, accept_step=False)
+    (folder / "runtime.json").write_text(json.dumps(verification["runtime"]))
+    monkeypatch.setenv("GITHUB_RUN_ID", "401")
+    with pytest.raises(ValueError, match="publication source"):
+        publish(repo, "dev", accepted, accept_step=False)
+    assert _git(origin, "rev-parse", "build/dev") == result

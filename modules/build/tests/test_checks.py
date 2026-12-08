@@ -7,7 +7,7 @@ from threading import Event, Thread
 import pytest
 
 from forge_dev_tools.checks import Check, CheckResult, CheckRunner
-from forge_dev_tools.runner import _checks, run
+from forge_dev_tools.runner import _checks, _job_summary, run
 from forge_dev_tools.selection import RunSelection
 
 
@@ -113,23 +113,106 @@ def test_independent_read_only_check_can_overlap(tmp_path, monkeypatch):
     assert result["dependent"].status == "blocked"
 
 
-def test_fail_fast_never_overlaps(tmp_path, monkeypatch):
-    runner = CheckRunner("fail-fast", tmp_path, dict(os.environ))
+@pytest.mark.parametrize("strategy", ["fail-fast", "continue-on-error"])
+def test_background_failure_controls_future_dispatch(tmp_path, monkeypatch, strategy):
+    runner = CheckRunner(strategy, tmp_path, dict(os.environ))
+    background_started = Event()
+    foreground_started = Event()
     calls = []
 
     def execute(check):
         calls.append(check.name)
+        if check.name == "background":
+            background_started.set()
+            assert foreground_started.wait(5)
+            return CheckResult("failed")
+        if check.name == "foreground":
+            assert background_started.wait(5)
+            foreground_started.set()
+        return CheckResult("passed")
+
+    monkeypatch.setattr(runner, "_execute", execute)
+    result = runner.run(
+        [
+            Check("background", "static", (), overlap=True),
+            Check("foreground", "unit", ()),
+            Check("dependent", "setup", (), ("background",)),
+            Check("independent", "docs", (), overlap=True),
+        ]
+    )
+    assert result["background"].status == "failed"
+    assert result["foreground"].status == "passed"
+    if strategy == "fail-fast":
+        assert set(calls) == {"background", "foreground"}
+        assert result["dependent"].status == "not_run"
+        assert result["independent"].status == "not_run"
+    else:
+        assert result["dependent"].status == "blocked"
+        assert result["independent"].status == "passed"
+
+
+@pytest.mark.parametrize("strategy", ["fail-fast", "continue-on-error"])
+def test_background_slot_does_not_queue_after_failure(tmp_path, monkeypatch, strategy):
+    runner = CheckRunner(strategy, tmp_path, dict(os.environ))
+    calls = []
+
+    def execute(check):
+        calls.append(check.name)
+        return CheckResult("failed" if check.name == "first" else "passed")
+
+    monkeypatch.setattr(runner, "_execute", execute)
+    result = runner.run(
+        [
+            Check("first", "static", (), overlap=True),
+            Check("second", "static", (), overlap=True),
+        ]
+    )
+    assert result["first"].status == "failed"
+    if strategy == "fail-fast":
+        assert calls == ["first"]
+        assert result["second"].status == "not_run"
+    else:
+        assert calls == ["first", "second"]
+        assert result["second"].status == "passed"
+
+
+def test_foreground_failure_retains_in_flight_background_result(tmp_path, monkeypatch):
+    runner = CheckRunner("fail-fast", tmp_path, dict(os.environ))
+    started = Event()
+    release = Event()
+
+    def execute(check):
+        if check.name == "background":
+            started.set()
+            assert release.wait(5)
+            return CheckResult("passed")
+        assert check.name == "foreground"
+        assert started.wait(5)
+        release.set()
         return CheckResult("failed")
 
     monkeypatch.setattr(runner, "_execute", execute)
     result = runner.run(
         [
-            Check("architecture", "static", (), overlap=True),
-            Check("backend", "backend", ()),
+            Check("background", "static", (), overlap=True),
+            Check("foreground", "unit", ()),
+            Check("later", "backend", (), ("background",)),
         ]
     )
-    assert calls == ["architecture"]
-    assert result["backend"].status == "not_run"
+    assert result["background"].status == "passed"
+    assert result["foreground"].status == "failed"
+    assert result["later"].status == "not_run"
+
+
+def test_pre_stopped_graph_dispatches_nothing(tmp_path, monkeypatch):
+    runner = CheckRunner("fail-fast", tmp_path, dict(os.environ))
+
+    def execute(check):
+        pytest.fail(f"Unexpected dispatch: {check.name}")
+
+    monkeypatch.setattr(runner, "_execute", execute)
+    result = runner.run([Check("background", "static", (), overlap=True)], stopped=True)
+    assert result["background"].status == "not_run"
 
 
 def test_invalid_graph_does_not_launch_background_check(tmp_path, monkeypatch):
@@ -316,18 +399,16 @@ def test_clean_setup_order_preserves_independent_install_and_runtime_gate(
     assert {"integration", "api_examples", "unit", "types"} <= set(
         by_name["runtime_health"].needs
     )
-    if strategy == "continue-on-error":
-        assert by_name["clean_env"].overlap and by_name["clean_install"].overlap
-        assert names.index("clean_env") < names.index("dev_install")
-        assert names.index("dev_install") < names.index("clean_install")
-        assert names.index("clean_install") < names.index("types")
-    else:
-        assert not by_name["clean_env"].overlap
-        assert not by_name["clean_install"].overlap
-        assert names.index("unit") < names.index("clean_env")
+    assert by_name["clean_env"].overlap and by_name["clean_install"].overlap
+    assert names.index("clean_env") < names.index("dev_install")
+    assert names.index("dev_install") < names.index("clean_install")
+    assert names.index("clean_install") < names.index("types")
 
 
-def test_clean_preparation_overlaps_only_independent_work(tmp_path, monkeypatch):
+@pytest.mark.parametrize("strategy", ["fail-fast", "continue-on-error"])
+def test_clean_preparation_overlaps_only_independent_work(
+    tmp_path, monkeypatch, strategy
+):
     checks = _checks(
         tmp_path,
         tmp_path / "step0080",
@@ -335,10 +416,10 @@ def test_clean_preparation_overlaps_only_independent_work(tmp_path, monkeypatch)
         ["static", "integration", "backend"],
         tmp_path / "dev",
         tmp_path / "clean",
-        "continue-on-error",
+        strategy,
         tmp_path / "runtime",
     )
-    runner = CheckRunner("continue-on-error", tmp_path, dict(os.environ))
+    runner = CheckRunner(strategy, tmp_path, dict(os.environ))
     clean_started = Event()
     dev_installed = Event()
     clean_install_started = Event()
@@ -386,3 +467,226 @@ def test_clean_install_failure_blocks_integration_and_native(tmp_path, monkeypat
     assert result["integration"].status == "blocked"
     assert result["runtime_health"].status == "blocked"
     assert result["backend"].status == "blocked"
+
+
+@pytest.mark.parametrize("reused", [False, True])
+def test_qualification_summary_retains_original_check_timings(
+    tmp_path, monkeypatch, capsys, reused
+):
+    """Reuse must report provenance without changing original evidence."""
+    destination = tmp_path / "summary.md"
+    monkeypatch.setenv("GITHUB_STEP_SUMMARY", str(destination))
+    summary = {
+        "mode": "qualification",
+        "result": "passed",
+        "run_strategy": "continue-on-error",
+        "strategy_source": "default",
+        "duration_seconds": 216.2,
+        "steps": [
+            {
+                "step": "step0121",
+                "layer_status": {"backend": "passed"},
+                "result": "passed",
+                "checks": {"backend": {"status": "passed", "duration_seconds": 100.0}},
+                "check_plan": {"backend": {"layer": "backend"}},
+            }
+        ],
+    }
+    original = json.dumps(summary)
+    receipt = {"run_id": 123, "validation_seconds": 37.54}
+    _job_summary(summary, reuse=receipt if reused else None)
+    report = destination.read_text(encoding="utf-8")
+    assert report == capsys.readouterr().out
+    assert "| backend | backend | passed | 100.0 |" in report
+    if reused:
+        assert "Reused exact qualification from run 123." in report
+        assert "Validation duration: 37.5 seconds" in report
+        assert "Original execution duration: 216.2 seconds" in report
+        assert "No tests re-executed." in report
+    else:
+        assert "Duration: 216.2 seconds" in report
+        assert "Validation duration" not in report
+    assert json.dumps(summary) == original
+
+
+@pytest.mark.parametrize("modern", [False, True])
+def test_qualification_excludes_publication_packages(tmp_path, modern):
+    """Retain static coverage but keep publication owners out of qualification."""
+    if modern:
+        (tmp_path / "modules/build").mkdir(parents=True)
+    checks = _checks(
+        tmp_path,
+        tmp_path,
+        tmp_path / "output",
+        ["static"],
+        tmp_path / "dev",
+        tmp_path / "clean",
+        "continue-on-error",
+        tmp_path / "runtime",
+    )
+    by_name = {check.name: check for check in checks}
+    tooling = by_name["tooling_tests"].command
+    installation = by_name["dev_install"].command
+    if modern:
+        for name in ("pages", "archive"):
+            package = tmp_path / "modules" / name
+            assert str(package / "tests") not in tooling
+            assert str(package) not in installation
+            assert str(package / "tests") in by_name["lint"].command
+            assert str(package / "src") in by_name["types"].command
+        for name in ("common", "verification", "documentation", "build"):
+            package = tmp_path / "modules" / name
+            assert str(package / "tests") in tooling
+            assert str(package) in installation
+    else:
+        assert str(tmp_path / "tools/tests") in tooling
+        assert str(tmp_path / "tools") in installation
+
+
+@pytest.mark.parametrize("strategy", ["fail-fast", "continue-on-error"])
+def test_modern_tooling_overlap_preserves_native_failure_barrier(
+    tmp_path, monkeypatch, strategy
+):
+    """Tooling can overlap unit tests, but a failed suite blocks CAD."""
+    (tmp_path / "modules/build").mkdir(parents=True)
+    checks = _checks(
+        tmp_path,
+        tmp_path,
+        tmp_path / "output",
+        ["static", "unit", "integration", "backend"],
+        tmp_path / "dev",
+        tmp_path / "clean",
+        strategy,
+        tmp_path / "runtime",
+    )
+    by_name = {check.name: check for check in checks}
+    assert by_name["tooling_tests"].overlap
+    assert "tooling_tests" in by_name["runtime_health"].needs
+    runner = CheckRunner(strategy, tmp_path, dict(os.environ))
+    tooling_started = Event()
+    unit_started = Event()
+
+    def execute(check):
+        if check.name == "tooling_tests":
+            tooling_started.set()
+            assert unit_started.wait(5)
+            return CheckResult("failed")
+        if check.name == "unit":
+            assert tooling_started.wait(5)
+            unit_started.set()
+        assert check.name not in {"runtime_health", "backend"}
+        return CheckResult("passed")
+
+    monkeypatch.setattr(runner, "_execute", execute)
+    result = runner.run(checks)
+    assert result["tooling_tests"].status == "failed"
+    assert result["unit"].status == "passed"
+    blocked = "blocked" if strategy == "continue-on-error" else "not_run"
+    assert result["runtime_health"].status == blocked
+    assert result["backend"].status == blocked
+
+
+@pytest.mark.parametrize(
+    "layers, first, second",
+    [
+        (["static", "unit", "docs", "integration", "backend"], "lint", "unit"),
+        (["unit", "docs", "static", "integration", "backend"], "unit", "lint"),
+        (["docs", "integration", "unit", "static", "backend"], "api_contract", "unit"),
+    ],
+)
+def test_configured_priority_changes_dispatch(
+    tmp_path, monkeypatch, layers, first, second
+):
+    (tmp_path / "modules/build").mkdir(parents=True)
+    contract = tmp_path / "tests/integration/test_docs_contract.py"
+    contract.parent.mkdir(parents=True)
+    contract.touch()
+    checks = _checks(
+        tmp_path,
+        tmp_path,
+        tmp_path / "output",
+        layers,
+        tmp_path / "dev",
+        tmp_path / "clean",
+        "continue-on-error",
+        tmp_path / "runtime",
+    )
+    calls = []
+    runner = CheckRunner("continue-on-error", tmp_path, dict(os.environ))
+
+    def execute(check):
+        calls.append(check.name)
+        return CheckResult("passed")
+
+    monkeypatch.setattr(runner, "_execute", execute)
+    assert all(result.status == "passed" for result in runner.run(checks).values())
+    assert calls.index(first) < calls.index(second)
+    assert calls.index("api_contract") < calls.index("runtime_health")
+    assert calls.index("backend") < calls.index("api_generate")
+    assert calls.index("api_generate") < calls.index("api_validate")
+    assert set(calls) == {check.name for check in checks}
+    assert len(calls) == len(checks)
+
+
+@pytest.mark.parametrize("strategy", ["fail-fast", "continue-on-error"])
+def test_failed_source_contract_never_launches_native(tmp_path, monkeypatch, strategy):
+    (tmp_path / "modules/build").mkdir(parents=True)
+    contract = tmp_path / "tests/integration/test_docs_contract.py"
+    contract.parent.mkdir(parents=True)
+    contract.touch()
+    checks = _checks(
+        tmp_path,
+        tmp_path,
+        tmp_path / "output",
+        ["static", "unit", "docs", "integration", "backend"],
+        tmp_path / "dev",
+        tmp_path / "clean",
+        strategy,
+        tmp_path / "runtime",
+    )
+    calls = []
+    runner = CheckRunner(strategy, tmp_path, dict(os.environ))
+
+    def execute(check):
+        calls.append(check.name)
+        return CheckResult("failed" if check.name == "api_contract" else "passed")
+
+    monkeypatch.setattr(runner, "_execute", execute)
+    results = runner.run(checks)
+    assert "api_contract" in calls
+    assert "runtime_health" not in calls
+    assert "backend" not in calls
+    blocked = "blocked" if strategy == "continue-on-error" else "not_run"
+    assert results["runtime_health"].status == blocked
+    assert results["backend"].status == blocked
+    if strategy == "continue-on-error":
+        assert results["integration"].status == "passed"
+        assert results["api_validate"].status == "passed"
+    else:
+        assert results["api_validate"].status == "not_run"
+
+
+def test_invalid_active_root_order_is_rejected_before_execution(tmp_path):
+    (tmp_path / "modules/build").mkdir(parents=True)
+    with pytest.raises(ValueError, match="backend must follow"):
+        _checks(
+            tmp_path,
+            tmp_path,
+            tmp_path / "output",
+            ["backend", "docs"],
+            tmp_path / "dev",
+            tmp_path / "clean",
+            "continue-on-error",
+            tmp_path / "runtime",
+        )
+    checks = _checks(
+        tmp_path,
+        tmp_path,
+        tmp_path / "output",
+        ["backend"],
+        tmp_path / "dev",
+        tmp_path / "clean",
+        "continue-on-error",
+        tmp_path / "runtime",
+    )
+    assert [c.name for c in checks][-2:] == ["runtime_health", "backend"]

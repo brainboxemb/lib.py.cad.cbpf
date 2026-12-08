@@ -60,14 +60,30 @@ jobs:
           test "$(git rev-parse HEAD)" = "$SOURCE_SHA"
           test "$(git -C primary-evidence rev-parse HEAD)" = "$EVIDENCE_SHA"
           python - <<'PY'
-          import json, os
+          import json, os, sys
           from pathlib import Path
+          sys.path.insert(0, str(Path("modules/common/src").resolve()))
           step = os.environ["STEP"]
           path = Path("primary-evidence") / step
+          current = Path("primary-evidence") / "current" / step
+          if (current / "manifest.json").is_file():
+              candidate = json.loads((current / "manifest.json").read_text())
+              if (current / "adoption.json").is_file():
+                  from forge_dev_tools.evidence import adopted_qualification
+                  record = json.loads((current / "adoption.json").read_text())
+                  verification = json.loads((current / "tests/verification.json").read_text())
+                  identity = adopted_qualification(candidate, verification, record)
+                  if identity["source_sha"] == os.environ["SOURCE_SHA"]:
+                      path = current
+              elif candidate.get("source_sha") == os.environ["SOURCE_SHA"]:
+                  path = current
           manifest = json.loads((path / "manifest.json").read_text())
-          assert manifest["source_sha"] == os.environ["SOURCE_SHA"]
+          source, branch = manifest["source_sha"], manifest["branch"]
+          if path == current and (current / "adoption.json").is_file():
+              source, branch = identity["source_sha"], identity["branch"]
+          assert source == os.environ["SOURCE_SHA"]
           assert manifest["step"] == step
-          assert manifest["branch"] == os.environ["GITHUB_REF_NAME"]
+          assert branch == os.environ["GITHUB_REF_NAME"]
           assert not manifest["exploratory"]
           assert manifest["result"] == "passed"
           assert manifest["native_scope"] == "primary"

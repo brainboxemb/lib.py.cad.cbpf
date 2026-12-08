@@ -319,3 +319,195 @@ main:has(.forge-record) > h1 + div { margin-bottom: 1.25rem !important; }
   main:has(.forge-workspace) > h1 { text-align: left !important; }
   main:has(.forge-workspace) > h1 + div { margin-bottom: 1.25rem !important; }
 }
+
+/* Current landing pages only: same shell and hero rhythm as production SCPF. */
+.forge-home {
+  width: min(1080px, calc(100% - 44px));
+  margin: 0 auto;
+  padding: 1.1rem 0 4rem;
+  color: var(--cad-ink);
+  min-width: 0;
+}
+/* Keep the landing navbar typography and menu icon readable in both themes. */
+body:has(.forge-home) .hextra-max-navbar-width > a:first-of-type {
+  font-size: 1.19rem !important;
+  font-weight: 800 !important;
+}
+body:has(.forge-home) .hextra-max-navbar-width > a:not(:first-of-type) {
+  font-size: 1rem !important;
+  font-weight: 600 !important;
+}
+html.dark body:has(.forge-home) .hextra-max-navbar-width > a {
+  color: var(--cad-ink) !important;
+}
+body:has(.forge-home) .hextra-hamburger-menu {
+  color: var(--cad-ink) !important;
+}
+.forge-home-hero {
+  margin: 1rem 0 1.25rem;
+  padding: 40px 44px;
+  border-radius: 17px;
+  background: linear-gradient(130deg, #102d57, #244f80);
+  box-shadow: 0 14px 40px rgba(25, 44, 72, .07);
+  color: #fff;
+}
+.forge-home-hero h1 {
+  margin: 4px 0 15px;
+  font-size: clamp(2rem, 4.5vw, 3rem);
+  line-height: 1.14;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.forge-home-eyebrow {
+  margin: 0;
+  color: #dce9fa;
+  text-transform: uppercase;
+  letter-spacing: .11em;
+  font-size: .78rem;
+  font-weight: 800;
+}
+.forge-home-lead {
+  max-width: 820px;
+  margin: .5rem 0;
+  color: #dce9fa;
+  font-size: 1.12rem;
+  line-height: 1.58;
+}
+.forge-home-badge {
+  display: inline-flex;
+  margin-top: .75rem;
+  padding: .35rem .65rem;
+  border: 1px solid rgba(255, 255, 255, .32);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .1);
+  font-size: .8rem;
+  font-weight: 600;
+}
+.forge-home-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .55rem;
+  margin-top: .9rem;
+}
+.forge-home-actions a {
+  display: inline-block;
+  padding: 9px 14px;
+  border: 1px solid rgba(255, 255, 255, .45);
+  border-radius: 9px;
+  background: rgba(255, 255, 255, .08);
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 650;
+  line-height: 1.2;
+  text-decoration: none;
+}
+.forge-home-actions a:hover { background: rgba(255, 255, 255, .18); }
+.forge-home-actions .forge-home-primary {
+  background: #eef5ff;
+  color: #174f91;
+}
+.forge-home-actions .forge-home-primary:hover { background: #dcecff; }
+.forge-home-actions a:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+.forge-home-content { min-width: 0; overflow-wrap: anywhere; }
+.forge-home-content > p:first-child { margin-top: 0; }
+.forge-home-info {
+  margin: .85rem 0 1.4rem;
+  padding: .9rem 1.1rem;
+  border: 1px solid var(--cad-line);
+  border-radius: 9px;
+  background: var(--cad-card);
+  color: var(--cad-ink);
+  overflow-wrap: anywhere;
+}
+.content .forge-home-info h2 {
+  margin: 0 0 .45rem;
+  padding: 0;
+  border: 0;
+  font-size: 1rem;
+  line-height: 1.35;
+}
+.content .forge-home-info p {
+  margin: .3rem 0;
+  font-size: .89rem;
+  line-height: 1.45;
+}
+.forge-home-info code { white-space: normal; overflow-wrap: anywhere; }
+.forge-home-info a:focus-visible {
+  outline: 2px solid var(--cad-accent);
+  outline-offset: 3px;
+}
+@media (max-width: 760px) {
+  .forge-home,
+  body:has(.forge-home) .hextra-max-navbar-width {
+    width: min(1080px, calc(100% - 28px)) !important;
+  }
+  .forge-home-hero { margin-top: .5rem; padding: 1.5rem 1.2rem; }
+  .forge-home-info { padding: .75rem .85rem; }
+}
+
+
+/* Current API reader: keep semantic table markup but use readable stacked
+ * rows when the desktop columns no longer fit. Historical pages have no
+ * reader marker and retain their existing layout.
+ */
+@media (max-width: 680px) {
+  .content:has(#forge-api-reference-marker) table:has(th:nth-child(5)),
+  .content:has(#forge-api-cheatsheet-marker) table:has(th:nth-child(4)) {
+    display: block; width: 100%; max-width: 100%; overflow: visible;
+  }
+  .content:has(#forge-api-reference-marker) table:has(th:nth-child(5)) thead,
+  .content:has(#forge-api-cheatsheet-marker) table:has(th:nth-child(4)) thead {
+    position: absolute; width: 1px; height: 1px; overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .content:has(#forge-api-reference-marker) table:has(th:nth-child(5)) :is(tbody, tr, td),
+  .content:has(#forge-api-cheatsheet-marker) table:has(th:nth-child(4)) :is(tbody, tr, td) {
+    display: block; width: 100%; box-sizing: border-box;
+  }
+  .content:has(#forge-api-reference-marker) table:has(th:nth-child(5)) tbody tr,
+  .content:has(#forge-api-cheatsheet-marker) table:has(th:nth-child(4)) tbody tr {
+    margin: .55rem 0; padding: .6rem .75rem; background: var(--cad-card);
+    border: 1px solid var(--cad-line); border-radius: 8px;
+  }
+  .content:has(#forge-api-reference-marker) table:has(th:nth-child(5)) td,
+  .content:has(#forge-api-cheatsheet-marker) table:has(th:nth-child(4)) td {
+    border: 0; padding: .15rem 0; overflow-wrap: break-word;
+  }
+  .content:has(#forge-api-reference-marker) table:has(th:nth-child(5)) td:first-child,
+  .content:has(#forge-api-cheatsheet-marker) table:has(th:nth-child(4)) td:first-child {
+    font-weight: 650;
+  }
+  .content:has(#forge-api-reference-marker) table:has(th:nth-child(5)) td:nth-child(2)::before { content: "Type: "; }
+  .content:has(#forge-api-reference-marker) table:has(th:nth-child(5)) td:nth-child(3)::before { content: "Unit: "; }
+  .content:has(#forge-api-reference-marker) table:has(th:nth-child(5)) td:nth-child(4)::before { content: "Default: "; }
+  .content:has(#forge-api-cheatsheet-marker) table:has(th:nth-child(4)) td:nth-child(2) { color: var(--cad-muted); font-size: .82rem; }
+  .content:has(#forge-api-cheatsheet-marker) table:has(th:nth-child(4)) code { white-space: normal; }
+}
+
+/* Original SCPF development warning, scoped to current homepages. */
+.forge-home .forge-development-warning {
+  margin: 0 0 1.25rem;
+  padding: .75rem 1rem;
+  border: 1px solid #861b1b;
+  border-left: 4px solid #741515;
+  border-radius: 8px;
+  background: #a92525;
+  color: #fff;
+  font-size: .9rem;
+  line-height: 1.45;
+  box-shadow: 0 2px 7px rgba(88, 17, 17, .12);
+}
+.forge-home .forge-development-warning strong {
+  color: #fff;
+  margin-right: .35em;
+}
+@media (max-width: 700px) {
+  .forge-home .forge-development-warning {
+    margin-bottom: 1rem;
+    padding: .7rem .8rem;
+    font-size: .86rem;
+  }
+}

@@ -1,6 +1,28 @@
 # Model authoring — for people and agents
 
-**Guide baseline:** Step0096 modeling guidance, updated to the Step0107 CBPF import. Use the qualified API reference for newer operations. The active package is installed from the repository root; the public import is `cbpf` (pre-S107 snapshots use `forge`). For an older snapshot, consult its own qualified guide and examples. S29–S48 automatically name public derived assignments; S49 and later use independent input declarations. Direct applied-source patterns require S58 or later.
+**Guide baseline:** CBPF S124. Use this guide together with the API reference and examples for the selected revision. Install the active package from the repository root and import `cbpf`. Older snapshots retain their own qualified documentation.
+
+## Start here: create, position and combine
+
+A constructor such as `Box()` creates a shape. A method such as
+`shape.on()` positions an existing shape. An operator such as `+`
+combines two solid shapes. These are different steps in a modeling task.
+
+Create `plate = Box(60, 40, 10)` and `pin = Cylinder(d=8, h=20)`, then
+position the pin with `pin.on(plate.top)` and combine them with
+`model = plate + pin.on(plate.top)`. The complete **Shape.on** usage example
+in the API Reference includes the imports and optional offsets.
+
+The plate is 60 mm along X, 40 mm along Y and 10 mm thick. The cylinder
+is placed with its bottom on the center of the plate's top datum.
+The placement returns a new Shape; the original pin is unchanged.
+The final addition creates a solid union, not a mechanical assembly.
+For separate components and linked occurrences, use the assembly API.
+
+Read the creation contracts for dimensions and anchors, then the
+shared Shape operations for positioning, modification and repetition.
+Use the API Reference for exact arguments and limitations and the
+Examples catalog for complete models.
 
 ## Structure of a Forge model file
 
@@ -124,26 +146,61 @@ Forge loads trusted Python source, parses and preprocesses eligible declarations
 
 ## Positioning and mechanical relationships
 
-Choose the method by intent and by the object being positioned. In the
-current pre-S97 API, alignment and attachment on Shapes are geometric
-operations, not native mechanical joints.
+Choose the method by the kind of object and the intended result.
+A Shape is solid geometry. A Component defines reusable geometry and
+has a placement; an Occurrence is a linked placement of a definition.
 
 | Operation | Shape | Component / Occurrence |
 | --- | --- | --- |
 | at / move / rotate | Position geometry; return a new Shape | Position the instance; return the same handle |
-| align | Translate along a parallel datum normal, keep orientation | Not available |
-| on | Place local bottom on a target datum | Not available |
-| attach | Mate two reference frames geometrically | Not available |
-| copy | Independent geometry copy | Linked occurrence |
+| align | Translate along a parallel datum normal, keep orientation | Align occurrence datums; keep orientation and tangential coordinates |
+| on | Place the local bottom on a target datum | Place the local bottom on another occurrence datum |
+| attach | Mate two reference frames geometrically | Create an explicit native revolute joint |
+| copy | Independent geometry copy | New linked occurrence, sharing its definition |
 
-A component may contain nested components; a separate public Assembly
-contract and native occurrence joints are not yet qualified. The
-[Step0097 positioning and assembly design](docs/notes/planning/s97-placement-and-assembly-contract.md)
-records the proposed complete receiver/target matrix, nested assemblies,
-and the proposed delivery split: joint-free nested assembly composition and
-positioning first, then native mechanical joints. Existing geometric
-Shape.attach and Shape Boolean operators remain unchanged. It is not a
-description of current capabilities.
+For separate components, use a named Assembly scope. The following
+example positions a second component without joining its material
+or creating a native joint:
+
+In `with Assembly("Fixture") as model:`, create the two named Component
+scopes and their Box geometry. Then use
+`top.on(base.datum(Anchor.TOP), x=8, y=4)` to position Top on Base.
+See the complete nested assembly placement example in the API Reference.
+
+The offsets use the target datum's local tangent plane. A Component or
+Occurrence placement method changes that occurrence; it does not
+create a second definition. Linked copies have independent placements.
+See the nested assembly placement example for explicit child datums.
+Editable placement is limited to the qualified first-placement cases.
+
+Use Component.attach or Occurrence.attach only for a native mechanical
+relationship. The qualified joint kind is explicitly `kind="revolute"`,
+using fixed local AnchorFrame values or named frames. The native Hinge
+example shows the supported initial angle and limits. Joint chains,
+symbolic frames, topology references and copying attached assemblies
+are not established. Shape.attach remains purely geometric.
+
+## Sheet metal and assembly presentation
+
+Create a native sheet blank from a completed, unrotated and unshifted
+XY Sketch containing one closed profile. For example:
+
+In the **Sketch.sheet_metal** example, draw `Rectangle2D(80, 40)` inside
+`with Sketch("Blank") as blank:`. After closing the sketch, call
+`model = blank.sheet_metal(thickness=2, bend_radius=2)`.
+
+This defines sheet material and its bend rule rather than an ordinary
+extrusion. Use the sheet-metal reference for qualified folds, flanges,
+hems, cuts and edge selection. Do not assume arbitrary geometry
+or every solid feature is supported on the sheet.
+
+An exploded view is presentation, not an alternative physical assembly.
+Compose and copy components first, then declare a named view on the
+final Assembly using `with_exploded_view("Exploded", scale=1.5)`.
+Select it with `show_exploded("Exploded")` or return to the physical
+display with `show_assembled()`. Explicit occurrence moves are also
+supported subject to the receiver and nesting limitations in the API.
+See the complete exploded views example.
 
 ## Profiles versus material operations
 
@@ -183,16 +240,21 @@ plate = plate.rectangular_pattern(
 )
 ```
 
-The original is included in the counts. Use the same exact placed Hole or previously
-applied cut tool, not a newly created equal object. For a sketch cut, keep the
-extrusion in a variable, subtract it, then pass that variable to the pattern.
-Without a source argument, the pattern copies the entire body. A pattern must
-resolve to exactly one applied cut of the receiver's current Hole/Boolean history.
-References across other modifiers or copied bodies and multiple source groups
-are not qualified by this step. The native backend owns the
-actual feature identity. The optional feature() context is for explicit named
-history; suppression/configuration and component export are separate
-capabilities, not prerequisites for a pattern.
+The original is included in the counts. Keep the exact placed Hole or
+applied tool in a variable; do not create an equivalent new object.
+For a sketch cut, subtract the extrusion and pass that same extrusion
+to the pattern. Without a source argument the pattern copies the entire
+body, as distinct bodies.
+
+Rectangular patterns also support qualified immediate additive cylinder
+joins and face-attached sketch extrusion joins: add the source to the
+body, then pass it to the pattern. Other source types and pattern
+families have their own native capability limits; a successful body
+pattern does not prove that the same feature can be patterned.
+A bounded composed Cylinder/Cone cutter can be patterned together.
+Arbitrary intervening modifiers, copied-body histories and independent
+multiple-source groups are not qualified. The optional feature() context
+names history but is not required for these patterns.
 
 
 For a vent, author one rectangle in the exact receiver's face sketch, not a
@@ -342,7 +404,7 @@ Step0075: `Edges.between` also accepts an earlier named modifier and an original
 
 ## Tube family (S77)
 
-`Tube(d=40, wall=2, h=30)` uses an exact cylinder and native shell with both axial ends open. `RectTube(80, 50, 2, 30)` uses an exact box and native shell. `OvalTube(60, 40, 2, 30)` uses a true ellipse, extrusion and constant inward shell; it is not an approximation with two scaled ellipses. Use `Tube` for equal axes. All three retain the approved outer-bounds anchor convention; use the qualified examples for parameter-edit evidence. S82 temporarily holds the expensive native Tube-family and true-offset ellipse Shell performance cases outside the routine gate; do not describe them as passed on the current revision.
+`Tube(d=40, wall=2, h=30)` uses an exact cylinder and native shell with both axial ends open. `RectTube(80, 50, 2, 30)` uses an exact box and native shell. `OvalTube(60, 40, 2, 30)` uses a true ellipse, extrusion and constant inward shell; it is not an approximation with two scaled ellipses. Use `Tube` for equal axes. All three retain the approved outer-bounds anchor convention; use the qualified examples for parameter-edit evidence. Consult the selected revision's Verification entries for observed native and saved-edit evidence; an API declaration alone does not establish that a case ran in the primary gate.
 
 ## Reusable drilling compositions (#333)
 
@@ -424,7 +486,8 @@ operations and symbolic placement coordinates are not supported by this slice.
 
 ## Native configurations and feature suppression (S90)
 
-Configure the final authored root, after its geometry has been defined:
+Configure the final authored root, after its geometry has been defined.
+Use a manual configuration table for named variants:
 
 ```python
 from cbpf import BOTTOM, Box, Cylinder, Parameter, feature
@@ -463,6 +526,89 @@ for a selected child. Linked occurrences share their definition's feature
 history; independent suppression requires independent definitions.
 Native timeline joins, multi-operation feature groups, MitCAD configuration,
 and GUI automation are outside this scope. Check the matching qualification before consuming this revision.
+
+### Automatically suppress a cut below a length
+
+When an opening cannot fit in a short part, keep the pattern count
+positive and suppress its applied cut rather than requesting zero
+pattern instances. Use the exact applied cutter, an editable length
+input and the threshold. For example:
+
+After creating a Box with an editable `size_mm` input, subtract a
+Cylinder as `model = body - cutter`. Declare the threshold with
+`model.feature_suppress_when(cutter, size_mm, below=60)` and change
+the input with `model.set(size_mm=50)`. The complete cut-switch example
+is available in the API Reference.
+
+Below the threshold the cut is suppressed; at or above it the native
+cut is restored. The supported sheet case permits independent
+definitions and parameter-free fixed length expressions without
+creating an editable input. Parameter-dependent derived drivers and
+combining automatic switches with manual configurations remain
+outside the established contract. See the API reference for the
+exact solid and sheet history limits.
+
+
+## Explicit manufacturing compensation and component profiles (S126)
+
+Use `grow` and `shrink` on an individual nominal size. A correction is
+per affected side; the default `faces=2` changes the total width or
+diameter by twice the correction. Use `faces=1` for a single surface.
+This is scalar arithmetic, not a shape offset or a printer tolerance.
+
+```python
+from cbpf import Box, Compensation, shrink
+
+PRINT = Compensation(fixed=0.1)
+width_mm = 100
+Box(shrink(width_mm, PRINT), 50, 20)
+```
+
+Here the initial width is 99.8 mm; the nominal remains editable.
+A relative policy can be bounded with `minimum` and `maximum`, in mm
+per side. Functional clearance is a design input, separate from the
+process correction. Do not prescribe universal compensation values.
+
+For reusable components, declare a typed profile explicitly on the class.
+The factory binds the selected profile before build (after construction).
+A complete profile replaces all fields; individual with_* methods preserve
+the others. Material and appearance retain their existing final-body
+defaults, and compensation is used only at explicit scalar calls.
+
+```python
+from cbpf import Box, Compensation, ComponentProperties, Material, component, shrink
+
+
+@component
+class Pin:
+    diameter_mm = 10
+    properties = ComponentProperties()
+
+    def build(self):
+        return Box(shrink(self.diameter_mm, self.properties.compensation), 6, 4)
+
+
+PRINT = ComponentProperties(
+    material=Material("PETG", density_g_cm3=1.27),
+    appearance="#404040",
+    compensation=Compensation(fixed=0.1),
+)
+PrintedPin = Pin.with_properties(PRINT)
+model = PrintedPin()
+```
+
+Only `diameter_mm` is published as the editable input; the fixed policy
+does not introduce another parameter. Child definitions are independent.
+A completed component cannot be retroactively compensated. Select a new
+factory variant instead. Examples demonstrate the API, not a joiner
+library or a measured physical calibration.
+
+The complete examples [pin/socket](examples/compensated_pin_socket/model.py)
+and [dovetail](examples/compensated_dovetail/model.py) illustrate ordinary
+model-authored geometry. The first budgets a 0.15 mm functional radial gap
+plus 0.05 mm external and 0.10 mm internal process corrections. The
+second converts the desired normal flank gap to the horizontal correction
+using a slope factor; it does not offset unrelated surfaces.
 
 ## Check the selected revision
 

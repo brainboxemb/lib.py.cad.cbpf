@@ -43,12 +43,14 @@ from cbpf.frontend import (
     Up,
 )
 from cbpf.frontend.axis_line import AxisLine
+from cbpf.frontend.compensation import Compensation, grow, shrink
 from cbpf.frontend.components.component import (
     ChildReference,
     Occurrence,
     assembly,
     component,
 )
+from cbpf.frontend.components.properties import ComponentProperties
 from cbpf.frontend.features.feature import Feature, feature
 from cbpf.frontend.loft import Loft
 from cbpf.frontend.parameters import Parameter, half, midpoint, num
@@ -73,6 +75,8 @@ from cbpf.ir.drawing import DrawingDimension, DrawingNote, DrawingRevision, Draw
 from cbpf.ir.shape import Face, Reference
 from cbpf.shared.diagnostics import ForgeError
 from cbpf.shared.geometry import Anchor, Axis, Direction, Edges, Faces, Plane, Vector
+from cbpf.shared.geometry.anchor_frame import AnchorFrame
+from cbpf.shared.geometry.plane import ConstructionPlane
 
 # Cardinal selectors share the existing Anchor composition vocabulary.
 TOP: Anchor = Anchor.TOP
@@ -113,6 +117,7 @@ __all__ = [
     "Start",
     "Up",
     "Anchor",
+    "AnchorFrame",
     "Assembly",
     "Axis",
     "AxisLine",
@@ -120,7 +125,10 @@ __all__ = [
     "ChildReference",
     "Circle2D",
     "Component",
+    "ComponentProperties",
+    "Compensation",
     "Cone",
+    "ConstructionPlane",
     "Cylinder",
     "Direction",
     "DrawingDimension",
@@ -172,6 +180,8 @@ __all__ = [
     "RectTube",
     "OvalTube",
     "Vector",
+    "grow",
+    "shrink",
     "cadmath",
     "assembly",
     "component",

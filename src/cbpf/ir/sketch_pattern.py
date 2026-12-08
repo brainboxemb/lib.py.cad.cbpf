@@ -45,9 +45,20 @@ class RectangularPatternIR:
     reversed: bool
     reversed2: bool
     suppress: tuple[tuple[int, int], ...] = ()
+    auto_suppress: bool = False
 
     def __post_init__(self) -> None:
         """Validate count, pitch, and sketch-local direction contracts."""
+        if type(self.auto_suppress) is not bool:
+            raise _invalid("Automatic suppression must be boolean.")
+        if self.auto_suppress and (
+            self.source.pattern
+            or self.count2 != 1
+            or self.spacing2 is not None
+            or self.direction2 is not None
+            or self.suppress
+        ):
+            raise _invalid("Automatic suppression requires one original linear row.")
         if _count(self.count) * _count(self.count2) > 500:
             raise _invalid("A grid may contain at most 500 instances.")
         _nonzero(self.spacing)
@@ -93,6 +104,8 @@ class RectangularPatternIR:
         }
         if self.suppress:
             result["suppress"] = [list(index) for index in self.suppress]
+        if self.auto_suppress:
+            result["auto_suppress"] = True
         return result
 
 

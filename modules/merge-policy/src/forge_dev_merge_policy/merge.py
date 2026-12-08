@@ -6,12 +6,17 @@ CAD CI dependency and no execution of code from the proposed PR.
 
 from __future__ import annotations
 
+import hashlib
+import io
 import json
 import os
 import re
 import subprocess
 import sys
+import tempfile
 import time
+import zipfile
+from datetime import datetime
 from pathlib import Path
 from urllib.parse import urlencode
 
@@ -69,6 +74,78 @@ def primary_run(runs, pr):
     return latest
 
 
+def previous_primary_run(runs, pr, current_id, repo):
+    """Select the only eligible prior run; never skip a newer failed run.
+
+    Read-only reuse preparation. The caller must still verify the actual
+    successful primary job, artifact, tested tree and execution environment.
+    """
+    if len({run["id"] for run in runs}) != len(runs):
+        raise Refused("Duplicate workflow run metadata.")
+    current = primary_run(runs, pr)
+    if current["id"] != current_id:
+        raise Refused("A newer primary run exists; do not reuse evidence.")
+    if (current.get("head_repository") or {}).get("full_name") != repo:
+        raise Refused("Reuse requires a same-repository head.")
+    workflow = current.get("workflow_id")
+    if type(workflow) is not int or workflow < 1:
+        raise Refused("Missing primary workflow identity.")
+    prior = primary_run([run for run in runs if run["id"] != current_id], pr)
+    if (
+        prior["run_number"] >= current["run_number"]
+        or prior.get("workflow_id") != workflow
+        or (prior.get("head_repository") or {}).get("full_name") != repo
+        or prior.get("status") != "completed"
+        or prior.get("conclusion") != "success"
+        or type(prior.get("run_attempt")) is not int
+        or prior["run_attempt"] < 1
+    ):
+        raise Refused("Previous primary run is not eligible for evidence reuse.")
+    return prior
+
+
+def qualification_artifact(artifacts, run):
+    """Require one exact, first-attempt service artifact before downloading."""
+    if run.get("run_attempt") != 1:
+        raise Refused("Rerun artifact provenance is not established.")
+    matches = [item for item in artifacts if item.get("name") == "step-evidence"]
+    if len(matches) != 1:
+        raise Refused("Expected exactly one step-evidence artifact.")
+    artifact = matches[0]
+    origin = artifact.get("workflow_run") or {}
+    repository = (run.get("repository") or {}).get("id")
+    head_repository = (run.get("head_repository") or {}).get("id")
+    size = artifact.get("size_in_bytes")
+    identifier = artifact.get("id")
+    digest = artifact.get("digest")
+    if (
+        artifact.get("expired") is not False
+        or type(identifier) is not int or identifier < 1
+        or type(size) is not int or not 0 < size <= 100 * 1024 * 1024
+        or not isinstance(digest, str)
+        or not re.fullmatch(r"sha256:[a-f0-9]{64}", digest)
+        or type(repository) is not int or repository < 1
+        or repository != head_repository
+        or origin.get("id") != run["id"]
+        or origin.get("repository_id") != repository
+        or origin.get("head_repository_id") != head_repository
+        or origin.get("head_branch") != run.get("head_branch")
+        or not run.get("head_branch")
+        or origin.get("head_sha") != exact_sha(run.get("head_sha"))
+    ):
+        raise Refused("Artifact service provenance differs.")
+    return artifact
+
+
+def verify_artifact_digest(artifact, archive):
+    """Verify bytes before parsing evidence; never infer digest from ZIP contents."""
+    if (
+        len(archive) != artifact["size_in_bytes"]
+        or "sha256:" + hashlib.sha256(archive).hexdigest() != artifact["digest"]
+    ):
+        raise Refused("Artifact byte count or digest differs.")
+
+
 def require_primary_job(jobs, run):
     """Require the actual latest software qualification job, not advisory jobs."""
     matching = [job for job in jobs if job.get("name") == "qualify-read-only"]
@@ -87,6 +164,324 @@ def require_primary_job(jobs, run):
         )
 
 
+def adoption_binding(repo, pr, runs, jobs, artifacts, tested_commit, ready_at):
+    """Describe a fresh Ready execution before an ordinary DEV squash.
+
+    Inputs must come from the trusted owner policy's service reads: the
+    live PR, latest CI workflow runs/jobs/artifacts, synthetic Git commit
+    and last readiness transition. This is eligibility metadata, not
+    authorization to reuse bytes or publish an accepted revision.
+    """
+    require_same_repo(repo, pr)
+    if (
+        pr.get("state") != "open" or pr.get("draft") is not False
+        or pr["base"]["ref"] != "dev"
+        or not pr["head"]["ref"].startswith("issue/")
+    ):
+        raise Refused("Not an ordinary same-repository Ready DEV integration.")
+    run = primary_run(runs, pr)
+    require_primary_job(jobs, run)
+    if (
+        run.get("status") != "completed" or run.get("conclusion") != "success"
+        or run.get("path") != ".github/workflows/ci.yml"
+        or (run.get("repository") or {}).get("full_name") != repo
+        or (run.get("head_repository") or {}).get("full_name") != repo
+        or run.get("head_branch") != pr["head"]["ref"]
+        or any(item.get("name") == "qualification-reuse" for item in artifacts)
+    ):
+        raise Refused("Fresh complete Ready execution not established.")
+    # GitHub run metadata does not include the pull_request action. Require
+    # a run strictly after the last ready transition, never a draft check
+    # in the registration interval or an ambiguous equal-second timestamp.
+    try:
+        ready = datetime.fromisoformat(ready_at.replace("Z", "+00:00"))
+        created = datetime.fromisoformat(run["created_at"].replace("Z", "+00:00"))
+        if ready.utcoffset() is None or created.utcoffset() is None or created <= ready:
+            raise ValueError("Not after readiness")
+    except (AttributeError, KeyError, TypeError, ValueError) as error:
+        raise Refused("Run is not proven after the latest Ready transition.") from error
+    source = exact_sha(pr["merge_commit_sha"])
+    base = exact_sha(pr["base"]["sha"])
+    head = exact_sha(pr["head"]["sha"])
+    tree = exact_sha(tested_commit["tree"]["sha"])
+    if (
+        tested_commit.get("sha") != source
+        or [parent["sha"] for parent in tested_commit["parents"]] != [base, head]
+    ):
+        raise Refused("Tested source or ordered parents differ.")
+    artifact = qualification_artifact(artifacts, run)
+    job = next(item for item in jobs if item["name"] == "qualify-read-only")
+    if any(type(value) is not int or value < 1 for value in (
+        pr.get("number"), run.get("id"), run.get("workflow_id"), job.get("id"),
+    )):
+        raise Refused("Incomplete Ready service identity.")
+    return {
+        "schema": 1, "repository": repo, "pr": pr["number"],
+        "head_ref": pr["head"]["ref"], "base_ref": "dev",
+        "head_sha": head, "base_sha": base, "source_sha": source, "tree": tree,
+        "ready_at": ready_at, "run_id": run["id"], "run_attempt": run["run_attempt"],
+        "workflow_id": run["workflow_id"], "job_id": job["id"],
+        "artifact_id": artifact["id"], "digest": artifact["digest"],
+        "size_in_bytes": artifact["size_in_bytes"],
+    }
+
+
+def capture_adoption_binding(repo, pr, run, jobs, commit):
+    """Optional read-only provenance capture; never blocks an ordinary merge."""
+    try:
+        pages = request(repo, f"issues/{pr['number']}/timeline?per_page=100",
+                        paginate=True)
+        transitions = [
+            item for page in pages for item in page
+            if item.get("event") in {
+                "ready_for_review", "converted_to_draft", "convert_to_draft",
+            }
+        ]
+        if not transitions:
+            raise Refused("No Ready transition in the PR timeline.")
+        latest = transitions[-1]
+        if latest["event"] != "ready_for_review":
+            raise Refused("Latest PR readiness transition is not Ready.")
+        artifacts = collection(
+            repo, f"actions/runs/{run['id']}/artifacts?per_page=100", "artifacts",
+        )
+        return adoption_binding(
+            repo, pr, [run], jobs, artifacts, commit, latest["created_at"],
+        )
+    except (Refused, ApiError, AttributeError, IndexError, KeyError, TypeError,
+            ValueError, OSError) as error:
+        print(f"Permanent reuse binding unavailable: {type(error).__name__}: {error}")
+        return {}
+
+
+def record_adoption_binding(repo, binding, accepted):
+    """Retain a trusted policy binding only after actual merge verification."""
+    if not binding:
+        return
+    try:
+        policy_sha = exact_sha(os.environ["GITHUB_SHA"])
+        if (
+            os.environ["GITHUB_EVENT_NAME"] != "issue_comment"
+            or os.environ["GITHUB_REPOSITORY"] != repo
+            or os.environ["GITHUB_REF_NAME"] != "main"
+            or os.environ["GITHUB_WORKFLOW_REF"]
+            != f"{repo}/.github/workflows/merge-policy.yml@refs/heads/main"
+            or os.environ["GITHUB_WORKFLOW_SHA"] != policy_sha
+            or os.environ["GITHUB_RUN_ATTEMPT"] != "1"
+            or binding["repository"] != repo
+        ):
+            raise Refused("Not a first-attempt trusted MAIN policy run.")
+        policy_run = int(os.environ["GITHUB_RUN_ID"])
+        if policy_run < 1:
+            raise Refused("Invalid trusted policy run identity.")
+        record = {
+            **binding, "accepted_sha": exact_sha(accepted),
+            "policy_run_id": policy_run, "policy_run_attempt": 1,
+            "policy_sha": policy_sha,
+        }
+        path = Path(os.environ["RUNNER_TEMP"]) / "forge-adoption.json"
+        with path.open("x", encoding="utf-8") as stream:
+            json.dump(record, stream, sort_keys=True)
+        with Path(os.environ["GITHUB_OUTPUT"]).open("a", encoding="utf-8") as stream:
+            stream.write(f"adoption_receipt={path}\n")
+        print(f"Captured permanent qualification binding for {accepted}.")
+    except (Refused, KeyError, TypeError, ValueError, OSError) as error:
+        print(f"Permanent reuse receipt unavailable: {type(error).__name__}: {error}")
+
+
+def read_adoption_binding(repo, artifact, run, jobs, archive):
+    """Authenticate and decode a small artifact from the trusted owner policy.
+
+    The caller obtains all service objects and bytes through authenticated
+    API reads. The policy workflow may still be dispatching permanent CI;
+    the actual merge job itself must already have succeeded.
+    """
+    owner = repo.split("/")[0]
+    repository = run.get("repository") or {}
+    origin = artifact.get("workflow_run") or {}
+    matching = [job for job in jobs if job.get("name") == "merge"]
+    if (
+        run.get("event") != "issue_comment"
+        or run.get("path") != ".github/workflows/merge-policy.yml"
+        or run.get("head_branch") != "main"
+        or run.get("run_attempt") != 1
+        or (run.get("actor") or {}).get("login") != owner
+        or repository.get("full_name") != repo
+        or (run.get("head_repository") or {}).get("full_name") != repo
+        or type(repository.get("id")) is not int
+        or repository["id"] != (run.get("head_repository") or {}).get("id")
+        or len(matching) != 1
+        or matching[0].get("run_id") != run.get("id")
+        or matching[0].get("run_attempt") != 1
+        or matching[0].get("status") != "completed"
+        or matching[0].get("conclusion") != "success"
+        or artifact.get("name") != "permanent-qualification-binding"
+        or artifact.get("expired") is not False
+        or origin.get("id") != run.get("id")
+        or origin.get("repository_id") != repository["id"]
+        or origin.get("head_repository_id") != repository["id"]
+        or origin.get("head_branch") != "main"
+        or origin.get("head_sha") != exact_sha(run.get("head_sha"))
+        or not 0 < len(archive) <= 64 * 1024
+    ):
+        raise Refused("Artifact is not from the successful trusted MAIN merge job.")
+    verify_artifact_digest(artifact, archive)
+    with zipfile.ZipFile(io.BytesIO(archive)) as bundle:
+        members = bundle.infolist()
+        if (
+            len(members) != 1 or members[0].filename != "forge-adoption.json"
+            or members[0].is_dir() or not 0 < members[0].file_size <= 64 * 1024
+        ):
+            raise Refused("Unexpected trusted binding artifact inventory.")
+        record = json.loads(bundle.read(members[0]))
+    if (
+        not isinstance(record, dict)
+        or type(record.get("schema")) is not int or record["schema"] != 1
+        or record.get("repository") != repo
+        or record.get("policy_run_id") != run["id"]
+        or record.get("policy_run_attempt") != 1
+        or record.get("policy_sha") != run["head_sha"]
+    ):
+        raise Refused("Binding metadata differs from its trusted policy run.")
+    return record
+
+
+def verify_adopted_execution(repo, binding, pr, run, jobs, artifacts, tested, accepted):
+    """Recheck the original execution and actual merged commit after cleanup.
+
+    The authenticated trusted binding supplies the live PR/run association
+    captured before merge. GitHub may remove that association from the run
+    after the temporary head is deleted; never infer it from an unrelated PR.
+    """
+    if (
+        binding.get("repository") != repo
+        or pr.get("merged") is not True or pr.get("state") != "closed"
+        or pr.get("number") != binding["pr"]
+        or pr.get("merge_commit_sha") != binding["accepted_sha"]
+        or pr["head"]["sha"] != binding["head_sha"]
+        or pr["head"]["ref"] != binding["head_ref"]
+        or pr["base"]["ref"] != binding["base_ref"] or binding["base_ref"] != "dev"
+        or not binding["head_ref"].startswith("issue/")
+        or run.get("id") != binding["run_id"]
+        or run.get("workflow_id") != binding["workflow_id"]
+        or run.get("event") != "pull_request"
+        or run.get("path") != ".github/workflows/ci.yml"
+        or run.get("status") != "completed" or run.get("conclusion") != "success"
+        or run.get("run_attempt") != binding["run_attempt"] or run["run_attempt"] != 1
+        or run.get("head_sha") != binding["head_sha"]
+        or run.get("head_branch") != binding["head_ref"]
+        or (run.get("repository") or {}).get("full_name") != repo
+        or (run.get("head_repository") or {}).get("full_name") != repo
+        or tested.get("sha") != binding["source_sha"]
+        or accepted.get("sha") != binding["accepted_sha"]
+        or tested["tree"]["sha"] != binding["tree"]
+        or accepted["tree"]["sha"] != binding["tree"]
+        or [parent["sha"] for parent in tested["parents"]]
+        != [binding["base_sha"], binding["head_sha"]]
+        or [parent["sha"] for parent in accepted["parents"]] != [binding["base_sha"]]
+        or any(item.get("name") == "qualification-reuse" for item in artifacts)
+    ):
+        raise Refused("Original Ready execution or accepted commit differs.")
+    require_primary_job(jobs, run)
+    job = next(item for item in jobs if item["name"] == "qualify-read-only")
+    artifact = qualification_artifact(artifacts, run)
+    if (
+        job.get("id") != binding["job_id"]
+        or artifact["id"] != binding["artifact_id"]
+        or artifact["digest"] != binding["digest"]
+        or artifact["size_in_bytes"] != binding["size_in_bytes"]
+    ):
+        raise Refused("Original Ready job or artifact identity differs.")
+    return artifact
+
+
+def prepare_permanent_reuse():
+    """Fetch a trusted optional candidate; no tests, ref changes or publication."""
+    identifier = os.environ.get("FORGE_ADOPTION_ARTIFACT_ID")
+    if not identifier:
+        return
+    try:
+        if (
+            os.environ["GITHUB_ACTIONS"] != "true"
+            or os.environ["GITHUB_EVENT_NAME"] != "workflow_dispatch"
+            or os.environ["GITHUB_REF_NAME"] != "dev"
+            or os.environ["GITHUB_RUN_ATTEMPT"] != "1"
+            or not re.fullmatch(r"[1-9][0-9]*", identifier)
+        ):
+            raise Refused("Not a first-attempt ordinary DEV qualification dispatch.")
+        repo = os.environ["GITHUB_REPOSITORY"]
+        source = exact_sha(os.environ["GITHUB_SHA"])
+        require_ref(repo, "dev", source)
+        receipt = request(repo, f"actions/artifacts/{identifier}")
+        if (
+            receipt.get("id") != int(identifier)
+            or type(receipt.get("size_in_bytes")) is not int
+            or not 0 < receipt["size_in_bytes"] <= 64 * 1024
+        ):
+            raise Refused("Invalid binding artifact identity or size.")
+        policy_id = receipt["workflow_run"]["id"]
+        if type(policy_id) is not int or policy_id < 1:
+            raise Refused("Invalid binding policy run identity.")
+        policy_run = request(repo, f"actions/runs/{policy_id}")
+        policy_jobs = collection(
+            repo, f"actions/runs/{policy_id}/jobs?filter=latest&per_page=100", "jobs",
+        )
+        policy_artifacts = collection(
+            repo, f"actions/runs/{policy_id}/artifacts?per_page=100", "artifacts",
+        )
+        if [
+            item["id"] for item in policy_artifacts
+            if item.get("name") == "permanent-qualification-binding"
+        ] != [receipt["id"]]:
+            raise Refused("Missing or ambiguous trusted policy binding.")
+        binding_zip = subprocess.check_output([
+            "gh", "api", f"repos/{repo}/actions/artifacts/{identifier}/zip",
+        ])
+        binding = read_adoption_binding(repo, receipt, policy_run, policy_jobs, binding_zip)
+        if binding.get("accepted_sha") != source:
+            raise Refused("Binding belongs to another accepted revision.")
+        original_id = binding["run_id"]
+        pr_number = binding["pr"]
+        current_id = int(os.environ["GITHUB_RUN_ID"])
+        if any(type(value) is not int or value < 1 for value in (original_id, pr_number)) or (
+            len({current_id, original_id, policy_id}) != 3 or current_id < 1
+        ):
+            raise Refused("Invalid original or current run identity.")
+        pr = request(repo, f"pulls/{pr_number}")
+        run = request(repo, f"actions/runs/{original_id}")
+        jobs = collection(
+            repo, f"actions/runs/{original_id}/jobs?filter=latest&per_page=100", "jobs",
+        )
+        artifacts = collection(
+            repo, f"actions/runs/{original_id}/artifacts?per_page=100", "artifacts",
+        )
+        tested = request(repo, f"git/commits/{exact_sha(binding['source_sha'])}")
+        accepted = request(repo, f"git/commits/{source}")
+        artifact = verify_adopted_execution(
+            repo, binding, pr, run, jobs, artifacts, tested, accepted,
+        )
+        archive = subprocess.check_output([
+            "gh", "api", f"repos/{repo}/actions/artifacts/{artifact['id']}/zip",
+        ])
+        verify_artifact_digest(artifact, archive)
+        require_ref(repo, "dev", source)
+        directory = Path(tempfile.mkdtemp(prefix="forge-adoption-", dir=os.environ["RUNNER_TEMP"]))
+        (directory / "artifact.zip").write_bytes(archive)
+        (directory / "binding.zip").write_bytes(binding_zip)
+        provenance = {
+            "binding": binding, "tested_commit": tested, "accepted_commit": accepted,
+            "current_run_id": current_id, "binding_artifact_id": receipt["id"],
+            "binding_digest": receipt["digest"], "binding_size_in_bytes": receipt["size_in_bytes"],
+        }
+        (directory / "provenance.json").write_text(json.dumps(provenance))
+        with Path(os.environ["GITHUB_OUTPUT"]).open("a", encoding="utf-8") as stream:
+            stream.write(f"candidate={directory}\n")
+        print(f"Trusted permanent reuse candidate: original run {original_id}.")
+    except (Refused, ApiError, AttributeError, IndexError, KeyError, TypeError,
+            ValueError, OSError, subprocess.SubprocessError, zipfile.BadZipFile) as error:
+        print(f"Permanent reuse unavailable: {type(error).__name__}: {error}")
+
+
 def merge(repo, number, command):
     """Validate, merge, and report verified ordinary or reviewed resolution."""
     if command == "/merge":
@@ -95,7 +490,12 @@ def merge(repo, number, command):
         method = merge_method(base["ref"], head["ref"])
         if method == "merge":
             require_same_repo(repo, pr)
-        tested_tree = qualify(repo, pr)
+        adoption = {} if (
+            method == "squash" and base["ref"] == "dev"
+            and head["ref"].startswith("issue/")
+            and (head.get("repo") or {}).get("full_name") == repo
+        ) else None
+        tested_tree = qualify(repo, pr, adoption=adoption)
         fresh(repo, pr, True)
         try:
             result = request(
@@ -115,6 +515,8 @@ def merge(repo, number, command):
         verify_commit(repo, sha, tested_tree, parents)
         require_ref(repo, base["ref"], sha)
         report(repo, number, f"Merged by Forge policy using **{method}** at `{sha}`.")
+        if adoption:
+            record_adoption_binding(repo, adoption, sha)
         finish_branch(repo, pr, sha, method)
         return
     if command.splitlines()[0:1] == ["/merge-resolved"]:
@@ -123,7 +525,7 @@ def merge(repo, number, command):
     raise Refused("Expected /merge or reviewed /merge-resolved.")
 
 
-def qualify(repo, pr):
+def qualify(repo, pr, *, adoption=None):
     """Use only the repository's ci.yml PR workflow and primary job."""
     run, jobs = primary_evidence(repo, pr)
     require_primary_job(jobs, run)
@@ -133,7 +535,10 @@ def qualify(repo, pr):
         pr["base"]["sha"], pr["head"]["sha"],
     ]:
         raise Refused("Current PR test merge commit has different parents.")
-    return exact_sha(commit["tree"]["sha"])
+    tree = exact_sha(commit["tree"]["sha"])
+    if adoption is not None:
+        adoption.update(capture_adoption_binding(repo, pr, run, jobs, commit))
+    return tree
 
 
 def primary_evidence(repo, pr):
@@ -147,6 +552,78 @@ def primary_evidence(repo, pr):
         repo, f"actions/runs/{run['id']}/jobs?filter=latest&per_page=100", "jobs",
     )
     return run, jobs
+
+
+
+def prepare_reuse():
+    """Fetch exact previous PR evidence without executing it or modifying refs."""
+    try:
+        if (
+            os.environ["GITHUB_EVENT_NAME"] != "pull_request"
+            or os.environ["GITHUB_RUN_ATTEMPT"] != "1"
+        ):
+            raise Refused("Reuse is restricted to first-attempt PR readiness.")
+        event = json.loads(Path(os.environ["GITHUB_EVENT_PATH"]).read_text())
+        pr = event["pull_request"]
+        repo = os.environ["GITHUB_REPOSITORY"]
+        if event["action"] != "ready_for_review" or pr["draft"]:
+            raise Refused("Not a ready transition.")
+        require_same_repo(repo, pr)
+        source = exact_sha(os.environ["GITHUB_SHA"])
+        live = request(repo, f"pulls/{pr['number']}")
+        if (
+            live["state"] != "open" or live["draft"]
+            or live["merge_commit_sha"] != source
+            or pr["merge_commit_sha"] != source
+            or any(live[side][key] != pr[side][key]
+                   for side in ("base", "head") for key in ("sha", "ref"))
+        ):
+            raise Refused("Live PR or tested revision changed.")
+        commit = request(repo, f"git/commits/{source}")
+        if [p["sha"] for p in commit["parents"]] != [
+            pr["base"]["sha"], pr["head"]["sha"],
+        ]:
+            raise Refused("Tested merge parents differ.")
+        query = urlencode({
+            "event": "pull_request", "head_sha": pr["head"]["sha"], "per_page": 100,
+        })
+        runs = collection(repo, f"actions/workflows/ci.yml/runs?{query}", "workflow_runs")
+        current_id = int(os.environ["GITHUB_RUN_ID"])
+        prior = previous_primary_run(runs, pr, current_id, repo)
+        jobs = collection(
+            repo, f"actions/runs/{prior['id']}/jobs?filter=latest&per_page=100", "jobs",
+        )
+        require_primary_job(jobs, prior)
+        artifacts = collection(
+            repo, f"actions/runs/{prior['id']}/artifacts?per_page=100", "artifacts",
+        )
+        if any(item.get("name") == "qualification-reuse" for item in artifacts):
+            raise Refused("Reused evidence cannot be a new reuse source.")
+        artifact = qualification_artifact(artifacts, prior)
+        archive = subprocess.check_output([
+            "gh", "api", f"repos/{repo}/actions/artifacts/{artifact['id']}/zip",
+        ])
+        verify_artifact_digest(artifact, archive)
+        provenance = {
+            "schema": 1,
+            "source_sha": source, "tree": exact_sha(commit["tree"]["sha"]),
+            "head_sha": exact_sha(pr["head"]["sha"]),
+            "base_sha": exact_sha(pr["base"]["sha"]),
+            "pr": pr["number"], "repository": repo,
+            "workflow_id": prior["workflow_id"],
+            "run_id": prior["id"], "run_attempt": prior["run_attempt"],
+            "artifact_id": artifact["id"], "digest": artifact["digest"],
+            "size_in_bytes": artifact["size_in_bytes"], "current_run_id": current_id,
+        }
+        directory = Path(tempfile.mkdtemp(prefix="forge-reuse-", dir=os.environ["RUNNER_TEMP"]))
+        (directory / "artifact.zip").write_bytes(archive)
+        (directory / "provenance.json").write_text(json.dumps(provenance))
+        with Path(os.environ["GITHUB_OUTPUT"]).open("a", encoding="utf-8") as stream:
+            stream.write(f"candidate={directory}\n")
+        print(f"Prior qualification candidate: run {prior['id']}, artifact {artifact['id']}.")
+    except (Refused, ApiError, KeyError, TypeError, ValueError, OSError,
+            subprocess.SubprocessError) as error:
+        print(f"Qualification reuse unavailable: {type(error).__name__}: {error}")
 
 
 def verify_live_context():

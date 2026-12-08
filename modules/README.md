@@ -21,9 +21,13 @@ Install the qualification packages together from the repository root in a
 fresh virtual environment (the paths also work in PowerShell):
 
 ~~~sh
-python -m pip install ./modules/common ./modules/verification ./modules/documentation ./modules/build ./modules/archive ./modules/pages
+python -m pip install ./modules/common ./modules/verification ./modules/documentation ./modules/build
 python -m forge_dev_tools --branch dev --active-step
 ~~~
+
+Archive and Pages are not installed or tested by product qualification. Full
+source lint/type checks still cover their files. Their tests run independently
+with their own dependency closures.
 
 For website rendering install only its dependency closure:
 
@@ -42,10 +46,13 @@ the test assertions. Current and history Hugo projects live under site/.
 
 ## Independent tests (no CAD runtime)
 
-The Independent Python modules workflow runs each distribution in a clean
-virtual environment with its own dependency closure. PR jobs select owners and reverse dependencies from the exact merge diff,
-then run in parallel. Unknown executable changes select all; Markdown-only
-changes select none. Manual dispatch selects exactly one module or all. The workflow retains
+The Step qualification workflow runs independent module tests in clean
+virtual environments with their own dependency closures. PR jobs select
+owners and reverse dependencies from the exact merge diff and run in
+parallel. Known product-only paths do not select unrelated modules;
+unknown executable changes select all; Markdown-only changes select none.
+Manual dispatch of ci.yml with module set to an owner or all runs only
+these module tests (on MAIN after promotion). The workflow retains
 separate test evidence for each owner. This is supplementary feedback, not a
 substitute for the full primary qualification or accepted snapshot evidence.
 

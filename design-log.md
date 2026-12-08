@@ -1,15 +1,7 @@
-# Step0117 — Native host path policy and backend audit
+# Step0130 — Feature-owned component placement feasibility
 
-Change 0277, #611 and #597. S116 source 7d4ecf50, accepted snapshot
-516e7a0a and permanent qualification 47802869980. SolidCraft 0.57.0
-and the S115 font scope remain unchanged. Production SCPF reference
-538faa7e999b5b40c111d1a7c105bbceb15c7ce5; all authoring behavior,
-geometry, ownership, parameter edit and configuration semantics are
-preserved. Native host configuration explicitly owns directory grants;
-the connector only composes trusted startup arguments. Direct native
-Python hosts using the old implicit environment opt-in must migrate
-to explicit connector configuration; the standalone CLI retains host
-environment compatibility. Embedded execution does not read it.
-Broader backend audit and native workaround removal (#597) remain
-independent; sheet-metal semantic selection (#595) is deferred.
-No new model API or neutral IR changes.
+Change 0328 / #700. Investigate independent activation of two placements of one shared plate definition in saved assembly configurations. The native component Pattern feature owns generated copies, not the original occurrence. Direct copies and captured moves are not suppressible creation features. SolidCraft 0.57.0 provides no identified native route to remove the original independently without removing the shared geometry or introducing an invalid extra seed.
+
+Native Front/Both characterization (TEST-CONFIG-SC-PATTERN-PLACEMENT) passed focused runs 48141282916 and 48142540413. One definition and stable occurrence identities survive saved activation/reopen; independent physical body count, bounds, volume, mass, BOM and STEP round-trip agree. Rear and None remain unsupported/unproved by the investigated route. Track the missing native capability separately in #705. No public API change, new runtime, workaround, or claim of four-row capability.
+
+I006 integrated at 6d34f389 with successful permanent run 48142446633. Full S130 candidate and permanent acceptance/archive are pending. S131 specification and verification audit is separate (#702).

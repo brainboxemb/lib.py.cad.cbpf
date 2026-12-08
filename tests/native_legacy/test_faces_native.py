@@ -49,7 +49,9 @@ def test_native_faces(case):
         body_name = result.created_bodies[0]
         if case in {"sphere", "step"}:
             with pytest.raises(ForgeError) as caught:
-                backend._resolve_face(Face(source, Faces.TOP), body_name)
+                backend._solid_executor.topology.resolve_face(
+                    Face(source, Faces.TOP), body_name
+                )
             assert caught.value.code == (
                 "FACE_NOT_FOUND" if case == "sphere" else "AMBIGUOUS_FACE"
             )
@@ -66,7 +68,9 @@ def test_native_faces(case):
                 expected[Faces.TOP] = (2, 30)
             selectors = list(expected) if case == "face_selection" else [Faces.TOP]
             for selector in selectors:
-                bound = backend._resolve_face(Face(source, selector), body_name)
+                bound = backend._solid_executor.topology.resolve_face(
+                    Face(source, selector), body_name
+                )
                 axis, coordinate = expected[selector]
                 if case == "cut":
                     coordinate = 5

@@ -8,7 +8,7 @@ from pathlib import Path
 import pytest
 import yaml
 
-WORKFLOW = Path(__file__).resolve().parents[3] / ".github/workflows/build-request.yml"
+WORKFLOW = Path(__file__).resolve().parents[3] / ".github/workflows/merge-policy.yml"
 
 
 def _job() -> dict:
@@ -19,6 +19,7 @@ def test_history_request_retains_owner_only_non_pr_gate():
     job = _job()
     assert " ".join(job["if"].split()) == (
         "!github.event.issue.pull_request && "
+        "github.actor == github.repository_owner && "
         "github.event.comment.user.login == github.repository_owner && "
         "(startsWith(github.event.comment.body, '/build ') || "
         "startsWith(github.event.comment.body, '/maintenance ') || "
@@ -29,6 +30,19 @@ def test_history_request_retains_owner_only_non_pr_gate():
     assert "uses" not in job["steps"][0]
     assert job["steps"][0]["env"]["REQUEST"] == "${{ github.event.comment.body }}"
     assert set(job["steps"][0]["env"]) == {"GH_TOKEN", "REQUEST"}
+    workflow = yaml.load(WORKFLOW.read_text(), Loader=yaml.BaseLoader)
+    assert workflow["on"] == {"issue_comment": {"types": ["created"]}}
+    assert workflow["concurrency"]["cancel-in-progress"] == "false"
+    group = workflow["concurrency"]["group"]
+    assert (
+        "github.event.issue.pull_request && github.actor == github.repository_owner"
+        in group
+    )
+    assert "format('forge-merge-caller-{0}', github.repository)" in group
+    assert "format('forge-command-{0}', github.event.comment.id)" in group
+    assert "needs" not in job
+    assert workflow["jobs"]["qualification"]["needs"] == "merge"
+    assert not (WORKFLOW.parent / "build-request.yml").exists()
 
 
 @pytest.fixture
@@ -127,11 +141,30 @@ def test_invalid_history_commands_dispatch_nothing(dispatch, request_text):
     [
         ("/build main qualification", "ci.yml", ["-f", "mode=qualification"]),
         (
+            "/build dev all-steps",
+            "maintenance.yml",
+            ["-f", "operation=qualify", "-f", "step=all"],
+        ),
+        (
+            "/build main all-steps",
+            "maintenance.yml",
+            ["-f", "operation=qualify", "-f", "step=all"],
+        ),
+        (
+            "/maintenance publish all",
+            "maintenance.yml",
+            ["-f", "operation=publish", "-f", "step=all"],
+        ),
+        (
             "/maintenance verify step0115",
             "maintenance.yml",
             ["-f", "operation=verify", "-f", "step=step0115"],
         ),
-        ("/maintenance contracts all", "historical-api-maintenance.yml", []),
+        (
+            "/maintenance contracts all",
+            "maintenance.yml",
+            ["-f", "operation=contracts"],
+        ),
     ],
 )
 def test_existing_request_routes_are_preserved(
@@ -155,11 +188,57 @@ def test_existing_request_routes_are_preserved(
 
 def test_history_commands_do_not_require_repository_configuration():
     for name in (
-        "build-request.yml",
+        "merge-policy.yml",
         "pages.yml",
         "history.yml",
-        "archive.yml",
         "ci.yml",
     ):
         content = (WORKFLOW.parent / name).read_text()
         assert "CBPF_INDEPENDENT_HISTORY" not in content
+
+
+def test_maintenance_diagnostics_are_isolated_from_archive_publication():
+    workflow = yaml.load(
+        (WORKFLOW.parent / "maintenance.yml").read_text(), Loader=yaml.BaseLoader
+    )
+    assert workflow["permissions"] == {"contents": "read"}
+    assert workflow["on"]["pull_request"]["paths"] == [
+        ".github/workflows/maintenance.yml"
+    ]
+    assert workflow["on"]["workflow_dispatch"]["inputs"]["operation"]["options"] == [
+        "verify",
+        "qualify",
+        "publish",
+        "contracts",
+        "developer-source",
+        "developer-native",
+    ]
+    jobs = workflow["jobs"]
+    for name in ("select", "qualify", "publish"):
+        assert "github.event_name == 'workflow_dispatch'" in jobs[name]["if"]
+    assert jobs["qualify"]["needs"] == "select"
+    assert jobs["publish"]["needs"] == "select"
+    assert jobs["publish"]["permissions"] == {"actions": "write"}
+    for name, operation in (
+        ("contracts", "contracts"),
+        ("source-route", "developer-source"),
+        ("native-case", "developer-native"),
+    ):
+        job = jobs[name]
+        assert job["permissions"] == {"contents": "read"}
+        assert job["if"] == (
+            "github.event_name == 'pull_request' || "
+            "(github.event_name == 'workflow_dispatch' && "
+            f"inputs.operation == '{operation}')"
+        )
+        assert job["steps"][0]["with"]["persist-credentials"] == "false"
+        assert "needs" not in job
+    assert jobs["contracts"]["steps"][0]["with"]["ref"] == (
+        "1d27a6109fb659420ae7bffe3d06c7004fe9c839"
+    )
+    for retired in (
+        "historical-api-maintenance.yml",
+        "developer-workflow-pilot.yml",
+        "native-reproduction-pilot.yml",
+    ):
+        assert not (WORKFLOW.parent / retired).exists()

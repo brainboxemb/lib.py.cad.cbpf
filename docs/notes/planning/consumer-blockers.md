@@ -1,94 +1,73 @@
-# Consumer blocker register — S95 parity audit
+# Consumer blocker register — S125 stabilization
 
-Last reviewed: 2026-12-05. Owner: Forge DEV modeling track (#423).
-This is a live engineering register, not a new numbered step, a replacement
-for issue evidence, or an instruction to merge catalog diagnostics. Update it
-when a consumer reproduces a failure, a Forge contract is accepted, or a
-consumer independently qualifies the replacement. Keep these events distinct.
+Last reviewed: 2026-12-08. Owner: DEV modeling track ([#654](https://github.com/brainboxemb/lib.py.cad.cbpf/issues/654), umbrella [#423](https://github.com/brainboxemb/lib.py.cad.cbpf/issues/423)).
 
-Baseline: accepted S94 source `20199281e7d68dc9833647116fd748861955ae89`,
-SolidCraft 0.54.1. Accepted S95 source `1597f3dd5772375eb880a06a366954407173b295`, permanent run [47510112745](https://github.com/brainboxemb/lib.py.cad.forge.DEV/actions/runs/47510112745), immutable `snapshot/step0095`. Production reference `538faa7e999b5b40c111d1a7c105bbceb15c7ce5`.
-See [S92 method inventory](../research/production-parity-inventory-s92.md) for historical
-coverage. Here F# means an issue in Forge DEV; C# means an issue or PR in
-[the CAD catalog](https://github.com/brainboxemb/2026-011-02.cad.solidcraft).
-Priority is a proposed work order, not a reservation of step numbers.
+This is a live engineering register, not a numbered milestone, a replacement
+for issue evidence, or permission to merge a consumer diagnostic. Distinguish
+accepted library contract, independently qualified consumer, permanent catalog
+activation, and broader parity. An open issue does not establish a current failure.
 
-## A. Confirmed upstream blockers
+## Baselines
 
-| Proposed priority | Forge issue | Consumer and last evidence | Acceptance needed |
-| --- | --- | --- | --- |
-| P1 | [#435](https://github.com/brainboxemb/lib.py.cad.forge.DEV/issues/435) component-local sketch/feature names | C#430/#431, S94 run [47501330923](https://github.com/brainboxemb/2026-011-02.cad.solidcraft/actions/runs/47501330923): duplicate local Profile rejected, unique-name linked control passes | Distinct owner scopes with identical local labels, linked copy, native identities and saved reopen; complete frame |
-| P1 | [#436](https://github.com/brainboxemb/lib.py.cad.forge.DEV/issues/436) mirror/remove result identity | C#431, S94 run [47500343289](https://github.com/brainboxemb/2026-011-02.cad.solidcraft/actions/runs/47500343289): surviving dependent mirror reported as changed, strict result guard rejects | Proven dependent identity and unchanged intended geometry, one removal, no unrelated changed body; full 33-body assembly |
-| P1 | [#349](https://github.com/brainboxemb/lib.py.cad.forge.DEV/issues/349) composite cardinal datums | C#435 same run: attached Box+Loft top rejected; C#380 Center originally had multiple front faces | Associative semantic datum, not arbitrary normal match or largest face; distinguish explicit Face selection |
-| P1 | [#210](https://github.com/brainboxemb/lib.py.cad.forge.DEV/issues/210) typed constants and associative occurrence translation | C#436, runs [47446468967](https://github.com/brainboxemb/2026-011-02.cad.solidcraft/actions/runs/47446468967), [47450084811](https://github.com/brainboxemb/2026-011-02.cad.solidcraft/actions/runs/47450084811): typed fixed constant and editable expression rejected by numeric Vector | Separate unit-checked dependency-free constants from actual associative placement; native saved edit for editable offsets; no num() flattening |
+- CBPF DEV accepted S124: `be7e40e2573c721c8b01c52f374de479cc5ca1d0`,
+  immutable `snapshot/step0124` at `31622656edde7c02637c65ca9988c81b047f0419`,
+  [permanent qualification 48008933132](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/48008933132).
+- Catalog reviewed DEV source: [6995b3f2](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/tree/6995b3f21aff3187e61bb61c6865818397c0751c); MAIN `b5ca145520428702b8f22c3f6d92d16237382d4d`.
+  Its exact ci.yml pin is **S121**, `84e953381052c73319491a52aea43ddcc3c7234a`,
+  SolidCraft 0.57.0. Stable catalog [47903143263](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/47903143263)
+  passed 64 native cases / 49 published variants. Current catalog DEV plan
+  records 52 active cases and the same 49 published variants.
+- [Catalog plan](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/6995b3f21aff3187e61bb61c6865818397c0751c/docs/plan.md)
+  and [migration history](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/6995b3f21aff3187e61bb61c6865818397c0751c/docs/migration-history.md).
+- Preserve the [S95 register](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/0309054d7b38b6d3f1d3857d19b9366d9ce94ad2/docs/notes/planning/consumer-blockers.md)
+  as historical evidence. Its priorities and original repo names are not current
+  implementation instructions.
 
-## B. Requested native parity / remaining contract gaps
+## A. Accepted library / outstanding consumer work
 
-These are not all absolute geometry blockers. Equivalent-looking temporary
-consumer geometry is not proof of equivalent native editable modeling intent.
-
-| Forge issue | Consumer motivation | Remaining scope |
+| Scope | Evidence | Next acceptance |
 | --- | --- | --- |
-| [#450](https://github.com/brainboxemb/lib.py.cad.forge.DEV/issues/450) | Detailed HUB75 housing C#432/#435 | Generic native tapered Extrude and dedicated TaperedBox. Loft is not a replacement. Scale factor separate; no generic Shape.taper. |
-| [#302](https://github.com/brainboxemb/lib.py.cad.forge.DEV/issues/302) | CornerBracket recessed seats | Generated floor/side-face references. Existing exact four-operation reusable seat is qualified with local/absolute placement. |
-| [#297](https://github.com/brainboxemb/lib.py.cad.forge.DEV/issues/297) | MFT Corner Insert diagonal symmetry | Arbitrary rotated Plane and native mirror; existing copy/rotate/mirror is expressible. |
-| [#412](https://github.com/brainboxemb/lib.py.cad.forge.DEV/issues/412) | Hinge and HUB75/MFT assemblies | Assembly owner, semantic attachments, native joints; existing reusable Component/Occurrence is foundation. |
-| [#413](https://github.com/brainboxemb/lib.py.cad.forge.DEV/issues/413) | Mounting Rail M8, latch and sheet bracket | Native sheet rules, base/contour, bends, folds and flat-pattern manufacturing. |
-| [#423](https://github.com/brainboxemb/lib.py.cad.forge.DEV/issues/423) | Wall Hook drawing; C#227 exploded views | Drawing and exploded presentation parity, separate from solid modeling. |
-| [#403](https://github.com/brainboxemb/lib.py.cad.forge.DEV/issues/403) | C#412 valid Edge stock | Parked S91 native tangent regression reproduced without Forge; exact full-contour control passes. No general radius/mirror fix claimed. |
+| [#620](https://github.com/brainboxemb/lib.py.cad.cbpf/issues/620) fixed sheet driver expressions | S121; actual three-rail Simple MFT passed catalog #115, [47880199845](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/47880199845), then stable S121 full gate. Linked 1000/1000 mm plus independent 519 mm, 40/40/21 openings, saved edits and 11 closed bodies. | No repeat upstream implementation. Independent editable multiple-switch scope is not implied. |
+| [#412](https://github.com/brainboxemb/lib.py.cad.cbpf/issues/412) Assembly / Hinge | S120 native revolute, actual consumer #116 on S121 [47881575015](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/47881575015), subsequently activated in stable catalog. | Keep other joint kinds / chains / symbolic frames distinct; no Hinge migration blocker. |
+| [#595](https://github.com/brainboxemb/lib.py.cad.cbpf/issues/595) semantic sheet edges | [S122 review](../../dhf/history/reviews/step0122-semantic-sheet-edge-selection.md), actual bracket witness with saved edits, exact names and original STEP. | Catalog [#5](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/issues/5) integrates accepted S122; original straight surviving closed-base edges only, not arbitrary formed edges. |
+| [#604](https://github.com/brainboxemb/lib.py.cad.cbpf/issues/604) exploded presentation | [S123 review](../../dhf/history/reviews/step0123-native-exploded-views.md), saved views, native display, physical occurrence properties, BOM and whole STEP. | Actual MFT integration and direct interference comparison in assembled state remain outstanding; no geometry variants as workaround. |
+| [#522](https://github.com/brainboxemb/lib.py.cad.cbpf/issues/522) drawing | [S108 review](../../dhf/history/reviews/step0108-native-drawing.md), native drawing intent and actual export. | SamplePlate and Wall Hook catalog drawing generation/publication remain separate. Existing reference drawings are not new native output. |
+| [#440](https://github.com/brainboxemb/lib.py.cad.cbpf/issues/440) detached multi-profile cut | S95 and actual detached four-bay consumer [47510781584](https://github.com/brainboxemb/2026-011-02.cad.solidcraft/actions/runs/47510781584), one native cut, independent STEP and saved edits. | Do not repeat this bounded implementation; attached composite datums remain a distinct #349 scope. |
+| [#435](https://github.com/brainboxemb/lib.py.cad.cbpf/issues/435), [#436](https://github.com/brainboxemb/lib.py.cad.cbpf/issues/436), [#450](https://github.com/brainboxemb/lib.py.cad.cbpf/issues/450) | S96 local-name and taper consumer retests; S97 isolates later ownership failure to occurrence.copy (#487); S98/S99/S100 catalog progression and accepted frame #467 are recorded in migration history. | Historical specific failures are not established current blockers. Check exact remaining contract and reproduce on accepted S124 before opening a repair. No broad closure of umbrella issues. |
 
-## C. Qualified Forge capabilities; consumer adoption/verification separate
+## B. Open evidence / intentionally deferred scope
 
-Do not schedule a duplicate Forge implementation merely because the issue
-is still open. Keep any broader unqualified scope explicit.
-
-| Forge issue | Accepted or independently proven | Remaining |
-| --- | --- | --- |
-| #253 | S64 numbered adjacency; latest C#349 head c411f888, run [47504285862](https://github.com/brainboxemb/2026-011-02.cad.solidcraft/actions/runs/47504285862): actual Wall Hook STEP max 0.0041754 mm, eight saved edits, same topology | Drawing and catalog activation, not chamfer repair |
-| #294 | S94 named operand Boolean join edge selection | Actual MFT Corner Insert migration, exact STEP and eight saved edits |
-| [#440](https://github.com/brainboxemb/lib.py.cad.forge.DEV/issues/440) | S95 bounded finite detached multi-profile cut, permanent run 47510112745; one receiver, one native cut, two cavity locations, four saved height/depth edits | Actual four-bay C#435 detached candidate against S95; independent STEP and saved parameter checks, no temporary cutters. Attached composite top remains #349; other profile/pattern cases not implied. |
-| #327/#326 | S87 shell face identities, S88 native Boss and plastic family | Pi full model saved edits and permanent adoption; arbitrary faces not claimed |
-| #310 | S74 symbolic diagonal slot and MFT independent proof | Consumer adoption, broader symbolic cases not claimed |
-| #249 | S62 exact Bolted Flange native contract | General composite datums remain #349 |
-| #317/#273 | S75 operation/profile adjacency, S68 bounded blend lineage | Broader split/coplanar/generated face behavior distinct |
-| #314/#291 | S93 component material/appearance, S92 positioned sketch planes | Consumer cleanup/independent requalification |
-| #399 | S90 native binary configuration | Consumer adoption and broader variants as separately specified |
-| #371 | Exact reusable composed truncated-floor hole pattern independently accepted C#396/#372 | No actual blocker; dedicated Hole API optional |
-
-## D. Consumer-only qualification, design or integration
-
-Latest exact-head CI checks on 2026-12-05. Green diagnostic CI is not green
-permanent owner activation. No catalog PR here is unconditionally mergeable.
-
-| Catalog PR | Evidence and classification |
+| Scope | Classification and next action |
 | --- | --- |
-| [#377](https://github.com/brainboxemb/2026-011-02.cad.solidcraft/pull/377) Pi | Latest head 104a8307 [47504387081](https://github.com/brainboxemb/2026-011-02.cad.solidcraft/actions/runs/47504387081) green: all nine stage volumes match, independent full default STEP passes (23821.895358879832 vs 23821.895358879872 mm³). Log explicitly says full saved edits remain; earlier 48.148 mm³ default mismatch superseded. |
-| [#349](https://github.com/brainboxemb/2026-011-02.cad.solidcraft/pull/349) Wall Hook | Head c411f888, actual geometry and eight edits passed as above; drawing remains. |
-| [#431](https://github.com/brainboxemb/2026-011-02.cad.solidcraft/pull/431) frame | Head da6e51aa, [47503920154](https://github.com/brainboxemb/2026-011-02.cad.solidcraft/actions/runs/47503920154) green diagnostic, partial 31 placements/10 definitions; do not infer full 33-body success. F#435/F#436. Never merge temporary runtime hooks. |
-| [#435](https://github.com/brainboxemb/2026-011-02.cad.solidcraft/pull/435) housing | Head f7d5a9b0, [47504001724](https://github.com/brainboxemb/2026-011-02.cad.solidcraft/actions/runs/47504001724) green CI metadata; detailed job log unavailable in this review. Prior exact housing evidence retained; F#440 accepted upstream at S95 but actual four-bay retest is pending; F#349/F#450 remain. Never merge diagnostic. |
-| [#436](https://github.com/brainboxemb/2026-011-02.cad.solidcraft/pull/436) details | Head d7b53b6f, [47504075401](https://github.com/brainboxemb/2026-011-02.cad.solidcraft/actions/runs/47504075401) seven placements/four definitions; pair 16 placements and grid 40 placements, five definitions; saved shared bore 3→3.2→3 passes both housings. Fixed placements not associative offsets (F#210). Never merge diagnostic. |
-| #410/#412 | Radius-domain design diagnostics, green historical CI but conflicting branches and changed Small/Large geometry need independent source/fit approval; #403 is a distinct parked kernel issue. |
-| #297 | Historical visual evidence only; not mergeable as an implementation. |
-| #282 | Installed physical clamp-state design requires approval, not a demonstrated missing Forge API. |
-| #227 | Historical green exploded presentation, conflict and catalog-local integration; not a new solid modeling failure. |
+| [#591](https://github.com/brainboxemb/lib.py.cad.cbpf/issues/591) loft construction outlines | Older catalog render complaint; 23 closed physical bodies. Accepted S124 native traces confirm visible Loft new/join section sketches even after reopen; SolidCraft 0.57.0 omits Loft from default consumed-sketch classification ([native source](https://github.com/tangency-labs/solidcraft/blob/7e2995b7b28dc8bde00ff9159c191839a95634f6/crates/engine/src/view.rs#L1812-L1880)). See [investigation](https://github.com/brainboxemb/lib.py.cad.cbpf/issues/591#issuecomment-7511164233). Direct native diagnostic #666 / run 48027535177 confirmed standalone and linked Loft cut sketches remain visible after reopen while the Extrude control hides them; explicit hide persists and geometry is unchanged ([evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/issues/591#issuecomment-7512183030)). Upstream visibility correction, runtime adoption and actual catalog requalification remain outstanding; no CBPF geometry workaround. |
+| [#210](https://github.com/brainboxemb/lib.py.cad.cbpf/issues/210) associative relative placement | Explicitly deferred low priority, non-blocking. Catalog [#51](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/issues/51) Plastic Enclosure in-plane feature association is an additional capability; original production emitted literal positions. Verify actual consumer separately. |
+| [#349](https://github.com/brainboxemb/lib.py.cad.cbpf/issues/349), [#302](https://github.com/brainboxemb/lib.py.cad.cbpf/issues/302), [#297](https://github.com/brainboxemb/lib.py.cad.cbpf/issues/297) | Broader composite cardinal datums, recessed face seats and arbitrary rotated-plane mirror respectively. Retain qualified narrower geometry; no evidence here of a fresh S124 failure. |
+| [#403](https://github.com/brainboxemb/lib.py.cad.cbpf/issues/403) | Parked native tangent/path representation defect reproduced outside Forge on 0.54.1. Not a general mirror failure. Reproduce on 0.57.0 before claiming a current regression or fix. |
+| [#574](https://github.com/brainboxemb/lib.py.cad.cbpf/issues/574) overlap cuts | Historical diagnostic #579 distinguishes rounded/patterned analytic probe from original square-ended artwork. Do not equate them; reconcile actual reference evidence before resuming. |
+| [#413](https://github.com/brainboxemb/lib.py.cad.cbpf/issues/413), [#423](https://github.com/brainboxemb/lib.py.cad.cbpf/issues/423) | Umbrellas: accepted bounded sheet and drawing/presentation contracts are not blanket manufacturing/export parity. No new public Unfold/Refold family authorized by these issues. |
+| [#645](https://github.com/brainboxemb/lib.py.cad.cbpf/issues/645) | Separate embedded-memory export candidate, scripted source gate green at 64c7fd11; not actual CAD export proof or an accepted pin. Preserve ownership and reconcile only with concrete guest requirements and current qualification. |
 
-## Maintenance and proposed next actions
+## C. Catalog-owned integration and design
 
-1. Prioritize a small owner-scoping fix (#435) and a separate dependent
-   mirror/removal diagnostic (#436), with exact native identity guards.
-2. Requalify the exact C#435 detached single-cut candidate against accepted
-   S95; the old verifier accepted the historical blocked outcome. Require
-   positive qualification for detached, retain the separate attached #349
-   diagnostic, independent STEP and saved edits. Do not merge temporary hooks.
-3. Separate typed fixed occurrence offsets (#210) from editable native
-   dependency semantics. Do not equate numeric control with parametric pose.
-4. Qualify generic native taper before the dedicated TaperedBox (#450);
-   retain production geometry, reference and native edit requirements.
-5. Keep consumer geometry/STEP/saved-edit adoption distinct from upstream
-   acceptance; do not block immutable accepted Forge snapshots on optional
-   consumer cleanup. Update this register from new evidence, not PR title or
-   open/closed state alone.
+- [#133](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/issues/133):
+  idiomatic public CBPF authoring audit; keep independent verifier/replay assets
+  out of active model source. Do not introduce model-specific library workarounds.
+- [#119](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/issues/119):
+  project descriptors and cross-owner imports, distinct from native modeling.
+- [#11](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/issues/11)
+  and [#12](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/issues/12):
+  invalid tangent-domain design inputs require explicit geometry/fit approval.
+  Installed/elastic preload and Small/Large tube configurations remain parked.
+  They are not blanket proof of a missing library API.
 
-This document changes no API, source, step number, accepted snapshot, tests,
-or roadmap ordering. Production and CAD catalog repositories remain read-only
-for this audit.
+## D. S125 stabilization decision
+
+See the [S124 release compatibility review](../research/production-parity-inventory-s124.md) for the exact stable-to-development API delta, pinned production comparison and remaining reader gaps.
+
+S125 is the explicitly authorized stabilization and API reader milestone,
+not a new modeling capability. Preserve all 165 operation IDs and current
+public behavior. No newly established CBPF geometry defect requires a
+library workaround; qualify any concrete future defect using independent
+geometry and saved/edit/reopen evidence. Keep catalog, runtime/Remote and
+CI work in their own lanes. The S124 archive remains immutable. S125 full
+qualification and release review must complete before MAIN promotion.

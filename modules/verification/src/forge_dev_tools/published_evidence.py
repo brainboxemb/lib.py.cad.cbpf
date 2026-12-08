@@ -9,6 +9,8 @@ from collections.abc import Callable
 from pathlib import Path, PurePosixPath
 from typing import Any
 
+from forge_dev_tools.evidence import adopted_qualification
+
 _GATES = ("static", "unit", "integration", "docs", "backend")
 
 
@@ -47,13 +49,16 @@ def published_baseline(
         "path_base": "root of the same build revision",
     }
     manifests = sorted(
-        path for path in paths if re.fullmatch(r"step[0-9]{4}/manifest.json", path)
+        path
+        for path in paths
+        if re.fullmatch(r"(?:current/)?step[0-9]{4}/manifest\.json", path)
     )
     if not manifests:
         return {**index, "reason": "No published manifest"}, {}
-    manifest_path = manifests[-1]
-    step = manifest_path.split("/")[0]
-    verification_path = f"{step}/tests/verification.json"
+    manifest_path = max(manifests, key=lambda path: (path.startswith("current/"), path))
+    root = manifest_path.removesuffix("/manifest.json")
+    step = root.split("/")[-1]
+    verification_path = f"{root}/tests/verification.json"
     if verification_path not in paths:
         return {**index, "reason": "No published verification inventory"}, {}
     try:
@@ -64,18 +69,34 @@ def published_baseline(
     if not isinstance(manifest, dict) or not isinstance(verification, dict):
         return {**index, "reason": "Invalid published evidence objects"}, {}
     revision = manifest.get("source_sha", "")
+    execution = revision
+    branch = manifest.get("branch")
+    adoption_path = f"{root}/adoption.json"
+    adopted = adoption_path in paths
+    if adopted:
+        try:
+            if not root.startswith("current/"):
+                raise ValueError("Historical adoption is not supported")
+            identity = adopted_qualification(
+                manifest, verification, json.loads(read(adoption_path))
+            )
+        except (ValueError, KeyError, TypeError):
+            return {**index, "reason": "Invalid published adoption identity"}, {}
+        revision = identity["source_sha"]
+        execution = identity["execution_source_sha"]
+        branch = identity["branch"]
     if (
         not isinstance(revision, str)
         or not re.fullmatch(r"[a-f0-9]{40}", revision)
         or manifest.get("step") != step
-        or manifest.get("branch") != "dev"
+        or branch != "dev"
         or manifest.get("result") != "passed"
         or manifest.get("exploratory") is not False
         or manifest.get("native_scope") != "primary"
         or manifest.get("gates") != dict.fromkeys(_GATES, "passed")
         or verification.get("schema") != 1
         or verification.get("step") != step
-        or verification.get("source_sha") != revision
+        or verification.get("source_sha") != execution
         or verification.get("source_clean") is not True
         or verification.get("exploratory") is not False
         or verification.get("native_scope") != "primary"
@@ -87,7 +108,16 @@ def published_baseline(
         "status": "available",
         "step": step,
         "source_sha": revision,
-        "relationship": "exact-source" if source == revision else "historical-only",
+        "relationship": (
+            ("adopted-source" if adopted else "exact-source")
+            if source == revision
+            else "historical-only"
+        ),
+        **(
+            {"execution_source_sha": execution, "adoption": adoption_path}
+            if adopted
+            else {}
+        ),
         "manifest": manifest_path,
         "verification": verification_path,
         "tests": len(verification["tests"]),
@@ -122,7 +152,8 @@ def write_baseline(
         seen.add(identifier)
         prefix = identifier.split("-")[1].lower()
         relative = f"evidence/tests/{identifier.lower()}.json"
-        cases = [_case(case, index["step"], paths) for case in test["cases"]]
+        root = index["manifest"].removesuffix("/manifest.json")
+        cases = [_case(case, root, paths) for case in test["cases"]]
         record = {key: value for key, value in test.items() if key != "cases"}
         _write(
             output / relative,
@@ -130,6 +161,14 @@ def write_baseline(
                 "schema": 1,
                 "kind": index["kind"],
                 "source_sha": index["source_sha"],
+                **(
+                    {
+                        "execution_source_sha": index["execution_source_sha"],
+                        "relationship": index["relationship"],
+                    }
+                    if "execution_source_sha" in index
+                    else {}
+                ),
                 "step": index["step"],
                 "path_base": index["path_base"],
                 **(
@@ -152,6 +191,14 @@ def write_baseline(
                 "schema": 1,
                 "kind": index["kind"],
                 "source_sha": index["source_sha"],
+                **(
+                    {
+                        "execution_source_sha": index["execution_source_sha"],
+                        "relationship": index["relationship"],
+                    }
+                    if "execution_source_sha" in index
+                    else {}
+                ),
                 "step": index["step"],
                 "path_base": index["path_base"],
                 "tests": tests,
@@ -174,7 +221,8 @@ def _observed_runtime(
     observed = verification.get("runtime")
     if not isinstance(observed, dict) or not observed:
         return None
-    target = _retained(index["step"], "runtime.json", paths)
+    root = index["manifest"].removesuffix("/manifest.json")
+    target = _retained(root, "runtime.json", paths)
     if target is None:
         return None
     try:

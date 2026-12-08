@@ -172,6 +172,7 @@ def _verify(forge, backend, expected, parameters, contract):
         wanted["volume_mm3"], abs=contract["tolerance_mm3"], rel=0
     )
     faces = _query(backend, "model.faces", {"body": body.name})["faces"]
+    rays = []
     for wall in expected["cylindrical_walls"]:
         radius = wall["radius_mm"]
         center = wall["center_mm"]
@@ -194,18 +195,21 @@ def _verify(forge, backend, expected, parameters, contract):
         assert axial_center == pytest.approx((low + high) / 2, abs=tolerance, rel=0)
         if wall.get("through", False):
             x, y = center
-            result = _query(
-                backend,
-                "view.pick",
-                {
-                    "rays": [
-                        {"origin": [x, y, high + 1], "dir": [0, 0, -1]},
-                        {"origin": [x, y, low - 1], "dir": [0, 0, 1]},
-                    ],
-                    "bodies": [body.name],
-                    "clouds": False,
-                },
+            rays.extend(
+                [
+                    {"origin": [x, y, high + 1], "dir": [0, 0, -1]},
+                    {"origin": [x, y, low - 1], "dir": [0, 0, 1]},
+                ]
             )
-            assert result["frame"] == "rays"
-            assert not result.get("warnings")
-            assert result["hits"] == [None, None]
+    # Every ray observes the same unchanged body state.
+    if rays:
+        result = _query(
+            backend,
+            "view.pick",
+            {"rays": rays, "bodies": [body.name], "clouds": False},
+        )
+        assert result["frame"] == "rays"
+        assert not result.get("warnings")
+        assert len(result["hits"]) == len(rays)
+        for ray, hit in zip(rays, result["hits"], strict=True):
+            assert hit is None, (ray, hit)

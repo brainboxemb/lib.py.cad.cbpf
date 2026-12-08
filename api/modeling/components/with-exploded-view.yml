@@ -1,0 +1,48 @@
+{
+  "id": "components.with-exploded-view",
+  "name": "with_exploded_view",
+  "form": "method",
+  "receiver": "assembly",
+  "summary": "Define a named exploded presentation of a completed assembly.",
+  "parameters": [
+    {
+      "name": "name",
+      "type": "str",
+      "description": "Unique view name."
+    },
+    {
+      "name": "scale",
+      "type": "float | None",
+      "kind": "keyword-only",
+      "default": null,
+      "description": "Positive automatic scale, at most 100. Omit for native default."
+    },
+    {
+      "name": "moves",
+      "type": "Iterable[tuple[Component | Occurrence | ChildReference, tuple[float, float, float]]] | None",
+      "kind": "keyword-only",
+      "default": null,
+      "description": "Exact occurrences and nonzero fixed world XYZ offsets in mm, instead of automatic scale."
+    }
+  ],
+  "returns": "Assembly",
+  "description": "Declare a native presentation view on the final assembly. Compose and copy before declaring views. Explicit moves are absolute world-space displacements relative to physical positions, not replacement transforms. Select the view-bearing assembly as model. Shared nested occurrence targets are ambiguous and rejected.",
+  "return_description": "The same final Assembly handle.",
+  "usage": [
+    {
+      "description": "After composing the final assembly, define an automatically spaced view. The complete example below also shows exact per-occurrence moves.",
+      "code": "assembly.with_exploded_view(\"Automatic\", scale=1.5)\n"
+    },
+    {
+      "description": "Alternatively, use explicit world XYZ displacements for two exact occurrences from that assembly.",
+      "code": "assembly.with_exploded_view(\n    \"Manual\", moves=[(second, (0, 25, 0)), (third, (0, 50, 10))]\n)\n"
+    }
+  ],
+  "examples": [
+    {
+      "name": "Three linked cubes with automatic and manual views",
+      "file": "examples/exploded_views/model.py",
+      "expected_file": "examples/exploded_views/expected-ir.yml"
+    }
+  ]
+}

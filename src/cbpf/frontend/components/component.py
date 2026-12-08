@@ -6,7 +6,7 @@ from collections.abc import Callable, Iterable
 from contextlib import AbstractContextManager
 from dataclasses import dataclass, replace
 from functools import wraps
-from inspect import signature
+from inspect import getattr_static, signature
 from types import TracebackType
 from typing import Protocol, TypeVar, cast, overload
 
@@ -21,7 +21,9 @@ from cbpf.frontend.authoring import (
     require_copy_source,
     require_final_configuration,
     require_final_drawing,
+    require_final_exploded,
 )
+from cbpf.frontend.compensation import Compensation
 from cbpf.frontend.components.parameters import (
     Declaration,
     instance_arguments,
@@ -29,6 +31,7 @@ from cbpf.frontend.components.parameters import (
     mark_component_factory,
     take_root_binding,
 )
+from cbpf.frontend.components.properties import ComponentProperties
 from cbpf.frontend.configuration import configuration
 from cbpf.frontend.features.feature import Feature, feature_reference
 from cbpf.frontend.parameter_edits import parameter_edit
@@ -39,6 +42,7 @@ from cbpf.frontend.transformations.rotation import rotation_arguments
 from cbpf.ir.assembly_placement import resolve_relative
 from cbpf.ir.component import (
     ComponentIR,
+    JointIR,
     OccurrenceDatum,
     OccurrenceIR,
     PlacementIR,
@@ -46,6 +50,7 @@ from cbpf.ir.component import (
     definition_of,
     label_of,
     occurrence_label,
+    validate_owner,
 )
 from cbpf.ir.configuration import Cell, ConfigurationIR, invalid_configuration
 from cbpf.ir.drawing import (
@@ -56,11 +61,19 @@ from cbpf.ir.drawing import (
     DrawingView,
     invalid_drawing,
 )
+from cbpf.ir.exploded_view import (
+    ExplodedMoveIR,
+    ExplodedViewIR,
+    invalid_exploded,
+    occurrence_paths,
+    validate_exploded_views,
+)
 from cbpf.ir.parameter_edits import ParameterEditIR
 from cbpf.ir.presentation import MaterialIR, rgb_color
 from cbpf.ir.shape import ShapeIR
 from cbpf.shared.diagnostics import ForgeError
 from cbpf.shared.geometry import Anchor, Axis
+from cbpf.shared.geometry.anchor_frame import AnchorFrame, invalid_joint
 from cbpf.shared.geometry.vector import Vector
 
 
@@ -105,6 +118,7 @@ class Component:
         self._parameter_edits: tuple[ParameterEditIR, ...] = ()
         self._drawings: tuple[DrawingIR, ...] = ()
         self._used = False
+        self._anchors: tuple[tuple[str, AnchorFrame], ...] = ()
 
     def __enter__(self) -> Component:
         """Start a local authoring scope."""
@@ -140,25 +154,31 @@ class Component:
                 ]
                 if switches:
                     if (
-                        len(switches) != 1
-                        or not switches[0].switches
+                        any(not config.switches for config in switches)
                         or self._configuration is not None
                     ):
                         raise invalid_configuration(
-                            "One automatic sheet switch per document is supported."
+                            "Cannot combine automatic switches and manual configurations."
                         )
-                    self._configuration = switches[0]
+                    self._configuration = ConfigurationIR.automatic(
+                        tuple(
+                            switch for config in switches for switch in config.switches
+                        )
+                    )
                 self._intent = ComponentIR(
                     self._name,
                     tuple(
-                        obj if isinstance(obj, PlacementIR) else obj.to_ir()
+                        obj if isinstance(obj, (PlacementIR, JointIR)) else obj.to_ir()
                         for obj in objects
-                        if isinstance(obj, (Shape, Component, Occurrence, PlacementIR))
+                        if isinstance(
+                            obj, (Shape, Component, Occurrence, PlacementIR, JointIR)
+                        )
                     ),
                     self._occurrence_name,
                     self._material,
                     self._appearance,
                     assembly=isinstance(self, Assembly),
+                    anchors=self._anchors,
                 )
         finally:
             self._scope.__exit__(exc_type, exc, traceback)
@@ -320,6 +340,36 @@ class Component:
         """Select an authored cardinal datum on one exact local final body."""
         return _datum((self.to_ir(),), anchor, body)
 
+    def attach(
+        self,
+        target: Component | Occurrence,
+        *,
+        parent: str | AnchorFrame,
+        child: str | AnchorFrame,
+        kind: str,
+        value: float = 0,
+        limits: tuple[float, float] | None = None,
+        flip: bool = False,
+        name: str = "Revolute",
+    ) -> Component:
+        """Attach this moving occurrence with one native revolute joint.
+
+        Args:
+            target: Stationary sibling occurrence.
+            parent: Named or explicit component-local target frame.
+            child: Named or explicit component-local moving frame.
+            kind: Currently only "revolute" is supported.
+            value: Initial angle in degrees.
+            limits: Optional minimum and maximum angles in degrees.
+            flip: Native mating orientation override.
+            name: Unique joint name within the owner.
+
+        Returns:
+            This physical occurrence, with its relationship authored.
+        """
+        _attach(self, target, parent, child, kind, value, limits, flip, name)
+        return self
+
     def align(self, target: OccurrenceDatum, child: OccurrenceDatum) -> Component:
         """Align parallel datum planes without rotating or joining occurrences."""
         _relative_place(self, "align", target, child)
@@ -401,7 +451,7 @@ class Component:
 
     def _validate_roots(self, objects: tuple[object, ...]) -> None:
         if not all(
-            isinstance(obj, (Shape, Component, Occurrence, PlacementIR))
+            isinstance(obj, (Shape, Component, Occurrence, PlacementIR, JointIR))
             for obj in objects
         ):
             raise ForgeError(
@@ -465,6 +515,36 @@ class Occurrence:
     def datum(self, anchor: Anchor, *, body: str | None = None) -> OccurrenceDatum:
         """Select an authored cardinal datum on one exact local final body."""
         return _datum((self.to_ir(),), anchor, body)
+
+    def attach(
+        self,
+        target: Component | Occurrence,
+        *,
+        parent: str | AnchorFrame,
+        child: str | AnchorFrame,
+        kind: str,
+        value: float = 0,
+        limits: tuple[float, float] | None = None,
+        flip: bool = False,
+        name: str = "Revolute",
+    ) -> Occurrence:
+        """Attach this moving occurrence with one native revolute joint.
+
+        Args:
+            target: Stationary sibling occurrence.
+            parent: Named or explicit component-local target frame.
+            child: Named or explicit component-local moving frame.
+            kind: Currently only "revolute" is supported.
+            value: Initial angle in degrees.
+            limits: Optional minimum and maximum angles in degrees.
+            flip: Native mating orientation override.
+            name: Unique joint name within the owner.
+
+        Returns:
+            This physical occurrence, with its relationship authored.
+        """
+        _attach(self, target, parent, child, kind, value, limits, flip, name)
+        return self
 
     def align(self, target: OccurrenceDatum, child: OccurrenceDatum) -> Occurrence:
         """Align parallel datum planes without rotating or joining occurrences."""
@@ -555,6 +635,62 @@ class Assembly(Component):
         """
         super().__init__(name, occurrence_name=occurrence_name)
         self._members: tuple[Component | Occurrence, ...] | None = None
+        self._exploded_views: tuple[ExplodedViewIR, ...] = ()
+        self._active_exploded_view: str | None = None
+
+    def with_exploded_view(
+        self,
+        name: str,
+        *,
+        scale: float | None = None,
+        moves: Iterable[
+            tuple[Component | Occurrence | ChildReference, tuple[float, float, float]]
+        ]
+        | None = None,
+    ) -> Assembly:
+        """Declare a named view with automatic scale or exact world-space moves."""
+        members = self._members if self._members is not None else (self,)
+        require_final_exploded(members)
+        objects = tuple(member.to_ir() for member in members)
+        paths = occurrence_paths(objects)
+        resolved: tuple[ExplodedMoveIR, ...] | None = None
+        if moves is not None:
+            items: list[ExplodedMoveIR] = []
+            for target, translate in moves:
+                if isinstance(target, ChildReference):
+                    if not any(
+                        len(path) == len(target.path)
+                        and all(a is b for a, b in zip(path, target.path, strict=True))
+                        for _, path in paths
+                    ):
+                        raise invalid_exploded("Select an exact child path.")
+                    intent = target.path[-1]
+                elif isinstance(target, (Component, Occurrence)):
+                    intent = target.to_ir()
+                else:
+                    raise invalid_exploded("Select an exact component occurrence.")
+                if self._members is None and intent is objects[0]:
+                    raise invalid_exploded(
+                        "Move assembly members, not the document root."
+                    )
+                items.append(ExplodedMoveIR(intent, translate))
+            resolved = tuple(items)
+        views = (*self._exploded_views, ExplodedViewIR(name, scale, resolved))
+        validate_exploded_views(objects, views, self._active_exploded_view)
+        self._exploded_views = views
+        return self
+
+    def show_exploded(self, name: str) -> Assembly:
+        """Select one declared exploded view for the final presentation."""
+        if not any(view.name == name for view in self._exploded_views):
+            raise invalid_exploded("Select a declared exploded view.")
+        self._active_exploded_view = name
+        return self
+
+    def show_assembled(self) -> Assembly:
+        """Select assembled presentation without removing stored views."""
+        self._active_exploded_view = None
+        return self
 
     def __enter__(self) -> Assembly:
         """Start a named assembly scope."""
@@ -579,7 +715,8 @@ class Assembly(Component):
 
     def _validate_roots(self, objects: tuple[object, ...]) -> None:
         if not all(
-            isinstance(obj, (Component, Occurrence, PlacementIR)) for obj in objects
+            isinstance(obj, (Component, Occurrence, PlacementIR, JointIR))
+            for obj in objects
         ):
             raise ForgeError(
                 "INVALID_ASSEMBLY_MEMBER",
@@ -591,7 +728,9 @@ class Assembly(Component):
         if result is None:
             return
         roots = {
-            id(obj) for obj in self._roots.values() if not isinstance(obj, PlacementIR)
+            id(obj)
+            for obj in self._roots.values()
+            if not isinstance(obj, (PlacementIR, JointIR))
         }
         if isinstance(result, (Component, Occurrence)) and roots == {
             id(member) for member in _assembly_members(result)
@@ -727,12 +866,24 @@ class ComponentFactory(Protocol[_FactoryT]):
         """Return a definition variant with a normalized display color."""
         ...
 
+    def with_properties(
+        self, profile: ComponentProperties
+    ) -> ComponentFactory[_FactoryT]:
+        """Replace the complete immutable profile before building geometry."""
+        ...
+
+    def with_compensation(
+        self, compensation: Compensation
+    ) -> ComponentFactory[_FactoryT]:
+        """Replace only the selected per-side compensation policy."""
+        ...
+
 
 def ordered_occurrence_roots(
     roots: Iterable[object],
     *,
     selected: tuple[Component | Occurrence, ...] | None = None,
-) -> tuple[ComponentIR | OccurrenceIR | PlacementIR, ...]:
+) -> tuple[ComponentIR | OccurrenceIR | PlacementIR | JointIR, ...]:
     """Read completed occurrence roots and their actions in authored order."""
     ordered = tuple(roots)
     chosen: dict[int, ComponentIR | OccurrenceIR] = {}
@@ -747,11 +898,17 @@ def ordered_occurrence_roots(
                 )
             chosen[id(member)] = member.to_ir()
     targets = {id(intent) for intent in chosen.values()}
-    objects: list[ComponentIR | OccurrenceIR | PlacementIR] = []
+    objects: list[ComponentIR | OccurrenceIR | PlacementIR | JointIR] = []
     for obj in ordered:
         if isinstance(obj, PlacementIR):
             if selected is None or id(obj.target) in targets:
                 objects.append(obj)
+        elif isinstance(obj, JointIR):
+            endpoints = {id(obj.parent), id(obj.child)}
+            if selected is None or endpoints <= targets:
+                objects.append(obj)
+            elif endpoints & targets:
+                raise invalid_joint("Select both attached occurrences.")
         elif selected is not None:
             if id(obj) in chosen:
                 objects.append(chosen[id(obj)])
@@ -779,7 +936,24 @@ def _component_factory(
             "model_definition",
         )
 
-    return _definition_variant(cls, definition_name, owner_type, object())
+    defaults = getattr_static(cls, "properties", None)
+    opted_in = isinstance(defaults, ComponentProperties)
+    if opted_in and "properties" in signature(cls).parameters:
+        raise ForgeError(
+            "INVALID_COMPONENT_PROPERTIES",
+            "A declared property profile is not a constructor argument.",
+            "model_definition",
+        )
+    return _definition_variant(
+        cls,
+        definition_name,
+        owner_type,
+        object(),
+        defaults
+        if isinstance(defaults, ComponentProperties)
+        else ComponentProperties(),
+        opted_in,
+    )
 
 
 def _definition_variant(
@@ -787,8 +961,8 @@ def _definition_variant(
     definition_name: str | None,
     owner_type: type[_ComponentT],
     identity: object,
-    material: MaterialIR | None = None,
-    appearance: str | None = None,
+    properties: ComponentProperties,
+    opted_in: bool,
 ) -> ComponentFactory[_ComponentT]:
     def build(
         args: tuple[object, ...],
@@ -799,11 +973,32 @@ def _definition_variant(
         part = owner_type(definition_name or cls.__name__, occurrence_name=name)
         with part:
             model = instantiate_component(cls, args, kwargs, declare)
+            if opted_in:
+                if "properties" in getattr(model, "__dict__", {}):
+                    raise ForgeError(
+                        "INVALID_COMPONENT_PROPERTIES",
+                        "Do not shadow the declared property profile in the constructor.",
+                        "model_definition",
+                    )
+                try:
+                    model.properties = properties
+                except AttributeError as error:
+                    raise ForgeError(
+                        "INVALID_COMPONENT_PROPERTIES",
+                        "The model must allow binding its declared properties.",
+                        "model_definition",
+                    ) from error
             part._validate_build_result(model.build())
-        if material is not None:
-            part.with_material(material)
-        if appearance is not None:
-            part.with_appearance(appearance)
+            provider = getattr(model, "anchors", None)
+            if provider is not None:
+                frames = provider() if callable(provider) else provider
+                if not isinstance(frames, dict):
+                    raise invalid_joint("Component anchors must be a mapping.")
+                part._anchors = tuple(frames.items())
+        if properties.material is not None:
+            part.with_material(properties.material)
+        if properties.appearance is not None:
+            part.with_appearance(properties.appearance)
         return part
 
     @wraps(cls, updated=())
@@ -821,7 +1016,7 @@ def _definition_variant(
                 "Instantiate components outside a Sketch.",
                 "model_definition",
             )
-        key = (identity, material, appearance, *instance_arguments(cls, args, kwargs))
+        key = (identity, properties, *instance_arguments(cls, args, kwargs))
         declare = take_root_binding(instance)
         source = find_definition(key) if declare is None else None
         if source is not None:
@@ -837,30 +1032,78 @@ def _definition_variant(
                 remember_definition(key, part)
         return part
 
+    def with_properties(profile: ComponentProperties) -> ComponentFactory[_ComponentT]:
+        if not isinstance(profile, ComponentProperties):
+            raise ForgeError(
+                "INVALID_COMPONENT_PROPERTIES",
+                "Expected a ComponentProperties value.",
+                "model_definition",
+            )
+        if not opted_in and profile.compensation != Compensation():
+            raise ForgeError(
+                "INVALID_COMPONENT_PROPERTIES",
+                "Declare properties = ComponentProperties() before using compensation.",
+                "model_definition",
+            )
+        return _definition_variant(
+            cls, definition_name, owner_type, identity, profile, opted_in
+        )
+
     def with_material(material: MaterialIR) -> ComponentFactory[_ComponentT]:
         if not isinstance(material, MaterialIR):
             raise ForgeError(
                 "INVALID_MATERIAL", "Expected a Material value.", "model_definition"
             )
-        return _definition_variant(
-            cls, definition_name, owner_type, identity, material, appearance
-        )
+        return with_properties(replace(properties, material=material))
 
     def with_appearance(color: str) -> ComponentFactory[_ComponentT]:
-        palette = {"red": "#FF0000", "blue": "#0000FF"}
-        normalized = (
-            palette.get(color.casefold(), color) if isinstance(color, str) else color
-        )
-        return _definition_variant(
-            cls, definition_name, owner_type, identity, material, rgb_color(normalized)
-        )
+        if color is None:
+            raise ForgeError(
+                "INVALID_APPEARANCE", "Expected #RRGGBB.", "model_definition"
+            )
+        return with_properties(replace(properties, appearance=color))
+
+    def with_compensation(compensation: Compensation) -> ComponentFactory[_ComponentT]:
+        if not isinstance(compensation, Compensation):
+            raise ForgeError(
+                "INVALID_COMPENSATION",
+                "Expected a Compensation policy.",
+                "model_definition",
+            )
+        return with_properties(replace(properties, compensation=compensation))
 
     mark_component_factory(factory)
     mark_component_factory(instance)
     setattr(factory, "instance", instance)
     setattr(factory, "with_material", with_material)
     setattr(factory, "with_appearance", with_appearance)
+    setattr(factory, "with_properties", with_properties)
+    setattr(factory, "with_compensation", with_compensation)
     return cast(ComponentFactory[_ComponentT], factory)
+
+
+def _attach(
+    moving: Component | Occurrence,
+    target: Component | Occurrence,
+    parent: str | AnchorFrame,
+    child: str | AnchorFrame,
+    kind: str,
+    value: float,
+    limits: tuple[float, float] | None,
+    flip: bool,
+    name: str,
+) -> None:
+    if active_sketch() is not None or not isinstance(target, (Component, Occurrence)):
+        raise invalid_joint("Attach completed sibling occurrences outside a Sketch.")
+    if kind != "revolute":
+        raise invalid_joint("Only explicit revolute attachment is currently supported.")
+    require_copy_source(target)
+    require_copy_source(moving)
+    joint = JointIR(
+        target.to_ir(), moving.to_ir(), parent, child, name, value, limits, flip
+    )
+    validate_owner((*ordered_occurrence_roots(active_owner_roots()), joint))
+    register(joint)
 
 
 def _datum(
@@ -920,6 +1163,8 @@ def _compose_assembly(left: Component | Occurrence, right: object) -> Assembly:
             "Compose component or assembly occurrences, not raw Shapes.",
             "model_definition",
         )
+    if any(isinstance(obj, Assembly) and obj._exploded_views for obj in (left, right)):
+        raise invalid_exploded("Compose before declaring final exploded views.")
     members = (*_assembly_members(left), *_assembly_members(right))
     if len({id(member) for member in members}) != len(members):
         raise ForgeError(

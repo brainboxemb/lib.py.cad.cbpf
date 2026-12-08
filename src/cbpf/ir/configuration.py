@@ -11,7 +11,8 @@ from cbpf.ir.operations.history import (
     receiver_history,
 )
 from cbpf.ir.parameter import ParameterIR
-from cbpf.ir.scalar import LiteralIR
+from cbpf.ir.parameter_edits import parameter_references
+from cbpf.ir.scalar import LiteralIR, ScalarIR
 from cbpf.ir.shape import ShapeIR
 from cbpf.ir.sheet_metal import is_optional_sheet_cut, valid_sheet_history
 from cbpf.shared.diagnostics import ForgeError
@@ -31,11 +32,30 @@ class DriveIR:
 
 @dataclass(frozen=True)
 class SuppressionSwitchIR:
-    """An applied cut switches off below one existing input threshold."""
+    """An applied cut switches off below a threshold or at logical count zero."""
 
     feature: ShapeIR
-    parameter: ParameterIR
+    parameter: ParameterIR | float
     below: float
+    count_expression: ScalarIR | None = None
+
+    @property
+    def nominal_value(self) -> float:
+        """Return the authored value in the threshold's declared unit."""
+        if isinstance(self.parameter, ParameterIR):
+            if not isinstance(self.parameter.expression, LiteralIR):
+                raise invalid_configuration(
+                    "Expected an editable input for suppression."
+                )
+            return self.parameter.expression.value
+        return self.parameter
+
+    @property
+    def initially_suppressed(self) -> bool:
+        """Return the exact nominal suppression state."""
+        if self.count_expression is not None:
+            return self.count_expression.evaluate() == 0
+        return self.nominal_value < self.below
 
 
 @dataclass(frozen=True)
@@ -48,9 +68,15 @@ class ConfigurationIR:
     drives: tuple[DriveIR, ...] = ()
     switches: tuple[SuppressionSwitchIR, ...] = ()
 
+    @classmethod
+    def automatic(cls, switches: tuple[SuppressionSwitchIR, ...]) -> "ConfigurationIR":
+        """Build one nominal table from exact editable declarations and cuts."""
+        columns, cells = _nominal_columns(switches)
+        return cls("Default", columns, (("Default", cells),), switches=switches)
+
     def __post_init__(self) -> None:
         """Validate table structure before any backend interaction."""
-        if not self.columns or not self.rows:
+        if (not self.columns and not self.switches) or not self.rows:
             raise invalid_configuration("Expected configuration columns and rows.")
         keys = tuple(
             ("parameter", column.name)
@@ -97,30 +123,18 @@ class ConfigurationIR:
             drive_names.add(drive.name)
 
         if self.switches:
-            if len(self.switches) != 1 or self.drives or len(self.rows) != 1:
-                raise invalid_configuration("Expected one nominal suppression switch.")
-            switch = self.switches[0]
+            if self.drives or len(self.rows) != 1 or self.active != "Default":
+                raise invalid_configuration("Expected one nominal suppression row.")
+            expected_columns, expected_cells = _nominal_columns(self.switches)
             if (
-                not isinstance(switch, SuppressionSwitchIR)
-                or not isinstance(switch.parameter, ParameterIR)
-                or not isinstance(switch.parameter.expression, LiteralIR)
-                or not isinstance(switch.feature, ShapeIR)
-                or not can_suppress(switch.feature)
-                or switch.feature.feature_suppressed
-                or type(switch.below) not in (int, float)
-                or not math.isfinite(switch.below)
-                or (
-                    switch.parameter.expression.value < switch.below
-                    and not is_optional_sheet_cut(switch.feature)
+                len(self.columns) != len(expected_columns)
+                or any(
+                    column is not expected
+                    for column, expected in zip(
+                        self.columns, expected_columns, strict=True
+                    )
                 )
-                or len(self.columns) != 2
-                or self.columns[0] is not switch.parameter
-                or self.columns[1] is not switch.feature
-                or self.rows[0][1]
-                != (
-                    switch.parameter.expression.value,
-                    switch.parameter.expression.value < switch.below,
-                )
+                or self.rows != (("Default", expected_cells),)
             ):
                 raise invalid_configuration("Expected an active nominal cut and input.")
 
@@ -131,15 +145,15 @@ class ConfigurationIR:
         roots = tuple(obj for obj in objects if not isinstance(obj, PlacementIR))
         if len(roots) != 1 or not isinstance(roots[0], (ShapeIR, ComponentIR)):
             raise invalid_configuration("Configure one final body or component.")
-        if (
-            self.switches
-            and roots[0] is not self.switches[0].feature
-            and _sheet_switch_path(roots, self.switches[0].feature) is None
-        ):
-            raise invalid_configuration(
-                "The optional cut must be the final ordinary solid operation "
-                "or an exact pre-fold sheet cut."
-            )
+        for switch in self.switches:
+            if (
+                roots[0] is not switch.feature
+                and _sheet_switch_path(roots, switch.feature) is None
+            ):
+                raise invalid_configuration(
+                    "The optional cut must be the final ordinary solid operation "
+                    "or an exact pre-fold sheet cut."
+                )
         features = feature_paths(objects)
         for column in self.columns:
             if isinstance(column, ParameterIR):
@@ -177,11 +191,7 @@ class ConfigurationIR:
         }
         if self.switches:
             result["switches"] = [
-                {
-                    "feature": features[id(switch.feature)],
-                    "parameter": switch.parameter.name,
-                    "below": switch.below,
-                }
+                _switch_dict(switch, features[id(switch.feature)])
                 for switch in self.switches
             ]
         return result
@@ -267,6 +277,73 @@ def validate_value(value: Cell) -> None:
 def invalid_configuration(message: str) -> ForgeError:
     """Return one actionable model-definition error."""
     return ForgeError("INVALID_CONFIGURATION", message, "model_definition")
+
+
+def _switch_dict(switch: SuppressionSwitchIR, feature: str) -> dict[str, object]:
+    result: dict[str, object] = {"feature": feature}
+    if isinstance(switch.parameter, ParameterIR):
+        result["parameter"] = switch.parameter.name
+    else:
+        result["value"] = switch.parameter
+    if switch.count_expression is None:
+        result["below"] = switch.below
+    else:
+        result["count"] = switch.count_expression.to_dict()
+    return result
+
+
+def _nominal_columns(
+    switches: tuple[SuppressionSwitchIR, ...],
+) -> tuple[tuple[Column, ...], tuple[Cell, ...]]:
+    if not switches:
+        raise invalid_configuration("Expected an automatic suppression switch.")
+    columns: list[Column] = []
+    cells: list[Cell] = []
+    parameters: set[int] = set()
+    targets: set[int] = set()
+    for switch in switches:
+        if (
+            not isinstance(switch, SuppressionSwitchIR)
+            or not isinstance(switch.feature, ShapeIR)
+            or not can_suppress(switch.feature)
+            or switch.feature.feature_suppressed
+            or type(switch.below) not in (int, float)
+            or not math.isfinite(switch.below)
+            or id(switch.feature) in targets
+        ):
+            raise invalid_configuration("Expected a unique active nominal cut.")
+        targets.add(id(switch.feature))
+        sheet = is_optional_sheet_cut(switch.feature)
+        parameter = switch.parameter
+        count = switch.count_expression
+        if count is not None and (
+            not isinstance(count, ScalarIR)
+            or not isinstance(parameter, ParameterIR)
+            or not any(ref is parameter for ref in parameter_references(count))
+            or not 1 <= count.evaluate() <= 500
+            or count.evaluate() != int(count.evaluate())
+        ):
+            raise invalid_configuration("Expected a valid dependent pattern count.")
+        if isinstance(parameter, ParameterIR):
+            if not isinstance(parameter.expression, LiteralIR):
+                raise invalid_configuration(
+                    "Expected an editable input for suppression."
+                )
+            if not sheet and (switch.initially_suppressed or len(switches) != 1):
+                raise invalid_configuration("Expected an active nominal cut and input.")
+            if id(parameter) not in parameters:
+                columns.append(parameter)
+                cells.append(parameter.expression.value)
+                parameters.add(id(parameter))
+            columns.append(switch.feature)
+            cells.append(switch.initially_suppressed)
+        elif (
+            not sheet
+            or type(parameter) not in (int, float)
+            or not math.isfinite(parameter)
+        ):
+            raise invalid_configuration("Expected a finite fixed sheet input.")
+    return tuple(columns), tuple(cells)
 
 
 def _sheet_switch_path(

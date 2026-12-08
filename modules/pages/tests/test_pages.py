@@ -4,6 +4,7 @@ from pathlib import Path
 
 import pytest
 
+from forge_dev_tools.evidence import qualification_document_digest
 from forge_dev_tools.modeling_render import render_cheatsheet, render_reference
 from forge_dev_tools.pages.generator import (
     SiteGenerator,
@@ -11,6 +12,7 @@ from forge_dev_tools.pages.generator import (
     _reader_routes,
 )
 from forge_dev_tools.pages.git_source import GitSource
+from forge_dev_tools.pages.prepare_checkout import _qualified_source
 from forge_dev_tools.pages.test_reports import TestReport as JUnitReport
 from forge_dev_tools.pages.test_reports import coverage_percent
 
@@ -817,3 +819,152 @@ def test_current_only_preview_omits_history_without_changing_full_default(
         "History is published independently"
         not in (tmp_path / "ready/_index.md").read_text()
     )
+
+
+def test_current_modeling_evidence_links_do_not_use_historical_paths(
+    tmp_path: Path, monkeypatch
+) -> None:
+    step = "step0125"
+    source = "a" * 40
+    build = "b" * 40
+    root = f"current/{step}"
+    artifacts = {
+        f"{root}/manifest.json": json.dumps(
+            {"source_sha": source, "step": step, "result": "passed"}
+        ),
+        f"{root}/docs/modeling.json": json.dumps(
+            {
+                "schema": 1,
+                "step": step,
+                "operations": [
+                    {"evidence": {"ir": "../examples/box/ir.json"}, "examples": []}
+                ],
+            }
+        ),
+        f"{root}/examples/box/ir.json": "{}",
+        f"{step}/examples/box/ir.json": "{}",
+    }
+    reader = GitSource(tmp_path)
+    monkeypatch.setattr(reader, "revision", lambda ref: ref)
+    monkeypatch.setattr(reader, "read", lambda ref, path: artifacts[path])
+    generator = SiteGenerator(reader, "owner/repo")
+    data = generator._modeling_data(
+        build, step, set(artifacts), head=source, evidence_root=root
+    )
+    assert data is not None
+    assert data["qualification"] == "passed"
+    assert data["operations"][0]["evidence"]["ir"] == (
+        f"https://github.com/owner/repo/blob/{build}/{root}/examples/box/ir.json"
+    )
+
+
+def test_current_adopted_modeling_uses_accepted_source_and_original_observation(
+    tmp_path: Path, monkeypatch
+) -> None:
+    step = "step0127"
+    execution, accepted, build = (c * 40 for c in "abc")
+    root = f"current/{step}"
+    manifest = {
+        "step": step,
+        "source_sha": execution,
+        "branch": "issue/7",
+        "result": "passed",
+        "native_scope": "primary",
+        "exploratory": False,
+        "gates": dict.fromkeys(
+            ("static", "unit", "integration", "docs", "backend"), "passed"
+        ),
+    }
+    verification = {
+        "schema": 1,
+        "step": step,
+        "source_sha": execution,
+        "source_clean": True,
+        "native_scope": "primary",
+        "exploratory": False,
+        "runtime": {"cli_version": "0.57.0"},
+        "tests": [
+            {
+                "id": "TEST-BOX",
+                "source": "tests/test_box.py",
+                "line": 7,
+                "cases": [],
+            }
+        ],
+    }
+    binding = {
+        "source_sha": execution,
+        "accepted_sha": accepted,
+        "base_sha": "d" * 40,
+        "head_sha": "e" * 40,
+        "tree": "f" * 40,
+        "policy_sha": build,
+        "base_ref": "dev",
+        "head_ref": "issue/7",
+        "run_id": 100,
+        "artifact_id": 500,
+        "policy_run_id": 300,
+        "run_attempt": 1,
+        "policy_run_attempt": 1,
+        "digest": "sha256:" + "1" * 64,
+    }
+    adoption = {
+        "schema": 1,
+        "kind": "qualification-adoption",
+        "binding": binding,
+        "validation_run_id": 400,
+        "binding_artifact_id": 600,
+        "binding_digest": "sha256:" + "2" * 64,
+        "test_executions": 0,
+        "validation": {
+            "execution_source_sha": execution,
+            "accepted_source_sha": accepted,
+            "tree": binding["tree"],
+            "run_id": 100,
+            "artifact_id": 500,
+            "digest": binding["digest"],
+            "validated": {
+                "source_sha": execution,
+                "step": step,
+                "runtime": verification["runtime"],
+            },
+        },
+        "manifest_digest": qualification_document_digest(manifest),
+        "verification_digest": qualification_document_digest(verification),
+    }
+    artifacts = {
+        f"{root}/manifest.json": manifest,
+        f"{root}/adoption.json": adoption,
+        f"{root}/docs/modeling.json": {"schema": 1, "step": step, "operations": []},
+        f"{root}/docs/specifications.json": {"schema": 1, "step": step},
+        f"{root}/tests/verification.json": verification,
+    }
+    reader = GitSource(tmp_path)
+    monkeypatch.setattr(reader, "read", lambda ref, path: json.dumps(artifacts[path]))
+    generator = SiteGenerator(reader, "owner/repo")
+    data = generator._modeling_data(
+        build, step, set(artifacts), head=accepted, evidence_root=root
+    )
+    assert data["source_sha"] == accepted
+    assert data["execution_source_sha"] == execution
+    assert data["verification"]["source_sha"] == execution
+    assert data["qualification"] == "passed (adopted)"
+    assert data["verification"]["tests"][0]["source_link"].endswith(
+        f"/{accepted}/tests/test_box.py#L7"
+    )
+    assert data["adoption_link"].endswith(f"/{build}/{root}/adoption.json")
+    assert (
+        _qualified_source(
+            reader, build, set(artifacts), f"{root}/manifest.json", manifest
+        )
+        == accepted
+    )
+    stale = generator._modeling_data(
+        build, step, set(artifacts), head="9" * 40, evidence_root=root
+    )
+    assert stale["qualification"] == "passed (stale)"
+    adoption["validation"]["artifact_id"] = 501
+    with pytest.raises(ValueError, match="adoption identity"):
+        generator._modeling_data(
+            build, step, set(artifacts), head=accepted, evidence_root=root
+        )

@@ -1,6 +1,7 @@
 """Run isolated step checks and retain actual evidence."""
 
 import argparse
+import hashlib
 import json
 import os
 import shutil
@@ -9,21 +10,41 @@ import sys
 import tempfile
 import time
 import xml.etree.ElementTree as ET
+import zipfile
 from dataclasses import asdict, replace
 from pathlib import Path
 from typing import Any
 
 from forge_dev_tools.checks import Check, CheckResult, CheckRunner
+from forge_dev_tools.evidence import (
+    adopted_qualification,
+    qualification_document_digest,
+)
+from forge_dev_tools.evidence_archive import MAX_BYTES, extract_evidence
 from forge_dev_tools.layout import (
     documentation_root,
     package_name,
+    revision_step,
     step_name,
     step_path,
 )
+from forge_dev_tools.migration_audit import (
+    validate_adoption_receipt,
+    validate_primary_receipt,
+)
 from forge_dev_tools.model_collections import plan_models
 from forge_dev_tools.modeling_api import load_contract, specification_api_ids
+from forge_dev_tools.native_parallel import primary_worker_count
+from forge_dev_tools.qualification_environment import capture, runner_identity
 from forge_dev_tools.qualification_scope import load_scope
-from forge_dev_tools.selection import LAYERS, STRATEGIES, RunSelection, select
+from forge_dev_tools.runtime import prepare
+from forge_dev_tools.selection import (
+    LAYERS,
+    STRATEGIES,
+    RunSelection,
+    select,
+    validate_layer_order,
+)
 from forge_dev_tools.specifications import load_specifications
 from forge_dev_tools.test_layout import layered, native_roots
 from forge_dev_tools.verification_links import collect_results, declarations
@@ -90,6 +111,11 @@ def run(root: Path, selection: RunSelection, source: str, branch: str) -> bool:
     started = time.monotonic()
     build = root / "build"
     build.mkdir(exist_ok=True)
+    (build / "qualification-reuse.json").unlink(missing_ok=True)
+    if _reuse_primary(root, selection, source, branch) or _reuse_permanent(
+        root, selection, source, branch
+    ):
+        return True
     manifests = []
     stopped = False
     with tempfile.TemporaryDirectory(prefix="forge-runtime-") as directory:
@@ -206,6 +232,23 @@ def run_step(
             ),
         }
         env.pop("FORGE_NATIVE_SHARD", None)
+        env.pop("FORGE_NATIVE_STOP_FILE", None)
+        modern_root = step == root and (root / "modules/build").is_dir()
+        fast_source = (
+            selection.automatic_draft
+            and modern_root
+            and not set(layers) & {"integration", "backend"}
+        )
+        aggregate_tooling = not (
+            selection.automatic_draft
+            and modern_root
+            and ("backend" not in layers or bool(models.requested))
+        )
+        if fast_source:
+            # Source feedback is not an installed-package qualification.
+            env["PYTHONPATH"] = os.pathsep.join(
+                filter(None, (str(step / "src"), env.get("PYTHONPATH")))
+            )
         if (root / "modules/build").is_dir():
             env["MYPYPATH"] = os.pathsep.join(
                 (str(step / "src"), *map(str, _tool_sources(root)))
@@ -220,33 +263,39 @@ def run_step(
             selection.strategy,
             runtime_cache,
             complete_docs=complete_docs,
+            fast_source=fast_source,
+            aggregate_tooling=aggregate_tooling,
         )
-        # Full SolidCraft primary runs may use independent native workers.
-        # Focused work retains sequential fail-fast and collection ordering.
-        if (
-            native_scope == "primary"
-            and selection.mode == "qualification"
-            and selection.strategy == "continue-on-error"
-            and "backend" in layers
-        ):
-            workers = int(os.environ.get("FORGE_NATIVE_WORKERS", "3"))
-            if not 1 <= workers <= 4:
-                raise ValueError("Expected one to four native workers")
-            if workers > 1:
-                checks = [
-                    replace(
-                        check,
-                        command=(
-                            _python(dev),
-                            "-m",
-                            "forge_dev_tools.native_parallel",
-                            str(workers),
-                        ),
-                    )
-                    if check.name == "backend"
-                    else check
-                    for check in checks
-                ]
+        workers, worker_reason = primary_worker_count(
+            native_scope=native_scope,
+            mode=selection.mode,
+            backend_selected="backend" in layers,
+            model_requested=bool(models.requested),
+            batch_mode=env["FORGE_NATIVE_BATCH_MODE"],
+            configured=os.environ.get("FORGE_NATIVE_WORKERS", "3"),
+        )
+        print(
+            f"Native execution plan: workers={workers}; {worker_reason}; "
+            f"strategy={selection.strategy}",
+            flush=True,
+        )
+        if workers > 1:
+            checks = [
+                replace(
+                    check,
+                    command=(
+                        _python(dev),
+                        "-m",
+                        "forge_dev_tools.native_parallel",
+                        str(workers),
+                        "--strategy",
+                        selection.strategy,
+                    ),
+                )
+                if check.name == "backend"
+                else check
+                for check in checks
+            ]
         results = CheckRunner(selection.strategy, output / "logs", env).run(
             checks, stopped
         )
@@ -276,6 +325,18 @@ def run_step(
             for test in evidence["tests"]:
                 outcomes = ", ".join(case["status"] for case in test["cases"])
                 print(f"Verification {test['id']}: {outcomes or 'not collected'}")
+        if (
+            status == "passed"
+            and modern_root
+            and selection.mode == "qualification"
+            and set(layers) == set(LAYERS)
+            and native_scope == "primary"
+            and not models.requested
+            and os.environ.get("GITHUB_ACTIONS") == "true"
+        ):
+            environment = capture(_python(dev), _python(clean))
+            _write_json(output / "qualification-environment.json", environment)
+            print(f"Qualification environment captured: {environment['available']}")
         manifest = {
             "step": name,
             "source_sha": source,
@@ -287,20 +348,16 @@ def run_step(
             "gates": {layer: gates[layer] for layer in layers},
             "layer_status": gates,
             "checks": {key: asdict(value) for key, value in results.items()},
-            "check_plan": {
-                check.name: {
-                    "layer": check.layer,
-                    "needs": list(check.needs),
-                    "overlap": check.overlap,
-                }
-                for check in checks
-            },
+            "check_plan": _check_plan(checks),
             "python": sys.version.split()[0],
             "dependencies": _dependencies(output),
             "model_collections": asdict(models),
             "docs_scope": docs_scope,
             "contract_scope": contract_scope,
             "native_scope": native_scope,
+            "native_execution_plan": {"workers": workers, "reason": worker_reason},
+            "source_feedback": fast_source,
+            "aggregate_tooling": aggregate_tooling,
             "extended_status": (
                 "pending" if native_scope == "primary" else "not_applicable"
             ),
@@ -317,6 +374,386 @@ def run_step(
         return manifest
 
 
+def _reuse_primary(
+    root: Path, selection: RunSelection, source: str, branch: str
+) -> bool:
+    """Reuse exact retained reports only after actual environment validation."""
+    candidate = os.environ.get("FORGE_REUSE_CANDIDATE")
+    if not candidate:
+        return False
+    started = time.monotonic()
+    build = root / "build"
+    copied: list[Path] = []
+    try:
+        if (
+            os.environ.get("GITHUB_ACTIONS") != "true"
+            or os.environ.get("GITHUB_EVENT_NAME") != "pull_request"
+            or os.environ.get("GITHUB_RUN_ATTEMPT") != "1"
+            or selection.mode != "qualification"
+            or selection.scope != "active-step"
+            or selection.automatic_draft
+            or selection.model_collections
+            or len(selection.steps) != 1
+            or not _source_clean(root, source)
+        ):
+            raise ValueError("Not exact active-step PR readiness")
+        event = json.loads(Path(os.environ["GITHUB_EVENT_PATH"]).read_text())
+        pr = event["pull_request"]
+        if event["action"] != "ready_for_review" or pr["draft"]:
+            raise ValueError("Not a ready transition")
+        name, layers = next(iter(selection.steps.items()))
+        step = step_path(root, name)
+        if (
+            step != root
+            or not (root / "modules/build").is_dir()
+            or set(layers) != set(LAYERS)
+            or load_scope(step) is None
+        ):
+            raise ValueError("Not a complete modern primary inventory")
+        directory = Path(candidate).resolve()
+        if not directory.is_relative_to(Path(os.environ["RUNNER_TEMP"]).resolve()):
+            raise ValueError("Candidate is outside the runner temporary directory")
+        provenance = json.loads((directory / "provenance.json").read_text())
+        tree = subprocess.check_output(
+            ["git", "rev-parse", "HEAD^{tree}"], cwd=root, text=True
+        ).strip()
+        if (
+            provenance["schema"] != 1
+            or provenance["source_sha"] != source
+            or provenance["tree"] != tree
+            or provenance["pr"] != pr["number"]
+            or provenance["head_sha"] != pr["head"]["sha"]
+            or provenance["base_sha"] != pr["base"]["sha"]
+            or provenance["repository"] != os.environ["GITHUB_REPOSITORY"]
+            or provenance["current_run_id"] != int(os.environ["GITHUB_RUN_ID"])
+            or provenance["run_attempt"] != 1
+            or provenance["run_id"] == provenance["current_run_id"]
+        ):
+            raise ValueError("Candidate provenance differs")
+        archive = directory / "artifact.zip"
+        if not 0 < archive.stat().st_size <= MAX_BYTES:
+            raise ValueError("Invalid candidate archive size")
+        data = archive.read_bytes()
+        if (
+            len(data) != provenance["size_in_bytes"]
+            or "sha256:" + hashlib.sha256(data).hexdigest() != provenance["digest"]
+        ):
+            raise ValueError("Candidate archive digest differs")
+        with tempfile.TemporaryDirectory(prefix="forge-validate-reuse-") as work:
+            workspace = Path(work)
+            retained = workspace / "retained"
+            retained.mkdir()
+            extract_evidence(data, retained, source)
+            prior = json.loads(
+                (retained / name / "qualification-environment.json").read_text()
+            )
+            if (
+                prior.get("schema") != 1
+                or prior.get("available") is not True
+                or prior.get("runner") != runner_identity()
+            ):
+                raise ValueError("Previous runner identity is not equivalent")
+            dev, clean = workspace / "dev", workspace / "clean"
+            output = workspace / "setup"
+            output.mkdir()
+            checks = _checks(
+                root,
+                step,
+                output,
+                layers,
+                dev,
+                clean,
+                selection.strategy,
+                workspace / "runtime-cache",
+            )
+            validated = validate_primary_receipt(
+                retained,
+                name,
+                source,
+                branch,
+                {check.name: check.layer for check in checks},
+                expected_plan=_check_plan(checks),
+            )
+            setup = [
+                check
+                for check in checks
+                if check.layer == "setup" and check.name != "runtime_health"
+            ]
+            observed = CheckRunner(
+                selection.strategy, output / "logs", dict(os.environ)
+            ).run(setup)
+            if not observed or any(
+                result.status != "passed" for result in observed.values()
+            ):
+                raise ValueError("Current environment setup failed")
+            environment = capture(_python(dev), _python(clean))
+            if environment != prior:
+                raise ValueError("Installed environments are not equivalent")
+            prepare(step, output)
+            if (
+                json.loads((output / "runtime.json").read_text())
+                != validated["runtime"]
+            ):
+                raise ValueError("Current native runtime differs")
+            if not _source_clean(root, source):
+                raise ValueError("Source changed during reuse validation")
+            for target in (build / name, build / "summary.json"):
+                if target.exists():
+                    raise ValueError("Unexpected pre-existing qualification evidence")
+            copied.append(build / name)
+            shutil.copytree(retained / name, build / name)
+            copied.append(build / "summary.json")
+            shutil.copyfile(retained / "summary.json", build / "summary.json")
+            receipt = {
+                **provenance,
+                "validated": validated,
+                "environment": environment,
+                "setup_checks": {key: asdict(value) for key, value in observed.items()},
+                "test_executions": 0,
+                "validation_seconds": time.monotonic() - started,
+            }
+            copied.append(build / "qualification-reuse.json")
+            _write_json(build / "qualification-reuse.json", receipt)
+        summary = json.loads((build / "summary.json").read_text(encoding="utf-8"))
+        _job_summary(summary, reuse=receipt)
+        return True
+    except (
+        OSError,
+        KeyError,
+        TypeError,
+        ValueError,
+        RuntimeError,
+        ET.ParseError,
+        zipfile.BadZipFile,
+        subprocess.SubprocessError,
+    ) as error:
+        for path in reversed(copied):
+            if path.is_dir():
+                shutil.rmtree(path)
+            else:
+                path.unlink(missing_ok=True)
+        print(f"Qualification reuse declined: {type(error).__name__}: {error}")
+        return False
+
+
+def _reuse_permanent(
+    root: Path, selection: RunSelection, source: str, branch: str
+) -> bool:
+    """Adopt a fresh, trusted Ready result only for an ordinary DEV squash."""
+    candidate = os.environ.get("FORGE_ADOPTION_CANDIDATE")
+    if not candidate:
+        return False
+    started = time.monotonic()
+    build = root / "build"
+    copied: list[Path] = []
+    try:
+        if (
+            os.environ.get("GITHUB_ACTIONS") != "true"
+            or os.environ.get("GITHUB_EVENT_NAME") != "workflow_dispatch"
+            or os.environ.get("GITHUB_REF_NAME") != "dev"
+            or os.environ.get("GITHUB_SHA") != source
+            or os.environ.get("GITHUB_RUN_ATTEMPT") != "1"
+            or branch != "dev"
+            or selection.mode != "qualification"
+            or selection.scope != "active-step"
+            or selection.strategy_source != "ci.yml"
+            or selection.automatic_draft
+            or selection.model_collections
+            or len(selection.steps) != 1
+            or not _source_clean(root, source)
+        ):
+            raise ValueError("Not exact ordinary DEV qualification")
+        name, layers = next(iter(selection.steps.items()))
+        step = step_path(root, name)
+        if (
+            step != root
+            or not (root / "modules/build").is_dir()
+            or set(layers) != set(LAYERS)
+            or load_scope(step) is None
+            or revision_step(root, "HEAD^1") != name
+            or revision_step(root, "HEAD") != name
+        ):
+            raise ValueError("Not an ordinary complete modern primary inventory")
+        directory = Path(candidate).resolve()
+        if not directory.is_relative_to(Path(os.environ["RUNNER_TEMP"]).resolve()):
+            raise ValueError("Candidate is outside the runner temporary directory")
+        provenance = json.loads((directory / "provenance.json").read_text())
+        binding = provenance["binding"]
+        tree = subprocess.check_output(
+            ["git", "rev-parse", "HEAD^{tree}"], cwd=root, text=True
+        ).strip()
+        parent = subprocess.check_output(
+            ["git", "rev-parse", "HEAD^1"], cwd=root, text=True
+        ).strip()
+        run_id = int(os.environ["GITHUB_RUN_ID"])
+        if (
+            binding["accepted_sha"] != source
+            or binding["base_sha"] != parent
+            or binding["tree"] != tree
+            or binding["repository"] != os.environ["GITHUB_REPOSITORY"]
+            or provenance["current_run_id"] != run_id
+            or len({run_id, binding["run_id"], binding["policy_run_id"]}) != 3
+        ):
+            raise ValueError("Permanent candidate provenance differs")
+        binding_zip = directory / "binding.zip"
+        archive = directory / "artifact.zip"
+        if not 0 < binding_zip.stat().st_size <= 64 * 1024:
+            raise ValueError("Invalid trusted binding size")
+        if not 0 < archive.stat().st_size <= MAX_BYTES:
+            raise ValueError("Invalid candidate archive size")
+        proof_bytes = binding_zip.read_bytes()
+        if (
+            len(proof_bytes) != provenance["binding_size_in_bytes"]
+            or "sha256:" + hashlib.sha256(proof_bytes).hexdigest()
+            != provenance["binding_digest"]
+        ):
+            raise ValueError("Trusted binding digest differs")
+        with zipfile.ZipFile(binding_zip) as bundle:
+            members = bundle.infolist()
+            if (
+                len(members) != 1
+                or members[0].filename != "forge-adoption.json"
+                or not 0 < members[0].file_size <= 64 * 1024
+                or json.loads(bundle.read(members[0])) != binding
+            ):
+                raise ValueError("Trusted binding bytes differ")
+        data = archive.read_bytes()
+        if (
+            len(data) != binding["size_in_bytes"]
+            or "sha256:" + hashlib.sha256(data).hexdigest() != binding["digest"]
+        ):
+            raise ValueError("Candidate archive digest differs")
+        # Refuse a different hosted image/kernel before paying for environment
+        # installation. The complete original archive and actual installed
+        # environments are still validated after setup on the positive path.
+        with zipfile.ZipFile(archive) as bundle:
+            members = [
+                item
+                for item in bundle.infolist()
+                if item.filename == f"{name}/qualification-environment.json"
+            ]
+            if len(members) != 1 or not 0 < members[0].file_size <= 1024 * 1024:
+                raise ValueError("Missing or oversized prior environment")
+            prior = json.loads(bundle.read(members[0]))
+        if (
+            prior.get("available") is not True
+            or prior.get("schema") != 1
+            or prior["runner"]["GITHUB_WORKFLOW_SHA"] != binding["source_sha"]
+            or {**prior["runner"], "GITHUB_WORKFLOW_SHA": source} != runner_identity()
+        ):
+            raise ValueError("Previous runner identity is not equivalent")
+        with tempfile.TemporaryDirectory(prefix="forge-validate-adoption-") as work:
+            workspace = Path(work)
+            retained = workspace / "retained"
+            retained.mkdir()
+            dev, clean = workspace / "dev", workspace / "clean"
+            output = workspace / "setup"
+            output.mkdir()
+            checks = _checks(
+                root,
+                step,
+                output,
+                layers,
+                dev,
+                clean,
+                selection.strategy,
+                workspace / "runtime-cache",
+            )
+            setup = [
+                check
+                for check in checks
+                if check.layer == "setup" and check.name != "runtime_health"
+            ]
+            observed = CheckRunner(
+                selection.strategy, output / "logs", dict(os.environ)
+            ).run(setup)
+            if not observed or any(
+                result.status != "passed" for result in observed.values()
+            ):
+                raise ValueError("Current environment setup failed")
+            environment = capture(_python(dev), _python(clean))
+            prepare(step, output)
+            runtime = json.loads((output / "runtime.json").read_text())
+            validated = validate_adoption_receipt(
+                retained,
+                data,
+                name,
+                binding=binding,
+                tested_commit=provenance["tested_commit"],
+                accepted_commit=provenance["accepted_commit"],
+                expected_checks={check.name: check.layer for check in checks},
+                expected_plan=_check_plan(checks),
+                expected_strategy=selection.strategy,
+                current_environment=environment,
+                current_runtime=runtime,
+            )
+            if not _source_clean(root, source):
+                raise ValueError("Source changed during adoption validation")
+            manifest = json.loads((retained / name / "manifest.json").read_text())
+            verification = json.loads(
+                (retained / name / "tests/verification.json").read_text()
+            )
+            receipt = {
+                "schema": 1,
+                "kind": "qualification-adoption",
+                "binding": binding,
+                "validation": validated,
+                "validation_run_id": run_id,
+                "binding_artifact_id": provenance["binding_artifact_id"],
+                "binding_digest": provenance["binding_digest"],
+                "manifest_digest": qualification_document_digest(manifest),
+                "verification_digest": qualification_document_digest(verification),
+                "environment": environment,
+                "setup_checks": {key: asdict(value) for key, value in observed.items()},
+                "test_executions": 0,
+                "validation_seconds": time.monotonic() - started,
+            }
+            identity = adopted_qualification(manifest, verification, receipt)
+            if identity["source_sha"] != source:
+                raise ValueError("Adoption receipt does not identify current source")
+            for target in (build / name, build / "summary.json"):
+                if target.exists():
+                    raise ValueError("Unexpected pre-existing qualification evidence")
+            copied.append(build / name)
+            shutil.copytree(retained / name, build / name)
+            copied.append(build / "summary.json")
+            shutil.copyfile(retained / "summary.json", build / "summary.json")
+            _write_json(build / name / "adoption.json", receipt)
+        summary = json.loads((build / "summary.json").read_text(encoding="utf-8"))
+        print(
+            f"Adopted qualification for {source} from execution {binding['source_sha']}."
+        )
+        _job_summary(
+            summary,
+            reuse={
+                **receipt,
+                "run_id": binding["run_id"],
+                "accepted_source_sha": source,
+                "execution_source_sha": binding["source_sha"],
+            },
+        )
+        return True
+    except (
+        OSError,
+        KeyError,
+        TypeError,
+        ValueError,
+        RuntimeError,
+        ET.ParseError,
+        zipfile.BadZipFile,
+        subprocess.SubprocessError,
+    ) as error:
+        for path in reversed(copied):
+            if path.is_dir():
+                shutil.rmtree(path)
+            else:
+                path.unlink(missing_ok=True)
+        print(
+            f"Permanent qualification reuse declined: {type(error).__name__}: {error}"
+        )
+        return False
+
+
 def _checks(
     root: Path,
     step: Path,
@@ -328,9 +765,17 @@ def _checks(
     runtime_cache: Path,
     *,
     complete_docs: bool = True,
+    fast_source: bool = False,
+    aggregate_tooling: bool = True,
 ) -> list[Check]:
     host = sys.executable
-    python = _python(dev)
+    ordered = step == root and (root / "modules/build").is_dir()
+    if ordered:
+        validate_layer_order(layers)
+    if fast_source and set(layers) & {"integration", "backend"}:
+        raise ValueError("Source feedback cannot run integration or native tests")
+    python = host if fast_source else _python(dev)
+    dev_needs = () if fast_source else ("dev_install",)
     tests = output / "tests"
     checks: list[Check] = []
     stop = ("-x",) if strategy == "fail-fast" else ()
@@ -380,7 +825,7 @@ def _checks(
                     ("api_preflight",),
                 )
             )
-    overlap_clean = "integration" in layers and strategy == "continue-on-error"
+    overlap_clean = "integration" in layers
     clean_env = Check(
         "clean_env", "setup", (host, "-m", "venv", str(clean)), overlap=overlap_clean
     )
@@ -391,7 +836,9 @@ def _checks(
         ("clean_env", "dev_install"),
         overlap=overlap_clean,
     )
-    if set(layers) & {"static", "unit", "integration", "backend"}:
+    if fast_source:
+        checks.append(Check("versions", "setup", (python, "-m", "pip", "freeze")))
+    elif set(layers) & {"static", "unit", "integration", "backend"}:
         checks.append(Check("dev_env", "setup", (host, "-m", "venv", str(dev))))
         if overlap_clean:
             checks.append(clean_env)
@@ -440,7 +887,7 @@ def _checks(
                         str(step / "src"),
                         *map(str, _tool_sources(root)),
                     ),
-                    ("dev_install",),
+                    dev_needs,
                 ),
                 Check(
                     "architecture",
@@ -454,6 +901,10 @@ def _checks(
                         f"--junitxml={tests / 'static.xml'}",
                     ),
                 ),
+            ]
+        )
+        if aggregate_tooling:
+            checks.append(
                 Check(
                     "tooling_tests",
                     "static",
@@ -462,13 +913,15 @@ def _checks(
                         "-m",
                         "pytest",
                         *stop,
-                        *map(str, _tool_tests(root)),
+                        *(str(package / "tests") for package in _tool_packages(root)),
                         f"--ignore={_api_test_path(root)}",
                         f"--junitxml={tests / 'tooling.xml'}",
                     ),
-                ),
-            ]
-        )
+                    # Use the existing background worker for independent source
+                    # tests; runtime_health still requires tooling success.
+                    overlap=(step == root and (root / "modules/build").is_dir()),
+                )
+            )
         checks.extend(_api_checks(root, step, tests, stop))
     if "static" in layers and (step / "composition.yml").is_file():
         checks.append(
@@ -502,7 +955,7 @@ def _checks(
                     f"--cov-report=xml:{tests / 'coverage.xml'}",
                     f"--junitxml={tests / 'unit.xml'}",
                 ),
-                ("dev_install",),
+                dev_needs,
             )
         )
     if "static" in layers and layered(step):
@@ -520,8 +973,6 @@ def _checks(
             )
         )
     if "integration" in layers:
-        if not overlap_clean:
-            checks.extend([clean_env, clean_install])
         checks.append(
             Check(
                 "integration",
@@ -671,32 +1122,75 @@ def _checks(
                     ("api_generate",),
                 )
             )
-    return checks
+    return _ordered_checks(checks, layers) if ordered else checks
 
 
-def _tool_packages(root: Path) -> tuple[Path, ...]:
-    """Resolve the current owners; retain the explicit legacy checkout layout."""
+def _ordered_checks(checks: list[Check], layers: list[str]) -> list[Check]:
+    """Apply layer priority without moving setup or final evidence past consumers."""
+    final_names = {"api_generate", "api_validate"}
+    setup = [
+        check
+        for check in checks
+        if check.layer == "setup" and check.name != "runtime_health"
+    ]
+    final = [check for check in checks if check.name in final_names]
+    plan: list[Check] = []
+    for layer in layers:
+        group = [
+            check
+            for check in checks
+            if check.name not in final_names
+            and (
+                check.layer == layer
+                or (layer == "backend" and check.name == "runtime_health")
+            )
+        ]
+        if setup and layer != "docs":
+            # Keep inexpensive lint/format before installation when static leads.
+            if layer == "static":
+                early = [c for c in group if c.name in {"lint", "format"}]
+                plan.extend(early)
+                group = [c for c in group if c not in early]
+            plan.extend(setup)
+            setup = []
+        plan.extend(group)
+    return [*plan, *setup, *final]
+
+
+def _check_plan(checks: list[Check]) -> dict[str, dict[str, Any]]:
+    """Record the exact order, prerequisites and overlap policy."""
+    return {
+        check.name: {
+            "layer": check.layer,
+            "needs": list(check.needs),
+            "overlap": check.overlap,
+        }
+        for check in checks
+    }
+
+
+def _tool_packages(
+    root: Path, *, include_publication: bool = False
+) -> tuple[Path, ...]:
+    """Resolve qualification owners; retain legacy and full static audit scope."""
     if not (root / "modules/build").is_dir():
         return (root / "tools",)
-    return tuple(
-        root / "modules" / name
-        for name in (
-            "common",
-            "verification",
-            "documentation",
-            "build",
-            "archive",
-            "pages",
-        )
-    )
+    names: tuple[str, ...] = ("common", "verification", "documentation", "build")
+    if include_publication:
+        names += ("archive", "pages")
+    return tuple(root / "modules" / name for name in names)
 
 
 def _tool_sources(root: Path) -> tuple[Path, ...]:
-    return tuple(package / "src" for package in _tool_packages(root))
+    return tuple(
+        package / "src" for package in _tool_packages(root, include_publication=True)
+    )
 
 
 def _tool_tests(root: Path) -> tuple[Path, ...]:
-    return tuple(package / "tests" for package in _tool_packages(root))
+    return tuple(
+        package / "tests" for package in _tool_packages(root, include_publication=True)
+    )
 
 
 def _api_test_path(root: Path) -> Path:
@@ -813,15 +1307,38 @@ def _write_json(path: Path, value: dict[str, Any]) -> None:
     path.write_text(json.dumps(value, indent=2) + "\n", encoding="utf-8")
 
 
-def _job_summary(summary: dict[str, Any]) -> None:
-    lines = [
-        f"## Forge {summary['mode']}: {summary['result']}",
-        f"Strategy: {summary['run_strategy']} ({summary['strategy_source']})",
-        f"Duration: {summary['duration_seconds']:.1f} seconds",
-        "",
-        "| Step | Static | Unit | Integration | Docs | Backend | Result |",
-        "| --- | --- | --- | --- | --- | --- | --- |",
-    ]
+def _job_summary(
+    summary: dict[str, Any], *, reuse: dict[str, Any] | None = None
+) -> None:
+    lines = [f"## Forge {summary['mode']}: {summary['result']}"]
+    if reuse is not None:
+        if "accepted_source_sha" in reuse:
+            lines.extend(
+                [
+                    f"Adopted qualification from run {reuse['run_id']}.",
+                    f"Original execution: {reuse['execution_source_sha']}",
+                    f"Accepted source: {reuse['accepted_source_sha']}",
+                ]
+            )
+        else:
+            lines.append(f"Reused exact qualification from run {reuse['run_id']}.")
+        lines.extend(
+            [
+                f"Validation duration: {reuse['validation_seconds']:.1f} seconds",
+                "No tests re-executed. The results and check timings below "
+                "describe the original execution.",
+            ]
+        )
+    duration_label = "Original execution duration" if reuse is not None else "Duration"
+    lines.extend(
+        [
+            f"Strategy: {summary['run_strategy']} ({summary['strategy_source']})",
+            f"{duration_label}: {summary['duration_seconds']:.1f} seconds",
+            "",
+            "| Step | Static | Unit | Integration | Docs | Backend | Result |",
+            "| --- | --- | --- | --- | --- | --- | --- |",
+        ]
+    )
     for step in summary["steps"]:
         values = [
             step["step"],
@@ -851,12 +1368,7 @@ def _job_summary(summary: dict[str, Any]) -> None:
             for name, result in checks.items():
                 spec = step.get("check_plan", {}).get(name, {})
                 needs = ", ".join(spec.get("needs", [])) or "—"
-                execution = (
-                    "Overlap eligible"
-                    if spec.get("overlap")
-                    and summary["run_strategy"] == "continue-on-error"
-                    else "Foreground"
-                )
+                execution = "Overlap eligible" if spec.get("overlap") else "Foreground"
                 lines.append(
                     f"| {name} | {spec.get('layer', '—')} | {result['status']} | "
                     f"{result['duration_seconds']:.1f} | {needs} | {execution} |"
@@ -865,6 +1377,17 @@ def _job_summary(summary: dict[str, Any]) -> None:
             lines.append(
                 f"Requested: {plan['requested']}; effective: {plan['effective']}; "
                 f"risk: {plan['escalation'] or plan['reason']}"
+            )
+        if step.get("source_feedback"):
+            lines.append("Source feedback uses the prepared tooling interpreter.")
+        if step.get("aggregate_tooling") is False:
+            lines.append(
+                "Aggregate tooling deferred; affected modules run independently."
+            )
+        if execution := step.get("native_execution_plan"):
+            lines.append(
+                f"Native execution plan: {execution['workers']} workers; "
+                f"{execution['reason']}"
             )
         if batch := step.get("native_batch"):
             lines.extend(
@@ -877,7 +1400,7 @@ def _job_summary(summary: dict[str, Any]) -> None:
                 ]
             )
     text = "\n".join(lines) + "\n"
-    print(text)
+    print(text, end="", flush=True)
     if path := os.environ.get("GITHUB_STEP_SUMMARY"):
         with Path(path).open("a", encoding="utf-8") as stream:
             stream.write(text)

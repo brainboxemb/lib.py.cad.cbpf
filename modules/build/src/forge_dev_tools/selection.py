@@ -8,7 +8,7 @@ from pathlib import Path
 
 import yaml
 
-from forge_dev_tools.layout import discover_steps
+from forge_dev_tools.layout import active_step_name, discover_steps
 
 STRATEGIES = ("fail-fast", "continue-on-error")
 LAYERS = ("static", "unit", "integration", "docs", "backend")
@@ -26,6 +26,7 @@ class RunSelection:
     model_collections: tuple[str, ...] = ()
     risk_reason: str = ""
     targeted_feedback: bool = False
+    automatic_draft: bool = False
 
 
 def select(
@@ -63,8 +64,11 @@ def select(
     discovered = set(discover_steps(root))
     if set(steps) != discovered:
         raise ValueError(f"Step owner mismatch: {set(steps) ^ discovered}")
+    ordered = (root / "modules/build").is_dir() and active_step_name(root) is not None
     for layers in steps.values():
         _validate(layers, LAYERS)
+        if ordered:
+            validate_layer_order(layers)
     active = config.get("active_step", max(steps))
     if not isinstance(active, str) or active not in steps:
         raise ValueError(f"Unknown active step: {active!r}")
@@ -72,14 +76,18 @@ def select(
     if "active_step" in config and "active_steps" in config:
         raise ValueError("Choose active_step or active_steps, not both")
     _validate(active_names, tuple(steps))
+    full_active = {name: steps[name] for name in active_names}
     selected_strategy = config.get("run_strategy", "continue-on-error")
     _validate_strategy(selected_strategy)
     source = "ci.yml"
     models: tuple[str, ...] = ()
     risk_reason = ""
     override = root / "build.yml"
+    # Permanent lanes carry historical issue requests, never draft overrides.
     if auto_focus and (
-        not override.exists() or _inherited_override(root, override, branch)
+        branch in {"main", "dev"}
+        or not override.exists()
+        or _inherited_override(root, override, branch)
     ):
         steps = {
             name: [
@@ -147,6 +155,28 @@ def select(
             name: selected_layers if selected_layers is not None else steps[name]
             for name in names
         }
+    if ordered:
+        for layers in steps.values():
+            validate_layer_order(layers)
+    # A complete automatic draft on the modern root is the same execution
+    # scope as ready qualification, not an exploratory subset. This does
+    # not permit merging a draft or publishing a PR's evidence.
+    if (
+        auto_focus
+        and active_step_name(root) is not None
+        and len(full_active) == 1
+        and not models
+        and steps.keys() == full_active.keys()
+        and all(
+            set(layers) == set(LAYERS) == set(steps[name])
+            and (not ordered or layers == steps[name])
+            for name, layers in full_active.items()
+        )
+    ):
+        steps = full_active
+        focus = False
+        active_step = True
+        targeted_feedback = False
     if (focus or explicit) and source == "ci.yml":
         selected_strategy = "fail-fast"
         source = "focused default"
@@ -179,7 +209,14 @@ def select(
         models,
         risk_reason,
         targeted_feedback and bool(models),
+        auto_focus,
     )
+
+
+def validate_layer_order(layers: list[str]) -> None:
+    """Reject native execution before any selected source layer."""
+    if "backend" in layers and layers[-1] != "backend":
+        raise ValueError("backend must follow all selected source layers")
 
 
 def _inherited_override(root: Path, override: Path, branch: str) -> bool:

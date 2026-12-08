@@ -1,0 +1,24 @@
+{
+  "id": "components.show-assembled",
+  "name": "show_assembled",
+  "form": "method",
+  "receiver": "assembly",
+  "summary": "Display the physical assembled positions again.",
+  "parameters": [],
+  "returns": "Assembly",
+  "description": "Select assembled presentation without removing named view definitions.",
+  "return_description": "The same final Assembly handle.",
+  "usage": [
+    {
+      "description": "On an assembly with named exploded views, select the assembled presentation without deleting those views.",
+      "code": "model = assembly.show_assembled()\n"
+    }
+  ],
+  "examples": [
+    {
+      "name": "Three linked cubes with automatic and manual views",
+      "file": "examples/exploded_views/model.py",
+      "expected_file": "examples/exploded_views/expected-ir.yml"
+    }
+  ]
+}

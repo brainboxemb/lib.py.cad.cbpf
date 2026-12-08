@@ -15,7 +15,7 @@ activate it for your shell). Docker and the pinned runtime in
 Install the existing product and tooling distributions in one command:
 
 ```sh
-python -m pip install -e . ./modules/common ./modules/verification ./modules/documentation ./modules/build ./modules/archive ./modules/pages
+python -m pip install -e . ./modules/common ./modules/verification ./modules/documentation ./modules/build
 ```
 
 This is the existing package closure from [modules](../../../modules/README.md)
@@ -61,7 +61,115 @@ Expect passing cases for the literal intent and rejection matrix.
 For a regression, observe the failure before repair and the same test
 passing afterward. Do not change the expected result to make CI green.
 
+### PR integration lifecycle
+
+Ordinary changes integrate through an issue branch into DEV. Stable
+promotion (DEV → MAIN) and synchronization (MAIN → DEV) use the same
+draft/ready acceptance stages. A functional milestone is independent of
+PR integration; only an intentional active-step change requests archive
+acceptance, as specified by Change 0319.
+
+| Stage | Checks and outcome |
+| --- | --- |
+| Draft opened or updated | Ordinary Markdown-only changes skip software qualification. Software changes receive light `static`, `unit`, `docs` feedback by default, without native CAD. Affected infrastructure modules and reverse dependencies are checked independently. |
+| Draft with explicit request | A valid temporary-branch `build.yml` selects additional or targeted checks; an explicit all-layer request deliberately runs every primary model. Permanent MAIN/DEV source lanes ignore old issue requests and use light feedback. |
+| Ready for review | Classify the complete proposed change, not only the latest commit. Markdown-only changes need the successful classification job; software changes require the complete active qualification configured in `ci.yml`. |
+| Merge | Use the owner-authorized repository policy. The required `qualify-read-only` job must succeed for the current PR head/base and tested merge tree. Wait for the current Ready acceptance result; an ordinary draft pass is exploratory, not acceptance. |
+| Permanent MAIN/DEV integration | The trusted merge command dispatches qualification for software changes (permanent pushes also qualify). The same active scope is required; eligible ordinary DEV integrations may validate and adopt the original Ready evidence after the trusted policy rollout. Otherwise execute a fresh qualification. Ordinary integration publishes under `current/`; only an intentional milestone transition can request historical acceptance. Markdown-only integration skips software qualification. |
+
+```text
+Draft --> light feedback / explicit request
+                 |
+                 v
+Ready --> classify complete PR --> exact acceptance
+                                  |           |
+                             reuse valid   execute checks
+                                  |           |
+                                  +-----+-----+
+                                        |
+                                 owner /merge
+                                        |
+                             permanent qualification
+                                        |
+                             publish current evidence
+                             or accept new milestone
+```
+
+The required check is owned by `ci.yml / qualify-read-only`. Independent
+module, Pages and Extended results retain their own purposes; Pages and
+Extended are not merge prerequisites. Independent module results must
+still be reviewed for the affected scope. See the [merge policy](development-policy.md#merge-policy--maintainer-directed-2026-12-05)
+for authorization, freshness and required checks.
+
+**Evidence reuse.** On an unchanged draft-to-ready transition, existing
+complete trusted qualification may be reused after verifying the exact
+PR/head/base, tested source/tree, prior run and artifact digest, full
+check/inventory coverage, current installed environment and native runtime.
+A missing, incomplete, failed or mismatched candidate falls back to actual
+qualification. A light or targeted pass is not full acceptance evidence.
+An administrative status change alone does not require rerunning identical
+qualified tests. The receipt records the original run and current validation.
+**Permanent evidence adoption (I004, Change 0323).** The initial supported
+route is a fresh, complete Ready execution followed by an ordinary
+same-repository issue-to-DEV squash with unchanged active milestone.
+The trusted default-branch merge policy retains an optional binding
+from the actual primary run and artifact to the verified accepted commit.
+The existing permanent dispatch passes that binding to the existing runner.
+A successful adoption revalidates exact Git tree and parent identity,
+original artifact contents and full check plan, actual installed interpreter
+environments and native runtime. Only the specifically proven workflow SHA
+transition is allowed; changed kernel, packages or runtime require a fresh
+qualification. The current published step includes adoption.json; original
+observations retain their execution SHA and bytes. Readers distinguish
+adopted applicability from actual execution and stale evidence. No snapshot
+acceptance, promotion, direct push, resolved merge or chained reuse is
+eligible in this first scope. Failure to obtain or validate the binding
+falls back to fresh qualification; no new workflow or weaker gate.
+
+Deployment requires the reviewed MAIN policy and current Pages renderer
+to support this contract. A DEV-only implementation must not be reported
+as live adoption. Original summary and all original step files are retained
+in the qualification artifact; durable current publication preserves the
+original step files plus the explicit adoption receipt.
+
+### Qualification order
+
+On the active root, the layer list in ci.yml is both the default
+selection and the priority of independent checks. A valid branch-owned
+build.yml or explicit focused request can select and prioritize a
+different subset. Ready and permanent qualification use ci.yml. For example:
+
+```yaml
+steps:
+  step0128: [static, unit, docs, integration, backend]
+```
+
+The runner places required setup before its consumers. When static
+leads, lint and format run before installation. Source documentation
+generation and API contract tests run at the docs priority, before native
+runtime preparation. Observed documentation generation and validation
+remain after the selected evidence producers. Backend must follow all
+other selected layers; a backend-only exploratory request is valid.
+Independent checks may overlap, so priority is not a completion-order
+guarantee. A full automatic draft can serve Ready only when its ordered
+selection matches the complete configured acceptance plan. The recorded
+check_plan and job summary show the resolved check order and prerequisites.
+Historic snapshot execution is unchanged.
+
 ### Cheap layer checks
+
+An ordinary draft PR needs no branch-local `build.yml`. A temporary branch
+may explicitly request additional layers; inherited requests are ignored
+only when proven to be unchanged from the base. Invalid or unproven
+temporary-branch requests fail closed. Ready acceptance uses `ci.yml`,
+not the exploratory override. Full batch native runs use the existing
+parallel workers regardless of failure strategy.
+Independent clean-environment setup, installation and modern tooling checks
+also overlap under either strategy. Fail-fast stops dispatching after an
+observed failure; already dispatched independent commands finish and retain
+their actual results. Continue-on-error runs independent checks and blocks
+unmet dependencies. Native execution still waits for the required source
+checks to pass.
 
 ```sh
 python -m forge_dev_tools --layer static --layer unit --run-strategy fail-fast

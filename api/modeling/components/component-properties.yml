@@ -1,0 +1,45 @@
+{
+  "id": "components.component-properties",
+  "name": "ComponentProperties",
+  "form": "constructor",
+  "summary": "Group reusable component authoring properties.",
+  "description": "Immutable complete profile. Declare properties = ComponentProperties() on a decorated model class to opt in. Factory with_properties(profile) replaces all fields; with_material, with_appearance and with_compensation each replace one. Material and appearance retain existing presentation semantics; compensation only affects dimensions explicitly adjusted by the author. No implicit child inheritance or new native parameter.",
+  "parameters": [
+    {
+      "name": "material",
+      "type": "MaterialIR | None",
+      "kind": "keyword-only",
+      "default": null,
+      "description": "Default physical material, or None."
+    },
+    {
+      "name": "appearance",
+      "type": "str | None",
+      "kind": "keyword-only",
+      "default": null,
+      "description": "Opaque RGB or Red/Blue, or None."
+    },
+    {
+      "name": "compensation",
+      "type": "Compensation | None",
+      "kind": "keyword-only",
+      "default": null,
+      "description": "Per-side policy; None means no correction."
+    }
+  ],
+  "returns": "ComponentProperties",
+  "return_description": "Immutable complete component profile.",
+  "usage": [
+    {
+      "description": "Create a printed variant without changing its original factory.",
+      "code": "from cbpf import Compensation, ComponentProperties, Material\n\nPRINT = ComponentProperties(\n    material=Material(\"PETG\", density_g_cm3=1.27),\n    appearance=\"#404040\",\n    compensation=Compensation(fixed=0.1),\n)\n# PrintedPin = Pin.with_properties(PRINT)\n"
+    }
+  ],
+  "examples": [
+    {
+      "name": "Component profile and explicit compensated width",
+      "file": "examples/component_properties/model.py",
+      "expected_file": "examples/component_properties/expected-ir.yml"
+    }
+  ]
+}
