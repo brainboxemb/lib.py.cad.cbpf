@@ -41,3 +41,7 @@ physical suppression, engine upgrade or sheet manufacturing scope.
 
 ## Status
 Candidate planning. No implementation or native qualification claimed.
+
+## Implementation checkpoint
+
+Ported the public position example with a Rear row and independent native saved-row verification. Candidate only until CI passes. Synchronized disjoint I004 review addition from DEV.

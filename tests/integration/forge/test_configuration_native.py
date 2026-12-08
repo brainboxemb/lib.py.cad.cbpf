@@ -458,3 +458,83 @@ def _verify_optional_cut(backend, query, identity, size, suppressed):
     assert feature["suppressed"] is suppressed
     assert feature["error"] is None
     return body
+
+
+@pytest.mark.verifies("VER-CONFIG-PUBLIC-POSITION", id="TEST-CONFIG-PUBLIC-POSITION")
+def test_display_plate_configuration(
+    native_case, forge_session, native_query, snapshot_examples
+):
+    """Switch one plate's position in a saved assembly; the screen stays fixed."""
+    output, command = native_case("configuration_position")
+    folder = snapshot_examples / "configuration_position"
+    with forge_session(output, command) as (forge, backend):
+        model = forge.load_file_model(folder / "model.py")
+        assert model.to_dict() == json.loads((folder / "expected-ir.yml").read_text())
+        result = forge.execute(model)
+        parts = [part for part in result.created_components if part.name != "Display"]
+        assert {part.name for part in parts} == {"Screen", "Plate"}
+        identities = {part.occurrence for part in parts}
+        _verify_display_position(forge, 8, 0)
+        forge.save(output / "model.sc")
+    observed = {}
+    with forge_session(output, command, "reopen-session.json") as (fresh, backend):
+        native_query(backend, "doc.open", {"path": str(output / "model.sc")})
+        table = native_query(backend, "config.table", {})
+        assert table["active"] == "Front"
+        assert [row["name"] for row in table["rows"]] == [
+            "Front",
+            "Rear",
+            "Below",
+            "Service",
+        ]
+        for row, y, z in (
+            ("Front", 8, 0),
+            ("Rear", -8, 0),
+            ("Below", 0, -55),
+            ("Service", 25, 0),
+            ("Front", 8, 0),
+        ):
+            state = native_query(backend, "config.activate", {"row": row})
+            assert state["errors"] == [] and state["matches"]
+            assert state["active"] == row
+            tree = native_query(backend, "component.list", {})
+            assert {
+                occurrence["id"]
+                for node in tree["components"]
+                if node["name"] in {"Screen", "Plate"}
+                for occurrence in node["occurrences"]
+            } == identities
+            bodies = _verify_display_position(fresh, y, z)
+            observed[row] = [asdict(body) for body in bodies]
+            fresh.screenshot(output / f"preview-{row.lower()}.png")
+        fresh.screenshot(output / "preview.png")
+        fresh.save(output / "restored.sc")
+    (output / "ir.json").write_text(json.dumps(model.to_dict(), indent=2))
+    (output / "execution.json").write_text(
+        json.dumps({**asdict(result), "status": "passed"}, indent=2)
+    )
+    (output / "verification.json").write_text(
+        json.dumps(
+            {
+                "result": "passed",
+                "execution_id": result.execution_id,
+                "rows": observed,
+            },
+            indent=2,
+        )
+    )
+
+
+def _verify_display_position(forge, y, z):
+    screen, plate = sorted(
+        forge.measure(), key=lambda body: body.volume_mm3, reverse=True
+    )
+    for body, minimum, maximum, volume in (
+        (screen, (-40, -5, -25), (40, 5, 25), 40000),
+        (plate, (-40, y - 1, z - 25), (40, y + 1, z + 25), 8000),
+    ):
+        assert body.closed
+        assert body.minimum == pytest.approx(minimum, abs=0.001, rel=0)
+        assert body.maximum == pytest.approx(maximum, abs=0.001, rel=0)
+        assert body.volume_mm3 == pytest.approx(volume, abs=0.001, rel=0)
+    return screen, plate
