@@ -1,0 +1,12 @@
+# Change 0298 — Check the maintained API inventory before native qualification
+
+Refs #374 (T10), #622, #604 / Change 0297. Bounded follow-up to the modeling owner's documented handoff. S123 run 47923618503 executed all 525 native cases successfully and then failed the literal ordered operation-ID assertion in tests/integration/test_docs.py (three new IDs absent). Active source contract validation already loads the sorted operations before CAD. The same independent expected list should guard both phases.
+
+## Work plan
+1. Move the literal ordered IDs, unchanged, to a simple line-oriented fixture under tests/integration/fixtures. Retain the generated modeling.json assertion using that fixture. Do not derive the expected values from the generator being tested.
+2. Within the existing active-root source API contract test, compare load_contract output with the same fixture before Griffe/binding validation. Keep historical scopes unchanged. No extra job, check, report format, helper framework or CAD execution.
+3. Prove a wrong expected inventory fails at the existing active_api_contract gate and prevents native geometry; restore the correct fixture and verify the source-only candidate. Keep every generated-document, native evidence, and support assertion unchanged. Full exact-head qualification of the combined next modeling milestone remains required.
+4. This modifies product test files. Do not merge directly onto frozen S123, change step.txt, or alter accepted evidence. Coordinate integration with the next compatible modeling step. The 120-second normal fresh qualification budget remains #622; this prevents avoidable late failures rather than claiming a faster passing native suite.
+
+## Evidence
+S123 accepted permanent 47926198546, snapshot 2d4c1da4. CI-only #641 integrated f87b889c after qualification of identical product test inventory in 48005299512. Change 0298 is an independent candidate, not an accepted S123 test modification.
