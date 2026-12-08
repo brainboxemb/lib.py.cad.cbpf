@@ -1,7 +1,5 @@
 schema: 1
-branch: issue/707-infra0007-model-selection
+branch: issue/693-step0129-assembly-configurations
 steps: [step0129]
-layers: [static, unit, docs, integration, backend]
+layers: [static, unit, integration, docs, backend]
 run_strategy: continue-on-error
-model_collections: [configurations]
-risk_reason: Repeat the explicit S129 configuration feedback on the same primary inventory after removing unused active-root dependency inference.
