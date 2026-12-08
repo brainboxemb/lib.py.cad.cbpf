@@ -7,6 +7,15 @@ from cbpf.shared.diagnostics import ForgeError
 from cbpf.shared.geometry.plane import ConstructionPlane
 
 
+def plane_intent(plane: ConstructionPlane) -> ConstructionPlaneIR:
+    """Keep only typed neutral coordinates and ordered rotations."""
+    origin: ScalarXYZ = (0, 0, 0)
+    for move in plane.moves:
+        origin = add_xyz(origin, _xyz(move))
+    rotations = tuple(_xyz(angles) for angles in plane.rotations)
+    return ConstructionPlaneIR(plane.base, origin, rotations)
+
+
 def _scalar(value: object) -> ScalarValue:
     if isinstance(value, (int, float, Expression)):
         return dimension_value(value)
@@ -20,12 +29,3 @@ def _scalar(value: object) -> ScalarValue:
 def _xyz(values: tuple[object, object, object]) -> ScalarXYZ:
     x, y, z = values
     return scalar_coordinates(_scalar(x), _scalar(y), _scalar(z))
-
-
-def plane_intent(plane: ConstructionPlane) -> ConstructionPlaneIR:
-    """Keep only typed neutral coordinates and ordered rotations."""
-    origin: ScalarXYZ = (0, 0, 0)
-    for move in plane.moves:
-        origin = add_xyz(origin, _xyz(move))
-    rotations = tuple(_xyz(angles) for angles in plane.rotations)
-    return ConstructionPlaneIR(plane.base, origin, rotations)
