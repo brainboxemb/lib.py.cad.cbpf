@@ -16,14 +16,19 @@ from pathlib import Path
 from typing import Any
 
 from forge_dev_tools.checks import Check, CheckResult, CheckRunner
+from forge_dev_tools.evidence import qualification_document_digest
 from forge_dev_tools.evidence_archive import MAX_BYTES, extract_evidence
 from forge_dev_tools.layout import (
     documentation_root,
     package_name,
+    revision_step,
     step_name,
     step_path,
 )
-from forge_dev_tools.migration_audit import validate_primary_receipt
+from forge_dev_tools.migration_audit import (
+    validate_adoption_receipt,
+    validate_primary_receipt,
+)
 from forge_dev_tools.model_collections import plan_models
 from forge_dev_tools.modeling_api import load_contract, specification_api_ids
 from forge_dev_tools.native_parallel import primary_worker_count
@@ -98,7 +103,9 @@ def run(root: Path, selection: RunSelection, source: str, branch: str) -> bool:
     build = root / "build"
     build.mkdir(exist_ok=True)
     (build / "qualification-reuse.json").unlink(missing_ok=True)
-    if _reuse_primary(root, selection, source, branch):
+    if _reuse_primary(root, selection, source, branch) or _reuse_permanent(
+        root, selection, source, branch
+    ):
         return True
     manifests = []
     stopped = False
@@ -523,6 +530,179 @@ def _reuse_primary(
             else:
                 path.unlink(missing_ok=True)
         print(f"Qualification reuse declined: {type(error).__name__}: {error}")
+        return False
+
+
+def _reuse_permanent(
+    root: Path, selection: RunSelection, source: str, branch: str
+) -> bool:
+    """Adopt a fresh, trusted Ready result only for an ordinary DEV squash."""
+    candidate = os.environ.get("FORGE_ADOPTION_CANDIDATE")
+    if not candidate:
+        return False
+    started = time.monotonic()
+    build = root / "build"
+    copied: list[Path] = []
+    try:
+        if (
+            os.environ.get("GITHUB_ACTIONS") != "true"
+            or os.environ.get("GITHUB_EVENT_NAME") != "workflow_dispatch"
+            or os.environ.get("GITHUB_REF_NAME") != "dev"
+            or os.environ.get("GITHUB_SHA") != source
+            or os.environ.get("GITHUB_RUN_ATTEMPT") != "1"
+            or branch != "dev"
+            or selection.mode != "qualification"
+            or selection.scope != "active-step"
+            or selection.strategy_source != "ci.yml"
+            or selection.automatic_draft
+            or selection.model_collections
+            or len(selection.steps) != 1
+            or not _source_clean(root, source)
+        ):
+            raise ValueError("Not exact ordinary DEV qualification")
+        name, layers = next(iter(selection.steps.items()))
+        step = step_path(root, name)
+        if (
+            step != root
+            or not (root / "modules/build").is_dir()
+            or set(layers) != set(LAYERS)
+            or load_scope(step) is None
+            or revision_step(root, "HEAD^1") != name
+            or revision_step(root, "HEAD") != name
+        ):
+            raise ValueError("Not an ordinary complete modern primary inventory")
+        directory = Path(candidate).resolve()
+        if not directory.is_relative_to(Path(os.environ["RUNNER_TEMP"]).resolve()):
+            raise ValueError("Candidate is outside the runner temporary directory")
+        provenance = json.loads((directory / "provenance.json").read_text())
+        binding = provenance["binding"]
+        tree = subprocess.check_output(
+            ["git", "rev-parse", "HEAD^{tree}"], cwd=root, text=True
+        ).strip()
+        parent = subprocess.check_output(
+            ["git", "rev-parse", "HEAD^1"], cwd=root, text=True
+        ).strip()
+        run_id = int(os.environ["GITHUB_RUN_ID"])
+        if (
+            binding["accepted_sha"] != source
+            or binding["base_sha"] != parent
+            or binding["tree"] != tree
+            or binding["repository"] != os.environ["GITHUB_REPOSITORY"]
+            or provenance["current_run_id"] != run_id
+            or len({run_id, binding["run_id"], binding["policy_run_id"]}) != 3
+        ):
+            raise ValueError("Permanent candidate provenance differs")
+        binding_zip = directory / "binding.zip"
+        archive = directory / "artifact.zip"
+        if not 0 < binding_zip.stat().st_size <= 64 * 1024:
+            raise ValueError("Invalid trusted binding size")
+        if not 0 < archive.stat().st_size <= MAX_BYTES:
+            raise ValueError("Invalid candidate archive size")
+        proof_bytes = binding_zip.read_bytes()
+        if (
+            len(proof_bytes) != provenance["binding_size_in_bytes"]
+            or "sha256:" + hashlib.sha256(proof_bytes).hexdigest()
+            != provenance["binding_digest"]
+        ):
+            raise ValueError("Trusted binding digest differs")
+        with zipfile.ZipFile(binding_zip) as bundle:
+            members = bundle.infolist()
+            if (
+                len(members) != 1
+                or members[0].filename != "forge-adoption.json"
+                or not 0 < members[0].file_size <= 64 * 1024
+                or json.loads(bundle.read(members[0])) != binding
+            ):
+                raise ValueError("Trusted binding bytes differ")
+        data = archive.read_bytes()
+        if (
+            len(data) != binding["size_in_bytes"]
+            or "sha256:" + hashlib.sha256(data).hexdigest() != binding["digest"]
+        ):
+            raise ValueError("Candidate archive digest differs")
+        with tempfile.TemporaryDirectory(prefix="forge-validate-adoption-") as work:
+            workspace = Path(work)
+            retained = workspace / "retained"
+            retained.mkdir()
+            dev, clean = workspace / "dev", workspace / "clean"
+            output = workspace / "setup"
+            output.mkdir()
+            checks = _checks(
+                root, step, output, layers, dev, clean, selection.strategy,
+                workspace / "runtime-cache",
+            )
+            setup = [
+                check
+                for check in checks
+                if check.layer == "setup" and check.name != "runtime_health"
+            ]
+            observed = CheckRunner(
+                selection.strategy, output / "logs", dict(os.environ)
+            ).run(setup)
+            if not observed or any(
+                result.status != "passed" for result in observed.values()
+            ):
+                raise ValueError("Current environment setup failed")
+            environment = capture(_python(dev), _python(clean))
+            prepare(step, output)
+            runtime = json.loads((output / "runtime.json").read_text())
+            validated = validate_adoption_receipt(
+                retained,
+                data,
+                name,
+                binding=binding,
+                tested_commit=provenance["tested_commit"],
+                accepted_commit=provenance["accepted_commit"],
+                expected_checks={check.name: check.layer for check in checks},
+                expected_strategy=selection.strategy,
+                current_environment=environment,
+                current_runtime=runtime,
+            )
+            if not _source_clean(root, source):
+                raise ValueError("Source changed during adoption validation")
+            manifest = json.loads((retained / name / "manifest.json").read_text())
+            verification = json.loads(
+                (retained / name / "tests/verification.json").read_text()
+            )
+            receipt = {
+                "schema": 1,
+                "kind": "qualification-adoption",
+                "binding": binding,
+                "validation": validated,
+                "validation_run_id": run_id,
+                "binding_artifact_id": provenance["binding_artifact_id"],
+                "binding_digest": provenance["binding_digest"],
+                "manifest_digest": qualification_document_digest(manifest),
+                "verification_digest": qualification_document_digest(verification),
+                "environment": environment,
+                "setup_checks": {key: asdict(value) for key, value in observed.items()},
+                "test_executions": 0,
+                "validation_seconds": time.monotonic() - started,
+            }
+            for target in (build / name, build / "summary.json"):
+                if target.exists():
+                    raise ValueError("Unexpected pre-existing qualification evidence")
+            copied.append(build / name)
+            shutil.copytree(retained / name, build / name)
+            copied.append(build / "summary.json")
+            shutil.copyfile(retained / "summary.json", build / "summary.json")
+            _write_json(build / name / "adoption.json", receipt)
+        summary = json.loads((build / "summary.json").read_text(encoding="utf-8"))
+        print(f"Adopted qualification for {source} from execution {binding['source_sha']}.")
+        _job_summary(
+            summary, reuse={**receipt, "run_id": binding["run_id"]}
+        )
+        return True
+    except (
+        OSError, KeyError, TypeError, ValueError, RuntimeError,
+        ET.ParseError, zipfile.BadZipFile, subprocess.SubprocessError,
+    ) as error:
+        for path in reversed(copied):
+            if path.is_dir():
+                shutil.rmtree(path)
+            else:
+                path.unlink(missing_ok=True)
+        print(f"Permanent qualification reuse declined: {type(error).__name__}: {error}")
         return False
 
 

@@ -8,7 +8,8 @@ import subprocess
 import tempfile
 from pathlib import Path
 
-from forge_dev_tools.layout import active_step_name
+from forge_dev_tools.evidence import adopted_qualification
+from forge_dev_tools.layout import active_step_name, revision_step
 from forge_dev_tools.selection import select
 
 
@@ -34,7 +35,7 @@ def publish(
     repo = repo.resolve()
     if branch not in {"main", "dev"} or not re.fullmatch(r"[0-9a-f]{40}", source):
         raise ValueError("Invalid publication source")
-    names = _evidence_steps(repo, branch, source)
+    names = _evidence_steps(repo, branch, source, accept_step=accept_step)
     source_ref = f"refs/heads/{branch}"
     target_ref = f"refs/heads/build/{branch}"
     refs = (source_ref, target_ref)
@@ -192,11 +193,46 @@ def _verify_frozen_evidence(
     return accepted
 
 
-def _evidence_steps(repo: Path, branch: str, source: str) -> list[str]:
+def _evidence_steps(
+    repo: Path, branch: str, source: str, *, accept_step: bool | None = None
+) -> list[str]:
     build = repo / "build"
     summary = json.loads((build / "summary.json").read_text(encoding="utf-8"))
+    adoption_paths = list(build.glob("step*/adoption.json"))
+    execution_source = source
+    execution_branch = branch
+    if adoption_paths:
+        if (
+            branch != "dev"
+            or accept_step is not False
+            or len(adoption_paths) != 1
+            or summary.get("scope") != "active-step"
+            or os.environ.get("GITHUB_ACTIONS") != "true"
+            or os.environ.get("GITHUB_EVENT_NAME") != "workflow_dispatch"
+            or os.environ.get("GITHUB_RUN_ATTEMPT") != "1"
+            or os.environ.get("GITHUB_REF_NAME") != "dev"
+            or os.environ.get("GITHUB_SHA") != source
+        ):
+            raise ValueError("Adoption is restricted to ordinary current DEV publication")
+        path = adoption_paths[0]
+        record = json.loads(path.read_text(encoding="utf-8"))
+        manifest = json.loads((path.parent / "manifest.json").read_text())
+        verification = json.loads((path.parent / "tests/verification.json").read_text())
+        identity = adopted_qualification(manifest, verification, record)
+        if (
+            identity["source_sha"] != source
+            or record["validation_run_id"] != int(os.environ["GITHUB_RUN_ID"])
+            or record["binding"]["repository"] != os.environ["GITHUB_REPOSITORY"]
+            or record["binding"]["tree"] != _git(repo, "rev-parse", "HEAD^{tree}")
+            or record["binding"]["base_sha"] != _git(repo, "rev-parse", "HEAD^1")
+            or revision_step(repo, "HEAD^1") != path.parent.name
+            or revision_step(repo, "HEAD") != path.parent.name
+        ):
+            raise ValueError("Adoption does not apply to this publication source")
+        execution_source = identity["execution_source_sha"]
+        execution_branch = identity["execution_branch"]
     if (
-        summary.get("source_sha") != source
+        summary.get("source_sha") != execution_source
         or summary.get("mode") != "qualification"
         or summary.get("result") != "passed"
         or summary.get("scope") not in {"active-step", "all-steps"}
@@ -219,8 +255,8 @@ def _evidence_steps(repo: Path, branch: str, source: str) -> list[str]:
         )
         if (
             manifest != row
-            or manifest["branch"] != branch
-            or manifest["source_sha"] != source
+            or manifest["branch"] != execution_branch
+            or manifest["source_sha"] != execution_source
             or manifest["exploratory"] is not False
             or manifest["result"] != "passed"
             or manifest["gates"] != dict.fromkeys(selection.steps[name], "passed")
