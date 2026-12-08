@@ -21,9 +21,13 @@ Install the qualification packages together from the repository root in a
 fresh virtual environment (the paths also work in PowerShell):
 
 ~~~sh
-python -m pip install ./modules/common ./modules/verification ./modules/documentation ./modules/build ./modules/archive ./modules/pages
+python -m pip install ./modules/common ./modules/verification ./modules/documentation ./modules/build
 python -m forge_dev_tools --branch dev --active-step
 ~~~
+
+Archive and Pages are not installed or tested by product qualification. Full
+source lint/type checks still cover their files. Their tests run independently
+with their own dependency closures.
 
 For website rendering install only its dependency closure:
 

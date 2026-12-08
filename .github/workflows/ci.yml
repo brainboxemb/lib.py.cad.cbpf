@@ -1,3 +1,12 @@
+# Entry points and ownership:
+# - Draft PR: fast automatic feedback, or the explicitly selected build.yml scope.
+# - Ready PR: complete active-step acceptance; exact prior evidence may be reused.
+# - MAIN/DEV push or qualification dispatch: qualify and publish durable evidence.
+# - Focused dispatch / non-permanent branch: read-only qualification.
+# - Module dispatch: independently installed module checks, no CAD qualification.
+# - DEV archive dispatch: recover an accepted snapshot using exact source/evidence SHAs.
+# Required PR context: qualify-read-only. Module checks supplement this context.
+# Only permanent-lane publication jobs receive write permissions.
 name: Step qualification
 
 on:
@@ -49,8 +58,17 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
+  # Required PR acceptance context; never publish from a candidate checkout.
   qualify-read-only:
-    if: github.event_name == 'pull_request' || (github.event_name == 'workflow_dispatch' && (inputs.module == '' || inputs.module == 'none') && inputs.mode != 'archive' && (inputs.mode != 'qualification' || (github.ref_name != 'main' && github.ref_name != 'dev')))
+    if: >-
+      github.event_name == 'pull_request' ||
+      (github.event_name == 'workflow_dispatch' &&
+      (inputs.module == '' ||
+      inputs.module == 'none') &&
+      inputs.mode != 'archive' &&
+      (inputs.mode != 'qualification' ||
+      (github.ref_name != 'main' &&
+      github.ref_name != 'dev')))
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -93,8 +111,16 @@ jobs:
           layer: ${{ inputs.layer || 'all' }}
           run_strategy: ${{ inputs.run_strategy || 'default' }}
 
+  # Permanent-lane qualification and evidence publication. Pages/history/extended work is dispatched independently.
   qualify-and-publish:
-    if: (github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && (inputs.module == '' || inputs.module == 'none') && inputs.mode == 'qualification')) && (github.ref_name == 'main' || github.ref_name == 'dev')
+    if: >-
+      (github.event_name == 'push' ||
+      (github.event_name == 'workflow_dispatch' &&
+      (inputs.module == '' ||
+      inputs.module == 'none') &&
+      inputs.mode == 'qualification')) &&
+      (github.ref_name == 'main' ||
+      github.ref_name == 'dev')
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -165,6 +191,7 @@ jobs:
             fi
           done
 
+  # Archive accepted DEV evidence only; explicit recovery uses the same verified archive path.
   archive-accepted:
     needs: qualify-and-publish
     if: >-
@@ -244,9 +271,15 @@ jobs:
             echo "::warning::History dispatch failed; run Independent History Update for $STEP."
           fi
 
+  # Publish the DEV agent view after qualification and any required archive.
   publish-agent:
     needs: [qualify-and-publish, archive-accepted]
-    if: always() && github.ref_name == 'dev' && needs.qualify-and-publish.result == 'success' && (needs.archive-accepted.result == 'success' || needs.archive-accepted.result == 'skipped')
+    if: >-
+      always() &&
+      github.ref_name == 'dev' &&
+      needs.qualify-and-publish.result == 'success' &&
+      (needs.archive-accepted.result == 'success' ||
+      needs.archive-accepted.result == 'skipped')
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -267,7 +300,12 @@ jobs:
     # Let agent publication settle before Pages pins build/dev. A failed
     # agent job must not prevent the existing independent Pages delivery.
     needs: [qualify-and-publish, publish-agent]
-    if: always() && github.ref_name == 'dev' && needs.qualify-and-publish.result == 'success' && (needs.qualify-and-publish.outputs.software == 'true' || needs.publish-agent.result == 'success')
+    if: >-
+      always() &&
+      github.ref_name == 'dev' &&
+      needs.qualify-and-publish.result == 'success' &&
+      (needs.qualify-and-publish.outputs.software == 'true' ||
+      needs.publish-agent.result == 'success')
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -282,8 +320,13 @@ jobs:
             echo "::warning::Pages dispatch unavailable; use Pages workflow manually after bootstrap."
           fi
 
+  # Select affected owners and reverse dependencies from the exact PR diff or manual request.
   module-select:
-    if: (github.event_name == 'pull_request' && contains(fromJSON('["opened", "synchronize", "reopened"]'), github.event.action)) || (github.event_name == 'workflow_dispatch' && inputs.module != '' && inputs.module != 'none')
+    if: >-
+      (github.event_name == 'pull_request' && contains(fromJSON('["opened", "synchronize", "reopened"]'), github.event.action)) ||
+      (github.event_name == 'workflow_dispatch' &&
+      inputs.module != '' &&
+      inputs.module != 'none')
     name: Select affected modules
     runs-on: ubuntu-latest
     outputs:
@@ -302,6 +345,7 @@ jobs:
       - id: selection
         run: python -m forge_dev_ci.module_selection
 
+  # Validate each selected module in an isolated installation, without CAD.
   module-tests:
     needs: module-select
     if: needs.module-select.outputs.run == 'true'

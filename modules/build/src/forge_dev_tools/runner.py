@@ -504,14 +504,8 @@ def _reuse_primary(
             }
             copied.append(build / "qualification-reuse.json")
             _write_json(build / "qualification-reuse.json", receipt)
-        message = (
-            f"Reused exact qualification from run {provenance['run_id']} "
-            f"in {receipt['validation_seconds']:.1f}s; no tests re-executed."
-        )
-        print(message, flush=True)
-        if summary := os.environ.get("GITHUB_STEP_SUMMARY"):
-            with Path(summary).open("a", encoding="utf-8") as stream:
-                stream.write(message + "\n")
+        summary = json.loads((build / "summary.json").read_text(encoding="utf-8"))
+        _job_summary(summary, reuse=receipt)
         return True
     except (
         OSError,
@@ -688,9 +682,16 @@ def _checks(
                         "-m",
                         "pytest",
                         *stop,
-                        *map(str, _tool_tests(root)),
+                        *(str(package / "tests") for package in _tool_packages(root)),
                         f"--ignore={_api_test_path(root)}",
                         f"--junitxml={tests / 'tooling.xml'}",
+                    ),
+                    # Use the existing background worker for independent source
+                    # tests; runtime_health still requires tooling success.
+                    overlap=(
+                        strategy == "continue-on-error"
+                        and step == root
+                        and (root / "modules/build").is_dir()
                     ),
                 )
             )
@@ -899,29 +900,28 @@ def _checks(
     return checks
 
 
-def _tool_packages(root: Path) -> tuple[Path, ...]:
-    """Resolve the current owners; retain the explicit legacy checkout layout."""
+def _tool_packages(
+    root: Path, *, include_publication: bool = False
+) -> tuple[Path, ...]:
+    """Resolve qualification owners; retain legacy and full static audit scope."""
     if not (root / "modules/build").is_dir():
         return (root / "tools",)
-    return tuple(
-        root / "modules" / name
-        for name in (
-            "common",
-            "verification",
-            "documentation",
-            "build",
-            "archive",
-            "pages",
-        )
-    )
+    names: tuple[str, ...] = ("common", "verification", "documentation", "build")
+    if include_publication:
+        names += ("archive", "pages")
+    return tuple(root / "modules" / name for name in names)
 
 
 def _tool_sources(root: Path) -> tuple[Path, ...]:
-    return tuple(package / "src" for package in _tool_packages(root))
+    return tuple(
+        package / "src" for package in _tool_packages(root, include_publication=True)
+    )
 
 
 def _tool_tests(root: Path) -> tuple[Path, ...]:
-    return tuple(package / "tests" for package in _tool_packages(root))
+    return tuple(
+        package / "tests" for package in _tool_packages(root, include_publication=True)
+    )
 
 
 def _api_test_path(root: Path) -> Path:
@@ -1038,15 +1038,29 @@ def _write_json(path: Path, value: dict[str, Any]) -> None:
     path.write_text(json.dumps(value, indent=2) + "\n", encoding="utf-8")
 
 
-def _job_summary(summary: dict[str, Any]) -> None:
-    lines = [
-        f"## Forge {summary['mode']}: {summary['result']}",
-        f"Strategy: {summary['run_strategy']} ({summary['strategy_source']})",
-        f"Duration: {summary['duration_seconds']:.1f} seconds",
-        "",
-        "| Step | Static | Unit | Integration | Docs | Backend | Result |",
-        "| --- | --- | --- | --- | --- | --- | --- |",
-    ]
+def _job_summary(
+    summary: dict[str, Any], *, reuse: dict[str, Any] | None = None
+) -> None:
+    lines = [f"## Forge {summary['mode']}: {summary['result']}"]
+    if reuse is not None:
+        lines.extend(
+            [
+                f"Reused exact qualification from run {reuse['run_id']}.",
+                f"Validation duration: {reuse['validation_seconds']:.1f} seconds",
+                "No tests re-executed. The results and check timings below "
+                "describe the original execution.",
+            ]
+        )
+    duration_label = "Original execution duration" if reuse is not None else "Duration"
+    lines.extend(
+        [
+            f"Strategy: {summary['run_strategy']} ({summary['strategy_source']})",
+            f"{duration_label}: {summary['duration_seconds']:.1f} seconds",
+            "",
+            "| Step | Static | Unit | Integration | Docs | Backend | Result |",
+            "| --- | --- | --- | --- | --- | --- | --- |",
+        ]
+    )
     for step in summary["steps"]:
         values = [
             step["step"],
@@ -1113,7 +1127,7 @@ def _job_summary(summary: dict[str, Any]) -> None:
                 ]
             )
     text = "\n".join(lines) + "\n"
-    print(text)
+    print(text, end="", flush=True)
     if path := os.environ.get("GITHUB_STEP_SUMMARY"):
         with Path(path).open("a", encoding="utf-8") as stream:
             stream.write(text)
