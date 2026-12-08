@@ -1,0 +1,352 @@
+{
+  "format": "solidcraft/81",
+  "format_pending": [
+    "obj-fan-diagonals"
+  ],
+  "name": "owners",
+  "units": "mm",
+  "params": [
+    {
+      "name": "owner_height_mm",
+      "expr": "20",
+      "unit": "mm",
+      "model": false
+    }
+  ],
+  "features": [
+    {
+      "id": 5,
+      "name": "Blank",
+      "suppressed": false,
+      "component": 3,
+      "type": "sketch",
+      "plane": {
+        "type": "origin",
+        "name": "XY"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "l1.start",
+            "pos": [-40.0, -20.0],
+            "fixed": false
+          },
+          {
+            "id": "l1.end",
+            "pos": [40.0, -20.0],
+            "fixed": false
+          },
+          {
+            "id": "l2.end",
+            "pos": [40.0, 20.0],
+            "fixed": false
+          },
+          {
+            "id": "l3.end",
+            "pos": [-40.0, 20.0],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [],
+        "counters": {
+          "l": 4
+        }
+      }
+    },
+    {
+      "id": 6,
+      "name": "BaseFlange1",
+      "suppressed": false,
+      "body_names": [
+        "Sheet"
+      ],
+      "requested_body_names": [
+        "Sheet"
+      ],
+      "component": 3,
+      "type": "sheet_base",
+      "sketch": 5,
+      "profiles": {
+        "type": "all"
+      },
+      "rule": "Sheet Rule"
+    },
+    {
+      "id": 7,
+      "name": "EdgeFlange1",
+      "suppressed": false,
+      "param_names": [
+        "d1",
+        "d2"
+      ],
+      "component": 3,
+      "edge_names": [
+        "F6:side:l2|F6:top"
+      ],
+      "type": "sheet_flange",
+      "edges": [
+        [40.0, 0.0, 2.0]
+      ],
+      "height": "owner_height_mm",
+      "angle": "90",
+      "position": "inside",
+      "body": "Sheet"
+    },
+    {
+      "id": 10,
+      "name": "Blank (2)",
+      "suppressed": false,
+      "component": 8,
+      "type": "sketch",
+      "plane": {
+        "type": "origin",
+        "name": "XY"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "l1.start",
+            "pos": [-40.0, -20.0],
+            "fixed": false
+          },
+          {
+            "id": "l1.end",
+            "pos": [40.0, -20.0],
+            "fixed": false
+          },
+          {
+            "id": "l2.end",
+            "pos": [40.0, 20.0],
+            "fixed": false
+          },
+          {
+            "id": "l3.end",
+            "pos": [-40.0, 20.0],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [],
+        "counters": {
+          "l": 4
+        }
+      }
+    },
+    {
+      "id": 11,
+      "name": "BaseFlange2",
+      "suppressed": false,
+      "body_names": [
+        "Body1"
+      ],
+      "requested_body_names": [
+        "Sheet"
+      ],
+      "component": 8,
+      "type": "sheet_base",
+      "sketch": 10,
+      "profiles": {
+        "type": "all"
+      },
+      "rule": "Sheet Rule (component 8)"
+    },
+    {
+      "id": 12,
+      "name": "EdgeFlange2",
+      "suppressed": false,
+      "param_names": [
+        "d3",
+        "d4"
+      ],
+      "component": 8,
+      "edge_names": [
+        "F11:side:l4|F11:top"
+      ],
+      "type": "sheet_flange",
+      "edges": [
+        [-40.0, 0.0, 2.0]
+      ],
+      "height": "25",
+      "angle": "90",
+      "position": "inside",
+      "body": "Body1"
+    }
+  ],
+  "next_id": 14,
+  "reserved_body_names": [
+    "Body1"
+  ],
+  "components": [
+    {
+      "id": 1,
+      "identification_color_index": 0,
+      "name": "Fixture",
+      "parent": 0
+    },
+    {
+      "id": 3,
+      "identification_color_index": 1,
+      "name": "Right",
+      "parent": 1
+    },
+    {
+      "id": 8,
+      "identification_color_index": 2,
+      "name": "Left",
+      "parent": 1
+    }
+  ],
+  "next_component_color_index": 3,
+  "occurrences": [
+    {
+      "id": 2,
+      "component": 1,
+      "parent": 0,
+      "name": "Fixture:1",
+      "transform": [
+        [1.0, 0.0, 0.0, 0.0],
+        [0.0, 1.0, 0.0, 0.0],
+        [0.0, 0.0, 1.0, 0.0],
+        [0.0, 0.0, 0.0, 1.0]
+      ],
+      "grounded": false
+    },
+    {
+      "id": 4,
+      "component": 3,
+      "parent": 1,
+      "name": "Right:1",
+      "transform": [
+        [1.0, 0.0, 0.0, 0.0],
+        [0.0, 1.0, 0.0, 0.0],
+        [0.0, 0.0, 1.0, 0.0],
+        [0.0, 0.0, 0.0, 1.0]
+      ],
+      "grounded": false
+    },
+    {
+      "id": 9,
+      "component": 8,
+      "parent": 1,
+      "name": "Left:1",
+      "transform": [
+        [1.0, 0.0, 0.0, 0.0],
+        [0.0, 1.0, 0.0, 0.0],
+        [0.0, 0.0, 1.0, 0.0],
+        [0.0, 0.0, 0.0, 1.0]
+      ],
+      "grounded": false
+    },
+    {
+      "id": 13,
+      "component": 3,
+      "parent": 1,
+      "name": "Right:2",
+      "transform": [
+        [1.0, 0.0, 0.0, 0.0],
+        [0.0, 1.0, 0.0, 0.0],
+        [0.0, 0.0, 1.0, 0.0],
+        [200.0, 0.0, 0.0, 1.0]
+      ],
+      "grounded": false
+    }
+  ],
+  "sheet": {
+    "rules": [
+      {
+        "name": "Sheet Rule",
+        "thickness": "2",
+        "k_factor": "0.5",
+        "bend_radius": "2",
+        "relief_width": "Thickness",
+        "relief_depth": "Thickness * 0.5",
+        "corner_relief": "Thickness * 4.0",
+        "corner_relief_shape": "notch",
+        "hem_gap": "0.01 mm",
+        "gap": "Thickness"
+      },
+      {
+        "name": "Sheet Rule (component 8)",
+        "thickness": "2",
+        "k_factor": "0.5",
+        "bend_radius": "2",
+        "relief_width": "Thickness",
+        "relief_depth": "Thickness * 0.5",
+        "corner_relief": "Thickness * 4.0",
+        "corner_relief_shape": "notch",
+        "hem_gap": "0.01 mm",
+        "gap": "Thickness"
+      }
+    ],
+    "active": "Sheet Rule (component 8)"
+  }
+}
