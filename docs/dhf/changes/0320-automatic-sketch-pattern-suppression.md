@@ -131,3 +131,44 @@ signature); lint passed and eight owner modules passed. No native run
 occurred. Correct formatting before reattempt. The current impact selector
 expands the requested collection to core and primary-smoke too; retain
 that existing policy, do not bypass the additional regressions.
+
+## Focused native result (2026-12-08)
+
+Run [48074128761](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/48074128761)
+passed static and 80 selected native cases (468 deselected, 27.79 s
+pytest, 28.0 s backend); all eight independent owner modules passed.
+Head 8d89ea23a5276a88c5428c4fdff6c5266e043e5b, tested merge
+add252b2f364437b52b02a44eecc1c22dcb58661. Downloaded evidence
+artifact 16174945463, SHA256
+d97563a2203ee17d24e9f73c633cd65e80aa92e8cffc553664fc7e853379c942.
+Inspected observations.json, JUnit, manifest and both saved native
+document.json members independently. This is a passed diagnostic probe,
+not a pass of S127's desired zero-count behavior.
+
+| Driver length | Requested optional count | Actual total holes | Volume mm3 |
+| --- | ---: | ---: | ---: |
+| 250 | 2 | 4 | 25398.938070 |
+| 50 | 0 | Edit rejected | No accepted zero state |
+| 150 | 1 | 3 | 25449.203553 |
+| 350 | 3 | 5 | 25348.672588 |
+| 91.7 | 1 | 3 | 25449.203553 |
+| 250 | 2 | 4 | 25398.938070 |
+
+Expected volume for N holes is (6400 - N*4*pi)*4. The intended zero
+state would have two holes and volume 25499.469035 mm3. Native
+parameters.change rejected L=50 with:
+`pattern \`count\` must be a positive integer from 1 to 500`.
+Native config.rule rejected the observed optional pattern ID pat2:
+`invalid parameters for \`config.rule\`: there is no feature named \`pat2\``.
+The saved documents retain sketch 2, extrude 3, pat1 and pat2 and
+original seeds; mandatory generated curve c1 is retained. Removed
+optional copy c2 was recreated as c3/c4 and then c5 under ordinary
+positive resizing; do not claim stable identities of deleted copies.
+The optional count expression persisted unchanged. No Python replay.
+
+A second diagnostic phase is prepared to assert the observed zero
+rejection and unchanged accepted state, and directly contrast two
+tempting alternatives on the same saved mixed sketch: clamping the
+native count to one retains the optional seed; suppressing the entire
+dependent extrusion loses the mandatory openings too. This is a
+deliberate negative-control experiment, not an implementation workaround.

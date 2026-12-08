@@ -89,11 +89,11 @@ def test_native_mixed_sketch_zero_count_probe(
             )
         except ForgeError as error:
             assert error.code == "BACKEND_COMMAND_FAILED"
+            assert "pattern `count` must be a positive integer" in str(error)
             zero = {"rejected": error.to_dict()}
         else:
-            zero = {"response": response}
-            if not response["errors"]:
-                zero["observed"] = _observe(backend, query, sketch, cut)
+            pytest.fail(f"Expected pinned native zero-count rejection: {response}")
+        assert _verify(backend, query, sketch, cut, 2) == original
         observations.append({"requested_count": 0, "zero": zero})
         (output / "observations.json").write_text(json.dumps(observations, indent=2))
         # Restore the positive domain without any sketch editing or Python replay.
@@ -135,12 +135,86 @@ def test_native_mixed_sketch_zero_count_probe(
             )
         except ForgeError as error:
             assert error.code == "BACKEND_COMMAND_FAILED"
+            assert f"no feature named `{patterns['optional']}`" in str(error)
             observations.append({"pattern_rule_rejected": error.to_dict()})
         else:
-            observations.append({"pattern_rule_response": reply})
+            pytest.fail(f"Expected pinned native sketch-pattern rule rejection: {reply}")
         _verify(backend, query, sketch, cut, 2)
         (output / "observations.json").write_text(json.dumps(observations, indent=2))
         backend.save(output / "restored.sc")
+    with native_session(output, command, "alternative-session.json") as backend:
+        query(backend, "doc.open", {"path": str(output / "restored.sc")})
+        _probe_whole_cut_alternative(backend, query, sketch, cut, patterns["optional"])
+        state = _verify(backend, query, sketch, cut, 1)
+        observations.append({"whole_cut_restored": state})
+        (output / "observations.json").write_text(json.dumps(observations, indent=2))
+
+
+def _probe_whole_cut_alternative(backend, query, sketch, cut, pattern):
+    # A positive clamp cannot remove the original optional hole.
+    query(backend, "sketch.edit", {"sketch": sketch})
+    edited = query(
+        backend,
+        "sketch.pattern.rectangular",
+        {
+            "pattern": pattern,
+            "count": "max(1, floor((length_mm - 91.7 mm) / 100 mm) + 1)",
+        },
+    )
+    assert edited["pattern"] == pattern
+    query(backend, "sketch.finish", {})
+    changed = query(
+        backend, "parameters.change", {"name": "length_mm", "expression": "50 mm"}
+    )
+    assert changed["errors"] == []
+    _verify(backend, query, sketch, cut, 1)
+    changed = query(
+        backend, "parameters.change", {"name": "length_mm", "expression": "250 mm"}
+    )
+    assert changed["errors"] == []
+    _verify(backend, query, sketch, cut, 2)
+    # A native rule can switch the whole cut, but must not be presented as a
+    # sketch-local switch: it also removes the two mandatory openings.
+    query(
+        backend,
+        "config.rule",
+        {
+            "rules": [
+                {
+                    "id": f"whole_cut_{operator}",
+                    "name": f"Whole cut {operator}",
+                    "enabled": True,
+                    "condition": {
+                        "type": "parameter",
+                        "parameter": "length_mm",
+                        "operator": operator,
+                        "expression": "91.7 mm",
+                    },
+                    "effect": {
+                        "type": "drive_suppression",
+                        "feature": cut,
+                        "value": suppressed,
+                    },
+                }
+                for operator, suppressed in (("lt", True), ("ge", False))
+            ]
+        },
+    )
+    changed = query(
+        backend, "parameters.change", {"name": "length_mm", "expression": "50 mm"}
+    )
+    assert changed["errors"] == []
+    suppressed = query(backend, "timeline.inspect", {"feature": cut})
+    assert suppressed["id"] == cut and suppressed["suppressed"] is True
+    state = _observe(backend, query, sketch, cut)
+    assert state["profiles"] == 3  # mandatory pair plus retained optional seed
+    assert state["closed"] and state["body"] == "Plate"
+    assert state["volume"] == pytest.approx(80 * 80 * 4)  # all holes lost
+    changed = query(
+        backend, "parameters.change", {"name": "length_mm", "expression": "150 mm"}
+    )
+    assert changed["errors"] == []
+    assert query(backend, "timeline.inspect", {"feature": cut})["suppressed"] is False
 
 
 def _observe(backend, query, sketch, cut):
