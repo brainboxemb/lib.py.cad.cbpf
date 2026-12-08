@@ -298,7 +298,10 @@ class SiteGenerator:
                             else "Developer Concepts"
                         )
                         text = self._evidence_links(
-                            self._source.read(build, document), current_root or latest, build, evidence
+                            self._source.read(build, document),
+                            current_root or latest,
+                            build,
+                            evidence,
                         )
                         _page(folder / name / "index.md", label, text)
                         lines.append(f"- [{label}]({name}/)")

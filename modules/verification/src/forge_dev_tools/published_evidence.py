@@ -47,7 +47,8 @@ def published_baseline(
         "path_base": "root of the same build revision",
     }
     manifests = sorted(
-        path for path in paths
+        path
+        for path in paths
         if re.fullmatch(r"(?:current/)?step[0-9]{4}/manifest\.json", path)
     )
     if not manifests:

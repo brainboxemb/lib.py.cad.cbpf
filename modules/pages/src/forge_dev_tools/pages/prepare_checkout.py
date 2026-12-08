@@ -178,7 +178,8 @@ def _current_sources(reader: GitSource, repo: Path, lanes: tuple[str, ...]) -> s
             reverse=True,
         )
         manifests = [
-            path for path in manifests
+            path
+            for path in manifests
             if not path.startswith("current/")
             or path == f"current/{active}/manifest.json"
         ]
