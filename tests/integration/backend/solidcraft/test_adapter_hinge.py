@@ -32,7 +32,7 @@ def test_native_hinge_motion(linked, native_case, native_session, native_query):
     joint = JointIR(fixed, moving, "hinge_axis", "hinge_axis", "Hinge", 60, (0, 180))
     path = output / "hinge.sc"
     model = ModelIR((fixed, moving, joint))
-    with native_session(output, command) as backend:
+    with native_session(output, command, role="build") as backend:
         result = backend.execute(model)
         assert len(result.created_components) == (1 if linked else 2)
         assert len(result.created_occurrences) == int(linked)
@@ -75,7 +75,7 @@ def test_native_hinge_motion(linked, native_case, native_session, native_query):
             _drive(backend, query, identity, requested, expected)
             _verify(backend, query, a, b, identity, expected)
         backend.save(path)
-    with native_session(output, command, "reopen-session.json") as backend:
+    with native_session(output, command, "reopen-session.json", role="verify") as backend:
         query(backend, "doc.open", {"path": str(path)})
         _verify(backend, query, a, b, identity, 90)
         for value in (0, 180, 60):
