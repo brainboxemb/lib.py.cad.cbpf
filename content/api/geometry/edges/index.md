@@ -9,7 +9,7 @@ title: "Edges"
 Semantic edge selection in the owning component's coordinates.
 
 ```python
-Edges(kind: Literal['vertical', 'horizontal', 'all', 'parallel', 'faces', 'pair', 'points', 'vertices', 'profile', 'between', 'join_between', 'at_start', 'at_end', 'union', 'operation'], faces: tuple[Faces, ...], points: tuple[tuple[float, float, float], ...], direction: tuple[float, float, float] | None, names: tuple[str | VertexReference | SegmentReference, ...], sides: Literal['both', 'top', 'bottom'], members: tuple[Edges, ...], VERTICAL: Edges, HORIZONTAL: Edges, ALL: Edges)
+Edges(kind: Literal['vertical', 'horizontal', 'all', 'parallel', 'faces', 'pair', 'points', 'vertices', 'profile', 'between', 'join_between', 'at_start', 'at_end', 'union', 'operation'], faces: tuple[Faces, ...], points: tuple[tuple[float, float, float], ...], direction: tuple[float, float, float] | None, names: tuple[str | VertexReference | SegmentReference, ...], sides: Literal['both'], members: tuple[Edges, ...], VERTICAL: Edges, HORIZONTAL: Edges, ALL: Edges)
 ```
 
 | Field | Type |
@@ -19,7 +19,7 @@ Edges(kind: Literal['vertical', 'horizontal', 'all', 'parallel', 'faces', 'pair'
 | `points` | tuple&#91;tuple&#91;float, float, float&#93;, ...&#93; |
 | `direction` | tuple&#91;float, float, float&#93; &#124; None |
 | `names` | tuple&#91;str &#124; VertexReference &#124; SegmentReference, ...&#93; |
-| `sides` | Literal&#91;'both', 'top', 'bottom'&#93; |
+| `sides` | Literal&#91;'both'&#93; |
 | `members` | tuple&#91;Edges, ...&#93; |
 | `VERTICAL` | Edges |
 | `HORIZONTAL` | Edges |
@@ -50,10 +50,10 @@ Edges.from_vertices(cls, names: str | VertexReference) -> Edges
 Select extrusion edges from named theoretical vertices.
 
 ```python
-Edges.from_profile(cls, names: str | SegmentReference, sides: Literal['both', 'top', 'bottom']) -> Edges
+Edges.from_profile(cls, names: str | SegmentReference, sides: Literal['both']) -> Edges
 ```
 
-Select both or one original extent along the source sketch normal.
+Select profile boundary edges at the extrusion's extent ends.
 
 ```python
 Edges.between(cls, first: str | Faces, second: str | Faces, faces: tuple[Faces, Faces] | None) -> Edges
@@ -126,17 +126,6 @@ Select matching profile boundary edges on both extrusion ends.
 from cbpf import Edges, Polygon2D
 body = Polygon2D([("a", (0, 0)), ("b", (60, 0)), ("c", (60, 40)), ("d", (0, 40))]).extrude(15)
 model = body.chamfer(1, edges=Edges.from_profile("a", sides="both"))
-```
-
-Select one original extent along the sketch normal with top or bottom; the default both is unchanged for solids. Sheet flanges and hems require one explicit skin per named straight base segment.
-
-```python
-from cbpf import Edges, Polygon2D, Sketch
-with Sketch("Blank") as blank:
-    Polygon2D([("front", (0, 0)), ("right", (80, 0)),
-               ("back", (80, 40)), ("left", (0, 40))])
-sheet = blank.sheet_metal(thickness=2, bend_radius=2)
-model = sheet.flange(edges=Edges.from_profile("right", sides="top"), height=20)
 ```
 
 Named selections follow qualified surviving material edges, not arbitrary 3D topology. Unknown or removed names and ambiguous native lineage fail explicitly.

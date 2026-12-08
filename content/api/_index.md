@@ -22,11 +22,11 @@ title: "API Reference"
 
 ## Operations {#modeling-api}
 
-Snapshot: **step0124**
+Snapshot: **step0121**
 
-Qualified source: `81cc3219be05d4f95b80fdba7dd95b36f6d6d042`
+Qualified source: `eca2da5086faebd3f673f7f9fa9105c2e9893b32`
 
-Qualification: **passed (stale)**
+Qualification: **passed**
 
 
 
@@ -144,11 +144,8 @@ Qualification: **passed (stale)**
 - {{< forge-anchor "components-rotate-component" "" >}} [rotate](components/#components-rotate-component)
 - {{< forge-anchor "components-rotate-occurrence" "" >}} [rotate](components/#components-rotate-occurrence)
 - {{< forge-anchor "components-set" "" >}} [set](components/#components-set)
-- {{< forge-anchor "components-show-assembled" "" >}} [show_assembled](components/#components-show-assembled)
-- {{< forge-anchor "components-show-exploded" "" >}} [show_exploded](components/#components-show-exploded)
 - {{< forge-anchor "components-with-appearance" "" >}} [with_appearance](components/#components-with-appearance)
 - {{< forge-anchor "components-with-drawing" "" >}} [with_drawing](components/#components-with-drawing)
-- {{< forge-anchor "components-with-exploded-view" "" >}} [with_exploded_view](components/#components-with-exploded-view)
 - {{< forge-anchor "components-with-material" "" >}} [with_material](components/#components-with-material)
 
 ### Features

@@ -4,11 +4,11 @@ title: "Cheatsheet"
 
 ## Syntax {#modeling-cheatsheet}
 
-Snapshot: **step0124**
+Snapshot: **step0121**
 
-Qualified source: `81cc3219be05d4f95b80fdba7dd95b36f6d6d042`
+Qualified source: `eca2da5086faebd3f673f7f9fa9105c2e9893b32`
 
-Qualification: **passed (stale)**
+Qualification: **passed**
 
 
 ## Primitives 2D
@@ -137,11 +137,8 @@ Qualification: **passed (stale)**
 | [rotate](../api/components/#components-rotate-component) | `component.rotate(axis, angle) / component.rotate(*, x=0, y=0, z=0)` | Rotate about its own origin in parent X, Y, Z order, in degrees. |
 | [rotate](../api/components/#components-rotate-occurrence) | `occurrence.rotate(axis, angle) / occurrence.rotate(*, x=0, y=0, z=0)` | Rotate about its own origin in parent X, Y, Z order, in degrees. |
 | [set](../api/components/#components-set) | `component.set(**changes)` | Change existing parameters after native construction. |
-| [show_assembled](../api/components/#components-show-assembled) | `assembly.show_assembled()` | Select assembled presentation without removing named view definitions. |
-| [show_exploded](../api/components/#components-show-exploded) | `assembly.show_exploded(name)` | Select one declared view as the final displayed presentation. Physical assembly placements are unchanged. |
 | [with_appearance](../api/components/#components-with-appearance) | `component.with_appearance(color)` | Assign an explicit display color default independently of material. |
 | [with_drawing](../api/components/#components-with-drawing) | `component.with_drawing(target=None, *, name=None, template='iso-a4-part', sheet_name='Sheet 1', scale=None, gap_mm=20, views=None, properties=None, title_block=None, title_block_style=None, revision=None, notes=None, dimensions=None, tangent_edges=None)` | Declare a drawing on a completed final occurrence. Execute geometry first, then explicitly create the sheet using Forge.create_drawings(model). |
-| [with_exploded_view](../api/components/#components-with-exploded-view) | `assembly.with_exploded_view(name, *, scale=None, moves=None)` | Declare a native presentation view on the final assembly. Compose and copy before declaring views. Explicit moves are absolute world-space displacements relative to physical positions, not replacement transforms. Select the view-bearing assembly as model. Shared nested occurrence targets are ambiguous and rejected. |
 | [with_material](../api/components/#components-with-material) | `component.with_material(material)` | Assign the physical material default for directly owned final bodies. |
 
 ## Features
@@ -255,7 +252,7 @@ Qualification: **passed (stale)**
 | [Axis](../api/geometry/axis/#geometry-axis) | `Axis.X` |
 | [AxisLine](../api/geometry/axisline/#geometry-axisline) | `AxisLine(direction: Axis | Vector, origin: tuple[Scalar, Scalar, Scalar])` |
 | [Direction](../api/geometry/direction/#geometry-direction) | `Direction.POSITIVE` |
-| [Edges](../api/geometry/edges/#geometry-edges) | `Edges(kind: Literal['vertical', 'horizontal', 'all', 'parallel', 'faces', 'pair', 'points', 'vertices', 'profile', 'between', 'join_between', 'at_start', 'at_end', 'union', 'operation'], faces: tuple[Faces, ...], points: tuple[tuple[float, float, float], ...], direction: tuple[float, float, float] | None, names: tuple[str | VertexReference | SegmentReference, ...], sides: Literal['both', 'top', 'bottom'], members: tuple[Edges, ...], VERTICAL: Edges, HORIZONTAL: Edges, ALL: Edges)` |
+| [Edges](../api/geometry/edges/#geometry-edges) | `Edges(kind: Literal['vertical', 'horizontal', 'all', 'parallel', 'faces', 'pair', 'points', 'vertices', 'profile', 'between', 'join_between', 'at_start', 'at_end', 'union', 'operation'], faces: tuple[Faces, ...], points: tuple[tuple[float, float, float], ...], direction: tuple[float, float, float] | None, names: tuple[str | VertexReference | SegmentReference, ...], sides: Literal['both'], members: tuple[Edges, ...], VERTICAL: Edges, HORIZONTAL: Edges, ALL: Edges)` |
 | [Faces](../api/geometry/faces/#geometry-faces) | `Faces.TOP` |
 | [Plane](../api/geometry/plane/#geometry-plane) | `Plane.XY` |
 | [Reference](../api/geometry/reference/#geometry-reference) | `Reference(owner: ShapeIR, name: Literal['origin', 'center', 'top', 'bottom', 'left', 'right', 'front', 'back'], is_extrusion_datum: bool)` |
