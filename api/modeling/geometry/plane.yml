@@ -2,7 +2,7 @@ id: geometry.plane
 symbol: cbpf.Plane
 group: Geometric values
 value_type: enum
-description: Select a right-handed standard sketch frame. Sketch coordinates are local to the plane.
+description: Select a right-handed standard sketch frame or derive a reusable construction plane. Sketch coordinates are local to the plane.
 values:
   - name: XY
     value: "XY"
@@ -26,3 +26,12 @@ usage:
       with Sketch(plane=Plane.XZ) as sketch:
           Path2D([Start(0, 0), Right(20), Up(10), Close()])
       model = sketch.extrude(8, dir=Direction.BOTH)
+  - description: Reuse an immutable translated and rotated owner-local plane.
+    code: |
+      from cbpf import Parameter, Plane, Rectangle2D, Sketch
+
+      angle_deg = Parameter("angle_deg", 30)
+      plane = Plane.XY.move(z=20).rotate(x=angle_deg)
+      with Sketch("Tilted", plane=plane) as sketch:
+          Rectangle2D(40, 20)
+      model = sketch.extrude(3)

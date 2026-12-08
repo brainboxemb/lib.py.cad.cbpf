@@ -1,30 +1,21 @@
-# Step0126 — Parametric compensation and reusable component properties
+# Step0128 — General reusable construction planes
 
-Change 0318 / #638 / #598. Approved 2026-12-08. Baseline S125 stable/dev
-20b2909086ba56a103bfe82b9af16d69975cf00c; immutable f18d8963. Production
-Forge comparison pinned to 538faa7e999b5b40c111d1a7c105bbceb15c7ce5.
-Prior parity inventory remains applicable; compensation is an additive
-CBPF authoring extension, no existing contract replaced. Verify production
-inventory before final review; do not claim new production parity.
+Change 0324 / #297. Immutable owner-local Plane.move and Plane.rotate
+values shared by Sketch and Shape.mirror. Preserve standard planes and
+legacy explicit sketch frames. Owner-axis translation and ordered X/Y/Z
+rotation about the plane origin retain scalar dependencies and units.
+Use observed native construction-plane identities per definition, without
+substitute body rotations. Retain removed source names for subsequent
+physical name allocation; do not treat removed bodies as live geometry.
 
-Reuse existing Scalar/Expression and cadmath min/max; no backend-specific
-frontend, new IR, hidden input parameter or kernel offset. Explicit
-functional clearance, manufacturing compensation and tolerance separated.
-Signed corrections, literal bounded immutable policy, explicit scalar
-correction, faces 1 or 2. Existing geometric dimension validity remains
-the geometry owner's contract. No automatic adjustment of mating parts.
-Dovetail normal clearance example is limited to straight symmetric flanks;
-generic offset and selective edges remain #598/#304, automatic pattern
-suppression #626 deferred. No physical print calibration claimed.
+Production baseline 538faa7e999b5b40c111d1a7c105bbceb15c7ce5:
+existing fixed sketch frame convention remains compatible. General reusable
+plane values and arbitrary native mirror are additive CBPF functionality,
+not claimed production parity. Face-derived planes and unqualified revolve,
+loft and path-pattern combinations are not extended. No engine upgrade.
 
-Maintainer scope amendment: include ComponentProperties and factory
-with_properties/with_compensation in S126, retaining existing material and
-appearance methods. Use grow/shrink as proposed final scalar names. See
-Change 0318 for lifecycle, opt-in and instance identity design constraints.
-No automatic geometry change, global state, or new public joiner primitives.
-
-Status: accepted on DEV by #674 at 3526f7fe after I001 integration.
-Exact ready qualification 48061379248 passed; permanent primary and archive
-48062505850 passed, immutable snapshot e6006399 verified. See the
-[completion review](docs/dhf/history/reviews/step0126-compensation.md).
-MAIN promotion and consumer adoption remain separate.
+Candidate only: focused 48118039829 passed 1656 unit, 160 integration,
+84 selected native and eight owner modules on I004-integrated DEV.
+Full active S128 qualification, ready gate, permanent evidence and snapshot
+remain required. Actual MFT catalog STEP adoption is separate; keep its
+existing expectations, edit checks and reference unchanged.

@@ -7,3 +7,17 @@ The owner-only issue-comment command runs trusted main source, never PR code, wi
 Temporary branches into main/dev/exp squash; direct main-to-lane or lane-to-main merges retain permanent ancestry. Preserve the existing reviewed /merge-resolved safeguards, expected SHA checks and cleanup rules. Keep the existing permanent qualification dispatch and archive policy. No changes to snapshots, modeling code or runtime. No external tool.cad.ci dependency; the implementation is repository-local and uses only the Python standard library and gh CLI.
 
 Tests: required gate success while Pages pending or failed; missing/pending/failed/skipped primary; stale PR head/base; owner-only command; squash versus permanent direction; conflict recovery and no destructive ref changes on rejection. Run fast offline governance tests inside the primary qualification job, so governance changes cannot bypass their tests and no extra workflow is required. Bootstrap on main through the existing policy; synchronize governance files onto dev through a separate reviewed PR after S96 archive acceptance, not by merging an old stable source tree into dev.
+
+I004 / Change 0323: an eligible same-repository issue-to-DEV squash may
+capture an optional binding from the actual successful fresh Ready run,
+strictly after its latest readiness transition, to the verified accepted
+commit. The existing trusted MAIN merge workflow uploads this small
+binding artifact and passes its ID to permanent qualification only if
+the target supports it. Capture or upload failure cannot waive the
+existing merge gate or prevent the normal fresh dispatch. The permanent
+runner independently authenticates the binding artifact and original
+execution, validates actual environment/runtime and full inventory, and
+preserves the original execution identity. No chained reuse or historical
+acceptance in the initial scope. No change to merge authorization or
+required primary success. Main remains the trusted policy owner; review
+and normal promotion are required before activation.

@@ -9,6 +9,7 @@ from typing import TYPE_CHECKING
 
 from cbpf.frontend.authoring import register, require_owned
 from cbpf.frontend.axis_line import AxisLine
+from cbpf.frontend.construction_plane import plane_intent
 from cbpf.frontend.coordinates import Point, point2d
 from cbpf.frontend.parameters import Scalar, dimension_value
 from cbpf.frontend.primitives3d.shape import Shape
@@ -36,7 +37,7 @@ from cbpf.ir.sketch_pattern import (
 from cbpf.shared.diagnostics import ForgeError
 from cbpf.shared.geometry.axis import Axis
 from cbpf.shared.geometry.direction import Direction
-from cbpf.shared.geometry.plane import Plane
+from cbpf.shared.geometry.plane import ConstructionPlane, Plane
 from cbpf.shared.geometry.vector import Vector
 
 if TYPE_CHECKING:
@@ -52,7 +53,7 @@ class Sketch:
     def __init__(
         self,
         name: str = "Sketch",
-        plane: Plane | Reference | Face = Plane.XY,
+        plane: Plane | ConstructionPlane | Reference | Face = Plane.XY,
         *,
         offset: Scalar = 0,
         origin: tuple[Scalar, Scalar, Scalar] | None = None,
@@ -79,13 +80,19 @@ class Sketch:
             x, y, z = origin
             self._origin = (dimension_value(x), dimension_value(y), dimension_value(z))
         self._rotation = rotation
+        support = plane_intent(plane) if isinstance(plane, ConstructionPlane) else plane
         SketchIR(
-            name, plane, (), offset=self._offset, origin=self._origin, rotation=rotation
+            name,
+            support,
+            (),
+            offset=self._offset,
+            origin=self._origin,
+            rotation=rotation,
         )
         if isinstance(plane, (Reference, Face)):
             require_owned(plane.owner)
         self._name = name
-        self._plane = plane
+        self._plane = support
         self._entities: list[SketchEntityIR] = []
         self._patterns: list[SketchOperationIR] = []
         self._intent: SketchIR | None = None

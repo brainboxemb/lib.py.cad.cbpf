@@ -8,6 +8,7 @@ from typing import Any
 from urllib.parse import quote
 
 from forge_dev_tools.archive import PARKED_STEPS
+from forge_dev_tools.evidence import adopted_qualification
 from forge_dev_tools.modeling_render import (
     operation_anchor,
     operation_kind,
@@ -248,6 +249,17 @@ class SiteGenerator:
                     latest = step
                     break
         if latest and build:
+            qualified_source = manifest.get("source_sha", "Unavailable")
+            if current_root and f"{current_root}/adoption.json" in evidence:
+                identity = self._adopted_identity(build, current_root, manifest)
+                qualified_source = identity["source_sha"]
+                information.extend(
+                    [
+                        f"Original execution: `{identity['execution_source_sha']}` "
+                        "(adopted evidence; no tests re-executed).",
+                        "",
+                    ]
+                )
             information.extend(
                 [
                     (
@@ -256,7 +268,7 @@ class SiteGenerator:
                         else f"Latest published qualification: **[{latest}](history/{latest}/)**"
                     ),
                     "",
-                    f"Qualified source: `{_cell(manifest.get('source_sha', 'Unavailable'))}`",
+                    f"Qualified source: `{_cell(qualified_source)}`",
                     "",
                 ]
             )
@@ -803,10 +815,22 @@ class SiteGenerator:
             raise ValueError("Invalid modeling evidence metadata")
         manifest = json.loads(self._source.read(build, f"{root}/manifest.json"))
         revision = manifest.get("source_sha", "")
+        execution = revision
+        adopted = f"{root}/adoption.json" in evidence
+        if adopted:
+            if candidate or not root.startswith("current/"):
+                raise ValueError("Adoption is restricted to current durable evidence")
+            identity = self._adopted_identity(build, root, manifest)
+            revision = identity["source_sha"]
+            execution = identity["execution_source_sha"]
+            data["execution_source_sha"] = execution
+            data["adoption_link"] = self._link(build, f"{root}/adoption.json")
         data["source_sha"] = revision
         result = manifest.get("result", "unavailable")
         if candidate:
             result = f"Candidate — {result}; not an accepted release"
+        elif adopted:
+            result = f"{result} (adopted)" if revision == head else f"{result} (stale)"
         elif not self._matches_step(
             step, self._source.revision(revision) if revision else None, head, False
         ):
@@ -824,7 +848,7 @@ class SiteGenerator:
                 if (
                     observed.get("schema") != 1
                     or observed.get("step") != step
-                    or observed.get("source_sha") != revision
+                    or observed.get("source_sha") != execution
                 ):
                     data["verification_warning"] = (
                         "Stale or incompatible test evidence."
@@ -939,6 +963,15 @@ class SiteGenerator:
                         for name in variants
                     ]
         return data
+
+    def _adopted_identity(
+        self, build: str, root: str, manifest: dict[str, Any]
+    ) -> dict[str, str]:
+        verification = json.loads(
+            self._source.read(build, f"{root}/tests/verification.json")
+        )
+        record = json.loads(self._source.read(build, f"{root}/adoption.json"))
+        return adopted_qualification(manifest, verification, record)
 
     def _case_evidence_links(
         self, case: dict[str, Any], step: str, build: str, evidence: set[str]

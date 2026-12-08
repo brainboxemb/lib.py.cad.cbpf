@@ -156,5 +156,6 @@
   <h2>Qualification context</h2>
   <p>{{ .data.step }} · {{ default "Unavailable" .data.qualification }}</p>
   <p>Source revision: <code>{{ default "Unavailable" .data.source_sha }}</code></p>
+  {{ with .data.execution_source_sha }}<p>Original execution: <code>{{ . }}</code> · <a href="{{ $.data.adoption_link }}">Adoption evidence</a>.</p>{{ end }}
   {{ with .data.verification_warning }}<p>{{ . }}</p>{{ end }}
 </section>

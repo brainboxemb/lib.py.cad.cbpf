@@ -76,6 +76,7 @@ from cbpf.ir.shape import Face, Reference
 from cbpf.shared.diagnostics import ForgeError
 from cbpf.shared.geometry import Anchor, Axis, Direction, Edges, Faces, Plane, Vector
 from cbpf.shared.geometry.anchor_frame import AnchorFrame
+from cbpf.shared.geometry.plane import ConstructionPlane
 
 # Cardinal selectors share the existing Anchor composition vocabulary.
 TOP: Anchor = Anchor.TOP
@@ -127,6 +128,7 @@ __all__ = [
     "ComponentProperties",
     "Compensation",
     "Cone",
+    "ConstructionPlane",
     "Cylinder",
     "Direction",
     "DrawingDimension",

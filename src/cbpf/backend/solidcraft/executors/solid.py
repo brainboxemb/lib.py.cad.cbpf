@@ -45,6 +45,7 @@ from cbpf.backend.solidcraft.shell_faces import shell_face_name
 from cbpf.backend.solidcraft.translators import ShapeTranslator
 from cbpf.ir.component import ComponentIR
 from cbpf.ir.configuration import SuppressionSwitchIR
+from cbpf.ir.construction_plane import ConstructionPlaneIR
 from cbpf.ir.model import ModelIR
 from cbpf.ir.shape import Face
 from cbpf.shared.diagnostics import ForgeError
@@ -82,6 +83,7 @@ class SolidExecutor:
         )
         if self._context.component_feature_names is not None:
             self._context.component_feature_names.clear()
+        self._context.plane_owner = native_owner
         execution: BodyExecution[str, str] = BodyExecution()
         sketches: list[int] = []
         features: list[int] = []
@@ -94,6 +96,12 @@ class SolidExecutor:
             tool = execution.operand(step.tool)
             live = execution.live
             command = step.command.bind(target, tool)
+            if isinstance(command, MirrorCommand) and isinstance(
+                command.plane, ConstructionPlaneIR
+            ):
+                command = replace(
+                    command, plane=self._context.plane_reference(command.plane)
+                )
             if isinstance(command, RenameBodyCommand) and native_owner is not None:
                 command = replace(
                     command,
@@ -336,6 +344,8 @@ class SolidExecutor:
                 sheet_history=step.sheet_receiver,
             )
             identities = transition.identities
+            if isinstance(command, RemoveCommand) and target is not None:
+                self._context.removed_body_names.add(target)
             if isinstance(command, SheetPerforateCommand):
                 self._sheets.verify_perforation(
                     command, transition.feature, perforation_before, target
@@ -495,7 +505,9 @@ class SolidExecutor:
         # label; keep the authored name and all subsequent references in the IR.
         used = {
             name.casefold()
-            for name in self._context.completed_body_names.union(live)
+            for name in self._context.completed_body_names.union(
+                self._context.removed_body_names, live
+            )
             if name != target
         }
         physical = authored

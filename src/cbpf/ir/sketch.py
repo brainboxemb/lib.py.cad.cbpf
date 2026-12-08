@@ -5,6 +5,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import TYPE_CHECKING
 
+from cbpf.ir.construction_plane import ConstructionPlaneIR
 from cbpf.ir.coordinates import ScalarValue, ScalarXYZ, coordinate, scalar_coordinates
 from cbpf.ir.dimensions import dimension_dict
 from cbpf.ir.operations.profile import Boolean2DIR, ProfileMoveIR
@@ -80,7 +81,7 @@ class SketchIR:
     """
 
     name: str
-    plane: Plane | Reference | Face
+    plane: Plane | ConstructionPlaneIR | Reference | Face
     entities: tuple[SketchEntityIR, ...]
     patterns: tuple[SketchOperationIR, ...] = ()
     offset: ScalarValue = 0
@@ -96,7 +97,7 @@ class SketchIR:
             )
         from cbpf.ir.shape import Face, Reference
 
-        if not isinstance(self.plane, (Plane, Reference, Face)):
+        if not isinstance(self.plane, (Plane, ConstructionPlaneIR, Reference, Face)):
             raise ForgeError(
                 "INVALID_SKETCH",
                 "Expected a Plane, object datum or Face.",
@@ -197,6 +198,8 @@ class SketchIR:
 
     def standard_basis(self) -> Frame:
         """Return the authored standard-plane basis in owner coordinates."""
+        if isinstance(self.plane, ConstructionPlaneIR):
+            return self.plane.basis()
         if not isinstance(self.plane, Plane):
             raise ForgeError(
                 "INVALID_SKETCH", "Expected a standard Plane.", "model_definition"
@@ -217,6 +220,8 @@ class SketchIR:
 
     def standard_origin(self) -> ScalarXYZ:
         """Return the owner-local origin without evaluating length expressions."""
+        if isinstance(self.plane, ConstructionPlaneIR):
+            return self.plane.origin
         if self.origin is not None:
             return self.origin
         x, y, z = self.standard_basis().z
@@ -233,6 +238,8 @@ class SketchIR:
         plane: str | dict[str, object]
         if isinstance(self.plane, Plane):
             plane = self.plane.value
+        elif isinstance(self.plane, ConstructionPlaneIR):
+            plane = self.plane.to_dict()
         elif isinstance(self.plane, Face):
             plane = {
                 "type": "face",

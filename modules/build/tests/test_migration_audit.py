@@ -1,16 +1,22 @@
 """Exercise exact migration evidence without launching a CAD runtime."""
 
 import hashlib
+import io
 import json
 import xml.etree.ElementTree as ET
 import zipfile
+from copy import deepcopy
 from pathlib import Path
 
 import pytest
 
 from forge_dev_tools import runner
 from forge_dev_tools.checks import Check, CheckResult
-from forge_dev_tools.migration_audit import audit_migration, validate_primary_receipt
+from forge_dev_tools.migration_audit import (
+    audit_migration,
+    validate_adoption_receipt,
+    validate_primary_receipt,
+)
 from forge_dev_tools.native_parallel import junit_identity
 from forge_dev_tools.selection import LAYERS, RunSelection
 
@@ -578,3 +584,303 @@ def test_declined_reuse_falls_back_to_normal_runner(ready_candidate, monkeypatch
     assert calls == ["step0089"]
     assert executions == []
     assert not (source / "build/qualification-reuse.json").exists()
+
+
+@pytest.fixture
+def adoption_candidate(receipt, tmp_path):
+    original, output = receipt
+    accepted, base, head, tree = (c * 40 for c in "cdef")
+    identity = {
+        "version": "3.12.16",
+        "platform": "linux-x86_64",
+        "implementation": "cpython",
+        "executable_sha256": "1" * 64,
+        "distributions": {"example": {"version": "1.0", "sha256": "2" * 64}},
+    }
+    prior = {
+        "schema": 1,
+        "available": True,
+        "runner": {
+            "ImageOS": "ubuntu26",
+            "ImageVersion": "20261129.15.1",
+            "RUNNER_OS": "Linux",
+            "RUNNER_ARCH": "X64",
+            "GITHUB_WORKFLOW_SHA": OTHER,
+            "kernel": "7.0.0-1020-azure",
+            "native_workers": "4",
+        },
+        "interpreters": {name: deepcopy(identity) for name in ("host", "dev", "clean")},
+    }
+    current = deepcopy(prior)
+    current["runner"]["GITHUB_WORKFLOW_SHA"] = accepted
+    _write(output, "qualification-environment.json", prior)
+    manifest = _read(output, "manifest.json")
+    manifest["branch"] = "issue/7"
+    manifest["run_strategy"] = "continue-on-error"
+    manifest["artifacts"].append("qualification-environment.json")
+    _write(output, "manifest.json", manifest)
+    summary = _read(original, "summary.json")
+    summary["steps"] = [manifest]
+    _write(original, "summary.json", summary)
+    retained = tmp_path / "adoption"
+    retained.mkdir()
+    args = {
+        "binding": {
+            "schema": 1,
+            "base_ref": "dev",
+            "head_ref": "issue/7",
+            "source_sha": OTHER,
+            "accepted_sha": accepted,
+            "base_sha": base,
+            "head_sha": head,
+            "tree": tree,
+            "pr": 7,
+            "run_id": 100,
+            "workflow_id": 99,
+            "job_id": 200,
+            "artifact_id": 500,
+            "run_attempt": 1,
+        },
+        "tested_commit": {
+            "sha": OTHER,
+            "tree": {"sha": tree},
+            "parents": [{"sha": base}, {"sha": head}],
+        },
+        "accepted_commit": {
+            "sha": accepted,
+            "tree": {"sha": tree},
+            "parents": [{"sha": base}],
+        },
+        "expected_checks": CHECKS,
+        "expected_strategy": "continue-on-error",
+        "current_environment": current,
+        "current_runtime": RUNTIME,
+    }
+    return original, output, retained, args
+
+
+def _adoption_zip(original, args):
+    stream = io.BytesIO()
+    with zipfile.ZipFile(stream, "w") as archive:
+        for path in sorted(original.rglob("*")):
+            if path.is_file():
+                archive.write(path, path.relative_to(original).as_posix())
+    data = stream.getvalue()
+    args["binding"]["size_in_bytes"] = len(data)
+    args["binding"]["digest"] = "sha256:" + hashlib.sha256(data).hexdigest()
+    return data
+
+
+def test_adoption_validates_original_bytes_without_relabeling(adoption_candidate):
+    original, _, retained, args = adoption_candidate
+    data = _adoption_zip(original, args)
+    result = validate_adoption_receipt(retained, data, "step0089", **args)
+    assert result["execution_source_sha"] == OTHER
+    assert result["accepted_source_sha"] == "c" * 40
+    assert result["validated"]["test_counts"]["backend.xml"] == 2
+    for path in original.rglob("*"):
+        if path.is_file():
+            other = retained / path.relative_to(original)
+            assert path.read_bytes() == other.read_bytes()
+
+
+@pytest.mark.parametrize(
+    "defect",
+    [
+        "digest",
+        "wrong_source",
+        "wrong_target",
+        "tree",
+        "environment",
+        "strategy",
+        "runtime",
+        "check_plan",
+        "partial",
+        "mixed_source",
+        "rerun",
+    ],
+)
+def test_adoption_declines_invalid_proof(adoption_candidate, defect):
+    original, output, retained, args = adoption_candidate
+    if defect == "partial":
+        (output / "tests/unit.xml").unlink()
+    elif defect == "mixed_source":
+        _write(output, "worker.json", {"source_sha": "c" * 40})
+        manifest = _read(output, "manifest.json")
+        manifest["artifacts"].append("worker.json")
+        _write(output, "manifest.json", manifest)
+        summary = _read(original, "summary.json")
+        summary["steps"] = [manifest]
+        _write(original, "summary.json", summary)
+    data = _adoption_zip(original, args)
+    if defect == "digest":
+        data += b"tampered"
+    elif defect == "wrong_source":
+        args["binding"]["source_sha"] = SHA
+    elif defect == "wrong_target":
+        args["binding"]["accepted_sha"] = SHA
+    elif defect == "tree":
+        args["accepted_commit"]["tree"]["sha"] = SHA
+    elif defect == "environment":
+        args["current_environment"]["runner"]["kernel"] = "different"
+    elif defect == "strategy":
+        args["expected_strategy"] = "fail-fast"
+    elif defect == "runtime":
+        args["current_runtime"] = {"cli_version": "different"}
+    elif defect == "check_plan":
+        args["expected_checks"] = {**CHECKS, "extra": "backend"}
+    elif defect == "rerun":
+        args["binding"]["run_attempt"] = 2
+    with pytest.raises(ValueError):
+        validate_adoption_receipt(retained, data, "step0089", **args)
+
+
+@pytest.fixture
+def permanent_candidate(adoption_candidate, tmp_path, monkeypatch):
+    original, _, _, args = adoption_candidate
+    binding = args["binding"]
+    binding.update(
+        repository="owner/repo",
+        policy_run_id=300,
+        policy_run_attempt=1,
+        policy_sha="a" * 40,
+    )
+    candidate = tmp_path / "permanent"
+    candidate.mkdir()
+    (candidate / "artifact.zip").write_bytes(_adoption_zip(original, args))
+    stream = io.BytesIO()
+    with zipfile.ZipFile(stream, "w") as archive:
+        archive.writestr("forge-adoption.json", json.dumps(binding))
+    data = stream.getvalue()
+    (candidate / "binding.zip").write_bytes(data)
+    _write(
+        candidate,
+        "provenance.json",
+        {
+            "binding": binding,
+            "tested_commit": args["tested_commit"],
+            "accepted_commit": args["accepted_commit"],
+            "current_run_id": 400,
+            "binding_artifact_id": 600,
+            "binding_size_in_bytes": len(data),
+            "binding_digest": "sha256:" + hashlib.sha256(data).hexdigest(),
+        },
+    )
+    root = tmp_path / "source"
+    root.mkdir()
+    (root / "step.txt").write_text("step0089\n")
+    (root / "pyproject.toml").touch()
+    (root / "modules/build").mkdir(parents=True)
+    (root / "build").mkdir()
+    for key, value in {
+        "GITHUB_ACTIONS": "true",
+        "GITHUB_EVENT_NAME": "workflow_dispatch",
+        "GITHUB_REF_NAME": "dev",
+        "GITHUB_SHA": binding["accepted_sha"],
+        "GITHUB_RUN_ATTEMPT": "1",
+        "GITHUB_REPOSITORY": binding["repository"],
+        "GITHUB_RUN_ID": "400",
+        "RUNNER_TEMP": str(tmp_path),
+        "FORGE_ADOPTION_CANDIDATE": str(candidate),
+    }.items():
+        monkeypatch.setenv(key, value)
+    monkeypatch.delenv("FORGE_REUSE_CANDIDATE", raising=False)
+    monkeypatch.delenv("GITHUB_STEP_SUMMARY", raising=False)
+    monkeypatch.setattr(runner, "_source_clean", lambda *args: True)
+    monkeypatch.setattr(runner, "revision_step", lambda *args: "step0089")
+    monkeypatch.setattr(runner, "load_scope", lambda _: {"primary": ["test_probe.py"]})
+    monkeypatch.setattr(
+        runner.subprocess,
+        "check_output",
+        lambda command, **kwargs: (
+            binding["tree"] if command[-1] == "HEAD^{tree}" else binding["base_sha"]
+        ),
+    )
+    monkeypatch.setattr(
+        runner,
+        "_checks",
+        lambda *a, **k: [
+            Check(check, layer, ("unused",)) for check, layer in CHECKS.items()
+        ],
+    )
+    monkeypatch.setattr(runner, "capture", lambda *a: args["current_environment"])
+    monkeypatch.setattr(
+        runner, "runner_identity", lambda: args["current_environment"]["runner"]
+    )
+    monkeypatch.setattr(
+        runner, "prepare", lambda step, output: _write(output, "runtime.json", RUNTIME)
+    )
+    executions = []
+
+    def setup(self, checks, stopped=False):
+        executions.extend(check.name for check in checks)
+        assert [check.name for check in checks] == ["install"]
+        return {"install": CheckResult("passed")}
+
+    monkeypatch.setattr(runner.CheckRunner, "run", setup)
+    selection = RunSelection(
+        {"step0089": list(LAYERS)},
+        "continue-on-error",
+        "ci.yml",
+        "qualification",
+        "active-step",
+    )
+    return root, original, candidate, selection, args, executions
+
+
+def test_permanent_reuse_runs_only_setup_and_retains_original_bytes(
+    permanent_candidate, monkeypatch
+):
+    root, original, _, selection, args, executions = permanent_candidate
+
+    def unexpected(*args):
+        pytest.fail("A valid adoption must not run qualification again")
+
+    monkeypatch.setattr(runner, "run_step", unexpected)
+    assert runner.run(root, selection, args["binding"]["accepted_sha"], "dev")
+    assert executions == ["install"]
+    build = root / "build"
+    adoption = _read(build, "step0089/adoption.json")
+    assert adoption["test_executions"] == 0
+    assert adoption["validation"]["execution_source_sha"] == OTHER
+    for path in original.rglob("*"):
+        if path.is_file():
+            other = build / path.relative_to(original)
+            assert path.read_bytes() == other.read_bytes()
+
+
+@pytest.mark.parametrize(
+    "defect", ["kernel", "runtime", "milestone", "tamper", "rerun"]
+)
+def test_permanent_reuse_falls_back_to_real_qualification(
+    permanent_candidate, monkeypatch, defect
+):
+    root, _, candidate, selection, args, executions = permanent_candidate
+    if defect == "kernel":
+        args["current_environment"]["runner"]["kernel"] = "different"
+    elif defect == "runtime":
+        monkeypatch.setattr(
+            runner, "prepare", lambda step, output: _write(output, "runtime.json", {})
+        )
+    elif defect == "milestone":
+        monkeypatch.setattr(runner, "revision_step", lambda *args: "step0088")
+    elif defect == "tamper":
+        with (candidate / "binding.zip").open("ab") as stream:
+            stream.write(b"tamper")
+    else:
+        monkeypatch.setenv("GITHUB_RUN_ATTEMPT", "2")
+    fresh = []
+
+    def run_step(root, name, layers, selection, source, branch, stopped, cache):
+        fresh.append(name)
+        return {
+            "step": name,
+            "result": "passed",
+            "layer_status": dict.fromkeys(LAYERS, "passed"),
+        }
+
+    monkeypatch.setattr(runner, "run_step", run_step)
+    assert runner.run(root, selection, args["binding"]["accepted_sha"], "dev")
+    assert fresh == ["step0089"]
+    assert not (root / "build/step0089/adoption.json").exists()
+    assert executions == (["install"] if defect == "runtime" else [])

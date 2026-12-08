@@ -4,7 +4,7 @@
 {{- $lookup := newScratch -}}
 {{- $lookup.Set "links" (dict) -}}
 {{- with $data.verification -}}
-  {{- if eq .source_sha $data.source_sha -}}
+  {{- if eq .source_sha (default $data.source_sha $data.execution_source_sha) -}}
     {{- range $test := .tests -}}
       {{- range $case := $test.cases -}}
         {{- range $case.artifacts -}}
