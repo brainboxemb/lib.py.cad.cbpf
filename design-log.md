@@ -1,33 +1,20 @@
-# Step0125 — Stabilization and public API readability
+# Step0126 — Parametric dimensional compensation for joiners
 
-Changes 0315 / 0304; #654. Accepted S124 source be7e40e2, permanent
-48008933132, immutable snapshot 31622656 (exact accepted tree).
-SolidCraft 0.57.0; production SCPF comparison
-538faa7e999b5b40c111d1a7c105bbceb15c7ce5.
+Change 0318 / #638 / #598. Approved 2026-12-08. Baseline S125 stable/dev
+20b2909086ba56a103bfe82b9af16d69975cf00c; immutable f18d8963. Production
+Forge comparison pinned to 538faa7e999b5b40c111d1a7c105bbceb15c7ce5.
+Prior parity inventory remains applicable; compensation is an additive
+CBPF authoring extension, no existing contract replaced. Verify production
+inventory before final review; do not claim new production parity.
 
-The premature S124 maintenance classification and MAIN promotion #662
-were reversed by the maintainer. Recover the S124 source boundary while
-retaining independent qualified CI/homepage work, then re-deliver #657,
-#660 and #665 as formal S125. See Change 0315 for the ordered checkpoints.
+Reuse existing Scalar/Expression and cadmath min/max; no backend-specific
+frontend, new IR, hidden input parameter or kernel offset. Explicit
+functional clearance, manufacturing compensation and tolerance separated.
+Signed corrections, literal bounded immutable policy, explicit scalar
+correction, faces 1 or 2. Existing geometric dimension validity remains
+the geometry owner's contract. No automatic adjustment of mating parts.
+Dovetail normal clearance example is limited to straight symmetric flanks;
+generic offset and selective edges remain #598/#304, automatic pattern
+suppression #626 deferred. No physical print calibration claimed.
 
-Public behavior and compatibility: preserve all 86 root exports, 133
-inventory symbols and 165 canonical operation IDs from S124. No new CAD
-capability, public signature, neutral IR, binding, executable example,
-geometry or runtime change. Production comparison and intentional remaining
-gaps are recorded in docs/notes/research/production-parity-inventory-s124.md;
-S122/S123 additive stable-to-development deltas remain unchanged.
-
-Reader: group by task and receiver, purpose and short usage before full
-contract, preserve canonical links and existing historical rendering.
-Include drawing/presentation summaries, parameter explanations, usage and
-corrected top-face caption. Do not equate illustrative fragments with
-native proof. Preserve original guide executable snippets and native cases.
-
-Consumer: #591 confirmed upstream native Loft visibility behavior, not a
-CBPF geometry defect. Runtime adoption and actual catalog requalification
-remain independent. Test infrastructure #374/#622 remains independently owned.
-
-Status: accepted on DEV by #669 at 543063d1, permanent primary and archive
-48035562285 passed; exact snapshot f18d8963. See the [completion review](docs/dhf/history/reviews/step0125-stabilization.md).
-MAIN promotion remains a separate reviewed action; consumer adoption and
-independent CI work are not S125 acceptance gates.
+Status: approved design; implementation and all S126 evidence pending.
