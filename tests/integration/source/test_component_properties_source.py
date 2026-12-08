@@ -76,8 +76,7 @@ Pin.instance()
     [
         "model = Pin.with_compensation(Compensation(fixed=0.1))()",
         "model = Pin.with_compensation(Compensation(fixed=0.1)).instance()",
-        "PRINTED = Pin.with_compensation(Compensation(fixed=0.1))\n"
-        "model = PRINTED()",
+        "PRINTED = Pin.with_compensation(Compensation(fixed=0.1))\nmodel = PRINTED()",
     ],
 )
 @pytest.mark.verifies("VER-COMPENSATION-PROPERTIES", id="TEST-PROFILE-ROOT")
@@ -152,9 +151,7 @@ class Pin:
         return Box(shrink(self.diameter_mm, self.properties.compensation), 6, 4)
 """
     model = compile_model_source(source + "model = Pin()", "default.py")
-    assert model.objects[0].objects[0].geometry.length.evaluate() == pytest.approx(
-        9.8
-    )
+    assert model.objects[0].objects[0].geometry.length.evaluate() == pytest.approx(9.8)
     variant = compile_model_source(
         source + "model = Pin.with_compensation(Compensation(fixed=0.2))(12)",
         "variant.py",
