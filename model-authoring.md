@@ -8,14 +8,10 @@ A constructor such as `Box()` creates a shape. A method such as
 `shape.on()` positions an existing shape. An operator such as `+`
 combines two solid shapes. These are different steps in a modeling task.
 
-```python
-from cbpf import Box, Cylinder
-
-plate = Box(60, 40, 10)
-pin = Cylinder(d=8, h=20)
-positioned_pin = pin.on(plate.top)
-model = plate + positioned_pin
-```
+Create `plate = Box(60, 40, 10)` and `pin = Cylinder(d=8, h=20)`, then
+position the pin with `pin.on(plate.top)` and combine them with
+`model = plate + pin.on(plate.top)`. The complete **Shape.on** usage example
+in the API Reference includes the imports and optional offsets.
 
 The plate is 60 mm along X, 40 mm along Y and 10 mm thick. The cylinder
 is placed with its bottom on the center of the plate's top datum.
@@ -166,16 +162,10 @@ For separate components, use a named Assembly scope. The following
 example positions a second component without joining its material
 or creating a native joint:
 
-```python
-from cbpf import Anchor, Assembly, Box, Component
-
-with Assembly("Fixture") as model:
-    with Component("Base") as base:
-        Box(60, 40, 10)
-    with Component("Top") as top:
-        Box(20, 10, 6)
-    top.on(base.datum(Anchor.TOP), x=8, y=4)
-```
+In `with Assembly("Fixture") as model:`, create the two named Component
+scopes and their Box geometry. Then use
+`top.on(base.datum(Anchor.TOP), x=8, y=4)` to position Top on Base.
+See the complete nested assembly placement example in the API Reference.
 
 The offsets use the target datum's local tangent plane. A Component or
 Occurrence placement method changes that occurrence; it does not
@@ -195,14 +185,9 @@ are not established. Shape.attach remains purely geometric.
 Create a native sheet blank from a completed, unrotated and unshifted
 XY Sketch containing one closed profile. For example:
 
-```python
-from cbpf import Rectangle2D, Sketch
-
-with Sketch("Blank") as blank:
-    Rectangle2D(80, 40)
-
-model = blank.sheet_metal(thickness=2, bend_radius=2)
-```
+In the **Sketch.sheet_metal** example, draw `Rectangle2D(80, 40)` inside
+`with Sketch("Blank") as blank:`. After closing the sketch, call
+`model = blank.sheet_metal(thickness=2, bend_radius=2)`.
 
 This defines sheet material and its bend rule rather than an ordinary
 extrusion. Use the sheet-metal reference for qualified folds, flanges,
@@ -549,16 +534,11 @@ positive and suppress its applied cut rather than requesting zero
 pattern instances. Use the exact applied cutter, an editable length
 input and the threshold. For example:
 
-```python
-from cbpf import Box, Cylinder
-
-size_mm = 80
-body = Box(size_mm, 20, 4)
-cutter = Cylinder(d=5, h=20)
-model = body - cutter
-model.feature_suppress_when(cutter, size_mm, below=60)
-model.set(size_mm=50)
-```
+After creating a Box with an editable `size_mm` input, subtract a
+Cylinder as `model = body - cutter`. Declare the threshold with
+`model.feature_suppress_when(cutter, size_mm, below=60)` and change
+the input with `model.set(size_mm=50)`. The complete cut-switch example
+is available in the API Reference.
 
 Below the threshold the cut is suppressed; at or above it the native
 cut is restored. The supported sheet case permits independent
