@@ -41,3 +41,29 @@ verifications:
     criteria:
       - Explicit frames on face and reference supports are rejected.
       - Unsupported revolve, loft and path-pattern combinations are rejected rather than silently changing the frame.
+  - id: VER-FRAME-REUSABLE-INTENT
+    verifies: [SPEC-FRAME-REUSABLE, SPEC-FRAME-REUSABLE-REFLECTION]
+    owner: unit.legacy
+    method: Construct immutable public plane values, inspect typed neutral frame and reflected datum.
+    criteria:
+      - "Owner axes, pivot, rotation order and immutable source are independently checked; exact symbolic dependencies and mm/deg roles survive."
+      - "Invalid numeric values and incompatible legacy Sketch frame keywords are rejected."
+  - id: VER-SC-FRAME-REUSABLE-RAW
+    verifies: [BKS-SC-FRAME-REUSABLE]
+    owner: integration.backend.solidcraft
+    method: Build a shared native construction plane with symbolic angle and offset; reopen and edit.
+    criteria:
+      - "Same native plane and sketch identities, independently expected frame, body count, bounds and closed volume agree for signed and zero angles and offsets."
+  - id: VER-SC-FRAME-REUSABLE-OWNER
+    verifies: [BKS-SC-FRAME-REUSABLE]
+    owner: integration.backend.solidcraft
+    method: Compose two native owner-axis rotations about a translated symbolic pivot; reuse in mirror and extrusion and place a linked occurrence.
+    criteria:
+      - "Both occurrence geometries, local frame, independent bounds and closed volume agree before and after reopening and parameter edits."
+  - id: VER-FRAME-REUSABLE-PUBLIC
+    verifies: [SPEC-FRAME-REUSABLE, SPEC-FRAME-REUSABLE-REFLECTION, BKS-SC-FRAME-REUSABLE]
+    owner: integration.forge
+    method: Use the public shared plane value in two sketches and a named independent mirror in a component; reopen and change angles and origin.
+    criteria:
+      - "One native final plane identity is reused by both sketches and the mirror, and no substitute body rotation is executed."
+      - "Named copies and source remain distinct; exact geometry and linked placement agree across ordinary native edits."

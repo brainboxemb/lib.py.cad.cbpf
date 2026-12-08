@@ -122,3 +122,23 @@ typed scalar intent in IR, rather than opening that architecture boundary.
 Fixed rotations can reuse existing explicit frames; symbolic angles
 must retain native references, not numeric directions. Native reuse
 must be scoped to each execution/owner, not global state.
+
+## Native chained-owner proof and public implementation
+
+Run [48091640101](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/48091640101) passed
+81 selected native cases (473 deselected, 26.07 s), static and eight owner
+modules. The chained X/Z rotation about a translated symbolic pivot, shared
+native sketch and mirror, linked rotated occurrence and signed edit states
+passed exact bounds, volume and local frame checks. Artifact 16182526421.
+The earlier run 48091380938 stopped at formatting before native execution.
+
+The draft now introduces immutable public construction-plane values, frontend
+scalar normalization and neutral ConstructionPlaneIR. The existing shared/IR
+layer boundary is retained. The native execution context binds one shared
+plane per owner and typed intent; ordered angle commands use the observed
+previous feature ID and retain angle expressions. Reflected origin uses exact
+symbolic sine/cosine internally (not new cadmath public functions). Existing
+standard-plane serialization and commands remain unchanged. The first public
+implementation run stopped at unused import and stale Sketch API contract;
+corrected and adding explicit public method bindings and verification.
+No public qualification claimed yet. Consumer catalog comparison remains open.

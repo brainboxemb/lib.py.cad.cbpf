@@ -6,6 +6,7 @@ import math
 import pytest
 
 
+@pytest.mark.verifies("VER-SC-FRAME-REUSABLE-RAW", id="TEST-SC-FRAME-REUSABLE-RAW")
 def test_native_shared_angled_offset_plane(native_case, native_session, native_query):
     """Given: A symbolic angled plane, offset, sketch and independent mirror.
     When: Save, reopen and edit angle and offset through signed values.
@@ -133,6 +134,9 @@ def _verify(backend, query, sketch, plane, angle, offset):
         assert bodies[name].maximum == pytest.approx(tuple(map(max, axes)), abs=1e-5)
 
 
+@pytest.mark.verifies(
+    "VER-SC-FRAME-REUSABLE-OWNER", id="TEST-SC-FRAME-REUSABLE-OWNER"
+)
 def test_native_plane_owner_and_noncommuting_angles(
     native_case, native_session, native_query
 ):

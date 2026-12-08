@@ -1,6 +1,7 @@
 schema: 1
 collections:
   shared-construction-plane-probe:
+    - test_reusable_construction_plane_native.py
     - test_shared_construction_plane_probe.py
   automatic-pattern-suppression:
     - test_automatic_pattern_native.py
@@ -191,6 +192,7 @@ collections:
     - test_historical_cap_native.py
     - test_cardinal_datum_through_all_native.py
 dependencies:
+  tests/integration/forge/test_reusable_construction_plane_native.py: [shared-construction-plane-probe]
   tests/integration/backend/solidcraft/test_shared_construction_plane_probe.py: [shared-construction-plane-probe]
   src/cbpf/ir/automatic_patterns.py: [automatic-pattern-suppression, mounting-rail, sheet-metal]
   tests/integration/forge/test_automatic_pattern_native.py: [automatic-pattern-suppression]
