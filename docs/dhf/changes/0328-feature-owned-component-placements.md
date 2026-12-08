@@ -1,0 +1,86 @@
+# Change 0328 — Feature-owned component placements
+
+## Objective
+
+Determine whether SolidCraft 0.57.0 can independently suppress two placements
+of one shared plate definition in a saved assembly configuration. S130 is
+the follow-up to S129 (#693), authorized in #700 on 2026-12-08. S131 (#702)
+owns the specification audit and is not part of this change.
+
+## Acceptance and non-scope
+
+The independent model is the S129 screen (80 x 10 x 50 mm) and one plate
+definition (80 x 2 x 50 mm). Screen bounds are (-40,-5,-25) to (40,5,25);
+plate placement centers are (0,8,0) and (0,-8,0). The plate bounds are
+(-40,y-1,-25) to (40,y+1,25). Screen and plate volumes are 40000 and 8000
+mm3 respectively. Desired rows Front, Rear, Both and None contain 2, 2, 3,
+and 1 closed physical bodies (volumes 48000, 48000, 56000, 40000 mm3).
+The two placement identities must survive suppression/restoration and reopen,
+with matching native table, physical mass, BOM and STEP export. One definition
+must remain shared. Bounds and volume tolerance: 0.001 mm and 0.001 mm3.
+
+Do not implement display-only hiding, parked/reference seed, duplicate
+definitions, zero-sized geometry, Python rebuild or a new configuration API.
+The native engine is pinned; a new public contract or engine change requires
+separate approval. A bounded negative feasibility result is not delivery of
+the desired four-row capability.
+
+## Ordered work
+
+1. Inspect pinned production SCPF, CBPF and native source for actual
+   placement-producing features, configuration targets and binding ownership.
+2. Run a direct native characterization of one plate seed and its
+   pattern-owned rear copy, including saved table rows Front and Both,
+   stable copy identity on restoration, physical bounds/volume, BOM and mass.
+   This tests the known supported subset, not the four-row contract. Do not
+   map occurrence IDs to feature IDs.
+3. Investigate whether a second feature can own the seed's placement without
+   suppressing the shared geometry or leaving an extra physical seed.
+   Record the exact missing primitive and remaining untested export/row
+   behavior if no route exists. Only implement CBPF if a native route proves
+   the complete acceptance contract.
+4. Review the actual result and decide the bounded S130 acceptance. Coordinate
+   with I006 (#699) before changing active_step, and use current-head
+   qualification, governed merge, permanent evidence and immutable archive.
+   Record the final review after acceptance.
+
+## Source inspection checkpoint (2026-12-08)
+
+- SCPF 538faa7e999b5b40c111d1a7c105bbceb15c7ce5:
+  `cadlib/src/scpf/backends/solidcraft/assembly.py` lines 945–1068 creates
+  the first occurrence with component.create, subsequent placements with
+  occurrence.copy, then moves them. Its configuration compiler binds
+  ComponentFeatureRefIR to definition features (lines 378–433).
+  The configuration-installed-feature probe suppresses a cut, not placement.
+- CBPF DEV 7ea9ff2a555793b502128da6457ab47a166961f9:
+  `src/cbpf/backend/solidcraft/executors/assembly.py` lines 300–376 binds
+  copy/pose identity; `configuration.py` lines 29–73 resolves each
+  nonparameter column to an observed timeline feature ID/name, not an occurrence.
+- SolidCraft 0.57.0 source 7e2995b7b28dc8bde00ff9159c191839a95634f6:
+  `crates/engine/src/cmd/component.rs` lines 590–669 and 1169–1218
+  create persistent placements; a captured move produces CapturePosition
+  (lines 1833, 1991), not occurrence creation.
+  `crates/doc/src/assembly.rs` lines 845–906 filters only the occurrence
+  IDs owned by inactive Pattern features, leaving the seed. Lines 868–899
+  identify the seed from the first placement of the component. The
+  upstream test `inactive_component_patterns_keep_their_occurrences_and_joints`
+  (patterns_tests.rs lines 1195–1270) explicitly measures the change
+  3 -> 2 bodies and restored copy identity; this is source evidence,
+  not a locally executed test.
+- `crates/doc/src/config.rs` lines 27–43, 441–509 and native schema
+  `crates/engine/src/schema/config.rs` lines 86–159 allow feature,
+  joint and folder suppression, not occurrence suppression. Folders
+  act on their member features/joints. A joint is not a placement.
+- Extrude New Component (`crates/doc/src/component_start.rs`,
+  `crates/engine/src/cmd/extrude_component.rs` lines 38–69) associates
+  the new geometry feature with a newly created definition. It does not
+  add a second suppressible placement of an existing definition.
+  Suppressing shared definition geometry cannot independently remove one
+  placement while preserving the other.
+
+The native source supports physical removal of pattern copies. It does not
+yet establish an independently suppressible seed. The missing candidate
+primitive is a history feature which creates a placement of an existing
+component definition without an always-active seed, or equivalent native
+per-occurrence activation. The native characterization remains pending.
+No CBPF API change, new public contract or native pass is claimed.
