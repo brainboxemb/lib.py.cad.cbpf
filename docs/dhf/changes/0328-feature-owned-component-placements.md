@@ -129,3 +129,9 @@ the native test to STEP export and fresh reimport of the two supported
 rows; its qualification is not included in the first result.
 The I006 integration is independent and pending. No public API change,
 active-step promotion, merge, permanent qualification or archive is claimed.
+
+## Iteration 2 — definition identity and STEP
+
+Focused qualification [48142540413](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/48142540413) passed on candidate 0b6ff23435d4cf625cbe4c7551eb27f2618cbe7e. All 1656 unit, 160 integration, 91 selected native tests and eight independent module jobs passed; native selection ran in 38.92 seconds. Evidence artifact 16208590847 retains both STEP files and reopened model observations. The same native definition ID contains exactly one definition body and the expected active occurrence IDs in both rows. Fresh flattened STEP imports reproduce exact active closed-body bounds and volumes. This verifies physical export using the same engine, not a separate STEP reader.
+
+The investigation is complete within its allocated scope. No valid native route for independent seed suppression was identified in SolidCraft 0.57.0. The missing capability is tracked by #705 without a scheduled step; Rear and None are not claimed. No public CBPF change is justified. Qualify the investigation evidence as S130, not a delivered four-row capability. I006 merged at 6d34f389 and permanent run 48142446633 passed. The S130 candidate refreshes against current DEV, keeps its ordered acceptance plan and advances only the accepted investigation step. The S131 planning split from #703 is included in this candidate; no S131 implementation.
