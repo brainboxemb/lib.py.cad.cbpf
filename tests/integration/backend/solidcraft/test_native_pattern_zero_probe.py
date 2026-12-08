@@ -138,7 +138,7 @@ def test_native_mixed_sketch_zero_count_probe(
             assert f"no feature named `{patterns['optional']}`" in str(error)
             observations.append({"pattern_rule_rejected": error.to_dict()})
         else:
-            pytest.fail(f"Expected pinned native sketch-pattern rule rejection: {reply}")
+            pytest.fail(f"Expected native pattern-rule rejection: {reply}")
         _verify(backend, query, sketch, cut, 2)
         (output / "observations.json").write_text(json.dumps(observations, indent=2))
         backend.save(output / "restored.sc")
