@@ -51,6 +51,7 @@ def test_public_api_source_contract() -> None:
         "AnchorFrame",
         "Axis",
         "AxisLine",
+        "ConstructionPlane",
         "Direction",
         "Faces",
         "Edges",
