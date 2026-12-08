@@ -21,9 +21,9 @@ model = Box(60, 40, 10, name="Plate") + Hole(d=6, direction=Vector(0, 0, -1)).at
 )
 ```
 
-[Native model](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/7bd27db746f3fd45b53a7b524e34473faaf4619e/step0124/examples/hole_simple/model.sc) · [Geometry verification](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/7bd27db746f3fd45b53a7b524e34473faaf4619e/step0124/examples/hole_simple/verification.json) · [Native session trace](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/7bd27db746f3fd45b53a7b524e34473faaf4619e/step0124/examples/hole_simple/session.json) · [IR](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/7bd27db746f3fd45b53a7b524e34473faaf4619e/step0124/examples/hole_simple/ir.json) · [Execution evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/7bd27db746f3fd45b53a7b524e34473faaf4619e/step0124/examples/hole_simple/execution.json)
+[Native model](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/75b82367df5de8304f8c56171bca258a276f07f6/step0124/examples/hole_simple/model.sc) · [Geometry verification](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/75b82367df5de8304f8c56171bca258a276f07f6/step0124/examples/hole_simple/verification.json) · [Native session trace](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/75b82367df5de8304f8c56171bca258a276f07f6/step0124/examples/hole_simple/session.json) · [IR](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/75b82367df5de8304f8c56171bca258a276f07f6/step0124/examples/hole_simple/ir.json) · [Execution evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/75b82367df5de8304f8c56171bca258a276f07f6/step0124/examples/hole_simple/execution.json)
 
-![Native model preview](https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/7bd27db746f3fd45b53a7b524e34473faaf4619e/step0124/examples/hole_simple/preview.png)
+![Native model preview](https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/75b82367df5de8304f8c56171bca258a276f07f6/step0124/examples/hole_simple/preview.png)
 
 ## Expected behavior
 
@@ -102,10 +102,10 @@ model = Box(60, 40, 10, name="Plate") + Hole(d=6, direction=Vector(0, 0, -1)).at
 | SolidCraft | observed |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/7bd27db746f3fd45b53a7b524e34473faaf4619e/step0124/examples/hole_simple/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/7bd27db746f3fd45b53a7b524e34473faaf4619e/step0124/examples/hole_simple/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/7bd27db746f3fd45b53a7b524e34473faaf4619e/step0124/examples/hole_simple/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/7bd27db746f3fd45b53a7b524e34473faaf4619e/step0124/api-examples/primitives3d.hole/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/75b82367df5de8304f8c56171bca258a276f07f6/step0124/examples/hole_simple/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/75b82367df5de8304f8c56171bca258a276f07f6/step0124/examples/hole_simple/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/75b82367df5de8304f8c56171bca258a276f07f6/step0124/examples/hole_simple/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/75b82367df5de8304f8c56171bca258a276f07f6/step0124/api-examples/primitives3d.hole/1.json)
 
 #### CounterboreHole {#primitives3d-counterbore-hole}
 
@@ -161,10 +161,10 @@ model = Box(60, 40, 10, name="Plate") + CounterboreHole(
 | SolidCraft | observed |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/7bd27db746f3fd45b53a7b524e34473faaf4619e/step0124/examples/hole_counterbore/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/7bd27db746f3fd45b53a7b524e34473faaf4619e/step0124/examples/hole_counterbore/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/7bd27db746f3fd45b53a7b524e34473faaf4619e/step0124/examples/hole_counterbore/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/7bd27db746f3fd45b53a7b524e34473faaf4619e/step0124/api-examples/primitives3d.counterbore-hole/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/75b82367df5de8304f8c56171bca258a276f07f6/step0124/examples/hole_counterbore/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/75b82367df5de8304f8c56171bca258a276f07f6/step0124/examples/hole_counterbore/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/75b82367df5de8304f8c56171bca258a276f07f6/step0124/examples/hole_counterbore/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/75b82367df5de8304f8c56171bca258a276f07f6/step0124/api-examples/primitives3d.counterbore-hole/1.json)
 
 #### CountersinkHole {#primitives3d-countersink-hole}
 
@@ -220,10 +220,10 @@ model = Box(60, 40, 10, name="Plate") + CountersinkHole(
 | SolidCraft | observed |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/7bd27db746f3fd45b53a7b524e34473faaf4619e/step0124/examples/hole_countersink/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/7bd27db746f3fd45b53a7b524e34473faaf4619e/step0124/examples/hole_countersink/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/7bd27db746f3fd45b53a7b524e34473faaf4619e/step0124/examples/hole_countersink/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/7bd27db746f3fd45b53a7b524e34473faaf4619e/step0124/api-examples/primitives3d.countersink-hole/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/75b82367df5de8304f8c56171bca258a276f07f6/step0124/examples/hole_countersink/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/75b82367df5de8304f8c56171bca258a276f07f6/step0124/examples/hole_countersink/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/75b82367df5de8304f8c56171bca258a276f07f6/step0124/examples/hole_countersink/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/75b82367df5de8304f8c56171bca258a276f07f6/step0124/api-examples/primitives3d.countersink-hole/1.json)
 
 #### ThreadedHole {#primitives3d-threaded-hole}
 
@@ -281,10 +281,10 @@ model = Box(60, 40, 10, name="Plate") + ThreadedHole(
 | SolidCraft | observed |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/7bd27db746f3fd45b53a7b524e34473faaf4619e/step0124/examples/hole_threaded/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/7bd27db746f3fd45b53a7b524e34473faaf4619e/step0124/examples/hole_threaded/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/7bd27db746f3fd45b53a7b524e34473faaf4619e/step0124/examples/hole_threaded/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/7bd27db746f3fd45b53a7b524e34473faaf4619e/step0124/api-examples/primitives3d.threaded-hole/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/75b82367df5de8304f8c56171bca258a276f07f6/step0124/examples/hole_threaded/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/75b82367df5de8304f8c56171bca258a276f07f6/step0124/examples/hole_threaded/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/75b82367df5de8304f8c56171bca258a276f07f6/step0124/examples/hole_threaded/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/75b82367df5de8304f8c56171bca258a276f07f6/step0124/api-examples/primitives3d.threaded-hole/1.json)
 
 #### at {#primitives3d-hole-at}
 
@@ -333,10 +333,10 @@ model = Box(60, 40, 10, name="Plate") + Hole(d=6, direction=Vector(0, 0, -1)).at
 | SolidCraft | observed |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/7bd27db746f3fd45b53a7b524e34473faaf4619e/step0124/examples/hole_simple/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/7bd27db746f3fd45b53a7b524e34473faaf4619e/step0124/examples/hole_simple/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/7bd27db746f3fd45b53a7b524e34473faaf4619e/step0124/examples/hole_simple/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/7bd27db746f3fd45b53a7b524e34473faaf4619e/step0124/api-examples/primitives3d.hole-at/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/75b82367df5de8304f8c56171bca258a276f07f6/step0124/examples/hole_simple/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/75b82367df5de8304f8c56171bca258a276f07f6/step0124/examples/hole_simple/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/75b82367df5de8304f8c56171bca258a276f07f6/step0124/examples/hole_simple/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/75b82367df5de8304f8c56171bca258a276f07f6/step0124/api-examples/primitives3d.hole-at/1.json)
 
 #### on {#primitives3d-hole-on}
 
@@ -413,11 +413,11 @@ model = plate + CountersinkHole(
 | SolidCraft | observed |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/7bd27db746f3fd45b53a7b524e34473faaf4619e/step0124/examples/hole_face/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/7bd27db746f3fd45b53a7b524e34473faaf4619e/step0124/examples/hole_face/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/7bd27db746f3fd45b53a7b524e34473faaf4619e/step0124/examples/hole_face/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/7bd27db746f3fd45b53a7b524e34473faaf4619e/step0124/api-examples/primitives3d.hole-on/1.json)
-- [Example 2 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/7bd27db746f3fd45b53a7b524e34473faaf4619e/step0124/api-examples/primitives3d.hole-on/2.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/75b82367df5de8304f8c56171bca258a276f07f6/step0124/examples/hole_face/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/75b82367df5de8304f8c56171bca258a276f07f6/step0124/examples/hole_face/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/75b82367df5de8304f8c56171bca258a276f07f6/step0124/examples/hole_face/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/75b82367df5de8304f8c56171bca258a276f07f6/step0124/api-examples/primitives3d.hole-on/1.json)
+- [Example 2 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/75b82367df5de8304f8c56171bca258a276f07f6/step0124/api-examples/primitives3d.hole-on/2.json)
 
 
 {{< /forge-details >}}
@@ -488,8 +488,8 @@ Test: **[TEST-DRILL-PLAN](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/be
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/test_hole.py::test_native_hole_plan&#91;4&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/7bd27db746f3fd45b53a7b524e34473faaf4619e/step0124/tests/unit.xml) |
-| tests/unit/test_hole.py::test_native_hole_plan&#91;None&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/7bd27db746f3fd45b53a7b524e34473faaf4619e/step0124/tests/unit.xml) |
+| tests/unit/test_hole.py::test_native_hole_plan&#91;4&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/75b82367df5de8304f8c56171bca258a276f07f6/step0124/tests/unit.xml) |
+| tests/unit/test_hole.py::test_native_hole_plan&#91;None&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/75b82367df5de8304f8c56171bca258a276f07f6/step0124/tests/unit.xml) |
 
 {{< /forge-record >}}
 
@@ -511,7 +511,7 @@ Test: **[TEST-DRILL-PARAMETER](https://github.com/brainboxemb/lib.py.cad.cbpf/bl
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/test_hole.py::test_parameter_and_named_hole | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/7bd27db746f3fd45b53a7b524e34473faaf4619e/step0124/tests/unit.xml) |
+| tests/unit/test_hole.py::test_parameter_and_named_hole | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/75b82367df5de8304f8c56171bca258a276f07f6/step0124/tests/unit.xml) |
 
 {{< /forge-record >}}
 
@@ -533,9 +533,9 @@ Test: **[TEST-DRILL-BAD-DIAMETER](https://github.com/brainboxemb/lib.py.cad.cbpf
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/test_hole.py::test_invalid_hole_diameter&#91;-1&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/7bd27db746f3fd45b53a7b524e34473faaf4619e/step0124/tests/unit.xml) |
-| tests/unit/test_hole.py::test_invalid_hole_diameter&#91;0&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/7bd27db746f3fd45b53a7b524e34473faaf4619e/step0124/tests/unit.xml) |
-| tests/unit/test_hole.py::test_invalid_hole_diameter&#91;True&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/7bd27db746f3fd45b53a7b524e34473faaf4619e/step0124/tests/unit.xml) |
+| tests/unit/test_hole.py::test_invalid_hole_diameter&#91;-1&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/75b82367df5de8304f8c56171bca258a276f07f6/step0124/tests/unit.xml) |
+| tests/unit/test_hole.py::test_invalid_hole_diameter&#91;0&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/75b82367df5de8304f8c56171bca258a276f07f6/step0124/tests/unit.xml) |
+| tests/unit/test_hole.py::test_invalid_hole_diameter&#91;True&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/75b82367df5de8304f8c56171bca258a276f07f6/step0124/tests/unit.xml) |
 
 {{< /forge-record >}}
 
@@ -557,7 +557,7 @@ Test: **[TEST-DRILL-PLACEMENT](https://github.com/brainboxemb/lib.py.cad.cbpf/bl
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/test_hole.py::test_hole_requires_placement_but_direction_can_be_unresolved | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/7bd27db746f3fd45b53a7b524e34473faaf4619e/step0124/tests/unit.xml) |
+| tests/unit/test_hole.py::test_hole_requires_placement_but_direction_can_be_unresolved | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/75b82367df5de8304f8c56171bca258a276f07f6/step0124/tests/unit.xml) |
 
 {{< /forge-record >}}
 
@@ -579,9 +579,9 @@ Test: **[TEST-DRILL-OPTIONS](https://github.com/brainboxemb/lib.py.cad.cbpf/blob
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/test_hole.py::test_native_hole_options&#91;hole0-expected0&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/7bd27db746f3fd45b53a7b524e34473faaf4619e/step0124/tests/unit.xml) |
-| tests/unit/test_hole.py::test_native_hole_options&#91;hole1-expected1&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/7bd27db746f3fd45b53a7b524e34473faaf4619e/step0124/tests/unit.xml) |
-| tests/unit/test_hole.py::test_native_hole_options&#91;hole2-expected2&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/7bd27db746f3fd45b53a7b524e34473faaf4619e/step0124/tests/unit.xml) |
+| tests/unit/test_hole.py::test_native_hole_options&#91;hole0-expected0&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/75b82367df5de8304f8c56171bca258a276f07f6/step0124/tests/unit.xml) |
+| tests/unit/test_hole.py::test_native_hole_options&#91;hole1-expected1&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/75b82367df5de8304f8c56171bca258a276f07f6/step0124/tests/unit.xml) |
+| tests/unit/test_hole.py::test_native_hole_options&#91;hole2-expected2&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/75b82367df5de8304f8c56171bca258a276f07f6/step0124/tests/unit.xml) |
 
 {{< /forge-record >}}
 
@@ -603,7 +603,7 @@ Test: **[TEST-DRILL-FACE-OWNER](https://github.com/brainboxemb/lib.py.cad.cbpf/b
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/test_hole.py::test_face_hole_receiver_identity | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/7bd27db746f3fd45b53a7b524e34473faaf4619e/step0124/tests/unit.xml) |
+| tests/unit/test_hole.py::test_face_hole_receiver_identity | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/75b82367df5de8304f8c56171bca258a276f07f6/step0124/tests/unit.xml) |
 
 {{< /forge-record >}}
 
@@ -625,7 +625,7 @@ Test: **[TEST-DRILL-RADIUS](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/test_hole.py::test_radius_alternatives_and_symbolic_identity | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/7bd27db746f3fd45b53a7b524e34473faaf4619e/step0124/tests/unit.xml) |
+| tests/unit/test_hole.py::test_radius_alternatives_and_symbolic_identity | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/75b82367df5de8304f8c56171bca258a276f07f6/step0124/tests/unit.xml) |
 
 {{< /forge-record >}}
 
@@ -647,13 +647,13 @@ Test: **[TEST-DRILL-BAD-SIZE](https://github.com/brainboxemb/lib.py.cad.cbpf/blo
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/test_hole.py::test_invalid_radius_alternatives&#91;CounterboreHole-kwargs3&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/7bd27db746f3fd45b53a7b524e34473faaf4619e/step0124/tests/unit.xml) |
-| tests/unit/test_hole.py::test_invalid_radius_alternatives&#91;CounterboreHole-kwargs4&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/7bd27db746f3fd45b53a7b524e34473faaf4619e/step0124/tests/unit.xml) |
-| tests/unit/test_hole.py::test_invalid_radius_alternatives&#91;CountersinkHole-kwargs5&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/7bd27db746f3fd45b53a7b524e34473faaf4619e/step0124/tests/unit.xml) |
-| tests/unit/test_hole.py::test_invalid_radius_alternatives&#91;Hole-kwargs0&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/7bd27db746f3fd45b53a7b524e34473faaf4619e/step0124/tests/unit.xml) |
-| tests/unit/test_hole.py::test_invalid_radius_alternatives&#91;Hole-kwargs1&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/7bd27db746f3fd45b53a7b524e34473faaf4619e/step0124/tests/unit.xml) |
-| tests/unit/test_hole.py::test_invalid_radius_alternatives&#91;Hole-kwargs2&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/7bd27db746f3fd45b53a7b524e34473faaf4619e/step0124/tests/unit.xml) |
-| tests/unit/test_hole.py::test_invalid_radius_alternatives&#91;ThreadedHole-kwargs6&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/7bd27db746f3fd45b53a7b524e34473faaf4619e/step0124/tests/unit.xml) |
+| tests/unit/test_hole.py::test_invalid_radius_alternatives&#91;CounterboreHole-kwargs3&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/75b82367df5de8304f8c56171bca258a276f07f6/step0124/tests/unit.xml) |
+| tests/unit/test_hole.py::test_invalid_radius_alternatives&#91;CounterboreHole-kwargs4&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/75b82367df5de8304f8c56171bca258a276f07f6/step0124/tests/unit.xml) |
+| tests/unit/test_hole.py::test_invalid_radius_alternatives&#91;CountersinkHole-kwargs5&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/75b82367df5de8304f8c56171bca258a276f07f6/step0124/tests/unit.xml) |
+| tests/unit/test_hole.py::test_invalid_radius_alternatives&#91;Hole-kwargs0&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/75b82367df5de8304f8c56171bca258a276f07f6/step0124/tests/unit.xml) |
+| tests/unit/test_hole.py::test_invalid_radius_alternatives&#91;Hole-kwargs1&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/75b82367df5de8304f8c56171bca258a276f07f6/step0124/tests/unit.xml) |
+| tests/unit/test_hole.py::test_invalid_radius_alternatives&#91;Hole-kwargs2&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/75b82367df5de8304f8c56171bca258a276f07f6/step0124/tests/unit.xml) |
+| tests/unit/test_hole.py::test_invalid_radius_alternatives&#91;ThreadedHole-kwargs6&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/75b82367df5de8304f8c56171bca258a276f07f6/step0124/tests/unit.xml) |
 
 {{< /forge-record >}}
 
@@ -675,7 +675,7 @@ Test: **[TEST-DRILL-AFTER-FILLET](https://github.com/brainboxemb/lib.py.cad.cbpf
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/test_hole.py::test_hole_application_after_fillet_preserves_exact_receiver | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/7bd27db746f3fd45b53a7b524e34473faaf4619e/step0124/tests/unit.xml) |
+| tests/unit/test_hole.py::test_hole_application_after_fillet_preserves_exact_receiver | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/75b82367df5de8304f8c56171bca258a276f07f6/step0124/tests/unit.xml) |
 
 {{< /forge-record >}}
 
@@ -697,7 +697,7 @@ Test: **[TEST-DRILL-API-OWNER](https://github.com/brainboxemb/lib.py.cad.cbpf/bl
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/test_hole.py::test_hole_family_is_owned_by_primitives3d | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/7bd27db746f3fd45b53a7b524e34473faaf4619e/step0124/tests/unit.xml) |
+| tests/unit/test_hole.py::test_hole_family_is_owned_by_primitives3d | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/75b82367df5de8304f8c56171bca258a276f07f6/step0124/tests/unit.xml) |
 
 {{< /forge-record >}}
 
@@ -719,10 +719,10 @@ Test: **[TEST-DRILL-EXTENT](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/test_hole.py::test_extent_contract_across_hole_family&#91;CounterboreHole-options1&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/7bd27db746f3fd45b53a7b524e34473faaf4619e/step0124/tests/unit.xml) |
-| tests/unit/test_hole.py::test_extent_contract_across_hole_family&#91;CountersinkHole-options2&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/7bd27db746f3fd45b53a7b524e34473faaf4619e/step0124/tests/unit.xml) |
-| tests/unit/test_hole.py::test_extent_contract_across_hole_family&#91;Hole-options0&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/7bd27db746f3fd45b53a7b524e34473faaf4619e/step0124/tests/unit.xml) |
-| tests/unit/test_hole.py::test_extent_contract_across_hole_family&#91;ThreadedHole-options3&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/7bd27db746f3fd45b53a7b524e34473faaf4619e/step0124/tests/unit.xml) |
+| tests/unit/test_hole.py::test_extent_contract_across_hole_family&#91;CounterboreHole-options1&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/75b82367df5de8304f8c56171bca258a276f07f6/step0124/tests/unit.xml) |
+| tests/unit/test_hole.py::test_extent_contract_across_hole_family&#91;CountersinkHole-options2&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/75b82367df5de8304f8c56171bca258a276f07f6/step0124/tests/unit.xml) |
+| tests/unit/test_hole.py::test_extent_contract_across_hole_family&#91;Hole-options0&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/75b82367df5de8304f8c56171bca258a276f07f6/step0124/tests/unit.xml) |
+| tests/unit/test_hole.py::test_extent_contract_across_hole_family&#91;ThreadedHole-options3&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/75b82367df5de8304f8c56171bca258a276f07f6/step0124/tests/unit.xml) |
 
 {{< /forge-record >}}
 
@@ -744,7 +744,7 @@ Test: **[TEST-DRILL-ENTRY-INTERIOR](https://github.com/brainboxemb/lib.py.cad.cb
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/backend/test_hole_entry.py::test_native_entry_requires_observed_face_interior | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/7bd27db746f3fd45b53a7b524e34473faaf4619e/step0124/tests/unit.xml) |
+| tests/unit/backend/test_hole_entry.py::test_native_entry_requires_observed_face_interior | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/75b82367df5de8304f8c56171bca258a276f07f6/step0124/tests/unit.xml) |
 
 {{< /forge-record >}}
 
@@ -766,7 +766,7 @@ Test: **[TEST-DRILL-ENTRY-MISSING](https://github.com/brainboxemb/lib.py.cad.cbp
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/backend/test_hole_entry.py::test_native_entry_rejects_missing_actual_intersection | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/7bd27db746f3fd45b53a7b524e34473faaf4619e/step0124/tests/unit.xml) |
+| tests/unit/backend/test_hole_entry.py::test_native_entry_rejects_missing_actual_intersection | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/75b82367df5de8304f8c56171bca258a276f07f6/step0124/tests/unit.xml) |
 
 {{< /forge-record >}}
 
@@ -788,7 +788,7 @@ Test: **[TEST-DRILL-ENTRY-RAYS](https://github.com/brainboxemb/lib.py.cad.cbpf/b
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/backend/test_hole_entry.py::test_entry_rays_only_use_observed_planes_at_requested_point | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/7bd27db746f3fd45b53a7b524e34473faaf4619e/step0124/tests/unit.xml) |
+| tests/unit/backend/test_hole_entry.py::test_entry_rays_only_use_observed_planes_at_requested_point | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/75b82367df5de8304f8c56171bca258a276f07f6/step0124/tests/unit.xml) |
 
 {{< /forge-record >}}
 
@@ -810,10 +810,10 @@ Test: **[TEST-DRILL-NORMAL-NATIVE](https://github.com/brainboxemb/lib.py.cad.cbp
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/integration/forge/test_hole_inferred_direction_native.py::test_inward_native_normal&#91;0-entry0&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/7bd27db746f3fd45b53a7b524e34473faaf4619e/step0124/native-workers/worker-1/tests/backend.xml) |
-| tests/integration/forge/test_hole_inferred_direction_native.py::test_inward_native_normal&#91;0-entry1&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/7bd27db746f3fd45b53a7b524e34473faaf4619e/step0124/native-workers/worker-1/tests/backend.xml) |
-| tests/integration/forge/test_hole_inferred_direction_native.py::test_inward_native_normal&#91;90-entry2&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/7bd27db746f3fd45b53a7b524e34473faaf4619e/step0124/native-workers/worker-1/tests/backend.xml) |
-| tests/integration/forge/test_hole_inferred_direction_native.py::test_inward_native_normal&#91;90-entry3&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/7bd27db746f3fd45b53a7b524e34473faaf4619e/step0124/native-workers/worker-1/tests/backend.xml) |
+| tests/integration/forge/test_hole_inferred_direction_native.py::test_inward_native_normal&#91;0-entry0&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/75b82367df5de8304f8c56171bca258a276f07f6/step0124/native-workers/worker-1/tests/backend.xml) |
+| tests/integration/forge/test_hole_inferred_direction_native.py::test_inward_native_normal&#91;0-entry1&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/75b82367df5de8304f8c56171bca258a276f07f6/step0124/native-workers/worker-1/tests/backend.xml) |
+| tests/integration/forge/test_hole_inferred_direction_native.py::test_inward_native_normal&#91;90-entry2&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/75b82367df5de8304f8c56171bca258a276f07f6/step0124/native-workers/worker-1/tests/backend.xml) |
+| tests/integration/forge/test_hole_inferred_direction_native.py::test_inward_native_normal&#91;90-entry3&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/75b82367df5de8304f8c56171bca258a276f07f6/step0124/native-workers/worker-1/tests/backend.xml) |
 
 {{< /forge-record >}}
 
@@ -835,9 +835,9 @@ Test: **[TEST-DRILL-BAD-ENTRY-NATIVE](https://github.com/brainboxemb/lib.py.cad.
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/integration/forge/test_hole_inferred_direction_native.py::test_undefined_or_ambiguous_native_normal_fails_closed&#91;entry0&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/7bd27db746f3fd45b53a7b524e34473faaf4619e/step0124/native-workers/worker-1/tests/backend.xml) |
-| tests/integration/forge/test_hole_inferred_direction_native.py::test_undefined_or_ambiguous_native_normal_fails_closed&#91;entry1&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/7bd27db746f3fd45b53a7b524e34473faaf4619e/step0124/native-workers/worker-1/tests/backend.xml) |
-| tests/integration/forge/test_hole_inferred_direction_native.py::test_undefined_or_ambiguous_native_normal_fails_closed&#91;entry2&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/7bd27db746f3fd45b53a7b524e34473faaf4619e/step0124/native-workers/worker-1/tests/backend.xml) |
+| tests/integration/forge/test_hole_inferred_direction_native.py::test_undefined_or_ambiguous_native_normal_fails_closed&#91;entry0&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/75b82367df5de8304f8c56171bca258a276f07f6/step0124/native-workers/worker-1/tests/backend.xml) |
+| tests/integration/forge/test_hole_inferred_direction_native.py::test_undefined_or_ambiguous_native_normal_fails_closed&#91;entry1&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/75b82367df5de8304f8c56171bca258a276f07f6/step0124/native-workers/worker-1/tests/backend.xml) |
+| tests/integration/forge/test_hole_inferred_direction_native.py::test_undefined_or_ambiguous_native_normal_fails_closed&#91;entry2&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/75b82367df5de8304f8c56171bca258a276f07f6/step0124/native-workers/worker-1/tests/backend.xml) |
 
 {{< /forge-record >}}
 
@@ -859,7 +859,7 @@ Test: **[TEST-DRILL-ABSOLUTE-EDIT](https://github.com/brainboxemb/lib.py.cad.cbp
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/integration/forge/test_hole_inferred_direction_native.py::test_symbolic_absolute_entry_keeps_native_expression_after_reopen | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/7bd27db746f3fd45b53a7b524e34473faaf4619e/step0124/native-workers/worker-1/tests/backend.xml) |
+| tests/integration/forge/test_hole_inferred_direction_native.py::test_symbolic_absolute_entry_keeps_native_expression_after_reopen | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/75b82367df5de8304f8c56171bca258a276f07f6/step0124/native-workers/worker-1/tests/backend.xml) |
 
 {{< /forge-record >}}
 
@@ -881,8 +881,8 @@ Test: **[TEST-DRILL-DEPTH-EDIT](https://github.com/brainboxemb/lib.py.cad.cbpf/b
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/integration/forge/test_hole_native.py::test_native_hole&#91;4&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/7bd27db746f3fd45b53a7b524e34473faaf4619e/step0124/native-workers/worker-1/tests/backend.xml) |
-| tests/integration/forge/test_hole_native.py::test_native_hole&#91;None&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/7bd27db746f3fd45b53a7b524e34473faaf4619e/step0124/native-workers/worker-1/tests/backend.xml) |
+| tests/integration/forge/test_hole_native.py::test_native_hole&#91;4&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/75b82367df5de8304f8c56171bca258a276f07f6/step0124/native-workers/worker-1/tests/backend.xml) |
+| tests/integration/forge/test_hole_native.py::test_native_hole&#91;None&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/75b82367df5de8304f8c56171bca258a276f07f6/step0124/native-workers/worker-1/tests/backend.xml) |
 
 {{< /forge-record >}}
 
@@ -904,11 +904,11 @@ Test: **[TEST-DRILL-VARIANTS](https://github.com/brainboxemb/lib.py.cad.cbpf/blo
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/integration/forge/test_hole_native.py::test_native_hole_variants&#91;counterbore&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/7bd27db746f3fd45b53a7b524e34473faaf4619e/step0124/native-workers/worker-1/tests/backend.xml) |
-| tests/integration/forge/test_hole_native.py::test_native_hole_variants&#91;countersink&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/7bd27db746f3fd45b53a7b524e34473faaf4619e/step0124/native-workers/worker-1/tests/backend.xml) |
-| tests/integration/forge/test_hole_native.py::test_native_hole_variants&#91;face&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/7bd27db746f3fd45b53a7b524e34473faaf4619e/step0124/native-workers/worker-1/tests/backend.xml) |
-| tests/integration/forge/test_hole_native.py::test_native_hole_variants&#91;simple&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/7bd27db746f3fd45b53a7b524e34473faaf4619e/step0124/native-workers/worker-1/tests/backend.xml) |
-| tests/integration/forge/test_hole_native.py::test_native_hole_variants&#91;threaded&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/7bd27db746f3fd45b53a7b524e34473faaf4619e/step0124/native-workers/worker-1/tests/backend.xml) |
+| tests/integration/forge/test_hole_native.py::test_native_hole_variants&#91;counterbore&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/75b82367df5de8304f8c56171bca258a276f07f6/step0124/native-workers/worker-1/tests/backend.xml) |
+| tests/integration/forge/test_hole_native.py::test_native_hole_variants&#91;countersink&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/75b82367df5de8304f8c56171bca258a276f07f6/step0124/native-workers/worker-1/tests/backend.xml) |
+| tests/integration/forge/test_hole_native.py::test_native_hole_variants&#91;face&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/75b82367df5de8304f8c56171bca258a276f07f6/step0124/native-workers/worker-1/tests/backend.xml) |
+| tests/integration/forge/test_hole_native.py::test_native_hole_variants&#91;simple&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/75b82367df5de8304f8c56171bca258a276f07f6/step0124/native-workers/worker-1/tests/backend.xml) |
+| tests/integration/forge/test_hole_native.py::test_native_hole_variants&#91;threaded&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/75b82367df5de8304f8c56171bca258a276f07f6/step0124/native-workers/worker-1/tests/backend.xml) |
 
 {{< /forge-record >}}
 
@@ -930,7 +930,7 @@ Test: **[TEST-DRILL-FACE-EDIT](https://github.com/brainboxemb/lib.py.cad.cbpf/bl
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/integration/forge/test_hole_native.py::test_face_hole_follows_upstream_height | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/7bd27db746f3fd45b53a7b524e34473faaf4619e/step0124/native-workers/worker-1/tests/backend.xml) |
+| tests/integration/forge/test_hole_native.py::test_face_hole_follows_upstream_height | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/75b82367df5de8304f8c56171bca258a276f07f6/step0124/native-workers/worker-1/tests/backend.xml) |
 
 {{< /forge-record >}}
 
@@ -952,8 +952,8 @@ Test: **[TEST-DRILL-PATTERN](https://github.com/brainboxemb/lib.py.cad.cbpf/blob
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/integration/forge/test_hole_native.py::test_named_hole_pattern&#91;absolute&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/7bd27db746f3fd45b53a7b524e34473faaf4619e/step0124/native-workers/worker-1/tests/backend.xml) |
-| tests/integration/forge/test_hole_native.py::test_named_hole_pattern&#91;face&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/7bd27db746f3fd45b53a7b524e34473faaf4619e/step0124/native-workers/worker-1/tests/backend.xml) |
+| tests/integration/forge/test_hole_native.py::test_named_hole_pattern&#91;absolute&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/75b82367df5de8304f8c56171bca258a276f07f6/step0124/native-workers/worker-1/tests/backend.xml) |
+| tests/integration/forge/test_hole_native.py::test_named_hole_pattern&#91;face&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/75b82367df5de8304f8c56171bca258a276f07f6/step0124/native-workers/worker-1/tests/backend.xml) |
 
 {{< /forge-record >}}
 
@@ -975,7 +975,7 @@ Test: **[TEST-DRILL-TARGET-NATIVE](https://github.com/brainboxemb/lib.py.cad.cbp
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/integration/forge/test_hole_native.py::test_rotated_face_hole_and_independent_target | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/7bd27db746f3fd45b53a7b524e34473faaf4619e/step0124/native-workers/worker-1/tests/backend.xml) |
+| tests/integration/forge/test_hole_native.py::test_rotated_face_hole_and_independent_target | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/75b82367df5de8304f8c56171bca258a276f07f6/step0124/native-workers/worker-1/tests/backend.xml) |
 
 {{< /forge-record >}}
 
