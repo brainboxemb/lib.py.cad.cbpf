@@ -253,6 +253,20 @@ def test_example_links_join_exact_case_artifacts_and_keep_all_verifications() ->
     data["verification"]["source_sha"] = "stale"
     assert expected_examples(data) == {"test-box": ("Box", set())}
 
+    # An adopted result still belongs to the original execution, not the squash.
+    data["source_sha"] = "accepted"
+    data["execution_source_sha"] = "qualified"
+    data["verification"]["source_sha"] = "qualified"
+    assert expected_examples(data) == {
+        "test-box": ("Box", {"VER-BOX", "VER-OTHER"}),
+    }
+    for _, cells, links in expected_matrix(data):
+        assert cells[-1] == "Box"
+        assert links[-1] == "../../examples/test-box/"
+    for wrong_source in ("accepted", "stale"):
+        data["verification"]["source_sha"] = wrong_source
+        assert expected_examples(data) == {"test-box": ("Box", set())}
+
 
 def test_related_records_exclude_unrelated_and_api_only_targets() -> None:
     data = _data()
