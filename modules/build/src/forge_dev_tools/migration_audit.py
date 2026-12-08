@@ -1,13 +1,16 @@
 """Read-only comparison of exact full-primary evidence for native test moves."""
 
 import argparse
+import hashlib
 import json
 import re
 import xml.etree.ElementTree as ET
 from pathlib import Path, PurePosixPath
 from typing import Any
 
+from forge_dev_tools.evidence_archive import MAX_BYTES, extract_evidence
 from forge_dev_tools.native_parallel import verify_junit
+from forge_dev_tools.qualification_environment import validate_squash_environment
 
 _GATES = {"static", "unit", "integration", "docs", "backend"}
 _SELECTION = ("collected", "selected", "omitted", "retired")
@@ -221,6 +224,90 @@ def validate_primary_receipt(
         "composition_cases": len(composition["cases"]),
         "native_sessions": len(records),
         "runtime": runtime,
+    }
+
+
+def validate_adoption_receipt(
+    retained: Path,
+    archive: bytes,
+    step: str,
+    *,
+    binding: dict[str, Any],
+    tested_commit: dict[str, Any],
+    accepted_commit: dict[str, Any],
+    expected_checks: dict[str, str],
+    expected_strategy: str,
+    current_environment: dict[str, Any],
+    current_runtime: dict[str, Any],
+) -> dict[str, Any]:
+    """Validate original evidence against an independently trusted binding.
+
+    The caller owns service authentication, current lane/HEAD freshness,
+    ordinary integration intent, current environment capture and a disposable
+    empty extraction directory. This does not publish or authorize adoption.
+    Original execution records are never rewritten to the accepted SHA.
+    """
+    if (
+        binding.get("schema") != 1
+        or binding.get("base_ref") != "dev"
+        or not isinstance(binding.get("head_ref"), str)
+        or not binding["head_ref"].startswith("issue/")
+        or binding.get("run_attempt") != 1
+        or binding.get("source_sha") != tested_commit.get("sha")
+        or binding.get("accepted_sha") != accepted_commit.get("sha")
+        or binding.get("tree") != tested_commit.get("tree", {}).get("sha")
+        or any(
+            type(binding.get(key)) is not int or binding[key] < 1
+            for key in ("run_id", "artifact_id", "job_id", "workflow_id", "pr")
+        )
+        or not 0 < len(archive) <= MAX_BYTES
+        or len(archive) != binding.get("size_in_bytes")
+        or binding.get("digest") != "sha256:" + hashlib.sha256(archive).hexdigest()
+    ):
+        raise ValueError("Invalid trusted adoption binding or artifact digest")
+    if not retained.is_dir() or any(retained.iterdir()):
+        raise ValueError("Adoption extraction directory must be empty")
+    source = binding["source_sha"]
+    extract_evidence(archive, retained, source)
+    output = retained / step
+    summary = _read(retained / "summary.json")
+    manifest = _read(output / "manifest.json")
+    if (
+        summary.get("run_strategy") != expected_strategy
+        or manifest.get("run_strategy") != expected_strategy
+    ):
+        raise ValueError("Qualification strategy differs")
+    validated = validate_primary_receipt(
+        retained, step, source, binding["head_ref"], expected_checks
+    )
+    validate_squash_environment(
+        _read(output / "qualification-environment.json"),
+        current_environment,
+        tested_commit=tested_commit,
+        accepted_commit=accepted_commit,
+        base_sha=binding["base_sha"],
+        head_sha=binding["head_sha"],
+    )
+    if not current_runtime or validated["runtime"] != current_runtime:
+        raise ValueError("Current native runtime differs")
+    # Keep every original source-bound metadata object at the execution SHA.
+    # This includes worker and collection records, not just the manifest.
+    for path in retained.rglob("*.json"):
+        record = json.loads(path.read_text(encoding="utf-8"))
+        if (
+            isinstance(record, dict)
+            and "source_sha" in record
+            and record["source_sha"] != source
+        ):
+            raise ValueError("Mixed source-bound qualification records")
+    return {
+        "execution_source_sha": source,
+        "accepted_source_sha": binding["accepted_sha"],
+        "tree": binding["tree"],
+        "run_id": binding["run_id"],
+        "artifact_id": binding["artifact_id"],
+        "digest": binding["digest"],
+        "validated": validated,
     }
 
 
