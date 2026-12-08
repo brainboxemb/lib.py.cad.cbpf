@@ -191,19 +191,7 @@ class ConfigurationIR:
         }
         if self.switches:
             result["switches"] = [
-                {
-                    "feature": features[id(switch.feature)],
-                    **(
-                        {"parameter": switch.parameter.name}
-                        if isinstance(switch.parameter, ParameterIR)
-                        else {"value": switch.parameter}
-                    ),
-                    **(
-                        {"count": switch.count_expression.to_dict()}
-                        if switch.count_expression is not None
-                        else {"below": switch.below}
-                    ),
-                }
+                _switch_dict(switch, features[id(switch.feature)])
                 for switch in self.switches
             ]
         return result
@@ -213,6 +201,19 @@ class ConfigurationIR:
             isinstance(switch, SuppressionSwitchIR) and switch.feature is column
             for switch in self.switches
         )
+
+
+def _switch_dict(switch: SuppressionSwitchIR, feature: str) -> dict[str, object]:
+    result: dict[str, object] = {"feature": feature}
+    if isinstance(switch.parameter, ParameterIR):
+        result["parameter"] = switch.parameter.name
+    else:
+        result["value"] = switch.parameter
+    if switch.count_expression is None:
+        result["below"] = switch.below
+    else:
+        result["count"] = switch.count_expression.to_dict()
+    return result
 
 
 def local_features(objects: tuple[object, ...]) -> tuple[ShapeIR, ...]:

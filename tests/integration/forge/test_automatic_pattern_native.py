@@ -9,7 +9,10 @@ import pytest
 def test_automatic_pattern_saved_native_edits(
     native_case, forge_session, native_session, native_query
 ):
-    """Build once with one opt-in and verify saved native geometry changes."""
+    """Given: A length-driven plate and separate mandatory and optional cuts.
+    When: Author one opted-in linear row, save, reopen and edit length.
+    Then: The exact cut switches and the independent closed volume is correct.
+    """
     output, command = native_case("automatic_pattern_cut")
     source = """
 from cbpf import Axis, Box, Circle2D, Faces, Parameter, Sketch, cadmath

@@ -227,6 +227,10 @@ def test_old_public_alignment_is_rejected(old):
 
 @pytest.mark.verifies("VER-SKPAT-AUTO-IR", id="TEST-SKPAT-AUTO-IR")
 def test_automatic_pattern_binds_exclusive_cut():
+    """Given: One opted-in row with an inline length-driven count.
+    When: Resolve the final applied cut and lower the pattern.
+    Then: Keep the exact expression and driver and derive one switch.
+    """
     length = Parameter("length_mm", 250)
     count = cadmath.max(0, cadmath.floor((length - 91.7) / 100) + 1)
     plate = Box(80, length, 4)
@@ -253,6 +257,10 @@ def test_automatic_pattern_binds_exclusive_cut():
 @pytest.mark.verifies("VER-SKPAT-AUTO-INVALID", id="TEST-SKPAT-AUTO-INVALID")
 @pytest.mark.parametrize("count", [0, -1, 0.5, 2.5, 501])
 def test_automatic_pattern_rejects_invalid_initial_count(count):
+    """Given: An invalid nominal count.
+    When: Construct an opted-in row.
+    Then: Reject it before execution.
+    """
     with pytest.raises(ForgeError):
         with Sketch() as sketch:
             seed = Circle2D(d=4)
@@ -262,6 +270,10 @@ def test_automatic_pattern_rejects_invalid_initial_count(count):
 @pytest.mark.verifies("VER-SKPAT-AUTO-INVALID", id="TEST-SKPAT-AUTO-CONTEXT")
 @pytest.mark.parametrize("kind", ["mixed", "selection", "unapplied", "join"])
 def test_automatic_pattern_rejects_unsupported_context(kind):
+    """Given: An opted-in row without exclusive cut ownership.
+    When: Resolve the final model.
+    Then: Reject the unsupported use before execution.
+    """
     count = Parameter("count_count", 2)
     plate = Box(80, 80, 4)
     with Sketch() as sketch:
