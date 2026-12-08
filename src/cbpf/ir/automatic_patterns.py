@@ -35,6 +35,11 @@ def automatic_pattern_configuration(
                         isinstance(geometry, BooleanIR)
                         and geometry.operation == "cut"
                         and isinstance(geometry.right.geometry, ExtrudeIR)
+                        and isinstance(geometry.right.geometry.source, SketchIR)
+                        and any(
+                            isinstance(p, RectangularPatternIR) and p.auto_suppress
+                            for p in geometry.right.geometry.source.patterns
+                        )
                         and (
                             target is root
                             or (

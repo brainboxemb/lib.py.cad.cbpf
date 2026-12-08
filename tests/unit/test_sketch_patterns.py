@@ -271,7 +271,11 @@ def test_automatic_pattern_rejects_unsupported_context(kind):
             Circle2D(d=4).move(x=-20)
     tool = sketch.extrude(4, profiles=[(0, 0)] if kind == "selection" else None)
     root = (
-        tool if kind == "unapplied" else plate + tool if kind == "join" else plate - tool
+        tool
+        if kind == "unapplied"
+        else plate + tool
+        if kind == "join"
+        else plate - tool
     )
     with pytest.raises(ForgeError, match="exclusive"):
         ModelIR((root.to_ir(),))

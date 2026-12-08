@@ -49,7 +49,12 @@ model = plate - optional.extrude(through_all=True)
         query(backend, "doc.open", {"path": str(design)})
         _verify(backend, query, sketch, cut, 250, 2)
         for length, count in (
-            (50, 0), (150, 1), (350, 3), (91.6, 0), (91.7, 1), (91.8, 1)
+            (50, 0),
+            (150, 1),
+            (350, 3),
+            (91.6, 0),
+            (91.7, 1),
+            (91.8, 1),
         ):
             edit = query(
                 backend,
