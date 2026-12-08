@@ -195,9 +195,9 @@ def test_native_plane_owner_and_noncommuting_angles(
                 "body_name": "Reflected",
             },
         )
-        sketch = query(
-            backend, "sketch.create", {"name": "Consumer", "plane": base}
-        )["sketch"]
+        sketch = query(backend, "sketch.create", {"name": "Consumer", "plane": base})[
+            "sketch"
+        ]
         query(
             backend,
             "sketch.line",
@@ -270,17 +270,13 @@ def _verify_owner(backend, query, sketch, component, ax, az, elevation, linked):
         distance = sum((p[i] - origin[i]) * normal[i] for i in range(3))
         reflected.append(tuple(p[i] - 2 * distance * normal[i] for i in range(3)))
     prism = [
-        tuple(
-            origin[i] + u * x_dir[i] + v * y_dir[i] + h * normal[i]
-            for i in range(3)
-        )
+        tuple(origin[i] + u * x_dir[i] + v * y_dir[i] + h * normal[i] for i in range(3))
         for u, v, h in itertools.product((30, 34), (0, 6), (0, 2))
     ]
     groups = [seed, reflected, prism]
     if linked:
         groups += [
-            [(100 - y, 20 + x, 10 + z) for x, y, z in corners]
-            for corners in groups
+            [(100 - y, 20 + x, 10 + z) for x, y, z in corners] for corners in groups
         ]
     expected = []
     for corners in groups:
