@@ -10,3 +10,7 @@ Refs #374 (T10), #622, #604 / Change 0297. Bounded follow-up to the modeling own
 
 ## Evidence
 S123 accepted permanent 47926198546, snapshot 2d4c1da4. CI-only #641 integrated f87b889c after qualification of identical product test inventory in 48005299512. Change 0298 is an independent candidate, not an accepted S123 test modification.
+
+## Negative witness
+
+Initial draft 48006368461 rejected two formatting differences before other checks (0.9 s runner). Apply the exact Ruff output. Deliberately replay the original three missing S123 IDs in draft 48006587626: format, API generation, types and architecture passed; existing active_api_contract failed with the actual operation mismatch at index 97 in 0.7 s (19.4 s total, no native workers). Restore the unchanged 165-ID expectation before any acceptance. The ordinary runtime_health dependency still requires successful active_api_contract, so a failed preflight also blocks native on full qualification. No new gate or test invocation.
