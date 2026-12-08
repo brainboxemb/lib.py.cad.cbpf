@@ -867,7 +867,7 @@ class ComponentFactory(Protocol[_FactoryT]):
         ...
 
     def with_properties(
-        self, properties: ComponentProperties
+        self, profile: ComponentProperties
     ) -> ComponentFactory[_FactoryT]:
         """Replace the complete immutable profile before building geometry."""
         ...

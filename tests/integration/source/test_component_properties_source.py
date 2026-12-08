@@ -49,7 +49,7 @@ Chained = Pin.with_compensation(POLICY).with_appearance("#ff0000").with_material
 Grouped.instance()
 Chained.instance()
 Grouped.with_compensation(Compensation(fixed=0.2)).instance()
-Grouped.with_properties(ComponentProperties()).instance()
+Grouped.with_properties(profile=ComponentProperties()).instance()
 Pin.instance()
 """,
         "identity.py",

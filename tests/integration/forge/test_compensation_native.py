@@ -6,6 +6,8 @@ from dataclasses import asdict
 
 import pytest
 
+from cbpf import ForgeError
+
 
 @pytest.mark.verifies("VER-COMPENSATION-SC-NATIVE", id="TEST-COMPENSATION-SC-NATIVE")
 def test_compensation_native_saved_edits(
@@ -196,6 +198,32 @@ def test_dovetail_perpendicular_clearance(
                 {"clearance_mm": clearance, "bodies": [asdict(b) for b in bodies]}
             )
     _write_joiner_evidence(output, model, result, commands, before, edits)
+
+
+@pytest.mark.verifies(
+    "VER-COMPENSATION-INVALID-EDIT", id="TEST-COMPENSATION-INVALID-EDIT"
+)
+def test_compensation_invalid_native_edit(native_case, forge_session):
+    """Given: A positive nominal and an initially valid compensated width.
+    When: A parameter edit reduces the compensated width to zero.
+    Then: Reject execution and invalidate measurement and save.
+    """
+    output, command = native_case("compensation_invalid_edit")
+    with forge_session(output, command) as (forge, backend):
+        model = forge.load_model(
+            "from cbpf import Box, Compensation, shrink\n"
+            "nominal_mm = 10\n"
+            "model = Box(shrink(nominal_mm, Compensation(fixed=0.1)), 6, 4)"
+            ".set(nominal_mm=0.2)\n",
+            filename="invalid_edit.py",
+        )
+        with pytest.raises(ForgeError):
+            forge.execute(model)
+        with pytest.raises(ForgeError, match="invalidated"):
+            backend.measure()
+        with pytest.raises(ForgeError, match="invalidated"):
+            backend.save(output / "invalid.sc")
+        assert not (output / "invalid.sc").exists()
 
 
 def _measure(backend, length, width):

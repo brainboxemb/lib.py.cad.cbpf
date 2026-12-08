@@ -83,3 +83,10 @@ verifications:
       - Both mating flank planes have slope 0.5 and perpendicular gap 0.2, 0, 0.4 and 0.2 mm through native edits.
       - Rail is unchanged, outer socket dimensions and groove depth stay fixed.
       - Both closed bodies agree with independent analytic volumes.
+  - id: VER-COMPENSATION-INVALID-EDIT
+    title: Invalid compensated dimensions fail native execution
+    verifies: [SPEC-COMPENSATION-DEPENDENCIES, BKS-SC-COMPENSATION]
+    owner: integration.forge
+    method: Edit an initially valid shrink expression to a zero width during execution.
+    criteria:
+      - Execution fails, and measurement and save cannot expose invalid geometry.
