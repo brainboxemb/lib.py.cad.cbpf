@@ -953,9 +953,12 @@ def test_current_adopted_modeling_uses_accepted_source_and_original_observation(
         f"/{accepted}/tests/test_box.py#L7"
     )
     assert data["adoption_link"].endswith(f"/{build}/{root}/adoption.json")
-    assert _qualified_source(
-        reader, build, set(artifacts), f"{root}/manifest.json", manifest
-    ) == accepted
+    assert (
+        _qualified_source(
+            reader, build, set(artifacts), f"{root}/manifest.json", manifest
+        )
+        == accepted
+    )
     stale = generator._modeling_data(
         build, step, set(artifacts), head="9" * 40, evidence_root=root
     )

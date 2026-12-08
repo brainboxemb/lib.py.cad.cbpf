@@ -201,9 +201,7 @@ def _current_sources(reader: GitSource, repo: Path, lanes: tuple[str, ...]) -> s
             root = path.removesuffix("/manifest.json")
             step = root.split("/")[-1]
             prefetch_evidence_text(repo, evidence, root)
-            sha = _qualified_source(
-                reader, evidence, evidence_files, path, manifest
-            )
+            sha = _qualified_source(reader, evidence, evidence_files, path, manifest)
             if isinstance(sha, str) and _SHA.fullmatch(sha):
                 required.add(sha)
             files = set(reader.files(source))
