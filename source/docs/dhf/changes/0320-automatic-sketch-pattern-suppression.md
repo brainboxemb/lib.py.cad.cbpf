@@ -270,3 +270,7 @@ is the automatic exclusive-cut API, not native sketch-level suppression.
 Advance only the draft branch to step0127 and request all five qualification
 layers without a model collection filter. No DEV merge, permanent
 qualification, archive or MAIN promotion is claimed by this candidate.
+
+## Accepted outcome
+
+Accepted #681 at ae2c76e7; permanent 48087751264 and immutable snapshot 656e2b6d verified. See [final retrospective](../history/reviews/step0127-pattern-suppression.md).
