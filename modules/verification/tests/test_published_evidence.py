@@ -146,3 +146,19 @@ def test_unreadable_runtime_does_not_invalidate_baseline(tmp_path):
         (tmp_path / "evidence/tests/test-box-native-geometry.json").read_text()
     )
     assert "native_runtime" not in record
+
+
+def test_current_evidence_has_exact_current_paths(tmp_path):
+    data = _evidence()
+    current = _evidence()
+    current[MANIFEST]["source_sha"] = OTHER
+    current[VERIFICATION]["source_sha"] = OTHER
+    data.update({f"current/{path}": value for path, value in current.items()})
+    index = write_baseline(tmp_path, set(data), lambda p: json.dumps(data[p]), OTHER)
+    assert index["relationship"] == "exact-source"
+    assert index["manifest"] == f"current/{MANIFEST}"
+    record = json.loads(
+        (tmp_path / "evidence/tests/test-box-native-geometry.json").read_text()
+    )
+    assert record["test"]["cases"][0]["report"] == f"current/{REPORT}"
+    assert data[MANIFEST]["source_sha"] == SHA

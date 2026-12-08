@@ -1,22 +1,35 @@
 """Publish qualified evidence using Git trees, not a historical checkout."""
 
+import argparse
 import json
 import os
 import re
 import subprocess
-import sys
 import tempfile
 from pathlib import Path
 
+from forge_dev_tools.layout import active_step_name
 from forge_dev_tools.selection import select
 
 
 def main() -> None:
     """Emit the immutable evidence SHA for independent downstream jobs."""
-    print(publish(Path.cwd(), os.environ["GITHUB_REF_NAME"], os.environ["GITHUB_SHA"]))
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--accept-step", action="store_true")
+    args = parser.parse_args()
+    print(
+        publish(
+            Path.cwd(),
+            os.environ["GITHUB_REF_NAME"],
+            os.environ["GITHUB_SHA"],
+            accept_step=args.accept_step,
+        )
+    )
 
 
-def publish(repo: Path, branch: str, source: str) -> str:
+def publish(
+    repo: Path, branch: str, source: str, *, accept_step: bool | None = None
+) -> str:
     """Extend the observed build branch without rewriting any historical step."""
     repo = repo.resolve()
     if branch not in {"main", "dev"} or not re.fullmatch(r"[0-9a-f]{40}", source):
@@ -29,10 +42,13 @@ def publish(repo: Path, branch: str, source: str) -> str:
     if expected.get(source_ref) != source or _git(repo, "rev-parse", "HEAD") != source:
         raise RuntimeError("Publication source moved")
     parent = expected.get(target_ref)
-    marker = repo / "step.txt"
+    modern = active_step_name(repo) is not None
+    if modern and accept_step is None:
+        raise ValueError("Explicit step acceptance intent required")
+    ordinary = modern and not accept_step
     tag_ref = (
         f"refs/tags/snapshot/{names[0]}"
-        if branch == "dev" and marker.is_file() and len(names) == 1
+        if branch == "dev" and modern and len(names) == 1
         else None
     )
     frozen = _snapshot_ref(repo, tag_ref) if tag_ref else None
@@ -41,12 +57,13 @@ def publish(repo: Path, branch: str, source: str) -> str:
         if _git(repo, "rev-parse", "FETCH_HEAD") != parent:
             raise RuntimeError("Publication target moved during fetch")
     if frozen:
-        _verify_frozen_maintenance(repo, source, names[0], frozen, parent)
-        print(
-            f"Qualified maintenance; retain immutable {names[0]} evidence",
-            file=sys.stderr,
-        )
-        return ""
+        accepted = _verify_frozen_evidence(repo, names[0], frozen, parent)
+        if accept_step:
+            if source != accepted:
+                raise ValueError(
+                    "Cannot accept a different source for an archived step"
+                )
+            return ""
     git_dir = _git(repo, "rev-parse", "--absolute-git-dir")
     build = repo / "build"
     with tempfile.TemporaryDirectory(prefix="forge-evidence-") as directory:
@@ -60,7 +77,9 @@ def publish(repo: Path, branch: str, source: str) -> str:
                 "41898282+github-actions[bot]@users.noreply.github.com"
             ),
         }
-        _git(repo, "read-tree", parent or "--empty", env=env)
+        # Build a tree of just this run, independent of the historical index.
+        run_env = {**env, "GIT_INDEX_FILE": str(Path(directory) / "run-index")}
+        _git(repo, "read-tree", "--empty", env=run_env)
         _git(
             build,
             f"--git-dir={git_dir}",
@@ -70,8 +89,36 @@ def publish(repo: Path, branch: str, source: str) -> str:
             "-A",
             "--",
             *names,
+            env=run_env,
+        )
+        run_tree = _git(repo, "write-tree", env=run_env)
+        _git(repo, "read-tree", parent or "--empty", env=env)
+        _git(
+            repo,
+            "rm",
+            "-r",
+            "-f",
+            "--cached",
+            "--ignore-unmatch",
+            "current",
             env=env,
         )
+        if ordinary:
+            _git(repo, "read-tree", "--prefix=current/", run_tree, env=env)
+        else:
+            for name in names:
+                _git(
+                    repo,
+                    "rm",
+                    "-r",
+                    "-f",
+                    "--cached",
+                    "--ignore-unmatch",
+                    name,
+                    env=env,
+                )
+                step_tree = _git(repo, "rev-parse", f"{run_tree}:{name}")
+                _git(repo, "read-tree", f"--prefix={name}/", step_tree, env=env)
         tree = _git(repo, "write-tree", env=env)
         unchanged = parent and tree == _git(repo, "rev-parse", f"{parent}^{{tree}}")
         if unchanged:
@@ -89,7 +136,7 @@ def publish(repo: Path, branch: str, source: str) -> str:
             )
     if _remote_refs(repo, refs) != expected:
         raise RuntimeError("Publication source or target moved")
-    if tag_ref and _snapshot_ref(repo, tag_ref) is not None:
+    if tag_ref and _snapshot_ref(repo, tag_ref) != frozen:
         raise RuntimeError("Milestone archived during publication")
     if not unchanged:
         # The new commit is always a direct child of parent. The exact lease
@@ -115,10 +162,10 @@ def _snapshot_ref(repo: Path, ref: str) -> str | None:
     return sha
 
 
-def _verify_frozen_maintenance(
-    repo: Path, source: str, step: str, snapshot: str, evidence: str | None
-) -> None:
-    """Validate a read-only tooling delivery without replacing accepted evidence."""
+def _verify_frozen_evidence(
+    repo: Path, step: str, snapshot: str, evidence: str | None
+) -> str:
+    """Verify the retained historical source and primary evidence."""
     if not evidence:
         raise ValueError("Archived milestone has no published evidence")
     _git(repo, "fetch", "--depth=2", "--no-tags", "origin", snapshot)
@@ -142,48 +189,7 @@ def _verify_frozen_maintenance(
         != dict.fromkeys(("static", "unit", "integration", "docs", "backend"), "passed")
     ):
         raise ValueError("Archived evidence provenance differs")
-    changed = _git(repo, "diff", "--no-renames", "--name-only", "-z", snapshot, source)
-    allowed_roots = ("docs/", "site/", "tools/", "modules/")
-    allowed_files = {
-        "AGENTS.md",
-        "README.md",
-        "design-log.md",
-        "model-authoring.md",
-        "test-migration.md",
-        "build.yml",
-        ".github/workflows/ci.yml",
-        ".github/workflows/build-request.yml",
-        ".github/workflows/merge-policy.yml",
-        ".github/merge-policy/merge.py",
-        ".github/merge-policy/test_merge.py",
-        ".github/workflows/module-checks.yml",
-        ".github/workflows/pages.yml",
-        ".github/workflows/history.yml",
-        ".github/workflows/history-validation.yml",
-        ".github/workflows/agent-docs.yml",
-        ".github/workflows/developer-workflow-pilot.yml",
-        ".github/workflows/native-reproduction-pilot.yml",
-        ".github/actions/render-pages/action.yml",
-        ".github/actions/software-changes/action.yml",
-        ".github/actions/software-changes/classify.py",
-        ".github/actions/software-changes/test_classify.py",
-        ".github/actions/qualify/action.yml",
-        ".github/workflows/archive.yml",
-        ".github/workflows/extended-models.yml",
-        ".github/workflows/maintenance.yml",
-        ".github/workflows/historical-api-maintenance.yml",
-        ".github/workflows/pr-output.yml",
-        ".github/workflows/pr-claim-change.yml",
-    }
-    rejected = [
-        path
-        for path in changed.split("\0")
-        if path and path not in allowed_files and not path.startswith(allowed_roots)
-    ]
-    if rejected:
-        raise ValueError(
-            f"Archived milestone requires a new step for changes: {rejected}"
-        )
+    return accepted
 
 
 def _evidence_steps(repo: Path, branch: str, source: str) -> list[str]:

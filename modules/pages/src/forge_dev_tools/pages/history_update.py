@@ -110,7 +110,7 @@ def stable_visibility(repo: Path, step: str) -> dict[str, str]:
     if source is None or evidence is None:
         raise ValueError("Stable qualification unavailable")
     reader = GitSource(repo)
-    if reader.read(source, "step.txt").strip() != step:
+    if reader.active_step(source) != step:
         raise ValueError("Step is not the current stable milestone")
     manifest = json.loads(reader.read(evidence, f"{step}/manifest.json"))
     gates = {"static", "unit", "integration", "docs", "backend"}
