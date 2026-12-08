@@ -54,6 +54,91 @@ def capture(dev: str, clean: str) -> dict[str, Any]:
         return {"schema": 1, "available": False, "reason": type(error).__name__}
 
 
+def validate_squash_environment(
+    prior: dict[str, Any],
+    current: dict[str, Any],
+    *,
+    tested_commit: dict[str, Any],
+    accepted_commit: dict[str, Any],
+    base_sha: str,
+    head_sha: str,
+) -> None:
+    """Compare captures for a proven ordinary squash, without authorizing reuse.
+
+    The caller must independently obtain these Git objects and exact PR
+    identities from trusted service metadata. This comparison alone does not
+    establish successful qualification, artifact provenance, clean checkout,
+    milestone intent, current check plan, or native runtime equivalence.
+    """
+    try:
+        tested = tested_commit["sha"]
+        accepted = accepted_commit["sha"]
+        tested_tree = tested_commit["tree"]["sha"]
+        accepted_tree = accepted_commit["tree"]["sha"]
+        tested_parents = [parent["sha"] for parent in tested_commit["parents"]]
+        accepted_parents = [parent["sha"] for parent in accepted_commit["parents"]]
+    except (KeyError, TypeError) as error:
+        raise ValueError("Incomplete squash identity") from error
+    if (
+        any(
+            not isinstance(value, str) or not re.fullmatch(r"[a-f0-9]{40}", value)
+            for value in (
+                tested, accepted, tested_tree, accepted_tree, base_sha, head_sha
+            )
+        )
+        or len({tested, accepted, base_sha, head_sha}) != 4
+        or tested_tree != accepted_tree
+        or tested_parents != [base_sha, head_sha]
+        or accepted_parents != [base_sha]
+    ):
+        raise ValueError("Squash tree or parent identity differs")
+
+    # Require the complete capture schema. Do not ignore a kernel, package,
+    # worker count or any other difference merely because the tree matches.
+    for captured, source in ((prior, tested), (current, accepted)):
+        if (
+            set(captured) != {"schema", "available", "runner", "interpreters"}
+            or type(captured["schema"]) is not int
+            or captured["schema"] != 1
+            or captured["available"] is not True
+        ):
+            raise ValueError("Complete environment capture required")
+        runner = captured["runner"]
+        interpreters = captured["interpreters"]
+        if (
+            not isinstance(runner, dict)
+            or set(runner) != {*_RUNNER_KEYS, "kernel", "native_workers"}
+            or any(not isinstance(value, str) or not value for value in runner.values())
+            or runner["GITHUB_WORKFLOW_SHA"] != source
+            or not isinstance(interpreters, dict)
+            or set(interpreters) != {"host", "dev", "clean"}
+            or any(
+                not isinstance(identity, dict)
+                or set(identity)
+                != {
+                    "version",
+                    "platform",
+                    "implementation",
+                    "executable_sha256",
+                    "distributions",
+                }
+                or not isinstance(identity["distributions"], dict)
+                or not identity["distributions"]
+                for identity in interpreters.values()
+            )
+        ):
+            raise ValueError("Incomplete or incorrectly bound environment capture")
+
+    # The sole allowed difference is already tied to the exact commit objects
+    # and identical trees above. Leave both original captures untouched.
+    expected = {
+        **prior,
+        "runner": {**prior["runner"], "GITHUB_WORKFLOW_SHA": accepted},
+    }
+    if expected != current:
+        raise ValueError("Installed environments are not equivalent")
+
+
 def runner_identity() -> dict[str, str]:
     """Resolve the runner image, workflow and ambient execution identity."""
     runner = {key: os.environ[key] for key in _RUNNER_KEYS}
