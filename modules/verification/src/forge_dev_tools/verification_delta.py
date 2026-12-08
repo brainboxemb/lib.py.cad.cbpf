@@ -182,7 +182,7 @@ def _load(root: Path) -> dict[str, Any]:
                 raise ValueError(f"Invalid or duplicate case: {identifier}")
             observed_nodes.add(nodeid)
     gates = manifest.get("gates", {})
-    identity = {"source_sha": source, "branch": manifest.get("branch")}
+    identity: dict[str, Any] = {"source_sha": source, "branch": manifest.get("branch")}
     adoption = root / "adoption.json"
     if adoption.exists():
         identity = adopted_qualification(manifest, report, _read(adoption))
