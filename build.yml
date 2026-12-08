@@ -1,5 +1,7 @@
 schema: 1
-branch: issue/647-step0124-backend-simplification
+branch: issue/374-composed-edit-batch
 steps: [step0124]
-layers: [static, unit, integration, docs, backend]
+layers: [static, unit, integration, backend]
 run_strategy: fail-fast
+model_collections: [composed-cut-pattern]
+risk_reason: "Focused verification of existing saved complete-state edits"
