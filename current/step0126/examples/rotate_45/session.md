@@ -97,7 +97,7 @@ Complete payloads: session.json.
   "result": {
     "content": [
       {
-        "text": "{\n  \"bodies\": [\n    \"Box\"\n  ],\n  \"changed_bodies\": [],\n  \"created_bodies\": [\n    \"Box\"\n  ],\n  \"feature\": 1,\n  \"ms\": 5.3805190000000005,\n  \"name\": \"Box1\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
+        "text": "{\n  \"bodies\": [\n    \"Box\"\n  ],\n  \"changed_bodies\": [],\n  \"created_bodies\": [\n    \"Box\"\n  ],\n  \"feature\": 1,\n  \"ms\": 4.605831,\n  \"name\": \"Box1\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
         "type": "text"
       }
     ]
@@ -170,7 +170,7 @@ Complete payloads: session.json.
   "result": {
     "content": [
       {
-        "text": "{\n  \"bodies\": [\n    \"Box\"\n  ],\n  \"changed_bodies\": [\n    \"Box\"\n  ],\n  \"created_bodies\": [],\n  \"feature\": 2,\n  \"ms\": 0.116796,\n  \"name\": \"Move1\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
+        "text": "{\n  \"bodies\": [\n    \"Box\"\n  ],\n  \"changed_bodies\": [\n    \"Box\"\n  ],\n  \"created_bodies\": [],\n  \"feature\": 2,\n  \"ms\": 0.075431,\n  \"name\": \"Move1\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
         "type": "text"
       }
     ]
@@ -228,40 +228,6 @@ Complete payloads: session.json.
   "id": 5,
   "method": "tools/call",
   "params": {
-    "name": "save",
-    "arguments": {
-      "path": "/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0126/native-workers/worker-3/examples/rotate_45/model.sc",
-      "overwrite": true
-    }
-  }
-}
-```
-
-## 13. Response (ID 5)
-
-```json
-{
-  "id": 5,
-  "jsonrpc": "2.0",
-  "result": {
-    "content": [
-      {
-        "text": "{\n  \"bytes\": 9983,\n  \"name\": \"model\",\n  \"path\": \"/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0126/native-workers/worker-3/examples/rotate_45/model.sc\"\n}",
-        "type": "text"
-      }
-    ]
-  }
-}
-```
-
-## 14. Request (ID 6)
-
-```json
-{
-  "jsonrpc": "2.0",
-  "id": 6,
-  "method": "tools/call",
-  "params": {
     "name": "screenshot",
     "arguments": {
       "view": "iso",
@@ -274,11 +240,11 @@ Complete payloads: session.json.
 }
 ```
 
-## 15. Response (ID 6)
+## 13. Response (ID 5)
 
 ```json
 {
-  "id": 6,
+  "id": 5,
   "jsonrpc": "2.0",
   "result": {
     "content": [

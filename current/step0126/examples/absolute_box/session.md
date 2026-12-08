@@ -97,7 +97,7 @@ Complete payloads: session.json.
   "result": {
     "content": [
       {
-        "text": "{\n  \"bodies\": [\n    \"Box\"\n  ],\n  \"changed_bodies\": [],\n  \"created_bodies\": [\n    \"Box\"\n  ],\n  \"feature\": 1,\n  \"ms\": 3.122952,\n  \"name\": \"Box1\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
+        "text": "{\n  \"bodies\": [\n    \"Box\"\n  ],\n  \"changed_bodies\": [],\n  \"created_bodies\": [\n    \"Box\"\n  ],\n  \"feature\": 1,\n  \"ms\": 5.332004,\n  \"name\": \"Box1\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
         "type": "text"
       }
     ]
@@ -155,40 +155,6 @@ Complete payloads: session.json.
   "id": 4,
   "method": "tools/call",
   "params": {
-    "name": "save",
-    "arguments": {
-      "path": "/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0126/native-workers/worker-3/examples/absolute_box/model.sc",
-      "overwrite": true
-    }
-  }
-}
-```
-
-## 10. Response (ID 4)
-
-```json
-{
-  "id": 4,
-  "jsonrpc": "2.0",
-  "result": {
-    "content": [
-      {
-        "text": "{\n  \"bytes\": 33526,\n  \"name\": \"model\",\n  \"path\": \"/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0126/native-workers/worker-3/examples/absolute_box/model.sc\"\n}",
-        "type": "text"
-      }
-    ]
-  }
-}
-```
-
-## 11. Request (ID 5)
-
-```json
-{
-  "jsonrpc": "2.0",
-  "id": 5,
-  "method": "tools/call",
-  "params": {
     "name": "screenshot",
     "arguments": {
       "view": "iso",
@@ -201,11 +167,11 @@ Complete payloads: session.json.
 }
 ```
 
-## 12. Response (ID 5)
+## 10. Response (ID 4)
 
 ```json
 {
-  "id": 5,
+  "id": 4,
   "jsonrpc": "2.0",
   "result": {
     "content": [

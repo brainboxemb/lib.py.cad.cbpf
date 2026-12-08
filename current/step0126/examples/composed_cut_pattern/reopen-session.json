@@ -332,8 +332,12 @@
         "arguments": {
           "command": "parameters.change",
           "params": {
-            "name": "size_mm",
-            "expression": 100
+            "changes": {
+              "size_mm": 100,
+              "base_depth_mm": 3.2,
+              "pitch_mm": 11,
+              "lane_mm": 8
+            }
           }
         }
       }
@@ -346,7 +350,7 @@
       "result": {
         "content": [
           {
-            "text": "{\n  \"display_value\": 100.0,\n  \"errors\": [],\n  \"expression\": \"100\",\n  \"name\": \"size_mm\",\n  \"recomputed\": 13,\n  \"restored\": 0,\n  \"value\": 100.0\n}",
+            "text": "{\n  \"changed\": {\n    \"base_depth_mm\": 3.2,\n    \"lane_mm\": 8.0,\n    \"pitch_mm\": 11.0,\n    \"size_mm\": 100.0\n  },\n  \"errors\": [],\n  \"recomputed\": 13,\n  \"restored\": 0\n}",
             "type": "text"
           }
         ]
@@ -357,99 +361,6 @@
     "request": {
       "jsonrpc": "2.0",
       "id": 12,
-      "method": "tools/call",
-      "params": {
-        "name": "execute",
-        "arguments": {
-          "command": "parameters.change",
-          "params": {
-            "name": "base_depth_mm",
-            "expression": 3.2
-          }
-        }
-      }
-    }
-  },
-  {
-    "response": {
-      "id": 12,
-      "jsonrpc": "2.0",
-      "result": {
-        "content": [
-          {
-            "text": "{\n  \"display_value\": 3.2,\n  \"errors\": [],\n  \"expression\": \"3.2\",\n  \"name\": \"base_depth_mm\",\n  \"recomputed\": 13,\n  \"restored\": 0,\n  \"value\": 3.2\n}",
-            "type": "text"
-          }
-        ]
-      }
-    }
-  },
-  {
-    "request": {
-      "jsonrpc": "2.0",
-      "id": 13,
-      "method": "tools/call",
-      "params": {
-        "name": "execute",
-        "arguments": {
-          "command": "parameters.change",
-          "params": {
-            "name": "pitch_mm",
-            "expression": 11
-          }
-        }
-      }
-    }
-  },
-  {
-    "response": {
-      "id": 13,
-      "jsonrpc": "2.0",
-      "result": {
-        "content": [
-          {
-            "text": "{\n  \"display_value\": 11.0,\n  \"errors\": [],\n  \"expression\": \"11\",\n  \"name\": \"pitch_mm\",\n  \"recomputed\": 12,\n  \"restored\": 0,\n  \"value\": 11.0\n}",
-            "type": "text"
-          }
-        ]
-      }
-    }
-  },
-  {
-    "request": {
-      "jsonrpc": "2.0",
-      "id": 14,
-      "method": "tools/call",
-      "params": {
-        "name": "execute",
-        "arguments": {
-          "command": "parameters.change",
-          "params": {
-            "name": "lane_mm",
-            "expression": 8
-          }
-        }
-      }
-    }
-  },
-  {
-    "response": {
-      "id": 14,
-      "jsonrpc": "2.0",
-      "result": {
-        "content": [
-          {
-            "text": "{\n  \"display_value\": 8.0,\n  \"errors\": [],\n  \"expression\": \"8\",\n  \"name\": \"lane_mm\",\n  \"recomputed\": 12,\n  \"restored\": 0,\n  \"value\": 8.0\n}",
-            "type": "text"
-          }
-        ]
-      }
-    }
-  },
-  {
-    "request": {
-      "jsonrpc": "2.0",
-      "id": 15,
       "method": "tools/call",
       "params": {
         "name": "measure",
@@ -461,7 +372,7 @@
   },
   {
     "response": {
-      "id": 15,
+      "id": 12,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -476,7 +387,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 16,
+      "id": 13,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -491,7 +402,7 @@
   },
   {
     "response": {
-      "id": 16,
+      "id": 13,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -506,15 +417,19 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 17,
+      "id": 14,
       "method": "tools/call",
       "params": {
         "name": "execute",
         "arguments": {
           "command": "parameters.change",
           "params": {
-            "name": "size_mm",
-            "expression": 80
+            "changes": {
+              "size_mm": 80,
+              "base_depth_mm": 3,
+              "pitch_mm": 10,
+              "lane_mm": 7.5
+            }
           }
         }
       }
@@ -522,12 +437,12 @@
   },
   {
     "response": {
-      "id": 17,
+      "id": 14,
       "jsonrpc": "2.0",
       "result": {
         "content": [
           {
-            "text": "{\n  \"display_value\": 80.0,\n  \"errors\": [],\n  \"expression\": \"80\",\n  \"name\": \"size_mm\",\n  \"recomputed\": 13,\n  \"restored\": 0,\n  \"value\": 80.0\n}",
+            "text": "{\n  \"changed\": {\n    \"base_depth_mm\": 3.0,\n    \"lane_mm\": 7.5,\n    \"pitch_mm\": 10.0,\n    \"size_mm\": 80.0\n  },\n  \"errors\": [],\n  \"recomputed\": 0,\n  \"restored\": 13\n}",
             "type": "text"
           }
         ]
@@ -537,100 +452,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 18,
-      "method": "tools/call",
-      "params": {
-        "name": "execute",
-        "arguments": {
-          "command": "parameters.change",
-          "params": {
-            "name": "base_depth_mm",
-            "expression": 3
-          }
-        }
-      }
-    }
-  },
-  {
-    "response": {
-      "id": 18,
-      "jsonrpc": "2.0",
-      "result": {
-        "content": [
-          {
-            "text": "{\n  \"display_value\": 3.0,\n  \"errors\": [],\n  \"expression\": \"3\",\n  \"name\": \"base_depth_mm\",\n  \"recomputed\": 12,\n  \"restored\": 1,\n  \"value\": 3.0\n}",
-            "type": "text"
-          }
-        ]
-      }
-    }
-  },
-  {
-    "request": {
-      "jsonrpc": "2.0",
-      "id": 19,
-      "method": "tools/call",
-      "params": {
-        "name": "execute",
-        "arguments": {
-          "command": "parameters.change",
-          "params": {
-            "name": "pitch_mm",
-            "expression": 10
-          }
-        }
-      }
-    }
-  },
-  {
-    "response": {
-      "id": 19,
-      "jsonrpc": "2.0",
-      "result": {
-        "content": [
-          {
-            "text": "{\n  \"display_value\": 10.0,\n  \"errors\": [],\n  \"expression\": \"10\",\n  \"name\": \"pitch_mm\",\n  \"recomputed\": 12,\n  \"restored\": 0,\n  \"value\": 10.0\n}",
-            "type": "text"
-          }
-        ]
-      }
-    }
-  },
-  {
-    "request": {
-      "jsonrpc": "2.0",
-      "id": 20,
-      "method": "tools/call",
-      "params": {
-        "name": "execute",
-        "arguments": {
-          "command": "parameters.change",
-          "params": {
-            "name": "lane_mm",
-            "expression": 7.5
-          }
-        }
-      }
-    }
-  },
-  {
-    "response": {
-      "id": 20,
-      "jsonrpc": "2.0",
-      "result": {
-        "content": [
-          {
-            "text": "{\n  \"display_value\": 7.5,\n  \"errors\": [],\n  \"expression\": \"7.5\",\n  \"name\": \"lane_mm\",\n  \"recomputed\": 0,\n  \"restored\": 12,\n  \"value\": 7.5\n}",
-            "type": "text"
-          }
-        ]
-      }
-    }
-  },
-  {
-    "request": {
-      "jsonrpc": "2.0",
-      "id": 21,
+      "id": 15,
       "method": "tools/call",
       "params": {
         "name": "measure",
@@ -642,7 +464,7 @@
   },
   {
     "response": {
-      "id": 21,
+      "id": 15,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -657,7 +479,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 22,
+      "id": 16,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -672,7 +494,7 @@
   },
   {
     "response": {
-      "id": 22,
+      "id": 16,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -687,7 +509,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 23,
+      "id": 17,
       "method": "tools/call",
       "params": {
         "name": "save",
@@ -700,12 +522,12 @@
   },
   {
     "response": {
-      "id": 23,
+      "id": 17,
       "jsonrpc": "2.0",
       "result": {
         "content": [
           {
-            "text": "{\n  \"bytes\": 213489,\n  \"name\": \"edited\",\n  \"path\": \"/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0126/native-workers/worker-4/examples/composed_cut_pattern/edited.sc\"\n}",
+            "text": "{\n  \"bytes\": 213487,\n  \"name\": \"edited\",\n  \"path\": \"/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0126/native-workers/worker-4/examples/composed_cut_pattern/edited.sc\"\n}",
             "type": "text"
           }
         ]

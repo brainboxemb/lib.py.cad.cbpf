@@ -66,7 +66,7 @@
     "owner": "backend",
     "scope": "primary",
     "source": "tests/integration/backend/solidcraft/test_adapter_parameter_edits.py",
-    "line": 71,
+    "line": 72,
     "test": "test_failed_parameter_edit_invalidates_output",
     "contract": "Given: A valid initial body and a zero-length edit.\nWhen: Native rebuild fails.\nThen: Do not expose a successful result, save or measure the failed state.",
     "documentation_status": "documented"
@@ -84,7 +84,7 @@
     "owner": "backend",
     "scope": "primary",
     "source": "tests/integration/backend/solidcraft/test_adapter_sheet_continuation.py",
-    "line": 111,
+    "line": 113,
     "test": "test_adapter_sheet_pattern_initial_absence",
     "contract": "Given: A short flat sheet and a cut wholly outside its initial stock.\nWhen: Insert both native recorded operations suppressed from creation.\nThen: The first saved short sheet has no cuts and later edits restore both.",
     "documentation_status": "documented"
@@ -93,7 +93,7 @@
     "owner": "backend",
     "scope": "primary",
     "source": "tests/integration/backend/solidcraft/test_adapter_sheet_continuation.py",
-    "line": 280,
+    "line": 284,
     "test": "test_adapter_fold_saved_edits",
     "contract": "Given: A rectangular sheet, a fixed left side and an exact fold line.\nWhen: Fold, reopen, edit angle and (for the sketch) line location and depth.\nThen: The formed body and independent flat and bend geometry follow the edits.",
     "documentation_status": "documented"
@@ -102,7 +102,7 @@
     "owner": "backend",
     "scope": "primary",
     "source": "tests/integration/backend/solidcraft/test_adapter_sheet_continuation.py",
-    "line": 338,
+    "line": 344,
     "test": "test_adapter_edge_flange_saved_edits",
     "contract": "Given: A rectangular sheet and its full-width right edge.\nWhen: Add an edge flange, save, reopen, and edit height and angle.\nThen: Independent developed length, volume, formed bounds and bend agree.",
     "documentation_status": "documented"
@@ -111,7 +111,7 @@
     "owner": "backend",
     "scope": "primary",
     "source": "tests/integration/backend/solidcraft/test_adapter_sheet_continuation.py",
-    "line": 472,
+    "line": 480,
     "test": "test_adapter_hem_saved_edits",
     "contract": "Given: A rectangular sheet and a full-width fixed edge pick.\nWhen: Form a hem, save, reopen, edit length and gap, then restore.\nThen: The formed geometry and flat development follow the actual radii.",
     "documentation_status": "documented"
@@ -120,7 +120,7 @@
     "owner": "backend",
     "scope": "primary",
     "source": "tests/integration/backend/solidcraft/test_adapter_sheet_continuation.py",
-    "line": 509,
+    "line": 519,
     "test": "test_adapter_path_flange_saved_edits",
     "contract": "Given: An existing sheet and a symbolic XZ straight path.\nWhen: Form a path flange, save, reopen and edit endpoint and radius.\nThen: The same body follows independent developed and formed geometry.",
     "documentation_status": "documented"
@@ -129,7 +129,7 @@
     "owner": "backend",
     "scope": "primary",
     "source": "tests/integration/backend/solidcraft/test_adapter_sheet_continuation.py",
-    "line": 556,
+    "line": 568,
     "test": "test_adapter_perforate_saved_edits",
     "contract": "Given: A flat rectangular sheet and an editable round-hole field.\nWhen: Annotate perforation and change saved diameter, pitch and margin.\nThen: The 3D boundary stays intact while the flat field and net mass change.",
     "documentation_status": "documented"
@@ -138,7 +138,7 @@
     "owner": "backend",
     "scope": "primary",
     "source": "tests/integration/backend/solidcraft/test_adapter_sheet_continuation.py",
-    "line": 610,
+    "line": 624,
     "test": "test_adapter_sheet_cut_pattern_fold_saved_edits",
     "contract": "Given: A flat sheet with one repeat unit of two rounds and two slots.\nWhen: Cut, pattern, fold, save, reopen and edit count and pitch.\nThen: The exact sheet rule, closed body and physical openings remain.",
     "documentation_status": "documented"
@@ -147,7 +147,7 @@
     "owner": "backend",
     "scope": "primary",
     "source": "tests/integration/backend/solidcraft/test_adapter_sheet_continuation.py",
-    "line": 692,
+    "line": 706,
     "test": "test_adapter_sheet_components_saved_edits",
     "contract": "Given: A formed cut sheet, a separate sheet rule and a linked occurrence.\nWhen: Create both under an assembly, place, save, reopen and edit count.\nThen: Retain exact ownership, separate rules and independent geometry.",
     "documentation_status": "documented"
@@ -156,7 +156,7 @@
     "owner": "backend",
     "scope": "primary",
     "source": "tests/integration/backend/solidcraft/test_adapter_sheet_continuation.py",
-    "line": 976,
+    "line": 990,
     "test": "test_adapter_sheet_counterbore_and_formed_cuts",
     "contract": "Given: A flat underside counterbore, then a fold and two direct cuts.\nWhen: Author ordinary operations, save, reopen and edit the seat depth.\nThen: Preserve the sheet, true pocket depth, cuts, bend and ownership.",
     "documentation_status": "documented"
@@ -165,7 +165,7 @@
     "owner": "backend",
     "scope": "primary",
     "source": "tests/integration/backend/solidcraft/test_adapter_sheet_continuation.py",
-    "line": 1063,
+    "line": 1077,
     "test": "test_adapter_sheet_contour_ordinary_hole",
     "contract": "Given: An existing rolled contour with a straight mounting leg.\nWhen: Apply ordinary through drilling, save, reopen and edit diameter.\nThen: Keep the native rule, two rolls and developed physical opening.",
     "documentation_status": "documented"
@@ -174,7 +174,7 @@
     "owner": "backend",
     "scope": "primary",
     "source": "tests/integration/backend/solidcraft/test_adapter_sheet_continuation.py",
-    "line": 1151,
+    "line": 1165,
     "test": "test_adapter_independent_sheet_sketch_patterns",
     "contract": "Given: Three independent sketch patterns of rounds and two slot kinds.\nWhen: Cut one flat sheet, fold it, save, reopen and edit each native count.\nThen: Exact physical openings and independent sheet identity survive.",
     "documentation_status": "documented"
@@ -183,7 +183,7 @@
     "owner": "backend",
     "scope": "primary",
     "source": "tests/integration/backend/solidcraft/test_adapter_sheet_continuation.py",
-    "line": 1265,
+    "line": 1279,
     "test": "test_adapter_grouped_sheet_bodies_saved_edits",
     "contract": "Given: A folded foot, a rotated sheet and a pin in one component.\nWhen: Create a linked occurrence, save, reopen and edit a sheet rule.\nThen: All three exact body identities, flat patterns and poses persist.",
     "documentation_status": "documented"
@@ -192,7 +192,7 @@
     "owner": "backend",
     "scope": "primary",
     "source": "tests/integration/backend/solidcraft/test_adapter_sheet_continuation.py",
-    "line": 1366,
+    "line": 1380,
     "test": "test_adapter_optional_cut_before_fold_in_linked_component",
     "contract": "Given: A mandatory and optional patterned flat cut before a native fold.\nWhen: Compile one automatic switch, save absent, reopen and vary depth.\nThen: Both linked occurrences and exact native cut identity remain valid.",
     "documentation_status": "documented"
@@ -201,7 +201,7 @@
     "owner": "backend",
     "scope": "primary",
     "source": "tests/integration/backend/solidcraft/test_adapter_sheet_continuation.py",
-    "line": 1511,
+    "line": 1525,
     "test": "test_adapter_independent_sheet_switches_saved_edits",
     "contract": "Given: Independent fixed or editable sheet cuts and a linked copy.\nWhen: Edit available drivers independently, save and reopen the model.\nThen: Exact cut identities and folds persist without artificial parameters.",
     "documentation_status": "documented"
@@ -210,7 +210,7 @@
     "owner": "backend",
     "scope": "primary",
     "source": "tests/integration/backend/solidcraft/test_adapter_sheet_continuation.py",
-    "line": 1697,
+    "line": 1711,
     "test": "test_adapter_bracket_fixed_edge_names",
     "contract": "Given: The retained bracket dimensions and original fixed picks.\nWhen: Form three successive features and save the native design as JSON.\nThen: The original blank boundary names persist and geometry agrees.",
     "documentation_status": "documented"
@@ -219,7 +219,7 @@
     "owner": "backend",
     "scope": "primary",
     "source": "tests/integration/backend/solidcraft/test_adapter_sheet_continuation.py",
-    "line": 1779,
+    "line": 1793,
     "test": "test_adapter_bracket_semantic_edge_names",
     "contract": "Given: The retained bracket with cardinal selectors and editable dimensions.\nWhen: Form, save, reopen and change dimensions beyond the original picks.\nThen: The exact edge identities, bends and independently expected geometry survive.",
     "documentation_status": "documented"
@@ -228,7 +228,7 @@
     "owner": "backend",
     "scope": "primary",
     "source": "tests/integration/backend/solidcraft/test_adapter_sheet_continuation.py",
-    "line": 1953,
+    "line": 1967,
     "test": "test_adapter_semantic_sheet_owner",
     "contract": "Given: Overlapping sheets with identical local names and a linked occurrence.\nWhen: Form opposing sides, save, reopen and edit only the first flange.\nThen: Each native history belongs to its exact body and owner.",
     "documentation_status": "documented"
@@ -237,7 +237,7 @@
     "owner": "backend",
     "scope": "primary",
     "source": "tests/integration/backend/solidcraft/test_adapter_sheet_continuation.py",
-    "line": 2079,
+    "line": 2093,
     "test": "test_adapter_named_sheet_skin_direction",
     "contract": "Given: The same named source rim on opposite original skins.\nWhen: Add a native flange and save its feature history.\nThen: The exact native skin name and direction agree with the explicit pick.",
     "documentation_status": "documented"
@@ -255,7 +255,7 @@
     "owner": "backend",
     "scope": "primary",
     "source": "tests/integration/backend/solidcraft/test_adapter_shell.py",
-    "line": 65,
+    "line": 66,
     "test": "test_adapter_shell_impossible_thickness",
     "contract": "Reject an impossible wall at the adapter boundary.\n\nGiven: An 80 x 50 x 30 mm box and a requested 40 mm inward wall.\nWhen: The backend executes this neutral shell intent.\nThen: ForgeError is raised without an earlier successful shell command.",
     "documentation_status": "documented"
@@ -273,7 +273,7 @@
     "owner": "backend",
     "scope": "primary",
     "source": "tests/integration/backend/solidcraft/test_construction_plane_native.py",
-    "line": 74,
+    "line": 76,
     "test": "test_native_explicit_diagonal_mirror",
     "contract": "Check the existing native plane-or-face contract without adding public API.\n\nGiven: A 4 x 2 x 6 asymmetric box centered at (10, 2, 1).\nWhen: SolidCraft mirrors the body across the plane x = y, saves and reopens.\nThen: The separate mirrored body swaps X and Y coordinates and dimensions.",
     "documentation_status": "documented"
@@ -8979,6 +8979,15 @@
     "line": 215,
     "test": "test_optional_cut_requires_exact_final_application",
     "contract": "Given: A nominal stock and a cutter.\nWhen: Select an unapplied source, join, or nonfinal cut.\nThen: Reject the unsupported operation without executing CAD.",
+    "documentation_status": "documented"
+  },
+  {
+    "owner": "integration.source",
+    "scope": "source",
+    "source": "tests/integration/source/test_persistent_native_fixture.py",
+    "line": 22,
+    "test": "test_persistent_native_roles_and_failure_cleanup",
+    "contract": "Given: A controlled native adapter and worker evidence tree.\nWhen: Reuse build, reopen separately, fail a phase, and request isolation.\nThen: Reset and trace ownership are per case, roles are independent,\n      failures retire the role, and isolated mode always closes.",
     "documentation_status": "documented"
   },
   {
