@@ -65,6 +65,9 @@ class ConstructionPlaneIR:
             isinstance(value, ScalarIR) for angles in self.rotations for value in angles
         ):
             return self.basis().z
+        x: ScalarValue
+        y: ScalarValue
+        z: ScalarValue
         x, y, z = standard_frame(self.base).z
         for rx, ry, rz in self.rotations:
             c, s = _trig(rx)

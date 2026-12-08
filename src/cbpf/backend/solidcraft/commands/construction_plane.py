@@ -10,13 +10,15 @@ class ConstructionPlaneCommand(Command):
     """Create one exact plane from an explicit frame or observed parent plane."""
 
     name: str
-    base: dict[str, object] | int
+    base: dict[str, object] | int | None
     origin: tuple[float | str, float | str, float | str]
     axis: tuple[int, int, int] | None = None
     angle: float | str = 0
 
     def to_dict(self) -> dict[str, object]:
         """Create a native plane at angle or retain the explicit base at zero offset."""
+        if self.base is None:
+            raise ValueError("Native parent plane has not been bound.")
         if self.axis is None:
             return {
                 "command": "construct.plane.offset",

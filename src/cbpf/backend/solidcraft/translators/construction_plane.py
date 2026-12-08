@@ -13,12 +13,12 @@ def plane_commands(
     x, y, z = (native_scalar(value) for value in plane.origin)
     origin = (x, y, z)
     frame = standard_frame(plane.base)
-    base: dict[str, object] | int = {
+    base: dict[str, object] | None = {
         "origin": list(origin),
         "x_dir": list(frame.x),
         "y_dir": list(frame.y),
     }
-    commands = []
+    commands: list[ConstructionPlaneCommand] = []
     axes = ((1, 0, 0), (0, 1, 0), (0, 0, 1))
     for angles in plane.rotations:
         for axis, angle in zip(axes, angles, strict=True):
@@ -32,7 +32,7 @@ def plane_commands(
                         native_scalar(angle, "deg"),
                     )
                 )
-                base = 0  # Executor must bind the observed preceding feature.
+                base = None  # Bind only an observed preceding plane.
     if not commands:
         commands.append(ConstructionPlaneCommand(name, base, origin))
     return tuple(commands)

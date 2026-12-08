@@ -48,6 +48,8 @@ class ExecutionContext:
         if key in self._planes:
             return self._planes[key]
         identity: int | None = None
+        if self.component_feature_names is None:
+            self.component_feature_names = set()
         name = f"ConstructionPlane{len(self._planes) + 1}"
         for command in plane_commands(plane, name):
             if identity is not None:
