@@ -1,22 +1,25 @@
-"""Independent public composite TOP regression from the catalog contract."""
+"""Forge integration: composite TOP selection, native joins and saved edits."""
 
 import json
 import math
 from pathlib import Path
 
 import pytest
-from test_parameters_native import _query, _runtime, _table
 
 from cbpf import Anchor, Box, ForgeError, Hole, Parameter
 from cbpf.backend.solidcraft import SolidCraftBackend
 from cbpf.forge import Forge
 from cbpf.ir.model import ModelIR
 
-FIXTURES = Path(__file__).resolve().parents[1] / "fixtures"
+FIXTURES = Path(__file__).resolve().parents[2] / "fixtures"
 
 
-def test_consumer_bolted_flange():
-    output, command = _runtime("consumer_bolted_flange")
+def test_consumer_bolted_flange(native_case, native_query):
+    """Given: A catalog-derived stepped flange with eight independent editable inputs.
+    When: Build, save, reopen and cumulatively edit the public composite model.
+    Then: Exact native join/holes, analytic geometry and every bore ray match.
+    """
+    output, command = native_case("consumer_bolted_flange")
     expected = json.loads((FIXTURES / "bolted_flange.expected.json").read_text())
     forge = Forge()
     model = forge.load_file_model(FIXTURES / "bolted_flange.py")
@@ -28,7 +31,7 @@ def test_consumer_bolted_flange():
     with forge:
         try:
             result = forge.execute(model)
-            _verify(forge, backend, expected, parameters, expected)
+            _verify(forge, backend, native_query, expected, parameters, expected)
             commands = [c.to_dict() for c in backend.last_commands]
             for command_name, count in expected["native_commands"].items():
                 assert sum(c["command"] == command_name for c in commands) == count
@@ -47,7 +50,7 @@ def test_consumer_bolted_flange():
             assert all("depth" not in hole["params"] for hole in holes)
             assert all("sketch" in hole["params"] for hole in holes)
             assert len(result.created_sketches) == 2
-            frame = _query(
+            frame = native_query(
                 backend, "sketch.inspect", {"sketch": result.created_sketches[-1]}
             )["plane"]
             assert frame["origin"] == pytest.approx((0, 0, 26))
@@ -63,17 +66,17 @@ def test_consumer_bolted_flange():
     fresh.configure_backend(reopened)
     with fresh:
         try:
-            _query(reopened, "doc.open", {"path": str(design)})
-            _verify(fresh, reopened, expected, parameters, expected)
+            native_query(reopened, "doc.open", {"path": str(design)})
+            _verify(fresh, reopened, native_query, expected, parameters, expected)
             for edit in expected["edits"]:
-                response = _query(
+                response = native_query(
                     reopened,
                     "parameters.change",
                     {"name": edit["name"], "expression": edit["value"]},
                 )
                 assert response["errors"] == [], (edit["name"], response)
                 parameters[edit["name"]] = edit["value"]
-                _verify(fresh, reopened, edit, parameters, expected)
+                _verify(fresh, reopened, native_query, edit, parameters, expected)
             fresh.save(output / "edited.sc")
             fresh.screenshot(output / "edited.png")
         finally:
@@ -82,8 +85,12 @@ def test_consumer_bolted_flange():
             )
 
 
-def test_composite_top_generic_stepped_box():
-    output, command = _runtime("composite_top_stepped_box")
+def test_composite_top_generic_stepped_box(native_case):
+    """Given: A 60 by 40 plate joined to a raised 20 by 20 box.
+    When: Drill through the composite's actual highest TOP datum.
+    Then: One closed body reaches Z=18 and loses the analytic bore volume.
+    """
+    output, command = native_case("composite_top_stepped_box")
     plate = Box(60, 40, 10, anchor=Anchor.BOTTOM)
     stepped = plate + Box(20, 20, 8).at(z=14)
     model = stepped + Hole(d=4).on(stepped.top)
@@ -98,8 +105,12 @@ def test_composite_top_generic_stepped_box():
         assert body.volume_mm3 == pytest.approx(27200 - math.pi * 4 * 18)
 
 
-def test_composite_top_equal_height_is_ambiguous():
-    output, command = _runtime("composite_top_tie")
+def test_composite_top_equal_height_is_ambiguous(native_case):
+    """Given: Two separate raised regions at the same highest elevation.
+    When: Use the composite TOP as a hole attachment.
+    Then: The native execution rejects the ambiguous support face.
+    """
+    output, command = native_case("composite_top_tie")
     plate = Box(60, 40, 10, anchor=Anchor.BOTTOM)
     stepped = plate + Box(12, 12, 8).at(x=-15, z=14)
     stepped = stepped + Box(12, 12, 8).at(x=15, z=14)
@@ -113,8 +124,12 @@ def test_composite_top_equal_height_is_ambiguous():
     assert caught.value.phase == "backend_execution"
 
 
-def test_composite_top_symbolic_offset_after_join():
-    output, command = _runtime("composite_top_offset")
+def test_composite_top_symbolic_offset_after_join(native_case, native_query):
+    """Given: A stepped plate and a child joined at a named TOP offset.
+    When: Save, reopen and change the offset from +2 to -2 mm.
+    Then: The closed body and exact top-face centroid follow the saved parameter.
+    """
+    output, command = native_case("composite_top_offset")
     plate = Box(60, 40, 10, anchor=Anchor.BOTTOM)
     stepped = plate + Box(20, 20, 8).at(z=14)
     child = Box(8, 6, 4).on(stepped.top, x=Parameter("offset_mm", 2))
@@ -124,27 +139,27 @@ def test_composite_top_symbolic_offset_after_join():
     design = output / "model.sc"
     with forge:
         forge.execute(ModelIR(((stepped + child).to_ir(),)))
-        _verify_offset(forge, backend, 2)
+        _verify_offset(forge, backend, native_query, 2)
         forge.save(design)
     fresh = Forge()
     reopened = SolidCraftBackend(command, workspace=output)
     fresh.configure_backend(reopened)
     with fresh:
-        _query(reopened, "doc.open", {"path": str(design)})
-        _verify_offset(fresh, reopened, 2)
-        response = _query(
+        native_query(reopened, "doc.open", {"path": str(design)})
+        _verify_offset(fresh, reopened, native_query, 2)
+        response = native_query(
             reopened, "parameters.change", {"name": "offset_mm", "expression": -2}
         )
         assert response["errors"] == []
-        _verify_offset(fresh, reopened, -2)
+        _verify_offset(fresh, reopened, native_query, -2)
 
 
-def _verify_offset(forge, backend, offset):
+def _verify_offset(forge, backend, native_query, offset):
     (body,) = forge.measure()
     assert body.closed
     assert body.maximum == pytest.approx((30, 20, 22))
     assert body.volume_mm3 == pytest.approx(27200 + 8 * 6 * 4)
-    faces = _query(backend, "model.faces", {"body": body.name})["faces"]
+    faces = native_query(backend, "model.faces", {"body": body.name})["faces"]
     top = [
         face
         for face in faces
@@ -156,8 +171,10 @@ def _verify_offset(forge, backend, offset):
     assert top[0]["centroid"] == pytest.approx((offset, 0, 22))
 
 
-def _verify(forge, backend, expected, parameters, contract):
-    table = _table(backend)
+def _verify(forge, backend, native_query, expected, parameters, contract):
+    result = native_query(backend, "parameters.list", {"filter": "user"})
+    assert result["cycles"] == []
+    table = {row["name"]: row for row in result["parameters"]}
     assert set(table) == set(parameters)
     for name, value in parameters.items():
         assert table[name]["value"] == pytest.approx(value)
@@ -171,7 +188,7 @@ def _verify(forge, backend, expected, parameters, contract):
     assert body.volume_mm3 == pytest.approx(
         wanted["volume_mm3"], abs=contract["tolerance_mm3"], rel=0
     )
-    faces = _query(backend, "model.faces", {"body": body.name})["faces"]
+    faces = native_query(backend, "model.faces", {"body": body.name})["faces"]
     rays = []
     for wall in expected["cylindrical_walls"]:
         radius = wall["radius_mm"]
@@ -203,7 +220,7 @@ def _verify(forge, backend, expected, parameters, contract):
             )
     # Every ray observes the same unchanged body state.
     if rays:
-        result = _query(
+        result = native_query(
             backend,
             "view.pick",
             {"rays": rays, "bodies": [body.name], "clouds": False},

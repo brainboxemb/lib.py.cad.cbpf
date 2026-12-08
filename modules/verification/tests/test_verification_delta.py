@@ -5,6 +5,7 @@ from pathlib import Path
 
 import pytest
 
+from forge_dev_tools.evidence import qualification_document_digest
 from forge_dev_tools.verification_delta import compare_verification
 
 SHA = "a" * 40
@@ -104,6 +105,85 @@ def test_rename_keeps_semantic_test_identity(tmp_path: Path) -> None:
     ]
 
 
+def test_observed_case_loss_is_visible_without_losing_test_link(tmp_path: Path) -> None:
+    baseline, candidate = _pair(tmp_path)
+    for folder in (baseline, candidate):
+        path = folder / "tests/verification.json"
+        report = json.loads(path.read_text())
+        report["tests"][0]["cases"] = [
+            {"test_id": "TEST-A", "nodeid": "test_A[1]", "status": "passed"}
+        ]
+        if folder == baseline:
+            report["tests"][0]["cases"].append(
+                {"test_id": "TEST-A", "nodeid": "test_A[2]", "status": "passed"}
+            )
+        path.write_text(json.dumps(report))
+    result = compare_verification(baseline, candidate, SHA)
+    assert result["observed_case_changes"] == [
+        {
+            "test_id": "TEST-A",
+            "before_passing": 2,
+            "after_passing": 1,
+            "removed_nodes": ["test_A[2]"],
+            "added_nodes": [],
+            "changed_status": [],
+        }
+    ]
+    assert "TEST-A" not in result["removed_test_ids"]
+    assert "VER-A" not in result["mapped_without_passing_cases"]
+    assert result["candidate"]["full_primary"] is False
+    assert result["advisory_only"] is True
+
+
+def test_observed_case_move_and_changed_outcome_are_distinct(tmp_path: Path) -> None:
+    baseline, candidate = _pair(tmp_path)
+    for folder in (baseline, candidate):
+        path = folder / "tests/verification.json"
+        report = json.loads(path.read_text())
+        cases = report["tests"][0]["cases"]
+        cases[0]["nodeid"] = (
+            "old.py::test_a" if folder == baseline else "new.py::test_a"
+        )
+        cases.append(
+            {
+                "test_id": "TEST-A",
+                "nodeid": "test_A[2]",
+                "status": "passed" if folder == baseline else "failed",
+            }
+        )
+        path.write_text(json.dumps(report))
+    result = compare_verification(baseline, candidate, SHA)
+    assert result["observed_case_changes"] == [
+        {
+            "test_id": "TEST-A",
+            "before_passing": 2,
+            "after_passing": 1,
+            "removed_nodes": ["old.py::test_a"],
+            "added_nodes": ["new.py::test_a"],
+            "changed_status": [
+                {"nodeid": "test_A[2]", "before": "passed", "after": "failed"}
+            ],
+        }
+    ]
+    assert "TEST-A" not in result["removed_test_ids"]
+
+
+def test_owner_only_change_distinct_from_criteria_change(tmp_path: Path) -> None:
+    baseline, candidate = _pair(tmp_path)
+    for folder in (baseline, candidate):
+        path = folder / "docs/specifications.json"
+        data = json.loads(path.read_text())
+        for record in data["verifications"]:
+            if record["id"] in {"VER-A", "VER-B"}:
+                record["owner"] = "legacy" if folder == baseline else "frontend"
+        path.write_text(json.dumps(data))
+    result = compare_verification(baseline, candidate, SHA)
+    assert result["ownership_only_verification_changes"] == ["VER-B"]
+    assert result["other_verification_changes"] == ["VER-A"]
+    assert result["changed_verifications"] == ["VER-A", "VER-B"]
+    assert result["observed_case_changes"] == []
+
+
 @pytest.mark.parametrize("reason", ["wrong-pin", "focused", "nonpermanent", "dirty"])
 def test_baseline_requires_pinned_clean_full_permanent_evidence(
     tmp_path: Path, reason: str
@@ -147,6 +227,51 @@ def test_missing_or_invalid_candidate_is_not_zero_debt(
         path.write_text(json.dumps(data))
     with pytest.raises(ValueError, match="unavailable|Stale|Invalid test|Duplicate"):
         compare_verification(baseline, candidate, SHA)
+
+
+def test_adopted_baseline_uses_accepted_pin_and_preserves_execution(
+    tmp_path: Path,
+) -> None:
+    baseline, candidate = _pair(tmp_path)
+    accepted = _adopt_baseline(baseline)
+    result = compare_verification(baseline, candidate, accepted)
+    assert result["baseline"] == {
+        "step": "step0088",
+        "source_sha": accepted,
+        "branch": "dev",
+        "full_primary": True,
+        "execution_source_sha": SHA,
+        "execution_branch": "issue/test",
+    }
+    assert result["removed_test_ids"] == ["TEST-C"]
+    assert result["lost_mapping"] == ["VER-C"]
+    with pytest.raises(ValueError, match="Baseline must"):
+        compare_verification(baseline, candidate, SHA)
+
+
+@pytest.mark.parametrize("reason", ["missing", "digest", "binding", "dirty"])
+def test_adopted_baseline_rejects_incompatible_proof(
+    tmp_path: Path, reason: str
+) -> None:
+    baseline, candidate = _pair(tmp_path)
+    accepted = _adopt_baseline(baseline)
+    path = baseline / "adoption.json"
+    if reason == "missing":
+        path.unlink()
+    elif reason == "dirty":
+        report_path = baseline / "tests/verification.json"
+        report = json.loads(report_path.read_text())
+        report["source_clean"] = False
+        report_path.write_text(json.dumps(report))
+    else:
+        record = json.loads(path.read_text())
+        if reason == "digest":
+            record["verification_digest"] = "sha256:" + "0" * 64
+        else:
+            record["validation"]["accepted_source_sha"] = OTHER
+        path.write_text(json.dumps(record))
+    with pytest.raises(ValueError, match="Baseline must|adoption identity|dirty"):
+        compare_verification(baseline, candidate, accepted)
 
 
 def _pair(root: Path) -> tuple[Path, Path]:
@@ -211,6 +336,62 @@ def _pair(root: Path) -> tuple[Path, Path]:
             },
         )
     return baseline, candidate
+
+
+def _adopt_baseline(root: Path) -> str:
+    """Build the reader contract with independent execution/acceptance IDs."""
+    accepted = "c" * 40
+    manifest = json.loads((root / "manifest.json").read_text())
+    manifest.update(branch="issue/test", native_scope="primary")
+    report = json.loads((root / "tests/verification.json").read_text())
+    report["runtime"] = {"cli_version": "test-runtime"}
+    _write(root, "manifest.json", manifest)
+    _write(root, "tests/verification.json", report)
+    digest = "sha256:" + "2" * 64
+    _write(
+        root,
+        "adoption.json",
+        {
+            "schema": 1,
+            "kind": "qualification-adoption",
+            "test_executions": 0,
+            "validation_run_id": 3,
+            "binding_artifact_id": 4,
+            "binding_digest": "sha256:" + "3" * 64,
+            "manifest_digest": qualification_document_digest(manifest),
+            "verification_digest": qualification_document_digest(report),
+            "binding": {
+                "accepted_sha": accepted,
+                "source_sha": SHA,
+                "base_ref": "dev",
+                "head_ref": "issue/test",
+                "base_sha": "d" * 40,
+                "head_sha": "e" * 40,
+                "tree": "f" * 40,
+                "policy_sha": "1" * 40,
+                "run_attempt": 1,
+                "policy_run_attempt": 1,
+                "run_id": 1,
+                "artifact_id": 2,
+                "policy_run_id": 3,
+                "digest": digest,
+            },
+            "validation": {
+                "execution_source_sha": SHA,
+                "accepted_source_sha": accepted,
+                "tree": "f" * 40,
+                "run_id": 1,
+                "artifact_id": 2,
+                "digest": digest,
+                "validated": {
+                    "source_sha": SHA,
+                    "step": "step0088",
+                    "runtime": report["runtime"],
+                },
+            },
+        },
+    )
+    return accepted
 
 
 def _test(identifier: str, targets: list[str], status: str | None = "passed") -> dict:
