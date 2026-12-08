@@ -3,7 +3,7 @@
 {{ if eq .Title "Development" }}{{ $lane = "dev" }}{{ end }}
 {{ if eq .Title "PR preview" }}{{ $lane = "test" }}{{ end }}
 {{ with site.Data.forge.publication }}{{ $lane = .lane }}{{ end }}
-<main class="forge-home" data-forge-home="{{ $lane }}">
+<main id="content" class="forge-home" data-forge-home="{{ $lane }}">
   <section class="forge-home-hero" aria-labelledby="forge-home-title">
     <p class="forge-home-eyebrow">CAD-Bridge Python Forge</p>
     {{ if eq $lane "test" }}
