@@ -340,12 +340,11 @@ def validate_sheet_rule(command: SheetRuleCommand, response: dict[str, Any]) -> 
             raise _invalid("Invalid evaluated native sheet rule value.")
 
 
-def has_direct_cut_feature_result(command: Command) -> bool:
-    """Identify native direct cuts with a schema-backed feature/name reply."""
-    return (
-        isinstance(command, (CylinderCommand, ConeCommand))
-        and command.operation == "cut"
-    )
+def has_direct_pattern_feature_result(command: Command) -> bool:
+    """Identify applied features with a schema-backed feature/name reply."""
+    return isinstance(
+        command, (CylinderCommand, ConeCommand, ExtrudeCommand, RevolveCommand)
+    ) and command.operation in ("cut", "join")
 
 
 def feature_identity(
