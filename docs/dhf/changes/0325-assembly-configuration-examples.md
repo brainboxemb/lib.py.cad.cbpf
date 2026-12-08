@@ -45,3 +45,33 @@ Candidate planning. No implementation or native qualification claimed.
 ## Implementation checkpoint
 
 Ported the public position example with a Rear row and independent native saved-row verification. Candidate only until CI passes. Synchronized disjoint I004 review addition from DEV.
+
+## Focused result and native support boundary
+
+Run [48130449688](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/48130449688)
+passed static, 1656 unit, 160 integration, docs, 90 selected native and
+eight tooling owners. The public position example passed the saved row
+sequence with exact physical envelopes, volumes, occurrence identities and
+previews. Backend wall time 29.4 s; qualification 78.6 s; artifact
+16198598513. Run 48130214736 had an incomplete Given/When/Then test
+contract; corrected without changing the assertions. An initial build
+request used the wrong collection key and was corrected to the existing
+model_collections/risk_reason contract.
+
+SolidCraft 0.57.0 source at 7e2995b7b28dc8bde00ff9159c191839a95634f6:
+- [config.rs schema](https://github.com/tangency-labs/solidcraft/blob/7e2995b7b28dc8bde00ff9159c191839a95634f6/crates/engine/src/schema/config.rs)
+  and [Column](https://github.com/tangency-labs/solidcraft/blob/7e2995b7b28dc8bde00ff9159c191839a95634f6/crates/doc/src/config.rs) have no occurrence-suppression target.
+- [Occurrence](https://github.com/tangency-labs/solidcraft/blob/7e2995b7b28dc8bde00ff9159c191839a95634f6/crates/doc/src/assembly.rs#L338)
+  stores transform and expressed moves, not a suppressed state.
+- [occurrence.copy](https://github.com/tangency-labs/solidcraft/blob/7e2995b7b28dc8bde00ff9159c191839a95634f6/crates/engine/src/cmd/component.rs)
+  adds a persistent occurrence directly, not a suppressible history feature.
+- [BOM switched-off logic](https://github.com/tangency-labs/solidcraft/blob/7e2995b7b28dc8bde00ff9159c191839a95634f6/crates/doc/src/bom.rs)
+  concerns suppressed definition history with no remaining bodies or child
+  components. It does not independently switch linked placements.
+
+This is a source-contract boundary; no successful native occurrence
+suppression proof exists. Keep #693 open for the missing capability, and
+do not map occurrence IDs to feature IDs, hide geometry, or claim a BOM or
+STEP removal. No public API implementation change. Proceed with the
+qualified position example as the bounded S129 candidate, subject to full
+acceptance. The user prioritized the practical example over a new system.
