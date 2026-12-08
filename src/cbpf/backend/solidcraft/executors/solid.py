@@ -226,21 +226,23 @@ class SolidExecutor:
                     raise invalid_response("Expected one native path contour.")
                 sketches.append(path_id)
                 command = command.bind_path(path_id, boundaries[0])
+            bound_faces = None
             if (
                 isinstance(command, EdgeModifierCommand)
                 and command.selection.kind != "points"
             ):
-                command = self.topology.bind_edges(step, command, target)
+                command, bound_faces = self.topology.bind_edges(step, command, target)
             if isinstance(command, (SheetEdgeFlangeCommand, SheetHemCommand)):
                 command = self.topology.bind_sheet_edges(command, target, step)
             shell_before = None
             if isinstance(command, ShellCommand):
                 command, shell_before = self.topology.bind_shell(command, target)
+                bound_faces = shell_before
             if isinstance(command, EdgeModifierCommand) and command.name is not None:
                 command = replace(
                     command, name=self._context.physical_feature_name(command.name)
                 )
-            before_faces = self.topology.before_operation(index, target)
+            before_faces = self.topology.before_operation(index, target, bound_faces)
             perforation_before = None
             if isinstance(command, SheetPerforateCommand):
                 perforation_before = self._sheets.observe_flat_pattern(target)

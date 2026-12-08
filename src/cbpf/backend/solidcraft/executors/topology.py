@@ -141,8 +141,8 @@ class TopologyExecutor:
 
     def bind_edges(
         self, step: PlannedCommand, command: EdgeModifierCommand, target: str | None
-    ) -> EdgeModifierCommand:
-        """Bind exact semantic edge selections against current native topology."""
+    ) -> tuple[EdgeModifierCommand, dict[str, Any]]:
+        """Bind semantic edges and return the same pre-mutation face response."""
         session = self._context.session
         edges = native_payload(
             session.call(
@@ -227,7 +227,7 @@ class TopologyExecutor:
             else:
                 indices = select_edges(member, edges["edges"], faces["faces"])
             selected_edges.extend(indices)
-        return command.bind_edges(tuple(dict.fromkeys(selected_edges)))
+        return command.bind_edges(tuple(dict.fromkeys(selected_edges))), faces
 
     def bind_sheet_edges(
         self,
@@ -299,19 +299,24 @@ class TopologyExecutor:
         return command.bind_faces(tuple(names)), response
 
     def before_operation(
-        self, index: int, target: str | None
+        self,
+        index: int,
+        target: str | None,
+        bound_faces: dict[str, Any] | None = None,
     ) -> list[dict[str, Any]] | None:
-        """Observe pre-operation faces only for demanded generated provenance."""
-        session = self._context.session
-        before_faces = None
-        if index in self._operation_required:
-            before_faces = native_payload(
-                session.call(
+        """Use the current binding observation or query demanded prior faces."""
+        if index not in self._operation_required:
+            return None
+        if bound_faces is None:
+            bound_faces = native_payload(
+                self._context.session.call(
                     "execute",
                     {"command": "model.faces", "params": {"body": target}},
                 )
-            )["faces"]
-        return before_faces
+            )
+        elif target is None or bound_faces.get("body") != target:
+            raise invalid_response("Expected prior topology of the exact receiver.")
+        return bound_faces["faces"]
 
     def observe_transition(
         self,
@@ -325,6 +330,7 @@ class TopologyExecutor:
         session = self._context.session
         shell_observation: tuple[int, ShellFaceNames] | None = None
         generated_observation: frozenset[str] | None = None
+        shell_after = None
         if step.shell is not None and shell_before is not None:
             identity = feature_identity(
                 response, "Missing native shell feature identity."
@@ -347,13 +353,19 @@ class TopologyExecutor:
             identity = feature_identity(
                 response, "Missing named native operation identity."
             )
-            after_faces = native_payload(
-                session.call(
-                    "execute",
-                    {"command": "model.faces", "params": {"body": target}},
+            after = shell_after
+            if after is None:
+                after = native_payload(
+                    session.call(
+                        "execute",
+                        {"command": "model.faces", "params": {"body": target}},
+                    )
                 )
-            )["faces"]
-            generated_observation = generated_faces(before_faces, after_faces, identity)
+            elif after.get("body") != target:
+                raise invalid_response("Expected current topology of the exact receiver.")
+            generated_observation = generated_faces(
+                before_faces, after["faces"], identity
+            )
         return TopologyObservation(shell_observation, generated_observation)
 
     def verify_join(self, index: int, target: str | None) -> None:
