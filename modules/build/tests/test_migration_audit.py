@@ -6,6 +6,7 @@ import json
 import xml.etree.ElementTree as ET
 import zipfile
 from copy import deepcopy
+from dataclasses import replace
 from pathlib import Path
 
 import pytest
@@ -850,7 +851,19 @@ def test_permanent_reuse_runs_only_setup_and_retains_original_bytes(
 
 
 @pytest.mark.parametrize(
-    "defect", ["kernel", "runtime", "milestone", "tamper", "rerun"]
+    "defect",
+    [
+        "kernel",
+        "runtime",
+        "milestone",
+        "tamper",
+        "rerun",
+        "push",
+        "main",
+        "explicit",
+        "partial",
+        "dirty",
+    ],
 )
 def test_permanent_reuse_falls_back_to_real_qualification(
     permanent_candidate, monkeypatch, defect
@@ -867,8 +880,18 @@ def test_permanent_reuse_falls_back_to_real_qualification(
     elif defect == "tamper":
         with (candidate / "binding.zip").open("ab") as stream:
             stream.write(b"tamper")
-    else:
+    elif defect == "rerun":
         monkeypatch.setenv("GITHUB_RUN_ATTEMPT", "2")
+    elif defect == "push":
+        monkeypatch.setenv("GITHUB_EVENT_NAME", "push")
+    elif defect == "main":
+        monkeypatch.setenv("GITHUB_REF_NAME", "main")
+    elif defect == "explicit":
+        selection = replace(selection, strategy_source="explicit")
+    elif defect == "partial":
+        selection = replace(selection, steps={"step0089": ["static", "unit"]})
+    else:
+        monkeypatch.setattr(runner, "_source_clean", lambda *args: False)
     fresh = []
 
     def run_step(root, name, layers, selection, source, branch, stopped, cache):
