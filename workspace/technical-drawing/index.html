@@ -10,38 +10,46 @@
 <link fetchpriority="low" href="/lib.py.cad.cbpf/site.webmanifest" rel="manifest" />
 <title>Technical plate drawing – CBPF</title>
   <meta name="description" content="Workspace index · Open normal example page
-Example Cone Mixed diameter and radius frustum Arbitrary direction Diagonal cylinder Negative direction Cylinder by radius Scaled vector Cylinder X Cylinder Y Cylinder Z Moved sphere Simple box Sphere Sphere by diameter TaperedBox example Torus OvalTube example RectTube example Tube example SlotArcCenter2D cut in plate SlotArcThreePoint2D cut in plate SlotCenterPoint2D cut in plate SlotCenterToCenter2D cut in plate Ellipse2D SlotOverall2D cut in plate Connected profile Connected profile profile_grid_exclude profile_grid_select RegularPolygon2D Individual native corner radii RoundedRectangle2D Plate sketch with radius and diameter circles Raised editable text Independent named copy Asymmetric chamfer Vertical edges extrude_cut extrude_intersection extrude_interval extrude_negative extrude_positive extrude_symmetric extrude_tube extrude_union extrude_xz Countersink on negative extrusion bottom Native planar face selection Face-attached through cut Hole rim Top face edges Vertical edges Copy, rotate and place a hole composition hole_counterbore hole_countersink hole_simple hole_threaded Circular frustum Named polygon Material and independent appearance Entire rectangle without a hole Only the circular disk Plate with a hole Turned cylinder Open tray composite intersect containing intersect curved intersect cut Cut 2D Face hole intersect Intersect 2D Stack two boxes moved cut nested cut Overlapping boxes round boss round through hole Chain three boxes unchanged cut Union 2D Direct consumer Plate Independent rounded contours Mirror an asymmetric body circular pattern Legacy named cut pattern linear pattern Closed contour pattern rectangular pattern Create an associative circular sketch pattern. Linear holes Mirror sketch curves with native symmetry constraints. Create an associative rectangular sketch pattern. Dimensioned constant in native pattern count and spacing Post-construction length Post-construction length Editable centered box Native mathematical dependencies Editable path width and corner radius Function-based editable plate Editable polygon width and corner radius Static assembly context Static assembly decorator Component context Component decorator Editable class-based plate Component material and appearance Native Hinge Linked native Hinge Linked component copy Ordered occurrence placement Absolute box Absolute placement of a right-nested union Absolute sphere with explicit anchor align top Box with corner origin Horizontal cylinder resting on Z zero Explicit oblique sketch frame Move a box Move, cut, then move again Move a composite Boolean tool Move the result of a nested union Editable plate with movable hole Parametric bottom anchor (consumer regression) Rotate the same body using axis and angle Rotate an asymmetric body Plate sketch Nested assembly placement Attached cutter Side attachment Top attachment of an oriented cylinder Nested named components on center on side on top Size table Configured child definition Optional native cut Editable sheet blank Contour flange Edge flange Native fold Hem Path flange Perforate Technical plate drawing Open Primary record Model and source Model Native preview unavailable for this source revision.
+Example Cone Mixed diameter and radius frustum Arbitrary direction Diagonal cylinder Negative direction Cylinder by radius Scaled vector Cylinder X Cylinder Y Cylinder Z Moved sphere Simple box Sphere Sphere by diameter TaperedBox example Torus OvalTube example RectTube example Tube example SlotArcCenter2D cut in plate SlotArcThreePoint2D cut in plate SlotCenterPoint2D cut in plate SlotCenterToCenter2D cut in plate Ellipse2D SlotOverall2D cut in plate Connected profile Connected profile profile_grid_exclude profile_grid_select RegularPolygon2D Individual native corner radii RoundedRectangle2D Plate sketch with radius and diameter circles Raised editable text Independent named copy Asymmetric chamfer Vertical edges extrude_cut extrude_intersection extrude_interval extrude_negative extrude_positive extrude_symmetric extrude_tube extrude_union extrude_xz Countersink on negative extrusion bottom Native planar face selection Face-attached through cut Hole rim Top face edges Vertical edges Copy, rotate and place a hole composition hole_counterbore hole_countersink hole_simple hole_threaded Circular frustum Named polygon Material and independent appearance Entire rectangle without a hole Only the circular disk Plate with a hole Turned cylinder Open tray composite intersect containing intersect curved intersect cut Cut 2D Face hole intersect Intersect 2D Stack two boxes moved cut nested cut Overlapping boxes round boss round through hole Chain three boxes unchanged cut Union 2D Direct consumer Plate Independent rounded contours Mirror an asymmetric body circular pattern Legacy named cut pattern linear pattern Closed contour pattern rectangular pattern Create an associative circular sketch pattern. Linear holes Mirror sketch curves with native symmetry constraints. Create an associative rectangular sketch pattern. Dimensioned constant in native pattern count and spacing Post-construction length Post-construction length Editable centered box Native mathematical dependencies Editable path width and corner radius Function-based editable plate Editable polygon width and corner radius Static assembly context Static assembly decorator Component context Component decorator Editable class-based plate Component material and appearance Three linked cubes with automatic and manual views Native Hinge Linked native Hinge Linked component copy Ordered occurrence placement Absolute box Absolute placement of a right-nested union Absolute sphere with explicit anchor align top Box with corner origin Horizontal cylinder resting on Z zero Explicit oblique sketch frame Move a box Move, cut, then move again Move a composite Boolean tool Move the result of a nested union Editable plate with movable hole Parametric bottom anchor (consumer regression) Rotate the same body using axis and angle Rotate an asymmetric body Plate sketch Nested assembly placement Attached cutter Side attachment Top attachment of an oriented cylinder Nested named components Centered on the top face on side on top Size table Configured child definition Optional native cut Editable sheet blank Contour flange Edge flange Native fold Hem Path flange Perforate Technical plate drawing Open Primary record Model and source Model Native preview unavailable for this source revision.
 Technical drawing exports SamplePlate — published drawing · PDF · JSON Design information Separate authored model explanation is not available. See the linked API documentation and expected model setup.
 Model source examples/technical_drawing/model.py
 from cbpf import ( Box, Component, DrawingDimension, DrawingNote, DrawingRevision, DrawingView, Parameter, num, ) width_mm = Parameter(&#34;width_mm&#34;, 80) with Component(&#34;SamplePlate&#34;) as model: Box(width_mm, 50, 8, name=&#34;Plate&#34;) model.with_drawing( name=&#34;SamplePlate&#34;, scale=&#34;1:1&#34;, views={ &#34;front&#34;: DrawingView(at=(65, 110)), &#34;top&#34;: DrawingView(at=(65, 165)), &#34;right&#34;: DrawingView(at=(140, 110)), &#34;iso&#34;: DrawingView(at=(220, 150), visual_style=&#34;shaded&#34;), }, notes=(DrawingNote(&#34;All dimensions in mm&#34;, (20, 25)),), revision=DrawingRevision(revision=&#34;A&#34;, hidden=True), dimensions=( DrawingDimension.faces( &#34;front&#34;, (-num(width_mm) / 2, 0, 0), (num(width_mm) / 2, 0, 0), direction=&#34;horizontal&#34;, ), ), ) Model parameters Declared parameters from the expected model IR; not measured backend values.
 Name Declared expression Unit width_mm 80 mm Expected model setup (IR) { &#34;drawings&#34;: [ { &#34;dimensions&#34;: [ { &#34;a&#34;: [ -40, 0, 0 ], &#34;b&#34;: [ 40, 0, 0 ], &#34;decimals&#34;: 2, &#34;diameter&#34;: null, &#34;direction&#34;: &#34;horizontal&#34;, &#34;edge&#34;: null, &#34;kind&#34;: &#34;faces&#34;, &#34;line_through_mm&#34;: null, &#34;offset_mm&#34;: 10, &#34;override_text&#34;: null, &#34;view&#34;: &#34;front&#34; } ], &#34;gap_mm&#34;: 20, &#34;name&#34;: &#34;SamplePlate&#34;, &#34;notes&#34;: [ { &#34;align&#34;: &#34;left&#34;, &#34;at&#34;: [ 20, 25 ], &#34;cap_mm&#34;: 3.5, &#34;content&#34;: &#34;All dimensions in mm&#34; } ], &#34;properties&#34;: {}, &#34;revision&#34;: { &#34;checker&#34;: null, &#34;date&#34;: null, &#34;description&#34;: null, &#34;designer&#34;: null, &#34;hidden&#34;: true, &#34;revision&#34;: &#34;A&#34; }, &#34;scale&#34;: &#34;1:1&#34;, &#34;sheet_name&#34;: &#34;Sheet 1&#34;, &#34;target&#34;: 0, &#34;template&#34;: &#34;iso-a4-part&#34;, &#34;title_block&#34;: {}, &#34;title_block_style&#34;: null, &#34;views&#34;: { &#34;front&#34;: { &#34;at&#34;: [ 65, 110 ], &#34;scale&#34;: null, &#34;visual_style&#34;: null }, &#34;iso&#34;: { &#34;at&#34;: [ 220, 150 ], &#34;scale&#34;: null, &#34;visual_style&#34;: &#34;shaded&#34; }, &#34;right&#34;: { &#34;at&#34;: [ 140, 110 ], &#34;scale&#34;: null, &#34;visual_style&#34;: null }, &#34;top&#34;: { &#34;at&#34;: [ 65, 165 ], &#34;scale&#34;: null, &#34;visual_style&#34;: null } } } ], &#34;objects&#34;: [ { &#34;name&#34;: &#34;SamplePlate&#34;, &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;height&#34;: 8, &#34;length&#34;: { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 80 }, &#34;name&#34;: &#34;width_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; }, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: 50 }, &#34;name&#34;: &#34;Plate&#34;, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;type&#34;: &#34;component&#34; } ], &#34;parameters&#34;: [ { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 80 }, &#34;name&#34;: &#34;width_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 Body Closed Volume (mm³) Bounds (mm) Plate true 31999.999999999996 Min: [-40,-25,-4]
-Max: [40,25,4] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 40, 25, 4 ], &#34;minimum&#34;: [ -40, -25, -4 ], &#34;name&#34;: &#34;Plate&#34;, &#34;volume_mm3&#34;: 31999.999999999996 } ], &#34;execution_id&#34;: &#34;8ff15aac-db28-40fd-8081-c9eba6c2d33a&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Saved-edit trace Qualification context step0121 · passed
-Source revision: eca2da5086faebd3f673f7f9fa9105c2e9893b32
-Related record Overview API Reference DrawingDimension DrawingDimension(view, kind, a=None, b=None, edge=None, direction=&#39;aligned&#39;, diameter=None, offset_mm=10, override_text=None, decimals=2, line_through_mm=None)
+Max: [40,25,4] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 40, 25, 4 ], &#34;minimum&#34;: [ -40, -25, -4 ], &#34;name&#34;: &#34;Plate&#34;, &#34;volume_mm3&#34;: 31999.999999999996 } ], &#34;execution_id&#34;: &#34;3d6c0678-5cfb-458e-b6b2-d73934880a17&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Saved-edit trace Qualification context step0125 · passed
+Source revision: 20b2909086ba56a103bfe82b9af16d69975cf00c
+Related record Overview API Reference DrawingDimension Describe a dimension on a drawing without changing the model.
+DrawingDimension(view, kind, a=None, b=None, edge=None, direction=&#39;aligned&#39;, diameter=None, offset_mm=10, override_text=None, decimals=2, line_through_mm=None)
 Construct an immutable drawing dimension presentation value.
-Parameters view · str Drawing view. kind · str Drawing kind. a · XYZ | None First model-space pick. b · XYZ | None Second model-space pick. edge · XYZ | None Circular model-space edge pick. direction · str Dimension orientation. diameter · bool | None Drawing diameter. offset_mm · float Drawing offset mm. override_text · str | None Drawing override text. decimals · int Drawing decimals. line_through_mm · XY | None Drawing line through mm. Full API Reference
-faces DrawingDimension.faces(view, a, b, *, direction=&#39;aligned&#39;, offset_mm=10, override_text=None, decimals=2, line_through_mm=None)
+Parameters view · str Standard drawing view: front, top, right or iso. kind · str Dimension kind: linear, faces or radial. Linear/faces require a and b; radial requires edge. a · XYZ | None First model-space XYZ pick for a linear or face dimension. b · XYZ | None Second model-space XYZ pick for a linear or face dimension. edge · XYZ | None Model-space XYZ pick on a circular edge for a radial dimension. direction · str Dimension orientation: aligned, horizontal or vertical (linear and face dimensions). diameter · bool | None For a radial dimension: request diameter (True), radius (False), or leave the native choice (None). offset_mm · float Signed distance of the dimension line from what it measures, in paper mm. Ignored when line_through_mm is supplied. override_text · str | None Optional displayed text instead of the measured number; the native measurement is still evaluated. decimals · int Number of decimal places, 0 to 6. line_through_mm · XY | None Paper XY coordinate in mm through which the dimension line or leader passes; takes precedence over offset_mm. Full API Reference
+faces Dimension the separation between two parallel planar faces.
+DrawingDimension.faces(view, a, b, *, direction=&#39;aligned&#39;, offset_mm=10, override_text=None, decimals=2, line_through_mm=None)
 Declare a native associative faces dimension from model-space picks.
-Parameters view · str Drawing view. a · XYZ First model-space pick. b · XYZ Second model-space pick. direction · str Dimension orientation. offset_mm · float Drawing offset mm. override_text · str | None Drawing override text. decimals · int Drawing decimals. line_through_mm · XY | None Drawing line through mm. Full API Reference
-linear DrawingDimension.linear(view, a, b, *, direction=&#39;aligned&#39;, offset_mm=10, override_text=None, decimals=2, line_through_mm=None)
+Parameters view · str Standard drawing view: front, top, right or iso. a · XYZ Model-space XYZ point on the first planar face. b · XYZ Model-space XYZ point on the second parallel planar face. direction · str Dimension orientation: aligned, horizontal or vertical. offset_mm · float Signed distance of the dimension line from what it measures, in paper mm. Ignored when line_through_mm is supplied. override_text · str | None Optional displayed text instead of the measured number; the native measurement is still evaluated. decimals · int Number of decimal places, 0 to 6. line_through_mm · XY | None Paper XY coordinate in mm through which the dimension line or leader passes; takes precedence over offset_mm. Full API Reference
+linear Dimension the distance between two model points.
+DrawingDimension.linear(view, a, b, *, direction=&#39;aligned&#39;, offset_mm=10, override_text=None, decimals=2, line_through_mm=None)
 Declare a native associative linear dimension from model-space picks.
-Parameters view · str Drawing view. a · XYZ First model-space pick. b · XYZ Second model-space pick. direction · str Dimension orientation. offset_mm · float Drawing offset mm. override_text · str | None Drawing override text. decimals · int Drawing decimals. line_through_mm · XY | None Drawing line through mm. Full API Reference
-DrawingNote DrawingNote(content, at, cap_mm=3.5, align=&#39;left&#39;)
+Parameters view · str Standard drawing view: front, top, right or iso. a · XYZ First model-space XYZ point. b · XYZ Second model-space XYZ point. direction · str Dimension orientation: aligned, horizontal or vertical. offset_mm · float Signed distance of the dimension line from what it measures, in paper mm. Ignored when line_through_mm is supplied. override_text · str | None Optional displayed text instead of the measured number; the native measurement is still evaluated. decimals · int Number of decimal places, 0 to 6. line_through_mm · XY | None Paper XY coordinate in mm through which the dimension line or leader passes; takes precedence over offset_mm. Full API Reference
+DrawingNote Place text on a drawing sheet.
+DrawingNote(content, at, cap_mm=3.5, align=&#39;left&#39;)
 Construct an immutable drawing note presentation value.
-Parameters content · str Drawing content. at · XY Paper coordinate in millimeters. cap_mm · float Drawing cap mm. align · str Drawing align. Full API Reference
-radial DrawingDimension.radial(view, edge, *, diameter=None, offset_mm=10, override_text=None, decimals=2, line_through_mm=None)
+Parameters content · str Text to display on the sheet. at · XY Note position as paper XY coordinates in mm. cap_mm · float Height of capital letters on paper in mm, from 0.5 to 100. align · str Text alignment relative to at: left, centre or right. Full API Reference
+radial Add a radius or diameter dimension to a circular edge.
+DrawingDimension.radial(view, edge, *, diameter=None, offset_mm=10, override_text=None, decimals=2, line_through_mm=None)
 Declare a native associative radial dimension from model-space picks.
-Parameters view · str Drawing view. edge · XYZ Circular model-space edge pick. diameter · bool | None Drawing diameter. offset_mm · float Drawing offset mm. override_text · str | None Drawing override text. decimals · int Drawing decimals. line_through_mm · XY | None Drawing line through mm. Full API Reference
-DrawingRevision DrawingRevision(revision=None, description=None, designer=None, checker=None, date=None, hidden=False)
+Parameters view · str Standard drawing view: front, top, right or iso. edge · XYZ Model-space XYZ point on a circular edge seen face-on in the selected view. diameter · bool | None For a radial dimension: request diameter (True), radius (False), or leave the native choice (None). offset_mm · float Signed distance of the dimension line from what it measures, in paper mm. Ignored when line_through_mm is supplied. override_text · str | None Optional displayed text instead of the measured number; the native measurement is still evaluated. decimals · int Number of decimal places, 0 to 6. line_through_mm · XY | None Paper XY coordinate in mm through which the dimension line or leader passes; takes precedence over offset_mm. Full API Reference
+DrawingRevision Describe a revision row for a drawing.
+DrawingRevision(revision=None, description=None, designer=None, checker=None, date=None, hidden=False)
 Construct an immutable drawing revision presentation value.
-Parameters revision · str | None Drawing revision. description · str | None Drawing description. designer · str | None Drawing designer. checker · str | None Drawing checker. date · str | None Drawing date. hidden · bool Drawing hidden. Full API Reference
-DrawingView DrawingView(at=None, scale=None, visual_style=None, tangent_edges=None)
+Parameters revision · str | None Revision identifier, for example A. description · str | None Revision description. designer · str | None Designer name. checker · str | None Checker name. date · str | None Revision date text. hidden · bool Hide this revision row on the sheet when True. Full API Reference
+DrawingView Set the position, scale and appearance of a drawing view.
+DrawingView(at=None, scale=None, visual_style=None, tangent_edges=None)
 Construct an immutable drawing view presentation value.
-Parameters at · XY | None Paper coordinate in millimeters. scale · str | None Paper to model scale. visual_style · str | None Drawing visual style. tangent_edges · bool | None Show or hide tangent edges for this view; None preserves inherited settings. Full API Reference
-with_drawing component.with_drawing(target=None, *, name=None, template=&#39;iso-a4-part&#39;, sheet_name=&#39;Sheet 1&#39;, scale=None, gap_mm=20, views=None, properties=None, title_block=None, title_block_style=None, revision=None, notes=None, dimensions=None, tangent_edges=None)
+Parameters at · XY | None View position as paper XY coordinates in mm; None leaves automatic placement. scale · str | None Paper-to-model scale, for example 1:1; None inherits the drawing setting. visual_style · str | None Use shaded for an explicit shaded view; None retains the inherited style. tangent_edges · bool | None Show or hide tangent edges for this view; None preserves inherited settings. Full API Reference
+with_drawing Declare a technical drawing of a completed component or selected occurrence.
+component.with_drawing(target=None, *, name=None, template=&#39;iso-a4-part&#39;, sheet_name=&#39;Sheet 1&#39;, scale=None, gap_mm=20, views=None, properties=None, title_block=None, title_block_style=None, revision=None, notes=None, dimensions=None, tangent_edges=None)
 Declare a drawing on a completed final occurrence. Execute geometry first, then explicitly create the sheet using Forge.create_drawings(model).
-Parameters target · Component | Occurrence | None Exact final root occurrence. name · str | None Drawing name. template · str Drawing template. sheet_name · str Drawing sheet name. scale · str | None Paper to model scale. gap_mm · float Drawing gap mm. views · dict[str, DrawingView] | None Drawing views. properties · dict[str, str] | None Drawing properties. title_block · dict[str, str | None] | None Drawing title block. title_block_style · str | None Drawing title block style. revision · DrawingRevision | None Drawing revision. notes · Iterable[DrawingNote] | None Drawing notes. dimensions · Iterable[DrawingDimension] | None Drawing dimensions. tangent_edges · bool | None Show or hide tangent edges for the drawing; None preserves the template setting. Full API Reference
+Parameters target · Component | Occurrence | None Exact final root occurrence; omit for a standalone component. name · str | None Drawing name, used to identify the drawing and derive its artifact filename. template · str Native sheet template identifier. sheet_name · str Name of the drawing sheet. scale · str | None Default paper-to-model scale, for example 1:1. gap_mm · float Gap for automatic view placement, in paper mm (0 to 1000). views · dict[str, DrawingView] | None Standard view names mapped to DrawingView settings. properties · dict[str, str] | None Drawing properties, such as project, part_number, revision or author. title_block · dict[str, str | None] | None Title block cells mapped to text or None. title_block_style · str | None Native title block style: built-in, compact or None for the template setting. revision · DrawingRevision | None Optional DrawingRevision value. notes · Iterable[DrawingNote] | None DrawingNote values to place on the sheet. dimensions · Iterable[DrawingDimension] | None DrawingDimension values identifying native model measurements. tangent_edges · bool | None Show or hide tangent edges for the drawing; None preserves the template setting. Full API Reference
 Verification items Only exact shared published artifact links connect an example to an observed test case. API references alone do not prove verification.
 VER-DRAWING-SC-SAVED-DIMENSION Create a dimension of a public editable plate and reopen the saved document.
 Acceptance criteria The same dimension follows native width edits from 80 to 60 to 80 mm. Linked specifications and requirements BKS-SC-DRAWING-DIMENSIONS — Create native standard views and associative dimensions. Save and reopen native drawings; export PDF and PNG in the same active native session.
@@ -173,6 +181,8 @@ Full specification" /><link rel="canonical" href="https://brainboxemb.github.io/
           
             
               Cylinder Z
+            
+          
             
           
             
@@ -594,6 +604,8 @@ Full specification" /><link rel="canonical" href="https://brainboxemb.github.io/
             
           
             
+          
+            
               SlotOverall2D cut in plate
             
           
@@ -775,6 +787,8 @@ Full specification" /><link rel="canonical" href="https://brainboxemb.github.io/
           
             
               Vertical edges
+            
+          
             
           
             
@@ -1234,6 +1248,8 @@ Full specification" /><link rel="canonical" href="https://brainboxemb.github.io/
             
           
             
+          
+            
               Face hole
             
           
@@ -1491,6 +1507,8 @@ Full specification" /><link rel="canonical" href="https://brainboxemb.github.io/
           
             
               Independent rounded contours
+            
+          
             
           
             
@@ -1898,6 +1916,8 @@ Full specification" /><link rel="canonical" href="https://brainboxemb.github.io/
             
           
             
+          
+            
               Post-construction length
             
           
@@ -2161,6 +2181,10 @@ Full specification" /><link rel="canonical" href="https://brainboxemb.github.io/
           
             
           
+            
+          
+            
+              Three linked cubes with automatic and manual views
             
           
             
@@ -2449,6 +2473,8 @@ Full specification" /><link rel="canonical" href="https://brainboxemb.github.io/
           
             
               Explicit oblique sketch frame
+            
+          
             
           
             
@@ -2882,6 +2908,8 @@ Full specification" /><link rel="canonical" href="https://brainboxemb.github.io/
             
           
             
+          
+            
               Nested named components
             
           
@@ -2890,7 +2918,7 @@ Full specification" /><link rel="canonical" href="https://brainboxemb.github.io/
             
           
             
-              on center
+              Centered on the top face
             
           
             
@@ -3204,6 +3232,8 @@ Full specification" /><link rel="canonical" href="https://brainboxemb.github.io/
             
           
             
+          
+            
               Optional native cut
             
           
@@ -3326,6 +3356,8 @@ Full specification" /><link rel="canonical" href="https://brainboxemb.github.io/
         
       
         
+          
+            
           
             
           
@@ -3916,6 +3948,8 @@ Full specification" /><link rel="canonical" href="https://brainboxemb.github.io/
             
           
             
+          
+            
               Technical plate drawing
             
           
@@ -4021,6 +4055,8 @@ Full specification" /><link rel="canonical" href="https://brainboxemb.github.io/
   
     
   
+    
+  
   
     
     
@@ -4184,30 +4220,48 @@ Full specification" /><link rel="canonical" href="https://brainboxemb.github.io/
     
       
         
-      
-    
-      
+          
         
       
     
       
         
-      
-    
-      
+          
         
       
     
       
         
-      
-    
-      
+          
         
       
     
       
         
+          
+        
+      
+    
+      
+        
+          
+        
+      
+    
+      
+        
+          
+        
+      
+    
+      
+        
+          
+        
+      
+    
+      
+    
       
     
       
@@ -4236,6 +4290,10 @@ Full specification" /><link rel="canonical" href="https://brainboxemb.github.io/
     
       
         
+          
+        
+      
+    
       
     
       
@@ -4605,7 +4663,7 @@ model.with_drawing(
       &#34;volume_mm3&#34;: 31999.999999999996
     }
   ],
-  &#34;execution_id&#34;: &#34;8ff15aac-db28-40fd-8081-c9eba6c2d33a&#34;,
+  &#34;execution_id&#34;: &#34;3d6c0678-5cfb-458e-b6b2-d73934880a17&#34;,
   &#34;result&#34;: &#34;passed&#34;
 }
     
@@ -4615,8 +4673,8 @@ model.with_drawing(
     Execution evidenceGeometry verificationIRNative modelNative session traceSaved-edit trace
   
   Qualification context
-  step0121 · passed
-  Source revision: eca2da5086faebd3f673f7f9fa9105c2e9893b32
+  step0125 · passed
+  Source revision: 20b2909086ba56a103bfe82b9af16d69975cf00c
   
 
 
@@ -4641,12 +4699,12 @@ model.with_drawing(
     
     
     DrawingDimension
-      
+      Describe a dimension on a drawing without changing the model.
       DrawingDimension(view, kind, a=None, b=None, edge=None, direction=&#39;aligned&#39;, diameter=None, offset_mm=10, override_text=None, decimals=2, line_through_mm=None)
       Construct an immutable drawing dimension presentation value.
       
         Parameters
-        view · strDrawing view.kind · strDrawing kind.a · XYZ | NoneFirst model-space pick.b · XYZ | NoneSecond model-space pick.edge · XYZ | NoneCircular model-space edge pick.direction · strDimension orientation.diameter · bool | NoneDrawing diameter.offset_mm · floatDrawing offset mm.override_text · str | NoneDrawing override text.decimals · intDrawing decimals.line_through_mm · XY | NoneDrawing line through mm.
+        view · strStandard drawing view: front, top, right or iso.kind · strDimension kind: linear, faces or radial. Linear/faces require a and b; radial requires edge.a · XYZ | NoneFirst model-space XYZ pick for a linear or face dimension.b · XYZ | NoneSecond model-space XYZ pick for a linear or face dimension.edge · XYZ | NoneModel-space XYZ pick on a circular edge for a radial dimension.direction · strDimension orientation: aligned, horizontal or vertical (linear and face dimensions).diameter · bool | NoneFor a radial dimension: request diameter (True), radius (False), or leave the native choice (None).offset_mm · floatSigned distance of the dimension line from what it measures, in paper mm. Ignored when line_through_mm is supplied.override_text · str | NoneOptional displayed text instead of the measured number; the native measurement is still evaluated.decimals · intNumber of decimal places, 0 to 6.line_through_mm · XY | NonePaper XY coordinate in mm through which the dimension line or leader passes; takes precedence over offset_mm.
       
       Full API Reference
     
@@ -4656,12 +4714,12 @@ model.with_drawing(
     
     
     faces
-      
+      Dimension the separation between two parallel planar faces.
       DrawingDimension.faces(view, a, b, *, direction=&#39;aligned&#39;, offset_mm=10, override_text=None, decimals=2, line_through_mm=None)
       Declare a native associative faces dimension from model-space picks.
       
         Parameters
-        view · strDrawing view.a · XYZFirst model-space pick.b · XYZSecond model-space pick.direction · strDimension orientation.offset_mm · floatDrawing offset mm.override_text · str | NoneDrawing override text.decimals · intDrawing decimals.line_through_mm · XY | NoneDrawing line through mm.
+        view · strStandard drawing view: front, top, right or iso.a · XYZModel-space XYZ point on the first planar face.b · XYZModel-space XYZ point on the second parallel planar face.direction · strDimension orientation: aligned, horizontal or vertical.offset_mm · floatSigned distance of the dimension line from what it measures, in paper mm. Ignored when line_through_mm is supplied.override_text · str | NoneOptional displayed text instead of the measured number; the native measurement is still evaluated.decimals · intNumber of decimal places, 0 to 6.line_through_mm · XY | NonePaper XY coordinate in mm through which the dimension line or leader passes; takes precedence over offset_mm.
       
       Full API Reference
     
@@ -4671,12 +4729,12 @@ model.with_drawing(
     
     
     linear
-      
+      Dimension the distance between two model points.
       DrawingDimension.linear(view, a, b, *, direction=&#39;aligned&#39;, offset_mm=10, override_text=None, decimals=2, line_through_mm=None)
       Declare a native associative linear dimension from model-space picks.
       
         Parameters
-        view · strDrawing view.a · XYZFirst model-space pick.b · XYZSecond model-space pick.direction · strDimension orientation.offset_mm · floatDrawing offset mm.override_text · str | NoneDrawing override text.decimals · intDrawing decimals.line_through_mm · XY | NoneDrawing line through mm.
+        view · strStandard drawing view: front, top, right or iso.a · XYZFirst model-space XYZ point.b · XYZSecond model-space XYZ point.direction · strDimension orientation: aligned, horizontal or vertical.offset_mm · floatSigned distance of the dimension line from what it measures, in paper mm. Ignored when line_through_mm is supplied.override_text · str | NoneOptional displayed text instead of the measured number; the native measurement is still evaluated.decimals · intNumber of decimal places, 0 to 6.line_through_mm · XY | NonePaper XY coordinate in mm through which the dimension line or leader passes; takes precedence over offset_mm.
       
       Full API Reference
     
@@ -4686,12 +4744,12 @@ model.with_drawing(
     
     
     DrawingNote
-      
+      Place text on a drawing sheet.
       DrawingNote(content, at, cap_mm=3.5, align=&#39;left&#39;)
       Construct an immutable drawing note presentation value.
       
         Parameters
-        content · strDrawing content.at · XYPaper coordinate in millimeters.cap_mm · floatDrawing cap mm.align · strDrawing align.
+        content · strText to display on the sheet.at · XYNote position as paper XY coordinates in mm.cap_mm · floatHeight of capital letters on paper in mm, from 0.5 to 100.align · strText alignment relative to at: left, centre or right.
       
       Full API Reference
     
@@ -4701,12 +4759,12 @@ model.with_drawing(
     
     
     radial
-      
+      Add a radius or diameter dimension to a circular edge.
       DrawingDimension.radial(view, edge, *, diameter=None, offset_mm=10, override_text=None, decimals=2, line_through_mm=None)
       Declare a native associative radial dimension from model-space picks.
       
         Parameters
-        view · strDrawing view.edge · XYZCircular model-space edge pick.diameter · bool | NoneDrawing diameter.offset_mm · floatDrawing offset mm.override_text · str | NoneDrawing override text.decimals · intDrawing decimals.line_through_mm · XY | NoneDrawing line through mm.
+        view · strStandard drawing view: front, top, right or iso.edge · XYZModel-space XYZ point on a circular edge seen face-on in the selected view.diameter · bool | NoneFor a radial dimension: request diameter (True), radius (False), or leave the native choice (None).offset_mm · floatSigned distance of the dimension line from what it measures, in paper mm. Ignored when line_through_mm is supplied.override_text · str | NoneOptional displayed text instead of the measured number; the native measurement is still evaluated.decimals · intNumber of decimal places, 0 to 6.line_through_mm · XY | NonePaper XY coordinate in mm through which the dimension line or leader passes; takes precedence over offset_mm.
       
       Full API Reference
     
@@ -4716,12 +4774,12 @@ model.with_drawing(
     
     
     DrawingRevision
-      
+      Describe a revision row for a drawing.
       DrawingRevision(revision=None, description=None, designer=None, checker=None, date=None, hidden=False)
       Construct an immutable drawing revision presentation value.
       
         Parameters
-        revision · str | NoneDrawing revision.description · str | NoneDrawing description.designer · str | NoneDrawing designer.checker · str | NoneDrawing checker.date · str | NoneDrawing date.hidden · boolDrawing hidden.
+        revision · str | NoneRevision identifier, for example A.description · str | NoneRevision description.designer · str | NoneDesigner name.checker · str | NoneChecker name.date · str | NoneRevision date text.hidden · boolHide this revision row on the sheet when True.
       
       Full API Reference
     
@@ -4731,12 +4789,12 @@ model.with_drawing(
     
     
     DrawingView
-      
+      Set the position, scale and appearance of a drawing view.
       DrawingView(at=None, scale=None, visual_style=None, tangent_edges=None)
       Construct an immutable drawing view presentation value.
       
         Parameters
-        at · XY | NonePaper coordinate in millimeters.scale · str | NonePaper to model scale.visual_style · str | NoneDrawing visual style.tangent_edges · bool | NoneShow or hide tangent edges for this view; None preserves inherited settings.
+        at · XY | NoneView position as paper XY coordinates in mm; None leaves automatic placement.scale · str | NonePaper-to-model scale, for example 1:1; None inherits the drawing setting.visual_style · str | NoneUse shaded for an explicit shaded view; None retains the inherited style.tangent_edges · bool | NoneShow or hide tangent edges for this view; None preserves inherited settings.
       
       Full API Reference
     
@@ -4746,12 +4804,12 @@ model.with_drawing(
     
     
     with_drawing
-      
+      Declare a technical drawing of a completed component or selected occurrence.
       component.with_drawing(target=None, *, name=None, template=&#39;iso-a4-part&#39;, sheet_name=&#39;Sheet 1&#39;, scale=None, gap_mm=20, views=None, properties=None, title_block=None, title_block_style=None, revision=None, notes=None, dimensions=None, tangent_edges=None)
       Declare a drawing on a completed final occurrence. Execute geometry first, then explicitly create the sheet using Forge.create_drawings(model).
       
         Parameters
-        target · Component | Occurrence | NoneExact final root occurrence.name · str | NoneDrawing name.template · strDrawing template.sheet_name · strDrawing sheet name.scale · str | NonePaper to model scale.gap_mm · floatDrawing gap mm.views · dict[str, DrawingView] | NoneDrawing views.properties · dict[str, str] | NoneDrawing properties.title_block · dict[str, str | None] | NoneDrawing title block.title_block_style · str | NoneDrawing title block style.revision · DrawingRevision | NoneDrawing revision.notes · Iterable[DrawingNote] | NoneDrawing notes.dimensions · Iterable[DrawingDimension] | NoneDrawing dimensions.tangent_edges · bool | NoneShow or hide tangent edges for the drawing; None preserves the template setting.
+        target · Component | Occurrence | NoneExact final root occurrence; omit for a standalone component.name · str | NoneDrawing name, used to identify the drawing and derive its artifact filename.template · strNative sheet template identifier.sheet_name · strName of the drawing sheet.scale · str | NoneDefault paper-to-model scale, for example 1:1.gap_mm · floatGap for automatic view placement, in paper mm (0 to 1000).views · dict[str, DrawingView] | NoneStandard view names mapped to DrawingView settings.properties · dict[str, str] | NoneDrawing properties, such as project, part_number, revision or author.title_block · dict[str, str | None] | NoneTitle block cells mapped to text or None.title_block_style · str | NoneNative title block style: built-in, compact or None for the template setting.revision · DrawingRevision | NoneOptional DrawingRevision value.notes · Iterable[DrawingNote] | NoneDrawingNote values to place on the sheet.dimensions · Iterable[DrawingDimension] | NoneDrawingDimension values identifying native model measurements.tangent_edges · bool | NoneShow or hide tangent edges for the drawing; None preserves the template setting.
       
       Full API Reference
     
@@ -4918,6 +4976,8 @@ model.with_drawing(
             
               
             
+              
+            
             
             
               
@@ -4960,6 +5020,10 @@ model.with_drawing(
                   SPEC-DRAWING-ASSOCIATIVE — Standard drawing views, notes, metadata and dimensions are native sheet records. Saved geometry edits update native dimensions without reexecuting Python model source.
                   
                 
+              
+                
+              
+            
               
                 
               
@@ -5398,6 +5462,8 @@ model.with_drawing(
     
       
     
+      
+    
     
       
         
@@ -5447,6 +5513,10 @@ model.with_drawing(
             Full specification
           
         
+      
+        
+      
+    
       
         
       
@@ -5733,38 +5803,46 @@ model.with_drawing(
 
 	<meta itemprop="name" content="Technical plate drawing">
 	<meta itemprop="description" content="Workspace index · Open normal example page
-Example Cone Mixed diameter and radius frustum Arbitrary direction Diagonal cylinder Negative direction Cylinder by radius Scaled vector Cylinder X Cylinder Y Cylinder Z Moved sphere Simple box Sphere Sphere by diameter TaperedBox example Torus OvalTube example RectTube example Tube example SlotArcCenter2D cut in plate SlotArcThreePoint2D cut in plate SlotCenterPoint2D cut in plate SlotCenterToCenter2D cut in plate Ellipse2D SlotOverall2D cut in plate Connected profile Connected profile profile_grid_exclude profile_grid_select RegularPolygon2D Individual native corner radii RoundedRectangle2D Plate sketch with radius and diameter circles Raised editable text Independent named copy Asymmetric chamfer Vertical edges extrude_cut extrude_intersection extrude_interval extrude_negative extrude_positive extrude_symmetric extrude_tube extrude_union extrude_xz Countersink on negative extrusion bottom Native planar face selection Face-attached through cut Hole rim Top face edges Vertical edges Copy, rotate and place a hole composition hole_counterbore hole_countersink hole_simple hole_threaded Circular frustum Named polygon Material and independent appearance Entire rectangle without a hole Only the circular disk Plate with a hole Turned cylinder Open tray composite intersect containing intersect curved intersect cut Cut 2D Face hole intersect Intersect 2D Stack two boxes moved cut nested cut Overlapping boxes round boss round through hole Chain three boxes unchanged cut Union 2D Direct consumer Plate Independent rounded contours Mirror an asymmetric body circular pattern Legacy named cut pattern linear pattern Closed contour pattern rectangular pattern Create an associative circular sketch pattern. Linear holes Mirror sketch curves with native symmetry constraints. Create an associative rectangular sketch pattern. Dimensioned constant in native pattern count and spacing Post-construction length Post-construction length Editable centered box Native mathematical dependencies Editable path width and corner radius Function-based editable plate Editable polygon width and corner radius Static assembly context Static assembly decorator Component context Component decorator Editable class-based plate Component material and appearance Native Hinge Linked native Hinge Linked component copy Ordered occurrence placement Absolute box Absolute placement of a right-nested union Absolute sphere with explicit anchor align top Box with corner origin Horizontal cylinder resting on Z zero Explicit oblique sketch frame Move a box Move, cut, then move again Move a composite Boolean tool Move the result of a nested union Editable plate with movable hole Parametric bottom anchor (consumer regression) Rotate the same body using axis and angle Rotate an asymmetric body Plate sketch Nested assembly placement Attached cutter Side attachment Top attachment of an oriented cylinder Nested named components on center on side on top Size table Configured child definition Optional native cut Editable sheet blank Contour flange Edge flange Native fold Hem Path flange Perforate Technical plate drawing Open Primary record Model and source Model Native preview unavailable for this source revision.
+Example Cone Mixed diameter and radius frustum Arbitrary direction Diagonal cylinder Negative direction Cylinder by radius Scaled vector Cylinder X Cylinder Y Cylinder Z Moved sphere Simple box Sphere Sphere by diameter TaperedBox example Torus OvalTube example RectTube example Tube example SlotArcCenter2D cut in plate SlotArcThreePoint2D cut in plate SlotCenterPoint2D cut in plate SlotCenterToCenter2D cut in plate Ellipse2D SlotOverall2D cut in plate Connected profile Connected profile profile_grid_exclude profile_grid_select RegularPolygon2D Individual native corner radii RoundedRectangle2D Plate sketch with radius and diameter circles Raised editable text Independent named copy Asymmetric chamfer Vertical edges extrude_cut extrude_intersection extrude_interval extrude_negative extrude_positive extrude_symmetric extrude_tube extrude_union extrude_xz Countersink on negative extrusion bottom Native planar face selection Face-attached through cut Hole rim Top face edges Vertical edges Copy, rotate and place a hole composition hole_counterbore hole_countersink hole_simple hole_threaded Circular frustum Named polygon Material and independent appearance Entire rectangle without a hole Only the circular disk Plate with a hole Turned cylinder Open tray composite intersect containing intersect curved intersect cut Cut 2D Face hole intersect Intersect 2D Stack two boxes moved cut nested cut Overlapping boxes round boss round through hole Chain three boxes unchanged cut Union 2D Direct consumer Plate Independent rounded contours Mirror an asymmetric body circular pattern Legacy named cut pattern linear pattern Closed contour pattern rectangular pattern Create an associative circular sketch pattern. Linear holes Mirror sketch curves with native symmetry constraints. Create an associative rectangular sketch pattern. Dimensioned constant in native pattern count and spacing Post-construction length Post-construction length Editable centered box Native mathematical dependencies Editable path width and corner radius Function-based editable plate Editable polygon width and corner radius Static assembly context Static assembly decorator Component context Component decorator Editable class-based plate Component material and appearance Three linked cubes with automatic and manual views Native Hinge Linked native Hinge Linked component copy Ordered occurrence placement Absolute box Absolute placement of a right-nested union Absolute sphere with explicit anchor align top Box with corner origin Horizontal cylinder resting on Z zero Explicit oblique sketch frame Move a box Move, cut, then move again Move a composite Boolean tool Move the result of a nested union Editable plate with movable hole Parametric bottom anchor (consumer regression) Rotate the same body using axis and angle Rotate an asymmetric body Plate sketch Nested assembly placement Attached cutter Side attachment Top attachment of an oriented cylinder Nested named components Centered on the top face on side on top Size table Configured child definition Optional native cut Editable sheet blank Contour flange Edge flange Native fold Hem Path flange Perforate Technical plate drawing Open Primary record Model and source Model Native preview unavailable for this source revision.
 Technical drawing exports SamplePlate — published drawing · PDF · JSON Design information Separate authored model explanation is not available. See the linked API documentation and expected model setup.
 Model source examples/technical_drawing/model.py
 from cbpf import ( Box, Component, DrawingDimension, DrawingNote, DrawingRevision, DrawingView, Parameter, num, ) width_mm = Parameter(&#34;width_mm&#34;, 80) with Component(&#34;SamplePlate&#34;) as model: Box(width_mm, 50, 8, name=&#34;Plate&#34;) model.with_drawing( name=&#34;SamplePlate&#34;, scale=&#34;1:1&#34;, views={ &#34;front&#34;: DrawingView(at=(65, 110)), &#34;top&#34;: DrawingView(at=(65, 165)), &#34;right&#34;: DrawingView(at=(140, 110)), &#34;iso&#34;: DrawingView(at=(220, 150), visual_style=&#34;shaded&#34;), }, notes=(DrawingNote(&#34;All dimensions in mm&#34;, (20, 25)),), revision=DrawingRevision(revision=&#34;A&#34;, hidden=True), dimensions=( DrawingDimension.faces( &#34;front&#34;, (-num(width_mm) / 2, 0, 0), (num(width_mm) / 2, 0, 0), direction=&#34;horizontal&#34;, ), ), ) Model parameters Declared parameters from the expected model IR; not measured backend values.
 Name Declared expression Unit width_mm 80 mm Expected model setup (IR) { &#34;drawings&#34;: [ { &#34;dimensions&#34;: [ { &#34;a&#34;: [ -40, 0, 0 ], &#34;b&#34;: [ 40, 0, 0 ], &#34;decimals&#34;: 2, &#34;diameter&#34;: null, &#34;direction&#34;: &#34;horizontal&#34;, &#34;edge&#34;: null, &#34;kind&#34;: &#34;faces&#34;, &#34;line_through_mm&#34;: null, &#34;offset_mm&#34;: 10, &#34;override_text&#34;: null, &#34;view&#34;: &#34;front&#34; } ], &#34;gap_mm&#34;: 20, &#34;name&#34;: &#34;SamplePlate&#34;, &#34;notes&#34;: [ { &#34;align&#34;: &#34;left&#34;, &#34;at&#34;: [ 20, 25 ], &#34;cap_mm&#34;: 3.5, &#34;content&#34;: &#34;All dimensions in mm&#34; } ], &#34;properties&#34;: {}, &#34;revision&#34;: { &#34;checker&#34;: null, &#34;date&#34;: null, &#34;description&#34;: null, &#34;designer&#34;: null, &#34;hidden&#34;: true, &#34;revision&#34;: &#34;A&#34; }, &#34;scale&#34;: &#34;1:1&#34;, &#34;sheet_name&#34;: &#34;Sheet 1&#34;, &#34;target&#34;: 0, &#34;template&#34;: &#34;iso-a4-part&#34;, &#34;title_block&#34;: {}, &#34;title_block_style&#34;: null, &#34;views&#34;: { &#34;front&#34;: { &#34;at&#34;: [ 65, 110 ], &#34;scale&#34;: null, &#34;visual_style&#34;: null }, &#34;iso&#34;: { &#34;at&#34;: [ 220, 150 ], &#34;scale&#34;: null, &#34;visual_style&#34;: &#34;shaded&#34; }, &#34;right&#34;: { &#34;at&#34;: [ 140, 110 ], &#34;scale&#34;: null, &#34;visual_style&#34;: null }, &#34;top&#34;: { &#34;at&#34;: [ 65, 165 ], &#34;scale&#34;: null, &#34;visual_style&#34;: null } } } ], &#34;objects&#34;: [ { &#34;name&#34;: &#34;SamplePlate&#34;, &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;height&#34;: 8, &#34;length&#34;: { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 80 }, &#34;name&#34;: &#34;width_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; }, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: 50 }, &#34;name&#34;: &#34;Plate&#34;, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;type&#34;: &#34;component&#34; } ], &#34;parameters&#34;: [ { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 80 }, &#34;name&#34;: &#34;width_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 Body Closed Volume (mm³) Bounds (mm) Plate true 31999.999999999996 Min: [-40,-25,-4]
-Max: [40,25,4] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 40, 25, 4 ], &#34;minimum&#34;: [ -40, -25, -4 ], &#34;name&#34;: &#34;Plate&#34;, &#34;volume_mm3&#34;: 31999.999999999996 } ], &#34;execution_id&#34;: &#34;8ff15aac-db28-40fd-8081-c9eba6c2d33a&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Saved-edit trace Qualification context step0121 · passed
-Source revision: eca2da5086faebd3f673f7f9fa9105c2e9893b32
-Related record Overview API Reference DrawingDimension DrawingDimension(view, kind, a=None, b=None, edge=None, direction=&#39;aligned&#39;, diameter=None, offset_mm=10, override_text=None, decimals=2, line_through_mm=None)
+Max: [40,25,4] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 40, 25, 4 ], &#34;minimum&#34;: [ -40, -25, -4 ], &#34;name&#34;: &#34;Plate&#34;, &#34;volume_mm3&#34;: 31999.999999999996 } ], &#34;execution_id&#34;: &#34;3d6c0678-5cfb-458e-b6b2-d73934880a17&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Saved-edit trace Qualification context step0125 · passed
+Source revision: 20b2909086ba56a103bfe82b9af16d69975cf00c
+Related record Overview API Reference DrawingDimension Describe a dimension on a drawing without changing the model.
+DrawingDimension(view, kind, a=None, b=None, edge=None, direction=&#39;aligned&#39;, diameter=None, offset_mm=10, override_text=None, decimals=2, line_through_mm=None)
 Construct an immutable drawing dimension presentation value.
-Parameters view · str Drawing view. kind · str Drawing kind. a · XYZ | None First model-space pick. b · XYZ | None Second model-space pick. edge · XYZ | None Circular model-space edge pick. direction · str Dimension orientation. diameter · bool | None Drawing diameter. offset_mm · float Drawing offset mm. override_text · str | None Drawing override text. decimals · int Drawing decimals. line_through_mm · XY | None Drawing line through mm. Full API Reference
-faces DrawingDimension.faces(view, a, b, *, direction=&#39;aligned&#39;, offset_mm=10, override_text=None, decimals=2, line_through_mm=None)
+Parameters view · str Standard drawing view: front, top, right or iso. kind · str Dimension kind: linear, faces or radial. Linear/faces require a and b; radial requires edge. a · XYZ | None First model-space XYZ pick for a linear or face dimension. b · XYZ | None Second model-space XYZ pick for a linear or face dimension. edge · XYZ | None Model-space XYZ pick on a circular edge for a radial dimension. direction · str Dimension orientation: aligned, horizontal or vertical (linear and face dimensions). diameter · bool | None For a radial dimension: request diameter (True), radius (False), or leave the native choice (None). offset_mm · float Signed distance of the dimension line from what it measures, in paper mm. Ignored when line_through_mm is supplied. override_text · str | None Optional displayed text instead of the measured number; the native measurement is still evaluated. decimals · int Number of decimal places, 0 to 6. line_through_mm · XY | None Paper XY coordinate in mm through which the dimension line or leader passes; takes precedence over offset_mm. Full API Reference
+faces Dimension the separation between two parallel planar faces.
+DrawingDimension.faces(view, a, b, *, direction=&#39;aligned&#39;, offset_mm=10, override_text=None, decimals=2, line_through_mm=None)
 Declare a native associative faces dimension from model-space picks.
-Parameters view · str Drawing view. a · XYZ First model-space pick. b · XYZ Second model-space pick. direction · str Dimension orientation. offset_mm · float Drawing offset mm. override_text · str | None Drawing override text. decimals · int Drawing decimals. line_through_mm · XY | None Drawing line through mm. Full API Reference
-linear DrawingDimension.linear(view, a, b, *, direction=&#39;aligned&#39;, offset_mm=10, override_text=None, decimals=2, line_through_mm=None)
+Parameters view · str Standard drawing view: front, top, right or iso. a · XYZ Model-space XYZ point on the first planar face. b · XYZ Model-space XYZ point on the second parallel planar face. direction · str Dimension orientation: aligned, horizontal or vertical. offset_mm · float Signed distance of the dimension line from what it measures, in paper mm. Ignored when line_through_mm is supplied. override_text · str | None Optional displayed text instead of the measured number; the native measurement is still evaluated. decimals · int Number of decimal places, 0 to 6. line_through_mm · XY | None Paper XY coordinate in mm through which the dimension line or leader passes; takes precedence over offset_mm. Full API Reference
+linear Dimension the distance between two model points.
+DrawingDimension.linear(view, a, b, *, direction=&#39;aligned&#39;, offset_mm=10, override_text=None, decimals=2, line_through_mm=None)
 Declare a native associative linear dimension from model-space picks.
-Parameters view · str Drawing view. a · XYZ First model-space pick. b · XYZ Second model-space pick. direction · str Dimension orientation. offset_mm · float Drawing offset mm. override_text · str | None Drawing override text. decimals · int Drawing decimals. line_through_mm · XY | None Drawing line through mm. Full API Reference
-DrawingNote DrawingNote(content, at, cap_mm=3.5, align=&#39;left&#39;)
+Parameters view · str Standard drawing view: front, top, right or iso. a · XYZ First model-space XYZ point. b · XYZ Second model-space XYZ point. direction · str Dimension orientation: aligned, horizontal or vertical. offset_mm · float Signed distance of the dimension line from what it measures, in paper mm. Ignored when line_through_mm is supplied. override_text · str | None Optional displayed text instead of the measured number; the native measurement is still evaluated. decimals · int Number of decimal places, 0 to 6. line_through_mm · XY | None Paper XY coordinate in mm through which the dimension line or leader passes; takes precedence over offset_mm. Full API Reference
+DrawingNote Place text on a drawing sheet.
+DrawingNote(content, at, cap_mm=3.5, align=&#39;left&#39;)
 Construct an immutable drawing note presentation value.
-Parameters content · str Drawing content. at · XY Paper coordinate in millimeters. cap_mm · float Drawing cap mm. align · str Drawing align. Full API Reference
-radial DrawingDimension.radial(view, edge, *, diameter=None, offset_mm=10, override_text=None, decimals=2, line_through_mm=None)
+Parameters content · str Text to display on the sheet. at · XY Note position as paper XY coordinates in mm. cap_mm · float Height of capital letters on paper in mm, from 0.5 to 100. align · str Text alignment relative to at: left, centre or right. Full API Reference
+radial Add a radius or diameter dimension to a circular edge.
+DrawingDimension.radial(view, edge, *, diameter=None, offset_mm=10, override_text=None, decimals=2, line_through_mm=None)
 Declare a native associative radial dimension from model-space picks.
-Parameters view · str Drawing view. edge · XYZ Circular model-space edge pick. diameter · bool | None Drawing diameter. offset_mm · float Drawing offset mm. override_text · str | None Drawing override text. decimals · int Drawing decimals. line_through_mm · XY | None Drawing line through mm. Full API Reference
-DrawingRevision DrawingRevision(revision=None, description=None, designer=None, checker=None, date=None, hidden=False)
+Parameters view · str Standard drawing view: front, top, right or iso. edge · XYZ Model-space XYZ point on a circular edge seen face-on in the selected view. diameter · bool | None For a radial dimension: request diameter (True), radius (False), or leave the native choice (None). offset_mm · float Signed distance of the dimension line from what it measures, in paper mm. Ignored when line_through_mm is supplied. override_text · str | None Optional displayed text instead of the measured number; the native measurement is still evaluated. decimals · int Number of decimal places, 0 to 6. line_through_mm · XY | None Paper XY coordinate in mm through which the dimension line or leader passes; takes precedence over offset_mm. Full API Reference
+DrawingRevision Describe a revision row for a drawing.
+DrawingRevision(revision=None, description=None, designer=None, checker=None, date=None, hidden=False)
 Construct an immutable drawing revision presentation value.
-Parameters revision · str | None Drawing revision. description · str | None Drawing description. designer · str | None Drawing designer. checker · str | None Drawing checker. date · str | None Drawing date. hidden · bool Drawing hidden. Full API Reference
-DrawingView DrawingView(at=None, scale=None, visual_style=None, tangent_edges=None)
+Parameters revision · str | None Revision identifier, for example A. description · str | None Revision description. designer · str | None Designer name. checker · str | None Checker name. date · str | None Revision date text. hidden · bool Hide this revision row on the sheet when True. Full API Reference
+DrawingView Set the position, scale and appearance of a drawing view.
+DrawingView(at=None, scale=None, visual_style=None, tangent_edges=None)
 Construct an immutable drawing view presentation value.
-Parameters at · XY | None Paper coordinate in millimeters. scale · str | None Paper to model scale. visual_style · str | None Drawing visual style. tangent_edges · bool | None Show or hide tangent edges for this view; None preserves inherited settings. Full API Reference
-with_drawing component.with_drawing(target=None, *, name=None, template=&#39;iso-a4-part&#39;, sheet_name=&#39;Sheet 1&#39;, scale=None, gap_mm=20, views=None, properties=None, title_block=None, title_block_style=None, revision=None, notes=None, dimensions=None, tangent_edges=None)
+Parameters at · XY | None View position as paper XY coordinates in mm; None leaves automatic placement. scale · str | None Paper-to-model scale, for example 1:1; None inherits the drawing setting. visual_style · str | None Use shaded for an explicit shaded view; None retains the inherited style. tangent_edges · bool | None Show or hide tangent edges for this view; None preserves inherited settings. Full API Reference
+with_drawing Declare a technical drawing of a completed component or selected occurrence.
+component.with_drawing(target=None, *, name=None, template=&#39;iso-a4-part&#39;, sheet_name=&#39;Sheet 1&#39;, scale=None, gap_mm=20, views=None, properties=None, title_block=None, title_block_style=None, revision=None, notes=None, dimensions=None, tangent_edges=None)
 Declare a drawing on a completed final occurrence. Execute geometry first, then explicitly create the sheet using Forge.create_drawings(model).
-Parameters target · Component | Occurrence | None Exact final root occurrence. name · str | None Drawing name. template · str Drawing template. sheet_name · str Drawing sheet name. scale · str | None Paper to model scale. gap_mm · float Drawing gap mm. views · dict[str, DrawingView] | None Drawing views. properties · dict[str, str] | None Drawing properties. title_block · dict[str, str | None] | None Drawing title block. title_block_style · str | None Drawing title block style. revision · DrawingRevision | None Drawing revision. notes · Iterable[DrawingNote] | None Drawing notes. dimensions · Iterable[DrawingDimension] | None Drawing dimensions. tangent_edges · bool | None Show or hide tangent edges for the drawing; None preserves the template setting. Full API Reference
+Parameters target · Component | Occurrence | None Exact final root occurrence; omit for a standalone component. name · str | None Drawing name, used to identify the drawing and derive its artifact filename. template · str Native sheet template identifier. sheet_name · str Name of the drawing sheet. scale · str | None Default paper-to-model scale, for example 1:1. gap_mm · float Gap for automatic view placement, in paper mm (0 to 1000). views · dict[str, DrawingView] | None Standard view names mapped to DrawingView settings. properties · dict[str, str] | None Drawing properties, such as project, part_number, revision or author. title_block · dict[str, str | None] | None Title block cells mapped to text or None. title_block_style · str | None Native title block style: built-in, compact or None for the template setting. revision · DrawingRevision | None Optional DrawingRevision value. notes · Iterable[DrawingNote] | None DrawingNote values to place on the sheet. dimensions · Iterable[DrawingDimension] | None DrawingDimension values identifying native model measurements. tangent_edges · bool | None Show or hide tangent edges for the drawing; None preserves the template setting. Full API Reference
 Verification items Only exact shared published artifact links connect an example to an observed test case. API references alone do not prove verification.
 VER-DRAWING-SC-SAVED-DIMENSION Create a dimension of a public editable plate and reopen the saved document.
 Acceptance criteria The same dimension follows native width edits from 80 to 60 to 80 mm. Linked specifications and requirements BKS-SC-DRAWING-DIMENSIONS — Create native standard views and associative dimensions. Save and reopen native drawings; export PDF and PNG in the same active native session.
@@ -5779,42 +5857,50 @@ Realizes: SPEC-DRAWING-ASSOCIATIVE SPEC-DRAWING-EXPLICIT SPEC-DRAWING-EXPLICIT E
 Full specification
 SPEC-DRAWING-ASSOCIATIVE Standard drawing views, notes, metadata and dimensions are native sheet records. Saved geometry edits update native dimensions without reexecuting Python model source.
 Full specification">
-	<meta itemprop="wordCount" content="1742">
+	<meta itemprop="wordCount" content="2241">
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="Technical plate drawing">
 	<meta name="twitter:description" content="Workspace index · Open normal example page
-Example Cone Mixed diameter and radius frustum Arbitrary direction Diagonal cylinder Negative direction Cylinder by radius Scaled vector Cylinder X Cylinder Y Cylinder Z Moved sphere Simple box Sphere Sphere by diameter TaperedBox example Torus OvalTube example RectTube example Tube example SlotArcCenter2D cut in plate SlotArcThreePoint2D cut in plate SlotCenterPoint2D cut in plate SlotCenterToCenter2D cut in plate Ellipse2D SlotOverall2D cut in plate Connected profile Connected profile profile_grid_exclude profile_grid_select RegularPolygon2D Individual native corner radii RoundedRectangle2D Plate sketch with radius and diameter circles Raised editable text Independent named copy Asymmetric chamfer Vertical edges extrude_cut extrude_intersection extrude_interval extrude_negative extrude_positive extrude_symmetric extrude_tube extrude_union extrude_xz Countersink on negative extrusion bottom Native planar face selection Face-attached through cut Hole rim Top face edges Vertical edges Copy, rotate and place a hole composition hole_counterbore hole_countersink hole_simple hole_threaded Circular frustum Named polygon Material and independent appearance Entire rectangle without a hole Only the circular disk Plate with a hole Turned cylinder Open tray composite intersect containing intersect curved intersect cut Cut 2D Face hole intersect Intersect 2D Stack two boxes moved cut nested cut Overlapping boxes round boss round through hole Chain three boxes unchanged cut Union 2D Direct consumer Plate Independent rounded contours Mirror an asymmetric body circular pattern Legacy named cut pattern linear pattern Closed contour pattern rectangular pattern Create an associative circular sketch pattern. Linear holes Mirror sketch curves with native symmetry constraints. Create an associative rectangular sketch pattern. Dimensioned constant in native pattern count and spacing Post-construction length Post-construction length Editable centered box Native mathematical dependencies Editable path width and corner radius Function-based editable plate Editable polygon width and corner radius Static assembly context Static assembly decorator Component context Component decorator Editable class-based plate Component material and appearance Native Hinge Linked native Hinge Linked component copy Ordered occurrence placement Absolute box Absolute placement of a right-nested union Absolute sphere with explicit anchor align top Box with corner origin Horizontal cylinder resting on Z zero Explicit oblique sketch frame Move a box Move, cut, then move again Move a composite Boolean tool Move the result of a nested union Editable plate with movable hole Parametric bottom anchor (consumer regression) Rotate the same body using axis and angle Rotate an asymmetric body Plate sketch Nested assembly placement Attached cutter Side attachment Top attachment of an oriented cylinder Nested named components on center on side on top Size table Configured child definition Optional native cut Editable sheet blank Contour flange Edge flange Native fold Hem Path flange Perforate Technical plate drawing Open Primary record Model and source Model Native preview unavailable for this source revision.
+Example Cone Mixed diameter and radius frustum Arbitrary direction Diagonal cylinder Negative direction Cylinder by radius Scaled vector Cylinder X Cylinder Y Cylinder Z Moved sphere Simple box Sphere Sphere by diameter TaperedBox example Torus OvalTube example RectTube example Tube example SlotArcCenter2D cut in plate SlotArcThreePoint2D cut in plate SlotCenterPoint2D cut in plate SlotCenterToCenter2D cut in plate Ellipse2D SlotOverall2D cut in plate Connected profile Connected profile profile_grid_exclude profile_grid_select RegularPolygon2D Individual native corner radii RoundedRectangle2D Plate sketch with radius and diameter circles Raised editable text Independent named copy Asymmetric chamfer Vertical edges extrude_cut extrude_intersection extrude_interval extrude_negative extrude_positive extrude_symmetric extrude_tube extrude_union extrude_xz Countersink on negative extrusion bottom Native planar face selection Face-attached through cut Hole rim Top face edges Vertical edges Copy, rotate and place a hole composition hole_counterbore hole_countersink hole_simple hole_threaded Circular frustum Named polygon Material and independent appearance Entire rectangle without a hole Only the circular disk Plate with a hole Turned cylinder Open tray composite intersect containing intersect curved intersect cut Cut 2D Face hole intersect Intersect 2D Stack two boxes moved cut nested cut Overlapping boxes round boss round through hole Chain three boxes unchanged cut Union 2D Direct consumer Plate Independent rounded contours Mirror an asymmetric body circular pattern Legacy named cut pattern linear pattern Closed contour pattern rectangular pattern Create an associative circular sketch pattern. Linear holes Mirror sketch curves with native symmetry constraints. Create an associative rectangular sketch pattern. Dimensioned constant in native pattern count and spacing Post-construction length Post-construction length Editable centered box Native mathematical dependencies Editable path width and corner radius Function-based editable plate Editable polygon width and corner radius Static assembly context Static assembly decorator Component context Component decorator Editable class-based plate Component material and appearance Three linked cubes with automatic and manual views Native Hinge Linked native Hinge Linked component copy Ordered occurrence placement Absolute box Absolute placement of a right-nested union Absolute sphere with explicit anchor align top Box with corner origin Horizontal cylinder resting on Z zero Explicit oblique sketch frame Move a box Move, cut, then move again Move a composite Boolean tool Move the result of a nested union Editable plate with movable hole Parametric bottom anchor (consumer regression) Rotate the same body using axis and angle Rotate an asymmetric body Plate sketch Nested assembly placement Attached cutter Side attachment Top attachment of an oriented cylinder Nested named components Centered on the top face on side on top Size table Configured child definition Optional native cut Editable sheet blank Contour flange Edge flange Native fold Hem Path flange Perforate Technical plate drawing Open Primary record Model and source Model Native preview unavailable for this source revision.
 Technical drawing exports SamplePlate — published drawing · PDF · JSON Design information Separate authored model explanation is not available. See the linked API documentation and expected model setup.
 Model source examples/technical_drawing/model.py
 from cbpf import ( Box, Component, DrawingDimension, DrawingNote, DrawingRevision, DrawingView, Parameter, num, ) width_mm = Parameter(&#34;width_mm&#34;, 80) with Component(&#34;SamplePlate&#34;) as model: Box(width_mm, 50, 8, name=&#34;Plate&#34;) model.with_drawing( name=&#34;SamplePlate&#34;, scale=&#34;1:1&#34;, views={ &#34;front&#34;: DrawingView(at=(65, 110)), &#34;top&#34;: DrawingView(at=(65, 165)), &#34;right&#34;: DrawingView(at=(140, 110)), &#34;iso&#34;: DrawingView(at=(220, 150), visual_style=&#34;shaded&#34;), }, notes=(DrawingNote(&#34;All dimensions in mm&#34;, (20, 25)),), revision=DrawingRevision(revision=&#34;A&#34;, hidden=True), dimensions=( DrawingDimension.faces( &#34;front&#34;, (-num(width_mm) / 2, 0, 0), (num(width_mm) / 2, 0, 0), direction=&#34;horizontal&#34;, ), ), ) Model parameters Declared parameters from the expected model IR; not measured backend values.
 Name Declared expression Unit width_mm 80 mm Expected model setup (IR) { &#34;drawings&#34;: [ { &#34;dimensions&#34;: [ { &#34;a&#34;: [ -40, 0, 0 ], &#34;b&#34;: [ 40, 0, 0 ], &#34;decimals&#34;: 2, &#34;diameter&#34;: null, &#34;direction&#34;: &#34;horizontal&#34;, &#34;edge&#34;: null, &#34;kind&#34;: &#34;faces&#34;, &#34;line_through_mm&#34;: null, &#34;offset_mm&#34;: 10, &#34;override_text&#34;: null, &#34;view&#34;: &#34;front&#34; } ], &#34;gap_mm&#34;: 20, &#34;name&#34;: &#34;SamplePlate&#34;, &#34;notes&#34;: [ { &#34;align&#34;: &#34;left&#34;, &#34;at&#34;: [ 20, 25 ], &#34;cap_mm&#34;: 3.5, &#34;content&#34;: &#34;All dimensions in mm&#34; } ], &#34;properties&#34;: {}, &#34;revision&#34;: { &#34;checker&#34;: null, &#34;date&#34;: null, &#34;description&#34;: null, &#34;designer&#34;: null, &#34;hidden&#34;: true, &#34;revision&#34;: &#34;A&#34; }, &#34;scale&#34;: &#34;1:1&#34;, &#34;sheet_name&#34;: &#34;Sheet 1&#34;, &#34;target&#34;: 0, &#34;template&#34;: &#34;iso-a4-part&#34;, &#34;title_block&#34;: {}, &#34;title_block_style&#34;: null, &#34;views&#34;: { &#34;front&#34;: { &#34;at&#34;: [ 65, 110 ], &#34;scale&#34;: null, &#34;visual_style&#34;: null }, &#34;iso&#34;: { &#34;at&#34;: [ 220, 150 ], &#34;scale&#34;: null, &#34;visual_style&#34;: &#34;shaded&#34; }, &#34;right&#34;: { &#34;at&#34;: [ 140, 110 ], &#34;scale&#34;: null, &#34;visual_style&#34;: null }, &#34;top&#34;: { &#34;at&#34;: [ 65, 165 ], &#34;scale&#34;: null, &#34;visual_style&#34;: null } } } ], &#34;objects&#34;: [ { &#34;name&#34;: &#34;SamplePlate&#34;, &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;height&#34;: 8, &#34;length&#34;: { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 80 }, &#34;name&#34;: &#34;width_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; }, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: 50 }, &#34;name&#34;: &#34;Plate&#34;, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;type&#34;: &#34;component&#34; } ], &#34;parameters&#34;: [ { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 80 }, &#34;name&#34;: &#34;width_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 Body Closed Volume (mm³) Bounds (mm) Plate true 31999.999999999996 Min: [-40,-25,-4]
-Max: [40,25,4] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 40, 25, 4 ], &#34;minimum&#34;: [ -40, -25, -4 ], &#34;name&#34;: &#34;Plate&#34;, &#34;volume_mm3&#34;: 31999.999999999996 } ], &#34;execution_id&#34;: &#34;8ff15aac-db28-40fd-8081-c9eba6c2d33a&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Saved-edit trace Qualification context step0121 · passed
-Source revision: eca2da5086faebd3f673f7f9fa9105c2e9893b32
-Related record Overview API Reference DrawingDimension DrawingDimension(view, kind, a=None, b=None, edge=None, direction=&#39;aligned&#39;, diameter=None, offset_mm=10, override_text=None, decimals=2, line_through_mm=None)
+Max: [40,25,4] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 40, 25, 4 ], &#34;minimum&#34;: [ -40, -25, -4 ], &#34;name&#34;: &#34;Plate&#34;, &#34;volume_mm3&#34;: 31999.999999999996 } ], &#34;execution_id&#34;: &#34;3d6c0678-5cfb-458e-b6b2-d73934880a17&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Saved-edit trace Qualification context step0125 · passed
+Source revision: 20b2909086ba56a103bfe82b9af16d69975cf00c
+Related record Overview API Reference DrawingDimension Describe a dimension on a drawing without changing the model.
+DrawingDimension(view, kind, a=None, b=None, edge=None, direction=&#39;aligned&#39;, diameter=None, offset_mm=10, override_text=None, decimals=2, line_through_mm=None)
 Construct an immutable drawing dimension presentation value.
-Parameters view · str Drawing view. kind · str Drawing kind. a · XYZ | None First model-space pick. b · XYZ | None Second model-space pick. edge · XYZ | None Circular model-space edge pick. direction · str Dimension orientation. diameter · bool | None Drawing diameter. offset_mm · float Drawing offset mm. override_text · str | None Drawing override text. decimals · int Drawing decimals. line_through_mm · XY | None Drawing line through mm. Full API Reference
-faces DrawingDimension.faces(view, a, b, *, direction=&#39;aligned&#39;, offset_mm=10, override_text=None, decimals=2, line_through_mm=None)
+Parameters view · str Standard drawing view: front, top, right or iso. kind · str Dimension kind: linear, faces or radial. Linear/faces require a and b; radial requires edge. a · XYZ | None First model-space XYZ pick for a linear or face dimension. b · XYZ | None Second model-space XYZ pick for a linear or face dimension. edge · XYZ | None Model-space XYZ pick on a circular edge for a radial dimension. direction · str Dimension orientation: aligned, horizontal or vertical (linear and face dimensions). diameter · bool | None For a radial dimension: request diameter (True), radius (False), or leave the native choice (None). offset_mm · float Signed distance of the dimension line from what it measures, in paper mm. Ignored when line_through_mm is supplied. override_text · str | None Optional displayed text instead of the measured number; the native measurement is still evaluated. decimals · int Number of decimal places, 0 to 6. line_through_mm · XY | None Paper XY coordinate in mm through which the dimension line or leader passes; takes precedence over offset_mm. Full API Reference
+faces Dimension the separation between two parallel planar faces.
+DrawingDimension.faces(view, a, b, *, direction=&#39;aligned&#39;, offset_mm=10, override_text=None, decimals=2, line_through_mm=None)
 Declare a native associative faces dimension from model-space picks.
-Parameters view · str Drawing view. a · XYZ First model-space pick. b · XYZ Second model-space pick. direction · str Dimension orientation. offset_mm · float Drawing offset mm. override_text · str | None Drawing override text. decimals · int Drawing decimals. line_through_mm · XY | None Drawing line through mm. Full API Reference
-linear DrawingDimension.linear(view, a, b, *, direction=&#39;aligned&#39;, offset_mm=10, override_text=None, decimals=2, line_through_mm=None)
+Parameters view · str Standard drawing view: front, top, right or iso. a · XYZ Model-space XYZ point on the first planar face. b · XYZ Model-space XYZ point on the second parallel planar face. direction · str Dimension orientation: aligned, horizontal or vertical. offset_mm · float Signed distance of the dimension line from what it measures, in paper mm. Ignored when line_through_mm is supplied. override_text · str | None Optional displayed text instead of the measured number; the native measurement is still evaluated. decimals · int Number of decimal places, 0 to 6. line_through_mm · XY | None Paper XY coordinate in mm through which the dimension line or leader passes; takes precedence over offset_mm. Full API Reference
+linear Dimension the distance between two model points.
+DrawingDimension.linear(view, a, b, *, direction=&#39;aligned&#39;, offset_mm=10, override_text=None, decimals=2, line_through_mm=None)
 Declare a native associative linear dimension from model-space picks.
-Parameters view · str Drawing view. a · XYZ First model-space pick. b · XYZ Second model-space pick. direction · str Dimension orientation. offset_mm · float Drawing offset mm. override_text · str | None Drawing override text. decimals · int Drawing decimals. line_through_mm · XY | None Drawing line through mm. Full API Reference
-DrawingNote DrawingNote(content, at, cap_mm=3.5, align=&#39;left&#39;)
+Parameters view · str Standard drawing view: front, top, right or iso. a · XYZ First model-space XYZ point. b · XYZ Second model-space XYZ point. direction · str Dimension orientation: aligned, horizontal or vertical. offset_mm · float Signed distance of the dimension line from what it measures, in paper mm. Ignored when line_through_mm is supplied. override_text · str | None Optional displayed text instead of the measured number; the native measurement is still evaluated. decimals · int Number of decimal places, 0 to 6. line_through_mm · XY | None Paper XY coordinate in mm through which the dimension line or leader passes; takes precedence over offset_mm. Full API Reference
+DrawingNote Place text on a drawing sheet.
+DrawingNote(content, at, cap_mm=3.5, align=&#39;left&#39;)
 Construct an immutable drawing note presentation value.
-Parameters content · str Drawing content. at · XY Paper coordinate in millimeters. cap_mm · float Drawing cap mm. align · str Drawing align. Full API Reference
-radial DrawingDimension.radial(view, edge, *, diameter=None, offset_mm=10, override_text=None, decimals=2, line_through_mm=None)
+Parameters content · str Text to display on the sheet. at · XY Note position as paper XY coordinates in mm. cap_mm · float Height of capital letters on paper in mm, from 0.5 to 100. align · str Text alignment relative to at: left, centre or right. Full API Reference
+radial Add a radius or diameter dimension to a circular edge.
+DrawingDimension.radial(view, edge, *, diameter=None, offset_mm=10, override_text=None, decimals=2, line_through_mm=None)
 Declare a native associative radial dimension from model-space picks.
-Parameters view · str Drawing view. edge · XYZ Circular model-space edge pick. diameter · bool | None Drawing diameter. offset_mm · float Drawing offset mm. override_text · str | None Drawing override text. decimals · int Drawing decimals. line_through_mm · XY | None Drawing line through mm. Full API Reference
-DrawingRevision DrawingRevision(revision=None, description=None, designer=None, checker=None, date=None, hidden=False)
+Parameters view · str Standard drawing view: front, top, right or iso. edge · XYZ Model-space XYZ point on a circular edge seen face-on in the selected view. diameter · bool | None For a radial dimension: request diameter (True), radius (False), or leave the native choice (None). offset_mm · float Signed distance of the dimension line from what it measures, in paper mm. Ignored when line_through_mm is supplied. override_text · str | None Optional displayed text instead of the measured number; the native measurement is still evaluated. decimals · int Number of decimal places, 0 to 6. line_through_mm · XY | None Paper XY coordinate in mm through which the dimension line or leader passes; takes precedence over offset_mm. Full API Reference
+DrawingRevision Describe a revision row for a drawing.
+DrawingRevision(revision=None, description=None, designer=None, checker=None, date=None, hidden=False)
 Construct an immutable drawing revision presentation value.
-Parameters revision · str | None Drawing revision. description · str | None Drawing description. designer · str | None Drawing designer. checker · str | None Drawing checker. date · str | None Drawing date. hidden · bool Drawing hidden. Full API Reference
-DrawingView DrawingView(at=None, scale=None, visual_style=None, tangent_edges=None)
+Parameters revision · str | None Revision identifier, for example A. description · str | None Revision description. designer · str | None Designer name. checker · str | None Checker name. date · str | None Revision date text. hidden · bool Hide this revision row on the sheet when True. Full API Reference
+DrawingView Set the position, scale and appearance of a drawing view.
+DrawingView(at=None, scale=None, visual_style=None, tangent_edges=None)
 Construct an immutable drawing view presentation value.
-Parameters at · XY | None Paper coordinate in millimeters. scale · str | None Paper to model scale. visual_style · str | None Drawing visual style. tangent_edges · bool | None Show or hide tangent edges for this view; None preserves inherited settings. Full API Reference
-with_drawing component.with_drawing(target=None, *, name=None, template=&#39;iso-a4-part&#39;, sheet_name=&#39;Sheet 1&#39;, scale=None, gap_mm=20, views=None, properties=None, title_block=None, title_block_style=None, revision=None, notes=None, dimensions=None, tangent_edges=None)
+Parameters at · XY | None View position as paper XY coordinates in mm; None leaves automatic placement. scale · str | None Paper-to-model scale, for example 1:1; None inherits the drawing setting. visual_style · str | None Use shaded for an explicit shaded view; None retains the inherited style. tangent_edges · bool | None Show or hide tangent edges for this view; None preserves inherited settings. Full API Reference
+with_drawing Declare a technical drawing of a completed component or selected occurrence.
+component.with_drawing(target=None, *, name=None, template=&#39;iso-a4-part&#39;, sheet_name=&#39;Sheet 1&#39;, scale=None, gap_mm=20, views=None, properties=None, title_block=None, title_block_style=None, revision=None, notes=None, dimensions=None, tangent_edges=None)
 Declare a drawing on a completed final occurrence. Execute geometry first, then explicitly create the sheet using Forge.create_drawings(model).
-Parameters target · Component | Occurrence | None Exact final root occurrence. name · str | None Drawing name. template · str Drawing template. sheet_name · str Drawing sheet name. scale · str | None Paper to model scale. gap_mm · float Drawing gap mm. views · dict[str, DrawingView] | None Drawing views. properties · dict[str, str] | None Drawing properties. title_block · dict[str, str | None] | None Drawing title block. title_block_style · str | None Drawing title block style. revision · DrawingRevision | None Drawing revision. notes · Iterable[DrawingNote] | None Drawing notes. dimensions · Iterable[DrawingDimension] | None Drawing dimensions. tangent_edges · bool | None Show or hide tangent edges for the drawing; None preserves the template setting. Full API Reference
+Parameters target · Component | Occurrence | None Exact final root occurrence; omit for a standalone component. name · str | None Drawing name, used to identify the drawing and derive its artifact filename. template · str Native sheet template identifier. sheet_name · str Name of the drawing sheet. scale · str | None Default paper-to-model scale, for example 1:1. gap_mm · float Gap for automatic view placement, in paper mm (0 to 1000). views · dict[str, DrawingView] | None Standard view names mapped to DrawingView settings. properties · dict[str, str] | None Drawing properties, such as project, part_number, revision or author. title_block · dict[str, str | None] | None Title block cells mapped to text or None. title_block_style · str | None Native title block style: built-in, compact or None for the template setting. revision · DrawingRevision | None Optional DrawingRevision value. notes · Iterable[DrawingNote] | None DrawingNote values to place on the sheet. dimensions · Iterable[DrawingDimension] | None DrawingDimension values identifying native model measurements. tangent_edges · bool | None Show or hide tangent edges for the drawing; None preserves the template setting. Full API Reference
 Verification items Only exact shared published artifact links connect an example to an observed test case. API references alone do not prove verification.
 VER-DRAWING-SC-SAVED-DIMENSION Create a dimension of a public editable plate and reopen the saved document.
 Acceptance criteria The same dimension follows native width edits from 80 to 60 to 80 mm. Linked specifications and requirements BKS-SC-DRAWING-DIMENSIONS — Create native standard views and associative dimensions. Save and reopen native drawings; export PDF and PNG in the same active native session.
@@ -5830,8 +5916,8 @@ Full specification
 SPEC-DRAWING-ASSOCIATIVE Standard drawing views, notes, metadata and dimensions are native sheet records. Saved geometry edits update native dimensions without reexecuting Python model source.
 Full specification">
 
-    <link rel="preload" href="/lib.py.cad.cbpf/css/compiled/main.min.8a1acb7f3020d9db688a73bbffb16d15b8a7a2187a07afac9e748341bf684528.css" as="style" integrity="sha256-ihrLfzAg2dtoinO7/7FtFbinohh6B6&#43;snnSDQb9oRSg=" />
-    <link href="/lib.py.cad.cbpf/css/compiled/main.min.8a1acb7f3020d9db688a73bbffb16d15b8a7a2187a07afac9e748341bf684528.css" rel="stylesheet" integrity="sha256-ihrLfzAg2dtoinO7/7FtFbinohh6B6&#43;snnSDQb9oRSg=" />
+    <link rel="preload" href="/lib.py.cad.cbpf/css/compiled/main.min.9b182cf15584dbbc771ab692f0f4a71485e34e8d1f9ccd15700d45796c1d8dec.css" as="style" integrity="sha256-mxgs8VWE27x3GraS8PSnFIXjTo0fnM0VcA1FeWwdjew=" />
+    <link href="/lib.py.cad.cbpf/css/compiled/main.min.9b182cf15584dbbc771ab692f0f4a71485e34e8d1f9ccd15700d45796c1d8dec.css" rel="stylesheet" integrity="sha256-mxgs8VWE27x3GraS8PSnFIXjTo0fnM0VcA1FeWwdjew=" />
 
   
 
@@ -6528,6 +6614,8 @@ Full specification">
             
           
             
+          
+            
               <option value="moved-sphere">Moved sphere</option>
             
           
@@ -6870,6 +6958,8 @@ Full specification">
             
           
             
+          
+            
               <option value="overall-slot">SlotOverall2D cut in plate</option>
             
           
@@ -7051,6 +7141,8 @@ Full specification">
           
             
               <option value="chamfer-vertical">Vertical edges</option>
+            
+          
             
           
             
@@ -7510,6 +7602,8 @@ Full specification">
             
           
             
+          
+            
               <option value="hole-face">Face hole</option>
             
           
@@ -7767,6 +7861,8 @@ Full specification">
           
             
               <option value="contour-copy-mirror">Independent rounded contours</option>
+            
+          
             
           
             
@@ -8174,6 +8270,8 @@ Full specification">
             
           
             
+          
+            
               <option value="model-set-component">Post-construction length</option>
             
           
@@ -8437,6 +8535,10 @@ Full specification">
           
             
           
+            
+          
+            
+              <option value="exploded-views">Three linked cubes with automatic and manual views</option>
             
           
             
@@ -8725,6 +8827,8 @@ Full specification">
           
             
               <option value="construction-plane">Explicit oblique sketch frame</option>
+            
+          
             
           
             
@@ -9158,6 +9262,8 @@ Full specification">
             
           
             
+          
+            
               <option value="nested-components">Nested named components</option>
             
           
@@ -9166,7 +9272,7 @@ Full specification">
             
           
             
-              <option value="on-center">on center</option>
+              <option value="on-center">Centered on the top face</option>
             
           
             
@@ -9480,6 +9586,8 @@ Full specification">
             
           
             
+          
+            
               <option value="optional-cut-set">Optional native cut</option>
             
           
@@ -9602,6 +9710,8 @@ Full specification">
         </optgroup>
       
         <optgroup label="Sheet metal">
+          
+            
           
             
           
@@ -10192,6 +10302,8 @@ Full specification">
             
           
             
+          
+            
               <option value="technical-drawing" selected>Technical plate drawing</option>
             
           
@@ -10235,8 +10347,8 @@ Full specification">
     <h3>Technical drawing exports</h3>
     
       <figure class="forge-example-preview">
-        <a href="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/ca47a447d0f10618a4de19591e99b7288f379f84/step0121/examples/technical_drawing/SamplePlate.png"><img src="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/ca47a447d0f10618a4de19591e99b7288f379f84/step0121/examples/technical_drawing/SamplePlate.png" alt="Published technical drawing of Technical plate drawing" loading="lazy"></a>
-        <figcaption>SamplePlate — published drawing · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ca47a447d0f10618a4de19591e99b7288f379f84/step0121/examples/technical_drawing/SamplePlate.pdf">PDF</a> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ca47a447d0f10618a4de19591e99b7288f379f84/step0121/examples/technical_drawing/SamplePlate.json">JSON</a></figcaption>
+        <a href="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/e9405f9999509feceacb9153277e20bd75829633/step0125/examples/technical_drawing/SamplePlate.png"><img src="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/e9405f9999509feceacb9153277e20bd75829633/step0125/examples/technical_drawing/SamplePlate.png" alt="Published technical drawing of Technical plate drawing" loading="lazy"></a>
+        <figcaption>SamplePlate — published drawing · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9405f9999509feceacb9153277e20bd75829633/step0125/examples/technical_drawing/SamplePlate.pdf">PDF</a> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9405f9999509feceacb9153277e20bd75829633/step0125/examples/technical_drawing/SamplePlate.json">JSON</a></figcaption>
       </figure>
     
   
@@ -10297,6 +10409,8 @@ Full specification">
   
     
   
+    
+  
   
     
     
@@ -10460,30 +10574,48 @@ Full specification">
     
       
         
-      
-    
-      
+          
         
       
     
       
         
-      
-    
-      
+          
         
       
     
       
         
-      
-    
-      
+          
         
       
     
       
         
+          
+        
+      
+    
+      
+        
+          
+        
+      
+    
+      
+        
+          
+        
+      
+    
+      
+        
+          
+        
+      
+    
+      
+    
       
     
       
@@ -10512,6 +10644,10 @@ Full specification">
     
       
         
+          
+        
+      
+    
       
     
       
@@ -10645,7 +10781,7 @@ Full specification">
     
   
   <h2>Model source</h2>
-  <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/eca2da5086faebd3f673f7f9fa9105c2e9893b32/examples/technical_drawing/model.py"><code>examples/technical_drawing/model.py</code></a></p>
+  <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/20b2909086ba56a103bfe82b9af16d69975cf00c/examples/technical_drawing/model.py"><code>examples/technical_drawing/model.py</code></a></p>
   <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">cbpf</span> <span class="kn">import</span> <span class="p">(</span>
 </span></span><span class="line"><span class="cl">    <span class="n">Box</span><span class="p">,</span>
 </span></span><span class="line"><span class="cl">    <span class="n">Component</span><span class="p">,</span>
@@ -10881,18 +11017,18 @@ Full specification">
       "volume_mm3": 31999.999999999996
     }
   ],
-  "execution_id": "8ff15aac-db28-40fd-8081-c9eba6c2d33a",
+  "execution_id": "3d6c0678-5cfb-458e-b6b2-d73934880a17",
   "result": "passed"
 }</pre>
     </details>
   
   <h2>Published files</h2>
   
-    <ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ca47a447d0f10618a4de19591e99b7288f379f84/step0121/examples/technical_drawing/execution.json">Execution evidence</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ca47a447d0f10618a4de19591e99b7288f379f84/step0121/examples/technical_drawing/verification.json">Geometry verification</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ca47a447d0f10618a4de19591e99b7288f379f84/step0121/examples/technical_drawing/ir.json">IR</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ca47a447d0f10618a4de19591e99b7288f379f84/step0121/examples/technical_drawing/model.sc">Native model</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ca47a447d0f10618a4de19591e99b7288f379f84/step0121/examples/technical_drawing/session.json">Native session trace</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ca47a447d0f10618a4de19591e99b7288f379f84/step0121/examples/technical_drawing/reopen-session.json">Saved-edit trace</a></li></ul>
+    <ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9405f9999509feceacb9153277e20bd75829633/step0125/examples/technical_drawing/execution.json">Execution evidence</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9405f9999509feceacb9153277e20bd75829633/step0125/examples/technical_drawing/verification.json">Geometry verification</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9405f9999509feceacb9153277e20bd75829633/step0125/examples/technical_drawing/ir.json">IR</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9405f9999509feceacb9153277e20bd75829633/step0125/examples/technical_drawing/model.sc">Native model</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9405f9999509feceacb9153277e20bd75829633/step0125/examples/technical_drawing/session.json">Native session trace</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9405f9999509feceacb9153277e20bd75829633/step0125/examples/technical_drawing/reopen-session.json">Saved-edit trace</a></li></ul>
   
   <h2>Qualification context</h2>
-  <p>step0121 · passed</p>
-  <p>Source revision: <code>eca2da5086faebd3f673f7f9fa9105c2e9893b32</code></p>
+  <p>step0125 · passed</p>
+  <p>Source revision: <code>20b2909086ba56a103bfe82b9af16d69975cf00c</code></p>
   
 </section>
 </div>
@@ -10917,12 +11053,12 @@ Full specification">
     
     
     <li><details class="forge-details" id="example-api-components-drawing-dimension" data-workspace-record="API: DrawingDimension"><summary>DrawingDimension</summary>
-      <p></p>
+      <p>Describe a dimension on a drawing without changing the model.</p>
       <p><code>DrawingDimension(view, kind, a=None, b=None, edge=None, direction=&#39;aligned&#39;, diameter=None, offset_mm=10, override_text=None, decimals=2, line_through_mm=None)</code></p>
       <p>Construct an immutable drawing dimension presentation value.</p>
       
         <h3>Parameters</h3>
-        <dl><dt><code>view</code> · str</dt><dd>Drawing view.</dd><dt><code>kind</code> · str</dt><dd>Drawing kind.</dd><dt><code>a</code> · XYZ | None</dt><dd>First model-space pick.</dd><dt><code>b</code> · XYZ | None</dt><dd>Second model-space pick.</dd><dt><code>edge</code> · XYZ | None</dt><dd>Circular model-space edge pick.</dd><dt><code>direction</code> · str</dt><dd>Dimension orientation.</dd><dt><code>diameter</code> · bool | None</dt><dd>Drawing diameter.</dd><dt><code>offset_mm</code> · float</dt><dd>Drawing offset mm.</dd><dt><code>override_text</code> · str | None</dt><dd>Drawing override text.</dd><dt><code>decimals</code> · int</dt><dd>Drawing decimals.</dd><dt><code>line_through_mm</code> · XY | None</dt><dd>Drawing line through mm.</dd></dl>
+        <dl><dt><code>view</code> · str</dt><dd>Standard drawing view: front, top, right or iso.</dd><dt><code>kind</code> · str</dt><dd>Dimension kind: linear, faces or radial. Linear/faces require a and b; radial requires edge.</dd><dt><code>a</code> · XYZ | None</dt><dd>First model-space XYZ pick for a linear or face dimension.</dd><dt><code>b</code> · XYZ | None</dt><dd>Second model-space XYZ pick for a linear or face dimension.</dd><dt><code>edge</code> · XYZ | None</dt><dd>Model-space XYZ pick on a circular edge for a radial dimension.</dd><dt><code>direction</code> · str</dt><dd>Dimension orientation: aligned, horizontal or vertical (linear and face dimensions).</dd><dt><code>diameter</code> · bool | None</dt><dd>For a radial dimension: request diameter (True), radius (False), or leave the native choice (None).</dd><dt><code>offset_mm</code> · float</dt><dd>Signed distance of the dimension line from what it measures, in paper mm. Ignored when line_through_mm is supplied.</dd><dt><code>override_text</code> · str | None</dt><dd>Optional displayed text instead of the measured number; the native measurement is still evaluated.</dd><dt><code>decimals</code> · int</dt><dd>Number of decimal places, 0 to 6.</dd><dt><code>line_through_mm</code> · XY | None</dt><dd>Paper XY coordinate in mm through which the dimension line or leader passes; takes precedence over offset_mm.</dd></dl>
       
       <p><a href="/lib.py.cad.cbpf/api/components/#components-drawing-dimension">Full API Reference</a></p>
     </details></li>
@@ -10932,12 +11068,12 @@ Full specification">
     
     
     <li><details class="forge-details" id="example-api-components-drawing-faces" data-workspace-record="API: faces"><summary>faces</summary>
-      <p></p>
+      <p>Dimension the separation between two parallel planar faces.</p>
       <p><code>DrawingDimension.faces(view, a, b, *, direction=&#39;aligned&#39;, offset_mm=10, override_text=None, decimals=2, line_through_mm=None)</code></p>
       <p>Declare a native associative faces dimension from model-space picks.</p>
       
         <h3>Parameters</h3>
-        <dl><dt><code>view</code> · str</dt><dd>Drawing view.</dd><dt><code>a</code> · XYZ</dt><dd>First model-space pick.</dd><dt><code>b</code> · XYZ</dt><dd>Second model-space pick.</dd><dt><code>direction</code> · str</dt><dd>Dimension orientation.</dd><dt><code>offset_mm</code> · float</dt><dd>Drawing offset mm.</dd><dt><code>override_text</code> · str | None</dt><dd>Drawing override text.</dd><dt><code>decimals</code> · int</dt><dd>Drawing decimals.</dd><dt><code>line_through_mm</code> · XY | None</dt><dd>Drawing line through mm.</dd></dl>
+        <dl><dt><code>view</code> · str</dt><dd>Standard drawing view: front, top, right or iso.</dd><dt><code>a</code> · XYZ</dt><dd>Model-space XYZ point on the first planar face.</dd><dt><code>b</code> · XYZ</dt><dd>Model-space XYZ point on the second parallel planar face.</dd><dt><code>direction</code> · str</dt><dd>Dimension orientation: aligned, horizontal or vertical.</dd><dt><code>offset_mm</code> · float</dt><dd>Signed distance of the dimension line from what it measures, in paper mm. Ignored when line_through_mm is supplied.</dd><dt><code>override_text</code> · str | None</dt><dd>Optional displayed text instead of the measured number; the native measurement is still evaluated.</dd><dt><code>decimals</code> · int</dt><dd>Number of decimal places, 0 to 6.</dd><dt><code>line_through_mm</code> · XY | None</dt><dd>Paper XY coordinate in mm through which the dimension line or leader passes; takes precedence over offset_mm.</dd></dl>
       
       <p><a href="/lib.py.cad.cbpf/api/components/#components-drawing-faces">Full API Reference</a></p>
     </details></li>
@@ -10947,12 +11083,12 @@ Full specification">
     
     
     <li><details class="forge-details" id="example-api-components-drawing-linear" data-workspace-record="API: linear"><summary>linear</summary>
-      <p></p>
+      <p>Dimension the distance between two model points.</p>
       <p><code>DrawingDimension.linear(view, a, b, *, direction=&#39;aligned&#39;, offset_mm=10, override_text=None, decimals=2, line_through_mm=None)</code></p>
       <p>Declare a native associative linear dimension from model-space picks.</p>
       
         <h3>Parameters</h3>
-        <dl><dt><code>view</code> · str</dt><dd>Drawing view.</dd><dt><code>a</code> · XYZ</dt><dd>First model-space pick.</dd><dt><code>b</code> · XYZ</dt><dd>Second model-space pick.</dd><dt><code>direction</code> · str</dt><dd>Dimension orientation.</dd><dt><code>offset_mm</code> · float</dt><dd>Drawing offset mm.</dd><dt><code>override_text</code> · str | None</dt><dd>Drawing override text.</dd><dt><code>decimals</code> · int</dt><dd>Drawing decimals.</dd><dt><code>line_through_mm</code> · XY | None</dt><dd>Drawing line through mm.</dd></dl>
+        <dl><dt><code>view</code> · str</dt><dd>Standard drawing view: front, top, right or iso.</dd><dt><code>a</code> · XYZ</dt><dd>First model-space XYZ point.</dd><dt><code>b</code> · XYZ</dt><dd>Second model-space XYZ point.</dd><dt><code>direction</code> · str</dt><dd>Dimension orientation: aligned, horizontal or vertical.</dd><dt><code>offset_mm</code> · float</dt><dd>Signed distance of the dimension line from what it measures, in paper mm. Ignored when line_through_mm is supplied.</dd><dt><code>override_text</code> · str | None</dt><dd>Optional displayed text instead of the measured number; the native measurement is still evaluated.</dd><dt><code>decimals</code> · int</dt><dd>Number of decimal places, 0 to 6.</dd><dt><code>line_through_mm</code> · XY | None</dt><dd>Paper XY coordinate in mm through which the dimension line or leader passes; takes precedence over offset_mm.</dd></dl>
       
       <p><a href="/lib.py.cad.cbpf/api/components/#components-drawing-linear">Full API Reference</a></p>
     </details></li>
@@ -10962,12 +11098,12 @@ Full specification">
     
     
     <li><details class="forge-details" id="example-api-components-drawing-note" data-workspace-record="API: DrawingNote"><summary>DrawingNote</summary>
-      <p></p>
+      <p>Place text on a drawing sheet.</p>
       <p><code>DrawingNote(content, at, cap_mm=3.5, align=&#39;left&#39;)</code></p>
       <p>Construct an immutable drawing note presentation value.</p>
       
         <h3>Parameters</h3>
-        <dl><dt><code>content</code> · str</dt><dd>Drawing content.</dd><dt><code>at</code> · XY</dt><dd>Paper coordinate in millimeters.</dd><dt><code>cap_mm</code> · float</dt><dd>Drawing cap mm.</dd><dt><code>align</code> · str</dt><dd>Drawing align.</dd></dl>
+        <dl><dt><code>content</code> · str</dt><dd>Text to display on the sheet.</dd><dt><code>at</code> · XY</dt><dd>Note position as paper XY coordinates in mm.</dd><dt><code>cap_mm</code> · float</dt><dd>Height of capital letters on paper in mm, from 0.5 to 100.</dd><dt><code>align</code> · str</dt><dd>Text alignment relative to at: left, centre or right.</dd></dl>
       
       <p><a href="/lib.py.cad.cbpf/api/components/#components-drawing-note">Full API Reference</a></p>
     </details></li>
@@ -10977,12 +11113,12 @@ Full specification">
     
     
     <li><details class="forge-details" id="example-api-components-drawing-radial" data-workspace-record="API: radial"><summary>radial</summary>
-      <p></p>
+      <p>Add a radius or diameter dimension to a circular edge.</p>
       <p><code>DrawingDimension.radial(view, edge, *, diameter=None, offset_mm=10, override_text=None, decimals=2, line_through_mm=None)</code></p>
       <p>Declare a native associative radial dimension from model-space picks.</p>
       
         <h3>Parameters</h3>
-        <dl><dt><code>view</code> · str</dt><dd>Drawing view.</dd><dt><code>edge</code> · XYZ</dt><dd>Circular model-space edge pick.</dd><dt><code>diameter</code> · bool | None</dt><dd>Drawing diameter.</dd><dt><code>offset_mm</code> · float</dt><dd>Drawing offset mm.</dd><dt><code>override_text</code> · str | None</dt><dd>Drawing override text.</dd><dt><code>decimals</code> · int</dt><dd>Drawing decimals.</dd><dt><code>line_through_mm</code> · XY | None</dt><dd>Drawing line through mm.</dd></dl>
+        <dl><dt><code>view</code> · str</dt><dd>Standard drawing view: front, top, right or iso.</dd><dt><code>edge</code> · XYZ</dt><dd>Model-space XYZ point on a circular edge seen face-on in the selected view.</dd><dt><code>diameter</code> · bool | None</dt><dd>For a radial dimension: request diameter (True), radius (False), or leave the native choice (None).</dd><dt><code>offset_mm</code> · float</dt><dd>Signed distance of the dimension line from what it measures, in paper mm. Ignored when line_through_mm is supplied.</dd><dt><code>override_text</code> · str | None</dt><dd>Optional displayed text instead of the measured number; the native measurement is still evaluated.</dd><dt><code>decimals</code> · int</dt><dd>Number of decimal places, 0 to 6.</dd><dt><code>line_through_mm</code> · XY | None</dt><dd>Paper XY coordinate in mm through which the dimension line or leader passes; takes precedence over offset_mm.</dd></dl>
       
       <p><a href="/lib.py.cad.cbpf/api/components/#components-drawing-radial">Full API Reference</a></p>
     </details></li>
@@ -10992,12 +11128,12 @@ Full specification">
     
     
     <li><details class="forge-details" id="example-api-components-drawing-revision" data-workspace-record="API: DrawingRevision"><summary>DrawingRevision</summary>
-      <p></p>
+      <p>Describe a revision row for a drawing.</p>
       <p><code>DrawingRevision(revision=None, description=None, designer=None, checker=None, date=None, hidden=False)</code></p>
       <p>Construct an immutable drawing revision presentation value.</p>
       
         <h3>Parameters</h3>
-        <dl><dt><code>revision</code> · str | None</dt><dd>Drawing revision.</dd><dt><code>description</code> · str | None</dt><dd>Drawing description.</dd><dt><code>designer</code> · str | None</dt><dd>Drawing designer.</dd><dt><code>checker</code> · str | None</dt><dd>Drawing checker.</dd><dt><code>date</code> · str | None</dt><dd>Drawing date.</dd><dt><code>hidden</code> · bool</dt><dd>Drawing hidden.</dd></dl>
+        <dl><dt><code>revision</code> · str | None</dt><dd>Revision identifier, for example A.</dd><dt><code>description</code> · str | None</dt><dd>Revision description.</dd><dt><code>designer</code> · str | None</dt><dd>Designer name.</dd><dt><code>checker</code> · str | None</dt><dd>Checker name.</dd><dt><code>date</code> · str | None</dt><dd>Revision date text.</dd><dt><code>hidden</code> · bool</dt><dd>Hide this revision row on the sheet when True.</dd></dl>
       
       <p><a href="/lib.py.cad.cbpf/api/components/#components-drawing-revision">Full API Reference</a></p>
     </details></li>
@@ -11007,12 +11143,12 @@ Full specification">
     
     
     <li><details class="forge-details" id="example-api-components-drawing-view" data-workspace-record="API: DrawingView"><summary>DrawingView</summary>
-      <p></p>
+      <p>Set the position, scale and appearance of a drawing view.</p>
       <p><code>DrawingView(at=None, scale=None, visual_style=None, tangent_edges=None)</code></p>
       <p>Construct an immutable drawing view presentation value.</p>
       
         <h3>Parameters</h3>
-        <dl><dt><code>at</code> · XY | None</dt><dd>Paper coordinate in millimeters.</dd><dt><code>scale</code> · str | None</dt><dd>Paper to model scale.</dd><dt><code>visual_style</code> · str | None</dt><dd>Drawing visual style.</dd><dt><code>tangent_edges</code> · bool | None</dt><dd>Show or hide tangent edges for this view; None preserves inherited settings.</dd></dl>
+        <dl><dt><code>at</code> · XY | None</dt><dd>View position as paper XY coordinates in mm; None leaves automatic placement.</dd><dt><code>scale</code> · str | None</dt><dd>Paper-to-model scale, for example 1:1; None inherits the drawing setting.</dd><dt><code>visual_style</code> · str | None</dt><dd>Use shaded for an explicit shaded view; None retains the inherited style.</dd><dt><code>tangent_edges</code> · bool | None</dt><dd>Show or hide tangent edges for this view; None preserves inherited settings.</dd></dl>
       
       <p><a href="/lib.py.cad.cbpf/api/components/#components-drawing-view">Full API Reference</a></p>
     </details></li>
@@ -11022,12 +11158,12 @@ Full specification">
     
     
     <li><details class="forge-details" id="example-api-components-with-drawing" data-workspace-record="API: with_drawing"><summary>with_drawing</summary>
-      <p></p>
+      <p>Declare a technical drawing of a completed component or selected occurrence.</p>
       <p><code>component.with_drawing(target=None, *, name=None, template=&#39;iso-a4-part&#39;, sheet_name=&#39;Sheet 1&#39;, scale=None, gap_mm=20, views=None, properties=None, title_block=None, title_block_style=None, revision=None, notes=None, dimensions=None, tangent_edges=None)</code></p>
       <p>Declare a drawing on a completed final occurrence. Execute geometry first, then explicitly create the sheet using Forge.create_drawings(model).</p>
       
         <h3>Parameters</h3>
-        <dl><dt><code>target</code> · Component | Occurrence | None</dt><dd>Exact final root occurrence.</dd><dt><code>name</code> · str | None</dt><dd>Drawing name.</dd><dt><code>template</code> · str</dt><dd>Drawing template.</dd><dt><code>sheet_name</code> · str</dt><dd>Drawing sheet name.</dd><dt><code>scale</code> · str | None</dt><dd>Paper to model scale.</dd><dt><code>gap_mm</code> · float</dt><dd>Drawing gap mm.</dd><dt><code>views</code> · dict[str, DrawingView] | None</dt><dd>Drawing views.</dd><dt><code>properties</code> · dict[str, str] | None</dt><dd>Drawing properties.</dd><dt><code>title_block</code> · dict[str, str | None] | None</dt><dd>Drawing title block.</dd><dt><code>title_block_style</code> · str | None</dt><dd>Drawing title block style.</dd><dt><code>revision</code> · DrawingRevision | None</dt><dd>Drawing revision.</dd><dt><code>notes</code> · Iterable[DrawingNote] | None</dt><dd>Drawing notes.</dd><dt><code>dimensions</code> · Iterable[DrawingDimension] | None</dt><dd>Drawing dimensions.</dd><dt><code>tangent_edges</code> · bool | None</dt><dd>Show or hide tangent edges for the drawing; None preserves the template setting.</dd></dl>
+        <dl><dt><code>target</code> · Component | Occurrence | None</dt><dd>Exact final root occurrence; omit for a standalone component.</dd><dt><code>name</code> · str | None</dt><dd>Drawing name, used to identify the drawing and derive its artifact filename.</dd><dt><code>template</code> · str</dt><dd>Native sheet template identifier.</dd><dt><code>sheet_name</code> · str</dt><dd>Name of the drawing sheet.</dd><dt><code>scale</code> · str | None</dt><dd>Default paper-to-model scale, for example 1:1.</dd><dt><code>gap_mm</code> · float</dt><dd>Gap for automatic view placement, in paper mm (0 to 1000).</dd><dt><code>views</code> · dict[str, DrawingView] | None</dt><dd>Standard view names mapped to DrawingView settings.</dd><dt><code>properties</code> · dict[str, str] | None</dt><dd>Drawing properties, such as project, part_number, revision or author.</dd><dt><code>title_block</code> · dict[str, str | None] | None</dt><dd>Title block cells mapped to text or None.</dd><dt><code>title_block_style</code> · str | None</dt><dd>Native title block style: built-in, compact or None for the template setting.</dd><dt><code>revision</code> · DrawingRevision | None</dt><dd>Optional DrawingRevision value.</dd><dt><code>notes</code> · Iterable[DrawingNote] | None</dt><dd>DrawingNote values to place on the sheet.</dd><dt><code>dimensions</code> · Iterable[DrawingDimension] | None</dt><dd>DrawingDimension values identifying native model measurements.</dd><dt><code>tangent_edges</code> · bool | None</dt><dd>Show or hide tangent edges for the drawing; None preserves the template setting.</dd></dl>
       
       <p><a href="/lib.py.cad.cbpf/api/components/#components-with-drawing">Full API Reference</a></p>
     </details></li>
@@ -11194,6 +11330,8 @@ Full specification">
             
               
             
+              
+            
             
             
               
@@ -11236,6 +11374,10 @@ Full specification">
                   <p><a href="#example-spec-drawing-associative" data-forge-record-link>SPEC-DRAWING-ASSOCIATIVE</a> — Standard drawing views, notes, metadata and dimensions are native sheet records. Saved geometry edits update native dimensions without reexecuting Python model source.</p>
                   
                 
+              
+                
+              
+            
               
                 
               
@@ -11511,10 +11653,10 @@ Full specification">
             <h3>Observed cases for this example</h3>
             
               
-                <p><code>TEST-DRAWING-SC-SAVED-DIMENSION</code> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/eca2da5086faebd3f673f7f9fa9105c2e9893b32/tests/integration/forge/test_drawing_native.py#L13">Test source</a></p>
-                <code>tests/integration/forge/test_drawing_native.py::test_public_drawing_saved_dimension</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ca47a447d0f10618a4de19591e99b7288f379f84/step0121/native-workers/worker-2/tests/backend.xml">Report</a>
+                <p><code>TEST-DRAWING-SC-SAVED-DIMENSION</code> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/20b2909086ba56a103bfe82b9af16d69975cf00c/tests/integration/forge/test_drawing_native.py#L13">Test source</a></p>
+                <code>tests/integration/forge/test_drawing_native.py::test_public_drawing_saved_dimension</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9405f9999509feceacb9153277e20bd75829633/step0125/native-workers/worker-2/tests/backend.xml">Report</a>
 
- · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ca47a447d0f10618a4de19591e99b7288f379f84/step0121/examples/technical_drawing/reopen-session.json">Wire trace</a> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ca47a447d0f10618a4de19591e99b7288f379f84/step0121/examples/technical_drawing/session.json">Wire trace</a>
+ · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9405f9999509feceacb9153277e20bd75829633/step0125/examples/technical_drawing/reopen-session.json">Wire trace</a> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9405f9999509feceacb9153277e20bd75829633/step0125/examples/technical_drawing/session.json">Wire trace</a>
 
 
               
@@ -11560,6 +11702,8 @@ Full specification">
           <p>Create native standard views and associative dimensions. Save and reopen native drawings; export PDF and PNG in the same active native session.</p>
           <p>Realizes: <a href="#example-spec-drawing-associative" data-forge-record-link>SPEC-DRAWING-ASSOCIATIVE</a> <a href="#example-spec-drawing-explicit" data-forge-record-link>SPEC-DRAWING-EXPLICIT</a> </p>
         </details>
+      
+    
       
     
       
@@ -11723,6 +11867,10 @@ Full specification">
             <p><a href="/lib.py.cad.cbpf/specifications/features/drawing/#spec-drawing-associative">Full specification</a></p>
           </details>
         
+      
+        
+      
+    
       
         
       
@@ -12114,7 +12262,7 @@ Full specification">
     </div>
   </dialog>
     <script defer src="/lib.py.cad.cbpf/js/main.min.40434b07eab5db30ae4e4949dcb5d12798407999e73cb86ef67c2f4ce4849a2e.js" integrity="sha256-QENLB&#43;q12zCuTklJ3LXRJ5hAeZnnPLhu9nwvTOSEmi4="></script>
-<script defer src="/lib.py.cad.cbpf/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/en.search.min.0ad6232551edfb29048ceb26d4cf4c12dd5254c6b3f2514cf10f8c9ec09de847.js" integrity="sha256-CtYjJVHt&#43;ykEjOsm1M9MEt1SVMaz8lFM8Q&#43;MnsCd6Ec="></script>
+<script defer src="/lib.py.cad.cbpf/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/en.search.min.2c16793a800a521afc124c76c23333a1e93d34e62344c01b69dd548d3074c6ee.js" integrity="sha256-LBZ5OoAKUhr8Ekx2wjMzoek9NOYjRMAbad1UjTB0xu4="></script>
     <script defer src="/lib.py.cad.cbpf/en.search-dialog.min.fda123910557b5b3a328696105af51f85abc3cfc6784387c49b11b5b857b256f.js" integrity="sha256-/aEjkQVXtbOjKGlhBa9R&#43;Fq8PPxnhDh8SbEbW4V7JW8="></script>
   </body>
 </html>
