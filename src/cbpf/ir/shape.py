@@ -6,6 +6,7 @@ import math
 from dataclasses import dataclass, field, replace
 from typing import Literal
 
+from cbpf.ir.construction_plane import ConstructionPlaneIR
 from cbpf.ir.coordinates import (
     ScalarValue,
     ScalarXYZ,
@@ -755,7 +756,7 @@ class BodyMirrorIR(SourceOperationIR):
     """An ordered reflection of one previously constructed body."""
 
     source: ShapeIR
-    plane: Plane
+    plane: Plane | ConstructionPlaneIR
 
     def lineage(self) -> Lineage:
         """Expose the dependency without sharing its private receiver history."""
@@ -765,7 +766,9 @@ class BodyMirrorIR(SourceOperationIR):
 
     def __post_init__(self) -> None:
         """Validate one shape and an explicit named plane."""
-        if not isinstance(self.source, ShapeIR) or not isinstance(self.plane, Plane):
+        if not isinstance(self.source, ShapeIR) or not isinstance(
+            self.plane, (Plane, ConstructionPlaneIR)
+        ):
             raise ForgeError(
                 "INVALID_MIRROR",
                 "Expected a shape and named Plane.",
@@ -779,6 +782,8 @@ class BodyMirrorIR(SourceOperationIR):
 
     def origin_coordinates(self) -> ScalarXYZ:
         """Reflect the authored datum without evaluating symbolic coordinates."""
+        if isinstance(self.plane, ConstructionPlaneIR):
+            return self.plane.reflect(self.source.origin_coordinates())
         x, y, z = self.source.origin_coordinates()
         if self.plane is Plane.XY:
             return (x, y, scale_scalar(z, -1))
@@ -791,7 +796,11 @@ class BodyMirrorIR(SourceOperationIR):
         return {
             "type": "body_mirror",
             "source": self.source.to_dict(),
-            "plane": self.plane.value,
+            "plane": (
+                self.plane.value
+                if isinstance(self.plane, Plane)
+                else self.plane.to_dict()
+            ),
         }
 
 

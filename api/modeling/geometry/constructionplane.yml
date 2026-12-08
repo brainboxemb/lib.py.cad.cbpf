@@ -1,0 +1,12 @@
+id: geometry.constructionplane
+symbol: cbpf.ConstructionPlane
+group: Geometric values
+value_type: dataclass
+description: Immutable plane derived from a standard Plane with owner-local translations and ordered rotations. Create through Plane.move or Plane.rotate.
+usage:
+  - description: Reuse the same plane value for different sketches or a body reflection.
+    code: |
+      from cbpf import Plane, Parameter
+
+      angle_deg = Parameter("angle_deg", 45)
+      plane = Plane.XZ.move(z=20).rotate(z=angle_deg)

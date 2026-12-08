@@ -55,6 +55,7 @@ def test_public_api_and_qualified_evidence() -> None:
         "AnchorFrame",
         "Axis",
         "AxisLine",
+        "ConstructionPlane",
         "Direction",
         "Faces",
         "Edges",
