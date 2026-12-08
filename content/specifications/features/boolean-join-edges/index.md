@@ -5,7 +5,7 @@ sidebar:
 excludeSearch: true
 ---
 
-Snapshot **step0121** · passed
+Snapshot **step0124** · passed
 
 [API reference](../../../api/) · [Expected behavior](#expected-behavior) · [Verification evidence](#verification-evidence)
 
@@ -25,9 +25,9 @@ Snapshot **step0121** · passed
 
 ## API definition
 
-Snapshot: **step0121**
+Snapshot: **step0124**
 
-Qualified source: `eca2da5086faebd3f673f7f9fa9105c2e9893b32`
+Qualified source: `81cc3219be05d4f95b80fdba7dd95b36f6d6d042`
 
 Qualification: **passed**
 
@@ -40,7 +40,7 @@ Qualification: **passed**
 Semantic edge selection in the owning component's coordinates.
 
 ```python
-Edges(kind: Literal['vertical', 'horizontal', 'all', 'parallel', 'faces', 'pair', 'points', 'vertices', 'profile', 'between', 'join_between', 'at_start', 'at_end', 'union', 'operation'], faces: tuple[Faces, ...], points: tuple[tuple[float, float, float], ...], direction: tuple[float, float, float] | None, names: tuple[str | VertexReference | SegmentReference, ...], sides: Literal['both'], members: tuple[Edges, ...], VERTICAL: Edges, HORIZONTAL: Edges, ALL: Edges)
+Edges(kind: Literal['vertical', 'horizontal', 'all', 'parallel', 'faces', 'pair', 'points', 'vertices', 'profile', 'between', 'join_between', 'at_start', 'at_end', 'union', 'operation'], faces: tuple[Faces, ...], points: tuple[tuple[float, float, float], ...], direction: tuple[float, float, float] | None, names: tuple[str | VertexReference | SegmentReference, ...], sides: Literal['both', 'top', 'bottom'], members: tuple[Edges, ...], VERTICAL: Edges, HORIZONTAL: Edges, ALL: Edges)
 ```
 
 | Field | Type |
@@ -50,7 +50,7 @@ Edges(kind: Literal['vertical', 'horizontal', 'all', 'parallel', 'faces', 'pair'
 | `points` | tuple&#91;tuple&#91;float, float, float&#93;, ...&#93; |
 | `direction` | tuple&#91;float, float, float&#93; &#124; None |
 | `names` | tuple&#91;str &#124; VertexReference &#124; SegmentReference, ...&#93; |
-| `sides` | Literal&#91;'both'&#93; |
+| `sides` | Literal&#91;'both', 'top', 'bottom'&#93; |
 | `members` | tuple&#91;Edges, ...&#93; |
 | `VERTICAL` | Edges |
 | `HORIZONTAL` | Edges |
@@ -81,10 +81,10 @@ Edges.from_vertices(cls, names: str | VertexReference) -> Edges
 Select extrusion edges from named theoretical vertices.
 
 ```python
-Edges.from_profile(cls, names: str | SegmentReference, sides: Literal['both']) -> Edges
+Edges.from_profile(cls, names: str | SegmentReference, sides: Literal['both', 'top', 'bottom']) -> Edges
 ```
 
-Select profile boundary edges at the extrusion's extent ends.
+Select both or one original extent along the source sketch normal.
 
 ```python
 Edges.between(cls, first: str | Faces, second: str | Faces, faces: tuple[Faces, Faces] | None) -> Edges
@@ -157,6 +157,17 @@ Select matching profile boundary edges on both extrusion ends.
 from cbpf import Edges, Polygon2D
 body = Polygon2D([("a", (0, 0)), ("b", (60, 0)), ("c", (60, 40)), ("d", (0, 40))]).extrude(15)
 model = body.chamfer(1, edges=Edges.from_profile("a", sides="both"))
+```
+
+Select one original extent along the sketch normal with top or bottom; the default both is unchanged for solids. Sheet flanges and hems require one explicit skin per named straight base segment.
+
+```python
+from cbpf import Edges, Polygon2D, Sketch
+with Sketch("Blank") as blank:
+    Polygon2D([("front", (0, 0)), ("right", (80, 0)),
+               ("back", (80, 40)), ("left", (0, 40))])
+sheet = blank.sheet_metal(thickness=2, bend_radius=2)
+model = sheet.flange(edges=Edges.from_profile("right", sides="top"), height=20)
 ```
 
 Named selections follow qualified surviving material edges, not arbitrary 3D topology. Unknown or removed names and ambiguous native lineage fail explicitly.
@@ -253,9 +264,9 @@ Realizes: [`SPEC-JOINEDGE-SCOPE`](#spec-joinedge-scope), [`SPEC-JOINEDGE-COMPAT`
 
 **14 verification obligations** · 5 functional specifications · 4 backend specifications
 
-Snapshot: **step0121** · Qualification: **passed**
+Snapshot: **step0124** · Qualification: **passed**
 
-Qualified source: `eca2da5086faebd3f673f7f9fa9105c2e9893b32`
+Qualified source: `81cc3219be05d4f95b80fdba7dd95b36f6d6d042`
 
 Expand a check to see its acceptance criteria, test implementation and observed cases. A declared test is not evidence that it passed or that its assertions are sufficient.
 
@@ -277,11 +288,11 @@ Verifies: [`SPEC-JOINEDGE-INTENT`](#spec-joinedge-intent)
 
 Owner: unit.frontend
 
-Test: **[TEST-JOINEDGE-INTENT](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/eca2da5086faebd3f673f7f9fa9105c2e9893b32/tests/unit/frontend/test_join_edge_intent.py#L9)**
+Test: **[TEST-JOINEDGE-INTENT](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/81cc3219be05d4f95b80fdba7dd95b36f6d6d042/tests/unit/frontend/test_join_edge_intent.py#L9)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/frontend/test_join_edge_intent.py::test_join_between_retains_order_and_original_receiver | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a3963726fae7c80777e016863be3df2d57b9b581/step0121/tests/unit.xml) |
+| tests/unit/frontend/test_join_edge_intent.py::test_join_between_retains_order_and_original_receiver | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/44c2cb3a5c43815f872f2564756c6bb7632b8054/step0124/tests/unit.xml) |
 
 {{< /forge-record >}}
 
@@ -299,11 +310,11 @@ Verifies: [`SPEC-JOINEDGE-COMPAT`](#spec-joinedge-compat)
 
 Owner: unit.frontend
 
-Test: **[TEST-JOINEDGE-OVERLOADS](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/eca2da5086faebd3f673f7f9fa9105c2e9893b32/tests/unit/frontend/test_join_edge_intent.py#L36)**
+Test: **[TEST-JOINEDGE-OVERLOADS](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/81cc3219be05d4f95b80fdba7dd95b36f6d6d042/tests/unit/frontend/test_join_edge_intent.py#L36)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/frontend/test_join_edge_intent.py::test_old_between_overloads_are_unchanged | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a3963726fae7c80777e016863be3df2d57b9b581/step0121/tests/unit.xml) |
+| tests/unit/frontend/test_join_edge_intent.py::test_old_between_overloads_are_unchanged | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/44c2cb3a5c43815f872f2564756c6bb7632b8054/step0124/tests/unit.xml) |
 
 {{< /forge-record >}}
 
@@ -321,18 +332,18 @@ Verifies: [`SPEC-JOINEDGE-INTENT`](#spec-joinedge-intent)
 
 Owner: unit.frontend
 
-Test: **[TEST-JOINEDGE-INVALID](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/eca2da5086faebd3f673f7f9fa9105c2e9893b32/tests/unit/frontend/test_join_edge_intent.py#L71)**
+Test: **[TEST-JOINEDGE-INVALID](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/81cc3219be05d4f95b80fdba7dd95b36f6d6d042/tests/unit/frontend/test_join_edge_intent.py#L71)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/frontend/test_join_edge_intent.py::test_invalid_scoped_selector_fails&#91; Base-Lip-faces2&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a3963726fae7c80777e016863be3df2d57b9b581/step0121/tests/unit.xml) |
-| tests/unit/frontend/test_join_edge_intent.py::test_invalid_scoped_selector_fails&#91;-Lip-faces1&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a3963726fae7c80777e016863be3df2d57b9b581/step0121/tests/unit.xml) |
-| tests/unit/frontend/test_join_edge_intent.py::test_invalid_scoped_selector_fails&#91;Base-Base-faces0&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a3963726fae7c80777e016863be3df2d57b9b581/step0121/tests/unit.xml) |
-| tests/unit/frontend/test_join_edge_intent.py::test_invalid_scoped_selector_fails&#91;Base-Faces.BACK-faces7&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a3963726fae7c80777e016863be3df2d57b9b581/step0121/tests/unit.xml) |
-| tests/unit/frontend/test_join_edge_intent.py::test_invalid_scoped_selector_fails&#91;Base-Lip-faces3&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a3963726fae7c80777e016863be3df2d57b9b581/step0121/tests/unit.xml) |
-| tests/unit/frontend/test_join_edge_intent.py::test_invalid_scoped_selector_fails&#91;Base-Lip-faces4&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a3963726fae7c80777e016863be3df2d57b9b581/step0121/tests/unit.xml) |
-| tests/unit/frontend/test_join_edge_intent.py::test_invalid_scoped_selector_fails&#91;Base-Lip-faces5&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a3963726fae7c80777e016863be3df2d57b9b581/step0121/tests/unit.xml) |
-| tests/unit/frontend/test_join_edge_intent.py::test_invalid_scoped_selector_fails&#91;Faces.RIGHT-Lip-faces6&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a3963726fae7c80777e016863be3df2d57b9b581/step0121/tests/unit.xml) |
+| tests/unit/frontend/test_join_edge_intent.py::test_invalid_scoped_selector_fails&#91; Base-Lip-faces2&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/44c2cb3a5c43815f872f2564756c6bb7632b8054/step0124/tests/unit.xml) |
+| tests/unit/frontend/test_join_edge_intent.py::test_invalid_scoped_selector_fails&#91;-Lip-faces1&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/44c2cb3a5c43815f872f2564756c6bb7632b8054/step0124/tests/unit.xml) |
+| tests/unit/frontend/test_join_edge_intent.py::test_invalid_scoped_selector_fails&#91;Base-Base-faces0&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/44c2cb3a5c43815f872f2564756c6bb7632b8054/step0124/tests/unit.xml) |
+| tests/unit/frontend/test_join_edge_intent.py::test_invalid_scoped_selector_fails&#91;Base-Faces.BACK-faces7&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/44c2cb3a5c43815f872f2564756c6bb7632b8054/step0124/tests/unit.xml) |
+| tests/unit/frontend/test_join_edge_intent.py::test_invalid_scoped_selector_fails&#91;Base-Lip-faces3&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/44c2cb3a5c43815f872f2564756c6bb7632b8054/step0124/tests/unit.xml) |
+| tests/unit/frontend/test_join_edge_intent.py::test_invalid_scoped_selector_fails&#91;Base-Lip-faces4&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/44c2cb3a5c43815f872f2564756c6bb7632b8054/step0124/tests/unit.xml) |
+| tests/unit/frontend/test_join_edge_intent.py::test_invalid_scoped_selector_fails&#91;Base-Lip-faces5&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/44c2cb3a5c43815f872f2564756c6bb7632b8054/step0124/tests/unit.xml) |
+| tests/unit/frontend/test_join_edge_intent.py::test_invalid_scoped_selector_fails&#91;Faces.RIGHT-Lip-faces6&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/44c2cb3a5c43815f872f2564756c6bb7632b8054/step0124/tests/unit.xml) |
 
 {{< /forge-record >}}
 
@@ -350,13 +361,13 @@ Verifies: [`SPEC-JOINEDGE-ROLES`](#spec-joinedge-roles)
 
 Owner: unit.frontend
 
-Test: **[TEST-JOINEDGE-ROLES](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/eca2da5086faebd3f673f7f9fa9105c2e9893b32/tests/unit/frontend/test_join_edge_intent.py#L85)**
+Test: **[TEST-JOINEDGE-ROLES](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/81cc3219be05d4f95b80fdba7dd95b36f6d6d042/tests/unit/frontend/test_join_edge_intent.py#L85)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/frontend/test_join_edge_intent.py::test_join_requires_exact_source_roles&#91;Base-Missing&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a3963726fae7c80777e016863be3df2d57b9b581/step0121/tests/unit.xml) |
-| tests/unit/frontend/test_join_edge_intent.py::test_join_requires_exact_source_roles&#91;Lip-Base&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a3963726fae7c80777e016863be3df2d57b9b581/step0121/tests/unit.xml) |
-| tests/unit/frontend/test_join_edge_intent.py::test_join_requires_exact_source_roles&#91;Other-Lip&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a3963726fae7c80777e016863be3df2d57b9b581/step0121/tests/unit.xml) |
+| tests/unit/frontend/test_join_edge_intent.py::test_join_requires_exact_source_roles&#91;Base-Missing&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/44c2cb3a5c43815f872f2564756c6bb7632b8054/step0124/tests/unit.xml) |
+| tests/unit/frontend/test_join_edge_intent.py::test_join_requires_exact_source_roles&#91;Lip-Base&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/44c2cb3a5c43815f872f2564756c6bb7632b8054/step0124/tests/unit.xml) |
+| tests/unit/frontend/test_join_edge_intent.py::test_join_requires_exact_source_roles&#91;Other-Lip&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/44c2cb3a5c43815f872f2564756c6bb7632b8054/step0124/tests/unit.xml) |
 
 {{< /forge-record >}}
 
@@ -374,11 +385,11 @@ Verifies: [`SPEC-JOINEDGE-ROLES`](#spec-joinedge-roles), [`SPEC-JOINEDGE-SCOPE`]
 
 Owner: unit.frontend
 
-Test: **[TEST-JOINEDGE-HISTORY](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/eca2da5086faebd3f673f7f9fa9105c2e9893b32/tests/unit/frontend/test_join_edge_intent.py#L101)**
+Test: **[TEST-JOINEDGE-HISTORY](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/81cc3219be05d4f95b80fdba7dd95b36f6d6d042/tests/unit/frontend/test_join_edge_intent.py#L101)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/frontend/test_join_edge_intent.py::test_join_rejects_repeated_roles_and_intervening_cut | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a3963726fae7c80777e016863be3df2d57b9b581/step0121/tests/unit.xml) |
+| tests/unit/frontend/test_join_edge_intent.py::test_join_rejects_repeated_roles_and_intervening_cut | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/44c2cb3a5c43815f872f2564756c6bb7632b8054/step0124/tests/unit.xml) |
 
 {{< /forge-record >}}
 
@@ -396,11 +407,11 @@ Verifies: [`BKS-SC-JOINEDGE-PLAN`](#bks-sc-joinedge-plan)
 
 Owner: unit.backend
 
-Test: **[TEST-JOINEDGE-PLAN](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/eca2da5086faebd3f673f7f9fa9105c2e9893b32/tests/unit/backend/test_join_edge_binding.py#L15)**
+Test: **[TEST-JOINEDGE-PLAN](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/81cc3219be05d4f95b80fdba7dd95b36f6d6d042/tests/unit/backend/test_join_edge_binding.py#L15)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/backend/test_join_edge_binding.py::test_join_plan_binds_ordered_command_dependencies | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a3963726fae7c80777e016863be3df2d57b9b581/step0121/tests/unit.xml) |
+| tests/unit/backend/test_join_edge_binding.py::test_join_plan_binds_ordered_command_dependencies | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/44c2cb3a5c43815f872f2564756c6bb7632b8054/step0124/tests/unit.xml) |
 
 {{< /forge-record >}}
 
@@ -418,11 +429,11 @@ Verifies: [`SPEC-JOINEDGE-SCOPE`](#spec-joinedge-scope), [`BKS-SC-JOINEDGE-PLAN`
 
 Owner: unit.backend
 
-Test: **[TEST-JOINEDGE-DIRECT](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/eca2da5086faebd3f673f7f9fa9105c2e9893b32/tests/unit/backend/test_join_edge_binding.py#L56)**
+Test: **[TEST-JOINEDGE-DIRECT](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/81cc3219be05d4f95b80fdba7dd95b36f6d6d042/tests/unit/backend/test_join_edge_binding.py#L56)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/backend/test_join_edge_binding.py::test_direct_primitive_join_does_not_change_existing_lowering | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a3963726fae7c80777e016863be3df2d57b9b581/step0121/tests/unit.xml) |
+| tests/unit/backend/test_join_edge_binding.py::test_direct_primitive_join_does_not_change_existing_lowering | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/44c2cb3a5c43815f872f2564756c6bb7632b8054/step0124/tests/unit.xml) |
 
 {{< /forge-record >}}
 
@@ -440,11 +451,11 @@ Verifies: [`BKS-SC-JOINEDGE-OBSERVE`](#bks-sc-joinedge-observe), [`BKS-SC-JOINED
 
 Owner: unit.backend
 
-Test: **[TEST-JOINEDGE-OBSERVE](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/eca2da5086faebd3f673f7f9fa9105c2e9893b32/tests/unit/backend/test_join_edge_binding.py#L75)**
+Test: **[TEST-JOINEDGE-OBSERVE](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/81cc3219be05d4f95b80fdba7dd95b36f6d6d042/tests/unit/backend/test_join_edge_binding.py#L75)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/backend/test_join_edge_binding.py::test_observation_retains_original_face_through_later_join | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a3963726fae7c80777e016863be3df2d57b9b581/step0121/tests/unit.xml) |
+| tests/unit/backend/test_join_edge_binding.py::test_observation_retains_original_face_through_later_join | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/44c2cb3a5c43815f872f2564756c6bb7632b8054/step0124/tests/unit.xml) |
 
 {{< /forge-record >}}
 
@@ -462,14 +473,14 @@ Verifies: [`BKS-SC-JOINEDGE-OBSERVE`](#bks-sc-joinedge-observe)
 
 Owner: unit.backend
 
-Test: **[TEST-JOINEDGE-BAD-INPUT](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/eca2da5086faebd3f673f7f9fa9105c2e9893b32/tests/unit/backend/test_join_edge_binding.py#L108)**
+Test: **[TEST-JOINEDGE-BAD-INPUT](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/81cc3219be05d4f95b80fdba7dd95b36f6d6d042/tests/unit/backend/test_join_edge_binding.py#L108)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/backend/test_join_edge_binding.py::test_observation_rejects_invalid_original_operand&#91;ambiguous&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a3963726fae7c80777e016863be3df2d57b9b581/step0121/tests/unit.xml) |
-| tests/unit/backend/test_join_edge_binding.py::test_observation_rejects_invalid_original_operand&#91;missing&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a3963726fae7c80777e016863be3df2d57b9b581/step0121/tests/unit.xml) |
-| tests/unit/backend/test_join_edge_binding.py::test_observation_rejects_invalid_original_operand&#91;nonexact&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a3963726fae7c80777e016863be3df2d57b9b581/step0121/tests/unit.xml) |
-| tests/unit/backend/test_join_edge_binding.py::test_observation_rejects_invalid_original_operand&#91;overlap&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a3963726fae7c80777e016863be3df2d57b9b581/step0121/tests/unit.xml) |
+| tests/unit/backend/test_join_edge_binding.py::test_observation_rejects_invalid_original_operand&#91;ambiguous&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/44c2cb3a5c43815f872f2564756c6bb7632b8054/step0124/tests/unit.xml) |
+| tests/unit/backend/test_join_edge_binding.py::test_observation_rejects_invalid_original_operand&#91;missing&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/44c2cb3a5c43815f872f2564756c6bb7632b8054/step0124/tests/unit.xml) |
+| tests/unit/backend/test_join_edge_binding.py::test_observation_rejects_invalid_original_operand&#91;nonexact&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/44c2cb3a5c43815f872f2564756c6bb7632b8054/step0124/tests/unit.xml) |
+| tests/unit/backend/test_join_edge_binding.py::test_observation_rejects_invalid_original_operand&#91;overlap&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/44c2cb3a5c43815f872f2564756c6bb7632b8054/step0124/tests/unit.xml) |
 
 {{< /forge-record >}}
 
@@ -487,14 +498,14 @@ Verifies: [`BKS-SC-JOINEDGE-SURVIVE`](#bks-sc-joinedge-survive)
 
 Owner: unit.backend
 
-Test: **[TEST-JOINEDGE-BAD-RESULT](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/eca2da5086faebd3f673f7f9fa9105c2e9893b32/tests/unit/backend/test_join_edge_binding.py#L133)**
+Test: **[TEST-JOINEDGE-BAD-RESULT](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/81cc3219be05d4f95b80fdba7dd95b36f6d6d042/tests/unit/backend/test_join_edge_binding.py#L133)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/backend/test_join_edge_binding.py::test_observed_join_pair_must_survive_exactly_once&#91;missing&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a3963726fae7c80777e016863be3df2d57b9b581/step0121/tests/unit.xml) |
-| tests/unit/backend/test_join_edge_binding.py::test_observed_join_pair_must_survive_exactly_once&#91;nonexact&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a3963726fae7c80777e016863be3df2d57b9b581/step0121/tests/unit.xml) |
-| tests/unit/backend/test_join_edge_binding.py::test_observed_join_pair_must_survive_exactly_once&#91;split&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a3963726fae7c80777e016863be3df2d57b9b581/step0121/tests/unit.xml) |
-| tests/unit/backend/test_join_edge_binding.py::test_observed_join_pair_must_survive_exactly_once&#91;unrelated&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a3963726fae7c80777e016863be3df2d57b9b581/step0121/tests/unit.xml) |
+| tests/unit/backend/test_join_edge_binding.py::test_observed_join_pair_must_survive_exactly_once&#91;missing&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/44c2cb3a5c43815f872f2564756c6bb7632b8054/step0124/tests/unit.xml) |
+| tests/unit/backend/test_join_edge_binding.py::test_observed_join_pair_must_survive_exactly_once&#91;nonexact&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/44c2cb3a5c43815f872f2564756c6bb7632b8054/step0124/tests/unit.xml) |
+| tests/unit/backend/test_join_edge_binding.py::test_observed_join_pair_must_survive_exactly_once&#91;split&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/44c2cb3a5c43815f872f2564756c6bb7632b8054/step0124/tests/unit.xml) |
+| tests/unit/backend/test_join_edge_binding.py::test_observed_join_pair_must_survive_exactly_once&#91;unrelated&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/44c2cb3a5c43815f872f2564756c6bb7632b8054/step0124/tests/unit.xml) |
 
 {{< /forge-record >}}
 
@@ -512,11 +523,11 @@ Verifies: [`SPEC-JOINEDGE-INTENT`](#spec-joinedge-intent), [`SPEC-JOINEDGE-EDIT`
 
 Owner: integration.forge
 
-Test: **[TEST-JOINEDGE-NATIVE-FILLET](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/eca2da5086faebd3f673f7f9fa9105c2e9893b32/tests/integration/forge/test_boolean_join_edges_native.py#L13)**
+Test: **[TEST-JOINEDGE-NATIVE-FILLET](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/81cc3219be05d4f95b80fdba7dd95b36f6d6d042/tests/integration/forge/test_boolean_join_edges_native.py#L13)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/integration/forge/test_boolean_join_edges_native.py::test_mirrored_join_roots_survive_later_joins_and_saved_edit | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a3963726fae7c80777e016863be3df2d57b9b581/step0121/native-workers/worker-1/tests/backend.xml) |
+| tests/integration/forge/test_boolean_join_edges_native.py::test_mirrored_join_roots_survive_later_joins_and_saved_edit | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/44c2cb3a5c43815f872f2564756c6bb7632b8054/step0124/native-workers/worker-2/tests/backend.xml) |
 
 {{< /forge-record >}}
 
@@ -534,11 +545,11 @@ Verifies: [`BKS-SC-JOINEDGE-DEMAND`](#bks-sc-joinedge-demand)
 
 Owner: unit.backend
 
-Test: **[TEST-JOINEDGE-DEMAND-RUNTIME](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/eca2da5086faebd3f673f7f9fa9105c2e9893b32/tests/unit/backend/test_join_demand_runtime.py#L13)**
+Test: **[TEST-JOINEDGE-DEMAND-RUNTIME](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/81cc3219be05d4f95b80fdba7dd95b36f6d6d042/tests/unit/backend/test_join_demand_runtime.py#L13)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/backend/test_join_demand_runtime.py::test_ordinary_combine_does_not_query_join_provenance | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a3963726fae7c80777e016863be3df2d57b9b581/step0121/tests/unit.xml) |
+| tests/unit/backend/test_join_demand_runtime.py::test_ordinary_combine_does_not_query_join_provenance | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/44c2cb3a5c43815f872f2564756c6bb7632b8054/step0124/tests/unit.xml) |
 
 {{< /forge-record >}}
 
@@ -556,11 +567,11 @@ Verifies: [`SPEC-JOINEDGE-INTENT`](#spec-joinedge-intent), [`BKS-SC-JOINEDGE-SUR
 
 Owner: integration.forge
 
-Test: **[TEST-JOINEDGE-NATIVE-CHAMFER](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/eca2da5086faebd3f673f7f9fa9105c2e9893b32/tests/integration/forge/test_boolean_join_edges_native.py#L67)**
+Test: **[TEST-JOINEDGE-NATIVE-CHAMFER](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/81cc3219be05d4f95b80fdba7dd95b36f6d6d042/tests/integration/forge/test_boolean_join_edges_native.py#L67)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/integration/forge/test_boolean_join_edges_native.py::test_scoped_join_root_chamfer | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a3963726fae7c80777e016863be3df2d57b9b581/step0121/native-workers/worker-1/tests/backend.xml) |
+| tests/integration/forge/test_boolean_join_edges_native.py::test_scoped_join_root_chamfer | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/44c2cb3a5c43815f872f2564756c6bb7632b8054/step0124/native-workers/worker-2/tests/backend.xml) |
 
 {{< /forge-record >}}
 
@@ -578,11 +589,11 @@ Verifies: `geometry.edges`, `SPEC-SHELL-RIM-EDGE`
 
 Owner: unit.frontend
 
-Test: **[TEST-SHELL-PAIR-INTENT](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/eca2da5086faebd3f673f7f9fa9105c2e9893b32/tests/unit/frontend/test_shell.py#L53)**
+Test: **[TEST-SHELL-PAIR-INTENT](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/81cc3219be05d4f95b80fdba7dd95b36f6d6d042/tests/unit/frontend/test_shell.py#L53)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/frontend/test_shell.py::test_shell_relative_edge_pair_is_explicit | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a3963726fae7c80777e016863be3df2d57b9b581/step0121/tests/unit.xml) |
+| tests/unit/frontend/test_shell.py::test_shell_relative_edge_pair_is_explicit | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/44c2cb3a5c43815f872f2564756c6bb7632b8054/step0124/tests/unit.xml) |
 
 {{< /forge-record >}}
 
