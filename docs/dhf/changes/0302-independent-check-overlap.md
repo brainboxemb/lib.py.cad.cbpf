@@ -18,3 +18,7 @@ Retain the existing foreground plus one background worker. Overlap eligibility i
 4. Keep #623 permanent adoption as a separate provenance problem; no new publication format without reviewed design, no weakening of exact-source checks. Report fresh full PR elapsed target <=120 s separately from runner duration and reuse. No new modeling step until maintainer's performance priority is resolved.
 
 The 120-second full target has not been demonstrated.
+
+## Source gate and full fail-fast witness
+
+Initial source run 48011591386 rejected two Ruff formatting hunks; exact correction 1a0918b0. Corrected source feedback 48011951348 passed in 30.7 s, independent build owner 220 passed / 2 skipped. The following temporary branch-local full request explicitly exercises fail-fast in the existing qualification workflow. Verify all setup/tooling overlaps and native gates in actual logs; restore the inherited build.yml before final integration and qualify the resulting exact head. No durable or product changes from the diagnostic request.
