@@ -41,6 +41,22 @@ def plan_models(
     groups, dependencies = load_config(step)
     if not set(requested) <= set(groups):
         raise ValueError("Unknown requested model collection")
+    if step == root:
+        # Active-root changes have no adjacent snapshot directory to compare.
+        # Only explicit exploratory feedback can select fewer native tests.
+        risk = "No adjacent snapshot comparison in the active root"
+        if not feedback_only:
+            return ModelPlan(requested, (), reason, risk)
+        required = {"core", *requested}
+        if "primary-smoke" in groups:
+            required.add("primary-smoke")
+        return ModelPlan(
+            requested,
+            tuple(sorted(required)),
+            reason,
+            f"Full primary qualification required: {risk}",
+            True,
+        )
     previous = root / f"step{int(step_name(step)[4:]) - 1:04d}"
     risk = ""
     if not previous.is_dir() or not _isolated_pr(root, step):
