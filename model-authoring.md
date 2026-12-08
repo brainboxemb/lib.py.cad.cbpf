@@ -255,16 +255,21 @@ plate = plate.rectangular_pattern(
 )
 ```
 
-The original is included in the counts. Use the same exact placed Hole or previously
-applied cut tool, not a newly created equal object. For a sketch cut, keep the
-extrusion in a variable, subtract it, then pass that variable to the pattern.
-Without a source argument, the pattern copies the entire body. A pattern must
-resolve to exactly one applied cut of the receiver's current Hole/Boolean history.
-References across other modifiers or copied bodies and multiple source groups
-are not qualified by this step. The native backend owns the
-actual feature identity. The optional feature() context is for explicit named
-history; suppression/configuration and component export are separate
-capabilities, not prerequisites for a pattern.
+The original is included in the counts. Keep the exact placed Hole or
+applied tool in a variable; do not create an equivalent new object.
+For a sketch cut, subtract the extrusion and pass that same extrusion
+to the pattern. Without a source argument the pattern copies the entire
+body, as distinct bodies.
+
+Rectangular patterns also support qualified immediate additive cylinder
+joins and face-attached sketch extrusion joins: add the source to the
+body, then pass it to the pattern. Other source types and pattern
+families have their own native capability limits; a successful body
+pattern does not prove that the same feature can be patterned.
+A bounded composed Cylinder/Cone cutter can be patterned together.
+Arbitrary intervening modifiers, copied-body histories and independent
+multiple-source groups are not qualified. The optional feature() context
+names history but is not required for these patterns.
 
 
 For a vent, author one rectangle in the exact receiver's face sketch, not a
@@ -414,7 +419,7 @@ Step0075: `Edges.between` also accepts an earlier named modifier and an original
 
 ## Tube family (S77)
 
-`Tube(d=40, wall=2, h=30)` uses an exact cylinder and native shell with both axial ends open. `RectTube(80, 50, 2, 30)` uses an exact box and native shell. `OvalTube(60, 40, 2, 30)` uses a true ellipse, extrusion and constant inward shell; it is not an approximation with two scaled ellipses. Use `Tube` for equal axes. All three retain the approved outer-bounds anchor convention; use the qualified examples for parameter-edit evidence. S82 temporarily holds the expensive native Tube-family and true-offset ellipse Shell performance cases outside the routine gate; do not describe them as passed on the current revision.
+`Tube(d=40, wall=2, h=30)` uses an exact cylinder and native shell with both axial ends open. `RectTube(80, 50, 2, 30)` uses an exact box and native shell. `OvalTube(60, 40, 2, 30)` uses a true ellipse, extrusion and constant inward shell; it is not an approximation with two scaled ellipses. Use `Tube` for equal axes. All three retain the approved outer-bounds anchor convention; use the qualified examples for parameter-edit evidence. Consult the selected revision's Verification entries for observed native and saved-edit evidence; an API declaration alone does not establish that a case ran in the primary gate.
 
 ## Reusable drilling compositions (#333)
 
@@ -496,7 +501,8 @@ operations and symbolic placement coordinates are not supported by this slice.
 
 ## Native configurations and feature suppression (S90)
 
-Configure the final authored root, after its geometry has been defined:
+Configure the final authored root, after its geometry has been defined.
+Use a manual configuration table for named variants:
 
 ```python
 from cbpf import BOTTOM, Box, Cylinder, Parameter, feature
@@ -535,6 +541,32 @@ for a selected child. Linked occurrences share their definition's feature
 history; independent suppression requires independent definitions.
 Native timeline joins, multi-operation feature groups, MitCAD configuration,
 and GUI automation are outside this scope. Check the matching qualification before consuming this revision.
+
+### Automatically suppress a cut below a length
+
+When an opening cannot fit in a short part, keep the pattern count
+positive and suppress its applied cut rather than requesting zero
+pattern instances. Use the exact applied cutter, an editable length
+input and the threshold. For example:
+
+```python
+from cbpf import Box, Cylinder
+
+size_mm = 80
+body = Box(size_mm, 20, 4)
+cutter = Cylinder(d=5, h=20)
+model = body - cutter
+model.feature_suppress_when(cutter, size_mm, below=60)
+model.set(size_mm=50)
+```
+
+Below the threshold the cut is suppressed; at or above it the native
+cut is restored. The supported sheet case permits independent
+definitions and parameter-free fixed length expressions without
+creating an editable input. Parameter-dependent derived drivers and
+combining automatic switches with manual configurations remain
+outside the established contract. See the API reference for the
+exact solid and sheet history limits.
 
 ## Check the selected revision
 

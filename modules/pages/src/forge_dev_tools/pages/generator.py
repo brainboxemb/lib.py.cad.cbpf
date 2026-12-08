@@ -1163,9 +1163,7 @@ def _modeling_pages(
         reference = render_reference(data, geometry_path="geometry/")
     navigation = "\n".join(["## Categories", "", *links, ""])
     if compact_reference:
-        reader_routes = {
-            key: titles[key] for key in categories if "/" not in key
-        }
+        reader_routes = {key: titles[key] for key in categories if "/" not in key}
         reader_routes.update({slug: title for slug, (title, _) in overviews.items()})
         if geometry:
             reader_routes["geometry"] = "Geometry"

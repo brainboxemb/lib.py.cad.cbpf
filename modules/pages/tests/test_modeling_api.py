@@ -351,13 +351,16 @@ def test_current_reader_distinguishes_creators_and_receivers(tmp_path: Path) -> 
     assert "[Occurrence.on](components/#components-on-occurrence) — Method" in root
     assert "[Shape operations](../shape/)" in primitive
     assert "#### Box {#primitives3d-box}" in primitive
-    assert "**Constructor**" in primitive
+    assert "**Constructor** —" in primitive
+    assert "forge-api-reference-marker" in primitive
+    assert "forge-api-cheatsheet-marker" in cheat
     assert "[Shape.on](../api/transformations/#transformations-on) | Method |" in cheat
     assert "[Box](../api/primitives3d/#primitives3d-box) | Constructor |" in cheat
 
     on = positioning.split("#### Shape.on {#transformations-on}", 1)[1]
     on = on.split("\n#### ", 1)[0]
     assert on.index("**Usage**") < on.index("**Syntax**")
+    assert on.count("Place the local bottom on a target datum.") == 1
     assert on.index("**Returns:**") < on.index("**Behavior and limitations**")
     assert "Origin and center targets are unsupported." in on
     assert "without an implicit Boolean" in on
@@ -369,6 +372,7 @@ def test_current_reader_distinguishes_creators_and_receivers(tmp_path: Path) -> 
     assert "### on {#transformations-on}" in history
     assert "#### Shape.on" not in history
     assert "**Behavior and limitations**" not in history
+    assert "forge-api-reference-marker" not in history
     for op in operations:
         anchor = op["id"].replace(".", "-")
         assert root.count(f'forge-anchor "{anchor}"') == 1

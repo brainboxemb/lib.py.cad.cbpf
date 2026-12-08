@@ -56,3 +56,33 @@ test job or duplicate contract. Parallel #622/#374 infrastructure and
 catalog remediation remain independently owned.
 
 Status: approved objective, implementation and verification pending.
+
+
+## First candidate and reader review
+
+Draft #657, head df739073584aac5668867aba9c9ff7e297bba0f0.
+Primary source run 48013477991 failed only at one Ruff formatting difference
+(generator.py dictionary comprehension); isolated documentation, Pages,
+build and verification jobs passed. No native selected. Apply exact Ruff
+diff before rerun; artifact 16145922702 retains it.
+
+Current-template job 147296770166 passed in Pages run 48013478022.
+Downloaded actual rendered artifact 16146274347. HTML inspection confirmed
+task headings, Box and Shape.on links, distinct Component.on/Occurrence.on
+and attach headings. Locally rendered exact artifact HTML and its compiled
+CSS in offline Chromium at 1440x900 and 390x844 (no scripts or navigation;
+browser URL access blocked). The desktop reading order was improved, but
+narrow parameter and cheatsheet table cells split words and clipped the
+description column. A CSS-only stacked-row prototype on the same artifact
+fixed those visible issues. Adopt it for the current reader only using
+markers, with desktop and historical table layout retained. Suppress an
+exact duplicate usage caption; combine kind and summary on one line.
+
+Additional bounded guide corrections use current canonical rectangular
+pattern, automatic cut switch, sheet-metal and presentation contracts.
+README points to current lane step files rather than falsely presenting
+S107 as current; AGENTS.md no longer asserts that every checkout is main.
+No canonical API YAML or native example bytes changed. The misleading
+on_center example caption remains a canonical-contract wording follow-up,
+not a new geometry capability. Final exact-head qualification and rendered
+mobile review remain required.

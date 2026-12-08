@@ -21,6 +21,8 @@ def render_reference(
         "",
         *_provenance(data),
     ]
+    if reader:
+        lines.extend(['<span class="forge-api-reference-marker" hidden></span>', ""])
     current = None
     for op in data["operations"]:
         category = " / ".join(c["title"] for c in op["categories"])
@@ -32,17 +34,24 @@ def render_reference(
             [f"{heading}## {_text(label)} {{#{operation_anchor(op['id'])}}}", ""]
         )
         if reader:
-            if kind := operation_kind(op):
-                lines.extend([f"**{kind}**", ""])
-            lines.extend(_paragraphs(op.get("summary", op["description"])))
+            kind = operation_kind(op)
+            if kind and op.get("summary"):
+                lines.extend([f"**{kind}** — {_text(op['summary'])}", ""])
+            else:
+                if kind:
+                    lines.extend([f"**{kind}**", ""])
+                lines.extend(_paragraphs(op.get("summary", op["description"])))
         else:
             lines.extend([*_paragraphs(op["description"]), "", _code(op["syntax"]), ""])
         if op.get("usage"):
             lines.extend(["**Usage**", ""])
             for usage in op["usage"]:
-                lines.extend(
-                    [_text(usage["description"]), "", _code(usage["code"]), ""]
-                )
+                if (
+                    not reader
+                    or usage["description"].strip() != op.get("summary", "").strip()
+                ):
+                    lines.extend([_text(usage["description"]), ""])
+                lines.extend([_code(usage["code"]), ""])
         if reader:
             lines.extend(["**Syntax**", "", _code(op["syntax"]), ""])
         lines.extend(
@@ -125,6 +134,8 @@ def render_cheatsheet(
     lines = [heading, "", *_provenance(data)]
     current = None
     compact = compact_destinations is not None
+    if compact:
+        lines.extend(['<span class="forge-api-cheatsheet-marker" hidden></span>', ""])
     table_header = (
         ["| Operation | Kind | Syntax | Description |", "| --- | --- | --- | --- |"]
         if compact
