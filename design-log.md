@@ -13,4 +13,7 @@ cylinder/cone/extrude/revolve feature results with all prior scope guards.
 No global cache, API extension, or runtime changes. Embedded export
 #645 is parked pending actual guest-side need. CI #641 remains independent.
 Source 48007668497 and focused edge/shell 48006768358 passed.
-Exact independent #649 API preflight payload incorporated; full primary pending.
+Exact independent #649 API preflight payload incorporated. Full 48007958887 and
+permanent 48008933132 passed; accepted be7e40e2, evidence 804d4991,
+immutable snapshot 31622656, exact trees verified. See completion review.
+1599 unit, 149 integration, 525 native; all prior case identities preserved.
