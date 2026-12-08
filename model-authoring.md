@@ -548,6 +548,68 @@ combining automatic switches with manual configurations remain
 outside the established contract. See the API reference for the
 exact solid and sheet history limits.
 
+
+## Explicit manufacturing compensation and component profiles (S126)
+
+Use `grow` and `shrink` on an individual nominal size. A correction is
+per affected side; the default `faces=2` changes the total width or
+diameter by twice the correction. Use `faces=1` for a single surface.
+This is scalar arithmetic, not a shape offset or a printer tolerance.
+
+```python
+from cbpf import Box, Compensation, shrink
+
+PRINT = Compensation(fixed=0.1)
+width_mm = 100
+Box(shrink(width_mm, PRINT), 50, 20)
+```
+
+Here the initial width is 99.8 mm; the nominal remains editable.
+A relative policy can be bounded with `minimum` and `maximum`, in mm
+per side. Functional clearance is a design input, separate from the
+process correction. Do not prescribe universal compensation values.
+
+For reusable components, declare a typed profile explicitly on the class.
+The factory binds the selected profile before build (after construction).
+A complete profile replaces all fields; individual with_* methods preserve
+the others. Material and appearance retain their existing final-body
+defaults, and compensation is used only at explicit scalar calls.
+
+```python
+from cbpf import Box, Compensation, ComponentProperties, Material, component, shrink
+
+
+@component
+class Pin:
+    diameter_mm = 10
+    properties = ComponentProperties()
+
+    def build(self):
+        return Box(shrink(self.diameter_mm, self.properties.compensation), 6, 4)
+
+
+PRINT = ComponentProperties(
+    material=Material("PETG", density_g_cm3=1.27),
+    appearance="#404040",
+    compensation=Compensation(fixed=0.1),
+)
+PrintedPin = Pin.with_properties(PRINT)
+model = PrintedPin()
+```
+
+Only `diameter_mm` is published as the editable input; the fixed policy
+does not introduce another parameter. Child definitions are independent.
+A completed component cannot be retroactively compensated. Select a new
+factory variant instead. Examples demonstrate the API, not a joiner
+library or a measured physical calibration.
+
+The complete examples [pin/socket](examples/compensated_pin_socket/model.py)
+and [dovetail](examples/compensated_dovetail/model.py) illustrate ordinary
+model-authored geometry. The first budgets a 0.15 mm functional radial gap
+plus 0.05 mm external and 0.10 mm internal process corrections. The
+second converts the desired normal flank gap to the horizontal correction
+using a slope factor; it does not offset unrelated surfaces.
+
 ## Check the selected revision
 
 - `snapshot/step0083` and later contain the installable library at their root.

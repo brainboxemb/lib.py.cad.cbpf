@@ -103,7 +103,14 @@ def test_public_api_and_qualified_evidence() -> None:
     for item in data["operations"]:
         if item["id"].startswith("parameters."):
             assert item["support"]["SolidCraft"] == "observed"
-            assert item["support"]["Stub"] == "simulated"
+            if item["id"] in {
+                "parameters.grow",
+                "parameters.shrink",
+                "parameters.compensation",
+            }:
+                assert item["support"]["Stub"] == "not verified"
+            else:
+                assert item["support"]["Stub"] == "simulated"
     for item in data["operations"]:
         if item["id"] in {
             "primitives3d.hole",
