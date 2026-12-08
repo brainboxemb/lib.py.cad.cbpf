@@ -106,3 +106,28 @@ ordering handles the I002 registration interval), same-repository issue
 head, exact run/job/attempt and service artifact identity, no chained reuse,
 and exact synthetic parent/tree identity. This is a preparatory helper;
 no merge-policy call or permanent reuse has been enabled.
+
+## Trusted policy capture and rollout boundary
+
+The existing owner merge path now prepares a binding from the same
+primary run used by its existing gate, reads the latest actual PR
+readiness transition, and retains an optional receipt only after
+verifying the accepted commit/tree/parents and target ref. Capture
+failure is nonblocking and does not change the merge gate. The existing
+trusted merge-policy workflow adds a pinned optional artifact-upload
+step; upload failure cannot block the existing permanent qualification
+dispatch. The receipt is attached to the trusted policy run rather than
+trusting an arbitrary PR comment or rewriting original evidence.
+No new workflow. The consumer must independently authenticate the
+policy run/job/attempt/repository and service artifact bytes, bind the
+actual accepted commit to its original execution, and repeat actual
+environment/runtime checks before any adoption. No receipt is used by
+permanent CI yet. MAIN still executes the existing reviewed policy;
+DEV implementation alone does not activate this path.
+
+The read-only adoption receipt validator now reuses the bounded ZIP
+extractor and existing complete primary receipt checks, verifies the
+trusted digest/size, exact source/target/tree, strategy, installed
+environment and runtime, and rejects mixed source-bound metadata.
+It preserves the original member bytes. This is not a publication
+authorization or a replacement for the existing gate.

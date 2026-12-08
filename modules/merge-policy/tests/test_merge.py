@@ -370,6 +370,47 @@ class AdoptionBindingTests(unittest.TestCase):
                     policy.adoption_binding(REPO, pr, runs, jobs, artifacts, commit, ready)
 
 
+    def test_capture_is_optional_and_uses_actual_latest_ready(self):
+        pr, runs, jobs, artifacts, commit, ready = self.fixture()
+        timeline = [{"event": "ready_for_review", "created_at": ready}]
+        with patch.object(policy, "request", return_value=[timeline]), \
+             patch.object(policy, "collection", return_value=artifacts):
+            binding = policy.capture_adoption_binding(REPO, pr, runs[0], jobs, commit)
+        self.assertEqual(binding["run_id"], 100)
+        for events in ([], timeline + [{"event": "convert_to_draft"}]):
+            with patch.object(policy, "request", return_value=[events]):
+                self.assertEqual(policy.capture_adoption_binding(
+                    REPO, pr, runs[0], jobs, commit), {})
+
+    def test_record_only_from_trusted_policy_and_no_mutation(self):
+        binding = policy.adoption_binding(REPO, *self.fixture())
+        before = deepcopy(binding)
+        with tempfile.TemporaryDirectory() as work:
+            root = Path(work)
+            output = root / "output"
+            env = {
+                "GITHUB_EVENT_NAME": "issue_comment", "GITHUB_REPOSITORY": REPO,
+                "GITHUB_REF_NAME": "main", "GITHUB_SHA": BASE,
+                "GITHUB_WORKFLOW_SHA": BASE,
+                "GITHUB_WORKFLOW_REF": f"{REPO}/.github/workflows/merge-policy.yml@refs/heads/main",
+                "GITHUB_RUN_ATTEMPT": "1", "GITHUB_RUN_ID": "300",
+                "RUNNER_TEMP": str(root), "GITHUB_OUTPUT": str(output),
+            }
+            with patch.dict(os.environ, dict(env, GITHUB_RUN_ATTEMPT="2")):
+                policy.record_adoption_binding(REPO, binding, MERGED)
+            self.assertFalse(output.exists())
+            with patch.dict(os.environ, env):
+                policy.record_adoption_binding(REPO, binding, MERGED)
+            self.assertEqual(binding, before)
+            path = root / "forge-adoption.json"
+            record = json.loads(path.read_text())
+            self.assertEqual(record["accepted_sha"], MERGED)
+            self.assertEqual(record["source_sha"], TEST_MERGE)
+            self.assertEqual(record["policy_run_id"], 300)
+            self.assertEqual(record["policy_sha"], BASE)
+            self.assertEqual(output.read_text(), f"adoption_receipt={path}\n")
+
+
 class MergeTests(unittest.TestCase):
     def test_branch_roles(self):
         for base in ("main", "dev", "exp"):

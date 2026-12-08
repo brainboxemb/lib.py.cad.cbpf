@@ -34,10 +34,19 @@ jobs:
           ref: ${{ github.sha }}
           persist-credentials: false
       - name: Apply Forge merge policy
+        id: apply
         env:
           GH_TOKEN: ${{ github.token }}
           PYTHONPATH: modules/merge-policy/src
         run: python3 -m forge_dev_merge_policy.merge
+      - name: Retain optional permanent qualification binding
+        if: steps.apply.outputs.adoption_receipt != ''
+        continue-on-error: true
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: permanent-qualification-binding
+          path: ${{ steps.apply.outputs.adoption_receipt }}
+          if-no-files-found: error
 
   qualification:
     needs: merge

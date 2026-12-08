@@ -224,6 +224,68 @@ def adoption_binding(repo, pr, runs, jobs, artifacts, tested_commit, ready_at):
     }
 
 
+def capture_adoption_binding(repo, pr, run, jobs, commit):
+    """Optional read-only provenance capture; never blocks an ordinary merge."""
+    try:
+        pages = request(repo, f"issues/{pr['number']}/timeline?per_page=100",
+                        paginate=True)
+        transitions = [
+            item for page in pages for item in page
+            if item.get("event") in {
+                "ready_for_review", "converted_to_draft", "convert_to_draft",
+            }
+        ]
+        if not transitions:
+            raise Refused("No Ready transition in the PR timeline.")
+        latest = transitions[-1]
+        if latest["event"] != "ready_for_review":
+            raise Refused("Latest PR readiness transition is not Ready.")
+        artifacts = collection(
+            repo, f"actions/runs/{run['id']}/artifacts?per_page=100", "artifacts",
+        )
+        return adoption_binding(
+            repo, pr, [run], jobs, artifacts, commit, latest["created_at"],
+        )
+    except (Refused, ApiError, KeyError, TypeError, ValueError, OSError) as error:
+        print(f"Permanent reuse binding unavailable: {type(error).__name__}: {error}")
+        return {}
+
+
+def record_adoption_binding(repo, binding, accepted):
+    """Retain a trusted policy binding only after actual merge verification."""
+    if not binding:
+        return
+    try:
+        policy_sha = exact_sha(os.environ["GITHUB_SHA"])
+        if (
+            os.environ["GITHUB_EVENT_NAME"] != "issue_comment"
+            or os.environ["GITHUB_REPOSITORY"] != repo
+            or os.environ["GITHUB_REF_NAME"] != "main"
+            or os.environ["GITHUB_WORKFLOW_REF"]
+            != f"{repo}/.github/workflows/merge-policy.yml@refs/heads/main"
+            or os.environ["GITHUB_WORKFLOW_SHA"] != policy_sha
+            or os.environ["GITHUB_RUN_ATTEMPT"] != "1"
+            or binding["repository"] != repo
+        ):
+            raise Refused("Not a first-attempt trusted MAIN policy run.")
+        policy_run = int(os.environ["GITHUB_RUN_ID"])
+        if policy_run < 1:
+            raise Refused("Invalid trusted policy run identity.")
+        record = {
+            **binding, "accepted_sha": exact_sha(accepted),
+            "policy_run_id": policy_run, "policy_run_attempt": 1,
+            "policy_sha": policy_sha,
+        }
+        path = Path(os.environ["RUNNER_TEMP"]) / "forge-adoption.json"
+        with path.open("x", encoding="utf-8") as stream:
+            json.dump(record, stream, sort_keys=True)
+        with Path(os.environ["GITHUB_OUTPUT"]).open("a", encoding="utf-8") as stream:
+            stream.write(f"adoption_receipt={path}\n")
+        print(f"Captured permanent qualification binding for {accepted}.")
+    except (Refused, KeyError, TypeError, ValueError, OSError) as error:
+        print(f"Permanent reuse receipt unavailable: {type(error).__name__}: {error}")
+
+
 def merge(repo, number, command):
     """Validate, merge, and report verified ordinary or reviewed resolution."""
     if command == "/merge":
@@ -232,7 +294,12 @@ def merge(repo, number, command):
         method = merge_method(base["ref"], head["ref"])
         if method == "merge":
             require_same_repo(repo, pr)
-        tested_tree = qualify(repo, pr)
+        adoption = {} if (
+            method == "squash" and base["ref"] == "dev"
+            and head["ref"].startswith("issue/")
+            and (head.get("repo") or {}).get("full_name") == repo
+        ) else None
+        tested_tree = qualify(repo, pr, adoption=adoption)
         fresh(repo, pr, True)
         try:
             result = request(
@@ -252,6 +319,8 @@ def merge(repo, number, command):
         verify_commit(repo, sha, tested_tree, parents)
         require_ref(repo, base["ref"], sha)
         report(repo, number, f"Merged by Forge policy using **{method}** at `{sha}`.")
+        if adoption:
+            record_adoption_binding(repo, adoption, sha)
         finish_branch(repo, pr, sha, method)
         return
     if command.splitlines()[0:1] == ["/merge-resolved"]:
@@ -260,7 +329,7 @@ def merge(repo, number, command):
     raise Refused("Expected /merge or reviewed /merge-resolved.")
 
 
-def qualify(repo, pr):
+def qualify(repo, pr, *, adoption=None):
     """Use only the repository's ci.yml PR workflow and primary job."""
     run, jobs = primary_evidence(repo, pr)
     require_primary_job(jobs, run)
@@ -270,7 +339,10 @@ def qualify(repo, pr):
         pr["base"]["sha"], pr["head"]["sha"],
     ]:
         raise Refused("Current PR test merge commit has different parents.")
-    return exact_sha(commit["tree"]["sha"])
+    tree = exact_sha(commit["tree"]["sha"])
+    if adoption is not None:
+        adoption.update(capture_adoption_binding(repo, pr, run, jobs, commit))
+    return tree
 
 
 def primary_evidence(repo, pr):
