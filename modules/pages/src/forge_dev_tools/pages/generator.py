@@ -339,7 +339,10 @@ class SiteGenerator:
             )
         else:
             information.extend(["History is published independently.", ""])
-        lines[0:0] = [
+        # Navigation is the reader's first task; publication facts follow it.
+        route_end = "{{< /forge-routes >}}"
+        position = lines.index(route_end) + 2 if route_end in lines else len(lines)
+        lines[position:position] = [
             "{{< forge-home-info >}}",
             "",
             *information,
