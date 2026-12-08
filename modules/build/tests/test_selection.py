@@ -386,3 +386,40 @@ def test_incomplete_configured_gates_are_never_canonical_full_draft(tmp_path):
         "layers: [static, unit, docs]\n"
     )
     assert select(tmp_path, "issue/623", False, auto_focus=True).mode == "focused"
+
+
+@pytest.mark.parametrize("branch", ["dev", "main"])
+@pytest.mark.parametrize("request_kind", ["absent", "stale", "malformed", "owned"])
+def test_permanent_draft_keeps_light_feedback(tmp_path, branch, request_kind):
+    """Permanent-lane drafts never consume a temporary build request."""
+    (tmp_path / "pyproject.toml").touch()
+    (tmp_path / "ci.yml").write_text(
+        "schema: 1\nactive_step: step0126\nrun_strategy: continue-on-error\n"
+        "steps: {step0126: [static, unit, integration, docs, backend]}\n"
+    )
+    requests = {
+        "stale": (
+            "schema: 1\nbranch: issue/old\nsteps: [step0125]\nlayers: [backend]\n"
+        ),
+        "malformed": "invalid: [",
+        "owned": (
+            f"schema: 1\nbranch: {branch}\nsteps: [step0126]\nlayers: [backend]\n"
+        ),
+    }
+    if request_kind != "absent":
+        (tmp_path / "build.yml").write_text(requests[request_kind])
+
+    draft = select(tmp_path, branch, False, auto_focus=True)
+    ready = select(tmp_path, branch, False, active_step=True)
+    assert draft.steps == {"step0126": ["static", "unit", "docs"]}
+    assert draft.mode == "focused" and draft.scope == "selected"
+    assert draft.strategy == "fail-fast"
+    assert draft.strategy_source == "automatic draft default"
+    assert draft.automatic_draft
+    assert not draft.model_collections and not draft.targeted_feedback
+    assert ready.steps == {
+        "step0126": ["static", "unit", "integration", "docs", "backend"]
+    }
+    assert ready.mode == "qualification" and ready.scope == "active-step"
+    assert ready.strategy == "continue-on-error"
+    assert not ready.automatic_draft

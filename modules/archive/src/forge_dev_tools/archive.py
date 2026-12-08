@@ -7,6 +7,8 @@ import subprocess
 from pathlib import Path
 from typing import Any
 
+from forge_dev_tools.layout import revision_step, step_name
+
 ARCHIVE = "refs/heads/archive/steps"
 TAG_PREFIX = "refs/tags/snapshot/"
 INDEX = "modules/archive/data/legacy-snapshots.json"
@@ -62,7 +64,7 @@ def archive_accepted(repo: Path, source: str, evidence: str) -> str:
     _require_sha(evidence)
     if _git(repo, "rev-parse", "HEAD") != source:
         raise ValueError("Archive checkout differs from accepted source")
-    name = (repo / "step.txt").read_text(encoding="utf-8").strip()
+    name = step_name(repo)
     if not STEP.fullmatch(name):
         raise ValueError("Invalid active milestone")
     if name in PARKED_STEPS:
@@ -161,7 +163,7 @@ def maintenance_entries(
         if (
             name != expected
             or _git(repo, "rev-parse", f"{commit}^1") != parent
-            or _git(repo, "show", f"{commit}:step.txt") != name
+            or revision_step(repo, commit) != name
             or _git(repo, "show", "-s", "--format=%s", commit) != f"Archive {name}"
             or _git(repo, "rev-parse", f"{source}^{{tree}}")
             != _git(repo, "rev-parse", f"{commit}^{{tree}}")

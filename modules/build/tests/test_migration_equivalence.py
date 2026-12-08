@@ -6,12 +6,13 @@ from pathlib import Path
 
 import pytest
 
+from forge_dev_tools.layout import active_step_name
+
 ROOT = Path(__file__).resolve().parents[3]
 
 
 def test_s83_source_equivalence() -> None:
-    marker = ROOT / "step.txt"
-    if not marker.is_file() or marker.read_text().strip() != "step0083":
+    if active_step_name(ROOT) != "step0083":
         pytest.skip("S83 migration proof belongs to its immutable snapshot")
     proof = json.loads((ROOT / "docs/history/s82-equivalence.json").read_text())
     for path, expected in proof["unchanged"].items():
@@ -22,8 +23,7 @@ def test_s83_source_equivalence() -> None:
 
 
 def test_s84_modeling_source_equivalence() -> None:
-    marker = ROOT / "step.txt"
-    if not marker.is_file() or marker.read_text().strip() != "step0084":
+    if active_step_name(ROOT) != "step0084":
         pytest.skip("S84 maintenance proof belongs to its immutable snapshot")
     proof = json.loads((ROOT / "docs/history/s83-equivalence.json").read_text())
     for path, expected in proof["unchanged"].items():

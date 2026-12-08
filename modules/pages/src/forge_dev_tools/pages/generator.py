@@ -198,10 +198,8 @@ class SiteGenerator:
             for path in source_files | evidence
             if re.match(r"^step[0-9]{4}/", path)
         }
-        if head and "step.txt" in source_files:
-            active = self._source.read(head, "step.txt").strip()
-            if not re.fullmatch(r"step[0-9]{4}", active):
-                raise ValueError("Invalid active source step")
+        active = self._source.active_step(head) if head else None
+        if head and active:
             step_ids.add(active)
             step_ids.update(self._archive_index(head, source_files))
         steps = sorted(step_ids)
@@ -224,7 +222,17 @@ class SiteGenerator:
                 ["**No qualified build is published for this lane yet.**", ""]
             )
         latest = None
-        if build:
+        current_root = None
+        if build and active and f"current/{active}/manifest.json" in evidence:
+            current_root = f"current/{active}"
+            manifest = json.loads(
+                self._source.read(build, f"{current_root}/manifest.json")
+            )
+            if manifest.get("step") == active and manifest.get("result") == "passed":
+                latest = active
+            else:
+                raise ValueError("Invalid current qualification manifest")
+        if build and latest is None:
             for step in reversed(steps):
                 manifest_path = f"{step}/manifest.json"
                 if manifest_path not in evidence:
@@ -242,7 +250,11 @@ class SiteGenerator:
         if latest and build:
             information.extend(
                 [
-                    f"Latest published qualification: **[{latest}](history/{latest}/)**",
+                    (
+                        f"Latest published qualification: **{latest} (current revision)**"
+                        if current_root
+                        else f"Latest published qualification: **[{latest}](history/{latest}/)**"
+                    ),
                     "",
                     f"Qualified source: `{_cell(manifest.get('source_sha', 'Unavailable'))}`",
                     "",
@@ -250,7 +262,12 @@ class SiteGenerator:
             )
             lines.extend(["[Development history](history/)", ""])
             data = self._modeling_data(
-                build, latest, evidence, head=head, catalog=data_root is not None
+                build,
+                latest,
+                evidence,
+                head=head,
+                catalog=data_root is not None,
+                evidence_root=current_root,
             )
             if data is not None:
                 if data_root is not None:
@@ -273,7 +290,7 @@ class SiteGenerator:
                 )
             else:
                 for name in ("reference", "concepts"):
-                    document = f"{latest}/docs/{name}.md"
+                    document = f"{current_root or latest}/docs/{name}.md"
                     if document in evidence:
                         label = (
                             "Developer Reference"
@@ -281,7 +298,10 @@ class SiteGenerator:
                             else "Developer Concepts"
                         )
                         text = self._evidence_links(
-                            self._source.read(build, document), latest, build, evidence
+                            self._source.read(build, document),
+                            current_root or latest,
+                            build,
+                            evidence,
                         )
                         _page(folder / name / "index.md", label, text)
                         lines.append(f"- [{label}]({name}/)")
@@ -772,14 +792,16 @@ class SiteGenerator:
         head: str | None,
         candidate: bool = False,
         catalog: bool = False,
+        evidence_root: str | None = None,
     ) -> dict[str, Any] | None:
-        path = f"{step}/docs/modeling.json"
+        root = evidence_root or step
+        path = f"{root}/docs/modeling.json"
         if path not in evidence:
             return None
         data = json.loads(self._source.read(build, path))
         if data.get("schema") != 1 or data.get("step") != step:
             raise ValueError("Invalid modeling evidence metadata")
-        manifest = json.loads(self._source.read(build, f"{step}/manifest.json"))
+        manifest = json.loads(self._source.read(build, f"{root}/manifest.json"))
         revision = manifest.get("source_sha", "")
         data["source_sha"] = revision
         result = manifest.get("result", "unavailable")
@@ -790,13 +812,13 @@ class SiteGenerator:
         ):
             result = f"{result} (stale)"
         data["qualification"] = result
-        spec_path = f"{step}/docs/specifications.json"
+        spec_path = f"{root}/docs/specifications.json"
         if spec_path in evidence:
             specs = json.loads(self._source.read(build, spec_path))
             if specs.get("schema") != 1 or specs.get("step") != step:
                 raise ValueError("Invalid specification evidence metadata")
             data["specifications"] = specs
-            verification_path = f"{step}/tests/verification.json"
+            verification_path = f"{root}/tests/verification.json"
             if verification_path in evidence:
                 observed = json.loads(self._source.read(build, verification_path))
                 if (
@@ -815,9 +837,9 @@ class SiteGenerator:
                                 + f"#L{int(test['line'])}"
                             )
                         for case in test["cases"]:
-                            self._case_evidence_links(case, step, build, evidence)
+                            self._case_evidence_links(case, root, build, evidence)
                     for case in observed.get("diagnostic_cases", []):
-                        self._case_evidence_links(case, step, build, evidence)
+                        self._case_evidence_links(case, root, build, evidence)
                     data["verification"] = observed
         source_ref = self._source.revision(revision) if catalog and revision else None
         source_files = set(self._source.files(source_ref)) if source_ref else set()
@@ -834,7 +856,7 @@ class SiteGenerator:
         for op in data["operations"]:
             links = {}
             for name, relative in op["evidence"].items():
-                target = f"{step}/{relative.removeprefix('../')}"
+                target = f"{root}/{relative.removeprefix('../')}"
                 if target in evidence:
                     links[name] = self._link(build, target)
             op["evidence"] = links
@@ -845,10 +867,10 @@ class SiteGenerator:
                     or re.fullmatch(r"examples/[a-zA-Z0-9_/-]+/model\.py", filename)
                 ):
                     continue
-                prefix = f"{step}/{filename.removesuffix('model.py')}"
+                prefix = f"{root}/{filename.removesuffix('model.py')}"
                 if catalog and filename == "examples/model.py":
                     # The root example has always been published as single_box.
-                    prefix = f"{step}/examples/single_box/"
+                    prefix = f"{root}/examples/single_box/"
                 artifacts = {}
                 for name, label in (
                     ("model.sc", "Native model"),
@@ -946,10 +968,8 @@ class SiteGenerator:
             tree = self._source.tree(current, step) or self._source.root_tree(current)
             return original == tree
         if (
-            "step.txt" in self._source.files(qualified)
-            and "step.txt" in self._source.files(current)
-            and self._source.read(qualified, "step.txt").strip() == step
-            and self._source.read(current, "step.txt").strip() == step
+            self._source.active_step(qualified) == step
+            and self._source.active_step(current) == step
         ):
             return self._source.active_signature(qualified) == (
                 self._source.active_signature(current)
@@ -975,9 +995,9 @@ class SiteGenerator:
         if self._source.tree(head, step):
             return head
         files = set(self._source.files(head))
-        if "step.txt" not in files:
+        active = self._source.active_step(head)
+        if active is None:
             return None
-        active = self._source.read(head, "step.txt").strip()
         if step == active:
             return head
         if step > active:
@@ -989,11 +1009,7 @@ class SiteGenerator:
                 return revision
             return None
         revision = self._source.revision(f"refs/tags/snapshot/{step}")
-        if (
-            revision
-            and "step.txt" in self._source.files(revision)
-            and self._source.read(revision, "step.txt").strip() == step
-        ):
+        if revision and self._source.active_step(revision) == step:
             return revision
         return None
 

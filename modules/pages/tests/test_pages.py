@@ -817,3 +817,40 @@ def test_current_only_preview_omits_history_without_changing_full_default(
         "History is published independently"
         not in (tmp_path / "ready/_index.md").read_text()
     )
+
+
+def test_current_modeling_evidence_links_do_not_use_historical_paths(
+    tmp_path: Path, monkeypatch
+) -> None:
+    step = "step0125"
+    source = "a" * 40
+    build = "b" * 40
+    root = f"current/{step}"
+    artifacts = {
+        f"{root}/manifest.json": json.dumps(
+            {"source_sha": source, "step": step, "result": "passed"}
+        ),
+        f"{root}/docs/modeling.json": json.dumps(
+            {
+                "schema": 1,
+                "step": step,
+                "operations": [
+                    {"evidence": {"ir": "../examples/box/ir.json"}, "examples": []}
+                ],
+            }
+        ),
+        f"{root}/examples/box/ir.json": "{}",
+        f"{step}/examples/box/ir.json": "{}",
+    }
+    reader = GitSource(tmp_path)
+    monkeypatch.setattr(reader, "revision", lambda ref: ref)
+    monkeypatch.setattr(reader, "read", lambda ref, path: artifacts[path])
+    generator = SiteGenerator(reader, "owner/repo")
+    data = generator._modeling_data(
+        build, step, set(artifacts), head=source, evidence_root=root
+    )
+    assert data is not None
+    assert data["qualification"] == "passed"
+    assert data["operations"][0]["evidence"]["ir"] == (
+        f"https://github.com/owner/repo/blob/{build}/{root}/examples/box/ir.json"
+    )

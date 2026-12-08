@@ -2,11 +2,13 @@
 
 from copy import deepcopy
 import hashlib
+import io
 import json
 import os
 from pathlib import Path
 import tempfile
 import unittest
+import zipfile
 from unittest.mock import patch
 
 from forge_dev_merge_policy import merge as policy
@@ -266,6 +268,275 @@ class QualificationTests(unittest.TestCase):
         }):
             with self.assertRaises(policy.Refused):
                 policy.qualify(REPO, pr_fixture())
+
+
+class AdoptionBindingTests(unittest.TestCase):
+    def fixture(self):
+        pr = pr_fixture()
+        pr["head"]["ref"] = "issue/685"
+        run = dict(run_fixture(), workflow_id=99, status="completed",
+                   conclusion="success", path=".github/workflows/ci.yml",
+                   created_at="2026-12-08T14:33:16Z", head_branch="issue/685",
+                   repository={"id": 123, "full_name": REPO},
+                   head_repository={"id": 123, "full_name": REPO},
+                   pull_requests=[{"number": 7, "head": deepcopy(pr["head"]),
+                                   "base": deepcopy(pr["base"])}])
+        jobs = [job_fixture(id=200)]
+        artifacts = [{
+            "id": 500, "name": "step-evidence", "expired": False,
+            "size_in_bytes": 100, "digest": "sha256:" + "f" * 64,
+            "workflow_run": {
+                "id": 100, "repository_id": 123, "head_repository_id": 123,
+                "head_branch": "issue/685", "head_sha": HEAD,
+            },
+        }]
+        commit = {"sha": TEST_MERGE, "tree": {"sha": TREE},
+                  "parents": [{"sha": BASE}, {"sha": HEAD}]}
+        return pr, [run], jobs, artifacts, commit, "2026-12-08T14:33:11Z"
+
+    def test_exact_fresh_ready_binding(self):
+        args = self.fixture()
+        before = deepcopy(args)
+        result = policy.adoption_binding(REPO, *args)
+        self.assertEqual(args, before)
+        self.assertEqual(result["source_sha"], TEST_MERGE)
+        self.assertEqual(result["tree"], TREE)
+        self.assertEqual(result["base_sha"], BASE)
+        self.assertEqual(result["head_sha"], HEAD)
+        self.assertEqual(result["run_id"], 100)
+        self.assertEqual(result["job_id"], 200)
+        self.assertEqual(result["artifact_id"], 500)
+        self.assertEqual(result["run_attempt"], 1)
+
+    def test_non_equivalent_binding_is_refused(self):
+        for defect in (
+            "draft", "fork", "main", "nonissue", "stale_head", "stale_base",
+            "wrong_workflow", "wrong_repository", "wrong_branch", "failed",
+            "in_progress", "old_ready", "same_second", "invalid_time",
+            "rerun", "reuse", "wrong_job", "duplicate_job", "missing_job_id",
+            "missing_artifact", "expired", "wrong_artifact_source", "wrong_commit",
+            "wrong_parents",
+        ):
+            with self.subTest(defect=defect):
+                pr, runs, jobs, artifacts, commit, ready = self.fixture()
+                run = runs[0]
+                if defect == "draft":
+                    pr["draft"] = True
+                elif defect == "fork":
+                    pr["head"]["repo"]["full_name"] = "other/forge"
+                elif defect == "main":
+                    pr["base"]["ref"] = "main"
+                elif defect == "nonissue":
+                    pr["head"]["ref"] = "dev"
+                elif defect == "stale_head":
+                    run["pull_requests"][0]["head"]["sha"] = TREE
+                elif defect == "stale_base":
+                    run["pull_requests"][0]["base"]["sha"] = TREE
+                elif defect == "wrong_workflow":
+                    run["path"] = ".github/workflows/other.yml"
+                elif defect == "wrong_repository":
+                    run["repository"]["full_name"] = "other/forge"
+                elif defect == "wrong_branch":
+                    run["head_branch"] = "issue/old"
+                elif defect == "failed":
+                    run["conclusion"] = "failure"
+                elif defect == "in_progress":
+                    run["status"] = "in_progress"
+                elif defect == "old_ready":
+                    ready = "2026-12-08T14:33:17Z"
+                elif defect == "same_second":
+                    ready = run["created_at"]
+                elif defect == "invalid_time":
+                    ready = "2026-12-08T14:33:11"
+                elif defect == "rerun":
+                    run["run_attempt"] = jobs[0]["run_attempt"] = 2
+                elif defect == "reuse":
+                    artifacts.append({"name": "qualification-reuse"})
+                elif defect == "wrong_job":
+                    jobs[0]["run_id"] = 101
+                elif defect == "duplicate_job":
+                    jobs.append(deepcopy(jobs[0]))
+                elif defect == "missing_job_id":
+                    del jobs[0]["id"]
+                elif defect == "missing_artifact":
+                    artifacts.clear()
+                elif defect == "expired":
+                    artifacts[0]["expired"] = True
+                elif defect == "wrong_artifact_source":
+                    artifacts[0]["workflow_run"]["head_sha"] = TREE
+                elif defect == "wrong_commit":
+                    commit["sha"] = TREE
+                else:
+                    commit["parents"].reverse()
+                with self.assertRaises(policy.Refused):
+                    policy.adoption_binding(REPO, pr, runs, jobs, artifacts, commit, ready)
+
+
+    def test_capture_is_optional_and_uses_actual_latest_ready(self):
+        pr, runs, jobs, artifacts, commit, ready = self.fixture()
+        timeline = [{"event": "ready_for_review", "created_at": ready}]
+        with patch.object(policy, "request", return_value=[timeline]), \
+             patch.object(policy, "collection", return_value=artifacts):
+            binding = policy.capture_adoption_binding(REPO, pr, runs[0], jobs, commit)
+        self.assertEqual(binding["run_id"], 100)
+        for events in ([], timeline + [{"event": "convert_to_draft"}]):
+            with patch.object(policy, "request", return_value=[events]):
+                self.assertEqual(policy.capture_adoption_binding(
+                    REPO, pr, runs[0], jobs, commit), {})
+
+    def test_record_only_from_trusted_policy_and_no_mutation(self):
+        binding = policy.adoption_binding(REPO, *self.fixture())
+        before = deepcopy(binding)
+        with tempfile.TemporaryDirectory() as work:
+            root = Path(work)
+            output = root / "output"
+            env = {
+                "GITHUB_EVENT_NAME": "issue_comment", "GITHUB_REPOSITORY": REPO,
+                "GITHUB_REF_NAME": "main", "GITHUB_SHA": BASE,
+                "GITHUB_WORKFLOW_SHA": BASE,
+                "GITHUB_WORKFLOW_REF": f"{REPO}/.github/workflows/merge-policy.yml@refs/heads/main",
+                "GITHUB_RUN_ATTEMPT": "1", "GITHUB_RUN_ID": "300",
+                "RUNNER_TEMP": str(root), "GITHUB_OUTPUT": str(output),
+            }
+            with patch.dict(os.environ, dict(env, GITHUB_RUN_ATTEMPT="2")):
+                policy.record_adoption_binding(REPO, binding, MERGED)
+            self.assertFalse(output.exists())
+            with patch.dict(os.environ, env):
+                policy.record_adoption_binding(REPO, binding, MERGED)
+            self.assertEqual(binding, before)
+            path = root / "forge-adoption.json"
+            record = json.loads(path.read_text())
+            self.assertEqual(record["accepted_sha"], MERGED)
+            self.assertEqual(record["source_sha"], TEST_MERGE)
+            self.assertEqual(record["policy_run_id"], 300)
+            self.assertEqual(record["policy_sha"], BASE)
+            self.assertEqual(output.read_text(), f"adoption_receipt={path}\n")
+
+
+    def test_authenticate_trusted_binding_and_original_execution(self):
+        pr, runs, jobs, artifacts, tested, ready = self.fixture()
+        original = runs[0]
+        binding = policy.adoption_binding(REPO, *self.fixture())
+        binding.update(accepted_sha=MERGED, policy_run_id=300,
+                       policy_run_attempt=1, policy_sha=BASE)
+        accepted = {"sha": MERGED, "tree": {"sha": TREE},
+                    "parents": [{"sha": BASE}]}
+        pr.update(merged=True, state="closed", merge_commit_sha=MERGED)
+        original["pull_requests"] = []  # normal post-cleanup service behavior
+        self.assertIs(policy.verify_adopted_execution(
+            REPO, binding, pr, original, jobs, artifacts, tested, accepted),
+            artifacts[0])
+        stream = io.BytesIO()
+        with zipfile.ZipFile(stream, "w") as archive:
+            archive.writestr("forge-adoption.json", json.dumps(binding))
+        data = stream.getvalue()
+        trusted = dict(id=300, event="issue_comment",
+                       path=".github/workflows/merge-policy.yml", head_branch="main",
+                       head_sha=BASE, run_attempt=1, actor={"login": "owner"},
+                       repository={"id": 123, "full_name": REPO},
+                       head_repository={"id": 123, "full_name": REPO})
+        trusted_jobs = [dict(job_fixture(), name="merge", run_id=300)]
+        receipt = {
+            "id": 600, "name": "permanent-qualification-binding", "expired": False,
+            "size_in_bytes": len(data), "digest": "sha256:" + hashlib.sha256(data).hexdigest(),
+            "workflow_run": {"id": 300, "repository_id": 123, "head_repository_id": 123,
+                             "head_branch": "main", "head_sha": BASE},
+        }
+        self.assertEqual(policy.read_adoption_binding(
+            REPO, receipt, trusted, trusted_jobs, data), binding)
+        for changes in ({"head_branch": "dev"}, {"event": "pull_request"},
+                        {"path": ".github/workflows/other.yml"}, {"run_attempt": 2},
+                        {"actor": {"login": "other"}}):
+            with self.subTest(changes=changes), self.assertRaises(policy.Refused):
+                policy.read_adoption_binding(
+                    REPO, receipt, dict(trusted, **changes), trusted_jobs, data)
+        with self.assertRaises(policy.Refused):
+            policy.read_adoption_binding(REPO, receipt, trusted, trusted_jobs, data + b"x")
+        with self.assertRaises(policy.Refused):
+            policy.read_adoption_binding(
+                REPO, receipt, trusted, [dict(trusted_jobs[0], conclusion="failure")], data)
+        for defect in ("tree", "parent", "artifact", "job", "run", "pr"):
+            with self.subTest(defect=defect):
+                p, rr, jj, aa, tt, cc = deepcopy(
+                    (pr, original, jobs, artifacts, tested, accepted))
+                if defect == "tree":
+                    cc["tree"]["sha"] = HEAD
+                elif defect == "parent":
+                    cc["parents"][0]["sha"] = HEAD
+                elif defect == "artifact":
+                    aa[0]["id"] = 501
+                elif defect == "job":
+                    jj[0]["id"] = 201
+                elif defect == "run":
+                    rr["run_attempt"] = 2
+                else:
+                    p["merge_commit_sha"] = HEAD
+                with self.assertRaises(policy.Refused):
+                    policy.verify_adopted_execution(
+                        REPO, binding, p, rr, jj, aa, tt, cc)
+
+
+    def test_prepare_permanent_candidate_is_read_only_and_refuses_moved_target(self):
+        pr, runs, jobs, artifacts, tested, ready = self.fixture()
+        binding = policy.adoption_binding(REPO, *self.fixture())
+        binding.update(accepted_sha=MERGED, policy_run_id=300,
+                       policy_run_attempt=1, policy_sha=BASE)
+        accepted = {"sha": MERGED, "tree": {"sha": TREE},
+                    "parents": [{"sha": BASE}]}
+        pr.update(merged=True, state="closed", merge_commit_sha=MERGED)
+        original_bytes = b"original qualification"
+        artifact = artifacts[0]
+        artifact.update(size_in_bytes=len(original_bytes),
+                        digest="sha256:" + hashlib.sha256(original_bytes).hexdigest())
+        binding.update(size_in_bytes=artifact["size_in_bytes"], digest=artifact["digest"])
+        stream = io.BytesIO()
+        with zipfile.ZipFile(stream, "w") as archive:
+            archive.writestr("forge-adoption.json", json.dumps(binding))
+        binding_bytes = stream.getvalue()
+        trusted = dict(id=300, event="issue_comment",
+                       path=".github/workflows/merge-policy.yml", head_branch="main",
+                       head_sha=BASE, run_attempt=1, actor={"login": "owner"},
+                       repository={"id": 123, "full_name": REPO},
+                       head_repository={"id": 123, "full_name": REPO})
+        trusted_jobs = [dict(job_fixture(), name="merge", run_id=300)]
+        receipt = {
+            "id": 600, "name": "permanent-qualification-binding", "expired": False,
+            "size_in_bytes": len(binding_bytes),
+            "digest": "sha256:" + hashlib.sha256(binding_bytes).hexdigest(),
+            "workflow_run": {"id": 300, "repository_id": 123, "head_repository_id": 123,
+                             "head_branch": "main", "head_sha": BASE},
+        }
+        for moved in (False, True):
+            with self.subTest(moved=moved), tempfile.TemporaryDirectory() as work:
+                root = Path(work)
+                output = root / "output"
+                with patch.dict(os.environ, {
+                    "FORGE_ADOPTION_ARTIFACT_ID": "600", "GITHUB_ACTIONS": "true",
+                    "GITHUB_EVENT_NAME": "workflow_dispatch", "GITHUB_REF_NAME": "dev",
+                    "GITHUB_RUN_ATTEMPT": "1", "GITHUB_REPOSITORY": REPO,
+                    "GITHUB_SHA": MERGED, "GITHUB_RUN_ID": "400",
+                    "RUNNER_TEMP": str(root), "GITHUB_OUTPUT": str(output),
+                }), patch.object(policy, "request", side_effect=[
+                    receipt, trusted, pr, runs[0], tested, accepted,
+                ]) as api, patch.object(policy, "collection", side_effect=[
+                    trusted_jobs, [receipt], jobs, artifacts,
+                ]), patch.object(policy.subprocess, "check_output",
+                                  side_effect=[binding_bytes, original_bytes]), \
+                     patch.object(policy, "require_ref", side_effect=[
+                         None, policy.Refused("moved") if moved else None,
+                     ]):
+                    policy.prepare_permanent_reuse()
+                self.assertTrue(all(call.kwargs.get("method", "GET") == "GET"
+                                    for call in api.call_args_list))
+                if moved:
+                    self.assertFalse(output.exists())
+                else:
+                    candidate = Path(output.read_text().strip().split("=", 1)[1])
+                    self.assertEqual((candidate / "artifact.zip").read_bytes(), original_bytes)
+                    self.assertEqual((candidate / "binding.zip").read_bytes(), binding_bytes)
+                    proof = json.loads((candidate / "provenance.json").read_text())
+                    self.assertEqual(proof["binding"], binding)
+                    self.assertEqual(proof["current_run_id"], 400)
 
 
 class MergeTests(unittest.TestCase):

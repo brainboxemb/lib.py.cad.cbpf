@@ -263,6 +263,7 @@ def test_history_is_independently_dispatched_from_new_acceptance():
     guard = " ".join(archive["if"].split())
     assert guard.startswith("always() && github.ref_name == 'dev' && ")
     assert "needs.qualify-and-publish.result == 'success'" in guard
+    assert "needs.qualify-and-publish.outputs.accept_step == 'true'" in guard
     assert (
         "github.event_name == 'workflow_dispatch' && inputs.mode == 'archive'" in guard
     )
@@ -288,9 +289,17 @@ def test_history_is_independently_dispatched_from_new_acceptance():
         if "stable history" in step.get("name", "")
     )
     assert stable["if"] == (
-        "github.ref_name == 'main' && steps.publish.outputs.evidence_sha != ''"
+        "github.ref_name == 'main' && steps.publish.outputs.accept_step == 'true' "
+        "&& steps.publish.outputs.evidence_sha != ''"
     )
-    assert 'if [[ "$step" == "$previous" ]]' in stable["run"]
+    publish = next(
+        step
+        for step in ci["qualify-and-publish"]["steps"]
+        if step.get("id") == "publish"
+    )
+    assert 'revision_step(root, "HEAD^1")' in publish["run"]
+    assert "current != previous" in publish["run"]
+    assert 'if [[ "$accept_step" == true ]]' in publish["run"]
     assert "-f lane=main" in stable["run"]
     assert "history" not in str(ci["request-dev-pages"]["needs"])
 
