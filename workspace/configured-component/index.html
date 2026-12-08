@@ -18,8 +18,8 @@ Name Declared expression Unit size_mm 80 mm Configurations Active configuration:
 Configuration parameter:size_mm feature:0/0:panel_pin Large 100 false Medium 80 true Small 60 true Expected model setup (IR) { &#34;configuration&#34;: { &#34;active&#34;: &#34;Medium&#34;, &#34;columns&#34;: [ &#34;parameter:size_mm&#34;, &#34;feature:0/0:panel_pin&#34; ], &#34;drives&#34;: [], &#34;rows&#34;: { &#34;Large&#34;: [ 100, false ], &#34;Medium&#34;: [ 80, true ], &#34;Small&#34;: [ 60, true ] } }, &#34;objects&#34;: [ { &#34;name&#34;: &#34;Assembly&#34;, &#34;objects&#34;: [ { &#34;name&#34;: &#34;Coupler&#34;, &#34;objects&#34;: [ { &#34;feature&#34;: &#34;panel_pin&#34;, &#34;geometry&#34;: { &#34;left&#34;: { &#34;geometry&#34;: { &#34;height&#34;: 4, &#34;length&#34;: { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 80 }, &#34;name&#34;: &#34;size_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; }, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: 20 }, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;operation&#34;: &#34;cut&#34;, &#34;right&#34;: { &#34;geometry&#34;: { &#34;axis&#34;: &#34;Z&#34;, &#34;diameter&#34;: 5, &#34;height&#34;: 20, &#34;type&#34;: &#34;cylinder&#34; }, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;type&#34;: &#34;boolean&#34; }, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;occurrence_name&#34;: &#34;Left&#34;, &#34;type&#34;: &#34;component&#34; }, { &#34;name&#34;: &#34;Right&#34;, &#34;source&#34;: 0, &#34;type&#34;: &#34;occurrence&#34; }, { &#34;operation&#34;: &#34;at&#34;, &#34;target&#34;: 1, &#34;type&#34;: &#34;placement&#34;, &#34;xyz&#34;: [ 120, 0, 0 ] } ], &#34;type&#34;: &#34;component&#34; } ], &#34;parameters&#34;: [ { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 80 }, &#34;name&#34;: &#34;size_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 Body Closed Volume (mm³) Bounds (mm) Box true 6400 Min: [-40,-10,-2]
 Max: [40,10,2] Box (Assembly:1/Coupler:2) true 6400 Min: [80,-10,-2]
-Max: [160,10,2] Complete published geometry report { &#34;definition_body_count&#34;: 1, &#34;execution_id&#34;: &#34;357a2ae1-e64c-45b6-882c-3bfa3cd35602&#34;, &#34;measured_body_count&#34;: 2, &#34;observed&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 40, 10, 2 ], &#34;minimum&#34;: [ -40, -10, -2 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 6400 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ 160, 10, 2 ], &#34;minimum&#34;: [ 80, -10, -2 ], &#34;name&#34;: &#34;Box (Assembly:1/Coupler:2)&#34;, &#34;volume_mm3&#34;: 6400 } ], &#34;occurrence_count&#34;: 2, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Reopened and restored model Saved-edit trace Qualification context step0125 · passed
-Source revision: 20b2909086ba56a103bfe82b9af16d69975cf00c
+Max: [160,10,2] Complete published geometry report { &#34;definition_body_count&#34;: 1, &#34;execution_id&#34;: &#34;7115b261-a223-4d22-a8da-6798e79aa9a1&#34;, &#34;measured_body_count&#34;: 2, &#34;observed&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 40, 10, 2 ], &#34;minimum&#34;: [ -40, -10, -2 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 6400 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ 160, 10, 2 ], &#34;minimum&#34;: [ 80, -10, -2 ], &#34;name&#34;: &#34;Box (Assembly:1/Coupler:2)&#34;, &#34;volume_mm3&#34;: 6400 } ], &#34;occurrence_count&#34;: 2, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Reopened and restored model Saved-edit trace Qualification context step0125 · passed
+Source revision: 33d2667656c3085e1ab69216c385e9b27f75246b
 Related record Overview API Reference configure Attach native configurations to the completed final component.
 component.configure(*, active, columns, rows, drives=None)
 Configure editable parameters and named history features on a completed final component. Linked occurrences share definition history.
@@ -4604,7 +4604,7 @@ model.configure(
     Complete published geometry report
       {
   &#34;definition_body_count&#34;: 1,
-  &#34;execution_id&#34;: &#34;357a2ae1-e64c-45b6-882c-3bfa3cd35602&#34;,
+  &#34;execution_id&#34;: &#34;7115b261-a223-4d22-a8da-6798e79aa9a1&#34;,
   &#34;measured_body_count&#34;: 2,
   &#34;observed&#34;: [
     {
@@ -4649,7 +4649,8 @@ model.configure(
   
   Qualification context
   step0125 · passed
-  Source revision: 20b2909086ba56a103bfe82b9af16d69975cf00c
+  Source revision: 33d2667656c3085e1ab69216c385e9b27f75246b
+  
   
 
 
@@ -5772,8 +5773,8 @@ Name Declared expression Unit size_mm 80 mm Configurations Active configuration:
 Configuration parameter:size_mm feature:0/0:panel_pin Large 100 false Medium 80 true Small 60 true Expected model setup (IR) { &#34;configuration&#34;: { &#34;active&#34;: &#34;Medium&#34;, &#34;columns&#34;: [ &#34;parameter:size_mm&#34;, &#34;feature:0/0:panel_pin&#34; ], &#34;drives&#34;: [], &#34;rows&#34;: { &#34;Large&#34;: [ 100, false ], &#34;Medium&#34;: [ 80, true ], &#34;Small&#34;: [ 60, true ] } }, &#34;objects&#34;: [ { &#34;name&#34;: &#34;Assembly&#34;, &#34;objects&#34;: [ { &#34;name&#34;: &#34;Coupler&#34;, &#34;objects&#34;: [ { &#34;feature&#34;: &#34;panel_pin&#34;, &#34;geometry&#34;: { &#34;left&#34;: { &#34;geometry&#34;: { &#34;height&#34;: 4, &#34;length&#34;: { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 80 }, &#34;name&#34;: &#34;size_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; }, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: 20 }, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;operation&#34;: &#34;cut&#34;, &#34;right&#34;: { &#34;geometry&#34;: { &#34;axis&#34;: &#34;Z&#34;, &#34;diameter&#34;: 5, &#34;height&#34;: 20, &#34;type&#34;: &#34;cylinder&#34; }, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;type&#34;: &#34;boolean&#34; }, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;occurrence_name&#34;: &#34;Left&#34;, &#34;type&#34;: &#34;component&#34; }, { &#34;name&#34;: &#34;Right&#34;, &#34;source&#34;: 0, &#34;type&#34;: &#34;occurrence&#34; }, { &#34;operation&#34;: &#34;at&#34;, &#34;target&#34;: 1, &#34;type&#34;: &#34;placement&#34;, &#34;xyz&#34;: [ 120, 0, 0 ] } ], &#34;type&#34;: &#34;component&#34; } ], &#34;parameters&#34;: [ { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 80 }, &#34;name&#34;: &#34;size_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 Body Closed Volume (mm³) Bounds (mm) Box true 6400 Min: [-40,-10,-2]
 Max: [40,10,2] Box (Assembly:1/Coupler:2) true 6400 Min: [80,-10,-2]
-Max: [160,10,2] Complete published geometry report { &#34;definition_body_count&#34;: 1, &#34;execution_id&#34;: &#34;357a2ae1-e64c-45b6-882c-3bfa3cd35602&#34;, &#34;measured_body_count&#34;: 2, &#34;observed&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 40, 10, 2 ], &#34;minimum&#34;: [ -40, -10, -2 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 6400 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ 160, 10, 2 ], &#34;minimum&#34;: [ 80, -10, -2 ], &#34;name&#34;: &#34;Box (Assembly:1/Coupler:2)&#34;, &#34;volume_mm3&#34;: 6400 } ], &#34;occurrence_count&#34;: 2, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Reopened and restored model Saved-edit trace Qualification context step0125 · passed
-Source revision: 20b2909086ba56a103bfe82b9af16d69975cf00c
+Max: [160,10,2] Complete published geometry report { &#34;definition_body_count&#34;: 1, &#34;execution_id&#34;: &#34;7115b261-a223-4d22-a8da-6798e79aa9a1&#34;, &#34;measured_body_count&#34;: 2, &#34;observed&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 40, 10, 2 ], &#34;minimum&#34;: [ -40, -10, -2 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 6400 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ 160, 10, 2 ], &#34;minimum&#34;: [ 80, -10, -2 ], &#34;name&#34;: &#34;Box (Assembly:1/Coupler:2)&#34;, &#34;volume_mm3&#34;: 6400 } ], &#34;occurrence_count&#34;: 2, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Reopened and restored model Saved-edit trace Qualification context step0125 · passed
+Source revision: 33d2667656c3085e1ab69216c385e9b27f75246b
 Related record Overview API Reference configure Attach native configurations to the completed final component.
 component.configure(*, active, columns, rows, drives=None)
 Configure editable parameters and named history features on a completed final component. Linked occurrences share definition history.
@@ -5820,8 +5821,8 @@ Name Declared expression Unit size_mm 80 mm Configurations Active configuration:
 Configuration parameter:size_mm feature:0/0:panel_pin Large 100 false Medium 80 true Small 60 true Expected model setup (IR) { &#34;configuration&#34;: { &#34;active&#34;: &#34;Medium&#34;, &#34;columns&#34;: [ &#34;parameter:size_mm&#34;, &#34;feature:0/0:panel_pin&#34; ], &#34;drives&#34;: [], &#34;rows&#34;: { &#34;Large&#34;: [ 100, false ], &#34;Medium&#34;: [ 80, true ], &#34;Small&#34;: [ 60, true ] } }, &#34;objects&#34;: [ { &#34;name&#34;: &#34;Assembly&#34;, &#34;objects&#34;: [ { &#34;name&#34;: &#34;Coupler&#34;, &#34;objects&#34;: [ { &#34;feature&#34;: &#34;panel_pin&#34;, &#34;geometry&#34;: { &#34;left&#34;: { &#34;geometry&#34;: { &#34;height&#34;: 4, &#34;length&#34;: { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 80 }, &#34;name&#34;: &#34;size_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; }, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: 20 }, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;operation&#34;: &#34;cut&#34;, &#34;right&#34;: { &#34;geometry&#34;: { &#34;axis&#34;: &#34;Z&#34;, &#34;diameter&#34;: 5, &#34;height&#34;: 20, &#34;type&#34;: &#34;cylinder&#34; }, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;type&#34;: &#34;boolean&#34; }, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;occurrence_name&#34;: &#34;Left&#34;, &#34;type&#34;: &#34;component&#34; }, { &#34;name&#34;: &#34;Right&#34;, &#34;source&#34;: 0, &#34;type&#34;: &#34;occurrence&#34; }, { &#34;operation&#34;: &#34;at&#34;, &#34;target&#34;: 1, &#34;type&#34;: &#34;placement&#34;, &#34;xyz&#34;: [ 120, 0, 0 ] } ], &#34;type&#34;: &#34;component&#34; } ], &#34;parameters&#34;: [ { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 80 }, &#34;name&#34;: &#34;size_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 Body Closed Volume (mm³) Bounds (mm) Box true 6400 Min: [-40,-10,-2]
 Max: [40,10,2] Box (Assembly:1/Coupler:2) true 6400 Min: [80,-10,-2]
-Max: [160,10,2] Complete published geometry report { &#34;definition_body_count&#34;: 1, &#34;execution_id&#34;: &#34;357a2ae1-e64c-45b6-882c-3bfa3cd35602&#34;, &#34;measured_body_count&#34;: 2, &#34;observed&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 40, 10, 2 ], &#34;minimum&#34;: [ -40, -10, -2 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 6400 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ 160, 10, 2 ], &#34;minimum&#34;: [ 80, -10, -2 ], &#34;name&#34;: &#34;Box (Assembly:1/Coupler:2)&#34;, &#34;volume_mm3&#34;: 6400 } ], &#34;occurrence_count&#34;: 2, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Reopened and restored model Saved-edit trace Qualification context step0125 · passed
-Source revision: 20b2909086ba56a103bfe82b9af16d69975cf00c
+Max: [160,10,2] Complete published geometry report { &#34;definition_body_count&#34;: 1, &#34;execution_id&#34;: &#34;7115b261-a223-4d22-a8da-6798e79aa9a1&#34;, &#34;measured_body_count&#34;: 2, &#34;observed&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 40, 10, 2 ], &#34;minimum&#34;: [ -40, -10, -2 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 6400 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ 160, 10, 2 ], &#34;minimum&#34;: [ 80, -10, -2 ], &#34;name&#34;: &#34;Box (Assembly:1/Coupler:2)&#34;, &#34;volume_mm3&#34;: 6400 } ], &#34;occurrence_count&#34;: 2, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Reopened and restored model Saved-edit trace Qualification context step0125 · passed
+Source revision: 33d2667656c3085e1ab69216c385e9b27f75246b
 Related record Overview API Reference configure Attach native configurations to the completed final component.
 component.configure(*, active, columns, rows, drives=None)
 Configure editable parameters and named history features on a completed final component. Linked occurrences share definition history.
@@ -10698,7 +10699,7 @@ Pinned requirements source">
     
   
   <h2>Model source</h2>
-  <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/20b2909086ba56a103bfe82b9af16d69975cf00c/examples/configured_component/model.py"><code>examples/configured_component/model.py</code></a></p>
+  <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/33d2667656c3085e1ab69216c385e9b27f75246b/examples/configured_component/model.py"><code>examples/configured_component/model.py</code></a></p>
   <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">cbpf</span> <span class="kn">import</span> <span class="n">Box</span><span class="p">,</span> <span class="n">Component</span><span class="p">,</span> <span class="n">Cylinder</span><span class="p">,</span> <span class="n">Parameter</span><span class="p">,</span> <span class="n">feature</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="n">size_mm</span> <span class="o">=</span> <span class="n">Parameter</span><span class="p">(</span><span class="s2">&#34;size_mm&#34;</span><span class="p">,</span> <span class="mi">80</span><span class="p">)</span>
@@ -10909,7 +10910,7 @@ Pinned requirements source">
     <details class="forge-details"><summary>Complete published geometry report</summary>
       <pre>{
   "definition_body_count": 1,
-  "execution_id": "357a2ae1-e64c-45b6-882c-3bfa3cd35602",
+  "execution_id": "7115b261-a223-4d22-a8da-6798e79aa9a1",
   "measured_body_count": 2,
   "observed": [
     {
@@ -10950,11 +10951,12 @@ Pinned requirements source">
   
   <h2>Published files</h2>
   
-    <ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9405f9999509feceacb9153277e20bd75829633/step0125/examples/configured_component/execution.json">Execution evidence</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9405f9999509feceacb9153277e20bd75829633/step0125/examples/configured_component/verification.json">Geometry verification</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9405f9999509feceacb9153277e20bd75829633/step0125/examples/configured_component/ir.json">IR</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9405f9999509feceacb9153277e20bd75829633/step0125/examples/configured_component/model.sc">Native model</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9405f9999509feceacb9153277e20bd75829633/step0125/examples/configured_component/session.json">Native session trace</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9405f9999509feceacb9153277e20bd75829633/step0125/examples/configured_component/restored.sc">Reopened and restored model</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9405f9999509feceacb9153277e20bd75829633/step0125/examples/configured_component/reopen-session.json">Saved-edit trace</a></li></ul>
+    <ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/643bca83fdb5c87b3be971570d7ea6c61b7e74e5/current/step0125/examples/configured_component/execution.json">Execution evidence</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/643bca83fdb5c87b3be971570d7ea6c61b7e74e5/current/step0125/examples/configured_component/verification.json">Geometry verification</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/643bca83fdb5c87b3be971570d7ea6c61b7e74e5/current/step0125/examples/configured_component/ir.json">IR</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/643bca83fdb5c87b3be971570d7ea6c61b7e74e5/current/step0125/examples/configured_component/model.sc">Native model</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/643bca83fdb5c87b3be971570d7ea6c61b7e74e5/current/step0125/examples/configured_component/session.json">Native session trace</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/643bca83fdb5c87b3be971570d7ea6c61b7e74e5/current/step0125/examples/configured_component/restored.sc">Reopened and restored model</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/643bca83fdb5c87b3be971570d7ea6c61b7e74e5/current/step0125/examples/configured_component/reopen-session.json">Saved-edit trace</a></li></ul>
   
   <h2>Qualification context</h2>
   <p>step0125 · passed</p>
-  <p>Source revision: <code>20b2909086ba56a103bfe82b9af16d69975cf00c</code></p>
+  <p>Source revision: <code>33d2667656c3085e1ab69216c385e9b27f75246b</code></p>
+  
   
 </section>
 </div>
@@ -11517,15 +11519,15 @@ Pinned requirements source">
             
             <p>Direct verification targets: SPEC-CONFIG-DEFINITION, BKS-SC-CONFIG-SUPPRESSION</p>
             
-              <p>Parent requirements (refines): <a href="#example-req-014" data-forge-record-link>REQ-014</a> <a href="#example-req-017" data-forge-record-link>REQ-017</a> <a href="#example-req-016" data-forge-record-link>REQ-016</a> . These are traceability links, not claims of complete requirement satisfaction. <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/20b2909086ba56a103bfe82b9af16d69975cf00c/docs/dhf/requirements/README.md">Read the pinned requirement definitions</a>.</p>
+              <p>Parent requirements (refines): <a href="#example-req-014" data-forge-record-link>REQ-014</a> <a href="#example-req-017" data-forge-record-link>REQ-017</a> <a href="#example-req-016" data-forge-record-link>REQ-016</a> . These are traceability links, not claims of complete requirement satisfaction. <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/33d2667656c3085e1ab69216c385e9b27f75246b/docs/dhf/requirements/README.md">Read the pinned requirement definitions</a>.</p>
             
             <h3>Observed cases for this example</h3>
             
               
-                <p><code>TEST-CONFIG-PUBLIC-LINKED-DEFINITION</code> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/20b2909086ba56a103bfe82b9af16d69975cf00c/tests/integration/forge/test_configuration_native.py#L273">Test source</a></p>
-                <code>tests/integration/forge/test_configuration_native.py::test_linked_occurrence_configuration_uses_shared_definition</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9405f9999509feceacb9153277e20bd75829633/step0125/native-workers/worker-3/tests/backend.xml">Report</a>
+                <p><code>TEST-CONFIG-PUBLIC-LINKED-DEFINITION</code> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/33d2667656c3085e1ab69216c385e9b27f75246b/tests/integration/forge/test_configuration_native.py#L273">Test source</a></p>
+                <code>tests/integration/forge/test_configuration_native.py::test_linked_occurrence_configuration_uses_shared_definition</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/643bca83fdb5c87b3be971570d7ea6c61b7e74e5/current/step0125/native-workers/worker-3/tests/backend.xml">Report</a>
 
- · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9405f9999509feceacb9153277e20bd75829633/step0125/examples/configured_component/reopen-session.json">Wire trace</a> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9405f9999509feceacb9153277e20bd75829633/step0125/examples/configured_component/session.json">Wire trace</a>
+ · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/643bca83fdb5c87b3be971570d7ea6c61b7e74e5/current/step0125/examples/configured_component/reopen-session.json">Wire trace</a> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/643bca83fdb5c87b3be971570d7ea6c61b7e74e5/current/step0125/examples/configured_component/session.json">Wire trace</a>
 
 
               
@@ -12023,7 +12025,7 @@ Pinned requirements source">
           <h3>Acceptance criterion</h3>
           <p>Preserve ordered model intent and distinguish feature identity from backend handles.</p>
         
-        <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/20b2909086ba56a103bfe82b9af16d69975cf00c/docs/dhf/requirements/README.md">Pinned requirements source</a></p>
+        <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/33d2667656c3085e1ab69216c385e9b27f75246b/docs/dhf/requirements/README.md">Pinned requirements source</a></p>
       </details>
     
       
@@ -12035,7 +12037,7 @@ Pinned requirements source">
           <h3>Acceptance criterion</h3>
           <p>Distinguish reusable definitions, occurrences and placement.</p>
         
-        <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/20b2909086ba56a103bfe82b9af16d69975cf00c/docs/dhf/requirements/README.md">Pinned requirements source</a></p>
+        <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/33d2667656c3085e1ab69216c385e9b27f75246b/docs/dhf/requirements/README.md">Pinned requirements source</a></p>
       </details>
     
       
@@ -12047,7 +12049,7 @@ Pinned requirements source">
           <h3>Acceptance criterion</h3>
           <p>Verify selected configuration changes behavior with explicit defaults.</p>
         
-        <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/20b2909086ba56a103bfe82b9af16d69975cf00c/docs/dhf/requirements/README.md">Pinned requirements source</a></p>
+        <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/33d2667656c3085e1ab69216c385e9b27f75246b/docs/dhf/requirements/README.md">Pinned requirements source</a></p>
       </details>
     
   
@@ -12174,7 +12176,7 @@ Pinned requirements source">
     </div>
   </dialog>
     <script defer src="/lib.py.cad.cbpf/js/main.min.40434b07eab5db30ae4e4949dcb5d12798407999e73cb86ef67c2f4ce4849a2e.js" integrity="sha256-QENLB&#43;q12zCuTklJ3LXRJ5hAeZnnPLhu9nwvTOSEmi4="></script>
-<script defer src="/lib.py.cad.cbpf/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/en.search.min.2c16793a800a521afc124c76c23333a1e93d34e62344c01b69dd548d3074c6ee.js" integrity="sha256-LBZ5OoAKUhr8Ekx2wjMzoek9NOYjRMAbad1UjTB0xu4="></script>
+<script defer src="/lib.py.cad.cbpf/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/en.search.min.ed9f110bd9391cfeb09282a6b4ae845e81b8f5058bc1bef134dba792967e79fb.js" integrity="sha256-7Z8RC9k5HP6wkoKmtK6EXoG49QWLwb7xNNunkpZ&#43;efs="></script>
     <script defer src="/lib.py.cad.cbpf/en.search-dialog.min.fda123910557b5b3a328696105af51f85abc3cfc6784387c49b11b5b857b256f.js" integrity="sha256-/aEjkQVXtbOjKGlhBa9R&#43;Fq8PPxnhDh8SbEbW4V7JW8="></script>
   </body>
 </html>
