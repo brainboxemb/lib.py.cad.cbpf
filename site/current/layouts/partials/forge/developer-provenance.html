@@ -5,7 +5,7 @@
 
 {{ with .accepted_baseline }}
 <p><strong>Published qualification baseline</strong> — {{ .step }} · <code>{{ .source_sha }}</code>.
-{{ if eq .relationship "historical-only" }}Historical evidence only; not qualification of the developer source above.{{ else }}Same source revision; individual results still require matching test identity.{{ end }}
+{{ if eq .relationship "historical-only" }}Historical evidence only; not qualification of the developer source above.{{ else if eq .relationship "adopted-source" }}Adopted qualification; original execution <code>{{ .execution_source_sha }}</code>, no tests repeated.{{ else }}Same source revision; individual results still require matching test identity.{{ end }}
 <a href="{{ .manifest_link }}">Manifest</a> · <a href="{{ .verification_link }}">Observed verification</a>{{ with .index_link }} · <a href="{{ . }}">Selective test evidence index</a>{{ end }}.</p>
 {{ with .evidence_root_link }}<p>Relative raw paths in the copied evidence records resolve against the <a href="{{ . }}">exact original build revision</a>, not the documentation branch.</p>{{ end }}
 {{ end }}

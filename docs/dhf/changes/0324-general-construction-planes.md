@@ -1,4 +1,4 @@
-# Change 0323 — General reusable construction planes (S128, #297)
+# Change 0324 — General reusable construction planes (S128, #297)
 
 Maintainer approved S128 on 2026-12-08 15:02 UTC. Baseline accepted
 S127 ae2c76e7, immutable 656e2b6d, permanent evidence 584653e6 and
@@ -176,3 +176,15 @@ solid.move commands, one shared construction plane (verify actual trace).
 Catalog still pins S121; no catalog source or dependency changed in this
 iteration. Full library regression, additional independent-owner/translation
 and consumer Boolean/STEP proof remain open. No merge requested.
+
+## Independent-owner regression and DEV refresh
+
+I004 was integrated on DEV at 2d59404d. Its accepted Change 0323 is preserved;
+this draft is renumbered to 0324. The two file sets are disjoint.
+Run 48115483984 passed static, unit and integration, then failed the
+independent-owner native witness: SolidCraft retains the removed source name
+in Remove history, so a second component cannot rename a body to that same
+physical name. Retain observed removed names for subsequent physical-name
+allocation, without treating removed bodies as live or completed geometry.
+The original identical authored names, geometry and parameter-edit assertions
+remain unchanged. A new focused run is required; no acceptance claimed.

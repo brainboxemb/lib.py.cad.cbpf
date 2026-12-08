@@ -4,6 +4,9 @@ inputs:
   reuse-candidate:
     description: Optional read-only exact previous qualification candidate
     default: ""
+  adoption-candidate:
+    description: Optional trusted permanent qualification candidate
+    default: ""
   mode:
     description: Run mode
     default: qualification
@@ -37,6 +40,7 @@ runs:
       shell: bash
       env:
         FORGE_REUSE_CANDIDATE: ${{ inputs.reuse-candidate }}
+        FORGE_ADOPTION_CANDIDATE: ${{ inputs.adoption-candidate }}
         # Four existing native workers on the hosted qualification runner.
         FORGE_NATIVE_WORKERS: "4"
         SOURCE_BRANCH: ${{ github.head_ref || github.ref_name }}

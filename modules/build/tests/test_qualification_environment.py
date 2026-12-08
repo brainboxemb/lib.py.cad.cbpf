@@ -2,6 +2,7 @@
 
 import importlib.metadata as metadata
 import json
+from copy import deepcopy
 
 import pytest
 
@@ -92,3 +93,125 @@ def test_capture_requires_actual_runner_and_all_three_interpreters(monkeypatch):
     monkeypatch.setenv("ImageVersion", "new")
     monkeypatch.setenv("PYTEST_ADDOPTS", "-k partial")
     assert not environment.capture("dev", "clean")["available"]
+
+
+@pytest.fixture
+def squash_environment():
+    tested, accepted, base, head, tree = (c * 40 for c in "abcde")
+    identity = {
+        "version": "3.12.16",
+        "platform": "linux-x86_64",
+        "implementation": "cpython",
+        "executable_sha256": "1" * 64,
+        "distributions": {"example": {"version": "1.0", "sha256": "2" * 64}},
+    }
+    prior = {
+        "schema": 1,
+        "available": True,
+        "runner": {
+            "ImageOS": "ubuntu26",
+            "ImageVersion": "20261129.15.1",
+            "RUNNER_OS": "Linux",
+            "RUNNER_ARCH": "X64",
+            "GITHUB_WORKFLOW_SHA": tested,
+            "kernel": "7.0.0-1020-azure",
+            "native_workers": "4",
+        },
+        "interpreters": {name: deepcopy(identity) for name in ("host", "dev", "clean")},
+    }
+    current = deepcopy(prior)
+    current["runner"]["GITHUB_WORKFLOW_SHA"] = accepted
+
+    def commit(sha, *parents):
+        return {
+            "sha": sha,
+            "tree": {"sha": tree},
+            "parents": [{"sha": parent} for parent in parents],
+        }
+
+    binding = {
+        "tested_commit": commit(tested, base, head),
+        "accepted_commit": commit(accepted, base),
+        "base_sha": base,
+        "head_sha": head,
+    }
+    return prior, current, binding
+
+
+def test_squash_environment_allows_only_proven_workflow_sha(squash_environment):
+    prior, current, binding = squash_environment
+    before = deepcopy((prior, current, binding))
+    environment.validate_squash_environment(prior, current, **binding)
+    assert (prior, current, binding) == before
+
+
+@pytest.mark.parametrize(
+    "change",
+    [
+        "tree",
+        "base",
+        "head",
+        "reversed_parents",
+        "merge_parents",
+        "same_revision",
+        "invalid_sha",
+        "missing_commit",
+        "wrong_prior_workflow",
+        "wrong_current_workflow",
+        "kernel",
+        "image",
+        "workers",
+        "host",
+        "dev",
+        "clean",
+        "missing_interpreter",
+        "missing_runner",
+        "unavailable",
+        "unknown_schema",
+        "unexpected_field",
+    ],
+)
+def test_squash_environment_rejects_non_equivalence(squash_environment, change):
+    prior, current, binding = squash_environment
+    tested = binding["tested_commit"]
+    accepted = binding["accepted_commit"]
+    if change == "tree":
+        accepted["tree"]["sha"] = "f" * 40
+    elif change == "base":
+        binding["base_sha"] = "f" * 40
+    elif change == "head":
+        binding["head_sha"] = "f" * 40
+    elif change == "reversed_parents":
+        tested["parents"].reverse()
+    elif change == "merge_parents":
+        accepted["parents"] = tested["parents"]
+    elif change == "same_revision":
+        accepted["sha"] = tested["sha"]
+    elif change == "invalid_sha":
+        tested["sha"] = "invalid"
+    elif change == "missing_commit":
+        del tested["tree"]
+    elif change == "wrong_prior_workflow":
+        prior["runner"]["GITHUB_WORKFLOW_SHA"] = accepted["sha"]
+    elif change == "wrong_current_workflow":
+        current["runner"]["GITHUB_WORKFLOW_SHA"] = tested["sha"]
+    elif change == "kernel":
+        current["runner"]["kernel"] = "7.0.0-1018-aws"
+    elif change == "image":
+        current["runner"]["ImageVersion"] = "different"
+    elif change == "workers":
+        current["runner"]["native_workers"] = "3"
+    elif change in {"host", "dev", "clean"}:
+        current["interpreters"][change]["distributions"]["example"]["sha256"] = "3" * 64
+    elif change == "missing_interpreter":
+        del current["interpreters"]["clean"]
+    elif change == "missing_runner":
+        del current["runner"]["kernel"]
+    elif change == "unavailable":
+        current["available"] = False
+    elif change == "unknown_schema":
+        prior["schema"] = current["schema"] = 2
+    else:
+        current["unexpected"] = True
+    with pytest.raises(ValueError):
+        environment.validate_squash_environment(prior, current, **binding)

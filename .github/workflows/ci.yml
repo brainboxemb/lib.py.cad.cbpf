@@ -35,6 +35,10 @@ on:
         description: Exact published primary evidence SHA (archive only)
         type: string
         required: false
+      adoption_artifact_id:
+        description: Optional trusted merge-policy binding artifact (ordinary DEV integration)
+        type: string
+        required: false
       step:
         description: Focused active step; empty uses build.yml
         type: string
@@ -135,9 +139,19 @@ jobs:
           fetch-depth: 2
       - id: changes
         uses: ./.github/actions/software-changes
+      - name: Locate trusted permanent qualification candidate
+        id: adoption
+        continue-on-error: true
+        if: steps.changes.outputs.software == 'true' && github.event_name == 'workflow_dispatch' && github.ref_name == 'dev' && inputs.adoption_artifact_id != '' && (inputs.run_strategy == '' || inputs.run_strategy == 'default')
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PYTHONPATH: modules/merge-policy/src
+          FORGE_ADOPTION_ARTIFACT_ID: ${{ inputs.adoption_artifact_id }}
+        run: python3 -c 'from forge_dev_merge_policy.merge import prepare_permanent_reuse; prepare_permanent_reuse()'
       - uses: ./.github/actions/qualify
         if: steps.changes.outputs.software == 'true'
         with:
+          adoption-candidate: ${{ steps.adoption.outcome == 'success' && steps.adoption.outputs.candidate || '' }}
           mode: active-step
           step: ${{ inputs.step || '' }}
           layer: ${{ inputs.layer || 'all' }}

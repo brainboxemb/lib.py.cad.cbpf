@@ -75,7 +75,7 @@ acceptance, as specified by Change 0319.
 | Draft with explicit request | A valid temporary-branch `build.yml` selects additional or targeted checks; an explicit all-layer request deliberately runs every primary model. Permanent MAIN/DEV source lanes ignore old issue requests and use light feedback. |
 | Ready for review | Classify the complete proposed change, not only the latest commit. Markdown-only changes need the successful classification job; software changes require the complete active qualification configured in `ci.yml`. |
 | Merge | Use the owner-authorized repository policy. The required `qualify-read-only` job must succeed for the current PR head/base and tested merge tree. Wait for the current Ready acceptance result; an ordinary draft pass is exploratory, not acceptance. |
-| Permanent MAIN/DEV integration | The trusted merge command dispatches qualification for software changes (permanent pushes also qualify). The same active scope is executed again and exact-source evidence is published. Ordinary integration publishes under `current/`; only an intentional milestone transition can request historical acceptance. Markdown-only integration skips software qualification. |
+| Permanent MAIN/DEV integration | The trusted merge command dispatches qualification for software changes (permanent pushes also qualify). The same active scope is required; eligible ordinary DEV integrations may validate and adopt the original Ready evidence after the trusted policy rollout. Otherwise execute a fresh qualification. Ordinary integration publishes under `current/`; only an intentional milestone transition can request historical acceptance. Markdown-only integration skips software qualification. |
 
 ```text
 Draft --> light feedback / explicit request
@@ -109,8 +109,28 @@ A missing, incomplete, failed or mismatched candidate falls back to actual
 qualification. A light or targeted pass is not full acceptance evidence.
 An administrative status change alone does not require rerunning identical
 qualified tests. The receipt records the original run and current validation.
-Permanent post-merge reuse is not implemented: equal Git trees alone do
-not prove equivalent source-bound evidence and execution environment.
+**Permanent evidence adoption (I004, Change 0323).** The initial supported
+route is a fresh, complete Ready execution followed by an ordinary
+same-repository issue-to-DEV squash with unchanged active milestone.
+The trusted default-branch merge policy retains an optional binding
+from the actual primary run and artifact to the verified accepted commit.
+The existing permanent dispatch passes that binding to the existing runner.
+A successful adoption revalidates exact Git tree and parent identity,
+original artifact contents and full check plan, actual installed interpreter
+environments and native runtime. Only the specifically proven workflow SHA
+transition is allowed; changed kernel, packages or runtime require a fresh
+qualification. The current published step includes adoption.json; original
+observations retain their execution SHA and bytes. Readers distinguish
+adopted applicability from actual execution and stale evidence. No snapshot
+acceptance, promotion, direct push, resolved merge or chained reuse is
+eligible in this first scope. Failure to obtain or validate the binding
+falls back to fresh qualification; no new workflow or weaker gate.
+
+Deployment requires the reviewed MAIN policy and current Pages renderer
+to support this contract. A DEV-only implementation must not be reported
+as live adoption. Original summary and all original step files are retained
+in the qualification artifact; durable current publication preserves the
+original step files plus the explicit adoption receipt.
 
 ### Cheap layer checks
 
