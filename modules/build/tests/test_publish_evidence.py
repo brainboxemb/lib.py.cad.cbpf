@@ -224,5 +224,59 @@ def test_ordinary_integration_preserves_accepted_step(checkout):
             publish(repo, "dev", source, accept_step=True)
 
 
+def test_main_ordinary_integration_preserves_historical_evidence(checkout):
+    origin, seed, repo, _ = checkout
+    shutil.rmtree(seed / "step0001")
+    shutil.rmtree(seed / "step0002")
+    (seed / "pyproject.toml").touch()
+    gates = dict.fromkeys(
+        ("static", "unit", "integration", "docs", "backend"), "passed"
+    )
+    (seed / "ci.yml").write_text(
+        json.dumps(
+            {
+                "schema": 1,
+                "active_step": "step0002",
+                "steps": {"step0002": list(gates)},
+            }
+        )
+    )
+    _git(seed, "add", ".")
+    _git(seed, "commit", "-m", "stable source")
+    _git(seed, "push", "origin", "HEAD:main")
+    _git(repo, "fetch", "origin", "main")
+    _git(repo, "checkout", "-b", "main", "FETCH_HEAD")
+
+    def prepare():
+        source = _git(repo, "rev-parse", "HEAD")
+        _prepare(repo, source)
+        summary_path = repo / "build/summary.json"
+        summary = json.loads(summary_path.read_text())
+        row = summary["steps"][0]
+        row.update(branch="main", gates=gates, native_scope="primary")
+        summary_path.write_text(json.dumps(summary))
+        (repo / "build/step0002/manifest.json").write_text(json.dumps(row))
+        return source
+
+    stable = prepare()
+    historical = publish(repo, "main", stable, accept_step=True)
+    tree = _git(origin, "rev-parse", f"{historical}:step0002")
+    (seed / "source.txt").write_text("infrastructure maintenance")
+    _git(seed, "commit", "-am", "maintenance")
+    _git(seed, "push", "origin", "HEAD:main")
+    _git(repo, "fetch", "origin", "main")
+    _git(repo, "merge", "--ff-only", "FETCH_HEAD")
+    source = prepare()
+    current = publish(repo, "main", source, accept_step=False)
+    assert source != stable
+    assert _git(origin, "rev-parse", f"{current}:step0002") == tree
+    manifest = json.loads(
+        _git(origin, "show", f"{current}:current/step0002/manifest.json")
+    )
+    assert manifest["source_sha"] == source
+    assert manifest["branch"] == "main"
+    assert publish(repo, "main", source, accept_step=False) == current
+
+
 def _git(repo: Path, *args: str) -> str:
     return subprocess.check_output(["git", *args], cwd=repo, text=True).strip()
