@@ -121,24 +121,26 @@ def explicit_instance_root_calls(
     """Find explicit instance and property variant roots; verify identity at runtime."""
     writes = module_writes(tree)
     variant_methods = (
-        "with_material", "with_appearance", "with_properties", "with_compensation"
+        "with_material",
+        "with_appearance",
+        "with_properties",
+        "with_compensation",
     )
-    variants = {
-        node.targets[0].id if isinstance(node, ast.Assign) else node.target.id
-        for node in parameter_candidates(tree)
-        if isinstance(node.value, ast.Call)
-        and isinstance(node.value.func, ast.Attribute)
-        and node.value.func.attr in variant_methods
-    }
+    variants = set()
+    for node in parameter_candidates(tree):
+        target = node.targets[0] if isinstance(node, ast.Assign) else node.target
+        if (
+            isinstance(target, ast.Name)
+            and isinstance(node.value, ast.Call)
+            and isinstance(node.value.func, ast.Attribute)
+            and node.value.func.attr in variant_methods
+        ):
+            variants.add(target.id)
     candidates: list[tuple[ast.Call, int, bool]] = []
     for node in parameter_candidates(tree):
         target = node.targets[0] if isinstance(node, ast.Assign) else node.target
         call = _root_base_call(node.value)
-        if (
-            not isinstance(target, ast.Name)
-            or target.id != "model"
-            or call is None
-        ):
+        if not isinstance(target, ast.Name) or target.id != "model" or call is None:
             continue
         if isinstance(call.func, ast.Attribute) and call.func.attr == "instance":
             receiver = call.func.value

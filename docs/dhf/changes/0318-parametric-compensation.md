@@ -160,3 +160,15 @@ arbitrary local function aliases. No new public aliases for grow/shrink.
 Factory methods are documented on the decorator contract, consistent with
 existing instance and presentation factory methods; ComponentProperties
 gets its own canonical constructor contract.
+
+## Qualification repair, no merge authorization
+
+The maintainer explicitly prohibits merging S126 while repository build and
+integration governance are under review. Work only on #674 and qualify it
+without publishing. Run 48047562888 failed lint and the build owner: an
+unregistered new native module and source-probe failures. Correct the
+source circular dependency (public cadmath facade -> frontend component
+-> compensation -> facade) by moving the existing scalar function builder
+into frontend.parameters, with the public facade delegating unchanged.
+Register the new test module in the existing model collection, not a
+new framework or relaxed gate. No unrelated build or integration changes.

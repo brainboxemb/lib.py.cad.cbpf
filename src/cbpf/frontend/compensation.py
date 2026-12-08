@@ -3,9 +3,7 @@
 import math
 from dataclasses import dataclass
 
-from cbpf.cadmath import max as scalar_max
-from cbpf.cadmath import min as scalar_min
-from cbpf.frontend.parameters import Expression, Scalar
+from cbpf.frontend.parameters import Expression, Scalar, scalar_function
 from cbpf.shared.diagnostics import ForgeError
 
 
@@ -57,9 +55,9 @@ class Compensation:
             if self.fixed != 0:
                 value = self.fixed + value
         if self.minimum is not None:
-            value = scalar_max(value, self.minimum)
+            value = scalar_function("max", (value, self.minimum))
         if self.maximum is not None:
-            value = scalar_min(value, self.maximum)
+            value = scalar_function("min", (value, self.maximum))
         _validate_scalar(value)
         return value
 

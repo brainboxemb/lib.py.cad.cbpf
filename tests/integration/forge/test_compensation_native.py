@@ -40,7 +40,7 @@ def test_compensation_native_saved_edits(
             changed = native_query(
                 backend,
                 "parameters.change",
-                {"changes": {"nominal_mm": f"{nominal} mm"}},
+                {"name": "nominal_mm", "expression": f"{nominal} mm"},
             )
             assert changed["errors"] == []
             edited = _measure(backend, length, width)

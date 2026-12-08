@@ -4,7 +4,7 @@ from dataclasses import FrozenInstanceError
 
 import pytest
 
-from cbpf import Box, Compensation, ForgeError, Parameter, grow, shrink, num
+from cbpf import Box, Compensation, ForgeError, Parameter, grow, num, shrink
 from cbpf.frontend.parameters import Expression
 from cbpf.ir.model import ModelIR
 

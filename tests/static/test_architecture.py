@@ -498,7 +498,6 @@ def test_layer_dependencies() -> None:
         "frontend/compensation.py": {
             "math",
             "dataclasses",
-            "cbpf.cadmath",
             "cbpf.frontend.parameters",
             "cbpf.shared.diagnostics",
         },

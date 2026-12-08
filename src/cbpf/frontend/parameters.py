@@ -240,6 +240,24 @@ def bind_root_value(
     return result
 
 
+def scalar_function(
+    name: Literal["min", "max", "sqrt", "abs", "round", "floor", "atan"],
+    values: tuple[Scalar, ...],
+) -> Scalar:
+    """Build a scalar math expression without importing the public facade."""
+    inputs = tuple(dimension_value(value) for value in values)
+    expression = FunctionIR(
+        name,
+        tuple(
+            value if isinstance(value, ScalarIR) else LiteralIR(value)
+            for value in inputs
+        ),
+    )
+    if any(isinstance(value, ScalarIR) for value in inputs):
+        return Expression(expression)
+    return expression.evaluate()
+
+
 def _parameter_names(value: ScalarIR) -> set[str]:
     if isinstance(value, ParameterIR):
         return {value.name} | _parameter_names(value.expression)
