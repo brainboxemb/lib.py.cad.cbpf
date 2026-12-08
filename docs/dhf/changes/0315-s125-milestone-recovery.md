@@ -36,3 +36,12 @@ is rebased on this exact recovered DEV. Extend the existing reader test
 with the 11 drawing/presentation usage-order expectations and corrected
 caption; no native test or existing assertion removed. Full qualification
 and archive remain pending.
+
+## Accepted boundary
+
+Recovery #668 and its permanent verification passed. S125 #669 passed full
+primary, Pages and history, merged at 543063d1, and permanent primary plus
+archive 48035562285 passed. Exact immutable snapshot f18d8963 verified. See
+[completion review](../history/reviews/step0125-stabilization.md) for all
+source, evidence, validation and rollback identities. Do not edit the
+accepted snapshot; MAIN promotion is separate.

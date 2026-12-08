@@ -121,7 +121,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: python -m pip install pytest
+      - run: python -m pip install ./modules/common pytest
       - name: Test atomic publisher and freshness guards
         env:
           PYTHONPATH: modules/pages/src
@@ -139,6 +139,10 @@ jobs:
           fetch-depth: 1
           fetch-tags: false
           persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install ./modules/common
       - name: Fetch exact preview inputs
         env:
           PYTHONPATH: modules/pages/src
@@ -409,6 +413,7 @@ jobs:
         with:
           name: lane-site
           path: ${{ runner.temp }}/lane-site
+      - run: python -m pip install ./modules/common
       - name: Publish only the validated static lane
         env:
           PYTHONPATH: modules/pages/src

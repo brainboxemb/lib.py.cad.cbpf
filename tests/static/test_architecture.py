@@ -495,7 +495,21 @@ def test_layer_dependencies() -> None:
             "cbpf.frontend.parameters",
             "cbpf.ir.scalar",
         },
+        "frontend/compensation.py": {
+            "math",
+            "dataclasses",
+            "cbpf.frontend.parameters",
+            "cbpf.shared.diagnostics",
+        },
+        "frontend/components/properties.py": {
+            "dataclasses",
+            "cbpf.frontend.compensation",
+            "cbpf.ir.presentation",
+            "cbpf.shared.diagnostics",
+        },
         "__init__.py": {
+            "cbpf.frontend.compensation",
+            "cbpf.frontend.components.properties",
             "cbpf.shared.geometry.anchor_frame",
             "cbpf.ir.drawing",
             "cbpf.ir.component",
@@ -615,6 +629,8 @@ def test_layer_dependencies() -> None:
         "frontend/features/__init__.py": set(),
         "frontend/transformations/__init__.py": set(),
         "frontend/components/component.py": {
+            "cbpf.frontend.compensation",
+            "cbpf.frontend.components.properties",
             "cbpf.ir.exploded_view",
             "cbpf.shared.geometry.anchor_frame",
             "cbpf.frontend.parameter_edits",

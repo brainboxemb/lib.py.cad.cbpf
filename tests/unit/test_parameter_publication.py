@@ -74,6 +74,8 @@ def test_authoring_guide_examples_are_executable():
         {"depth_mm"},  # Historical datum follows the original extrusion input.
         {"wall_mm", "boss_height_mm"},  # Native Boss dimensions and shell support.
         {"size_mm", "installed"},  # Configuration uses exact editable parameters.
+        {"width_mm"},  # Compensation leaves the original standalone input.
+        {"diameter_mm"},  # Profile selection does not publish policy fields.
     ]
     assert len(examples) == len(expected)
     for source, names in zip(examples, expected, strict=True):

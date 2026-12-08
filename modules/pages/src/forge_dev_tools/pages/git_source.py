@@ -5,6 +5,8 @@ import re
 import subprocess
 from pathlib import Path
 
+from forge_dev_tools.layout import active_step_from_config
+
 
 class GitSource:
     """Expose source and evidence files at resolved Git revisions."""
@@ -80,6 +82,18 @@ class GitSource:
             check=False,
         )
         return result.stdout.strip() if result.returncode == 0 else None
+
+    def active_step(self, revision: str) -> str | None:
+        """Resolve the current or historical root milestone at this revision."""
+        files = set(self.files(revision))
+        if "step.txt" in files:
+            name = self.read(revision, "step.txt").strip()
+            if not re.fullmatch(r"step[0-9]{4}", name):
+                raise ValueError("Invalid active source step")
+            return name
+        if {"ci.yml", "pyproject.toml"} <= files:
+            return active_step_from_config(self.read(revision, "ci.yml"))
+        return None
 
     def active_signature(self, revision: str) -> str:
         """Compare all active qualification inputs, not changing planning notes."""

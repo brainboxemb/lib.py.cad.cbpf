@@ -17,7 +17,7 @@ _INDICES = (
     "docs/dhf/history/snapshots.json",
 )
 _SHA = re.compile(r"[0-9a-f]{40}")
-_MANIFEST = re.compile(r"step[0-9]{4}/manifest\.json")
+_MANIFEST = re.compile(r"(?:current/)?step[0-9]{4}/manifest\.json")
 
 
 def main() -> None:
@@ -171,10 +171,18 @@ def _current_sources(reader: GitSource, repo: Path, lanes: tuple[str, ...]) -> s
             continue
         if lane == "dev":
             prefetch_evidence_text(repo, evidence, "agent", required=False)
+        active = reader.active_step(source)
         manifests = sorted(
             (path for path in reader.files(evidence) if _MANIFEST.fullmatch(path)),
+            key=lambda path: (path == f"current/{active}/manifest.json", path),
             reverse=True,
         )
+        manifests = [
+            path
+            for path in manifests
+            if not path.startswith("current/")
+            or path == f"current/{active}/manifest.json"
+        ]
         for path in manifests:
             manifest = json.loads(reader.read(evidence, path))
             gates = manifest.get("gates", {})
@@ -188,12 +196,13 @@ def _current_sources(reader: GitSource, repo: Path, lanes: tuple[str, ...]) -> s
             sha = manifest.get("source_sha")
             if isinstance(sha, str) and _SHA.fullmatch(sha):
                 required.add(sha)
-            step = path.split("/")[0]
-            prefetch_evidence_text(repo, evidence, step)
+            root = path.removesuffix("/manifest.json")
+            step = root.split("/")[-1]
+            prefetch_evidence_text(repo, evidence, root)
             files = set(reader.files(source))
-            if "step.txt" not in files:
+            active = reader.active_step(source)
+            if active is None:
                 break
-            active = reader.read(source, "step.txt").strip()
             if step >= active or reader.tree(source, step):
                 break
             index = archive_index_path(files)

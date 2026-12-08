@@ -28,6 +28,16 @@ description: |
   inputs. Explicit model = Part.instance(...) (also imported or variant roots)
   retains editable parameter binding. A selected standalone editable root is
   authored independently of any earlier fixed instance.
+  Declare properties = ComponentProperties() on a model class to opt in to
+  reusable property profiles. Read self.properties.compensation in build()
+  and explicitly apply grow or shrink. Factory with_properties(profile)
+  replaces the entire profile; with_compensation(policy) changes only the
+  correction. Other with_* methods preserve remaining fields. No implicit
+  geometry changes, child inheritance or additional native parameter.
+  The selected profile is bound after __init__ and before build(). A local
+  property variant assigned to model or called as a direct factory chain
+  retains standalone root parameter binding. A non-opted-in model may use
+  grouped presentation but cannot select a nonzero compensation policy.
   Factory presentation methods return new callable variants without building
   geometry or mutating the original. Factory colors accept opaque #RRGGBB and
   Red/Blue (case-insensitive). Completed Component methods retain their original

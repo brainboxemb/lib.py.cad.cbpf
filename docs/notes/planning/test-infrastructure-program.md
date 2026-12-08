@@ -6,12 +6,12 @@ Status: maintainer-approved direction, 2026-12-04, #374. Implementation details 
 
 | Workstream | Primary ownership | Delivery |
 | --- | --- | --- |
-| Modeling development | src/forge, public API, new feature tests, modeling change documents, step.txt and snapshot acceptance | One active modeling step at a time |
+| Modeling development | src/cbpf, public API, new feature tests, modeling change documents, ci.yml active_step and snapshot acceptance | One active modeling step at a time |
 | Test infrastructure | tests/support, shared conftest fixtures, test/traceability tooling, migration of agreed existing test families, test documentation | Small independently reviewed packages T01–T10 |
 
 Use independent continuing chats, one authoritative dev branch and short-lived issue PRs. Read current dev, #374, live PRs and the active modeling plan at the start of each batch. Do not edit another workstream's in-flight test family or shared file without coordination. Neither program is a prerequisite for the other's backlog.
 
-**Snapshot/merge constraint:** Software-changing test PRs must be incorporated in a compatible new modeling milestone before its final exact-head qualification, publication and archival. Do not merge a test software change directly onto a frozen milestone and let CI attempt to archive a different source tree under its tag. Keep the candidate PR independently qualified, coordinate its incorporation into the next modeling branch, and rerun full acceptance on the combined head. Documentation-only governance changes can land independently after an in-progress permanent acceptance has completed. Never change accepted tags or rewrite history. No branch protection, runner or release governance changes are authorized.
+**Snapshot/merge constraint (I001 / #675):** Ordinary test/software changes qualify and integrate independently without creating a functional step. Post-step reports are documentation-only. Only a deliberate change of ci.yml active_step at an integrated revision requests functional archive acceptance. Preserve accepted evidence and immutable tags; current qualification evidence is published separately. Coordinate an integration boundary with the modeling track and do not race a permanent step acceptance. No branch protection or release-lane changes. The previous maintenance-only integration restriction is superseded.
 
 ## Ordered packages
 

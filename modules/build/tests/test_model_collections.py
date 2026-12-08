@@ -6,6 +6,7 @@ from pathlib import Path
 
 import pytest
 
+from forge_dev_tools.layout import active_step_name
 from forge_dev_tools.model_collections import load_config, plan_models
 from forge_dev_tools.test_layout import native_modules
 
@@ -222,7 +223,7 @@ def test_layered_shared_support_changes_escalate(
 def test_active_root_model_collections_cover_native_inventory():
     """Detect unmapped native modules before requesting a focused CAD run."""
     root = Path(__file__).resolve().parents[3]
-    if not (root / "step.txt").is_file():
+    if active_step_name(root) is None:
         pytest.skip("Active-root collection check is not a historical gate")
     groups, _ = load_config(root)
     members = {module for group in groups.values() for module in group}
