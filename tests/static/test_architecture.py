@@ -1349,6 +1349,7 @@ def test_layer_dependencies() -> None:
             "dataclasses",
             "cbpf.ir.coordinates",
             "cbpf.ir.dimensions",
+            "cbpf.ir.parameter",
             "cbpf.ir.scalar",
             "cbpf.shared.diagnostics",
             "cbpf.shared.geometry.frame",
