@@ -309,7 +309,10 @@ def receipt(pair, tmp_path):
             "batch_container_starts": 1,
             "duration_seconds": 1.0,
         },
-        check_plan={name: {"layer": layer} for name, layer in CHECKS.items()},
+        check_plan={
+            name: {"layer": layer, "needs": [], "overlap": False}
+            for name, layer in CHECKS.items()
+        },
         artifacts=sorted(
             p.relative_to(output).as_posix()
             for p in output.rglob("*")
@@ -907,3 +910,36 @@ def test_permanent_reuse_falls_back_to_real_qualification(
     assert fresh == ["step0089"]
     assert not (root / "build/step0089/adoption.json").exists()
     assert executions == (["install"] if defect == "runtime" else [])
+
+
+@pytest.mark.parametrize("defect", ["order", "dependency", "overlap", "report"])
+def test_receipt_requires_exact_ordered_plan_and_source_report(receipt, defect):
+    root, output = receipt
+    manifest = _read(output, "manifest.json")
+    plan = manifest["check_plan"]
+    expected = deepcopy(plan)
+    expected_checks = dict(CHECKS)
+    if defect == "order":
+        expected = dict(reversed(list(expected.items())))
+    elif defect == "dependency":
+        expected["backend"]["needs"] = ["unit"]
+    elif defect == "overlap":
+        expected["unit"]["overlap"] = True
+    else:
+        expected_checks["api_contract"] = "docs"
+        expected["api_contract"] = {"layer": "docs", "needs": [], "overlap": False}
+        manifest["check_plan"] = expected
+        manifest["checks"]["api_contract"] = {"status": "passed"}
+        _write(output, "manifest.json", manifest)
+        summary = _read(root, "summary.json")
+        summary["steps"] = [manifest]
+        _write(root, "summary.json", summary)
+    with pytest.raises(ValueError, match="plan|source documentation"):
+        validate_primary_receipt(
+            root,
+            "step0089",
+            OTHER,
+            "candidate",
+            expected_checks,
+            expected_plan=expected,
+        )

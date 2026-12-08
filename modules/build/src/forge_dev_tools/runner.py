@@ -38,7 +38,13 @@ from forge_dev_tools.native_parallel import primary_worker_count
 from forge_dev_tools.qualification_environment import capture, runner_identity
 from forge_dev_tools.qualification_scope import load_scope
 from forge_dev_tools.runtime import prepare
-from forge_dev_tools.selection import LAYERS, STRATEGIES, RunSelection, select
+from forge_dev_tools.selection import (
+    LAYERS,
+    STRATEGIES,
+    RunSelection,
+    select,
+    validate_layer_order,
+)
 from forge_dev_tools.specifications import load_specifications
 from forge_dev_tools.test_layout import layered, native_roots
 from forge_dev_tools.verification_links import collect_results, declarations
@@ -342,14 +348,7 @@ def run_step(
             "gates": {layer: gates[layer] for layer in layers},
             "layer_status": gates,
             "checks": {key: asdict(value) for key, value in results.items()},
-            "check_plan": {
-                check.name: {
-                    "layer": check.layer,
-                    "needs": list(check.needs),
-                    "overlap": check.overlap,
-                }
-                for check in checks
-            },
+            "check_plan": _check_plan(checks),
             "python": sys.version.split()[0],
             "dependencies": _dependencies(output),
             "model_collections": asdict(models),
@@ -473,6 +472,7 @@ def _reuse_primary(
                 source,
                 branch,
                 {check.name: check.layer for check in checks},
+                expected_plan=_check_plan(checks),
             )
             setup = [
                 check
@@ -682,6 +682,7 @@ def _reuse_permanent(
                 tested_commit=provenance["tested_commit"],
                 accepted_commit=provenance["accepted_commit"],
                 expected_checks={check.name: check.layer for check in checks},
+                expected_plan=_check_plan(checks),
                 expected_strategy=selection.strategy,
                 current_environment=environment,
                 current_runtime=runtime,
@@ -768,6 +769,9 @@ def _checks(
     aggregate_tooling: bool = True,
 ) -> list[Check]:
     host = sys.executable
+    ordered = step == root and (root / "modules/build").is_dir()
+    if ordered:
+        validate_layer_order(layers)
     if fast_source and set(layers) & {"integration", "backend"}:
         raise ValueError("Source feedback cannot run integration or native tests")
     python = host if fast_source else _python(dev)
@@ -1118,7 +1122,51 @@ def _checks(
                     ("api_generate",),
                 )
             )
-    return checks
+    return _ordered_checks(checks, layers) if ordered else checks
+
+
+def _ordered_checks(checks: list[Check], layers: list[str]) -> list[Check]:
+    """Apply layer priority without moving setup or final evidence past consumers."""
+    final_names = {"api_generate", "api_validate"}
+    setup = [
+        check
+        for check in checks
+        if check.layer == "setup" and check.name != "runtime_health"
+    ]
+    final = [check for check in checks if check.name in final_names]
+    plan: list[Check] = []
+    for layer in layers:
+        group = [
+            check
+            for check in checks
+            if check.name not in final_names
+            and (
+                check.layer == layer
+                or (layer == "backend" and check.name == "runtime_health")
+            )
+        ]
+        if setup and layer != "docs":
+            # Keep inexpensive lint/format before installation when static leads.
+            if layer == "static":
+                early = [c for c in group if c.name in {"lint", "format"}]
+                plan.extend(early)
+                group = [c for c in group if c not in early]
+            plan.extend(setup)
+            setup = []
+        plan.extend(group)
+    return [*plan, *setup, *final]
+
+
+def _check_plan(checks: list[Check]) -> dict[str, dict[str, Any]]:
+    """Record the exact order, prerequisites and overlap policy."""
+    return {
+        check.name: {
+            "layer": check.layer,
+            "needs": list(check.needs),
+            "overlap": check.overlap,
+        }
+        for check in checks
+    }
 
 
 def _tool_packages(

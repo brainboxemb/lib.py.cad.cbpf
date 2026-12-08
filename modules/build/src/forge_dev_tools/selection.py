@@ -64,8 +64,11 @@ def select(
     discovered = set(discover_steps(root))
     if set(steps) != discovered:
         raise ValueError(f"Step owner mismatch: {set(steps) ^ discovered}")
+    ordered = (root / "modules/build").is_dir() and active_step_name(root) is not None
     for layers in steps.values():
         _validate(layers, LAYERS)
+        if ordered:
+            validate_layer_order(layers)
     active = config.get("active_step", max(steps))
     if not isinstance(active, str) or active not in steps:
         raise ValueError(f"Unknown active step: {active!r}")
@@ -152,6 +155,9 @@ def select(
             name: selected_layers if selected_layers is not None else steps[name]
             for name in names
         }
+    if ordered:
+        for layers in steps.values():
+            validate_layer_order(layers)
     # A complete automatic draft on the modern root is the same execution
     # scope as ready qualification, not an exploratory subset. This does
     # not permit merging a draft or publishing a PR's evidence.
@@ -163,6 +169,7 @@ def select(
         and steps.keys() == full_active.keys()
         and all(
             set(layers) == set(LAYERS) == set(steps[name])
+            and (not ordered or layers == steps[name])
             for name, layers in full_active.items()
         )
     ):
@@ -204,6 +211,12 @@ def select(
         targeted_feedback and bool(models),
         auto_focus,
     )
+
+
+def validate_layer_order(layers: list[str]) -> None:
+    """Reject native execution before any selected source layer."""
+    if "backend" in layers and layers[-1] != "backend":
+        raise ValueError("backend must follow all selected source layers")
 
 
 def _inherited_override(root: Path, override: Path, branch: str) -> bool:

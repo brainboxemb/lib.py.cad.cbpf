@@ -584,3 +584,109 @@ def test_modern_tooling_overlap_preserves_native_failure_barrier(
     blocked = "blocked" if strategy == "continue-on-error" else "not_run"
     assert result["runtime_health"].status == blocked
     assert result["backend"].status == blocked
+
+
+@pytest.mark.parametrize(
+    "layers, first, second",
+    [
+        (["static", "unit", "docs", "integration", "backend"], "lint", "unit"),
+        (["unit", "docs", "static", "integration", "backend"], "unit", "lint"),
+        (["docs", "integration", "unit", "static", "backend"], "api_contract", "unit"),
+    ],
+)
+def test_configured_priority_changes_dispatch(
+    tmp_path, monkeypatch, layers, first, second
+):
+    (tmp_path / "modules/build").mkdir(parents=True)
+    contract = tmp_path / "tests/integration/test_docs_contract.py"
+    contract.parent.mkdir(parents=True)
+    contract.touch()
+    checks = _checks(
+        tmp_path,
+        tmp_path,
+        tmp_path / "output",
+        layers,
+        tmp_path / "dev",
+        tmp_path / "clean",
+        "continue-on-error",
+        tmp_path / "runtime",
+    )
+    calls = []
+    runner = CheckRunner("continue-on-error", tmp_path, dict(os.environ))
+
+    def execute(check):
+        calls.append(check.name)
+        return CheckResult("passed")
+
+    monkeypatch.setattr(runner, "_execute", execute)
+    assert all(result.status == "passed" for result in runner.run(checks).values())
+    assert calls.index(first) < calls.index(second)
+    assert calls.index("api_contract") < calls.index("runtime_health")
+    assert calls.index("backend") < calls.index("api_generate")
+    assert calls.index("api_generate") < calls.index("api_validate")
+    assert set(calls) == {check.name for check in checks}
+    assert len(calls) == len(checks)
+
+
+@pytest.mark.parametrize("strategy", ["fail-fast", "continue-on-error"])
+def test_failed_source_contract_never_launches_native(tmp_path, monkeypatch, strategy):
+    (tmp_path / "modules/build").mkdir(parents=True)
+    contract = tmp_path / "tests/integration/test_docs_contract.py"
+    contract.parent.mkdir(parents=True)
+    contract.touch()
+    checks = _checks(
+        tmp_path,
+        tmp_path,
+        tmp_path / "output",
+        ["static", "unit", "docs", "integration", "backend"],
+        tmp_path / "dev",
+        tmp_path / "clean",
+        strategy,
+        tmp_path / "runtime",
+    )
+    calls = []
+    runner = CheckRunner(strategy, tmp_path, dict(os.environ))
+
+    def execute(check):
+        calls.append(check.name)
+        return CheckResult("failed" if check.name == "api_contract" else "passed")
+
+    monkeypatch.setattr(runner, "_execute", execute)
+    results = runner.run(checks)
+    assert "api_contract" in calls
+    assert "runtime_health" not in calls
+    assert "backend" not in calls
+    blocked = "blocked" if strategy == "continue-on-error" else "not_run"
+    assert results["runtime_health"].status == blocked
+    assert results["backend"].status == blocked
+    if strategy == "continue-on-error":
+        assert results["integration"].status == "passed"
+        assert results["api_validate"].status == "passed"
+    else:
+        assert results["api_validate"].status == "not_run"
+
+
+def test_invalid_active_root_order_is_rejected_before_execution(tmp_path):
+    (tmp_path / "modules/build").mkdir(parents=True)
+    with pytest.raises(ValueError, match="backend must follow"):
+        _checks(
+            tmp_path,
+            tmp_path,
+            tmp_path / "output",
+            ["backend", "docs"],
+            tmp_path / "dev",
+            tmp_path / "clean",
+            "continue-on-error",
+            tmp_path / "runtime",
+        )
+    checks = _checks(
+        tmp_path,
+        tmp_path,
+        tmp_path / "output",
+        ["backend"],
+        tmp_path / "dev",
+        tmp_path / "clean",
+        "continue-on-error",
+        tmp_path / "runtime",
+    )
+    assert [c.name for c in checks][-2:] == ["runtime_health", "backend"]
