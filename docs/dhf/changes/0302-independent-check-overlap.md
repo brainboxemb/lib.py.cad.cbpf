@@ -55,3 +55,41 @@ The hosted Intel Xeon Platinum 8573C exposes CPUs 0–3. One-second /proc/stat d
 ### Next evidence and boundaries
 
 The second diagnostic on the same temporary PR instruments existing MCP request, session open/close and process connector open/close boundaries externally in one native-only S123/S124 pair. It also reads the actual service cgroup when available. Diagnostic instrumentation cannot satisfy a qualification gate. No permanent profiler, workflow, scheduler, test removal or new milestone. Original S124 accepted evidence remains immutable. #623 is a separate opportunity to avoid duplicate permanent execution; fresh full PR performance still needs independent improvement.
+
+## Native command and CLI lifecycle measurements
+
+Temporary #655 second run [48015088974](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/48015088974), artifact 16148090226, diagnostic-only native-command-timing-diagnostic. Fresh isolated S123/S124 backend-only runs on one different host (Intel Xeon 6975P-C, four CPUs), four workers, same runtime digest. All 525 native nodes and outcomes match the full A/B/B/A runs; all 821 session open/close pairs were instrumented and no wrapped method raised. This is a timing experiment, not full PR acceptance. Host service cpu.max was max 100000 and cpuset 0–3; zero service throttling. Approximate CPU busy during instrumented intervals 95.97% / 95.34%; CPU pressure some 35.34% / 30.84%. Container-specific quota not measured. One A/B pair on a different host and first-run warm-up prevent attributing elapsed differences to S124.
+
+| Observation | S123 | S124 |
+| --- | ---: | ---: |
+| Focused runner wall s | 114.036 | 106.284 |
+| Native wall s | 97.776 | 92.797 |
+| CLI session count | 821 | 821 |
+| Actual tool requests, excluding initialize | 10043 | 10022 |
+| Tool request round-trip sum s | 290.511 | 278.681 |
+| Session open sum s | 58.788 | 53.995 |
+| Session open median ms | 66.159 | 64.509 |
+| Initialize sum s (within session open) | 56.764 | 52.120 |
+| Process open initiation sum s (within session open) | 1.905 | 1.764 |
+| Session close sum s | 14.326 | 13.470 |
+| Session close median ms | 16.101 | 16.085 |
+| Four-container startup sum s | 0.545 | 0.564 |
+
+Session startup and shutdown together cost 73.114/67.465 summed seconds (approximately 89.1/82.2 ms per session on average). Open measures host-side transport startup plus native MCP initialize/notification, close measures shutdown. Initialize and connector timings overlap these totals: never add them again. Process.open measures Popen initiation, not the complete native process start. Timings are summed across concurrent workers, not wall time or isolated CPU time. The existing session-in-container intervals omit part of transport startup/shutdown; they cannot be used to subtract exact overhead.
+
+| Most expensive command round trips | Calls S123/S124 | Sum S123 s | Sum S124 s |
+| --- | ---: | ---: | ---: |
+| save | 633/633 | 83.625 | 81.986 |
+| parameters.change | 603/603 | 77.512 | 72.756 |
+| measure | 1265/1265 | 35.064 | 32.988 |
+| screenshot | 200/200 | 17.782 | 17.585 |
+| solid.extrude | 255/255 | 10.711 | 10.511 |
+| inspect.compare | 1/1 | 7.314 | 7.287 |
+| model.faces | 526/513 | 7.109 | 6.653 |
+| timeline.inspect | 185/177 | 0.244 | 0.237 |
+
+The full live request inventory (including commands without a persisted canonical trace) confirms exactly 13 fewer model.faces and 8 fewer timeline.inspect, no other operation count changes. Those operations are not the principal cost. Native geometry response ms remains useful but covers only a subset. Prioritize save/parameter edit/measurement and session lifecycle, not another broad topology-cache layer. The accepted test contracts must determine whether an operation is necessary: sequential edits with intermediate geometry assertions stay sequential; #651 demonstrates safe batching only for complete states and remains parked for a compatible milestone. Conservative audit of S124 diagnostic canonical traces finds 126 identical read responses without an intervening non-read request (51 faces, 30 component lists, 19 edges, 12 sketch inspections, 9 timeline inspections, 4 measure, 1 parameter list), only one consecutive save pair, with distinct drawing-export and model output paths. This does not justify removing saves or independent geometry witnesses globally. Measure the actual cost of specific replacements before changing tests. Fresh full PR <=120 s remains unmet; 106.284 s is backend-only and must not be reported as full acceptance.
+
+## Permanent reuse boundary (#623)
+
+The S123 original ready run and retained artifact can be traced to the exact accepted squash tree, but live GitHub metadata after branch cleanup now returns empty pull_requests arrays for both original 47924660777 and reused ready 47925738238. The closed PR #644 still exposes exact head/base and merge_commit_sha; associated-PR lookup also returns unrelated open PRs, so require a unique merged exact-source match. The existing primary_run selector requires the live run-to-PR association and cannot simply be reused after merge. Preserve a minimal trusted pre-merge binding of exact PR/base/head, tested merge/tree and run identity before branch cleanup, or establish equally strong service proof; do not infer acceptance from artifact claims alone. The permanent push can start before the existing post-merge report, so any relied-on binding must be available before the merge. No change to merge policy, evidence publication or readers in this report; #623 remains open. Existing trusted default-branch policy must be coordinated with MAIN if changed. A complete implementation must preserve original observation bytes and explicit provenance through the existing publication/verification/extended/archive paths, validate installed environment and workflow tree, and fall back to fresh qualification when unavailable.
