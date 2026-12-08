@@ -57,3 +57,24 @@ new scheduler, product transport or public API.
    deliberate migration.
 4. Restore inherited build.yml; integrate only at a compatible milestone.
    Do not modify accepted snapshots or merge a draft with incomplete evidence.
+
+## Focused pilot evidence (2026-12-08)
+
+[Run 48028811569](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/48028811569), tested head
+`ac4bb7229a7b2e15bbb789755f04c9f2b5dab35a`, artifact 16152407868:
+static 6, API 1, integration 150 and native 111 all passed. The source
+lifecycle regression covers failure retirement, reset contamination,
+role independence, phase evidence, scope rejection and cold fallback.
+Two initial cheap failures (format, fake adapter patched after fixture
+resolution) were corrected without running native tests.
+
+Actual runtime-batch: 152 launches, zero incomplete sessions or cleanup
+errors. Exactly two persistent role launches, both exit 0. Six original
+pattern/Hinge cases previously required twelve launches; their twelve
+phase traces now use two launches. Each phase has one observed file.new
+and the complete reset observation sequence. Request/response IDs match
+in all twelve traces; build IDs cover 1..159 and verify IDs 1..145 with
+no gaps or artificial renumbering. Each role negotiates only once. The
+build and verify traces remain case-local. Focused native wall time 50.3 s
+(single worker, mixed collection); no controlled full-suite speed claim.
+Full primary qualification remains required before integration.
