@@ -172,3 +172,54 @@ tempting alternatives on the same saved mixed sketch: clamping the
 native count to one retains the optional seed; suppressing the entire
 dependent extrusion loses the mandatory openings too. This is a
 deliberate negative-control experiment, not an implementation workaround.
+
+## Maintainer scope correction — 2026-12-08 14:22 UTC
+
+Supersedes the mixed-sketch acceptance gate and the earlier recommendation to
+park S127. The requested functionality is API convenience over accepted
+S116/S119 feature suppression: the modeler adds `auto_suppress=True` to
+`Sketch.linear_pattern` and **does not** call `feature_suppress_when()` or
+author a second suppression condition. No new native sketch-local capability
+is required for the existing supported cases. Preserve the above negative
+experiments as history; mixed mandatory/optional profiles in one cut remain
+unsupported and must be rejected explicitly, not silently split or suppressed.
+Do not require an upstream engine change or a new engine release.
+
+Implementation decision: preserve the logical original-inclusive count and
+the opt-in in neutral pattern IR, validate initial 1..500 as before. At final
+model resolution bind the exclusive sketch extrusion to its exact applied
+cut, within the accepted S119 scope (final ordinary cut or eligible pre-fold
+sheet cut). Reuse ConfigurationIR and SuppressionSwitchIR and the existing
+native rule/feature binding; do not mutate geometry topology, invent a
+visible user parameter or require another public statement. A fixed positive
+count needs no switch. Manual configuration conflicts and mixed/chained
+patterns or explicit selected profiles are rejected.
+
+Native count lowering is `if(count, count, 1)` (exact zero only, unlike
+max(1,count), which would also mask negative and fractional invalid counts).
+For an inline count expression, the rule schema requires an existing
+named comparison operand; compare an existing editable dependency against
+a conditional expression of the same unit: `if(count, driver,
+driver + max(abs(driver), 1 unit))`, using complementary lt/ge comparisons.
+This expresses count==0 without adding a user parameter; both native
+branches are evaluated and the original count remains validated by the
+sketch engine. The comparison anchor is not an independently authored
+threshold and all expression dependencies must be retained. Verify this
+native lowering before acceptance, including direct count, multiple
+dependencies, invalid negative/fractional values, save/reopen and independent
+volume. Existing explicit S119 switches remain unchanged. No promise of
+identity resurrection for deleted generated copies.
+
+Acceptance: public source with only the opt-in, no explicit suppression
+statement; initial valid count 2; 2 -> 0 -> 1 -> 3 and threshold both sides;
+ordinary native changes and reopened file retain cut identity, exact physical
+hole counts and volume. At zero the sketch retains its legal seed but the
+entire dependent cut is suppressed, as intended. Separate mandatory cuts
+remain active. Initial zero/invalid inputs and unsupported usage fail
+before native execution. Verify eligible sheet cuts, linked and independent
+definitions and fixed positive arguments; full qualification only after the
+bounded contract is established. Generic sketch-local suppression is a
+separate future capability, not a blocker to this S127.
+
+Status: corrected design, implementation in progress; no S127 merge or
+qualification claimed.
