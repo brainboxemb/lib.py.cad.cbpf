@@ -1,12 +1,15 @@
 # Change 0319 — I001: ordinary integration and explicit step acceptance (#675)
 
 Maintainer direction 2026-12-08. Independent infrastructure workstream.
-No modeling milestone, no change to step.txt, ci.yml or build.yml.
+No modeling milestone; ci.yml retains the existing step identity and
+build.yml retains its branch binding. Remove duplicate step.txt only
+from the active root, as subsequently approved.
 Supersedes the previous I001 performance scope (#672), which remains parked.
 
 ## Contract
-A functional step is offered by the intentional change of the active
-step marker in the integrated revision relative to its first parent.
+A functional step is offered by the intentional change of ci.yml
+active_step in the integrated revision relative to its first parent.
+Historical parent revisions use their original marker.
 The existing ordered archive and exact-source verification still apply.
 A qualification of an unchanged marker is ordinary integration, not
 a request to create or replace a snapshot. Explicit archive recovery
