@@ -11,15 +11,20 @@ Qualified source: `be7e40e2573c721c8b01c52f374de479cc5ca1d0`
 
 Qualification: **passed (stale)**
 
-{{< forge-anchor "forge-api-reference-marker" "" >}}
-
 ### CADMath
 
 #### cadmath.abs {#cadmath-abs}
 
-**Function** — Return the magnitude, preserving the dimensional role.
+Return the magnitude, preserving the dimensional role. Numeric inputs return a number. Symbolic inputs retain an expression tree and native parameter dependencies.
+
+
+```python
+cadmath.abs(value)
+```
 
 **Usage**
+
+Return the magnitude, preserving the dimensional role.
 
 ```python
 from cbpf import Parameter, cadmath
@@ -28,21 +33,11 @@ value = Parameter("value", -4)
 _result = cadmath.abs(value)
 ```
 
-**Syntax**
-
-```python
-cadmath.abs(value)
-```
-
 | Parameter | Type | Unit | Default | Description |
 | --- | --- | --- | --- | --- |
 | value | Scalar | — | Required | Numeric or symbolic scalar input.  |
 
 **Returns:** Scalar. Numeric value or symbolic scalar expression.
-
-**Behavior and limitations**
-
-Return the magnitude, preserving the dimensional role. Numeric inputs return a number. Symbolic inputs retain an expression tree and native parameter dependencies.
 
 **Complete examples**
 
@@ -79,16 +74,23 @@ Box(
 | SolidCraft | observed |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/75b82367df5de8304f8c56171bca258a276f07f6/step0124/examples/parameter_math/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/75b82367df5de8304f8c56171bca258a276f07f6/step0124/examples/parameter_math/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/75b82367df5de8304f8c56171bca258a276f07f6/step0124/examples/parameter_math/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/75b82367df5de8304f8c56171bca258a276f07f6/step0124/api-examples/cadmath.abs/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2fd7d4f5e99f6ab0a97e8dc19b510ecbba3def99/step0124/examples/parameter_math/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2fd7d4f5e99f6ab0a97e8dc19b510ecbba3def99/step0124/examples/parameter_math/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2fd7d4f5e99f6ab0a97e8dc19b510ecbba3def99/step0124/examples/parameter_math/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2fd7d4f5e99f6ab0a97e8dc19b510ecbba3def99/step0124/api-examples/cadmath.abs/1.json)
 
 #### cadmath.atan {#cadmath-atan}
 
-**Function** — Return the inverse tangent of a unitless value in degrees.
+Return the inverse tangent of a unitless value in degrees. Numeric inputs return a number. Symbolic inputs retain an expression tree and native parameter dependencies.
+
+
+```python
+cadmath.atan(value)
+```
 
 **Usage**
+
+Return the inverse tangent of a unitless value in degrees.
 
 ```python
 from cbpf import Parameter, cadmath
@@ -97,21 +99,11 @@ value = Parameter("value", 4)
 _result = cadmath.atan(value)
 ```
 
-**Syntax**
-
-```python
-cadmath.atan(value)
-```
-
 | Parameter | Type | Unit | Default | Description |
 | --- | --- | --- | --- | --- |
 | value | Scalar | — | Required | Numeric or symbolic scalar input.  |
 
 **Returns:** Scalar. Numeric value or symbolic scalar expression.
-
-**Behavior and limitations**
-
-Return the inverse tangent of a unitless value in degrees. Numeric inputs return a number. Symbolic inputs retain an expression tree and native parameter dependencies.
 
 **Complete examples**
 
@@ -148,16 +140,23 @@ Box(
 | SolidCraft | observed |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/75b82367df5de8304f8c56171bca258a276f07f6/step0124/examples/parameter_math/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/75b82367df5de8304f8c56171bca258a276f07f6/step0124/examples/parameter_math/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/75b82367df5de8304f8c56171bca258a276f07f6/step0124/examples/parameter_math/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/75b82367df5de8304f8c56171bca258a276f07f6/step0124/api-examples/cadmath.atan/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2fd7d4f5e99f6ab0a97e8dc19b510ecbba3def99/step0124/examples/parameter_math/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2fd7d4f5e99f6ab0a97e8dc19b510ecbba3def99/step0124/examples/parameter_math/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2fd7d4f5e99f6ab0a97e8dc19b510ecbba3def99/step0124/examples/parameter_math/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2fd7d4f5e99f6ab0a97e8dc19b510ecbba3def99/step0124/api-examples/cadmath.atan/1.json)
 
 #### cadmath.floor {#cadmath-floor}
 
-**Function** — Round a unitless value down to an integer.
+Round a unitless value down to an integer. Numeric inputs return a number. Symbolic inputs retain an expression tree and native parameter dependencies.
+
+
+```python
+cadmath.floor(value)
+```
 
 **Usage**
+
+Round a unitless value down to an integer.
 
 ```python
 from cbpf import Parameter, cadmath
@@ -166,21 +165,11 @@ value = Parameter("value", 4)
 _result = cadmath.floor(value)
 ```
 
-**Syntax**
-
-```python
-cadmath.floor(value)
-```
-
 | Parameter | Type | Unit | Default | Description |
 | --- | --- | --- | --- | --- |
 | value | Scalar | — | Required | Numeric or symbolic scalar input.  |
 
 **Returns:** Scalar. Numeric value or symbolic scalar expression.
-
-**Behavior and limitations**
-
-Round a unitless value down to an integer. Numeric inputs return a number. Symbolic inputs retain an expression tree and native parameter dependencies.
 
 **Complete examples**
 
@@ -217,16 +206,23 @@ Box(
 | SolidCraft | observed |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/75b82367df5de8304f8c56171bca258a276f07f6/step0124/examples/parameter_math/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/75b82367df5de8304f8c56171bca258a276f07f6/step0124/examples/parameter_math/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/75b82367df5de8304f8c56171bca258a276f07f6/step0124/examples/parameter_math/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/75b82367df5de8304f8c56171bca258a276f07f6/step0124/api-examples/cadmath.floor/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2fd7d4f5e99f6ab0a97e8dc19b510ecbba3def99/step0124/examples/parameter_math/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2fd7d4f5e99f6ab0a97e8dc19b510ecbba3def99/step0124/examples/parameter_math/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2fd7d4f5e99f6ab0a97e8dc19b510ecbba3def99/step0124/examples/parameter_math/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2fd7d4f5e99f6ab0a97e8dc19b510ecbba3def99/step0124/api-examples/cadmath.floor/1.json)
 
 #### cadmath.max {#cadmath-max}
 
-**Function** — Return the largest of at least two compatible values.
+Return the largest of at least two compatible values. Numeric inputs return a number. Symbolic inputs retain an expression tree and native parameter dependencies.
+
+
+```python
+cadmath.max(*values)
+```
 
 **Usage**
+
+Return the largest of at least two compatible values.
 
 ```python
 from cbpf import Parameter, cadmath
@@ -235,21 +231,11 @@ value = Parameter("value", 4)
 _result = cadmath.max(value, 8)
 ```
 
-**Syntax**
-
-```python
-cadmath.max(*values)
-```
-
 | Parameter | Type | Unit | Default | Description |
 | --- | --- | --- | --- | --- |
 | values | Scalar | — | Required | At least two compatible scalar inputs.  |
 
 **Returns:** Scalar. Numeric value or symbolic scalar expression.
-
-**Behavior and limitations**
-
-Return the largest of at least two compatible values. Numeric inputs return a number. Symbolic inputs retain an expression tree and native parameter dependencies.
 
 **Complete examples**
 
@@ -286,16 +272,23 @@ Box(
 | SolidCraft | observed |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/75b82367df5de8304f8c56171bca258a276f07f6/step0124/examples/parameter_math/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/75b82367df5de8304f8c56171bca258a276f07f6/step0124/examples/parameter_math/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/75b82367df5de8304f8c56171bca258a276f07f6/step0124/examples/parameter_math/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/75b82367df5de8304f8c56171bca258a276f07f6/step0124/api-examples/cadmath.max/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2fd7d4f5e99f6ab0a97e8dc19b510ecbba3def99/step0124/examples/parameter_math/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2fd7d4f5e99f6ab0a97e8dc19b510ecbba3def99/step0124/examples/parameter_math/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2fd7d4f5e99f6ab0a97e8dc19b510ecbba3def99/step0124/examples/parameter_math/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2fd7d4f5e99f6ab0a97e8dc19b510ecbba3def99/step0124/api-examples/cadmath.max/1.json)
 
 #### cadmath.min {#cadmath-min}
 
-**Function** — Return the smallest of at least two compatible values.
+Return the smallest of at least two compatible values. Numeric inputs return a number. Symbolic inputs retain an expression tree and native parameter dependencies.
+
+
+```python
+cadmath.min(*values)
+```
 
 **Usage**
+
+Return the smallest of at least two compatible values.
 
 ```python
 from cbpf import Parameter, cadmath
@@ -304,21 +297,11 @@ value = Parameter("value", 4)
 _result = cadmath.min(value, 8)
 ```
 
-**Syntax**
-
-```python
-cadmath.min(*values)
-```
-
 | Parameter | Type | Unit | Default | Description |
 | --- | --- | --- | --- | --- |
 | values | Scalar | — | Required | At least two compatible scalar inputs.  |
 
 **Returns:** Scalar. Numeric value or symbolic scalar expression.
-
-**Behavior and limitations**
-
-Return the smallest of at least two compatible values. Numeric inputs return a number. Symbolic inputs retain an expression tree and native parameter dependencies.
 
 **Complete examples**
 
@@ -355,14 +338,19 @@ Box(
 | SolidCraft | observed |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/75b82367df5de8304f8c56171bca258a276f07f6/step0124/examples/parameter_math/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/75b82367df5de8304f8c56171bca258a276f07f6/step0124/examples/parameter_math/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/75b82367df5de8304f8c56171bca258a276f07f6/step0124/examples/parameter_math/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/75b82367df5de8304f8c56171bca258a276f07f6/step0124/api-examples/cadmath.min/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2fd7d4f5e99f6ab0a97e8dc19b510ecbba3def99/step0124/examples/parameter_math/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2fd7d4f5e99f6ab0a97e8dc19b510ecbba3def99/step0124/examples/parameter_math/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2fd7d4f5e99f6ab0a97e8dc19b510ecbba3def99/step0124/examples/parameter_math/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2fd7d4f5e99f6ab0a97e8dc19b510ecbba3def99/step0124/api-examples/cadmath.min/1.json)
 
 #### cadmath.round {#cadmath-round}
 
-**Function** — Round a unitless value to the nearest integer, with ties away from zero.
+Round a unitless value to the nearest integer. Unlike Python's built-in round(), CADMath rounds 2.5 to 3 and -2.5 to -3. This matches the native expression evaluator. Numeric inputs return a number. Symbolic inputs retain an expression tree and native parameter dependencies.
+
+
+```python
+cadmath.round(value)
+```
 
 **Usage**
 
@@ -375,21 +363,11 @@ value = Parameter("value", 4)
 _result = cadmath.round(value)
 ```
 
-**Syntax**
-
-```python
-cadmath.round(value)
-```
-
 | Parameter | Type | Unit | Default | Description |
 | --- | --- | --- | --- | --- |
 | value | Scalar | — | Required | Numeric or symbolic scalar input.  |
 
 **Returns:** Scalar. Numeric value or symbolic scalar expression.
-
-**Behavior and limitations**
-
-Round a unitless value to the nearest integer. Unlike Python's built-in round(), CADMath rounds 2.5 to 3 and -2.5 to -3. This matches the native expression evaluator. Numeric inputs return a number. Symbolic inputs retain an expression tree and native parameter dependencies.
 
 **Complete examples**
 
@@ -426,16 +404,23 @@ Box(
 | SolidCraft | observed |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/75b82367df5de8304f8c56171bca258a276f07f6/step0124/examples/parameter_math/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/75b82367df5de8304f8c56171bca258a276f07f6/step0124/examples/parameter_math/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/75b82367df5de8304f8c56171bca258a276f07f6/step0124/examples/parameter_math/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/75b82367df5de8304f8c56171bca258a276f07f6/step0124/api-examples/cadmath.round/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2fd7d4f5e99f6ab0a97e8dc19b510ecbba3def99/step0124/examples/parameter_math/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2fd7d4f5e99f6ab0a97e8dc19b510ecbba3def99/step0124/examples/parameter_math/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2fd7d4f5e99f6ab0a97e8dc19b510ecbba3def99/step0124/examples/parameter_math/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2fd7d4f5e99f6ab0a97e8dc19b510ecbba3def99/step0124/api-examples/cadmath.round/1.json)
 
 #### cadmath.sqrt {#cadmath-sqrt}
 
-**Function** — Return the square root of a unitless value.
+Return the square root of a unitless value. Numeric inputs return a number. Symbolic inputs retain an expression tree and native parameter dependencies.
+
+
+```python
+cadmath.sqrt(value)
+```
 
 **Usage**
+
+Return the square root of a unitless value.
 
 ```python
 from cbpf import Parameter, cadmath
@@ -444,21 +429,11 @@ value = Parameter("value", 4)
 _result = cadmath.sqrt(value)
 ```
 
-**Syntax**
-
-```python
-cadmath.sqrt(value)
-```
-
 | Parameter | Type | Unit | Default | Description |
 | --- | --- | --- | --- | --- |
 | value | Scalar | — | Required | Numeric or symbolic scalar input.  |
 
 **Returns:** Scalar. Numeric value or symbolic scalar expression.
-
-**Behavior and limitations**
-
-Return the square root of a unitless value. Numeric inputs return a number. Symbolic inputs retain an expression tree and native parameter dependencies.
 
 **Complete examples**
 
@@ -495,8 +470,8 @@ Box(
 | SolidCraft | observed |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/75b82367df5de8304f8c56171bca258a276f07f6/step0124/examples/parameter_math/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/75b82367df5de8304f8c56171bca258a276f07f6/step0124/examples/parameter_math/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/75b82367df5de8304f8c56171bca258a276f07f6/step0124/examples/parameter_math/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/75b82367df5de8304f8c56171bca258a276f07f6/step0124/api-examples/cadmath.sqrt/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2fd7d4f5e99f6ab0a97e8dc19b510ecbba3def99/step0124/examples/parameter_math/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2fd7d4f5e99f6ab0a97e8dc19b510ecbba3def99/step0124/examples/parameter_math/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2fd7d4f5e99f6ab0a97e8dc19b510ecbba3def99/step0124/examples/parameter_math/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2fd7d4f5e99f6ab0a97e8dc19b510ecbba3def99/step0124/api-examples/cadmath.sqrt/1.json)
 
