@@ -5,7 +5,6 @@ from dataclasses import FrozenInstanceError
 import pytest
 
 from cbpf import Box, Compensation, ForgeError, Parameter, c_grow, c_shrink, num
-from cbpf.backend.solidcraft.translators.parameters import native_scalar
 from cbpf.frontend.parameters import Expression
 from cbpf.ir.model import ModelIR
 
@@ -53,6 +52,10 @@ def test_compensation_arithmetic(nominal, policy, faces, grown, shrunk):
     ],
 )
 def test_invalid_policy(kwargs):
+    """Given: A policy with an invalid field or inverted bounds.
+    When: Construct the immutable policy.
+    Then: Reject it before any geometry is authored.
+    """
     with pytest.raises(ForgeError):
         Compensation(**kwargs)
 
@@ -60,6 +63,10 @@ def test_invalid_policy(kwargs):
 @pytest.mark.verifies("VER-COMPENSATION-INVALID", id="TEST-COMPENSATION-FACES")
 @pytest.mark.parametrize("faces", [True, 0, -1, 3, 1.0, "2"])
 def test_invalid_faces(faces):
+    """Given: A side count outside the supported integer domain.
+    When: Grow or shrink a dimension.
+    Then: Reject the side count with a structured diagnostic.
+    """
     with pytest.raises(ForgeError, match="faces must be"):
         c_grow(10, 0.1, faces=faces)
     with pytest.raises(ForgeError, match="faces must be"):
@@ -69,6 +76,10 @@ def test_invalid_faces(faces):
 @pytest.mark.verifies("VER-COMPENSATION-INVALID", id="TEST-COMPENSATION-SCALAR")
 @pytest.mark.parametrize("value", [True, float("inf"), float("nan"), "10", object()])
 def test_invalid_scalar(value):
+    """Given: A nonfinite or nonnumeric scalar.
+    When: Use it as a nominal or an explicit correction.
+    Then: Reject it rather than silently computing a dimension.
+    """
     with pytest.raises(ForgeError):
         c_grow(value, 0.1)
     with pytest.raises(ForgeError):
@@ -76,6 +87,10 @@ def test_invalid_scalar(value):
 
 
 def test_policy_is_immutable_and_zero_is_identity():
+    """Given: A zero policy and an editable dimension.
+    When: Attempt mutation and apply zero correction.
+    Then: The policy is frozen and the original parameter identity survives.
+    """
     policy = Compensation()
     with pytest.raises(FrozenInstanceError):
         policy.fixed = 1
@@ -85,7 +100,7 @@ def test_policy_is_immutable_and_zero_is_identity():
 
 
 @pytest.mark.verifies("VER-COMPENSATION-DEPENDENCIES", id="TEST-COMPENSATION-DEPENDENCIES")
-def test_symbolic_policy_and_explicit_scalar_keep_native_dependencies():
+def test_symbolic_policy_and_explicit_scalar_keep_dependencies():
     """Given: One editable nominal and one explicit editable correction.
     When: Use a bounded policy and direct scalar correction in a Box.
     Then: Keep exactly two original parameters and explicit dimensional roles.
@@ -103,13 +118,15 @@ def test_symbolic_policy_and_explicit_scalar_keep_native_dependencies():
         ("nominal_mm", "mm"),
         ("clearance_mm", "mm"),
     ]
-    assert native_scalar(grown.ir) == (
-        "(nominal_mm + (2 * min(max((nominal_mm * 0.005), 0.15 mm), 0.2 mm)))"
-    )
-    assert native_scalar(shrunk.ir) == "(nominal_mm - (1 * clearance_mm))"
+    assert grown.ir.to_dict()["operator"] == "+"
+    assert shrunk.ir.to_dict()["operator"] == "-"
 
 
 def test_compensation_uses_canonical_length():
+    """Given: A nominal dimension declared in centimeters.
+    When: Apply mm-based fixed and proportional correction.
+    Then: Preserve the display unit and return the canonical length.
+    """
     nominal = Parameter("nominal_cm", 1)
     result = c_grow(nominal, Compensation(fixed=0.1, relative=0.005))
     assert num(result) == pytest.approx(10.3)

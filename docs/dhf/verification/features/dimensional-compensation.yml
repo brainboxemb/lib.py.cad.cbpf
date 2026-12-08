@@ -18,10 +18,17 @@ verifications:
     title: Preserve scalar dependencies and dimensional roles
     verifies: [SPEC-COMPENSATION-DEPENDENCIES]
     owner: unit.frontend
-    method: Construct neutral Box intent from two independent inputs and inspect native expression text.
+    method: Construct neutral Box intent from two independent inputs.
     criteria:
       - Exactly the two original length parameters remain.
-      - The bounded nominal and explicit correction are present in the native expression.
+      - Both corrected values retain their symbolic arithmetic.
+  - id: VER-COMPENSATION-LOWERING
+    title: Preserve bounded native expressions
+    verifies: [BKS-SC-COMPENSATION]
+    owner: unit.backend
+    method: Lower independent neutral scalar trees with fixed clamp bounds and a separate correction.
+    criteria:
+      - Exact native expressions retain the nominal, correction and dimensional roles.
   - id: VER-COMPENSATION-SC-NATIVE
     title: Native saved compensation edits
     verifies: [SPEC-COMPENSATION-DEPENDENCIES, BKS-SC-COMPENSATION]

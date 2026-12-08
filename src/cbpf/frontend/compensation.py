@@ -63,9 +63,7 @@ class Compensation:
         return value
 
 
-def c_grow(
-    nominal: Scalar, corr: Compensation | Scalar, *, faces: int = 2
-) -> Scalar:
+def c_grow(nominal: Scalar, corr: Compensation | Scalar, *, faces: int = 2) -> Scalar:
     """Add a signed per-side correction to an explicitly chosen dimension.
 
     Args:
@@ -76,9 +74,7 @@ def c_grow(
     return _adjust(nominal, corr, faces, grow=True)
 
 
-def c_shrink(
-    nominal: Scalar, corr: Compensation | Scalar, *, faces: int = 2
-) -> Scalar:
+def c_shrink(nominal: Scalar, corr: Compensation | Scalar, *, faces: int = 2) -> Scalar:
     """Subtract a signed per-side correction from a chosen dimension.
 
     Args:

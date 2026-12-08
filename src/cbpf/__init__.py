@@ -43,13 +43,13 @@ from cbpf.frontend import (
     Up,
 )
 from cbpf.frontend.axis_line import AxisLine
+from cbpf.frontend.compensation import Compensation, c_grow, c_shrink
 from cbpf.frontend.components.component import (
     ChildReference,
     Occurrence,
     assembly,
     component,
 )
-from cbpf.frontend.compensation import Compensation, c_grow, c_shrink
 from cbpf.frontend.features.feature import Feature, feature
 from cbpf.frontend.loft import Loft
 from cbpf.frontend.parameters import Parameter, half, midpoint, num
