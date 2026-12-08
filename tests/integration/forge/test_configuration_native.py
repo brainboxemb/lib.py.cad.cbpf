@@ -464,7 +464,10 @@ def _verify_optional_cut(backend, query, identity, size, suppressed):
 def test_display_plate_configuration(
     native_case, forge_session, native_query, snapshot_examples
 ):
-    """Switch one plate's position in a saved assembly; the screen stays fixed."""
+    """Given: A display and one plate with four configured positions.
+    When: Build once, reopen and activate each native row, then restore Front.
+    Then: Both physical bodies retain identity and match the expected bounds.
+    """
     output, command = native_case("configuration_position")
     folder = snapshot_examples / "configuration_position"
     with forge_session(output, command) as (forge, backend):
