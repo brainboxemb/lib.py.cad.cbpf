@@ -25,6 +25,7 @@ def test_module_page_exact_and_stale_observations(tmp_path: Path, adopted: bool)
     (layouts / "_default/single.html").write_text("{{ .Content }}")
     for relative in (
         "shortcodes/forge-developer-test-module.html",
+        "shortcodes/forge-developer-tests.html",
         "partials/forge/developer-provenance.html",
         "partials/forge/developer-observed.html",
         "partials/forge/developer-case.html",
@@ -36,6 +37,16 @@ def test_module_page_exact_and_stale_observations(tmp_path: Path, adopted: bool)
         "source_sha": SHA,
         "step": "step0102",
         "repository_url": "https://github.com/example/repo",
+        "tests": {
+            "TEST-DEMO": {
+                "source": SOURCE,
+                "source_link": "https://example.invalid/test_demo.py",
+                "function": "test_formal",
+                "line": 12,
+                "verifies": ["VER-DEMO"],
+                "topics": [],
+            }
+        },
         "test_modules": {
             "demo": {
                 "source": SOURCE,
@@ -122,6 +133,13 @@ def test_module_page_exact_and_stale_observations(tmp_path: Path, adopted: bool)
             "moduleID: demo\n---\n\n"
             "{{< forge-developer-test-module >}}\n"
         )
+        overview = tmp_path / f"content/{lane}/tests/index.md"
+        overview.parent.mkdir(parents=True)
+        overview.write_text(
+            "---\ntitle: Tests\n"
+            f"developerLane: {lane}\n---\n\n"
+            "{{< forge-developer-tests >}}\n"
+        )
     subprocess.run(["hugo", "--source", str(tmp_path)], check=True)
     public = tmp_path / "public"
     exact = (public / "dev/test-modules/demo/index.html").read_text()
@@ -144,6 +162,10 @@ def test_module_page_exact_and_stale_observations(tmp_path: Path, adopted: bool)
         assert "no tests repeated" in exact
     assert "https://example.invalid/build/root" not in stale
     assert "https://example.invalid/doc/manifest.json" not in stale
+    exact_overview = (public / "dev/tests/index.html").read_text()
+    stale_overview = (public / "candidate/tests/index.html").read_text()
+    assert "https://example.invalid/trace/formal.json" in exact_overview
+    assert "https://example.invalid/trace/formal.json" not in stale_overview
 
 
 def _definition(name: str, logical: str | None, line: int) -> dict[str, Any]:

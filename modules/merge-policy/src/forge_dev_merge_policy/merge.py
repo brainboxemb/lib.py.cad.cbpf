@@ -248,7 +248,8 @@ def capture_adoption_binding(repo, pr, run, jobs, commit):
         return adoption_binding(
             repo, pr, [run], jobs, artifacts, commit, latest["created_at"],
         )
-    except (Refused, ApiError, KeyError, TypeError, ValueError, OSError) as error:
+    except (Refused, ApiError, AttributeError, IndexError, KeyError, TypeError,
+            ValueError, OSError) as error:
         print(f"Permanent reuse binding unavailable: {type(error).__name__}: {error}")
         return {}
 
