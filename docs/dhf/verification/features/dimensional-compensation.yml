@@ -56,3 +56,12 @@ verifications:
       - Grouped and chained equivalent profiles reuse one definition, unequal corrections create independent definitions.
       - Whole profile replacement clears presentation defaults; no implicit child inheritance.
       - Standalone variant preserves one editable nominal; policy is not a native parameter.
+  - id: VER-COMPENSATION-PROPERTIES-NATIVE
+    title: Native component profile saved edits
+    verifies: [SPEC-COMPENSATION-PROPERTIES, BKS-SC-COMPENSATION]
+    owner: integration.forge
+    method: Execute the standalone profile example, save and reopen, edit and restore the nominal while measuring geometry, material and appearance.
+    criteria:
+      - Compensated widths are 9.8, 19.8 and 9.8 mm for nominal 10, 20 and 10 mm.
+      - Unselected dimensions remain 6 and 4 mm; density is 1.27 g/cm3; color is #404040.
+      - Exactly one original editable parameter remains and restored geometry survives reopen.

@@ -50,5 +50,7 @@ class ComponentProperties:
             self, "appearance", rgb_color(color) if color is not None else None
         )
         object.__setattr__(
-            self, "compensation", Compensation() if compensation is None else compensation
+            self,
+            "compensation",
+            Compensation() if compensation is None else compensation,
         )

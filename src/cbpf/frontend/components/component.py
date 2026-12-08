@@ -949,7 +949,9 @@ def _component_factory(
         definition_name,
         owner_type,
         object(),
-        defaults if isinstance(defaults, ComponentProperties) else ComponentProperties(),
+        defaults
+        if isinstance(defaults, ComponentProperties)
+        else ComponentProperties(),
         opted_in,
     )
 
