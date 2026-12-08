@@ -12,8 +12,18 @@
       <span class="forge-home-badge">Test · not a stable release</span>
     {{ else }}
       <h1 id="forge-home-title">CBPF</h1>
-      <p class="forge-home-lead">A Python CAD library for expressing editable, parametric models.</p>
+      <p class="forge-home-lead">A lightweight, kernel-less Python CAD library. Express parametric models with a backend-independent API and execute them through external CAD backends.</p>
       <span class="forge-home-badge">{{ .Title }} documentation</span>
+      {{ $api := site.GetPage "/api" }}
+      {{ $cheat := site.GetPage "/cheatsheet" }}
+      {{ $examples := site.GetPage "/examples" }}
+      {{ if or $api $cheat $examples }}
+        <nav class="forge-home-actions" aria-label="Quick start">
+          {{ with $api }}<a class="forge-home-primary" href="{{ .RelPermalink }}">API Reference</a>{{ end }}
+          {{ with $cheat }}<a href="{{ .RelPermalink }}">Cheatsheet</a>{{ end }}
+          {{ with $examples }}<a href="{{ .RelPermalink }}">Examples</a>{{ end }}
+        </nav>
+      {{ end }}
     {{ end }}
   </section>
   <div class="content forge-home-content">

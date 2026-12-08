@@ -1,4 +1,4 @@
-# Change 0302 — Restore SCPF-style landing pages
+# Change 0304 — Restore SCPF-style landing pages
 
 Refs #656, maintainer request 2026-12-08. Independent Pages work on dev,
 based on 6f4e72cf63fd227087a2be6ff56c1777c420b137. No modeling step.
@@ -33,4 +33,30 @@ production SCPF source changes. The test lane is candidate evidence only.
    required checks and visual review; do not claim the shared test slot
    without coordination. Stable promotion remains a separate decision.
 
-Status: approved scope, implementation and evidence pending.
+## First implementation evidence and visual review
+
+PR #658 head 341f7787459073bc4117a8f11f6e58b171121b58. Pages run
+48014107968 and required qualification run 48014107971 passed, as did
+independent history verification 48014107978. The current-template job
+reported eight tests including the six homepage cases, 175 API destinations,
+24 detailed pages, 281 verification rows and 24 family routes. Browser
+artifact 16147520236 contains 12 actual landing screenshots; all three
+lane alignment and viewport overflow assertions passed.
+
+Downloaded and visually reviewed CBPF desktop and mobile screenshots.
+Compared with SCPF actual layout-evidence artifact 16007413143 (December 6);
+the same blue hero, outer alignment and responsive gutters are recognizable.
+SCPF exposes primary reader actions in its hero, so add the existing
+API Reference, Cheatsheet and Examples destinations as conditional native
+Hugo links. Preserve the separate CBPF publication panel and exact
+revision facts; no false retirement notice, release or backend claim.
+Review the final rendered actions again.
+
+DEV advanced through #653 to 0309054d7b38b6d3f1d3857d19b9366d9ce94ad2.
+Its Change 0302 occupied the same number; renumber this record to 0304.
+The two PRs' changed file sets are disjoint. Refresh the work branch against
+that DEV tip, preserving #653 unchanged. Fresh qualification and browser
+checks remain required for the revised candidate.
+
+Status: initial implementation and evidence verified; final revised
+candidate acceptance and governed integration pending.

@@ -76,6 +76,11 @@ def test_homepage_information(tmp_path, monkeypatch, lane, available):
 
     if shutil.which("hugo") is None:
         return
+    if available and lane != "test":
+        for relative in ("api/_index.md", "cheatsheet/index.md", "examples/_index.md"):
+            target = folder / relative
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_text("---\ntitle: Reference\n---\n\nPublished content.\n")
     project = tmp_path / "hugo"
     project.mkdir()
     (project / "hugo.toml").write_text('baseURL = "https://example.invalid/"\n')
@@ -101,6 +106,9 @@ def test_homepage_information(tmp_path, monkeypatch, lane, available):
     assert f'data-forge-home="{lane}"' in html
     assert html.count("data-forge-home-info") == 1
     assert ("not a stable release" in html) == (lane == "test")
+    assert ('class="forge-home-actions"' in html) == (available and lane != "test")
+    for route in ("api", "cheatsheet", "examples"):
+        assert (f'href="/{route}/"' in html) == (available and lane != "test")
     if available:
         assert BUILD in html and QUALIFIED in html
     elif lane == "test":

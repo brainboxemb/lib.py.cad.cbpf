@@ -78,10 +78,23 @@ def _check(browser, origin: str, url: str, lane: str, output: Path) -> None:
         assert page.locator("#content").count() == 1
         if lane == "test":
             expect(hero).to_contain_text("not a stable release")
+            assert hero.locator(".forge-home-actions").count() == 0
         else:
             expect(hero).to_contain_text("CBPF")
             expect(panel).to_contain_text("Source revision:")
             expect(panel).to_contain_text("Evidence revision:")
+            for route, label in (
+                ("api/", "API Reference"),
+                ("cheatsheet/", "Cheatsheet"),
+                ("examples/", "Examples"),
+            ):
+                card = home.locator(f'.forge-route[href="{route}"]')
+                action = hero.get_by_role("link", name=label, exact=True)
+                if card.count():
+                    expect(action).to_be_visible()
+                    assert action.evaluate("(link) => link.href") == url + route
+                else:
+                    assert action.count() == 0
         for size, width, height in (
             ("desktop", 1600, 1000),
             ("mobile", 390, 844),

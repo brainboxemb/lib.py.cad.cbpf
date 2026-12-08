@@ -368,6 +368,34 @@ main:has(.forge-record) > h1 + div { margin-bottom: 1.25rem !important; }
   font-size: .8rem;
   font-weight: 600;
 }
+.forge-home-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .55rem;
+  margin-top: .9rem;
+}
+.forge-home-actions a {
+  display: inline-block;
+  padding: 9px 14px;
+  border: 1px solid rgba(255, 255, 255, .45);
+  border-radius: 9px;
+  background: rgba(255, 255, 255, .08);
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 650;
+  line-height: 1.2;
+  text-decoration: none;
+}
+.forge-home-actions a:hover { background: rgba(255, 255, 255, .18); }
+.forge-home-actions .forge-home-primary {
+  background: #eef5ff;
+  color: #174f91;
+}
+.forge-home-actions .forge-home-primary:hover { background: #dcecff; }
+.forge-home-actions a:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
 .forge-home-content { min-width: 0; overflow-wrap: anywhere; }
 .forge-home-content > p:first-child { margin-top: 0; }
 .forge-home-info {
