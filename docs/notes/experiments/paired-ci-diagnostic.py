@@ -1,4 +1,4 @@
-"""Temporary counterbalanced performance diagnostic; never a merge gate."""
+"""Temporary paired native command timing diagnostic; never a merge gate."""
 
 import json
 import os
@@ -39,8 +39,18 @@ def cpu_sample():
         "/sys/fs/cgroup/cpu.stat",
         "/sys/fs/cgroup/cpuset.cpus.effective",
     )
+    cgroup = read("/proc/self/cgroup") or ""
+    scope = next(
+        (line[3:] for line in cgroup.splitlines() if line.startswith("0::")),
+        "",
+    )
+    service = Path("/sys/fs/cgroup") / scope.lstrip("/")
     return {
         "monotonic": time.monotonic(),
+        "service_cgroup": {
+            name: read(service / name)
+            for name in ("cpu.max", "cpu.stat", "cpuset.cpus.effective")
+        },
         "affinity": sorted(os.sched_getaffinity(0)),
         "files": {path: read(path) for path in paths},
     }
@@ -66,12 +76,15 @@ def main():
     env["GITHUB_EVENT_NAME"] = "workflow_dispatch"
     env["FORGE_NATIVE_WORKERS"] = "4"
     env["FORGE_NATIVE_BATCH_MODE"] = "batch"
+    # Inject only diagnostic instrumentation; never publish this evidence.
+    env["PYTHONPATH"] = str(Path(__file__).resolve().parent)
+    env["PYTEST_PLUGINS"] = "ci_native_timing"
     # Same host installation and pre-pulled immutable runtime for all samples.
     image = yaml.safe_load((root / "runtime.yml").read_text())["image"]
     run("docker", "pull", image)
     (output / "host.json").write_text(json.dumps({
         "revisions": REVISIONS,
-        "order": ["S123", "S124", "S124", "S123"],
+        "order": ["S123", "S124"],
         "cpuinfo": read("/proc/cpuinfo"),
         "cgroup": read("/proc/self/cgroup"),
         "cpu": cpu_sample(),
@@ -85,14 +98,18 @@ def main():
     }, indent=2))
     run("git", "fetch", "--no-tags", "--depth=1", "origin", *REVISIONS.values())
     samples = []
-    for index, label in enumerate(("S123", "S124", "S124", "S123"), 1):
+    for index, label in enumerate(("S123", "S124"), 1):
         sha = REVISIONS[label]
         name = f"{index}-{label}"
         checkout = work / name
         destination = output / name
         destination.mkdir()
         run("git", "worktree", "add", "--detach", str(checkout), sha)
-        sample_env = {**env, "GITHUB_SHA": sha}
+        timing = destination / "timing"
+        timing.mkdir()
+        sample_env = {
+            **env, "GITHUB_SHA": sha, "FORGE_TIMING_DIR": str(timing)
+        }
         if subprocess.check_output(
             ["git", "status", "--porcelain"], cwd=checkout, text=True
         ).strip():
@@ -111,7 +128,8 @@ def main():
             print(f"Paired diagnostic {name}: {sha}", flush=True)
             result = subprocess.run(
                 ["python", "-m", "forge_dev_tools", "--branch", "dev",
-                 "--active-step", "--run-strategy", "continue-on-error"],
+                 "--focus", "--step", f"step0{label[1:]}",
+                 "--layer", "backend", "--run-strategy", "continue-on-error"],
                 cwd=checkout, env=sample_env, check=False,
             )
         finally:

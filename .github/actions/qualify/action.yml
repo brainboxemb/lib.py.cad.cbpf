@@ -80,12 +80,12 @@ runs:
         if-no-files-found: error
 
     # Temporary diagnostic branch only; not part of any permanent workflow.
-    - name: Counterbalanced S123/S124 comparison
+    - name: S123/S124 native command timing diagnostic
       shell: bash
       run: python docs/notes/experiments/paired-ci-diagnostic.py
     - uses: actions/upload-artifact@v4
       if: always()
       with:
-        name: paired-ci-diagnostic
+        name: native-command-timing-diagnostic
         path: build/paired-diagnostic/
         if-no-files-found: warn
