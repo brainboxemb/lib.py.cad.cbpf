@@ -126,3 +126,37 @@ are integrated. Pin/socket and dovetail are authoring examples and
 qualification witnesses, not public joiner primitives. Calibration coupon
 is optional if the other witnesses cover the contract; no physical
 printing is claimed or required. No S126 promotion before completion.
+
+## Approved API lifecycle — 11:10 UTC
+
+The maintainer approved the explicit declaration and replacement semantics:
+`properties = ComponentProperties()` on the model class opts in. A typed
+declaration can carry defaults; ordinary pre-existing attributes named
+properties retain their old meaning. Do not inject a field into non-opted-in
+models. For opted-in classes, resolve class defaults at decoration time,
+bind the selected immutable value to the model instance after construction
+and before build/anchors. Constructors continue to receive their existing
+arguments; properties are not available as a selected profile inside
+__init__. Reject a constructor argument named properties on an opted-in
+class, and reject a constructor-created instance value shadowing the typed
+declaration rather than silently overwrite it. Legacy classes with other
+properties fields remain unaffected.
+
+with_properties replaces the complete profile (None material/appearance
+clear those defaults); with_material, with_appearance, with_compensation
+replace only one field. Non-opted-in classes may use grouped presentation
+properties, but a nonidentity compensation is rejected with a clear
+diagnostic instead of silently ignored. Keep existing color normalization
+and material validation. Compensation is a frontend-only policy; serialize
+only the resulting dimensions plus existing material/appearance IR. No
+hidden parameter or new backend schema. Reuse definition keys based on
+identity, effective immutable profile and existing argument identity.
+Existing child definitions remain independent.
+
+Support explicit model = Variant(...) and model =
+Part.with_properties(PROFILE)(...) through existing runtime-checked root
+binding; retain instance root semantics and avoid automatically binding
+arbitrary local function aliases. No new public aliases for grow/shrink.
+Factory methods are documented on the decorator contract, consistent with
+existing instance and presentation factory methods; ComponentProperties
+gets its own canonical constructor contract.
