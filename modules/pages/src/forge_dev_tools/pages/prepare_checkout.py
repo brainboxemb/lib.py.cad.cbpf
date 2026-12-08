@@ -153,10 +153,13 @@ def _required_sources(
                     required.add(_source_sha(row["commit"]))
         evidence = reader.revision(f"refs/remotes/origin/build/{lane}")
         if evidence is not None:
-            for path in reader.files(evidence):
+            evidence_files = set(reader.files(evidence))
+            for path in evidence_files:
                 if _MANIFEST.fullmatch(path):
                     data = json.loads(reader.read(evidence, path))
-                    sha = data.get("source_sha")
+                    sha = _qualified_source(
+                        reader, evidence, evidence_files, path, data
+                    )
                     if isinstance(sha, str) and _SHA.fullmatch(sha):
                         required.add(sha)
     return required
@@ -173,8 +176,9 @@ def _current_sources(reader: GitSource, repo: Path, lanes: tuple[str, ...]) -> s
         if lane == "dev":
             prefetch_evidence_text(repo, evidence, "agent", required=False)
         active = reader.active_step(source)
+        evidence_files = set(reader.files(evidence))
         manifests = sorted(
-            (path for path in reader.files(evidence) if _MANIFEST.fullmatch(path)),
+            (path for path in evidence_files if _MANIFEST.fullmatch(path)),
             key=lambda path: (path == f"current/{active}/manifest.json", path),
             reverse=True,
         )
@@ -197,18 +201,9 @@ def _current_sources(reader: GitSource, repo: Path, lanes: tuple[str, ...]) -> s
             root = path.removesuffix("/manifest.json")
             step = root.split("/")[-1]
             prefetch_evidence_text(repo, evidence, root)
-            sha = manifest.get("source_sha")
-            if root.startswith("current/") and f"{root}/adoption.json" in reader.files(
-                evidence
-            ):
-                identity = adopted_qualification(
-                    manifest,
-                    json.loads(
-                        reader.read(evidence, f"{root}/tests/verification.json")
-                    ),
-                    json.loads(reader.read(evidence, f"{root}/adoption.json")),
-                )
-                sha = identity["source_sha"]
+            sha = _qualified_source(
+                reader, evidence, evidence_files, path, manifest
+            )
             if isinstance(sha, str) and _SHA.fullmatch(sha):
                 required.add(sha)
             files = set(reader.files(source))
@@ -238,6 +233,21 @@ def _current_sources(reader: GitSource, repo: Path, lanes: tuple[str, ...]) -> s
                         raise RuntimeError(f"Current snapshot ref moved: {tag}")
             break
     return required
+
+
+def _qualified_source(
+    reader: GitSource, evidence: str, paths: set[str], path: str, manifest: dict
+) -> str | None:
+    root = path.removesuffix("/manifest.json")
+    adoption = f"{root}/adoption.json"
+    if root.startswith("current/") and adoption in paths:
+        identity = adopted_qualification(
+            manifest,
+            json.loads(reader.read(evidence, f"{root}/tests/verification.json")),
+            json.loads(reader.read(evidence, adoption)),
+        )
+        return identity["source_sha"]
+    return manifest.get("source_sha")
 
 
 def _source_sha(value: str) -> str:

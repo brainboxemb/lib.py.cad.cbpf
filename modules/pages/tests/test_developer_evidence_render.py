@@ -15,7 +15,9 @@ SOURCE = "tests/test_demo.py"
 
 @pytest.mark.skipif(shutil.which("hugo") is None, reason="Hugo not installed")
 @pytest.mark.parametrize("adopted", [False, True])
-def test_module_page_exact_and_stale_observations(tmp_path: Path, adopted: bool) -> None:
+def test_module_page_exact_and_stale_observations(
+    tmp_path: Path, adopted: bool
+) -> None:
     """Matching formal and diagnostic cases render; stale or mismapped do not."""
     (tmp_path / "hugo.toml").write_text('baseURL = "https://example.invalid/"\n')
     layouts = tmp_path / "layouts"
@@ -50,6 +52,7 @@ def test_module_page_exact_and_stale_observations(tmp_path: Path, adopted: bool)
         "test_modules": {
             "demo": {
                 "source": SOURCE,
+                "group": "backend",
                 "definitions": [
                     _definition("test_formal", "TEST-DEMO", 12),
                     _definition("test_wrong", "TEST-WRONG", 20),
