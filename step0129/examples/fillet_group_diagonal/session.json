@@ -1,0 +1,368 @@
+[
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "method": "initialize",
+      "params": {
+        "protocolVersion": "2025-06-18",
+        "capabilities": {},
+        "clientInfo": {
+          "name": "forge-dev",
+          "version": "0.1.0"
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 1,
+      "jsonrpc": "2.0",
+      "result": {
+        "capabilities": {
+          "completions": {},
+          "prompts": {
+            "listChanged": false
+          },
+          "resources": {
+            "listChanged": true,
+            "subscribe": true
+          },
+          "tools": {
+            "listChanged": false
+          }
+        },
+        "instructions": "SolidCraft is an independent parametric 3D CAD app, and these tools drive it: when its window is open the user watches the model appear, otherwise a headless session builds it. When asked to design or build a part, do it with these tools straight away. Units are millimetres and degrees in expressions, Z is up.\n\nStart: for anything beyond one primitive, call `skill_reference {\"skill\":\"solidcraft-modeling\"}` first (command shapes, ids, plane axes, worked examples and the known traps of this version; `file: \"SKILL.md\"` has the workflow). Then `inspect_design {\"measure\":false,\"sketches\":false}` to see what is already there.\n\nPlan: work the numbers out first (the parameters, the expected volume and bounding box after each stage, the world point you will use for each edge or face pick). Then build in a few `batch` calls (all-or-nothing; the reply names the failing step; `save`, `measure` and `set_parameter` can be steps). Use `verbose: false`. Name every feature. `find_commands {\"query\": words}` gives the matching command ids with their parameters; `call_command {\"id\", \"params\"}` runs one, checked against its schema first.\n\nRoutes: a plate, block, boss, standoff or hole is cheapest as a primitive with expression fields (`solid.box`, `solid.cylinder`, `solid.hole`, `solid.fillet`, `solid.shell`, patterns and mirror), no sketch. Sketch when the profile is not a box or a circle. Fillet outside edges before shelling, build inside features after the shell, then the holes and cuts through walls. Give a blind hole or a hole through one wall of a hollow part its depth.\n\nParametric: a size or position that must follow a parameter is an expression in a feature field (`\"L/2 - 10\"`), a sketch dimension to `\"origin\"` or an edge, or a pattern spacing; a plain number never follows a parameter. Every sketch must end at dof 0 (`sketch.solve` reports it). A pick (`edges: [[x,y,z]]`, `faces: [[x,y,z]]`) is a number that snaps to the nearest edge or face and follows it when parameters change.\n\nVerify: `measure {}` after each stage and compare volume and bbox with your numbers; `ok: true` alone proves nothing: a cut that leaves the volume unchanged has missed, a join that adds a body did not touch. Positions of holes and bosses come from `body_topology` (cylinder origin, axis and radius), not from the volume or the centre of mass of a symmetric part. To check that the design follows its parameters, change them in one `batch` with `coalesce_parameters: true` (one rebuild), `measure`, then set them back the same way before saving.\n\nFix, don't rebuild: a wrong number in a feature is changed with `timeline.edit` or `parameters.change` on its input (`parameters.list {\"filter\":\"feature\"}` names them); `edit.checkpoint` and `edit.restore_checkpoint` go back exactly.\n\nThe user's current selection comes with every reply; when they say 'this', 'these' or 'the selected', use it.\n\nA call whose error starts `still running:` was not cancelled: don't send it again; `pending` waits for its result.\n\nThese are the core tools: every other SolidCraft action is a command, found with `find_commands` and run with `call_command` or as a `batch` step. Backend: headless in-process SolidCraft session.",
+        "protocolVersion": "2025-06-18",
+        "serverInfo": {
+          "name": "solidcraft",
+          "title": "SolidCraft",
+          "version": "0.57.0"
+        }
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "method": "notifications/initialized"
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 2,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "solid.box",
+          "params": {
+            "length": 80.0,
+            "width": 50.0,
+            "height": 15.0,
+            "operation": "new",
+            "corner": [
+              -40.0,
+              -25.0,
+              -7.5
+            ],
+            "body_name": "Box"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 2,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    \"Box\"\n  ],\n  \"changed_bodies\": [],\n  \"created_bodies\": [\n    \"Box\"\n  ],\n  \"feature\": 1,\n  \"ms\": 8.774159000000001,\n  \"name\": \"Box1\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 3,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "solid.move",
+          "params": {
+            "bodies": [
+              "Box"
+            ],
+            "matrix": [
+              [
+                0.7071067811865476,
+                -0.7071067811865475,
+                0.0,
+                0.0
+              ],
+              [
+                0.7071067811865475,
+                0.7071067811865476,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.0,
+                0.0
+              ],
+              [
+                0,
+                0,
+                0,
+                1
+              ]
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 3,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    \"Box\"\n  ],\n  \"changed_bodies\": [\n    \"Box\"\n  ],\n  \"created_bodies\": [],\n  \"feature\": 2,\n  \"ms\": 0.086518,\n  \"name\": \"Move1\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 4,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "model.edges",
+          "params": {
+            "body": "Box"
+          }
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 4,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"body\": \"Box\",\n  \"edges\": [\n    {\n      \"end\": [\n        -10.606601717798213,\n        -45.96194077712559,\n        7.5\n      ],\n      \"index\": 0,\n      \"length\": 50.0,\n      \"mid\": [\n        -28.284271247461906,\n        -28.284271247461895,\n        7.5\n      ],\n      \"name\": \"F1:+z|F1:-x\",\n      \"start\": [\n        -45.96194077712559,\n        -10.60660171779821,\n        7.5\n      ]\n    },\n    {\n      \"end\": [\n        45.96194077712559,\n        10.606601717798213,\n        7.5\n      ],\n      \"index\": 1,\n      \"length\": 80.0,\n      \"mid\": [\n        17.67766952966368,\n        -17.677669529663692,\n        7.5\n      ],\n      \"name\": \"F1:+z|F1:-y\",\n      \"start\": [\n        -10.606601717798217,\n        -45.96194077712559,\n        7.5\n      ]\n    },\n    {\n      \"end\": [\n        10.606601717798213,\n        45.96194077712559,\n        7.5\n      ],\n      \"index\": 2,\n      \"length\": 50.0,\n      \"mid\": [\n        28.284271247461906,\n        28.284271247461895,\n        7.5\n      ],\n      \"name\": \"F1:+x|F1:+z\",\n      \"start\": [\n        45.96194077712559,\n        10.60660171779821,\n        7.5\n      ]\n    },\n    {\n      \"end\": [\n        -45.96194077712559,\n        -10.606601717798213,\n        7.5\n      ],\n      \"index\": 3,\n      \"length\": 80.0,\n      \"mid\": [\n        -17.67766952966368,\n        17.677669529663692,\n        7.5\n      ],\n      \"name\": \"F1:+y|F1:+z\",\n      \"start\": [\n        10.606601717798217,\n        45.96194077712559,\n        7.5\n      ]\n    },\n    {\n      \"end\": [\n        10.606601717798217,\n        45.96194077712559,\n        7.5\n      ],\n      \"index\": 4,\n      \"length\": 15.0,\n      \"mid\": [\n        10.606601717798217,\n        45.96194077712559,\n        0.0\n      ],\n      \"name\": \"F1:+x|F1:+y\",\n      \"start\": [\n        10.606601717798217,\n        45.96194077712559,\n        -7.5\n      ]\n    },\n    {\n      \"end\": [\n        -45.96194077712559,\n        -10.606601717798213,\n        -7.5\n      ],\n      \"index\": 5,\n      \"length\": 80.0,\n      \"mid\": [\n        -17.67766952966368,\n        17.677669529663692,\n        -7.5\n      ],\n      \"name\": \"F1:+y|F1:-z\",\n      \"start\": [\n        10.606601717798217,\n        45.96194077712559,\n        -7.5\n      ]\n    },\n    {\n      \"end\": [\n        -45.96194077712559,\n        -10.60660171779821,\n        7.5\n      ],\n      \"index\": 6,\n      \"length\": 15.0,\n      \"mid\": [\n        -45.96194077712559,\n        -10.60660171779821,\n        0.0\n      ],\n      \"name\": \"F1:+y|F1:-x\",\n      \"start\": [\n        -45.96194077712559,\n        -10.60660171779821,\n        -7.5\n      ]\n    },\n    {\n      \"end\": [\n        -10.606601717798213,\n        -45.96194077712559,\n        -7.5\n      ],\n      \"index\": 7,\n      \"length\": 50.0,\n      \"mid\": [\n        -28.284271247461906,\n        -28.284271247461895,\n        -7.5\n      ],\n      \"name\": \"F1:-x|F1:-z\",\n      \"start\": [\n        -45.96194077712559,\n        -10.60660171779821,\n        -7.5\n      ]\n    },\n    {\n      \"end\": [\n        -10.606601717798217,\n        -45.96194077712559,\n        7.5\n      ],\n      \"index\": 8,\n      \"length\": 15.0,\n      \"mid\": [\n        -10.606601717798217,\n        -45.96194077712559,\n        0.0\n      ],\n      \"name\": \"F1:-x|F1:-y\",\n      \"start\": [\n        -10.606601717798217,\n        -45.96194077712559,\n        -7.5\n      ]\n    },\n    {\n      \"end\": [\n        45.96194077712559,\n        10.606601717798213,\n        -7.5\n      ],\n      \"index\": 9,\n      \"length\": 80.0,\n      \"mid\": [\n        17.67766952966368,\n        -17.677669529663692,\n        -7.5\n      ],\n      \"name\": \"F1:-y|F1:-z\",\n      \"start\": [\n        -10.606601717798217,\n        -45.96194077712559,\n        -7.5\n      ]\n    },\n    {\n      \"end\": [\n        45.96194077712559,\n        10.60660171779821,\n        7.5\n      ],\n      \"index\": 10,\n      \"length\": 15.0,\n      \"mid\": [\n        45.96194077712559,\n        10.60660171779821,\n        0.0\n      ],\n      \"name\": \"F1:+x|F1:-y\",\n      \"start\": [\n        45.96194077712559,\n        10.60660171779821,\n        -7.5\n      ]\n    },\n    {\n      \"end\": [\n        10.606601717798213,\n        45.96194077712559,\n        -7.5\n      ],\n      \"index\": 11,\n      \"length\": 50.0,\n      \"mid\": [\n        28.284271247461906,\n        28.284271247461895,\n        -7.5\n      ],\n      \"name\": \"F1:+x|F1:-z\",\n      \"start\": [\n        45.96194077712559,\n        10.60660171779821,\n        -7.5\n      ]\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 5,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "model.faces",
+          "params": {
+            "body": "Box"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 5,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"body\": \"Box\",\n  \"faces\": [\n    {\n      \"area\": 4000.0000000000005,\n      \"centroid\": [\n        -4.547473508864641e-16,\n        9.094947017729283e-16,\n        7.5\n      ],\n      \"exact\": true,\n      \"index\": 0,\n      \"name\": \"F1:+z\",\n      \"plane_normal\": [\n        0.0,\n        0.0,\n        1.0\n      ],\n      \"point\": [\n        10.606601717798213,\n        20.74637954350608,\n        7.5\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 1200.0,\n      \"centroid\": [\n        -17.67766952966369,\n        17.67766952966369,\n        0.0\n      ],\n      \"exact\": true,\n      \"index\": 1,\n      \"name\": \"F1:+y\",\n      \"plane_normal\": [\n        -0.7071067811865476,\n        0.7071067811865476,\n        0.0\n      ],\n      \"point\": [\n        5.796190694490557,\n        41.15152975381793,\n        -0.697051490249266\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 750.0,\n      \"centroid\": [\n        -28.284271247461902,\n        -28.284271247461902,\n        0.0\n      ],\n      \"exact\": true,\n      \"index\": 2,\n      \"name\": \"F1:-x\",\n      \"plane_normal\": [\n        -0.7071067811865476,\n        -0.7071067811865476,\n        0.0\n      ],\n      \"point\": [\n        -41.43699921385455,\n        -15.131543281069252,\n        -1.1007662722763754\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 1200.0,\n      \"centroid\": [\n        17.67766952966369,\n        -17.67766952966369,\n        0.0\n      ],\n      \"exact\": true,\n      \"index\": 3,\n      \"name\": \"F1:-y\",\n      \"plane_normal\": [\n        0.7071067811865476,\n        -0.7071067811865476,\n        0.0\n      ],\n      \"point\": [\n        -5.796190694490557,\n        -41.15152975381793,\n        -0.697051490249266\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 750.0,\n      \"centroid\": [\n        28.284271247461902,\n        28.284271247461902,\n        0.0\n      ],\n      \"exact\": true,\n      \"index\": 4,\n      \"name\": \"F1:+x\",\n      \"plane_normal\": [\n        0.7071067811865476,\n        0.7071067811865476,\n        0.0\n      ],\n      \"point\": [\n        41.43699921385455,\n        15.131543281069252,\n        -1.1007662722763754\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 4000.0000000000005,\n      \"centroid\": [\n        0.0,\n        0.0,\n        -7.5\n      ],\n      \"exact\": true,\n      \"index\": 5,\n      \"name\": \"F1:-z\",\n      \"plane_normal\": [\n        0.0,\n        0.0,\n        -1.0\n      ],\n      \"point\": [\n        -10.606601717798213,\n        -20.74637954350608,\n        -7.5\n      ],\n      \"surface_type\": \"plane\"\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 6,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "solid.fillet",
+          "params": {
+            "body": "Box",
+            "edges": [
+              {
+                "body": "Box",
+                "index": 1
+              },
+              {
+                "body": "Box",
+                "index": 3
+              },
+              {
+                "body": "Box",
+                "index": 5
+              },
+              {
+                "body": "Box",
+                "index": 9
+              }
+            ],
+            "tangent_chain": false,
+            "radius": 1.0,
+            "fit": "exact"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 6,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    \"Box\"\n  ],\n  \"changed_bodies\": [\n    \"Box\"\n  ],\n  \"created_bodies\": [],\n  \"feature\": 3,\n  \"ms\": 25.719839,\n  \"name\": \"Fillet1\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 7,
+      "method": "tools/call",
+      "params": {
+        "name": "measure",
+        "arguments": {
+          "summary": true
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 7,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    {\n      \"bbox\": {\n        \"max\": [\n          45.96194077712559,\n          45.96194077712559,\n          7.5\n        ],\n        \"min\": [\n          -45.96194077712559,\n          -45.96194077712559,\n          -7.5\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 10,\n      \"name\": \"Box\",\n      \"volume_mm3\": 59931.32741228719\n    }\n  ],\n  \"body_count\": 1,\n  \"total\": {\n    \"volume_mm3\": 59931.32741228719\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 8,
+      "method": "tools/call",
+      "params": {
+        "name": "save",
+        "arguments": {
+          "path": "/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0129/native-workers/worker-3/examples/fillet_group_diagonal/model.sc",
+          "overwrite": true
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 8,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bytes\": 14456,\n  \"name\": \"model\",\n  \"path\": \"/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0129/native-workers/worker-3/examples/fillet_group_diagonal/model.sc\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 9,
+      "method": "tools/call",
+      "params": {
+        "name": "screenshot",
+        "arguments": {
+          "view": "iso",
+          "width": 800,
+          "height": 600,
+          "grid": false,
+          "axes": false
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 9,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "data": "iVBORw0KGgoAAAANSUhEUgAAAyAAAAJYCAYAAACadoJwAAAylklEQVR4Ae3AA6AkWZbG8f937o3IzKdyS2Oubdu2bdu2bdu2bWmMnpZKr54yMyLu+Xa3anqmhztr1a/u7i/NVVddddVVV1111VVXXXXVfz6Cq6666qqrrrrqqquuuuqq/xoEV1111VVXXXXVVVddddVV/zUIrrrqqquuuuqqq6666qqr/msQXHXVVVddddVVV1111VVX/dcguOqqq6666qqrrrrqqquu+q9BcNVVV1111VVXXXXVVVdd9V+D4Kqrrrrqqquuuuqqq6666r8G1Vx11VVXXXXVVVddddVVV/2XoGKuuuqqq6666qqrrrrqqqv+KxBcddVVV1111VVXXXXVVVf91yC46qqrrrrqqquuuuqqq676r0EFc9VVV1111VVXXXXVVVdd9V+A4Kqrrrrqqquuuuqqq6666r8GwVVXXXXVVVddddVVV1111X8Ngquuuuqqq6666qqrrrrqqv8aBFddddVVV1111VVXXXXVVf81CK666qqrrrrqqquuuuqqq/5rEFx11VVXXXXVVVddddVVV/3XILjqqquuuuqqq6666qqrrvqvQXDVVVddddVVV1111VVXXfVfg+Cqq6666qqrrrrqqquuuuq/BsFVV1111VVXXXXVVVddddV/DYKrrrrqqquuuuqqq6666qr/GlRz1VVXXXXVVVddddVVV131X4Lgqquuuuqqq6666qqrrrrqvwbBVVddddVVV1111VVXXXXVfw0q5qqrrrrqqquuuuqqq6666r8CwVVXXXXVVVddddVVV1111X8Ngquuuuqqq6666qqrrrrqqv8aBFddddVVV1111VVXXXXVVf81CK666qqrrrrqqquuuuqqq/5rEFx11VVXXXXVVVddddVVV/3XILjqqquuuuqqq6666qqrrvqvQXDVVVddddVVV1111VVXXfVfgwrmqquuuuqqq6666qqrrrrqvwDBVVddddVVV1111VVXXXXVfw2Cq6666qqrrrrqqquuuuqq/xoEV1111VVXXXXVVVddddVV/zUIrrrqqquuuuqqq6666qqr/msQXHXVVVddddVVV1111VVX/degmquuuuqqq6666qqrrrrqqv8SBFddddVVV1111VVXXXXVVf81CK666qqrrrrqqquuuuqqq/5rEFx11VVXXXXVVVddddVVV/3XoGKuuuqqq6666qqrrrrqqqv+KxBcddVVV1111VVXXXXVVVf91yC46qqrrrrqqquuuuqqq676r0Fw1VVXXXXVVVddddVVV131X4Pgqquuuuqqq6666qqrrrrqvwbBVVddddVVV1111VVXXXXVfw2Cq6666qqrrrrqqquuuuqq/xoEV1111VVXXXXVVVddddVV/zUIrrrqqquuuuqqq6666qqr/msQXHXVVVddddVVV1111VVX/dcguOqqq6666qqrrrrqqquu+q9BcNVVV1111VVXXXXVVVdd9V+Daq666qqrrrrqqquuuuqqq/5LUMFcddVVV1111VVXXXXVVVf9FyC46qqrrrrqqquuuuqqq676r0Fw1VVXXXXVVVddddVVV131X4Pgqquuuuqqq6666qqrrrrqvwbBVVddddVVV1111VVXXXXVfw2Cq6666qqrrrrqqquuuuqq/xpUzFVXXXXVVVddddVVV1111X8Fgquuuuqqq6666qqrrrrqqv8aBFddddVVV1111VVXXXXVVf81CK666qqrrrrqqquuuuqqq/5rEFx11VVXXXXVVVddddVVV/3XILjqqquuuuqqq6666qqrrvqvQXDVVVddddVVV1111VVXXfVfg+Cqq6666qqrrrrqqquuuuq/BsFVV1111VVXXXXVVVddddV/Daq56qqrrrrqqquuuuqqq676L0Fw1VVXXXXVVVddddVVV131X4Pgqquuuuqqq6666qqrrrrqvwbBVVddddVVV1111VVXXXXVfw2Cq6666qqrrrrqqquuuuqq/xoEV1111VVXXXXVVVddddVV/zUIrrrqqquuuuqqq6666qqr/msQXHXVVVddddVVV1111VVX/deggrnqqquuuuqqq6666qqrrvovQMVcddVVV1111VVXXXXVVVf9VyC46qqrrrrqqquuuuqqq676r0Fw1VVXXXXVVVddddVVV131X4Pgqquuuuqqq6666qqrrrrqvwbBVVddddVVV1111VVXXXXVfw2Cq6666qqrrrrqqquuuuqq/xoEV1111VVXXXXVVVddddVV/zWo5qqrrrrqqquuuuqqq6666r8EwVVXXXXVVVddddVVV1111X8Ngquuuuqqq6666qqrrrrqqv8aBFddddVVV1111VVXXXXVVf81CK666qqrrrrqqquuuuqqq/5rEFx11VVXXXXVVVddddVVV/3XILjqqquuuuqqq6666qqrrvqvQXDVVVddddVVV1111VVXXfVfg+Cqq6666qqrrrrqqquuuuq/BsFVV1111VVXXXXVVVddddV/DYKrrrrqqquuuuqqq6666qr/GlTMVVddddVVV1111VVXXXXVfwWCq6666qqrrrrqqquuuuqq/xoEV1111VVXXXXVVVddddVV/zUIrrrqqquuuuqqq6666qqr/mtQwVx11VVXXXXVVVddddVVV/0XoJqrrrrqqquuuuqqq6666qr/EgRXXXXVVVddddVVV1111VX/NQiuuuqqq6666qqrrrrqqqv+axBcddVVV1111VVXXXXVVVf91yC46qqrrrrqqquuuuqqq676r0Fw1VVXXXXVVVddddVVV131X4Pgqquuuuqqq6666qqrrrrqvwbBVVddddVVV1111VVXXXXVfw2Cq6666qqrrrrqqquuuuqq/xoEV1111VVXXXXVVVddddVV/zUIrrrqqquuuuqqq6666qqr/msQXHXVVVddddVVV1111VVX/dcguOqqq6666qqrrrrqqquu+q9BxVx11VVXXXXVVVddddVVV/1XILjqqquuuuqqq6666qqrrvqvQXDVVVddddVVV1111VVXXfVfg+Cqq6666qqrrrrqqquuuuq/BtVcddVVV1111VVXXXXVVVf9lyC46qqrrrrqqquuuuqqq676r0Fw1VVXXXXVVVddddVVV131X4Pgqquuuuqqq6666qqrrrrqvwbBVVddddVVV1111VVXXXXVfw0qmKuuuuqqq6666qqrrrrqqv8CBFddddVVV1111VVXXXXVVf81CK666qqrrrrqqquuuuqqq/5rEFx11VVXXXXVVVddddVVV/3XILjqqquuuuqqq6666qqrrvqvQXDVVVddddVVV1111VVXXfVfg+Cqq6666qqrrrrqqquuuuq/BsFVV1111VVXXXXVVVddddV/DYKrrrrqqquuuuqqq6666qr/GlTMVVddddVVV1111VVXXXXVfwWCq6666qqrrrrqqquuuuqq/xpUc9VVV1111VVXXXXVVVdd9V+C4Kqrrrrqqquuuuqqq6666r8GwVVXXXXVVVddddVVV1111X8Ngquuuuqqq6666qqrrrrqqv8aBFddddVVV1111VVXXXXVVf81CK666qqrrrrqqquuuuqqq/5rEFx11VVXXXXVVVddddVVV/3XILjqqquuuuqqq6666qqrrvqvQXDVVVddddVVV1111VVXXfVfg+Cqq6666qqrrrrqqquuuuq/BsFVV1111VVXXXXVVVddddV/DYKrrrrqqquuuuqqq6666qr/GlQwV1111VVXXXXVVVddddVV/wUIrrrqqquuuuqqq6666qqr/msQXHXVVVddddVVV1111VVX/dcguOqqq6666qqrrrrqqquu+q9BNVddddVVV1111VVXXXXVVf8lqJirrrrqqquuuuqqq6666qr/CgRXXXXVVVddddVVV1111VX/NQiuuuqqq6666qqrrrrqqqv+axBcddVVV1111VVXXXXVVVf91yC46qqrrrrqqquuuuqqq676r0Fw1VVXXXXVVVddddVVV131X4Pgqquuuuqqq6666qqrrrrqvwbBVVddddVVV1111VVXXXXVfw2Cq6666qqrrrrqqquuuuqq/xoEV1111VVXXXXVVVddddVV/zUIrrrqqquuuuqqq6666qqr/msQXHXVVVddddVVV1111VVX/dcguOqqq6666qqrrrrqqquu+q9BcNVVV1111VVXXXXVVVdd9V+D4Kqrrrrqqquuuuqqq6666r8G1Vx11VVXXXXVVVddddVVV/2XILjqqquuuuqqq6666qqrrvqvQXDVVVddddVVV1111VVXXfVfg4rNVVddddVVV1111VVXXXXVfwGCq6666qqrrrrqqquuuuqq/xoEV1111VVXXXXVVVddddVV/zUIrrrqqquuuuqqq6666qqr/msQXHXVVVddddVVV1111VVX/dcguOqqq6666qqrrrrqqquu+q9BcNVVV1111VVXXXXVVVdd9V+D4Kqrrrrqqquuuuqqq6666r8GwVVXXXXVVVddddVVV1111X8Ngquuuuqqq6666qqrrrrqqv8aBFddddVVV1111VVXXXXVVf81CK666qqrrrrqqquuuuqqq/5rEFx11VVXXXXVVVddddVVV/3XoJqrrrrqqquuuuqqq6666qr/EgRXXXXVVVddddVVV1111VX/NQiuuuqqq6666qqrrrrqqqv+axBcddVVV1111VVXXXXVVVf91yC46qqrrrrqqquuuuqqq676r0HFXHXVVVddddVVV1111VVX/VcguOqqq6666qqrrrrqqquu+q9BcNVVV1111VVXXXXVVVdd9V+D4Kqrrrrqqquuuuqqq6666r8GwVVXXXXVVVddddVVV1111X8NKpirrrrqqquuuuqqq6666qr/AgRXXXXVVVddddVVV1111VX/NQiuuuqqq6666qqrrrrqqqv+axBcddVVV1111VVXXXXVVVf91yC46qqrrrrqqquuuuqqq676r0Fw1VVXXXXVVVddddVVV131X4Pgqquuuuqqq6666qqrrrrqvwbVXHXVVVddddVVV1111VVX/ZcguOqqq6666qqrrrrqqquu+q9BcNVVV1111VVXXXXVVVdd9V+D4Kqrrrrqqquuuuqqq6666r8GwVVXXXXVVVddddVVV1111X8Ngquuuuqqq6666qqrrrrqqv8aVMxVV1111VVXXXXVVVddddV/BYKrrrrqqquuuuqqq6666qr/GgRXXXXVVVddddVVV1111VX/NQiuuuqqq6666qqrrrrqqqv+axBcddVVV1111VVXXXXVVVf91yC46qqrrrrqqquuuuqqq676r0Fw1VVXXXXVVVddddVVV131X4Pgqquuuuqqq6666qqrrrrqvwbBVVddddVVV1111VVXXXXVfw2Cq6666qqrrrrqqquuuuqq/xpUY6666qr/fZ76lKfyIR/yobzne74nx44f5zJxmQAQLyrbjMNAN+sBAUYACAPCgHhRTNMEmFIrL4gAEP+ScRwopRIRGPMsBkkAGBD/svV6xWw2B4x5QYT4l63Xa2azGc9mzP2EbCwAIV6w1hp2UmsHgLmfef4EgHhe0zQREUQEz80AmGcTAgyI57Ver5nNZjyQATAvnBDPab1eM5vNeEGMAcCAQIAR4jm11rBNrZXnZu5nLjPPJhBXGCFgmkakoJTCC2VjCQAwAEIAgAGxXq+ZzWa8cMY8gHk2cZkQ6/WK2WzOi8qYBxICoGWS00TX97xojHn+2jQBotYCiBedMQACjID1eqDre0LiRWfMc9q9uMv3fe/38k3f/E087GEP5aqrrvpfh8pVV131v9L+/j4AP/ADP4Ak7mcAA5gXxDyADYBtJPHCSOJfYhuAiOC5GcA8k3lBbECQmYTE8yfA3E8SL0xmEhGAAJB4HgYwgHlBbGMbKQDzbALMswkwAJJ4fmxjm4gAxP0knod5JgOY55aZSAIJAGxAgHleAsz9JPFArTVKKTybeCCJ52EAmwcykK1RSgHAPJMBzPMnwNxPEgC2sU1E8MJI4rmZZ7IByEwkIYkHMs9kAwLMv8Q2kpDECycQiOdkAAOY1hqlFJ4f80w2SGDzvAQYANtEBP8ycT+J55GZAEjiBTGAeSbzbALM/WwjiftJ4oUT95N4FtsA7O/tcdVVV/2vROWqq676X2lzaxOAD/mIj+b4iRNcddVVV/1/sHvxIl//1V/B5uYmV1111f9KVK666qr/lTY3N7nqqquu+v9qc2uTq6666n8lgquuuuqqq6666qqrrrrqqv8aBFddddVVV1111VVXXXXVVf81CK666qqrrrrqqquuuuqqq/5rEFx11VVXXXXVVVddddVVV/3XoGKuuuqq/43MVVddddX/XwbMVVdd9b8PwVVXXXXVVVddddVVV1111X8Ngquuuuqqq6666qqrrrrqqv8aBFddddVVV1111VVXXXXVVf81CK666qqrrrrqqquuuuqqq/5rEFx11VVXXXXVVVddddVVV/3XILjqqquuuuqqq6666qqrrvqvQXDVVVddddVVV1111VVXXfVfg2quuuqqq6666qqr/vcxV1111f9CVK666qr/lcxVV1111f9f5qqrrvpfiuCqq6666qqrrrrqqquuuuq/BsFVV1111VVXXXXVVVddddV/DYKrrrrqqquuuuqqq6666qr/GgRXXXXVVVddddVVV1111VX/NQiuuuqqq6666qqrrrrqqqv+a1DBXHXVVVddddVVV/3vY6666qr/dQiuuuqqq6666qqrrrrqqqv+axBcddVVV1111VVXXXXVVVf916Birrrqqquuuuqqq/73MVddddX/PlSuuuqq/53MVVddddX/X+aqq67634nKVVdd9b+SxFVXXXXV/1sSV1111f9OBFddddVVV1111VVXXXXVVf81CK666qqrrrrqqquuuuqqq/5rEFx11VVXXXXVVVddddVVV/3XoJqrrrrqfyNz1VVXXfX/lwFz1VVX/S9EcNVVV1111VVXXXXVVVdd9V+D4Kqrrrrqqquuuuqqq6666r8GwVVXXXXVVVddddVVV1111X8Ngquuuuqqq6666qqrrrrqqv8aBFddddVVV1111VVXXXXVVf81CK666qqrrrrqqquuuuqqq/5rEFx11VVXXXXVVVddddVVV/3XoHLVVVf9ryTEVVddddX/V0JcddVV/ytRueqqq/53ElddddVV/3+Jq6666n8ngquuuuqqq6666qqrrrrqqv8aBFddddVVV1111VVXXXXVVf81qFx11VX/Kx0eHHLVVVdd9f/V4cEhV1111f9KVMxVV131v1BmctVVV131/1Vmgrnqqqv+96GCueqqq/73KaVw1VVXXfX/VSkFMFddddX/OlSuuuqq/5Uigquuuuqq/68ixFVXXfW/EpWrrrrqfylz1VVXXfX/l7jqqqv+V6Kaq6666n+jYRi56qqrrvr/ahgGzFVXXfW/EJWrrrrqf6VSClddddVV/1+VUrjqqqv+V6Jy1VVX/a+02Fhw1VVXXfX/1WJjwVVXXfW/EsFVV1111VVXXXXVVVddddV/DYKrrrrqqquuuuqqq6666qr/GgRXXXXVVVddddVVV1111VX/NQiuuuqqq6666qqrrrrqqqv+axBcddVVV1111VVXXXXVVVf91yC46qqrrrrqqquuuuqqq676r0Fw1VVXXXXVVVddddVVV131X4Pgqquuuuqqq6666qqrrrrqvwbBVVddddVVV1111VVXXXXVfw2Cq6666qqrrrrqqquuuuqq/xoEV1111VVXXXXVVVddddVV/zWomKuuuup/I3PVVVdd9f+XAXPVVVf970Plqquuuuqqq6666n8LcdVVV/3vRjVXXXXV/0bmqquuuur/LwPmqquu+l+I4Kqrrrrqqquuuuqqq6666r8GwVVXXXXVVVddddVVV1111X8Ngquuuuqqq6666qqrrrrqqv8aVDBXXXXV/0bmqquuuur/LwPmqquu+l+H4Kqrrrrqqquuuuqqq6666r8GwVVXXXXVVVddddVVV1111X8Ngquuuuqqq6666qqrrrrqqv8aBFddddVVV1111VVXXXXVVf81qFx11VVXXXXVVVf9b2Guuuqq/90Irrrqqquuuuqqq6666qqr/msQXHXVVVddddVVV1111VVX/dcguOqqq6666qqrrrrqqquu+q9BcNVVV1111VVXXXXVVVdd9V+D4Kqrrrrqqquuuuqqq6666r8GwVVXXXXVVVddddVVV1111X8Nqs1VV131v5G56qqrrvr/y2Bz1VVX/e9D5aqrrvpfyVx11VVX/f9lrrrqqv+lCK666qqrrrrqqquuuuqqq/5rULnqqqv+VxJXXXXVVf9/iauuuup/KYKrrrrqqquuuuqqq6666qr/GgRXXXXVVVddddVVV1111VX/NQiuuuqqq6666qqrrrrqqqv+axBcddVVV1111VVXXXXVVVf91yC46qqrrrrqqquuuuqqq676r0Fw1VVXXXXVVVddddVVV131X4Pgqquuuuqqq6666qqrrrrqvwbBVVddddVVV1111VVXXXXVfw0qmKuuuuqqq6666qr/fcxVV131vw7BVVddddVVV1111VVXXXXVfw2Cq6666qqrrrrqqquuuuqq/xoEV1111VVXXXXVVVddddVV/zWo5qqrrvrfyFx11VVX/f9lwFx11VX/CxFcddVVV1111VVXXXXVVVf916Birrrqqquuuuqqq/73MVddddX/PgRXXXXVVVddddVVV1111VX/NQiuuuqqq6666qqrrrrqqqv+axBcddVVV1111VVXXXXVVVf91yC46qqrrrrqqquuuuqqq676r0Fw1VVXXXXVVVddddVVV131X4Pgqquuuuqqq6666qqrrrrqvwbBVVddddVVV1111VVXXXXVfw2Cq6666qqrrrrqqquuuuqq/xoEV1111VVXXXXVVVddddVV/zUIrrrqqquuuuqqq6666qqr/msQXHXVVVddddVVV1111VVX/degctVVV/2vtFwuAfiB7/kuogTPJsCAABCAuMJcZu5nAJxmGAZm8xkvmAADQgDi2QzmimkawaZ2Hc+feCABiCsM5n5mGAZqqUQJ/mUCQDyTuMJctlwumS8WXGFeMAEgnkk8iw1g1qsVs/mcF50AEIB4lmmayEy6rucK88KJ+4lnEpcNw0CJQpTgX0fcTwCC5XLJYrEAg3kg8/wJMCAABCAuWy2XzBcLbBBgAMyLTgBka7Rs9F0PAsxl5rmZ5yUeaBoHFEGtFQwIbJ7JvOjEarVkPp8jBOLZzGXmfuZ5CTAAIFbLJfPFAgGIKwzmfgYEmBcmWzK1ib7vAQEgAHGFucw8kHl+pnECQa0dAAIQV5jLzP3MC7Neren7HoW4QgAIQDybwTyQAQEGIFsCsFwuueqqq/5XonLVVVf9rzRNEwCPffEX5/SZa7ifzTOZF8Q2IADAAGQmEcELJy4TiOfPNrYppfDcbJ7JgADz3GwDAiCzIQlJvGgE4jLxnFprlFJAAkA8J5vnYp4f22QmEQUwLzIJDAjEFZkGTERwhUBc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rrrqqquuuuo/H8FVV1111VVXXXXVVVddddV/DYKrrrrqqquuuuqqq6666qr/GgRXXXXVVVddddVVV1111VX/NQiuuuqqq6666qqrrrrqqqv+axBcddVVV1111VVXXXXVVVf91yC46qqrrrrqqquuuuqqq676r0Fw1VVXXXXVVVddddVVV131X4Pgqquuuuqqq6666qqrrrrqvwbBVVddddVVV1111VVXXXXVfw0q5qqrrrrqqquuuuqqq6666r8CwVVXXXXVVVddddVVV1111X8Ngquuuuqqq6666qqrrrrqqv8aBFddddVVV1111VVXXXXVVf81CK666qqrrrrqqquuuuqqq/5rEFx11VVXXXXVVVddddVVV/3XoJqrrrrqqquuuuqqq6666qr/EgRXXXXVVVddddVVV1111VX/NQiuuuqqq6666qqrrrrqqqv+axBcddVVV1111VVXXXXVVVf91yC46qqrrrrqqquuuuqqq676r0Fw1VVXXXXVVVddddVVV131X4Pgqquuuuqqq6666qqrrrrqvwYVzFVXXXXVVVddddVVV1111X8Bgquuuuqqq6666qqrrrrqqv8aBFddddVVV1111VVXXXXVVf81CK666qqrrrrqqquuuuqqq/5rEFx11VVXXXXVVVddddVVV/3XoGKuuuqqq6666qqrrrrqqqv+KxBcddVVV1111VVXXXXVVVf91yC46qqrrrrqqquuuuqqq676r0Fw1VVXXXXVVVddddVVV131X4Pgqquuuuqqq6666qqrrrrqvwbVXHXVVVddddVVV1111VVX/ZcguOqqq6666qqrrrrqqquu+q9BcNVVV1111VVXXXXVVVdd9V+D4Kqrrrrqqquuuuqqq6666r8GwVVXXXXVVVddddVVV1111X8Ngquuuuqqq6666qqrrrrqqv8aBFddddVVV1111VVXXXXVVf81CK666qqrrrrqqquuuuqqq/5rEFx11VVXXXXVVVddddVVV/3XILjqqquuuuqqq6666qqrrvqvQXDVVVddddVVV1111VVXXfVfg+Cqq6666qqrrrrqqquuuuq/BsFVV1111VVXXXXVVVddddV/DSo2V1111VVXXXXVVVddddVV/wUIrrrqqquuuuqqq6666qqr/msQXHXVVVddddVVV1111VVX/degmquuuuqqq6666qqrrrrqqv8SBFddddVVV1111VVXXXXVVf81CK666qqrrrrqqquuuuqqq/5rEFx11VVXXXXVVVddddVVV/3XILjqqquuuuqqq6666qqrrvqvQXDVVVddddVVV1111VVXXfVfg+Cqq6666qqrrrrqqquuuuq/BsFVV1111VVXXXXVVVddddV/DYKrrrrqqquuuuqqq6666qr/GgRXXXXVVVddddVVV1111VX/NQiuuuqqq6666qqrrrrqqqv+axBcddVVV1111VVXXXXVVVf91yC46qqrrrrqqquuuuqqq676r0Fw1VVXXXXVVVddddVVV131X4Pgqquuuuqqq6666qqrrrrqvwYVc9VVV1111VVXXXXVVVdd9V+Baq666qqrrrrqqquuuuqqq/5LEFx11VVXXXXVVVddddVVV/3XILjqqquuuuqqq6666qqrrvqvQXDVVVddddVVV1111VVXXfVfgwrmqquuuuqqq6666qqrrrrqvwDBVVddddVVV1111VVXXXXVfw2Cq6666qqrrrrqqquuuuqq/xoEV1111VVXXXXVVVddddVV/zUIrrrqqquuuuqqq6666qqr/msQXHXVVVddddVVV1111VVX/dcguOqqq6666qqrrrrqqquu+q9BcNVVV1111VVXXXXVVVdd9V+D4Kqrrrrqqquuuuqqq6666r8GwVVXXXXVVVddddVVV1111X8Ngquuuuqqq6666qqrrrrqqv8aBFddddVVV1111VVXXXXVVf81qOaqq6666qqrrrrqqquuuuq/BMFVV1111VVXXXXVVVddddV/DSrmqquuuuqqq6666qqrrrrqvwLBVVddddVVV1111VVXXXXVfw2Cq6666qqrrrrqqquuuuqq/xoEV1111VVXXXXVVVddddVV/zUIrrrqqquuuuqqq6666qqr/msQXHXVVVddddVVV1111VVX/dcguOqqq6666qqrrrrqqquu+q9BcNVVV1111VVXXXXVVVdd9V+D4Kqrrrrqqquuuuqqq6666r8GFcxVV1111VVXXXXVVVddddV/AYKrrrrqqquuuuqqq6666qr/GgRXXXXVVVddddVVV1111VX/NQiuuuqqq6666qqrrrrqqqv+axBcddVVV1111VVXXXXVVVf916Caq6666qqrrrrqqquuuuqq/xIEV1111VVXXXXVVVddddVV/zUIrrrqqquuuuqqq6666qqr/msQXHXVVVddddVVV1111VVX/degYq666qqrrrrqqquuuuqqq/4rEFx11VVXXXXVVVddddVVV/3XILjqqquuuuqqq6666qqrrvqvQXDVVVddddVVV1111VVXXfVfg+Cqq6666qqrrrrqqquuuuq/BsFVV1111VVXXXXVVVddddV/DYKrrrrqqquuuuqqq6666qr/GgRXXXXVVVddddVVV1111VX/NQiuuuqqq6666qqrrrrqqqv+axBcddVVV1111VVXXXXVVVf91yC46qqrrrrqqquuuuqqq676r0Fw1VVXXXXVVVddddVVV131X4Pgqquuuuqqq6666qqrrrrqvwbVXHXVVVddddVVV1111VVX/Zeggrnqqquuuuqqq6666qqrrvovQHDVVVddddVVV1111VVXXfVfg+Cqq6666qqrrrrqqquuuuq/BsFVV1111VVXXXXVVVddddV/DSrmqquuuuqqq6666qqrrrrqvwLBVVddddVVV1111VVXXXXVfw2Cq6666qqrrrrqqquuuuqq/xoEV1111VVXXXXVVVddddVV/zUIrrrqqquuuuqqq6666qqr/msQXHXVVVddddVVV1111VVX/dcguOqqq6666qqrrrrqqquu+q9BcNVVV1111VVXXXXVVVdd9V+D4Kqrrrrqqquuuuqqq6666r8GwVVXXXXVVVddddVVV1111X8Ngquuuuqqq6666qqrrrrqqv8aVHPVVVddddVVV1111VVXXfVfguCqq6666qqrrrrqqquuuuq/BsFVV1111VVXXXXVVVddddV/DYKrrrrqqquuuuqqq6666qr/GgRXXXXVVVddddVVV1111VX/NQiuuuqqq6666qqrrrrqqqv+axBcddVVV1111VVXXXXVVVf916Birrrqqquuuuqqq6666qqr/itQwVx11VVXXXXVVVddddVVV/0XILjqqquuuuqqq6666qqrrvqvQXDVVVddddVVV1111VVXXfVfg+Cqq6666qqrrrrqqquuuuq/BsFVV1111VVXXXXVVVddddV/DYKrrrrqqquuuuqqq6666qr/GgRXXXXVVVddddVVV1111VX/NQiuuuqqq6666qqrrrrqqqv+a1DNVVddddVVV1111VVXXXXVfwmCq6666qqrrrrqqquuuuqq/xoEV1111VVXXXXVVVddddVV/zUIrrrqqquuuuqqq6666qqr/msQXHXVVVddddVVV1111VVX/dcguOqqq6666qqrrrrqqquu+q9BcNVVV1111VVXXXXVVVdd9V+D4Kqrrrrqqquuuuqqq6666r8GwVVXXXXVVVddddVVV1111X8NKuaqq6666qqrrrrqqquuuuq/AsFVV1111VVXXXXVVVddddV/DYKrrrrqqquuuuqqq6666qr/GgRXXXXVVVddddVVV1111VX/NQiuuuqqq6666qqrrrrqqqv+axBcddVVV1111VVXXXXVVVf916CCueqqq6666qqrrrrqqquu+i9ANVddddVVV1111VVXXXXVVf8lCK666qqrrrrqqquuuuqqq/5rEFx11VVXXXXVVVddddVVV/3XILjqqquuuuqqq6666qqrrvqvQXDVVVddddVVV1111VVXXfVfg+Cqq6666qqrrrrqqquuuuq/BsFVV1111VVXXXXVVVddddV/DYKrrrrqqquuuuqqq6666qr/GgRXXXXVVVddddVVV1111VX/NQiuuuqqq6666qqrrrrqqqv+axBcddVVV1111VVXXXXVVVf91yC46qqrrrrqqquuuuqqq676r0HFXHXVVVddddVVV1111VVX/VcguOqqq6666qqrrrrqqquu+q9BcNVVV1111VVXXXXVVVdd9V+D4Kqrrrrqqquuuuqqq6666r8G1Vx11VVXXXXVVVddddVVV/2XILjqqquuuuqqq6666qqrrvqvQXDVVVddddVVV1111VVXXfVfg+Cqq6666qqrrrrqqquuuuq/BsFVV1111VVXXXXVVVddddV/DYKrrrrqqquuuuqqq6666qr/GlQwV1111VVXXXXVVVddddVV/wUIrrrqqquuuuqqq6666qqr/msQXHXVVVddddVVV1111VVX/dcguOqqq6666qqrrrrqqquu+q9BcNVVV1111VVXXXXVVVdd9V+D4Kqrrrrqqquuuuqqq6666r8GwVVXXXXVVVddddVVV1111X8Ngquuuuqqq6666qqrrrrqqv8aVMxVV1111VVXXXXVVVddddV/BYKrrrrqqquuuuqqq6666qr/GgRXXXXVVVddddVVV1111VX/Najmqquuuuqqq6666qqrrrrqvwTBVVddddVVV1111VVXXXXVfw2Cq6666qqrrrrqqquuuuqq/xoEV1111VVXXXXVVVddddVV/zUIrrrqqquuuuqqq6666qqr/msQXHXVVVddddVVV1111VVX/dcguOqqq6666qqrrrrqqquu+q9BcNVVV1111VVXXXXVVVdd9V+D4Kqrrrrqqquuuuqqq6666r8GwVVXXXXVVVddddVVV1111X8Ngquuuuqqq6666qqrrrrqqv8aBFddddVVV1111VVXXXXVVf81qGCuuuqqq6666qqrrrrqqqv+CxBcddVVV1111VVXXXXVVVf91yC46qqrrrrqqquuuuqqq676r0HFXHXVVVddddVVV1111VVX/Vegmquuuuqqq6666qqrrrrqqv8SBFddddVVV1111VVXXXXVVf81CK666qqrrrrqqquuuuqqq/5rEFx11VVXXXXVVVddddVVV/3XILjqqquuuuqqq6666qqrrvqvQXDVVVddddVVV1111VVXXfVfg+Cqq6666qqrrrrqqquuuuq/BsFVV1111VVXXXXVVVddddV/Df4RrwvnvrsYSdUAAAAASUVORK5CYII=",
+            "mimeType": "image/png",
+            "type": "image"
+          },
+          {
+            "text": "{\"bytes\":13007,\"height\":600,\"path\":null,\"renderer\":\"cpu\",\"source\":\"model\",\"warning\":\"drawn by the CPU rasterizer (no GPU adapter qualified, or SOLIDCRAFT_GPU=cpu): surface analysis colours, highlights and legends are not drawn; `solidcraft-cli gpu` lists the adapters\",\"width\":800}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  }
+]
