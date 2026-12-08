@@ -48,9 +48,9 @@ Use dimensions, math, anchors, axes and other supporting values.
 
 ## Complete operation index {#modeling-api}
 
-Snapshot: **step0125**
+Snapshot: **step0126**
 
-Qualified source: `f7f2d739d4bb577f25cc567fbd00260f57a65513`
+Qualified source: `3526f7fe28f67d9fa136fbcf1f82a02697f574f8`
 
 Qualification: **passed**
 
@@ -143,6 +143,7 @@ Use this index for exact operations. Constructors and functions are standalone c
 - {{< forge-anchor "components-assembly" "" >}} [Assembly](components/#components-assembly) — Constructor
 - {{< forge-anchor "components-assembly-decorator" "" >}} [assembly](components/#components-assembly-decorator) — Decorator
 - {{< forge-anchor "components-component" "" >}} [Component](components/#components-component) — Constructor
+- {{< forge-anchor "components-component-properties" "" >}} [ComponentProperties](components/#components-component-properties) — Constructor
 - {{< forge-anchor "components-decorator" "" >}} [component](components/#components-decorator) — Decorator
 - {{< forge-anchor "components-drawing-dimension" "" >}} [DrawingDimension](components/#components-drawing-dimension) — Constructor
 - {{< forge-anchor "components-drawing-note" "" >}} [DrawingNote](components/#components-drawing-note) — Constructor
@@ -265,10 +266,13 @@ Use this index for exact operations. Constructors and functions are standalone c
 
 ### Parameters
 
+- {{< forge-anchor "parameters-compensation" "" >}} [Compensation](parameters/#parameters-compensation) — Constructor
+- {{< forge-anchor "parameters-grow" "" >}} [grow](parameters/#parameters-grow) — Function
 - {{< forge-anchor "parameters-half" "" >}} [half](parameters/#parameters-half) — Function
 - {{< forge-anchor "parameters-midpoint" "" >}} [midpoint](parameters/#parameters-midpoint) — Function
 - {{< forge-anchor "parameters-num" "" >}} [num](parameters/#parameters-num) — Function
 - {{< forge-anchor "parameters-parameter" "" >}} [Parameter](parameters/#parameters-parameter) — Constructor
+- {{< forge-anchor "parameters-shrink" "" >}} [shrink](parameters/#parameters-shrink) — Function
 
 ### CADMath
 

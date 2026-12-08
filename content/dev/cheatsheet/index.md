@@ -4,9 +4,9 @@ title: "Cheatsheet"
 
 ## Syntax {#modeling-cheatsheet}
 
-Snapshot: **step0125**
+Snapshot: **step0126**
 
-Qualified source: `f7f2d739d4bb577f25cc567fbd00260f57a65513`
+Qualified source: `3526f7fe28f67d9fa136fbcf1f82a02697f574f8`
 
 Qualification: **passed**
 
@@ -114,6 +114,7 @@ Qualification: **passed**
 | [Assembly](../api/components/#components-assembly) | Constructor | `Assembly(name, *, occurrence_name=None)` | Author a named assembly of independent component occurrences. |
 | [assembly](../api/components/#components-assembly-decorator) | Decorator | `assembly(cls=None, *, name=None)` | Declare a reusable named assembly factory. |
 | [Component](../api/components/#components-component) | Constructor | `Component(name, *, occurrence_name=None, material=None, appearance=None)` | Author independent solids in a named component. |
+| [ComponentProperties](../api/components/#components-component-properties) | Constructor | `ComponentProperties(*, material=None, appearance=None, compensation=None)` | Group reusable component authoring properties. |
 | [component](../api/components/#components-decorator) | Decorator | `component(cls=None, *, name=None)` | Declare a class as a component factory. |
 | [DrawingDimension](../api/components/#components-drawing-dimension) | Constructor | `DrawingDimension(view, kind, a=None, b=None, edge=None, direction='aligned', diameter=None, offset_mm=10, override_text=None, decimals=2, line_through_mm=None)` | Describe a dimension on a drawing without changing the model. |
 | [DrawingNote](../api/components/#components-drawing-note) | Constructor | `DrawingNote(content, at, cap_mm=3.5, align='left')` | Place text on a drawing sheet. |
@@ -256,10 +257,13 @@ Qualification: **passed**
 
 | Operation | Kind | Syntax | Description |
 | --- | --- | --- | --- |
+| [Compensation](../api/parameters/#parameters-compensation) | Constructor | `Compensation(fixed=0, relative=0, minimum=None, maximum=None)` | Define a reusable signed per-side correction. |
+| [grow](../api/parameters/#parameters-grow) | Function | `grow(nominal, corr, *, faces=2)` | Add a per-side correction to a chosen dimension. |
 | [half](../api/parameters/#parameters-half) | Function | `half(value)` | Return half without flattening a dependency. |
 | [midpoint](../api/parameters/#parameters-midpoint) | Function | `midpoint(a, b)` | Return the arithmetic mean of two scalars. |
 | [num](../api/parameters/#parameters-num) | Function | `num(value)` | Read the current numeric value explicitly. |
 | [Parameter](../api/parameters/#parameters-parameter) | Constructor | `Parameter(name, value, *, unit=None)` | Declare an explicit named scalar. |
+| [shrink](../api/parameters/#parameters-shrink) | Function | `shrink(nominal, corr, *, faces=2)` | Subtract a per-side correction from a chosen dimension. |
 
 ## CADMath
 
