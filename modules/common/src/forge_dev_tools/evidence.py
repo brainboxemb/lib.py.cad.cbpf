@@ -1,7 +1,96 @@
 """Shared validation for observed and scripted execution evidence."""
 
+import hashlib
 import json
+import re
 from pathlib import Path
+from typing import Any
+
+
+def qualification_document_digest(document: dict[str, Any]) -> str:
+    """Bind the JSON data independently of whitespace in a Git reader."""
+    data = json.dumps(document, sort_keys=True, separators=(",", ":")).encode()
+    return "sha256:" + hashlib.sha256(data).hexdigest()
+
+
+def adopted_qualification(
+    manifest: dict[str, Any],
+    verification: dict[str, Any],
+    record: dict[str, Any],
+) -> dict[str, str]:
+    """Resolve applicability of a validated current-only adoption record.
+
+    The durable build publisher owns trusted service authentication and
+    environment validation. This offline reader checks the explicit record
+    and original document identity; it is not an acceptance authority.
+    Never use this for historical snapshot acceptance.
+    """
+    try:
+        binding = record["binding"]
+        proof = record["validation"]
+        observed = proof["validated"]
+        execution = binding["source_sha"]
+        accepted = binding["accepted_sha"]
+        if (
+            type(record.get("schema")) is not int
+            or record["schema"] != 1
+            or record.get("kind") != "qualification-adoption"
+            or type(record.get("test_executions")) is not int
+            or record["test_executions"] != 0
+            or binding["base_ref"] != "dev"
+            or not binding["head_ref"].startswith("issue/")
+            or binding["run_attempt"] != 1
+            or binding["policy_run_attempt"] != 1
+            or any(
+                type(value) is not int or value < 1
+                for value in (
+                    binding["run_id"],
+                    binding["artifact_id"],
+                    binding["policy_run_id"],
+                    record["validation_run_id"],
+                    record["binding_artifact_id"],
+                )
+            )
+            or any(
+                not isinstance(value, str) or not re.fullmatch(r"[a-f0-9]{40}", value)
+                for value in (
+                    execution,
+                    accepted,
+                    binding["base_sha"],
+                    binding["head_sha"],
+                    binding["tree"],
+                    binding["policy_sha"],
+                )
+            )
+            or len({execution, accepted, binding["base_sha"], binding["head_sha"]})
+            != 4
+            or not re.fullmatch(r"sha256:[a-f0-9]{64}", binding["digest"])
+            or not re.fullmatch(r"sha256:[a-f0-9]{64}", record["binding_digest"])
+            or manifest["source_sha"] != execution
+            or manifest["branch"] != binding["head_ref"]
+            or verification["source_sha"] != execution
+            or verification["step"] != manifest["step"]
+            or proof["execution_source_sha"] != execution
+            or proof["accepted_source_sha"] != accepted
+            or proof["tree"] != binding["tree"]
+            or proof["run_id"] != binding["run_id"]
+            or proof["artifact_id"] != binding["artifact_id"]
+            or proof["digest"] != binding["digest"]
+            or observed["source_sha"] != execution
+            or observed["step"] != manifest["step"]
+            or observed["runtime"] != verification["runtime"]
+            or record["manifest_digest"] != qualification_document_digest(manifest)
+            or record["verification_digest"] != qualification_document_digest(verification)
+        ):
+            raise ValueError("Incompatible adoption identity")
+    except (AttributeError, KeyError, TypeError) as error:
+        raise ValueError("Incomplete adoption identity") from error
+    return {
+        "source_sha": accepted,
+        "execution_source_sha": execution,
+        "branch": "dev",
+        "execution_branch": binding["head_ref"],
+    }
 
 
 def valid_native_evidence(execution: Path, verification: Path) -> bool:
