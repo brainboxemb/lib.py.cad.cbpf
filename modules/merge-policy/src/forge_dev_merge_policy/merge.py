@@ -394,6 +394,93 @@ def verify_adopted_execution(repo, binding, pr, run, jobs, artifacts, tested, ac
     return artifact
 
 
+def prepare_permanent_reuse():
+    """Fetch a trusted optional candidate; no tests, ref changes or publication."""
+    identifier = os.environ.get("FORGE_ADOPTION_ARTIFACT_ID")
+    if not identifier:
+        return
+    try:
+        if (
+            os.environ["GITHUB_ACTIONS"] != "true"
+            or os.environ["GITHUB_EVENT_NAME"] != "workflow_dispatch"
+            or os.environ["GITHUB_REF_NAME"] != "dev"
+            or os.environ["GITHUB_RUN_ATTEMPT"] != "1"
+            or not re.fullmatch(r"[1-9][0-9]*", identifier)
+        ):
+            raise Refused("Not a first-attempt ordinary DEV qualification dispatch.")
+        repo = os.environ["GITHUB_REPOSITORY"]
+        source = exact_sha(os.environ["GITHUB_SHA"])
+        require_ref(repo, "dev", source)
+        receipt = request(repo, f"actions/artifacts/{identifier}")
+        if (
+            receipt.get("id") != int(identifier)
+            or type(receipt.get("size_in_bytes")) is not int
+            or not 0 < receipt["size_in_bytes"] <= 64 * 1024
+        ):
+            raise Refused("Invalid binding artifact identity or size.")
+        policy_id = receipt["workflow_run"]["id"]
+        if type(policy_id) is not int or policy_id < 1:
+            raise Refused("Invalid binding policy run identity.")
+        policy_run = request(repo, f"actions/runs/{policy_id}")
+        policy_jobs = collection(
+            repo, f"actions/runs/{policy_id}/jobs?filter=latest&per_page=100", "jobs",
+        )
+        policy_artifacts = collection(
+            repo, f"actions/runs/{policy_id}/artifacts?per_page=100", "artifacts",
+        )
+        if [
+            item["id"] for item in policy_artifacts
+            if item.get("name") == "permanent-qualification-binding"
+        ] != [receipt["id"]]:
+            raise Refused("Missing or ambiguous trusted policy binding.")
+        binding_zip = subprocess.check_output([
+            "gh", "api", f"repos/{repo}/actions/artifacts/{identifier}/zip",
+        ])
+        binding = read_adoption_binding(repo, receipt, policy_run, policy_jobs, binding_zip)
+        if binding.get("accepted_sha") != source:
+            raise Refused("Binding belongs to another accepted revision.")
+        original_id = binding["run_id"]
+        pr_number = binding["pr"]
+        current_id = int(os.environ["GITHUB_RUN_ID"])
+        if any(type(value) is not int or value < 1 for value in (original_id, pr_number)) or (
+            len({current_id, original_id, policy_id}) != 3 or current_id < 1
+        ):
+            raise Refused("Invalid original or current run identity.")
+        pr = request(repo, f"pulls/{pr_number}")
+        run = request(repo, f"actions/runs/{original_id}")
+        jobs = collection(
+            repo, f"actions/runs/{original_id}/jobs?filter=latest&per_page=100", "jobs",
+        )
+        artifacts = collection(
+            repo, f"actions/runs/{original_id}/artifacts?per_page=100", "artifacts",
+        )
+        tested = request(repo, f"git/commits/{exact_sha(binding['source_sha'])}")
+        accepted = request(repo, f"git/commits/{source}")
+        artifact = verify_adopted_execution(
+            repo, binding, pr, run, jobs, artifacts, tested, accepted,
+        )
+        archive = subprocess.check_output([
+            "gh", "api", f"repos/{repo}/actions/artifacts/{artifact['id']}/zip",
+        ])
+        verify_artifact_digest(artifact, archive)
+        require_ref(repo, "dev", source)
+        directory = Path(tempfile.mkdtemp(prefix="forge-adoption-", dir=os.environ["RUNNER_TEMP"]))
+        (directory / "artifact.zip").write_bytes(archive)
+        (directory / "binding.zip").write_bytes(binding_zip)
+        provenance = {
+            "binding": binding, "tested_commit": tested, "accepted_commit": accepted,
+            "current_run_id": current_id, "binding_artifact_id": receipt["id"],
+            "binding_digest": receipt["digest"], "binding_size_in_bytes": receipt["size_in_bytes"],
+        }
+        (directory / "provenance.json").write_text(json.dumps(provenance))
+        with Path(os.environ["GITHUB_OUTPUT"]).open("a", encoding="utf-8") as stream:
+            stream.write(f"candidate={directory}\n")
+        print(f"Trusted permanent reuse candidate: original run {original_id}.")
+    except (Refused, ApiError, KeyError, TypeError, ValueError, OSError,
+            subprocess.SubprocessError, zipfile.BadZipFile) as error:
+        print(f"Permanent reuse unavailable: {type(error).__name__}: {error}")
+
+
 def merge(repo, number, command):
     """Validate, merge, and report verified ordinary or reviewed resolution."""
     if command == "/merge":

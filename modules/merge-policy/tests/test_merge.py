@@ -476,6 +476,69 @@ class AdoptionBindingTests(unittest.TestCase):
                         REPO, binding, p, rr, jj, aa, tt, cc)
 
 
+    def test_prepare_permanent_candidate_is_read_only_and_refuses_moved_target(self):
+        pr, runs, jobs, artifacts, tested, ready = self.fixture()
+        binding = policy.adoption_binding(REPO, *self.fixture())
+        binding.update(accepted_sha=MERGED, policy_run_id=300,
+                       policy_run_attempt=1, policy_sha=BASE)
+        accepted = {"sha": MERGED, "tree": {"sha": TREE},
+                    "parents": [{"sha": BASE}]}
+        pr.update(merged=True, state="closed", merge_commit_sha=MERGED)
+        original_bytes = b"original qualification"
+        artifact = artifacts[0]
+        artifact.update(size_in_bytes=len(original_bytes),
+                        digest="sha256:" + hashlib.sha256(original_bytes).hexdigest())
+        binding.update(size_in_bytes=artifact["size_in_bytes"], digest=artifact["digest"])
+        stream = io.BytesIO()
+        with zipfile.ZipFile(stream, "w") as archive:
+            archive.writestr("forge-adoption.json", json.dumps(binding))
+        binding_bytes = stream.getvalue()
+        trusted = dict(id=300, event="issue_comment",
+                       path=".github/workflows/merge-policy.yml", head_branch="main",
+                       head_sha=BASE, run_attempt=1, actor={"login": "owner"},
+                       repository={"id": 123, "full_name": REPO},
+                       head_repository={"id": 123, "full_name": REPO})
+        trusted_jobs = [dict(job_fixture(), name="merge", run_id=300)]
+        receipt = {
+            "id": 600, "name": "permanent-qualification-binding", "expired": False,
+            "size_in_bytes": len(binding_bytes),
+            "digest": "sha256:" + hashlib.sha256(binding_bytes).hexdigest(),
+            "workflow_run": {"id": 300, "repository_id": 123, "head_repository_id": 123,
+                             "head_branch": "main", "head_sha": BASE},
+        }
+        for moved in (False, True):
+            with self.subTest(moved=moved), tempfile.TemporaryDirectory() as work:
+                root = Path(work)
+                output = root / "output"
+                with patch.dict(os.environ, {
+                    "FORGE_ADOPTION_ARTIFACT_ID": "600", "GITHUB_ACTIONS": "true",
+                    "GITHUB_EVENT_NAME": "workflow_dispatch", "GITHUB_REF_NAME": "dev",
+                    "GITHUB_RUN_ATTEMPT": "1", "GITHUB_REPOSITORY": REPO,
+                    "GITHUB_SHA": MERGED, "GITHUB_RUN_ID": "400",
+                    "RUNNER_TEMP": str(root), "GITHUB_OUTPUT": str(output),
+                }), patch.object(policy, "request", side_effect=[
+                    receipt, trusted, pr, runs[0], tested, accepted,
+                ]) as api, patch.object(policy, "collection", side_effect=[
+                    trusted_jobs, [receipt], jobs, artifacts,
+                ]), patch.object(policy.subprocess, "check_output",
+                                  side_effect=[binding_bytes, original_bytes]), \
+                     patch.object(policy, "require_ref", side_effect=[
+                         None, policy.Refused("moved") if moved else None,
+                     ]):
+                    policy.prepare_permanent_reuse()
+                self.assertTrue(all(call.kwargs.get("method", "GET") == "GET"
+                                    for call in api.call_args_list))
+                if moved:
+                    self.assertFalse(output.exists())
+                else:
+                    candidate = Path(output.read_text().strip().split("=", 1)[1])
+                    self.assertEqual((candidate / "artifact.zip").read_bytes(), original_bytes)
+                    self.assertEqual((candidate / "binding.zip").read_bytes(), binding_bytes)
+                    proof = json.loads((candidate / "provenance.json").read_text())
+                    self.assertEqual(proof["binding"], binding)
+                    self.assertEqual(proof["current_run_id"], 400)
+
+
 class MergeTests(unittest.TestCase):
     def test_branch_roles(self):
         for base in ("main", "dev", "exp"):
