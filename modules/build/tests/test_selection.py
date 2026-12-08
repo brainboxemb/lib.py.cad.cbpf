@@ -386,3 +386,23 @@ def test_incomplete_configured_gates_are_never_canonical_full_draft(tmp_path):
         "layers: [static, unit, docs]\n"
     )
     assert select(tmp_path, "issue/623", False, auto_focus=True).mode == "focused"
+
+
+@pytest.mark.parametrize("branch", ["dev", "main"])
+@pytest.mark.parametrize("body", [None, "[]", "schema: 1\nbranch: old-issue\n"])
+def test_permanent_draft_uses_ready_scope(draft_root, branch, body):
+    """Promotion drafts ignore obsolete issue-owned build requests."""
+    if body is not None:
+        (draft_root / "build.yml").write_text(body)
+    draft = select(draft_root, branch, False, auto_focus=True)
+    ready = select(draft_root, branch, False, active_step=True)
+    assert draft.steps == ready.steps
+    assert draft.mode == ready.mode == "qualification"
+    assert draft.scope == ready.scope == "active-step"
+    assert draft.strategy == ready.strategy == "continue-on-error"
+    assert draft.strategy_source == ready.strategy_source == "ci.yml"
+    assert draft.automatic_draft
+    assert not draft.model_collections and not draft.targeted_feedback
+    explicit = select(draft_root, branch, False, auto_focus=True, strategy="fail-fast")
+    assert explicit.strategy == "fail-fast"
+    assert explicit.strategy_source == "explicit"
