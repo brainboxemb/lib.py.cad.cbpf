@@ -239,3 +239,34 @@ inference and exact architecture dependency inventory; all corrected
 without weakening checks. This is focused evidence only, not S127
 acceptance. Further direct/multiple-dependency, invalid-edit, actual
 mounting rail, independent/linked sheet tests are now prepared.
+
+## Expanded native verification and candidate qualification
+
+Run 48084220516 passed the direct and two-dependency count domain tests,
+including atomic rejection of negative, fractional and excessive nonzero
+counts while the optional cut was off. The assembly test then exposed
+an internal ModelIR projection that tried to recreate document-level
+configuration on a multi-root local planning group. The implementation
+now derives switches once at the final model boundary and forwards those
+exact switches through local assembly planning, rather than weakening
+configuration ownership validation.
+
+[Focused run 48085020336](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/48085020336)
+at head 043216c3dfece12ca54b0d5f7572cf8aa32b4f9e passed static, docs,
+1645 unit cases, and 88 selected native cases (465 deselected; 45.69 s
+native pytest). All eight tooling modules passed. The new public saved
+edit, direct and derived count domain, independent folded sheet definitions,
+linked occurrences and fixed positive definition, and the actual mounting
+rail opt-in example (50–2000 mm) all passed. Both old explicit and new
+automatic rail variants are tested. Evidence artifact 16178773142,
+SHA256 d4c078d4c3506f0d8a19ed791e0789727ee9bd847cd5003b48584b3f52b0a8b0.
+
+The mixed-sketch native capability probe is retired from the candidate
+suite, not made a permanent engine-limitation assertion. Its source and
+observations remain in the earlier commits and evidence artifacts; the
+public unsupported-context rejection remains covered. The actual contract
+is the automatic exclusive-cut API, not native sketch-level suppression.
+
+Advance only the draft branch to step0127 and request all five qualification
+layers without a model collection filter. No DEV merge, permanent
+qualification, archive or MAIN promotion is claimed by this candidate.

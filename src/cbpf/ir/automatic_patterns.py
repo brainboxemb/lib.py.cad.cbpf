@@ -115,8 +115,8 @@ def automatic_pattern_configuration(
             raise invalid_configuration(
                 "Cannot combine automatic pattern suppression and manual configuration."
             )
-        # Local backend planning can construct a ModelIR from an already
-        # resolved definition. An exact automatically derived switch is idempotent.
+        # Reconstructing the final model with its resolved configuration is
+        # idempotent; a conflicting explicit declaration is not.
         for switch in config.switches:
             match = next(
                 (item for item in switches if item.feature is switch.feature), None

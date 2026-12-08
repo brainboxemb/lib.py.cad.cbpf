@@ -32,7 +32,7 @@ class DriveIR:
 
 @dataclass(frozen=True)
 class SuppressionSwitchIR:
-    """An applied cut switches off below one existing input threshold."""
+    """An applied cut switches off below a threshold or at logical count zero."""
 
     feature: ShapeIR
     parameter: ParameterIR | float
