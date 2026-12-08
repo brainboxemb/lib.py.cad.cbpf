@@ -37,7 +37,7 @@ from cbpf.backend.solidcraft.hole_entry import entry_rays, validate_entry
 from cbpf.backend.solidcraft.presentation import apply_presentation
 from cbpf.backend.solidcraft.results import (
     feature_identity,
-    has_direct_cut_feature_result,
+    has_direct_pattern_feature_result,
     validate_transition,
     verify_body_owner,
 )
@@ -267,7 +267,7 @@ class SolidExecutor:
                     response, "Missing named native feature identity."
                 )
                 if (
-                    has_direct_cut_feature_result(command)
+                    has_direct_pattern_feature_result(command)
                     and step.pattern_source
                     and step.named_feature is None
                     and step.feature_target is None
@@ -278,7 +278,7 @@ class SolidExecutor:
                     and native_owner is None
                     and configuration_names is None
                 ):
-                    # Native FeatureResult already identifies the created cut.
+                    # Native FeatureResult already identifies the applied feature.
                     name = response.get("name")
                 else:
                     observed = native_payload(

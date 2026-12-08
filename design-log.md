@@ -8,6 +8,8 @@ Preserve public modeling contracts including native exploded presentation.
 Reuse exact pre-operation topology from edge binding for demanded generated
 lineage. Shell and post-mutation reads remain unchanged: planner analysis
 rules out shell as a named operation source.
+Extend existing root unnamed applied pattern response reuse to native
+cylinder/cone/extrude/revolve feature results with all prior scope guards.
 No global cache, API extension, or runtime changes. Embedded export
 #645 is parked pending actual guest-side need. CI #641 remains independent.
 Source and native qualification pending.
