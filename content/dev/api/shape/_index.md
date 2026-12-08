@@ -27,7 +27,7 @@ See [primitives](../primitives3d/) for constructors.
 | [align](../transformations/#transformations-align) | `shape.align(target, child)` | Make two parallel datum planes coincide. |
 | [at](../transformations/#transformations-at) | `shape.at(x=0, y=0, z=0, *, anchor=None)` | Place a shape at absolute XYZ coordinates. |
 | [attach](../transformations/#transformations-attach) | `shape.attach(target, child)` | Mate two object-owned reference frames. |
-| [mirror](../transformations/#transformations-mirror) | `shape.mirror(plane)` | Reflect a shape across a named plane. |
+| [mirror](../transformations/#transformations-mirror) | `shape.mirror(plane)` | Reflect a shape across a standard or transformed plane. |
 | [move](../transformations/#transformations-move) | `shape.move(x=0, y=0, z=0)` | Move a shape by relative XYZ offsets. |
 | [on](../transformations/#transformations-on) | `shape.on(target, *, x=0, y=0)` | Place the local bottom on a target datum. |
 | [rotate](../transformations/#transformations-rotate) | `shape.rotate(axis, angle) / shape.rotate(*, x=0, y=0, z=0)` | Rotate a body around its authored origin in degrees. |

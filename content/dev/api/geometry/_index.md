@@ -4,9 +4,9 @@ title: "Geometry"
 
 ## Reference {#modeling-api}
 
-Snapshot: **step0127**
+Snapshot: **step0128**
 
-Qualified source: `2d59404dd9aadac72399598fad10d478fa90ac44`
+Qualified source: `7c2e2c1038d682aa040f573e929debeb3b964436`
 
 Qualification: **passed**
 
@@ -155,6 +155,43 @@ from cbpf import Axis, AxisLine, Plane, Rectangle2D, Sketch
 with Sketch("Turned", plane=Plane.XY, offset=5) as profile:
     Rectangle2D(10, 4).move(x=5, y=2)
 model = profile.revolve(axis=AxisLine(Axis.X, origin=(0, 0, 5)))
+```
+
+#### ConstructionPlane {#geometry-constructionplane}
+
+**Type:** Value object
+
+Immutable authoring value; scalar inputs are normalized by the frontend.
+
+```python
+ConstructionPlane(base: Plane, moves: tuple[tuple[PlaneArgument, PlaneArgument, PlaneArgument], ...], rotations: tuple[tuple[PlaneArgument, PlaneArgument, PlaneArgument], ...])
+```
+
+| Field | Type |
+| --- | --- |
+| `base` | Plane |
+| `moves` | tuple&#91;tuple&#91;PlaneArgument, PlaneArgument, PlaneArgument&#93;, ...&#93; |
+| `rotations` | tuple&#91;tuple&#91;PlaneArgument, PlaneArgument, PlaneArgument&#93;, ...&#93; |
+
+```python
+ConstructionPlane.move(x: PlaneArgument, y: PlaneArgument, z: PlaneArgument) -> ConstructionPlane
+```
+
+Translate along owner-local axes without rotating the basis.
+
+```python
+ConstructionPlane.rotate(x: PlaneArgument, y: PlaneArgument, z: PlaneArgument) -> ConstructionPlane
+```
+
+Apply X, then Y, then Z about the current plane origin.
+
+Reuse the same plane value for different sketches or a body reflection.
+
+```python
+from cbpf import Plane, Parameter
+
+angle_deg = Parameter("angle_deg", 45)
+plane = Plane.XZ.move(z=20).rotate(z=angle_deg)
 ```
 
 #### Direction {#geometry-direction}
@@ -419,13 +456,25 @@ face = plate.face(Faces.TOP)
 
 **Type:** Enum
 
-Select a right-handed standard sketch frame. Sketch coordinates are local to the plane.
+Select a right-handed standard sketch frame or derive a reusable construction plane. Sketch coordinates are local to the plane.
 
 | Member | Value | Meaning |
 | --- | --- | --- |
 | `Plane.XY` | XY | Local X = world +X; local Y = world +Y; normal = world +Z. |
 | `Plane.XZ` | XZ | Local X = world +X; local Y = world +Z; normal = world -Y. |
 | `Plane.YZ` | YZ | Local X = world +Y; local Y = world +Z; normal = world +X. |
+
+```python
+Plane.move(x: PlaneArgument, y: PlaneArgument, z: PlaneArgument) -> ConstructionPlane
+```
+
+Return a plane translated along owner-local XYZ axes in mm.
+
+```python
+Plane.rotate(x: PlaneArgument, y: PlaneArgument, z: PlaneArgument) -> ConstructionPlane
+```
+
+Return a plane rotated in degrees about its own origin.
 
 Use a standard right-handed sketch plane.
 
@@ -443,6 +492,18 @@ from cbpf import Close, Direction, Path2D, Plane, Right, Sketch, Start, Up
 with Sketch(plane=Plane.XZ) as sketch:
     Path2D([Start(0, 0), Right(20), Up(10), Close()])
 model = sketch.extrude(8, dir=Direction.BOTH)
+```
+
+Reuse an immutable translated and rotated owner-local plane.
+
+```python
+from cbpf import Parameter, Plane, Rectangle2D, Sketch
+
+angle_deg = Parameter("angle_deg", 30)
+plane = Plane.XY.move(z=20).rotate(x=angle_deg)
+with Sketch("Tilted", plane=plane) as sketch:
+    Rectangle2D(40, 20)
+model = sketch.extrude(3)
 ```
 
 #### Reference {#geometry-reference}

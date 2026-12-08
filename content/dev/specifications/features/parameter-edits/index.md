@@ -7,7 +7,7 @@ excludeSearch: true
 
 Change existing parameters after native construction.
 
-Snapshot **step0127** · passed
+Snapshot **step0128** · passed
 
 [API reference](../../../api/) · [Expected behavior](#expected-behavior) · [Verification evidence](#verification-evidence)
 
@@ -22,7 +22,7 @@ model = Box(length_mm, width_mm, 4)
 model.set(length_mm=50, width_mm=30)
 ```
 
-[Native model](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1ec8ec1d1cb28f1e65c303e958db269e705f5a04/current/step0127/examples/model_set_literal/model.sc) · [Geometry verification](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1ec8ec1d1cb28f1e65c303e958db269e705f5a04/current/step0127/examples/model_set_literal/verification.json) · [Saved-edit trace](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1ec8ec1d1cb28f1e65c303e958db269e705f5a04/current/step0127/examples/model_set_literal/reopen-session.json) · [Native session trace](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1ec8ec1d1cb28f1e65c303e958db269e705f5a04/current/step0127/examples/model_set_literal/session.json) · [IR](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1ec8ec1d1cb28f1e65c303e958db269e705f5a04/current/step0127/examples/model_set_literal/ir.json) · [Execution evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1ec8ec1d1cb28f1e65c303e958db269e705f5a04/current/step0127/examples/model_set_literal/execution.json)
+[Native model](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a520c548700d2ac97e05b106c04b3014aae391d6/step0128/examples/model_set_literal/model.sc) · [Geometry verification](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a520c548700d2ac97e05b106c04b3014aae391d6/step0128/examples/model_set_literal/verification.json) · [Saved-edit trace](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a520c548700d2ac97e05b106c04b3014aae391d6/step0128/examples/model_set_literal/reopen-session.json) · [Native session trace](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a520c548700d2ac97e05b106c04b3014aae391d6/step0128/examples/model_set_literal/session.json) · [IR](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a520c548700d2ac97e05b106c04b3014aae391d6/step0128/examples/model_set_literal/ir.json) · [Execution evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a520c548700d2ac97e05b106c04b3014aae391d6/step0128/examples/model_set_literal/execution.json)
 
 ## Expected behavior
 
@@ -38,9 +38,9 @@ model.set(length_mm=50, width_mm=30)
 
 ## API definition
 
-Snapshot: **step0127**
+Snapshot: **step0128**
 
-Qualified source: `2d59404dd9aadac72399598fad10d478fa90ac44`
+Qualified source: `7c2e2c1038d682aa040f573e929debeb3b964436`
 
 Qualification: **passed**
 
@@ -94,10 +94,10 @@ model.set(length_mm=50, width_mm=30)
 | SolidCraft | observed |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1ec8ec1d1cb28f1e65c303e958db269e705f5a04/current/step0127/examples/model_set_literal/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1ec8ec1d1cb28f1e65c303e958db269e705f5a04/current/step0127/examples/model_set_literal/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1ec8ec1d1cb28f1e65c303e958db269e705f5a04/current/step0127/examples/model_set_literal/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1ec8ec1d1cb28f1e65c303e958db269e705f5a04/current/step0127/api-examples/body.set/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a520c548700d2ac97e05b106c04b3014aae391d6/step0128/examples/model_set_literal/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a520c548700d2ac97e05b106c04b3014aae391d6/step0128/examples/model_set_literal/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a520c548700d2ac97e05b106c04b3014aae391d6/step0128/examples/model_set_literal/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a520c548700d2ac97e05b106c04b3014aae391d6/step0128/api-examples/body.set/1.json)
 
 ### Components
 
@@ -151,10 +151,10 @@ model.set(length_mm=50, width_mm=30)
 | SolidCraft | observed |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1ec8ec1d1cb28f1e65c303e958db269e705f5a04/current/step0127/examples/model_set_component/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1ec8ec1d1cb28f1e65c303e958db269e705f5a04/current/step0127/examples/model_set_component/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1ec8ec1d1cb28f1e65c303e958db269e705f5a04/current/step0127/examples/model_set_component/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1ec8ec1d1cb28f1e65c303e958db269e705f5a04/current/step0127/api-examples/components.set/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a520c548700d2ac97e05b106c04b3014aae391d6/step0128/examples/model_set_component/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a520c548700d2ac97e05b106c04b3014aae391d6/step0128/examples/model_set_component/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a520c548700d2ac97e05b106c04b3014aae391d6/step0128/examples/model_set_component/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a520c548700d2ac97e05b106c04b3014aae391d6/step0128/api-examples/components.set/1.json)
 
 ### Body operations
 
@@ -270,10 +270,10 @@ model.set(size_mm=50)
 | SolidCraft | observed |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1ec8ec1d1cb28f1e65c303e958db269e705f5a04/current/step0127/examples/optional_cut_set/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1ec8ec1d1cb28f1e65c303e958db269e705f5a04/current/step0127/examples/optional_cut_set/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1ec8ec1d1cb28f1e65c303e958db269e705f5a04/current/step0127/examples/optional_cut_set/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1ec8ec1d1cb28f1e65c303e958db269e705f5a04/current/step0127/api-examples/body.feature-suppress-when/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a520c548700d2ac97e05b106c04b3014aae391d6/step0128/examples/optional_cut_set/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a520c548700d2ac97e05b106c04b3014aae391d6/step0128/examples/optional_cut_set/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a520c548700d2ac97e05b106c04b3014aae391d6/step0128/examples/optional_cut_set/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a520c548700d2ac97e05b106c04b3014aae391d6/step0128/api-examples/body.feature-suppress-when/1.json)
 
 
 {{< /forge-details >}}
@@ -298,9 +298,9 @@ Realizes: [`SPEC-PARAM-SET-SWITCH`](#spec-param-set-switch)
 
 **7 verification obligations** · 3 functional specifications · 2 backend specifications
 
-Snapshot: **step0127** · Qualification: **passed**
+Snapshot: **step0128** · Qualification: **passed**
 
-Qualified source: `2d59404dd9aadac72399598fad10d478fa90ac44`
+Qualified source: `7c2e2c1038d682aa040f573e929debeb3b964436`
 
 Expand a check to see its acceptance criteria, test implementation and observed cases. A declared test is not evidence that it passed or that its assertions are sufficient.
 
@@ -323,36 +323,36 @@ Verifies: [`SPEC-PARAM-SET`](#spec-param-set), `body.set`, `components.set`
 
 Owner: integration.source
 
-Test: **[TEST-PARAM-SET-SOURCE](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2d59404dd9aadac72399598fad10d478fa90ac44/tests/integration/source/test_model_set.py#L15)**
+Test: **[TEST-PARAM-SET-SOURCE](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/7c2e2c1038d682aa040f573e929debeb3b964436/tests/integration/source/test_model_set.py#L15)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/integration/source/test_model_set.py::test_model_set_keeps_original_input&#91;250&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1ec8ec1d1cb28f1e65c303e958db269e705f5a04/current/step0127/tests/integration.xml) |
-| tests/integration/source/test_model_set.py::test_model_set_keeps_original_input&#91;Parameter('length_mm', 250)&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1ec8ec1d1cb28f1e65c303e958db269e705f5a04/current/step0127/tests/integration.xml) |
+| tests/integration/source/test_model_set.py::test_model_set_keeps_original_input&#91;250&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a520c548700d2ac97e05b106c04b3014aae391d6/step0128/tests/integration.xml) |
+| tests/integration/source/test_model_set.py::test_model_set_keeps_original_input&#91;Parameter('length_mm', 250)&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a520c548700d2ac97e05b106c04b3014aae391d6/step0128/tests/integration.xml) |
 
-Test: **[TEST-PARAM-SET-SYMBOLIC](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2d59404dd9aadac72399598fad10d478fa90ac44/tests/integration/source/test_model_set.py#L39)**
-
-| Exact pytest case | Outcome |
-| --- | --- |
-| tests/integration/source/test_model_set.py::test_model_set_publishes_rhs_only_input | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1ec8ec1d1cb28f1e65c303e958db269e705f5a04/current/step0127/tests/integration.xml) |
-
-Test: **[TEST-PARAM-SET-INLINE](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2d59404dd9aadac72399598fad10d478fa90ac44/tests/integration/source/test_model_set.py#L67)**
+Test: **[TEST-PARAM-SET-SYMBOLIC](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/7c2e2c1038d682aa040f573e929debeb3b964436/tests/integration/source/test_model_set.py#L39)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/integration/source/test_model_set.py::test_model_set_inline_explicit_driver | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1ec8ec1d1cb28f1e65c303e958db269e705f5a04/current/step0127/tests/integration.xml) |
+| tests/integration/source/test_model_set.py::test_model_set_publishes_rhs_only_input | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a520c548700d2ac97e05b106c04b3014aae391d6/step0128/tests/integration.xml) |
 
-Test: **[TEST-PARAM-SET-COMPONENT](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2d59404dd9aadac72399598fad10d478fa90ac44/tests/integration/source/test_model_set.py#L107)**
-
-| Exact pytest case | Outcome |
-| --- | --- |
-| tests/integration/source/test_model_set.py::test_model_set_on_completed_component | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1ec8ec1d1cb28f1e65c303e958db269e705f5a04/current/step0127/tests/integration.xml) |
-
-Test: **[TEST-PARAM-SET-FACTORY](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2d59404dd9aadac72399598fad10d478fa90ac44/tests/integration/source/test_model_set.py#L126)**
+Test: **[TEST-PARAM-SET-INLINE](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/7c2e2c1038d682aa040f573e929debeb3b964436/tests/integration/source/test_model_set.py#L67)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/integration/source/test_model_set.py::test_model_set_on_decorated_component_root | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1ec8ec1d1cb28f1e65c303e958db269e705f5a04/current/step0127/tests/integration.xml) |
+| tests/integration/source/test_model_set.py::test_model_set_inline_explicit_driver | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a520c548700d2ac97e05b106c04b3014aae391d6/step0128/tests/integration.xml) |
+
+Test: **[TEST-PARAM-SET-COMPONENT](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/7c2e2c1038d682aa040f573e929debeb3b964436/tests/integration/source/test_model_set.py#L107)**
+
+| Exact pytest case | Outcome |
+| --- | --- |
+| tests/integration/source/test_model_set.py::test_model_set_on_completed_component | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a520c548700d2ac97e05b106c04b3014aae391d6/step0128/tests/integration.xml) |
+
+Test: **[TEST-PARAM-SET-FACTORY](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/7c2e2c1038d682aa040f573e929debeb3b964436/tests/integration/source/test_model_set.py#L126)**
+
+| Exact pytest case | Outcome |
+| --- | --- |
+| tests/integration/source/test_model_set.py::test_model_set_on_decorated_component_root | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a520c548700d2ac97e05b106c04b3014aae391d6/step0128/tests/integration.xml) |
 
 {{< /forge-record >}}
 
@@ -372,23 +372,23 @@ Verifies: [`SPEC-PARAM-SET`](#spec-param-set), [`BKS-SC-PARAM-SET`](#bks-sc-para
 
 Owner: unit.backend
 
-Test: **[TEST-PARAM-SET-IR](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2d59404dd9aadac72399598fad10d478fa90ac44/tests/unit/test_parameter_edits.py#L14)**
+Test: **[TEST-PARAM-SET-IR](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/7c2e2c1038d682aa040f573e929debeb3b964436/tests/unit/test_parameter_edits.py#L14)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/test_parameter_edits.py::test_parameter_edits_keep_units_and_batch_expressions | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1ec8ec1d1cb28f1e65c303e958db269e705f5a04/current/step0127/tests/unit.xml) |
+| tests/unit/test_parameter_edits.py::test_parameter_edits_keep_units_and_batch_expressions | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a520c548700d2ac97e05b106c04b3014aae391d6/step0128/tests/unit.xml) |
 
-Test: **[TEST-PARAM-SET-UNIT](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2d59404dd9aadac72399598fad10d478fa90ac44/tests/unit/test_parameter_edits.py#L37)**
-
-| Exact pytest case | Outcome |
-| --- | --- |
-| tests/unit/test_parameter_edits.py::test_numeric_edit_uses_declared_display_unit | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1ec8ec1d1cb28f1e65c303e958db269e705f5a04/current/step0127/tests/unit.xml) |
-
-Test: **[TEST-PARAM-SET-CYCLE](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2d59404dd9aadac72399598fad10d478fa90ac44/tests/unit/test_parameter_edits.py#L52)**
+Test: **[TEST-PARAM-SET-UNIT](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/7c2e2c1038d682aa040f573e929debeb3b964436/tests/unit/test_parameter_edits.py#L37)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/test_parameter_edits.py::test_cyclic_batch_rejected_before_backend | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1ec8ec1d1cb28f1e65c303e958db269e705f5a04/current/step0127/tests/unit.xml) |
+| tests/unit/test_parameter_edits.py::test_numeric_edit_uses_declared_display_unit | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a520c548700d2ac97e05b106c04b3014aae391d6/step0128/tests/unit.xml) |
+
+Test: **[TEST-PARAM-SET-CYCLE](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/7c2e2c1038d682aa040f573e929debeb3b964436/tests/unit/test_parameter_edits.py#L52)**
+
+| Exact pytest case | Outcome |
+| --- | --- |
+| tests/unit/test_parameter_edits.py::test_cyclic_batch_rejected_before_backend | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a520c548700d2ac97e05b106c04b3014aae391d6/step0128/tests/unit.xml) |
 
 {{< /forge-record >}}
 
@@ -406,23 +406,23 @@ Verifies: [`SPEC-PARAM-SET`](#spec-param-set)
 
 Owner: integration.source
 
-Test: **[TEST-PARAM-SET-FOREIGN](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2d59404dd9aadac72399598fad10d478fa90ac44/tests/integration/source/test_model_set.py#L87)**
+Test: **[TEST-PARAM-SET-FOREIGN](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/7c2e2c1038d682aa040f573e929debeb3b964436/tests/integration/source/test_model_set.py#L87)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/integration/source/test_model_set.py::test_model_set_rejects_foreign_driver | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1ec8ec1d1cb28f1e65c303e958db269e705f5a04/current/step0127/tests/integration.xml) |
+| tests/integration/source/test_model_set.py::test_model_set_rejects_foreign_driver | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a520c548700d2ac97e05b106c04b3014aae391d6/step0128/tests/integration.xml) |
 
-Test: **[TEST-PARAM-SET-INVALID](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2d59404dd9aadac72399598fad10d478fa90ac44/tests/integration/source/test_model_set.py#L163)**
+Test: **[TEST-PARAM-SET-INVALID](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/7c2e2c1038d682aa040f573e929debeb3b964436/tests/integration/source/test_model_set.py#L163)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/integration/source/test_model_set.py::test_invalid_model_set&#91;model.set()-INVALID_PARAMETER_EDIT&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1ec8ec1d1cb28f1e65c303e958db269e705f5a04/current/step0127/tests/integration.xml) |
-| tests/integration/source/test_model_set.py::test_invalid_model_set&#91;model.set(derived_mm=50)-INVALID_PARAMETER_EDIT&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1ec8ec1d1cb28f1e65c303e958db269e705f5a04/current/step0127/tests/integration.xml) |
-| tests/integration/source/test_model_set.py::test_invalid_model_set&#91;model.set(length_mm=50)\nmodel = model - Box(2, 2, 2)-INVALID_PARAMETER_EDIT&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1ec8ec1d1cb28f1e65c303e958db269e705f5a04/current/step0127/tests/integration.xml) |
-| tests/integration/source/test_model_set.py::test_invalid_model_set&#91;model.set(length_mm=True)-INVALID_SCALAR&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1ec8ec1d1cb28f1e65c303e958db269e705f5a04/current/step0127/tests/integration.xml) |
-| tests/integration/source/test_model_set.py::test_invalid_model_set&#91;model.set(length_mm=angle_deg)-PARAMETER_UNIT_MISMATCH&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1ec8ec1d1cb28f1e65c303e958db269e705f5a04/current/step0127/tests/integration.xml) |
-| tests/integration/source/test_model_set.py::test_invalid_model_set&#91;model.set(length_mm=length_mm + 1)-INVALID_PARAMETER_EDIT&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1ec8ec1d1cb28f1e65c303e958db269e705f5a04/current/step0127/tests/integration.xml) |
-| tests/integration/source/test_model_set.py::test_invalid_model_set&#91;model.set(unknown_mm=50)-INVALID_PARAMETER_EDIT&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1ec8ec1d1cb28f1e65c303e958db269e705f5a04/current/step0127/tests/integration.xml) |
+| tests/integration/source/test_model_set.py::test_invalid_model_set&#91;model.set()-INVALID_PARAMETER_EDIT&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a520c548700d2ac97e05b106c04b3014aae391d6/step0128/tests/integration.xml) |
+| tests/integration/source/test_model_set.py::test_invalid_model_set&#91;model.set(derived_mm=50)-INVALID_PARAMETER_EDIT&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a520c548700d2ac97e05b106c04b3014aae391d6/step0128/tests/integration.xml) |
+| tests/integration/source/test_model_set.py::test_invalid_model_set&#91;model.set(length_mm=50)\nmodel = model - Box(2, 2, 2)-INVALID_PARAMETER_EDIT&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a520c548700d2ac97e05b106c04b3014aae391d6/step0128/tests/integration.xml) |
+| tests/integration/source/test_model_set.py::test_invalid_model_set&#91;model.set(length_mm=True)-INVALID_SCALAR&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a520c548700d2ac97e05b106c04b3014aae391d6/step0128/tests/integration.xml) |
+| tests/integration/source/test_model_set.py::test_invalid_model_set&#91;model.set(length_mm=angle_deg)-PARAMETER_UNIT_MISMATCH&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a520c548700d2ac97e05b106c04b3014aae391d6/step0128/tests/integration.xml) |
+| tests/integration/source/test_model_set.py::test_invalid_model_set&#91;model.set(length_mm=length_mm + 1)-INVALID_PARAMETER_EDIT&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a520c548700d2ac97e05b106c04b3014aae391d6/step0128/tests/integration.xml) |
+| tests/integration/source/test_model_set.py::test_invalid_model_set&#91;model.set(unknown_mm=50)-INVALID_PARAMETER_EDIT&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a520c548700d2ac97e05b106c04b3014aae391d6/step0128/tests/integration.xml) |
 
 {{< /forge-record >}}
 
@@ -442,13 +442,13 @@ Verifies: [`SPEC-PARAM-SET-RESULT`](#spec-param-set-result), [`BKS-SC-PARAM-SET`
 
 Owner: integration.backend.solidcraft
 
-Test: **[TEST-PARAM-SET-SC-NATIVE](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2d59404dd9aadac72399598fad10d478fa90ac44/tests/integration/backend/solidcraft/test_adapter_parameter_edits.py#L15)**
+Test: **[TEST-PARAM-SET-SC-NATIVE](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/7c2e2c1038d682aa040f573e929debeb3b964436/tests/integration/backend/solidcraft/test_adapter_parameter_edits.py#L15)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/integration/backend/solidcraft/test_adapter_parameter_edits.py::test_adapter_parameter_edit_save_reopen&#91;component&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1ec8ec1d1cb28f1e65c303e958db269e705f5a04/current/step0127/native-workers/worker-4/tests/backend.xml) |
-| tests/integration/backend/solidcraft/test_adapter_parameter_edits.py::test_adapter_parameter_edit_save_reopen&#91;literal&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1ec8ec1d1cb28f1e65c303e958db269e705f5a04/current/step0127/native-workers/worker-4/tests/backend.xml) |
-| tests/integration/backend/solidcraft/test_adapter_parameter_edits.py::test_adapter_parameter_edit_save_reopen&#91;symbolic&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1ec8ec1d1cb28f1e65c303e958db269e705f5a04/current/step0127/native-workers/worker-4/tests/backend.xml) |
+| tests/integration/backend/solidcraft/test_adapter_parameter_edits.py::test_adapter_parameter_edit_save_reopen&#91;component&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a520c548700d2ac97e05b106c04b3014aae391d6/step0128/native-workers/worker-1/tests/backend.xml) |
+| tests/integration/backend/solidcraft/test_adapter_parameter_edits.py::test_adapter_parameter_edit_save_reopen&#91;literal&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a520c548700d2ac97e05b106c04b3014aae391d6/step0128/native-workers/worker-1/tests/backend.xml) |
+| tests/integration/backend/solidcraft/test_adapter_parameter_edits.py::test_adapter_parameter_edit_save_reopen&#91;symbolic&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a520c548700d2ac97e05b106c04b3014aae391d6/step0128/native-workers/worker-1/tests/backend.xml) |
 
 {{< /forge-record >}}
 
@@ -466,11 +466,11 @@ Verifies: [`SPEC-PARAM-SET-RESULT`](#spec-param-set-result), [`BKS-SC-PARAM-SET`
 
 Owner: integration.backend.solidcraft
 
-Test: **[TEST-PARAM-SET-SC-FAILURE](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2d59404dd9aadac72399598fad10d478fa90ac44/tests/integration/backend/solidcraft/test_adapter_parameter_edits.py#L72)**
+Test: **[TEST-PARAM-SET-SC-FAILURE](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/7c2e2c1038d682aa040f573e929debeb3b964436/tests/integration/backend/solidcraft/test_adapter_parameter_edits.py#L72)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/integration/backend/solidcraft/test_adapter_parameter_edits.py::test_failed_parameter_edit_invalidates_output | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1ec8ec1d1cb28f1e65c303e958db269e705f5a04/current/step0127/native-workers/worker-4/tests/backend.xml) |
+| tests/integration/backend/solidcraft/test_adapter_parameter_edits.py::test_failed_parameter_edit_invalidates_output | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a520c548700d2ac97e05b106c04b3014aae391d6/step0128/native-workers/worker-1/tests/backend.xml) |
 
 {{< /forge-record >}}
 
@@ -489,12 +489,12 @@ Verifies: [`SPEC-PARAM-SET-SWITCH`](#spec-param-set-switch), [`BKS-SC-PARAM-SET-
 
 Owner: integration.forge
 
-Test: **[TEST-PARAM-SET-SWITCH](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2d59404dd9aadac72399598fad10d478fa90ac44/tests/integration/forge/test_configuration_native.py#L398)**
+Test: **[TEST-PARAM-SET-SWITCH](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/7c2e2c1038d682aa040f573e929debeb3b964436/tests/integration/forge/test_configuration_native.py#L398)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/integration/forge/test_configuration_native.py::test_public_optional_cut_set&#91;cutter&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1ec8ec1d1cb28f1e65c303e958db269e705f5a04/current/step0127/native-workers/worker-3/tests/backend.xml) |
-| tests/integration/forge/test_configuration_native.py::test_public_optional_cut_set&#91;hole&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1ec8ec1d1cb28f1e65c303e958db269e705f5a04/current/step0127/native-workers/worker-3/tests/backend.xml) |
+| tests/integration/forge/test_configuration_native.py::test_public_optional_cut_set&#91;cutter&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a520c548700d2ac97e05b106c04b3014aae391d6/step0128/native-workers/worker-3/tests/backend.xml) |
+| tests/integration/forge/test_configuration_native.py::test_public_optional_cut_set&#91;hole&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a520c548700d2ac97e05b106c04b3014aae391d6/step0128/native-workers/worker-3/tests/backend.xml) |
 
 {{< /forge-record >}}
 
@@ -512,21 +512,21 @@ Verifies: [`SPEC-PARAM-SET-SWITCH`](#spec-param-set-switch)
 
 Owner: integration.source
 
-Test: **[TEST-PARAM-SET-SWITCH-INVALID](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2d59404dd9aadac72399598fad10d478fa90ac44/tests/integration/source/test_model_set.py#L187)**
+Test: **[TEST-PARAM-SET-SWITCH-INVALID](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/7c2e2c1038d682aa040f573e929debeb3b964436/tests/integration/source/test_model_set.py#L187)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/integration/source/test_model_set.py::test_invalid_suppression_switch&#91;length_mm-300&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1ec8ec1d1cb28f1e65c303e958db269e705f5a04/current/step0127/tests/integration.xml) |
-| tests/integration/source/test_model_set.py::test_invalid_suppression_switch&#91;length_mm-True&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1ec8ec1d1cb28f1e65c303e958db269e705f5a04/current/step0127/tests/integration.xml) |
-| tests/integration/source/test_model_set.py::test_invalid_suppression_switch&#91;other_mm-60&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1ec8ec1d1cb28f1e65c303e958db269e705f5a04/current/step0127/tests/integration.xml) |
+| tests/integration/source/test_model_set.py::test_invalid_suppression_switch&#91;length_mm-300&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a520c548700d2ac97e05b106c04b3014aae391d6/step0128/tests/integration.xml) |
+| tests/integration/source/test_model_set.py::test_invalid_suppression_switch&#91;length_mm-True&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a520c548700d2ac97e05b106c04b3014aae391d6/step0128/tests/integration.xml) |
+| tests/integration/source/test_model_set.py::test_invalid_suppression_switch&#91;other_mm-60&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a520c548700d2ac97e05b106c04b3014aae391d6/step0128/tests/integration.xml) |
 
-Test: **[TEST-PARAM-SET-SWITCH-SOURCE](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2d59404dd9aadac72399598fad10d478fa90ac44/tests/integration/source/test_model_set.py#L215)**
+Test: **[TEST-PARAM-SET-SWITCH-SOURCE](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/7c2e2c1038d682aa040f573e929debeb3b964436/tests/integration/source/test_model_set.py#L215)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/integration/source/test_model_set.py::test_optional_cut_requires_exact_final_application&#91;model = body + cutter-cutter&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1ec8ec1d1cb28f1e65c303e958db269e705f5a04/current/step0127/tests/integration.xml) |
-| tests/integration/source/test_model_set.py::test_optional_cut_requires_exact_final_application&#91;model = body - cutter - Cylinder(d=3, h=20).move(x=10)-cutter&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1ec8ec1d1cb28f1e65c303e958db269e705f5a04/current/step0127/tests/integration.xml) |
-| tests/integration/source/test_model_set.py::test_optional_cut_requires_exact_final_application&#91;model = body - cutter-Cylinder(d=5, h=20)&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1ec8ec1d1cb28f1e65c303e958db269e705f5a04/current/step0127/tests/integration.xml) |
+| tests/integration/source/test_model_set.py::test_optional_cut_requires_exact_final_application&#91;model = body + cutter-cutter&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a520c548700d2ac97e05b106c04b3014aae391d6/step0128/tests/integration.xml) |
+| tests/integration/source/test_model_set.py::test_optional_cut_requires_exact_final_application&#91;model = body - cutter - Cylinder(d=3, h=20).move(x=10)-cutter&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a520c548700d2ac97e05b106c04b3014aae391d6/step0128/tests/integration.xml) |
+| tests/integration/source/test_model_set.py::test_optional_cut_requires_exact_final_application&#91;model = body - cutter-Cylinder(d=5, h=20)&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a520c548700d2ac97e05b106c04b3014aae391d6/step0128/tests/integration.xml) |
 
 {{< /forge-record >}}
 

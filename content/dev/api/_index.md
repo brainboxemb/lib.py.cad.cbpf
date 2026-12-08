@@ -48,9 +48,9 @@ Use dimensions, math, anchors, axes and other supporting values.
 
 ## Complete operation index {#modeling-api}
 
-Snapshot: **step0127**
+Snapshot: **step0128**
 
-Qualified source: `2d59404dd9aadac72399598fad10d478fa90ac44`
+Qualified source: `7c2e2c1038d682aa040f573e929debeb3b964436`
 
 Qualification: **passed**
 
@@ -234,10 +234,14 @@ Use this index for exact operations. Constructors and functions are standalone c
 - {{< forge-anchor "transformations-align" "" >}} [Shape.align](transformations/#transformations-align) — Method
 - {{< forge-anchor "transformations-at" "" >}} [Shape.at](transformations/#transformations-at) — Method
 - {{< forge-anchor "transformations-attach" "" >}} [Shape.attach](transformations/#transformations-attach) — Method
+- {{< forge-anchor "transformations-construction-plane-move" "" >}} [ConstructionPlane.move](transformations/#transformations-construction-plane-move) — Method
+- {{< forge-anchor "transformations-construction-plane-rotate" "" >}} [ConstructionPlane.rotate](transformations/#transformations-construction-plane-rotate) — Method
 - {{< forge-anchor "transformations-mirror" "" >}} [Shape.mirror](transformations/#transformations-mirror) — Method
 - {{< forge-anchor "transformations-move" "" >}} [Shape.move](transformations/#transformations-move) — Method
 - {{< forge-anchor "transformations-move2d" "" >}} [Shape2D.move](transformations/#transformations-move2d) — Method
 - {{< forge-anchor "transformations-on" "" >}} [Shape.on](transformations/#transformations-on) — Method
+- {{< forge-anchor "transformations-plane-move" "" >}} [Plane.move](transformations/#transformations-plane-move) — Method
+- {{< forge-anchor "transformations-plane-rotate" "" >}} [Plane.rotate](transformations/#transformations-plane-rotate) — Method
 - {{< forge-anchor "transformations-rotate" "" >}} [Shape.rotate](transformations/#transformations-rotate) — Method
 
 ### Body operations
@@ -290,6 +294,7 @@ Use this index for exact operations. Constructors and functions are standalone c
 - {{< forge-anchor "geometry-anchorframe" "" >}} [AnchorFrame](geometry/anchorframe/#geometry-anchorframe)
 - {{< forge-anchor "geometry-axis" "" >}} [Axis](geometry/axis/#geometry-axis)
 - {{< forge-anchor "geometry-axisline" "" >}} [AxisLine](geometry/axisline/#geometry-axisline)
+- {{< forge-anchor "geometry-constructionplane" "" >}} [ConstructionPlane](geometry/constructionplane/#geometry-constructionplane)
 - {{< forge-anchor "geometry-direction" "" >}} [Direction](geometry/direction/#geometry-direction)
 - {{< forge-anchor "geometry-edges" "" >}} [Edges](geometry/edges/#geometry-edges)
 - {{< forge-anchor "geometry-faces" "" >}} [Faces](geometry/faces/#geometry-faces)

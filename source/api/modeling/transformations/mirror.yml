@@ -1,9 +1,9 @@
 id: transformations.mirror
 name: mirror
 form: method
-summary: Reflect a shape across a named plane.
+summary: Reflect a shape across a standard or transformed plane.
 description: |
-  Reflect one body across a plane through its owning component's origin.
+  Reflect one body across a plane in its owning component's coordinates.
   The source remains in native feature history but not in final geometry.
   Component and occurrence placements are not reflected.
 usage:
@@ -12,8 +12,15 @@ usage:
       from cbpf import Box, Cylinder, Plane
 
       model = (Box(60, 40, 10) - Cylinder(d=8, h=20).move(x=15, y=8)).mirror(Plane.YZ)
+  - description: Reflect an independent copy across the diagonal x=y.
+    code: |
+      from cbpf import Box, Plane
+
+      seed = Box(4, 2, 6, name="Seed").move(x=10, y=2)
+      diagonal = Plane.XZ.rotate(z=45)
+      model = seed.copy(name="Reflected").mirror(diagonal)
 parameters:
-  - {name: plane, type: Plane, description: Owner-local reflection plane., constraint: XY XZ or YZ.}
+  - {name: plane, type: "Plane | ConstructionPlane", description: Owner-local reflection plane., constraint: Standard or transformed Plane.}
 returns: Shape
 return_description: The reflected shape with source history preserved.
 examples:

@@ -4,9 +4,9 @@ title: "Cheatsheet"
 
 ## Syntax {#modeling-cheatsheet}
 
-Snapshot: **step0127**
+Snapshot: **step0128**
 
-Qualified source: `2d59404dd9aadac72399598fad10d478fa90ac44`
+Qualified source: `7c2e2c1038d682aa040f573e929debeb3b964436`
 
 Qualification: **passed**
 
@@ -219,10 +219,14 @@ Qualification: **passed**
 | [Shape.align](../api/transformations/#transformations-align) | Method | `shape.align(target, child)` | Make two parallel datum planes coincide. |
 | [Shape.at](../api/transformations/#transformations-at) | Method | `shape.at(x=0, y=0, z=0, *, anchor=None)` | Place a shape at absolute XYZ coordinates. |
 | [Shape.attach](../api/transformations/#transformations-attach) | Method | `shape.attach(target, child)` | Mate two object-owned reference frames. |
-| [Shape.mirror](../api/transformations/#transformations-mirror) | Method | `shape.mirror(plane)` | Reflect a shape across a named plane. |
+| [ConstructionPlane.move](../api/transformations/#transformations-construction-plane-move) | Method | `construction_plane.move(x=0, y=0, z=0)` | Translate along the owner-local XYZ axes without rotating the plane. |
+| [ConstructionPlane.rotate](../api/transformations/#transformations-construction-plane-rotate) | Method | `construction_plane.rotate(x=0, y=0, z=0)` | Rotate about the plane's own origin using owner X, Y, Z axes in that order. |
+| [Shape.mirror](../api/transformations/#transformations-mirror) | Method | `shape.mirror(plane)` | Reflect a shape across a standard or transformed plane. |
 | [Shape.move](../api/transformations/#transformations-move) | Method | `shape.move(x=0, y=0, z=0)` | Move a shape by relative XYZ offsets. |
 | [Shape2D.move](../api/transformations/#transformations-move2d) | Method | `entity.move(x=0, y=0)` | Move a planar value or an entity inside its owning sketch. |
 | [Shape.on](../api/transformations/#transformations-on) | Method | `shape.on(target, *, x=0, y=0)` | Place the local bottom on a target datum. |
+| [Plane.move](../api/transformations/#transformations-plane-move) | Method | `plane.move(x=0, y=0, z=0)` | Translate along the owner-local XYZ axes without rotating the plane. |
+| [Plane.rotate](../api/transformations/#transformations-plane-rotate) | Method | `plane.rotate(x=0, y=0, z=0)` | Rotate about the plane's own origin using owner X, Y, Z axes in that order. |
 | [Shape.rotate](../api/transformations/#transformations-rotate) | Method | `shape.rotate(axis, angle) / shape.rotate(*, x=0, y=0, z=0)` | Rotate a body around its authored origin in degrees. |
 
 ## Body operations
@@ -285,6 +289,7 @@ Qualification: **passed**
 | [AnchorFrame](../api/geometry/anchorframe/#geometry-anchorframe) | `AnchorFrame(origin: XYZ, z: XYZ, x: XYZ)` |
 | [Axis](../api/geometry/axis/#geometry-axis) | `Axis.X` |
 | [AxisLine](../api/geometry/axisline/#geometry-axisline) | `AxisLine(direction: Axis | Vector, origin: tuple[Scalar, Scalar, Scalar])` |
+| [ConstructionPlane](../api/geometry/constructionplane/#geometry-constructionplane) | `ConstructionPlane(base: Plane, moves: tuple[tuple[PlaneArgument, PlaneArgument, PlaneArgument], ...], rotations: tuple[tuple[PlaneArgument, PlaneArgument, PlaneArgument], ...])` |
 | [Direction](../api/geometry/direction/#geometry-direction) | `Direction.POSITIVE` |
 | [Edges](../api/geometry/edges/#geometry-edges) | `Edges(kind: Literal['vertical', 'horizontal', 'all', 'parallel', 'faces', 'pair', 'points', 'vertices', 'profile', 'between', 'join_between', 'at_start', 'at_end', 'union', 'operation'], faces: tuple[Faces, ...], points: tuple[tuple[float, float, float], ...], direction: tuple[float, float, float] | None, names: tuple[str | VertexReference | SegmentReference, ...], sides: Literal['both', 'top', 'bottom'], members: tuple[Edges, ...], VERTICAL: Edges, HORIZONTAL: Edges, ALL: Edges)` |
 | [Faces](../api/geometry/faces/#geometry-faces) | `Faces.TOP` |
