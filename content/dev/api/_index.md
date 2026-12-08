@@ -48,9 +48,9 @@ Use dimensions, math, anchors, axes and other supporting values.
 
 ## Complete operation index {#modeling-api}
 
-Snapshot: **step0126**
+Snapshot: **step0127**
 
-Qualified source: `5bc1352c405a91d3201291c1756766a03074b805`
+Qualified source: `ae2c76e7bd8cf5f027098765e4ccc2a9daa7dd55`
 
 Qualification: **passed**
 

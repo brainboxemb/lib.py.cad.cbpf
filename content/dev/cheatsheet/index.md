@@ -4,9 +4,9 @@ title: "Cheatsheet"
 
 ## Syntax {#modeling-cheatsheet}
 
-Snapshot: **step0126**
+Snapshot: **step0127**
 
-Qualified source: `5bc1352c405a91d3201291c1756766a03074b805`
+Qualified source: `ae2c76e7bd8cf5f027098765e4ccc2a9daa7dd55`
 
 Qualification: **passed**
 
@@ -102,7 +102,7 @@ Qualification: **passed**
 | [Sketch.circular_pattern](../api/sketch/#sketch-circular-pattern) | Method | `sketch.circular_pattern(source, *, count, center=None, angle=360, alignment='start', reversed=False)` | Create an associative circular sketch pattern. |
 | [SketchPattern.exclude](../api/sketch/#sketch-exclude) | Method | `grid.exclude(indices)` | Select the complement of initial grid positions. |
 | [Sketch.line](../api/sketch/#sketch-line) | Method | `sketch.line(*, start, end)` | Create a finished straight open sketch line. |
-| [Sketch.linear_pattern](../api/sketch/#sketch-linear-pattern) | Method | `sketch.linear_pattern(source, *, count, spacing, direction=Axis.X, alignment='start', reversed=False)` | Create an associative row of sketch geometry. |
+| [Sketch.linear_pattern](../api/sketch/#sketch-linear-pattern) | Method | `sketch.linear_pattern(source, *, count, spacing, direction=Axis.X, alignment='start', reversed=False, auto_suppress=False)` | Create an associative row of sketch geometry. |
 | [Sketch.mirror](../api/sketch/#sketch-mirror) | Method | `sketch.mirror(source, axis)` | Mirror sketch curves with native symmetry constraints. |
 | [Sketch.rectangular_pattern](../api/sketch/#sketch-rectangular-pattern) | Method | `sketch.rectangular_pattern(source, *, count, spacing, alignment='start', reversed=False, suppress=None)` | Create an associative rectangular sketch pattern. |
 | [SketchPattern.select](../api/sketch/#sketch-select) | Method | `grid.select(indices)` | Select initial grid positions. |
