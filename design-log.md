@@ -1,7 +1,20 @@
-# Step0130 — Feature-owned component placement feasibility
+# Step0129 — Assembly configuration examples
 
-Change 0328 / #700. Investigate independent activation of two placements of one shared plate definition in saved assembly configurations. The native component Pattern feature owns generated copies, not the original occurrence. Direct copies and captured moves are not suppressible creation features. SolidCraft 0.57.0 provides no identified native route to remove the original independently without removing the shared geometry or introducing an invalid extra seed.
+Change 0325 / #693. Restore the production SCPF configuration-position
+example at 538faa7e999b5b40c111d1a7c105bbceb15c7ce5, retaining the screen
+and plate dimensions and three original native placement states. Add Rear
+to cover the maintainer's use case. Existing Assembly, Component,
+Parameter, at and configure APIs are unchanged. The same saved document
+switches physical placement without rebuilding Python.
 
-Native Front/Both characterization (TEST-CONFIG-SC-PATTERN-PLACEMENT) passed focused runs 48141282916 and 48142540413. One definition and stable occurrence identities survive saved activation/reopen; independent physical body count, bounds, volume, mass, BOM and STEP round-trip agree. Rear and None remain unsupported/unproved by the investigated route. Track the missing native capability separately in #705. No public API change, new runtime, workaround, or claim of four-row capability.
+The pinned SolidCraft 0.57.0 configuration schema has no independent
+occurrence suppression column or occurrence suppressed state; linked
+occurrences share definition geometry. No synthetic feature, visibility
+workaround, duplicated definition or new API is introduced. Physical
+optional component configurations remain tracked by #693.
 
-I006 integrated at 6d34f389 with successful permanent run 48142446633. Full S130 candidate and permanent acceptance/archive are pending. S131 specification and verification audit is separate (#702).
+Focused 48130449688 passed 1656 unit, 160 integration, 90 selected native
+and eight owner modules. The documented example passed all four positions
+and return to Front in the saved design. Full current candidate,
+permanent qualification and immutable archive remain required. No runtime
+upgrade or sheet manufacturing scope.
