@@ -7,6 +7,7 @@ import subprocess
 import time
 from pathlib import Path
 
+from forge_dev_tools.evidence import adopted_qualification
 from forge_dev_tools.pages.evidence_fetch import prefetch_evidence_text
 from forge_dev_tools.pages.git_source import GitSource
 
@@ -193,12 +194,21 @@ def _current_sources(reader: GitSource, repo: Path, lanes: tuple[str, ...]) -> s
             )
             if status != "passed":
                 continue
-            sha = manifest.get("source_sha")
-            if isinstance(sha, str) and _SHA.fullmatch(sha):
-                required.add(sha)
             root = path.removesuffix("/manifest.json")
             step = root.split("/")[-1]
             prefetch_evidence_text(repo, evidence, root)
+            sha = manifest.get("source_sha")
+            if root.startswith("current/") and f"{root}/adoption.json" in reader.files(
+                evidence
+            ):
+                identity = adopted_qualification(
+                    manifest,
+                    json.loads(reader.read(evidence, f"{root}/tests/verification.json")),
+                    json.loads(reader.read(evidence, f"{root}/adoption.json")),
+                )
+                sha = identity["source_sha"]
+            if isinstance(sha, str) and _SHA.fullmatch(sha):
+                required.add(sha)
             files = set(reader.files(source))
             active = reader.active_step(source)
             if active is None:

@@ -846,7 +846,9 @@ def test_permanent_reuse_runs_only_setup_and_retains_original_bytes(
             assert path.read_bytes() == other.read_bytes()
 
 
-@pytest.mark.parametrize("defect", ["kernel", "runtime", "milestone", "tamper", "rerun"])
+@pytest.mark.parametrize(
+    "defect", ["kernel", "runtime", "milestone", "tamper", "rerun"]
+)
 def test_permanent_reuse_falls_back_to_real_qualification(
     permanent_candidate, monkeypatch, defect
 ):

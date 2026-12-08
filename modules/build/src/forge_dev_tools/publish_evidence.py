@@ -213,7 +213,9 @@ def _evidence_steps(
             or os.environ.get("GITHUB_REF_NAME") != "dev"
             or os.environ.get("GITHUB_SHA") != source
         ):
-            raise ValueError("Adoption is restricted to ordinary current DEV publication")
+            raise ValueError(
+                "Adoption is restricted to ordinary current DEV publication"
+            )
         path = adoption_paths[0]
         record = json.loads(path.read_text(encoding="utf-8"))
         manifest = json.loads((path.parent / "manifest.json").read_text())

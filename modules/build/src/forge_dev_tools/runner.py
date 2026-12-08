@@ -628,7 +628,13 @@ def _reuse_permanent(
             output = workspace / "setup"
             output.mkdir()
             checks = _checks(
-                root, step, output, layers, dev, clean, selection.strategy,
+                root,
+                step,
+                output,
+                layers,
+                dev,
+                clean,
+                selection.strategy,
                 workspace / "runtime-cache",
             )
             setup = [
@@ -688,21 +694,29 @@ def _reuse_permanent(
             shutil.copyfile(retained / "summary.json", build / "summary.json")
             _write_json(build / name / "adoption.json", receipt)
         summary = json.loads((build / "summary.json").read_text(encoding="utf-8"))
-        print(f"Adopted qualification for {source} from execution {binding['source_sha']}.")
-        _job_summary(
-            summary, reuse={**receipt, "run_id": binding["run_id"]}
+        print(
+            f"Adopted qualification for {source} from execution {binding['source_sha']}."
         )
+        _job_summary(summary, reuse={**receipt, "run_id": binding["run_id"]})
         return True
     except (
-        OSError, KeyError, TypeError, ValueError, RuntimeError,
-        ET.ParseError, zipfile.BadZipFile, subprocess.SubprocessError,
+        OSError,
+        KeyError,
+        TypeError,
+        ValueError,
+        RuntimeError,
+        ET.ParseError,
+        zipfile.BadZipFile,
+        subprocess.SubprocessError,
     ) as error:
         for path in reversed(copied):
             if path.is_dir():
                 shutil.rmtree(path)
             else:
                 path.unlink(missing_ok=True)
-        print(f"Permanent qualification reuse declined: {type(error).__name__}: {error}")
+        print(
+            f"Permanent qualification reuse declined: {type(error).__name__}: {error}"
+        )
         return False
 
 
