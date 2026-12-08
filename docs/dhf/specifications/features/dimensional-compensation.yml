@@ -27,3 +27,11 @@ specifications:
       reuse; different compensation requires independent geometry. Do not
       inherit implicitly into children or add native parameters. Preserve
       existing material and appearance precedence and ordinary class fields.
+  - id: SPEC-COMPENSATION-APPLICATION
+    title: Explicit application to mating dimensions
+    refines: [REQ-001, REQ-002]
+    statement: >
+      Authors can use the scalar API in ordinary models to allocate a
+      single functional clearance and separate process corrections, including
+      converting a normal gap to an axis-specific correction for straight
+      mating flanks. No automatic geometric offset or joiner primitive.

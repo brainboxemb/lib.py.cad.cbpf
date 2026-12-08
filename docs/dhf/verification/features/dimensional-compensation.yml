@@ -65,3 +65,21 @@ verifications:
       - Compensated widths are 9.8, 19.8 and 9.8 mm for nominal 10, 20 and 10 mm.
       - Unselected dimensions remain 6 and 4 mm; density is 1.27 g/cm3; color is #404040.
       - Exactly one original editable parameter remains and restored geometry survives reopen.
+  - id: VER-COMPENSATION-PIN-SOCKET
+    title: Explicit mating clearance budget
+    verifies: [SPEC-COMPENSATION-APPLICATION, BKS-SC-COMPENSATION]
+    owner: integration.forge
+    method: Execute the pen and socket example, inspect the native cylindrical wall and volumes, then edit and restore nominal after reopen.
+    criteria:
+      - At 10 mm nominal pin and bore are 9.9 and 10.5 mm; at 12 mm they are 11.9 and 12.5 mm.
+      - Radial gap is 0.30 mm, of which 0.15 mm is functional and the rest process correction.
+      - Unselected outer dimensions and one editable nominal remain.
+  - id: VER-COMPENSATION-DOVETAIL
+    title: Straight-flank normal clearance
+    verifies: [SPEC-COMPENSATION-APPLICATION, BKS-SC-COMPENSATION]
+    owner: integration.forge
+    method: Inspect actual native flank planes, body bounds and analytic volumes before and after saved clearance edits.
+    criteria:
+      - Both mating flank planes have slope 0.5 and perpendicular gap 0.2, 0, 0.4 and 0.2 mm through native edits.
+      - Rail is unchanged, outer socket dimensions and groove depth stay fixed.
+      - Both closed bodies agree with independent analytic volumes.

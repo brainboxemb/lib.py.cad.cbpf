@@ -603,6 +603,13 @@ A completed component cannot be retroactively compensated. Select a new
 factory variant instead. Examples demonstrate the API, not a joiner
 library or a measured physical calibration.
 
+The complete examples [pin/socket](examples/compensated_pin_socket/model.py)
+and [dovetail](examples/compensated_dovetail/model.py) illustrate ordinary
+model-authored geometry. The first budgets a 0.15 mm functional radial gap
+plus 0.05 mm external and 0.10 mm internal process corrections. The
+second converts the desired normal flank gap to the horizontal correction
+using a slope factor; it does not offset unrelated surfaces.
+
 ## Check the selected revision
 
 - `snapshot/step0083` and later contain the installable library at their root.
