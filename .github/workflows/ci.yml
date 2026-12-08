@@ -106,7 +106,7 @@ jobs:
         if: steps.changes.outputs.software == 'true'
         with:
           reuse-candidate: ${{ steps.reuse.outputs.candidate || '' }}
-          mode: ${{ github.event_name == 'pull_request' && github.event.pull_request.draft && 'auto-focus' || inputs.mode || 'active-step' }}
+          mode: ${{ github.event_name == 'pull_request' && github.event.pull_request.draft && 'auto-focus' || inputs.mode == 'focused' && 'focused' || 'active-step' }}
           step: ${{ inputs.step || '' }}
           layer: ${{ inputs.layer || 'all' }}
           run_strategy: ${{ inputs.run_strategy || 'default' }}
@@ -138,7 +138,7 @@ jobs:
       - uses: ./.github/actions/qualify
         if: steps.changes.outputs.software == 'true'
         with:
-          mode: ${{ inputs.mode || 'active-step' }}
+          mode: active-step
           step: ${{ inputs.step || '' }}
           layer: ${{ inputs.layer || 'all' }}
           run_strategy: ${{ inputs.run_strategy || 'default' }}
