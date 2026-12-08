@@ -1,5 +1,7 @@
 schema: 1
-branch: issue/700-step0130-component-placement
+branch: issue/709-infra0008-ray-batch
 steps: [step0130]
 layers: [static, unit, docs, integration, backend]
-run_strategy: continue-on-error
+run_strategy: fail-fast
+model_collections: [composite-reference]
+risk_reason: "I008 changes only the composite-reference test observation transaction; full Ready qualification remains mandatory."
