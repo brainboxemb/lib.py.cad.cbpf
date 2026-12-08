@@ -6,7 +6,7 @@ title: "Cheatsheet"
 
 Snapshot: **step0125**
 
-Qualified source: `543063d153e0f0b36a35adb1716dffb1efd66c16`
+Qualified source: `f7f2d739d4bb577f25cc567fbd00260f57a65513`
 
 Qualification: **passed**
 
