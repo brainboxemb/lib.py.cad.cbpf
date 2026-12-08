@@ -2,15 +2,25 @@
 
 A lightweight, kernel-less Python library for parametric CAD. Author PythonSCAD-style models with a backend-independent modeling API and execute them through external CAD backends. SolidCraft is the qualified backend; MitCAD is experimental. This project remains independent of production Forge (`scpf`).
 
-## Stable baseline
+## Choose a qualified version
 
-S107 is the first CBPF stable source baseline, promoted from the qualified development snapshot. The library uses the `cbpf` distribution, import and CLI. Drawing support is not part of this baseline. See [#526](https://github.com/brainboxemb/lib.py.cad.cbpf/issues/526) for qualification and release status. A published package release is a separate action.
+The library uses the `cbpf` distribution, import and CLI. The stable
+source lane is `main`; development uses `dev`. Each accepted step has
+an immutable snapshot tag and matching qualification evidence.
+Read [main's current step](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/main/step.txt)
+for the stable milestone, and [dev's current step](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/dev/step.txt)
+for development. Do not infer the available features from a different
+revision. A published package release is a separate action.
 
-Install the qualified S107 source (Python 3.12 or later):
+Install a qualified source revision (Python 3.12 or later). For example,
+the promoted S121 baseline has an immutable tag:
 
 ```sh
-python -m pip install 'git+https://github.com/brainboxemb/lib.py.cad.cbpf.git@snapshot/step0107'
+python -m pip install 'git+https://github.com/brainboxemb/lib.py.cad.cbpf.git@snapshot/step0121'
 ```
+
+Select the exact snapshot required by your project; the example is not
+a claim that S121 is always the latest version.
 
 ```python
 from cbpf import Box, Anchor
