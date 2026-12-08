@@ -232,9 +232,7 @@ def _visibility_circle(backend, query, z, diameter):
             "frame": "component",
         },
     )
-    query(
-        backend, "sketch.circle.center", {"center": [0, 0], "diameter": diameter}
-    )
+    query(backend, "sketch.circle.center", {"center": [0, 0], "diameter": diameter})
     assert query(backend, "sketch.finish", {})["profiles"] == 1
     return result["sketch"]
 
