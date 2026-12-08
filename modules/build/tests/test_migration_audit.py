@@ -256,7 +256,13 @@ def receipt(pair, tmp_path):
     root.mkdir()
     output = root / "step0089"
     after.rename(output)
-    model = {"requested": [], "effective": [], "feedback_only": False}
+    model = {
+        "requested": [],
+        "effective": [],
+        "feedback_only": False,
+        "escalation": "",
+        "reason": "Full primary inventory",
+    }
     selection = _read(output, "tests/model-selection.json")
     _write(
         output,
@@ -285,7 +291,17 @@ def receipt(pair, tmp_path):
         source_feedback=False,
         aggregate_tooling=True,
         model_collections=model,
-        checks={name: {"status": "passed"} for name in CHECKS},
+        layer_status=dict.fromkeys(LAYERS, "passed"),
+        checks={
+            name: {"status": "passed", "duration_seconds": 1.0, "reason": ""}
+            for name in CHECKS
+        },
+        native_batch={
+            "mode": "batch",
+            "observed_cli_launches": 1,
+            "batch_container_starts": 1,
+            "duration_seconds": 1.0,
+        },
         check_plan={name: {"layer": layer} for name, layer in CHECKS.items()},
         artifacts=sorted(
             p.relative_to(output).as_posix()
@@ -301,6 +317,9 @@ def receipt(pair, tmp_path):
             "source_sha": OTHER,
             "mode": "qualification",
             "scope": "active-step",
+            "run_strategy": "continue-on-error",
+            "strategy_source": "ci.yml",
+            "duration_seconds": 12.0,
             "result": "passed",
             "steps": [manifest],
         },
@@ -494,7 +513,13 @@ def test_ready_reuses_original_bytes_without_running_tests(
         pytest.fail("A validated receipt must not execute the normal qualification")
 
     monkeypatch.setattr(runner, "run_step", unexpected)
+    summary_path = source / "build" / "report.md"
+    monkeypatch.setenv("GITHUB_STEP_SUMMARY", str(summary_path))
     assert runner.run(source, selection, OTHER, "candidate")
+    report = summary_path.read_text(encoding="utf-8")
+    assert "Reused exact qualification from run 100." in report
+    assert "Original execution duration: 12.0 seconds" in report
+    assert "| backend | backend | passed | 1.0 |" in report
     assert executions == ["install"]
     build = source / "build"
     receipt = _read(build, "qualification-reuse.json")
