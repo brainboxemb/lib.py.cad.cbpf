@@ -85,3 +85,24 @@ labels in traces, or relaxing the current reader's SHA checks is invalid.
 Until all applicable checkpoints are satisfied, full permanent qualification
 remains the only production acceptance path. Do not claim I004 complete
 from a read-only proof or a green helper test.
+
+## First implementation checkpoints
+
+PR #686: 22 new environment cases (one positive, 21 negative); first
+independent build run 48089816295 passed 248/2 skips but cheap lint/format
+rejected formatting in the new code. Corrected exact formatter output;
+run 48090149950 then passed source feedback (30.6 s, 1645 unit) and build
+248 passed/2 skipped. The S127 post-acceptance report advanced DEV to
+fc198697 without changing I004's paths.
+
+Read-only reader inventory identifies exact source-bound checks in
+publish_evidence, published_evidence, developer_context, Pages generator
+and prepare_checkout, Extended workflow, and archive/history. Initial
+adoption is ordinary current evidence only, so historical acceptance
+readers remain unchanged. Do not copy metadata with rewritten source_sha.
+The candidate trusted merge binding now requires the latest actual
+successful primary run after the latest Ready transition (strict timestamp
+ordering handles the I002 registration interval), same-repository issue
+head, exact run/job/attempt and service artifact identity, no chained reuse,
+and exact synthetic parent/tree identity. This is a preparatory helper;
+no merge-policy call or permanent reuse has been enabled.

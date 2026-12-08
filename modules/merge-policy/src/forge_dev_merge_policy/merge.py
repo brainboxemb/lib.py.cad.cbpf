@@ -14,6 +14,7 @@ import subprocess
 import sys
 import tempfile
 import time
+from datetime import datetime
 from pathlib import Path
 from urllib.parse import urlencode
 
@@ -159,6 +160,68 @@ def require_primary_job(jobs, run):
             "Required qualify-read-only is not successful for the latest attempt: "
             f"{job.get('status')}/{job.get('conclusion')}."
         )
+
+
+def adoption_binding(repo, pr, runs, jobs, artifacts, tested_commit, ready_at):
+    """Describe a fresh Ready execution before an ordinary DEV squash.
+
+    Inputs must come from the trusted owner policy's service reads: the
+    live PR, latest CI workflow runs/jobs/artifacts, synthetic Git commit
+    and last readiness transition. This is eligibility metadata, not
+    authorization to reuse bytes or publish an accepted revision.
+    """
+    require_same_repo(repo, pr)
+    if (
+        pr.get("state") != "open" or pr.get("draft") is not False
+        or pr["base"]["ref"] != "dev"
+        or not pr["head"]["ref"].startswith("issue/")
+    ):
+        raise Refused("Not an ordinary same-repository Ready DEV integration.")
+    run = primary_run(runs, pr)
+    require_primary_job(jobs, run)
+    if (
+        run.get("status") != "completed" or run.get("conclusion") != "success"
+        or run.get("path") != ".github/workflows/ci.yml"
+        or (run.get("repository") or {}).get("full_name") != repo
+        or (run.get("head_repository") or {}).get("full_name") != repo
+        or run.get("head_branch") != pr["head"]["ref"]
+        or any(item.get("name") == "qualification-reuse" for item in artifacts)
+    ):
+        raise Refused("Fresh complete Ready execution not established.")
+    # GitHub run metadata does not include the pull_request action. Require
+    # a run strictly after the last ready transition, never a draft check
+    # in the registration interval or an ambiguous equal-second timestamp.
+    try:
+        ready = datetime.fromisoformat(ready_at.replace("Z", "+00:00"))
+        created = datetime.fromisoformat(run["created_at"].replace("Z", "+00:00"))
+        if ready.utcoffset() is None or created.utcoffset() is None or created <= ready:
+            raise ValueError("Not after readiness")
+    except (AttributeError, KeyError, TypeError, ValueError) as error:
+        raise Refused("Run is not proven after the latest Ready transition.") from error
+    source = exact_sha(pr["merge_commit_sha"])
+    base = exact_sha(pr["base"]["sha"])
+    head = exact_sha(pr["head"]["sha"])
+    tree = exact_sha(tested_commit["tree"]["sha"])
+    if (
+        tested_commit.get("sha") != source
+        or [parent["sha"] for parent in tested_commit["parents"]] != [base, head]
+    ):
+        raise Refused("Tested source or ordered parents differ.")
+    artifact = qualification_artifact(artifacts, run)
+    job = next(item for item in jobs if item["name"] == "qualify-read-only")
+    if any(type(value) is not int or value < 1 for value in (
+        pr.get("number"), run.get("id"), run.get("workflow_id"), job.get("id"),
+    )):
+        raise Refused("Incomplete Ready service identity.")
+    return {
+        "schema": 1, "repository": repo, "pr": pr["number"],
+        "head_ref": pr["head"]["ref"], "base_ref": "dev",
+        "head_sha": head, "base_sha": base, "source_sha": source, "tree": tree,
+        "ready_at": ready_at, "run_id": run["id"], "run_attempt": run["run_attempt"],
+        "workflow_id": run["workflow_id"], "job_id": job["id"],
+        "artifact_id": artifact["id"], "digest": artifact["digest"],
+        "size_in_bytes": artifact["size_in_bytes"],
+    }
 
 
 def merge(repo, number, command):

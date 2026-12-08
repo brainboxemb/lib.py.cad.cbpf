@@ -268,6 +268,108 @@ class QualificationTests(unittest.TestCase):
                 policy.qualify(REPO, pr_fixture())
 
 
+class AdoptionBindingTests(unittest.TestCase):
+    def fixture(self):
+        pr = pr_fixture()
+        pr["head"]["ref"] = "issue/685"
+        run = dict(run_fixture(), workflow_id=99, status="completed",
+                   conclusion="success", path=".github/workflows/ci.yml",
+                   created_at="2026-12-08T14:33:16Z", head_branch="issue/685",
+                   repository={"id": 123, "full_name": REPO},
+                   head_repository={"id": 123, "full_name": REPO},
+                   pull_requests=[{"number": 7, "head": deepcopy(pr["head"]),
+                                   "base": deepcopy(pr["base"])}])
+        jobs = [job_fixture(id=200)]
+        artifacts = [{
+            "id": 500, "name": "step-evidence", "expired": False,
+            "size_in_bytes": 100, "digest": "sha256:" + "f" * 64,
+            "workflow_run": {
+                "id": 100, "repository_id": 123, "head_repository_id": 123,
+                "head_branch": "issue/685", "head_sha": HEAD,
+            },
+        }]
+        commit = {"sha": TEST_MERGE, "tree": {"sha": TREE},
+                  "parents": [{"sha": BASE}, {"sha": HEAD}]}
+        return pr, [run], jobs, artifacts, commit, "2026-12-08T14:33:11Z"
+
+    def test_exact_fresh_ready_binding(self):
+        args = self.fixture()
+        before = deepcopy(args)
+        result = policy.adoption_binding(REPO, *args)
+        self.assertEqual(args, before)
+        self.assertEqual(result["source_sha"], TEST_MERGE)
+        self.assertEqual(result["tree"], TREE)
+        self.assertEqual(result["base_sha"], BASE)
+        self.assertEqual(result["head_sha"], HEAD)
+        self.assertEqual(result["run_id"], 100)
+        self.assertEqual(result["job_id"], 200)
+        self.assertEqual(result["artifact_id"], 500)
+        self.assertEqual(result["run_attempt"], 1)
+
+    def test_non_equivalent_binding_is_refused(self):
+        for defect in (
+            "draft", "fork", "main", "nonissue", "stale_head", "stale_base",
+            "wrong_workflow", "wrong_repository", "wrong_branch", "failed",
+            "in_progress", "old_ready", "same_second", "invalid_time",
+            "rerun", "reuse", "wrong_job", "duplicate_job", "missing_job_id",
+            "missing_artifact", "expired", "wrong_artifact_source", "wrong_commit",
+            "wrong_parents",
+        ):
+            with self.subTest(defect=defect):
+                pr, runs, jobs, artifacts, commit, ready = self.fixture()
+                run = runs[0]
+                if defect == "draft":
+                    pr["draft"] = True
+                elif defect == "fork":
+                    pr["head"]["repo"]["full_name"] = "other/forge"
+                elif defect == "main":
+                    pr["base"]["ref"] = "main"
+                elif defect == "nonissue":
+                    pr["head"]["ref"] = "dev"
+                elif defect == "stale_head":
+                    run["pull_requests"][0]["head"]["sha"] = TREE
+                elif defect == "stale_base":
+                    run["pull_requests"][0]["base"]["sha"] = TREE
+                elif defect == "wrong_workflow":
+                    run["path"] = ".github/workflows/other.yml"
+                elif defect == "wrong_repository":
+                    run["repository"]["full_name"] = "other/forge"
+                elif defect == "wrong_branch":
+                    run["head_branch"] = "issue/old"
+                elif defect == "failed":
+                    run["conclusion"] = "failure"
+                elif defect == "in_progress":
+                    run["status"] = "in_progress"
+                elif defect == "old_ready":
+                    ready = "2026-12-08T14:33:17Z"
+                elif defect == "same_second":
+                    ready = run["created_at"]
+                elif defect == "invalid_time":
+                    ready = "2026-12-08T14:33:11"
+                elif defect == "rerun":
+                    run["run_attempt"] = jobs[0]["run_attempt"] = 2
+                elif defect == "reuse":
+                    artifacts.append({"name": "qualification-reuse"})
+                elif defect == "wrong_job":
+                    jobs[0]["run_id"] = 101
+                elif defect == "duplicate_job":
+                    jobs.append(deepcopy(jobs[0]))
+                elif defect == "missing_job_id":
+                    del jobs[0]["id"]
+                elif defect == "missing_artifact":
+                    artifacts.clear()
+                elif defect == "expired":
+                    artifacts[0]["expired"] = True
+                elif defect == "wrong_artifact_source":
+                    artifacts[0]["workflow_run"]["head_sha"] = TREE
+                elif defect == "wrong_commit":
+                    commit["sha"] = TREE
+                else:
+                    commit["parents"].reverse()
+                with self.assertRaises(policy.Refused):
+                    policy.adoption_binding(REPO, pr, runs, jobs, artifacts, commit, ready)
+
+
 class MergeTests(unittest.TestCase):
     def test_branch_roles(self):
         for base in ("main", "dev", "exp"):
