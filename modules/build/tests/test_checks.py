@@ -113,23 +113,106 @@ def test_independent_read_only_check_can_overlap(tmp_path, monkeypatch):
     assert result["dependent"].status == "blocked"
 
 
-def test_fail_fast_never_overlaps(tmp_path, monkeypatch):
-    runner = CheckRunner("fail-fast", tmp_path, dict(os.environ))
+@pytest.mark.parametrize("strategy", ["fail-fast", "continue-on-error"])
+def test_background_failure_controls_future_dispatch(tmp_path, monkeypatch, strategy):
+    runner = CheckRunner(strategy, tmp_path, dict(os.environ))
+    background_started = Event()
+    foreground_started = Event()
     calls = []
 
     def execute(check):
         calls.append(check.name)
+        if check.name == "background":
+            background_started.set()
+            assert foreground_started.wait(5)
+            return CheckResult("failed")
+        if check.name == "foreground":
+            assert background_started.wait(5)
+            foreground_started.set()
+        return CheckResult("passed")
+
+    monkeypatch.setattr(runner, "_execute", execute)
+    result = runner.run(
+        [
+            Check("background", "static", (), overlap=True),
+            Check("foreground", "unit", ()),
+            Check("dependent", "setup", (), ("background",)),
+            Check("independent", "docs", (), overlap=True),
+        ]
+    )
+    assert result["background"].status == "failed"
+    assert result["foreground"].status == "passed"
+    if strategy == "fail-fast":
+        assert set(calls) == {"background", "foreground"}
+        assert result["dependent"].status == "not_run"
+        assert result["independent"].status == "not_run"
+    else:
+        assert result["dependent"].status == "blocked"
+        assert result["independent"].status == "passed"
+
+
+@pytest.mark.parametrize("strategy", ["fail-fast", "continue-on-error"])
+def test_background_slot_does_not_queue_after_failure(tmp_path, monkeypatch, strategy):
+    runner = CheckRunner(strategy, tmp_path, dict(os.environ))
+    calls = []
+
+    def execute(check):
+        calls.append(check.name)
+        return CheckResult("failed" if check.name == "first" else "passed")
+
+    monkeypatch.setattr(runner, "_execute", execute)
+    result = runner.run(
+        [
+            Check("first", "static", (), overlap=True),
+            Check("second", "static", (), overlap=True),
+        ]
+    )
+    assert result["first"].status == "failed"
+    if strategy == "fail-fast":
+        assert calls == ["first"]
+        assert result["second"].status == "not_run"
+    else:
+        assert calls == ["first", "second"]
+        assert result["second"].status == "passed"
+
+
+def test_foreground_failure_retains_in_flight_background_result(tmp_path, monkeypatch):
+    runner = CheckRunner("fail-fast", tmp_path, dict(os.environ))
+    started = Event()
+    release = Event()
+
+    def execute(check):
+        if check.name == "background":
+            started.set()
+            assert release.wait(5)
+            return CheckResult("passed")
+        assert check.name == "foreground"
+        assert started.wait(5)
+        release.set()
         return CheckResult("failed")
 
     monkeypatch.setattr(runner, "_execute", execute)
     result = runner.run(
         [
-            Check("architecture", "static", (), overlap=True),
-            Check("backend", "backend", ()),
+            Check("background", "static", (), overlap=True),
+            Check("foreground", "unit", ()),
+            Check("later", "backend", (), ("background",)),
         ]
     )
-    assert calls == ["architecture"]
-    assert result["backend"].status == "not_run"
+    assert result["background"].status == "passed"
+    assert result["foreground"].status == "failed"
+    assert result["later"].status == "not_run"
+
+
+def test_pre_stopped_graph_dispatches_nothing(tmp_path, monkeypatch):
+    runner = CheckRunner("fail-fast", tmp_path, dict(os.environ))
+
+    def execute(check):
+        pytest.fail(f"Unexpected dispatch: {check.name}")
+
+    monkeypatch.setattr(runner, "_execute", execute)
+    result = runner.run([Check("background", "static", (), overlap=True)], stopped=True)
+    assert result["background"].status == "not_run"
 
 
 def test_invalid_graph_does_not_launch_background_check(tmp_path, monkeypatch):
@@ -316,18 +399,14 @@ def test_clean_setup_order_preserves_independent_install_and_runtime_gate(
     assert {"integration", "api_examples", "unit", "types"} <= set(
         by_name["runtime_health"].needs
     )
-    if strategy == "continue-on-error":
-        assert by_name["clean_env"].overlap and by_name["clean_install"].overlap
-        assert names.index("clean_env") < names.index("dev_install")
-        assert names.index("dev_install") < names.index("clean_install")
-        assert names.index("clean_install") < names.index("types")
-    else:
-        assert not by_name["clean_env"].overlap
-        assert not by_name["clean_install"].overlap
-        assert names.index("unit") < names.index("clean_env")
+    assert by_name["clean_env"].overlap and by_name["clean_install"].overlap
+    assert names.index("clean_env") < names.index("dev_install")
+    assert names.index("dev_install") < names.index("clean_install")
+    assert names.index("clean_install") < names.index("types")
 
 
-def test_clean_preparation_overlaps_only_independent_work(tmp_path, monkeypatch):
+@pytest.mark.parametrize("strategy", ["fail-fast", "continue-on-error"])
+def test_clean_preparation_overlaps_only_independent_work(tmp_path, monkeypatch, strategy):
     checks = _checks(
         tmp_path,
         tmp_path / "step0080",
@@ -335,10 +414,10 @@ def test_clean_preparation_overlaps_only_independent_work(tmp_path, monkeypatch)
         ["static", "integration", "backend"],
         tmp_path / "dev",
         tmp_path / "clean",
-        "continue-on-error",
+        strategy,
         tmp_path / "runtime",
     )
-    runner = CheckRunner("continue-on-error", tmp_path, dict(os.environ))
+    runner = CheckRunner(strategy, tmp_path, dict(os.environ))
     clean_started = Event()
     dev_installed = Event()
     clean_install_started = Event()
@@ -479,8 +558,7 @@ def test_modern_tooling_overlap_preserves_native_failure_barrier(
         tmp_path / "runtime",
     )
     by_name = {check.name: check for check in checks}
-    overlap = strategy == "continue-on-error"
-    assert by_name["tooling_tests"].overlap is overlap
+    assert by_name["tooling_tests"].overlap
     assert "tooling_tests" in by_name["runtime_health"].needs
     runner = CheckRunner(strategy, tmp_path, dict(os.environ))
     tooling_started = Event()
@@ -489,8 +567,7 @@ def test_modern_tooling_overlap_preserves_native_failure_barrier(
     def execute(check):
         if check.name == "tooling_tests":
             tooling_started.set()
-            if overlap:
-                assert unit_started.wait(5)
+            assert unit_started.wait(5)
             return CheckResult("failed")
         if check.name == "unit":
             assert tooling_started.wait(5)
@@ -501,7 +578,7 @@ def test_modern_tooling_overlap_preserves_native_failure_barrier(
     monkeypatch.setattr(runner, "_execute", execute)
     result = runner.run(checks)
     assert result["tooling_tests"].status == "failed"
-    assert result["unit"].status == ("passed" if overlap else "not_run")
-    blocked = "blocked" if overlap else "not_run"
+    assert result["unit"].status == "passed"
+    blocked = "blocked" if strategy == "continue-on-error" else "not_run"
     assert result["runtime_health"].status == blocked
     assert result["backend"].status == blocked

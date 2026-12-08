@@ -594,7 +594,7 @@ def _checks(
                     ("api_preflight",),
                 )
             )
-    overlap_clean = "integration" in layers and strategy == "continue-on-error"
+    overlap_clean = "integration" in layers
     clean_env = Check(
         "clean_env", "setup", (host, "-m", "venv", str(clean)), overlap=overlap_clean
     )
@@ -688,11 +688,7 @@ def _checks(
                     ),
                     # Use the existing background worker for independent source
                     # tests; runtime_health still requires tooling success.
-                    overlap=(
-                        strategy == "continue-on-error"
-                        and step == root
-                        and (root / "modules/build").is_dir()
-                    ),
+                    overlap=(step == root and (root / "modules/build").is_dir()),
                 )
             )
         checks.extend(_api_checks(root, step, tests, stop))
@@ -746,8 +742,6 @@ def _checks(
             )
         )
     if "integration" in layers:
-        if not overlap_clean:
-            checks.extend([clean_env, clean_install])
         checks.append(
             Check(
                 "integration",
@@ -1093,7 +1087,6 @@ def _job_summary(
                 execution = (
                     "Overlap eligible"
                     if spec.get("overlap")
-                    and summary["run_strategy"] == "continue-on-error"
                     else "Foreground"
                 )
                 lines.append(
