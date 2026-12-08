@@ -3,54 +3,55 @@
   "name": "faces",
   "form": "method",
   "receiver": "DrawingDimension",
+  "summary": "Dimension the separation between two parallel planar faces.",
   "parameters": [
     {
       "name": "view",
       "type": "str",
-      "description": "Drawing view."
+      "description": "Standard drawing view: front, top, right or iso."
     },
     {
       "name": "a",
       "type": "XYZ",
-      "description": "First model-space pick."
+      "description": "Model-space XYZ point on the first planar face."
     },
     {
       "name": "b",
       "type": "XYZ",
-      "description": "Second model-space pick."
+      "description": "Model-space XYZ point on the second parallel planar face."
     },
     {
       "name": "direction",
       "type": "str",
-      "description": "Dimension orientation.",
+      "description": "Dimension orientation: aligned, horizontal or vertical.",
       "kind": "keyword-only",
       "default": "aligned"
     },
     {
       "name": "offset_mm",
       "type": "float",
-      "description": "Drawing offset mm.",
+      "description": "Signed distance of the dimension line from what it measures, in paper mm. Ignored when line_through_mm is supplied.",
       "kind": "keyword-only",
       "default": 10
     },
     {
       "name": "override_text",
       "type": "str | None",
-      "description": "Drawing override text.",
+      "description": "Optional displayed text instead of the measured number; the native measurement is still evaluated.",
       "kind": "keyword-only",
       "default": null
     },
     {
       "name": "decimals",
       "type": "int",
-      "description": "Drawing decimals.",
+      "description": "Number of decimal places, 0 to 6.",
       "kind": "keyword-only",
       "default": 2
     },
     {
       "name": "line_through_mm",
       "type": "XY | None",
-      "description": "Drawing line through mm.",
+      "description": "Paper XY coordinate in mm through which the dimension line or leader passes; takes precedence over offset_mm.",
       "kind": "keyword-only",
       "default": null
     }
@@ -58,6 +59,12 @@
   "returns": "DrawingDimension",
   "description": "Declare a native associative faces dimension from model-space picks.",
   "return_description": "The DrawingDimension value.",
+  "usage": [
+    {
+      "description": "Measure the width between the side faces of a centered 80 mm wide plate in the front view.",
+      "code": "from cbpf import DrawingDimension\n\nwidth = DrawingDimension.faces(\n    \"front\", (-40, 0, 0), (40, 0, 0),\n    direction=\"horizontal\",\n)\n"
+    }
+  ],
   "examples": [
     {
       "name": "Technical plate drawing",

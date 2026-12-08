@@ -10,6 +10,9 @@ from urllib.parse import quote
 from forge_dev_tools.archive import PARKED_STEPS
 from forge_dev_tools.modeling_render import (
     operation_anchor,
+    operation_kind,
+    operation_label,
+    operation_sections,
     render_cheatsheet,
     render_geometry,
     render_reference,
@@ -1186,6 +1189,12 @@ def _modeling_pages(
     else:
         reference = render_reference(data, geometry_path="geometry/")
     navigation = "\n".join(["## Categories", "", *links, ""])
+    if compact_reference:
+        reader_routes = {key: titles[key] for key in categories if "/" not in key}
+        reader_routes.update({slug: title for slug, (title, _) in overviews.items()})
+        if geometry:
+            reader_routes["geometry"] = "Geometry"
+        navigation = _api_task_navigation(reader_routes)
     _page(folder / "api/_index.md", "API Reference", navigation + "\n" + reference)
     legacy_features = []
     if compact_reference:
@@ -1213,9 +1222,18 @@ def _modeling_pages(
                     include_geometry=False,
                     section_heading=section_heading,
                     example_links=example_links,
+                    reader=compact_reference,
                 ),
             ]
         )
+        if compact_reference:
+            shared = {"primitives3d": "shape", "primitives2d": "shape2d"}.get(key)
+            if shared and shared in overviews:
+                title = overviews[shared][0]
+                body = (
+                    f"Create geometry here. For methods on existing objects, "
+                    f"see [{title} operations](../{shared}/).\n\n" + body
+                )
         if key == "primitives2d" and any(
             op["id"] == "primitives2d.move" for op in data["operations"]
         ):
@@ -1242,25 +1260,83 @@ def _modeling_pages(
     return walkthroughs
 
 
+def _api_task_navigation(routes: dict[str, str]) -> str:
+    """Group existing category routes by the reader's modeling task."""
+    groups = (
+        (
+            "Create geometry",
+            "Start with a constructor or factory, or draw a profile in a sketch.",
+            ("primitives", "primitives2d", "primitives3d", "sketch"),
+        ),
+        (
+            "Work with existing geometry",
+            "Use methods on a Shape or Shape2D to position, modify or repeat it. "
+            "Use operators to combine solid shapes.",
+            ("shape", "shape2d", "transformations", "features", "booleans", "body"),
+        ),
+        (
+            "Model specialized parts",
+            "Use material-specific modeling operations.",
+            ("sheet-metal", "plastic"),
+        ),
+        (
+            "Assemble and present",
+            "Keep component placement, native joints and presentation distinct.",
+            ("components",),
+        ),
+        (
+            "Define parameters and references",
+            "Use dimensions, math, anchors, axes and other supporting values.",
+            ("parameters", "cadmath", "geometry"),
+        ),
+    )
+    remaining = dict(routes)
+    lines = [
+        "Choose what you want to do. Method names include the receiver type, "
+        "such as Shape.on. A method is not another kind of primitive.",
+        "",
+        "## Categories",
+        "",
+    ]
+    for title, description, keys in groups:
+        links = [
+            f"- [{_cell(remaining.pop(key))}]({key}/)"
+            for key in keys
+            if key in remaining
+        ]
+        if links:
+            lines.extend([f"### {title}", "", description, "", *links, ""])
+    if remaining:
+        lines.extend(["### Other categories", ""])
+        lines.extend(f"- [{_cell(title)}]({key}/)" for key, title in remaining.items())
+        lines.append("")
+    return "\n".join(lines)
+
+
 def _compact_api_index(data: dict[str, Any], destinations: dict[str, str]) -> str:
     """Retain old root fragments as direct links, without duplicating details."""
     lines = [
         render_reference(
             {**data, "operations": []},
             include_geometry=False,
-            section_heading="Operations {#modeling-api}",
+            section_heading="Complete operation index {#modeling-api}",
         ),
+        "",
+        "Use this index for exact operations. Constructors and functions are "
+        "standalone calls; methods and properties belong to their receiver.",
         "",
     ]
     current = None
-    for op in data["operations"]:
-        category = " / ".join(item["title"] for item in op["categories"])
+    for category, op in operation_sections(data["operations"], reader=True):
         if category != current:
             lines.extend(["", f"### {_cell(category)}", ""])
             current = category
         anchor = operation_anchor(op["id"])
         marker = f'{{{{< forge-anchor "{anchor}" "" >}}}}'
-        lines.append(f"- {marker} [{_cell(op['name'])}]({destinations[op['id']]})")
+        label = _cell(operation_label(op))
+        kind = operation_kind(op)
+        suffix = f" — {kind}" if kind else ""
+        lines.append(f"- {marker} [{label}]({destinations[op['id']]}){suffix}")
     if geometry := data.get("geometry_types"):
         lines.extend(["", "### Geometry", ""])
         for entry in geometry:

@@ -2,47 +2,54 @@
   "id": "components.drawing-revision",
   "name": "DrawingRevision",
   "form": "constructor",
+  "summary": "Describe a revision row for a drawing.",
   "parameters": [
     {
       "name": "revision",
       "type": "str | None",
-      "description": "Drawing revision.",
+      "description": "Revision identifier, for example A.",
       "default": null
     },
     {
       "name": "description",
       "type": "str | None",
-      "description": "Drawing description.",
+      "description": "Revision description.",
       "default": null
     },
     {
       "name": "designer",
       "type": "str | None",
-      "description": "Drawing designer.",
+      "description": "Designer name.",
       "default": null
     },
     {
       "name": "checker",
       "type": "str | None",
-      "description": "Drawing checker.",
+      "description": "Checker name.",
       "default": null
     },
     {
       "name": "date",
       "type": "str | None",
-      "description": "Drawing date.",
+      "description": "Revision date text.",
       "default": null
     },
     {
       "name": "hidden",
       "type": "bool",
-      "description": "Drawing hidden.",
+      "description": "Hide this revision row on the sheet when True.",
       "default": false
     }
   ],
   "returns": "DrawingRevision",
   "description": "Construct an immutable drawing revision presentation value.",
   "return_description": "The DrawingRevision value.",
+  "usage": [
+    {
+      "description": "Set revision A and hide the revision row on the sheet, as in the technical drawing example. Pass the value through Component.with_drawing(revision=...).",
+      "code": "from cbpf import DrawingRevision\n\nrevision = DrawingRevision(revision=\"A\", hidden=True)\n"
+    }
+  ],
   "examples": [
     {
       "name": "Technical plate drawing",

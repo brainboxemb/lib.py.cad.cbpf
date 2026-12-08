@@ -3,49 +3,50 @@
   "name": "radial",
   "form": "method",
   "receiver": "DrawingDimension",
+  "summary": "Add a radius or diameter dimension to a circular edge.",
   "parameters": [
     {
       "name": "view",
       "type": "str",
-      "description": "Drawing view."
+      "description": "Standard drawing view: front, top, right or iso."
     },
     {
       "name": "edge",
       "type": "XYZ",
-      "description": "Circular model-space edge pick."
+      "description": "Model-space XYZ point on a circular edge seen face-on in the selected view."
     },
     {
       "name": "diameter",
       "type": "bool | None",
-      "description": "Drawing diameter.",
+      "description": "For a radial dimension: request diameter (True), radius (False), or leave the native choice (None).",
       "kind": "keyword-only",
       "default": null
     },
     {
       "name": "offset_mm",
       "type": "float",
-      "description": "Drawing offset mm.",
+      "description": "Signed distance of the dimension line from what it measures, in paper mm. Ignored when line_through_mm is supplied.",
       "kind": "keyword-only",
       "default": 10
     },
     {
       "name": "override_text",
       "type": "str | None",
-      "description": "Drawing override text.",
+      "description": "Optional displayed text instead of the measured number; the native measurement is still evaluated.",
       "kind": "keyword-only",
       "default": null
     },
     {
       "name": "decimals",
       "type": "int",
-      "description": "Drawing decimals.",
+      "description": "Number of decimal places, 0 to 6.",
       "kind": "keyword-only",
       "default": 2
     },
     {
       "name": "line_through_mm",
       "type": "XY | None",
-      "description": "Drawing line through mm.",
+      "description": "Paper XY coordinate in mm through which the dimension line or leader passes; takes precedence over offset_mm.",
       "kind": "keyword-only",
       "default": null
     }
@@ -53,6 +54,12 @@
   "returns": "DrawingDimension",
   "description": "Declare a native associative radial dimension from model-space picks.",
   "return_description": "The DrawingDimension value.",
+  "usage": [
+    {
+      "description": "For a centered 10 mm bore in an 8 mm thick plate, pick a point on the top circular edge. The top view must see the edge face-on.",
+      "code": "from cbpf import DrawingDimension\n\nbore = DrawingDimension.radial(\n    \"top\", (3, 4, 4), diameter=True,\n    line_through_mm=(115, 165),\n)\n"
+    }
+  ],
   "examples": [
     {
       "name": "Technical plate drawing",
