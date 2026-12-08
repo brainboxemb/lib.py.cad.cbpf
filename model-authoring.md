@@ -1,6 +1,32 @@
 # Model authoring — for people and agents
 
-**Guide baseline:** Step0096 modeling guidance, updated to the Step0107 CBPF import. Use the qualified API reference for newer operations. The active package is installed from the repository root; the public import is `cbpf` (pre-S107 snapshots use `forge`). For an older snapshot, consult its own qualified guide and examples. S29–S48 automatically name public derived assignments; S49 and later use independent input declarations. Direct applied-source patterns require S58 or later.
+**Guide baseline:** CBPF S124. Use this guide together with the API reference and examples for the selected revision. Install the active package from the repository root and import `cbpf`. Older snapshots retain their own qualified documentation.
+
+## Start here: create, position and combine
+
+A constructor such as `Box()` creates a shape. A method such as
+`shape.on()` positions an existing shape. An operator such as `+`
+combines two solid shapes. These are different steps in a modeling task.
+
+```python
+from cbpf import Box, Cylinder
+
+plate = Box(60, 40, 10)
+pin = Cylinder(d=8, h=20)
+positioned_pin = pin.on(plate.top)
+model = plate + positioned_pin
+```
+
+The plate is 60 mm along X, 40 mm along Y and 10 mm thick. The cylinder
+is placed with its bottom on the center of the plate's top datum.
+The placement returns a new Shape; the original pin is unchanged.
+The final addition creates a solid union, not a mechanical assembly.
+For separate components and linked occurrences, use the assembly API.
+
+Read the creation contracts for dimensions and anchors, then the
+shared Shape operations for positioning, modification and repetition.
+Use the API Reference for exact arguments and limitations and the
+Examples catalog for complete models.
 
 ## Structure of a Forge model file
 
@@ -124,26 +150,72 @@ Forge loads trusted Python source, parses and preprocesses eligible declarations
 
 ## Positioning and mechanical relationships
 
-Choose the method by intent and by the object being positioned. In the
-current pre-S97 API, alignment and attachment on Shapes are geometric
-operations, not native mechanical joints.
+Choose the method by the kind of object and the intended result.
+A Shape is solid geometry. A Component defines reusable geometry and
+has a placement; an Occurrence is a linked placement of a definition.
 
 | Operation | Shape | Component / Occurrence |
 | --- | --- | --- |
 | at / move / rotate | Position geometry; return a new Shape | Position the instance; return the same handle |
-| align | Translate along a parallel datum normal, keep orientation | Not available |
-| on | Place local bottom on a target datum | Not available |
-| attach | Mate two reference frames geometrically | Not available |
-| copy | Independent geometry copy | Linked occurrence |
+| align | Translate along a parallel datum normal, keep orientation | Align occurrence datums; keep orientation and tangential coordinates |
+| on | Place the local bottom on a target datum | Place the local bottom on another occurrence datum |
+| attach | Mate two reference frames geometrically | Create an explicit native revolute joint |
+| copy | Independent geometry copy | New linked occurrence, sharing its definition |
 
-A component may contain nested components; a separate public Assembly
-contract and native occurrence joints are not yet qualified. The
-[Step0097 positioning and assembly design](docs/notes/planning/s97-placement-and-assembly-contract.md)
-records the proposed complete receiver/target matrix, nested assemblies,
-and the proposed delivery split: joint-free nested assembly composition and
-positioning first, then native mechanical joints. Existing geometric
-Shape.attach and Shape Boolean operators remain unchanged. It is not a
-description of current capabilities.
+For separate components, use a named Assembly scope. The following
+example positions a second component without joining its material
+or creating a native joint:
+
+```python
+from cbpf import Anchor, Assembly, Box, Component
+
+with Assembly("Fixture") as model:
+    with Component("Base") as base:
+        Box(60, 40, 10)
+    with Component("Top") as top:
+        Box(20, 10, 6)
+    top.on(base.datum(Anchor.TOP), x=8, y=4)
+```
+
+The offsets use the target datum's local tangent plane. A Component or
+Occurrence placement method changes that occurrence; it does not
+create a second definition. Linked copies have independent placements.
+See the nested assembly placement example for explicit child datums.
+Editable placement is limited to the qualified first-placement cases.
+
+Use Component.attach or Occurrence.attach only for a native mechanical
+relationship. The qualified joint kind is explicitly `kind="revolute"`,
+using fixed local AnchorFrame values or named frames. The native Hinge
+example shows the supported initial angle and limits. Joint chains,
+symbolic frames, topology references and copying attached assemblies
+are not established. Shape.attach remains purely geometric.
+
+## Sheet metal and assembly presentation
+
+Create a native sheet blank from a completed, unrotated and unshifted
+XY Sketch containing one closed profile. For example:
+
+```python
+from cbpf import Rectangle2D, Sketch
+
+with Sketch("Blank") as blank:
+    Rectangle2D(80, 40)
+
+model = blank.sheet_metal(thickness=2, bend_radius=2)
+```
+
+This defines sheet material and its bend rule rather than an ordinary
+extrusion. Use the sheet-metal reference for qualified folds, flanges,
+hems, cuts and edge selection. Do not assume arbitrary geometry
+or every solid feature is supported on the sheet.
+
+An exploded view is presentation, not an alternative physical assembly.
+Compose and copy components first, then declare a named view on the
+final Assembly using `with_exploded_view("Exploded", scale=1.5)`.
+Select it with `show_exploded("Exploded")` or return to the physical
+display with `show_assembled()`. Explicit occurrence moves are also
+supported subject to the receiver and nesting limitations in the API.
+See the complete exploded views example.
 
 ## Profiles versus material operations
 

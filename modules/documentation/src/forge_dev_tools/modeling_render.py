@@ -12,6 +12,7 @@ def render_reference(
     section_heading: str | None = None,
     selected_geometry: list[dict[str, Any]] | None = None,
     example_links: dict[str, str] | None = None,
+    reader: bool = False,
 ) -> str:
     """Render the public CAD API from normalized contract data."""
     heading = "##" if section_heading else "#"
@@ -26,22 +27,24 @@ def render_reference(
         if category != current:
             lines.extend([f"{heading}# {_text(category)}", ""])
             current = category
+        label = operation_label(op) if reader else op["name"]
         lines.extend(
-            [
-                f"{heading}## {_text(op['name'])} {{#{operation_anchor(op['id'])}}}",
-                "",
-                *_paragraphs(op["description"]),
-                "",
-                _code(op["syntax"]),
-                "",
-            ]
+            [f"{heading}## {_text(label)} {{#{operation_anchor(op['id'])}}}", ""]
         )
+        if reader:
+            if kind := operation_kind(op):
+                lines.extend([f"**{kind}**", ""])
+            lines.extend(_paragraphs(op.get("summary", op["description"])))
+        else:
+            lines.extend([*_paragraphs(op["description"]), "", _code(op["syntax"]), ""])
         if op.get("usage"):
             lines.extend(["**Usage**", ""])
             for usage in op["usage"]:
                 lines.extend(
                     [_text(usage["description"]), "", _code(usage["code"]), ""]
                 )
+        if reader:
+            lines.extend(["**Syntax**", "", _code(op["syntax"]), ""])
         lines.extend(
             [
                 "| Parameter | Type | Unit | Default | Description |",
@@ -72,6 +75,8 @@ def render_reference(
                 "",
             ]
         )
+        if reader and op.get("summary"):
+            lines.extend(["**Behavior and limitations**", "", *_paragraphs(op["description"])])
         lines.extend(["**Complete examples**", ""])
         for example in op["examples"]:
             lines.extend(
@@ -125,8 +130,11 @@ def render_cheatsheet(
                     "",
                     f"## {_text(category)}",
                     "",
-                    "| Operation | Syntax | Description |",
-                    "| --- | --- | --- |",
+                    *(
+                        ["| Operation | Kind | Syntax | Description |", "| --- | --- | --- | --- |"]
+                        if compact_destinations is not None
+                        else ["| Operation | Syntax | Description |", "| --- | --- | --- |"]
+                    ),
                 ]
             )
             current = category
@@ -138,8 +146,10 @@ def render_cheatsheet(
             if compact_destinations is not None
             else f"#{operation_anchor(op['id'])}"
         )
+        label = operation_label(op) if compact_destinations is not None else op["name"]
+        kind = f"{operation_kind(op) or 'Operation'} | " if compact_destinations is not None else ""
         lines.append(
-            f"| [{_text(op['name'])}]({reference}{target}) | "
+            f"| [{_text(label)}]({reference}{target}) | {kind}"
             f"`{syntax}` | {_text(op.get('summary', op['description']))} |"
         )
     if data.get("geometry_types"):
@@ -173,6 +183,32 @@ def render_cheatsheet(
                 [f"**{_text(example['name'])}**", "", _code(example["code"]), ""]
             )
     return "\n".join(lines)
+
+
+def operation_label(op: dict[str, Any]) -> str:
+    """Identify methods and properties by their documented implementation owner."""
+    if op.get("form") not in {"method", "property"}:
+        return op["name"]
+    owners = dict.fromkeys(
+        item["symbol"].split(".")[-2]
+        for item in op.get("implementation", [])
+        if "." in item["symbol"]
+    )
+    if not owners:
+        return op["name"]
+    return " / ".join(f"{owner}.{op['name']}" for owner in owners)
+
+
+def operation_kind(op: dict[str, Any]) -> str:
+    """Describe the public calling form, not a guessed geometry type."""
+    return {
+        "constructor": "Constructor",
+        "function": "Function",
+        "method": "Method",
+        "property": "Property",
+        "binary": "Operator",
+        "decorator": "Decorator",
+    }.get(op.get("form"), "")
 
 
 def operation_anchor(value: str) -> str:

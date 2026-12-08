@@ -10,6 +10,8 @@ from urllib.parse import quote
 from forge_dev_tools.archive import PARKED_STEPS
 from forge_dev_tools.modeling_render import (
     operation_anchor,
+    operation_kind,
+    operation_label,
     render_cheatsheet,
     render_geometry,
     render_reference,
@@ -1160,6 +1162,15 @@ def _modeling_pages(
     else:
         reference = render_reference(data, geometry_path="geometry/")
     navigation = "\n".join(["## Categories", "", *links, ""])
+    if compact_reference:
+        navigation = (
+            "Start with a constructor or factory to create geometry. "
+            "Then use methods on the returned object to position, modify or "
+            "repeat it, or use operators to combine shapes. "
+            "Methods are listed with their receiver type, such as Shape.on. "
+            "Component placement and mechanical joints have their own contracts.\n\n"
+            + navigation
+        )
     _page(folder / "api/_index.md", "API Reference", navigation + "\n" + reference)
     legacy_features = []
     if compact_reference:
@@ -1187,9 +1198,18 @@ def _modeling_pages(
                     include_geometry=False,
                     section_heading=section_heading,
                     example_links=example_links,
+                    reader=compact_reference,
                 ),
             ]
         )
+        if compact_reference:
+            shared = {"primitives3d": "shape", "primitives2d": "shape2d"}.get(key)
+            if shared and shared in overviews:
+                title = overviews[shared][0]
+                body = (
+                    f"Create geometry here. For methods on existing objects, "
+                    f"see [{title} operations](../{shared}/).\n\n" + body
+                )
         if key == "primitives2d" and any(
             op["id"] == "primitives2d.move" for op in data["operations"]
         ):
@@ -1234,7 +1254,10 @@ def _compact_api_index(data: dict[str, Any], destinations: dict[str, str]) -> st
             current = category
         anchor = operation_anchor(op["id"])
         marker = f'{{{{< forge-anchor "{anchor}" "" >}}}}'
-        lines.append(f"- {marker} [{_cell(op['name'])}]({destinations[op['id']]})")
+        label = _cell(operation_label(op))
+        kind = operation_kind(op)
+        suffix = f" — {kind}" if kind else ""
+        lines.append(f"- {marker} [{label}]({destinations[op['id']]}){suffix}")
     if geometry := data.get("geometry_types"):
         lines.extend(["", "### Geometry", ""])
         for entry in geometry:
