@@ -50,10 +50,12 @@ Inspect live GitHub issues, PRs and accepted evidence before acting.
 | S119 | Independent automatic sheet switches and fixed rail arguments (#620) | Accepted #624, 180869b7, primary 47848197638, permanent 47853121452 and archive a0821354 exact tree verified; catalog #102 independent. |
 | S120 | Native Hinge revolute joint (#412) | Accepted #628 at fe922819, permanent 47866438559 and archive be0183bf; Extended 47867655182 passed. |
 | S121 | Fixed scalar expressions in automatic sheet switches (#620) | Accepted #633 at 378aacfe; permanent 47877954744 and exact archive 84e95338 verified. [Review](../dhf/history/reviews/step0121-fixed-sheet-driver-expressions.md). Actual Simple MFT consumer acceptance remains open. |
-| S122 | Semantic sheet-metal edge selection (#595) | Active draft #635, Change 0292; actual catalog regression red, first cardinal source/IR slice in progress. Native binding and saved-name proof outstanding. |
+| S122 | Semantic sheet-metal edge selection (#595) | Accepted #635 at 5964128d; permanent 47904612416 passed, exact snapshot ec5d60a1 verified. [Review](../dhf/history/reviews/step0122-semantic-sheet-edge-selection.md). Catalog bracket acceptance separate. |
+| S123 | Native exploded views and bounded verification-cost pilot (#604) | Accepted #644 at 7811650f; permanent 47926198546 passed, exact snapshot 2d4c1da4 verified. [Review](../dhf/history/reviews/step0123-native-exploded-views.md). Actual Simple MFT presentation/interference acceptance independent. |
+| S124 | Native backend simplification and topology inspection reuse (#647); integrate #649 | Accepted #648 at be7e40e2; permanent 48008933132 passed, exact snapshot 31622656 verified. [Review](../dhf/history/reviews/step0124-native-backend-simplification.md). No public API change. |
+| S125 | Stabilization, public API readability and release readiness (#654) | Accepted #669 at 543063d1; permanent 48035562285 primary and archive passed, exact snapshot f18d8963 verified. [Review](../dhf/history/reviews/step0125-stabilization.md). MAIN promotion after this review; consumer and independent CI follow-up separate. |
 | Deferred | Associative in-plane plastic feature placement (#210) | Maintainer decision 15:34 UTC: extra capability, not missing production parity; no reserved step. |
 | Later | Sheet-metal manufacturing/export and unfold/refold (#413) | Existing verification evidence retained; new public API deferred for separate review. |
-| Later | Stabilization and release qualification | Recheck production parity after Assembly and sheet metal; stable public contract |
 | Later joint phase | Native rigid/as-built/revolute relationships (#412) | Separate delivery after static assemblies; exact milestone position remains for review. |
 | Later | Remaining requirements | See open issues |
 

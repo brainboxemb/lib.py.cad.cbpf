@@ -79,6 +79,14 @@ def test_hub75_exact_stepped_revolve_pattern(kind):
             assert revolutions[0]["targets"] == ["Base"]
             assert revolutions[0]["operation"] == ("cut" if kind == "mount" else "join")
             assert not any(c["command"] == "solid.combine" for c in commands)
+            assert not any(
+                row.get("request", {})
+                .get("params", {})
+                .get("arguments", {})
+                .get("command")
+                == "timeline.inspect"
+                for row in backend.trace
+            )
             _verify(forge, backend, kind, 3, 8, 3.4, 0.9, 11, 2.4, 1.05)
             forge.save(output / "model.sc")
             forge.screenshot(output / "preview.png")

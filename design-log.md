@@ -1,17 +1,33 @@
-# Step0121 — Fixed scalar expressions in automatic sheet switches
+# Step0125 — Stabilization and public API readability
 
-Change 0288, #620. Baseline S120 fe922819, permanent run 47866438559,
-immutable snapshot be0183bf. SolidCraft 0.57.0; production SCPF comparison
-pin 538faa7e999b5b40c111d1a7c105bbceb15c7ce5.
+Changes 0315 / 0304; #654. Accepted S124 source be7e40e2, permanent
+48008933132, immutable snapshot 31622656 (exact accepted tree).
+SolidCraft 0.57.0; production SCPF comparison
+538faa7e999b5b40c111d1a7c105bbceb15c7ce5.
 
-Preserve the accepted CBPF sheet switch syntax and editable-Parameter
-identity, native history, and fixed numeric path. Correct the existing
-input contract for parameter-free length expressions using existing unit
-and dependency handling. This is a CBPF correction, not a legacy SCPF
-API restoration; all unrelated production parity gaps are unchanged.
-Derived editable expressions, ordinary-solid fixed switches, new public
-syntax, backend redesign, and zero-count patterns remain outside scope.
+The premature S124 maintenance classification and MAIN promotion #662
+were reversed by the maintainer. Recover the S124 source boundary while
+retaining independent qualified CI/homepage work, then re-deliver #657,
+#660 and #665 as formal S125. See Change 0315 for the ordered checkpoints.
 
-Actual catalog source and independent geometry are the consumer oracle.
-Start with red source regressions before product modification. Keep native
-qualification and consumer closure separate. No passing result yet claimed.
+Public behavior and compatibility: preserve all 86 root exports, 133
+inventory symbols and 165 canonical operation IDs from S124. No new CAD
+capability, public signature, neutral IR, binding, executable example,
+geometry or runtime change. Production comparison and intentional remaining
+gaps are recorded in docs/notes/research/production-parity-inventory-s124.md;
+S122/S123 additive stable-to-development deltas remain unchanged.
+
+Reader: group by task and receiver, purpose and short usage before full
+contract, preserve canonical links and existing historical rendering.
+Include drawing/presentation summaries, parameter explanations, usage and
+corrected top-face caption. Do not equate illustrative fragments with
+native proof. Preserve original guide executable snippets and native cases.
+
+Consumer: #591 confirmed upstream native Loft visibility behavior, not a
+CBPF geometry defect. Runtime adoption and actual catalog requalification
+remain independent. Test infrastructure #374/#622 remains independently owned.
+
+Status: accepted on DEV by #669 at 543063d1, permanent primary and archive
+48035562285 passed; exact snapshot f18d8963. See the [completion review](docs/dhf/history/reviews/step0125-stabilization.md).
+MAIN promotion remains a separate reviewed action; consumer adoption and
+independent CI work are not S125 acceptance gates.

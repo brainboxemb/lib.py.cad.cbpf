@@ -17,7 +17,11 @@ from cbpf.backend.solidcraft.commands.naming import RenameBodyCommand
 from cbpf.backend.solidcraft.commands.pattern import PatternCommand
 from cbpf.backend.solidcraft.commands.plastic import PlasticCommand
 from cbpf.backend.solidcraft.commands.revolve import RevolveCommand
-from cbpf.backend.solidcraft.commands.sheet_metal import SheetPerforateCommand
+from cbpf.backend.solidcraft.commands.sheet_metal import (
+    SheetEdgeFlangeCommand,
+    SheetHemCommand,
+    SheetPerforateCommand,
+)
 from cbpf.backend.solidcraft.commands.shell import ShellCommand
 from cbpf.backend.solidcraft.configuration import ConfigurationCommand
 from cbpf.backend.solidcraft.executors.context import (
@@ -33,7 +37,7 @@ from cbpf.backend.solidcraft.hole_entry import entry_rays, validate_entry
 from cbpf.backend.solidcraft.presentation import apply_presentation
 from cbpf.backend.solidcraft.results import (
     feature_identity,
-    has_direct_cut_feature_result,
+    has_direct_pattern_feature_result,
     validate_transition,
     verify_body_owner,
 )
@@ -143,8 +147,14 @@ class SolidExecutor:
                 self._validate_hole_entry(target, command)
             if step.sheet is not None:
                 command, sketch_id = self._sheets.bind_base(
-                    step.sheet, command, native_owner
+                    step.sheet,
+                    command,
+                    native_owner,
+                    source_bindings
+                    if self.topology.requires_named_source(index)
+                    else None,
                 )
+                source_sketch = sketch_id
                 sketches.append(sketch_id)
             if step.sheet_continuation_sketch is not None:
                 command, sketch_id = self._sheets.bind_continuation(
@@ -216,11 +226,14 @@ class SolidExecutor:
                     raise invalid_response("Expected one native path contour.")
                 sketches.append(path_id)
                 command = command.bind_path(path_id, boundaries[0])
+            bound_faces = None
             if (
                 isinstance(command, EdgeModifierCommand)
                 and command.selection.kind != "points"
             ):
-                command = self.topology.bind_edges(step, command, target)
+                command, bound_faces = self.topology.bind_edges(step, command, target)
+            if isinstance(command, (SheetEdgeFlangeCommand, SheetHemCommand)):
+                command = self.topology.bind_sheet_edges(command, target, step)
             shell_before = None
             if isinstance(command, ShellCommand):
                 command, shell_before = self.topology.bind_shell(command, target)
@@ -228,7 +241,7 @@ class SolidExecutor:
                 command = replace(
                     command, name=self._context.physical_feature_name(command.name)
                 )
-            before_faces = self.topology.before_operation(index, target)
+            before_faces = self.topology.before_operation(index, target, bound_faces)
             perforation_before = None
             if isinstance(command, SheetPerforateCommand):
                 perforation_before = self._sheets.observe_flat_pattern(target)
@@ -254,7 +267,7 @@ class SolidExecutor:
                     response, "Missing named native feature identity."
                 )
                 if (
-                    has_direct_cut_feature_result(command)
+                    has_direct_pattern_feature_result(command)
                     and step.pattern_source
                     and step.named_feature is None
                     and step.feature_target is None
@@ -265,7 +278,7 @@ class SolidExecutor:
                     and native_owner is None
                     and configuration_names is None
                 ):
-                    # Native FeatureResult already identifies the created cut.
+                    # Native FeatureResult already identifies the applied feature.
                     name = response.get("name")
                 else:
                     observed = native_payload(
@@ -356,7 +369,11 @@ class SolidExecutor:
                     step.appearance,
                 )
             self.topology.observe_named(
-                index, source_sketch, source_bindings, identities
+                index,
+                source_sketch,
+                source_bindings,
+                identities,
+                sheet=step.sheet is not None,
             )
         bodies = execution.final(tuple(roots))
         if native_owner is not None and any(step.sheet is not None for step in plan):

@@ -1,4 +1,4 @@
-"""Native cut pattern bindings consume observed feature result identities."""
+"""Native applied pattern bindings consume observed feature result identities."""
 
 import json
 from pathlib import Path
@@ -12,19 +12,35 @@ from cbpf.ir.shape import BodyPatternIR, BooleanIR
 from cbpf.shared.diagnostics import ForgeError
 
 
-@pytest.mark.parametrize("kind", ["cylinder", "cone"])
+@pytest.mark.parametrize("kind", ["cylinder", "cone", "cylinder-join"])
 @pytest.mark.parametrize("fault", [None, "id", "missing-name", "empty-name", "type"])
 def test_direct_cut_pattern_uses_native_feature_response(kind, fault):
-    """Given: A neutral applied cut with a native feature reply.
+    """Given: A neutral applied cut or join with a native feature reply.
     When: Bind a subsequent pattern through a strict scripted transport.
     Then: Use the actual returned name, without inspect or a guessed name;
           reject malformed evidence before sending the pattern.
     """
+    operation = "join" if kind == "cylinder-join" else "cut"
+    kind = kind.split("-")[0]
     base = ShapeIR(BoxIR(60, 40, 8), name="Plate")
     primitive = CylinderIR(5, 20) if kind == "cylinder" else ConeIR(5, 20, 2)
     tool = ShapeIR(primitive, position=(-10, 0, 0))
-    cut = ShapeIR(BooleanIR(base, tool, "cut"))
-    root = ShapeIR(BodyPatternIR(cut, "linear", (2,), (12,), (1, 0, 0), source_step=0))
+    applied = ShapeIR(BooleanIR(base, tool, operation))
+    if operation == "join":
+        intent = BodyPatternIR(
+            applied,
+            "rectangular",
+            (2, 1),
+            (12, 12),
+            (1, 0, 0),
+            (0, 1, 0),
+            alignment=("start", "start"),
+            reversed=(False, False),
+            operation_ref=0,
+        )
+    else:
+        intent = BodyPatternIR(applied, "linear", (2,), (12,), (1, 0, 0), source_step=0)
+    root = ShapeIR(intent)
 
     box = {
         "command": "solid.box",
@@ -44,7 +60,7 @@ def test_direct_cut_pattern_uses_native_feature_response(kind, fault):
             "height": 20,
             "base": [-10, 0, -10],
             "axis": "Z",
-            "operation": "cut",
+            "operation": operation,
             "targets": ["Plate"],
         },
     }
@@ -61,6 +77,14 @@ def test_direct_cut_pattern_uses_native_feature_response(kind, fault):
             "features": ["Actual Native Cut 42"],
         },
     }
+    if operation == "join":
+        pattern["params"].update(
+            count2=1,
+            spacing2=12,
+            dir2=[0, 1, 0],
+            alignment2="right",
+            reversed2=False,
+        )
     created = {
         "bodies": ["Plate"],
         "created_bodies": ["Plate"],

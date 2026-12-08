@@ -89,6 +89,12 @@ def require_body_copy_source(source: object) -> None:
 
 def require_copy_source(source: object) -> None:
     """Allow copies only of an earlier root in the active design scope."""
+    if getattr(source, "_exploded_views", ()):
+        raise ForgeError(
+            "INVALID_EXPLODED_VIEW",
+            "Compose and copy before declaring final exploded views.",
+            "model_definition",
+        )
     scope = _SCOPE.get()
     if scope is not None and (scope.roots.get(id(source)) is not source):
         raise ForgeError(
@@ -158,6 +164,19 @@ def require_final_drawing(target: object) -> None:
         raise ForgeError(
             "INVALID_DRAWING",
             "Declare drawings on a completed final document occurrence.",
+            "model_definition",
+        )
+
+
+def require_final_exploded(targets: tuple[object, ...]) -> None:
+    """Allow presentation only on completed document roots."""
+    scope = _SCOPE.get()
+    if scope is not None and (
+        scope.component or any(scope.roots.get(id(obj)) is not obj for obj in targets)
+    ):
+        raise ForgeError(
+            "INVALID_EXPLODED_VIEW",
+            "Declare exploded views on the final assembly.",
             "model_definition",
         )
 

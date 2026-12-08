@@ -9,6 +9,7 @@ from typing import TYPE_CHECKING, Any
 
 from cbpf.backend.solidcraft.edges import adjacent_faces
 from cbpf.ir.extrude import ExtrudeIR
+from cbpf.ir.primitives2d.contour import LineSegmentIR
 from cbpf.ir.shape import (
     BodyMoveIR,
     BodyRenameIR,
@@ -18,7 +19,7 @@ from cbpf.ir.shape import (
     HoleIR,
     ShapeIR,
 )
-from cbpf.ir.sketch import ContourIR
+from cbpf.ir.sketch import ContourIR, SketchIR
 from cbpf.shared.diagnostics import ForgeError
 from cbpf.shared.geometry import Edges, Plane
 from cbpf.shared.geometry.frame import XYZ, Frame, add, cross, dot, sub
@@ -159,11 +160,60 @@ def plan_named_edges(
         else:
             if name not in contour.segment_names():
                 raise _unsupported()
-            for extent in (lower, upper):
+            extents: tuple[float, ...] = (lower, upper)
+            if selection.sides != "both":
+                extents = (upper if selection.sides == "top" else lower,)
+            for extent in extents:
                 result.append(
                     NamedPick(name, "profile", name, "", lower, upper, extent)
                 )
     return tuple(result)
+
+
+def plan_sheet_profile(
+    sketch: SketchIR, thickness: float, selection: Edges
+) -> tuple[NamedPick, ...]:
+    """Plan a single original skin of straight named blank segments."""
+    if selection.kind != "profile":
+        return ()
+    if (
+        len(sketch.entities) != 1
+        or not isinstance(sketch.entities[0], ContourIR)
+        or selection.sides not in ("top", "bottom")
+    ):
+        raise ForgeError(
+            "BACKEND_UNSUPPORTED_OPERATION",
+            "Named sheet selection requires an exact straight base segment and one skin.",
+            "backend_translation",
+        )
+    contour = sketch.entities[0]
+    result = []
+    for name in selection.names:
+        if not isinstance(name, str):
+            raise ForgeError(
+                "BACKEND_UNSUPPORTED_OPERATION",
+                "Named sheet selection requires an exact straight base segment and one skin.",
+                "backend_translation",
+            )
+        matches = [segment for segment in contour.segments if segment.name == name]
+        if len(matches) != 1 or not isinstance(matches[0], LineSegmentIR):
+            raise ForgeError(
+                "BACKEND_UNSUPPORTED_OPERATION",
+                "Named sheet selection requires an exact straight base segment and one skin.",
+                "backend_translation",
+            )
+        result.append(
+            NamedPick(
+                name,
+                "profile",
+                name,
+                "",
+                0,
+                thickness,
+                thickness if selection.sides == "top" else 0,
+            )
+        )
+    return tuple(dict.fromkeys(result))
 
 
 def observe_named_edges(

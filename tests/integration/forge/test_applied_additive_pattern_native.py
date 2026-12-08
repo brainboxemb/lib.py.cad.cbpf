@@ -87,6 +87,11 @@ def test_applied_additive_pattern_native(
         (pattern,) = [
             item for item in commands if item["command"] == "solid.pattern.rectangular"
         ]
+        assert not any(
+            row.get("request", {}).get("params", {}).get("arguments", {}).get("command")
+            == "timeline.inspect"
+            for row in backend.trace
+        )
         observed = native_query(
             backend, "timeline.inspect", {"feature": _feature(backend, seed_command)}
         )

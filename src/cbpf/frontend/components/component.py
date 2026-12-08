@@ -21,6 +21,7 @@ from cbpf.frontend.authoring import (
     require_copy_source,
     require_final_configuration,
     require_final_drawing,
+    require_final_exploded,
 )
 from cbpf.frontend.components.parameters import (
     Declaration,
@@ -57,6 +58,13 @@ from cbpf.ir.drawing import (
     DrawingRevision,
     DrawingView,
     invalid_drawing,
+)
+from cbpf.ir.exploded_view import (
+    ExplodedMoveIR,
+    ExplodedViewIR,
+    invalid_exploded,
+    occurrence_paths,
+    validate_exploded_views,
 )
 from cbpf.ir.parameter_edits import ParameterEditIR
 from cbpf.ir.presentation import MaterialIR, rgb_color
@@ -625,6 +633,62 @@ class Assembly(Component):
         """
         super().__init__(name, occurrence_name=occurrence_name)
         self._members: tuple[Component | Occurrence, ...] | None = None
+        self._exploded_views: tuple[ExplodedViewIR, ...] = ()
+        self._active_exploded_view: str | None = None
+
+    def with_exploded_view(
+        self,
+        name: str,
+        *,
+        scale: float | None = None,
+        moves: Iterable[
+            tuple[Component | Occurrence | ChildReference, tuple[float, float, float]]
+        ]
+        | None = None,
+    ) -> Assembly:
+        """Declare a named view with automatic scale or exact world-space moves."""
+        members = self._members if self._members is not None else (self,)
+        require_final_exploded(members)
+        objects = tuple(member.to_ir() for member in members)
+        paths = occurrence_paths(objects)
+        resolved: tuple[ExplodedMoveIR, ...] | None = None
+        if moves is not None:
+            items: list[ExplodedMoveIR] = []
+            for target, translate in moves:
+                if isinstance(target, ChildReference):
+                    if not any(
+                        len(path) == len(target.path)
+                        and all(a is b for a, b in zip(path, target.path, strict=True))
+                        for _, path in paths
+                    ):
+                        raise invalid_exploded("Select an exact child path.")
+                    intent = target.path[-1]
+                elif isinstance(target, (Component, Occurrence)):
+                    intent = target.to_ir()
+                else:
+                    raise invalid_exploded("Select an exact component occurrence.")
+                if self._members is None and intent is objects[0]:
+                    raise invalid_exploded(
+                        "Move assembly members, not the document root."
+                    )
+                items.append(ExplodedMoveIR(intent, translate))
+            resolved = tuple(items)
+        views = (*self._exploded_views, ExplodedViewIR(name, scale, resolved))
+        validate_exploded_views(objects, views, self._active_exploded_view)
+        self._exploded_views = views
+        return self
+
+    def show_exploded(self, name: str) -> Assembly:
+        """Select one declared exploded view for the final presentation."""
+        if not any(view.name == name for view in self._exploded_views):
+            raise invalid_exploded("Select a declared exploded view.")
+        self._active_exploded_view = name
+        return self
+
+    def show_assembled(self) -> Assembly:
+        """Select assembled presentation without removing stored views."""
+        self._active_exploded_view = None
+        return self
 
     def __enter__(self) -> Assembly:
         """Start a named assembly scope."""
@@ -1029,6 +1093,8 @@ def _compose_assembly(left: Component | Occurrence, right: object) -> Assembly:
             "Compose component or assembly occurrences, not raw Shapes.",
             "model_definition",
         )
+    if any(isinstance(obj, Assembly) and obj._exploded_views for obj in (left, right)):
+        raise invalid_exploded("Compose before declaring final exploded views.")
     members = (*_assembly_members(left), *_assembly_members(right))
     if len({id(member) for member in members}) != len(members):
         raise ForgeError(
