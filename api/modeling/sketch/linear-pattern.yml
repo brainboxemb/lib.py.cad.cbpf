@@ -35,6 +35,20 @@ usage:
           )
       
       model = plate - sketch.extrude(through_all=True)
+  - description: Automatically suppress the exclusive optional row at zero.
+    code: |
+      from cbpf import Axis, Box, Circle2D, Faces, Sketch, cadmath
+
+      length_mm = 250
+      count = cadmath.max(0, cadmath.floor((length_mm - 91.7) / 100) + 1)
+      plate = Box(80, length_mm, 4)
+      with Sketch("Optional holes", plane=plate.face(Faces.TOP)) as sketch:
+          seed = Circle2D(d=4)
+          sketch.linear_pattern(
+              seed, count=count, spacing=100, direction=Axis.Y,
+              alignment="center", auto_suppress=True,
+          )
+      model = plate - sketch.extrude(through_all=True)
 parameters:
   - {name: source, type: "Shape2D | SketchPattern", description: Earlier geometry in this Sketch.}
   - {name: count, type: Scalar, kind: keyword-only, description: Original-inclusive number of instances.}

@@ -146,3 +146,17 @@ verifications:
     criteria:
       - "Independent expected volumes, bounds, hole counts and exact native cut identity agree at every state; required cut stays active and native user parameters equal authored declarations."
       - "Initial positive count and later zero retain the same native sketch and dependent cut; positive edits restore geometry without Python replay."
+  - id: VER-SKPAT-AUTO-EDIT-DOMAIN
+    verifies: [SPEC-SKPAT-AUTO-SUPPRESSION, BKS-SC-SKPAT-AUTO-SUPPRESSION]
+    owner: integration.forge
+    method: "Edit a direct and two-input count through zero and invalid nonzero values on the saved native part."
+    criteria:
+      - "Zero and subsequent valid positive counts produce exact volume and suppression; negative, fractional and excessive counts fail atomically."
+      - "Changing the second dependency alone switches the same cut; no added user parameter appears."
+  - id: VER-SKPAT-AUTO-SHEET
+    verifies: [SPEC-SKPAT-AUTO-SUPPRESSION, BKS-SC-SKPAT-AUTO-SUPPRESSION]
+    owner: integration.forge
+    method: "Build two independent editable sheet definitions, a linked occurrence and a fixed positive definition, then edit the saved native model."
+    criteria:
+      - "Each cut identity and linked definition persists; independent driver changes affect only the intended definition."
+      - "Exact flat cut centers, radii, bend length, closed volume and bounds match the independent expected geometry; fixed positive input creates no additional parameter."

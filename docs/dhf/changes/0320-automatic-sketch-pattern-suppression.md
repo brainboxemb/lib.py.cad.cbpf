@@ -223,3 +223,19 @@ separate future capability, not a blocker to this S127.
 
 Status: corrected design, implementation in progress; no S127 merge or
 qualification claimed.
+
+## Corrected API first green native witness
+
+Draft head a69ca8f250ac1a3254b5d990aa4b92251ba2e9b1,
+[run 48082844624](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/48082844624):
+static (including architecture and API contract), 1645 unit cases, 81
+selected native cases (468 deselected, 38.65 s native pytest), and eight
+owner modules passed. TEST-SKPAT-AUTO-SAVED passed on the actual public
+API, separate mandatory cut and exact native optional cut, with only
+length_mm as user parameter, 250 -> 50 -> 150 -> 350 -> 91.6 -> 91.7 ->
+91.8. No explicit suppression statement. Evidence artifact 16178395493.
+Earlier corrective implementation runs stopped on formatting, type
+inference and exact architecture dependency inventory; all corrected
+without weakening checks. This is focused evidence only, not S127
+acceptance. Further direct/multiple-dependency, invalid-edit, actual
+mounting rail, independent/linked sheet tests are now prepared.
