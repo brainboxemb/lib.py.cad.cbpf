@@ -11,7 +11,8 @@ from cbpf.ir.operations.history import (
     receiver_history,
 )
 from cbpf.ir.parameter import ParameterIR
-from cbpf.ir.scalar import LiteralIR
+from cbpf.ir.parameter_edits import parameter_references
+from cbpf.ir.scalar import LiteralIR, ScalarIR
 from cbpf.ir.shape import ShapeIR
 from cbpf.ir.sheet_metal import is_optional_sheet_cut, valid_sheet_history
 from cbpf.shared.diagnostics import ForgeError
@@ -36,6 +37,7 @@ class SuppressionSwitchIR:
     feature: ShapeIR
     parameter: ParameterIR | float
     below: float
+    count_expression: ScalarIR | None = None
 
     @property
     def nominal_value(self) -> float:
@@ -51,6 +53,8 @@ class SuppressionSwitchIR:
     @property
     def initially_suppressed(self) -> bool:
         """Return the exact nominal suppression state."""
+        if self.count_expression is not None:
+            return self.count_expression.evaluate() == 0
         return self.nominal_value < self.below
 
 
@@ -194,7 +198,11 @@ class ConfigurationIR:
                         if isinstance(switch.parameter, ParameterIR)
                         else {"value": switch.parameter}
                     ),
-                    "below": switch.below,
+                    **(
+                        {"count": switch.count_expression.to_dict()}
+                        if switch.count_expression is not None
+                        else {"below": switch.below}
+                    ),
                 }
                 for switch in self.switches
             ]
@@ -306,6 +314,15 @@ def _nominal_columns(
         targets.add(id(switch.feature))
         sheet = is_optional_sheet_cut(switch.feature)
         parameter = switch.parameter
+        count = switch.count_expression
+        if count is not None and (
+            not isinstance(count, ScalarIR)
+            or not isinstance(parameter, ParameterIR)
+            or not any(ref is parameter for ref in parameter_references(count))
+            or not 1 <= count.evaluate() <= 500
+            or count.evaluate() != int(count.evaluate())
+        ):
+            raise invalid_configuration("Expected a valid dependent pattern count.")
         if isinstance(parameter, ParameterIR):
             if not isinstance(parameter.expression, LiteralIR):
                 raise invalid_configuration(

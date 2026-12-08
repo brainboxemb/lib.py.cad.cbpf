@@ -8,6 +8,7 @@ from cbpf.backend import BodyMeasurement
 from cbpf.backend.solidcraft.commands.command import Command
 from cbpf.backend.solidcraft.commands.extrude import ExtrudeCommand
 from cbpf.backend.solidcraft.results import ValidatedTransition, feature_identity
+from cbpf.backend.solidcraft.translators.parameters import native_scalar
 from cbpf.ir.configuration import Cell, ConfigurationIR
 from cbpf.ir.parameter import ParameterIR
 from cbpf.shared.diagnostics import ForgeError
@@ -103,6 +104,14 @@ def apply_configuration(
         if not isinstance(switch.parameter, ParameterIR):
             continue
         identity, _ = names[id(switch.feature)]
+        threshold = _expression(switch.below, units[switch.parameter.name])
+        if switch.count_expression is not None:
+            count = native_scalar(switch.count_expression, "")
+            driver = switch.parameter.name
+            one = _expression(1, units[driver])
+            # Rules compare a named parameter to an expression. Reuse an
+            # authored dependency as the operand, not a new user parameter.
+            threshold = f"if({count}, {driver}, {driver} + max(abs({driver}), {one}))"
         for operator, suppressed in (("lt", True), ("ge", False)):
             identifier = f"switch_{index}_{operator}"
             switch_rules.append(
@@ -114,9 +123,7 @@ def apply_configuration(
                         "type": "parameter",
                         "parameter": switch.parameter.name,
                         "operator": operator,
-                        "expression": _expression(
-                            switch.below, units[switch.parameter.name]
-                        ),
+                        "expression": threshold,
                     },
                     "effect": {
                         "type": "drive_suppression",

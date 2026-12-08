@@ -313,6 +313,7 @@ class Sketch:
         direction: Axis | Vector = Axis.X,
         alignment: str = "start",
         reversed: bool = False,
+        auto_suppress: bool = False,
     ) -> SketchPattern:
         """Repeat sketch geometry along one local in-plane direction.
 
@@ -323,6 +324,8 @@ class Sketch:
             direction: Local Axis.X, Axis.Y or nonzero planar Vector.
             alignment: Start, center or end position of the original.
             reversed: Reverse the direction.
+            auto_suppress: Suppress its exclusive applied cut on later zero count.
+                Initial count must still be positive.
 
         Returns:
             Handle to the associative row and its original source.
@@ -339,6 +342,7 @@ class Sketch:
             "start",
             reversed,
             False,
+            auto_suppress=auto_suppress,
         )
         return self._add_pattern(operation)
 

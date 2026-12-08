@@ -2,6 +2,7 @@
 
 from dataclasses import dataclass, field
 
+from cbpf.ir.automatic_patterns import automatic_pattern_configuration
 from cbpf.ir.component import (
     ComponentIR,
     JointIR,
@@ -52,6 +53,8 @@ class ModelIR:
         sources: dict[str, ParameterIR] = {}
         parameters = resolve_parameters(self.objects, sources=sources)
         object.__setattr__(self, "parameters", parameters)
+        config = automatic_pattern_configuration(self.objects, self.configuration)
+        object.__setattr__(self, "configuration", config)
         if self.configuration is not None:
             self.configuration.validate(self.objects, sources)
         if self.parameter_edits:

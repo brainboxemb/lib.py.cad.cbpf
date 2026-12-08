@@ -11,6 +11,10 @@ description: |
   Axis.X and Axis.Y are principal directions; Vector(x, y, 0) permits
   arbitrary nonzero in-plane directions. Alignment locates the original.
   For a two-direction grid use rectangular_pattern instead.
+  With auto_suppress=True, a later zero count suppresses the exclusive applied
+  cut and a positive count restores it. Initial count must be positive.
+  Supports a final ordinary cut or an eligible pre-fold sheet cut only;
+  mixed sketches, chained patterns and explicit profile selections are rejected.
 usage:
   - description: Create one row of editable holes.
     code: |
@@ -38,6 +42,7 @@ parameters:
   - {name: direction, type: "Axis | Vector", kind: keyword-only, default: Axis.X, default_kind: symbol, description: Local in-plane direction.}
   - {name: alignment, type: str, kind: keyword-only, default: start, description: "Start (default), center or end position of the original."}
   - {name: reversed, type: bool, kind: keyword-only, default: false, description: Reverse the row direction.}
+  - {name: auto_suppress, type: bool, kind: keyword-only, default: false, description: Suppress the exclusive applied cut when a later count becomes zero.}
 returns: SketchPattern
 return_description: Owner-local source and generated curves for later sketch operations.
 examples:
