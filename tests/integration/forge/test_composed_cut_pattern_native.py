@@ -2,6 +2,7 @@
 
 import json
 import math
+import time
 
 import pytest
 
@@ -109,26 +110,44 @@ def test_composed_cut_pattern_saved_edits(native_case, native_session, native_qu
         finally:
             (output / "session.json").write_text(json.dumps(backend.trace, indent=2))
 
-    with native_session(output, command, "reopen-session.json") as backend:
-        query(backend, "doc.open", {"path": str(output / "model.sc")})
-        _verify(backend, query, 80, 3, 10, 7.5)
-        for size, depth, pitch, lane in (
-            (60, 2.4, 10, 7.5),
-            (100, 3.2, 11, 8),
-            (80, 3, 10, 7.5),
-        ):
-            for name, value in (
-                ("size_mm", size),
-                ("base_depth_mm", depth),
-                ("pitch_mm", pitch),
-                ("lane_mm", lane),
-            ):
-                change = query(
-                    backend, "parameters.change", {"name": name, "expression": value}
-                )
-                assert change["errors"] == [], (name, change)
-            _verify(backend, query, size, depth, pitch, lane)
-        backend.save(output / "edited.sc")
+    states = ((60, 2.4, 10, 7.5), (100, 3.2, 11, 8), (80, 3, 10, 7.5))
+    names = ("size_mm", "base_depth_mm", "pitch_mm", "lane_mm")
+    rows = ["mode state seconds recomputed restored"]
+    for mode in ("sequential", "batched"):
+        trace = (
+            "reopen-session.json" if mode == "sequential" else "batch-reopen-session.json"
+        )
+        with native_session(output, command, trace) as backend:
+            query(backend, "doc.open", {"path": str(output / "model.sc")})
+            _verify(backend, query, 80, 3, 10, 7.5)
+            for index, state in enumerate(states):
+                changes = dict(zip(names, state, strict=True))
+                started = time.perf_counter()
+                replies = []
+                if mode == "sequential":
+                    for name, value in changes.items():
+                        change = query(
+                            backend,
+                            "parameters.change",
+                            {"name": name, "expression": value},
+                        )
+                        assert change["errors"] == [], (name, change)
+                        replies.append(change)
+                else:
+                    change = query(
+                        backend, "parameters.change", {"changes": changes}
+                    )
+                    assert change["errors"] == [], change
+                    assert change["changed"] == pytest.approx(changes)
+                    replies.append(change)
+                elapsed = time.perf_counter() - started
+                recomputed = sum(reply["recomputed"] for reply in replies)
+                restored = sum(reply["restored"] for reply in replies)
+                rows.append(f"{mode} {index} {elapsed:.6f} {recomputed} {restored}")
+                _verify(backend, query, *state)
+            name = "edited.sc" if mode == "sequential" else "batched.sc"
+            backend.save(output / name)
+    (output / "batch-edit-pilot.txt").write_text("\n".join(rows) + "\n")
 
 
 def _verify(backend, query, size, depth, pitch, lane):

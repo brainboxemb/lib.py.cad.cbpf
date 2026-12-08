@@ -1,5 +1,7 @@
 schema: 1
-branch: issue/604-step0123-exploded-views
+branch: issue/374-native-batch-edit-pilot
 steps: [step0123]
-layers: [static, unit, integration, docs, backend]
+layers: [static, unit, integration, backend]
 run_strategy: fail-fast
+model_collections: [composed-cut-pattern]
+risk_reason: "Exploratory same-run native parameter edit comparison; no acceptance claim"
