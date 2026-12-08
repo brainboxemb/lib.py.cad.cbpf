@@ -1,0 +1,813 @@
+[
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "method": "initialize",
+      "params": {
+        "protocolVersion": "2025-06-18",
+        "capabilities": {},
+        "clientInfo": {
+          "name": "forge-dev",
+          "version": "0.1.0"
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 1,
+      "jsonrpc": "2.0",
+      "result": {
+        "capabilities": {
+          "completions": {},
+          "prompts": {
+            "listChanged": false
+          },
+          "resources": {
+            "listChanged": true,
+            "subscribe": true
+          },
+          "tools": {
+            "listChanged": false
+          }
+        },
+        "instructions": "SolidCraft is an independent parametric 3D CAD app, and these tools drive it: when its window is open the user watches the model appear, otherwise a headless session builds it. When asked to design or build a part, do it with these tools straight away. Units are millimetres and degrees in expressions, Z is up.\n\nStart: for anything beyond one primitive, call `skill_reference {\"skill\":\"solidcraft-modeling\"}` first (command shapes, ids, plane axes, worked examples and the known traps of this version; `file: \"SKILL.md\"` has the workflow). Then `inspect_design {\"measure\":false,\"sketches\":false}` to see what is already there.\n\nPlan: work the numbers out first (the parameters, the expected volume and bounding box after each stage, the world point you will use for each edge or face pick). Then build in a few `batch` calls (all-or-nothing; the reply names the failing step; `save`, `measure` and `set_parameter` can be steps). Use `verbose: false`. Name every feature. `find_commands {\"query\": words}` gives the matching command ids with their parameters; `call_command {\"id\", \"params\"}` runs one, checked against its schema first.\n\nRoutes: a plate, block, boss, standoff or hole is cheapest as a primitive with expression fields (`solid.box`, `solid.cylinder`, `solid.hole`, `solid.fillet`, `solid.shell`, patterns and mirror), no sketch. Sketch when the profile is not a box or a circle. Fillet outside edges before shelling, build inside features after the shell, then the holes and cuts through walls. Give a blind hole or a hole through one wall of a hollow part its depth.\n\nParametric: a size or position that must follow a parameter is an expression in a feature field (`\"L/2 - 10\"`), a sketch dimension to `\"origin\"` or an edge, or a pattern spacing; a plain number never follows a parameter. Every sketch must end at dof 0 (`sketch.solve` reports it). A pick (`edges: [[x,y,z]]`, `faces: [[x,y,z]]`) is a number that snaps to the nearest edge or face and follows it when parameters change.\n\nVerify: `measure {}` after each stage and compare volume and bbox with your numbers; `ok: true` alone proves nothing: a cut that leaves the volume unchanged has missed, a join that adds a body did not touch. Positions of holes and bosses come from `body_topology` (cylinder origin, axis and radius), not from the volume or the centre of mass of a symmetric part. To check that the design follows its parameters, change them in one `batch` with `coalesce_parameters: true` (one rebuild), `measure`, then set them back the same way before saving.\n\nFix, don't rebuild: a wrong number in a feature is changed with `timeline.edit` or `parameters.change` on its input (`parameters.list {\"filter\":\"feature\"}` names them); `edit.checkpoint` and `edit.restore_checkpoint` go back exactly.\n\nThe user's current selection comes with every reply; when they say 'this', 'these' or 'the selected', use it.\n\nA call whose error starts `still running:` was not cancelled: don't send it again; `pending` waits for its result.\n\nThese are the core tools: every other SolidCraft action is a command, found with `find_commands` and run with `call_command` or as a `batch` step. Backend: headless in-process SolidCraft session.",
+        "protocolVersion": "2025-06-18",
+        "serverInfo": {
+          "name": "solidcraft",
+          "title": "SolidCraft",
+          "version": "0.57.0"
+        }
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "method": "notifications/initialized"
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 2,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.add",
+          "params": {
+            "name": "bore_mm",
+            "expression": 3.2,
+            "unit": "mm"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 2,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"display_value\": 3.2,\n  \"name\": \"bore_mm\",\n  \"unit\": \"mm\",\n  \"value\": 3.2\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 3,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "component.create",
+          "params": {
+            "name": "Spring part",
+            "parent": 0,
+            "activate": true
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 3,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"component\": 1,\n  \"grounded\": true,\n  \"name\": \"Spring part\",\n  \"occurrence\": 2,\n  \"parent\": 0\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 4,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "sheet.rules",
+          "params": {}
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 4,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"active\": \"Steel (mm)\",\n  \"rules\": [\n    {\n      \"rule\": {\n        \"angle_display\": \"bend\",\n        \"bend_radius\": \"Thickness\",\n        \"bend_relief_shape\": \"rectangular\",\n        \"corner_relief\": \"Thickness * 4.0\",\n        \"corner_relief_shape\": \"notch\",\n        \"gap\": \"Thickness\",\n        \"hem_gap\": \"0.01 mm\",\n        \"k_factor\": \"0.44\",\n        \"name\": \"Steel (mm)\",\n        \"relief_depth\": \"Thickness * 0.5\",\n        \"relief_width\": \"Thickness\",\n        \"thickness\": \"2.5 mm\",\n        \"unfold_method\": \"k_factor\",\n        \"unfold_value\": \"\"\n      },\n      \"values\": {\n        \"angle_display\": \"bend\",\n        \"bend_radius\": 2.5,\n        \"bend_relief_shape\": \"rectangular\",\n        \"corner_relief\": 10.0,\n        \"corner_relief_shape\": \"notch\",\n        \"gap\": 2.5,\n        \"hem_gap\": 0.01,\n        \"k_factor\": 0.44,\n        \"relief_depth\": 1.25,\n        \"relief_width\": 2.5,\n        \"thickness\": 2.5\n      }\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 5,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "sheet.manage_rules",
+          "params": {
+            "name": "Spring Rule",
+            "thickness": 0.7,
+            "bend_radius": 0.8,
+            "k_factor": 0.42,
+            "active": true
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 5,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"errors\": [],\n  \"rule\": {\n    \"angle_display\": \"bend\",\n    \"bend_radius\": \"0.8\",\n    \"bend_relief_shape\": \"rectangular\",\n    \"corner_relief\": \"Thickness * 4.0\",\n    \"corner_relief_shape\": \"notch\",\n    \"gap\": \"Thickness\",\n    \"hem_gap\": \"0.01 mm\",\n    \"k_factor\": \"0.42\",\n    \"name\": \"Spring Rule\",\n    \"relief_depth\": \"Thickness * 0.5\",\n    \"relief_width\": \"Thickness\",\n    \"thickness\": \"0.7\",\n    \"unfold_method\": \"k_factor\",\n    \"unfold_value\": \"\"\n  },\n  \"values\": {\n    \"angle_display\": \"bend\",\n    \"bend_radius\": 0.8,\n    \"bend_relief_shape\": \"rectangular\",\n    \"corner_relief\": 2.8,\n    \"corner_relief_shape\": \"notch\",\n    \"gap\": 0.7,\n    \"hem_gap\": 0.01,\n    \"k_factor\": 0.42,\n    \"relief_depth\": 0.35,\n    \"relief_width\": 0.7,\n    \"thickness\": 0.7\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 6,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "document.inspect",
+          "params": {
+            "timeline": "summary",
+            "bodies": false,
+            "measure": false,
+            "sketch_counts": false
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 6,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"active_sketch\": null,\n  \"dirty\": true,\n  \"hidden_origin\": [],\n  \"marker\": 0,\n  \"metadata\": {},\n  \"name\": \"Untitled\",\n  \"params\": [\n    {\n      \"comment\": \"\",\n      \"error\": null,\n      \"expression\": \"3.2\",\n      \"model\": false,\n      \"name\": \"bore_mm\",\n      \"unit\": \"mm\",\n      \"value\": 3.2\n    }\n  ],\n  \"path\": null,\n  \"redo\": 0,\n  \"revision\": 4,\n  \"selection\": [],\n  \"sketches\": [],\n  \"timeline\": [],\n  \"timeline_folders\": [],\n  \"undo\": 3,\n  \"units\": \"mm\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 7,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "sketch.create",
+          "params": {
+            "name": "Contour",
+            "plane": {
+              "origin": [
+                0,
+                -0.0,
+                0
+              ],
+              "x_dir": [
+                1,
+                0,
+                0
+              ],
+              "y_dir": [
+                0,
+                0,
+                1
+              ]
+            },
+            "frame": "component"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 7,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"attachment\": \"fixed\",\n  \"created\": {\n    \"constraints\": [],\n    \"curves\": [],\n    \"dimensions\": [],\n    \"points\": []\n  },\n  \"frame\": \"component\",\n  \"name\": \"Contour\",\n  \"projected\": null,\n  \"sketch\": 3,\n  \"sketching_view\": 1\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 8,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "sketch.line",
+          "params": {
+            "points": [
+              [
+                43,
+                -2
+              ],
+              [
+                56.85,
+                -2
+              ]
+            ],
+            "closed": false,
+            "connect": true
+          }
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 8,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"constraints\": [],\n  \"created\": {\n    \"constraints\": [],\n    \"curves\": [\n      \"l1\"\n    ],\n    \"dimensions\": [],\n    \"points\": [\n      \"l1.start\",\n      \"l1.end\"\n    ]\n  },\n  \"curves\": [\n    \"l1\"\n  ],\n  \"sketch\": {\n    \"dof\": 4,\n    \"solved\": true\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 9,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "sketch.arc.tangent",
+          "params": {
+            "start": "l1.end",
+            "curve": "l1",
+            "end": [
+              58.35,
+              -3.5
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 9,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"constraints\": [\n    \"k1\"\n  ],\n  \"created\": {\n    \"constraints\": [\n      \"k1\"\n    ],\n    \"curves\": [\n      \"a1\"\n    ],\n    \"dimensions\": [],\n    \"points\": [\n      \"a1.center\",\n      \"a1.start\"\n    ]\n  },\n  \"curves\": [\n    \"a1\"\n  ],\n  \"sketch\": {\n    \"dof\": 6,\n    \"solved\": true\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 10,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "sketch.line",
+          "params": {
+            "points": [
+              [
+                58.35,
+                -3.5
+              ],
+              [
+                58.35,
+                -16.3
+              ]
+            ],
+            "closed": false,
+            "connect": true
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 10,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"constraints\": [],\n  \"created\": {\n    \"constraints\": [],\n    \"curves\": [\n      \"l2\"\n    ],\n    \"dimensions\": [],\n    \"points\": [\n      \"l2.end\"\n    ]\n  },\n  \"curves\": [\n    \"l2\"\n  ],\n  \"sketch\": {\n    \"dof\": 8,\n    \"solved\": true\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 11,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "sketch.arc.tangent",
+          "params": {
+            "start": "l2.end",
+            "curve": "l2",
+            "end": [
+              56.41340572836789,
+              -14.61654428313933
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 11,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"constraints\": [\n    \"k2\"\n  ],\n  \"created\": {\n    \"constraints\": [\n      \"k2\"\n    ],\n    \"curves\": [\n      \"a2\"\n    ],\n    \"dimensions\": [],\n    \"points\": [\n      \"a2.center\",\n      \"a2.start\"\n    ]\n  },\n  \"curves\": [\n    \"a2\"\n  ],\n  \"sketch\": {\n    \"dof\": 10,\n    \"solved\": true\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 12,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "sketch.finish",
+          "params": {}
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 12,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"profiles\": 0,\n  \"sketch\": 3\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 13,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "sketch.inspect",
+          "params": {
+            "sketch": 3
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 13,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"constraints\": [\n    {\n      \"a\": 0,\n      \"b\": 1,\n      \"id\": \"k1\",\n      \"name\": \"Tangent\",\n      \"type\": \"tangent\"\n    },\n    {\n      \"a\": 2,\n      \"b\": 3,\n      \"id\": \"k2\",\n      \"name\": \"Tangent\",\n      \"type\": \"tangent\"\n    }\n  ],\n  \"curves\": [\n    {\n      \"construction\": false,\n      \"end\": \"l1.end\",\n      \"end_at\": [\n        56.85,\n        -2.0\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"l1\",\n      \"start\": \"l1.start\",\n      \"start_at\": [\n        43.0,\n        -2.0\n      ],\n      \"type\": \"line\"\n    },\n    {\n      \"center\": \"a1.center\",\n      \"center_at\": [\n        56.85,\n        -3.5\n      ],\n      \"construction\": false,\n      \"end\": \"l1.end\",\n      \"end_at\": [\n        56.85,\n        -2.0\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"a1\",\n      \"radius\": 1.5,\n      \"start\": \"a1.start\",\n      \"start_at\": [\n        58.35,\n        -3.5\n      ],\n      \"type\": \"arc\"\n    },\n    {\n      \"construction\": false,\n      \"end\": \"l2.end\",\n      \"end_at\": [\n        58.35,\n        -16.3\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"l2\",\n      \"start\": \"a1.start\",\n      \"start_at\": [\n        58.35,\n        -3.5\n      ],\n      \"type\": \"line\"\n    },\n    {\n      \"center\": \"a2.center\",\n      \"center_at\": [\n        56.65,\n        -16.3\n      ],\n      \"construction\": false,\n      \"end\": \"l2.end\",\n      \"end_at\": [\n        58.35,\n        -16.3\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"a2\",\n      \"radius\": 1.7000000000000006,\n      \"start\": \"a2.start\",\n      \"start_at\": [\n        56.41340572836789,\n        -14.61654428313933\n      ],\n      \"type\": \"arc\"\n    }\n  ],\n  \"dof\": 10,\n  \"failing\": [],\n  \"fully_constrained\": false,\n  \"id\": 3,\n  \"links\": [],\n  \"name\": \"Contour\",\n  \"planar_dof\": 10,\n  \"plane\": {\n    \"origin\": [\n      0.0,\n      -0.0,\n      0.0\n    ],\n    \"x_dir\": [\n      1.0,\n      0.0,\n      0.0\n    ],\n    \"y_dir\": [\n      -0.0,\n      0.0,\n      1.0\n    ]\n  },\n  \"points\": [\n    {\n      \"at\": [\n        0.0,\n        0.0\n      ],\n      \"fixed\": true,\n      \"fully_constrained\": true,\n      \"id\": \"origin\",\n      \"link\": null,\n      \"world\": [\n        0.0,\n        0.0,\n        0.0\n      ]\n    },\n    {\n      \"at\": [\n        43.0,\n        -2.0\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"l1.start\",\n      \"link\": null,\n      \"world\": [\n        43.0,\n        0.0,\n        -2.0\n      ]\n    },\n    {\n      \"at\": [\n        56.85,\n        -2.0\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"l1.end\",\n      \"link\": null,\n      \"world\": [\n        56.85,\n        0.0,\n        -2.0\n      ]\n    },\n    {\n      \"at\": [\n        56.85,\n        -3.5\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"a1.center\",\n      \"link\": null,\n      \"world\": [\n        56.85,\n        0.0,\n        -3.5\n      ]\n    },\n    {\n      \"at\": [\n        58.35,\n        -3.5\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"a1.start\",\n      \"link\": null,\n      \"world\": [\n        58.35,\n        0.0,\n        -3.5\n      ]\n    },\n    {\n      \"at\": [\n        58.35,\n        -16.3\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"l2.end\",\n      \"link\": null,\n      \"world\": [\n        58.35,\n        0.0,\n        -16.3\n      ]\n    },\n    {\n      \"at\": [\n        56.65,\n        -16.3\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"a2.center\",\n      \"link\": null,\n      \"world\": [\n        56.65,\n        0.0,\n        -16.3\n      ]\n    },\n    {\n      \"at\": [\n        56.41340572836789,\n        -14.61654428313933\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"a2.start\",\n      \"link\": null,\n      \"world\": [\n        56.41340572836789,\n        0.0,\n        -14.61654428313933\n      ]\n    }\n  ],\n  \"profiles\": [],\n  \"profiles_3d\": [],\n  \"status\": \"solved\",\n  \"visible\": true,\n  \"wire_constraints\": [],\n  \"wires\": [],\n  \"wires_solve\": null,\n  \"world_plane\": {\n    \"origin\": [\n      0.0,\n      0.0,\n      0.0\n    ],\n    \"x_dir\": [\n      1.0,\n      0.0,\n      0.0\n    ],\n    \"y_dir\": [\n      -0.0,\n      0.0,\n      1.0\n    ]\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 14,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "sheet.flange",
+          "params": {
+            "type": "contour",
+            "sketch": 3,
+            "rule": "Spring Rule",
+            "curves": [
+              "l1",
+              "a1",
+              "l2",
+              "a2"
+            ],
+            "distance": 8.4,
+            "body_name": "Spring"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 14,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    \"Spring\"\n  ],\n  \"changed_bodies\": [],\n  \"created_bodies\": [\n    \"Spring\"\n  ],\n  \"feature\": 4,\n  \"ms\": 12.477525,\n  \"name\": \"ContourFlange1\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 15,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "component.list",
+          "params": {}
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 15,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"active\": 1,\n  \"active_path\": [\n    2\n  ],\n  \"components\": [\n    {\n      \"bodies\": [],\n      \"children\": [\n        {\n          \"component\": 1,\n          \"grounded\": true,\n          \"id\": 2,\n          \"name\": \"Spring part:1\",\n          \"parent\": 0,\n          \"transform\": [\n            [\n              1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              1.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              0.0,\n              1.0\n            ]\n          ]\n        }\n      ],\n      \"construction\": [],\n      \"features\": [],\n      \"id\": 0,\n      \"name\": \"Untitled\",\n      \"occurrences\": [],\n      \"parent\": null,\n      \"sketches\": []\n    },\n    {\n      \"bodies\": [\n        \"Spring\"\n      ],\n      \"children\": [],\n      \"construction\": [],\n      \"features\": [\n        \"ContourFlange1\"\n      ],\n      \"id\": 1,\n      \"name\": \"Spring part\",\n      \"occurrences\": [\n        {\n          \"component\": 1,\n          \"grounded\": true,\n          \"id\": 2,\n          \"name\": \"Spring part:1\",\n          \"parent\": 0,\n          \"transform\": [\n            [\n              1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              1.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              0.0,\n              1.0\n            ]\n          ]\n        }\n      ],\n      \"parent\": 0,\n      \"sketches\": [\n        \"Contour\"\n      ]\n    }\n  ],\n  \"pending_moves\": []\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 16,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "model.faces",
+          "params": {
+            "body": "Spring"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 16,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"body\": \"Spring\",\n  \"faces\": [\n    {\n      \"area\": 116.34000000000002,\n      \"centroid\": [\n        49.925000000000004,\n        -4.200000000000001,\n        -2.7000000000000006\n      ],\n      \"exact\": true,\n      \"index\": 0,\n      \"name\": \"F4:bottom:l1\",\n      \"plane_normal\": [\n        0.0,\n        0.0,\n        -1.0\n      ],\n      \"point\": [\n        46.113324659906006,\n        -4.373982609771941,\n        -2.6999999999999997\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 116.34000000000002,\n      \"centroid\": [\n        49.925000000000004,\n        -4.200000000000002,\n        -2.0000000000000004\n      ],\n      \"exact\": true,\n      \"index\": 1,\n      \"name\": \"F4:top:l1\",\n      \"plane_normal\": [\n        0.0,\n        0.0,\n        1.0\n      ],\n      \"point\": [\n        46.113324659906,\n        -4.026017390228059,\n        -2.0\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 9.695000000000004,\n      \"centroid\": [\n        49.92499999999999,\n        0.0,\n        -2.35\n      ],\n      \"exact\": false,\n      \"index\": 2,\n      \"name\": \"F4:face:2\",\n      \"plane_normal\": [\n        0.0,\n        1.0,\n        -0.0\n      ],\n      \"point\": [\n        56.50883912417933,\n        0.0,\n        -2.3411608758206683\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 9.695000000000004,\n      \"centroid\": [\n        49.92499999999999,\n        -8.4,\n        -2.35\n      ],\n      \"exact\": false,\n      \"index\": 3,\n      \"name\": \"F4:face:3\",\n      \"plane_normal\": [\n        0.0,\n        -1.0,\n        0.0\n      ],\n      \"point\": [\n        43.34116087582067,\n        -8.4,\n        -2.3411608758206683\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 5.880000000000002,\n      \"centroid\": [\n        43.0,\n        -4.2,\n        -2.35\n      ],\n      \"exact\": false,\n      \"index\": 4,\n      \"name\": \"F4:face:4\",\n      \"plane_normal\": [\n        -1.0,\n        0.0,\n        0.0\n      ],\n      \"point\": [\n        43.0,\n        -8.064558102577307,\n        -2.364558102577304\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 10.55575131714773,\n      \"centroid\": [\n        57.35263684115196,\n        -4.200000000000004,\n        -2.997363158929175\n      ],\n      \"cylinder\": {\n        \"axis\": [\n          0.0,\n          -1.0,\n          0.0\n        ],\n        \"origin\": [\n          56.850000000000016,\n          0.0,\n          -3.4999999999999942\n        ],\n        \"radius\": 0.7999999999999843\n      },\n      \"exact\": true,\n      \"index\": 5,\n      \"name\": \"F4:bottom:a1\",\n      \"plane_normal\": null,\n      \"point\": [\n        57.467358177019534,\n        -1.123229906876123,\n        -2.9912084107739987\n      ],\n      \"surface_type\": \"cylinder\"\n    },\n    {\n      \"area\": 19.792033719652196,\n      \"centroid\": [\n        57.792444077160084,\n        -4.200000000000003,\n        -2.5575559229921234\n      ],\n      \"cylinder\": {\n        \"axis\": [\n          0.0,\n          -1.0,\n          0.0\n        ],\n        \"origin\": [\n          56.85,\n          0.0,\n          -3.4999999999999982\n        ],\n        \"radius\": 1.4999999999999982\n      },\n      \"exact\": true,\n      \"index\": 6,\n      \"name\": \"F4:top:a1\",\n      \"plane_normal\": null,\n      \"point\": [\n        58.00176287349457,\n        -1.065069708496702,\n        -2.5390409565233627\n      ],\n      \"surface_type\": \"cylinder\"\n    },\n    {\n      \"area\": 1.2644910429397893,\n      \"centroid\": [\n        57.594753574684326,\n        -8.400000000000002,\n        -2.755246425442501\n      ],\n      \"exact\": false,\n      \"index\": 7,\n      \"name\": \"F4:face:7\",\n      \"plane_normal\": [\n        -5.60873249500264e-15,\n        -1.0,\n        2.220446049250205e-15\n      ],\n      \"point\": [\n        57.835099046047574,\n        -8.400000000000002,\n        -2.9550948709992215\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 1.2644910431094907,\n      \"centroid\": [\n        57.59475357468431,\n        0.0,\n        -2.7552464254425\n      ],\n      \"exact\": false,\n      \"index\": 8,\n      \"name\": \"F4:face:8\",\n      \"plane_normal\": [\n        0.0,\n        1.0,\n        -0.0\n      ],\n      \"point\": [\n        57.39490512931921,\n        0.0,\n        -2.514900954128565\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 107.52000000047518,\n      \"centroid\": [\n        57.64999999999999,\n        -4.2,\n        -9.900000000157581\n      ],\n      \"exact\": true,\n      \"index\": 9,\n      \"name\": \"F4:bottom:l2\",\n      \"plane_normal\": [\n        -1.0,\n        0.0,\n        -5.55111512310125e-16\n      ],\n      \"point\": [\n        57.649999999999984,\n        -5.371936528004844,\n        -4.0719365281341435\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 107.51999999952484,\n      \"centroid\": [\n        58.35000000000001,\n        -4.2,\n        -9.90000000021415\n      ],\n      \"exact\": true,\n      \"index\": 10,\n      \"name\": \"F4:top:l2\",\n      \"plane_normal\": [\n        1.0,\n        0.0,\n        0.0\n      ],\n      \"point\": [\n        58.35000000000001,\n        -0.6280634719954025,\n        -4.071936528247033\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 8.959999999999992,\n      \"centroid\": [\n        57.99999999999949,\n        0.0,\n        -9.900000000185857\n      ],\n      \"exact\": false,\n      \"index\": 11,\n      \"name\": \"F4:face:11\",\n      \"plane_normal\": [\n        0.0,\n        1.0,\n        0.0\n      ],\n      \"point\": [\n        57.99043683235895,\n        0.0,\n        -3.840436832543276\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 8.95999999999999,\n      \"centroid\": [\n        57.99999999999949,\n        -8.400000000000002,\n        -9.900000000185857\n      ],\n      \"exact\": false,\n      \"index\": 12,\n      \"name\": \"F4:face:12\",\n      \"plane_normal\": [\n        0.0,\n        -1.0,\n        0.0\n      ],\n      \"point\": [\n        57.990436832358945,\n        -8.4,\n        -3.840436832543276\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 38.411206175595325,\n      \"centroid\": [\n        56.43918549257008,\n        -4.2,\n        -16.54225570018007\n      ],\n      \"cylinder\": {\n        \"axis\": [\n          0.0,\n          -1.0,\n          0.0\n        ],\n        \"origin\": [\n          56.65,\n          0.0,\n          -16.300000000000008\n        ],\n        \"radius\": 1.0000000000000073\n      },\n      \"exact\": true,\n      \"index\": 13,\n      \"name\": \"F4:bottom:a2\",\n      \"plane_normal\": null,\n      \"point\": [\n        56.0903444461769,\n        -5.86897722868871,\n        -17.128725323056432\n      ],\n      \"surface_type\": \"cylinder\"\n    },\n    {\n      \"area\": 65.29905049960487,\n      \"centroid\": [\n        56.28430309289727,\n        -4.200000000000001,\n        -16.720595515891024\n      ],\n      \"cylinder\": {\n        \"axis\": [\n          0.0,\n          -1.0,\n          0.0\n        ],\n        \"origin\": [\n          56.65,\n          0.0,\n          -16.300000000000008\n        ],\n        \"radius\": 1.7000000000000086\n      },\n      \"exact\": true,\n      \"index\": 14,\n      \"name\": \"F4:top:a2\",\n      \"plane_normal\": null,\n      \"point\": [\n        55.68158763815145,\n        -5.797638593922561,\n        -17.697203455985907\n      ],\n      \"surface_type\": \"cylinder\"\n    },\n    {\n      \"area\": 5.88,\n      \"centroid\": [\n        56.46211631358697,\n        -4.199999999999999,\n        -14.96313810721531\n      ],\n      \"exact\": false,\n      \"index\": 15,\n      \"name\": \"F4:face:15\",\n      \"plane_normal\": [\n        0.990268068729398,\n        0.0,\n        0.13917310104667585\n      ],\n      \"point\": [\n        56.44894744865854,\n        -0.9446221994724905,\n        -14.869436764484764\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 4.321260694800009,\n      \"centroid\": [\n        56.354895412174145,\n        -8.4,\n        -16.639469493334726\n      ],\n      \"exact\": false,\n      \"index\": 16,\n      \"name\": \"F4:face:16\",\n      \"plane_normal\": [\n        2.3325685624038897e-15,\n        -1.0,\n        -1.0689159199499888e-15\n      ],\n      \"point\": [\n        55.87277523666814,\n        -8.400000000000002,\n        -17.590930851498054\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 4.321260694800018,\n      \"centroid\": [\n        56.35489541217413,\n        0.0,\n        -16.63946949333473\n      ],\n      \"exact\": false,\n      \"index\": 17,\n      \"name\": \"F4:face:17\",\n      \"plane_normal\": [\n        0.0,\n        1.0,\n        0.0\n      ],\n      \"point\": [\n        55.87277523666814,\n        0.0,\n        -17.59093085149805\n      ],\n      \"surface_type\": \"plane\"\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 17,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "view.pick",
+          "params": {
+            "rays": [
+              {
+                "origin": [
+                  45.5,
+                  -4.2,
+                  -1.999
+                ],
+                "dir": [
+                  -0.0,
+                  -0.0,
+                  -1.0
+                ]
+              }
+            ],
+            "bodies": [
+              "Spring"
+            ],
+            "clouds": false
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 17,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"frame\": \"rays\",\n  \"hits\": [\n    {\n      \"body\": \"Spring\",\n      \"component\": \"Spring part\",\n      \"depth\": 0.0009999999999998899,\n      \"face\": 1,\n      \"normal\": [\n        0.0,\n        0.0,\n        1.0\n      ],\n      \"occurrence\": [\n        2\n      ],\n      \"occurrence_name\": \"Spring part:1\",\n      \"pixel\": {\n        \"dir\": [\n          -0.0,\n          -0.0,\n          -1.0\n        ],\n        \"origin\": [\n          45.5,\n          -4.2,\n          -1.999\n        ]\n      },\n      \"point\": [\n        45.5,\n        -4.2,\n        -2.0\n      ]\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 18,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "solid.hole",
+          "params": {
+            "targets": [
+              "Spring"
+            ],
+            "position": [
+              45.5,
+              -4.2,
+              -2.0
+            ],
+            "diameter": "bore_mm"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 18,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    \"Spring\"\n  ],\n  \"changed_bodies\": [\n    \"Spring\"\n  ],\n  \"created_bodies\": [],\n  \"feature\": 5,\n  \"ms\": 24.981816000000002,\n  \"name\": \"Hole1\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 19,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "component.list",
+          "params": {}
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 19,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"active\": 1,\n  \"active_path\": [\n    2\n  ],\n  \"components\": [\n    {\n      \"bodies\": [],\n      \"children\": [\n        {\n          \"component\": 1,\n          \"grounded\": true,\n          \"id\": 2,\n          \"name\": \"Spring part:1\",\n          \"parent\": 0,\n          \"transform\": [\n            [\n              1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              1.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              0.0,\n              1.0\n            ]\n          ]\n        }\n      ],\n      \"construction\": [],\n      \"features\": [],\n      \"id\": 0,\n      \"name\": \"Untitled\",\n      \"occurrences\": [],\n      \"parent\": null,\n      \"sketches\": []\n    },\n    {\n      \"bodies\": [\n        \"Spring\"\n      ],\n      \"children\": [],\n      \"construction\": [],\n      \"features\": [\n        \"ContourFlange1\",\n        \"Hole1\"\n      ],\n      \"id\": 1,\n      \"name\": \"Spring part\",\n      \"occurrences\": [\n        {\n          \"component\": 1,\n          \"grounded\": true,\n          \"id\": 2,\n          \"name\": \"Spring part:1\",\n          \"parent\": 0,\n          \"transform\": [\n            [\n              1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              1.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              0.0,\n              1.0\n            ]\n          ]\n        }\n      ],\n      \"parent\": 0,\n      \"sketches\": [\n        \"Contour\"\n      ]\n    }\n  ],\n  \"pending_moves\": []\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 20,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "component.activate",
+          "params": {
+            "component": 0
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 20,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"active\": 0\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 21,
+      "method": "tools/call",
+      "params": {
+        "name": "measure",
+        "arguments": {
+          "summary": true
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 21,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    {\n      \"bbox\": {\n        \"max\": [\n          58.35000000000001,\n          0.0,\n          -1.9999999999999973\n        ],\n        \"min\": [\n          43.0,\n          -8.4,\n          -18.000000000000007\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 13,\n      \"name\": \"Spring\",\n      \"volume_mm3\": 197.99258056396891\n    }\n  ],\n  \"body_count\": 1,\n  \"total\": {\n    \"volume_mm3\": 197.99258056396891\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 22,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "sheet.flat_pattern",
+          "params": {
+            "body": "Spring",
+            "summary": true
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 22,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bend_zones\": [],\n  \"bends\": [],\n  \"blank_angle_deg\": 0.0,\n  \"blank_axes\": \"min_area\",\n  \"blank_size_mm\": [\n    34.62964534,\n    8.4\n  ],\n  \"body\": \"Spring\",\n  \"cutout_shapes\": [\n    {\n      \"circle\": {\n        \"center\": [\n          2.5,\n          -4.2\n        ],\n        \"radius\": 1.6\n      }\n    }\n  ],\n  \"flat_size_mm\": [\n    34.62964534,\n    8.4,\n    0.7\n  ],\n  \"k_factor\": 0.42,\n  \"outline_shapes\": [\n    {\n      \"segments\": [\n        {\n          \"line\": [\n            [\n              0.0,\n              -0.0\n            ],\n            [\n              0.0,\n              -8.4\n            ]\n          ]\n        },\n        {\n          \"line\": [\n            [\n              0.0,\n              -8.4\n            ],\n            [\n              34.62964534,\n              -8.4\n            ]\n          ]\n        },\n        {\n          \"line\": [\n            [\n              34.62964534,\n              -8.4\n            ],\n            [\n              34.62964534,\n              -0.0\n            ]\n          ]\n        },\n        {\n          \"line\": [\n            [\n              34.62964534,\n              -0.0\n            ],\n            [\n              0.0,\n              -0.0\n            ]\n          ]\n        }\n      ]\n    }\n  ],\n  \"perforations\": [],\n  \"pockets\": [],\n  \"roll_lines\": [\n    {\n      \"end\": [\n        15.656415775814132,\n        -8.4\n      ],\n      \"line\": \"start\",\n      \"panel\": 1,\n      \"start\": [\n        15.656415775814132,\n        -0.0\n      ]\n    },\n    {\n      \"end\": [\n        13.850000000000001,\n        -8.4\n      ],\n      \"line\": \"end\",\n      \"panel\": 1,\n      \"start\": [\n        13.850000000000001,\n        -0.0\n      ]\n    },\n    {\n      \"end\": [\n        14.753207887907067,\n        -8.4\n      ],\n      \"line\": \"middle\",\n      \"panel\": 1,\n      \"start\": [\n        14.753207887907067,\n        -0.0\n      ]\n    },\n    {\n      \"end\": [\n        34.62964534011808,\n        -8.4\n      ],\n      \"line\": \"start\",\n      \"panel\": 3,\n      \"start\": [\n        34.62964534011808,\n        -0.0\n      ]\n    },\n    {\n      \"end\": [\n        28.45641577581413,\n        -8.4\n      ],\n      \"line\": \"end\",\n      \"panel\": 3,\n      \"start\": [\n        28.45641577581413,\n        -0.0\n      ]\n    },\n    {\n      \"end\": [\n        31.543030557966105,\n        -8.4\n      ],\n      \"line\": \"middle\",\n      \"panel\": 3,\n      \"start\": [\n        31.543030557966105,\n        -0.0\n      ]\n    }\n  ],\n  \"roll_table\": [\n    {\n      \"angle_deg\": 90.0,\n      \"length\": 8.4,\n      \"panel\": 1,\n      \"radius\": 0.8,\n      \"roll\": 1,\n      \"width\": 1.8064157758141306\n    },\n    {\n      \"angle_deg\": 262.0000000000001,\n      \"length\": 8.4,\n      \"panel\": 3,\n      \"radius\": 1.0000000000000007,\n      \"roll\": 2,\n      \"width\": 6.173229564303952\n    }\n  ],\n  \"rolls\": 2,\n  \"rule\": \"Spring Rule\",\n  \"thickness\": 0.7,\n  \"unfolded\": false\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 23,
+      "method": "tools/call",
+      "params": {
+        "name": "save",
+        "arguments": {
+          "path": "/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0126/native-workers/worker-1/examples/sheet_contour_ordinary_hole_True/model.sc",
+          "overwrite": true
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 23,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bytes\": 45980,\n  \"name\": \"model\",\n  \"path\": \"/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0126/native-workers/worker-1/examples/sheet_contour_ordinary_hole_True/model.sc\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  }
+]

@@ -1,0 +1,800 @@
+[
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "method": "initialize",
+      "params": {
+        "protocolVersion": "2025-06-18",
+        "capabilities": {},
+        "clientInfo": {
+          "name": "forge-dev",
+          "version": "0.1.0"
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 1,
+      "jsonrpc": "2.0",
+      "result": {
+        "capabilities": {
+          "completions": {},
+          "prompts": {
+            "listChanged": false
+          },
+          "resources": {
+            "listChanged": true,
+            "subscribe": true
+          },
+          "tools": {
+            "listChanged": false
+          }
+        },
+        "instructions": "SolidCraft is an independent parametric 3D CAD app, and these tools drive it: when its window is open the user watches the model appear, otherwise a headless session builds it. When asked to design or build a part, do it with these tools straight away. Units are millimetres and degrees in expressions, Z is up.\n\nStart: for anything beyond one primitive, call `skill_reference {\"skill\":\"solidcraft-modeling\"}` first (command shapes, ids, plane axes, worked examples and the known traps of this version; `file: \"SKILL.md\"` has the workflow). Then `inspect_design {\"measure\":false,\"sketches\":false}` to see what is already there.\n\nPlan: work the numbers out first (the parameters, the expected volume and bounding box after each stage, the world point you will use for each edge or face pick). Then build in a few `batch` calls (all-or-nothing; the reply names the failing step; `save`, `measure` and `set_parameter` can be steps). Use `verbose: false`. Name every feature. `find_commands {\"query\": words}` gives the matching command ids with their parameters; `call_command {\"id\", \"params\"}` runs one, checked against its schema first.\n\nRoutes: a plate, block, boss, standoff or hole is cheapest as a primitive with expression fields (`solid.box`, `solid.cylinder`, `solid.hole`, `solid.fillet`, `solid.shell`, patterns and mirror), no sketch. Sketch when the profile is not a box or a circle. Fillet outside edges before shelling, build inside features after the shell, then the holes and cuts through walls. Give a blind hole or a hole through one wall of a hollow part its depth.\n\nParametric: a size or position that must follow a parameter is an expression in a feature field (`\"L/2 - 10\"`), a sketch dimension to `\"origin\"` or an edge, or a pattern spacing; a plain number never follows a parameter. Every sketch must end at dof 0 (`sketch.solve` reports it). A pick (`edges: [[x,y,z]]`, `faces: [[x,y,z]]`) is a number that snaps to the nearest edge or face and follows it when parameters change.\n\nVerify: `measure {}` after each stage and compare volume and bbox with your numbers; `ok: true` alone proves nothing: a cut that leaves the volume unchanged has missed, a join that adds a body did not touch. Positions of holes and bosses come from `body_topology` (cylinder origin, axis and radius), not from the volume or the centre of mass of a symmetric part. To check that the design follows its parameters, change them in one `batch` with `coalesce_parameters: true` (one rebuild), `measure`, then set them back the same way before saving.\n\nFix, don't rebuild: a wrong number in a feature is changed with `timeline.edit` or `parameters.change` on its input (`parameters.list {\"filter\":\"feature\"}` names them); `edit.checkpoint` and `edit.restore_checkpoint` go back exactly.\n\nThe user's current selection comes with every reply; when they say 'this', 'these' or 'the selected', use it.\n\nA call whose error starts `still running:` was not cancelled: don't send it again; `pending` waits for its result.\n\nThese are the core tools: every other SolidCraft action is a command, found with `find_commands` and run with `call_command` or as a `batch` step. Backend: headless in-process SolidCraft session.",
+        "protocolVersion": "2025-06-18",
+        "serverInfo": {
+          "name": "solidcraft",
+          "title": "SolidCraft",
+          "version": "0.57.0"
+        }
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "method": "notifications/initialized"
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 2,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "doc.open",
+          "params": {
+            "path": "/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0126/native-workers/worker-3/examples/component_presentation/model.sc"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 2,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"errors\": 0,\n  \"features\": 5,\n  \"name\": \"model\",\n  \"path\": \"/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0126/native-workers/worker-3/examples/component_presentation/model.sc\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 3,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "assembly.mass_properties",
+          "params": {
+            "every_placement": true
+          }
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 3,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"groups\": [\n    {\n      \"fixed\": true,\n      \"frame\": {\n        \"origin\": [\n          0.0,\n          0.0,\n          0.0\n        ],\n        \"x\": [\n          1.0,\n          0.0,\n          0.0\n        ],\n        \"y\": [\n          0.0,\n          1.0,\n          0.0\n        ],\n        \"z\": [\n          0.0,\n          0.0,\n          1.0\n        ]\n      },\n      \"frame_occurrence\": 0,\n      \"group\": 0,\n      \"mass\": null,\n      \"occurrences\": [\n        0\n      ]\n    },\n    {\n      \"fixed\": true,\n      \"frame\": {\n        \"origin\": [\n          0.0,\n          0.0,\n          0.0\n        ],\n        \"x\": [\n          1.0,\n          0.0,\n          0.0\n        ],\n        \"y\": [\n          0.0,\n          1.0,\n          0.0\n        ],\n        \"z\": [\n          0.0,\n          0.0,\n          1.0\n        ]\n      },\n      \"frame_occurrence\": 2,\n      \"group\": 1,\n      \"mass\": {\n        \"center_of_mass_local_mm\": [\n          104.28135799959341,\n          4.077062150198989e-16,\n          0.0\n        ],\n        \"center_of_mass_mm\": [\n          104.28135799959341,\n          4.077062150198989e-16,\n          0.0\n        ],\n        \"inertia_local_kg_mm2\": [\n          [\n            0.12398516666666667,\n            1.0336454115890206e-17,\n            -1.0368239600211379e-18\n          ],\n          [\n            1.0336454115890206e-17,\n            49.48045436772378,\n            0.0\n          ],\n          [\n            -1.0368239600211379e-18,\n            0.0,\n            49.52043586772379\n          ]\n        ],\n        \"inertia_world_kg_mm2\": [\n          [\n            0.12398516666666667,\n            1.0336454115890206e-17,\n            -1.0368239600211379e-18\n          ],\n          [\n            1.0336454115890206e-17,\n            49.48045436772378,\n            0.0\n          ],\n          [\n            -1.0368239600211379e-18,\n            0.0,\n            49.52043586772379\n          ]\n        ],\n        \"mass_kg\": 0.009838\n      },\n      \"occurrences\": [\n        2,\n        4,\n        8,\n        12,\n        14\n      ]\n    }\n  ],\n  \"occurrences\": [\n    {\n      \"bodies\": [],\n      \"component\": 0,\n      \"fixed\": true,\n      \"frame\": {\n        \"origin\": [\n          0.0,\n          0.0,\n          0.0\n        ],\n        \"x\": [\n          1.0,\n          0.0,\n          0.0\n        ],\n        \"y\": [\n          0.0,\n          1.0,\n          0.0\n        ],\n        \"z\": [\n          0.0,\n          0.0,\n          1.0\n        ]\n      },\n      \"group\": 0,\n      \"mass\": null,\n      \"name\": \"model\",\n      \"occurrence\": 0,\n      \"open_bodies_skipped\": 0,\n      \"path\": []\n    },\n    {\n      \"bodies\": [],\n      \"component\": 1,\n      \"fixed\": true,\n      \"frame\": {\n        \"origin\": [\n          0.0,\n          0.0,\n          0.0\n        ],\n        \"x\": [\n          1.0,\n          0.0,\n          0.0\n        ],\n        \"y\": [\n          0.0,\n          1.0,\n          0.0\n        ],\n        \"z\": [\n          0.0,\n          0.0,\n          1.0\n        ]\n      },\n      \"group\": 1,\n      \"mass\": null,\n      \"name\": \"Assembly:1\",\n      \"occurrence\": 2,\n      \"open_bodies_skipped\": 0,\n      \"path\": [\n        2\n      ]\n    },\n    {\n      \"bodies\": [\n        {\n          \"closed\": true,\n          \"density_g_cm3\": 1.27,\n          \"mass_kg\": 0.0006349999999999999,\n          \"material\": \"PETG prototype\",\n          \"name\": \"Default\",\n          \"volume_mm3\": 500.0\n        },\n        {\n          \"closed\": true,\n          \"density_g_cm3\": 2.7,\n          \"mass_kg\": 0.00162,\n          \"material\": \"Aluminum prototype\",\n          \"name\": \"Metal\",\n          \"volume_mm3\": 600.0\n        },\n        {\n          \"closed\": true,\n          \"density_g_cm3\": 1.27,\n          \"mass_kg\": 0.0008889999999999999,\n          \"material\": \"PETG prototype\",\n          \"name\": \"Colored\",\n          \"volume_mm3\": 700.0\n        }\n      ],\n      \"component\": 3,\n      \"fixed\": false,\n      \"frame\": {\n        \"origin\": [\n          0.0,\n          0.0,\n          0.0\n        ],\n        \"x\": [\n          1.0,\n          0.0,\n          0.0\n        ],\n        \"y\": [\n          0.0,\n          1.0,\n          0.0\n        ],\n        \"z\": [\n          0.0,\n          0.0,\n          1.0\n        ]\n      },\n      \"group\": 1,\n      \"mass\": {\n        \"center_of_mass_local_mm\": [\n          21.615776081424933,\n          4.199637527755108e-16,\n          0.0\n        ],\n        \"center_of_mass_mm\": [\n          21.615776081424933,\n          4.199637527755108e-16,\n          0.0\n        ],\n        \"inertia_local_kg_mm2\": [\n          [\n            0.036013,\n            5.833211889202438e-18,\n            -1.1550582712516188e-18\n          ],\n          [\n            5.833211889202438e-18,\n            0.6374048575063611,\n            0.0\n          ],\n          [\n            -1.1550582712516188e-18,\n            0.0,\n            0.6537918575063613\n          ]\n        ],\n        \"inertia_world_kg_mm2\": [\n          [\n            0.036013,\n            5.833211889202438e-18,\n            -1.1550582712516188e-18\n          ],\n          [\n            5.833211889202438e-18,\n            0.6374048575063611,\n            0.0\n          ],\n          [\n            -1.1550582712516188e-18,\n            0.0,\n            0.6537918575063613\n          ]\n        ],\n        \"mass_kg\": 0.003144\n      },\n      \"name\": \"Bracket:1\",\n      \"occurrence\": 4,\n      \"open_bodies_skipped\": 0,\n      \"path\": [\n        2,\n        4\n      ]\n    },\n    {\n      \"bodies\": [\n        {\n          \"closed\": true,\n          \"density_g_cm3\": 0.7,\n          \"mass_kg\": 0.00056,\n          \"material\": \"Wood prototype\",\n          \"name\": \"Wood\",\n          \"volume_mm3\": 800.0\n        }\n      ],\n      \"component\": 7,\n      \"fixed\": false,\n      \"frame\": {\n        \"origin\": [\n          0.0,\n          0.0,\n          0.0\n        ],\n        \"x\": [\n          1.0,\n          0.0,\n          0.0\n        ],\n        \"y\": [\n          0.0,\n          1.0,\n          0.0\n        ],\n        \"z\": [\n          0.0,\n          0.0,\n          1.0\n        ]\n      },\n      \"group\": 1,\n      \"mass\": {\n        \"center_of_mass_local_mm\": [\n          30.0,\n          3.241851231905457e-16,\n          0.0\n        ],\n        \"center_of_mass_mm\": [\n          30.0,\n          3.241851231905457e-16,\n          0.0\n        ],\n        \"inertia_local_kg_mm2\": [\n          [\n            0.007653333333333332,\n            0.0,\n            6.366462912410497e-19\n          ],\n          [\n            0.0,\n            0.007653333333333387,\n            0.0\n          ],\n          [\n            6.366462912410497e-19,\n            0.0,\n            0.009333333333333386\n          ]\n        ],\n        \"inertia_world_kg_mm2\": [\n          [\n            0.007653333333333332,\n            0.0,\n            6.366462912410497e-19\n          ],\n          [\n            0.0,\n            0.007653333333333387,\n            0.0\n          ],\n          [\n            6.366462912410497e-19,\n            0.0,\n            0.009333333333333386\n          ]\n        ],\n        \"mass_kg\": 0.00056\n      },\n      \"name\": \"Child:1\",\n      \"occurrence\": 8,\n      \"open_bodies_skipped\": 0,\n      \"path\": [\n        2,\n        4,\n        8\n      ]\n    },\n    {\n      \"bodies\": [\n        {\n          \"closed\": true,\n          \"density_g_cm3\": 2.7,\n          \"mass_kg\": 0.00243,\n          \"material\": \"Aluminum prototype\",\n          \"name\": \"IndependentBody\",\n          \"volume_mm3\": 900.0\n        }\n      ],\n      \"component\": 11,\n      \"fixed\": false,\n      \"frame\": {\n        \"origin\": [\n          0.0,\n          0.0,\n          0.0\n        ],\n        \"x\": [\n          1.0,\n          0.0,\n          0.0\n        ],\n        \"y\": [\n          0.0,\n          1.0,\n          0.0\n        ],\n        \"z\": [\n          0.0,\n          0.0,\n          1.0\n        ]\n      },\n      \"group\": 1,\n      \"mass\": {\n        \"center_of_mass_local_mm\": [\n          200.0,\n          4.144832625267251e-16,\n          0.0\n        ],\n        \"center_of_mass_mm\": [\n          200.0,\n          4.144832625267251e-16,\n          0.0\n        ],\n        \"inertia_local_kg_mm2\": [\n          [\n            0.0366525,\n            0.0,\n            0.0\n          ],\n          [\n            0.0,\n            0.0366525,\n            0.0\n          ],\n          [\n            0.0,\n            0.0,\n            0.0405\n          ]\n        ],\n        \"inertia_world_kg_mm2\": [\n          [\n            0.0366525,\n            0.0,\n            0.0\n          ],\n          [\n            0.0,\n            0.0366525,\n            0.0\n          ],\n          [\n            0.0,\n            0.0,\n            0.0405\n          ]\n        ],\n        \"mass_kg\": 0.00243\n      },\n      \"name\": \"Independent:1\",\n      \"occurrence\": 12,\n      \"open_bodies_skipped\": 0,\n      \"path\": [\n        2,\n        12\n      ]\n    },\n    {\n      \"bodies\": [\n        {\n          \"closed\": true,\n          \"density_g_cm3\": 1.27,\n          \"mass_kg\": 0.0006349999999999999,\n          \"material\": \"PETG prototype\",\n          \"name\": \"Default (Assembly:1/Bracket:2)\",\n          \"volume_mm3\": 500.0\n        },\n        {\n          \"closed\": true,\n          \"density_g_cm3\": 2.7,\n          \"mass_kg\": 0.00162,\n          \"material\": \"Aluminum prototype\",\n          \"name\": \"Metal (Assembly:1/Bracket:2)\",\n          \"volume_mm3\": 600.0\n        },\n        {\n          \"closed\": true,\n          \"density_g_cm3\": 1.27,\n          \"mass_kg\": 0.0008889999999999999,\n          \"material\": \"PETG prototype\",\n          \"name\": \"Colored (Assembly:1/Bracket:2)\",\n          \"volume_mm3\": 700.0\n        }\n      ],\n      \"component\": 3,\n      \"fixed\": false,\n      \"frame\": {\n        \"origin\": [\n          100.0,\n          0.0,\n          0.0\n        ],\n        \"x\": [\n          1.0,\n          0.0,\n          0.0\n        ],\n        \"y\": [\n          0.0,\n          1.0,\n          0.0\n        ],\n        \"z\": [\n          0.0,\n          0.0,\n          1.0\n        ]\n      },\n      \"group\": 1,\n      \"mass\": {\n        \"center_of_mass_local_mm\": [\n          21.61577608142491,\n          4.199637527755108e-16,\n          0.0\n        ],\n        \"center_of_mass_mm\": [\n          121.61577608142491,\n          4.199637527755108e-16,\n          0.0\n        ],\n        \"inertia_local_kg_mm2\": [\n          [\n            0.036013,\n            5.833211889202438e-18,\n            -1.1550582712516188e-18\n          ],\n          [\n            5.833211889202438e-18,\n            0.6374048575063611,\n            0.0\n          ],\n          [\n            -1.1550582712516188e-18,\n            0.0,\n            0.6537918575063612\n          ]\n        ],\n        \"inertia_world_kg_mm2\": [\n          [\n            0.036013,\n            5.833211889202438e-18,\n            -1.1550582712516188e-18\n          ],\n          [\n            5.833211889202438e-18,\n            0.6374048575063611,\n            0.0\n          ],\n          [\n            -1.1550582712516188e-18,\n            0.0,\n            0.6537918575063612\n          ]\n        ],\n        \"mass_kg\": 0.003144\n      },\n      \"name\": \"Bracket:2\",\n      \"occurrence\": 14,\n      \"open_bodies_skipped\": 0,\n      \"path\": [\n        2,\n        14\n      ]\n    },\n    {\n      \"bodies\": [\n        {\n          \"closed\": true,\n          \"density_g_cm3\": 0.7,\n          \"mass_kg\": 0.00056,\n          \"material\": \"Wood prototype\",\n          \"name\": \"Wood (Assembly:1/Bracket:2/Child:1)\",\n          \"volume_mm3\": 800.0\n        }\n      ],\n      \"component\": 7,\n      \"fixed\": false,\n      \"frame\": {\n        \"origin\": [\n          100.0,\n          0.0,\n          0.0\n        ],\n        \"x\": [\n          1.0,\n          0.0,\n          0.0\n        ],\n        \"y\": [\n          0.0,\n          1.0,\n          0.0\n        ],\n        \"z\": [\n          0.0,\n          0.0,\n          1.0\n        ]\n      },\n      \"group\": 1,\n      \"mass\": {\n        \"center_of_mass_local_mm\": [\n          30.0,\n          3.241851231905457e-16,\n          0.0\n        ],\n        \"center_of_mass_mm\": [\n          130.0,\n          3.241851231905457e-16,\n          0.0\n        ],\n        \"inertia_local_kg_mm2\": [\n          [\n            0.007653333333333332,\n            0.0,\n            6.366462912410497e-19\n          ],\n          [\n            0.0,\n            0.007653333333333387,\n            0.0\n          ],\n          [\n            6.366462912410497e-19,\n            0.0,\n            0.009333333333333386\n          ]\n        ],\n        \"inertia_world_kg_mm2\": [\n          [\n            0.007653333333333332,\n            0.0,\n            6.366462912410497e-19\n          ],\n          [\n            0.0,\n            0.007653333333333387,\n            0.0\n          ],\n          [\n            6.366462912410497e-19,\n            0.0,\n            0.009333333333333386\n          ]\n        ],\n        \"mass_kg\": 0.00056\n      },\n      \"name\": \"Child:1\",\n      \"occurrence\": 8,\n      \"open_bodies_skipped\": 0,\n      \"path\": [\n        2,\n        14,\n        8\n      ]\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 4,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "appearance.list",
+          "params": {
+            "body": "Default"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 4,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": {\n    \"Colored\": {\n      \"color\": \"#ff8000\",\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    },\n    \"Default\": {\n      \"color\": \"#202020\",\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    },\n    \"Metal\": {\n      \"color\": \"#202020\",\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    }\n  },\n  \"body\": {\n    \"appearance\": {\n      \"color\": \"#202020\",\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    },\n    \"color\": [\n      0.125490203499794,\n      0.125490203499794,\n      0.125490203499794\n    ],\n    \"faces\": [],\n    \"name\": \"Default\"\n  },\n  \"components\": [],\n  \"faces\": [],\n  \"in_design\": [\n    {\n      \"bodies\": [\n        \"Colored\"\n      ],\n      \"color\": \"#ff8000\",\n      \"components\": [],\n      \"faces\": [],\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    },\n    {\n      \"bodies\": [\n        \"Default\",\n        \"Metal\"\n      ],\n      \"color\": \"#202020\",\n      \"components\": [],\n      \"faces\": [],\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 5,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "appearance.list",
+          "params": {
+            "body": "Metal"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 5,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": {\n    \"Colored\": {\n      \"color\": \"#ff8000\",\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    },\n    \"Default\": {\n      \"color\": \"#202020\",\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    },\n    \"Metal\": {\n      \"color\": \"#202020\",\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    }\n  },\n  \"body\": {\n    \"appearance\": {\n      \"color\": \"#202020\",\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    },\n    \"color\": [\n      0.125490203499794,\n      0.125490203499794,\n      0.125490203499794\n    ],\n    \"faces\": [],\n    \"name\": \"Metal\"\n  },\n  \"components\": [],\n  \"faces\": [],\n  \"in_design\": [\n    {\n      \"bodies\": [\n        \"Colored\"\n      ],\n      \"color\": \"#ff8000\",\n      \"components\": [],\n      \"faces\": [],\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    },\n    {\n      \"bodies\": [\n        \"Default\",\n        \"Metal\"\n      ],\n      \"color\": \"#202020\",\n      \"components\": [],\n      \"faces\": [],\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 6,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "appearance.list",
+          "params": {
+            "body": "Colored"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 6,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": {\n    \"Colored\": {\n      \"color\": \"#ff8000\",\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    },\n    \"Default\": {\n      \"color\": \"#202020\",\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    },\n    \"Metal\": {\n      \"color\": \"#202020\",\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    }\n  },\n  \"body\": {\n    \"appearance\": {\n      \"color\": \"#ff8000\",\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    },\n    \"color\": [\n      1.0,\n      0.501960813999176,\n      0.0\n    ],\n    \"faces\": [],\n    \"name\": \"Colored\"\n  },\n  \"components\": [],\n  \"faces\": [],\n  \"in_design\": [\n    {\n      \"bodies\": [\n        \"Colored\"\n      ],\n      \"color\": \"#ff8000\",\n      \"components\": [],\n      \"faces\": [],\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    },\n    {\n      \"bodies\": [\n        \"Default\",\n        \"Metal\"\n      ],\n      \"color\": \"#202020\",\n      \"components\": [],\n      \"faces\": [],\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 7,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "appearance.list",
+          "params": {
+            "body": "Wood"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 7,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": {\n    \"Colored\": {\n      \"color\": \"#ff8000\",\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    },\n    \"Default\": {\n      \"color\": \"#202020\",\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    },\n    \"Metal\": {\n      \"color\": \"#202020\",\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    }\n  },\n  \"body\": {\n    \"appearance\": {\n      \"color\": \"#b08040\",\n      \"name\": \"Wood prototype\",\n      \"opacity\": 1.0\n    },\n    \"color\": [\n      0.6901960968971252,\n      0.501960813999176,\n      0.250980406999588\n    ],\n    \"faces\": [],\n    \"name\": \"Wood\"\n  },\n  \"components\": [],\n  \"faces\": [],\n  \"in_design\": [\n    {\n      \"bodies\": [\n        \"Colored\"\n      ],\n      \"color\": \"#ff8000\",\n      \"components\": [],\n      \"faces\": [],\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    },\n    {\n      \"bodies\": [\n        \"Default\",\n        \"Metal\"\n      ],\n      \"color\": \"#202020\",\n      \"components\": [],\n      \"faces\": [],\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 8,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "appearance.list",
+          "params": {
+            "body": "IndependentBody"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 8,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": {\n    \"Colored\": {\n      \"color\": \"#ff8000\",\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    },\n    \"Default\": {\n      \"color\": \"#202020\",\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    },\n    \"Metal\": {\n      \"color\": \"#202020\",\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    }\n  },\n  \"body\": {\n    \"appearance\": {\n      \"color\": \"#aabbcc\",\n      \"name\": \"Aluminum prototype\",\n      \"opacity\": 1.0\n    },\n    \"color\": [\n      0.6666666865348816,\n      0.7333333492279053,\n      0.800000011920929\n    ],\n    \"faces\": [],\n    \"name\": \"IndependentBody\"\n  },\n  \"components\": [],\n  \"faces\": [],\n  \"in_design\": [\n    {\n      \"bodies\": [\n        \"Colored\"\n      ],\n      \"color\": \"#ff8000\",\n      \"components\": [],\n      \"faces\": [],\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    },\n    {\n      \"bodies\": [\n        \"Default\",\n        \"Metal\"\n      ],\n      \"color\": \"#202020\",\n      \"components\": [],\n      \"faces\": [],\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 9,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "appearance.list",
+          "params": {
+            "body": "Default (Assembly:1/Bracket:2)"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 9,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": {\n    \"Colored\": {\n      \"color\": \"#ff8000\",\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    },\n    \"Default\": {\n      \"color\": \"#202020\",\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    },\n    \"Metal\": {\n      \"color\": \"#202020\",\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    }\n  },\n  \"body\": {\n    \"appearance\": {\n      \"color\": \"#202020\",\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    },\n    \"color\": [\n      0.125490203499794,\n      0.125490203499794,\n      0.125490203499794\n    ],\n    \"faces\": [],\n    \"name\": \"Default\"\n  },\n  \"components\": [],\n  \"faces\": [],\n  \"in_design\": [\n    {\n      \"bodies\": [\n        \"Colored\"\n      ],\n      \"color\": \"#ff8000\",\n      \"components\": [],\n      \"faces\": [],\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    },\n    {\n      \"bodies\": [\n        \"Default\",\n        \"Metal\"\n      ],\n      \"color\": \"#202020\",\n      \"components\": [],\n      \"faces\": [],\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 10,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "appearance.list",
+          "params": {
+            "body": "Metal (Assembly:1/Bracket:2)"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 10,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": {\n    \"Colored\": {\n      \"color\": \"#ff8000\",\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    },\n    \"Default\": {\n      \"color\": \"#202020\",\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    },\n    \"Metal\": {\n      \"color\": \"#202020\",\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    }\n  },\n  \"body\": {\n    \"appearance\": {\n      \"color\": \"#202020\",\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    },\n    \"color\": [\n      0.125490203499794,\n      0.125490203499794,\n      0.125490203499794\n    ],\n    \"faces\": [],\n    \"name\": \"Metal\"\n  },\n  \"components\": [],\n  \"faces\": [],\n  \"in_design\": [\n    {\n      \"bodies\": [\n        \"Colored\"\n      ],\n      \"color\": \"#ff8000\",\n      \"components\": [],\n      \"faces\": [],\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    },\n    {\n      \"bodies\": [\n        \"Default\",\n        \"Metal\"\n      ],\n      \"color\": \"#202020\",\n      \"components\": [],\n      \"faces\": [],\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 11,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "appearance.list",
+          "params": {
+            "body": "Colored (Assembly:1/Bracket:2)"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 11,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": {\n    \"Colored\": {\n      \"color\": \"#ff8000\",\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    },\n    \"Default\": {\n      \"color\": \"#202020\",\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    },\n    \"Metal\": {\n      \"color\": \"#202020\",\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    }\n  },\n  \"body\": {\n    \"appearance\": {\n      \"color\": \"#ff8000\",\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    },\n    \"color\": [\n      1.0,\n      0.501960813999176,\n      0.0\n    ],\n    \"faces\": [],\n    \"name\": \"Colored\"\n  },\n  \"components\": [],\n  \"faces\": [],\n  \"in_design\": [\n    {\n      \"bodies\": [\n        \"Colored\"\n      ],\n      \"color\": \"#ff8000\",\n      \"components\": [],\n      \"faces\": [],\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    },\n    {\n      \"bodies\": [\n        \"Default\",\n        \"Metal\"\n      ],\n      \"color\": \"#202020\",\n      \"components\": [],\n      \"faces\": [],\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 12,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "appearance.list",
+          "params": {
+            "body": "Wood (Assembly:1/Bracket:2/Child:1)"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 12,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": {\n    \"Colored\": {\n      \"color\": \"#ff8000\",\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    },\n    \"Default\": {\n      \"color\": \"#202020\",\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    },\n    \"Metal\": {\n      \"color\": \"#202020\",\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    }\n  },\n  \"body\": {\n    \"appearance\": {\n      \"color\": \"#b08040\",\n      \"name\": \"Wood prototype\",\n      \"opacity\": 1.0\n    },\n    \"color\": [\n      0.6901960968971252,\n      0.501960813999176,\n      0.250980406999588\n    ],\n    \"faces\": [],\n    \"name\": \"Wood\"\n  },\n  \"components\": [],\n  \"faces\": [],\n  \"in_design\": [\n    {\n      \"bodies\": [\n        \"Colored\"\n      ],\n      \"color\": \"#ff8000\",\n      \"components\": [],\n      \"faces\": [],\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    },\n    {\n      \"bodies\": [\n        \"Default\",\n        \"Metal\"\n      ],\n      \"color\": \"#202020\",\n      \"components\": [],\n      \"faces\": [],\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 13,
+      "method": "tools/call",
+      "params": {
+        "name": "measure",
+        "arguments": {
+          "summary": true
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 13,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    {\n      \"bbox\": {\n        \"max\": [\n          5.0,\n          5.0,\n          2.5\n        ],\n        \"min\": [\n          -5.0,\n          -5.0,\n          -2.5\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Default\",\n      \"volume_mm3\": 500.0\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          25.0,\n          5.0,\n          3.0\n        ],\n        \"min\": [\n          15.0,\n          -5.0,\n          -3.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Metal\",\n      \"volume_mm3\": 600.0\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          45.0,\n          5.0,\n          3.5\n        ],\n        \"min\": [\n          35.0,\n          -5.0,\n          -3.5\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Colored\",\n      \"volume_mm3\": 700.0\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          205.0,\n          5.0,\n          4.5\n        ],\n        \"min\": [\n          195.0,\n          -5.0,\n          -4.5\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"IndependentBody\",\n      \"volume_mm3\": 900.0\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          105.0,\n          5.0,\n          2.5\n        ],\n        \"min\": [\n          95.0,\n          -5.0,\n          -2.5\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Default (Assembly:1/Bracket:2)\",\n      \"volume_mm3\": 500.0\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          125.0,\n          5.0,\n          3.0\n        ],\n        \"min\": [\n          115.0,\n          -5.0,\n          -3.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Metal (Assembly:1/Bracket:2)\",\n      \"volume_mm3\": 600.0\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          145.0,\n          5.0,\n          3.5\n        ],\n        \"min\": [\n          135.0,\n          -5.0,\n          -3.5\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Colored (Assembly:1/Bracket:2)\",\n      \"volume_mm3\": 700.0\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          135.0,\n          5.0,\n          4.0\n        ],\n        \"min\": [\n          125.0,\n          -5.0,\n          -4.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Wood (Assembly:1/Bracket:2/Child:1)\",\n      \"volume_mm3\": 800.0\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          35.0,\n          5.0,\n          4.0\n        ],\n        \"min\": [\n          25.0,\n          -5.0,\n          -4.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Wood\",\n      \"volume_mm3\": 800.0\n    }\n  ],\n  \"body_count\": 9,\n  \"total\": {\n    \"volume_mm3\": 6100.0\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 14,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.change",
+          "params": {
+            "name": "height_mm",
+            "expression": 4
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 14,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"display_value\": 4.0,\n  \"errors\": [],\n  \"expression\": \"4\",\n  \"name\": \"height_mm\",\n  \"recomputed\": 1,\n  \"restored\": 4,\n  \"value\": 4.0\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 15,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "assembly.mass_properties",
+          "params": {
+            "every_placement": true
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 15,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"groups\": [\n    {\n      \"fixed\": true,\n      \"frame\": {\n        \"origin\": [\n          0.0,\n          0.0,\n          0.0\n        ],\n        \"x\": [\n          1.0,\n          0.0,\n          0.0\n        ],\n        \"y\": [\n          0.0,\n          1.0,\n          0.0\n        ],\n        \"z\": [\n          0.0,\n          0.0,\n          1.0\n        ]\n      },\n      \"frame_occurrence\": 0,\n      \"group\": 0,\n      \"mass\": null,\n      \"occurrences\": [\n        0\n      ]\n    },\n    {\n      \"fixed\": true,\n      \"frame\": {\n        \"origin\": [\n          0.0,\n          0.0,\n          0.0\n        ],\n        \"x\": [\n          1.0,\n          0.0,\n          0.0\n        ],\n        \"y\": [\n          0.0,\n          1.0,\n          0.0\n        ],\n        \"z\": [\n          0.0,\n          0.0,\n          1.0\n        ]\n      },\n      \"frame_occurrence\": 2,\n      \"group\": 1,\n      \"mass\": {\n        \"center_of_mass_local_mm\": [\n          105.71994991652755,\n          3.723751042260283e-16,\n          0.0\n        ],\n        \"center_of_mass_mm\": [\n          105.71994991652755,\n          3.723751042260283e-16,\n          0.0\n        ],\n        \"inertia_local_kg_mm2\": [\n          [\n            0.12057733333333334,\n            -8.531065670252572e-18,\n            -1.0368239600211379e-18\n          ],\n          [\n            -8.531065670252572e-18,\n            48.0738096789093,\n            0.0\n          ],\n          [\n            -1.0368239600211379e-18,\n            0.0,\n            48.11296567890929\n          ]\n        ],\n        \"inertia_world_kg_mm2\": [\n          [\n            0.12057733333333334,\n            -8.531065670252572e-18,\n            -1.0368239600211379e-18\n          ],\n          [\n            -8.531065670252572e-18,\n            48.0738096789093,\n            0.0\n          ],\n          [\n            -1.0368239600211379e-18,\n            0.0,\n            48.11296567890929\n          ]\n        ],\n        \"mass_kg\": 0.009583999999999999\n      },\n      \"occurrences\": [\n        2,\n        4,\n        8,\n        12,\n        14\n      ]\n    }\n  ],\n  \"occurrences\": [\n    {\n      \"bodies\": [],\n      \"component\": 0,\n      \"fixed\": true,\n      \"frame\": {\n        \"origin\": [\n          0.0,\n          0.0,\n          0.0\n        ],\n        \"x\": [\n          1.0,\n          0.0,\n          0.0\n        ],\n        \"y\": [\n          0.0,\n          1.0,\n          0.0\n        ],\n        \"z\": [\n          0.0,\n          0.0,\n          1.0\n        ]\n      },\n      \"group\": 0,\n      \"mass\": null,\n      \"name\": \"model\",\n      \"occurrence\": 0,\n      \"open_bodies_skipped\": 0,\n      \"path\": []\n    },\n    {\n      \"bodies\": [],\n      \"component\": 1,\n      \"fixed\": true,\n      \"frame\": {\n        \"origin\": [\n          0.0,\n          0.0,\n          0.0\n        ],\n        \"x\": [\n          1.0,\n          0.0,\n          0.0\n        ],\n        \"y\": [\n          0.0,\n          1.0,\n          0.0\n        ],\n        \"z\": [\n          0.0,\n          0.0,\n          1.0\n        ]\n      },\n      \"group\": 1,\n      \"mass\": null,\n      \"name\": \"Assembly:1\",\n      \"occurrence\": 2,\n      \"open_bodies_skipped\": 0,\n      \"path\": [\n        2\n      ]\n    },\n    {\n      \"bodies\": [\n        {\n          \"closed\": true,\n          \"density_g_cm3\": 1.27,\n          \"mass_kg\": 0.000508,\n          \"material\": \"PETG prototype\",\n          \"name\": \"Default\",\n          \"volume_mm3\": 400.0\n        },\n        {\n          \"closed\": true,\n          \"density_g_cm3\": 2.7,\n          \"mass_kg\": 0.00162,\n          \"material\": \"Aluminum prototype\",\n          \"name\": \"Metal\",\n          \"volume_mm3\": 600.0\n        },\n        {\n          \"closed\": true,\n          \"density_g_cm3\": 1.27,\n          \"mass_kg\": 0.0008889999999999999,\n          \"material\": \"PETG prototype\",\n          \"name\": \"Colored\",\n          \"volume_mm3\": 700.0\n        }\n      ],\n      \"component\": 3,\n      \"fixed\": false,\n      \"frame\": {\n        \"origin\": [\n          0.0,\n          0.0,\n          0.0\n        ],\n        \"x\": [\n          1.0,\n          0.0,\n          0.0\n        ],\n        \"y\": [\n          0.0,\n          1.0,\n          0.0\n        ],\n        \"z\": [\n          0.0,\n          0.0,\n          1.0\n        ]\n      },\n      \"group\": 1,\n      \"mass\": {\n        \"center_of_mass_local_mm\": [\n          22.525687769307257,\n          3.6436216986889326e-16,\n          0.0\n        ],\n        \"center_of_mass_mm\": [\n          22.525687769307257,\n          3.6436216986889326e-16,\n          0.0\n        ],\n        \"inertia_local_kg_mm2\": [\n          [\n            0.03430908333333334,\n            2.054528314868705e-18,\n            -1.1550582712516188e-18\n          ],\n          [\n            2.054528314868705e-18,\n            0.573863342531212,\n            0.0\n          ],\n          [\n            -1.1550582712516188e-18,\n            0.0,\n            0.589837592531212\n          ]\n        ],\n        \"inertia_world_kg_mm2\": [\n          [\n            0.03430908333333334,\n            2.054528314868705e-18,\n            -1.1550582712516188e-18\n          ],\n          [\n            2.054528314868705e-18,\n            0.573863342531212,\n            0.0\n          ],\n          [\n            -1.1550582712516188e-18,\n            0.0,\n            0.589837592531212\n          ]\n        ],\n        \"mass_kg\": 0.0030169999999999997\n      },\n      \"name\": \"Bracket:1\",\n      \"occurrence\": 4,\n      \"open_bodies_skipped\": 0,\n      \"path\": [\n        2,\n        4\n      ]\n    },\n    {\n      \"bodies\": [\n        {\n          \"closed\": true,\n          \"density_g_cm3\": 0.7,\n          \"mass_kg\": 0.00056,\n          \"material\": \"Wood prototype\",\n          \"name\": \"Wood\",\n          \"volume_mm3\": 800.0\n        }\n      ],\n      \"component\": 7,\n      \"fixed\": false,\n      \"frame\": {\n        \"origin\": [\n          0.0,\n          0.0,\n          0.0\n        ],\n        \"x\": [\n          1.0,\n          0.0,\n          0.0\n        ],\n        \"y\": [\n          0.0,\n          1.0,\n          0.0\n        ],\n        \"z\": [\n          0.0,\n          0.0,\n          1.0\n        ]\n      },\n      \"group\": 1,\n      \"mass\": {\n        \"center_of_mass_local_mm\": [\n          30.0,\n          3.241851231905457e-16,\n          0.0\n        ],\n        \"center_of_mass_mm\": [\n          30.0,\n          3.241851231905457e-16,\n          0.0\n        ],\n        \"inertia_local_kg_mm2\": [\n          [\n            0.007653333333333332,\n            0.0,\n            6.366462912410497e-19\n          ],\n          [\n            0.0,\n            0.007653333333333387,\n            0.0\n          ],\n          [\n            6.366462912410497e-19,\n            0.0,\n            0.009333333333333386\n          ]\n        ],\n        \"inertia_world_kg_mm2\": [\n          [\n            0.007653333333333332,\n            0.0,\n            6.366462912410497e-19\n          ],\n          [\n            0.0,\n            0.007653333333333387,\n            0.0\n          ],\n          [\n            6.366462912410497e-19,\n            0.0,\n            0.009333333333333386\n          ]\n        ],\n        \"mass_kg\": 0.00056\n      },\n      \"name\": \"Child:1\",\n      \"occurrence\": 8,\n      \"open_bodies_skipped\": 0,\n      \"path\": [\n        2,\n        4,\n        8\n      ]\n    },\n    {\n      \"bodies\": [\n        {\n          \"closed\": true,\n          \"density_g_cm3\": 2.7,\n          \"mass_kg\": 0.00243,\n          \"material\": \"Aluminum prototype\",\n          \"name\": \"IndependentBody\",\n          \"volume_mm3\": 900.0\n        }\n      ],\n      \"component\": 11,\n      \"fixed\": false,\n      \"frame\": {\n        \"origin\": [\n          0.0,\n          0.0,\n          0.0\n        ],\n        \"x\": [\n          1.0,\n          0.0,\n          0.0\n        ],\n        \"y\": [\n          0.0,\n          1.0,\n          0.0\n        ],\n        \"z\": [\n          0.0,\n          0.0,\n          1.0\n        ]\n      },\n      \"group\": 1,\n      \"mass\": {\n        \"center_of_mass_local_mm\": [\n          200.0,\n          4.144832625267251e-16,\n          0.0\n        ],\n        \"center_of_mass_mm\": [\n          200.0,\n          4.144832625267251e-16,\n          0.0\n        ],\n        \"inertia_local_kg_mm2\": [\n          [\n            0.0366525,\n            0.0,\n            0.0\n          ],\n          [\n            0.0,\n            0.0366525,\n            0.0\n          ],\n          [\n            0.0,\n            0.0,\n            0.0405\n          ]\n        ],\n        \"inertia_world_kg_mm2\": [\n          [\n            0.0366525,\n            0.0,\n            0.0\n          ],\n          [\n            0.0,\n            0.0366525,\n            0.0\n          ],\n          [\n            0.0,\n            0.0,\n            0.0405\n          ]\n        ],\n        \"mass_kg\": 0.00243\n      },\n      \"name\": \"Independent:1\",\n      \"occurrence\": 12,\n      \"open_bodies_skipped\": 0,\n      \"path\": [\n        2,\n        12\n      ]\n    },\n    {\n      \"bodies\": [\n        {\n          \"closed\": true,\n          \"density_g_cm3\": 1.27,\n          \"mass_kg\": 0.000508,\n          \"material\": \"PETG prototype\",\n          \"name\": \"Default (Assembly:1/Bracket:2)\",\n          \"volume_mm3\": 400.0\n        },\n        {\n          \"closed\": true,\n          \"density_g_cm3\": 2.7,\n          \"mass_kg\": 0.00162,\n          \"material\": \"Aluminum prototype\",\n          \"name\": \"Metal (Assembly:1/Bracket:2)\",\n          \"volume_mm3\": 600.0\n        },\n        {\n          \"closed\": true,\n          \"density_g_cm3\": 1.27,\n          \"mass_kg\": 0.0008889999999999999,\n          \"material\": \"PETG prototype\",\n          \"name\": \"Colored (Assembly:1/Bracket:2)\",\n          \"volume_mm3\": 700.0\n        }\n      ],\n      \"component\": 3,\n      \"fixed\": false,\n      \"frame\": {\n        \"origin\": [\n          100.0,\n          0.0,\n          0.0\n        ],\n        \"x\": [\n          1.0,\n          0.0,\n          0.0\n        ],\n        \"y\": [\n          0.0,\n          1.0,\n          0.0\n        ],\n        \"z\": [\n          0.0,\n          0.0,\n          1.0\n        ]\n      },\n      \"group\": 1,\n      \"mass\": {\n        \"center_of_mass_local_mm\": [\n          22.525687769307268,\n          3.6436216986889326e-16,\n          0.0\n        ],\n        \"center_of_mass_mm\": [\n          122.52568776930727,\n          3.6436216986889326e-16,\n          0.0\n        ],\n        \"inertia_local_kg_mm2\": [\n          [\n            0.03430908333333334,\n            2.054528314868705e-18,\n            -1.1550582712516188e-18\n          ],\n          [\n            2.054528314868705e-18,\n            0.5738633425312119,\n            0.0\n          ],\n          [\n            -1.1550582712516188e-18,\n            0.0,\n            0.589837592531212\n          ]\n        ],\n        \"inertia_world_kg_mm2\": [\n          [\n            0.03430908333333334,\n            2.054528314868705e-18,\n            -1.1550582712516188e-18\n          ],\n          [\n            2.054528314868705e-18,\n            0.5738633425312119,\n            0.0\n          ],\n          [\n            -1.1550582712516188e-18,\n            0.0,\n            0.589837592531212\n          ]\n        ],\n        \"mass_kg\": 0.0030169999999999997\n      },\n      \"name\": \"Bracket:2\",\n      \"occurrence\": 14,\n      \"open_bodies_skipped\": 0,\n      \"path\": [\n        2,\n        14\n      ]\n    },\n    {\n      \"bodies\": [\n        {\n          \"closed\": true,\n          \"density_g_cm3\": 0.7,\n          \"mass_kg\": 0.00056,\n          \"material\": \"Wood prototype\",\n          \"name\": \"Wood (Assembly:1/Bracket:2/Child:1)\",\n          \"volume_mm3\": 800.0\n        }\n      ],\n      \"component\": 7,\n      \"fixed\": false,\n      \"frame\": {\n        \"origin\": [\n          100.0,\n          0.0,\n          0.0\n        ],\n        \"x\": [\n          1.0,\n          0.0,\n          0.0\n        ],\n        \"y\": [\n          0.0,\n          1.0,\n          0.0\n        ],\n        \"z\": [\n          0.0,\n          0.0,\n          1.0\n        ]\n      },\n      \"group\": 1,\n      \"mass\": {\n        \"center_of_mass_local_mm\": [\n          30.0,\n          3.241851231905457e-16,\n          0.0\n        ],\n        \"center_of_mass_mm\": [\n          130.0,\n          3.241851231905457e-16,\n          0.0\n        ],\n        \"inertia_local_kg_mm2\": [\n          [\n            0.007653333333333332,\n            0.0,\n            6.366462912410497e-19\n          ],\n          [\n            0.0,\n            0.007653333333333387,\n            0.0\n          ],\n          [\n            6.366462912410497e-19,\n            0.0,\n            0.009333333333333386\n          ]\n        ],\n        \"inertia_world_kg_mm2\": [\n          [\n            0.007653333333333332,\n            0.0,\n            6.366462912410497e-19\n          ],\n          [\n            0.0,\n            0.007653333333333387,\n            0.0\n          ],\n          [\n            6.366462912410497e-19,\n            0.0,\n            0.009333333333333386\n          ]\n        ],\n        \"mass_kg\": 0.00056\n      },\n      \"name\": \"Child:1\",\n      \"occurrence\": 8,\n      \"open_bodies_skipped\": 0,\n      \"path\": [\n        2,\n        14,\n        8\n      ]\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 16,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "appearance.list",
+          "params": {
+            "body": "Default"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 16,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": {\n    \"Colored\": {\n      \"color\": \"#ff8000\",\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    },\n    \"Default\": {\n      \"color\": \"#202020\",\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    },\n    \"Metal\": {\n      \"color\": \"#202020\",\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    }\n  },\n  \"body\": {\n    \"appearance\": {\n      \"color\": \"#202020\",\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    },\n    \"color\": [\n      0.125490203499794,\n      0.125490203499794,\n      0.125490203499794\n    ],\n    \"faces\": [],\n    \"name\": \"Default\"\n  },\n  \"components\": [],\n  \"faces\": [],\n  \"in_design\": [\n    {\n      \"bodies\": [\n        \"Colored\"\n      ],\n      \"color\": \"#ff8000\",\n      \"components\": [],\n      \"faces\": [],\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    },\n    {\n      \"bodies\": [\n        \"Default\",\n        \"Metal\"\n      ],\n      \"color\": \"#202020\",\n      \"components\": [],\n      \"faces\": [],\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 17,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "appearance.list",
+          "params": {
+            "body": "Metal"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 17,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": {\n    \"Colored\": {\n      \"color\": \"#ff8000\",\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    },\n    \"Default\": {\n      \"color\": \"#202020\",\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    },\n    \"Metal\": {\n      \"color\": \"#202020\",\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    }\n  },\n  \"body\": {\n    \"appearance\": {\n      \"color\": \"#202020\",\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    },\n    \"color\": [\n      0.125490203499794,\n      0.125490203499794,\n      0.125490203499794\n    ],\n    \"faces\": [],\n    \"name\": \"Metal\"\n  },\n  \"components\": [],\n  \"faces\": [],\n  \"in_design\": [\n    {\n      \"bodies\": [\n        \"Colored\"\n      ],\n      \"color\": \"#ff8000\",\n      \"components\": [],\n      \"faces\": [],\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    },\n    {\n      \"bodies\": [\n        \"Default\",\n        \"Metal\"\n      ],\n      \"color\": \"#202020\",\n      \"components\": [],\n      \"faces\": [],\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 18,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "appearance.list",
+          "params": {
+            "body": "Colored"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 18,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": {\n    \"Colored\": {\n      \"color\": \"#ff8000\",\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    },\n    \"Default\": {\n      \"color\": \"#202020\",\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    },\n    \"Metal\": {\n      \"color\": \"#202020\",\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    }\n  },\n  \"body\": {\n    \"appearance\": {\n      \"color\": \"#ff8000\",\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    },\n    \"color\": [\n      1.0,\n      0.501960813999176,\n      0.0\n    ],\n    \"faces\": [],\n    \"name\": \"Colored\"\n  },\n  \"components\": [],\n  \"faces\": [],\n  \"in_design\": [\n    {\n      \"bodies\": [\n        \"Colored\"\n      ],\n      \"color\": \"#ff8000\",\n      \"components\": [],\n      \"faces\": [],\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    },\n    {\n      \"bodies\": [\n        \"Default\",\n        \"Metal\"\n      ],\n      \"color\": \"#202020\",\n      \"components\": [],\n      \"faces\": [],\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 19,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "appearance.list",
+          "params": {
+            "body": "Wood"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 19,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": {\n    \"Colored\": {\n      \"color\": \"#ff8000\",\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    },\n    \"Default\": {\n      \"color\": \"#202020\",\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    },\n    \"Metal\": {\n      \"color\": \"#202020\",\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    }\n  },\n  \"body\": {\n    \"appearance\": {\n      \"color\": \"#b08040\",\n      \"name\": \"Wood prototype\",\n      \"opacity\": 1.0\n    },\n    \"color\": [\n      0.6901960968971252,\n      0.501960813999176,\n      0.250980406999588\n    ],\n    \"faces\": [],\n    \"name\": \"Wood\"\n  },\n  \"components\": [],\n  \"faces\": [],\n  \"in_design\": [\n    {\n      \"bodies\": [\n        \"Colored\"\n      ],\n      \"color\": \"#ff8000\",\n      \"components\": [],\n      \"faces\": [],\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    },\n    {\n      \"bodies\": [\n        \"Default\",\n        \"Metal\"\n      ],\n      \"color\": \"#202020\",\n      \"components\": [],\n      \"faces\": [],\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 20,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "appearance.list",
+          "params": {
+            "body": "IndependentBody"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 20,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": {\n    \"Colored\": {\n      \"color\": \"#ff8000\",\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    },\n    \"Default\": {\n      \"color\": \"#202020\",\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    },\n    \"Metal\": {\n      \"color\": \"#202020\",\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    }\n  },\n  \"body\": {\n    \"appearance\": {\n      \"color\": \"#aabbcc\",\n      \"name\": \"Aluminum prototype\",\n      \"opacity\": 1.0\n    },\n    \"color\": [\n      0.6666666865348816,\n      0.7333333492279053,\n      0.800000011920929\n    ],\n    \"faces\": [],\n    \"name\": \"IndependentBody\"\n  },\n  \"components\": [],\n  \"faces\": [],\n  \"in_design\": [\n    {\n      \"bodies\": [\n        \"Colored\"\n      ],\n      \"color\": \"#ff8000\",\n      \"components\": [],\n      \"faces\": [],\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    },\n    {\n      \"bodies\": [\n        \"Default\",\n        \"Metal\"\n      ],\n      \"color\": \"#202020\",\n      \"components\": [],\n      \"faces\": [],\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 21,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "appearance.list",
+          "params": {
+            "body": "Default (Assembly:1/Bracket:2)"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 21,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": {\n    \"Colored\": {\n      \"color\": \"#ff8000\",\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    },\n    \"Default\": {\n      \"color\": \"#202020\",\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    },\n    \"Metal\": {\n      \"color\": \"#202020\",\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    }\n  },\n  \"body\": {\n    \"appearance\": {\n      \"color\": \"#202020\",\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    },\n    \"color\": [\n      0.125490203499794,\n      0.125490203499794,\n      0.125490203499794\n    ],\n    \"faces\": [],\n    \"name\": \"Default\"\n  },\n  \"components\": [],\n  \"faces\": [],\n  \"in_design\": [\n    {\n      \"bodies\": [\n        \"Colored\"\n      ],\n      \"color\": \"#ff8000\",\n      \"components\": [],\n      \"faces\": [],\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    },\n    {\n      \"bodies\": [\n        \"Default\",\n        \"Metal\"\n      ],\n      \"color\": \"#202020\",\n      \"components\": [],\n      \"faces\": [],\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 22,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "appearance.list",
+          "params": {
+            "body": "Metal (Assembly:1/Bracket:2)"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 22,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": {\n    \"Colored\": {\n      \"color\": \"#ff8000\",\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    },\n    \"Default\": {\n      \"color\": \"#202020\",\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    },\n    \"Metal\": {\n      \"color\": \"#202020\",\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    }\n  },\n  \"body\": {\n    \"appearance\": {\n      \"color\": \"#202020\",\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    },\n    \"color\": [\n      0.125490203499794,\n      0.125490203499794,\n      0.125490203499794\n    ],\n    \"faces\": [],\n    \"name\": \"Metal\"\n  },\n  \"components\": [],\n  \"faces\": [],\n  \"in_design\": [\n    {\n      \"bodies\": [\n        \"Colored\"\n      ],\n      \"color\": \"#ff8000\",\n      \"components\": [],\n      \"faces\": [],\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    },\n    {\n      \"bodies\": [\n        \"Default\",\n        \"Metal\"\n      ],\n      \"color\": \"#202020\",\n      \"components\": [],\n      \"faces\": [],\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 23,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "appearance.list",
+          "params": {
+            "body": "Colored (Assembly:1/Bracket:2)"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 23,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": {\n    \"Colored\": {\n      \"color\": \"#ff8000\",\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    },\n    \"Default\": {\n      \"color\": \"#202020\",\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    },\n    \"Metal\": {\n      \"color\": \"#202020\",\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    }\n  },\n  \"body\": {\n    \"appearance\": {\n      \"color\": \"#ff8000\",\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    },\n    \"color\": [\n      1.0,\n      0.501960813999176,\n      0.0\n    ],\n    \"faces\": [],\n    \"name\": \"Colored\"\n  },\n  \"components\": [],\n  \"faces\": [],\n  \"in_design\": [\n    {\n      \"bodies\": [\n        \"Colored\"\n      ],\n      \"color\": \"#ff8000\",\n      \"components\": [],\n      \"faces\": [],\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    },\n    {\n      \"bodies\": [\n        \"Default\",\n        \"Metal\"\n      ],\n      \"color\": \"#202020\",\n      \"components\": [],\n      \"faces\": [],\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 24,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "appearance.list",
+          "params": {
+            "body": "Wood (Assembly:1/Bracket:2/Child:1)"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 24,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": {\n    \"Colored\": {\n      \"color\": \"#ff8000\",\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    },\n    \"Default\": {\n      \"color\": \"#202020\",\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    },\n    \"Metal\": {\n      \"color\": \"#202020\",\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    }\n  },\n  \"body\": {\n    \"appearance\": {\n      \"color\": \"#b08040\",\n      \"name\": \"Wood prototype\",\n      \"opacity\": 1.0\n    },\n    \"color\": [\n      0.6901960968971252,\n      0.501960813999176,\n      0.250980406999588\n    ],\n    \"faces\": [],\n    \"name\": \"Wood\"\n  },\n  \"components\": [],\n  \"faces\": [],\n  \"in_design\": [\n    {\n      \"bodies\": [\n        \"Colored\"\n      ],\n      \"color\": \"#ff8000\",\n      \"components\": [],\n      \"faces\": [],\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    },\n    {\n      \"bodies\": [\n        \"Default\",\n        \"Metal\"\n      ],\n      \"color\": \"#202020\",\n      \"components\": [],\n      \"faces\": [],\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 25,
+      "method": "tools/call",
+      "params": {
+        "name": "measure",
+        "arguments": {
+          "summary": true
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 25,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    {\n      \"bbox\": {\n        \"max\": [\n          5.0,\n          5.0,\n          2.0\n        ],\n        \"min\": [\n          -5.0,\n          -5.0,\n          -2.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Default\",\n      \"volume_mm3\": 400.0\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          25.0,\n          5.0,\n          3.0\n        ],\n        \"min\": [\n          15.0,\n          -5.0,\n          -3.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Metal\",\n      \"volume_mm3\": 600.0\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          45.0,\n          5.0,\n          3.5\n        ],\n        \"min\": [\n          35.0,\n          -5.0,\n          -3.5\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Colored\",\n      \"volume_mm3\": 700.0\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          205.0,\n          5.0,\n          4.5\n        ],\n        \"min\": [\n          195.0,\n          -5.0,\n          -4.5\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"IndependentBody\",\n      \"volume_mm3\": 900.0\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          105.0,\n          5.0,\n          2.0\n        ],\n        \"min\": [\n          95.0,\n          -5.0,\n          -2.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Default (Assembly:1/Bracket:2)\",\n      \"volume_mm3\": 400.0\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          125.0,\n          5.0,\n          3.0\n        ],\n        \"min\": [\n          115.0,\n          -5.0,\n          -3.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Metal (Assembly:1/Bracket:2)\",\n      \"volume_mm3\": 600.0\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          145.0,\n          5.0,\n          3.5\n        ],\n        \"min\": [\n          135.0,\n          -5.0,\n          -3.5\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Colored (Assembly:1/Bracket:2)\",\n      \"volume_mm3\": 700.0\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          135.0,\n          5.0,\n          4.0\n        ],\n        \"min\": [\n          125.0,\n          -5.0,\n          -4.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Wood (Assembly:1/Bracket:2/Child:1)\",\n      \"volume_mm3\": 800.0\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          35.0,\n          5.0,\n          4.0\n        ],\n        \"min\": [\n          25.0,\n          -5.0,\n          -4.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Wood\",\n      \"volume_mm3\": 800.0\n    }\n  ],\n  \"body_count\": 9,\n  \"total\": {\n    \"volume_mm3\": 5900.0\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 26,
+      "method": "tools/call",
+      "params": {
+        "name": "save",
+        "arguments": {
+          "path": "/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0126/native-workers/worker-3/examples/component_presentation/edited.sc",
+          "overwrite": true
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 26,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bytes\": 26831,\n  \"name\": \"edited\",\n  \"path\": \"/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0126/native-workers/worker-3/examples/component_presentation/edited.sc\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  }
+]

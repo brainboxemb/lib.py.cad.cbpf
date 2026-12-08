@@ -1,0 +1,99 @@
+{
+  "execution_id": "d06abd41-c039-41be-8e36-0b1b0dcbbb1e",
+  "backend": "solidcraft",
+  "created_bodies": [
+    "Box"
+  ],
+  "simulated": false,
+  "created_sketches": [],
+  "created_features": [],
+  "created_components": [
+    {
+      "component": 1,
+      "occurrence": 2,
+      "name": "Pin",
+      "bodies": [
+        "Box"
+      ],
+      "grounded": true,
+      "parent": 0,
+      "occurrence_name": null
+    }
+  ],
+  "created_occurrences": [],
+  "placements": [],
+  "status": "passed",
+  "commands": [
+    {
+      "command": "material.list",
+      "params": {}
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "diameter_mm",
+        "expression": 10.0,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "component.create",
+      "params": {
+        "name": "Pin",
+        "parent": 0,
+        "activate": true
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "length": "(diameter_mm - 0.2 mm)",
+        "width": 6.0,
+        "height": 4.0,
+        "operation": "new",
+        "center": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "body_name": "Box"
+      }
+    },
+    {
+      "command": "material.list",
+      "params": {}
+    },
+    {
+      "command": "material.create",
+      "params": {
+        "name": "PETG",
+        "density_g_cm3": 1.27,
+        "color": null
+      }
+    },
+    {
+      "command": "material.assign",
+      "params": {
+        "bodies": [
+          "Box"
+        ],
+        "material": "PETG"
+      }
+    },
+    {
+      "command": "appearance.assign",
+      "params": {
+        "bodies": [
+          "Box"
+        ],
+        "color": "#404040"
+      }
+    },
+    {
+      "command": "component.activate",
+      "params": {
+        "component": 0
+      }
+    }
+  ]
+}
