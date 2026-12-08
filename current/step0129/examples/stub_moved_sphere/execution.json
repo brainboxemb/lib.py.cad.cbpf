@@ -1,0 +1,100 @@
+{
+  "execution_id": "22e73403-7f41-4905-aca2-ac2683722b6d",
+  "backend": "solidcraft",
+  "created_bodies": [
+    "FixtureBody"
+  ],
+  "simulated": true,
+  "created_sketches": [],
+  "created_features": [],
+  "created_components": [],
+  "created_occurrences": [],
+  "placements": [],
+  "status": "passed",
+  "connector": "stub",
+  "fixture": "examples/moved_sphere/connector-fixture.json",
+  "trace": [
+    {
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "initialize",
+        "params": {
+          "protocolVersion": "2025-06-18",
+          "capabilities": {},
+          "clientInfo": {
+            "name": "forge-dev",
+            "version": "0.1.0"
+          }
+        }
+      }
+    },
+    {
+      "response": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "result": {
+          "protocolVersion": "2025-06-18"
+        }
+      }
+    },
+    {
+      "request": {
+        "jsonrpc": "2.0",
+        "method": "notifications/initialized"
+      }
+    },
+    {
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 2,
+        "method": "tools/call",
+        "params": {
+          "name": "execute",
+          "arguments": {
+            "command": "solid.sphere",
+            "params": {
+              "radius": 10.0,
+              "center": [
+                3.0,
+                -2.0,
+                6.0
+              ],
+              "operation": "new",
+              "body_name": "Sphere"
+            }
+          }
+        }
+      }
+    },
+    {
+      "response": {
+        "jsonrpc": "2.0",
+        "id": 2,
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"created_bodies\":[\"FixtureBody\"],\"changed_bodies\":[],\"removed_bodies\":[],\"bodies\":[\"FixtureBody\"]}"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "translated_commands": [
+    {
+      "command": "solid.sphere",
+      "params": {
+        "radius": 10.0,
+        "center": [
+          3.0,
+          -2.0,
+          6.0
+        ],
+        "operation": "new",
+        "body_name": "Sphere"
+      }
+    }
+  ]
+}

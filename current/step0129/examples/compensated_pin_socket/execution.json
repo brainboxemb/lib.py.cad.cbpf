@@ -1,0 +1,76 @@
+{
+  "execution_id": "baa223a9-af78-428a-8812-aa3b1dd1e6d3",
+  "backend": "solidcraft",
+  "created_bodies": [
+    "Pin",
+    "Socket"
+  ],
+  "simulated": false,
+  "created_sketches": [],
+  "created_features": [
+    3
+  ],
+  "created_components": [],
+  "created_occurrences": [],
+  "placements": [],
+  "status": "passed",
+  "commands": [
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "diameter_mm",
+        "expression": 10.0,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "(diameter_mm - 0.1 mm)",
+        "height": 8.0,
+        "base": [
+          0.0,
+          0.0,
+          -4.0
+        ],
+        "axis": "Z",
+        "operation": "new",
+        "body_name": "Pin"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "length": 20.0,
+        "width": 20.0,
+        "height": 8.0,
+        "operation": "new",
+        "corner": [
+          20.0,
+          -10.0,
+          -4.0
+        ],
+        "body_name": "Socket"
+      }
+    },
+    {
+      "command": "solid.hole",
+      "params": {
+        "targets": [
+          "Socket"
+        ],
+        "position": [
+          30.0,
+          0.0,
+          4.0
+        ],
+        "direction": [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        "diameter": "((diameter_mm + 0.3 mm) + 0.2 mm)"
+      }
+    }
+  ]
+}

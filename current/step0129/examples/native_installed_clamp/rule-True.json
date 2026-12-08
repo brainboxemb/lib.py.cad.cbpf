@@ -1,0 +1,43 @@
+{
+  "active": "Normal",
+  "columns": [
+    "param:installed"
+  ],
+  "matches": false,
+  "rows": [
+    {
+      "id": 3,
+      "name": "Normal",
+      "values": {
+        "param:installed": "0"
+      }
+    }
+  ],
+  "rules": [
+    {
+      "condition": {
+        "type": "always"
+      },
+      "effect": {
+        "expression": "1",
+        "parameter": "installed",
+        "type": "drive_parameter"
+      },
+      "enabled": true,
+      "id": "installed_drive",
+      "length_unit": "mm",
+      "name": "Installed"
+    }
+  ],
+  "style_error": null,
+  "style_status": [],
+  "targets": [
+    {
+      "key": "param:installed",
+      "label": "param:installed",
+      "target": {
+        "param": "installed"
+      }
+    }
+  ]
+}
