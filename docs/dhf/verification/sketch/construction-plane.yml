@@ -67,3 +67,5 @@ verifications:
     criteria:
       - "One native final plane identity is reused by both sketches and the mirror, and no substitute body rotation is executed."
       - "Named copies and source remain distinct; exact geometry and linked placement agree across ordinary native edits."
+      - Independent definitions with the same authored plane and body name receive distinct native plane identities; signed and zero translation edits preserve both bodies and their owner-local placement.
+      - One native diagonal mirror and two Boolean joins produce the independently expected closed union, without a substitute body rotation.

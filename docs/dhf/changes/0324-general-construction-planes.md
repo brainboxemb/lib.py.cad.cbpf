@@ -188,3 +188,15 @@ physical name. Retain observed removed names for subsequent physical-name
 allocation, without treating removed bodies as live or completed geometry.
 The original identical authored names, geometry and parameter-edit assertions
 remain unchanged. A new focused run is required; no acceptance claimed.
+
+## Expanded focused qualification and full candidate
+
+Run [48118039829](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/48118039829)
+on refreshed 9acfa9808 passed all five selected layers and all eight tooling
+owners. Native: 84 passed, 473 deselected, 37.76 s. Both independent owner
+translation edits and the direct diagonal named-copy Boolean union passed
+unchanged assertions. Artifact 16194900081. Advance the candidate ci.yml
+marker and request every primary model on S128; the permanent DEV marker
+remains S127 until governed integration. The catalog pins an accepted S121
+snapshot and has an independent active delivery; no candidate dependency or
+catalog source has been changed. Keep real STEP proof open separately.
