@@ -70,10 +70,21 @@ def _check(browser, origin: str, url: str, lane: str, output: Path) -> None:
         home = page.locator(f'[data-forge-home="{lane}"]')
         hero = home.locator(".forge-home-hero")
         panel = home.locator("[data-forge-home-info]")
+        warning = home.locator("[data-forge-development-warning]")
         navbar = page.locator(".hextra-max-navbar-width")
         expect(home).to_be_visible()
         expect(hero).to_be_visible()
         expect(panel).to_be_visible()
+        expect(warning).to_be_visible()
+        expect(warning).to_contain_text("CBPF is under active development and testing.")
+        expect(warning).to_contain_text("production-readiness claim.")
+        expect(warning).to_have_css("background-color", "rgb(169, 37, 37)")
+        cards = home.locator(".forge-route-grid")
+        if cards.count():
+            assert cards.evaluate(
+                "(node) => Boolean(node.compareDocumentPosition("
+                "document.querySelector('[data-forge-home-info]')) & 4)"
+            )
         assert page.locator("h1").count() == 1
         assert page.locator("#content").count() == 1
         if lane == "test":
@@ -100,8 +111,9 @@ def _check(browser, origin: str, url: str, lane: str, output: Path) -> None:
             ("mobile", 390, 844),
         ):
             page.set_viewport_size({"width": width, "height": height})
-            boxes = [node.bounding_box() for node in (navbar, hero, panel)]
+            boxes = [node.bounding_box() for node in (navbar, hero, panel, warning)]
             assert all(box is not None for box in boxes)
+            assert boxes[3]["y"] + boxes[3]["height"] <= boxes[1]["y"]
             for box in boxes[1:]:
                 assert abs(box["x"] - boxes[0]["x"]) < 2, boxes
                 assert abs(box["width"] - boxes[0]["width"]) < 2, boxes
