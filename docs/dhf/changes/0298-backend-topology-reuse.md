@@ -65,3 +65,36 @@ shell demand. The first source-only run 48006192991 failed formatting
 before native execution; corrected in bfda1399. Source-only run
 48006295419 then passed 1593 unit, 149 integration, 47.6 s runner.
 The final narrowed candidate still needs its own qualification.
+
+## Second bounded simplification — native applied pattern feature results
+
+S118 Change 0280 already replaces an immediate timeline.inspect with
+the native feature/name result for root unnamed cylinder/cone cuts.
+SolidCraft 0.57.0 structured describe outputs for solid.cylinder,
+solid.cone, solid.extrude and solid.revolve all require feature/name
+(FeatureResult). S123 retained actual traces confirm matching native
+feature IDs/names and immediate inspect readback on applied cylinder
+join, extrusion joins (rectangle, annulus, tray annulus), and revolve
+cut/join. The four applied-additive witnesses also intentionally perform
+a separate test-side inspect after the pattern; retain that independent
+oracle. Existing saved edit/volume/station assertions remain untouched.
+
+Extend the existing narrow response-based pattern-source path to these
+schema-backed applied operations (cut/join) rather than add another
+dispatch or a fallback. Keep all existing constraints: root only,
+unnamed, no explicit configuration target, no sheet owner/history,
+no initial/deferred suppression. Native feature ID/name must validate;
+no guessing or retry through inspection. Preserve all component-local
+and explicit configuration/name inspection paths. Test malformed
+native result using the existing strict scripted witness; add trace
+assertions to the existing applied additive and revolve native cases.
+No public API or new native cases. Do not remove independent test-side
+inspection. Native face-based fillet remains deferred: the native replay
+selection semantics differ from explicit edge picks; no equivalent
+coverage yet. Chamfer still requires explicit edge picks.
+
+Focused edge/shell run 48006768358 at a3342629 passed 1594 unit,
+149 integration, 92 native (450 deselected); 129.9 s runner,
+60.47 s native pytest. Four-worker CI #641 has separately merged
+on DEV f87b889c; no changed-file overlap, current PR merge tree
+includes that base. Final full evidence remains necessary.
