@@ -14,7 +14,9 @@ socket = Box(30, 10, 12, anchor=Anchor.BOTTOM, name="Socket").move(x=40, y=5)
 # Extend the cutter past the entry and both axial ends.
 mouth = half(grow(7, shift))
 inner = half(grow(16, shift))
-tool = Polygon2D(
-    [(40 - mouth, -1), (40 + mouth, -1), (40 + inner, 8), (40 - inner, 8)]
-).extrude(14).move(z=-1)
+tool = (
+    Polygon2D([(40 - mouth, -1), (40 + mouth, -1), (40 + inner, 8), (40 - inner, 8)])
+    .extrude(14)
+    .move(z=-1)
+)
 socket - tool

@@ -32,6 +32,7 @@ def test_component_property_profile():
     assert [(p.name, p.unit) for p in model.parameters] == [("diameter_mm", "mm")]
 
 
+@pytest.mark.verifies("VER-COMPENSATION-PROPERTIES", id="TEST-PROFILE-IDENTITY")
 def test_variant_identity_and_full_replacement():
     """Given: Equivalent and unequal policies and presentation.
     When: Instantiate grouped, chained, changed and cleared variants.
@@ -77,6 +78,7 @@ Pin.instance()
         "model = Pin.with_compensation(Compensation(fixed=0.1)).instance()",
     ],
 )
+@pytest.mark.verifies("VER-COMPENSATION-PROPERTIES", id="TEST-PROFILE-ROOT")
 def test_direct_variant_root(root):
     """Given: A directly selected compensated component factory.
     When: Compile the root call.
@@ -86,6 +88,7 @@ def test_direct_variant_root(root):
     assert [(p.name, p.unit) for p in model.parameters] == [("diameter_mm", "mm")]
 
 
+@pytest.mark.verifies("VER-COMPENSATION-PROPERTIES", id="TEST-PROFILE-LEGACY")
 def test_legacy_properties_and_non_opted_in_rejection():
     """Given: An existing class with an ordinary properties field.
     When: Build normally and attempt a nonidentity profile.
@@ -108,6 +111,7 @@ class Legacy:
         )
 
 
+@pytest.mark.verifies("VER-COMPENSATION-PROPERTIES", id="TEST-PROFILE-CHILD")
 def test_child_does_not_inherit():
     """Given: An opted-in parent and independently opted-in child.
     When: Apply a profile only to the parent.

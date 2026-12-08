@@ -120,9 +120,7 @@ def test_component_profile_native(
         (output / name).write_text(json.dumps(data, indent=2))
 
 
-@pytest.mark.verifies(
-    "VER-COMPENSATION-PIN-SOCKET", id="TEST-COMPENSATION-PIN-SOCKET"
-)
+@pytest.mark.verifies("VER-COMPENSATION-PIN-SOCKET", id="TEST-COMPENSATION-PIN-SOCKET")
 def test_pin_socket_clearance(
     native_case, forge_session, native_session, native_query, snapshot_examples
 ):
