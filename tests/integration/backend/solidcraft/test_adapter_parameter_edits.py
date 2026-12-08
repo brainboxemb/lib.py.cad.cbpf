@@ -29,7 +29,7 @@ def test_adapter_parameter_edit_save_reopen(
     edit = ParameterEditIR((("length_mm", value), ("width_mm", LiteralIR(30))))
     model = ModelIR((root,), parameter_edits=(edit,))
     design = output / "model.sc"
-    with native_session(output, command) as backend:
+    with native_session(output, command, role="build") as backend:
         executed = backend.execute(model)
         calls = [item.to_dict() for item in backend.last_commands]
         names = [item["command"] for item in calls]
@@ -49,7 +49,9 @@ def test_adapter_parameter_edit_save_reopen(
             assert rows["length_mm"]["uses"] == ["target_length_mm"]
         backend.save(design)
         write_model_evidence(output, model, executed, body, backend)
-    with native_session(output, command, "reopen-session.json") as backend:
+    with native_session(
+        output, command, "reopen-session.json", role="verify"
+    ) as backend:
         native_query(backend, "doc.open", {"path": str(design)})
         _measure(backend, 50)
         rows = _parameters(backend, native_query)
