@@ -101,3 +101,24 @@ native shared-plane probe prepared. No new public contract implemented
 or qualified yet. If arbitrary symbolic rotations have a native
 restriction, retain the useful fixed and supported symbolic slices and
 report exact boundary before proposing a reduced contract.
+
+## First native result and next design gate
+
+Focused run [48089950697](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/48089950697)
+on 778775b3 passed static, 80 native cases (473 deselected, 31.36 s)
+and all eight owner modules. Actual native shared plane, offset and angle
+edits through -45, 0, 30, 45 degrees and signed offsets passed independent
+frame, bounds, volume, identity and save/reopen checks. Evidence artifact
+16181600794. No product API changes yet.
+
+Second witness tests a translated pivot, sequential X/Z axes (including
+zero), a symbolic elevation, a component definition and linked placed
+occurrence. This probes whether native construction plane binding can
+preserve CBPF owner axes and handedness without special case geometry.
+The public value will preserve a standard enum, an owner-local origin
+and ordered rotations. The shared geometry layer cannot import IR or
+frontend: keep authored-value conversion at the frontend boundary and
+typed scalar intent in IR, rather than opening that architecture boundary.
+Fixed rotations can reuse existing explicit frames; symbolic angles
+must retain native references, not numeric directions. Native reuse
+must be scoped to each execution/owner, not global state.
