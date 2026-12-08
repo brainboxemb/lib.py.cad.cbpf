@@ -349,9 +349,7 @@ def test_native_optional_components(native_case, native_session, native_query):
     (output / "optional-rows.json").write_text(json.dumps(observations, indent=2))
 
 
-def _check_optional_row(
-    backend, query, row, states, parts, features, placements
-):
+def _check_optional_row(backend, query, row, states, parts, features, placements):
     result = query(backend, "config.activate", {"row": row})
     assert result["active"] == row and result["matches"]
     assert result["errors"] == []
