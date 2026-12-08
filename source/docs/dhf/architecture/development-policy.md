@@ -115,6 +115,9 @@ not necessary to ask again for routine implementation choices.
 
 ## Merge policy — maintainer-directed 2026-12-05
 
+For the practical qualification and integration sequence, see the
+[PR integration lifecycle](development.md#pr-integration-lifecycle).
+
 All merges remain explicit, evidence-based repository actions. Use the
 [Forge-owned merge-policy workflow on main](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/main/.github/workflows/merge-policy.yml)
 via the owner-authorized `/merge` command on the PR. Never choose a merge method

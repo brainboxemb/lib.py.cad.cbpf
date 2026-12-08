@@ -28,9 +28,9 @@ right.at(x=120, rotation=(0, 0, 0))
 bracket.at(x=-120)
 ```
 
-[Native model](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d269e46263b1b5eca0660903481276484eca018a/step0126/examples/occurrence_placement/model.sc) · [Geometry verification](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d269e46263b1b5eca0660903481276484eca018a/step0126/examples/occurrence_placement/verification.json) · [Saved-edit trace](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d269e46263b1b5eca0660903481276484eca018a/step0126/examples/occurrence_placement/reopen-session.json) · [Native session trace](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d269e46263b1b5eca0660903481276484eca018a/step0126/examples/occurrence_placement/session.json) · [IR](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d269e46263b1b5eca0660903481276484eca018a/step0126/examples/occurrence_placement/ir.json) · [Execution evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d269e46263b1b5eca0660903481276484eca018a/step0126/examples/occurrence_placement/execution.json)
+[Native model](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/0b12a46334b536865e7df1b2bacc4739f1c559c7/current/step0126/examples/occurrence_placement/model.sc) · [Geometry verification](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/0b12a46334b536865e7df1b2bacc4739f1c559c7/current/step0126/examples/occurrence_placement/verification.json) · [Saved-edit trace](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/0b12a46334b536865e7df1b2bacc4739f1c559c7/current/step0126/examples/occurrence_placement/reopen-session.json) · [Native session trace](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/0b12a46334b536865e7df1b2bacc4739f1c559c7/current/step0126/examples/occurrence_placement/session.json) · [IR](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/0b12a46334b536865e7df1b2bacc4739f1c559c7/current/step0126/examples/occurrence_placement/ir.json) · [Execution evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/0b12a46334b536865e7df1b2bacc4739f1c559c7/current/step0126/examples/occurrence_placement/execution.json)
 
-![Native model preview](https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/d269e46263b1b5eca0660903481276484eca018a/step0126/examples/occurrence_placement/preview.png)
+![Native model preview](https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/0b12a46334b536865e7df1b2bacc4739f1c559c7/current/step0126/examples/occurrence_placement/preview.png)
 
 ## Expected behavior
 
@@ -50,7 +50,7 @@ bracket.at(x=-120)
 
 Snapshot: **step0126**
 
-Qualified source: `3526f7fe28f67d9fa136fbcf1f82a02697f574f8`
+Qualified source: `8cae3253bc7cc8976f7dd1db9be12afdd8dfda7b`
 
 Qualification: **passed**
 
@@ -120,11 +120,11 @@ bracket.at(x=-120)
 | SolidCraft | observed |
 | Stub | simulated |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d269e46263b1b5eca0660903481276484eca018a/step0126/examples/occurrence_placement/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d269e46263b1b5eca0660903481276484eca018a/step0126/examples/occurrence_placement/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d269e46263b1b5eca0660903481276484eca018a/step0126/examples/occurrence_placement/verification.json)
-- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d269e46263b1b5eca0660903481276484eca018a/step0126/examples/stub_occurrence_placement/execution.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d269e46263b1b5eca0660903481276484eca018a/step0126/api-examples/components.at-component/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/0b12a46334b536865e7df1b2bacc4739f1c559c7/current/step0126/examples/occurrence_placement/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/0b12a46334b536865e7df1b2bacc4739f1c559c7/current/step0126/examples/occurrence_placement/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/0b12a46334b536865e7df1b2bacc4739f1c559c7/current/step0126/examples/occurrence_placement/verification.json)
+- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/0b12a46334b536865e7df1b2bacc4739f1c559c7/current/step0126/examples/stub_occurrence_placement/execution.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/0b12a46334b536865e7df1b2bacc4739f1c559c7/current/step0126/api-examples/components.at-component/1.json)
 
 #### at {#components-at-occurrence}
 
@@ -190,11 +190,11 @@ bracket.at(x=-120)
 | SolidCraft | observed |
 | Stub | simulated |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d269e46263b1b5eca0660903481276484eca018a/step0126/examples/occurrence_placement/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d269e46263b1b5eca0660903481276484eca018a/step0126/examples/occurrence_placement/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d269e46263b1b5eca0660903481276484eca018a/step0126/examples/occurrence_placement/verification.json)
-- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d269e46263b1b5eca0660903481276484eca018a/step0126/examples/stub_occurrence_placement/execution.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d269e46263b1b5eca0660903481276484eca018a/step0126/api-examples/components.at-occurrence/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/0b12a46334b536865e7df1b2bacc4739f1c559c7/current/step0126/examples/occurrence_placement/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/0b12a46334b536865e7df1b2bacc4739f1c559c7/current/step0126/examples/occurrence_placement/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/0b12a46334b536865e7df1b2bacc4739f1c559c7/current/step0126/examples/occurrence_placement/verification.json)
+- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/0b12a46334b536865e7df1b2bacc4739f1c559c7/current/step0126/examples/stub_occurrence_placement/execution.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/0b12a46334b536865e7df1b2bacc4739f1c559c7/current/step0126/api-examples/components.at-occurrence/1.json)
 
 #### move {#components-move-component}
 
@@ -259,11 +259,11 @@ bracket.at(x=-120)
 | SolidCraft | observed |
 | Stub | simulated |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d269e46263b1b5eca0660903481276484eca018a/step0126/examples/occurrence_placement/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d269e46263b1b5eca0660903481276484eca018a/step0126/examples/occurrence_placement/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d269e46263b1b5eca0660903481276484eca018a/step0126/examples/occurrence_placement/verification.json)
-- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d269e46263b1b5eca0660903481276484eca018a/step0126/examples/stub_occurrence_placement/execution.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d269e46263b1b5eca0660903481276484eca018a/step0126/api-examples/components.move-component/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/0b12a46334b536865e7df1b2bacc4739f1c559c7/current/step0126/examples/occurrence_placement/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/0b12a46334b536865e7df1b2bacc4739f1c559c7/current/step0126/examples/occurrence_placement/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/0b12a46334b536865e7df1b2bacc4739f1c559c7/current/step0126/examples/occurrence_placement/verification.json)
+- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/0b12a46334b536865e7df1b2bacc4739f1c559c7/current/step0126/examples/stub_occurrence_placement/execution.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/0b12a46334b536865e7df1b2bacc4739f1c559c7/current/step0126/api-examples/components.move-component/1.json)
 
 #### move {#components-move-occurrence}
 
@@ -328,11 +328,11 @@ bracket.at(x=-120)
 | SolidCraft | observed |
 | Stub | simulated |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d269e46263b1b5eca0660903481276484eca018a/step0126/examples/occurrence_placement/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d269e46263b1b5eca0660903481276484eca018a/step0126/examples/occurrence_placement/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d269e46263b1b5eca0660903481276484eca018a/step0126/examples/occurrence_placement/verification.json)
-- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d269e46263b1b5eca0660903481276484eca018a/step0126/examples/stub_occurrence_placement/execution.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d269e46263b1b5eca0660903481276484eca018a/step0126/api-examples/components.move-occurrence/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/0b12a46334b536865e7df1b2bacc4739f1c559c7/current/step0126/examples/occurrence_placement/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/0b12a46334b536865e7df1b2bacc4739f1c559c7/current/step0126/examples/occurrence_placement/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/0b12a46334b536865e7df1b2bacc4739f1c559c7/current/step0126/examples/occurrence_placement/verification.json)
+- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/0b12a46334b536865e7df1b2bacc4739f1c559c7/current/step0126/examples/stub_occurrence_placement/execution.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/0b12a46334b536865e7df1b2bacc4739f1c559c7/current/step0126/api-examples/components.move-occurrence/1.json)
 
 #### attach {#components-attach-component}
 
@@ -425,11 +425,11 @@ model = leaf_a + leaf_b
 | SolidCraft | observed |
 | Stub | simulated |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d269e46263b1b5eca0660903481276484eca018a/step0126/examples/hinge/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d269e46263b1b5eca0660903481276484eca018a/step0126/examples/hinge/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d269e46263b1b5eca0660903481276484eca018a/step0126/examples/hinge/verification.json)
-- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d269e46263b1b5eca0660903481276484eca018a/step0126/examples/stub_hinge/execution.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d269e46263b1b5eca0660903481276484eca018a/step0126/api-examples/components.attach-component/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/0b12a46334b536865e7df1b2bacc4739f1c559c7/current/step0126/examples/hinge/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/0b12a46334b536865e7df1b2bacc4739f1c559c7/current/step0126/examples/hinge/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/0b12a46334b536865e7df1b2bacc4739f1c559c7/current/step0126/examples/hinge/verification.json)
+- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/0b12a46334b536865e7df1b2bacc4739f1c559c7/current/step0126/examples/stub_hinge/execution.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/0b12a46334b536865e7df1b2bacc4739f1c559c7/current/step0126/api-examples/components.attach-component/1.json)
 
 #### attach {#components-attach-occurrence}
 
@@ -522,11 +522,11 @@ model = leaf_a + leaf_b
 | SolidCraft | observed |
 | Stub | simulated |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d269e46263b1b5eca0660903481276484eca018a/step0126/examples/hinge_linked/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d269e46263b1b5eca0660903481276484eca018a/step0126/examples/hinge_linked/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d269e46263b1b5eca0660903481276484eca018a/step0126/examples/hinge_linked/verification.json)
-- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d269e46263b1b5eca0660903481276484eca018a/step0126/examples/stub_hinge_linked/execution.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d269e46263b1b5eca0660903481276484eca018a/step0126/api-examples/components.attach-occurrence/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/0b12a46334b536865e7df1b2bacc4739f1c559c7/current/step0126/examples/hinge_linked/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/0b12a46334b536865e7df1b2bacc4739f1c559c7/current/step0126/examples/hinge_linked/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/0b12a46334b536865e7df1b2bacc4739f1c559c7/current/step0126/examples/hinge_linked/verification.json)
+- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/0b12a46334b536865e7df1b2bacc4739f1c559c7/current/step0126/examples/stub_hinge_linked/execution.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/0b12a46334b536865e7df1b2bacc4739f1c559c7/current/step0126/api-examples/components.attach-occurrence/1.json)
 
 
 {{< /forge-details >}}
@@ -571,7 +571,7 @@ Realizes: [`SPEC-OCCURRENCE-REVOLUTE`](#spec-occurrence-revolute)
 
 Snapshot: **step0126** · Qualification: **passed**
 
-Qualified source: `3526f7fe28f67d9fa136fbcf1f82a02697f574f8`
+Qualified source: `8cae3253bc7cc8976f7dd1db9be12afdd8dfda7b`
 
 Expand a check to see its acceptance criteria, test implementation and observed cases. A declared test is not evidence that it passed or that its assertions are sufficient.
 
@@ -593,11 +593,11 @@ Verifies: [`SPEC-OCCURRENCE-EDITABLE-TRANSLATION`](#spec-occurrence-editable-tra
 
 Owner: unit.legacy
 
-Test: **[TEST-OCCURRENCE-EDITABLE-IR](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3526f7fe28f67d9fa136fbcf1f82a02697f574f8/tests/unit/test_placement.py#L128)**
+Test: **[TEST-OCCURRENCE-EDITABLE-IR](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8cae3253bc7cc8976f7dd1db9be12afdd8dfda7b/tests/unit/test_placement.py#L128)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/test_placement.py::test_symbolic_occurrence_position_intent | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d269e46263b1b5eca0660903481276484eca018a/step0126/tests/unit.xml) |
+| tests/unit/test_placement.py::test_symbolic_occurrence_position_intent | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/0b12a46334b536865e7df1b2bacc4739f1c559c7/current/step0126/tests/unit.xml) |
 
 {{< /forge-record >}}
 
@@ -615,11 +615,11 @@ Verifies: [`SPEC-OCCURRENCE-EDITABLE-TRANSLATION`](#spec-occurrence-editable-tra
 
 Owner: integration.forge
 
-Test: **[TEST-OCCURRENCE-EDITABLE-NATIVE](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3526f7fe28f67d9fa136fbcf1f82a02697f574f8/tests/integration/forge/test_mirror_occurrence_native.py#L118)**
+Test: **[TEST-OCCURRENCE-EDITABLE-NATIVE](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8cae3253bc7cc8976f7dd1db9be12afdd8dfda7b/tests/integration/forge/test_mirror_occurrence_native.py#L118)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/integration/forge/test_mirror_occurrence_native.py::test_first_editable_occurrence_placement | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d269e46263b1b5eca0660903481276484eca018a/step0126/native-workers/worker-2/tests/backend.xml) |
+| tests/integration/forge/test_mirror_occurrence_native.py::test_first_editable_occurrence_placement | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/0b12a46334b536865e7df1b2bacc4739f1c559c7/current/step0126/native-workers/worker-2/tests/backend.xml) |
 
 {{< /forge-record >}}
 
@@ -637,11 +637,11 @@ Verifies: [`SPEC-OCCURRENCE-COPY-POSE`](#spec-occurrence-copy-pose)
 
 Owner: unit.backend
 
-Test: **[TEST-OCCURRENCE-COPY-POSE](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3526f7fe28f67d9fa136fbcf1f82a02697f574f8/tests/unit/backend/test_assembly_execution_planning.py#L15)**
+Test: **[TEST-OCCURRENCE-COPY-POSE](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8cae3253bc7cc8976f7dd1db9be12afdd8dfda7b/tests/unit/backend/test_assembly_execution_planning.py#L15)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/backend/test_assembly_execution_planning.py::test_copy_pose_is_snapshotted_before_later_source_motion | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d269e46263b1b5eca0660903481276484eca018a/step0126/tests/unit.xml) |
+| tests/unit/backend/test_assembly_execution_planning.py::test_copy_pose_is_snapshotted_before_later_source_motion | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/0b12a46334b536865e7df1b2bacc4739f1c559c7/current/step0126/tests/unit.xml) |
 
 {{< /forge-record >}}
 
@@ -659,14 +659,14 @@ Verifies: [`SPEC-OCCURRENCE-OWNERSHIP`](#spec-occurrence-ownership), [`BKS-SC-OC
 
 Owner: unit.backend
 
-Test: **[TEST-OCCURRENCE-OWNERSHIP](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3526f7fe28f67d9fa136fbcf1f82a02697f574f8/tests/unit/backend/test_assembly_ownership.py#L63)**
+Test: **[TEST-OCCURRENCE-OWNERSHIP](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8cae3253bc7cc8976f7dd1db9be12afdd8dfda7b/tests/unit/backend/test_assembly_ownership.py#L63)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/backend/test_assembly_ownership.py::test_observed_tree_rejects_valid_reply_with_wrong_membership&#91;duplicate-body&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d269e46263b1b5eca0660903481276484eca018a/step0126/tests/unit.xml) |
-| tests/unit/backend/test_assembly_ownership.py::test_observed_tree_rejects_valid_reply_with_wrong_membership&#91;lost-copy&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d269e46263b1b5eca0660903481276484eca018a/step0126/tests/unit.xml) |
-| tests/unit/backend/test_assembly_ownership.py::test_observed_tree_rejects_valid_reply_with_wrong_membership&#91;parent&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d269e46263b1b5eca0660903481276484eca018a/step0126/tests/unit.xml) |
-| tests/unit/backend/test_assembly_ownership.py::test_observed_tree_rejects_valid_reply_with_wrong_membership&#91;reparent&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d269e46263b1b5eca0660903481276484eca018a/step0126/tests/unit.xml) |
+| tests/unit/backend/test_assembly_ownership.py::test_observed_tree_rejects_valid_reply_with_wrong_membership&#91;duplicate-body&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/0b12a46334b536865e7df1b2bacc4739f1c559c7/current/step0126/tests/unit.xml) |
+| tests/unit/backend/test_assembly_ownership.py::test_observed_tree_rejects_valid_reply_with_wrong_membership&#91;lost-copy&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/0b12a46334b536865e7df1b2bacc4739f1c559c7/current/step0126/tests/unit.xml) |
+| tests/unit/backend/test_assembly_ownership.py::test_observed_tree_rejects_valid_reply_with_wrong_membership&#91;parent&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/0b12a46334b536865e7df1b2bacc4739f1c559c7/current/step0126/tests/unit.xml) |
+| tests/unit/backend/test_assembly_ownership.py::test_observed_tree_rejects_valid_reply_with_wrong_membership&#91;reparent&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/0b12a46334b536865e7df1b2bacc4739f1c559c7/current/step0126/tests/unit.xml) |
 
 {{< /forge-record >}}
 
@@ -684,11 +684,11 @@ Verifies: [`SPEC-OCCURRENCE-OWNERSHIP`](#spec-occurrence-ownership), [`BKS-SC-OC
 
 Owner: integration.forge
 
-Test: **[TEST-OCCURRENCE-DEFERRED-NATIVE](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3526f7fe28f67d9fa136fbcf1f82a02697f574f8/tests/integration/forge/test_mirror_occurrence_native.py#L172)**
+Test: **[TEST-OCCURRENCE-DEFERRED-NATIVE](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8cae3253bc7cc8976f7dd1db9be12afdd8dfda7b/tests/integration/forge/test_mirror_occurrence_native.py#L172)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/integration/forge/test_mirror_occurrence_native.py::test_interleaved_nested_mirror_copy | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d269e46263b1b5eca0660903481276484eca018a/step0126/native-workers/worker-2/tests/backend.xml) |
+| tests/integration/forge/test_mirror_occurrence_native.py::test_interleaved_nested_mirror_copy | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/0b12a46334b536865e7df1b2bacc4739f1c559c7/current/step0126/native-workers/worker-2/tests/backend.xml) |
 
 {{< /forge-record >}}
 
@@ -706,11 +706,11 @@ Verifies: [`SPEC-OCCURRENCE-COPY-POSE`](#spec-occurrence-copy-pose), [`BKS-SC-OC
 
 Owner: integration.forge
 
-Test: **[TEST-OCCURRENCE-COPY-INHERITED-NATIVE](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3526f7fe28f67d9fa136fbcf1f82a02697f574f8/tests/integration/forge/test_mirror_occurrence_native.py#L281)**
+Test: **[TEST-OCCURRENCE-COPY-INHERITED-NATIVE](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8cae3253bc7cc8976f7dd1db9be12afdd8dfda7b/tests/integration/forge/test_mirror_occurrence_native.py#L281)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/integration/forge/test_mirror_occurrence_native.py::test_untouched_linked_copy_keeps_earlier_pose | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d269e46263b1b5eca0660903481276484eca018a/step0126/native-workers/worker-2/tests/backend.xml) |
+| tests/integration/forge/test_mirror_occurrence_native.py::test_untouched_linked_copy_keeps_earlier_pose | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/0b12a46334b536865e7df1b2bacc4739f1c559c7/current/step0126/native-workers/worker-2/tests/backend.xml) |
 
 {{< /forge-record >}}
 
@@ -728,13 +728,13 @@ Verifies: [`BKS-SC-OCCURRENCE-REALIZATION-ORDER`](#bks-sc-occurrence-realization
 
 Owner: integration.forge
 
-Test: **[TEST-OCCURRENCE-COPY-ORDER](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3526f7fe28f67d9fa136fbcf1f82a02697f574f8/tests/integration/forge/test_mirror_occurrence_native.py#L352)**
+Test: **[TEST-OCCURRENCE-COPY-ORDER](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8cae3253bc7cc8976f7dd1db9be12afdd8dfda7b/tests/integration/forge/test_mirror_occurrence_native.py#L352)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/integration/forge/test_mirror_occurrence_native.py::test_unrelated_copy_order_preserves_mirrored_definition&#91;after-copy&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d269e46263b1b5eca0660903481276484eca018a/step0126/native-workers/worker-2/tests/backend.xml) |
-| tests/integration/forge/test_mirror_occurrence_native.py::test_unrelated_copy_order_preserves_mirrored_definition&#91;before-copy&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d269e46263b1b5eca0660903481276484eca018a/step0126/native-workers/worker-2/tests/backend.xml) |
-| tests/integration/forge/test_mirror_occurrence_native.py::test_unrelated_copy_order_preserves_mirrored_definition&#91;before-definition&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d269e46263b1b5eca0660903481276484eca018a/step0126/native-workers/worker-2/tests/backend.xml) |
+| tests/integration/forge/test_mirror_occurrence_native.py::test_unrelated_copy_order_preserves_mirrored_definition&#91;after-copy&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/0b12a46334b536865e7df1b2bacc4739f1c559c7/current/step0126/native-workers/worker-2/tests/backend.xml) |
+| tests/integration/forge/test_mirror_occurrence_native.py::test_unrelated_copy_order_preserves_mirrored_definition&#91;before-copy&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/0b12a46334b536865e7df1b2bacc4739f1c559c7/current/step0126/native-workers/worker-2/tests/backend.xml) |
+| tests/integration/forge/test_mirror_occurrence_native.py::test_unrelated_copy_order_preserves_mirrored_definition&#91;before-definition&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/0b12a46334b536865e7df1b2bacc4739f1c559c7/current/step0126/native-workers/worker-2/tests/backend.xml) |
 
 {{< /forge-record >}}
 
@@ -752,11 +752,11 @@ Verifies: [`SPEC-OCCURRENCE-INSTANCE`](#spec-occurrence-instance)
 
 Owner: unit.frontend
 
-Test: **[TEST-OCCURRENCE-INSTANCE-REUSE](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3526f7fe28f67d9fa136fbcf1f82a02697f574f8/tests/unit/frontend/test_component_instances.py#L22)**
+Test: **[TEST-OCCURRENCE-INSTANCE-REUSE](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8cae3253bc7cc8976f7dd1db9be12afdd8dfda7b/tests/unit/frontend/test_component_instances.py#L22)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/frontend/test_component_instances.py::test_instances_share_canonical_arguments_but_not_placement | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d269e46263b1b5eca0660903481276484eca018a/step0126/tests/unit.xml) |
+| tests/unit/frontend/test_component_instances.py::test_instances_share_canonical_arguments_but_not_placement | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/0b12a46334b536865e7df1b2bacc4739f1c559c7/current/step0126/tests/unit.xml) |
 
 {{< /forge-record >}}
 
@@ -774,11 +774,11 @@ Verifies: [`SPEC-OCCURRENCE-INSTANCE`](#spec-occurrence-instance), [`BKS-SC-OCCU
 
 Owner: integration.forge
 
-Test: **[TEST-OCCURRENCE-INSTANCE-NATIVE](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3526f7fe28f67d9fa136fbcf1f82a02697f574f8/tests/integration/forge/test_component_instances_native.py#L11)**
+Test: **[TEST-OCCURRENCE-INSTANCE-NATIVE](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8cae3253bc7cc8976f7dd1db9be12afdd8dfda7b/tests/integration/forge/test_component_instances_native.py#L11)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/integration/forge/test_component_instances_native.py::test_fresh_mirrored_instances_and_variants | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d269e46263b1b5eca0660903481276484eca018a/step0126/native-workers/worker-4/tests/backend.xml) |
+| tests/integration/forge/test_component_instances_native.py::test_fresh_mirrored_instances_and_variants | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/0b12a46334b536865e7df1b2bacc4739f1c559c7/current/step0126/native-workers/worker-4/tests/backend.xml) |
 
 {{< /forge-record >}}
 
@@ -796,11 +796,11 @@ Verifies: [`SPEC-OCCURRENCE-INSTANCE`](#spec-occurrence-instance), [`BKS-SC-OCCU
 
 Owner: integration.forge
 
-Test: **[TEST-OCCURRENCE-INSTANCE-EDITABLE](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3526f7fe28f67d9fa136fbcf1f82a02697f574f8/tests/integration/forge/test_component_instances_native.py#L70)**
+Test: **[TEST-OCCURRENCE-INSTANCE-EDITABLE](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8cae3253bc7cc8976f7dd1db9be12afdd8dfda7b/tests/integration/forge/test_component_instances_native.py#L70)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/integration/forge/test_component_instances_native.py::test_fresh_instances_after_editable_pose_and_atomic_edits | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d269e46263b1b5eca0660903481276484eca018a/step0126/native-workers/worker-4/tests/backend.xml) |
+| tests/integration/forge/test_component_instances_native.py::test_fresh_instances_after_editable_pose_and_atomic_edits | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/0b12a46334b536865e7df1b2bacc4739f1c559c7/current/step0126/native-workers/worker-4/tests/backend.xml) |
 
 {{< /forge-record >}}
 
@@ -819,44 +819,44 @@ Verifies: [`SPEC-OCCURRENCE-REVOLUTE`](#spec-occurrence-revolute)
 
 Owner: integration.source
 
-Test: **[TEST-HINGE-SOURCE](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3526f7fe28f67d9fa136fbcf1f82a02697f574f8/tests/integration/source/test_hinge_source.py#L17)**
+Test: **[TEST-HINGE-SOURCE](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8cae3253bc7cc8976f7dd1db9be12afdd8dfda7b/tests/integration/source/test_hinge_source.py#L17)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/integration/source/test_hinge_source.py::test_hinge_source&#91;False&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d269e46263b1b5eca0660903481276484eca018a/step0126/tests/integration.xml) |
-| tests/integration/source/test_hinge_source.py::test_hinge_source&#91;True&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d269e46263b1b5eca0660903481276484eca018a/step0126/tests/integration.xml) |
+| tests/integration/source/test_hinge_source.py::test_hinge_source&#91;False&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/0b12a46334b536865e7df1b2bacc4739f1c559c7/current/step0126/tests/integration.xml) |
+| tests/integration/source/test_hinge_source.py::test_hinge_source&#91;True&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/0b12a46334b536865e7df1b2bacc4739f1c559c7/current/step0126/tests/integration.xml) |
 
-Test: **[TEST-HINGE-INVALID](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3526f7fe28f67d9fa136fbcf1f82a02697f574f8/tests/integration/source/test_hinge_source.py#L72)**
-
-| Exact pytest case | Outcome |
-| --- | --- |
-| tests/integration/source/test_hinge_source.py::test_hinge_invalid_source&#91;HingeLeaf(name="LeafB").attach(-HingeLeaf(name="LeafB").move(x=2).attach(&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d269e46263b1b5eca0660903481276484eca018a/step0126/tests/integration.xml) |
-| tests/integration/source/test_hinge_source.py::test_hinge_invalid_source&#91;kind="revolute"-kind="rigid"&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d269e46263b1b5eca0660903481276484eca018a/step0126/tests/integration.xml) |
-| tests/integration/source/test_hinge_source.py::test_hinge_invalid_source&#91;model = leaf_a + leaf_b-leaf_b.move(x=5)\nmodel = leaf_a + leaf_b&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d269e46263b1b5eca0660903481276484eca018a/step0126/tests/integration.xml) |
-| tests/integration/source/test_hinge_source.py::test_hinge_invalid_source&#91;model = leaf_a + leaf_b-model = leaf_b&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d269e46263b1b5eca0660903481276484eca018a/step0126/tests/integration.xml) |
-| tests/integration/source/test_hinge_source.py::test_hinge_invalid_source&#91;parent="hinge_axis"-parent="missing"&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d269e46263b1b5eca0660903481276484eca018a/step0126/tests/integration.xml) |
-| tests/integration/source/test_hinge_source.py::test_hinge_invalid_source&#91;value=60-value=181&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d269e46263b1b5eca0660903481276484eca018a/step0126/tests/integration.xml) |
-| tests/integration/source/test_hinge_source.py::test_hinge_invalid_source&#91;z=(-1, 0, 0)-z=(0, 0, 0)&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d269e46263b1b5eca0660903481276484eca018a/step0126/tests/integration.xml) |
-
-Test: **[TEST-HINGE-EXPLICIT](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3526f7fe28f67d9fa136fbcf1f82a02697f574f8/tests/integration/source/test_hinge_source.py#L84)**
+Test: **[TEST-HINGE-INVALID](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8cae3253bc7cc8976f7dd1db9be12afdd8dfda7b/tests/integration/source/test_hinge_source.py#L72)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/integration/source/test_hinge_source.py::test_hinge_explicit_frames&#91;False&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d269e46263b1b5eca0660903481276484eca018a/step0126/tests/integration.xml) |
-| tests/integration/source/test_hinge_source.py::test_hinge_explicit_frames&#91;True&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d269e46263b1b5eca0660903481276484eca018a/step0126/tests/integration.xml) |
+| tests/integration/source/test_hinge_source.py::test_hinge_invalid_source&#91;HingeLeaf(name="LeafB").attach(-HingeLeaf(name="LeafB").move(x=2).attach(&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/0b12a46334b536865e7df1b2bacc4739f1c559c7/current/step0126/tests/integration.xml) |
+| tests/integration/source/test_hinge_source.py::test_hinge_invalid_source&#91;kind="revolute"-kind="rigid"&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/0b12a46334b536865e7df1b2bacc4739f1c559c7/current/step0126/tests/integration.xml) |
+| tests/integration/source/test_hinge_source.py::test_hinge_invalid_source&#91;model = leaf_a + leaf_b-leaf_b.move(x=5)\nmodel = leaf_a + leaf_b&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/0b12a46334b536865e7df1b2bacc4739f1c559c7/current/step0126/tests/integration.xml) |
+| tests/integration/source/test_hinge_source.py::test_hinge_invalid_source&#91;model = leaf_a + leaf_b-model = leaf_b&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/0b12a46334b536865e7df1b2bacc4739f1c559c7/current/step0126/tests/integration.xml) |
+| tests/integration/source/test_hinge_source.py::test_hinge_invalid_source&#91;parent="hinge_axis"-parent="missing"&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/0b12a46334b536865e7df1b2bacc4739f1c559c7/current/step0126/tests/integration.xml) |
+| tests/integration/source/test_hinge_source.py::test_hinge_invalid_source&#91;value=60-value=181&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/0b12a46334b536865e7df1b2bacc4739f1c559c7/current/step0126/tests/integration.xml) |
+| tests/integration/source/test_hinge_source.py::test_hinge_invalid_source&#91;z=(-1, 0, 0)-z=(0, 0, 0)&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/0b12a46334b536865e7df1b2bacc4739f1c559c7/current/step0126/tests/integration.xml) |
 
-Test: **[TEST-HINGE-BAD-FRAME](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3526f7fe28f67d9fa136fbcf1f82a02697f574f8/tests/integration/source/test_hinge_source.py#L123)**
+Test: **[TEST-HINGE-EXPLICIT](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8cae3253bc7cc8976f7dd1db9be12afdd8dfda7b/tests/integration/source/test_hinge_source.py#L84)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/integration/source/test_hinge_source.py::test_hinge_rejects_bad_frame_or_angle&#91;limits=(0, 180)-limits=(0, float('nan'))&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d269e46263b1b5eca0660903481276484eca018a/step0126/tests/integration.xml) |
-| tests/integration/source/test_hinge_source.py::test_hinge_rejects_bad_frame_or_angle&#91;limits=(0, 180)-limits=(180, 0)&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d269e46263b1b5eca0660903481276484eca018a/step0126/tests/integration.xml) |
-| tests/integration/source/test_hinge_source.py::test_hinge_rejects_bad_frame_or_angle&#91;name="Hinge"-name=" "&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d269e46263b1b5eca0660903481276484eca018a/step0126/tests/integration.xml) |
-| tests/integration/source/test_hinge_source.py::test_hinge_rejects_bad_frame_or_angle&#91;origin=(0, 33, 4)-origin=(0, True, 4)&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d269e46263b1b5eca0660903481276484eca018a/step0126/tests/integration.xml) |
-| tests/integration/source/test_hinge_source.py::test_hinge_rejects_bad_frame_or_angle&#91;value=60-value=True&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d269e46263b1b5eca0660903481276484eca018a/step0126/tests/integration.xml) |
-| tests/integration/source/test_hinge_source.py::test_hinge_rejects_bad_frame_or_angle&#91;value=60-value=float('inf')&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d269e46263b1b5eca0660903481276484eca018a/step0126/tests/integration.xml) |
-| tests/integration/source/test_hinge_source.py::test_hinge_rejects_bad_frame_or_angle&#91;x=(0, 0, -1)-x=(1, 0, 0)&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d269e46263b1b5eca0660903481276484eca018a/step0126/tests/integration.xml) |
-| tests/integration/source/test_hinge_source.py::test_hinge_rejects_bad_frame_or_angle&#91;z=(-1, 0, 0)-z=(2, 0, 0)&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d269e46263b1b5eca0660903481276484eca018a/step0126/tests/integration.xml) |
+| tests/integration/source/test_hinge_source.py::test_hinge_explicit_frames&#91;False&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/0b12a46334b536865e7df1b2bacc4739f1c559c7/current/step0126/tests/integration.xml) |
+| tests/integration/source/test_hinge_source.py::test_hinge_explicit_frames&#91;True&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/0b12a46334b536865e7df1b2bacc4739f1c559c7/current/step0126/tests/integration.xml) |
+
+Test: **[TEST-HINGE-BAD-FRAME](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8cae3253bc7cc8976f7dd1db9be12afdd8dfda7b/tests/integration/source/test_hinge_source.py#L123)**
+
+| Exact pytest case | Outcome |
+| --- | --- |
+| tests/integration/source/test_hinge_source.py::test_hinge_rejects_bad_frame_or_angle&#91;limits=(0, 180)-limits=(0, float('nan'))&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/0b12a46334b536865e7df1b2bacc4739f1c559c7/current/step0126/tests/integration.xml) |
+| tests/integration/source/test_hinge_source.py::test_hinge_rejects_bad_frame_or_angle&#91;limits=(0, 180)-limits=(180, 0)&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/0b12a46334b536865e7df1b2bacc4739f1c559c7/current/step0126/tests/integration.xml) |
+| tests/integration/source/test_hinge_source.py::test_hinge_rejects_bad_frame_or_angle&#91;name="Hinge"-name=" "&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/0b12a46334b536865e7df1b2bacc4739f1c559c7/current/step0126/tests/integration.xml) |
+| tests/integration/source/test_hinge_source.py::test_hinge_rejects_bad_frame_or_angle&#91;origin=(0, 33, 4)-origin=(0, True, 4)&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/0b12a46334b536865e7df1b2bacc4739f1c559c7/current/step0126/tests/integration.xml) |
+| tests/integration/source/test_hinge_source.py::test_hinge_rejects_bad_frame_or_angle&#91;value=60-value=True&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/0b12a46334b536865e7df1b2bacc4739f1c559c7/current/step0126/tests/integration.xml) |
+| tests/integration/source/test_hinge_source.py::test_hinge_rejects_bad_frame_or_angle&#91;value=60-value=float('inf')&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/0b12a46334b536865e7df1b2bacc4739f1c559c7/current/step0126/tests/integration.xml) |
+| tests/integration/source/test_hinge_source.py::test_hinge_rejects_bad_frame_or_angle&#91;x=(0, 0, -1)-x=(1, 0, 0)&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/0b12a46334b536865e7df1b2bacc4739f1c559c7/current/step0126/tests/integration.xml) |
+| tests/integration/source/test_hinge_source.py::test_hinge_rejects_bad_frame_or_angle&#91;z=(-1, 0, 0)-z=(2, 0, 0)&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/0b12a46334b536865e7df1b2bacc4739f1c559c7/current/step0126/tests/integration.xml) |
 
 {{< /forge-record >}}
 
@@ -876,12 +876,12 @@ Verifies: [`SPEC-OCCURRENCE-REVOLUTE`](#spec-occurrence-revolute), [`BKS-SC-OCCU
 
 Owner: integration.backend.solidcraft
 
-Test: **[TEST-HINGE-NATIVE](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3526f7fe28f67d9fa136fbcf1f82a02697f574f8/tests/integration/backend/solidcraft/test_adapter_hinge.py#L21)**
+Test: **[TEST-HINGE-NATIVE](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8cae3253bc7cc8976f7dd1db9be12afdd8dfda7b/tests/integration/backend/solidcraft/test_adapter_hinge.py#L21)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/integration/backend/solidcraft/test_adapter_hinge.py::test_native_hinge_motion&#91;False&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d269e46263b1b5eca0660903481276484eca018a/step0126/native-workers/worker-2/tests/backend.xml) |
-| tests/integration/backend/solidcraft/test_adapter_hinge.py::test_native_hinge_motion&#91;True&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d269e46263b1b5eca0660903481276484eca018a/step0126/native-workers/worker-2/tests/backend.xml) |
+| tests/integration/backend/solidcraft/test_adapter_hinge.py::test_native_hinge_motion&#91;False&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/0b12a46334b536865e7df1b2bacc4739f1c559c7/current/step0126/native-workers/worker-2/tests/backend.xml) |
+| tests/integration/backend/solidcraft/test_adapter_hinge.py::test_native_hinge_motion&#91;True&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/0b12a46334b536865e7df1b2bacc4739f1c559c7/current/step0126/native-workers/worker-2/tests/backend.xml) |
 
 {{< /forge-record >}}
 
@@ -900,16 +900,16 @@ Verifies: [`SPEC-OCCURRENCE-REVOLUTE`](#spec-occurrence-revolute), [`BKS-SC-OCCU
 
 Owner: integration.source
 
-Test: **[TEST-HINGE-STUB](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3526f7fe28f67d9fa136fbcf1f82a02697f574f8/tests/integration/source/test_hinge_stub.py#L19)**
+Test: **[TEST-HINGE-STUB](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8cae3253bc7cc8976f7dd1db9be12afdd8dfda7b/tests/integration/source/test_hinge_stub.py#L19)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/integration/source/test_hinge_stub.py::test_hinge_source_to_stub&#91;explicit-hinge&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d269e46263b1b5eca0660903481276484eca018a/step0126/tests/integration.xml) |
-| tests/integration/source/test_hinge_stub.py::test_hinge_source_to_stub&#91;explicit-hinge_linked&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d269e46263b1b5eca0660903481276484eca018a/step0126/tests/integration.xml) |
-| tests/integration/source/test_hinge_stub.py::test_hinge_source_to_stub&#91;imported-hinge&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d269e46263b1b5eca0660903481276484eca018a/step0126/tests/integration.xml) |
-| tests/integration/source/test_hinge_stub.py::test_hinge_source_to_stub&#91;imported-hinge_linked&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d269e46263b1b5eca0660903481276484eca018a/step0126/tests/integration.xml) |
-| tests/integration/source/test_hinge_stub.py::test_hinge_source_to_stub&#91;local-hinge&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d269e46263b1b5eca0660903481276484eca018a/step0126/tests/integration.xml) |
-| tests/integration/source/test_hinge_stub.py::test_hinge_source_to_stub&#91;local-hinge_linked&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d269e46263b1b5eca0660903481276484eca018a/step0126/tests/integration.xml) |
+| tests/integration/source/test_hinge_stub.py::test_hinge_source_to_stub&#91;explicit-hinge&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/0b12a46334b536865e7df1b2bacc4739f1c559c7/current/step0126/tests/integration.xml) |
+| tests/integration/source/test_hinge_stub.py::test_hinge_source_to_stub&#91;explicit-hinge_linked&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/0b12a46334b536865e7df1b2bacc4739f1c559c7/current/step0126/tests/integration.xml) |
+| tests/integration/source/test_hinge_stub.py::test_hinge_source_to_stub&#91;imported-hinge&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/0b12a46334b536865e7df1b2bacc4739f1c559c7/current/step0126/tests/integration.xml) |
+| tests/integration/source/test_hinge_stub.py::test_hinge_source_to_stub&#91;imported-hinge_linked&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/0b12a46334b536865e7df1b2bacc4739f1c559c7/current/step0126/tests/integration.xml) |
+| tests/integration/source/test_hinge_stub.py::test_hinge_source_to_stub&#91;local-hinge&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/0b12a46334b536865e7df1b2bacc4739f1c559c7/current/step0126/tests/integration.xml) |
+| tests/integration/source/test_hinge_stub.py::test_hinge_source_to_stub&#91;local-hinge_linked&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/0b12a46334b536865e7df1b2bacc4739f1c559c7/current/step0126/tests/integration.xml) |
 
 {{< /forge-record >}}
 
@@ -928,19 +928,19 @@ Verifies: [`SPEC-OCCURRENCE-REVOLUTE`](#spec-occurrence-revolute), [`BKS-SC-OCCU
 
 Owner: unit.backend
 
-Test: **[TEST-HINGE-BINDING](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3526f7fe28f67d9fa136fbcf1f82a02697f574f8/tests/unit/backend/test_joint_binding.py#L31)**
+Test: **[TEST-HINGE-BINDING](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8cae3253bc7cc8976f7dd1db9be12afdd8dfda7b/tests/unit/backend/test_joint_binding.py#L31)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/backend/test_joint_binding.py::test_exact_joint_binding_at_nested_world_poses&#91;None&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d269e46263b1b5eca0660903481276484eca018a/step0126/tests/unit.xml) |
-| tests/unit/backend/test_joint_binding.py::test_exact_joint_binding_at_nested_world_poses&#91;angle&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d269e46263b1b5eca0660903481276484eca018a/step0126/tests/unit.xml) |
-| tests/unit/backend/test_joint_binding.py::test_exact_joint_binding_at_nested_world_poses&#91;dof&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d269e46263b1b5eca0660903481276484eca018a/step0126/tests/unit.xml) |
-| tests/unit/backend/test_joint_binding.py::test_exact_joint_binding_at_nested_world_poses&#91;endpoint&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d269e46263b1b5eca0660903481276484eca018a/step0126/tests/unit.xml) |
-| tests/unit/backend/test_joint_binding.py::test_exact_joint_binding_at_nested_world_poses&#91;grounding&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d269e46263b1b5eca0660903481276484eca018a/step0126/tests/unit.xml) |
-| tests/unit/backend/test_joint_binding.py::test_exact_joint_binding_at_nested_world_poses&#91;joint_id&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d269e46263b1b5eca0660903481276484eca018a/step0126/tests/unit.xml) |
-| tests/unit/backend/test_joint_binding.py::test_exact_joint_binding_at_nested_world_poses&#91;limits&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d269e46263b1b5eca0660903481276484eca018a/step0126/tests/unit.xml) |
-| tests/unit/backend/test_joint_binding.py::test_exact_joint_binding_at_nested_world_poses&#91;snap&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d269e46263b1b5eca0660903481276484eca018a/step0126/tests/unit.xml) |
-| tests/unit/backend/test_joint_binding.py::test_exact_joint_binding_at_nested_world_poses&#91;suppressed&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d269e46263b1b5eca0660903481276484eca018a/step0126/tests/unit.xml) |
+| tests/unit/backend/test_joint_binding.py::test_exact_joint_binding_at_nested_world_poses&#91;None&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/0b12a46334b536865e7df1b2bacc4739f1c559c7/current/step0126/tests/unit.xml) |
+| tests/unit/backend/test_joint_binding.py::test_exact_joint_binding_at_nested_world_poses&#91;angle&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/0b12a46334b536865e7df1b2bacc4739f1c559c7/current/step0126/tests/unit.xml) |
+| tests/unit/backend/test_joint_binding.py::test_exact_joint_binding_at_nested_world_poses&#91;dof&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/0b12a46334b536865e7df1b2bacc4739f1c559c7/current/step0126/tests/unit.xml) |
+| tests/unit/backend/test_joint_binding.py::test_exact_joint_binding_at_nested_world_poses&#91;endpoint&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/0b12a46334b536865e7df1b2bacc4739f1c559c7/current/step0126/tests/unit.xml) |
+| tests/unit/backend/test_joint_binding.py::test_exact_joint_binding_at_nested_world_poses&#91;grounding&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/0b12a46334b536865e7df1b2bacc4739f1c559c7/current/step0126/tests/unit.xml) |
+| tests/unit/backend/test_joint_binding.py::test_exact_joint_binding_at_nested_world_poses&#91;joint_id&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/0b12a46334b536865e7df1b2bacc4739f1c559c7/current/step0126/tests/unit.xml) |
+| tests/unit/backend/test_joint_binding.py::test_exact_joint_binding_at_nested_world_poses&#91;limits&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/0b12a46334b536865e7df1b2bacc4739f1c559c7/current/step0126/tests/unit.xml) |
+| tests/unit/backend/test_joint_binding.py::test_exact_joint_binding_at_nested_world_poses&#91;snap&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/0b12a46334b536865e7df1b2bacc4739f1c559c7/current/step0126/tests/unit.xml) |
+| tests/unit/backend/test_joint_binding.py::test_exact_joint_binding_at_nested_world_poses&#91;suppressed&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/0b12a46334b536865e7df1b2bacc4739f1c559c7/current/step0126/tests/unit.xml) |
 
 {{< /forge-record >}}
 

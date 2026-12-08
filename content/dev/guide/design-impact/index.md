@@ -2,7 +2,7 @@
 title: "Design Impact"
 ---
 
-[Controlled source](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3526f7fe28f67d9fa136fbcf1f82a02697f574f8/docs/dhf/risks/design-impact.md)
+[Controlled source](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8cae3253bc7cc8976f7dd1db9be12afdd8dfda7b/docs/dhf/risks/design-impact.md)
 
 # Design impact analysis
 
@@ -144,7 +144,7 @@ Other plane consumers are deferred until separately qualified.
 
 ## Change 0198 — M1 generic operations and explicit backend core
 
-REQ-001/002/006/008/014/015/023: preserve public backend contracts and native behavior while relocating shared services. Distinguish authored source, application and observed realization. Keep legacy pattern selectors and explicit native capability gates. See [Change 0198](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3526f7fe28f67d9fa136fbcf1f82a02697f574f8/docs/dhf/changes/0198-generic-operations-and-backend-core.md), accepted through successor #490, source 3ae10e9d, permanent primary and extended gates passed. Native Boss and other unqualified new pattern combinations remain explicitly unsupported.
+REQ-001/002/006/008/014/015/023: preserve public backend contracts and native behavior while relocating shared services. Distinguish authored source, application and observed realization. Keep legacy pattern selectors and explicit native capability gates. See [Change 0198](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8cae3253bc7cc8976f7dd1db9be12afdd8dfda7b/docs/dhf/changes/0198-generic-operations-and-backend-core.md), accepted through successor #490, source 3ae10e9d, permanent primary and extended gates passed. Native Boss and other unqualified new pattern combinations remain explicitly unsupported.
 
 S99 (#487, Change 0202): native SolidCraft 0.54.1 can lose mirrored-body ownership with interleaved realization. Separate definitions, linked occurrences and placement; independently verify ownership. Compact library-native tests own the regression, while catalog acceptance remains independent. Preserve copy-time pose and existing editable-placement restrictions. Explicit fresh instances and immutable presentation variants remain #489, not qualified by S99.
 
