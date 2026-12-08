@@ -17,7 +17,7 @@ from cbpf import Box, CounterboreHole, Vector model = Box(60, 40, 10, name=&#34;
 No named model parameters declared.
 Expected model setup (IR) { &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;depth&#34;: &#34;through_all&#34;, &#34;diameter&#34;: 6, &#34;direction&#34;: [ 0, 0, -1 ], &#34;entry&#34;: [ 0, 0, 5 ], &#34;options&#34;: { &#34;depth&#34;: 3, &#34;diameter&#34;: 12, &#34;type&#34;: &#34;counterbore&#34; }, &#34;source&#34;: { &#34;geometry&#34;: { &#34;height&#34;: 10, &#34;length&#34;: 60, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: 40 }, &#34;name&#34;: &#34;Plate&#34;, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;type&#34;: &#34;hole&#34; }, &#34;name&#34;: &#34;Plate&#34;, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 Body Closed Volume (mm³) Bounds (mm) Plate true 23462.787656236145 Min: [-30,-20,-5]
-Max: [30,20,5] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 30, 20, 5 ], &#34;minimum&#34;: [ -30, -20, -5 ], &#34;name&#34;: &#34;Plate&#34;, &#34;volume_mm3&#34;: 23462.787656236145 } ], &#34;execution_id&#34;: &#34;c0e5e7ad-9a41-4438-9663-2c1e9bb992c2&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0123 · passed
+Max: [30,20,5] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 30, 20, 5 ], &#34;minimum&#34;: [ -30, -20, -5 ], &#34;name&#34;: &#34;Plate&#34;, &#34;volume_mm3&#34;: 23462.787656236145 } ], &#34;execution_id&#34;: &#34;c0e5e7ad-9a41-4438-9663-2c1e9bb992c2&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0123 · passed (stale)
 Source revision: 7811650f1ed99a6f3104c23939a305b5ca20e6dc
 Related record Overview API Reference CounterboreHole Create a cylindrical head recess above the drill.
 CounterboreHole(*, d=None, r=None, counterbore_d=None, counterbore_r=None, counterbore_depth, depth=None, through_all=None, direction=None)
@@ -4504,7 +4504,7 @@ model = Box(60, 40, 10, name=&#34;Plate&#34;) &#43; CounterboreHole(
     Execution evidenceGeometry verificationIRNative modelNative session trace
   
   Qualification context
-  step0123 · passed
+  step0123 · passed (stale)
   Source revision: 7811650f1ed99a6f3104c23939a305b5ca20e6dc
   
 
@@ -5576,7 +5576,7 @@ from cbpf import Box, CounterboreHole, Vector model = Box(60, 40, 10, name=&#34;
 No named model parameters declared.
 Expected model setup (IR) { &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;depth&#34;: &#34;through_all&#34;, &#34;diameter&#34;: 6, &#34;direction&#34;: [ 0, 0, -1 ], &#34;entry&#34;: [ 0, 0, 5 ], &#34;options&#34;: { &#34;depth&#34;: 3, &#34;diameter&#34;: 12, &#34;type&#34;: &#34;counterbore&#34; }, &#34;source&#34;: { &#34;geometry&#34;: { &#34;height&#34;: 10, &#34;length&#34;: 60, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: 40 }, &#34;name&#34;: &#34;Plate&#34;, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;type&#34;: &#34;hole&#34; }, &#34;name&#34;: &#34;Plate&#34;, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 Body Closed Volume (mm³) Bounds (mm) Plate true 23462.787656236145 Min: [-30,-20,-5]
-Max: [30,20,5] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 30, 20, 5 ], &#34;minimum&#34;: [ -30, -20, -5 ], &#34;name&#34;: &#34;Plate&#34;, &#34;volume_mm3&#34;: 23462.787656236145 } ], &#34;execution_id&#34;: &#34;c0e5e7ad-9a41-4438-9663-2c1e9bb992c2&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0123 · passed
+Max: [30,20,5] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 30, 20, 5 ], &#34;minimum&#34;: [ -30, -20, -5 ], &#34;name&#34;: &#34;Plate&#34;, &#34;volume_mm3&#34;: 23462.787656236145 } ], &#34;execution_id&#34;: &#34;c0e5e7ad-9a41-4438-9663-2c1e9bb992c2&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0123 · passed (stale)
 Source revision: 7811650f1ed99a6f3104c23939a305b5ca20e6dc
 Related record Overview API Reference CounterboreHole Create a cylindrical head recess above the drill.
 CounterboreHole(*, d=None, r=None, counterbore_d=None, counterbore_r=None, counterbore_depth, depth=None, through_all=None, direction=None)
@@ -5606,7 +5606,7 @@ Pinned requirements source
 REQ-014 — Feature history First proof: Later
 Acceptance criterion Preserve ordered model intent and distinguish feature identity from backend handles.
 Pinned requirements source">
-	<meta itemprop="wordCount" content="1249">
+	<meta itemprop="wordCount" content="1250">
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="hole_counterbore">
 	<meta name="twitter:description" content="Workspace index · Open normal example page
@@ -5617,7 +5617,7 @@ from cbpf import Box, CounterboreHole, Vector model = Box(60, 40, 10, name=&#34;
 No named model parameters declared.
 Expected model setup (IR) { &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;depth&#34;: &#34;through_all&#34;, &#34;diameter&#34;: 6, &#34;direction&#34;: [ 0, 0, -1 ], &#34;entry&#34;: [ 0, 0, 5 ], &#34;options&#34;: { &#34;depth&#34;: 3, &#34;diameter&#34;: 12, &#34;type&#34;: &#34;counterbore&#34; }, &#34;source&#34;: { &#34;geometry&#34;: { &#34;height&#34;: 10, &#34;length&#34;: 60, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: 40 }, &#34;name&#34;: &#34;Plate&#34;, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;type&#34;: &#34;hole&#34; }, &#34;name&#34;: &#34;Plate&#34;, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 Body Closed Volume (mm³) Bounds (mm) Plate true 23462.787656236145 Min: [-30,-20,-5]
-Max: [30,20,5] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 30, 20, 5 ], &#34;minimum&#34;: [ -30, -20, -5 ], &#34;name&#34;: &#34;Plate&#34;, &#34;volume_mm3&#34;: 23462.787656236145 } ], &#34;execution_id&#34;: &#34;c0e5e7ad-9a41-4438-9663-2c1e9bb992c2&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0123 · passed
+Max: [30,20,5] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 30, 20, 5 ], &#34;minimum&#34;: [ -30, -20, -5 ], &#34;name&#34;: &#34;Plate&#34;, &#34;volume_mm3&#34;: 23462.787656236145 } ], &#34;execution_id&#34;: &#34;c0e5e7ad-9a41-4438-9663-2c1e9bb992c2&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0123 · passed (stale)
 Source revision: 7811650f1ed99a6f3104c23939a305b5ca20e6dc
 Related record Overview API Reference CounterboreHole Create a cylindrical head recess above the drill.
 CounterboreHole(*, d=None, r=None, counterbore_d=None, counterbore_r=None, counterbore_depth, depth=None, through_all=None, direction=None)
@@ -10074,7 +10074,7 @@ Pinned requirements source">
   <h2>Model</h2>
   
     <figure class="forge-example-preview">
-      <a href="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/d9ab341275a28db7fb3af01ac9e2ef420f70e52f/step0123/examples/hole_counterbore/preview.png"><img src="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/d9ab341275a28db7fb3af01ac9e2ef420f70e52f/step0123/examples/hole_counterbore/preview.png" alt="Native preview of hole_counterbore" loading="lazy"></a>
+      <a href="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/787de2843ed28579b412244b7333bc45f90906ab/step0123/examples/hole_counterbore/preview.png"><img src="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/787de2843ed28579b412244b7333bc45f90906ab/step0123/examples/hole_counterbore/preview.png" alt="Native preview of hole_counterbore" loading="lazy"></a>
       <figcaption>Published native model preview</figcaption>
     </figure>
   
@@ -10604,10 +10604,10 @@ Pinned requirements source">
   
   <h2>Published files</h2>
   
-    <ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d9ab341275a28db7fb3af01ac9e2ef420f70e52f/step0123/examples/hole_counterbore/execution.json">Execution evidence</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d9ab341275a28db7fb3af01ac9e2ef420f70e52f/step0123/examples/hole_counterbore/verification.json">Geometry verification</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d9ab341275a28db7fb3af01ac9e2ef420f70e52f/step0123/examples/hole_counterbore/ir.json">IR</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d9ab341275a28db7fb3af01ac9e2ef420f70e52f/step0123/examples/hole_counterbore/model.sc">Native model</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d9ab341275a28db7fb3af01ac9e2ef420f70e52f/step0123/examples/hole_counterbore/session.json">Native session trace</a></li></ul>
+    <ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/787de2843ed28579b412244b7333bc45f90906ab/step0123/examples/hole_counterbore/execution.json">Execution evidence</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/787de2843ed28579b412244b7333bc45f90906ab/step0123/examples/hole_counterbore/verification.json">Geometry verification</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/787de2843ed28579b412244b7333bc45f90906ab/step0123/examples/hole_counterbore/ir.json">IR</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/787de2843ed28579b412244b7333bc45f90906ab/step0123/examples/hole_counterbore/model.sc">Native model</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/787de2843ed28579b412244b7333bc45f90906ab/step0123/examples/hole_counterbore/session.json">Native session trace</a></li></ul>
   
   <h2>Qualification context</h2>
-  <p>step0123 · passed</p>
+  <p>step0123 · passed (stale)</p>
   <p>Source revision: <code>7811650f1ed99a6f3104c23939a305b5ca20e6dc</code></p>
   
 </section>
@@ -11129,9 +11129,9 @@ Pinned requirements source">
             
               
                 <p><code>TEST-DRILL-VARIANTS</code> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/7811650f1ed99a6f3104c23939a305b5ca20e6dc/tests/integration/forge/test_hole_native.py#L58">Test source</a></p>
-                <code>tests/integration/forge/test_hole_native.py::test_native_hole_variants[counterbore]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d9ab341275a28db7fb3af01ac9e2ef420f70e52f/step0123/native-workers/worker-2/tests/backend.xml">Report</a>
+                <code>tests/integration/forge/test_hole_native.py::test_native_hole_variants[counterbore]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/787de2843ed28579b412244b7333bc45f90906ab/step0123/native-workers/worker-2/tests/backend.xml">Report</a>
 
- · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d9ab341275a28db7fb3af01ac9e2ef420f70e52f/step0123/examples/hole_counterbore/session.json">Wire trace</a>
+ · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/787de2843ed28579b412244b7333bc45f90906ab/step0123/examples/hole_counterbore/session.json">Wire trace</a>
 
 
               
@@ -11777,7 +11777,7 @@ Pinned requirements source">
     </div>
   </dialog>
     <script defer src="/lib.py.cad.cbpf/dev/js/main.min.6f37622a40baf1aea45e427d480317d57c6dffc9eba99e6fe42c4fb361e8c894.js" integrity="sha256-bzdiKkC68a6kXkJ9SAMX1Xxt/8nrqZ5v5CxPs2HoyJQ="></script>
-<script defer src="/lib.py.cad.cbpf/dev/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/dev/en.search.min.3e50e6abcef27845284d311daba020b46bede2f1bc3d08607c966f50e88a3207.js" integrity="sha256-PlDmq87yeEUoTTEdq6AgtGvt4vG8PQhgfJZvUOiKMgc="></script>
+<script defer src="/lib.py.cad.cbpf/dev/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/dev/en.search.min.e2247ef884c72bb63ddb99511ca10c4cbb1a729ddde70ccc4ca4435b1fd29b5b.js" integrity="sha256-4iR&#43;&#43;ITHK7Y925lRHKEMTLsacp3d5wzMTKRDWx/Sm1s="></script>
     <script defer src="/lib.py.cad.cbpf/dev/en.search-dialog.min.fda123910557b5b3a328696105af51f85abc3cfc6784387c49b11b5b857b256f.js" integrity="sha256-/aEjkQVXtbOjKGlhBa9R&#43;Fq8PPxnhDh8SbEbW4V7JW8="></script>
   </body>
 </html>
