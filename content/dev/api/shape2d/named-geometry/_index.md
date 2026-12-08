@@ -5,22 +5,19 @@ title: "Named Geometry"
 
 ## Reference {#modeling-api}
 
-Snapshot: **step0124**
+Snapshot: **step0125**
 
-Qualified source: `be7e40e2573c721c8b01c52f374de479cc5ca1d0`
+Qualified source: `543063d153e0f0b36a35adb1716dffb1efd66c16`
 
-Qualification: **passed (stale)**
+Qualification: **passed**
+
+{{< forge-anchor "forge-api-reference-marker" "" >}}
 
 ### Shape 2D / Named Geometry
 
-#### segments {#shape2d-named-geometry-segments}
+#### Contour2D.segments {#shape2d-named-geometry-segments}
 
-Available on authored Polygon2D and Path2D contours; not all Shape2D primitives expose named topology. Ordered read-only mapping. Use .names for the immutable name tuple, or &#91;"name"&#93; for a typed reference. These are authored contour references, not live native topology. A removed edge may no longer be selectable.
-
-
-```python
-profile.segments
-```
+**Property** — Read authored named segments without a backend.
 
 **Usage**
 
@@ -35,10 +32,20 @@ reference = profile.segments["b"]
 model = body
 ```
 
+**Syntax**
+
+```python
+profile.segments
+```
+
 | Parameter | Type | Unit | Default | Description |
 | --- | --- | --- | --- | --- |
 
 **Returns:** NamedReferences&#91;SegmentReference&#93;. Named read-only collection of authored references.
+
+**Behavior and limitations**
+
+Available on authored Polygon2D and Path2D contours; not all Shape2D primitives expose named topology. Ordered read-only mapping. Use .names for the immutable name tuple, or &#91;"name"&#93; for a typed reference. These are authored contour references, not live native topology. A removed edge may no longer be selectable.
 
 **Complete examples**
 
@@ -72,20 +79,15 @@ model = sketch
 | SolidCraft | not verified |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2fd7d4f5e99f6ab0a97e8dc19b510ecbba3def99/step0124/examples/polygon/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2fd7d4f5e99f6ab0a97e8dc19b510ecbba3def99/step0124/examples/polygon/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2fd7d4f5e99f6ab0a97e8dc19b510ecbba3def99/step0124/examples/polygon/verification.json)
-- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2fd7d4f5e99f6ab0a97e8dc19b510ecbba3def99/step0124/examples/stub_polygon/execution.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2fd7d4f5e99f6ab0a97e8dc19b510ecbba3def99/step0124/api-examples/shape2d.named-geometry.segments/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cef14cf1d81b8b26fdb82d6598b56963f1d979dd/step0125/examples/polygon/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cef14cf1d81b8b26fdb82d6598b56963f1d979dd/step0125/examples/polygon/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cef14cf1d81b8b26fdb82d6598b56963f1d979dd/step0125/examples/polygon/verification.json)
+- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cef14cf1d81b8b26fdb82d6598b56963f1d979dd/step0125/examples/stub_polygon/execution.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cef14cf1d81b8b26fdb82d6598b56963f1d979dd/step0125/api-examples/shape2d.named-geometry.segments/1.json)
 
-#### vertices {#shape2d-named-geometry-vertices}
+#### Contour2D.vertices {#shape2d-named-geometry-vertices}
 
-Available on authored Polygon2D and Path2D contours; not all Shape2D primitives expose named topology. Ordered read-only mapping. Use .names for the immutable name tuple, or &#91;"name"&#93; for a typed reference. These are authored contour references, not live native topology. A removed edge may no longer be selectable.
-
-
-```python
-profile.vertices
-```
+**Property** — Read authored named vertices without a backend.
 
 **Usage**
 
@@ -100,10 +102,20 @@ reference = profile.vertices["b"]
 model = body
 ```
 
+**Syntax**
+
+```python
+profile.vertices
+```
+
 | Parameter | Type | Unit | Default | Description |
 | --- | --- | --- | --- | --- |
 
 **Returns:** NamedReferences&#91;VertexReference&#93;. Named read-only collection of authored references.
+
+**Behavior and limitations**
+
+Available on authored Polygon2D and Path2D contours; not all Shape2D primitives expose named topology. Ordered read-only mapping. Use .names for the immutable name tuple, or &#91;"name"&#93; for a typed reference. These are authored contour references, not live native topology. A removed edge may no longer be selectable.
 
 **Complete examples**
 
@@ -137,9 +149,9 @@ model = sketch
 | SolidCraft | not verified |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2fd7d4f5e99f6ab0a97e8dc19b510ecbba3def99/step0124/examples/polygon/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2fd7d4f5e99f6ab0a97e8dc19b510ecbba3def99/step0124/examples/polygon/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2fd7d4f5e99f6ab0a97e8dc19b510ecbba3def99/step0124/examples/polygon/verification.json)
-- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2fd7d4f5e99f6ab0a97e8dc19b510ecbba3def99/step0124/examples/stub_polygon/execution.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2fd7d4f5e99f6ab0a97e8dc19b510ecbba3def99/step0124/api-examples/shape2d.named-geometry.vertices/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cef14cf1d81b8b26fdb82d6598b56963f1d979dd/step0125/examples/polygon/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cef14cf1d81b8b26fdb82d6598b56963f1d979dd/step0125/examples/polygon/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cef14cf1d81b8b26fdb82d6598b56963f1d979dd/step0125/examples/polygon/verification.json)
+- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cef14cf1d81b8b26fdb82d6598b56963f1d979dd/step0125/examples/stub_polygon/execution.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cef14cf1d81b8b26fdb82d6598b56963f1d979dd/step0125/api-examples/shape2d.named-geometry.vertices/1.json)
 

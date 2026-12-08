@@ -5,22 +5,19 @@ title: "Sheet Metal"
 
 ## Reference {#modeling-api}
 
-Snapshot: **step0124**
+Snapshot: **step0125**
 
-Qualified source: `be7e40e2573c721c8b01c52f374de479cc5ca1d0`
+Qualified source: `543063d153e0f0b36a35adb1716dffb1efd66c16`
 
-Qualification: **passed (stale)**
+Qualification: **passed**
+
+{{< forge-anchor "forge-api-reference-marker" "" >}}
 
 ### Sheet Metal
 
-#### contour_flange {#features-contour-flange}
+#### OpenSketchChain.contour_flange {#features-contour-flange}
 
-Consume the exact completed open chain after leaving the Sketch context. One standalone sheet root; explicit named rule. No ordinary extrusion fallback.
-
-
-```python
-contour.contour_flange(*, distance, thickness, bend_radius, k_factor=0.5, rule_name='Forge Sheet', flip=False, reverse=False)
-```
+**Method** — Create a native sheet contour flange.
 
 **Usage**
 
@@ -43,6 +40,12 @@ model = contour.contour_flange(
 )
 ```
 
+**Syntax**
+
+```python
+contour.contour_flange(*, distance, thickness, bend_radius, k_factor=0.5, rule_name='Forge Sheet', flip=False, reverse=False)
+```
+
 | Parameter | Type | Unit | Default | Description |
 | --- | --- | --- | --- | --- |
 | distance | Scalar | mm | Required | Positive sweep distance.  |
@@ -54,6 +57,10 @@ model = contour.contour_flange(
 | reverse | bool | — | False | Reverse the sweep direction.  |
 
 **Returns:** Shape. The authored Shape result.
+
+**Behavior and limitations**
+
+Consume the exact completed open chain after leaving the Sketch context. One standalone sheet root; explicit named rule. No ordinary extrusion fallback.
 
 **Complete examples**
 
@@ -86,19 +93,14 @@ model = contour.contour_flange(
 | SolidCraft | observed |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2fd7d4f5e99f6ab0a97e8dc19b510ecbba3def99/step0124/examples/sheet_contour/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2fd7d4f5e99f6ab0a97e8dc19b510ecbba3def99/step0124/examples/sheet_contour/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2fd7d4f5e99f6ab0a97e8dc19b510ecbba3def99/step0124/examples/sheet_contour/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2fd7d4f5e99f6ab0a97e8dc19b510ecbba3def99/step0124/api-examples/features.contour-flange/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cef14cf1d81b8b26fdb82d6598b56963f1d979dd/step0125/examples/sheet_contour/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cef14cf1d81b8b26fdb82d6598b56963f1d979dd/step0125/examples/sheet_contour/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cef14cf1d81b8b26fdb82d6598b56963f1d979dd/step0125/examples/sheet_contour/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cef14cf1d81b8b26fdb82d6598b56963f1d979dd/step0125/api-examples/features.contour-flange/1.json)
 
-#### flange {#features-flange}
+#### Shape.flange {#features-flange}
 
-Select straight sheet boundaries with a cardinal pair such as Anchor.TOP + Anchor.RIGHT, or combine pairs with Edges.from_anchor. Each pair must resolve to one exact skin/rim edge on the current sheet. Named original straight profile segments use Edges.from_profile with sides="top" or sides="bottom" relative to the source sketch normal. Both skins of the same rim cannot be selected in one operation. Ambiguous or unsupported selections fail; fixed XYZ picks remain valid. Native edge angles must be positive in this qualified backend slice; unprovided options retain native defaults.
-
-
-```python
-shape.flange(*, edges, height, angle=90, height_from=None, position=None, flip=False)
-```
+**Method** — Add native edge flanges to existing sheet material.
 
 **Usage**
 
@@ -140,6 +142,12 @@ sheet = blank.sheet_metal(thickness=2, bend_radius=2)
 model = sheet.flange(edges=Edges.from_profile("right", sides="top"), height=20)
 ```
 
+**Syntax**
+
+```python
+shape.flange(*, edges, height, angle=90, height_from=None, position=None, flip=False)
+```
+
 | Parameter | Type | Unit | Default | Description |
 | --- | --- | --- | --- | --- |
 | edges | list&#91;XYZ&#93; &#124; tuple&#91;XYZ, ...&#93; &#124; [Anchor](../geometry/#geometry-anchor) &#124; [Edges](../geometry/#geometry-edges) | — | Required | Fixed XYZ picks, exact cardinal pairs, or named straight base segments with explicit top/bottom skin; ordered unions on one receiver.  |
@@ -150,6 +158,10 @@ model = sheet.flange(edges=Edges.from_profile("right", sides="top"), height=20)
 | flip | bool | — | False | Reverse bend direction.  |
 
 **Returns:** Shape. The sheet with its native edge flange history.
+
+**Behavior and limitations**
+
+Select straight sheet boundaries with a cardinal pair such as Anchor.TOP + Anchor.RIGHT, or combine pairs with Edges.from_anchor. Each pair must resolve to one exact skin/rim edge on the current sheet. Named original straight profile segments use Edges.from_profile with sides="top" or sides="bottom" relative to the source sketch normal. Both skins of the same rim cannot be selected in one operation. Ambiguous or unsupported selections fail; fixed XYZ picks remain valid. Native edge angles must be positive in this qualified backend slice; unprovided options retain native defaults.
 
 **Complete examples**
 
@@ -176,19 +188,14 @@ model = sheet.flange(edges=[(40, 0, 2)], height=height_mm)
 | SolidCraft | observed |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2fd7d4f5e99f6ab0a97e8dc19b510ecbba3def99/step0124/examples/sheet_edge_flange/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2fd7d4f5e99f6ab0a97e8dc19b510ecbba3def99/step0124/examples/sheet_edge_flange/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2fd7d4f5e99f6ab0a97e8dc19b510ecbba3def99/step0124/examples/sheet_edge_flange/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2fd7d4f5e99f6ab0a97e8dc19b510ecbba3def99/step0124/api-examples/features.flange/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cef14cf1d81b8b26fdb82d6598b56963f1d979dd/step0125/examples/sheet_edge_flange/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cef14cf1d81b8b26fdb82d6598b56963f1d979dd/step0125/examples/sheet_edge_flange/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cef14cf1d81b8b26fdb82d6598b56963f1d979dd/step0125/examples/sheet_edge_flange/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cef14cf1d81b8b26fdb82d6598b56963f1d979dd/step0125/api-examples/features.flange/1.json)
 
-#### fold {#features-fold}
+#### Shape.fold {#features-fold}
 
-Consume a completed standalone Sketch.line or two fixed XY/XYZ points. Retain the native sheet rule and exact source body; angle is editable. Each sheet retains its own linear history, including direct flat cuts with independent linear sketch patterns or the existing rectangular feature pattern. General Boolean combinations of sheet bodies remain deferred.
-
-
-```python
-shape.fold(*, line, angle=90, fixed=None, position='centerline', flip=False)
-```
+**Method** — Fold existing sheet material along a straight line.
 
 **Usage**
 
@@ -208,6 +215,12 @@ with Sketch("Fold line") as sketch:
 model = sheet.fold(line=line, angle=angle_deg, fixed=(-30, 0, 0))
 ```
 
+**Syntax**
+
+```python
+shape.fold(*, line, angle=90, fixed=None, position='centerline', flip=False)
+```
+
 | Parameter | Type | Unit | Default | Description |
 | --- | --- | --- | --- | --- |
 | line | OpenSketchChain &#124; tuple&#91;FixedPoint, FixedPoint&#93; &#124; list&#91;FixedPoint&#93; | — | Required | Exact sketch line or two fixed points.  |
@@ -217,6 +230,10 @@ model = sheet.fold(line=line, angle=angle_deg, fixed=(-30, 0, 0))
 | flip | bool | — | False | Reverse bend direction.  |
 
 **Returns:** Shape. The sheet with its native fold history.
+
+**Behavior and limitations**
+
+Consume a completed standalone Sketch.line or two fixed XY/XYZ points. Retain the native sheet rule and exact source body; angle is editable. Each sheet retains its own linear history, including direct flat cuts with independent linear sketch patterns or the existing rectangular feature pattern. General Boolean combinations of sheet bodies remain deferred.
 
 **Complete examples**
 
@@ -246,19 +263,14 @@ model = sheet.fold(line=line, angle=angle_deg, fixed=(-30, 0, 0))
 | SolidCraft | observed |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2fd7d4f5e99f6ab0a97e8dc19b510ecbba3def99/step0124/examples/sheet_fold/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2fd7d4f5e99f6ab0a97e8dc19b510ecbba3def99/step0124/examples/sheet_fold/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2fd7d4f5e99f6ab0a97e8dc19b510ecbba3def99/step0124/examples/sheet_fold/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2fd7d4f5e99f6ab0a97e8dc19b510ecbba3def99/step0124/api-examples/features.fold/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cef14cf1d81b8b26fdb82d6598b56963f1d979dd/step0125/examples/sheet_fold/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cef14cf1d81b8b26fdb82d6598b56963f1d979dd/step0125/examples/sheet_fold/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cef14cf1d81b8b26fdb82d6598b56963f1d979dd/step0125/examples/sheet_fold/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cef14cf1d81b8b26fdb82d6598b56963f1d979dd/step0125/api-examples/features.fold/1.json)
 
-#### hem {#features-hem}
+#### Shape.hem {#features-hem}
 
-Use fixed XYZ picks or exact straight cardinal sheet boundary selectors, such as Anchor.TOP + Anchor.RIGHT. Each pair must resolve uniquely on the current sheet; ambiguous or unsupported selections fail. Edges.from_profile with an explicit top or bottom skin selects a surviving straight original named profile boundary. The optional gap is twice the inner bend radius; omitted gap retains the native sheet rule default.
-
-
-```python
-shape.hem(*, edges, length, gap=None, flip=False)
-```
+**Method** — Fold native sheet edges back through 180 degrees.
 
 **Usage**
 
@@ -300,6 +312,12 @@ sheet = blank.sheet_metal(thickness=2, bend_radius=2)
 model = sheet.hem(edges=Edges.from_profile("right", sides="top"), length=8)
 ```
 
+**Syntax**
+
+```python
+shape.hem(*, edges, length, gap=None, flip=False)
+```
+
 | Parameter | Type | Unit | Default | Description |
 | --- | --- | --- | --- | --- |
 | edges | list&#91;XYZ&#93; &#124; tuple&#91;XYZ, ...&#93; &#124; [Anchor](../geometry/#geometry-anchor) &#124; [Edges](../geometry/#geometry-edges) | — | Required | Fixed XYZ picks, exact cardinal pairs, or named straight base segments with explicit top/bottom skin; ordered unions on one receiver.  |
@@ -308,6 +326,10 @@ model = sheet.hem(edges=Edges.from_profile("right", sides="top"), length=8)
 | flip | bool | — | False | Reverse hem direction.  |
 
 **Returns:** Shape. The sheet with its native hem history.
+
+**Behavior and limitations**
+
+Use fixed XYZ picks or exact straight cardinal sheet boundary selectors, such as Anchor.TOP + Anchor.RIGHT. Each pair must resolve uniquely on the current sheet; ambiguous or unsupported selections fail. Edges.from_profile with an explicit top or bottom skin selects a surviving straight original named profile boundary. The optional gap is twice the inner bend radius; omitted gap retains the native sheet rule default.
 
 **Complete examples**
 
@@ -334,19 +356,14 @@ model = sheet.hem(edges=[(40, 0, 2)], length=length_mm, gap=4)
 | SolidCraft | observed |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2fd7d4f5e99f6ab0a97e8dc19b510ecbba3def99/step0124/examples/sheet_hem/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2fd7d4f5e99f6ab0a97e8dc19b510ecbba3def99/step0124/examples/sheet_hem/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2fd7d4f5e99f6ab0a97e8dc19b510ecbba3def99/step0124/examples/sheet_hem/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2fd7d4f5e99f6ab0a97e8dc19b510ecbba3def99/step0124/api-examples/features.hem/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cef14cf1d81b8b26fdb82d6598b56963f1d979dd/step0125/examples/sheet_hem/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cef14cf1d81b8b26fdb82d6598b56963f1d979dd/step0125/examples/sheet_hem/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cef14cf1d81b8b26fdb82d6598b56963f1d979dd/step0125/examples/sheet_hem/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cef14cf1d81b8b26fdb82d6598b56963f1d979dd/step0125/api-examples/features.hem/1.json)
 
-#### path_flange {#features-path-flange}
+#### Shape.path_flange {#features-path-flange}
 
-Consume the exact completed owned line-only open Sketch chain. The native backend supports 1 to 64 connected straight lines; arcs are not supported. Omitted radius uses the native sheet rule.
-
-
-```python
-shape.path_flange(*, edge, path, radius=None)
-```
+**Method** — Add a native flange along a completed straight-segment path.
 
 **Usage**
 
@@ -366,6 +383,12 @@ with Sketch("Path", plane=Plane.XZ) as sketch:
 model = sheet.path_flange(edge=(40, 0, 2), path=path, radius=radius_mm)
 ```
 
+**Syntax**
+
+```python
+shape.path_flange(*, edge, path, radius=None)
+```
+
 | Parameter | Type | Unit | Default | Description |
 | --- | --- | --- | --- | --- |
 | edge | XYZ | — | Required | Fixed XYZ edge pick.  |
@@ -373,6 +396,10 @@ model = sheet.path_flange(edge=(40, 0, 2), path=path, radius=radius_mm)
 | radius | Scalar &#124; None | mm | None | Optional positive bend radius.  |
 
 **Returns:** Shape. The sheet with its native path flange history.
+
+**Behavior and limitations**
+
+Consume the exact completed owned line-only open Sketch chain. The native backend supports 1 to 64 connected straight lines; arcs are not supported. Omitted radius uses the native sheet rule.
 
 **Complete examples**
 
@@ -402,19 +429,14 @@ model = sheet.path_flange(edge=(40, 0, 2), path=path, radius=radius_mm)
 | SolidCraft | observed |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2fd7d4f5e99f6ab0a97e8dc19b510ecbba3def99/step0124/examples/sheet_path_flange/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2fd7d4f5e99f6ab0a97e8dc19b510ecbba3def99/step0124/examples/sheet_path_flange/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2fd7d4f5e99f6ab0a97e8dc19b510ecbba3def99/step0124/examples/sheet_path_flange/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2fd7d4f5e99f6ab0a97e8dc19b510ecbba3def99/step0124/api-examples/features.path-flange/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cef14cf1d81b8b26fdb82d6598b56963f1d979dd/step0125/examples/sheet_path_flange/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cef14cf1d81b8b26fdb82d6598b56963f1d979dd/step0125/examples/sheet_path_flange/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cef14cf1d81b8b26fdb82d6598b56963f1d979dd/step0125/examples/sheet_path_flange/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cef14cf1d81b8b26fdb82d6598b56963f1d979dd/step0125/api-examples/features.path-flange/1.json)
 
-#### perforate {#features-perforate}
+#### Shape.perforate {#features-perforate}
 
-The production default annotate operation affects the flat pattern, DXF and reported net material volume, not the physical 3D boundary representation. Native pitch must exceed diameter. Physical model cuts are not exposed by this parity API.
-
-
-```python
-shape.perforate(*, diameter, pitch, margin=None, pattern='staggered')
-```
+**Method** — Add native sheet manufacturing perforation metadata.
 
 **Usage**
 
@@ -431,6 +453,12 @@ sheet = blank.sheet_metal(thickness=2, bend_radius=2)
 model = sheet.perforate(diameter=diameter_mm, pitch=10, margin=5, pattern="square")
 ```
 
+**Syntax**
+
+```python
+shape.perforate(*, diameter, pitch, margin=None, pattern='staggered')
+```
+
 | Parameter | Type | Unit | Default | Description |
 | --- | --- | --- | --- | --- |
 | diameter | Scalar | mm | Required | Positive perforation diameter.  |
@@ -439,6 +467,10 @@ model = sheet.perforate(diameter=diameter_mm, pitch=10, margin=5, pattern="squar
 | pattern | str | — | staggered | Staggered or square pattern.  |
 
 **Returns:** Shape. The sheet with its native perforate history.
+
+**Behavior and limitations**
+
+The production default annotate operation affects the flat pattern, DXF and reported net material volume, not the physical 3D boundary representation. Native pitch must exceed diameter. Physical model cuts are not exposed by this parity API.
 
 **Complete examples**
 
@@ -465,19 +497,14 @@ model = sheet.perforate(diameter=diameter_mm, pitch=10, margin=5, pattern="squar
 | SolidCraft | observed |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2fd7d4f5e99f6ab0a97e8dc19b510ecbba3def99/step0124/examples/sheet_perforate/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2fd7d4f5e99f6ab0a97e8dc19b510ecbba3def99/step0124/examples/sheet_perforate/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2fd7d4f5e99f6ab0a97e8dc19b510ecbba3def99/step0124/examples/sheet_perforate/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2fd7d4f5e99f6ab0a97e8dc19b510ecbba3def99/step0124/api-examples/features.perforate/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cef14cf1d81b8b26fdb82d6598b56963f1d979dd/step0125/examples/sheet_perforate/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cef14cf1d81b8b26fdb82d6598b56963f1d979dd/step0125/examples/sheet_perforate/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cef14cf1d81b8b26fdb82d6598b56963f1d979dd/step0125/examples/sheet_perforate/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cef14cf1d81b8b26fdb82d6598b56963f1d979dd/step0125/api-examples/features.perforate/1.json)
 
-#### sheet_metal {#features-sheet-metal}
+#### Sketch.sheet_metal {#features-sheet-metal}
 
-Create a sheet body with its explicit native sheet rule, not an ordinary solid extrusion. Use a completed unrotated and unshifted XY Sketch with one closed profile and no patterns, as a standalone sheet root or an independent local sheet root of a component. A component may own multiple native sheets and ordinary solids. Thickness and bend radius are positive lengths; K-factor is a unitless ratio strictly between zero and one. Rule dimensions preserve editable parameters. Fold and other continuation features are separate capabilities. Standard Hole and CounterboreHole operations and direct finite sketch and cylinder cuts can be applied in the qualified linear sheet history; the native sheet is retained. Independent linear sketch patterns in full-depth XY cuts on the flat blank use the ordinary cut API; each count includes its original. Final body move/rotate is supported in a component, without further forming.
-
-
-```python
-sketch.sheet_metal(*, thickness, bend_radius, k_factor=0.5, rule_name='Forge Sheet')
-```
+**Method** — Create native sheet material from one closed blank.
 
 **Usage**
 
@@ -492,6 +519,12 @@ with Sketch("Blank") as blank:
 model = blank.sheet_metal(thickness=thickness_mm, bend_radius=2)
 ```
 
+**Syntax**
+
+```python
+sketch.sheet_metal(*, thickness, bend_radius, k_factor=0.5, rule_name='Forge Sheet')
+```
+
 | Parameter | Type | Unit | Default | Description |
 | --- | --- | --- | --- | --- |
 | thickness | Scalar | mm | Required | Positive sheet thickness.  |
@@ -500,6 +533,10 @@ model = blank.sheet_metal(thickness=thickness_mm, bend_radius=2)
 | rule_name | str | — | Forge Sheet | Explicit sheet rule name.  |
 
 **Returns:** Shape. The authored sheet blank.
+
+**Behavior and limitations**
+
+Create a sheet body with its explicit native sheet rule, not an ordinary solid extrusion. Use a completed unrotated and unshifted XY Sketch with one closed profile and no patterns, as a standalone sheet root or an independent local sheet root of a component. A component may own multiple native sheets and ordinary solids. Thickness and bend radius are positive lengths; K-factor is a unitless ratio strictly between zero and one. Rule dimensions preserve editable parameters. Fold and other continuation features are separate capabilities. Standard Hole and CounterboreHole operations and direct finite sketch and cylinder cuts can be applied in the qualified linear sheet history; the native sheet is retained. Independent linear sketch patterns in full-depth XY cuts on the flat blank use the ordinary cut API; each count includes its original. Final body move/rotate is supported in a component, without further forming.
 
 **Complete examples**
 
@@ -526,8 +563,8 @@ model = blank.sheet_metal(thickness=thickness_mm, bend_radius=2, k_factor=0.44)
 | SolidCraft | observed |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2fd7d4f5e99f6ab0a97e8dc19b510ecbba3def99/step0124/examples/sheet_blank/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2fd7d4f5e99f6ab0a97e8dc19b510ecbba3def99/step0124/examples/sheet_blank/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2fd7d4f5e99f6ab0a97e8dc19b510ecbba3def99/step0124/examples/sheet_blank/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2fd7d4f5e99f6ab0a97e8dc19b510ecbba3def99/step0124/api-examples/features.sheet-metal/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cef14cf1d81b8b26fdb82d6598b56963f1d979dd/step0125/examples/sheet_blank/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cef14cf1d81b8b26fdb82d6598b56963f1d979dd/step0125/examples/sheet_blank/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cef14cf1d81b8b26fdb82d6598b56963f1d979dd/step0125/examples/sheet_blank/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cef14cf1d81b8b26fdb82d6598b56963f1d979dd/step0125/api-examples/features.sheet-metal/1.json)
 

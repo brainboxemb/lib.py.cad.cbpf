@@ -15,3 +15,24 @@ Reverse only the reader and consumer-register payloads #657/#660, retaining inde
 5. Verify permanent DEV qualification, immutable snapshot/step0125, and write final retrospective with the process error and actual evidence. Only then promote S125 to MAIN and confirm permanent publication.
 
 Recovery and S125 are not yet qualified. Never alter snapshot/step0124 or claim publication merely from a ref change.
+
+## S125 implementation candidate
+
+The complete #657 reader source and regression, #660 compatibility/consumer
+register, and #665 canonical prose are replayed from exact reviewed blobs,
+with shared generator and CSS retaining the independent homepage work.
+The prior 11 executable guide blocks are preserved byte-for-byte; canonical
+JSON records have identical semantics after excluding only summary, usage
+and parameter prose; the on_center caption is the sole mixed-YAML edit.
+Consumer catalog pins remain S121 on both lanes, with current DEV 6995b3f2.
+The #591 direct native diagnostic is now recorded; no workaround is added.
+Advance step.txt, ci.yml and the explicit branch-local full request for S125.
+Recovery #668 passed primary 48032614425, Pages 48032614579 and history
+48032614539 and merged by policy at 1d2dcf5a. Verified the exact same 12
+file patches as ce0f02cb; S124 immutable tag still resolves to 31622656.
+Permanent recovery verification 48033658593 is independent of candidate
+feedback; do not merge S125 before that finishes. The prepared S125 tree
+is rebased on this exact recovered DEV. Extend the existing reader test
+with the 11 drawing/presentation usage-order expectations and corrected
+caption; no native test or existing assertion removed. Full qualification
+and archive remain pending.
