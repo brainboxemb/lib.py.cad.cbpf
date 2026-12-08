@@ -83,8 +83,10 @@ def select(
     models: tuple[str, ...] = ()
     risk_reason = ""
     override = root / "build.yml"
-    if auto_focus and focus and (
-        not override.exists() or _inherited_override(root, override, branch)
+    if (
+        auto_focus
+        and focus
+        and (not override.exists() or _inherited_override(root, override, branch))
     ):
         steps = {
             name: [
