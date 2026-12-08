@@ -7,7 +7,6 @@ from pathlib import Path
 import pytest
 
 from forge_dev_tools.layout import active_step_name
-
 from forge_dev_tools.model_collections import load_config, plan_models
 from forge_dev_tools.test_layout import native_modules
 

@@ -151,7 +151,6 @@ def test_ordinary_integration_preserves_accepted_step(checkout):
     origin, seed, repo, previous = checkout
     shutil.rmtree(seed / "step0001")
     shutil.rmtree(seed / "step0002")
-    (seed / "step.txt").write_text("step0002\n")
     (seed / "pyproject.toml").touch()
     (seed / "ci.yml").write_text(
         json.dumps(
