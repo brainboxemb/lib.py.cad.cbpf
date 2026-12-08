@@ -454,7 +454,7 @@ def test_independent_box_creation_columns():
         (
             'with Component("Part") as model:\n'
             '    with feature("Body") as box:\n        body = Box(80, 2, 50)\n'
-            '    body - Box(4, 4, 4)\n'
+            "    body - Box(4, 4, 4)\n"
             'model.configure(active="Off", columns=(box,), rows={"Off": (True,)})',
             "INVALID_CONFIGURATION",
         ),

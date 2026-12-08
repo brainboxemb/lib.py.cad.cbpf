@@ -264,19 +264,6 @@ def column_key(column: Column, *, automatic: bool = False) -> str:
     raise invalid_configuration("Expected a parameter or named history feature.")
 
 
-def _component_box_targets(objects: tuple[object, ...]) -> set[int]:
-    """Collect direct single-Box component creation targets only."""
-    targets: set[int] = set()
-    for obj in objects:
-        if isinstance(obj, ComponentIR):
-            if len(obj.objects) == 1:
-                child = obj.objects[0]
-                if isinstance(child, ShapeIR) and isinstance(child.geometry, BoxIR):
-                    targets.add(id(child))
-            targets.update(_component_box_targets(obj.objects))
-    return targets
-
-
 def valid_name(value: object) -> bool:
     """Require a nonempty exact name."""
     return isinstance(value, str) and bool(value) and value == value.strip()
@@ -300,6 +287,19 @@ def validate_value(value: Cell) -> None:
 def invalid_configuration(message: str) -> ForgeError:
     """Return one actionable model-definition error."""
     return ForgeError("INVALID_CONFIGURATION", message, "model_definition")
+
+
+def _component_box_targets(objects: tuple[object, ...]) -> set[int]:
+    """Collect direct single-Box component creation targets only."""
+    targets: set[int] = set()
+    for obj in objects:
+        if isinstance(obj, ComponentIR):
+            if len(obj.objects) == 1:
+                child = obj.objects[0]
+                if isinstance(child, ShapeIR) and isinstance(child.geometry, BoxIR):
+                    targets.add(id(child))
+            targets.update(_component_box_targets(obj.objects))
+    return targets
 
 
 def _switch_dict(switch: SuppressionSwitchIR, feature: str) -> dict[str, object]:

@@ -103,14 +103,10 @@ def prepare_capture(
     if scope is None:
         return intents, None
     if len(intents) != 1 or scope._intent is not None:
-        raise _invalid(
-            "Feature context requires one Box, cut or native revolve join."
-        )
+        raise _invalid("Feature context requires one Box, cut or native revolve join.")
     (intent,) = intents
     if not can_name(intent):
-        raise _invalid(
-            "Feature context requires one Box, cut or native revolve join."
-        )
+        raise _invalid("Feature context requires one Box, cut or native revolve join.")
     result = replace(
         intent, feature_name=scope._name, feature_suppressed=scope._suppressed
     )

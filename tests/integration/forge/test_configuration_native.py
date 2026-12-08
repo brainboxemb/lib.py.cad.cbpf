@@ -611,7 +611,10 @@ def test_public_optional_display_components(
             (output / f"preview-{row.lower()}.png").write_bytes(preview)
             if row == "Front":
                 (output / "preview.png").write_bytes(preview)
-            observations[row] = {"bodies": [asdict(body) for body in bodies], "bom": bom}
+            observations[row] = {
+                "bodies": [asdict(body) for body in bodies],
+                "bom": bom,
+            }
         state = query(backend, "config.activate", {"row": "Front"})
         assert state["matches"] and state["errors"] == []
         _verify_optional_display_geometry(backend, rows["Front"])

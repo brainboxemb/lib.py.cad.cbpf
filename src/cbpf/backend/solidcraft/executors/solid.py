@@ -257,7 +257,9 @@ class SolidExecutor:
             ):
                 command = replace(
                     command,
-                    feature_name=self._context.physical_feature_name(step.named_feature),
+                    feature_name=self._context.physical_feature_name(
+                        step.named_feature
+                    ),
                 )
             before_faces = self.topology.before_operation(index, target, bound_faces)
             perforation_before = None
