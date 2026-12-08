@@ -1,0 +1,23 @@
+{{ define "main" }}
+{{ $lane := "main" }}
+{{ if eq .Title "Development" }}{{ $lane = "dev" }}{{ end }}
+{{ if eq .Title "PR preview" }}{{ $lane = "test" }}{{ end }}
+{{ with site.Data.forge.publication }}{{ $lane = .lane }}{{ end }}
+<main class="forge-home" data-forge-home="{{ $lane }}">
+  <section class="forge-home-hero" aria-labelledby="forge-home-title">
+    <p class="forge-home-eyebrow">CAD-Bridge Python Forge</p>
+    {{ if eq $lane "test" }}
+      <h1 id="forge-home-title">Shared PR preview</h1>
+      <p class="forge-home-lead">Inspect candidate qualification evidence before integration.</p>
+      <span class="forge-home-badge">Test · not a stable release</span>
+    {{ else }}
+      <h1 id="forge-home-title">CBPF</h1>
+      <p class="forge-home-lead">A Python CAD library for expressing editable, parametric models.</p>
+      <span class="forge-home-badge">{{ .Title }} documentation</span>
+    {{ end }}
+  </section>
+  <div class="content forge-home-content">
+    {{ .Content }}
+  </div>
+</main>
+{{ end }}
