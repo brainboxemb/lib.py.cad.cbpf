@@ -78,3 +78,21 @@ no gaps or artificial renumbering. Each role negotiates only once. The
 build and verify traces remain case-local. Focused native wall time 50.3 s
 (single worker, mixed collection); no controlled full-suite speed claim.
 Full primary qualification remains required before integration.
+
+## Follow-up bounded migration on combined candidate #672
+
+After #672's successful full primary run 48038207591, extend opt-in to
+seven existing successful neutral-IR adapter cases: two shell, three
+parameter edits (literal/symbolic/component), and two construction-plane
+cases (rotated sketch and diagonal mirror). This broadens reset stress
+to parameter dependencies, named sketches and components. Preserve
+independent build and saved-reopen roles and every original assertion;
+the explicit impossible shell and failed parameter invalidation tests
+remain cold. No fixture, transport or product API change in this extension.
+
+Use the same existing branch-local full request and exact artifact
+comparison. Expect fewer process launches, not fewer tests or measurements.
+Verify both role processes per worker, reset traces and exact original
+phase command sequences (including #664's already accepted-in-candidate
+save omission). Retain previous combined checkpoint separately; the new
+head needs fresh full qualification. No merge or milestone ownership.
