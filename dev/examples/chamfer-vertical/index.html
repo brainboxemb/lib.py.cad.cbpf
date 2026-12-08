@@ -15,8 +15,8 @@ Model source examples/chamfer_vertical/model.py
 from cbpf import Box, Edges distance_mm = 2 plate = Box(80, 50, 15, name=&#34;Plate&#34;) model = plate.chamfer(distance_mm, edges=Edges.VERTICAL) Model parameters Declared parameters from the expected model IR; not measured backend values.
 Name Declared expression Unit distance_mm 2 mm Expected model setup (IR) { &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;edges&#34;: { &#34;faces&#34;: [], &#34;kind&#34;: &#34;vertical&#34;, &#34;points&#34;: [] }, &#34;kind&#34;: &#34;chamfer&#34;, &#34;size&#34;: { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 2 }, &#34;name&#34;: &#34;distance_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; }, &#34;source&#34;: { &#34;geometry&#34;: { &#34;height&#34;: 15, &#34;length&#34;: 80, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: 50 }, &#34;name&#34;: &#34;Plate&#34;, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;type&#34;: &#34;edge_modifier&#34; }, &#34;name&#34;: &#34;Plate&#34;, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;parameters&#34;: [ { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 2 }, &#34;name&#34;: &#34;distance_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 Body Closed Volume (mm³) Bounds (mm) Plate true 59879.99999999999 Min: [-40,-25,-7.5]
-Max: [40,25,7.5] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 40, 25, 7.5 ], &#34;minimum&#34;: [ -40, -25, -7.5 ], &#34;name&#34;: &#34;Plate&#34;, &#34;volume_mm3&#34;: 59879.99999999999 } ], &#34;edited&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 40, 25, 7.5 ], &#34;minimum&#34;: [ -40, -25, -7.5 ], &#34;name&#34;: &#34;Plate&#34;, &#34;volume_mm3&#34;: 59729.99999999999 } ], &#34;execution_id&#34;: &#34;4d025921-7f66-428b-878d-a2657495348b&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Saved-edit trace Qualification context step0126 · passed
-Source revision: 8cae3253bc7cc8976f7dd1db9be12afdd8dfda7b" /><link rel="canonical" href="https://brainboxemb.github.io/lib.py.cad.cbpf/dev/examples/chamfer-vertical/" itemprop="url" />
+Max: [40,25,7.5] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 40, 25, 7.5 ], &#34;minimum&#34;: [ -40, -25, -7.5 ], &#34;name&#34;: &#34;Plate&#34;, &#34;volume_mm3&#34;: 59879.99999999999 } ], &#34;edited&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 40, 25, 7.5 ], &#34;minimum&#34;: [ -40, -25, -7.5 ], &#34;name&#34;: &#34;Plate&#34;, &#34;volume_mm3&#34;: 59729.99999999999 } ], &#34;execution_id&#34;: &#34;d8ba4588-0323-4811-89da-632f2eea3f61&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Saved-edit trace Qualification context step0126 · passed
+Source revision: 5bc1352c405a91d3201291c1756766a03074b805" /><link rel="canonical" href="https://brainboxemb.github.io/lib.py.cad.cbpf/dev/examples/chamfer-vertical/" itemprop="url" />
 
 <meta property="og:title" content="Vertical edges">
 <meta
@@ -595,7 +595,7 @@ model = plate.chamfer(distance_mm, edges=Edges.VERTICAL)
       &#34;volume_mm3&#34;: 59729.99999999999
     }
   ],
-  &#34;execution_id&#34;: &#34;4d025921-7f66-428b-878d-a2657495348b&#34;,
+  &#34;execution_id&#34;: &#34;d8ba4588-0323-4811-89da-632f2eea3f61&#34;,
   &#34;result&#34;: &#34;passed&#34;
 }
     
@@ -606,7 +606,7 @@ model = plate.chamfer(distance_mm, edges=Edges.VERTICAL)
   
   Qualification context
   step0126 · passed
-  Source revision: 8cae3253bc7cc8976f7dd1db9be12afdd8dfda7b
+  Source revision: 5bc1352c405a91d3201291c1756766a03074b805
   
 
     
@@ -628,8 +628,8 @@ Model source examples/chamfer_vertical/model.py
 from cbpf import Box, Edges distance_mm = 2 plate = Box(80, 50, 15, name=&#34;Plate&#34;) model = plate.chamfer(distance_mm, edges=Edges.VERTICAL) Model parameters Declared parameters from the expected model IR; not measured backend values.
 Name Declared expression Unit distance_mm 2 mm Expected model setup (IR) { &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;edges&#34;: { &#34;faces&#34;: [], &#34;kind&#34;: &#34;vertical&#34;, &#34;points&#34;: [] }, &#34;kind&#34;: &#34;chamfer&#34;, &#34;size&#34;: { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 2 }, &#34;name&#34;: &#34;distance_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; }, &#34;source&#34;: { &#34;geometry&#34;: { &#34;height&#34;: 15, &#34;length&#34;: 80, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: 50 }, &#34;name&#34;: &#34;Plate&#34;, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;type&#34;: &#34;edge_modifier&#34; }, &#34;name&#34;: &#34;Plate&#34;, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;parameters&#34;: [ { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 2 }, &#34;name&#34;: &#34;distance_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 Body Closed Volume (mm³) Bounds (mm) Plate true 59879.99999999999 Min: [-40,-25,-7.5]
-Max: [40,25,7.5] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 40, 25, 7.5 ], &#34;minimum&#34;: [ -40, -25, -7.5 ], &#34;name&#34;: &#34;Plate&#34;, &#34;volume_mm3&#34;: 59879.99999999999 } ], &#34;edited&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 40, 25, 7.5 ], &#34;minimum&#34;: [ -40, -25, -7.5 ], &#34;name&#34;: &#34;Plate&#34;, &#34;volume_mm3&#34;: 59729.99999999999 } ], &#34;execution_id&#34;: &#34;4d025921-7f66-428b-878d-a2657495348b&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Saved-edit trace Qualification context step0126 · passed
-Source revision: 8cae3253bc7cc8976f7dd1db9be12afdd8dfda7b">
+Max: [40,25,7.5] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 40, 25, 7.5 ], &#34;minimum&#34;: [ -40, -25, -7.5 ], &#34;name&#34;: &#34;Plate&#34;, &#34;volume_mm3&#34;: 59879.99999999999 } ], &#34;edited&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 40, 25, 7.5 ], &#34;minimum&#34;: [ -40, -25, -7.5 ], &#34;name&#34;: &#34;Plate&#34;, &#34;volume_mm3&#34;: 59729.99999999999 } ], &#34;execution_id&#34;: &#34;d8ba4588-0323-4811-89da-632f2eea3f61&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Saved-edit trace Qualification context step0126 · passed
+Source revision: 5bc1352c405a91d3201291c1756766a03074b805">
 	<meta itemprop="wordCount" content="438">
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="Vertical edges">
@@ -639,8 +639,8 @@ Model source examples/chamfer_vertical/model.py
 from cbpf import Box, Edges distance_mm = 2 plate = Box(80, 50, 15, name=&#34;Plate&#34;) model = plate.chamfer(distance_mm, edges=Edges.VERTICAL) Model parameters Declared parameters from the expected model IR; not measured backend values.
 Name Declared expression Unit distance_mm 2 mm Expected model setup (IR) { &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;edges&#34;: { &#34;faces&#34;: [], &#34;kind&#34;: &#34;vertical&#34;, &#34;points&#34;: [] }, &#34;kind&#34;: &#34;chamfer&#34;, &#34;size&#34;: { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 2 }, &#34;name&#34;: &#34;distance_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; }, &#34;source&#34;: { &#34;geometry&#34;: { &#34;height&#34;: 15, &#34;length&#34;: 80, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: 50 }, &#34;name&#34;: &#34;Plate&#34;, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;type&#34;: &#34;edge_modifier&#34; }, &#34;name&#34;: &#34;Plate&#34;, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;parameters&#34;: [ { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 2 }, &#34;name&#34;: &#34;distance_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 Body Closed Volume (mm³) Bounds (mm) Plate true 59879.99999999999 Min: [-40,-25,-7.5]
-Max: [40,25,7.5] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 40, 25, 7.5 ], &#34;minimum&#34;: [ -40, -25, -7.5 ], &#34;name&#34;: &#34;Plate&#34;, &#34;volume_mm3&#34;: 59879.99999999999 } ], &#34;edited&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 40, 25, 7.5 ], &#34;minimum&#34;: [ -40, -25, -7.5 ], &#34;name&#34;: &#34;Plate&#34;, &#34;volume_mm3&#34;: 59729.99999999999 } ], &#34;execution_id&#34;: &#34;4d025921-7f66-428b-878d-a2657495348b&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Saved-edit trace Qualification context step0126 · passed
-Source revision: 8cae3253bc7cc8976f7dd1db9be12afdd8dfda7b">
+Max: [40,25,7.5] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 40, 25, 7.5 ], &#34;minimum&#34;: [ -40, -25, -7.5 ], &#34;name&#34;: &#34;Plate&#34;, &#34;volume_mm3&#34;: 59879.99999999999 } ], &#34;edited&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 40, 25, 7.5 ], &#34;minimum&#34;: [ -40, -25, -7.5 ], &#34;name&#34;: &#34;Plate&#34;, &#34;volume_mm3&#34;: 59729.99999999999 } ], &#34;execution_id&#34;: &#34;d8ba4588-0323-4811-89da-632f2eea3f61&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Saved-edit trace Qualification context step0126 · passed
+Source revision: 5bc1352c405a91d3201291c1756766a03074b805">
 
     <link rel="preload" href="/lib.py.cad.cbpf/dev/css/compiled/main.min.9b182cf15584dbbc771ab692f0f4a71485e34e8d1f9ccd15700d45796c1d8dec.css" as="style" integrity="sha256-mxgs8VWE27x3GraS8PSnFIXjTo0fnM0VcA1FeWwdjew=" />
     <link href="/lib.py.cad.cbpf/dev/css/compiled/main.min.9b182cf15584dbbc771ab692f0f4a71485e34e8d1f9ccd15700d45796c1d8dec.css" rel="stylesheet" integrity="sha256-mxgs8VWE27x3GraS8PSnFIXjTo0fnM0VcA1FeWwdjew=" />
@@ -1159,7 +1159,7 @@ Source revision: 8cae3253bc7cc8976f7dd1db9be12afdd8dfda7b">
   <h2>Model</h2>
   
     <figure class="forge-example-preview">
-      <a href="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/0b12a46334b536865e7df1b2bacc4739f1c559c7/current/step0126/examples/chamfer_vertical/preview.png"><img src="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/0b12a46334b536865e7df1b2bacc4739f1c559c7/current/step0126/examples/chamfer_vertical/preview.png" alt="Native preview of Vertical edges" loading="lazy"></a>
+      <a href="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/4f8e7b9a2bab92b650e2bd1628344df328df979b/current/step0126/examples/chamfer_vertical/preview.png"><img src="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/4f8e7b9a2bab92b650e2bd1628344df328df979b/current/step0126/examples/chamfer_vertical/preview.png" alt="Native preview of Vertical edges" loading="lazy"></a>
       <figcaption>Published native model preview</figcaption>
     </figure>
   
@@ -1577,7 +1577,7 @@ Source revision: 8cae3253bc7cc8976f7dd1db9be12afdd8dfda7b">
     
   
   <h2>Model source</h2>
-  <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8cae3253bc7cc8976f7dd1db9be12afdd8dfda7b/examples/chamfer_vertical/model.py"><code>examples/chamfer_vertical/model.py</code></a></p>
+  <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5bc1352c405a91d3201291c1756766a03074b805/examples/chamfer_vertical/model.py"><code>examples/chamfer_vertical/model.py</code></a></p>
   <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">cbpf</span> <span class="kn">import</span> <span class="n">Box</span><span class="p">,</span> <span class="n">Edges</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="n">distance_mm</span> <span class="o">=</span> <span class="mi">2</span>
@@ -1722,18 +1722,18 @@ Source revision: 8cae3253bc7cc8976f7dd1db9be12afdd8dfda7b">
       "volume_mm3": 59729.99999999999
     }
   ],
-  "execution_id": "4d025921-7f66-428b-878d-a2657495348b",
+  "execution_id": "d8ba4588-0323-4811-89da-632f2eea3f61",
   "result": "passed"
 }</pre>
     </details>
   
   <h2>Published files</h2>
   
-    <ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/0b12a46334b536865e7df1b2bacc4739f1c559c7/current/step0126/examples/chamfer_vertical/execution.json">Execution evidence</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/0b12a46334b536865e7df1b2bacc4739f1c559c7/current/step0126/examples/chamfer_vertical/verification.json">Geometry verification</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/0b12a46334b536865e7df1b2bacc4739f1c559c7/current/step0126/examples/chamfer_vertical/ir.json">IR</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/0b12a46334b536865e7df1b2bacc4739f1c559c7/current/step0126/examples/chamfer_vertical/model.sc">Native model</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/0b12a46334b536865e7df1b2bacc4739f1c559c7/current/step0126/examples/chamfer_vertical/session.json">Native session trace</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/0b12a46334b536865e7df1b2bacc4739f1c559c7/current/step0126/examples/chamfer_vertical/reopen-session.json">Saved-edit trace</a></li></ul>
+    <ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4f8e7b9a2bab92b650e2bd1628344df328df979b/current/step0126/examples/chamfer_vertical/execution.json">Execution evidence</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4f8e7b9a2bab92b650e2bd1628344df328df979b/current/step0126/examples/chamfer_vertical/verification.json">Geometry verification</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4f8e7b9a2bab92b650e2bd1628344df328df979b/current/step0126/examples/chamfer_vertical/ir.json">IR</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4f8e7b9a2bab92b650e2bd1628344df328df979b/current/step0126/examples/chamfer_vertical/model.sc">Native model</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4f8e7b9a2bab92b650e2bd1628344df328df979b/current/step0126/examples/chamfer_vertical/session.json">Native session trace</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4f8e7b9a2bab92b650e2bd1628344df328df979b/current/step0126/examples/chamfer_vertical/reopen-session.json">Saved-edit trace</a></li></ul>
   
   <h2>Qualification context</h2>
   <p>step0126 · passed</p>
-  <p>Source revision: <code>8cae3253bc7cc8976f7dd1db9be12afdd8dfda7b</code></p>
+  <p>Source revision: <code>5bc1352c405a91d3201291c1756766a03074b805</code></p>
   
 </section>
 
@@ -1890,7 +1890,7 @@ orientation qualification (#184). Exact edges by default; opt in to native tange
     </div>
   </dialog>
     <script defer src="/lib.py.cad.cbpf/dev/js/main.min.6f37622a40baf1aea45e427d480317d57c6dffc9eba99e6fe42c4fb361e8c894.js" integrity="sha256-bzdiKkC68a6kXkJ9SAMX1Xxt/8nrqZ5v5CxPs2HoyJQ="></script>
-<script defer src="/lib.py.cad.cbpf/dev/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/dev/en.search.min.573ce36f3f7e76e3bc8ae9e86a9245313c743a41b96bfbac64f836d20033acd4.js" integrity="sha256-Vzzjbz9&#43;duO8iunoapJFMTx0OkG5a/usZPg20gAzrNQ="></script>
+<script defer src="/lib.py.cad.cbpf/dev/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/dev/en.search.min.d83c6bf29fee650ca37366a48e25351343559d6353c9821bf3604740f194d149.js" integrity="sha256-2Dxr8p/uZQyjc2akjiU1E0NVnWNTyYIb82BHQPGU0Uk="></script>
     <script defer src="/lib.py.cad.cbpf/dev/en.search-dialog.min.fda123910557b5b3a328696105af51f85abc3cfc6784387c49b11b5b857b256f.js" integrity="sha256-/aEjkQVXtbOjKGlhBa9R&#43;Fq8PPxnhDh8SbEbW4V7JW8="></script>
   </body>
 </html>
