@@ -89,7 +89,7 @@ def validate_accepted_step(
     if (
         reader.revision(f"refs/tags/snapshot/{step}") != snapshot
         or reader.root_tree(snapshot) != reader.root_tree(source)
-        or reader.read(source, "step.txt").strip() != step
+        or reader.active_step(source) != step
     ):
         raise ValueError("Archive snapshot differs from accepted source")
     message = subprocess.check_output(

@@ -198,10 +198,8 @@ class SiteGenerator:
             for path in source_files | evidence
             if re.match(r"^step[0-9]{4}/", path)
         }
-        if head and "step.txt" in source_files:
-            active = self._source.read(head, "step.txt").strip()
-            if not re.fullmatch(r"step[0-9]{4}", active):
-                raise ValueError("Invalid active source step")
+        active = self._source.active_step(head) if head else None
+        if head and active:
             step_ids.add(active)
             step_ids.update(self._archive_index(head, source_files))
         steps = sorted(step_ids)
@@ -946,10 +944,8 @@ class SiteGenerator:
             tree = self._source.tree(current, step) or self._source.root_tree(current)
             return original == tree
         if (
-            "step.txt" in self._source.files(qualified)
-            and "step.txt" in self._source.files(current)
-            and self._source.read(qualified, "step.txt").strip() == step
-            and self._source.read(current, "step.txt").strip() == step
+            self._source.active_step(qualified) == step
+            and self._source.active_step(current) == step
         ):
             return self._source.active_signature(qualified) == (
                 self._source.active_signature(current)
@@ -975,9 +971,9 @@ class SiteGenerator:
         if self._source.tree(head, step):
             return head
         files = set(self._source.files(head))
-        if "step.txt" not in files:
+        active = self._source.active_step(head)
+        if active is None:
             return None
-        active = self._source.read(head, "step.txt").strip()
         if step == active:
             return head
         if step > active:
@@ -989,11 +985,7 @@ class SiteGenerator:
                 return revision
             return None
         revision = self._source.revision(f"refs/tags/snapshot/{step}")
-        if (
-            revision
-            and "step.txt" in self._source.files(revision)
-            and self._source.read(revision, "step.txt").strip() == step
-        ):
+        if revision and self._source.active_step(revision) == step:
             return revision
         return None
 

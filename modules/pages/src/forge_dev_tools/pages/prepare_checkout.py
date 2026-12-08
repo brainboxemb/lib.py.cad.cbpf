@@ -191,9 +191,9 @@ def _current_sources(reader: GitSource, repo: Path, lanes: tuple[str, ...]) -> s
             step = path.split("/")[0]
             prefetch_evidence_text(repo, evidence, step)
             files = set(reader.files(source))
-            if "step.txt" not in files:
+            active = reader.active_step(source)
+            if active is None:
                 break
-            active = reader.read(source, "step.txt").strip()
             if step >= active or reader.tree(source, step):
                 break
             index = archive_index_path(files)
