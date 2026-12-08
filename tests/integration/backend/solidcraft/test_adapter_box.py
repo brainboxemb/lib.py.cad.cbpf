@@ -105,6 +105,102 @@ def test_adapter_pattern_one_original_saved_edits(
             _verify_pattern_one(backend, native_query, original, applied, value)
 
 
+def test_persistent_session_diagnostic(native_case, native_session, native_query):
+    """Compare fresh processes and catalog-style document reset on one worker.
+
+    Disposable #622 timing experiment, not an accepted qualification test.
+    """
+    import json
+    from time import perf_counter
+
+    from cbpf.shared.diagnostics import ForgeError
+
+    lengths = (12, 24, 16, 32, 18, 30, 20, 28)
+    output, command = native_case("persistent_session_diagnostic")
+    phases = []
+
+    def build(backend, length):
+        param = ParameterIR("length_mm", LiteralIR(length), "mm")
+        model = ModelIR((ShapeIR(BoxIR(param, 8, 6), name="Seed"),))
+        result = backend.execute(model)
+        (body,) = backend.measure()
+        assert body.name == "Seed" and result.created_bodies == (body.name,)
+        assert body.closed
+        assert body.volume_mm3 == pytest.approx(length * 8 * 6)
+        assert body.minimum == pytest.approx((-length / 2, -4, -3))
+        assert body.maximum == pytest.approx((length / 2, 4, 3))
+        table = native_query(backend, "parameters.list", {"filter": "user"})
+        assert not table["cycles"]
+        rows = {row["name"]: row for row in table["parameters"]}
+        assert set(rows) == {"length_mm"}
+        assert rows["length_mm"]["value"] == pytest.approx(length)
+        return result
+
+    for index, mode in enumerate(("fresh", "persistent", "persistent", "fresh")):
+        started = perf_counter()
+        reset_seconds = []
+        if mode == "fresh":
+            for case, length in enumerate(lengths):
+                trace = f"phase-{index}-case-{case}-session.json"
+                with native_session(output, command, trace) as backend:
+                    build(backend, length)
+        else:
+            with native_session(
+                output, command, f"phase-{index}-session.json"
+            ) as backend:
+                previous = None
+                for length in lengths:
+                    if previous is not None:
+                        reset_started = perf_counter()
+                        _reset_for_probe(backend, native_query)
+                        with pytest.raises(ForgeError, match="current executed model"):
+                            backend.export(previous, format="sc")
+                        reset_seconds.append(perf_counter() - reset_started)
+                    previous = build(backend, length)
+        phases.append(
+            {
+                "phase": index,
+                "mode": mode,
+                "models": len(lengths),
+                "elapsed_seconds": perf_counter() - started,
+                "reset_seconds": reset_seconds,
+            }
+        )
+    report = {"lengths_mm": lengths, "phases": phases}
+    (output / "timing.json").write_text(json.dumps(report, indent=2))
+    print("Persistent session diagnostic:", json.dumps(report))
+
+
+def _reset_for_probe(backend, query):
+    """Use the existing CAD catalog's fail-closed reset observations."""
+    before = query(backend, "document.revision", {})["document_id"]
+    query(backend, "file.new", {})
+    after = query(backend, "document.revision", {})["document_id"]
+    assert after and before != after
+    assert not backend.measure()
+    parameters = query(backend, "parameters.list", {"filter": "all"})
+    assert not parameters["parameters"] and not parameters["cycles"]
+    document = query(
+        backend, "document.inspect", {"bodies": "names", "timeline": "summary"}
+    )
+    assert not any(
+        document[key]
+        for key in ("bodies", "params", "sketches", "selection", "timeline")
+    )
+    assert document["active_sketch"] is None and document["path"] is None
+    components = query(backend, "component.list", {"compact": True})
+    roots = components["components"]
+    assert components["active"] == 0
+    assert not components["active_path"] and not components["pending_moves"]
+    assert len(roots) == 1 and roots[0]["id"] == 0
+    assert not any(
+        roots[0][key]
+        for key in (
+            "bodies", "features", "sketches", "construction", "occurrences", "children"
+        )
+    )
+
+
 def _verify_pattern_one(backend, query, original, applied, count):
     bodies = backend.measure()
     if applied:
