@@ -1,0 +1,102 @@
+# Change 0320 — Automatic sketch-pattern suppression (S127, #626)
+
+Maintainer requested implementation of S127 on 2026-12-08. Begin from
+DEV 9544e8a8bf8ecc456885f56972530c57f45ab2d1, accepted S126 source
+3526f7fe28f67d9fa136fbcf1f82a02697f574f8 and immutable snapshot
+e600639998b8e515a7698d6ef6d576e418d7e987. I001/I002 and historical Pages
+repair #679 remain independent. This is the change-first investigation
+record, not a completed or qualified public contract.
+
+## Objective and limits
+
+A modeler authors a valid positive linear sketch pattern and explicitly opts
+in to an empty group on subsequent native edits. Candidate spelling from
+#626: `sketch.linear_pattern(seed, count=count, spacing=..., direction=...,
+auto_suppress=True)`. The logical count includes the seed. Initial zero,
+negative, fractional, nonfinite or otherwise invalid counts are errors;
+without opt-in behavior is unchanged. Later zero must remove the seed as
+well as its copies, not just hide copies. Other profiles and operations in
+the sketch must continue to work. Reactivation must retain native ownership
+and persisted identities. No hidden user parameter, Python replay, geometry
+fork, rail-specific workaround or implicit repair of invalid initial models.
+Do not replace or redefine the accepted S119 explicit feature switch.
+Rectangular, circular and solid-feature pattern extensions are separate
+design questions, not automatically included.
+
+## Source feasibility before public implementation
+
+Runtime.yml pins SolidCraft 0.57.0; tag resolves to
+7e2995b7b28dc8bde00ff9159c191839a95634f6. Inspect that exact release,
+not the upstream main branch.
+
+- [Native sketch command](https://github.com/tangency-labs/solidcraft/blob/7e2995b7b28dc8bde00ff9159c191839a95634f6/crates/engine/src/cmd/sketch_pattern.rs#L299)
+  validates rectangular count as an integer in 1..MAX_COPIES. The saved
+  pattern is inserted into the owning sketch's patterns vector, with its
+  string ID, source entities, generated instances and expressions.
+- [Sketch pattern model](https://github.com/tangency-labs/solidcraft/blob/7e2995b7b28dc8bde00ff9159c191839a95634f6/crates/sketch/src/pattern.rs)
+  identifies slot zero as the original and validates positive grid counts;
+  generated slots explicitly exclude (0,0). A count of one therefore
+  cannot mean an empty source group.
+- [Native configuration rules](https://github.com/tangency-labs/solidcraft/blob/7e2995b7b28dc8bde00ff9159c191839a95634f6/crates/doc/src/config_rules.rs#L60)
+  expose DriveSuppression { feature: u64, value: bool }, targeting
+  document features, not individual string-ID sketch patterns or curves.
+  The ordinary parameter-edit path applies feature suppression before
+  rebuild (engine cmd/parameters.rs, switch_by_rules). A whole-sketch
+  or whole-cut switch does not establish mixed-sketch suppression.
+- CBPF RectangularPatternIR validates 1..500 and forbids suppression of
+  the original centered seed. Its existing suppress mask is a fixed list
+  of grid indices, not a parameter condition. The native translator
+  preserves count expressions and binds exact source curves. Do not
+  weaken these checks or repurpose the fixed mask.
+- Pinned production SCPF 538faa7e999b5b40c111d1a7c105bbceb15c7ce5,
+  cadlib/src/scpf/frontend/patterns.py: positive-count pattern contract
+  remains the baseline, not evidence for automatic sketch group removal.
+  The proposed behavior is an additive CBPF capability. Production code
+  and existing API remain untouched.
+
+These source observations are a concrete feasibility concern, not a
+runtime observation. Existing S114/S119 native evidence proves positive
+counts and explicit feature-level suppression only. Native sketch-local,
+parameter-driven group removal is not established by that evidence.
+Do not publish an auto_suppress option that merely clamps zero to one.
+
+## Ordered implementation and acceptance gates
+
+1. Reproduce the pinned native boundary using a valid mixed sketch with
+   independent mandatory and optional circle groups. Observe original
+   curves, pattern IDs, profiles and material volume before edits and
+   on 2 -> 0 -> 1 -> 3; record rejected edit/invalid geometry explicitly.
+   Inspect available native suppression targets and restoration after
+   save/reopen. Use a focused adapter probe, not the public new API.
+2. Establish a native representation for removing both seed and copies
+   while leaving unrelated profiles active. A manual construction toggle,
+   suppressing the entire sketch/cut, or splitting one authored sketch
+   into hidden separate cuts does not establish that contract. If the
+   pinned engine has no clean representation, stop public implementation
+   and report exact evidence and native capability gap. Retain the
+   accepted explicit feature-switch API.
+3. Only on positive feasibility: review semantic ownership of the opted-in
+   pattern, selected profiles, shared sources and dependent extrusions.
+   Reuse existing neutral pattern/scalar IR and native rule machinery if
+   equivalent; no new parallel evaluator. Record the precise public
+   signature and independent specification/verification criteria before
+   production changes. Reject unsupported combinations explicitly.
+4. Implement the bounded linear case with frontend and neutral validation,
+   symbolic dependency preservation, native binding and exact identity
+   checks. Add independent unit/adapter and complete-chain examples.
+   Preserve existing API IDs, semantics and tests.
+5. Native acceptance: initially valid L=250 -> 50 -> 150 -> 350 mm,
+   counts 2 -> 0 -> 1 -> 3; include threshold equality and either side.
+   Check exact active profiles, centers, independent volume, bounds,
+   feature identities, ordinary native save/reopen, linked/independent
+   definitions and applicable flat sheet patterns. Mandatory groups remain
+   active. Zero at initial construction with or without opt-in and invalid
+   later counts remain errors. No new visible parameter or Python replay.
+6. Only after design and source/native gates pass, advance ci.yml to S127,
+   run exact full qualification and governed merge to DEV, permanent
+   qualification and immutable archive. Write the final retrospective in a
+   separate Markdown PR after permanent acceptance. MAIN promotion is not
+   authorized here. Do not change S126 history or race independent I002.
+
+Status: source audit completed; native feasibility not yet executed.
+No production implementation, accepted S127 qualification or merge claimed.
