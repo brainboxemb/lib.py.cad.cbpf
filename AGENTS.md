@@ -1,10 +1,9 @@
-# Agent guidance — CBPF
+# Agent guidance — stable main
 
-Check the active branch and source revision before development.
-Main is the reviewed stable source lane; dev is the active development
-lane. On main, use the [current dev plan](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/dev/docs/notes/plan.md)
-for unfinished development rather than the stable snapshot's working
-notes. Do not assume that unpromoted dev features are available in main.
+This branch is the reviewed stable source lane. For development, start from
+[dev AGENTS.md](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/dev/AGENTS.md)
+and the current dev plan, not this stable snapshot's working notes. Do not
+assume that unpromoted dev features are available in main.
 
 CBPF is an independent kernel-less Python CAD library, not production
 Forge (scpf). Work on dev unless another track is explicitly selected. Inspect

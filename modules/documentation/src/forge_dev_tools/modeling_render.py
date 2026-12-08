@@ -12,7 +12,6 @@ def render_reference(
     section_heading: str | None = None,
     selected_geometry: list[dict[str, Any]] | None = None,
     example_links: dict[str, str] | None = None,
-    reader: bool = False,
 ) -> str:
     """Render the public CAD API from normalized contract data."""
     heading = "##" if section_heading else "#"
@@ -21,38 +20,28 @@ def render_reference(
         "",
         *_provenance(data),
     ]
-    if reader:
-        lines.extend(['{{< forge-anchor "forge-api-reference-marker" "" >}}', ""])
     current = None
-    for category, op in operation_sections(data["operations"], reader=reader):
+    for op in data["operations"]:
+        category = " / ".join(c["title"] for c in op["categories"])
         if category != current:
             lines.extend([f"{heading}# {_text(category)}", ""])
             current = category
-        label = operation_label(op) if reader else op["name"]
         lines.extend(
-            [f"{heading}## {_text(label)} {{#{operation_anchor(op['id'])}}}", ""]
+            [
+                f"{heading}## {_text(op['name'])} {{#{operation_anchor(op['id'])}}}",
+                "",
+                *_paragraphs(op["description"]),
+                "",
+                _code(op["syntax"]),
+                "",
+            ]
         )
-        if reader:
-            kind = operation_kind(op)
-            if kind and op.get("summary"):
-                lines.extend([f"**{kind}** — {_text(op['summary'])}", ""])
-            else:
-                if kind:
-                    lines.extend([f"**{kind}**", ""])
-                lines.extend(_paragraphs(op.get("summary", op["description"])))
-        else:
-            lines.extend([*_paragraphs(op["description"]), "", _code(op["syntax"]), ""])
         if op.get("usage"):
             lines.extend(["**Usage**", ""])
             for usage in op["usage"]:
-                if (
-                    not reader
-                    or usage["description"].strip() != op.get("summary", "").strip()
-                ):
-                    lines.extend([_text(usage["description"]), ""])
-                lines.extend([_code(usage["code"]), ""])
-        if reader:
-            lines.extend(["**Syntax**", "", _code(op["syntax"]), ""])
+                lines.extend(
+                    [_text(usage["description"]), "", _code(usage["code"]), ""]
+                )
         lines.extend(
             [
                 "| Parameter | Type | Unit | Default | Description |",
@@ -83,10 +72,6 @@ def render_reference(
                 "",
             ]
         )
-        if reader and op.get("summary"):
-            lines.extend(
-                ["**Behavior and limitations**", "", *_paragraphs(op["description"])]
-            )
         lines.extend(["**Complete examples**", ""])
         for example in op["examples"]:
             lines.extend(
@@ -132,17 +117,18 @@ def render_cheatsheet(
     )
     lines = [heading, "", *_provenance(data)]
     current = None
-    compact = compact_destinations is not None
-    if compact:
-        lines.extend(['{{< forge-anchor "forge-api-cheatsheet-marker" "" >}}', ""])
-    table_header = (
-        ["| Operation | Kind | Syntax | Description |", "| --- | --- | --- | --- |"]
-        if compact
-        else ["| Operation | Syntax | Description |", "| --- | --- | --- |"]
-    )
-    for category, op in operation_sections(data["operations"], reader=compact):
+    for op in data["operations"]:
+        category = " / ".join(c["title"] for c in op["categories"])
         if category != current:
-            lines.extend(["", f"## {_text(category)}", "", *table_header])
+            lines.extend(
+                [
+                    "",
+                    f"## {_text(category)}",
+                    "",
+                    "| Operation | Syntax | Description |",
+                    "| --- | --- | --- |",
+                ]
+            )
             current = category
         syntax = op["syntax"].replace("\n", " / ").replace("|", r"\|")
         if not re.fullmatch(r"[a-zA-Z0-9_.,=+&|/()* \\'\"-]+", syntax):
@@ -152,10 +138,8 @@ def render_cheatsheet(
             if compact_destinations is not None
             else f"#{operation_anchor(op['id'])}"
         )
-        label = operation_label(op) if compact else op["name"]
-        kind = f"{operation_kind(op) or 'Operation'} | " if compact else ""
         lines.append(
-            f"| [{_text(label)}]({reference}{target}) | {kind}"
+            f"| [{_text(op['name'])}]({reference}{target}) | "
             f"`{syntax}` | {_text(op.get('summary', op['description']))} |"
         )
     if data.get("geometry_types"):
@@ -189,60 +173,6 @@ def render_cheatsheet(
                 [f"**{_text(example['name'])}**", "", _code(example["code"]), ""]
             )
     return "\n".join(lines)
-
-
-def operation_label(op: dict[str, Any]) -> str:
-    """Identify methods and properties by their documented implementation owner."""
-    if op.get("form") not in {"method", "property"}:
-        return op["name"]
-    owners = dict.fromkeys(
-        item["symbol"].split(".")[-2]
-        for item in op.get("implementation", [])
-        if "." in item["symbol"]
-    )
-    if not owners:
-        return op["name"]
-    return " / ".join(f"{owner}.{op['name']}" for owner in owners)
-
-
-def operation_kind(op: dict[str, Any]) -> str:
-    """Describe the public calling form, not a guessed geometry type."""
-    form = op.get("form")
-    if not isinstance(form, str):
-        return ""
-    return {
-        "constructor": "Constructor",
-        "function": "Function",
-        "method": "Method",
-        "property": "Property",
-        "binary": "Operator",
-        "decorator": "Decorator",
-    }.get(form, "")
-
-
-def operation_sections(
-    operations: list[dict[str, Any]], *, reader: bool = False
-) -> list[tuple[str, dict[str, Any]]]:
-    """Separate standalone calls and receiver operations in mixed reader categories."""
-    entries = [
-        (" / ".join(c["title"] for c in op["categories"]), op) for op in operations
-    ]
-    if not reader:
-        return entries
-    categories: dict[str, list[dict[str, Any]]] = {}
-    for category, op in entries:
-        categories.setdefault(category, []).append(op)
-    result: list[tuple[str, dict[str, Any]]] = []
-    standalone_forms = {"constructor", "function", "decorator"}
-    for category, members in categories.items():
-        standalone = [op for op in members if op.get("form") in standalone_forms]
-        methods = [op for op in members if op.get("form") not in standalone_forms]
-        if standalone and methods:
-            result.extend((f"{category} — Standalone calls", op) for op in standalone)
-            result.extend((f"{category} — Methods and operators", op) for op in methods)
-        else:
-            result.extend((category, op) for op in members)
-    return result
 
 
 def operation_anchor(value: str) -> str:
