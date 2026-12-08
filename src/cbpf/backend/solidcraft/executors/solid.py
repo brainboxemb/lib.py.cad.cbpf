@@ -344,6 +344,8 @@ class SolidExecutor:
                 sheet_history=step.sheet_receiver,
             )
             identities = transition.identities
+            if isinstance(command, RemoveCommand) and target is not None:
+                self._context.removed_body_names.add(target)
             if isinstance(command, SheetPerforateCommand):
                 self._sheets.verify_perforation(
                     command, transition.feature, perforation_before, target
@@ -503,7 +505,9 @@ class SolidExecutor:
         # label; keep the authored name and all subsequent references in the IR.
         used = {
             name.casefold()
-            for name in self._context.completed_body_names.union(live)
+            for name in self._context.completed_body_names.union(
+                self._context.removed_body_names, live
+            )
             if name != target
         }
         physical = authored
