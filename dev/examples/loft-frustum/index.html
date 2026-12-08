@@ -17,8 +17,8 @@ from cbpf import Circle2D, Loft, Sketch with Sketch(&#34;Foot&#34;) as foot: Cir
 No named model parameters declared.
 Expected model setup (IR) { &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;sections&#34;: [ { &#34;entities&#34;: [ { &#34;diameter&#34;: 16, &#34;position&#34;: [ 0, 0 ], &#34;type&#34;: &#34;circle2d&#34; } ], &#34;name&#34;: &#34;Foot&#34;, &#34;plane&#34;: &#34;XY&#34;, &#34;type&#34;: &#34;sketch&#34; }, { &#34;entities&#34;: [ { &#34;diameter&#34;: 8, &#34;position&#34;: [ 0, 0 ], &#34;type&#34;: &#34;circle2d&#34; } ], &#34;name&#34;: &#34;Tip&#34;, &#34;offset&#34;: 12, &#34;plane&#34;: &#34;XY&#34;, &#34;type&#34;: &#34;sketch&#34; } ], &#34;type&#34;: &#34;loft&#34; }, &#34;name&#34;: &#34;Frustum&#34;, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 Body Closed Volume (mm³) Bounds (mm) Frustum true 1407.4335088082275 Min: [-8,-8,0]
-Max: [8,8,12] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 8, 8, 12 ], &#34;minimum&#34;: [ -8, -8, 0 ], &#34;name&#34;: &#34;Frustum&#34;, &#34;volume_mm3&#34;: 1407.4335088082275 } ], &#34;execution_id&#34;: &#34;9195ad43-90d9-489d-80b1-5f67539bc6f6&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0125 · passed
-Source revision: f7f2d739d4bb577f25cc567fbd00260f57a65513" /><link rel="canonical" href="https://brainboxemb.github.io/lib.py.cad.cbpf/dev/examples/loft-frustum/" itemprop="url" />
+Max: [8,8,12] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 8, 8, 12 ], &#34;minimum&#34;: [ -8, -8, 0 ], &#34;name&#34;: &#34;Frustum&#34;, &#34;volume_mm3&#34;: 1407.4335088082275 } ], &#34;execution_id&#34;: &#34;741fa41d-a534-405e-8eed-90e1ec4a4c00&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0126 · passed
+Source revision: 3526f7fe28f67d9fa136fbcf1f82a02697f574f8" /><link rel="canonical" href="https://brainboxemb.github.io/lib.py.cad.cbpf/dev/examples/loft-frustum/" itemprop="url" />
 
 <meta property="og:title" content="Circular frustum">
 <meta
@@ -98,8 +98,12 @@ Source revision: f7f2d739d4bb577f25cc567fbd00260f57a65513" /><link rel="canonica
   
     
   
+    
+  
   
     
+    
+      
     
       
     
@@ -437,6 +441,12 @@ Source revision: f7f2d739d4bb577f25cc567fbd00260f57a65513" /><link rel="canonica
     
       
     
+      
+    
+      
+    
+      
+    
     
       
         Authored API example description (exact same model source):
@@ -561,7 +571,7 @@ model = Loft([foot, tip], name=&#34;Frustum&#34;)
       &#34;volume_mm3&#34;: 1407.4335088082275
     }
   ],
-  &#34;execution_id&#34;: &#34;9195ad43-90d9-489d-80b1-5f67539bc6f6&#34;,
+  &#34;execution_id&#34;: &#34;741fa41d-a534-405e-8eed-90e1ec4a4c00&#34;,
   &#34;result&#34;: &#34;passed&#34;
 }
     
@@ -571,8 +581,8 @@ model = Loft([foot, tip], name=&#34;Frustum&#34;)
     Execution evidenceGeometry verificationIRNative modelNative session trace
   
   Qualification context
-  step0125 · passed
-  Source revision: f7f2d739d4bb577f25cc567fbd00260f57a65513
+  step0126 · passed
+  Source revision: 3526f7fe28f67d9fa136fbcf1f82a02697f574f8
   
 
     
@@ -596,8 +606,8 @@ from cbpf import Circle2D, Loft, Sketch with Sketch(&#34;Foot&#34;) as foot: Cir
 No named model parameters declared.
 Expected model setup (IR) { &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;sections&#34;: [ { &#34;entities&#34;: [ { &#34;diameter&#34;: 16, &#34;position&#34;: [ 0, 0 ], &#34;type&#34;: &#34;circle2d&#34; } ], &#34;name&#34;: &#34;Foot&#34;, &#34;plane&#34;: &#34;XY&#34;, &#34;type&#34;: &#34;sketch&#34; }, { &#34;entities&#34;: [ { &#34;diameter&#34;: 8, &#34;position&#34;: [ 0, 0 ], &#34;type&#34;: &#34;circle2d&#34; } ], &#34;name&#34;: &#34;Tip&#34;, &#34;offset&#34;: 12, &#34;plane&#34;: &#34;XY&#34;, &#34;type&#34;: &#34;sketch&#34; } ], &#34;type&#34;: &#34;loft&#34; }, &#34;name&#34;: &#34;Frustum&#34;, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 Body Closed Volume (mm³) Bounds (mm) Frustum true 1407.4335088082275 Min: [-8,-8,0]
-Max: [8,8,12] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 8, 8, 12 ], &#34;minimum&#34;: [ -8, -8, 0 ], &#34;name&#34;: &#34;Frustum&#34;, &#34;volume_mm3&#34;: 1407.4335088082275 } ], &#34;execution_id&#34;: &#34;9195ad43-90d9-489d-80b1-5f67539bc6f6&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0125 · passed
-Source revision: f7f2d739d4bb577f25cc567fbd00260f57a65513">
+Max: [8,8,12] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 8, 8, 12 ], &#34;minimum&#34;: [ -8, -8, 0 ], &#34;name&#34;: &#34;Frustum&#34;, &#34;volume_mm3&#34;: 1407.4335088082275 } ], &#34;execution_id&#34;: &#34;741fa41d-a534-405e-8eed-90e1ec4a4c00&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0126 · passed
+Source revision: 3526f7fe28f67d9fa136fbcf1f82a02697f574f8">
 	<meta itemprop="wordCount" content="556">
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="Circular frustum">
@@ -609,8 +619,8 @@ from cbpf import Circle2D, Loft, Sketch with Sketch(&#34;Foot&#34;) as foot: Cir
 No named model parameters declared.
 Expected model setup (IR) { &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;sections&#34;: [ { &#34;entities&#34;: [ { &#34;diameter&#34;: 16, &#34;position&#34;: [ 0, 0 ], &#34;type&#34;: &#34;circle2d&#34; } ], &#34;name&#34;: &#34;Foot&#34;, &#34;plane&#34;: &#34;XY&#34;, &#34;type&#34;: &#34;sketch&#34; }, { &#34;entities&#34;: [ { &#34;diameter&#34;: 8, &#34;position&#34;: [ 0, 0 ], &#34;type&#34;: &#34;circle2d&#34; } ], &#34;name&#34;: &#34;Tip&#34;, &#34;offset&#34;: 12, &#34;plane&#34;: &#34;XY&#34;, &#34;type&#34;: &#34;sketch&#34; } ], &#34;type&#34;: &#34;loft&#34; }, &#34;name&#34;: &#34;Frustum&#34;, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 Body Closed Volume (mm³) Bounds (mm) Frustum true 1407.4335088082275 Min: [-8,-8,0]
-Max: [8,8,12] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 8, 8, 12 ], &#34;minimum&#34;: [ -8, -8, 0 ], &#34;name&#34;: &#34;Frustum&#34;, &#34;volume_mm3&#34;: 1407.4335088082275 } ], &#34;execution_id&#34;: &#34;9195ad43-90d9-489d-80b1-5f67539bc6f6&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0125 · passed
-Source revision: f7f2d739d4bb577f25cc567fbd00260f57a65513">
+Max: [8,8,12] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 8, 8, 12 ], &#34;minimum&#34;: [ -8, -8, 0 ], &#34;name&#34;: &#34;Frustum&#34;, &#34;volume_mm3&#34;: 1407.4335088082275 } ], &#34;execution_id&#34;: &#34;741fa41d-a534-405e-8eed-90e1ec4a4c00&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0126 · passed
+Source revision: 3526f7fe28f67d9fa136fbcf1f82a02697f574f8">
 
     <link rel="preload" href="/lib.py.cad.cbpf/dev/css/compiled/main.min.9b182cf15584dbbc771ab692f0f4a71485e34e8d1f9ccd15700d45796c1d8dec.css" as="style" integrity="sha256-mxgs8VWE27x3GraS8PSnFIXjTo0fnM0VcA1FeWwdjew=" />
     <link href="/lib.py.cad.cbpf/dev/css/compiled/main.min.9b182cf15584dbbc771ab692f0f4a71485e34e8d1f9ccd15700d45796c1d8dec.css" rel="stylesheet" integrity="sha256-mxgs8VWE27x3GraS8PSnFIXjTo0fnM0VcA1FeWwdjew=" />
@@ -1129,7 +1139,7 @@ Source revision: f7f2d739d4bb577f25cc567fbd00260f57a65513">
   <h2>Model</h2>
   
     <figure class="forge-example-preview">
-      <a href="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/f4cbc0e19746f2cd136134623754dc8e8b17be8a/current/step0125/examples/loft_frustum/preview.png"><img src="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/f4cbc0e19746f2cd136134623754dc8e8b17be8a/current/step0125/examples/loft_frustum/preview.png" alt="Native preview of Circular frustum" loading="lazy"></a>
+      <a href="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/d269e46263b1b5eca0660903481276484eca018a/step0126/examples/loft_frustum/preview.png"><img src="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/d269e46263b1b5eca0660903481276484eca018a/step0126/examples/loft_frustum/preview.png" alt="Native preview of Circular frustum" loading="lazy"></a>
       <figcaption>Published native model preview</figcaption>
     </figure>
   
@@ -1193,8 +1203,12 @@ Source revision: f7f2d739d4bb577f25cc567fbd00260f57a65513">
   
     
   
+    
+  
   
     
+    
+      
     
       
     
@@ -1532,6 +1546,12 @@ Source revision: f7f2d739d4bb577f25cc567fbd00260f57a65513">
     
       
     
+      
+    
+      
+    
+      
+    
     
       <div data-example-intent="authored-usage">
         <p><strong>Authored API example description</strong> (exact same model source):</p>
@@ -1540,7 +1560,7 @@ Source revision: f7f2d739d4bb577f25cc567fbd00260f57a65513">
     
   
   <h2>Model source</h2>
-  <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f7f2d739d4bb577f25cc567fbd00260f57a65513/examples/loft_frustum/model.py"><code>examples/loft_frustum/model.py</code></a></p>
+  <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3526f7fe28f67d9fa136fbcf1f82a02697f574f8/examples/loft_frustum/model.py"><code>examples/loft_frustum/model.py</code></a></p>
   <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">cbpf</span> <span class="kn">import</span> <span class="n">Circle2D</span><span class="p">,</span> <span class="n">Loft</span><span class="p">,</span> <span class="n">Sketch</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="k">with</span> <span class="n">Sketch</span><span class="p">(</span><span class="s2">&#34;Foot&#34;</span><span class="p">)</span> <span class="k">as</span> <span class="n">foot</span><span class="p">:</span>
@@ -1656,18 +1676,18 @@ Source revision: f7f2d739d4bb577f25cc567fbd00260f57a65513">
       "volume_mm3": 1407.4335088082275
     }
   ],
-  "execution_id": "9195ad43-90d9-489d-80b1-5f67539bc6f6",
+  "execution_id": "741fa41d-a534-405e-8eed-90e1ec4a4c00",
   "result": "passed"
 }</pre>
     </details>
   
   <h2>Published files</h2>
   
-    <ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f4cbc0e19746f2cd136134623754dc8e8b17be8a/current/step0125/examples/loft_frustum/execution.json">Execution evidence</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f4cbc0e19746f2cd136134623754dc8e8b17be8a/current/step0125/examples/loft_frustum/verification.json">Geometry verification</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f4cbc0e19746f2cd136134623754dc8e8b17be8a/current/step0125/examples/loft_frustum/ir.json">IR</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f4cbc0e19746f2cd136134623754dc8e8b17be8a/current/step0125/examples/loft_frustum/model.sc">Native model</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f4cbc0e19746f2cd136134623754dc8e8b17be8a/current/step0125/examples/loft_frustum/session.json">Native session trace</a></li></ul>
+    <ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d269e46263b1b5eca0660903481276484eca018a/step0126/examples/loft_frustum/execution.json">Execution evidence</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d269e46263b1b5eca0660903481276484eca018a/step0126/examples/loft_frustum/verification.json">Geometry verification</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d269e46263b1b5eca0660903481276484eca018a/step0126/examples/loft_frustum/ir.json">IR</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d269e46263b1b5eca0660903481276484eca018a/step0126/examples/loft_frustum/model.sc">Native model</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d269e46263b1b5eca0660903481276484eca018a/step0126/examples/loft_frustum/session.json">Native session trace</a></li></ul>
   
   <h2>Qualification context</h2>
-  <p>step0125 · passed</p>
-  <p>Source revision: <code>f7f2d739d4bb577f25cc567fbd00260f57a65513</code></p>
+  <p>step0126 · passed</p>
+  <p>Source revision: <code>3526f7fe28f67d9fa136fbcf1f82a02697f574f8</code></p>
   
 </section>
 
@@ -1717,6 +1737,8 @@ using &#43; or -. No rails, open sections or sampled extrusions.
             <ul><li>Neutral IR matches committed expected IR.</li><li>One closed named body has the expected analytic bounds and volume and two sketches are created.</li></ul>
             <h3>Linked specifications and requirements</h3>
             
+            
+              
             
               
             
@@ -1883,6 +1905,16 @@ using &#43; or -. No rails, open sections or sampled extrusions.
                 
               
                 
+              
+                
+              
+                
+              
+                
+              
+                
+              
+            
               
                 
               
@@ -2176,15 +2208,15 @@ using &#43; or -. No rails, open sections or sampled extrusions.
             
             <p>Direct verification targets: features.loft, BKS-SC-LOFT-NATIVE</p>
             
-              <p>Parent requirements (refines): <a href="#example-req-013" data-forge-record-link>REQ-013</a> . These are traceability links, not claims of complete requirement satisfaction. <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f7f2d739d4bb577f25cc567fbd00260f57a65513/docs/dhf/requirements/README.md">Read the pinned requirement definitions</a>.</p>
+              <p>Parent requirements (refines): <a href="#example-req-013" data-forge-record-link>REQ-013</a> . These are traceability links, not claims of complete requirement satisfaction. <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3526f7fe28f67d9fa136fbcf1f82a02697f574f8/docs/dhf/requirements/README.md">Read the pinned requirement definitions</a>.</p>
             
             <h3>Observed cases for this example</h3>
             
               
-                <p><code>TEST-SC-LOFT-EXAMPLE</code> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f7f2d739d4bb577f25cc567fbd00260f57a65513/tests/native_legacy/test_loft_native.py#L18">Test source</a></p>
-                <code>tests/native_legacy/test_loft_native.py::test_loft_documented_example</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f4cbc0e19746f2cd136134623754dc8e8b17be8a/current/step0125/native-workers/worker-4/tests/backend.xml">Report</a>
+                <p><code>TEST-SC-LOFT-EXAMPLE</code> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3526f7fe28f67d9fa136fbcf1f82a02697f574f8/tests/native_legacy/test_loft_native.py#L18">Test source</a></p>
+                <code>tests/native_legacy/test_loft_native.py::test_loft_documented_example</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d269e46263b1b5eca0660903481276484eca018a/step0126/native-workers/worker-1/tests/backend.xml">Report</a>
 
- · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f4cbc0e19746f2cd136134623754dc8e8b17be8a/current/step0125/examples/loft_frustum/session.json">Wire trace</a>
+ · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d269e46263b1b5eca0660903481276484eca018a/step0126/examples/loft_frustum/session.json">Wire trace</a>
 
 
               
@@ -2197,6 +2229,8 @@ using &#43; or -. No rails, open sections or sampled extrusions.
   
   
     <h2>Linked specifications</h2>
+    
+      
     
       
     
@@ -2365,6 +2399,16 @@ using &#43; or -. No rails, open sections or sampled extrusions.
         
       
         
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
       
         
       
@@ -2672,7 +2716,7 @@ using &#43; or -. No rails, open sections or sampled extrusions.
           <h3>Acceptance criterion</h3>
           <p>Change a parameter and verify dependent geometry.</p>
         
-        <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f7f2d739d4bb577f25cc567fbd00260f57a65513/docs/dhf/requirements/README.md">Pinned requirements source</a></p>
+        <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3526f7fe28f67d9fa136fbcf1f82a02697f574f8/docs/dhf/requirements/README.md">Pinned requirements source</a></p>
       </details>
     
   
@@ -2795,7 +2839,7 @@ using &#43; or -. No rails, open sections or sampled extrusions.
     </div>
   </dialog>
     <script defer src="/lib.py.cad.cbpf/dev/js/main.min.6f37622a40baf1aea45e427d480317d57c6dffc9eba99e6fe42c4fb361e8c894.js" integrity="sha256-bzdiKkC68a6kXkJ9SAMX1Xxt/8nrqZ5v5CxPs2HoyJQ="></script>
-<script defer src="/lib.py.cad.cbpf/dev/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/dev/en.search.min.5d3ad5fb96e7d3d1f8a1bd0e6240247ffe66a7cca16aca026fe0408cd9446e39.js" integrity="sha256-XTrV&#43;5bn09H4ob0OYkAkf/5mp8yhasoCb&#43;BAjNlEbjk="></script>
+<script defer src="/lib.py.cad.cbpf/dev/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/dev/en.search.min.5fd7c4c0d0c93f95a01c1e9da58c867a85240f950e6ff3f917e7b02bb6b6bc8a.js" integrity="sha256-X9fEwNDJP5WgHB6dpYyGeoUkD5UOb/P5F&#43;ewK7a2vIo="></script>
     <script defer src="/lib.py.cad.cbpf/dev/en.search-dialog.min.fda123910557b5b3a328696105af51f85abc3cfc6784387c49b11b5b857b256f.js" integrity="sha256-/aEjkQVXtbOjKGlhBa9R&#43;Fq8PPxnhDh8SbEbW4V7JW8="></script>
   </body>
 </html>

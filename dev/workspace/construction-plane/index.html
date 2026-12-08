@@ -10,14 +10,14 @@
 <link fetchpriority="low" href="/lib.py.cad.cbpf/dev/site.webmanifest" rel="manifest" />
 <title>Explicit oblique sketch frame – CBPF</title>
   <meta name="description" content="Workspace index · Open normal example page
-Example Cone Mixed diameter and radius frustum Arbitrary direction Diagonal cylinder Negative direction Cylinder by radius Scaled vector Cylinder X Cylinder Y Cylinder Z Moved sphere Simple box Sphere Sphere by diameter TaperedBox example Torus OvalTube example RectTube example Tube example SlotArcCenter2D cut in plate SlotArcThreePoint2D cut in plate SlotCenterPoint2D cut in plate SlotCenterToCenter2D cut in plate Ellipse2D SlotOverall2D cut in plate Connected profile Connected profile profile_grid_exclude profile_grid_select RegularPolygon2D Individual native corner radii RoundedRectangle2D Plate sketch with radius and diameter circles Raised editable text Independent named copy Asymmetric chamfer Vertical edges extrude_cut extrude_intersection extrude_interval extrude_negative extrude_positive extrude_symmetric extrude_tube extrude_union extrude_xz Countersink on negative extrusion bottom Native planar face selection Face-attached through cut Hole rim Top face edges Vertical edges Copy, rotate and place a hole composition hole_counterbore hole_countersink hole_simple hole_threaded Circular frustum Named polygon Material and independent appearance Entire rectangle without a hole Only the circular disk Plate with a hole Turned cylinder Open tray composite intersect containing intersect curved intersect cut Cut 2D Face hole intersect Intersect 2D Stack two boxes moved cut nested cut Overlapping boxes round boss round through hole Chain three boxes unchanged cut Union 2D Direct consumer Plate Independent rounded contours Mirror an asymmetric body circular pattern Legacy named cut pattern linear pattern Closed contour pattern rectangular pattern Create an associative circular sketch pattern. Linear holes Mirror sketch curves with native symmetry constraints. Create an associative rectangular sketch pattern. Dimensioned constant in native pattern count and spacing Post-construction length Post-construction length Editable centered box Native mathematical dependencies Editable path width and corner radius Function-based editable plate Editable polygon width and corner radius Static assembly context Static assembly decorator Component context Component decorator Editable class-based plate Component material and appearance Three linked cubes with automatic and manual views Native Hinge Linked native Hinge Linked component copy Ordered occurrence placement Absolute box Absolute placement of a right-nested union Absolute sphere with explicit anchor align top Box with corner origin Horizontal cylinder resting on Z zero Explicit oblique sketch frame Move a box Move, cut, then move again Move a composite Boolean tool Move the result of a nested union Editable plate with movable hole Parametric bottom anchor (consumer regression) Rotate the same body using axis and angle Rotate an asymmetric body Plate sketch Nested assembly placement Attached cutter Side attachment Top attachment of an oriented cylinder Nested named components Centered on the top face on side on top Size table Configured child definition Optional native cut Editable sheet blank Contour flange Edge flange Native fold Hem Path flange Perforate Technical plate drawing Open Primary record Model and source Model Native preview unavailable for this source revision.
+Example Cone Mixed diameter and radius frustum Arbitrary direction Diagonal cylinder Negative direction Cylinder by radius Scaled vector Cylinder X Cylinder Y Cylinder Z Moved sphere Simple box Sphere Sphere by diameter TaperedBox example Torus OvalTube example RectTube example Tube example SlotArcCenter2D cut in plate SlotArcThreePoint2D cut in plate SlotCenterPoint2D cut in plate SlotCenterToCenter2D cut in plate Ellipse2D SlotOverall2D cut in plate Connected profile Connected profile profile_grid_exclude profile_grid_select RegularPolygon2D Individual native corner radii RoundedRectangle2D Plate sketch with radius and diameter circles Raised editable text Independent named copy Asymmetric chamfer Vertical edges extrude_cut extrude_intersection extrude_interval extrude_negative extrude_positive extrude_symmetric extrude_tube extrude_union extrude_xz Countersink on negative extrusion bottom Native planar face selection Face-attached through cut Hole rim Top face edges Vertical edges Copy, rotate and place a hole composition hole_counterbore hole_countersink hole_simple hole_threaded Circular frustum Named polygon Material and independent appearance Entire rectangle without a hole Only the circular disk Plate with a hole Turned cylinder Open tray composite intersect containing intersect curved intersect cut Cut 2D Face hole intersect Intersect 2D Stack two boxes moved cut nested cut Overlapping boxes round boss round through hole Chain three boxes unchanged cut Union 2D Direct consumer Plate Independent rounded contours Mirror an asymmetric body circular pattern Legacy named cut pattern linear pattern Closed contour pattern rectangular pattern Create an associative circular sketch pattern. Linear holes Mirror sketch curves with native symmetry constraints. Create an associative rectangular sketch pattern. Editable compensated dimensions Dimensioned constant in native pattern count and spacing Post-construction length Post-construction length Editable centered box Native mathematical dependencies Editable path width and corner radius Function-based editable plate Editable polygon width and corner radius Static assembly context Static assembly decorator Component context Component decorator Editable class-based plate Component material and appearance Component profile and explicit compensated width Three linked cubes with automatic and manual views Native Hinge Linked native Hinge Linked component copy Ordered occurrence placement Absolute box Absolute placement of a right-nested union Absolute sphere with explicit anchor align top Box with corner origin Horizontal cylinder resting on Z zero Explicit oblique sketch frame Move a box Move, cut, then move again Move a composite Boolean tool Move the result of a nested union Editable plate with movable hole Parametric bottom anchor (consumer regression) Rotate the same body using axis and angle Rotate an asymmetric body Plate sketch Nested assembly placement Attached cutter Side attachment Top attachment of an oriented cylinder Nested named components Centered on the top face on side on top Size table Configured child definition Optional native cut Editable sheet blank Contour flange Edge flange Native fold Hem Path flange Perforate Technical plate drawing Open Primary record Model and source Model Native preview unavailable for this source revision.
 Design information Separate authored model explanation is not available. See the linked API documentation and expected model setup.
 Model source examples/construction_plane/model.py
 from cbpf import Plane, Rectangle2D, Sketch with Sketch(&#34;Tilted&#34;, plane=Plane.XY, origin=(2, 3, 8), rotation=(0, 45, 0)) as sketch: Rectangle2D(12, 6) model = sketch.extrude(4, name=&#34;Prism&#34;) Model parameters Declared parameters from the expected model IR; not measured backend values.
 No named model parameters declared.
 Expected model setup (IR) { &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;direction&#34;: null, &#34;distance&#34;: 4, &#34;source&#34;: { &#34;entities&#34;: [ { &#34;length&#34;: 12, &#34;position&#34;: [ 0, 0 ], &#34;type&#34;: &#34;rectangle2d&#34;, &#34;width&#34;: 6 } ], &#34;name&#34;: &#34;Tilted&#34;, &#34;origin&#34;: [ 2, 3, 8 ], &#34;plane&#34;: &#34;XY&#34;, &#34;rotation&#34;: [ 0, 45, 0 ], &#34;type&#34;: &#34;sketch&#34; }, &#34;type&#34;: &#34;extrude&#34; }, &#34;name&#34;: &#34;Prism&#34;, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence No native geometry report is available in this projection.
-Published files Native model Native session trace Saved-edit trace Qualification context step0125 · passed
-Source revision: f7f2d739d4bb577f25cc567fbd00260f57a65513
+Published files Native model Native session trace Saved-edit trace Qualification context step0126 · passed
+Source revision: 3526f7fe28f67d9fa136fbcf1f82a02697f574f8
 Related record Overview API Reference Sketch Collect ordered 2D geometry on a plane, datum or native face.
 Sketch(name=&#39;Sketch&#39;, plane=Plane.XY, *, offset=0, origin=None, rotation=None)
 Collect ordered 2D geometry on a named plane. Sketch coordinates are local to the selected plane. A cardinal Shape datum supplies a construction frame; Shape.face(Faces.TOP) supplies an actual native support. Face sketch coordinates use the native attachment frame. No implicit modification or Boolean. For finite standard-plane extrusions, the normal-axis cap datums retain the authored scalar extent: XY top/bottom, XZ front/back, YZ right/left. A historical cap remains owned by the original extrusion when a later finite join or cut modifies the exact same material history. It does not select a current outer face. Single unpatterned rectangle, rounded rectangle and circle extrusions also retain exact side extrema. Literal rigid rotation carries the authored cardinal frame with the body. For extrusion-derived unions of supported operands with matching support normals, the current datum uses the exact symbolic outer support of both operands. Arbitrary contour sides, symbolic angular bases and general cut extrema remain unsupported. Entities can be changed only inside their active owner; the sketch freezes on exit. No solid is produced. Standard-plane offset follows the right-handed normal (XZ normal is -Y). Explicit origin is an owner-local XYZ length tuple; rotation is a fixed XYZ degree tuple applied X then Y then Z about that origin. Both require a standard plane and zero offset. Explicit frames are supported for sketch and finite extrusion; revolve, loft and path patterns are deferred. Parameters name · str User-facing name. plane · Plane | Reference | Face Named plane, datum or native face reference. offset · Scalar (mm) Signed standard-plane normal displacement. origin · tuple[Scalar, Scalar, Scalar] | None (mm) Explicit owner-local XYZ coordinates. rotation · tuple[float, float, float] | None (deg) Fixed owner-axis XYZ rotation. Full API Reference
@@ -48,6 +48,8 @@ Pinned requirements source" /><link rel="canonical" href="https://brainboxemb.gi
     
       
         
+          
+            
           
             
           
@@ -153,6 +155,8 @@ Pinned requirements source" /><link rel="canonical" href="https://brainboxemb.gi
           
             
               Cylinder Z
+            
+          
             
           
             
@@ -427,6 +431,10 @@ Pinned requirements source" /><link rel="canonical" href="https://brainboxemb.gi
           
             
               SlotCenterToCenter2D cut in plate
+            
+          
+            
+          
             
           
             
@@ -816,6 +824,10 @@ Pinned requirements source" /><link rel="canonical" href="https://brainboxemb.gi
             
           
             
+          
+            
+          
+            
               extrude_cut
             
           
@@ -1126,6 +1138,8 @@ Pinned requirements source" /><link rel="canonical" href="https://brainboxemb.gi
             
           
             
+          
+            
               composite intersect
             
           
@@ -1157,6 +1171,8 @@ Pinned requirements source" /><link rel="canonical" href="https://brainboxemb.gi
           
             
               Cut 2D
+            
+          
             
           
             
@@ -1472,6 +1488,8 @@ Pinned requirements source" /><link rel="canonical" href="https://brainboxemb.gi
             
           
             
+          
+            
               Direct consumer Plate
             
           
@@ -1479,6 +1497,8 @@ Pinned requirements source" /><link rel="canonical" href="https://brainboxemb.gi
           
             
               Independent rounded contours
+            
+          
             
           
             
@@ -1824,6 +1844,12 @@ Pinned requirements source" /><link rel="canonical" href="https://brainboxemb.gi
             
           
             
+          
+            
+              Editable compensated dimensions
+            
+          
+            
               Dimensioned constant in native pattern count and spacing
             
           
@@ -2109,6 +2135,12 @@ Pinned requirements source" /><link rel="canonical" href="https://brainboxemb.gi
           
             
               Component material and appearance
+            
+          
+            
+              Component profile and explicit compensated width
+            
+          
             
           
             
@@ -2444,7 +2476,11 @@ Pinned requirements source" /><link rel="canonical" href="https://brainboxemb.gi
             
           
             
+          
+            
               Explicit oblique sketch frame
+            
+          
             
           
             
@@ -2882,6 +2918,10 @@ Pinned requirements source" /><link rel="canonical" href="https://brainboxemb.gi
             
           
             
+          
+            
+          
+            
               Nested named components
             
           
@@ -3076,11 +3116,15 @@ Pinned requirements source" /><link rel="canonical" href="https://brainboxemb.gi
             
           
             
+          
+            
               Size table
             
           
             
               Configured child definition
+            
+          
             
           
             
@@ -3328,6 +3372,10 @@ Pinned requirements source" /><link rel="canonical" href="https://brainboxemb.gi
         
       
         
+          
+            
+          
+            
           
             
           
@@ -3922,6 +3970,10 @@ Pinned requirements source" /><link rel="canonical" href="https://brainboxemb.gi
             
           
             
+          
+            
+          
+            
               Technical plate drawing
             
           
@@ -4021,6 +4073,8 @@ Pinned requirements source" /><link rel="canonical" href="https://brainboxemb.gi
   
     
   
+    
+  
   
     
     
@@ -4144,6 +4198,14 @@ Pinned requirements source" /><link rel="canonical" href="https://brainboxemb.gi
         
           
         
+      
+    
+      
+    
+      
+    
+      
+    
       
     
       
@@ -4434,8 +4496,8 @@ model = sketch.extrude(4, name=&#34;Prism&#34;)
     Native modelNative session traceSaved-edit trace
   
   Qualification context
-  step0125 · passed
-  Source revision: f7f2d739d4bb577f25cc567fbd00260f57a65513
+  step0126 · passed
+  Source revision: 3526f7fe28f67d9fa136fbcf1f82a02697f574f8
   
 
 
@@ -4651,6 +4713,8 @@ Explicit origin is an owner-local XYZ length tuple; rotation is a fixed XYZ degr
             
               
             
+              
+            
             
             
               
@@ -4671,6 +4735,16 @@ Explicit origin is an owner-local XYZ length tuple; rotation is a fixed XYZ degr
                 
               
                 
+              
+                
+              
+                
+              
+                
+              
+                
+              
+            
               
                 
               
@@ -5134,6 +5208,8 @@ Explicit origin is an owner-local XYZ length tuple; rotation is a fixed XYZ degr
     
       
     
+      
+    
     
       
         
@@ -5153,6 +5229,16 @@ Explicit origin is an owner-local XYZ length tuple; rotation is a fixed XYZ degr
         
       
         
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
       
         
       
@@ -5482,14 +5568,14 @@ Explicit origin is an owner-local XYZ length tuple; rotation is a fixed XYZ degr
 
 	<meta itemprop="name" content="Explicit oblique sketch frame">
 	<meta itemprop="description" content="Workspace index · Open normal example page
-Example Cone Mixed diameter and radius frustum Arbitrary direction Diagonal cylinder Negative direction Cylinder by radius Scaled vector Cylinder X Cylinder Y Cylinder Z Moved sphere Simple box Sphere Sphere by diameter TaperedBox example Torus OvalTube example RectTube example Tube example SlotArcCenter2D cut in plate SlotArcThreePoint2D cut in plate SlotCenterPoint2D cut in plate SlotCenterToCenter2D cut in plate Ellipse2D SlotOverall2D cut in plate Connected profile Connected profile profile_grid_exclude profile_grid_select RegularPolygon2D Individual native corner radii RoundedRectangle2D Plate sketch with radius and diameter circles Raised editable text Independent named copy Asymmetric chamfer Vertical edges extrude_cut extrude_intersection extrude_interval extrude_negative extrude_positive extrude_symmetric extrude_tube extrude_union extrude_xz Countersink on negative extrusion bottom Native planar face selection Face-attached through cut Hole rim Top face edges Vertical edges Copy, rotate and place a hole composition hole_counterbore hole_countersink hole_simple hole_threaded Circular frustum Named polygon Material and independent appearance Entire rectangle without a hole Only the circular disk Plate with a hole Turned cylinder Open tray composite intersect containing intersect curved intersect cut Cut 2D Face hole intersect Intersect 2D Stack two boxes moved cut nested cut Overlapping boxes round boss round through hole Chain three boxes unchanged cut Union 2D Direct consumer Plate Independent rounded contours Mirror an asymmetric body circular pattern Legacy named cut pattern linear pattern Closed contour pattern rectangular pattern Create an associative circular sketch pattern. Linear holes Mirror sketch curves with native symmetry constraints. Create an associative rectangular sketch pattern. Dimensioned constant in native pattern count and spacing Post-construction length Post-construction length Editable centered box Native mathematical dependencies Editable path width and corner radius Function-based editable plate Editable polygon width and corner radius Static assembly context Static assembly decorator Component context Component decorator Editable class-based plate Component material and appearance Three linked cubes with automatic and manual views Native Hinge Linked native Hinge Linked component copy Ordered occurrence placement Absolute box Absolute placement of a right-nested union Absolute sphere with explicit anchor align top Box with corner origin Horizontal cylinder resting on Z zero Explicit oblique sketch frame Move a box Move, cut, then move again Move a composite Boolean tool Move the result of a nested union Editable plate with movable hole Parametric bottom anchor (consumer regression) Rotate the same body using axis and angle Rotate an asymmetric body Plate sketch Nested assembly placement Attached cutter Side attachment Top attachment of an oriented cylinder Nested named components Centered on the top face on side on top Size table Configured child definition Optional native cut Editable sheet blank Contour flange Edge flange Native fold Hem Path flange Perforate Technical plate drawing Open Primary record Model and source Model Native preview unavailable for this source revision.
+Example Cone Mixed diameter and radius frustum Arbitrary direction Diagonal cylinder Negative direction Cylinder by radius Scaled vector Cylinder X Cylinder Y Cylinder Z Moved sphere Simple box Sphere Sphere by diameter TaperedBox example Torus OvalTube example RectTube example Tube example SlotArcCenter2D cut in plate SlotArcThreePoint2D cut in plate SlotCenterPoint2D cut in plate SlotCenterToCenter2D cut in plate Ellipse2D SlotOverall2D cut in plate Connected profile Connected profile profile_grid_exclude profile_grid_select RegularPolygon2D Individual native corner radii RoundedRectangle2D Plate sketch with radius and diameter circles Raised editable text Independent named copy Asymmetric chamfer Vertical edges extrude_cut extrude_intersection extrude_interval extrude_negative extrude_positive extrude_symmetric extrude_tube extrude_union extrude_xz Countersink on negative extrusion bottom Native planar face selection Face-attached through cut Hole rim Top face edges Vertical edges Copy, rotate and place a hole composition hole_counterbore hole_countersink hole_simple hole_threaded Circular frustum Named polygon Material and independent appearance Entire rectangle without a hole Only the circular disk Plate with a hole Turned cylinder Open tray composite intersect containing intersect curved intersect cut Cut 2D Face hole intersect Intersect 2D Stack two boxes moved cut nested cut Overlapping boxes round boss round through hole Chain three boxes unchanged cut Union 2D Direct consumer Plate Independent rounded contours Mirror an asymmetric body circular pattern Legacy named cut pattern linear pattern Closed contour pattern rectangular pattern Create an associative circular sketch pattern. Linear holes Mirror sketch curves with native symmetry constraints. Create an associative rectangular sketch pattern. Editable compensated dimensions Dimensioned constant in native pattern count and spacing Post-construction length Post-construction length Editable centered box Native mathematical dependencies Editable path width and corner radius Function-based editable plate Editable polygon width and corner radius Static assembly context Static assembly decorator Component context Component decorator Editable class-based plate Component material and appearance Component profile and explicit compensated width Three linked cubes with automatic and manual views Native Hinge Linked native Hinge Linked component copy Ordered occurrence placement Absolute box Absolute placement of a right-nested union Absolute sphere with explicit anchor align top Box with corner origin Horizontal cylinder resting on Z zero Explicit oblique sketch frame Move a box Move, cut, then move again Move a composite Boolean tool Move the result of a nested union Editable plate with movable hole Parametric bottom anchor (consumer regression) Rotate the same body using axis and angle Rotate an asymmetric body Plate sketch Nested assembly placement Attached cutter Side attachment Top attachment of an oriented cylinder Nested named components Centered on the top face on side on top Size table Configured child definition Optional native cut Editable sheet blank Contour flange Edge flange Native fold Hem Path flange Perforate Technical plate drawing Open Primary record Model and source Model Native preview unavailable for this source revision.
 Design information Separate authored model explanation is not available. See the linked API documentation and expected model setup.
 Model source examples/construction_plane/model.py
 from cbpf import Plane, Rectangle2D, Sketch with Sketch(&#34;Tilted&#34;, plane=Plane.XY, origin=(2, 3, 8), rotation=(0, 45, 0)) as sketch: Rectangle2D(12, 6) model = sketch.extrude(4, name=&#34;Prism&#34;) Model parameters Declared parameters from the expected model IR; not measured backend values.
 No named model parameters declared.
 Expected model setup (IR) { &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;direction&#34;: null, &#34;distance&#34;: 4, &#34;source&#34;: { &#34;entities&#34;: [ { &#34;length&#34;: 12, &#34;position&#34;: [ 0, 0 ], &#34;type&#34;: &#34;rectangle2d&#34;, &#34;width&#34;: 6 } ], &#34;name&#34;: &#34;Tilted&#34;, &#34;origin&#34;: [ 2, 3, 8 ], &#34;plane&#34;: &#34;XY&#34;, &#34;rotation&#34;: [ 0, 45, 0 ], &#34;type&#34;: &#34;sketch&#34; }, &#34;type&#34;: &#34;extrude&#34; }, &#34;name&#34;: &#34;Prism&#34;, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence No native geometry report is available in this projection.
-Published files Native model Native session trace Saved-edit trace Qualification context step0125 · passed
-Source revision: f7f2d739d4bb577f25cc567fbd00260f57a65513
+Published files Native model Native session trace Saved-edit trace Qualification context step0126 · passed
+Source revision: 3526f7fe28f67d9fa136fbcf1f82a02697f574f8
 Related record Overview API Reference Sketch Collect ordered 2D geometry on a plane, datum or native face.
 Sketch(name=&#39;Sketch&#39;, plane=Plane.XY, *, offset=0, origin=None, rotation=None)
 Collect ordered 2D geometry on a named plane. Sketch coordinates are local to the selected plane. A cardinal Shape datum supplies a construction frame; Shape.face(Faces.TOP) supplies an actual native support. Face sketch coordinates use the native attachment frame. No implicit modification or Boolean. For finite standard-plane extrusions, the normal-axis cap datums retain the authored scalar extent: XY top/bottom, XZ front/back, YZ right/left. A historical cap remains owned by the original extrusion when a later finite join or cut modifies the exact same material history. It does not select a current outer face. Single unpatterned rectangle, rounded rectangle and circle extrusions also retain exact side extrema. Literal rigid rotation carries the authored cardinal frame with the body. For extrusion-derived unions of supported operands with matching support normals, the current datum uses the exact symbolic outer support of both operands. Arbitrary contour sides, symbolic angular bases and general cut extrema remain unsupported. Entities can be changed only inside their active owner; the sketch freezes on exit. No solid is produced. Standard-plane offset follows the right-handed normal (XZ normal is -Y). Explicit origin is an owner-local XYZ length tuple; rotation is a fixed XYZ degree tuple applied X then Y then Z about that origin. Both require a standard plane and zero offset. Explicit frames are supported for sketch and finite extrusion; revolve, loft and path patterns are deferred. Parameters name · str User-facing name. plane · Plane | Reference | Face Named plane, datum or native face reference. offset · Scalar (mm) Signed standard-plane normal displacement. origin · tuple[Scalar, Scalar, Scalar] | None (mm) Explicit owner-local XYZ coordinates. rotation · tuple[float, float, float] | None (deg) Fixed owner-axis XYZ rotation. Full API Reference
@@ -5508,18 +5594,18 @@ Linked requirements These are parent requirements of linked specifications; this
 REQ-013 — Parametric modeling First proof: Later
 Acceptance criterion Change a parameter and verify dependent geometry.
 Pinned requirements source">
-	<meta itemprop="wordCount" content="1165">
+	<meta itemprop="wordCount" content="1174">
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="Explicit oblique sketch frame">
 	<meta name="twitter:description" content="Workspace index · Open normal example page
-Example Cone Mixed diameter and radius frustum Arbitrary direction Diagonal cylinder Negative direction Cylinder by radius Scaled vector Cylinder X Cylinder Y Cylinder Z Moved sphere Simple box Sphere Sphere by diameter TaperedBox example Torus OvalTube example RectTube example Tube example SlotArcCenter2D cut in plate SlotArcThreePoint2D cut in plate SlotCenterPoint2D cut in plate SlotCenterToCenter2D cut in plate Ellipse2D SlotOverall2D cut in plate Connected profile Connected profile profile_grid_exclude profile_grid_select RegularPolygon2D Individual native corner radii RoundedRectangle2D Plate sketch with radius and diameter circles Raised editable text Independent named copy Asymmetric chamfer Vertical edges extrude_cut extrude_intersection extrude_interval extrude_negative extrude_positive extrude_symmetric extrude_tube extrude_union extrude_xz Countersink on negative extrusion bottom Native planar face selection Face-attached through cut Hole rim Top face edges Vertical edges Copy, rotate and place a hole composition hole_counterbore hole_countersink hole_simple hole_threaded Circular frustum Named polygon Material and independent appearance Entire rectangle without a hole Only the circular disk Plate with a hole Turned cylinder Open tray composite intersect containing intersect curved intersect cut Cut 2D Face hole intersect Intersect 2D Stack two boxes moved cut nested cut Overlapping boxes round boss round through hole Chain three boxes unchanged cut Union 2D Direct consumer Plate Independent rounded contours Mirror an asymmetric body circular pattern Legacy named cut pattern linear pattern Closed contour pattern rectangular pattern Create an associative circular sketch pattern. Linear holes Mirror sketch curves with native symmetry constraints. Create an associative rectangular sketch pattern. Dimensioned constant in native pattern count and spacing Post-construction length Post-construction length Editable centered box Native mathematical dependencies Editable path width and corner radius Function-based editable plate Editable polygon width and corner radius Static assembly context Static assembly decorator Component context Component decorator Editable class-based plate Component material and appearance Three linked cubes with automatic and manual views Native Hinge Linked native Hinge Linked component copy Ordered occurrence placement Absolute box Absolute placement of a right-nested union Absolute sphere with explicit anchor align top Box with corner origin Horizontal cylinder resting on Z zero Explicit oblique sketch frame Move a box Move, cut, then move again Move a composite Boolean tool Move the result of a nested union Editable plate with movable hole Parametric bottom anchor (consumer regression) Rotate the same body using axis and angle Rotate an asymmetric body Plate sketch Nested assembly placement Attached cutter Side attachment Top attachment of an oriented cylinder Nested named components Centered on the top face on side on top Size table Configured child definition Optional native cut Editable sheet blank Contour flange Edge flange Native fold Hem Path flange Perforate Technical plate drawing Open Primary record Model and source Model Native preview unavailable for this source revision.
+Example Cone Mixed diameter and radius frustum Arbitrary direction Diagonal cylinder Negative direction Cylinder by radius Scaled vector Cylinder X Cylinder Y Cylinder Z Moved sphere Simple box Sphere Sphere by diameter TaperedBox example Torus OvalTube example RectTube example Tube example SlotArcCenter2D cut in plate SlotArcThreePoint2D cut in plate SlotCenterPoint2D cut in plate SlotCenterToCenter2D cut in plate Ellipse2D SlotOverall2D cut in plate Connected profile Connected profile profile_grid_exclude profile_grid_select RegularPolygon2D Individual native corner radii RoundedRectangle2D Plate sketch with radius and diameter circles Raised editable text Independent named copy Asymmetric chamfer Vertical edges extrude_cut extrude_intersection extrude_interval extrude_negative extrude_positive extrude_symmetric extrude_tube extrude_union extrude_xz Countersink on negative extrusion bottom Native planar face selection Face-attached through cut Hole rim Top face edges Vertical edges Copy, rotate and place a hole composition hole_counterbore hole_countersink hole_simple hole_threaded Circular frustum Named polygon Material and independent appearance Entire rectangle without a hole Only the circular disk Plate with a hole Turned cylinder Open tray composite intersect containing intersect curved intersect cut Cut 2D Face hole intersect Intersect 2D Stack two boxes moved cut nested cut Overlapping boxes round boss round through hole Chain three boxes unchanged cut Union 2D Direct consumer Plate Independent rounded contours Mirror an asymmetric body circular pattern Legacy named cut pattern linear pattern Closed contour pattern rectangular pattern Create an associative circular sketch pattern. Linear holes Mirror sketch curves with native symmetry constraints. Create an associative rectangular sketch pattern. Editable compensated dimensions Dimensioned constant in native pattern count and spacing Post-construction length Post-construction length Editable centered box Native mathematical dependencies Editable path width and corner radius Function-based editable plate Editable polygon width and corner radius Static assembly context Static assembly decorator Component context Component decorator Editable class-based plate Component material and appearance Component profile and explicit compensated width Three linked cubes with automatic and manual views Native Hinge Linked native Hinge Linked component copy Ordered occurrence placement Absolute box Absolute placement of a right-nested union Absolute sphere with explicit anchor align top Box with corner origin Horizontal cylinder resting on Z zero Explicit oblique sketch frame Move a box Move, cut, then move again Move a composite Boolean tool Move the result of a nested union Editable plate with movable hole Parametric bottom anchor (consumer regression) Rotate the same body using axis and angle Rotate an asymmetric body Plate sketch Nested assembly placement Attached cutter Side attachment Top attachment of an oriented cylinder Nested named components Centered on the top face on side on top Size table Configured child definition Optional native cut Editable sheet blank Contour flange Edge flange Native fold Hem Path flange Perforate Technical plate drawing Open Primary record Model and source Model Native preview unavailable for this source revision.
 Design information Separate authored model explanation is not available. See the linked API documentation and expected model setup.
 Model source examples/construction_plane/model.py
 from cbpf import Plane, Rectangle2D, Sketch with Sketch(&#34;Tilted&#34;, plane=Plane.XY, origin=(2, 3, 8), rotation=(0, 45, 0)) as sketch: Rectangle2D(12, 6) model = sketch.extrude(4, name=&#34;Prism&#34;) Model parameters Declared parameters from the expected model IR; not measured backend values.
 No named model parameters declared.
 Expected model setup (IR) { &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;direction&#34;: null, &#34;distance&#34;: 4, &#34;source&#34;: { &#34;entities&#34;: [ { &#34;length&#34;: 12, &#34;position&#34;: [ 0, 0 ], &#34;type&#34;: &#34;rectangle2d&#34;, &#34;width&#34;: 6 } ], &#34;name&#34;: &#34;Tilted&#34;, &#34;origin&#34;: [ 2, 3, 8 ], &#34;plane&#34;: &#34;XY&#34;, &#34;rotation&#34;: [ 0, 45, 0 ], &#34;type&#34;: &#34;sketch&#34; }, &#34;type&#34;: &#34;extrude&#34; }, &#34;name&#34;: &#34;Prism&#34;, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence No native geometry report is available in this projection.
-Published files Native model Native session trace Saved-edit trace Qualification context step0125 · passed
-Source revision: f7f2d739d4bb577f25cc567fbd00260f57a65513
+Published files Native model Native session trace Saved-edit trace Qualification context step0126 · passed
+Source revision: 3526f7fe28f67d9fa136fbcf1f82a02697f574f8
 Related record Overview API Reference Sketch Collect ordered 2D geometry on a plane, datum or native face.
 Sketch(name=&#39;Sketch&#39;, plane=Plane.XY, *, offset=0, origin=None, rotation=None)
 Collect ordered 2D geometry on a named plane. Sketch coordinates are local to the selected plane. A cardinal Shape datum supplies a construction frame; Shape.face(Faces.TOP) supplies an actual native support. Face sketch coordinates use the native attachment frame. No implicit modification or Boolean. For finite standard-plane extrusions, the normal-axis cap datums retain the authored scalar extent: XY top/bottom, XZ front/back, YZ right/left. A historical cap remains owned by the original extrusion when a later finite join or cut modifies the exact same material history. It does not select a current outer face. Single unpatterned rectangle, rounded rectangle and circle extrusions also retain exact side extrema. Literal rigid rotation carries the authored cardinal frame with the body. For extrusion-derived unions of supported operands with matching support normals, the current datum uses the exact symbolic outer support of both operands. Arbitrary contour sides, symbolic angular bases and general cut extrema remain unsupported. Entities can be changed only inside their active owner; the sketch freezes on exit. No solid is produced. Standard-plane offset follows the right-handed normal (XZ normal is -Y). Explicit origin is an owner-local XYZ length tuple; rotation is a fixed XYZ degree tuple applied X then Y then Z about that origin. Both require a standard plane and zero offset. Explicit frames are supported for sketch and finite extrusion; revolve, loft and path patterns are deferred. Parameters name · str User-facing name. plane · Plane | Reference | Face Named plane, datum or native face reference. offset · Scalar (mm) Signed standard-plane normal displacement. origin · tuple[Scalar, Scalar, Scalar] | None (mm) Explicit owner-local XYZ coordinates. rotation · tuple[float, float, float] | None (deg) Fixed owner-axis XYZ rotation. Full API Reference
@@ -6103,6 +6189,8 @@ Pinned requirements source">
             
           
             
+          
+            
               <option value="cone">Cone</option>
             
           
@@ -6158,6 +6246,8 @@ Pinned requirements source">
           
             
               <option value="cylinder-z">Cylinder Z</option>
+            
+          
             
           
             
@@ -6432,6 +6522,10 @@ Pinned requirements source">
           
             
               <option value="center-to-center-slot">SlotCenterToCenter2D cut in plate</option>
+            
+          
+            
+          
             
           
             
@@ -6821,6 +6915,10 @@ Pinned requirements source">
             
           
             
+          
+            
+          
+            
               <option value="extrude-cut">extrude_cut</option>
             
           
@@ -7131,6 +7229,8 @@ Pinned requirements source">
             
           
             
+          
+            
               <option value="composite-intersect">composite intersect</option>
             
           
@@ -7162,6 +7262,8 @@ Pinned requirements source">
           
             
               <option value="cut2d">Cut 2D</option>
+            
+          
             
           
             
@@ -7477,6 +7579,8 @@ Pinned requirements source">
             
           
             
+          
+            
               <option value="consumer-plate">Direct consumer Plate</option>
             
           
@@ -7484,6 +7588,8 @@ Pinned requirements source">
           
             
               <option value="contour-copy-mirror">Independent rounded contours</option>
+            
+          
             
           
             
@@ -7829,6 +7935,12 @@ Pinned requirements source">
             
           
             
+          
+            
+              <option value="dimensional-compensation">Editable compensated dimensions</option>
+            
+          
+            
               <option value="dimensioned-constants">Dimensioned constant in native pattern count and spacing</option>
             
           
@@ -8114,6 +8226,12 @@ Pinned requirements source">
           
             
               <option value="component-presentation">Component material and appearance</option>
+            
+          
+            
+              <option value="component-properties">Component profile and explicit compensated width</option>
+            
+          
             
           
             
@@ -8449,7 +8567,11 @@ Pinned requirements source">
             
           
             
+          
+            
               <option value="construction-plane" selected>Explicit oblique sketch frame</option>
+            
+          
             
           
             
@@ -8887,6 +9009,10 @@ Pinned requirements source">
             
           
             
+          
+            
+          
+            
               <option value="nested-components">Nested named components</option>
             
           
@@ -9081,11 +9207,15 @@ Pinned requirements source">
             
           
             
+          
+            
               <option value="configured-body">Size table</option>
             
           
             
               <option value="configured-component">Configured child definition</option>
+            
+          
             
           
             
@@ -9333,6 +9463,10 @@ Pinned requirements source">
         </optgroup>
       
         <optgroup label="Sheet metal">
+          
+            
+          
+            
           
             
           
@@ -9927,6 +10061,10 @@ Pinned requirements source">
             
           
             
+          
+            
+          
+            
               <option value="technical-drawing">Technical plate drawing</option>
             
           
@@ -10026,6 +10164,8 @@ Pinned requirements source">
   
     
   
+    
+  
   
     
     
@@ -10149,6 +10289,14 @@ Pinned requirements source">
         
           
         
+      
+    
+      
+    
+      
+    
+      
+    
       
     
       
@@ -10368,7 +10516,7 @@ Pinned requirements source">
     
   
   <h2>Model source</h2>
-  <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f7f2d739d4bb577f25cc567fbd00260f57a65513/examples/construction_plane/model.py"><code>examples/construction_plane/model.py</code></a></p>
+  <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3526f7fe28f67d9fa136fbcf1f82a02697f574f8/examples/construction_plane/model.py"><code>examples/construction_plane/model.py</code></a></p>
   <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">cbpf</span> <span class="kn">import</span> <span class="n">Plane</span><span class="p">,</span> <span class="n">Rectangle2D</span><span class="p">,</span> <span class="n">Sketch</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="k">with</span> <span class="n">Sketch</span><span class="p">(</span><span class="s2">&#34;Tilted&#34;</span><span class="p">,</span> <span class="n">plane</span><span class="o">=</span><span class="n">Plane</span><span class="o">.</span><span class="n">XY</span><span class="p">,</span> <span class="n">origin</span><span class="o">=</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">8</span><span class="p">),</span> <span class="n">rotation</span><span class="o">=</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">45</span><span class="p">,</span> <span class="mi">0</span><span class="p">))</span> <span class="k">as</span> <span class="n">sketch</span><span class="p">:</span>
@@ -10436,11 +10584,11 @@ Pinned requirements source">
   
   <h2>Published files</h2>
   
-    <ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f4cbc0e19746f2cd136134623754dc8e8b17be8a/current/step0125/examples/construction_plane/model.sc">Native model</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f4cbc0e19746f2cd136134623754dc8e8b17be8a/current/step0125/examples/construction_plane/session.json">Native session trace</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f4cbc0e19746f2cd136134623754dc8e8b17be8a/current/step0125/examples/construction_plane/reopen-session.json">Saved-edit trace</a></li></ul>
+    <ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d269e46263b1b5eca0660903481276484eca018a/step0126/examples/construction_plane/model.sc">Native model</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d269e46263b1b5eca0660903481276484eca018a/step0126/examples/construction_plane/session.json">Native session trace</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d269e46263b1b5eca0660903481276484eca018a/step0126/examples/construction_plane/reopen-session.json">Saved-edit trace</a></li></ul>
   
   <h2>Qualification context</h2>
-  <p>step0125 · passed</p>
-  <p>Source revision: <code>f7f2d739d4bb577f25cc567fbd00260f57a65513</code></p>
+  <p>step0126 · passed</p>
+  <p>Source revision: <code>3526f7fe28f67d9fa136fbcf1f82a02697f574f8</code></p>
   
 </section>
 </div>
@@ -10656,6 +10804,8 @@ Explicit origin is an owner-local XYZ length tuple; rotation is a fixed XYZ degr
             
               
             
+              
+            
             
             
               
@@ -10676,6 +10826,16 @@ Explicit origin is an owner-local XYZ length tuple; rotation is a fixed XYZ degr
                 
               
                 
+              
+                
+              
+                
+              
+                
+              
+                
+              
+            
               
                 
               
@@ -10969,15 +11129,15 @@ Explicit origin is an owner-local XYZ length tuple; rotation is a fixed XYZ degr
             
             <p>Direct verification targets: SPEC-FRAME-EXTRUSION, BKS-SC-FRAME-EXTRUSION</p>
             
-              <p>Parent requirements (refines): <a href="#example-req-013" data-forge-record-link>REQ-013</a> . These are traceability links, not claims of complete requirement satisfaction. <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f7f2d739d4bb577f25cc567fbd00260f57a65513/docs/dhf/requirements/README.md">Read the pinned requirement definitions</a>.</p>
+              <p>Parent requirements (refines): <a href="#example-req-013" data-forge-record-link>REQ-013</a> . These are traceability links, not claims of complete requirement satisfaction. <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3526f7fe28f67d9fa136fbcf1f82a02697f574f8/docs/dhf/requirements/README.md">Read the pinned requirement definitions</a>.</p>
             
             <h3>Observed cases for this example</h3>
             
               
-                <p><code>TEST-SC-FRAME-SAVED-EDIT</code> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f7f2d739d4bb577f25cc567fbd00260f57a65513/tests/integration/backend/solidcraft/test_construction_plane_native.py#L19">Test source</a></p>
-                <code>tests/integration/backend/solidcraft/test_construction_plane_native.py::test_native_rotated_positioned_sketch</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f4cbc0e19746f2cd136134623754dc8e8b17be8a/current/step0125/native-workers/worker-4/tests/backend.xml">Report</a>
+                <p><code>TEST-SC-FRAME-SAVED-EDIT</code> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3526f7fe28f67d9fa136fbcf1f82a02697f574f8/tests/integration/backend/solidcraft/test_construction_plane_native.py#L19">Test source</a></p>
+                <code>tests/integration/backend/solidcraft/test_construction_plane_native.py::test_native_rotated_positioned_sketch</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d269e46263b1b5eca0660903481276484eca018a/step0126/native-workers/worker-1/tests/backend.xml">Report</a>
 
- · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f4cbc0e19746f2cd136134623754dc8e8b17be8a/current/step0125/examples/construction_plane/reopen-session.json">Wire trace</a> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f4cbc0e19746f2cd136134623754dc8e8b17be8a/current/step0125/examples/construction_plane/session.json">Wire trace</a>
+ · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d269e46263b1b5eca0660903481276484eca018a/step0126/examples/construction_plane/reopen-session.json">Wire trace</a> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d269e46263b1b5eca0660903481276484eca018a/step0126/examples/construction_plane/session.json">Wire trace</a>
 
 
               
@@ -11139,6 +11299,8 @@ Explicit origin is an owner-local XYZ length tuple; rotation is a fixed XYZ degr
     
       
     
+      
+    
     
       
         
@@ -11158,6 +11320,16 @@ Explicit origin is an owner-local XYZ length tuple; rotation is a fixed XYZ degr
         
       
         
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
       
         
       
@@ -11465,7 +11637,7 @@ Explicit origin is an owner-local XYZ length tuple; rotation is a fixed XYZ degr
           <h3>Acceptance criterion</h3>
           <p>Change a parameter and verify dependent geometry.</p>
         
-        <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f7f2d739d4bb577f25cc567fbd00260f57a65513/docs/dhf/requirements/README.md">Pinned requirements source</a></p>
+        <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3526f7fe28f67d9fa136fbcf1f82a02697f574f8/docs/dhf/requirements/README.md">Pinned requirements source</a></p>
       </details>
     
   
@@ -11592,7 +11764,7 @@ Explicit origin is an owner-local XYZ length tuple; rotation is a fixed XYZ degr
     </div>
   </dialog>
     <script defer src="/lib.py.cad.cbpf/dev/js/main.min.6f37622a40baf1aea45e427d480317d57c6dffc9eba99e6fe42c4fb361e8c894.js" integrity="sha256-bzdiKkC68a6kXkJ9SAMX1Xxt/8nrqZ5v5CxPs2HoyJQ="></script>
-<script defer src="/lib.py.cad.cbpf/dev/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/dev/en.search.min.5d3ad5fb96e7d3d1f8a1bd0e6240247ffe66a7cca16aca026fe0408cd9446e39.js" integrity="sha256-XTrV&#43;5bn09H4ob0OYkAkf/5mp8yhasoCb&#43;BAjNlEbjk="></script>
+<script defer src="/lib.py.cad.cbpf/dev/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/dev/en.search.min.5fd7c4c0d0c93f95a01c1e9da58c867a85240f950e6ff3f917e7b02bb6b6bc8a.js" integrity="sha256-X9fEwNDJP5WgHB6dpYyGeoUkD5UOb/P5F&#43;ewK7a2vIo="></script>
     <script defer src="/lib.py.cad.cbpf/dev/en.search-dialog.min.fda123910557b5b3a328696105af51f85abc3cfc6784387c49b11b5b857b256f.js" integrity="sha256-/aEjkQVXtbOjKGlhBa9R&#43;Fq8PPxnhDh8SbEbW4V7JW8="></script>
   </body>
 </html>

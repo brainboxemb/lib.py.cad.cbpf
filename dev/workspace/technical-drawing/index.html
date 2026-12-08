@@ -10,14 +10,14 @@
 <link fetchpriority="low" href="/lib.py.cad.cbpf/dev/site.webmanifest" rel="manifest" />
 <title>Technical plate drawing – CBPF</title>
   <meta name="description" content="Workspace index · Open normal example page
-Example Cone Mixed diameter and radius frustum Arbitrary direction Diagonal cylinder Negative direction Cylinder by radius Scaled vector Cylinder X Cylinder Y Cylinder Z Moved sphere Simple box Sphere Sphere by diameter TaperedBox example Torus OvalTube example RectTube example Tube example SlotArcCenter2D cut in plate SlotArcThreePoint2D cut in plate SlotCenterPoint2D cut in plate SlotCenterToCenter2D cut in plate Ellipse2D SlotOverall2D cut in plate Connected profile Connected profile profile_grid_exclude profile_grid_select RegularPolygon2D Individual native corner radii RoundedRectangle2D Plate sketch with radius and diameter circles Raised editable text Independent named copy Asymmetric chamfer Vertical edges extrude_cut extrude_intersection extrude_interval extrude_negative extrude_positive extrude_symmetric extrude_tube extrude_union extrude_xz Countersink on negative extrusion bottom Native planar face selection Face-attached through cut Hole rim Top face edges Vertical edges Copy, rotate and place a hole composition hole_counterbore hole_countersink hole_simple hole_threaded Circular frustum Named polygon Material and independent appearance Entire rectangle without a hole Only the circular disk Plate with a hole Turned cylinder Open tray composite intersect containing intersect curved intersect cut Cut 2D Face hole intersect Intersect 2D Stack two boxes moved cut nested cut Overlapping boxes round boss round through hole Chain three boxes unchanged cut Union 2D Direct consumer Plate Independent rounded contours Mirror an asymmetric body circular pattern Legacy named cut pattern linear pattern Closed contour pattern rectangular pattern Create an associative circular sketch pattern. Linear holes Mirror sketch curves with native symmetry constraints. Create an associative rectangular sketch pattern. Dimensioned constant in native pattern count and spacing Post-construction length Post-construction length Editable centered box Native mathematical dependencies Editable path width and corner radius Function-based editable plate Editable polygon width and corner radius Static assembly context Static assembly decorator Component context Component decorator Editable class-based plate Component material and appearance Three linked cubes with automatic and manual views Native Hinge Linked native Hinge Linked component copy Ordered occurrence placement Absolute box Absolute placement of a right-nested union Absolute sphere with explicit anchor align top Box with corner origin Horizontal cylinder resting on Z zero Explicit oblique sketch frame Move a box Move, cut, then move again Move a composite Boolean tool Move the result of a nested union Editable plate with movable hole Parametric bottom anchor (consumer regression) Rotate the same body using axis and angle Rotate an asymmetric body Plate sketch Nested assembly placement Attached cutter Side attachment Top attachment of an oriented cylinder Nested named components Centered on the top face on side on top Size table Configured child definition Optional native cut Editable sheet blank Contour flange Edge flange Native fold Hem Path flange Perforate Technical plate drawing Open Primary record Model and source Model Native preview unavailable for this source revision.
+Example Cone Mixed diameter and radius frustum Arbitrary direction Diagonal cylinder Negative direction Cylinder by radius Scaled vector Cylinder X Cylinder Y Cylinder Z Moved sphere Simple box Sphere Sphere by diameter TaperedBox example Torus OvalTube example RectTube example Tube example SlotArcCenter2D cut in plate SlotArcThreePoint2D cut in plate SlotCenterPoint2D cut in plate SlotCenterToCenter2D cut in plate Ellipse2D SlotOverall2D cut in plate Connected profile Connected profile profile_grid_exclude profile_grid_select RegularPolygon2D Individual native corner radii RoundedRectangle2D Plate sketch with radius and diameter circles Raised editable text Independent named copy Asymmetric chamfer Vertical edges extrude_cut extrude_intersection extrude_interval extrude_negative extrude_positive extrude_symmetric extrude_tube extrude_union extrude_xz Countersink on negative extrusion bottom Native planar face selection Face-attached through cut Hole rim Top face edges Vertical edges Copy, rotate and place a hole composition hole_counterbore hole_countersink hole_simple hole_threaded Circular frustum Named polygon Material and independent appearance Entire rectangle without a hole Only the circular disk Plate with a hole Turned cylinder Open tray composite intersect containing intersect curved intersect cut Cut 2D Face hole intersect Intersect 2D Stack two boxes moved cut nested cut Overlapping boxes round boss round through hole Chain three boxes unchanged cut Union 2D Direct consumer Plate Independent rounded contours Mirror an asymmetric body circular pattern Legacy named cut pattern linear pattern Closed contour pattern rectangular pattern Create an associative circular sketch pattern. Linear holes Mirror sketch curves with native symmetry constraints. Create an associative rectangular sketch pattern. Editable compensated dimensions Dimensioned constant in native pattern count and spacing Post-construction length Post-construction length Editable centered box Native mathematical dependencies Editable path width and corner radius Function-based editable plate Editable polygon width and corner radius Static assembly context Static assembly decorator Component context Component decorator Editable class-based plate Component material and appearance Component profile and explicit compensated width Three linked cubes with automatic and manual views Native Hinge Linked native Hinge Linked component copy Ordered occurrence placement Absolute box Absolute placement of a right-nested union Absolute sphere with explicit anchor align top Box with corner origin Horizontal cylinder resting on Z zero Explicit oblique sketch frame Move a box Move, cut, then move again Move a composite Boolean tool Move the result of a nested union Editable plate with movable hole Parametric bottom anchor (consumer regression) Rotate the same body using axis and angle Rotate an asymmetric body Plate sketch Nested assembly placement Attached cutter Side attachment Top attachment of an oriented cylinder Nested named components Centered on the top face on side on top Size table Configured child definition Optional native cut Editable sheet blank Contour flange Edge flange Native fold Hem Path flange Perforate Technical plate drawing Open Primary record Model and source Model Native preview unavailable for this source revision.
 Technical drawing exports SamplePlate — published drawing · PDF · JSON Design information Separate authored model explanation is not available. See the linked API documentation and expected model setup.
 Model source examples/technical_drawing/model.py
 from cbpf import ( Box, Component, DrawingDimension, DrawingNote, DrawingRevision, DrawingView, Parameter, num, ) width_mm = Parameter(&#34;width_mm&#34;, 80) with Component(&#34;SamplePlate&#34;) as model: Box(width_mm, 50, 8, name=&#34;Plate&#34;) model.with_drawing( name=&#34;SamplePlate&#34;, scale=&#34;1:1&#34;, views={ &#34;front&#34;: DrawingView(at=(65, 110)), &#34;top&#34;: DrawingView(at=(65, 165)), &#34;right&#34;: DrawingView(at=(140, 110)), &#34;iso&#34;: DrawingView(at=(220, 150), visual_style=&#34;shaded&#34;), }, notes=(DrawingNote(&#34;All dimensions in mm&#34;, (20, 25)),), revision=DrawingRevision(revision=&#34;A&#34;, hidden=True), dimensions=( DrawingDimension.faces( &#34;front&#34;, (-num(width_mm) / 2, 0, 0), (num(width_mm) / 2, 0, 0), direction=&#34;horizontal&#34;, ), ), ) Model parameters Declared parameters from the expected model IR; not measured backend values.
 Name Declared expression Unit width_mm 80 mm Expected model setup (IR) { &#34;drawings&#34;: [ { &#34;dimensions&#34;: [ { &#34;a&#34;: [ -40, 0, 0 ], &#34;b&#34;: [ 40, 0, 0 ], &#34;decimals&#34;: 2, &#34;diameter&#34;: null, &#34;direction&#34;: &#34;horizontal&#34;, &#34;edge&#34;: null, &#34;kind&#34;: &#34;faces&#34;, &#34;line_through_mm&#34;: null, &#34;offset_mm&#34;: 10, &#34;override_text&#34;: null, &#34;view&#34;: &#34;front&#34; } ], &#34;gap_mm&#34;: 20, &#34;name&#34;: &#34;SamplePlate&#34;, &#34;notes&#34;: [ { &#34;align&#34;: &#34;left&#34;, &#34;at&#34;: [ 20, 25 ], &#34;cap_mm&#34;: 3.5, &#34;content&#34;: &#34;All dimensions in mm&#34; } ], &#34;properties&#34;: {}, &#34;revision&#34;: { &#34;checker&#34;: null, &#34;date&#34;: null, &#34;description&#34;: null, &#34;designer&#34;: null, &#34;hidden&#34;: true, &#34;revision&#34;: &#34;A&#34; }, &#34;scale&#34;: &#34;1:1&#34;, &#34;sheet_name&#34;: &#34;Sheet 1&#34;, &#34;target&#34;: 0, &#34;template&#34;: &#34;iso-a4-part&#34;, &#34;title_block&#34;: {}, &#34;title_block_style&#34;: null, &#34;views&#34;: { &#34;front&#34;: { &#34;at&#34;: [ 65, 110 ], &#34;scale&#34;: null, &#34;visual_style&#34;: null }, &#34;iso&#34;: { &#34;at&#34;: [ 220, 150 ], &#34;scale&#34;: null, &#34;visual_style&#34;: &#34;shaded&#34; }, &#34;right&#34;: { &#34;at&#34;: [ 140, 110 ], &#34;scale&#34;: null, &#34;visual_style&#34;: null }, &#34;top&#34;: { &#34;at&#34;: [ 65, 165 ], &#34;scale&#34;: null, &#34;visual_style&#34;: null } } } ], &#34;objects&#34;: [ { &#34;name&#34;: &#34;SamplePlate&#34;, &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;height&#34;: 8, &#34;length&#34;: { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 80 }, &#34;name&#34;: &#34;width_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; }, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: 50 }, &#34;name&#34;: &#34;Plate&#34;, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;type&#34;: &#34;component&#34; } ], &#34;parameters&#34;: [ { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 80 }, &#34;name&#34;: &#34;width_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 Body Closed Volume (mm³) Bounds (mm) Plate true 31999.999999999996 Min: [-40,-25,-4]
-Max: [40,25,4] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 40, 25, 4 ], &#34;minimum&#34;: [ -40, -25, -4 ], &#34;name&#34;: &#34;Plate&#34;, &#34;volume_mm3&#34;: 31999.999999999996 } ], &#34;execution_id&#34;: &#34;331f743d-77c1-4df2-8593-71e8115608e8&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Saved-edit trace Qualification context step0125 · passed
-Source revision: f7f2d739d4bb577f25cc567fbd00260f57a65513
+Max: [40,25,4] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 40, 25, 4 ], &#34;minimum&#34;: [ -40, -25, -4 ], &#34;name&#34;: &#34;Plate&#34;, &#34;volume_mm3&#34;: 31999.999999999996 } ], &#34;execution_id&#34;: &#34;12a881c1-9d78-4013-adfd-35b97a388ecd&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Saved-edit trace Qualification context step0126 · passed
+Source revision: 3526f7fe28f67d9fa136fbcf1f82a02697f574f8
 Related record Overview API Reference DrawingDimension Describe a dimension on a drawing without changing the model.
 DrawingDimension(view, kind, a=None, b=None, edge=None, direction=&#39;aligned&#39;, diameter=None, offset_mm=10, override_text=None, decimals=2, line_through_mm=None)
 Construct an immutable drawing dimension presentation value.
@@ -126,6 +126,8 @@ Full specification" /><link rel="canonical" href="https://brainboxemb.github.io/
             
           
             
+          
+            
               Cone
             
           
@@ -181,6 +183,8 @@ Full specification" /><link rel="canonical" href="https://brainboxemb.github.io/
           
             
               Cylinder Z
+            
+          
             
           
             
@@ -455,6 +459,10 @@ Full specification" /><link rel="canonical" href="https://brainboxemb.github.io/
           
             
               SlotCenterToCenter2D cut in plate
+            
+          
+            
+          
             
           
             
@@ -844,6 +852,10 @@ Full specification" /><link rel="canonical" href="https://brainboxemb.github.io/
             
           
             
+          
+            
+          
+            
               extrude_cut
             
           
@@ -1154,6 +1166,8 @@ Full specification" /><link rel="canonical" href="https://brainboxemb.github.io/
             
           
             
+          
+            
               composite intersect
             
           
@@ -1185,6 +1199,8 @@ Full specification" /><link rel="canonical" href="https://brainboxemb.github.io/
           
             
               Cut 2D
+            
+          
             
           
             
@@ -1500,6 +1516,8 @@ Full specification" /><link rel="canonical" href="https://brainboxemb.github.io/
             
           
             
+          
+            
               Direct consumer Plate
             
           
@@ -1507,6 +1525,8 @@ Full specification" /><link rel="canonical" href="https://brainboxemb.github.io/
           
             
               Independent rounded contours
+            
+          
             
           
             
@@ -1852,6 +1872,12 @@ Full specification" /><link rel="canonical" href="https://brainboxemb.github.io/
             
           
             
+          
+            
+              Editable compensated dimensions
+            
+          
+            
               Dimensioned constant in native pattern count and spacing
             
           
@@ -2137,6 +2163,12 @@ Full specification" /><link rel="canonical" href="https://brainboxemb.github.io/
           
             
               Component material and appearance
+            
+          
+            
+              Component profile and explicit compensated width
+            
+          
             
           
             
@@ -2472,7 +2504,11 @@ Full specification" /><link rel="canonical" href="https://brainboxemb.github.io/
             
           
             
+          
+            
               Explicit oblique sketch frame
+            
+          
             
           
             
@@ -2910,6 +2946,10 @@ Full specification" /><link rel="canonical" href="https://brainboxemb.github.io/
             
           
             
+          
+            
+          
+            
               Nested named components
             
           
@@ -3104,11 +3144,15 @@ Full specification" /><link rel="canonical" href="https://brainboxemb.github.io/
             
           
             
+          
+            
               Size table
             
           
             
               Configured child definition
+            
+          
             
           
             
@@ -3356,6 +3400,10 @@ Full specification" /><link rel="canonical" href="https://brainboxemb.github.io/
         
       
         
+          
+            
+          
+            
           
             
           
@@ -3950,6 +3998,10 @@ Full specification" /><link rel="canonical" href="https://brainboxemb.github.io/
             
           
             
+          
+            
+          
+            
               Technical plate drawing
             
           
@@ -4057,6 +4109,8 @@ Full specification" /><link rel="canonical" href="https://brainboxemb.github.io/
   
     
   
+    
+  
   
     
     
@@ -4219,10 +4273,6 @@ Full specification" /><link rel="canonical" href="https://brainboxemb.github.io/
       
     
       
-        
-          
-        
-      
     
       
         
@@ -4261,6 +4311,12 @@ Full specification" /><link rel="canonical" href="https://brainboxemb.github.io/
       
     
       
+        
+          
+        
+      
+    
+      
     
       
     
@@ -4292,6 +4348,12 @@ Full specification" /><link rel="canonical" href="https://brainboxemb.github.io/
         
           
         
+      
+    
+      
+    
+      
+    
       
     
       
@@ -4663,7 +4725,7 @@ model.with_drawing(
       &#34;volume_mm3&#34;: 31999.999999999996
     }
   ],
-  &#34;execution_id&#34;: &#34;331f743d-77c1-4df2-8593-71e8115608e8&#34;,
+  &#34;execution_id&#34;: &#34;12a881c1-9d78-4013-adfd-35b97a388ecd&#34;,
   &#34;result&#34;: &#34;passed&#34;
 }
     
@@ -4673,8 +4735,8 @@ model.with_drawing(
     Execution evidenceGeometry verificationIRNative modelNative session traceSaved-edit trace
   
   Qualification context
-  step0125 · passed
-  Source revision: f7f2d739d4bb577f25cc567fbd00260f57a65513
+  step0126 · passed
+  Source revision: 3526f7fe28f67d9fa136fbcf1f82a02697f574f8
   
 
 
@@ -4860,6 +4922,8 @@ model.with_drawing(
               
             
               
+            
+              
                 BKS-SC-DRAWING-DIMENSIONS — Create native standard views and associative dimensions. Save and reopen native drawings; export PDF and PNG in the same active native session.
                 
               
@@ -4998,6 +5062,16 @@ model.with_drawing(
                 
               
                 
+              
+                
+              
+                
+              
+                
+              
+                
+              
+            
               
                 
               
@@ -5343,6 +5417,8 @@ model.with_drawing(
       
     
       
+    
+      
         
           BKS-SC-DRAWING-DIMENSIONS
           Create native standard views and associative dimensions. Save and reopen native drawings; export PDF and PNG in the same active native session.
@@ -5483,6 +5559,16 @@ model.with_drawing(
         
       
         
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
       
         
       
@@ -5803,14 +5889,14 @@ model.with_drawing(
 
 	<meta itemprop="name" content="Technical plate drawing">
 	<meta itemprop="description" content="Workspace index · Open normal example page
-Example Cone Mixed diameter and radius frustum Arbitrary direction Diagonal cylinder Negative direction Cylinder by radius Scaled vector Cylinder X Cylinder Y Cylinder Z Moved sphere Simple box Sphere Sphere by diameter TaperedBox example Torus OvalTube example RectTube example Tube example SlotArcCenter2D cut in plate SlotArcThreePoint2D cut in plate SlotCenterPoint2D cut in plate SlotCenterToCenter2D cut in plate Ellipse2D SlotOverall2D cut in plate Connected profile Connected profile profile_grid_exclude profile_grid_select RegularPolygon2D Individual native corner radii RoundedRectangle2D Plate sketch with radius and diameter circles Raised editable text Independent named copy Asymmetric chamfer Vertical edges extrude_cut extrude_intersection extrude_interval extrude_negative extrude_positive extrude_symmetric extrude_tube extrude_union extrude_xz Countersink on negative extrusion bottom Native planar face selection Face-attached through cut Hole rim Top face edges Vertical edges Copy, rotate and place a hole composition hole_counterbore hole_countersink hole_simple hole_threaded Circular frustum Named polygon Material and independent appearance Entire rectangle without a hole Only the circular disk Plate with a hole Turned cylinder Open tray composite intersect containing intersect curved intersect cut Cut 2D Face hole intersect Intersect 2D Stack two boxes moved cut nested cut Overlapping boxes round boss round through hole Chain three boxes unchanged cut Union 2D Direct consumer Plate Independent rounded contours Mirror an asymmetric body circular pattern Legacy named cut pattern linear pattern Closed contour pattern rectangular pattern Create an associative circular sketch pattern. Linear holes Mirror sketch curves with native symmetry constraints. Create an associative rectangular sketch pattern. Dimensioned constant in native pattern count and spacing Post-construction length Post-construction length Editable centered box Native mathematical dependencies Editable path width and corner radius Function-based editable plate Editable polygon width and corner radius Static assembly context Static assembly decorator Component context Component decorator Editable class-based plate Component material and appearance Three linked cubes with automatic and manual views Native Hinge Linked native Hinge Linked component copy Ordered occurrence placement Absolute box Absolute placement of a right-nested union Absolute sphere with explicit anchor align top Box with corner origin Horizontal cylinder resting on Z zero Explicit oblique sketch frame Move a box Move, cut, then move again Move a composite Boolean tool Move the result of a nested union Editable plate with movable hole Parametric bottom anchor (consumer regression) Rotate the same body using axis and angle Rotate an asymmetric body Plate sketch Nested assembly placement Attached cutter Side attachment Top attachment of an oriented cylinder Nested named components Centered on the top face on side on top Size table Configured child definition Optional native cut Editable sheet blank Contour flange Edge flange Native fold Hem Path flange Perforate Technical plate drawing Open Primary record Model and source Model Native preview unavailable for this source revision.
+Example Cone Mixed diameter and radius frustum Arbitrary direction Diagonal cylinder Negative direction Cylinder by radius Scaled vector Cylinder X Cylinder Y Cylinder Z Moved sphere Simple box Sphere Sphere by diameter TaperedBox example Torus OvalTube example RectTube example Tube example SlotArcCenter2D cut in plate SlotArcThreePoint2D cut in plate SlotCenterPoint2D cut in plate SlotCenterToCenter2D cut in plate Ellipse2D SlotOverall2D cut in plate Connected profile Connected profile profile_grid_exclude profile_grid_select RegularPolygon2D Individual native corner radii RoundedRectangle2D Plate sketch with radius and diameter circles Raised editable text Independent named copy Asymmetric chamfer Vertical edges extrude_cut extrude_intersection extrude_interval extrude_negative extrude_positive extrude_symmetric extrude_tube extrude_union extrude_xz Countersink on negative extrusion bottom Native planar face selection Face-attached through cut Hole rim Top face edges Vertical edges Copy, rotate and place a hole composition hole_counterbore hole_countersink hole_simple hole_threaded Circular frustum Named polygon Material and independent appearance Entire rectangle without a hole Only the circular disk Plate with a hole Turned cylinder Open tray composite intersect containing intersect curved intersect cut Cut 2D Face hole intersect Intersect 2D Stack two boxes moved cut nested cut Overlapping boxes round boss round through hole Chain three boxes unchanged cut Union 2D Direct consumer Plate Independent rounded contours Mirror an asymmetric body circular pattern Legacy named cut pattern linear pattern Closed contour pattern rectangular pattern Create an associative circular sketch pattern. Linear holes Mirror sketch curves with native symmetry constraints. Create an associative rectangular sketch pattern. Editable compensated dimensions Dimensioned constant in native pattern count and spacing Post-construction length Post-construction length Editable centered box Native mathematical dependencies Editable path width and corner radius Function-based editable plate Editable polygon width and corner radius Static assembly context Static assembly decorator Component context Component decorator Editable class-based plate Component material and appearance Component profile and explicit compensated width Three linked cubes with automatic and manual views Native Hinge Linked native Hinge Linked component copy Ordered occurrence placement Absolute box Absolute placement of a right-nested union Absolute sphere with explicit anchor align top Box with corner origin Horizontal cylinder resting on Z zero Explicit oblique sketch frame Move a box Move, cut, then move again Move a composite Boolean tool Move the result of a nested union Editable plate with movable hole Parametric bottom anchor (consumer regression) Rotate the same body using axis and angle Rotate an asymmetric body Plate sketch Nested assembly placement Attached cutter Side attachment Top attachment of an oriented cylinder Nested named components Centered on the top face on side on top Size table Configured child definition Optional native cut Editable sheet blank Contour flange Edge flange Native fold Hem Path flange Perforate Technical plate drawing Open Primary record Model and source Model Native preview unavailable for this source revision.
 Technical drawing exports SamplePlate — published drawing · PDF · JSON Design information Separate authored model explanation is not available. See the linked API documentation and expected model setup.
 Model source examples/technical_drawing/model.py
 from cbpf import ( Box, Component, DrawingDimension, DrawingNote, DrawingRevision, DrawingView, Parameter, num, ) width_mm = Parameter(&#34;width_mm&#34;, 80) with Component(&#34;SamplePlate&#34;) as model: Box(width_mm, 50, 8, name=&#34;Plate&#34;) model.with_drawing( name=&#34;SamplePlate&#34;, scale=&#34;1:1&#34;, views={ &#34;front&#34;: DrawingView(at=(65, 110)), &#34;top&#34;: DrawingView(at=(65, 165)), &#34;right&#34;: DrawingView(at=(140, 110)), &#34;iso&#34;: DrawingView(at=(220, 150), visual_style=&#34;shaded&#34;), }, notes=(DrawingNote(&#34;All dimensions in mm&#34;, (20, 25)),), revision=DrawingRevision(revision=&#34;A&#34;, hidden=True), dimensions=( DrawingDimension.faces( &#34;front&#34;, (-num(width_mm) / 2, 0, 0), (num(width_mm) / 2, 0, 0), direction=&#34;horizontal&#34;, ), ), ) Model parameters Declared parameters from the expected model IR; not measured backend values.
 Name Declared expression Unit width_mm 80 mm Expected model setup (IR) { &#34;drawings&#34;: [ { &#34;dimensions&#34;: [ { &#34;a&#34;: [ -40, 0, 0 ], &#34;b&#34;: [ 40, 0, 0 ], &#34;decimals&#34;: 2, &#34;diameter&#34;: null, &#34;direction&#34;: &#34;horizontal&#34;, &#34;edge&#34;: null, &#34;kind&#34;: &#34;faces&#34;, &#34;line_through_mm&#34;: null, &#34;offset_mm&#34;: 10, &#34;override_text&#34;: null, &#34;view&#34;: &#34;front&#34; } ], &#34;gap_mm&#34;: 20, &#34;name&#34;: &#34;SamplePlate&#34;, &#34;notes&#34;: [ { &#34;align&#34;: &#34;left&#34;, &#34;at&#34;: [ 20, 25 ], &#34;cap_mm&#34;: 3.5, &#34;content&#34;: &#34;All dimensions in mm&#34; } ], &#34;properties&#34;: {}, &#34;revision&#34;: { &#34;checker&#34;: null, &#34;date&#34;: null, &#34;description&#34;: null, &#34;designer&#34;: null, &#34;hidden&#34;: true, &#34;revision&#34;: &#34;A&#34; }, &#34;scale&#34;: &#34;1:1&#34;, &#34;sheet_name&#34;: &#34;Sheet 1&#34;, &#34;target&#34;: 0, &#34;template&#34;: &#34;iso-a4-part&#34;, &#34;title_block&#34;: {}, &#34;title_block_style&#34;: null, &#34;views&#34;: { &#34;front&#34;: { &#34;at&#34;: [ 65, 110 ], &#34;scale&#34;: null, &#34;visual_style&#34;: null }, &#34;iso&#34;: { &#34;at&#34;: [ 220, 150 ], &#34;scale&#34;: null, &#34;visual_style&#34;: &#34;shaded&#34; }, &#34;right&#34;: { &#34;at&#34;: [ 140, 110 ], &#34;scale&#34;: null, &#34;visual_style&#34;: null }, &#34;top&#34;: { &#34;at&#34;: [ 65, 165 ], &#34;scale&#34;: null, &#34;visual_style&#34;: null } } } ], &#34;objects&#34;: [ { &#34;name&#34;: &#34;SamplePlate&#34;, &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;height&#34;: 8, &#34;length&#34;: { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 80 }, &#34;name&#34;: &#34;width_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; }, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: 50 }, &#34;name&#34;: &#34;Plate&#34;, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;type&#34;: &#34;component&#34; } ], &#34;parameters&#34;: [ { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 80 }, &#34;name&#34;: &#34;width_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 Body Closed Volume (mm³) Bounds (mm) Plate true 31999.999999999996 Min: [-40,-25,-4]
-Max: [40,25,4] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 40, 25, 4 ], &#34;minimum&#34;: [ -40, -25, -4 ], &#34;name&#34;: &#34;Plate&#34;, &#34;volume_mm3&#34;: 31999.999999999996 } ], &#34;execution_id&#34;: &#34;331f743d-77c1-4df2-8593-71e8115608e8&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Saved-edit trace Qualification context step0125 · passed
-Source revision: f7f2d739d4bb577f25cc567fbd00260f57a65513
+Max: [40,25,4] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 40, 25, 4 ], &#34;minimum&#34;: [ -40, -25, -4 ], &#34;name&#34;: &#34;Plate&#34;, &#34;volume_mm3&#34;: 31999.999999999996 } ], &#34;execution_id&#34;: &#34;12a881c1-9d78-4013-adfd-35b97a388ecd&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Saved-edit trace Qualification context step0126 · passed
+Source revision: 3526f7fe28f67d9fa136fbcf1f82a02697f574f8
 Related record Overview API Reference DrawingDimension Describe a dimension on a drawing without changing the model.
 DrawingDimension(view, kind, a=None, b=None, edge=None, direction=&#39;aligned&#39;, diameter=None, offset_mm=10, override_text=None, decimals=2, line_through_mm=None)
 Construct an immutable drawing dimension presentation value.
@@ -5857,18 +5943,18 @@ Realizes: SPEC-DRAWING-ASSOCIATIVE SPEC-DRAWING-EXPLICIT SPEC-DRAWING-EXPLICIT E
 Full specification
 SPEC-DRAWING-ASSOCIATIVE Standard drawing views, notes, metadata and dimensions are native sheet records. Saved geometry edits update native dimensions without reexecuting Python model source.
 Full specification">
-	<meta itemprop="wordCount" content="2241">
+	<meta itemprop="wordCount" content="2250">
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="Technical plate drawing">
 	<meta name="twitter:description" content="Workspace index · Open normal example page
-Example Cone Mixed diameter and radius frustum Arbitrary direction Diagonal cylinder Negative direction Cylinder by radius Scaled vector Cylinder X Cylinder Y Cylinder Z Moved sphere Simple box Sphere Sphere by diameter TaperedBox example Torus OvalTube example RectTube example Tube example SlotArcCenter2D cut in plate SlotArcThreePoint2D cut in plate SlotCenterPoint2D cut in plate SlotCenterToCenter2D cut in plate Ellipse2D SlotOverall2D cut in plate Connected profile Connected profile profile_grid_exclude profile_grid_select RegularPolygon2D Individual native corner radii RoundedRectangle2D Plate sketch with radius and diameter circles Raised editable text Independent named copy Asymmetric chamfer Vertical edges extrude_cut extrude_intersection extrude_interval extrude_negative extrude_positive extrude_symmetric extrude_tube extrude_union extrude_xz Countersink on negative extrusion bottom Native planar face selection Face-attached through cut Hole rim Top face edges Vertical edges Copy, rotate and place a hole composition hole_counterbore hole_countersink hole_simple hole_threaded Circular frustum Named polygon Material and independent appearance Entire rectangle without a hole Only the circular disk Plate with a hole Turned cylinder Open tray composite intersect containing intersect curved intersect cut Cut 2D Face hole intersect Intersect 2D Stack two boxes moved cut nested cut Overlapping boxes round boss round through hole Chain three boxes unchanged cut Union 2D Direct consumer Plate Independent rounded contours Mirror an asymmetric body circular pattern Legacy named cut pattern linear pattern Closed contour pattern rectangular pattern Create an associative circular sketch pattern. Linear holes Mirror sketch curves with native symmetry constraints. Create an associative rectangular sketch pattern. Dimensioned constant in native pattern count and spacing Post-construction length Post-construction length Editable centered box Native mathematical dependencies Editable path width and corner radius Function-based editable plate Editable polygon width and corner radius Static assembly context Static assembly decorator Component context Component decorator Editable class-based plate Component material and appearance Three linked cubes with automatic and manual views Native Hinge Linked native Hinge Linked component copy Ordered occurrence placement Absolute box Absolute placement of a right-nested union Absolute sphere with explicit anchor align top Box with corner origin Horizontal cylinder resting on Z zero Explicit oblique sketch frame Move a box Move, cut, then move again Move a composite Boolean tool Move the result of a nested union Editable plate with movable hole Parametric bottom anchor (consumer regression) Rotate the same body using axis and angle Rotate an asymmetric body Plate sketch Nested assembly placement Attached cutter Side attachment Top attachment of an oriented cylinder Nested named components Centered on the top face on side on top Size table Configured child definition Optional native cut Editable sheet blank Contour flange Edge flange Native fold Hem Path flange Perforate Technical plate drawing Open Primary record Model and source Model Native preview unavailable for this source revision.
+Example Cone Mixed diameter and radius frustum Arbitrary direction Diagonal cylinder Negative direction Cylinder by radius Scaled vector Cylinder X Cylinder Y Cylinder Z Moved sphere Simple box Sphere Sphere by diameter TaperedBox example Torus OvalTube example RectTube example Tube example SlotArcCenter2D cut in plate SlotArcThreePoint2D cut in plate SlotCenterPoint2D cut in plate SlotCenterToCenter2D cut in plate Ellipse2D SlotOverall2D cut in plate Connected profile Connected profile profile_grid_exclude profile_grid_select RegularPolygon2D Individual native corner radii RoundedRectangle2D Plate sketch with radius and diameter circles Raised editable text Independent named copy Asymmetric chamfer Vertical edges extrude_cut extrude_intersection extrude_interval extrude_negative extrude_positive extrude_symmetric extrude_tube extrude_union extrude_xz Countersink on negative extrusion bottom Native planar face selection Face-attached through cut Hole rim Top face edges Vertical edges Copy, rotate and place a hole composition hole_counterbore hole_countersink hole_simple hole_threaded Circular frustum Named polygon Material and independent appearance Entire rectangle without a hole Only the circular disk Plate with a hole Turned cylinder Open tray composite intersect containing intersect curved intersect cut Cut 2D Face hole intersect Intersect 2D Stack two boxes moved cut nested cut Overlapping boxes round boss round through hole Chain three boxes unchanged cut Union 2D Direct consumer Plate Independent rounded contours Mirror an asymmetric body circular pattern Legacy named cut pattern linear pattern Closed contour pattern rectangular pattern Create an associative circular sketch pattern. Linear holes Mirror sketch curves with native symmetry constraints. Create an associative rectangular sketch pattern. Editable compensated dimensions Dimensioned constant in native pattern count and spacing Post-construction length Post-construction length Editable centered box Native mathematical dependencies Editable path width and corner radius Function-based editable plate Editable polygon width and corner radius Static assembly context Static assembly decorator Component context Component decorator Editable class-based plate Component material and appearance Component profile and explicit compensated width Three linked cubes with automatic and manual views Native Hinge Linked native Hinge Linked component copy Ordered occurrence placement Absolute box Absolute placement of a right-nested union Absolute sphere with explicit anchor align top Box with corner origin Horizontal cylinder resting on Z zero Explicit oblique sketch frame Move a box Move, cut, then move again Move a composite Boolean tool Move the result of a nested union Editable plate with movable hole Parametric bottom anchor (consumer regression) Rotate the same body using axis and angle Rotate an asymmetric body Plate sketch Nested assembly placement Attached cutter Side attachment Top attachment of an oriented cylinder Nested named components Centered on the top face on side on top Size table Configured child definition Optional native cut Editable sheet blank Contour flange Edge flange Native fold Hem Path flange Perforate Technical plate drawing Open Primary record Model and source Model Native preview unavailable for this source revision.
 Technical drawing exports SamplePlate — published drawing · PDF · JSON Design information Separate authored model explanation is not available. See the linked API documentation and expected model setup.
 Model source examples/technical_drawing/model.py
 from cbpf import ( Box, Component, DrawingDimension, DrawingNote, DrawingRevision, DrawingView, Parameter, num, ) width_mm = Parameter(&#34;width_mm&#34;, 80) with Component(&#34;SamplePlate&#34;) as model: Box(width_mm, 50, 8, name=&#34;Plate&#34;) model.with_drawing( name=&#34;SamplePlate&#34;, scale=&#34;1:1&#34;, views={ &#34;front&#34;: DrawingView(at=(65, 110)), &#34;top&#34;: DrawingView(at=(65, 165)), &#34;right&#34;: DrawingView(at=(140, 110)), &#34;iso&#34;: DrawingView(at=(220, 150), visual_style=&#34;shaded&#34;), }, notes=(DrawingNote(&#34;All dimensions in mm&#34;, (20, 25)),), revision=DrawingRevision(revision=&#34;A&#34;, hidden=True), dimensions=( DrawingDimension.faces( &#34;front&#34;, (-num(width_mm) / 2, 0, 0), (num(width_mm) / 2, 0, 0), direction=&#34;horizontal&#34;, ), ), ) Model parameters Declared parameters from the expected model IR; not measured backend values.
 Name Declared expression Unit width_mm 80 mm Expected model setup (IR) { &#34;drawings&#34;: [ { &#34;dimensions&#34;: [ { &#34;a&#34;: [ -40, 0, 0 ], &#34;b&#34;: [ 40, 0, 0 ], &#34;decimals&#34;: 2, &#34;diameter&#34;: null, &#34;direction&#34;: &#34;horizontal&#34;, &#34;edge&#34;: null, &#34;kind&#34;: &#34;faces&#34;, &#34;line_through_mm&#34;: null, &#34;offset_mm&#34;: 10, &#34;override_text&#34;: null, &#34;view&#34;: &#34;front&#34; } ], &#34;gap_mm&#34;: 20, &#34;name&#34;: &#34;SamplePlate&#34;, &#34;notes&#34;: [ { &#34;align&#34;: &#34;left&#34;, &#34;at&#34;: [ 20, 25 ], &#34;cap_mm&#34;: 3.5, &#34;content&#34;: &#34;All dimensions in mm&#34; } ], &#34;properties&#34;: {}, &#34;revision&#34;: { &#34;checker&#34;: null, &#34;date&#34;: null, &#34;description&#34;: null, &#34;designer&#34;: null, &#34;hidden&#34;: true, &#34;revision&#34;: &#34;A&#34; }, &#34;scale&#34;: &#34;1:1&#34;, &#34;sheet_name&#34;: &#34;Sheet 1&#34;, &#34;target&#34;: 0, &#34;template&#34;: &#34;iso-a4-part&#34;, &#34;title_block&#34;: {}, &#34;title_block_style&#34;: null, &#34;views&#34;: { &#34;front&#34;: { &#34;at&#34;: [ 65, 110 ], &#34;scale&#34;: null, &#34;visual_style&#34;: null }, &#34;iso&#34;: { &#34;at&#34;: [ 220, 150 ], &#34;scale&#34;: null, &#34;visual_style&#34;: &#34;shaded&#34; }, &#34;right&#34;: { &#34;at&#34;: [ 140, 110 ], &#34;scale&#34;: null, &#34;visual_style&#34;: null }, &#34;top&#34;: { &#34;at&#34;: [ 65, 165 ], &#34;scale&#34;: null, &#34;visual_style&#34;: null } } } ], &#34;objects&#34;: [ { &#34;name&#34;: &#34;SamplePlate&#34;, &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;height&#34;: 8, &#34;length&#34;: { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 80 }, &#34;name&#34;: &#34;width_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; }, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: 50 }, &#34;name&#34;: &#34;Plate&#34;, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;type&#34;: &#34;component&#34; } ], &#34;parameters&#34;: [ { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 80 }, &#34;name&#34;: &#34;width_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 Body Closed Volume (mm³) Bounds (mm) Plate true 31999.999999999996 Min: [-40,-25,-4]
-Max: [40,25,4] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 40, 25, 4 ], &#34;minimum&#34;: [ -40, -25, -4 ], &#34;name&#34;: &#34;Plate&#34;, &#34;volume_mm3&#34;: 31999.999999999996 } ], &#34;execution_id&#34;: &#34;331f743d-77c1-4df2-8593-71e8115608e8&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Saved-edit trace Qualification context step0125 · passed
-Source revision: f7f2d739d4bb577f25cc567fbd00260f57a65513
+Max: [40,25,4] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 40, 25, 4 ], &#34;minimum&#34;: [ -40, -25, -4 ], &#34;name&#34;: &#34;Plate&#34;, &#34;volume_mm3&#34;: 31999.999999999996 } ], &#34;execution_id&#34;: &#34;12a881c1-9d78-4013-adfd-35b97a388ecd&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Saved-edit trace Qualification context step0126 · passed
+Source revision: 3526f7fe28f67d9fa136fbcf1f82a02697f574f8
 Related record Overview API Reference DrawingDimension Describe a dimension on a drawing without changing the model.
 DrawingDimension(view, kind, a=None, b=None, edge=None, direction=&#39;aligned&#39;, diameter=None, offset_mm=10, override_text=None, decimals=2, line_through_mm=None)
 Construct an immutable drawing dimension presentation value.
@@ -6480,6 +6566,8 @@ Full specification">
             
           
             
+          
+            
               <option value="cone">Cone</option>
             
           
@@ -6535,6 +6623,8 @@ Full specification">
           
             
               <option value="cylinder-z">Cylinder Z</option>
+            
+          
             
           
             
@@ -6809,6 +6899,10 @@ Full specification">
           
             
               <option value="center-to-center-slot">SlotCenterToCenter2D cut in plate</option>
+            
+          
+            
+          
             
           
             
@@ -7198,6 +7292,10 @@ Full specification">
             
           
             
+          
+            
+          
+            
               <option value="extrude-cut">extrude_cut</option>
             
           
@@ -7508,6 +7606,8 @@ Full specification">
             
           
             
+          
+            
               <option value="composite-intersect">composite intersect</option>
             
           
@@ -7539,6 +7639,8 @@ Full specification">
           
             
               <option value="cut2d">Cut 2D</option>
+            
+          
             
           
             
@@ -7854,6 +7956,8 @@ Full specification">
             
           
             
+          
+            
               <option value="consumer-plate">Direct consumer Plate</option>
             
           
@@ -7861,6 +7965,8 @@ Full specification">
           
             
               <option value="contour-copy-mirror">Independent rounded contours</option>
+            
+          
             
           
             
@@ -8206,6 +8312,12 @@ Full specification">
             
           
             
+          
+            
+              <option value="dimensional-compensation">Editable compensated dimensions</option>
+            
+          
+            
               <option value="dimensioned-constants">Dimensioned constant in native pattern count and spacing</option>
             
           
@@ -8491,6 +8603,12 @@ Full specification">
           
             
               <option value="component-presentation">Component material and appearance</option>
+            
+          
+            
+              <option value="component-properties">Component profile and explicit compensated width</option>
+            
+          
             
           
             
@@ -8826,7 +8944,11 @@ Full specification">
             
           
             
+          
+            
               <option value="construction-plane">Explicit oblique sketch frame</option>
+            
+          
             
           
             
@@ -9264,6 +9386,10 @@ Full specification">
             
           
             
+          
+            
+          
+            
               <option value="nested-components">Nested named components</option>
             
           
@@ -9458,11 +9584,15 @@ Full specification">
             
           
             
+          
+            
               <option value="configured-body">Size table</option>
             
           
             
               <option value="configured-component">Configured child definition</option>
+            
+          
             
           
             
@@ -9710,6 +9840,10 @@ Full specification">
         </optgroup>
       
         <optgroup label="Sheet metal">
+          
+            
+          
+            
           
             
           
@@ -10304,6 +10438,10 @@ Full specification">
             
           
             
+          
+            
+          
+            
               <option value="technical-drawing" selected>Technical plate drawing</option>
             
           
@@ -10347,8 +10485,8 @@ Full specification">
     <h3>Technical drawing exports</h3>
     
       <figure class="forge-example-preview">
-        <a href="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/f4cbc0e19746f2cd136134623754dc8e8b17be8a/current/step0125/examples/technical_drawing/SamplePlate.png"><img src="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/f4cbc0e19746f2cd136134623754dc8e8b17be8a/current/step0125/examples/technical_drawing/SamplePlate.png" alt="Published technical drawing of Technical plate drawing" loading="lazy"></a>
-        <figcaption>SamplePlate — published drawing · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f4cbc0e19746f2cd136134623754dc8e8b17be8a/current/step0125/examples/technical_drawing/SamplePlate.pdf">PDF</a> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f4cbc0e19746f2cd136134623754dc8e8b17be8a/current/step0125/examples/technical_drawing/SamplePlate.json">JSON</a></figcaption>
+        <a href="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/d269e46263b1b5eca0660903481276484eca018a/step0126/examples/technical_drawing/SamplePlate.png"><img src="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/d269e46263b1b5eca0660903481276484eca018a/step0126/examples/technical_drawing/SamplePlate.png" alt="Published technical drawing of Technical plate drawing" loading="lazy"></a>
+        <figcaption>SamplePlate — published drawing · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d269e46263b1b5eca0660903481276484eca018a/step0126/examples/technical_drawing/SamplePlate.pdf">PDF</a> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d269e46263b1b5eca0660903481276484eca018a/step0126/examples/technical_drawing/SamplePlate.json">JSON</a></figcaption>
       </figure>
     
   
@@ -10411,6 +10549,8 @@ Full specification">
   
     
   
+    
+  
   
     
     
@@ -10573,10 +10713,6 @@ Full specification">
       
     
       
-        
-          
-        
-      
     
       
         
@@ -10615,6 +10751,12 @@ Full specification">
       
     
       
+        
+          
+        
+      
+    
+      
     
       
     
@@ -10646,6 +10788,12 @@ Full specification">
         
           
         
+      
+    
+      
+    
+      
+    
       
     
       
@@ -10781,7 +10929,7 @@ Full specification">
     
   
   <h2>Model source</h2>
-  <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f7f2d739d4bb577f25cc567fbd00260f57a65513/examples/technical_drawing/model.py"><code>examples/technical_drawing/model.py</code></a></p>
+  <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3526f7fe28f67d9fa136fbcf1f82a02697f574f8/examples/technical_drawing/model.py"><code>examples/technical_drawing/model.py</code></a></p>
   <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">cbpf</span> <span class="kn">import</span> <span class="p">(</span>
 </span></span><span class="line"><span class="cl">    <span class="n">Box</span><span class="p">,</span>
 </span></span><span class="line"><span class="cl">    <span class="n">Component</span><span class="p">,</span>
@@ -11017,18 +11165,18 @@ Full specification">
       "volume_mm3": 31999.999999999996
     }
   ],
-  "execution_id": "331f743d-77c1-4df2-8593-71e8115608e8",
+  "execution_id": "12a881c1-9d78-4013-adfd-35b97a388ecd",
   "result": "passed"
 }</pre>
     </details>
   
   <h2>Published files</h2>
   
-    <ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f4cbc0e19746f2cd136134623754dc8e8b17be8a/current/step0125/examples/technical_drawing/execution.json">Execution evidence</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f4cbc0e19746f2cd136134623754dc8e8b17be8a/current/step0125/examples/technical_drawing/verification.json">Geometry verification</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f4cbc0e19746f2cd136134623754dc8e8b17be8a/current/step0125/examples/technical_drawing/ir.json">IR</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f4cbc0e19746f2cd136134623754dc8e8b17be8a/current/step0125/examples/technical_drawing/model.sc">Native model</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f4cbc0e19746f2cd136134623754dc8e8b17be8a/current/step0125/examples/technical_drawing/session.json">Native session trace</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f4cbc0e19746f2cd136134623754dc8e8b17be8a/current/step0125/examples/technical_drawing/reopen-session.json">Saved-edit trace</a></li></ul>
+    <ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d269e46263b1b5eca0660903481276484eca018a/step0126/examples/technical_drawing/execution.json">Execution evidence</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d269e46263b1b5eca0660903481276484eca018a/step0126/examples/technical_drawing/verification.json">Geometry verification</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d269e46263b1b5eca0660903481276484eca018a/step0126/examples/technical_drawing/ir.json">IR</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d269e46263b1b5eca0660903481276484eca018a/step0126/examples/technical_drawing/model.sc">Native model</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d269e46263b1b5eca0660903481276484eca018a/step0126/examples/technical_drawing/session.json">Native session trace</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d269e46263b1b5eca0660903481276484eca018a/step0126/examples/technical_drawing/reopen-session.json">Saved-edit trace</a></li></ul>
   
   <h2>Qualification context</h2>
-  <p>step0125 · passed</p>
-  <p>Source revision: <code>f7f2d739d4bb577f25cc567fbd00260f57a65513</code></p>
+  <p>step0126 · passed</p>
+  <p>Source revision: <code>3526f7fe28f67d9fa136fbcf1f82a02697f574f8</code></p>
   
 </section>
 </div>
@@ -11214,6 +11362,8 @@ Full specification">
               
             
               
+            
+              
                 <p><a href="#example-bks-sc-drawing-dimensions" data-forge-record-link>BKS-SC-DRAWING-DIMENSIONS</a> — Create native standard views and associative dimensions. Save and reopen native drawings; export PDF and PNG in the same active native session.</p>
                 
               
@@ -11352,6 +11502,16 @@ Full specification">
                 
               
                 
+              
+                
+              
+                
+              
+                
+              
+                
+              
+            
               
                 
               
@@ -11653,10 +11813,10 @@ Full specification">
             <h3>Observed cases for this example</h3>
             
               
-                <p><code>TEST-DRAWING-SC-SAVED-DIMENSION</code> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f7f2d739d4bb577f25cc567fbd00260f57a65513/tests/integration/forge/test_drawing_native.py#L13">Test source</a></p>
-                <code>tests/integration/forge/test_drawing_native.py::test_public_drawing_saved_dimension</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f4cbc0e19746f2cd136134623754dc8e8b17be8a/current/step0125/native-workers/worker-2/tests/backend.xml">Report</a>
+                <p><code>TEST-DRAWING-SC-SAVED-DIMENSION</code> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3526f7fe28f67d9fa136fbcf1f82a02697f574f8/tests/integration/forge/test_drawing_native.py#L13">Test source</a></p>
+                <code>tests/integration/forge/test_drawing_native.py::test_public_drawing_saved_dimension</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d269e46263b1b5eca0660903481276484eca018a/step0126/native-workers/worker-1/tests/backend.xml">Report</a>
 
- · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f4cbc0e19746f2cd136134623754dc8e8b17be8a/current/step0125/examples/technical_drawing/reopen-session.json">Wire trace</a> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f4cbc0e19746f2cd136134623754dc8e8b17be8a/current/step0125/examples/technical_drawing/session.json">Wire trace</a>
+ · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d269e46263b1b5eca0660903481276484eca018a/step0126/examples/technical_drawing/reopen-session.json">Wire trace</a> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d269e46263b1b5eca0660903481276484eca018a/step0126/examples/technical_drawing/session.json">Wire trace</a>
 
 
               
@@ -11669,6 +11829,8 @@ Full specification">
   
   
     <h2>Linked specifications</h2>
+    
+      
     
       
     
@@ -11837,6 +11999,16 @@ Full specification">
         
       
         
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
       
         
       
@@ -12262,7 +12434,7 @@ Full specification">
     </div>
   </dialog>
     <script defer src="/lib.py.cad.cbpf/dev/js/main.min.6f37622a40baf1aea45e427d480317d57c6dffc9eba99e6fe42c4fb361e8c894.js" integrity="sha256-bzdiKkC68a6kXkJ9SAMX1Xxt/8nrqZ5v5CxPs2HoyJQ="></script>
-<script defer src="/lib.py.cad.cbpf/dev/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/dev/en.search.min.5d3ad5fb96e7d3d1f8a1bd0e6240247ffe66a7cca16aca026fe0408cd9446e39.js" integrity="sha256-XTrV&#43;5bn09H4ob0OYkAkf/5mp8yhasoCb&#43;BAjNlEbjk="></script>
+<script defer src="/lib.py.cad.cbpf/dev/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/dev/en.search.min.5fd7c4c0d0c93f95a01c1e9da58c867a85240f950e6ff3f917e7b02bb6b6bc8a.js" integrity="sha256-X9fEwNDJP5WgHB6dpYyGeoUkD5UOb/P5F&#43;ewK7a2vIo="></script>
     <script defer src="/lib.py.cad.cbpf/dev/en.search-dialog.min.fda123910557b5b3a328696105af51f85abc3cfc6784387c49b11b5b857b256f.js" integrity="sha256-/aEjkQVXtbOjKGlhBa9R&#43;Fq8PPxnhDh8SbEbW4V7JW8="></script>
   </body>
 </html>

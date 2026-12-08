@@ -10,15 +10,15 @@
 <link fetchpriority="low" href="/lib.py.cad.cbpf/dev/site.webmanifest" rel="manifest" />
 <title>extrude_tube – CBPF</title>
   <meta name="description" content="Workspace index · Open normal example page
-Example Cone Mixed diameter and radius frustum Arbitrary direction Diagonal cylinder Negative direction Cylinder by radius Scaled vector Cylinder X Cylinder Y Cylinder Z Moved sphere Simple box Sphere Sphere by diameter TaperedBox example Torus OvalTube example RectTube example Tube example SlotArcCenter2D cut in plate SlotArcThreePoint2D cut in plate SlotCenterPoint2D cut in plate SlotCenterToCenter2D cut in plate Ellipse2D SlotOverall2D cut in plate Connected profile Connected profile profile_grid_exclude profile_grid_select RegularPolygon2D Individual native corner radii RoundedRectangle2D Plate sketch with radius and diameter circles Raised editable text Independent named copy Asymmetric chamfer Vertical edges extrude_cut extrude_intersection extrude_interval extrude_negative extrude_positive extrude_symmetric extrude_tube extrude_union extrude_xz Countersink on negative extrusion bottom Native planar face selection Face-attached through cut Hole rim Top face edges Vertical edges Copy, rotate and place a hole composition hole_counterbore hole_countersink hole_simple hole_threaded Circular frustum Named polygon Material and independent appearance Entire rectangle without a hole Only the circular disk Plate with a hole Turned cylinder Open tray composite intersect containing intersect curved intersect cut Cut 2D Face hole intersect Intersect 2D Stack two boxes moved cut nested cut Overlapping boxes round boss round through hole Chain three boxes unchanged cut Union 2D Direct consumer Plate Independent rounded contours Mirror an asymmetric body circular pattern Legacy named cut pattern linear pattern Closed contour pattern rectangular pattern Create an associative circular sketch pattern. Linear holes Mirror sketch curves with native symmetry constraints. Create an associative rectangular sketch pattern. Dimensioned constant in native pattern count and spacing Post-construction length Post-construction length Editable centered box Native mathematical dependencies Editable path width and corner radius Function-based editable plate Editable polygon width and corner radius Static assembly context Static assembly decorator Component context Component decorator Editable class-based plate Component material and appearance Three linked cubes with automatic and manual views Native Hinge Linked native Hinge Linked component copy Ordered occurrence placement Absolute box Absolute placement of a right-nested union Absolute sphere with explicit anchor align top Box with corner origin Horizontal cylinder resting on Z zero Explicit oblique sketch frame Move a box Move, cut, then move again Move a composite Boolean tool Move the result of a nested union Editable plate with movable hole Parametric bottom anchor (consumer regression) Rotate the same body using axis and angle Rotate an asymmetric body Plate sketch Nested assembly placement Attached cutter Side attachment Top attachment of an oriented cylinder Nested named components Centered on the top face on side on top Size table Configured child definition Optional native cut Editable sheet blank Contour flange Edge flange Native fold Hem Path flange Perforate Technical plate drawing Open Primary record Model and source Model Published native model preview Design information Authored API example description (exact same model source):
+Example Cone Mixed diameter and radius frustum Arbitrary direction Diagonal cylinder Negative direction Cylinder by radius Scaled vector Cylinder X Cylinder Y Cylinder Z Moved sphere Simple box Sphere Sphere by diameter TaperedBox example Torus OvalTube example RectTube example Tube example SlotArcCenter2D cut in plate SlotArcThreePoint2D cut in plate SlotCenterPoint2D cut in plate SlotCenterToCenter2D cut in plate Ellipse2D SlotOverall2D cut in plate Connected profile Connected profile profile_grid_exclude profile_grid_select RegularPolygon2D Individual native corner radii RoundedRectangle2D Plate sketch with radius and diameter circles Raised editable text Independent named copy Asymmetric chamfer Vertical edges extrude_cut extrude_intersection extrude_interval extrude_negative extrude_positive extrude_symmetric extrude_tube extrude_union extrude_xz Countersink on negative extrusion bottom Native planar face selection Face-attached through cut Hole rim Top face edges Vertical edges Copy, rotate and place a hole composition hole_counterbore hole_countersink hole_simple hole_threaded Circular frustum Named polygon Material and independent appearance Entire rectangle without a hole Only the circular disk Plate with a hole Turned cylinder Open tray composite intersect containing intersect curved intersect cut Cut 2D Face hole intersect Intersect 2D Stack two boxes moved cut nested cut Overlapping boxes round boss round through hole Chain three boxes unchanged cut Union 2D Direct consumer Plate Independent rounded contours Mirror an asymmetric body circular pattern Legacy named cut pattern linear pattern Closed contour pattern rectangular pattern Create an associative circular sketch pattern. Linear holes Mirror sketch curves with native symmetry constraints. Create an associative rectangular sketch pattern. Editable compensated dimensions Dimensioned constant in native pattern count and spacing Post-construction length Post-construction length Editable centered box Native mathematical dependencies Editable path width and corner radius Function-based editable plate Editable polygon width and corner radius Static assembly context Static assembly decorator Component context Component decorator Editable class-based plate Component material and appearance Component profile and explicit compensated width Three linked cubes with automatic and manual views Native Hinge Linked native Hinge Linked component copy Ordered occurrence placement Absolute box Absolute placement of a right-nested union Absolute sphere with explicit anchor align top Box with corner origin Horizontal cylinder resting on Z zero Explicit oblique sketch frame Move a box Move, cut, then move again Move a composite Boolean tool Move the result of a nested union Editable plate with movable hole Parametric bottom anchor (consumer regression) Rotate the same body using axis and angle Rotate an asymmetric body Plate sketch Nested assembly placement Attached cutter Side attachment Top attachment of an oriented cylinder Nested named components Centered on the top face on side on top Size table Configured child definition Optional native cut Editable sheet blank Contour flange Edge flange Native fold Hem Path flange Perforate Technical plate drawing Open Primary record Model and source Model Published native model preview Design information Authored API example description (exact same model source):
 Extrude the source into a solid.
 Model source examples/extrude_tube/model.py
 from cbpf import Circle2D, Sketch with Sketch(name=&#34;Tube&#34;) as sketch: Circle2D(d=10) Circle2D(d=8) model = sketch.extrude(40) Model parameters Declared parameters from the expected model IR; not measured backend values.
 No named model parameters declared.
 Expected model setup (IR) { &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;direction&#34;: null, &#34;distance&#34;: 40, &#34;source&#34;: { &#34;entities&#34;: [ { &#34;diameter&#34;: 10, &#34;position&#34;: [ 0, 0 ], &#34;type&#34;: &#34;circle2d&#34; }, { &#34;diameter&#34;: 8, &#34;position&#34;: [ 0, 0 ], &#34;type&#34;: &#34;circle2d&#34; } ], &#34;name&#34;: &#34;Tube&#34;, &#34;plane&#34;: &#34;XY&#34;, &#34;type&#34;: &#34;sketch&#34; }, &#34;type&#34;: &#34;extrude&#34; }, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 Body Closed Volume (mm³) Bounds (mm) Body1 true 1130.9733552923256 Min: [-5,-5,-4.898587196589414e-16]
-Max: [5,5,40] Complete published geometry report { &#34;checks&#34;: { &#34;body_identity&#34;: true, &#34;geometry&#34;: true, &#34;history&#34;: true, &#34;interval&#34;: true, &#34;native_extrusion_count&#34;: true, &#34;reopened_geometry&#34;: true, &#34;reopened_history&#34;: true, &#34;reopened_sketch&#34;: true, &#34;sketch_identity&#34;: true }, &#34;execution_id&#34;: &#34;9d47f12d-e5e2-4962-8001-a1eadd603eef&#34;, &#34;expected&#34;: { &#34;body_count&#34;: 1, &#34;history_count&#34;: 2, &#34;maximum&#34;: [ 5, 5, 40 ], &#34;minimum&#34;: [ -5, -5, 0 ], &#34;sketch_count&#34;: 1, &#34;volume_mm3&#34;: 1130.9733552923256 }, &#34;observed&#34;: { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 5, 5, 40 ], &#34;minimum&#34;: [ -5, -5, -4.898587196589414e-16 ], &#34;name&#34;: &#34;Body1&#34;, &#34;volume_mm3&#34;: 1130.9733552923256 } ], &#34;features&#34;: [ 2 ], &#34;history&#34;: { &#34;active_sketch&#34;: null, &#34;bodies&#34;: [ { &#34;feature&#34;: 2, &#34;name&#34;: &#34;Body1&#34;, &#34;visible&#34;: true } ], &#34;dirty&#34;: true, &#34;hidden_origin&#34;: [], &#34;marker&#34;: 2, &#34;metadata&#34;: {}, &#34;name&#34;: &#34;Untitled&#34;, &#34;params&#34;: [], &#34;path&#34;: null, &#34;redo&#34;: 0, &#34;revision&#34;: 6, &#34;selection&#34;: [], &#34;sketches&#34;: [ { &#34;curves&#34;: 2, &#34;dof&#34;: 2, &#34;id&#34;: 1, &#34;name&#34;: &#34;Tube&#34;, &#34;profiles&#34;: 2, &#34;status&#34;: &#34;solved&#34;, &#34;visible&#34;: false, &#34;wires_ok&#34;: true } ], &#34;timeline&#34;: [ { &#34;id&#34;: 1, &#34;name&#34;: &#34;Tube&#34;, &#34;type&#34;: &#34;Sketch&#34; }, { &#34;id&#34;: 2, &#34;name&#34;: &#34;Extrude1&#34;, &#34;type&#34;: &#34;ExtrudeFeature&#34; } ], &#34;timeline_folders&#34;: [], &#34;undo&#34;: 4, &#34;units&#34;: &#34;mm&#34; }, &#34;sketch&#34;: { &#34;constraints&#34;: [ { &#34;id&#34;: &#34;k1&#34;, &#34;name&#34;: &#34;Coincident&#34;, &#34;p&#34;: 0, &#34;q&#34;: 1, &#34;type&#34;: &#34;coincident&#34; }, { &#34;id&#34;: &#34;k2&#34;, &#34;name&#34;: &#34;Coincident&#34;, &#34;p&#34;: 0, &#34;q&#34;: 2, &#34;type&#34;: &#34;coincident&#34; } ], &#34;curves&#34;: [ { &#34;center&#34;: &#34;c1.center&#34;, &#34;center_at&#34;: [ 0, 0 ], &#34;construction&#34;: false, &#34;fixed&#34;: false, &#34;fully_constrained&#34;: false, &#34;id&#34;: &#34;c1&#34;, &#34;radius&#34;: 5, &#34;type&#34;: &#34;circle&#34; }, { &#34;center&#34;: &#34;c2.center&#34;, &#34;center_at&#34;: [ 0, 0 ], &#34;construction&#34;: false, &#34;fixed&#34;: false, &#34;fully_constrained&#34;: false, &#34;id&#34;: &#34;c2&#34;, &#34;radius&#34;: 4, &#34;type&#34;: &#34;circle&#34; } ], &#34;dof&#34;: 2, &#34;failing&#34;: [], &#34;fully_constrained&#34;: false, &#34;id&#34;: 1, &#34;links&#34;: [], &#34;name&#34;: &#34;Tube&#34;, &#34;planar_dof&#34;: 2, &#34;plane&#34;: { &#34;origin&#34;: [ 0, 0, 0 ], &#34;x_dir&#34;: [ 1, 0, 0 ], &#34;y_dir&#34;: [ 0, 1, 0 ] }, &#34;points&#34;: [ { &#34;at&#34;: [ 0, 0 ], &#34;fixed&#34;: true, &#34;fully_constrained&#34;: true, &#34;id&#34;: &#34;origin&#34;, &#34;link&#34;: null, &#34;world&#34;: [ 0, 0, 0 ] }, { &#34;at&#34;: [ 0, 0 ], &#34;fixed&#34;: false, &#34;fully_constrained&#34;: true, &#34;id&#34;: &#34;c1.center&#34;, &#34;link&#34;: null, &#34;world&#34;: [ 0, 0, 0 ] }, { &#34;at&#34;: [ 0, 0 ], &#34;fixed&#34;: false, &#34;fully_constrained&#34;: true, &#34;id&#34;: &#34;c2.center&#34;, &#34;link&#34;: null, &#34;world&#34;: [ 0, 0, 0 ] } ], &#34;profiles&#34;: [ { &#34;area_mm2&#34;: 28.27433388230814, &#34;centroid_sketch&#34;: [ -4.922409448679052e-16, -8.408612496854872e-16 ], &#34;curves&#34;: [ &#34;c1&#34; ], &#34;holes&#34;: [ [ &#34;c2&#34; ] ], &#34;index&#34;: 0 }, { &#34;area_mm2&#34;: 50.26548245743669, &#34;centroid_sketch&#34;: [ -2.3567463326187083e-17, 2.1753873374914092e-16 ], &#34;curves&#34;: [ &#34;c2&#34; ], &#34;holes&#34;: [], &#34;index&#34;: 1 } ], &#34;profiles_3d&#34;: [], &#34;status&#34;: &#34;solved&#34;, &#34;visible&#34;: false, &#34;wire_constraints&#34;: [], &#34;wires&#34;: [], &#34;wires_solve&#34;: null, &#34;world_plane&#34;: { &#34;origin&#34;: [ 0, 0, 0 ], &#34;x_dir&#34;: [ 1, 0, 0 ], &#34;y_dir&#34;: [ 0, 1, 0 ] } } }, &#34;reopened&#34;: { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 5, 5, 40 ], &#34;minimum&#34;: [ -5, -5, -4.898587196589414e-16 ], &#34;name&#34;: &#34;Body1&#34;, &#34;volume_mm3&#34;: 1130.9733552923256 } ], &#34;history&#34;: { &#34;active_sketch&#34;: null, &#34;bodies&#34;: [ { &#34;feature&#34;: 2, &#34;name&#34;: &#34;Body1&#34;, &#34;visible&#34;: true } ], &#34;dirty&#34;: false, &#34;hidden_origin&#34;: [], &#34;marker&#34;: 2, &#34;metadata&#34;: {}, &#34;name&#34;: &#34;model&#34;, &#34;params&#34;: [], &#34;path&#34;: &#34;/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0125/native-workers/worker-2/examples/extrude_tube/model.sc&#34;, &#34;redo&#34;: 0, &#34;revision&#34;: 2, &#34;selection&#34;: [], &#34;sketches&#34;: [ { &#34;curves&#34;: 2, &#34;dof&#34;: 2, &#34;id&#34;: 1, &#34;name&#34;: &#34;Tube&#34;, &#34;profiles&#34;: 2, &#34;status&#34;: &#34;solved&#34;, &#34;visible&#34;: false, &#34;wires_ok&#34;: true } ], &#34;timeline&#34;: [ { &#34;id&#34;: 1, &#34;name&#34;: &#34;Tube&#34;, &#34;type&#34;: &#34;Sketch&#34; }, { &#34;id&#34;: 2, &#34;name&#34;: &#34;Extrude1&#34;, &#34;type&#34;: &#34;ExtrudeFeature&#34; } ], &#34;timeline_folders&#34;: [], &#34;undo&#34;: 0, &#34;units&#34;: &#34;mm&#34; }, &#34;sketch&#34;: { &#34;constraints&#34;: [ { &#34;id&#34;: &#34;k1&#34;, &#34;name&#34;: &#34;Coincident&#34;, &#34;p&#34;: 0, &#34;q&#34;: 1, &#34;type&#34;: &#34;coincident&#34; }, { &#34;id&#34;: &#34;k2&#34;, &#34;name&#34;: &#34;Coincident&#34;, &#34;p&#34;: 0, &#34;q&#34;: 2, &#34;type&#34;: &#34;coincident&#34; } ], &#34;curves&#34;: [ { &#34;center&#34;: &#34;c1.center&#34;, &#34;center_at&#34;: [ 0, 0 ], &#34;construction&#34;: false, &#34;fixed&#34;: false, &#34;fully_constrained&#34;: false, &#34;id&#34;: &#34;c1&#34;, &#34;radius&#34;: 5, &#34;type&#34;: &#34;circle&#34; }, { &#34;center&#34;: &#34;c2.center&#34;, &#34;center_at&#34;: [ 0, 0 ], &#34;construction&#34;: false, &#34;fixed&#34;: false, &#34;fully_constrained&#34;: false, &#34;id&#34;: &#34;c2&#34;, &#34;radius&#34;: 4, &#34;type&#34;: &#34;circle&#34; } ], &#34;dof&#34;: 2, &#34;failing&#34;: [], &#34;fully_constrained&#34;: false, &#34;id&#34;: 1, &#34;links&#34;: [], &#34;name&#34;: &#34;Tube&#34;, &#34;planar_dof&#34;: 2, &#34;plane&#34;: { &#34;origin&#34;: [ 0, 0, 0 ], &#34;x_dir&#34;: [ 1, 0, 0 ], &#34;y_dir&#34;: [ 0, 1, 0 ] }, &#34;points&#34;: [ { &#34;at&#34;: [ 0, 0 ], &#34;fixed&#34;: true, &#34;fully_constrained&#34;: true, &#34;id&#34;: &#34;origin&#34;, &#34;link&#34;: null, &#34;world&#34;: [ 0, 0, 0 ] }, { &#34;at&#34;: [ 0, 0 ], &#34;fixed&#34;: false, &#34;fully_constrained&#34;: true, &#34;id&#34;: &#34;c1.center&#34;, &#34;link&#34;: null, &#34;world&#34;: [ 0, 0, 0 ] }, { &#34;at&#34;: [ 0, 0 ], &#34;fixed&#34;: false, &#34;fully_constrained&#34;: true, &#34;id&#34;: &#34;c2.center&#34;, &#34;link&#34;: null, &#34;world&#34;: [ 0, 0, 0 ] } ], &#34;profiles&#34;: [ { &#34;area_mm2&#34;: 28.27433388230814, &#34;centroid_sketch&#34;: [ -4.922409448679052e-16, -8.408612496854872e-16 ], &#34;curves&#34;: [ &#34;c1&#34; ], &#34;holes&#34;: [ [ &#34;c2&#34; ] ], &#34;index&#34;: 0 }, { &#34;area_mm2&#34;: 50.26548245743669, &#34;centroid_sketch&#34;: [ -2.3567463326187083e-17, 2.1753873374914092e-16 ], &#34;curves&#34;: [ &#34;c2&#34; ], &#34;holes&#34;: [], &#34;index&#34;: 1 } ], &#34;profiles_3d&#34;: [], &#34;status&#34;: &#34;solved&#34;, &#34;visible&#34;: false, &#34;wire_constraints&#34;: [], &#34;wires&#34;: [], &#34;wires_solve&#34;: null, &#34;world_plane&#34;: { &#34;origin&#34;: [ 0, 0, 0 ], &#34;x_dir&#34;: [ 1, 0, 0 ], &#34;y_dir&#34;: [ 0, 1, 0 ] } } }, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Saved-edit trace Qualification context step0125 · passed
-Source revision: f7f2d739d4bb577f25cc567fbd00260f57a65513
+Max: [5,5,40] Complete published geometry report { &#34;checks&#34;: { &#34;body_identity&#34;: true, &#34;geometry&#34;: true, &#34;history&#34;: true, &#34;interval&#34;: true, &#34;native_extrusion_count&#34;: true, &#34;reopened_geometry&#34;: true, &#34;reopened_history&#34;: true, &#34;reopened_sketch&#34;: true, &#34;sketch_identity&#34;: true }, &#34;execution_id&#34;: &#34;9e2d9348-793b-4171-a66e-7bd9d3673bcd&#34;, &#34;expected&#34;: { &#34;body_count&#34;: 1, &#34;history_count&#34;: 2, &#34;maximum&#34;: [ 5, 5, 40 ], &#34;minimum&#34;: [ -5, -5, 0 ], &#34;sketch_count&#34;: 1, &#34;volume_mm3&#34;: 1130.9733552923256 }, &#34;observed&#34;: { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 5, 5, 40 ], &#34;minimum&#34;: [ -5, -5, -4.898587196589414e-16 ], &#34;name&#34;: &#34;Body1&#34;, &#34;volume_mm3&#34;: 1130.9733552923256 } ], &#34;features&#34;: [ 2 ], &#34;history&#34;: { &#34;active_sketch&#34;: null, &#34;bodies&#34;: [ { &#34;feature&#34;: 2, &#34;name&#34;: &#34;Body1&#34;, &#34;visible&#34;: true } ], &#34;dirty&#34;: true, &#34;hidden_origin&#34;: [], &#34;marker&#34;: 2, &#34;metadata&#34;: {}, &#34;name&#34;: &#34;Untitled&#34;, &#34;params&#34;: [], &#34;path&#34;: null, &#34;redo&#34;: 0, &#34;revision&#34;: 6, &#34;selection&#34;: [], &#34;sketches&#34;: [ { &#34;curves&#34;: 2, &#34;dof&#34;: 2, &#34;id&#34;: 1, &#34;name&#34;: &#34;Tube&#34;, &#34;profiles&#34;: 2, &#34;status&#34;: &#34;solved&#34;, &#34;visible&#34;: false, &#34;wires_ok&#34;: true } ], &#34;timeline&#34;: [ { &#34;id&#34;: 1, &#34;name&#34;: &#34;Tube&#34;, &#34;type&#34;: &#34;Sketch&#34; }, { &#34;id&#34;: 2, &#34;name&#34;: &#34;Extrude1&#34;, &#34;type&#34;: &#34;ExtrudeFeature&#34; } ], &#34;timeline_folders&#34;: [], &#34;undo&#34;: 4, &#34;units&#34;: &#34;mm&#34; }, &#34;sketch&#34;: { &#34;constraints&#34;: [ { &#34;id&#34;: &#34;k1&#34;, &#34;name&#34;: &#34;Coincident&#34;, &#34;p&#34;: 0, &#34;q&#34;: 1, &#34;type&#34;: &#34;coincident&#34; }, { &#34;id&#34;: &#34;k2&#34;, &#34;name&#34;: &#34;Coincident&#34;, &#34;p&#34;: 0, &#34;q&#34;: 2, &#34;type&#34;: &#34;coincident&#34; } ], &#34;curves&#34;: [ { &#34;center&#34;: &#34;c1.center&#34;, &#34;center_at&#34;: [ 0, 0 ], &#34;construction&#34;: false, &#34;fixed&#34;: false, &#34;fully_constrained&#34;: false, &#34;id&#34;: &#34;c1&#34;, &#34;radius&#34;: 5, &#34;type&#34;: &#34;circle&#34; }, { &#34;center&#34;: &#34;c2.center&#34;, &#34;center_at&#34;: [ 0, 0 ], &#34;construction&#34;: false, &#34;fixed&#34;: false, &#34;fully_constrained&#34;: false, &#34;id&#34;: &#34;c2&#34;, &#34;radius&#34;: 4, &#34;type&#34;: &#34;circle&#34; } ], &#34;dof&#34;: 2, &#34;failing&#34;: [], &#34;fully_constrained&#34;: false, &#34;id&#34;: 1, &#34;links&#34;: [], &#34;name&#34;: &#34;Tube&#34;, &#34;planar_dof&#34;: 2, &#34;plane&#34;: { &#34;origin&#34;: [ 0, 0, 0 ], &#34;x_dir&#34;: [ 1, 0, 0 ], &#34;y_dir&#34;: [ 0, 1, 0 ] }, &#34;points&#34;: [ { &#34;at&#34;: [ 0, 0 ], &#34;fixed&#34;: true, &#34;fully_constrained&#34;: true, &#34;id&#34;: &#34;origin&#34;, &#34;link&#34;: null, &#34;world&#34;: [ 0, 0, 0 ] }, { &#34;at&#34;: [ 0, 0 ], &#34;fixed&#34;: false, &#34;fully_constrained&#34;: true, &#34;id&#34;: &#34;c1.center&#34;, &#34;link&#34;: null, &#34;world&#34;: [ 0, 0, 0 ] }, { &#34;at&#34;: [ 0, 0 ], &#34;fixed&#34;: false, &#34;fully_constrained&#34;: true, &#34;id&#34;: &#34;c2.center&#34;, &#34;link&#34;: null, &#34;world&#34;: [ 0, 0, 0 ] } ], &#34;profiles&#34;: [ { &#34;area_mm2&#34;: 28.27433388230814, &#34;centroid_sketch&#34;: [ -4.922409448679052e-16, -8.408612496854872e-16 ], &#34;curves&#34;: [ &#34;c1&#34; ], &#34;holes&#34;: [ [ &#34;c2&#34; ] ], &#34;index&#34;: 0 }, { &#34;area_mm2&#34;: 50.26548245743669, &#34;centroid_sketch&#34;: [ -2.3567463326187083e-17, 2.1753873374914092e-16 ], &#34;curves&#34;: [ &#34;c2&#34; ], &#34;holes&#34;: [], &#34;index&#34;: 1 } ], &#34;profiles_3d&#34;: [], &#34;status&#34;: &#34;solved&#34;, &#34;visible&#34;: false, &#34;wire_constraints&#34;: [], &#34;wires&#34;: [], &#34;wires_solve&#34;: null, &#34;world_plane&#34;: { &#34;origin&#34;: [ 0, 0, 0 ], &#34;x_dir&#34;: [ 1, 0, 0 ], &#34;y_dir&#34;: [ 0, 1, 0 ] } } }, &#34;reopened&#34;: { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 5, 5, 40 ], &#34;minimum&#34;: [ -5, -5, -4.898587196589414e-16 ], &#34;name&#34;: &#34;Body1&#34;, &#34;volume_mm3&#34;: 1130.9733552923256 } ], &#34;history&#34;: { &#34;active_sketch&#34;: null, &#34;bodies&#34;: [ { &#34;feature&#34;: 2, &#34;name&#34;: &#34;Body1&#34;, &#34;visible&#34;: true } ], &#34;dirty&#34;: false, &#34;hidden_origin&#34;: [], &#34;marker&#34;: 2, &#34;metadata&#34;: {}, &#34;name&#34;: &#34;model&#34;, &#34;params&#34;: [], &#34;path&#34;: &#34;/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0126/native-workers/worker-2/examples/extrude_tube/model.sc&#34;, &#34;redo&#34;: 0, &#34;revision&#34;: 2, &#34;selection&#34;: [], &#34;sketches&#34;: [ { &#34;curves&#34;: 2, &#34;dof&#34;: 2, &#34;id&#34;: 1, &#34;name&#34;: &#34;Tube&#34;, &#34;profiles&#34;: 2, &#34;status&#34;: &#34;solved&#34;, &#34;visible&#34;: false, &#34;wires_ok&#34;: true } ], &#34;timeline&#34;: [ { &#34;id&#34;: 1, &#34;name&#34;: &#34;Tube&#34;, &#34;type&#34;: &#34;Sketch&#34; }, { &#34;id&#34;: 2, &#34;name&#34;: &#34;Extrude1&#34;, &#34;type&#34;: &#34;ExtrudeFeature&#34; } ], &#34;timeline_folders&#34;: [], &#34;undo&#34;: 0, &#34;units&#34;: &#34;mm&#34; }, &#34;sketch&#34;: { &#34;constraints&#34;: [ { &#34;id&#34;: &#34;k1&#34;, &#34;name&#34;: &#34;Coincident&#34;, &#34;p&#34;: 0, &#34;q&#34;: 1, &#34;type&#34;: &#34;coincident&#34; }, { &#34;id&#34;: &#34;k2&#34;, &#34;name&#34;: &#34;Coincident&#34;, &#34;p&#34;: 0, &#34;q&#34;: 2, &#34;type&#34;: &#34;coincident&#34; } ], &#34;curves&#34;: [ { &#34;center&#34;: &#34;c1.center&#34;, &#34;center_at&#34;: [ 0, 0 ], &#34;construction&#34;: false, &#34;fixed&#34;: false, &#34;fully_constrained&#34;: false, &#34;id&#34;: &#34;c1&#34;, &#34;radius&#34;: 5, &#34;type&#34;: &#34;circle&#34; }, { &#34;center&#34;: &#34;c2.center&#34;, &#34;center_at&#34;: [ 0, 0 ], &#34;construction&#34;: false, &#34;fixed&#34;: false, &#34;fully_constrained&#34;: false, &#34;id&#34;: &#34;c2&#34;, &#34;radius&#34;: 4, &#34;type&#34;: &#34;circle&#34; } ], &#34;dof&#34;: 2, &#34;failing&#34;: [], &#34;fully_constrained&#34;: false, &#34;id&#34;: 1, &#34;links&#34;: [], &#34;name&#34;: &#34;Tube&#34;, &#34;planar_dof&#34;: 2, &#34;plane&#34;: { &#34;origin&#34;: [ 0, 0, 0 ], &#34;x_dir&#34;: [ 1, 0, 0 ], &#34;y_dir&#34;: [ 0, 1, 0 ] }, &#34;points&#34;: [ { &#34;at&#34;: [ 0, 0 ], &#34;fixed&#34;: true, &#34;fully_constrained&#34;: true, &#34;id&#34;: &#34;origin&#34;, &#34;link&#34;: null, &#34;world&#34;: [ 0, 0, 0 ] }, { &#34;at&#34;: [ 0, 0 ], &#34;fixed&#34;: false, &#34;fully_constrained&#34;: true, &#34;id&#34;: &#34;c1.center&#34;, &#34;link&#34;: null, &#34;world&#34;: [ 0, 0, 0 ] }, { &#34;at&#34;: [ 0, 0 ], &#34;fixed&#34;: false, &#34;fully_constrained&#34;: true, &#34;id&#34;: &#34;c2.center&#34;, &#34;link&#34;: null, &#34;world&#34;: [ 0, 0, 0 ] } ], &#34;profiles&#34;: [ { &#34;area_mm2&#34;: 28.27433388230814, &#34;centroid_sketch&#34;: [ -4.922409448679052e-16, -8.408612496854872e-16 ], &#34;curves&#34;: [ &#34;c1&#34; ], &#34;holes&#34;: [ [ &#34;c2&#34; ] ], &#34;index&#34;: 0 }, { &#34;area_mm2&#34;: 50.26548245743669, &#34;centroid_sketch&#34;: [ -2.3567463326187083e-17, 2.1753873374914092e-16 ], &#34;curves&#34;: [ &#34;c2&#34; ], &#34;holes&#34;: [], &#34;index&#34;: 1 } ], &#34;profiles_3d&#34;: [], &#34;status&#34;: &#34;solved&#34;, &#34;visible&#34;: false, &#34;wire_constraints&#34;: [], &#34;wires&#34;: [], &#34;wires_solve&#34;: null, &#34;world_plane&#34;: { &#34;origin&#34;: [ 0, 0, 0 ], &#34;x_dir&#34;: [ 1, 0, 0 ], &#34;y_dir&#34;: [ 0, 1, 0 ] } } }, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Saved-edit trace Qualification context step0126 · passed
+Source revision: 3526f7fe28f67d9fa136fbcf1f82a02697f574f8
 Related record Overview API Reference extrude Extrude an authored planar source into a solid.
 sketch.extrude(distance=None, *, through_all=False, dir=None, name=None, profiles=None, taper_deg=0)
 Create a solid Shape from the original planar intent. Explicit &#43; or - selects the geometric operation. For through_all=True, subtract from the exact support body; no independent infinite solid. Explicit Face support remains unchanged. The bounded cardinal datum path preserves its authored frame, with native face history when equivalent or an associative explicit datum plane when qualified. See the Step0073 design log. Finite joins and cuts on a supported extrusion&#39;s historical datum use its original associative frame and the current exact material receiver. Exact simple-profile side datums, literal rotation and bounded union supports follow the Sketch contract. This is distinct from through-all. General cut/intersection extrema and arbitrary contour-side support are not inferred from initial native geometry. A scalar distance follows the sketch normal (negative reverses it). Direction.BOTH splits total thickness equally. A tuple defines independent signed extent bounds spanning zero. Explicit profiles select the closed material region containing each local XY point; a point is not a radius or a selection area. Nested boundaries divide the sketch into distinct regions. In a centered 60 x 40 rectangle with a centered diameter-8 circle, (-20, 0) selects the outer region (plate with hole), (0, 0) selects the disk, and both points select the entire rectangle. Pattern handles select fixed initial grid identities; unlike suppress, they do not change the sketch. Independent profiles use XY. Explicit Sketch preserves the authored plane. Native support is restricted to simple closed sketch regions and strictly nested pairs of rectangles/circles until general planar regions are proven. Keep a through-all cut extrusion in a variable, subtract it from its receiver, then pass that exact variable to the body pattern to repeat the native cut. A finite cut can apply multiple independent closed regions from one detached explicit standard-plane sketch directly to the receiver, when the tool is unnamed, unshifted, not copied and has no sketch patterns. Standalone multi-body extrusion, named/copied tools, and split receiver results are not implied by this contract. Scalar extrusion distance may retain a parameter expression; tuple bounds currently remain literal. Nonzero or symbolic taper_deg supports one finite one-sided rectangle or circle; positive expands, negative contracts. The initial scope excludes through-all, symmetric/interval, explicit region selection and patterned taper. Zero preserves straight extrusion. Parameters distance · Scalar | tuple[float, float] | None (mm) Signed scalar distance or ordered signed extent bounds. through_all · bool Native through cut in exact source subtraction; no distance or dir. dir · Direction | None Explicit direction for positive scalar magnitude; BOTH is total thickness. name · str | None Optional authored body name. profiles · list[tuple[float, float]] | SketchProfileSelection | None Exact local XY points or a fixed owner-local grid subset. taper_deg · Scalar (deg) Signed draft angle away from the start plane, strictly between -90 and 90. Full API Reference
@@ -61,6 +61,8 @@ Pinned requirements source" /><link rel="canonical" href="https://brainboxemb.gi
     
       
         
+          
+            
           
             
           
@@ -166,6 +168,8 @@ Pinned requirements source" /><link rel="canonical" href="https://brainboxemb.gi
           
             
               Cylinder Z
+            
+          
             
           
             
@@ -440,6 +444,10 @@ Pinned requirements source" /><link rel="canonical" href="https://brainboxemb.gi
           
             
               SlotCenterToCenter2D cut in plate
+            
+          
+            
+          
             
           
             
@@ -829,6 +837,10 @@ Pinned requirements source" /><link rel="canonical" href="https://brainboxemb.gi
             
           
             
+          
+            
+          
+            
               extrude_cut
             
           
@@ -1139,6 +1151,8 @@ Pinned requirements source" /><link rel="canonical" href="https://brainboxemb.gi
             
           
             
+          
+            
               composite intersect
             
           
@@ -1170,6 +1184,8 @@ Pinned requirements source" /><link rel="canonical" href="https://brainboxemb.gi
           
             
               Cut 2D
+            
+          
             
           
             
@@ -1485,6 +1501,8 @@ Pinned requirements source" /><link rel="canonical" href="https://brainboxemb.gi
             
           
             
+          
+            
               Direct consumer Plate
             
           
@@ -1492,6 +1510,8 @@ Pinned requirements source" /><link rel="canonical" href="https://brainboxemb.gi
           
             
               Independent rounded contours
+            
+          
             
           
             
@@ -1837,6 +1857,12 @@ Pinned requirements source" /><link rel="canonical" href="https://brainboxemb.gi
             
           
             
+          
+            
+              Editable compensated dimensions
+            
+          
+            
               Dimensioned constant in native pattern count and spacing
             
           
@@ -2122,6 +2148,12 @@ Pinned requirements source" /><link rel="canonical" href="https://brainboxemb.gi
           
             
               Component material and appearance
+            
+          
+            
+              Component profile and explicit compensated width
+            
+          
             
           
             
@@ -2457,7 +2489,11 @@ Pinned requirements source" /><link rel="canonical" href="https://brainboxemb.gi
             
           
             
+          
+            
               Explicit oblique sketch frame
+            
+          
             
           
             
@@ -2895,6 +2931,10 @@ Pinned requirements source" /><link rel="canonical" href="https://brainboxemb.gi
             
           
             
+          
+            
+          
+            
               Nested named components
             
           
@@ -3089,11 +3129,15 @@ Pinned requirements source" /><link rel="canonical" href="https://brainboxemb.gi
             
           
             
+          
+            
               Size table
             
           
             
               Configured child definition
+            
+          
             
           
             
@@ -3341,6 +3385,10 @@ Pinned requirements source" /><link rel="canonical" href="https://brainboxemb.gi
         
       
         
+          
+            
+          
+            
           
             
           
@@ -3935,6 +3983,10 @@ Pinned requirements source" /><link rel="canonical" href="https://brainboxemb.gi
             
           
             
+          
+            
+          
+            
               Technical plate drawing
             
           
@@ -4037,8 +4089,12 @@ Pinned requirements source" /><link rel="canonical" href="https://brainboxemb.gi
   
     
   
+    
+  
   
     
+    
+      
     
       
     
@@ -4266,6 +4322,12 @@ Pinned requirements source" /><link rel="canonical" href="https://brainboxemb.gi
         
           
         
+      
+    
+      
+    
+      
+    
       
     
       
@@ -4497,7 +4559,7 @@ model = sketch.extrude(40)
     &#34;reopened_sketch&#34;: true,
     &#34;sketch_identity&#34;: true
   },
-  &#34;execution_id&#34;: &#34;9d47f12d-e5e2-4962-8001-a1eadd603eef&#34;,
+  &#34;execution_id&#34;: &#34;9e2d9348-793b-4171-a66e-7bd9d3673bcd&#34;,
   &#34;expected&#34;: {
     &#34;body_count&#34;: 1,
     &#34;history_count&#34;: 2,
@@ -4786,7 +4848,7 @@ model = sketch.extrude(40)
       &#34;metadata&#34;: {},
       &#34;name&#34;: &#34;model&#34;,
       &#34;params&#34;: [],
-      &#34;path&#34;: &#34;/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0125/native-workers/worker-2/examples/extrude_tube/model.sc&#34;,
+      &#34;path&#34;: &#34;/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0126/native-workers/worker-2/examples/extrude_tube/model.sc&#34;,
       &#34;redo&#34;: 0,
       &#34;revision&#34;: 2,
       &#34;selection&#34;: [],
@@ -4998,8 +5060,8 @@ model = sketch.extrude(40)
     Execution evidenceGeometry verificationIRNative modelNative session traceSaved-edit trace
   
   Qualification context
-  step0125 · passed
-  Source revision: f7f2d739d4bb577f25cc567fbd00260f57a65513
+  step0126 · passed
+  Source revision: 3526f7fe28f67d9fa136fbcf1f82a02697f574f8
   
 
 
@@ -5089,6 +5151,8 @@ region selection and patterned taper. Zero preserves straight extrusion.
             One closed body matches independent analytic volume and exact bounds before and after reopening.One native sketch and extrusion, exact returned body and sketch identities and two-item timeline; reopened sketch identity, name and world plane agree.The interval case sends distances 30 and 10; native design, PNG and execution evidence are retained.
             Linked specifications and requirements
             
+            
+              
             
               
             
@@ -5255,6 +5319,16 @@ region selection and patterned taper. Zero preserves straight extrusion.
                 
               
                 
+              
+                
+              
+                
+              
+                
+              
+                
+              
+            
               
                 
               
@@ -5607,6 +5681,8 @@ region selection and patterned taper. Zero preserves straight extrusion.
       
     
       
+    
+      
         
           BKS-SC-EXTRUDE-FINITE
           Realize the qualified finite example matrix through one native sketch and one extrusion feature, preserving the sketch identity and literal two-sided interval distances. Retain the expected geometry and sketch plane through save/reopen.
@@ -5743,6 +5819,16 @@ region selection and patterned taper. Zero preserves straight extrusion.
         
       
         
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
       
         
       
@@ -6110,15 +6196,15 @@ region selection and patterned taper. Zero preserves straight extrusion.
 
 	<meta itemprop="name" content="extrude_tube">
 	<meta itemprop="description" content="Workspace index · Open normal example page
-Example Cone Mixed diameter and radius frustum Arbitrary direction Diagonal cylinder Negative direction Cylinder by radius Scaled vector Cylinder X Cylinder Y Cylinder Z Moved sphere Simple box Sphere Sphere by diameter TaperedBox example Torus OvalTube example RectTube example Tube example SlotArcCenter2D cut in plate SlotArcThreePoint2D cut in plate SlotCenterPoint2D cut in plate SlotCenterToCenter2D cut in plate Ellipse2D SlotOverall2D cut in plate Connected profile Connected profile profile_grid_exclude profile_grid_select RegularPolygon2D Individual native corner radii RoundedRectangle2D Plate sketch with radius and diameter circles Raised editable text Independent named copy Asymmetric chamfer Vertical edges extrude_cut extrude_intersection extrude_interval extrude_negative extrude_positive extrude_symmetric extrude_tube extrude_union extrude_xz Countersink on negative extrusion bottom Native planar face selection Face-attached through cut Hole rim Top face edges Vertical edges Copy, rotate and place a hole composition hole_counterbore hole_countersink hole_simple hole_threaded Circular frustum Named polygon Material and independent appearance Entire rectangle without a hole Only the circular disk Plate with a hole Turned cylinder Open tray composite intersect containing intersect curved intersect cut Cut 2D Face hole intersect Intersect 2D Stack two boxes moved cut nested cut Overlapping boxes round boss round through hole Chain three boxes unchanged cut Union 2D Direct consumer Plate Independent rounded contours Mirror an asymmetric body circular pattern Legacy named cut pattern linear pattern Closed contour pattern rectangular pattern Create an associative circular sketch pattern. Linear holes Mirror sketch curves with native symmetry constraints. Create an associative rectangular sketch pattern. Dimensioned constant in native pattern count and spacing Post-construction length Post-construction length Editable centered box Native mathematical dependencies Editable path width and corner radius Function-based editable plate Editable polygon width and corner radius Static assembly context Static assembly decorator Component context Component decorator Editable class-based plate Component material and appearance Three linked cubes with automatic and manual views Native Hinge Linked native Hinge Linked component copy Ordered occurrence placement Absolute box Absolute placement of a right-nested union Absolute sphere with explicit anchor align top Box with corner origin Horizontal cylinder resting on Z zero Explicit oblique sketch frame Move a box Move, cut, then move again Move a composite Boolean tool Move the result of a nested union Editable plate with movable hole Parametric bottom anchor (consumer regression) Rotate the same body using axis and angle Rotate an asymmetric body Plate sketch Nested assembly placement Attached cutter Side attachment Top attachment of an oriented cylinder Nested named components Centered on the top face on side on top Size table Configured child definition Optional native cut Editable sheet blank Contour flange Edge flange Native fold Hem Path flange Perforate Technical plate drawing Open Primary record Model and source Model Published native model preview Design information Authored API example description (exact same model source):
+Example Cone Mixed diameter and radius frustum Arbitrary direction Diagonal cylinder Negative direction Cylinder by radius Scaled vector Cylinder X Cylinder Y Cylinder Z Moved sphere Simple box Sphere Sphere by diameter TaperedBox example Torus OvalTube example RectTube example Tube example SlotArcCenter2D cut in plate SlotArcThreePoint2D cut in plate SlotCenterPoint2D cut in plate SlotCenterToCenter2D cut in plate Ellipse2D SlotOverall2D cut in plate Connected profile Connected profile profile_grid_exclude profile_grid_select RegularPolygon2D Individual native corner radii RoundedRectangle2D Plate sketch with radius and diameter circles Raised editable text Independent named copy Asymmetric chamfer Vertical edges extrude_cut extrude_intersection extrude_interval extrude_negative extrude_positive extrude_symmetric extrude_tube extrude_union extrude_xz Countersink on negative extrusion bottom Native planar face selection Face-attached through cut Hole rim Top face edges Vertical edges Copy, rotate and place a hole composition hole_counterbore hole_countersink hole_simple hole_threaded Circular frustum Named polygon Material and independent appearance Entire rectangle without a hole Only the circular disk Plate with a hole Turned cylinder Open tray composite intersect containing intersect curved intersect cut Cut 2D Face hole intersect Intersect 2D Stack two boxes moved cut nested cut Overlapping boxes round boss round through hole Chain three boxes unchanged cut Union 2D Direct consumer Plate Independent rounded contours Mirror an asymmetric body circular pattern Legacy named cut pattern linear pattern Closed contour pattern rectangular pattern Create an associative circular sketch pattern. Linear holes Mirror sketch curves with native symmetry constraints. Create an associative rectangular sketch pattern. Editable compensated dimensions Dimensioned constant in native pattern count and spacing Post-construction length Post-construction length Editable centered box Native mathematical dependencies Editable path width and corner radius Function-based editable plate Editable polygon width and corner radius Static assembly context Static assembly decorator Component context Component decorator Editable class-based plate Component material and appearance Component profile and explicit compensated width Three linked cubes with automatic and manual views Native Hinge Linked native Hinge Linked component copy Ordered occurrence placement Absolute box Absolute placement of a right-nested union Absolute sphere with explicit anchor align top Box with corner origin Horizontal cylinder resting on Z zero Explicit oblique sketch frame Move a box Move, cut, then move again Move a composite Boolean tool Move the result of a nested union Editable plate with movable hole Parametric bottom anchor (consumer regression) Rotate the same body using axis and angle Rotate an asymmetric body Plate sketch Nested assembly placement Attached cutter Side attachment Top attachment of an oriented cylinder Nested named components Centered on the top face on side on top Size table Configured child definition Optional native cut Editable sheet blank Contour flange Edge flange Native fold Hem Path flange Perforate Technical plate drawing Open Primary record Model and source Model Published native model preview Design information Authored API example description (exact same model source):
 Extrude the source into a solid.
 Model source examples/extrude_tube/model.py
 from cbpf import Circle2D, Sketch with Sketch(name=&#34;Tube&#34;) as sketch: Circle2D(d=10) Circle2D(d=8) model = sketch.extrude(40) Model parameters Declared parameters from the expected model IR; not measured backend values.
 No named model parameters declared.
 Expected model setup (IR) { &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;direction&#34;: null, &#34;distance&#34;: 40, &#34;source&#34;: { &#34;entities&#34;: [ { &#34;diameter&#34;: 10, &#34;position&#34;: [ 0, 0 ], &#34;type&#34;: &#34;circle2d&#34; }, { &#34;diameter&#34;: 8, &#34;position&#34;: [ 0, 0 ], &#34;type&#34;: &#34;circle2d&#34; } ], &#34;name&#34;: &#34;Tube&#34;, &#34;plane&#34;: &#34;XY&#34;, &#34;type&#34;: &#34;sketch&#34; }, &#34;type&#34;: &#34;extrude&#34; }, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 Body Closed Volume (mm³) Bounds (mm) Body1 true 1130.9733552923256 Min: [-5,-5,-4.898587196589414e-16]
-Max: [5,5,40] Complete published geometry report { &#34;checks&#34;: { &#34;body_identity&#34;: true, &#34;geometry&#34;: true, &#34;history&#34;: true, &#34;interval&#34;: true, &#34;native_extrusion_count&#34;: true, &#34;reopened_geometry&#34;: true, &#34;reopened_history&#34;: true, &#34;reopened_sketch&#34;: true, &#34;sketch_identity&#34;: true }, &#34;execution_id&#34;: &#34;9d47f12d-e5e2-4962-8001-a1eadd603eef&#34;, &#34;expected&#34;: { &#34;body_count&#34;: 1, &#34;history_count&#34;: 2, &#34;maximum&#34;: [ 5, 5, 40 ], &#34;minimum&#34;: [ -5, -5, 0 ], &#34;sketch_count&#34;: 1, &#34;volume_mm3&#34;: 1130.9733552923256 }, &#34;observed&#34;: { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 5, 5, 40 ], &#34;minimum&#34;: [ -5, -5, -4.898587196589414e-16 ], &#34;name&#34;: &#34;Body1&#34;, &#34;volume_mm3&#34;: 1130.9733552923256 } ], &#34;features&#34;: [ 2 ], &#34;history&#34;: { &#34;active_sketch&#34;: null, &#34;bodies&#34;: [ { &#34;feature&#34;: 2, &#34;name&#34;: &#34;Body1&#34;, &#34;visible&#34;: true } ], &#34;dirty&#34;: true, &#34;hidden_origin&#34;: [], &#34;marker&#34;: 2, &#34;metadata&#34;: {}, &#34;name&#34;: &#34;Untitled&#34;, &#34;params&#34;: [], &#34;path&#34;: null, &#34;redo&#34;: 0, &#34;revision&#34;: 6, &#34;selection&#34;: [], &#34;sketches&#34;: [ { &#34;curves&#34;: 2, &#34;dof&#34;: 2, &#34;id&#34;: 1, &#34;name&#34;: &#34;Tube&#34;, &#34;profiles&#34;: 2, &#34;status&#34;: &#34;solved&#34;, &#34;visible&#34;: false, &#34;wires_ok&#34;: true } ], &#34;timeline&#34;: [ { &#34;id&#34;: 1, &#34;name&#34;: &#34;Tube&#34;, &#34;type&#34;: &#34;Sketch&#34; }, { &#34;id&#34;: 2, &#34;name&#34;: &#34;Extrude1&#34;, &#34;type&#34;: &#34;ExtrudeFeature&#34; } ], &#34;timeline_folders&#34;: [], &#34;undo&#34;: 4, &#34;units&#34;: &#34;mm&#34; }, &#34;sketch&#34;: { &#34;constraints&#34;: [ { &#34;id&#34;: &#34;k1&#34;, &#34;name&#34;: &#34;Coincident&#34;, &#34;p&#34;: 0, &#34;q&#34;: 1, &#34;type&#34;: &#34;coincident&#34; }, { &#34;id&#34;: &#34;k2&#34;, &#34;name&#34;: &#34;Coincident&#34;, &#34;p&#34;: 0, &#34;q&#34;: 2, &#34;type&#34;: &#34;coincident&#34; } ], &#34;curves&#34;: [ { &#34;center&#34;: &#34;c1.center&#34;, &#34;center_at&#34;: [ 0, 0 ], &#34;construction&#34;: false, &#34;fixed&#34;: false, &#34;fully_constrained&#34;: false, &#34;id&#34;: &#34;c1&#34;, &#34;radius&#34;: 5, &#34;type&#34;: &#34;circle&#34; }, { &#34;center&#34;: &#34;c2.center&#34;, &#34;center_at&#34;: [ 0, 0 ], &#34;construction&#34;: false, &#34;fixed&#34;: false, &#34;fully_constrained&#34;: false, &#34;id&#34;: &#34;c2&#34;, &#34;radius&#34;: 4, &#34;type&#34;: &#34;circle&#34; } ], &#34;dof&#34;: 2, &#34;failing&#34;: [], &#34;fully_constrained&#34;: false, &#34;id&#34;: 1, &#34;links&#34;: [], &#34;name&#34;: &#34;Tube&#34;, &#34;planar_dof&#34;: 2, &#34;plane&#34;: { &#34;origin&#34;: [ 0, 0, 0 ], &#34;x_dir&#34;: [ 1, 0, 0 ], &#34;y_dir&#34;: [ 0, 1, 0 ] }, &#34;points&#34;: [ { &#34;at&#34;: [ 0, 0 ], &#34;fixed&#34;: true, &#34;fully_constrained&#34;: true, &#34;id&#34;: &#34;origin&#34;, &#34;link&#34;: null, &#34;world&#34;: [ 0, 0, 0 ] }, { &#34;at&#34;: [ 0, 0 ], &#34;fixed&#34;: false, &#34;fully_constrained&#34;: true, &#34;id&#34;: &#34;c1.center&#34;, &#34;link&#34;: null, &#34;world&#34;: [ 0, 0, 0 ] }, { &#34;at&#34;: [ 0, 0 ], &#34;fixed&#34;: false, &#34;fully_constrained&#34;: true, &#34;id&#34;: &#34;c2.center&#34;, &#34;link&#34;: null, &#34;world&#34;: [ 0, 0, 0 ] } ], &#34;profiles&#34;: [ { &#34;area_mm2&#34;: 28.27433388230814, &#34;centroid_sketch&#34;: [ -4.922409448679052e-16, -8.408612496854872e-16 ], &#34;curves&#34;: [ &#34;c1&#34; ], &#34;holes&#34;: [ [ &#34;c2&#34; ] ], &#34;index&#34;: 0 }, { &#34;area_mm2&#34;: 50.26548245743669, &#34;centroid_sketch&#34;: [ -2.3567463326187083e-17, 2.1753873374914092e-16 ], &#34;curves&#34;: [ &#34;c2&#34; ], &#34;holes&#34;: [], &#34;index&#34;: 1 } ], &#34;profiles_3d&#34;: [], &#34;status&#34;: &#34;solved&#34;, &#34;visible&#34;: false, &#34;wire_constraints&#34;: [], &#34;wires&#34;: [], &#34;wires_solve&#34;: null, &#34;world_plane&#34;: { &#34;origin&#34;: [ 0, 0, 0 ], &#34;x_dir&#34;: [ 1, 0, 0 ], &#34;y_dir&#34;: [ 0, 1, 0 ] } } }, &#34;reopened&#34;: { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 5, 5, 40 ], &#34;minimum&#34;: [ -5, -5, -4.898587196589414e-16 ], &#34;name&#34;: &#34;Body1&#34;, &#34;volume_mm3&#34;: 1130.9733552923256 } ], &#34;history&#34;: { &#34;active_sketch&#34;: null, &#34;bodies&#34;: [ { &#34;feature&#34;: 2, &#34;name&#34;: &#34;Body1&#34;, &#34;visible&#34;: true } ], &#34;dirty&#34;: false, &#34;hidden_origin&#34;: [], &#34;marker&#34;: 2, &#34;metadata&#34;: {}, &#34;name&#34;: &#34;model&#34;, &#34;params&#34;: [], &#34;path&#34;: &#34;/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0125/native-workers/worker-2/examples/extrude_tube/model.sc&#34;, &#34;redo&#34;: 0, &#34;revision&#34;: 2, &#34;selection&#34;: [], &#34;sketches&#34;: [ { &#34;curves&#34;: 2, &#34;dof&#34;: 2, &#34;id&#34;: 1, &#34;name&#34;: &#34;Tube&#34;, &#34;profiles&#34;: 2, &#34;status&#34;: &#34;solved&#34;, &#34;visible&#34;: false, &#34;wires_ok&#34;: true } ], &#34;timeline&#34;: [ { &#34;id&#34;: 1, &#34;name&#34;: &#34;Tube&#34;, &#34;type&#34;: &#34;Sketch&#34; }, { &#34;id&#34;: 2, &#34;name&#34;: &#34;Extrude1&#34;, &#34;type&#34;: &#34;ExtrudeFeature&#34; } ], &#34;timeline_folders&#34;: [], &#34;undo&#34;: 0, &#34;units&#34;: &#34;mm&#34; }, &#34;sketch&#34;: { &#34;constraints&#34;: [ { &#34;id&#34;: &#34;k1&#34;, &#34;name&#34;: &#34;Coincident&#34;, &#34;p&#34;: 0, &#34;q&#34;: 1, &#34;type&#34;: &#34;coincident&#34; }, { &#34;id&#34;: &#34;k2&#34;, &#34;name&#34;: &#34;Coincident&#34;, &#34;p&#34;: 0, &#34;q&#34;: 2, &#34;type&#34;: &#34;coincident&#34; } ], &#34;curves&#34;: [ { &#34;center&#34;: &#34;c1.center&#34;, &#34;center_at&#34;: [ 0, 0 ], &#34;construction&#34;: false, &#34;fixed&#34;: false, &#34;fully_constrained&#34;: false, &#34;id&#34;: &#34;c1&#34;, &#34;radius&#34;: 5, &#34;type&#34;: &#34;circle&#34; }, { &#34;center&#34;: &#34;c2.center&#34;, &#34;center_at&#34;: [ 0, 0 ], &#34;construction&#34;: false, &#34;fixed&#34;: false, &#34;fully_constrained&#34;: false, &#34;id&#34;: &#34;c2&#34;, &#34;radius&#34;: 4, &#34;type&#34;: &#34;circle&#34; } ], &#34;dof&#34;: 2, &#34;failing&#34;: [], &#34;fully_constrained&#34;: false, &#34;id&#34;: 1, &#34;links&#34;: [], &#34;name&#34;: &#34;Tube&#34;, &#34;planar_dof&#34;: 2, &#34;plane&#34;: { &#34;origin&#34;: [ 0, 0, 0 ], &#34;x_dir&#34;: [ 1, 0, 0 ], &#34;y_dir&#34;: [ 0, 1, 0 ] }, &#34;points&#34;: [ { &#34;at&#34;: [ 0, 0 ], &#34;fixed&#34;: true, &#34;fully_constrained&#34;: true, &#34;id&#34;: &#34;origin&#34;, &#34;link&#34;: null, &#34;world&#34;: [ 0, 0, 0 ] }, { &#34;at&#34;: [ 0, 0 ], &#34;fixed&#34;: false, &#34;fully_constrained&#34;: true, &#34;id&#34;: &#34;c1.center&#34;, &#34;link&#34;: null, &#34;world&#34;: [ 0, 0, 0 ] }, { &#34;at&#34;: [ 0, 0 ], &#34;fixed&#34;: false, &#34;fully_constrained&#34;: true, &#34;id&#34;: &#34;c2.center&#34;, &#34;link&#34;: null, &#34;world&#34;: [ 0, 0, 0 ] } ], &#34;profiles&#34;: [ { &#34;area_mm2&#34;: 28.27433388230814, &#34;centroid_sketch&#34;: [ -4.922409448679052e-16, -8.408612496854872e-16 ], &#34;curves&#34;: [ &#34;c1&#34; ], &#34;holes&#34;: [ [ &#34;c2&#34; ] ], &#34;index&#34;: 0 }, { &#34;area_mm2&#34;: 50.26548245743669, &#34;centroid_sketch&#34;: [ -2.3567463326187083e-17, 2.1753873374914092e-16 ], &#34;curves&#34;: [ &#34;c2&#34; ], &#34;holes&#34;: [], &#34;index&#34;: 1 } ], &#34;profiles_3d&#34;: [], &#34;status&#34;: &#34;solved&#34;, &#34;visible&#34;: false, &#34;wire_constraints&#34;: [], &#34;wires&#34;: [], &#34;wires_solve&#34;: null, &#34;world_plane&#34;: { &#34;origin&#34;: [ 0, 0, 0 ], &#34;x_dir&#34;: [ 1, 0, 0 ], &#34;y_dir&#34;: [ 0, 1, 0 ] } } }, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Saved-edit trace Qualification context step0125 · passed
-Source revision: f7f2d739d4bb577f25cc567fbd00260f57a65513
+Max: [5,5,40] Complete published geometry report { &#34;checks&#34;: { &#34;body_identity&#34;: true, &#34;geometry&#34;: true, &#34;history&#34;: true, &#34;interval&#34;: true, &#34;native_extrusion_count&#34;: true, &#34;reopened_geometry&#34;: true, &#34;reopened_history&#34;: true, &#34;reopened_sketch&#34;: true, &#34;sketch_identity&#34;: true }, &#34;execution_id&#34;: &#34;9e2d9348-793b-4171-a66e-7bd9d3673bcd&#34;, &#34;expected&#34;: { &#34;body_count&#34;: 1, &#34;history_count&#34;: 2, &#34;maximum&#34;: [ 5, 5, 40 ], &#34;minimum&#34;: [ -5, -5, 0 ], &#34;sketch_count&#34;: 1, &#34;volume_mm3&#34;: 1130.9733552923256 }, &#34;observed&#34;: { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 5, 5, 40 ], &#34;minimum&#34;: [ -5, -5, -4.898587196589414e-16 ], &#34;name&#34;: &#34;Body1&#34;, &#34;volume_mm3&#34;: 1130.9733552923256 } ], &#34;features&#34;: [ 2 ], &#34;history&#34;: { &#34;active_sketch&#34;: null, &#34;bodies&#34;: [ { &#34;feature&#34;: 2, &#34;name&#34;: &#34;Body1&#34;, &#34;visible&#34;: true } ], &#34;dirty&#34;: true, &#34;hidden_origin&#34;: [], &#34;marker&#34;: 2, &#34;metadata&#34;: {}, &#34;name&#34;: &#34;Untitled&#34;, &#34;params&#34;: [], &#34;path&#34;: null, &#34;redo&#34;: 0, &#34;revision&#34;: 6, &#34;selection&#34;: [], &#34;sketches&#34;: [ { &#34;curves&#34;: 2, &#34;dof&#34;: 2, &#34;id&#34;: 1, &#34;name&#34;: &#34;Tube&#34;, &#34;profiles&#34;: 2, &#34;status&#34;: &#34;solved&#34;, &#34;visible&#34;: false, &#34;wires_ok&#34;: true } ], &#34;timeline&#34;: [ { &#34;id&#34;: 1, &#34;name&#34;: &#34;Tube&#34;, &#34;type&#34;: &#34;Sketch&#34; }, { &#34;id&#34;: 2, &#34;name&#34;: &#34;Extrude1&#34;, &#34;type&#34;: &#34;ExtrudeFeature&#34; } ], &#34;timeline_folders&#34;: [], &#34;undo&#34;: 4, &#34;units&#34;: &#34;mm&#34; }, &#34;sketch&#34;: { &#34;constraints&#34;: [ { &#34;id&#34;: &#34;k1&#34;, &#34;name&#34;: &#34;Coincident&#34;, &#34;p&#34;: 0, &#34;q&#34;: 1, &#34;type&#34;: &#34;coincident&#34; }, { &#34;id&#34;: &#34;k2&#34;, &#34;name&#34;: &#34;Coincident&#34;, &#34;p&#34;: 0, &#34;q&#34;: 2, &#34;type&#34;: &#34;coincident&#34; } ], &#34;curves&#34;: [ { &#34;center&#34;: &#34;c1.center&#34;, &#34;center_at&#34;: [ 0, 0 ], &#34;construction&#34;: false, &#34;fixed&#34;: false, &#34;fully_constrained&#34;: false, &#34;id&#34;: &#34;c1&#34;, &#34;radius&#34;: 5, &#34;type&#34;: &#34;circle&#34; }, { &#34;center&#34;: &#34;c2.center&#34;, &#34;center_at&#34;: [ 0, 0 ], &#34;construction&#34;: false, &#34;fixed&#34;: false, &#34;fully_constrained&#34;: false, &#34;id&#34;: &#34;c2&#34;, &#34;radius&#34;: 4, &#34;type&#34;: &#34;circle&#34; } ], &#34;dof&#34;: 2, &#34;failing&#34;: [], &#34;fully_constrained&#34;: false, &#34;id&#34;: 1, &#34;links&#34;: [], &#34;name&#34;: &#34;Tube&#34;, &#34;planar_dof&#34;: 2, &#34;plane&#34;: { &#34;origin&#34;: [ 0, 0, 0 ], &#34;x_dir&#34;: [ 1, 0, 0 ], &#34;y_dir&#34;: [ 0, 1, 0 ] }, &#34;points&#34;: [ { &#34;at&#34;: [ 0, 0 ], &#34;fixed&#34;: true, &#34;fully_constrained&#34;: true, &#34;id&#34;: &#34;origin&#34;, &#34;link&#34;: null, &#34;world&#34;: [ 0, 0, 0 ] }, { &#34;at&#34;: [ 0, 0 ], &#34;fixed&#34;: false, &#34;fully_constrained&#34;: true, &#34;id&#34;: &#34;c1.center&#34;, &#34;link&#34;: null, &#34;world&#34;: [ 0, 0, 0 ] }, { &#34;at&#34;: [ 0, 0 ], &#34;fixed&#34;: false, &#34;fully_constrained&#34;: true, &#34;id&#34;: &#34;c2.center&#34;, &#34;link&#34;: null, &#34;world&#34;: [ 0, 0, 0 ] } ], &#34;profiles&#34;: [ { &#34;area_mm2&#34;: 28.27433388230814, &#34;centroid_sketch&#34;: [ -4.922409448679052e-16, -8.408612496854872e-16 ], &#34;curves&#34;: [ &#34;c1&#34; ], &#34;holes&#34;: [ [ &#34;c2&#34; ] ], &#34;index&#34;: 0 }, { &#34;area_mm2&#34;: 50.26548245743669, &#34;centroid_sketch&#34;: [ -2.3567463326187083e-17, 2.1753873374914092e-16 ], &#34;curves&#34;: [ &#34;c2&#34; ], &#34;holes&#34;: [], &#34;index&#34;: 1 } ], &#34;profiles_3d&#34;: [], &#34;status&#34;: &#34;solved&#34;, &#34;visible&#34;: false, &#34;wire_constraints&#34;: [], &#34;wires&#34;: [], &#34;wires_solve&#34;: null, &#34;world_plane&#34;: { &#34;origin&#34;: [ 0, 0, 0 ], &#34;x_dir&#34;: [ 1, 0, 0 ], &#34;y_dir&#34;: [ 0, 1, 0 ] } } }, &#34;reopened&#34;: { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 5, 5, 40 ], &#34;minimum&#34;: [ -5, -5, -4.898587196589414e-16 ], &#34;name&#34;: &#34;Body1&#34;, &#34;volume_mm3&#34;: 1130.9733552923256 } ], &#34;history&#34;: { &#34;active_sketch&#34;: null, &#34;bodies&#34;: [ { &#34;feature&#34;: 2, &#34;name&#34;: &#34;Body1&#34;, &#34;visible&#34;: true } ], &#34;dirty&#34;: false, &#34;hidden_origin&#34;: [], &#34;marker&#34;: 2, &#34;metadata&#34;: {}, &#34;name&#34;: &#34;model&#34;, &#34;params&#34;: [], &#34;path&#34;: &#34;/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0126/native-workers/worker-2/examples/extrude_tube/model.sc&#34;, &#34;redo&#34;: 0, &#34;revision&#34;: 2, &#34;selection&#34;: [], &#34;sketches&#34;: [ { &#34;curves&#34;: 2, &#34;dof&#34;: 2, &#34;id&#34;: 1, &#34;name&#34;: &#34;Tube&#34;, &#34;profiles&#34;: 2, &#34;status&#34;: &#34;solved&#34;, &#34;visible&#34;: false, &#34;wires_ok&#34;: true } ], &#34;timeline&#34;: [ { &#34;id&#34;: 1, &#34;name&#34;: &#34;Tube&#34;, &#34;type&#34;: &#34;Sketch&#34; }, { &#34;id&#34;: 2, &#34;name&#34;: &#34;Extrude1&#34;, &#34;type&#34;: &#34;ExtrudeFeature&#34; } ], &#34;timeline_folders&#34;: [], &#34;undo&#34;: 0, &#34;units&#34;: &#34;mm&#34; }, &#34;sketch&#34;: { &#34;constraints&#34;: [ { &#34;id&#34;: &#34;k1&#34;, &#34;name&#34;: &#34;Coincident&#34;, &#34;p&#34;: 0, &#34;q&#34;: 1, &#34;type&#34;: &#34;coincident&#34; }, { &#34;id&#34;: &#34;k2&#34;, &#34;name&#34;: &#34;Coincident&#34;, &#34;p&#34;: 0, &#34;q&#34;: 2, &#34;type&#34;: &#34;coincident&#34; } ], &#34;curves&#34;: [ { &#34;center&#34;: &#34;c1.center&#34;, &#34;center_at&#34;: [ 0, 0 ], &#34;construction&#34;: false, &#34;fixed&#34;: false, &#34;fully_constrained&#34;: false, &#34;id&#34;: &#34;c1&#34;, &#34;radius&#34;: 5, &#34;type&#34;: &#34;circle&#34; }, { &#34;center&#34;: &#34;c2.center&#34;, &#34;center_at&#34;: [ 0, 0 ], &#34;construction&#34;: false, &#34;fixed&#34;: false, &#34;fully_constrained&#34;: false, &#34;id&#34;: &#34;c2&#34;, &#34;radius&#34;: 4, &#34;type&#34;: &#34;circle&#34; } ], &#34;dof&#34;: 2, &#34;failing&#34;: [], &#34;fully_constrained&#34;: false, &#34;id&#34;: 1, &#34;links&#34;: [], &#34;name&#34;: &#34;Tube&#34;, &#34;planar_dof&#34;: 2, &#34;plane&#34;: { &#34;origin&#34;: [ 0, 0, 0 ], &#34;x_dir&#34;: [ 1, 0, 0 ], &#34;y_dir&#34;: [ 0, 1, 0 ] }, &#34;points&#34;: [ { &#34;at&#34;: [ 0, 0 ], &#34;fixed&#34;: true, &#34;fully_constrained&#34;: true, &#34;id&#34;: &#34;origin&#34;, &#34;link&#34;: null, &#34;world&#34;: [ 0, 0, 0 ] }, { &#34;at&#34;: [ 0, 0 ], &#34;fixed&#34;: false, &#34;fully_constrained&#34;: true, &#34;id&#34;: &#34;c1.center&#34;, &#34;link&#34;: null, &#34;world&#34;: [ 0, 0, 0 ] }, { &#34;at&#34;: [ 0, 0 ], &#34;fixed&#34;: false, &#34;fully_constrained&#34;: true, &#34;id&#34;: &#34;c2.center&#34;, &#34;link&#34;: null, &#34;world&#34;: [ 0, 0, 0 ] } ], &#34;profiles&#34;: [ { &#34;area_mm2&#34;: 28.27433388230814, &#34;centroid_sketch&#34;: [ -4.922409448679052e-16, -8.408612496854872e-16 ], &#34;curves&#34;: [ &#34;c1&#34; ], &#34;holes&#34;: [ [ &#34;c2&#34; ] ], &#34;index&#34;: 0 }, { &#34;area_mm2&#34;: 50.26548245743669, &#34;centroid_sketch&#34;: [ -2.3567463326187083e-17, 2.1753873374914092e-16 ], &#34;curves&#34;: [ &#34;c2&#34; ], &#34;holes&#34;: [], &#34;index&#34;: 1 } ], &#34;profiles_3d&#34;: [], &#34;status&#34;: &#34;solved&#34;, &#34;visible&#34;: false, &#34;wire_constraints&#34;: [], &#34;wires&#34;: [], &#34;wires_solve&#34;: null, &#34;world_plane&#34;: { &#34;origin&#34;: [ 0, 0, 0 ], &#34;x_dir&#34;: [ 1, 0, 0 ], &#34;y_dir&#34;: [ 0, 1, 0 ] } } }, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Saved-edit trace Qualification context step0126 · passed
+Source revision: 3526f7fe28f67d9fa136fbcf1f82a02697f574f8
 Related record Overview API Reference extrude Extrude an authored planar source into a solid.
 sketch.extrude(distance=None, *, through_all=False, dir=None, name=None, profiles=None, taper_deg=0)
 Create a solid Shape from the original planar intent. Explicit &#43; or - selects the geometric operation. For through_all=True, subtract from the exact support body; no independent infinite solid. Explicit Face support remains unchanged. The bounded cardinal datum path preserves its authored frame, with native face history when equivalent or an associative explicit datum plane when qualified. See the Step0073 design log. Finite joins and cuts on a supported extrusion&#39;s historical datum use its original associative frame and the current exact material receiver. Exact simple-profile side datums, literal rotation and bounded union supports follow the Sketch contract. This is distinct from through-all. General cut/intersection extrema and arbitrary contour-side support are not inferred from initial native geometry. A scalar distance follows the sketch normal (negative reverses it). Direction.BOTH splits total thickness equally. A tuple defines independent signed extent bounds spanning zero. Explicit profiles select the closed material region containing each local XY point; a point is not a radius or a selection area. Nested boundaries divide the sketch into distinct regions. In a centered 60 x 40 rectangle with a centered diameter-8 circle, (-20, 0) selects the outer region (plate with hole), (0, 0) selects the disk, and both points select the entire rectangle. Pattern handles select fixed initial grid identities; unlike suppress, they do not change the sketch. Independent profiles use XY. Explicit Sketch preserves the authored plane. Native support is restricted to simple closed sketch regions and strictly nested pairs of rectangles/circles until general planar regions are proven. Keep a through-all cut extrusion in a variable, subtract it from its receiver, then pass that exact variable to the body pattern to repeat the native cut. A finite cut can apply multiple independent closed regions from one detached explicit standard-plane sketch directly to the receiver, when the tool is unnamed, unshifted, not copied and has no sketch patterns. Standalone multi-body extrusion, named/copied tools, and split receiver results are not implied by this contract. Scalar extrusion distance may retain a parameter expression; tuple bounds currently remain literal. Nonzero or symbolic taper_deg supports one finite one-sided rectangle or circle; positive expands, negative contracts. The initial scope excludes through-all, symmetric/interval, explicit region selection and patterned taper. Zero preserves straight extrusion. Parameters distance · Scalar | tuple[float, float] | None (mm) Signed scalar distance or ordered signed extent bounds. through_all · bool Native through cut in exact source subtraction; no distance or dir. dir · Direction | None Explicit direction for positive scalar magnitude; BOTH is total thickness. name · str | None Optional authored body name. profiles · list[tuple[float, float]] | SketchProfileSelection | None Exact local XY points or a fixed owner-local grid subset. taper_deg · Scalar (deg) Signed draft angle away from the start plane, strictly between -90 and 90. Full API Reference
@@ -6149,19 +6235,19 @@ Pinned requirements source
 REQ-014 — Feature history First proof: Later
 Acceptance criterion Preserve ordered model intent and distinguish feature identity from backend handles.
 Pinned requirements source">
-	<meta itemprop="wordCount" content="2409">
+	<meta itemprop="wordCount" content="2418">
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="extrude_tube">
 	<meta name="twitter:description" content="Workspace index · Open normal example page
-Example Cone Mixed diameter and radius frustum Arbitrary direction Diagonal cylinder Negative direction Cylinder by radius Scaled vector Cylinder X Cylinder Y Cylinder Z Moved sphere Simple box Sphere Sphere by diameter TaperedBox example Torus OvalTube example RectTube example Tube example SlotArcCenter2D cut in plate SlotArcThreePoint2D cut in plate SlotCenterPoint2D cut in plate SlotCenterToCenter2D cut in plate Ellipse2D SlotOverall2D cut in plate Connected profile Connected profile profile_grid_exclude profile_grid_select RegularPolygon2D Individual native corner radii RoundedRectangle2D Plate sketch with radius and diameter circles Raised editable text Independent named copy Asymmetric chamfer Vertical edges extrude_cut extrude_intersection extrude_interval extrude_negative extrude_positive extrude_symmetric extrude_tube extrude_union extrude_xz Countersink on negative extrusion bottom Native planar face selection Face-attached through cut Hole rim Top face edges Vertical edges Copy, rotate and place a hole composition hole_counterbore hole_countersink hole_simple hole_threaded Circular frustum Named polygon Material and independent appearance Entire rectangle without a hole Only the circular disk Plate with a hole Turned cylinder Open tray composite intersect containing intersect curved intersect cut Cut 2D Face hole intersect Intersect 2D Stack two boxes moved cut nested cut Overlapping boxes round boss round through hole Chain three boxes unchanged cut Union 2D Direct consumer Plate Independent rounded contours Mirror an asymmetric body circular pattern Legacy named cut pattern linear pattern Closed contour pattern rectangular pattern Create an associative circular sketch pattern. Linear holes Mirror sketch curves with native symmetry constraints. Create an associative rectangular sketch pattern. Dimensioned constant in native pattern count and spacing Post-construction length Post-construction length Editable centered box Native mathematical dependencies Editable path width and corner radius Function-based editable plate Editable polygon width and corner radius Static assembly context Static assembly decorator Component context Component decorator Editable class-based plate Component material and appearance Three linked cubes with automatic and manual views Native Hinge Linked native Hinge Linked component copy Ordered occurrence placement Absolute box Absolute placement of a right-nested union Absolute sphere with explicit anchor align top Box with corner origin Horizontal cylinder resting on Z zero Explicit oblique sketch frame Move a box Move, cut, then move again Move a composite Boolean tool Move the result of a nested union Editable plate with movable hole Parametric bottom anchor (consumer regression) Rotate the same body using axis and angle Rotate an asymmetric body Plate sketch Nested assembly placement Attached cutter Side attachment Top attachment of an oriented cylinder Nested named components Centered on the top face on side on top Size table Configured child definition Optional native cut Editable sheet blank Contour flange Edge flange Native fold Hem Path flange Perforate Technical plate drawing Open Primary record Model and source Model Published native model preview Design information Authored API example description (exact same model source):
+Example Cone Mixed diameter and radius frustum Arbitrary direction Diagonal cylinder Negative direction Cylinder by radius Scaled vector Cylinder X Cylinder Y Cylinder Z Moved sphere Simple box Sphere Sphere by diameter TaperedBox example Torus OvalTube example RectTube example Tube example SlotArcCenter2D cut in plate SlotArcThreePoint2D cut in plate SlotCenterPoint2D cut in plate SlotCenterToCenter2D cut in plate Ellipse2D SlotOverall2D cut in plate Connected profile Connected profile profile_grid_exclude profile_grid_select RegularPolygon2D Individual native corner radii RoundedRectangle2D Plate sketch with radius and diameter circles Raised editable text Independent named copy Asymmetric chamfer Vertical edges extrude_cut extrude_intersection extrude_interval extrude_negative extrude_positive extrude_symmetric extrude_tube extrude_union extrude_xz Countersink on negative extrusion bottom Native planar face selection Face-attached through cut Hole rim Top face edges Vertical edges Copy, rotate and place a hole composition hole_counterbore hole_countersink hole_simple hole_threaded Circular frustum Named polygon Material and independent appearance Entire rectangle without a hole Only the circular disk Plate with a hole Turned cylinder Open tray composite intersect containing intersect curved intersect cut Cut 2D Face hole intersect Intersect 2D Stack two boxes moved cut nested cut Overlapping boxes round boss round through hole Chain three boxes unchanged cut Union 2D Direct consumer Plate Independent rounded contours Mirror an asymmetric body circular pattern Legacy named cut pattern linear pattern Closed contour pattern rectangular pattern Create an associative circular sketch pattern. Linear holes Mirror sketch curves with native symmetry constraints. Create an associative rectangular sketch pattern. Editable compensated dimensions Dimensioned constant in native pattern count and spacing Post-construction length Post-construction length Editable centered box Native mathematical dependencies Editable path width and corner radius Function-based editable plate Editable polygon width and corner radius Static assembly context Static assembly decorator Component context Component decorator Editable class-based plate Component material and appearance Component profile and explicit compensated width Three linked cubes with automatic and manual views Native Hinge Linked native Hinge Linked component copy Ordered occurrence placement Absolute box Absolute placement of a right-nested union Absolute sphere with explicit anchor align top Box with corner origin Horizontal cylinder resting on Z zero Explicit oblique sketch frame Move a box Move, cut, then move again Move a composite Boolean tool Move the result of a nested union Editable plate with movable hole Parametric bottom anchor (consumer regression) Rotate the same body using axis and angle Rotate an asymmetric body Plate sketch Nested assembly placement Attached cutter Side attachment Top attachment of an oriented cylinder Nested named components Centered on the top face on side on top Size table Configured child definition Optional native cut Editable sheet blank Contour flange Edge flange Native fold Hem Path flange Perforate Technical plate drawing Open Primary record Model and source Model Published native model preview Design information Authored API example description (exact same model source):
 Extrude the source into a solid.
 Model source examples/extrude_tube/model.py
 from cbpf import Circle2D, Sketch with Sketch(name=&#34;Tube&#34;) as sketch: Circle2D(d=10) Circle2D(d=8) model = sketch.extrude(40) Model parameters Declared parameters from the expected model IR; not measured backend values.
 No named model parameters declared.
 Expected model setup (IR) { &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;direction&#34;: null, &#34;distance&#34;: 40, &#34;source&#34;: { &#34;entities&#34;: [ { &#34;diameter&#34;: 10, &#34;position&#34;: [ 0, 0 ], &#34;type&#34;: &#34;circle2d&#34; }, { &#34;diameter&#34;: 8, &#34;position&#34;: [ 0, 0 ], &#34;type&#34;: &#34;circle2d&#34; } ], &#34;name&#34;: &#34;Tube&#34;, &#34;plane&#34;: &#34;XY&#34;, &#34;type&#34;: &#34;sketch&#34; }, &#34;type&#34;: &#34;extrude&#34; }, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 Body Closed Volume (mm³) Bounds (mm) Body1 true 1130.9733552923256 Min: [-5,-5,-4.898587196589414e-16]
-Max: [5,5,40] Complete published geometry report { &#34;checks&#34;: { &#34;body_identity&#34;: true, &#34;geometry&#34;: true, &#34;history&#34;: true, &#34;interval&#34;: true, &#34;native_extrusion_count&#34;: true, &#34;reopened_geometry&#34;: true, &#34;reopened_history&#34;: true, &#34;reopened_sketch&#34;: true, &#34;sketch_identity&#34;: true }, &#34;execution_id&#34;: &#34;9d47f12d-e5e2-4962-8001-a1eadd603eef&#34;, &#34;expected&#34;: { &#34;body_count&#34;: 1, &#34;history_count&#34;: 2, &#34;maximum&#34;: [ 5, 5, 40 ], &#34;minimum&#34;: [ -5, -5, 0 ], &#34;sketch_count&#34;: 1, &#34;volume_mm3&#34;: 1130.9733552923256 }, &#34;observed&#34;: { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 5, 5, 40 ], &#34;minimum&#34;: [ -5, -5, -4.898587196589414e-16 ], &#34;name&#34;: &#34;Body1&#34;, &#34;volume_mm3&#34;: 1130.9733552923256 } ], &#34;features&#34;: [ 2 ], &#34;history&#34;: { &#34;active_sketch&#34;: null, &#34;bodies&#34;: [ { &#34;feature&#34;: 2, &#34;name&#34;: &#34;Body1&#34;, &#34;visible&#34;: true } ], &#34;dirty&#34;: true, &#34;hidden_origin&#34;: [], &#34;marker&#34;: 2, &#34;metadata&#34;: {}, &#34;name&#34;: &#34;Untitled&#34;, &#34;params&#34;: [], &#34;path&#34;: null, &#34;redo&#34;: 0, &#34;revision&#34;: 6, &#34;selection&#34;: [], &#34;sketches&#34;: [ { &#34;curves&#34;: 2, &#34;dof&#34;: 2, &#34;id&#34;: 1, &#34;name&#34;: &#34;Tube&#34;, &#34;profiles&#34;: 2, &#34;status&#34;: &#34;solved&#34;, &#34;visible&#34;: false, &#34;wires_ok&#34;: true } ], &#34;timeline&#34;: [ { &#34;id&#34;: 1, &#34;name&#34;: &#34;Tube&#34;, &#34;type&#34;: &#34;Sketch&#34; }, { &#34;id&#34;: 2, &#34;name&#34;: &#34;Extrude1&#34;, &#34;type&#34;: &#34;ExtrudeFeature&#34; } ], &#34;timeline_folders&#34;: [], &#34;undo&#34;: 4, &#34;units&#34;: &#34;mm&#34; }, &#34;sketch&#34;: { &#34;constraints&#34;: [ { &#34;id&#34;: &#34;k1&#34;, &#34;name&#34;: &#34;Coincident&#34;, &#34;p&#34;: 0, &#34;q&#34;: 1, &#34;type&#34;: &#34;coincident&#34; }, { &#34;id&#34;: &#34;k2&#34;, &#34;name&#34;: &#34;Coincident&#34;, &#34;p&#34;: 0, &#34;q&#34;: 2, &#34;type&#34;: &#34;coincident&#34; } ], &#34;curves&#34;: [ { &#34;center&#34;: &#34;c1.center&#34;, &#34;center_at&#34;: [ 0, 0 ], &#34;construction&#34;: false, &#34;fixed&#34;: false, &#34;fully_constrained&#34;: false, &#34;id&#34;: &#34;c1&#34;, &#34;radius&#34;: 5, &#34;type&#34;: &#34;circle&#34; }, { &#34;center&#34;: &#34;c2.center&#34;, &#34;center_at&#34;: [ 0, 0 ], &#34;construction&#34;: false, &#34;fixed&#34;: false, &#34;fully_constrained&#34;: false, &#34;id&#34;: &#34;c2&#34;, &#34;radius&#34;: 4, &#34;type&#34;: &#34;circle&#34; } ], &#34;dof&#34;: 2, &#34;failing&#34;: [], &#34;fully_constrained&#34;: false, &#34;id&#34;: 1, &#34;links&#34;: [], &#34;name&#34;: &#34;Tube&#34;, &#34;planar_dof&#34;: 2, &#34;plane&#34;: { &#34;origin&#34;: [ 0, 0, 0 ], &#34;x_dir&#34;: [ 1, 0, 0 ], &#34;y_dir&#34;: [ 0, 1, 0 ] }, &#34;points&#34;: [ { &#34;at&#34;: [ 0, 0 ], &#34;fixed&#34;: true, &#34;fully_constrained&#34;: true, &#34;id&#34;: &#34;origin&#34;, &#34;link&#34;: null, &#34;world&#34;: [ 0, 0, 0 ] }, { &#34;at&#34;: [ 0, 0 ], &#34;fixed&#34;: false, &#34;fully_constrained&#34;: true, &#34;id&#34;: &#34;c1.center&#34;, &#34;link&#34;: null, &#34;world&#34;: [ 0, 0, 0 ] }, { &#34;at&#34;: [ 0, 0 ], &#34;fixed&#34;: false, &#34;fully_constrained&#34;: true, &#34;id&#34;: &#34;c2.center&#34;, &#34;link&#34;: null, &#34;world&#34;: [ 0, 0, 0 ] } ], &#34;profiles&#34;: [ { &#34;area_mm2&#34;: 28.27433388230814, &#34;centroid_sketch&#34;: [ -4.922409448679052e-16, -8.408612496854872e-16 ], &#34;curves&#34;: [ &#34;c1&#34; ], &#34;holes&#34;: [ [ &#34;c2&#34; ] ], &#34;index&#34;: 0 }, { &#34;area_mm2&#34;: 50.26548245743669, &#34;centroid_sketch&#34;: [ -2.3567463326187083e-17, 2.1753873374914092e-16 ], &#34;curves&#34;: [ &#34;c2&#34; ], &#34;holes&#34;: [], &#34;index&#34;: 1 } ], &#34;profiles_3d&#34;: [], &#34;status&#34;: &#34;solved&#34;, &#34;visible&#34;: false, &#34;wire_constraints&#34;: [], &#34;wires&#34;: [], &#34;wires_solve&#34;: null, &#34;world_plane&#34;: { &#34;origin&#34;: [ 0, 0, 0 ], &#34;x_dir&#34;: [ 1, 0, 0 ], &#34;y_dir&#34;: [ 0, 1, 0 ] } } }, &#34;reopened&#34;: { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 5, 5, 40 ], &#34;minimum&#34;: [ -5, -5, -4.898587196589414e-16 ], &#34;name&#34;: &#34;Body1&#34;, &#34;volume_mm3&#34;: 1130.9733552923256 } ], &#34;history&#34;: { &#34;active_sketch&#34;: null, &#34;bodies&#34;: [ { &#34;feature&#34;: 2, &#34;name&#34;: &#34;Body1&#34;, &#34;visible&#34;: true } ], &#34;dirty&#34;: false, &#34;hidden_origin&#34;: [], &#34;marker&#34;: 2, &#34;metadata&#34;: {}, &#34;name&#34;: &#34;model&#34;, &#34;params&#34;: [], &#34;path&#34;: &#34;/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0125/native-workers/worker-2/examples/extrude_tube/model.sc&#34;, &#34;redo&#34;: 0, &#34;revision&#34;: 2, &#34;selection&#34;: [], &#34;sketches&#34;: [ { &#34;curves&#34;: 2, &#34;dof&#34;: 2, &#34;id&#34;: 1, &#34;name&#34;: &#34;Tube&#34;, &#34;profiles&#34;: 2, &#34;status&#34;: &#34;solved&#34;, &#34;visible&#34;: false, &#34;wires_ok&#34;: true } ], &#34;timeline&#34;: [ { &#34;id&#34;: 1, &#34;name&#34;: &#34;Tube&#34;, &#34;type&#34;: &#34;Sketch&#34; }, { &#34;id&#34;: 2, &#34;name&#34;: &#34;Extrude1&#34;, &#34;type&#34;: &#34;ExtrudeFeature&#34; } ], &#34;timeline_folders&#34;: [], &#34;undo&#34;: 0, &#34;units&#34;: &#34;mm&#34; }, &#34;sketch&#34;: { &#34;constraints&#34;: [ { &#34;id&#34;: &#34;k1&#34;, &#34;name&#34;: &#34;Coincident&#34;, &#34;p&#34;: 0, &#34;q&#34;: 1, &#34;type&#34;: &#34;coincident&#34; }, { &#34;id&#34;: &#34;k2&#34;, &#34;name&#34;: &#34;Coincident&#34;, &#34;p&#34;: 0, &#34;q&#34;: 2, &#34;type&#34;: &#34;coincident&#34; } ], &#34;curves&#34;: [ { &#34;center&#34;: &#34;c1.center&#34;, &#34;center_at&#34;: [ 0, 0 ], &#34;construction&#34;: false, &#34;fixed&#34;: false, &#34;fully_constrained&#34;: false, &#34;id&#34;: &#34;c1&#34;, &#34;radius&#34;: 5, &#34;type&#34;: &#34;circle&#34; }, { &#34;center&#34;: &#34;c2.center&#34;, &#34;center_at&#34;: [ 0, 0 ], &#34;construction&#34;: false, &#34;fixed&#34;: false, &#34;fully_constrained&#34;: false, &#34;id&#34;: &#34;c2&#34;, &#34;radius&#34;: 4, &#34;type&#34;: &#34;circle&#34; } ], &#34;dof&#34;: 2, &#34;failing&#34;: [], &#34;fully_constrained&#34;: false, &#34;id&#34;: 1, &#34;links&#34;: [], &#34;name&#34;: &#34;Tube&#34;, &#34;planar_dof&#34;: 2, &#34;plane&#34;: { &#34;origin&#34;: [ 0, 0, 0 ], &#34;x_dir&#34;: [ 1, 0, 0 ], &#34;y_dir&#34;: [ 0, 1, 0 ] }, &#34;points&#34;: [ { &#34;at&#34;: [ 0, 0 ], &#34;fixed&#34;: true, &#34;fully_constrained&#34;: true, &#34;id&#34;: &#34;origin&#34;, &#34;link&#34;: null, &#34;world&#34;: [ 0, 0, 0 ] }, { &#34;at&#34;: [ 0, 0 ], &#34;fixed&#34;: false, &#34;fully_constrained&#34;: true, &#34;id&#34;: &#34;c1.center&#34;, &#34;link&#34;: null, &#34;world&#34;: [ 0, 0, 0 ] }, { &#34;at&#34;: [ 0, 0 ], &#34;fixed&#34;: false, &#34;fully_constrained&#34;: true, &#34;id&#34;: &#34;c2.center&#34;, &#34;link&#34;: null, &#34;world&#34;: [ 0, 0, 0 ] } ], &#34;profiles&#34;: [ { &#34;area_mm2&#34;: 28.27433388230814, &#34;centroid_sketch&#34;: [ -4.922409448679052e-16, -8.408612496854872e-16 ], &#34;curves&#34;: [ &#34;c1&#34; ], &#34;holes&#34;: [ [ &#34;c2&#34; ] ], &#34;index&#34;: 0 }, { &#34;area_mm2&#34;: 50.26548245743669, &#34;centroid_sketch&#34;: [ -2.3567463326187083e-17, 2.1753873374914092e-16 ], &#34;curves&#34;: [ &#34;c2&#34; ], &#34;holes&#34;: [], &#34;index&#34;: 1 } ], &#34;profiles_3d&#34;: [], &#34;status&#34;: &#34;solved&#34;, &#34;visible&#34;: false, &#34;wire_constraints&#34;: [], &#34;wires&#34;: [], &#34;wires_solve&#34;: null, &#34;world_plane&#34;: { &#34;origin&#34;: [ 0, 0, 0 ], &#34;x_dir&#34;: [ 1, 0, 0 ], &#34;y_dir&#34;: [ 0, 1, 0 ] } } }, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Saved-edit trace Qualification context step0125 · passed
-Source revision: f7f2d739d4bb577f25cc567fbd00260f57a65513
+Max: [5,5,40] Complete published geometry report { &#34;checks&#34;: { &#34;body_identity&#34;: true, &#34;geometry&#34;: true, &#34;history&#34;: true, &#34;interval&#34;: true, &#34;native_extrusion_count&#34;: true, &#34;reopened_geometry&#34;: true, &#34;reopened_history&#34;: true, &#34;reopened_sketch&#34;: true, &#34;sketch_identity&#34;: true }, &#34;execution_id&#34;: &#34;9e2d9348-793b-4171-a66e-7bd9d3673bcd&#34;, &#34;expected&#34;: { &#34;body_count&#34;: 1, &#34;history_count&#34;: 2, &#34;maximum&#34;: [ 5, 5, 40 ], &#34;minimum&#34;: [ -5, -5, 0 ], &#34;sketch_count&#34;: 1, &#34;volume_mm3&#34;: 1130.9733552923256 }, &#34;observed&#34;: { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 5, 5, 40 ], &#34;minimum&#34;: [ -5, -5, -4.898587196589414e-16 ], &#34;name&#34;: &#34;Body1&#34;, &#34;volume_mm3&#34;: 1130.9733552923256 } ], &#34;features&#34;: [ 2 ], &#34;history&#34;: { &#34;active_sketch&#34;: null, &#34;bodies&#34;: [ { &#34;feature&#34;: 2, &#34;name&#34;: &#34;Body1&#34;, &#34;visible&#34;: true } ], &#34;dirty&#34;: true, &#34;hidden_origin&#34;: [], &#34;marker&#34;: 2, &#34;metadata&#34;: {}, &#34;name&#34;: &#34;Untitled&#34;, &#34;params&#34;: [], &#34;path&#34;: null, &#34;redo&#34;: 0, &#34;revision&#34;: 6, &#34;selection&#34;: [], &#34;sketches&#34;: [ { &#34;curves&#34;: 2, &#34;dof&#34;: 2, &#34;id&#34;: 1, &#34;name&#34;: &#34;Tube&#34;, &#34;profiles&#34;: 2, &#34;status&#34;: &#34;solved&#34;, &#34;visible&#34;: false, &#34;wires_ok&#34;: true } ], &#34;timeline&#34;: [ { &#34;id&#34;: 1, &#34;name&#34;: &#34;Tube&#34;, &#34;type&#34;: &#34;Sketch&#34; }, { &#34;id&#34;: 2, &#34;name&#34;: &#34;Extrude1&#34;, &#34;type&#34;: &#34;ExtrudeFeature&#34; } ], &#34;timeline_folders&#34;: [], &#34;undo&#34;: 4, &#34;units&#34;: &#34;mm&#34; }, &#34;sketch&#34;: { &#34;constraints&#34;: [ { &#34;id&#34;: &#34;k1&#34;, &#34;name&#34;: &#34;Coincident&#34;, &#34;p&#34;: 0, &#34;q&#34;: 1, &#34;type&#34;: &#34;coincident&#34; }, { &#34;id&#34;: &#34;k2&#34;, &#34;name&#34;: &#34;Coincident&#34;, &#34;p&#34;: 0, &#34;q&#34;: 2, &#34;type&#34;: &#34;coincident&#34; } ], &#34;curves&#34;: [ { &#34;center&#34;: &#34;c1.center&#34;, &#34;center_at&#34;: [ 0, 0 ], &#34;construction&#34;: false, &#34;fixed&#34;: false, &#34;fully_constrained&#34;: false, &#34;id&#34;: &#34;c1&#34;, &#34;radius&#34;: 5, &#34;type&#34;: &#34;circle&#34; }, { &#34;center&#34;: &#34;c2.center&#34;, &#34;center_at&#34;: [ 0, 0 ], &#34;construction&#34;: false, &#34;fixed&#34;: false, &#34;fully_constrained&#34;: false, &#34;id&#34;: &#34;c2&#34;, &#34;radius&#34;: 4, &#34;type&#34;: &#34;circle&#34; } ], &#34;dof&#34;: 2, &#34;failing&#34;: [], &#34;fully_constrained&#34;: false, &#34;id&#34;: 1, &#34;links&#34;: [], &#34;name&#34;: &#34;Tube&#34;, &#34;planar_dof&#34;: 2, &#34;plane&#34;: { &#34;origin&#34;: [ 0, 0, 0 ], &#34;x_dir&#34;: [ 1, 0, 0 ], &#34;y_dir&#34;: [ 0, 1, 0 ] }, &#34;points&#34;: [ { &#34;at&#34;: [ 0, 0 ], &#34;fixed&#34;: true, &#34;fully_constrained&#34;: true, &#34;id&#34;: &#34;origin&#34;, &#34;link&#34;: null, &#34;world&#34;: [ 0, 0, 0 ] }, { &#34;at&#34;: [ 0, 0 ], &#34;fixed&#34;: false, &#34;fully_constrained&#34;: true, &#34;id&#34;: &#34;c1.center&#34;, &#34;link&#34;: null, &#34;world&#34;: [ 0, 0, 0 ] }, { &#34;at&#34;: [ 0, 0 ], &#34;fixed&#34;: false, &#34;fully_constrained&#34;: true, &#34;id&#34;: &#34;c2.center&#34;, &#34;link&#34;: null, &#34;world&#34;: [ 0, 0, 0 ] } ], &#34;profiles&#34;: [ { &#34;area_mm2&#34;: 28.27433388230814, &#34;centroid_sketch&#34;: [ -4.922409448679052e-16, -8.408612496854872e-16 ], &#34;curves&#34;: [ &#34;c1&#34; ], &#34;holes&#34;: [ [ &#34;c2&#34; ] ], &#34;index&#34;: 0 }, { &#34;area_mm2&#34;: 50.26548245743669, &#34;centroid_sketch&#34;: [ -2.3567463326187083e-17, 2.1753873374914092e-16 ], &#34;curves&#34;: [ &#34;c2&#34; ], &#34;holes&#34;: [], &#34;index&#34;: 1 } ], &#34;profiles_3d&#34;: [], &#34;status&#34;: &#34;solved&#34;, &#34;visible&#34;: false, &#34;wire_constraints&#34;: [], &#34;wires&#34;: [], &#34;wires_solve&#34;: null, &#34;world_plane&#34;: { &#34;origin&#34;: [ 0, 0, 0 ], &#34;x_dir&#34;: [ 1, 0, 0 ], &#34;y_dir&#34;: [ 0, 1, 0 ] } } }, &#34;reopened&#34;: { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 5, 5, 40 ], &#34;minimum&#34;: [ -5, -5, -4.898587196589414e-16 ], &#34;name&#34;: &#34;Body1&#34;, &#34;volume_mm3&#34;: 1130.9733552923256 } ], &#34;history&#34;: { &#34;active_sketch&#34;: null, &#34;bodies&#34;: [ { &#34;feature&#34;: 2, &#34;name&#34;: &#34;Body1&#34;, &#34;visible&#34;: true } ], &#34;dirty&#34;: false, &#34;hidden_origin&#34;: [], &#34;marker&#34;: 2, &#34;metadata&#34;: {}, &#34;name&#34;: &#34;model&#34;, &#34;params&#34;: [], &#34;path&#34;: &#34;/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0126/native-workers/worker-2/examples/extrude_tube/model.sc&#34;, &#34;redo&#34;: 0, &#34;revision&#34;: 2, &#34;selection&#34;: [], &#34;sketches&#34;: [ { &#34;curves&#34;: 2, &#34;dof&#34;: 2, &#34;id&#34;: 1, &#34;name&#34;: &#34;Tube&#34;, &#34;profiles&#34;: 2, &#34;status&#34;: &#34;solved&#34;, &#34;visible&#34;: false, &#34;wires_ok&#34;: true } ], &#34;timeline&#34;: [ { &#34;id&#34;: 1, &#34;name&#34;: &#34;Tube&#34;, &#34;type&#34;: &#34;Sketch&#34; }, { &#34;id&#34;: 2, &#34;name&#34;: &#34;Extrude1&#34;, &#34;type&#34;: &#34;ExtrudeFeature&#34; } ], &#34;timeline_folders&#34;: [], &#34;undo&#34;: 0, &#34;units&#34;: &#34;mm&#34; }, &#34;sketch&#34;: { &#34;constraints&#34;: [ { &#34;id&#34;: &#34;k1&#34;, &#34;name&#34;: &#34;Coincident&#34;, &#34;p&#34;: 0, &#34;q&#34;: 1, &#34;type&#34;: &#34;coincident&#34; }, { &#34;id&#34;: &#34;k2&#34;, &#34;name&#34;: &#34;Coincident&#34;, &#34;p&#34;: 0, &#34;q&#34;: 2, &#34;type&#34;: &#34;coincident&#34; } ], &#34;curves&#34;: [ { &#34;center&#34;: &#34;c1.center&#34;, &#34;center_at&#34;: [ 0, 0 ], &#34;construction&#34;: false, &#34;fixed&#34;: false, &#34;fully_constrained&#34;: false, &#34;id&#34;: &#34;c1&#34;, &#34;radius&#34;: 5, &#34;type&#34;: &#34;circle&#34; }, { &#34;center&#34;: &#34;c2.center&#34;, &#34;center_at&#34;: [ 0, 0 ], &#34;construction&#34;: false, &#34;fixed&#34;: false, &#34;fully_constrained&#34;: false, &#34;id&#34;: &#34;c2&#34;, &#34;radius&#34;: 4, &#34;type&#34;: &#34;circle&#34; } ], &#34;dof&#34;: 2, &#34;failing&#34;: [], &#34;fully_constrained&#34;: false, &#34;id&#34;: 1, &#34;links&#34;: [], &#34;name&#34;: &#34;Tube&#34;, &#34;planar_dof&#34;: 2, &#34;plane&#34;: { &#34;origin&#34;: [ 0, 0, 0 ], &#34;x_dir&#34;: [ 1, 0, 0 ], &#34;y_dir&#34;: [ 0, 1, 0 ] }, &#34;points&#34;: [ { &#34;at&#34;: [ 0, 0 ], &#34;fixed&#34;: true, &#34;fully_constrained&#34;: true, &#34;id&#34;: &#34;origin&#34;, &#34;link&#34;: null, &#34;world&#34;: [ 0, 0, 0 ] }, { &#34;at&#34;: [ 0, 0 ], &#34;fixed&#34;: false, &#34;fully_constrained&#34;: true, &#34;id&#34;: &#34;c1.center&#34;, &#34;link&#34;: null, &#34;world&#34;: [ 0, 0, 0 ] }, { &#34;at&#34;: [ 0, 0 ], &#34;fixed&#34;: false, &#34;fully_constrained&#34;: true, &#34;id&#34;: &#34;c2.center&#34;, &#34;link&#34;: null, &#34;world&#34;: [ 0, 0, 0 ] } ], &#34;profiles&#34;: [ { &#34;area_mm2&#34;: 28.27433388230814, &#34;centroid_sketch&#34;: [ -4.922409448679052e-16, -8.408612496854872e-16 ], &#34;curves&#34;: [ &#34;c1&#34; ], &#34;holes&#34;: [ [ &#34;c2&#34; ] ], &#34;index&#34;: 0 }, { &#34;area_mm2&#34;: 50.26548245743669, &#34;centroid_sketch&#34;: [ -2.3567463326187083e-17, 2.1753873374914092e-16 ], &#34;curves&#34;: [ &#34;c2&#34; ], &#34;holes&#34;: [], &#34;index&#34;: 1 } ], &#34;profiles_3d&#34;: [], &#34;status&#34;: &#34;solved&#34;, &#34;visible&#34;: false, &#34;wire_constraints&#34;: [], &#34;wires&#34;: [], &#34;wires_solve&#34;: null, &#34;world_plane&#34;: { &#34;origin&#34;: [ 0, 0, 0 ], &#34;x_dir&#34;: [ 1, 0, 0 ], &#34;y_dir&#34;: [ 0, 1, 0 ] } } }, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Saved-edit trace Qualification context step0126 · passed
+Source revision: 3526f7fe28f67d9fa136fbcf1f82a02697f574f8
 Related record Overview API Reference extrude Extrude an authored planar source into a solid.
 sketch.extrude(distance=None, *, through_all=False, dir=None, name=None, profiles=None, taper_deg=0)
 Create a solid Shape from the original planar intent. Explicit &#43; or - selects the geometric operation. For through_all=True, subtract from the exact support body; no independent infinite solid. Explicit Face support remains unchanged. The bounded cardinal datum path preserves its authored frame, with native face history when equivalent or an associative explicit datum plane when qualified. See the Step0073 design log. Finite joins and cuts on a supported extrusion&#39;s historical datum use its original associative frame and the current exact material receiver. Exact simple-profile side datums, literal rotation and bounded union supports follow the Sketch contract. This is distinct from through-all. General cut/intersection extrema and arbitrary contour-side support are not inferred from initial native geometry. A scalar distance follows the sketch normal (negative reverses it). Direction.BOTH splits total thickness equally. A tuple defines independent signed extent bounds spanning zero. Explicit profiles select the closed material region containing each local XY point; a point is not a radius or a selection area. Nested boundaries divide the sketch into distinct regions. In a centered 60 x 40 rectangle with a centered diameter-8 circle, (-20, 0) selects the outer region (plate with hole), (0, 0) selects the disk, and both points select the entire rectangle. Pattern handles select fixed initial grid identities; unlike suppress, they do not change the sketch. Independent profiles use XY. Explicit Sketch preserves the authored plane. Native support is restricted to simple closed sketch regions and strictly nested pairs of rectangles/circles until general planar regions are proven. Keep a through-all cut extrusion in a variable, subtract it from its receiver, then pass that exact variable to the body pattern to repeat the native cut. A finite cut can apply multiple independent closed regions from one detached explicit standard-plane sketch directly to the receiver, when the tool is unnamed, unshifted, not copied and has no sketch patterns. Standalone multi-body extrusion, named/copied tools, and split receiver results are not implied by this contract. Scalar extrusion distance may retain a parameter expression; tuple bounds currently remain literal. Nonzero or symbolic taper_deg supports one finite one-sided rectangle or circle; positive expands, negative contracts. The initial scope excludes through-all, symmetric/interval, explicit region selection and patterned taper. Zero preserves straight extrusion. Parameters distance · Scalar | tuple[float, float] | None (mm) Signed scalar distance or ordered signed extent bounds. through_all · bool Native through cut in exact source subtraction; no distance or dir. dir · Direction | None Explicit direction for positive scalar magnitude; BOTH is total thickness. name · str | None Optional authored body name. profiles · list[tuple[float, float]] | SketchProfileSelection | None Exact local XY points or a fixed owner-local grid subset. taper_deg · Scalar (deg) Signed draft angle away from the start plane, strictly between -90 and 90. Full API Reference
@@ -6757,6 +6843,8 @@ Pinned requirements source">
             
           
             
+          
+            
               <option value="cone">Cone</option>
             
           
@@ -6812,6 +6900,8 @@ Pinned requirements source">
           
             
               <option value="cylinder-z">Cylinder Z</option>
+            
+          
             
           
             
@@ -7086,6 +7176,10 @@ Pinned requirements source">
           
             
               <option value="center-to-center-slot">SlotCenterToCenter2D cut in plate</option>
+            
+          
+            
+          
             
           
             
@@ -7475,6 +7569,10 @@ Pinned requirements source">
             
           
             
+          
+            
+          
+            
               <option value="extrude-cut">extrude_cut</option>
             
           
@@ -7785,6 +7883,8 @@ Pinned requirements source">
             
           
             
+          
+            
               <option value="composite-intersect">composite intersect</option>
             
           
@@ -7816,6 +7916,8 @@ Pinned requirements source">
           
             
               <option value="cut2d">Cut 2D</option>
+            
+          
             
           
             
@@ -8131,6 +8233,8 @@ Pinned requirements source">
             
           
             
+          
+            
               <option value="consumer-plate">Direct consumer Plate</option>
             
           
@@ -8138,6 +8242,8 @@ Pinned requirements source">
           
             
               <option value="contour-copy-mirror">Independent rounded contours</option>
+            
+          
             
           
             
@@ -8483,6 +8589,12 @@ Pinned requirements source">
             
           
             
+          
+            
+              <option value="dimensional-compensation">Editable compensated dimensions</option>
+            
+          
+            
               <option value="dimensioned-constants">Dimensioned constant in native pattern count and spacing</option>
             
           
@@ -8768,6 +8880,12 @@ Pinned requirements source">
           
             
               <option value="component-presentation">Component material and appearance</option>
+            
+          
+            
+              <option value="component-properties">Component profile and explicit compensated width</option>
+            
+          
             
           
             
@@ -9103,7 +9221,11 @@ Pinned requirements source">
             
           
             
+          
+            
               <option value="construction-plane">Explicit oblique sketch frame</option>
+            
+          
             
           
             
@@ -9541,6 +9663,10 @@ Pinned requirements source">
             
           
             
+          
+            
+          
+            
               <option value="nested-components">Nested named components</option>
             
           
@@ -9735,11 +9861,15 @@ Pinned requirements source">
             
           
             
+          
+            
               <option value="configured-body">Size table</option>
             
           
             
               <option value="configured-component">Configured child definition</option>
+            
+          
             
           
             
@@ -9987,6 +10117,10 @@ Pinned requirements source">
         </optgroup>
       
         <optgroup label="Sheet metal">
+          
+            
+          
+            
           
             
           
@@ -10581,6 +10715,10 @@ Pinned requirements source">
             
           
             
+          
+            
+          
+            
               <option value="technical-drawing">Technical plate drawing</option>
             
           
@@ -10619,7 +10757,7 @@ Pinned requirements source">
   <h2>Model</h2>
   
     <figure class="forge-example-preview">
-      <a href="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/f4cbc0e19746f2cd136134623754dc8e8b17be8a/current/step0125/examples/extrude_tube/preview.png"><img src="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/f4cbc0e19746f2cd136134623754dc8e8b17be8a/current/step0125/examples/extrude_tube/preview.png" alt="Native preview of extrude_tube" loading="lazy"></a>
+      <a href="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/d269e46263b1b5eca0660903481276484eca018a/step0126/examples/extrude_tube/preview.png"><img src="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/d269e46263b1b5eca0660903481276484eca018a/step0126/examples/extrude_tube/preview.png" alt="Native preview of extrude_tube" loading="lazy"></a>
       <figcaption>Published native model preview</figcaption>
     </figure>
   
@@ -10683,8 +10821,12 @@ Pinned requirements source">
   
     
   
+    
+  
   
     
+    
+      
     
       
     
@@ -10912,6 +11054,12 @@ Pinned requirements source">
         
           
         
+      
+    
+      
+    
+      
+    
       
     
       
@@ -11036,7 +11184,7 @@ Pinned requirements source">
     
   
   <h2>Model source</h2>
-  <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f7f2d739d4bb577f25cc567fbd00260f57a65513/examples/extrude_tube/model.py"><code>examples/extrude_tube/model.py</code></a></p>
+  <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3526f7fe28f67d9fa136fbcf1f82a02697f574f8/examples/extrude_tube/model.py"><code>examples/extrude_tube/model.py</code></a></p>
   <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">cbpf</span> <span class="kn">import</span> <span class="n">Circle2D</span><span class="p">,</span> <span class="n">Sketch</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="k">with</span> <span class="n">Sketch</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">&#34;Tube&#34;</span><span class="p">)</span> <span class="k">as</span> <span class="n">sketch</span><span class="p">:</span>
@@ -11143,7 +11291,7 @@ Pinned requirements source">
     "reopened_sketch": true,
     "sketch_identity": true
   },
-  "execution_id": "9d47f12d-e5e2-4962-8001-a1eadd603eef",
+  "execution_id": "9e2d9348-793b-4171-a66e-7bd9d3673bcd",
   "expected": {
     "body_count": 1,
     "history_count": 2,
@@ -11432,7 +11580,7 @@ Pinned requirements source">
       "metadata": {},
       "name": "model",
       "params": [],
-      "path": "/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0125/native-workers/worker-2/examples/extrude_tube/model.sc",
+      "path": "/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0126/native-workers/worker-2/examples/extrude_tube/model.sc",
       "redo": 0,
       "revision": 2,
       "selection": [],
@@ -11641,11 +11789,11 @@ Pinned requirements source">
   
   <h2>Published files</h2>
   
-    <ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f4cbc0e19746f2cd136134623754dc8e8b17be8a/current/step0125/examples/extrude_tube/execution.json">Execution evidence</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f4cbc0e19746f2cd136134623754dc8e8b17be8a/current/step0125/examples/extrude_tube/verification.json">Geometry verification</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f4cbc0e19746f2cd136134623754dc8e8b17be8a/current/step0125/examples/extrude_tube/ir.json">IR</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f4cbc0e19746f2cd136134623754dc8e8b17be8a/current/step0125/examples/extrude_tube/model.sc">Native model</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f4cbc0e19746f2cd136134623754dc8e8b17be8a/current/step0125/examples/extrude_tube/session.json">Native session trace</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f4cbc0e19746f2cd136134623754dc8e8b17be8a/current/step0125/examples/extrude_tube/reopen-session.json">Saved-edit trace</a></li></ul>
+    <ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d269e46263b1b5eca0660903481276484eca018a/step0126/examples/extrude_tube/execution.json">Execution evidence</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d269e46263b1b5eca0660903481276484eca018a/step0126/examples/extrude_tube/verification.json">Geometry verification</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d269e46263b1b5eca0660903481276484eca018a/step0126/examples/extrude_tube/ir.json">IR</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d269e46263b1b5eca0660903481276484eca018a/step0126/examples/extrude_tube/model.sc">Native model</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d269e46263b1b5eca0660903481276484eca018a/step0126/examples/extrude_tube/session.json">Native session trace</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d269e46263b1b5eca0660903481276484eca018a/step0126/examples/extrude_tube/reopen-session.json">Saved-edit trace</a></li></ul>
   
   <h2>Qualification context</h2>
-  <p>step0125 · passed</p>
-  <p>Source revision: <code>f7f2d739d4bb577f25cc567fbd00260f57a65513</code></p>
+  <p>step0126 · passed</p>
+  <p>Source revision: <code>3526f7fe28f67d9fa136fbcf1f82a02697f574f8</code></p>
   
 </section>
 </div>
@@ -11735,6 +11883,8 @@ region selection and patterned taper. Zero preserves straight extrusion.
             <ul><li>One closed body matches independent analytic volume and exact bounds before and after reopening.</li><li>One native sketch and extrusion, exact returned body and sketch identities and two-item timeline; reopened sketch identity, name and world plane agree.</li><li>The interval case sends distances 30 and 10; native design, PNG and execution evidence are retained.</li></ul>
             <h3>Linked specifications and requirements</h3>
             
+            
+              
             
               
             
@@ -11901,6 +12051,16 @@ region selection and patterned taper. Zero preserves straight extrusion.
                 
               
                 
+              
+                
+              
+                
+              
+                
+              
+                
+              
+            
               
                 
               
@@ -12200,15 +12360,15 @@ region selection and patterned taper. Zero preserves straight extrusion.
             
             <p>Direct verification targets: SPEC-EXTRUDE-EXAMPLES, BKS-SC-EXTRUDE-FINITE</p>
             
-              <p>Parent requirements (refines): <a href="#example-req-002" data-forge-record-link>REQ-002</a> <a href="#example-req-010" data-forge-record-link>REQ-010</a> <a href="#example-req-014" data-forge-record-link>REQ-014</a> . These are traceability links, not claims of complete requirement satisfaction. <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f7f2d739d4bb577f25cc567fbd00260f57a65513/docs/dhf/requirements/README.md">Read the pinned requirement definitions</a>.</p>
+              <p>Parent requirements (refines): <a href="#example-req-002" data-forge-record-link>REQ-002</a> <a href="#example-req-010" data-forge-record-link>REQ-010</a> <a href="#example-req-014" data-forge-record-link>REQ-014</a> . These are traceability links, not claims of complete requirement satisfaction. <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3526f7fe28f67d9fa136fbcf1f82a02697f574f8/docs/dhf/requirements/README.md">Read the pinned requirement definitions</a>.</p>
             
             <h3>Observed cases for this example</h3>
             
               
-                <p><code>TEST-EXTRUDE-NATIVE</code> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f7f2d739d4bb577f25cc567fbd00260f57a65513/tests/integration/forge/test_extrude_native.py#L31">Test source</a></p>
-                <code>tests/integration/forge/test_extrude_native.py::test_native_extrusion[extrude_tube-1130.9733552923256-minimum5-maximum5]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f4cbc0e19746f2cd136134623754dc8e8b17be8a/current/step0125/native-workers/worker-2/tests/backend.xml">Report</a>
+                <p><code>TEST-EXTRUDE-NATIVE</code> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3526f7fe28f67d9fa136fbcf1f82a02697f574f8/tests/integration/forge/test_extrude_native.py#L31">Test source</a></p>
+                <code>tests/integration/forge/test_extrude_native.py::test_native_extrusion[extrude_tube-1130.9733552923256-minimum5-maximum5]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d269e46263b1b5eca0660903481276484eca018a/step0126/native-workers/worker-2/tests/backend.xml">Report</a>
 
- · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f4cbc0e19746f2cd136134623754dc8e8b17be8a/current/step0125/examples/extrude_tube/reopen-session.json">Wire trace</a> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f4cbc0e19746f2cd136134623754dc8e8b17be8a/current/step0125/examples/extrude_tube/session.json">Wire trace</a>
+ · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d269e46263b1b5eca0660903481276484eca018a/step0126/examples/extrude_tube/reopen-session.json">Wire trace</a> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d269e46263b1b5eca0660903481276484eca018a/step0126/examples/extrude_tube/session.json">Wire trace</a>
 
 
               
@@ -12221,6 +12381,8 @@ region selection and patterned taper. Zero preserves straight extrusion.
   
   
     <h2>Linked specifications</h2>
+    
+      
     
       
     
@@ -12389,6 +12551,16 @@ region selection and patterned taper. Zero preserves straight extrusion.
         
       
         
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
       
         
       
@@ -12710,7 +12882,7 @@ region selection and patterned taper. Zero preserves straight extrusion.
           <h3>Acceptance criterion</h3>
           <p>Assert typed representation of centered box dimensions; no engine/backend imports.</p>
         
-        <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f7f2d739d4bb577f25cc567fbd00260f57a65513/docs/dhf/requirements/README.md">Pinned requirements source</a></p>
+        <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3526f7fe28f67d9fa136fbcf1f82a02697f574f8/docs/dhf/requirements/README.md">Pinned requirements source</a></p>
       </details>
     
       
@@ -12722,7 +12894,7 @@ region selection and patterned taper. Zero preserves straight extrusion.
           <h3>Acceptance criterion</h3>
           <p>Verify relative translation intent and actual geometry; Box defaults to centered XYZ.</p>
         
-        <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f7f2d739d4bb577f25cc567fbd00260f57a65513/docs/dhf/requirements/README.md">Pinned requirements source</a></p>
+        <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3526f7fe28f67d9fa136fbcf1f82a02697f574f8/docs/dhf/requirements/README.md">Pinned requirements source</a></p>
       </details>
     
       
@@ -12734,7 +12906,7 @@ region selection and patterned taper. Zero preserves straight extrusion.
           <h3>Acceptance criterion</h3>
           <p>Preserve ordered model intent and distinguish feature identity from backend handles.</p>
         
-        <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f7f2d739d4bb577f25cc567fbd00260f57a65513/docs/dhf/requirements/README.md">Pinned requirements source</a></p>
+        <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3526f7fe28f67d9fa136fbcf1f82a02697f574f8/docs/dhf/requirements/README.md">Pinned requirements source</a></p>
       </details>
     
   
@@ -12861,7 +13033,7 @@ region selection and patterned taper. Zero preserves straight extrusion.
     </div>
   </dialog>
     <script defer src="/lib.py.cad.cbpf/dev/js/main.min.6f37622a40baf1aea45e427d480317d57c6dffc9eba99e6fe42c4fb361e8c894.js" integrity="sha256-bzdiKkC68a6kXkJ9SAMX1Xxt/8nrqZ5v5CxPs2HoyJQ="></script>
-<script defer src="/lib.py.cad.cbpf/dev/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/dev/en.search.min.5d3ad5fb96e7d3d1f8a1bd0e6240247ffe66a7cca16aca026fe0408cd9446e39.js" integrity="sha256-XTrV&#43;5bn09H4ob0OYkAkf/5mp8yhasoCb&#43;BAjNlEbjk="></script>
+<script defer src="/lib.py.cad.cbpf/dev/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/dev/en.search.min.5fd7c4c0d0c93f95a01c1e9da58c867a85240f950e6ff3f917e7b02bb6b6bc8a.js" integrity="sha256-X9fEwNDJP5WgHB6dpYyGeoUkD5UOb/P5F&#43;ewK7a2vIo="></script>
     <script defer src="/lib.py.cad.cbpf/dev/en.search-dialog.min.fda123910557b5b3a328696105af51f85abc3cfc6784387c49b11b5b857b256f.js" integrity="sha256-/aEjkQVXtbOjKGlhBa9R&#43;Fq8PPxnhDh8SbEbW4V7JW8="></script>
   </body>
 </html>
