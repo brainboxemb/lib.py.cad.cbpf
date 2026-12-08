@@ -9,12 +9,12 @@
 <link rel="apple-touch-icon" href="/lib.py.cad.cbpf/apple-touch-icon.png" sizes="180x180" />
 <link fetchpriority="low" href="/lib.py.cad.cbpf/site.webmanifest" rel="manifest" />
 <title>Named Boolean join-edge provenance – CBPF</title>
-  <meta name="description" content="Snapshot step0124 · passed
+  <meta name="description" content="Snapshot step0124 · passed (stale)
 API reference · Expected behavior · Verification evidence
 Expected behavior Behavior What Forge must do Intent With keyword-only faces, Edges.between retains distinct exact receiver and tool names and two ordered cardinal directions in owning component coordinates after operand placement and before consumption. Compose selectors without changing the original receiver identity. Compat Without faces, preserve the existing two-name and two-Faces semantics and serialization. A scoped pair may use the same direction for distinct operands. Roles Resolve names on the authored ordered join spine, not globally or by inherited intermediate receiver names. A copied tool uses its own visible name. Reject missing, repeated and unrelated roles. Scope Support only an uninterrupted ordered join spine with independently realized operands; do not force materialization of directly lowered primitive or face-extrusion tools. Cuts, intersections and intervening topology operations are outside the scope. Edit Supported named join-root modifiers survive later joins and saved parameter edits with the selected exact material edges retained. API definition — signatures, parameters and examples Standalone API Reference
 API definition Snapshot: step0124
 Qualified source: 81cc3219be05d4f95b80fdba7dd95b36f6d6d042
-Qualification: passed
+Qualification: passed (stale)
 Geometry Edges Type: Value object
 Semantic edge selection in the owning component’s coordinates.
 Edges(kind: Literal[&#39;vertical&#39;, &#39;horizontal&#39;, &#39;all&#39;, &#39;parallel&#39;, &#39;faces&#39;, &#39;pair&#39;, &#39;points&#39;, &#39;vertices&#39;, &#39;profile&#39;, &#39;between&#39;, &#39;join_between&#39;, &#39;at_start&#39;, &#39;at_end&#39;, &#39;union&#39;, &#39;operation&#39;], faces: tuple[Faces, ...], points: tuple[tuple[float, float, float], ...], direction: tuple[float, float, float] | None, names: tuple[str | VertexReference | SegmentReference, ...], sides: Literal[&#39;both&#39;, &#39;top&#39;, &#39;bottom&#39;], members: tuple[Edges, ...], VERTICAL: Edges, HORIZONTAL: Edges, ALL: Edges) Field Type kind Literal[‘vertical’, ‘horizontal’, ‘all’, ‘parallel’, ‘faces’, ‘pair’, ‘points’, ‘vertices’, ‘profile’, ‘between’, ‘join_between’, ‘at_start’, ‘at_end’, ‘union’, ‘operation’] faces tuple[Faces, …] points tuple[tuple[float, float, float], …] direction tuple[float, float, float] | None names tuple[str | VertexReference | SegmentReference, …] sides Literal[‘both’, ’top’, ‘bottom’] members tuple[Edges, …] VERTICAL Edges HORIZONTAL Edges ALL Edges Edges.from_faces(cls, faces: Faces) -&gt; Edges Select all boundary edges of unique planar faces.
@@ -48,7 +48,7 @@ from cbpf import Edges, Faces, Rectangle2D base = Rectangle2D(10, 10).move(-5, -
   property="og:description"
   content="
     
-      Snapshot step0124 · passed
+      Snapshot step0124 · passed (stale)
 API reference · Expected behavior · Verification evidence
 Expected behavior
     
@@ -88,7 +88,7 @@ Expected behavior
 API definition
     Snapshot: step0124
 Qualified source: 81cc3219be05d4f95b80fdba7dd95b36f6d6d042
-Qualification: passed
+Qualification: passed (stale)
 Geometry
     Edges
     Type: Value object
@@ -432,12 +432,12 @@ model = (base &#43; lip).fillet(0.8, edges=Edges.between(&#34;Base&#34;, &#34;Li
 
 
 	<meta itemprop="name" content="Named Boolean join-edge provenance">
-	<meta itemprop="description" content="Snapshot step0124 · passed
+	<meta itemprop="description" content="Snapshot step0124 · passed (stale)
 API reference · Expected behavior · Verification evidence
 Expected behavior Behavior What Forge must do Intent With keyword-only faces, Edges.between retains distinct exact receiver and tool names and two ordered cardinal directions in owning component coordinates after operand placement and before consumption. Compose selectors without changing the original receiver identity. Compat Without faces, preserve the existing two-name and two-Faces semantics and serialization. A scoped pair may use the same direction for distinct operands. Roles Resolve names on the authored ordered join spine, not globally or by inherited intermediate receiver names. A copied tool uses its own visible name. Reject missing, repeated and unrelated roles. Scope Support only an uninterrupted ordered join spine with independently realized operands; do not force materialization of directly lowered primitive or face-extrusion tools. Cuts, intersections and intervening topology operations are outside the scope. Edit Supported named join-root modifiers survive later joins and saved parameter edits with the selected exact material edges retained. API definition — signatures, parameters and examples Standalone API Reference
 API definition Snapshot: step0124
 Qualified source: 81cc3219be05d4f95b80fdba7dd95b36f6d6d042
-Qualification: passed
+Qualification: passed (stale)
 Geometry Edges Type: Value object
 Semantic edge selection in the owning component’s coordinates.
 Edges(kind: Literal[&#39;vertical&#39;, &#39;horizontal&#39;, &#39;all&#39;, &#39;parallel&#39;, &#39;faces&#39;, &#39;pair&#39;, &#39;points&#39;, &#39;vertices&#39;, &#39;profile&#39;, &#39;between&#39;, &#39;join_between&#39;, &#39;at_start&#39;, &#39;at_end&#39;, &#39;union&#39;, &#39;operation&#39;], faces: tuple[Faces, ...], points: tuple[tuple[float, float, float], ...], direction: tuple[float, float, float] | None, names: tuple[str | VertexReference | SegmentReference, ...], sides: Literal[&#39;both&#39;, &#39;top&#39;, &#39;bottom&#39;], members: tuple[Edges, ...], VERTICAL: Edges, HORIZONTAL: Edges, ALL: Edges) Field Type kind Literal[‘vertical’, ‘horizontal’, ‘all’, ‘parallel’, ‘faces’, ‘pair’, ‘points’, ‘vertices’, ‘profile’, ‘between’, ‘join_between’, ‘at_start’, ‘at_end’, ‘union’, ‘operation’] faces tuple[Faces, …] points tuple[tuple[float, float, float], …] direction tuple[float, float, float] | None names tuple[str | VertexReference | SegmentReference, …] sides Literal[‘both’, ’top’, ‘bottom’] members tuple[Edges, …] VERTICAL Edges HORIZONTAL Edges ALL Edges Edges.from_faces(cls, faces: Faces) -&gt; Edges Select all boundary edges of unique planar faces.
@@ -465,15 +465,15 @@ from cbpf import Box, Edges, Faces, FRONT, RIGHT body = Box(60, 40, 24).chamfer(
 from cbpf import Edges, Polygon2D body = Polygon2D([(&#34;a&#34;, (0, 0)), (&#34;b&#34;, (60, 0)), (&#34;c&#34;, (60, 40)), (&#34;d&#34;, (0, 40))]).extrude(15) body = body.chamfer(2, edges=Edges.between(&#34;a&#34;, &#34;b&#34;), name=&#34;bevel&#34;) model = body.chamfer(0.5, edges=Edges.between(&#34;bevel&#34;, &#34;a&#34;)) Select the single outer rear rim edge of an open shell by exact source-face lineage. Both selectors are Faces values; mixing names and Faces is invalid.
 from cbpf import Box, Edges, Faces tray = Box(95, 66, 24).shell(2, open=Faces.TOP) model = tray.fillet(1, edges=Edges.between(Faces.OUTER_BACK, Faces.RIM_TOP)) Select one exact new join edge using the original named receiver and independently realized named tool. The ordered cardinal directions are scoped to the two operands in component coordinates, not to the final composite. Only an uninterrupted ordered join history of separately realized operands is supported; missing, ambiguous or split lineage fails explicitly.
 from cbpf import Edges, Faces, Rectangle2D base = Rectangle2D(10, 10).move(-5, -5).extrude(20, name=&#34;Base&#34;) lip = Rectangle2D(6, 3).move(2, -6.5).extrude(16, name=&#34;Lip&#34;).move(z=2) model = (base &#43; lip).fillet(0.8, edges=Edges.between(&#34;Base&#34;, &#34;Lip&#34;, faces=(Faces.RIGHT, Faces.BACK)))">
-	<meta itemprop="wordCount" content="2012">
+	<meta itemprop="wordCount" content="2015">
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="Named Boolean join-edge provenance">
-	<meta name="twitter:description" content="Snapshot step0124 · passed
+	<meta name="twitter:description" content="Snapshot step0124 · passed (stale)
 API reference · Expected behavior · Verification evidence
 Expected behavior Behavior What Forge must do Intent With keyword-only faces, Edges.between retains distinct exact receiver and tool names and two ordered cardinal directions in owning component coordinates after operand placement and before consumption. Compose selectors without changing the original receiver identity. Compat Without faces, preserve the existing two-name and two-Faces semantics and serialization. A scoped pair may use the same direction for distinct operands. Roles Resolve names on the authored ordered join spine, not globally or by inherited intermediate receiver names. A copied tool uses its own visible name. Reject missing, repeated and unrelated roles. Scope Support only an uninterrupted ordered join spine with independently realized operands; do not force materialization of directly lowered primitive or face-extrusion tools. Cuts, intersections and intervening topology operations are outside the scope. Edit Supported named join-root modifiers survive later joins and saved parameter edits with the selected exact material edges retained. API definition — signatures, parameters and examples Standalone API Reference
 API definition Snapshot: step0124
 Qualified source: 81cc3219be05d4f95b80fdba7dd95b36f6d6d042
-Qualification: passed
+Qualification: passed (stale)
 Geometry Edges Type: Value object
 Semantic edge selection in the owning component’s coordinates.
 Edges(kind: Literal[&#39;vertical&#39;, &#39;horizontal&#39;, &#39;all&#39;, &#39;parallel&#39;, &#39;faces&#39;, &#39;pair&#39;, &#39;points&#39;, &#39;vertices&#39;, &#39;profile&#39;, &#39;between&#39;, &#39;join_between&#39;, &#39;at_start&#39;, &#39;at_end&#39;, &#39;union&#39;, &#39;operation&#39;], faces: tuple[Faces, ...], points: tuple[tuple[float, float, float], ...], direction: tuple[float, float, float] | None, names: tuple[str | VertexReference | SegmentReference, ...], sides: Literal[&#39;both&#39;, &#39;top&#39;, &#39;bottom&#39;], members: tuple[Edges, ...], VERTICAL: Edges, HORIZONTAL: Edges, ALL: Edges) Field Type kind Literal[‘vertical’, ‘horizontal’, ‘all’, ‘parallel’, ‘faces’, ‘pair’, ‘points’, ‘vertices’, ‘profile’, ‘between’, ‘join_between’, ‘at_start’, ‘at_end’, ‘union’, ‘operation’] faces tuple[Faces, …] points tuple[tuple[float, float, float], …] direction tuple[float, float, float] | None names tuple[str | VertexReference | SegmentReference, …] sides Literal[‘both’, ’top’, ‘bottom’] members tuple[Edges, …] VERTICAL Edges HORIZONTAL Edges ALL Edges Edges.from_faces(cls, faces: Faces) -&gt; Edges Select all boundary edges of unique planar faces.
@@ -502,8 +502,8 @@ from cbpf import Edges, Polygon2D body = Polygon2D([(&#34;a&#34;, (0, 0)), (&#34
 from cbpf import Box, Edges, Faces tray = Box(95, 66, 24).shell(2, open=Faces.TOP) model = tray.fillet(1, edges=Edges.between(Faces.OUTER_BACK, Faces.RIM_TOP)) Select one exact new join edge using the original named receiver and independently realized named tool. The ordered cardinal directions are scoped to the two operands in component coordinates, not to the final composite. Only an uninterrupted ordered join history of separately realized operands is supported; missing, ambiguous or split lineage fails explicitly.
 from cbpf import Edges, Faces, Rectangle2D base = Rectangle2D(10, 10).move(-5, -5).extrude(20, name=&#34;Base&#34;) lip = Rectangle2D(6, 3).move(2, -6.5).extrude(16, name=&#34;Lip&#34;).move(z=2) model = (base &#43; lip).fillet(0.8, edges=Edges.between(&#34;Base&#34;, &#34;Lip&#34;, faces=(Faces.RIGHT, Faces.BACK)))">
 
-    <link rel="preload" href="/lib.py.cad.cbpf/css/compiled/main.min.9b182cf15584dbbc771ab692f0f4a71485e34e8d1f9ccd15700d45796c1d8dec.css" as="style" integrity="sha256-mxgs8VWE27x3GraS8PSnFIXjTo0fnM0VcA1FeWwdjew=" />
-    <link href="/lib.py.cad.cbpf/css/compiled/main.min.9b182cf15584dbbc771ab692f0f4a71485e34e8d1f9ccd15700d45796c1d8dec.css" rel="stylesheet" integrity="sha256-mxgs8VWE27x3GraS8PSnFIXjTo0fnM0VcA1FeWwdjew=" />
+    <link rel="preload" href="/lib.py.cad.cbpf/css/compiled/main.min.8a1acb7f3020d9db688a73bbffb16d15b8a7a2187a07afac9e748341bf684528.css" as="style" integrity="sha256-ihrLfzAg2dtoinO7/7FtFbinohh6B6&#43;snnSDQb9oRSg=" />
+    <link href="/lib.py.cad.cbpf/css/compiled/main.min.8a1acb7f3020d9db688a73bbffb16d15b8a7a2187a07afac9e748341bf684528.css" rel="stylesheet" integrity="sha256-ihrLfzAg2dtoinO7/7FtFbinohh6B6&#43;snnSDQb9oRSg=" />
 
   
 
@@ -1011,7 +1011,7 @@ from cbpf import Edges, Faces, Rectangle2D base = Rectangle2D(10, 10).move(-5, -
         <div class="hx:mb-16"></div>
         <div class="content">
           
-          <p>Snapshot <strong>step0124</strong> · passed</p>
+          <p>Snapshot <strong>step0124</strong> · passed (stale)</p>
 <p><a href="../../../api/">API reference</a> · <a href="#expected-behavior">Expected behavior</a> · <a href="#verification-evidence">Verification evidence</a></p>
 <h2 data-hextra-search-id="expected-behavior">Expected behavior<span class="hx:absolute hx:-mt-20" id="expected-behavior"></span>
     <a href="#expected-behavior" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><table>
@@ -1051,7 +1051,7 @@ from cbpf import Edges, Faces, Rectangle2D base = Rectangle2D(10, 10).move(-5, -
 <h2 data-hextra-search-id="api-definition">API definition<span class="hx:absolute hx:-mt-20" id="api-definition"></span>
     <a href="#api-definition" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>Snapshot: <strong>step0124</strong></p>
 <p>Qualified source: <code>81cc3219be05d4f95b80fdba7dd95b36f6d6d042</code></p>
-<p>Qualification: <strong>passed</strong></p>
+<p>Qualification: <strong>passed (stale)</strong></p>
 <h3 data-hextra-search-id="geometry">Geometry<span class="hx:absolute hx:-mt-20" id="geometry"></span>
     <a href="#geometry" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><h4 data-hextra-search-id="geometry-edges">Edges<span class="hx:absolute hx:-mt-20" id="geometry-edges"></span>
     <a href="#geometry-edges" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p><strong>Type:</strong> Value object</p>
@@ -1524,7 +1524,7 @@ from cbpf import Edges, Faces, Rectangle2D base = Rectangle2D(10, 10).move(-5, -
 
 <h2 data-hextra-search-id="verification-evidence">Verification evidence<span class="hx:absolute hx:-mt-20" id="verification-evidence"></span>
     <a href="#verification-evidence" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p><strong>14 verification obligations</strong> · 5 functional specifications · 4 backend specifications</p>
-<p>Snapshot: <strong>step0124</strong> · Qualification: <strong>passed</strong></p>
+<p>Snapshot: <strong>step0124</strong> · Qualification: <strong>passed (stale)</strong></p>
 <p>Qualified source: <code>81cc3219be05d4f95b80fdba7dd95b36f6d6d042</code></p>
 <p>Expand a check to see its acceptance criteria, test implementation and observed cases. A declared test is not evidence that it passed or that its assertions are sufficient.</p>
 <p>Native runtime: solidcraft-cli 0.57.0.</p>
@@ -1555,7 +1555,7 @@ from cbpf import Edges, Faces, Rectangle2D base = Rectangle2D(10, 10).move(-5, -
 	<tbody>
 			<tr>
 					<td>tests/unit/frontend/test_join_edge_intent.py::test_join_between_retains_order_and_original_receiver</td>
-					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/44c2cb3a5c43815f872f2564756c6bb7632b8054/step0124/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/893709a3d80ac9c66c8026b145bc4b9347e797e6/step0124/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
 			</tr>
 	</tbody>
 </table>
@@ -1589,7 +1589,7 @@ from cbpf import Edges, Faces, Rectangle2D base = Rectangle2D(10, 10).move(-5, -
 	<tbody>
 			<tr>
 					<td>tests/unit/frontend/test_join_edge_intent.py::test_old_between_overloads_are_unchanged</td>
-					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/44c2cb3a5c43815f872f2564756c6bb7632b8054/step0124/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/893709a3d80ac9c66c8026b145bc4b9347e797e6/step0124/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
 			</tr>
 	</tbody>
 </table>
@@ -1623,35 +1623,35 @@ from cbpf import Edges, Faces, Rectangle2D base = Rectangle2D(10, 10).move(-5, -
 	<tbody>
 			<tr>
 					<td>tests/unit/frontend/test_join_edge_intent.py::test_invalid_scoped_selector_fails[ Base-Lip-faces2]</td>
-					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/44c2cb3a5c43815f872f2564756c6bb7632b8054/step0124/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/893709a3d80ac9c66c8026b145bc4b9347e797e6/step0124/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
 			</tr>
 			<tr>
 					<td>tests/unit/frontend/test_join_edge_intent.py::test_invalid_scoped_selector_fails[-Lip-faces1]</td>
-					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/44c2cb3a5c43815f872f2564756c6bb7632b8054/step0124/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/893709a3d80ac9c66c8026b145bc4b9347e797e6/step0124/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
 			</tr>
 			<tr>
 					<td>tests/unit/frontend/test_join_edge_intent.py::test_invalid_scoped_selector_fails[Base-Base-faces0]</td>
-					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/44c2cb3a5c43815f872f2564756c6bb7632b8054/step0124/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/893709a3d80ac9c66c8026b145bc4b9347e797e6/step0124/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
 			</tr>
 			<tr>
 					<td>tests/unit/frontend/test_join_edge_intent.py::test_invalid_scoped_selector_fails[Base-Faces.BACK-faces7]</td>
-					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/44c2cb3a5c43815f872f2564756c6bb7632b8054/step0124/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/893709a3d80ac9c66c8026b145bc4b9347e797e6/step0124/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
 			</tr>
 			<tr>
 					<td>tests/unit/frontend/test_join_edge_intent.py::test_invalid_scoped_selector_fails[Base-Lip-faces3]</td>
-					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/44c2cb3a5c43815f872f2564756c6bb7632b8054/step0124/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/893709a3d80ac9c66c8026b145bc4b9347e797e6/step0124/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
 			</tr>
 			<tr>
 					<td>tests/unit/frontend/test_join_edge_intent.py::test_invalid_scoped_selector_fails[Base-Lip-faces4]</td>
-					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/44c2cb3a5c43815f872f2564756c6bb7632b8054/step0124/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/893709a3d80ac9c66c8026b145bc4b9347e797e6/step0124/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
 			</tr>
 			<tr>
 					<td>tests/unit/frontend/test_join_edge_intent.py::test_invalid_scoped_selector_fails[Base-Lip-faces5]</td>
-					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/44c2cb3a5c43815f872f2564756c6bb7632b8054/step0124/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/893709a3d80ac9c66c8026b145bc4b9347e797e6/step0124/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
 			</tr>
 			<tr>
 					<td>tests/unit/frontend/test_join_edge_intent.py::test_invalid_scoped_selector_fails[Faces.RIGHT-Lip-faces6]</td>
-					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/44c2cb3a5c43815f872f2564756c6bb7632b8054/step0124/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/893709a3d80ac9c66c8026b145bc4b9347e797e6/step0124/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
 			</tr>
 	</tbody>
 </table>
@@ -1685,15 +1685,15 @@ from cbpf import Edges, Faces, Rectangle2D base = Rectangle2D(10, 10).move(-5, -
 	<tbody>
 			<tr>
 					<td>tests/unit/frontend/test_join_edge_intent.py::test_join_requires_exact_source_roles[Base-Missing]</td>
-					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/44c2cb3a5c43815f872f2564756c6bb7632b8054/step0124/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/893709a3d80ac9c66c8026b145bc4b9347e797e6/step0124/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
 			</tr>
 			<tr>
 					<td>tests/unit/frontend/test_join_edge_intent.py::test_join_requires_exact_source_roles[Lip-Base]</td>
-					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/44c2cb3a5c43815f872f2564756c6bb7632b8054/step0124/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/893709a3d80ac9c66c8026b145bc4b9347e797e6/step0124/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
 			</tr>
 			<tr>
 					<td>tests/unit/frontend/test_join_edge_intent.py::test_join_requires_exact_source_roles[Other-Lip]</td>
-					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/44c2cb3a5c43815f872f2564756c6bb7632b8054/step0124/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/893709a3d80ac9c66c8026b145bc4b9347e797e6/step0124/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
 			</tr>
 	</tbody>
 </table>
@@ -1727,7 +1727,7 @@ from cbpf import Edges, Faces, Rectangle2D base = Rectangle2D(10, 10).move(-5, -
 	<tbody>
 			<tr>
 					<td>tests/unit/frontend/test_join_edge_intent.py::test_join_rejects_repeated_roles_and_intervening_cut</td>
-					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/44c2cb3a5c43815f872f2564756c6bb7632b8054/step0124/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/893709a3d80ac9c66c8026b145bc4b9347e797e6/step0124/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
 			</tr>
 	</tbody>
 </table>
@@ -1761,7 +1761,7 @@ from cbpf import Edges, Faces, Rectangle2D base = Rectangle2D(10, 10).move(-5, -
 	<tbody>
 			<tr>
 					<td>tests/unit/backend/test_join_edge_binding.py::test_join_plan_binds_ordered_command_dependencies</td>
-					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/44c2cb3a5c43815f872f2564756c6bb7632b8054/step0124/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/893709a3d80ac9c66c8026b145bc4b9347e797e6/step0124/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
 			</tr>
 	</tbody>
 </table>
@@ -1795,7 +1795,7 @@ from cbpf import Edges, Faces, Rectangle2D base = Rectangle2D(10, 10).move(-5, -
 	<tbody>
 			<tr>
 					<td>tests/unit/backend/test_join_edge_binding.py::test_direct_primitive_join_does_not_change_existing_lowering</td>
-					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/44c2cb3a5c43815f872f2564756c6bb7632b8054/step0124/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/893709a3d80ac9c66c8026b145bc4b9347e797e6/step0124/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
 			</tr>
 	</tbody>
 </table>
@@ -1829,7 +1829,7 @@ from cbpf import Edges, Faces, Rectangle2D base = Rectangle2D(10, 10).move(-5, -
 	<tbody>
 			<tr>
 					<td>tests/unit/backend/test_join_edge_binding.py::test_observation_retains_original_face_through_later_join</td>
-					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/44c2cb3a5c43815f872f2564756c6bb7632b8054/step0124/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/893709a3d80ac9c66c8026b145bc4b9347e797e6/step0124/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
 			</tr>
 	</tbody>
 </table>
@@ -1863,19 +1863,19 @@ from cbpf import Edges, Faces, Rectangle2D base = Rectangle2D(10, 10).move(-5, -
 	<tbody>
 			<tr>
 					<td>tests/unit/backend/test_join_edge_binding.py::test_observation_rejects_invalid_original_operand[ambiguous]</td>
-					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/44c2cb3a5c43815f872f2564756c6bb7632b8054/step0124/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/893709a3d80ac9c66c8026b145bc4b9347e797e6/step0124/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
 			</tr>
 			<tr>
 					<td>tests/unit/backend/test_join_edge_binding.py::test_observation_rejects_invalid_original_operand[missing]</td>
-					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/44c2cb3a5c43815f872f2564756c6bb7632b8054/step0124/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/893709a3d80ac9c66c8026b145bc4b9347e797e6/step0124/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
 			</tr>
 			<tr>
 					<td>tests/unit/backend/test_join_edge_binding.py::test_observation_rejects_invalid_original_operand[nonexact]</td>
-					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/44c2cb3a5c43815f872f2564756c6bb7632b8054/step0124/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/893709a3d80ac9c66c8026b145bc4b9347e797e6/step0124/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
 			</tr>
 			<tr>
 					<td>tests/unit/backend/test_join_edge_binding.py::test_observation_rejects_invalid_original_operand[overlap]</td>
-					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/44c2cb3a5c43815f872f2564756c6bb7632b8054/step0124/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/893709a3d80ac9c66c8026b145bc4b9347e797e6/step0124/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
 			</tr>
 	</tbody>
 </table>
@@ -1909,19 +1909,19 @@ from cbpf import Edges, Faces, Rectangle2D base = Rectangle2D(10, 10).move(-5, -
 	<tbody>
 			<tr>
 					<td>tests/unit/backend/test_join_edge_binding.py::test_observed_join_pair_must_survive_exactly_once[missing]</td>
-					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/44c2cb3a5c43815f872f2564756c6bb7632b8054/step0124/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/893709a3d80ac9c66c8026b145bc4b9347e797e6/step0124/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
 			</tr>
 			<tr>
 					<td>tests/unit/backend/test_join_edge_binding.py::test_observed_join_pair_must_survive_exactly_once[nonexact]</td>
-					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/44c2cb3a5c43815f872f2564756c6bb7632b8054/step0124/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/893709a3d80ac9c66c8026b145bc4b9347e797e6/step0124/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
 			</tr>
 			<tr>
 					<td>tests/unit/backend/test_join_edge_binding.py::test_observed_join_pair_must_survive_exactly_once[split]</td>
-					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/44c2cb3a5c43815f872f2564756c6bb7632b8054/step0124/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/893709a3d80ac9c66c8026b145bc4b9347e797e6/step0124/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
 			</tr>
 			<tr>
 					<td>tests/unit/backend/test_join_edge_binding.py::test_observed_join_pair_must_survive_exactly_once[unrelated]</td>
-					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/44c2cb3a5c43815f872f2564756c6bb7632b8054/step0124/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/893709a3d80ac9c66c8026b145bc4b9347e797e6/step0124/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
 			</tr>
 	</tbody>
 </table>
@@ -1955,7 +1955,7 @@ from cbpf import Edges, Faces, Rectangle2D base = Rectangle2D(10, 10).move(-5, -
 	<tbody>
 			<tr>
 					<td>tests/integration/forge/test_boolean_join_edges_native.py::test_mirrored_join_roots_survive_later_joins_and_saved_edit</td>
-					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/44c2cb3a5c43815f872f2564756c6bb7632b8054/step0124/native-workers/worker-2/tests/backend.xml" target="_blank" rel="noopener">passed</a></td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/893709a3d80ac9c66c8026b145bc4b9347e797e6/step0124/native-workers/worker-2/tests/backend.xml" target="_blank" rel="noopener">passed</a></td>
 			</tr>
 	</tbody>
 </table>
@@ -1989,7 +1989,7 @@ from cbpf import Edges, Faces, Rectangle2D base = Rectangle2D(10, 10).move(-5, -
 	<tbody>
 			<tr>
 					<td>tests/unit/backend/test_join_demand_runtime.py::test_ordinary_combine_does_not_query_join_provenance</td>
-					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/44c2cb3a5c43815f872f2564756c6bb7632b8054/step0124/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/893709a3d80ac9c66c8026b145bc4b9347e797e6/step0124/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
 			</tr>
 	</tbody>
 </table>
@@ -2023,7 +2023,7 @@ from cbpf import Edges, Faces, Rectangle2D base = Rectangle2D(10, 10).move(-5, -
 	<tbody>
 			<tr>
 					<td>tests/integration/forge/test_boolean_join_edges_native.py::test_scoped_join_root_chamfer</td>
-					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/44c2cb3a5c43815f872f2564756c6bb7632b8054/step0124/native-workers/worker-2/tests/backend.xml" target="_blank" rel="noopener">passed</a></td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/893709a3d80ac9c66c8026b145bc4b9347e797e6/step0124/native-workers/worker-2/tests/backend.xml" target="_blank" rel="noopener">passed</a></td>
 			</tr>
 	</tbody>
 </table>
@@ -2057,7 +2057,7 @@ from cbpf import Edges, Faces, Rectangle2D base = Rectangle2D(10, 10).move(-5, -
 	<tbody>
 			<tr>
 					<td>tests/unit/frontend/test_shell.py::test_shell_relative_edge_pair_is_explicit</td>
-					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/44c2cb3a5c43815f872f2564756c6bb7632b8054/step0124/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/893709a3d80ac9c66c8026b145bc4b9347e797e6/step0124/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
 			</tr>
 	</tbody>
 </table>
@@ -2243,7 +2243,7 @@ from cbpf import Edges, Faces, Rectangle2D base = Rectangle2D(10, 10).move(-5, -
     </div>
   </dialog>
     <script defer src="/lib.py.cad.cbpf/js/main.min.40434b07eab5db30ae4e4949dcb5d12798407999e73cb86ef67c2f4ce4849a2e.js" integrity="sha256-QENLB&#43;q12zCuTklJ3LXRJ5hAeZnnPLhu9nwvTOSEmi4="></script>
-<script defer src="/lib.py.cad.cbpf/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/en.search.min.69751d03a46ee10a58d72929ed84a4a422054ba1ffa98fc36349d940caa60c21.js" integrity="sha256-aXUdA6Ru4QpY1ykp7YSkpCIFS6H/qY/DY0nZQMqmDCE="></script>
+<script defer src="/lib.py.cad.cbpf/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/en.search.min.e313358797ad3baa7d828bf62fdab00db58be0f9d8104d6347461f47076b54e0.js" integrity="sha256-4xM1h5etO6p9gov2L9qwDbWL4PnYEE1jR0YfRwdrVOA="></script>
     <script defer src="/lib.py.cad.cbpf/en.search-dialog.min.fda123910557b5b3a328696105af51f85abc3cfc6784387c49b11b5b857b256f.js" integrity="sha256-/aEjkQVXtbOjKGlhBa9R&#43;Fq8PPxnhDh8SbEbW4V7JW8="></script>
   </body>
 </html>
