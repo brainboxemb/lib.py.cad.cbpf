@@ -200,3 +200,14 @@ marker and request every primary model on S128; the permanent DEV marker
 remains S127 until governed integration. The catalog pins an accepted S121
 snapshot and has an independent active delivery; no candidate dependency or
 catalog source has been changed. Keep real STEP proof open separately.
+
+## Full candidate feedback
+
+Run [48118749750](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/48118749750)
+passed static, 1656 unit, 160 integration, 540 primary native (117.2 s
+backend wall time) and 365 tooling tests (2 existing skips). The final
+observed-documentation gate failed because its exact public geometry type
+inventory still omitted the newly approved ConstructionPlane. Update that
+single expected entry; preserve the exact set check and every geometry,
+evidence and other API assertion. The full qualification is not accepted;
+rerun the same full candidate gate.
