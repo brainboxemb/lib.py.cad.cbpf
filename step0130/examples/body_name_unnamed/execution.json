@@ -1,0 +1,59 @@
+{
+  "execution_id": "9140a3f8-2476-4b85-b7d0-157a62d79e12",
+  "backend": "solidcraft",
+  "created_bodies": [
+    "Sphere",
+    "Sphere (2)"
+  ],
+  "simulated": false,
+  "created_sketches": [],
+  "created_features": [
+    2
+  ],
+  "created_components": [],
+  "created_occurrences": [],
+  "placements": [],
+  "status": "passed",
+  "translated_commands": [
+    {
+      "command": "solid.sphere",
+      "params": {
+        "radius": 5.0,
+        "center": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "operation": "new",
+        "body_name": "Sphere"
+      }
+    },
+    {
+      "command": "solid.move",
+      "params": {
+        "bodies": [
+          "Sphere"
+        ],
+        "copy": true,
+        "translate": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "command": "solid.move",
+      "params": {
+        "bodies": [
+          "Sphere (2)"
+        ],
+        "translate": [
+          30.0,
+          0.0,
+          0.0
+        ]
+      }
+    }
+  ]
+}

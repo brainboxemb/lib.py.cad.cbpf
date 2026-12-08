@@ -1,0 +1,145 @@
+{
+  "execution_id": "50caa198-129a-4b8b-84ca-beb9391957d7",
+  "backend": "solidcraft",
+  "created_bodies": [
+    "Box"
+  ],
+  "simulated": false,
+  "created_sketches": [
+    2
+  ],
+  "created_features": [
+    3
+  ],
+  "created_components": [],
+  "created_occurrences": [],
+  "placements": [],
+  "status": "passed",
+  "commands": [
+    {
+      "command": "solid.box",
+      "params": {
+        "length": 160.0,
+        "width": 120.0,
+        "height": 10.0,
+        "operation": "new",
+        "corner": [
+          -80.0,
+          -60.0,
+          -5.0
+        ],
+        "body_name": "Box"
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Sketch",
+        "plane": {
+          "face": [
+            -40.0,
+            -20.0,
+            5.0
+          ],
+          "body": "Box",
+          "index": 0
+        },
+        "project_edges": false
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            -30,
+            -20
+          ],
+          [
+            30,
+            -20
+          ]
+        ],
+        "closed": false
+      }
+    },
+    {
+      "command": "sketch.arc.three_point",
+      "params": {
+        "start": [
+          30,
+          -20
+        ],
+        "end": [
+          30,
+          0
+        ],
+        "through": [
+          35,
+          -10
+        ],
+        "connect": true
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            30,
+            0
+          ],
+          [
+            -10,
+            0
+          ],
+          [
+            -10,
+            20
+          ],
+          [
+            -30,
+            20
+          ],
+          [
+            -30,
+            -20
+          ]
+        ],
+        "closed": false
+      }
+    },
+    {
+      "command": "sketch.fillet",
+      "params": {
+        "a": "l2",
+        "b": "l3",
+        "radius": 2.0
+      }
+    },
+    {
+      "command": "sketch.fillet",
+      "params": {
+        "a": "l3",
+        "b": "l4",
+        "radius": 5.0
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": 2,
+        "direction": "negative",
+        "operation": "cut",
+        "through_all": true,
+        "targets": [
+          "Box"
+        ]
+      }
+    }
+  ]
+}
