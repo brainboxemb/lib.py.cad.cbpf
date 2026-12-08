@@ -39,3 +39,20 @@ Initial implementation will be reviewed against existing readers before
 merge. No performance work, no product changes or promotion to main.
 The marker-change signal and current/ evidence layout are implementation
 decisions for review, not new maintainer-approved configuration schemas.
+
+## Scope amendment — maintainer 2026-12-08
+
+Remove the redundant active-root step.txt. ci.yml active_step is the
+single authoritative milestone identifier for new revisions. Preserve
+its existing schema and selection, and keep historical step.txt and
+legacy directory readers intact. Do not edit archived trees. Introduce
+shared reading logic before deleting the active marker; migrate Git
+readers, workflow shell callers and tests, then prove old/new layout
+compatibility. No new configuration file. Determine step acceptance
+from the change in active_step, not the presence/removal of step.txt.
+The migration itself must not create another S125 snapshot. Coordinate
+S126 rebase so it does not reintroduce the removed marker.
+
+Initial regression CI run 48050477953: build owner 217 passed, 2 skipped,
+1 failed as expected (publish does not yet accept the explicit intent).
+Static format also failed on the new regression test; correct it.
