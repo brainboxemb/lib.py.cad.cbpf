@@ -423,3 +423,42 @@ def test_permanent_draft_keeps_light_feedback(tmp_path, branch, request_kind):
     assert ready.mode == "qualification" and ready.scope == "active-step"
     assert ready.strategy == "continue-on-error"
     assert not ready.automatic_draft
+
+
+def test_active_root_priority_from_ci_and_owned_build(tmp_path):
+    (tmp_path / "modules/build").mkdir(parents=True)
+    (tmp_path / "pyproject.toml").touch()
+    (tmp_path / "ci.yml").write_text(
+        "schema: 1\nactive_step: step0128\n"
+        "steps: {step0128: [static, unit, docs, integration, backend]}\n"
+    )
+    request = tmp_path / "build.yml"
+    request.write_text(
+        "schema: 1\nbranch: issue/698\nsteps: [step0128]\n"
+        "layers: [unit, static, docs, integration, backend]\n"
+    )
+    ready = select(tmp_path, "issue/698", False, active_step=True)
+    draft = select(tmp_path, "issue/698", False, auto_focus=True)
+    assert ready.steps == {
+        "step0128": ["static", "unit", "docs", "integration", "backend"]
+    }
+    assert draft.steps == {
+        "step0128": ["unit", "static", "docs", "integration", "backend"]
+    }
+    assert draft.mode == "focused"
+    request.write_text(request.read_text().replace("unit, static", "static, unit"))
+    matching = select(tmp_path, "issue/698", False, auto_focus=True)
+    assert matching.steps == ready.steps
+    assert matching.mode == "qualification"
+    request.write_text(
+        request.read_text().replace(
+            "static, unit, docs, integration, backend", "backend, docs"
+        )
+    )
+    with pytest.raises(ValueError, match="backend must follow"):
+        select(tmp_path, "issue/698", False, auto_focus=True)
+    request.write_text(request.read_text().replace("backend, docs", "backend"))
+    assert select(tmp_path, "issue/698", False, auto_focus=True).steps == {
+        "step0128": ["backend"]
+    }
+    assert select(tmp_path, "dev", False, active_step=True).steps == ready.steps

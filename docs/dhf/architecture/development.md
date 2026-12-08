@@ -132,6 +132,30 @@ as live adoption. Original summary and all original step files are retained
 in the qualification artifact; durable current publication preserves the
 original step files plus the explicit adoption receipt.
 
+### Qualification order
+
+On the active root, the layer list in ci.yml is both the default
+selection and the priority of independent checks. A valid branch-owned
+build.yml or explicit focused request can select and prioritize a
+different subset. Ready and permanent qualification use ci.yml. For example:
+
+```yaml
+steps:
+  step0128: [static, unit, docs, integration, backend]
+```
+
+The runner places required setup before its consumers. When static
+leads, lint and format run before installation. Source documentation
+generation and API contract tests run at the docs priority, before native
+runtime preparation. Observed documentation generation and validation
+remain after the selected evidence producers. Backend must follow all
+other selected layers; a backend-only exploratory request is valid.
+Independent checks may overlap, so priority is not a completion-order
+guarantee. A full automatic draft can serve Ready only when its ordered
+selection matches the complete configured acceptance plan. The recorded
+check_plan and job summary show the resolved check order and prerequisites.
+Historic snapshot execution is unchanged.
+
 ### Cheap layer checks
 
 An ordinary draft PR needs no branch-local `build.yml`. A temporary branch

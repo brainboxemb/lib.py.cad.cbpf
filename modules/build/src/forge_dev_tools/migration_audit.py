@@ -119,6 +119,8 @@ def validate_primary_receipt(
     source_sha: str,
     branch: str,
     expected_checks: dict[str, str],
+    *,
+    expected_plan: dict[str, dict[str, Any]] | None = None,
 ) -> dict[str, Any]:
     """Validate retained full active-step evidence, without accepting or rerunning it.
 
@@ -155,6 +157,12 @@ def validate_primary_receipt(
         or set(expected_checks.values()) != _GATES | {"setup"}
     ):
         raise ValueError("Required check plan or outcome differs")
+    if expected_plan is not None and (
+        list(plan) != list(expected_plan)
+        or list(checks) != list(expected_plan)
+        or plan != expected_plan
+    ):
+        raise ValueError("Ordered check plan or prerequisites differ")
     files = manifest["artifacts"]
     actual = {
         path.relative_to(output).as_posix()
@@ -184,6 +192,8 @@ def validate_primary_receipt(
     ):
         raise ValueError("Expected full native selection")
     suites = _suites(output, {}, require_counts=True)
+    if "api_contract" in expected_checks and "docs-contract.xml" not in suites:
+        raise ValueError("Missing source documentation contract report")
     if any(
         not cases
         or any(
@@ -239,6 +249,7 @@ def validate_adoption_receipt(
     expected_strategy: str,
     current_environment: dict[str, Any],
     current_runtime: dict[str, Any],
+    expected_plan: dict[str, dict[str, Any]] | None = None,
 ) -> dict[str, Any]:
     """Validate original evidence against an independently trusted binding.
 
@@ -280,7 +291,12 @@ def validate_adoption_receipt(
     ):
         raise ValueError("Qualification strategy differs")
     validated = validate_primary_receipt(
-        retained, step, source, binding["head_ref"], expected_checks
+        retained,
+        step,
+        source,
+        binding["head_ref"],
+        expected_checks,
+        expected_plan=expected_plan,
     )
     validate_squash_environment(
         _read(output / "qualification-environment.json"),
