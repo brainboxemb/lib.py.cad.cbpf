@@ -2,75 +2,82 @@
   "id": "components.drawing-dimension",
   "name": "DrawingDimension",
   "form": "constructor",
+  "summary": "Describe a dimension on a drawing without changing the model.",
   "parameters": [
     {
       "name": "view",
       "type": "str",
-      "description": "Drawing view."
+      "description": "Standard drawing view: front, top, right or iso."
     },
     {
       "name": "kind",
       "type": "str",
-      "description": "Drawing kind."
+      "description": "Dimension kind: linear, faces or radial. Linear/faces require a and b; radial requires edge."
     },
     {
       "name": "a",
       "type": "XYZ | None",
-      "description": "First model-space pick.",
+      "description": "First model-space XYZ pick for a linear or face dimension.",
       "default": null
     },
     {
       "name": "b",
       "type": "XYZ | None",
-      "description": "Second model-space pick.",
+      "description": "Second model-space XYZ pick for a linear or face dimension.",
       "default": null
     },
     {
       "name": "edge",
       "type": "XYZ | None",
-      "description": "Circular model-space edge pick.",
+      "description": "Model-space XYZ pick on a circular edge for a radial dimension.",
       "default": null
     },
     {
       "name": "direction",
       "type": "str",
-      "description": "Dimension orientation.",
+      "description": "Dimension orientation: aligned, horizontal or vertical (linear and face dimensions).",
       "default": "aligned"
     },
     {
       "name": "diameter",
       "type": "bool | None",
-      "description": "Drawing diameter.",
+      "description": "For a radial dimension: request diameter (True), radius (False), or leave the native choice (None).",
       "default": null
     },
     {
       "name": "offset_mm",
       "type": "float",
-      "description": "Drawing offset mm.",
+      "description": "Signed distance of the dimension line from what it measures, in paper mm. Ignored when line_through_mm is supplied.",
       "default": 10
     },
     {
       "name": "override_text",
       "type": "str | None",
-      "description": "Drawing override text.",
+      "description": "Optional displayed text instead of the measured number; the native measurement is still evaluated.",
       "default": null
     },
     {
       "name": "decimals",
       "type": "int",
-      "description": "Drawing decimals.",
+      "description": "Number of decimal places, 0 to 6.",
       "default": 2
     },
     {
       "name": "line_through_mm",
       "type": "XY | None",
-      "description": "Drawing line through mm.",
+      "description": "Paper XY coordinate in mm through which the dimension line or leader passes; takes precedence over offset_mm.",
       "default": null
     }
   ],
   "returns": "DrawingDimension",
   "description": "Construct an immutable drawing dimension presentation value.",
   "return_description": "The DrawingDimension value.",
+  "usage": [
+    {
+      "description": "For an 80 mm wide centered plate, select its two parallel side faces. Pass the value through Component.with_drawing(dimensions=...). The faces, linear and radial factories below are shorter ways to express a particular kind.",
+      "code": "from cbpf import DrawingDimension\n\nwidth = DrawingDimension(\n    \"front\", \"faces\", (-40, 0, 0), (40, 0, 0),\n    direction=\"horizontal\",\n)\n"
+    }
+  ],
   "examples": [
     {
       "name": "Technical plate drawing",
