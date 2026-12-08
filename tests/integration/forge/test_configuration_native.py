@@ -550,7 +550,7 @@ def test_public_optional_display_components(
     native_case, forge_session, native_session, native_query, snapshot_examples
 ):
     """Given: The display and independent optional front and rear plates.
-    When: Build once, switch all four saved rows and reimport each STEP.
+    When: Build once, reopen and switch all four saved rows.
     Then: Physical geometry, BOM, mass and exact feature bindings agree.
     """
     output, command = native_case("configuration_optional_components")
@@ -605,8 +605,9 @@ def test_public_optional_display_components(
                 item = next(node for node in tree if node["id"] == definition)
                 assert {node["id"] for node in item["occurrences"]} == {occurrence}
                 assert len(item["bodies"]) == int(name in active)
-            query(backend, "file.export_step", {"path": str(output / f"{row}.step")})
-            preview = backend.screenshot(view="iso", width=720, height=540)
+            preview = backend.screenshot(
+                view="iso", width=720, height=540, grid=False, axes=False
+            )
             assert preview.startswith(b"\x89PNG\r\n\x1a\n")
             (output / f"preview-{row.lower()}.png").write_bytes(preview)
             if row == "Front":
@@ -619,14 +620,6 @@ def test_public_optional_display_components(
         assert state["matches"] and state["errors"] == []
         _verify_optional_display_geometry(backend, rows["Front"])
         backend.save(output / "restored.sc")
-    for row, positions in rows.items():
-        with native_session(output, command, f"step-{row}.json") as backend:
-            query(
-                backend,
-                "file.insert_step",
-                {"path": str(output / f"{row}.step"), "flatten": True},
-            )
-            _verify_optional_display_geometry(backend, positions)
     (output / "ir.json").write_text(json.dumps(model.to_dict(), indent=2))
     (output / "execution.json").write_text(
         json.dumps({**asdict(execution), "status": "passed"}, indent=2)

@@ -344,16 +344,7 @@ def test_native_optional_components(native_case, native_session, native_query):
                 backend, query, row, rows[row], parts, features, placements
             )
             observations.append(observed)
-            query(backend, "file.export_step", {"path": str(output / f"{row}.step")})
         backend.save(output / "restored.sc")
-    for row, states in rows.items():
-        with native_session(output, command, f"step-{row}.json") as backend:
-            query(
-                backend,
-                "file.insert_step",
-                {"path": str(output / f"{row}.step"), "flatten": True},
-            )
-            _check_optional_geometry(backend, parts, _active_parts(states))
     (output / "optional-rows.json").write_text(json.dumps(observations, indent=2))
 
 

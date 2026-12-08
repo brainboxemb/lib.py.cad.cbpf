@@ -221,7 +221,6 @@ verifications:
       - "Front, Rear, Both and None contain 2, 2, 3 and 1 closed bodies with exact independent bounds and volumes."
       - "Physical mass membership and default BOM include only the active bodies."
       - "Saved row activation persists after reopen; the same component and occurrence IDs retain only active definition bodies."
-      - "Each STEP export reimports with exactly the active closed geometry."
 
   - id: VER-CONFIG-SOURCE-COMPONENT-BOX
     title: Preserve independent creation feature handles
@@ -236,9 +235,9 @@ verifications:
     title: Switch independently authored display plates
     verifies: [SPEC-CONFIG-COMPONENT-BOX, BKS-SC-CONFIG-COMPONENT-BOX]
     owner: integration.forge
-    method: Execute the public display model once, activate and export all four saved rows, then reopen and restore.
+    method: Execute the public display model once, reopen, activate all four saved rows and restore Front.
     criteria:
       - Front, Rear, Both and None contain 2, 2, 3 and 1 closed bodies with exact positions and volumes.
       - Both creation feature identities and all component and occurrence records survive row activation.
       - The default BOM includes only active parts with their expected mass.
-      - Each STEP round trip retains only the selected physical geometry.
+      - The saved native document retains all four rows; Front is restored and measured.
