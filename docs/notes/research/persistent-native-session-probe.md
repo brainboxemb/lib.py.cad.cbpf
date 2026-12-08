@@ -47,3 +47,39 @@ persistence, failure and lifecycle tests remain independent.
 
 Save-only optimization is independent and must retain required persistence
 and output assertions; optional Pages downloads are no longer hard requirements.
+
+## Measured result (2026-12-08)
+
+Draft #663, corrected head `5c9f818725ecd215837bf482652af89180a62b7e`,
+[run 48025695052](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/48025695052),
+artifact 16152495448. Static and focused native passed (80 cases, including
+the diagnostic). Two earlier cheap failures were Ruff formatting and missing
+Given/When/Then; fixed before native. No failed native attempt.
+
+| Phase | Eight models | Whole phase s | Actual MCP starts |
+| --- | --- | ---: | ---: |
+| A1 | Fresh | 0.457485 | 8 |
+| B1 | Persistent | 0.143310 | 1 |
+| B2 | Persistent | 0.143956 | 1 |
+| A2 | Fresh | 0.453375 | 8 |
+
+Mean 0.455430 vs 0.143633 s (-68.46%, 3.17x); 14 validated document resets
+mean 4.323 ms including stale execution rejection. Actual retained
+runtime-batch.json contains 18 completed process launches in the diagnostic
+workspace (16 fresh, two persistent), all exit zero. All 18 traces have
+exact request/response ID pairing. Each persistent phase has 8 native
+solid.box and parameter declarations, seven file.new and seven full
+reset inspections. All 32 models independently checked volume, bounds,
+identity and parameter values. These times include trace serialization,
+one host and one trusted workspace, no cross-case permission change,
+no saved-state test and no representative complex component/drawing
+workload. Do not extrapolate 3.17x to the full 525-case qualification.
+
+The next candidate can explicitly opt in a small set of existing adapter
+tests with independent build and reopen roles. The existing per-case
+workspace registration must remain; the shared process initialization and
+each case's real trace must not be copied/fabricated or renumbered.
+Legacy test_solidcraft.py has an absolute JSON-RPC response ID=2 assertion;
+do not migrate it blindly. Scope native grants to the trusted worker
+evidence tree, never source, other workers or arbitrary host directories.
+Keep the isolated runtime mode and failure/persistence tests cold.
