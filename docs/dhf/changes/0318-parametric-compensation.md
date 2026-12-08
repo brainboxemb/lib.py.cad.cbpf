@@ -194,3 +194,13 @@ build.yml and step.txt overlap. Preserve exact prior S126 product/test blobs
 and prior candidate ancestry. Requalify exact current head/base, then
 merge through trusted policy, verify permanent evidence and immutable
 snapshot, and record final review. No MAIN promotion authorized here.
+
+## Accepted boundary
+
+S126 #674 merged through the trusted owner policy at 3526f7fe, with
+ci.yml active_step=step0126 and no active step.txt. Exact ready
+48061379248 and permanent primary/archive 48062505850 passed. Snapshot
+ e6006399 has the exact accepted tree and the expected S125/source
+parents. See [completion review](../history/reviews/step0126-compensation.md)
+for the independently compared evidence and iteration account. Preserve
+I001 and both immutable snapshots. MAIN promotion is a separate decision.
