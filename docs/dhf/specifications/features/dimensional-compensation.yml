@@ -1,0 +1,19 @@
+title: Parametric dimensional compensation
+api: [parameters.compensation, parameters.c-grow, parameters.c-shrink]
+specifications:
+  - id: SPEC-COMPENSATION-ARITHMETIC
+    title: Explicit signed per-side correction
+    refines: [REQ-001, REQ-002]
+    statement: >
+      Compute fixed plus relative times nominal, clamp to optional finite
+      lower and upper per-side bounds, then add or subtract one or two
+      times the correction. Reject invalid policy values, inverted bounds,
+      nonfinite scalars and invalid side counts. Do not select CAD faces
+      or imply a physical manufacturing tolerance.
+  - id: SPEC-COMPENSATION-DEPENDENCIES
+    title: Preserve editable dimensions
+    refines: [REQ-002, REQ-013]
+    statement: >
+      Retain symbolic nominal and explicit correction dependencies with
+      canonical length arithmetic. Do not publish additional editable
+      parameters or replace expressions with initial numeric values.

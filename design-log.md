@@ -17,4 +17,6 @@ Dovetail normal clearance example is limited to straight symmetric flanks;
 generic offset and selective edges remain #598/#304, automatic pattern
 suppression #626 deferred. No physical print calibration claimed.
 
-Status: approved design; implementation and all S126 evidence pending.
+Status: initial scalar candidate and independent unit/API contracts authored;
+source-only qualification pending. Native witnesses, joiner examples, coupon
+and permanent S126 acceptance remain pending.

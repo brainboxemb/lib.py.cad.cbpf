@@ -1,0 +1,34 @@
+verifications:
+  - id: VER-COMPENSATION-ARITHMETIC
+    title: Per-side signed arithmetic
+    verifies: [SPEC-COMPENSATION-ARITHMETIC, parameters.compensation, parameters.c-grow, parameters.c-shrink]
+    owner: unit.frontend
+    method: Compare literal results with independent numerical expectations.
+    criteria:
+      - Fixed, relative, combined, one-sided and two-sided corrections match expected values.
+      - Lower and upper bounds apply before multiplication, including equality at the thresholds.
+  - id: VER-COMPENSATION-INVALID
+    title: Reject invalid compensation inputs
+    verifies: [SPEC-COMPENSATION-ARITHMETIC]
+    owner: unit.frontend
+    method: Exercise invalid policy fields, scalar inputs and side counts.
+    criteria:
+      - Invalid inputs raise structured Forge diagnostics before geometry creation.
+  - id: VER-COMPENSATION-DEPENDENCIES
+    title: Preserve scalar dependencies and dimensional roles
+    verifies: [SPEC-COMPENSATION-DEPENDENCIES]
+    owner: unit.frontend
+    method: Construct neutral Box intent from two independent inputs and inspect native expression text.
+    criteria:
+      - Exactly the two original length parameters remain.
+      - The bounded nominal and explicit correction are present in the native expression.
+  - id: VER-COMPENSATION-SC-NATIVE
+    title: Native saved compensation edits
+    verifies: [SPEC-COMPENSATION-DEPENDENCIES, BKS-SC-COMPENSATION]
+    owner: integration.forge
+    method: Execute the public example, save and reopen, edit the original nominal across both clamp thresholds.
+    criteria:
+      - Initial length and width are 10.3 and 9.8 mm.
+      - At nominal 35 mm length is 35.35 mm and width is 34.8 mm.
+      - At nominal 60 mm length is 60.4 mm and width is 59.8 mm.
+      - Return to original nominal restores measured geometry, with one editable user parameter.

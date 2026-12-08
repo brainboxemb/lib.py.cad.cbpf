@@ -1,0 +1,48 @@
+{
+  "id": "parameters.compensation",
+  "name": "Compensation",
+  "form": "constructor",
+  "summary": "Define a reusable signed per-side correction.",
+  "description": "Immutable policy: fixed plus relative times nominal, clamped to optional per-side bounds. Signed values allowed. All policy fields are finite literal numbers; omitted bounds use None. The policy can be called with a scalar nominal to obtain its per-side correction. It does not set a global printer tolerance.",
+  "usage": [
+    {
+      "description": "Define a reusable signed per-side correction.",
+      "code": "from cbpf import Compensation\n\nPRINT = Compensation(fixed=0.1)\nSLIDE = Compensation(relative=0.005, minimum=0.15)\n"
+    }
+  ],
+  "parameters": [
+    {
+      "name": "fixed",
+      "type": "float",
+      "default": 0,
+      "description": "Fixed correction in canonical mm per side."
+    },
+    {
+      "name": "relative",
+      "type": "float",
+      "default": 0,
+      "description": "Dimensionless fraction of nominal length."
+    },
+    {
+      "name": "minimum",
+      "type": "float | None",
+      "default": null,
+      "description": "Optional lower correction bound in mm per side."
+    },
+    {
+      "name": "maximum",
+      "type": "float | None",
+      "default": null,
+      "description": "Optional upper correction bound in mm per side."
+    }
+  ],
+  "returns": "Compensation",
+  "return_description": "Reusable immutable policy.",
+  "examples": [
+    {
+      "name": "Editable compensated dimensions",
+      "file": "examples/dimensional_compensation/model.py",
+      "expected_file": "examples/dimensional_compensation/expected-ir.yml"
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "id": "parameters.c-shrink",
+  "name": "c_shrink",
+  "form": "function",
+  "summary": "Subtract a per-side correction from a chosen dimension.",
+  "description": "Apply an explicit signed correction without choosing geometry faces, changing anchors or offsetting a contour. Preserve scalar dependencies; clamp a policy correction before multiplying by the number of sides. A negative correction reverses the direction. Geometry validity remains with the geometry constructor.",
+  "usage": [
+    {
+      "description": "Subtract a per-side correction from a chosen dimension.",
+      "code": "from cbpf import Compensation, c_shrink\n\nPRINT = Compensation(fixed=0.1)\n_size = c_shrink(10, PRINT)\n"
+    }
+  ],
+  "parameters": [
+    {
+      "name": "nominal",
+      "type": "Scalar",
+      "description": "Nominal numeric or symbolic dimension."
+    },
+    {
+      "name": "corr",
+      "type": "Compensation | Scalar",
+      "description": "Signed scalar correction per side or reusable policy."
+    },
+    {
+      "name": "faces",
+      "type": "int",
+      "kind": "keyword-only",
+      "default": 2,
+      "description": "One or two affected sides. Two for overall width or diameter."
+    }
+  ],
+  "returns": "Scalar",
+  "return_description": "Numeric value or symbolic scalar expression.",
+  "examples": [
+    {
+      "name": "Editable compensated dimensions",
+      "file": "examples/dimensional_compensation/model.py",
+      "expected_file": "examples/dimensional_compensation/expected-ir.yml"
+    }
+  ]
+}
