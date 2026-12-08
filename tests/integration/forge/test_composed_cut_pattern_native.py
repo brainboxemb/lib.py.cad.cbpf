@@ -115,7 +115,9 @@ def test_composed_cut_pattern_saved_edits(native_case, native_session, native_qu
     rows = ["mode state seconds recomputed restored"]
     for mode in ("sequential", "batched"):
         trace = (
-            "reopen-session.json" if mode == "sequential" else "batch-reopen-session.json"
+            "reopen-session.json"
+            if mode == "sequential"
+            else "batch-reopen-session.json"
         )
         with native_session(output, command, trace) as backend:
             query(backend, "doc.open", {"path": str(output / "model.sc")})
@@ -134,9 +136,7 @@ def test_composed_cut_pattern_saved_edits(native_case, native_session, native_qu
                         assert change["errors"] == [], (name, change)
                         replies.append(change)
                 else:
-                    change = query(
-                        backend, "parameters.change", {"changes": changes}
-                    )
+                    change = query(backend, "parameters.change", {"changes": changes})
                     assert change["errors"] == [], change
                     assert change["changed"] == pytest.approx(changes)
                     replies.append(change)
