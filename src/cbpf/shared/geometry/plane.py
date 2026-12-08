@@ -12,12 +12,12 @@ from cbpf.shared.geometry.frame import Frame
 
 
 @runtime_checkable
-class _ScalarExpression(Protocol):
+class ScalarExpression(Protocol):
     @property
     def ir(self) -> object: ...
 
 
-PlaneArgument = float | _ScalarExpression
+PlaneArgument = float | ScalarExpression
 
 
 class Plane(str, Enum):
@@ -62,7 +62,7 @@ class ConstructionPlane:
                     if isinstance(value, (int, float)):
                         if isinstance(value, bool) or not math.isfinite(value):
                             raise _invalid_plane()
-                    elif not isinstance(value, _ScalarExpression):
+                    elif not isinstance(value, ScalarExpression):
                         raise _invalid_plane()
 
     def move(
@@ -78,14 +78,6 @@ class ConstructionPlane:
         return ConstructionPlane(self.base, self.moves, (*self.rotations, (x, y, z)))
 
 
-def _invalid_plane() -> ForgeError:
-    return ForgeError(
-        "INVALID_PLANE",
-        "Expected finite numeric or symbolic plane coordinates.",
-        "model_definition",
-    )
-
-
 def standard_frame(plane: Plane) -> Frame:
     """Return the neutral standard sketch basis in owner coordinates."""
     if plane is Plane.XY:
@@ -93,3 +85,11 @@ def standard_frame(plane: Plane) -> Frame:
     if plane is Plane.XZ:
         return Frame(x=(1, 0, 0), y=(0, 0, 1), z=(0, -1, 0))
     return Frame(x=(0, 1, 0), y=(0, 0, 1), z=(1, 0, 0))
+
+
+def _invalid_plane() -> ForgeError:
+    return ForgeError(
+        "INVALID_PLANE",
+        "Expected finite numeric or symbolic plane coordinates.",
+        "model_definition",
+    )
