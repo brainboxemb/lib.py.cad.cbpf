@@ -13,8 +13,12 @@ from cbpf.shared.geometry.frame import Frame
 
 @runtime_checkable
 class ScalarExpression(Protocol):
+    """Structural authoring expression without a shared-to-frontend import."""
+
     @property
-    def ir(self) -> object: ...
+    def ir(self) -> object:
+        """Return the opaque expression for frontend normalization."""
+        ...
 
 
 PlaneArgument = float | ScalarExpression
