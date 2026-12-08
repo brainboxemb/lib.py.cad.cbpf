@@ -13,7 +13,7 @@ def main(public: Path, output: Path, repository: str) -> None:
     """Bind the browser fixture to one rendered example and exact PNG blob."""
     allowed = re.compile(
         r"https://raw\.githubusercontent\.com/" + re.escape(repository)
-        + r"/([a-f0-9]{40})/(step[0-9]{4}/examples/[a-zA-Z0-9_/-]+/preview\.png)"
+        + r"/([a-f0-9]{40})/((?:current/)?step[0-9]{4}/examples/[a-zA-Z0-9_/-]+/preview\.png)"
     )
     candidates = []
     for path in sorted((public / "dev/workspace").glob("*/index.html")):

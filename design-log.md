@@ -1,21 +1,20 @@
-# Step0128 — General reusable construction planes
+# Step0129 — Assembly configuration examples
 
-Change 0324 / #297. Immutable owner-local Plane.move and Plane.rotate
-values shared by Sketch and Shape.mirror. Preserve standard planes and
-legacy explicit sketch frames. Owner-axis translation and ordered X/Y/Z
-rotation about the plane origin retain scalar dependencies and units.
-Use observed native construction-plane identities per definition, without
-substitute body rotations. Retain removed source names for subsequent
-physical name allocation; do not treat removed bodies as live geometry.
+Change 0325 / #693. Restore the production SCPF configuration-position
+example at 538faa7e999b5b40c111d1a7c105bbceb15c7ce5, retaining the screen
+and plate dimensions and three original native placement states. Add Rear
+to cover the maintainer's use case. Existing Assembly, Component,
+Parameter, at and configure APIs are unchanged. The same saved document
+switches physical placement without rebuilding Python.
 
-Production baseline 538faa7e999b5b40c111d1a7c105bbceb15c7ce5:
-existing fixed sketch frame convention remains compatible. General reusable
-plane values and arbitrary native mirror are additive CBPF functionality,
-not claimed production parity. Face-derived planes and unqualified revolve,
-loft and path-pattern combinations are not extended. No engine upgrade.
+The pinned SolidCraft 0.57.0 configuration schema has no independent
+occurrence suppression column or occurrence suppressed state; linked
+occurrences share definition geometry. No synthetic feature, visibility
+workaround, duplicated definition or new API is introduced. Physical
+optional component configurations remain tracked by #693.
 
-Candidate only: focused 48118039829 passed 1656 unit, 160 integration,
-84 selected native and eight owner modules on I004-integrated DEV.
-Full active S128 qualification, ready gate, permanent evidence and snapshot
-remain required. Actual MFT catalog STEP adoption is separate; keep its
-existing expectations, edit checks and reference unchanged.
+Focused 48130449688 passed 1656 unit, 160 integration, 90 selected native
+and eight owner modules. The documented example passed all four positions
+and return to Front in the saved design. Full current candidate,
+permanent qualification and immutable archive remain required. No runtime
+upgrade or sheet manufacturing scope.
