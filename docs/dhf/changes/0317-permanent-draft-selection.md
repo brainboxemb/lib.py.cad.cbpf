@@ -37,3 +37,17 @@ manual focus, explicit strategy or historical all-step selection.
 4. Refresh current base and agree integration boundary with modeling
    owner. Functional infrastructure change belongs in a future accepted
    numbered milestone; no rewrite of S125 or direct stable promotion.
+
+## Regression and repair evidence
+
+PR #673 red baseline head ca0a82ef, run 48038451031: build owner job
+147381268586 reproduces six failures, 220 existing passed and 2 skipped.
+Without an override the permanent draft incorrectly selects only source
+checks; malformed/stale overrides reproduce the exact #662 error.
+Repair uses two minimal selection branches, no workflow or runtime changes.
+Head f8afdca4, run 48038785194: source qualification and build owner
+147382519994 green, 226 passed and 2 skipped. The six regression cases
+now match ready scope, including explicit strategy handling. Existing
+temporary-branch negative tests remain green. No live permanent draft
+or full native acceptance claim. Do not merge until the next compatible
+integration boundary and current-base qualification.
