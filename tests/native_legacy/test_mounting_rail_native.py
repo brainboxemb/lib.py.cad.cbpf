@@ -132,12 +132,15 @@ def test_mounting_rail_model_set_preserves_history():
     )
 
 
-def test_mounting_rail_optional_cut_set_full_range():
+@pytest.mark.parametrize(
+    "case", ["mounting_rail_m8_optional_set", "mounting_rail_m8_auto_suppress_set"]
+)
+def test_mounting_rail_optional_cut_set_full_range(case):
     """Author at 250 mm, set 50, and restore the same optional physical cut."""
-    output, command = _runtime("mounting_rail_m8_optional_set")
+    output, command = _runtime(case)
     folder = Path(__file__).resolve().parents[2] / "examples"
     forge = Forge()
-    model = forge.load_file_model(folder / "mounting_rail_m8_optional_set/model.py")
+    model = forge.load_file_model(folder / case / "model.py")
     assert [p.name for p in model.parameters] == ["length_mm"]
     assert model.parameters[0].evaluate() == 250
     assert model.parameter_edit_values == ((("length_mm", 50),),)

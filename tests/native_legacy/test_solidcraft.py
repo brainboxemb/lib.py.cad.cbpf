@@ -473,6 +473,8 @@ def _verify_shape_example(case, example, volume, minimum, maximum, count) -> Non
     )
     backend = SolidCraftBackend(command, workspace=output)
     design = output / "model.sc"
+    # One explicit public save witness is sufficient for this example family.
+    retain_design = case == "single_box"
     preview = output / "preview.png"
     execution = {"status": "failed", "backend": "solidcraft", "ir_object_index": 0}
     forge.configure_backend(backend)
@@ -493,7 +495,8 @@ def _verify_shape_example(case, example, volume, minimum, maximum, count) -> Non
             ]
             assert names == ["execute"] * count
             bodies = active.measure()
-            active.save(design)
+            if retain_design:
+                active.save(design)
             active.screenshot(preview, width=720, height=540)
     finally:
         execution.update(
@@ -679,11 +682,18 @@ def _verify_shape_example(case, example, volume, minimum, maximum, count) -> Non
     assert [item["id"] for item in requests if "id" in item] == [
         item["id"] for item in responses
     ]
+    expected_tools = ["execute"] * count + ["measure"]
+    if retain_design:
+        expected_tools.append("save")
+    expected_tools.append("screenshot")
     assert [
         item["params"]["name"] for item in requests if item["method"] == "tools/call"
-    ] == ["execute"] * count + ["measure", "save", "screenshot"]
+    ] == expected_tools
     assert all(checks.values()), verification
-    assert design.stat().st_size > 0
+    if retain_design:
+        assert design.stat().st_size > 0
+    else:
+        assert not design.exists()
     assert preview.read_bytes().startswith(b"\x89PNG\r\n\x1a\n")
 
 

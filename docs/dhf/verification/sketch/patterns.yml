@@ -127,3 +127,36 @@ verifications:
     method: "Combine a mirrored arc contour, a circular pattern and a linear row."
     criteria:
       - "There are 21 normal curves and nine profiles; four guide centroids are symmetric and guide areas and five circle centers match independent expectations."
+  - id: VER-SKPAT-AUTO-IR
+    verifies: [SPEC-SKPAT-AUTO-SUPPRESSION, BKS-SC-SKPAT-AUTO-SUPPRESSION]
+    owner: unit.legacy
+    method: "Construct a public opted-in row and inspect its exact applied-cut switch and native count expression."
+    criteria:
+      - "The cut, original expression and editable declaration retain identity; the only declared input is the authored driver; native count uses zero-only conditional."
+  - id: VER-SKPAT-AUTO-INVALID
+    verifies: [SPEC-SKPAT-AUTO-SUPPRESSION]
+    owner: unit.legacy
+    method: "Author invalid initial counts and unsupported opted-in contexts."
+    criteria:
+      - "Each invalid count, mixed sketch, selected profile, unattached extrusion or non-cut use raises ForgeError before native execution."
+  - id: VER-SKPAT-AUTO-SAVED
+    verifies: [SPEC-SKPAT-AUTO-SUPPRESSION, BKS-SC-SKPAT-AUTO-SUPPRESSION]
+    owner: integration.forge
+    method: "Build public plate once, save and reopen, then edit native parameters across zero and positive counts."
+    criteria:
+      - "Independent expected volumes, bounds, hole counts and exact native cut identity agree at every state; required cut stays active and native user parameters equal authored declarations."
+      - "Initial positive count and later zero retain the same native sketch and dependent cut; positive edits restore geometry without Python replay."
+  - id: VER-SKPAT-AUTO-EDIT-DOMAIN
+    verifies: [SPEC-SKPAT-AUTO-SUPPRESSION, BKS-SC-SKPAT-AUTO-SUPPRESSION]
+    owner: integration.forge
+    method: "Edit a direct and two-input count through zero and invalid nonzero values on the saved native part."
+    criteria:
+      - "Zero and subsequent valid positive counts produce exact volume and suppression; negative, fractional and excessive counts fail atomically."
+      - "Changing the second dependency alone switches the same cut; no added user parameter appears."
+  - id: VER-SKPAT-AUTO-SHEET
+    verifies: [SPEC-SKPAT-AUTO-SUPPRESSION, BKS-SC-SKPAT-AUTO-SUPPRESSION]
+    owner: integration.forge
+    method: "Build two independent editable sheet definitions, a linked occurrence and a fixed positive definition, then edit the saved native model."
+    criteria:
+      - "Each cut identity and linked definition persists; independent driver changes affect only the intended definition."
+      - "Exact flat cut centers, radii, bend length, closed volume and bounds match the independent expected geometry; fixed positive input creates no additional parameter."

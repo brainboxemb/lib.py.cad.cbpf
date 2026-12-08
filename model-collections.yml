@@ -1,5 +1,7 @@
 schema: 1
 collections:
+  automatic-pattern-suppression:
+    - test_automatic_pattern_native.py
   exploded-views:
     - test_adapter_exploded_view.py
   drawings:
@@ -86,6 +88,7 @@ collections:
     - test_rounded_contour_native.py
     - test_radius_constraints_probe.py
   patterns:
+    - test_automatic_pattern_native.py
     - test_applied_additive_pattern_native.py
     - test_profile_identity_native.py
     - test_imported_constants_native.py
@@ -186,6 +189,8 @@ collections:
     - test_historical_cap_native.py
     - test_cardinal_datum_through_all_native.py
 dependencies:
+  src/cbpf/ir/automatic_patterns.py: [automatic-pattern-suppression, mounting-rail, sheet-metal]
+  tests/integration/forge/test_automatic_pattern_native.py: [automatic-pattern-suppression]
   src/cbpf/ir/exploded_view.py: [exploded-views]
   tests/integration/backend/solidcraft/test_adapter_exploded_view.py: [exploded-views]
   src/cbpf/backend/solidcraft/joints.py: [s97-assemblies]

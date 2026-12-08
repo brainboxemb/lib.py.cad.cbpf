@@ -23,11 +23,8 @@ appearance methods. Use grow/shrink as proposed final scalar names. See
 Change 0318 for lifecycle, opt-in and instance identity design constraints.
 No automatic geometry change, global state, or new public joiner primitives.
 
-Status: combined implementation fully qualified before I001 integration,
-run 48051215455 at original head df618be9 against S125. All five primary
-layers and eight affected owner modules passed; 1635 unit, 159 integration,
-530 native, 169 operations. Maintainer released the merge hold on
-2026-12-08 12:34 UTC. Reconcile onto I001-integrated DEV f7f2d739,
-retain the ci.yml active_step authority and deleted step.txt. No changes
-to the previously qualified product/test contracts. New exact-head
-qualification, permanent publication and snapshot acceptance pending.
+Status: accepted on DEV by #674 at 3526f7fe after I001 integration.
+Exact ready qualification 48061379248 passed; permanent primary and archive
+48062505850 passed, immutable snapshot e6006399 verified. See the
+[completion review](docs/dhf/history/reviews/step0126-compensation.md).
+MAIN promotion and consumer adoption remain separate.

@@ -35,7 +35,7 @@ def test_native_rotated_positioned_sketch(native_case, native_session, native_qu
         rotation=(0, 45, 0),
     )
     model = ModelIR((ShapeIR(ExtrudeIR(sketch, depth), name="Prism"),))
-    with native_session(output, command) as backend:
+    with native_session(output, command, role="build") as backend:
         result = backend.execute(model)
         (sketch_id,) = result.created_sketches
         _verify(backend, native_query, sketch_id, 8, 4)
@@ -44,7 +44,9 @@ def test_native_rotated_positioned_sketch(native_case, native_session, native_qu
         )
         backend.save(output / "model.sc")
 
-    with native_session(output, command, "reopen-session.json") as backend:
+    with native_session(
+        output, command, "reopen-session.json", role="verify"
+    ) as backend:
         native_query(backend, "doc.open", {"path": str(output / "model.sc")})
         _verify(backend, native_query, sketch_id, 8, 4)
         for name, value in (("elevation_mm", 11), ("depth_mm", 7)):
@@ -80,7 +82,7 @@ def test_native_explicit_diagonal_mirror(native_case, native_session, native_que
     """
     output, command = native_case("explicit_diagonal_mirror")
     seed = ShapeIR(BoxIR(4, 2, 6), position=(10, 2, 1), name="Seed")
-    with native_session(output, command) as backend:
+    with native_session(output, command, role="build") as backend:
         backend.execute(ModelIR((seed,)))
         result = native_query(
             backend,
@@ -95,7 +97,9 @@ def test_native_explicit_diagonal_mirror(native_case, native_session, native_que
         assert result["created_bodies"] == ["Reflected"]
         _verify_mirror(backend)
         backend.save(output / "model.sc")
-    with native_session(output, command, "reopen-session.json") as backend:
+    with native_session(
+        output, command, "reopen-session.json", role="verify"
+    ) as backend:
         native_query(backend, "doc.open", {"path": str(output / "model.sc")})
         _verify_mirror(backend)
 
