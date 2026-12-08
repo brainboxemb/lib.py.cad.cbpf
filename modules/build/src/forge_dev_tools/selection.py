@@ -46,7 +46,10 @@ def select(
     explicit = selected_steps is not None or selected_layers is not None
     if auto_focus and (focus or explicit or all_steps or active_step):
         raise ValueError("Automatic draft feedback cannot be combined with selection")
-    if auto_focus:
+    if auto_focus and branch in {"main", "dev"}:
+        # Permanent-lane drafts use the same authoritative scope as ready PRs.
+        active_step = True
+    elif auto_focus:
         focus = True
         targeted_feedback = True
     if targeted_feedback and not focus:
@@ -80,7 +83,7 @@ def select(
     models: tuple[str, ...] = ()
     risk_reason = ""
     override = root / "build.yml"
-    if auto_focus and (
+    if auto_focus and focus and (
         not override.exists() or _inherited_override(root, override, branch)
     ):
         steps = {
