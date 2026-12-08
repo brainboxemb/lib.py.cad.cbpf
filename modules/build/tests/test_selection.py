@@ -406,3 +406,29 @@ def test_permanent_draft_uses_ready_scope(draft_root, branch, body):
     explicit = select(draft_root, branch, False, auto_focus=True, strategy="fail-fast")
     assert explicit.strategy == "fail-fast"
     assert explicit.strategy_source == "explicit"
+
+
+@pytest.mark.parametrize("branch", ["dev", "main"])
+@pytest.mark.parametrize("strategy", ["fail-fast", "continue-on-error"])
+def test_modern_permanent_draft_uses_ci_not_issue_request(tmp_path, branch, strategy):
+    """Use the current root milestone, never the older issue request's scope."""
+    (tmp_path / "step.txt").write_text("step0125\n")
+    (tmp_path / "pyproject.toml").touch()
+    (tmp_path / "ci.yml").write_text(
+        f"schema: 1\nactive_step: step0125\nrun_strategy: {strategy}\n"
+        "steps: {step0125: [static, unit, integration, docs, backend]}\n"
+    )
+    (tmp_path / "build.yml").write_text(
+        "schema: 1\nbranch: issue/654\nsteps: [step0124]\nlayers: [backend]\n"
+        "model_collections: [core]\nrisk_reason: older development feedback\n"
+    )
+    draft = select(tmp_path, branch, False, auto_focus=True)
+    ready = select(tmp_path, branch, False, active_step=True)
+    assert draft.steps == ready.steps
+    assert draft.mode == ready.mode == "qualification"
+    assert draft.scope == ready.scope == "active-step"
+    assert draft.strategy == ready.strategy == strategy
+    assert draft.strategy_source == "ci.yml"
+    assert not draft.model_collections and not draft.targeted_feedback
+    with pytest.raises(ValueError, match="cannot be combined"):
+        select(tmp_path, branch, False, active_step=True, auto_focus=True)
