@@ -47,7 +47,14 @@ def test_homepage_information(tmp_path, monkeypatch, lane, available):
     )
     monkeypatch.setattr(reader, "candidate_revision", lambda *args: QUALIFIED)
     generator = SiteGenerator(reader, "owner/repo")
-    monkeypatch.setattr(generator, "_modeling_data", lambda *args, **kwargs: None)
+    monkeypatch.setattr(
+        generator, "_modeling_data", lambda *args, **kwargs: {} if available else None
+    )
+    monkeypatch.setattr(
+        "forge_dev_tools.pages.generator._modeling_pages",
+        lambda *args, **kwargs: False,
+    )
+    monkeypatch.setattr(generator, "_authoring_page", lambda *args: False)
     root = tmp_path / "content"
     generator.generate_lane(
         lane, root, tmp_path / "history", independent=True, include_history=False
@@ -56,6 +63,10 @@ def test_homepage_information(tmp_path, monkeypatch, lane, available):
     page = (folder / "_index.md").read_text()
     assert page.count("{{< forge-home-info >}}") == 1
     assert page.count("{{< /forge-home-info >}}") == 1
+    if available and lane != "test":
+        assert page.index("{{< /forge-routes >}}") < page.index(
+            "{{< forge-home-info >}}"
+        )
     assert ("No PR output has been published." in page) == (
         lane == "test" and not available
     )
@@ -95,6 +106,11 @@ def test_homepage_information(tmp_path, monkeypatch, lane, available):
         target = layouts / relative
         target.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(ROOT / "site/current/layouts" / relative, target)
+    for name in ("forge-route.html", "forge-routes.html"):
+        shutil.copyfile(
+            ROOT / "site/shared/layouts/shortcodes" / name,
+            layouts / "shortcodes" / name,
+        )
     data = project / "data/forge"
     data.mkdir(parents=True)
     (data / "publication.json").write_text(json.dumps({"lane": lane}))
@@ -105,6 +121,14 @@ def test_homepage_information(tmp_path, monkeypatch, lane, available):
     assert html.count("<h1 ") == 1
     assert f'data-forge-home="{lane}"' in html
     assert html.count("data-forge-home-info") == 1
+    assert html.count("data-forge-development-warning") == 1
+    assert html.index("data-forge-development-warning") < html.index("forge-home-hero")
+    assert "CBPF is under active development and testing." in html
+    assert "production-readiness claim." in html
+    if available and lane != "test":
+        assert html.index('class="forge-route-grid"') < html.index(
+            "data-forge-home-info"
+        )
     assert ("not a stable release" in html) == (lane == "test")
     assert ('class="forge-home-actions"' in html) == (available and lane != "test")
     for route in ("api", "cheatsheet", "examples"):

@@ -486,3 +486,28 @@ body:has(.forge-home) .hextra-hamburger-menu {
   .content:has(#forge-api-cheatsheet-marker) table:has(th:nth-child(4)) td:nth-child(2) { color: var(--cad-muted); font-size: .82rem; }
   .content:has(#forge-api-cheatsheet-marker) table:has(th:nth-child(4)) code { white-space: normal; }
 }
+
+/* Original SCPF development warning, scoped to current homepages. */
+.forge-home .forge-development-warning {
+  margin: 0 0 1.25rem;
+  padding: .75rem 1rem;
+  border: 1px solid #861b1b;
+  border-left: 4px solid #741515;
+  border-radius: 8px;
+  background: #a92525;
+  color: #fff;
+  font-size: .9rem;
+  line-height: 1.45;
+  box-shadow: 0 2px 7px rgba(88, 17, 17, .12);
+}
+.forge-home .forge-development-warning strong {
+  color: #fff;
+  margin-right: .35em;
+}
+@media (max-width: 700px) {
+  .forge-home .forge-development-warning {
+    margin-bottom: 1rem;
+    padding: .7rem .8rem;
+    font-size: .86rem;
+  }
+}
