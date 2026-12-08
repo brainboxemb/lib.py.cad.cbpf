@@ -46,3 +46,17 @@ def test_package_namespace_is_revision_bound(tmp_path: Path) -> None:
         package_name(tmp_path)
     legacy.rmdir()
     assert package_name(tmp_path) == "cbpf"
+
+
+def test_active_ci_is_sufficient(tmp_path: Path) -> None:
+    (tmp_path / "pyproject.toml").touch()
+    (tmp_path / "ci.yml").write_text(
+        "schema: 1\nactive_step: step0125\nsteps: {step0125: [static]}\n"
+    )
+    assert discover_steps(tmp_path) == {"step0125": tmp_path}
+    assert step_name(tmp_path) == "step0125"
+    (tmp_path / "ci.yml").write_text(
+        "schema: 1\nactive_step: step0125\nsteps: {step0126: [static]}\n"
+    )
+    with pytest.raises(ValueError, match="exactly its milestone"):
+        discover_steps(tmp_path)

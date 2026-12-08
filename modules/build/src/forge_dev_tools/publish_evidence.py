@@ -8,6 +8,7 @@ import subprocess
 import tempfile
 from pathlib import Path
 
+from forge_dev_tools.layout import active_step_name
 from forge_dev_tools.selection import select
 
 
@@ -41,14 +42,13 @@ def publish(
     if expected.get(source_ref) != source or _git(repo, "rev-parse", "HEAD") != source:
         raise RuntimeError("Publication source moved")
     parent = expected.get(target_ref)
-    marker = repo / "step.txt"
-    modern = marker.is_file()
+    modern = active_step_name(repo) is not None
     if modern and accept_step is None:
         raise ValueError("Explicit step acceptance intent required")
     ordinary = modern and not accept_step
     tag_ref = (
         f"refs/tags/snapshot/{names[0]}"
-        if branch == "dev" and marker.is_file() and len(names) == 1
+        if branch == "dev" and modern and len(names) == 1
         else None
     )
     frozen = _snapshot_ref(repo, tag_ref) if tag_ref else None
@@ -60,7 +60,9 @@ def publish(
         accepted = _verify_frozen_evidence(repo, names[0], frozen, parent)
         if accept_step:
             if source != accepted:
-                raise ValueError("Cannot accept a different source for an archived step")
+                raise ValueError(
+                    "Cannot accept a different source for an archived step"
+                )
             return ""
     git_dir = _git(repo, "rev-parse", "--absolute-git-dir")
     build = repo / "build"
