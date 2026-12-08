@@ -22,6 +22,8 @@ jobs:
        startsWith(github.event.comment.body, '/merge-resolved'))
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    outputs:
+      adoption_artifact_id: ${{ steps.binding.outputs.artifact-id }}
     permissions:
       contents: write
       pull-requests: write
@@ -40,6 +42,7 @@ jobs:
           PYTHONPATH: modules/merge-policy/src
         run: python3 -m forge_dev_merge_policy.merge
       - name: Retain optional permanent qualification binding
+        id: binding
         if: steps.apply.outputs.adoption_receipt != ''
         continue-on-error: true
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
@@ -92,6 +95,7 @@ jobs:
           REPO: ${{ github.repository }}
           TARGET: ${{ steps.merged.outputs.ref }}
           EXPECTED: ${{ steps.merged.outputs.sha }}
+          ADOPTION_ARTIFACT_ID: ${{ needs.merge.outputs.adoption_artifact_id }}
         run: |
           set -euo pipefail
           test "$(git rev-parse HEAD)" = "$EXPECTED"
@@ -108,6 +112,13 @@ jobs:
             exit 0
           fi
           test "$(gh api "repos/$REPO/git/ref/heads/$TARGET" --jq .object.sha)" = "$EXPECTED"
+          if [[ "$TARGET" == dev && "$ADOPTION_ARTIFACT_ID" =~ ^[1-9][0-9]*$ ]] &&
+             grep -q '^      adoption_artifact_id:' .github/workflows/ci.yml; then
+            if gh workflow run ci.yml --repo "$REPO" --ref "$TARGET" -f mode=qualification -f adoption_artifact_id="$ADOPTION_ARTIFACT_ID"; then
+              exit 0
+            fi
+            echo "::warning::Optional adoption dispatch unavailable; running fresh qualification."
+          fi
           gh workflow run ci.yml --repo "$REPO" --ref "$TARGET" -f mode=qualification
 
   dispatch:
