@@ -47,6 +47,14 @@ This compares the measured validation against the measured fresh Ready run of th
 - The #686 expanded evidence ZIP was reported as 90.59 MiB against a 100 MiB reuse cap. Retain the safe fresh fallback and monitor actual size.
 - No complete iteration-wide wall-clock or productive-work breakdown is available. The earlier implementation checkpoint reported about 19 minutes of a requested 30-minute batch, not the duration of all subsequent rollout and verification work. Reported run timings above are not additive elapsed work time.
 
+## Closeout efficiency
+
+The initial report delivery [#692](https://github.com/brainboxemb/lib.py.cad.cbpf/pull/692) passed its required documentation classification (run 48129587583) and was merged into DEV as `09ce04e4bdcf614fc07ed8e493a2aa2d49d6d7d6` through the trusted merge-policy run 48129792131.
+
+The closeout was interrupted unnecessarily: the assistant stopped after opening the report PR, without checking its required result and requesting the merge. After the maintainer asked again, the assistant verified the green check and submitted /merge, but stopped a second time before confirming the result and closing the issue. The maintainer had to request continuation again and explicitly request this retrospective correction. This was avoidable coordination and documentation rework, not a technical blocker. The exact active work time and avoidable waiting time were not measured.
+
+For subsequent iterations, treat report preparation, required documentation checks, authorized merge request, confirmation of the merged report, and issue closure as one closeout sequence. Do not stop just because a PR has been opened or a check is running; continue the remaining available work and confirm the result within the available session. If a genuine execution limit prevents confirmation, state the precise outstanding action. Do not bypass the trusted merge policy or claim work continues unattended.
+
 ## Retrospective conclusion
 
 The accepted implementation and live primary qualification reuse are demonstrated. Stable infrastructure delivery was performed separately without a product promotion. The report closes the development iteration scope as directed by the maintainer; the already-open Pages correction and any unperformed authenticated negative control remain explicit follow-up evidence, not completed checks. No change to historical evidence, active modeling milestone, or release scope is requested by this documentation-only report.
