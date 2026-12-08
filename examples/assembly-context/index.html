@@ -17,8 +17,8 @@ No named model parameters declared.
 Expected model setup (IR) { &#34;objects&#34;: [ { &#34;assembly&#34;: true, &#34;name&#34;: &#34;Frame&#34;, &#34;objects&#34;: [ { &#34;name&#34;: &#34;Board&#34;, &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;height&#34;: 10, &#34;length&#34;: 60, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: 40 }, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;type&#34;: &#34;component&#34; }, { &#34;name&#34;: &#34;Second&#34;, &#34;source&#34;: 0, &#34;type&#34;: &#34;occurrence&#34; }, { &#34;operation&#34;: &#34;at&#34;, &#34;target&#34;: 1, &#34;type&#34;: &#34;placement&#34;, &#34;xyz&#34;: [ 80, 0, 0 ] } ], &#34;type&#34;: &#34;component&#34; } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 Body Closed Volume (mm³) Bounds (mm) Box true 24000 Min: [-30,-20,-5]
 Max: [30,20,5] Box (Frame:1/Board:2) true 24000 Min: [50,-20,-5]
-Max: [110,20,5] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 30, 20, 5 ], &#34;minimum&#34;: [ -30, -20, -5 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 24000 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ 110, 20, 5 ], &#34;minimum&#34;: [ 50, -20, -5 ], &#34;name&#34;: &#34;Box (Frame:1/Board:2)&#34;, &#34;volume_mm3&#34;: 24000 } ], &#34;execution_id&#34;: &#34;49f3e8e6-8393-414b-9de6-923da1fe5884&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Saved-edit trace Qualification context step0121 · passed
-Source revision: eca2da5086faebd3f673f7f9fa9105c2e9893b32" /><link rel="canonical" href="https://brainboxemb.github.io/lib.py.cad.cbpf/examples/assembly-context/" itemprop="url" />
+Max: [110,20,5] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 30, 20, 5 ], &#34;minimum&#34;: [ -30, -20, -5 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 24000 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ 110, 20, 5 ], &#34;minimum&#34;: [ 50, -20, -5 ], &#34;name&#34;: &#34;Box (Frame:1/Board:2)&#34;, &#34;volume_mm3&#34;: 24000 } ], &#34;execution_id&#34;: &#34;d9d8b377-9a9b-47e1-a7f7-d8d73aefdddf&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Saved-edit trace Qualification context step0124 · passed
+Source revision: 81cc3219be05d4f95b80fdba7dd95b36f6d6d042" /><link rel="canonical" href="https://brainboxemb.github.io/lib.py.cad.cbpf/examples/assembly-context/" itemprop="url" />
 
 <meta property="og:title" content="Static assembly context">
 <meta
@@ -96,6 +96,8 @@ Source revision: eca2da5086faebd3f673f7f9fa9105c2e9893b32" /><link rel="canonica
   
     
   
+    
+  
   
     
     
@@ -225,6 +227,12 @@ Source revision: eca2da5086faebd3f673f7f9fa9105c2e9893b32" /><link rel="canonica
         
           
         
+      
+    
+      
+    
+      
+    
       
     
       
@@ -573,7 +581,7 @@ with Assembly(&#34;Frame&#34;) as model:
       &#34;volume_mm3&#34;: 24000
     }
   ],
-  &#34;execution_id&#34;: &#34;49f3e8e6-8393-414b-9de6-923da1fe5884&#34;,
+  &#34;execution_id&#34;: &#34;d9d8b377-9a9b-47e1-a7f7-d8d73aefdddf&#34;,
   &#34;result&#34;: &#34;passed&#34;
 }
     
@@ -583,8 +591,8 @@ with Assembly(&#34;Frame&#34;) as model:
     Execution evidenceGeometry verificationIRNative modelNative session traceSaved-edit trace
   
   Qualification context
-  step0121 · passed
-  Source revision: eca2da5086faebd3f673f7f9fa9105c2e9893b32
+  step0124 · passed
+  Source revision: 81cc3219be05d4f95b80fdba7dd95b36f6d6d042
   
 
     
@@ -608,8 +616,8 @@ No named model parameters declared.
 Expected model setup (IR) { &#34;objects&#34;: [ { &#34;assembly&#34;: true, &#34;name&#34;: &#34;Frame&#34;, &#34;objects&#34;: [ { &#34;name&#34;: &#34;Board&#34;, &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;height&#34;: 10, &#34;length&#34;: 60, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: 40 }, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;type&#34;: &#34;component&#34; }, { &#34;name&#34;: &#34;Second&#34;, &#34;source&#34;: 0, &#34;type&#34;: &#34;occurrence&#34; }, { &#34;operation&#34;: &#34;at&#34;, &#34;target&#34;: 1, &#34;type&#34;: &#34;placement&#34;, &#34;xyz&#34;: [ 80, 0, 0 ] } ], &#34;type&#34;: &#34;component&#34; } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 Body Closed Volume (mm³) Bounds (mm) Box true 24000 Min: [-30,-20,-5]
 Max: [30,20,5] Box (Frame:1/Board:2) true 24000 Min: [50,-20,-5]
-Max: [110,20,5] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 30, 20, 5 ], &#34;minimum&#34;: [ -30, -20, -5 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 24000 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ 110, 20, 5 ], &#34;minimum&#34;: [ 50, -20, -5 ], &#34;name&#34;: &#34;Box (Frame:1/Board:2)&#34;, &#34;volume_mm3&#34;: 24000 } ], &#34;execution_id&#34;: &#34;49f3e8e6-8393-414b-9de6-923da1fe5884&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Saved-edit trace Qualification context step0121 · passed
-Source revision: eca2da5086faebd3f673f7f9fa9105c2e9893b32">
+Max: [110,20,5] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 30, 20, 5 ], &#34;minimum&#34;: [ -30, -20, -5 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 24000 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ 110, 20, 5 ], &#34;minimum&#34;: [ 50, -20, -5 ], &#34;name&#34;: &#34;Box (Frame:1/Board:2)&#34;, &#34;volume_mm3&#34;: 24000 } ], &#34;execution_id&#34;: &#34;d9d8b377-9a9b-47e1-a7f7-d8d73aefdddf&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Saved-edit trace Qualification context step0124 · passed
+Source revision: 81cc3219be05d4f95b80fdba7dd95b36f6d6d042">
 	<meta itemprop="wordCount" content="393">
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="Static assembly context">
@@ -621,11 +629,11 @@ No named model parameters declared.
 Expected model setup (IR) { &#34;objects&#34;: [ { &#34;assembly&#34;: true, &#34;name&#34;: &#34;Frame&#34;, &#34;objects&#34;: [ { &#34;name&#34;: &#34;Board&#34;, &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;height&#34;: 10, &#34;length&#34;: 60, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: 40 }, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;type&#34;: &#34;component&#34; }, { &#34;name&#34;: &#34;Second&#34;, &#34;source&#34;: 0, &#34;type&#34;: &#34;occurrence&#34; }, { &#34;operation&#34;: &#34;at&#34;, &#34;target&#34;: 1, &#34;type&#34;: &#34;placement&#34;, &#34;xyz&#34;: [ 80, 0, 0 ] } ], &#34;type&#34;: &#34;component&#34; } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 Body Closed Volume (mm³) Bounds (mm) Box true 24000 Min: [-30,-20,-5]
 Max: [30,20,5] Box (Frame:1/Board:2) true 24000 Min: [50,-20,-5]
-Max: [110,20,5] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 30, 20, 5 ], &#34;minimum&#34;: [ -30, -20, -5 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 24000 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ 110, 20, 5 ], &#34;minimum&#34;: [ 50, -20, -5 ], &#34;name&#34;: &#34;Box (Frame:1/Board:2)&#34;, &#34;volume_mm3&#34;: 24000 } ], &#34;execution_id&#34;: &#34;49f3e8e6-8393-414b-9de6-923da1fe5884&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Saved-edit trace Qualification context step0121 · passed
-Source revision: eca2da5086faebd3f673f7f9fa9105c2e9893b32">
+Max: [110,20,5] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 30, 20, 5 ], &#34;minimum&#34;: [ -30, -20, -5 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 24000 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ 110, 20, 5 ], &#34;minimum&#34;: [ 50, -20, -5 ], &#34;name&#34;: &#34;Box (Frame:1/Board:2)&#34;, &#34;volume_mm3&#34;: 24000 } ], &#34;execution_id&#34;: &#34;d9d8b377-9a9b-47e1-a7f7-d8d73aefdddf&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Saved-edit trace Qualification context step0124 · passed
+Source revision: 81cc3219be05d4f95b80fdba7dd95b36f6d6d042">
 
-    <link rel="preload" href="/lib.py.cad.cbpf/css/compiled/main.min.8a1acb7f3020d9db688a73bbffb16d15b8a7a2187a07afac9e748341bf684528.css" as="style" integrity="sha256-ihrLfzAg2dtoinO7/7FtFbinohh6B6&#43;snnSDQb9oRSg=" />
-    <link href="/lib.py.cad.cbpf/css/compiled/main.min.8a1acb7f3020d9db688a73bbffb16d15b8a7a2187a07afac9e748341bf684528.css" rel="stylesheet" integrity="sha256-ihrLfzAg2dtoinO7/7FtFbinohh6B6&#43;snnSDQb9oRSg=" />
+    <link rel="preload" href="/lib.py.cad.cbpf/css/compiled/main.min.9b182cf15584dbbc771ab692f0f4a71485e34e8d1f9ccd15700d45796c1d8dec.css" as="style" integrity="sha256-mxgs8VWE27x3GraS8PSnFIXjTo0fnM0VcA1FeWwdjew=" />
+    <link href="/lib.py.cad.cbpf/css/compiled/main.min.9b182cf15584dbbc771ab692f0f4a71485e34e8d1f9ccd15700d45796c1d8dec.css" rel="stylesheet" integrity="sha256-mxgs8VWE27x3GraS8PSnFIXjTo0fnM0VcA1FeWwdjew=" />
 
   
 
@@ -1141,7 +1149,7 @@ Source revision: eca2da5086faebd3f673f7f9fa9105c2e9893b32">
   <h2>Model</h2>
   
     <figure class="forge-example-preview">
-      <a href="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/a3963726fae7c80777e016863be3df2d57b9b581/step0121/examples/assembly_context/preview.png"><img src="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/a3963726fae7c80777e016863be3df2d57b9b581/step0121/examples/assembly_context/preview.png" alt="Native preview of Static assembly context" loading="lazy"></a>
+      <a href="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/44c2cb3a5c43815f872f2564756c6bb7632b8054/step0124/examples/assembly_context/preview.png"><img src="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/44c2cb3a5c43815f872f2564756c6bb7632b8054/step0124/examples/assembly_context/preview.png" alt="Native preview of Static assembly context" loading="lazy"></a>
       <figcaption>Published native model preview</figcaption>
     </figure>
   
@@ -1203,6 +1211,8 @@ Source revision: eca2da5086faebd3f673f7f9fa9105c2e9893b32">
   
     
   
+    
+  
   
     
     
@@ -1332,6 +1342,12 @@ Source revision: eca2da5086faebd3f673f7f9fa9105c2e9893b32">
         
           
         
+      
+    
+      
+    
+      
+    
       
     
       
@@ -1539,7 +1555,7 @@ Source revision: eca2da5086faebd3f673f7f9fa9105c2e9893b32">
     
   
   <h2>Model source</h2>
-  <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/eca2da5086faebd3f673f7f9fa9105c2e9893b32/examples/assembly_context/model.py"><code>examples/assembly_context/model.py</code></a></p>
+  <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/81cc3219be05d4f95b80fdba7dd95b36f6d6d042/examples/assembly_context/model.py"><code>examples/assembly_context/model.py</code></a></p>
   <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">cbpf</span> <span class="kn">import</span> <span class="n">Assembly</span><span class="p">,</span> <span class="n">Box</span><span class="p">,</span> <span class="n">Component</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="k">with</span> <span class="n">Assembly</span><span class="p">(</span><span class="s2">&#34;Frame&#34;</span><span class="p">)</span> <span class="k">as</span> <span class="n">model</span><span class="p">:</span>
@@ -1680,18 +1696,18 @@ Source revision: eca2da5086faebd3f673f7f9fa9105c2e9893b32">
       "volume_mm3": 24000
     }
   ],
-  "execution_id": "49f3e8e6-8393-414b-9de6-923da1fe5884",
+  "execution_id": "d9d8b377-9a9b-47e1-a7f7-d8d73aefdddf",
   "result": "passed"
 }</pre>
     </details>
   
   <h2>Published files</h2>
   
-    <ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a3963726fae7c80777e016863be3df2d57b9b581/step0121/examples/assembly_context/execution.json">Execution evidence</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a3963726fae7c80777e016863be3df2d57b9b581/step0121/examples/assembly_context/verification.json">Geometry verification</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a3963726fae7c80777e016863be3df2d57b9b581/step0121/examples/assembly_context/ir.json">IR</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a3963726fae7c80777e016863be3df2d57b9b581/step0121/examples/assembly_context/model.sc">Native model</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a3963726fae7c80777e016863be3df2d57b9b581/step0121/examples/assembly_context/session.json">Native session trace</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a3963726fae7c80777e016863be3df2d57b9b581/step0121/examples/assembly_context/reopen-session.json">Saved-edit trace</a></li></ul>
+    <ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/44c2cb3a5c43815f872f2564756c6bb7632b8054/step0124/examples/assembly_context/execution.json">Execution evidence</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/44c2cb3a5c43815f872f2564756c6bb7632b8054/step0124/examples/assembly_context/verification.json">Geometry verification</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/44c2cb3a5c43815f872f2564756c6bb7632b8054/step0124/examples/assembly_context/ir.json">IR</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/44c2cb3a5c43815f872f2564756c6bb7632b8054/step0124/examples/assembly_context/model.sc">Native model</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/44c2cb3a5c43815f872f2564756c6bb7632b8054/step0124/examples/assembly_context/session.json">Native session trace</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/44c2cb3a5c43815f872f2564756c6bb7632b8054/step0124/examples/assembly_context/reopen-session.json">Saved-edit trace</a></li></ul>
   
   <h2>Qualification context</h2>
-  <p>step0121 · passed</p>
-  <p>Source revision: <code>eca2da5086faebd3f673f7f9fa9105c2e9893b32</code></p>
+  <p>step0124 · passed</p>
+  <p>Source revision: <code>81cc3219be05d4f95b80fdba7dd95b36f6d6d042</code></p>
   
 </section>
 
@@ -1851,7 +1867,7 @@ before moving or copying the whole group.
     </div>
   </dialog>
     <script defer src="/lib.py.cad.cbpf/js/main.min.40434b07eab5db30ae4e4949dcb5d12798407999e73cb86ef67c2f4ce4849a2e.js" integrity="sha256-QENLB&#43;q12zCuTklJ3LXRJ5hAeZnnPLhu9nwvTOSEmi4="></script>
-<script defer src="/lib.py.cad.cbpf/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/en.search.min.0ad6232551edfb29048ceb26d4cf4c12dd5254c6b3f2514cf10f8c9ec09de847.js" integrity="sha256-CtYjJVHt&#43;ykEjOsm1M9MEt1SVMaz8lFM8Q&#43;MnsCd6Ec="></script>
+<script defer src="/lib.py.cad.cbpf/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/en.search.min.69751d03a46ee10a58d72929ed84a4a422054ba1ffa98fc36349d940caa60c21.js" integrity="sha256-aXUdA6Ru4QpY1ykp7YSkpCIFS6H/qY/DY0nZQMqmDCE="></script>
     <script defer src="/lib.py.cad.cbpf/en.search-dialog.min.fda123910557b5b3a328696105af51f85abc3cfc6784387c49b11b5b857b256f.js" integrity="sha256-/aEjkQVXtbOjKGlhBa9R&#43;Fq8PPxnhDh8SbEbW4V7JW8="></script>
   </body>
 </html>

@@ -10,14 +10,14 @@
 <link fetchpriority="low" href="/lib.py.cad.cbpf/site.webmanifest" rel="manifest" />
 <title>Dimensioned constant in native pattern count and spacing – CBPF</title>
   <meta name="description" content="Workspace index · Open normal example page
-Example Cone Mixed diameter and radius frustum Arbitrary direction Diagonal cylinder Negative direction Cylinder by radius Scaled vector Cylinder X Cylinder Y Cylinder Z Moved sphere Simple box Sphere Sphere by diameter TaperedBox example Torus OvalTube example RectTube example Tube example SlotArcCenter2D cut in plate SlotArcThreePoint2D cut in plate SlotCenterPoint2D cut in plate SlotCenterToCenter2D cut in plate Ellipse2D SlotOverall2D cut in plate Connected profile Connected profile profile_grid_exclude profile_grid_select RegularPolygon2D Individual native corner radii RoundedRectangle2D Plate sketch with radius and diameter circles Raised editable text Independent named copy Asymmetric chamfer Vertical edges extrude_cut extrude_intersection extrude_interval extrude_negative extrude_positive extrude_symmetric extrude_tube extrude_union extrude_xz Countersink on negative extrusion bottom Native planar face selection Face-attached through cut Hole rim Top face edges Vertical edges Copy, rotate and place a hole composition hole_counterbore hole_countersink hole_simple hole_threaded Circular frustum Named polygon Material and independent appearance Entire rectangle without a hole Only the circular disk Plate with a hole Turned cylinder Open tray composite intersect containing intersect curved intersect cut Cut 2D Face hole intersect Intersect 2D Stack two boxes moved cut nested cut Overlapping boxes round boss round through hole Chain three boxes unchanged cut Union 2D Direct consumer Plate Independent rounded contours Mirror an asymmetric body circular pattern Legacy named cut pattern linear pattern Closed contour pattern rectangular pattern Create an associative circular sketch pattern. Linear holes Mirror sketch curves with native symmetry constraints. Create an associative rectangular sketch pattern. Dimensioned constant in native pattern count and spacing Post-construction length Post-construction length Editable centered box Native mathematical dependencies Editable path width and corner radius Function-based editable plate Editable polygon width and corner radius Static assembly context Static assembly decorator Component context Component decorator Editable class-based plate Component material and appearance Native Hinge Linked native Hinge Linked component copy Ordered occurrence placement Absolute box Absolute placement of a right-nested union Absolute sphere with explicit anchor align top Box with corner origin Horizontal cylinder resting on Z zero Explicit oblique sketch frame Move a box Move, cut, then move again Move a composite Boolean tool Move the result of a nested union Editable plate with movable hole Parametric bottom anchor (consumer regression) Rotate the same body using axis and angle Rotate an asymmetric body Plate sketch Nested assembly placement Attached cutter Side attachment Top attachment of an oriented cylinder Nested named components on center on side on top Size table Configured child definition Optional native cut Editable sheet blank Contour flange Edge flange Native fold Hem Path flange Perforate Technical plate drawing Open Primary record Model and source Model Published native model preview Design information Separate authored model explanation is not available. See the linked API documentation and expected model setup.
+Example Cone Mixed diameter and radius frustum Arbitrary direction Diagonal cylinder Negative direction Cylinder by radius Scaled vector Cylinder X Cylinder Y Cylinder Z Moved sphere Simple box Sphere Sphere by diameter TaperedBox example Torus OvalTube example RectTube example Tube example SlotArcCenter2D cut in plate SlotArcThreePoint2D cut in plate SlotCenterPoint2D cut in plate SlotCenterToCenter2D cut in plate Ellipse2D SlotOverall2D cut in plate Connected profile Connected profile profile_grid_exclude profile_grid_select RegularPolygon2D Individual native corner radii RoundedRectangle2D Plate sketch with radius and diameter circles Raised editable text Independent named copy Asymmetric chamfer Vertical edges extrude_cut extrude_intersection extrude_interval extrude_negative extrude_positive extrude_symmetric extrude_tube extrude_union extrude_xz Countersink on negative extrusion bottom Native planar face selection Face-attached through cut Hole rim Top face edges Vertical edges Copy, rotate and place a hole composition hole_counterbore hole_countersink hole_simple hole_threaded Circular frustum Named polygon Material and independent appearance Entire rectangle without a hole Only the circular disk Plate with a hole Turned cylinder Open tray composite intersect containing intersect curved intersect cut Cut 2D Face hole intersect Intersect 2D Stack two boxes moved cut nested cut Overlapping boxes round boss round through hole Chain three boxes unchanged cut Union 2D Direct consumer Plate Independent rounded contours Mirror an asymmetric body circular pattern Legacy named cut pattern linear pattern Closed contour pattern rectangular pattern Create an associative circular sketch pattern. Linear holes Mirror sketch curves with native symmetry constraints. Create an associative rectangular sketch pattern. Dimensioned constant in native pattern count and spacing Post-construction length Post-construction length Editable centered box Native mathematical dependencies Editable path width and corner radius Function-based editable plate Editable polygon width and corner radius Static assembly context Static assembly decorator Component context Component decorator Editable class-based plate Component material and appearance Three linked cubes with automatic and manual views Native Hinge Linked native Hinge Linked component copy Ordered occurrence placement Absolute box Absolute placement of a right-nested union Absolute sphere with explicit anchor align top Box with corner origin Horizontal cylinder resting on Z zero Explicit oblique sketch frame Move a box Move, cut, then move again Move a composite Boolean tool Move the result of a nested union Editable plate with movable hole Parametric bottom anchor (consumer regression) Rotate the same body using axis and angle Rotate an asymmetric body Plate sketch Nested assembly placement Attached cutter Side attachment Top attachment of an oriented cylinder Nested named components on center on side on top Size table Configured child definition Optional native cut Editable sheet blank Contour flange Edge flange Native fold Hem Path flange Perforate Technical plate drawing Open Primary record Model and source Model Published native model preview Design information Separate authored model explanation is not available. See the linked API documentation and expected model setup.
 Model source examples/dimensioned_constants/model.py
 from cbpf import Axis, Box, Parameter, cadmath PITCH_MM = 100 length_mm = 250 count = Parameter(&#34;count&#34;, cadmath.floor(length_mm / PITCH_MM)) model = Box(10, 6, 4).linear_pattern(count=count, spacing=PITCH_MM, direction=Axis.X) Model parameters Declared parameters from the expected model IR; not measured backend values.
 Name Declared expression Unit length_mm 250 mm count floor((length_mm / 100 mm)) — Expected model setup (IR) { &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;alignment&#34;: [ &#34;start&#34; ], &#34;angle&#34;: 360, &#34;counts&#34;: [ { &#34;expression&#34;: { &#34;arguments&#34;: [ { &#34;left&#34;: { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 250 }, &#34;name&#34;: &#34;length_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; }, &#34;operator&#34;: &#34;/&#34;, &#34;right&#34;: { &#34;type&#34;: &#34;dimensioned_literal&#34;, &#34;unit&#34;: &#34;mm&#34;, &#34;value&#34;: 100 }, &#34;type&#34;: &#34;binary&#34; } ], &#34;name&#34;: &#34;floor&#34;, &#34;type&#34;: &#34;function&#34; }, &#34;name&#34;: &#34;count&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: null } ], &#34;direction&#34;: [ 1, 0, 0 ], &#34;direction2&#34;: null, &#34;feature&#34;: null, &#34;kind&#34;: &#34;linear&#34;, &#34;reversed&#34;: [ false ], &#34;source&#34;: { &#34;geometry&#34;: { &#34;height&#34;: 4, &#34;length&#34;: 10, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: 6 }, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;spacing&#34;: [ { &#34;type&#34;: &#34;dimensioned_literal&#34;, &#34;unit&#34;: &#34;mm&#34;, &#34;value&#34;: 100 } ], &#34;type&#34;: &#34;body_pattern&#34; }, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;parameters&#34;: [ { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 250 }, &#34;name&#34;: &#34;length_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; }, { &#34;expression&#34;: { &#34;arguments&#34;: [ { &#34;left&#34;: { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 250 }, &#34;name&#34;: &#34;length_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; }, &#34;operator&#34;: &#34;/&#34;, &#34;right&#34;: { &#34;type&#34;: &#34;dimensioned_literal&#34;, &#34;unit&#34;: &#34;mm&#34;, &#34;value&#34;: 100 }, &#34;type&#34;: &#34;binary&#34; } ], &#34;name&#34;: &#34;floor&#34;, &#34;type&#34;: &#34;function&#34; }, &#34;name&#34;: &#34;count&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;&#34; } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 Body Closed Volume (mm³) Bounds (mm) Box true 240 Min: [-5,-3,-2]
 Max: [5,3,2] Box (2) true 240.00000000000003 Min: [95,-3,-2]
-Max: [105,3,2] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 5, 3, 2 ], &#34;minimum&#34;: [ -5, -3, -2 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 240 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ 105, 3, 2 ], &#34;minimum&#34;: [ 95, -3, -2 ], &#34;name&#34;: &#34;Box (2)&#34;, &#34;volume_mm3&#34;: 240.00000000000003 } ], &#34;execution_id&#34;: &#34;b6b1e91b-21c8-432f-9852-e964d22c34ec&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Saved-edit trace Qualification context step0121 · passed
-Source revision: eca2da5086faebd3f673f7f9fa9105c2e9893b32
+Max: [105,3,2] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 5, 3, 2 ], &#34;minimum&#34;: [ -5, -3, -2 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 240 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ 105, 3, 2 ], &#34;minimum&#34;: [ 95, -3, -2 ], &#34;name&#34;: &#34;Box (2)&#34;, &#34;volume_mm3&#34;: 240.00000000000003 } ], &#34;execution_id&#34;: &#34;9aa5916c-9820-4711-a392-96388d5d370b&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Saved-edit trace Qualification context step0124 · passed
+Source revision: 81cc3219be05d4f95b80fdba7dd95b36f6d6d042
 Related record Overview API Reference Parameter Declare an explicit named scalar.
 Parameter(name, value, *, unit=None)
 Direct public numeric assignments in a model script loaded by Forge become named input parameters. A symbolic right-hand side remains an unnamed expression; assigning an existing Parameter does not create an alias in the native table. Use Parameter explicitly to publish a named dependent expression, or for programmatic construction. Leading underscores suppress automatic publication, not symbolic dependencies. A lowercase name is public; uppercase constants and leading underscores are not automatically published. Only geometry-reachable declarations become native parameters. Direct uppercase numeric module assignments with a recognized length or angle suffix (for example PITCH_MM = 100) retain their unit as non-editable literals, never as native parameters. Suffix matching ignores case; unsuffixed or unitless uppercase constants remain plain Python values. Module constants can be used inside functions and classes; automatic wrapping of local variables and class attributes is not part of this contract. Geometry uses canonical mm and degrees; an explicit display unit or suffix (mm, cm, m, in, ft, deg, rad) is retained in the native parameter table. A numeric declaration uses its declared unit, whereas arithmetic literals in dimensional expressions are canonical mm or degrees. num() returns the canonical value. Unitless scaling factors use an empty unit. A plain Python model function explicitly selected by model = function(...) has its public numeric arguments bound once, including defaults and overrides. Local functions, direct imports, aliases and qualified module calls use the same binding, including supported presentation chains. Forge library primitives retain their existing argument semantics. Symbolic arguments retain their existing identity or expression rather than creating named dependent declarations. Helper calls outside the selected root, local assignments, bare calls and imported module assignments stay ordinary Python; no special import syntax is needed. An explicitly selected local or imported @component class also exposes its public numeric constructor inputs or class fields. Ordinary child calls retain literal defaults and passed symbolic inputs; use an explicit named Parameter for an independent child-local dimension. Parameters name · str Public identifier. value · Scalar Numeric default or symbolic dependency. unit · str | None Explicit unit or infer from suffix and use. Full API Reference
@@ -140,6 +140,8 @@ No explicit example-to-verification evidence link in this projection." /><link r
           
             
               Cylinder Z
+            
+          
             
           
             
@@ -561,6 +563,8 @@ No explicit example-to-verification evidence link in this projection." /><link r
             
           
             
+          
+            
               SlotOverall2D cut in plate
             
           
@@ -742,6 +746,8 @@ No explicit example-to-verification evidence link in this projection." /><link r
           
             
               Vertical edges
+            
+          
             
           
             
@@ -1201,6 +1207,8 @@ No explicit example-to-verification evidence link in this projection." /><link r
             
           
             
+          
+            
               Face hole
             
           
@@ -1458,6 +1466,8 @@ No explicit example-to-verification evidence link in this projection." /><link r
           
             
               Independent rounded contours
+            
+          
             
           
             
@@ -1865,6 +1875,8 @@ No explicit example-to-verification evidence link in this projection." /><link r
             
           
             
+          
+            
               Post-construction length
             
           
@@ -2128,6 +2140,10 @@ No explicit example-to-verification evidence link in this projection." /><link r
           
             
           
+            
+          
+            
+              Three linked cubes with automatic and manual views
             
           
             
@@ -2513,6 +2529,8 @@ No explicit example-to-verification evidence link in this projection." /><link r
             
           
             
+          
+            
               Move a box
             
           
@@ -2710,6 +2728,8 @@ No explicit example-to-verification evidence link in this projection." /><link r
           
             
               Top attachment of an oriented cylinder
+            
+          
             
           
             
@@ -3171,6 +3191,8 @@ No explicit example-to-verification evidence link in this projection." /><link r
             
           
             
+          
+            
               Optional native cut
             
           
@@ -3293,6 +3315,8 @@ No explicit example-to-verification evidence link in this projection." /><link r
         
       
         
+          
+            
           
             
           
@@ -3883,6 +3907,8 @@ No explicit example-to-verification evidence link in this projection." /><link r
             
           
             
+          
+            
               Technical plate drawing
             
           
@@ -3983,8 +4009,16 @@ No explicit example-to-verification evidence link in this projection." /><link r
   
     
   
+    
+  
   
     
+    
+      
+    
+      
+    
+      
     
       
     
@@ -4546,7 +4580,7 @@ model = Box(10, 6, 4).linear_pattern(count=count, spacing=PITCH_MM, direction=Ax
       &#34;volume_mm3&#34;: 240.00000000000003
     }
   ],
-  &#34;execution_id&#34;: &#34;b6b1e91b-21c8-432f-9852-e964d22c34ec&#34;,
+  &#34;execution_id&#34;: &#34;9aa5916c-9820-4711-a392-96388d5d370b&#34;,
   &#34;result&#34;: &#34;passed&#34;
 }
     
@@ -4556,8 +4590,8 @@ model = Box(10, 6, 4).linear_pattern(count=count, spacing=PITCH_MM, direction=Ax
     Execution evidenceGeometry verificationIRNative modelNative session traceSaved-edit trace
   
   Qualification context
-  step0121 · passed
-  Source revision: eca2da5086faebd3f673f7f9fa9105c2e9893b32
+  step0124 · passed
+  Source revision: 81cc3219be05d4f95b80fdba7dd95b36f6d6d042
   
 
 
@@ -4649,39 +4683,39 @@ Parameter for an independent child-local dimension.
 
 	<meta itemprop="name" content="Dimensioned constant in native pattern count and spacing">
 	<meta itemprop="description" content="Workspace index · Open normal example page
-Example Cone Mixed diameter and radius frustum Arbitrary direction Diagonal cylinder Negative direction Cylinder by radius Scaled vector Cylinder X Cylinder Y Cylinder Z Moved sphere Simple box Sphere Sphere by diameter TaperedBox example Torus OvalTube example RectTube example Tube example SlotArcCenter2D cut in plate SlotArcThreePoint2D cut in plate SlotCenterPoint2D cut in plate SlotCenterToCenter2D cut in plate Ellipse2D SlotOverall2D cut in plate Connected profile Connected profile profile_grid_exclude profile_grid_select RegularPolygon2D Individual native corner radii RoundedRectangle2D Plate sketch with radius and diameter circles Raised editable text Independent named copy Asymmetric chamfer Vertical edges extrude_cut extrude_intersection extrude_interval extrude_negative extrude_positive extrude_symmetric extrude_tube extrude_union extrude_xz Countersink on negative extrusion bottom Native planar face selection Face-attached through cut Hole rim Top face edges Vertical edges Copy, rotate and place a hole composition hole_counterbore hole_countersink hole_simple hole_threaded Circular frustum Named polygon Material and independent appearance Entire rectangle without a hole Only the circular disk Plate with a hole Turned cylinder Open tray composite intersect containing intersect curved intersect cut Cut 2D Face hole intersect Intersect 2D Stack two boxes moved cut nested cut Overlapping boxes round boss round through hole Chain three boxes unchanged cut Union 2D Direct consumer Plate Independent rounded contours Mirror an asymmetric body circular pattern Legacy named cut pattern linear pattern Closed contour pattern rectangular pattern Create an associative circular sketch pattern. Linear holes Mirror sketch curves with native symmetry constraints. Create an associative rectangular sketch pattern. Dimensioned constant in native pattern count and spacing Post-construction length Post-construction length Editable centered box Native mathematical dependencies Editable path width and corner radius Function-based editable plate Editable polygon width and corner radius Static assembly context Static assembly decorator Component context Component decorator Editable class-based plate Component material and appearance Native Hinge Linked native Hinge Linked component copy Ordered occurrence placement Absolute box Absolute placement of a right-nested union Absolute sphere with explicit anchor align top Box with corner origin Horizontal cylinder resting on Z zero Explicit oblique sketch frame Move a box Move, cut, then move again Move a composite Boolean tool Move the result of a nested union Editable plate with movable hole Parametric bottom anchor (consumer regression) Rotate the same body using axis and angle Rotate an asymmetric body Plate sketch Nested assembly placement Attached cutter Side attachment Top attachment of an oriented cylinder Nested named components on center on side on top Size table Configured child definition Optional native cut Editable sheet blank Contour flange Edge flange Native fold Hem Path flange Perforate Technical plate drawing Open Primary record Model and source Model Published native model preview Design information Separate authored model explanation is not available. See the linked API documentation and expected model setup.
+Example Cone Mixed diameter and radius frustum Arbitrary direction Diagonal cylinder Negative direction Cylinder by radius Scaled vector Cylinder X Cylinder Y Cylinder Z Moved sphere Simple box Sphere Sphere by diameter TaperedBox example Torus OvalTube example RectTube example Tube example SlotArcCenter2D cut in plate SlotArcThreePoint2D cut in plate SlotCenterPoint2D cut in plate SlotCenterToCenter2D cut in plate Ellipse2D SlotOverall2D cut in plate Connected profile Connected profile profile_grid_exclude profile_grid_select RegularPolygon2D Individual native corner radii RoundedRectangle2D Plate sketch with radius and diameter circles Raised editable text Independent named copy Asymmetric chamfer Vertical edges extrude_cut extrude_intersection extrude_interval extrude_negative extrude_positive extrude_symmetric extrude_tube extrude_union extrude_xz Countersink on negative extrusion bottom Native planar face selection Face-attached through cut Hole rim Top face edges Vertical edges Copy, rotate and place a hole composition hole_counterbore hole_countersink hole_simple hole_threaded Circular frustum Named polygon Material and independent appearance Entire rectangle without a hole Only the circular disk Plate with a hole Turned cylinder Open tray composite intersect containing intersect curved intersect cut Cut 2D Face hole intersect Intersect 2D Stack two boxes moved cut nested cut Overlapping boxes round boss round through hole Chain three boxes unchanged cut Union 2D Direct consumer Plate Independent rounded contours Mirror an asymmetric body circular pattern Legacy named cut pattern linear pattern Closed contour pattern rectangular pattern Create an associative circular sketch pattern. Linear holes Mirror sketch curves with native symmetry constraints. Create an associative rectangular sketch pattern. Dimensioned constant in native pattern count and spacing Post-construction length Post-construction length Editable centered box Native mathematical dependencies Editable path width and corner radius Function-based editable plate Editable polygon width and corner radius Static assembly context Static assembly decorator Component context Component decorator Editable class-based plate Component material and appearance Three linked cubes with automatic and manual views Native Hinge Linked native Hinge Linked component copy Ordered occurrence placement Absolute box Absolute placement of a right-nested union Absolute sphere with explicit anchor align top Box with corner origin Horizontal cylinder resting on Z zero Explicit oblique sketch frame Move a box Move, cut, then move again Move a composite Boolean tool Move the result of a nested union Editable plate with movable hole Parametric bottom anchor (consumer regression) Rotate the same body using axis and angle Rotate an asymmetric body Plate sketch Nested assembly placement Attached cutter Side attachment Top attachment of an oriented cylinder Nested named components on center on side on top Size table Configured child definition Optional native cut Editable sheet blank Contour flange Edge flange Native fold Hem Path flange Perforate Technical plate drawing Open Primary record Model and source Model Published native model preview Design information Separate authored model explanation is not available. See the linked API documentation and expected model setup.
 Model source examples/dimensioned_constants/model.py
 from cbpf import Axis, Box, Parameter, cadmath PITCH_MM = 100 length_mm = 250 count = Parameter(&#34;count&#34;, cadmath.floor(length_mm / PITCH_MM)) model = Box(10, 6, 4).linear_pattern(count=count, spacing=PITCH_MM, direction=Axis.X) Model parameters Declared parameters from the expected model IR; not measured backend values.
 Name Declared expression Unit length_mm 250 mm count floor((length_mm / 100 mm)) — Expected model setup (IR) { &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;alignment&#34;: [ &#34;start&#34; ], &#34;angle&#34;: 360, &#34;counts&#34;: [ { &#34;expression&#34;: { &#34;arguments&#34;: [ { &#34;left&#34;: { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 250 }, &#34;name&#34;: &#34;length_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; }, &#34;operator&#34;: &#34;/&#34;, &#34;right&#34;: { &#34;type&#34;: &#34;dimensioned_literal&#34;, &#34;unit&#34;: &#34;mm&#34;, &#34;value&#34;: 100 }, &#34;type&#34;: &#34;binary&#34; } ], &#34;name&#34;: &#34;floor&#34;, &#34;type&#34;: &#34;function&#34; }, &#34;name&#34;: &#34;count&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: null } ], &#34;direction&#34;: [ 1, 0, 0 ], &#34;direction2&#34;: null, &#34;feature&#34;: null, &#34;kind&#34;: &#34;linear&#34;, &#34;reversed&#34;: [ false ], &#34;source&#34;: { &#34;geometry&#34;: { &#34;height&#34;: 4, &#34;length&#34;: 10, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: 6 }, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;spacing&#34;: [ { &#34;type&#34;: &#34;dimensioned_literal&#34;, &#34;unit&#34;: &#34;mm&#34;, &#34;value&#34;: 100 } ], &#34;type&#34;: &#34;body_pattern&#34; }, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;parameters&#34;: [ { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 250 }, &#34;name&#34;: &#34;length_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; }, { &#34;expression&#34;: { &#34;arguments&#34;: [ { &#34;left&#34;: { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 250 }, &#34;name&#34;: &#34;length_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; }, &#34;operator&#34;: &#34;/&#34;, &#34;right&#34;: { &#34;type&#34;: &#34;dimensioned_literal&#34;, &#34;unit&#34;: &#34;mm&#34;, &#34;value&#34;: 100 }, &#34;type&#34;: &#34;binary&#34; } ], &#34;name&#34;: &#34;floor&#34;, &#34;type&#34;: &#34;function&#34; }, &#34;name&#34;: &#34;count&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;&#34; } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 Body Closed Volume (mm³) Bounds (mm) Box true 240 Min: [-5,-3,-2]
 Max: [5,3,2] Box (2) true 240.00000000000003 Min: [95,-3,-2]
-Max: [105,3,2] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 5, 3, 2 ], &#34;minimum&#34;: [ -5, -3, -2 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 240 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ 105, 3, 2 ], &#34;minimum&#34;: [ 95, -3, -2 ], &#34;name&#34;: &#34;Box (2)&#34;, &#34;volume_mm3&#34;: 240.00000000000003 } ], &#34;execution_id&#34;: &#34;b6b1e91b-21c8-432f-9852-e964d22c34ec&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Saved-edit trace Qualification context step0121 · passed
-Source revision: eca2da5086faebd3f673f7f9fa9105c2e9893b32
+Max: [105,3,2] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 5, 3, 2 ], &#34;minimum&#34;: [ -5, -3, -2 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 240 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ 105, 3, 2 ], &#34;minimum&#34;: [ 95, -3, -2 ], &#34;name&#34;: &#34;Box (2)&#34;, &#34;volume_mm3&#34;: 240.00000000000003 } ], &#34;execution_id&#34;: &#34;9aa5916c-9820-4711-a392-96388d5d370b&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Saved-edit trace Qualification context step0124 · passed
+Source revision: 81cc3219be05d4f95b80fdba7dd95b36f6d6d042
 Related record Overview API Reference Parameter Declare an explicit named scalar.
 Parameter(name, value, *, unit=None)
 Direct public numeric assignments in a model script loaded by Forge become named input parameters. A symbolic right-hand side remains an unnamed expression; assigning an existing Parameter does not create an alias in the native table. Use Parameter explicitly to publish a named dependent expression, or for programmatic construction. Leading underscores suppress automatic publication, not symbolic dependencies. A lowercase name is public; uppercase constants and leading underscores are not automatically published. Only geometry-reachable declarations become native parameters. Direct uppercase numeric module assignments with a recognized length or angle suffix (for example PITCH_MM = 100) retain their unit as non-editable literals, never as native parameters. Suffix matching ignores case; unsuffixed or unitless uppercase constants remain plain Python values. Module constants can be used inside functions and classes; automatic wrapping of local variables and class attributes is not part of this contract. Geometry uses canonical mm and degrees; an explicit display unit or suffix (mm, cm, m, in, ft, deg, rad) is retained in the native parameter table. A numeric declaration uses its declared unit, whereas arithmetic literals in dimensional expressions are canonical mm or degrees. num() returns the canonical value. Unitless scaling factors use an empty unit. A plain Python model function explicitly selected by model = function(...) has its public numeric arguments bound once, including defaults and overrides. Local functions, direct imports, aliases and qualified module calls use the same binding, including supported presentation chains. Forge library primitives retain their existing argument semantics. Symbolic arguments retain their existing identity or expression rather than creating named dependent declarations. Helper calls outside the selected root, local assignments, bare calls and imported module assignments stay ordinary Python; no special import syntax is needed. An explicitly selected local or imported @component class also exposes its public numeric constructor inputs or class fields. Ordinary child calls retain literal defaults and passed symbolic inputs; use an explicit named Parameter for an independent child-local dimension. Parameters name · str Public identifier. value · Scalar Numeric default or symbolic dependency. unit · str | None Explicit unit or infer from suffix and use. Full API Reference
 Verification items Only exact shared published artifact links connect an example to an observed test case. API references alone do not prove verification.
 No explicit example-to-verification evidence link in this projection.">
-	<meta itemprop="wordCount" content="1213">
+	<meta itemprop="wordCount" content="1221">
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="Dimensioned constant in native pattern count and spacing">
 	<meta name="twitter:description" content="Workspace index · Open normal example page
-Example Cone Mixed diameter and radius frustum Arbitrary direction Diagonal cylinder Negative direction Cylinder by radius Scaled vector Cylinder X Cylinder Y Cylinder Z Moved sphere Simple box Sphere Sphere by diameter TaperedBox example Torus OvalTube example RectTube example Tube example SlotArcCenter2D cut in plate SlotArcThreePoint2D cut in plate SlotCenterPoint2D cut in plate SlotCenterToCenter2D cut in plate Ellipse2D SlotOverall2D cut in plate Connected profile Connected profile profile_grid_exclude profile_grid_select RegularPolygon2D Individual native corner radii RoundedRectangle2D Plate sketch with radius and diameter circles Raised editable text Independent named copy Asymmetric chamfer Vertical edges extrude_cut extrude_intersection extrude_interval extrude_negative extrude_positive extrude_symmetric extrude_tube extrude_union extrude_xz Countersink on negative extrusion bottom Native planar face selection Face-attached through cut Hole rim Top face edges Vertical edges Copy, rotate and place a hole composition hole_counterbore hole_countersink hole_simple hole_threaded Circular frustum Named polygon Material and independent appearance Entire rectangle without a hole Only the circular disk Plate with a hole Turned cylinder Open tray composite intersect containing intersect curved intersect cut Cut 2D Face hole intersect Intersect 2D Stack two boxes moved cut nested cut Overlapping boxes round boss round through hole Chain three boxes unchanged cut Union 2D Direct consumer Plate Independent rounded contours Mirror an asymmetric body circular pattern Legacy named cut pattern linear pattern Closed contour pattern rectangular pattern Create an associative circular sketch pattern. Linear holes Mirror sketch curves with native symmetry constraints. Create an associative rectangular sketch pattern. Dimensioned constant in native pattern count and spacing Post-construction length Post-construction length Editable centered box Native mathematical dependencies Editable path width and corner radius Function-based editable plate Editable polygon width and corner radius Static assembly context Static assembly decorator Component context Component decorator Editable class-based plate Component material and appearance Native Hinge Linked native Hinge Linked component copy Ordered occurrence placement Absolute box Absolute placement of a right-nested union Absolute sphere with explicit anchor align top Box with corner origin Horizontal cylinder resting on Z zero Explicit oblique sketch frame Move a box Move, cut, then move again Move a composite Boolean tool Move the result of a nested union Editable plate with movable hole Parametric bottom anchor (consumer regression) Rotate the same body using axis and angle Rotate an asymmetric body Plate sketch Nested assembly placement Attached cutter Side attachment Top attachment of an oriented cylinder Nested named components on center on side on top Size table Configured child definition Optional native cut Editable sheet blank Contour flange Edge flange Native fold Hem Path flange Perforate Technical plate drawing Open Primary record Model and source Model Published native model preview Design information Separate authored model explanation is not available. See the linked API documentation and expected model setup.
+Example Cone Mixed diameter and radius frustum Arbitrary direction Diagonal cylinder Negative direction Cylinder by radius Scaled vector Cylinder X Cylinder Y Cylinder Z Moved sphere Simple box Sphere Sphere by diameter TaperedBox example Torus OvalTube example RectTube example Tube example SlotArcCenter2D cut in plate SlotArcThreePoint2D cut in plate SlotCenterPoint2D cut in plate SlotCenterToCenter2D cut in plate Ellipse2D SlotOverall2D cut in plate Connected profile Connected profile profile_grid_exclude profile_grid_select RegularPolygon2D Individual native corner radii RoundedRectangle2D Plate sketch with radius and diameter circles Raised editable text Independent named copy Asymmetric chamfer Vertical edges extrude_cut extrude_intersection extrude_interval extrude_negative extrude_positive extrude_symmetric extrude_tube extrude_union extrude_xz Countersink on negative extrusion bottom Native planar face selection Face-attached through cut Hole rim Top face edges Vertical edges Copy, rotate and place a hole composition hole_counterbore hole_countersink hole_simple hole_threaded Circular frustum Named polygon Material and independent appearance Entire rectangle without a hole Only the circular disk Plate with a hole Turned cylinder Open tray composite intersect containing intersect curved intersect cut Cut 2D Face hole intersect Intersect 2D Stack two boxes moved cut nested cut Overlapping boxes round boss round through hole Chain three boxes unchanged cut Union 2D Direct consumer Plate Independent rounded contours Mirror an asymmetric body circular pattern Legacy named cut pattern linear pattern Closed contour pattern rectangular pattern Create an associative circular sketch pattern. Linear holes Mirror sketch curves with native symmetry constraints. Create an associative rectangular sketch pattern. Dimensioned constant in native pattern count and spacing Post-construction length Post-construction length Editable centered box Native mathematical dependencies Editable path width and corner radius Function-based editable plate Editable polygon width and corner radius Static assembly context Static assembly decorator Component context Component decorator Editable class-based plate Component material and appearance Three linked cubes with automatic and manual views Native Hinge Linked native Hinge Linked component copy Ordered occurrence placement Absolute box Absolute placement of a right-nested union Absolute sphere with explicit anchor align top Box with corner origin Horizontal cylinder resting on Z zero Explicit oblique sketch frame Move a box Move, cut, then move again Move a composite Boolean tool Move the result of a nested union Editable plate with movable hole Parametric bottom anchor (consumer regression) Rotate the same body using axis and angle Rotate an asymmetric body Plate sketch Nested assembly placement Attached cutter Side attachment Top attachment of an oriented cylinder Nested named components on center on side on top Size table Configured child definition Optional native cut Editable sheet blank Contour flange Edge flange Native fold Hem Path flange Perforate Technical plate drawing Open Primary record Model and source Model Published native model preview Design information Separate authored model explanation is not available. See the linked API documentation and expected model setup.
 Model source examples/dimensioned_constants/model.py
 from cbpf import Axis, Box, Parameter, cadmath PITCH_MM = 100 length_mm = 250 count = Parameter(&#34;count&#34;, cadmath.floor(length_mm / PITCH_MM)) model = Box(10, 6, 4).linear_pattern(count=count, spacing=PITCH_MM, direction=Axis.X) Model parameters Declared parameters from the expected model IR; not measured backend values.
 Name Declared expression Unit length_mm 250 mm count floor((length_mm / 100 mm)) — Expected model setup (IR) { &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;alignment&#34;: [ &#34;start&#34; ], &#34;angle&#34;: 360, &#34;counts&#34;: [ { &#34;expression&#34;: { &#34;arguments&#34;: [ { &#34;left&#34;: { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 250 }, &#34;name&#34;: &#34;length_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; }, &#34;operator&#34;: &#34;/&#34;, &#34;right&#34;: { &#34;type&#34;: &#34;dimensioned_literal&#34;, &#34;unit&#34;: &#34;mm&#34;, &#34;value&#34;: 100 }, &#34;type&#34;: &#34;binary&#34; } ], &#34;name&#34;: &#34;floor&#34;, &#34;type&#34;: &#34;function&#34; }, &#34;name&#34;: &#34;count&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: null } ], &#34;direction&#34;: [ 1, 0, 0 ], &#34;direction2&#34;: null, &#34;feature&#34;: null, &#34;kind&#34;: &#34;linear&#34;, &#34;reversed&#34;: [ false ], &#34;source&#34;: { &#34;geometry&#34;: { &#34;height&#34;: 4, &#34;length&#34;: 10, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: 6 }, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;spacing&#34;: [ { &#34;type&#34;: &#34;dimensioned_literal&#34;, &#34;unit&#34;: &#34;mm&#34;, &#34;value&#34;: 100 } ], &#34;type&#34;: &#34;body_pattern&#34; }, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;parameters&#34;: [ { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 250 }, &#34;name&#34;: &#34;length_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; }, { &#34;expression&#34;: { &#34;arguments&#34;: [ { &#34;left&#34;: { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 250 }, &#34;name&#34;: &#34;length_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; }, &#34;operator&#34;: &#34;/&#34;, &#34;right&#34;: { &#34;type&#34;: &#34;dimensioned_literal&#34;, &#34;unit&#34;: &#34;mm&#34;, &#34;value&#34;: 100 }, &#34;type&#34;: &#34;binary&#34; } ], &#34;name&#34;: &#34;floor&#34;, &#34;type&#34;: &#34;function&#34; }, &#34;name&#34;: &#34;count&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;&#34; } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 Body Closed Volume (mm³) Bounds (mm) Box true 240 Min: [-5,-3,-2]
 Max: [5,3,2] Box (2) true 240.00000000000003 Min: [95,-3,-2]
-Max: [105,3,2] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 5, 3, 2 ], &#34;minimum&#34;: [ -5, -3, -2 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 240 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ 105, 3, 2 ], &#34;minimum&#34;: [ 95, -3, -2 ], &#34;name&#34;: &#34;Box (2)&#34;, &#34;volume_mm3&#34;: 240.00000000000003 } ], &#34;execution_id&#34;: &#34;b6b1e91b-21c8-432f-9852-e964d22c34ec&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Saved-edit trace Qualification context step0121 · passed
-Source revision: eca2da5086faebd3f673f7f9fa9105c2e9893b32
+Max: [105,3,2] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 5, 3, 2 ], &#34;minimum&#34;: [ -5, -3, -2 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 240 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ 105, 3, 2 ], &#34;minimum&#34;: [ 95, -3, -2 ], &#34;name&#34;: &#34;Box (2)&#34;, &#34;volume_mm3&#34;: 240.00000000000003 } ], &#34;execution_id&#34;: &#34;9aa5916c-9820-4711-a392-96388d5d370b&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Saved-edit trace Qualification context step0124 · passed
+Source revision: 81cc3219be05d4f95b80fdba7dd95b36f6d6d042
 Related record Overview API Reference Parameter Declare an explicit named scalar.
 Parameter(name, value, *, unit=None)
 Direct public numeric assignments in a model script loaded by Forge become named input parameters. A symbolic right-hand side remains an unnamed expression; assigning an existing Parameter does not create an alias in the native table. Use Parameter explicitly to publish a named dependent expression, or for programmatic construction. Leading underscores suppress automatic publication, not symbolic dependencies. A lowercase name is public; uppercase constants and leading underscores are not automatically published. Only geometry-reachable declarations become native parameters. Direct uppercase numeric module assignments with a recognized length or angle suffix (for example PITCH_MM = 100) retain their unit as non-editable literals, never as native parameters. Suffix matching ignores case; unsuffixed or unitless uppercase constants remain plain Python values. Module constants can be used inside functions and classes; automatic wrapping of local variables and class attributes is not part of this contract. Geometry uses canonical mm and degrees; an explicit display unit or suffix (mm, cm, m, in, ft, deg, rad) is retained in the native parameter table. A numeric declaration uses its declared unit, whereas arithmetic literals in dimensional expressions are canonical mm or degrees. num() returns the canonical value. Unitless scaling factors use an empty unit. A plain Python model function explicitly selected by model = function(...) has its public numeric arguments bound once, including defaults and overrides. Local functions, direct imports, aliases and qualified module calls use the same binding, including supported presentation chains. Forge library primitives retain their existing argument semantics. Symbolic arguments retain their existing identity or expression rather than creating named dependent declarations. Helper calls outside the selected root, local assignments, bare calls and imported module assignments stay ordinary Python; no special import syntax is needed. An explicitly selected local or imported @component class also exposes its public numeric constructor inputs or class fields. Ordinary child calls retain literal defaults and passed symbolic inputs; use an explicit named Parameter for an independent child-local dimension. Parameters name · str Public identifier. value · Scalar Numeric default or symbolic dependency. unit · str | None Explicit unit or infer from suffix and use. Full API Reference
 Verification items Only exact shared published artifact links connect an example to an observed test case. API references alone do not prove verification.
 No explicit example-to-verification evidence link in this projection.">
 
-    <link rel="preload" href="/lib.py.cad.cbpf/css/compiled/main.min.8a1acb7f3020d9db688a73bbffb16d15b8a7a2187a07afac9e748341bf684528.css" as="style" integrity="sha256-ihrLfzAg2dtoinO7/7FtFbinohh6B6&#43;snnSDQb9oRSg=" />
-    <link href="/lib.py.cad.cbpf/css/compiled/main.min.8a1acb7f3020d9db688a73bbffb16d15b8a7a2187a07afac9e748341bf684528.css" rel="stylesheet" integrity="sha256-ihrLfzAg2dtoinO7/7FtFbinohh6B6&#43;snnSDQb9oRSg=" />
+    <link rel="preload" href="/lib.py.cad.cbpf/css/compiled/main.min.9b182cf15584dbbc771ab692f0f4a71485e34e8d1f9ccd15700d45796c1d8dec.css" as="style" integrity="sha256-mxgs8VWE27x3GraS8PSnFIXjTo0fnM0VcA1FeWwdjew=" />
+    <link href="/lib.py.cad.cbpf/css/compiled/main.min.9b182cf15584dbbc771ab692f0f4a71485e34e8d1f9ccd15700d45796c1d8dec.css" rel="stylesheet" integrity="sha256-mxgs8VWE27x3GraS8PSnFIXjTo0fnM0VcA1FeWwdjew=" />
 
   
 
@@ -5378,6 +5412,8 @@ No explicit example-to-verification evidence link in this projection.">
             
           
             
+          
+            
               <option value="moved-sphere">Moved sphere</option>
             
           
@@ -5720,6 +5756,8 @@ No explicit example-to-verification evidence link in this projection.">
             
           
             
+          
+            
               <option value="overall-slot">SlotOverall2D cut in plate</option>
             
           
@@ -5901,6 +5939,8 @@ No explicit example-to-verification evidence link in this projection.">
           
             
               <option value="chamfer-vertical">Vertical edges</option>
+            
+          
             
           
             
@@ -6360,6 +6400,8 @@ No explicit example-to-verification evidence link in this projection.">
             
           
             
+          
+            
               <option value="hole-face">Face hole</option>
             
           
@@ -6617,6 +6659,8 @@ No explicit example-to-verification evidence link in this projection.">
           
             
               <option value="contour-copy-mirror">Independent rounded contours</option>
+            
+          
             
           
             
@@ -7024,6 +7068,8 @@ No explicit example-to-verification evidence link in this projection.">
             
           
             
+          
+            
               <option value="model-set-component">Post-construction length</option>
             
           
@@ -7287,6 +7333,10 @@ No explicit example-to-verification evidence link in this projection.">
           
             
           
+            
+          
+            
+              <option value="exploded-views">Three linked cubes with automatic and manual views</option>
             
           
             
@@ -7672,6 +7722,8 @@ No explicit example-to-verification evidence link in this projection.">
             
           
             
+          
+            
               <option value="move">Move a box</option>
             
           
@@ -7869,6 +7921,8 @@ No explicit example-to-verification evidence link in this projection.">
           
             
               <option value="attach-top">Top attachment of an oriented cylinder</option>
+            
+          
             
           
             
@@ -8330,6 +8384,8 @@ No explicit example-to-verification evidence link in this projection.">
             
           
             
+          
+            
               <option value="optional-cut-set">Optional native cut</option>
             
           
@@ -8452,6 +8508,8 @@ No explicit example-to-verification evidence link in this projection.">
         </optgroup>
       
         <optgroup label="Sheet metal">
+          
+            
           
             
           
@@ -9042,6 +9100,8 @@ No explicit example-to-verification evidence link in this projection.">
             
           
             
+          
+            
               <option value="technical-drawing">Technical plate drawing</option>
             
           
@@ -9080,7 +9140,7 @@ No explicit example-to-verification evidence link in this projection.">
   <h2>Model</h2>
   
     <figure class="forge-example-preview">
-      <a href="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/a3963726fae7c80777e016863be3df2d57b9b581/step0121/examples/dimensioned_constants/preview.png"><img src="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/a3963726fae7c80777e016863be3df2d57b9b581/step0121/examples/dimensioned_constants/preview.png" alt="Native preview of Dimensioned constant in native pattern count and spacing" loading="lazy"></a>
+      <a href="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/44c2cb3a5c43815f872f2564756c6bb7632b8054/step0124/examples/dimensioned_constants/preview.png"><img src="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/44c2cb3a5c43815f872f2564756c6bb7632b8054/step0124/examples/dimensioned_constants/preview.png" alt="Native preview of Dimensioned constant in native pattern count and spacing" loading="lazy"></a>
       <figcaption>Published native model preview</figcaption>
     </figure>
   
@@ -9142,8 +9202,16 @@ No explicit example-to-verification evidence link in this projection.">
   
     
   
+    
+  
   
     
+    
+      
+    
+      
+    
+      
     
       
     
@@ -9478,7 +9546,7 @@ No explicit example-to-verification evidence link in this projection.">
     
   
   <h2>Model source</h2>
-  <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/eca2da5086faebd3f673f7f9fa9105c2e9893b32/examples/dimensioned_constants/model.py"><code>examples/dimensioned_constants/model.py</code></a></p>
+  <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/81cc3219be05d4f95b80fdba7dd95b36f6d6d042/examples/dimensioned_constants/model.py"><code>examples/dimensioned_constants/model.py</code></a></p>
   <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">cbpf</span> <span class="kn">import</span> <span class="n">Axis</span><span class="p">,</span> <span class="n">Box</span><span class="p">,</span> <span class="n">Parameter</span><span class="p">,</span> <span class="n">cadmath</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="n">PITCH_MM</span> <span class="o">=</span> <span class="mi">100</span>
@@ -9705,18 +9773,18 @@ No explicit example-to-verification evidence link in this projection.">
       "volume_mm3": 240.00000000000003
     }
   ],
-  "execution_id": "b6b1e91b-21c8-432f-9852-e964d22c34ec",
+  "execution_id": "9aa5916c-9820-4711-a392-96388d5d370b",
   "result": "passed"
 }</pre>
     </details>
   
   <h2>Published files</h2>
   
-    <ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a3963726fae7c80777e016863be3df2d57b9b581/step0121/examples/dimensioned_constants/execution.json">Execution evidence</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a3963726fae7c80777e016863be3df2d57b9b581/step0121/examples/dimensioned_constants/verification.json">Geometry verification</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a3963726fae7c80777e016863be3df2d57b9b581/step0121/examples/dimensioned_constants/ir.json">IR</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a3963726fae7c80777e016863be3df2d57b9b581/step0121/examples/dimensioned_constants/model.sc">Native model</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a3963726fae7c80777e016863be3df2d57b9b581/step0121/examples/dimensioned_constants/session.json">Native session trace</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a3963726fae7c80777e016863be3df2d57b9b581/step0121/examples/dimensioned_constants/reopen-session.json">Saved-edit trace</a></li></ul>
+    <ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/44c2cb3a5c43815f872f2564756c6bb7632b8054/step0124/examples/dimensioned_constants/execution.json">Execution evidence</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/44c2cb3a5c43815f872f2564756c6bb7632b8054/step0124/examples/dimensioned_constants/verification.json">Geometry verification</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/44c2cb3a5c43815f872f2564756c6bb7632b8054/step0124/examples/dimensioned_constants/ir.json">IR</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/44c2cb3a5c43815f872f2564756c6bb7632b8054/step0124/examples/dimensioned_constants/model.sc">Native model</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/44c2cb3a5c43815f872f2564756c6bb7632b8054/step0124/examples/dimensioned_constants/session.json">Native session trace</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/44c2cb3a5c43815f872f2564756c6bb7632b8054/step0124/examples/dimensioned_constants/reopen-session.json">Saved-edit trace</a></li></ul>
   
   <h2>Qualification context</h2>
-  <p>step0121 · passed</p>
-  <p>Source revision: <code>eca2da5086faebd3f673f7f9fa9105c2e9893b32</code></p>
+  <p>step0124 · passed</p>
+  <p>Source revision: <code>81cc3219be05d4f95b80fdba7dd95b36f6d6d042</code></p>
   
 </section>
 </div>
@@ -9913,7 +9981,7 @@ Parameter for an independent child-local dimension.
     </div>
   </dialog>
     <script defer src="/lib.py.cad.cbpf/js/main.min.40434b07eab5db30ae4e4949dcb5d12798407999e73cb86ef67c2f4ce4849a2e.js" integrity="sha256-QENLB&#43;q12zCuTklJ3LXRJ5hAeZnnPLhu9nwvTOSEmi4="></script>
-<script defer src="/lib.py.cad.cbpf/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/en.search.min.0ad6232551edfb29048ceb26d4cf4c12dd5254c6b3f2514cf10f8c9ec09de847.js" integrity="sha256-CtYjJVHt&#43;ykEjOsm1M9MEt1SVMaz8lFM8Q&#43;MnsCd6Ec="></script>
+<script defer src="/lib.py.cad.cbpf/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/en.search.min.69751d03a46ee10a58d72929ed84a4a422054ba1ffa98fc36349d940caa60c21.js" integrity="sha256-aXUdA6Ru4QpY1ykp7YSkpCIFS6H/qY/DY0nZQMqmDCE="></script>
     <script defer src="/lib.py.cad.cbpf/en.search-dialog.min.fda123910557b5b3a328696105af51f85abc3cfc6784387c49b11b5b857b256f.js" integrity="sha256-/aEjkQVXtbOjKGlhBa9R&#43;Fq8PPxnhDh8SbEbW4V7JW8="></script>
   </body>
 </html>

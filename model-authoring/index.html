@@ -9,14 +9,19 @@
 <link rel="apple-touch-icon" href="/lib.py.cad.cbpf/apple-touch-icon.png" sizes="180x180" />
 <link fetchpriority="low" href="/lib.py.cad.cbpf/site.webmanifest" rel="manifest" />
 <title>Model Authoring Guide – CBPF</title>
-  <meta name="description" content="Model authoring — for people and agents Guide baseline: Step0096 modeling guidance, updated to the Step0107 CBPF import. Use the qualified API reference for newer operations. The active package is installed from the repository root; the public import is cbpf (pre-S107 snapshots use forge). For an older snapshot, consult its own qualified guide and examples. S29–S48 automatically name public derived assignments; S49 and later use independent input declarations. Direct applied-source patterns require S58 or later." /><link rel="canonical" href="https://brainboxemb.github.io/lib.py.cad.cbpf/model-authoring/" itemprop="url" />
+  <meta name="description" content="Model authoring — for people and agents Guide baseline: CBPF S124. Use this guide together with the API reference and examples for the selected revision. Install the active package from the repository root and import cbpf. Older snapshots retain their own qualified documentation.
+Start here: create, position and combine A constructor such as Box() creates a shape. A method such as shape.on() positions an existing shape. An operator such as &#43; combines two solid shapes. These are different steps in a modeling task." /><link rel="canonical" href="https://brainboxemb.github.io/lib.py.cad.cbpf/model-authoring/" itemprop="url" />
 
 <meta property="og:title" content="Model Authoring Guide">
 <meta
   property="og:description"
   content="
     
-      Model authoring — for people and agentsGuide baseline: Step0096 modeling guidance, updated to the Step0107 CBPF import. Use the qualified API reference for newer operations. The active package is installed from the repository root; the public import is cbpf (pre-S107 snapshots use forge). For an older snapshot, consult its own qualified guide and examples. S29–S48 automatically name public derived assignments; S49 and later use independent input declarations. Direct applied-source patterns require S58 or later.
+      Model authoring — for people and agentsGuide baseline: CBPF S124. Use this guide together with the API reference and examples for the selected revision. Install the active package from the repository root and import cbpf. Older snapshots retain their own qualified documentation.
+Start here: create, position and combine
+    A constructor such as Box() creates a shape. A method such as
+shape.on() positions an existing shape. An operator such as &#43;
+combines two solid shapes. These are different steps in a modeling task.
     
   ">
 <meta
@@ -30,14 +35,16 @@
 
 
 	<meta itemprop="name" content="Model Authoring Guide">
-	<meta itemprop="description" content="Model authoring — for people and agents Guide baseline: Step0096 modeling guidance, updated to the Step0107 CBPF import. Use the qualified API reference for newer operations. The active package is installed from the repository root; the public import is cbpf (pre-S107 snapshots use forge). For an older snapshot, consult its own qualified guide and examples. S29–S48 automatically name public derived assignments; S49 and later use independent input declarations. Direct applied-source patterns require S58 or later.">
-	<meta itemprop="wordCount" content="3305">
+	<meta itemprop="description" content="Model authoring — for people and agents Guide baseline: CBPF S124. Use this guide together with the API reference and examples for the selected revision. Install the active package from the repository root and import cbpf. Older snapshots retain their own qualified documentation.
+Start here: create, position and combine A constructor such as Box() creates a shape. A method such as shape.on() positions an existing shape. An operator such as &#43; combines two solid shapes. These are different steps in a modeling task.">
+	<meta itemprop="wordCount" content="3900">
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="Model Authoring Guide">
-	<meta name="twitter:description" content="Model authoring — for people and agents Guide baseline: Step0096 modeling guidance, updated to the Step0107 CBPF import. Use the qualified API reference for newer operations. The active package is installed from the repository root; the public import is cbpf (pre-S107 snapshots use forge). For an older snapshot, consult its own qualified guide and examples. S29–S48 automatically name public derived assignments; S49 and later use independent input declarations. Direct applied-source patterns require S58 or later.">
+	<meta name="twitter:description" content="Model authoring — for people and agents Guide baseline: CBPF S124. Use this guide together with the API reference and examples for the selected revision. Install the active package from the repository root and import cbpf. Older snapshots retain their own qualified documentation.
+Start here: create, position and combine A constructor such as Box() creates a shape. A method such as shape.on() positions an existing shape. An operator such as &#43; combines two solid shapes. These are different steps in a modeling task.">
 
-    <link rel="preload" href="/lib.py.cad.cbpf/css/compiled/main.min.8a1acb7f3020d9db688a73bbffb16d15b8a7a2187a07afac9e748341bf684528.css" as="style" integrity="sha256-ihrLfzAg2dtoinO7/7FtFbinohh6B6&#43;snnSDQb9oRSg=" />
-    <link href="/lib.py.cad.cbpf/css/compiled/main.min.8a1acb7f3020d9db688a73bbffb16d15b8a7a2187a07afac9e748341bf684528.css" rel="stylesheet" integrity="sha256-ihrLfzAg2dtoinO7/7FtFbinohh6B6&#43;snnSDQb9oRSg=" />
+    <link rel="preload" href="/lib.py.cad.cbpf/css/compiled/main.min.9b182cf15584dbbc771ab692f0f4a71485e34e8d1f9ccd15700d45796c1d8dec.css" as="style" integrity="sha256-mxgs8VWE27x3GraS8PSnFIXjTo0fnM0VcA1FeWwdjew=" />
+    <link href="/lib.py.cad.cbpf/css/compiled/main.min.9b182cf15584dbbc771ab692f0f4a71485e34e8d1f9ccd15700d45796c1d8dec.css" rel="stylesheet" integrity="sha256-mxgs8VWE27x3GraS8PSnFIXjTo0fnM0VcA1FeWwdjew=" />
 
   
 
@@ -508,6 +515,10 @@
 <nav class="hextra-toc hx:order-last hx:hidden hx:w-64 hx:shrink-0 hx:xl:block hx:print:hidden hx:px-4" aria-label="Table of contents">
     <div class="hextra-scrollbar hx:sticky hx:top-[var(--hextra-navbar-height)] hx:overflow-y-auto hx:pr-4 hx:pt-6 hx:text-sm [hyphens:auto] hx:max-h-[calc(100vh-var(--hextra-navbar-height)-env(safe-area-inset-bottom))] hx:ltr:-mr-4 hx:rtl:-ml-4"><p class="hx:mb-4 hx:font-semibold hx:tracking-tight">On this page</p><ul>
       <li class="hx:my-2 hx:scroll-my-6 hx:scroll-py-6">
+        <a class="hx:font-medium hx:inline-block hx:rounded-sm hx:text-gray-500 hx:hover:text-gray-900 hx:dark:text-gray-400 hx:dark:hover:text-gray-300 hx:contrast-more:text-gray-900 hx:contrast-more:underline hx:contrast-more:dark:text-gray-50 hx:w-full hx:wrap-break-word hx:hextra-focus-visible-inset" href="#start-here-create-position-and-combine">Start here: create, position and combine
+        </a>
+      </li>
+      <li class="hx:my-2 hx:scroll-my-6 hx:scroll-py-6">
         <a class="hx:font-medium hx:inline-block hx:rounded-sm hx:text-gray-500 hx:hover:text-gray-900 hx:dark:text-gray-400 hx:dark:hover:text-gray-300 hx:contrast-more:text-gray-900 hx:contrast-more:underline hx:contrast-more:dark:text-gray-50 hx:w-full hx:wrap-break-word hx:hextra-focus-visible-inset" href="#structure-of-a-forge-model-file">Structure of a Forge model file
         </a>
       </li>
@@ -529,6 +540,10 @@
       </li>
       <li class="hx:my-2 hx:scroll-my-6 hx:scroll-py-6">
         <a class="hx:font-medium hx:inline-block hx:rounded-sm hx:text-gray-500 hx:hover:text-gray-900 hx:dark:text-gray-400 hx:dark:hover:text-gray-300 hx:contrast-more:text-gray-900 hx:contrast-more:underline hx:contrast-more:dark:text-gray-50 hx:w-full hx:wrap-break-word hx:hextra-focus-visible-inset" href="#positioning-and-mechanical-relationships">Positioning and mechanical relationships
+        </a>
+      </li>
+      <li class="hx:my-2 hx:scroll-my-6 hx:scroll-py-6">
+        <a class="hx:font-medium hx:inline-block hx:rounded-sm hx:text-gray-500 hx:hover:text-gray-900 hx:dark:text-gray-400 hx:dark:hover:text-gray-300 hx:contrast-more:text-gray-900 hx:contrast-more:underline hx:contrast-more:dark:text-gray-50 hx:w-full hx:wrap-break-word hx:hextra-focus-visible-inset" href="#sheet-metal-and-assembly-presentation">Sheet metal and assembly presentation
         </a>
       </li>
       <li class="hx:my-2 hx:scroll-my-6 hx:scroll-py-6">
@@ -592,6 +607,10 @@
         </a>
       </li>
       <li class="hx:my-2 hx:scroll-my-6 hx:scroll-py-6">
+        <a class="hx:ltr:pl-4 hx:rtl:pr-4 hx:inline-block hx:rounded-sm hx:text-gray-500 hx:hover:text-gray-900 hx:dark:text-gray-400 hx:dark:hover:text-gray-300 hx:contrast-more:text-gray-900 hx:contrast-more:underline hx:contrast-more:dark:text-gray-50 hx:w-full hx:wrap-break-word hx:hextra-focus-visible-inset" href="#automatically-suppress-a-cut-below-a-length">Automatically suppress a cut below a length
+        </a>
+      </li>
+      <li class="hx:my-2 hx:scroll-my-6 hx:scroll-py-6">
         <a class="hx:font-medium hx:inline-block hx:rounded-sm hx:text-gray-500 hx:hover:text-gray-900 hx:dark:text-gray-400 hx:dark:hover:text-gray-300 hx:contrast-more:text-gray-900 hx:contrast-more:underline hx:contrast-more:dark:text-gray-50 hx:w-full hx:wrap-break-word hx:hextra-focus-visible-inset" href="#check-the-selected-revision">Check the selected revision
         </a>
       </li></ul>
@@ -623,7 +642,24 @@
         <div class="hx:mb-16"></div>
         <div class="content">
           
-          <h1 data-hextra-search-id="model-authoring--for-people-and-agents">Model authoring — for people and agents</h1><p><strong>Guide baseline:</strong> Step0096 modeling guidance, updated to the Step0107 CBPF import. Use the qualified API reference for newer operations. The active package is installed from the repository root; the public import is <code>cbpf</code> (pre-S107 snapshots use <code>forge</code>). For an older snapshot, consult its own qualified guide and examples. S29–S48 automatically name public derived assignments; S49 and later use independent input declarations. Direct applied-source patterns require S58 or later.</p>
+          <h1 data-hextra-search-id="model-authoring--for-people-and-agents">Model authoring — for people and agents</h1><p><strong>Guide baseline:</strong> CBPF S124. Use this guide together with the API reference and examples for the selected revision. Install the active package from the repository root and import <code>cbpf</code>. Older snapshots retain their own qualified documentation.</p>
+<h2 data-hextra-search-id="start-here-create-position-and-combine">Start here: create, position and combine<span class="hx:absolute hx:-mt-20" id="start-here-create-position-and-combine"></span>
+    <a href="#start-here-create-position-and-combine" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>A constructor such as <code>Box()</code> creates a shape. A method such as
+<code>shape.on()</code> positions an existing shape. An operator such as <code>+</code>
+combines two solid shapes. These are different steps in a modeling task.</p>
+<p>Create <code>plate = Box(60, 40, 10)</code> and <code>pin = Cylinder(d=8, h=20)</code>, then
+position the pin with <code>pin.on(plate.top)</code> and combine them with
+<code>model = plate + pin.on(plate.top)</code>. The complete <strong>Shape.on</strong> usage example
+in the API Reference includes the imports and optional offsets.</p>
+<p>The plate is 60 mm along X, 40 mm along Y and 10 mm thick. The cylinder
+is placed with its bottom on the center of the plate&rsquo;s top datum.
+The placement returns a new Shape; the original pin is unchanged.
+The final addition creates a solid union, not a mechanical assembly.
+For separate components and linked occurrences, use the assembly API.</p>
+<p>Read the creation contracts for dimensions and anchors, then the
+shared Shape operations for positioning, modification and repetition.
+Use the API Reference for exact arguments and limitations and the
+Examples catalog for complete models.</p>
 <h2 data-hextra-search-id="structure-of-a-forge-model-file">Structure of a Forge model file<span class="hx:absolute hx:-mt-20" id="structure-of-a-forge-model-file"></span>
     <a href="#structure-of-a-forge-model-file" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><ol>
 <li>Import the public Forge API for the selected snapshot.</li>
@@ -823,9 +859,9 @@ access. CLI equivalent:</p>
 <h2 data-hextra-search-id="before-selecting-api-commands">Before selecting API commands<span class="hx:absolute hx:-mt-20" id="before-selecting-api-commands"></span>
     <a href="#before-selecting-api-commands" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>Forge loads trusted Python source, parses and preprocesses eligible declarations, executes once to build frontend objects and a backend-neutral IR, resolves reachable parameters and units, then the Forge engine translates to backend commands and executes them. The backend owns native topology and command vocabulary. Author Forge calls, not raw SolidCraft JSON or guessed native IDs. Inspect the selected snapshot&rsquo;s API reference/cheatsheet for signatures, placement, supported operations and native evidence; do not infer support from a newer snapshot. Keep booleans explicit with parentheses; distinguish relative move from absolute at; use the qualified sketch/extrusion and reference contracts. Validate the generated model by compiling/loading, examining IR and parameter names, then running native geometry and save/reopen/edit checks where available. Do not claim qualification from schema or stub alone.</p>
 <h2 data-hextra-search-id="positioning-and-mechanical-relationships">Positioning and mechanical relationships<span class="hx:absolute hx:-mt-20" id="positioning-and-mechanical-relationships"></span>
-    <a href="#positioning-and-mechanical-relationships" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>Choose the method by intent and by the object being positioned. In the
-current pre-S97 API, alignment and attachment on Shapes are geometric
-operations, not native mechanical joints.</p>
+    <a href="#positioning-and-mechanical-relationships" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>Choose the method by the kind of object and the intended result.
+A Shape is solid geometry. A Component defines reusable geometry and
+has a placement; an Occurrence is a linked placement of a definition.</p>
 <table>
 	<thead>
 			<tr>
@@ -843,33 +879,60 @@ operations, not native mechanical joints.</p>
 			<tr>
 					<td>align</td>
 					<td>Translate along a parallel datum normal, keep orientation</td>
-					<td>Not available</td>
+					<td>Align occurrence datums; keep orientation and tangential coordinates</td>
 			</tr>
 			<tr>
 					<td>on</td>
-					<td>Place local bottom on a target datum</td>
-					<td>Not available</td>
+					<td>Place the local bottom on a target datum</td>
+					<td>Place the local bottom on another occurrence datum</td>
 			</tr>
 			<tr>
 					<td>attach</td>
 					<td>Mate two reference frames geometrically</td>
-					<td>Not available</td>
+					<td>Create an explicit native revolute joint</td>
 			</tr>
 			<tr>
 					<td>copy</td>
 					<td>Independent geometry copy</td>
-					<td>Linked occurrence</td>
+					<td>New linked occurrence, sharing its definition</td>
 			</tr>
 	</tbody>
 </table>
-<p>A component may contain nested components; a separate public Assembly
-contract and native occurrence joints are not yet qualified. The
-<a href="docs/notes/planning/s97-placement-and-assembly-contract.md">Step0097 positioning and assembly design</a>
-records the proposed complete receiver/target matrix, nested assemblies,
-and the proposed delivery split: joint-free nested assembly composition and
-positioning first, then native mechanical joints. Existing geometric
-Shape.attach and Shape Boolean operators remain unchanged. It is not a
-description of current capabilities.</p>
+<p>For separate components, use a named Assembly scope. The following
+example positions a second component without joining its material
+or creating a native joint:</p>
+<p>In <code>with Assembly(&quot;Fixture&quot;) as model:</code>, create the two named Component
+scopes and their Box geometry. Then use
+<code>top.on(base.datum(Anchor.TOP), x=8, y=4)</code> to position Top on Base.
+See the complete nested assembly placement example in the API Reference.</p>
+<p>The offsets use the target datum&rsquo;s local tangent plane. A Component or
+Occurrence placement method changes that occurrence; it does not
+create a second definition. Linked copies have independent placements.
+See the nested assembly placement example for explicit child datums.
+Editable placement is limited to the qualified first-placement cases.</p>
+<p>Use Component.attach or Occurrence.attach only for a native mechanical
+relationship. The qualified joint kind is explicitly <code>kind=&quot;revolute&quot;</code>,
+using fixed local AnchorFrame values or named frames. The native Hinge
+example shows the supported initial angle and limits. Joint chains,
+symbolic frames, topology references and copying attached assemblies
+are not established. Shape.attach remains purely geometric.</p>
+<h2 data-hextra-search-id="sheet-metal-and-assembly-presentation">Sheet metal and assembly presentation<span class="hx:absolute hx:-mt-20" id="sheet-metal-and-assembly-presentation"></span>
+    <a href="#sheet-metal-and-assembly-presentation" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>Create a native sheet blank from a completed, unrotated and unshifted
+XY Sketch containing one closed profile. For example:</p>
+<p>In the <strong>Sketch.sheet_metal</strong> example, draw <code>Rectangle2D(80, 40)</code> inside
+<code>with Sketch(&quot;Blank&quot;) as blank:</code>. After closing the sketch, call
+<code>model = blank.sheet_metal(thickness=2, bend_radius=2)</code>.</p>
+<p>This defines sheet material and its bend rule rather than an ordinary
+extrusion. Use the sheet-metal reference for qualified folds, flanges,
+hems, cuts and edge selection. Do not assume arbitrary geometry
+or every solid feature is supported on the sheet.</p>
+<p>An exploded view is presentation, not an alternative physical assembly.
+Compose and copy components first, then declare a named view on the
+final Assembly using <code>with_exploded_view(&quot;Exploded&quot;, scale=1.5)</code>.
+Select it with <code>show_exploded(&quot;Exploded&quot;)</code> or return to the physical
+display with <code>show_assembled()</code>. Explicit occurrence moves are also
+supported subject to the receiver and nesting limitations in the API.
+See the complete exploded views example.</p>
 <h2 data-hextra-search-id="profiles-versus-material-operations">Profiles versus material operations<span class="hx:absolute hx:-mt-20" id="profiles-versus-material-operations"></span>
     <a href="#profiles-versus-material-operations" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>A slot is a closed planar profile, not an automatic subtractive feature. To make a physical slot, use a sketch on an existing body and subtract the extrusion. A standalone positive extrusion is valid for a matching key or an independent Boolean tool, so it is not an error or warning. Through-all requires a target. Public slot examples use real cutouts; standalone extrusions are retained as analytic verification fixtures.</p>
 <h2 data-hextra-search-id="parametric-mounting-rail-s51">Parametric mounting rail (S51)<span class="hx:absolute hx:-mt-20" id="parametric-mounting-rail-s51"></span>
@@ -911,16 +974,20 @@ description of current capabilities.</p>
   </button>
 </div>
 </div>
-<p>The original is included in the counts. Use the same exact placed Hole or previously
-applied cut tool, not a newly created equal object. For a sketch cut, keep the
-extrusion in a variable, subtract it, then pass that variable to the pattern.
-Without a source argument, the pattern copies the entire body. A pattern must
-resolve to exactly one applied cut of the receiver&rsquo;s current Hole/Boolean history.
-References across other modifiers or copied bodies and multiple source groups
-are not qualified by this step. The native backend owns the
-actual feature identity. The optional feature() context is for explicit named
-history; suppression/configuration and component export are separate
-capabilities, not prerequisites for a pattern.</p>
+<p>The original is included in the counts. Keep the exact placed Hole or
+applied tool in a variable; do not create an equivalent new object.
+For a sketch cut, subtract the extrusion and pass that same extrusion
+to the pattern. Without a source argument the pattern copies the entire
+body, as distinct bodies.</p>
+<p>Rectangular patterns also support qualified immediate additive cylinder
+joins and face-attached sketch extrusion joins: add the source to the
+body, then pass it to the pattern. Other source types and pattern
+families have their own native capability limits; a successful body
+pattern does not prove that the same feature can be patterned.
+A bounded composed Cylinder/Cone cutter can be patterned together.
+Arbitrary intervening modifiers, copied-body histories and independent
+multiple-source groups are not qualified. The optional feature() context
+names history but is not required for these patterns.</p>
 <p>For a vent, author one rectangle in the exact receiver&rsquo;s face sketch, not a
 grid of duplicate rectangles when a native history pattern is desired:</p>
 <div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
@@ -1111,7 +1178,7 @@ qualified.</p>
 <p>Step0074: fixed-direction straight native slots may move by symbolic X/Y offsets. Native mirror handles contain only the reflected copies, while repeating pattern handles include the seed and generated instances. This avoids duplicate regions in mirror-of-mirror chains.</p>
 <p>Step0075: <code>Edges.between</code> also accepts an earlier named modifier and an original profile segment, or two named modifiers. The backend intersects their exact observed current face lineages. Existing two-profile shared-vertex semantics remain unchanged; stale, colliding or nonadjacent provenance fails explicitly.</p>
 <h2 data-hextra-search-id="tube-family-s77">Tube family (S77)<span class="hx:absolute hx:-mt-20" id="tube-family-s77"></span>
-    <a href="#tube-family-s77" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p><code>Tube(d=40, wall=2, h=30)</code> uses an exact cylinder and native shell with both axial ends open. <code>RectTube(80, 50, 2, 30)</code> uses an exact box and native shell. <code>OvalTube(60, 40, 2, 30)</code> uses a true ellipse, extrusion and constant inward shell; it is not an approximation with two scaled ellipses. Use <code>Tube</code> for equal axes. All three retain the approved outer-bounds anchor convention; use the qualified examples for parameter-edit evidence. S82 temporarily holds the expensive native Tube-family and true-offset ellipse Shell performance cases outside the routine gate; do not describe them as passed on the current revision.</p>
+    <a href="#tube-family-s77" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p><code>Tube(d=40, wall=2, h=30)</code> uses an exact cylinder and native shell with both axial ends open. <code>RectTube(80, 50, 2, 30)</code> uses an exact box and native shell. <code>OvalTube(60, 40, 2, 30)</code> uses a true ellipse, extrusion and constant inward shell; it is not an approximation with two scaled ellipses. Use <code>Tube</code> for equal axes. All three retain the approved outer-bounds anchor convention; use the qualified examples for parameter-edit evidence. Consult the selected revision&rsquo;s Verification entries for observed native and saved-edit evidence; an API declaration alone does not establish that a case ran in the primary gate.</p>
 <h2 data-hextra-search-id="reusable-drilling-compositions-333">Reusable drilling compositions (#333)<span class="hx:absolute hx:-mt-20" id="reusable-drilling-compositions-333"></span>
     <a href="#reusable-drilling-compositions-333" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>Compose placed native holes using <code>+</code>, then copy, rotate and position the
 complete intent before adding it to a receiver. The first entry is the pivot.
@@ -1211,7 +1278,8 @@ face and literal owner XY coordinates, not arbitrary local sketch offsets:</p>
 <p>Each successive Boss binds the current receiver. Other face-relative plastic
 operations and symbolic placement coordinates are not supported by this slice.</p>
 <h2 data-hextra-search-id="native-configurations-and-feature-suppression-s90">Native configurations and feature suppression (S90)<span class="hx:absolute hx:-mt-20" id="native-configurations-and-feature-suppression-s90"></span>
-    <a href="#native-configurations-and-feature-suppression-s90" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>Configure the final authored root, after its geometry has been defined:</p>
+    <a href="#native-configurations-and-feature-suppression-s90" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>Configure the final authored root, after its geometry has been defined.
+Use a manual configuration table for named variants:</p>
 <div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
 
 <div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">cbpf</span> <span class="kn">import</span> <span class="n">BOTTOM</span><span class="p">,</span> <span class="n">Box</span><span class="p">,</span> <span class="n">Cylinder</span><span class="p">,</span> <span class="n">Parameter</span><span class="p">,</span> <span class="n">feature</span>
@@ -1258,6 +1326,23 @@ for a selected child. Linked occurrences share their definition&rsquo;s feature
 history; independent suppression requires independent definitions.
 Native timeline joins, multi-operation feature groups, MitCAD configuration,
 and GUI automation are outside this scope. Check the matching qualification before consuming this revision.</p>
+<h3 data-hextra-search-id="automatically-suppress-a-cut-below-a-length">Automatically suppress a cut below a length<span class="hx:absolute hx:-mt-20" id="automatically-suppress-a-cut-below-a-length"></span>
+    <a href="#automatically-suppress-a-cut-below-a-length" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p>When an opening cannot fit in a short part, keep the pattern count
+positive and suppress its applied cut rather than requesting zero
+pattern instances. Use the exact applied cutter, an editable length
+input and the threshold. For example:</p>
+<p>After creating a Box with an editable <code>size_mm</code> input, subtract a
+Cylinder as <code>model = body - cutter</code>. Declare the threshold with
+<code>model.feature_suppress_when(cutter, size_mm, below=60)</code> and change
+the input with <code>model.set(size_mm=50)</code>. The complete cut-switch example
+is available in the API Reference.</p>
+<p>Below the threshold the cut is suppressed; at or above it the native
+cut is restored. The supported sheet case permits independent
+definitions and parameter-free fixed length expressions without
+creating an editable input. Parameter-dependent derived drivers and
+combining automatic switches with manual configurations remain
+outside the established contract. See the API reference for the
+exact solid and sheet history limits.</p>
 <h2 data-hextra-search-id="check-the-selected-revision">Check the selected revision<span class="hx:absolute hx:-mt-20" id="check-the-selected-revision"></span>
     <a href="#check-the-selected-revision" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><ul>
 <li><code>snapshot/step0083</code> and later contain the installable library at their root.
@@ -1383,7 +1468,7 @@ expectations for a new model. A successful command alone is not validation.</li>
     </div>
   </dialog>
     <script defer src="/lib.py.cad.cbpf/js/main.min.40434b07eab5db30ae4e4949dcb5d12798407999e73cb86ef67c2f4ce4849a2e.js" integrity="sha256-QENLB&#43;q12zCuTklJ3LXRJ5hAeZnnPLhu9nwvTOSEmi4="></script>
-<script defer src="/lib.py.cad.cbpf/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/en.search.min.0ad6232551edfb29048ceb26d4cf4c12dd5254c6b3f2514cf10f8c9ec09de847.js" integrity="sha256-CtYjJVHt&#43;ykEjOsm1M9MEt1SVMaz8lFM8Q&#43;MnsCd6Ec="></script>
+<script defer src="/lib.py.cad.cbpf/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/en.search.min.69751d03a46ee10a58d72929ed84a4a422054ba1ffa98fc36349d940caa60c21.js" integrity="sha256-aXUdA6Ru4QpY1ykp7YSkpCIFS6H/qY/DY0nZQMqmDCE="></script>
     <script defer src="/lib.py.cad.cbpf/en.search-dialog.min.fda123910557b5b3a328696105af51f85abc3cfc6784387c49b11b5b857b256f.js" integrity="sha256-/aEjkQVXtbOjKGlhBa9R&#43;Fq8PPxnhDh8SbEbW4V7JW8="></script>
   </body>
 </html>
