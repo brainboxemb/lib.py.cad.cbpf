@@ -96,3 +96,28 @@ Verify both role processes per worker, reset traces and exact original
 phase command sequences (including #664's already accepted-in-candidate
 save omission). Retain previous combined checkpoint separately; the new
 head needs fresh full qualification. No merge or milestone ownership.
+
+Expanded seven-case candidate #672, full run 48039824330, artifact
+16158881131: all five layers green, exact 1599 unit / 150 integration /
+525 native nodes and outcomes unchanged from the earlier combined run.
+All 305 TEST IDs, 700 VER/case mappings and 689 exact trace hashes
+preserved. Four role processes across two workers exit zero; no
+incomplete/preparation/cleanup errors. 811 -> 799 actual CLI launches
+(821 on accepted S125). All original command counts and 274 open
+paths unchanged; exactly 98 additional reset calls over 14 phases.
+Runner 180.97 s / native 112.1 s, slower on a different host than the
+earlier 131.16 s / 81.09 s; no controlled speedup claim.
+
+## Next bounded native sheet role migration
+
+S125 runtime artifact maps 55 starts to the sheet continuation module,
+all on worker 1. Migrate only the first seven successful saved-model test
+functions (eight parameterized cases): pattern suppression/initial
+absence, fixed and sketch folds, edge flange, hem, path flange and
+perforation. These contracts independently measure formed/flat geometry,
+persistent IDs and exact saved edits, not full process restart. Retain
+all save/reopen, edit and measurement calls. Keep later semantic
+multi-phase reopen and other sheet tests cold. Use existing build and
+verify roles; no fixture or production changes. Require exact full
+qualification and original wire sequence/evidence comparison. Do not
+merge or allocate a modeling step.
