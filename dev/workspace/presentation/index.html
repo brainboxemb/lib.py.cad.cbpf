@@ -16,9 +16,9 @@ from cbpf import Box body = Box(20, 10, 5, name=&#34;Part&#34;).with_material( &
 No named model parameters declared.
 Expected model setup (IR) { &#34;objects&#34;: [ { &#34;appearance&#34;: &#34;#B80D0A&#34;, &#34;geometry&#34;: { &#34;height&#34;: 5, &#34;length&#34;: 20, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: 10 }, &#34;material&#34;: { &#34;color&#34;: &#34;#30343B&#34;, &#34;density_g_cm3&#34;: 1.27, &#34;name&#34;: &#34;PETG prototype&#34; }, &#34;name&#34;: &#34;Part&#34;, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 Body Closed Volume (mm³) Bounds (mm) Part true 1000 Min: [-10,-5,-2.5]
-Max: [10,5,2.5] Complete published geometry report { &#34;appearance&#34;: &#34;#B80D0A&#34;, &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 10, 5, 2.5 ], &#34;minimum&#34;: [ -10, -5, -2.5 ], &#34;name&#34;: &#34;Part&#34;, &#34;volume_mm3&#34;: 1000 } ], &#34;density_g_cm3&#34;: 1.27, &#34;execution_id&#34;: &#34;752dbe28-cd3f-491b-a9c9-bec91fd9625f&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0130 · passed (adopted)
-Source revision: 8b8e352201b5e99abaa113c49751a638c26ce8a0
-Original execution: 1083e2afdb8ae90545c0bc92bbd99ac601a3b525 · Adoption evidence.
+Max: [10,5,2.5] Complete published geometry report { &#34;appearance&#34;: &#34;#B80D0A&#34;, &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 10, 5, 2.5 ], &#34;minimum&#34;: [ -10, -5, -2.5 ], &#34;name&#34;: &#34;Part&#34;, &#34;volume_mm3&#34;: 1000 } ], &#34;density_g_cm3&#34;: 1.27, &#34;execution_id&#34;: &#34;14526f24-c64a-41db-8ceb-a75e66d71240&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0130 · passed (adopted)
+Source revision: 01f99a81078541a8e6ada2319633df8e18f414a5
+Original execution: df678f89533d93f2a4525a28ea6be1b179d05aca · Adoption evidence.
 Related record Overview API Reference with_appearance Set an independent final-body display color.
 shape.with_appearance(color)
 Apply an opaque RGB hex color without modifying physical material or geometry. Apply after geometry; explicit appearance wins over the material default. Parameters color · str Opaque RGB hex color. Full API Reference
@@ -4903,7 +4903,7 @@ body = body.with_appearance(&#34;#B80D0A&#34;)
     }
   ],
   &#34;density_g_cm3&#34;: 1.27,
-  &#34;execution_id&#34;: &#34;752dbe28-cd3f-491b-a9c9-bec91fd9625f&#34;,
+  &#34;execution_id&#34;: &#34;14526f24-c64a-41db-8ceb-a75e66d71240&#34;,
   &#34;result&#34;: &#34;passed&#34;
 }
     
@@ -4914,8 +4914,8 @@ body = body.with_appearance(&#34;#B80D0A&#34;)
   
   Qualification context
   step0130 · passed (adopted)
-  Source revision: 8b8e352201b5e99abaa113c49751a638c26ce8a0
-  Original execution: 1083e2afdb8ae90545c0bc92bbd99ac601a3b525 · Adoption evidence.
+  Source revision: 01f99a81078541a8e6ada2319633df8e18f414a5
+  Original execution: df678f89533d93f2a4525a28ea6be1b179d05aca · Adoption evidence.
   
 
 
@@ -6036,9 +6036,9 @@ from cbpf import Box body = Box(20, 10, 5, name=&#34;Part&#34;).with_material( &
 No named model parameters declared.
 Expected model setup (IR) { &#34;objects&#34;: [ { &#34;appearance&#34;: &#34;#B80D0A&#34;, &#34;geometry&#34;: { &#34;height&#34;: 5, &#34;length&#34;: 20, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: 10 }, &#34;material&#34;: { &#34;color&#34;: &#34;#30343B&#34;, &#34;density_g_cm3&#34;: 1.27, &#34;name&#34;: &#34;PETG prototype&#34; }, &#34;name&#34;: &#34;Part&#34;, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 Body Closed Volume (mm³) Bounds (mm) Part true 1000 Min: [-10,-5,-2.5]
-Max: [10,5,2.5] Complete published geometry report { &#34;appearance&#34;: &#34;#B80D0A&#34;, &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 10, 5, 2.5 ], &#34;minimum&#34;: [ -10, -5, -2.5 ], &#34;name&#34;: &#34;Part&#34;, &#34;volume_mm3&#34;: 1000 } ], &#34;density_g_cm3&#34;: 1.27, &#34;execution_id&#34;: &#34;752dbe28-cd3f-491b-a9c9-bec91fd9625f&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0130 · passed (adopted)
-Source revision: 8b8e352201b5e99abaa113c49751a638c26ce8a0
-Original execution: 1083e2afdb8ae90545c0bc92bbd99ac601a3b525 · Adoption evidence.
+Max: [10,5,2.5] Complete published geometry report { &#34;appearance&#34;: &#34;#B80D0A&#34;, &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 10, 5, 2.5 ], &#34;minimum&#34;: [ -10, -5, -2.5 ], &#34;name&#34;: &#34;Part&#34;, &#34;volume_mm3&#34;: 1000 } ], &#34;density_g_cm3&#34;: 1.27, &#34;execution_id&#34;: &#34;14526f24-c64a-41db-8ceb-a75e66d71240&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0130 · passed (adopted)
+Source revision: 01f99a81078541a8e6ada2319633df8e18f414a5
+Original execution: df678f89533d93f2a4525a28ea6be1b179d05aca · Adoption evidence.
 Related record Overview API Reference with_appearance Set an independent final-body display color.
 shape.with_appearance(color)
 Apply an opaque RGB hex color without modifying physical material or geometry. Apply after geometry; explicit appearance wins over the material default. Parameters color · str Opaque RGB hex color. Full API Reference
@@ -6076,9 +6076,9 @@ from cbpf import Box body = Box(20, 10, 5, name=&#34;Part&#34;).with_material( &
 No named model parameters declared.
 Expected model setup (IR) { &#34;objects&#34;: [ { &#34;appearance&#34;: &#34;#B80D0A&#34;, &#34;geometry&#34;: { &#34;height&#34;: 5, &#34;length&#34;: 20, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: 10 }, &#34;material&#34;: { &#34;color&#34;: &#34;#30343B&#34;, &#34;density_g_cm3&#34;: 1.27, &#34;name&#34;: &#34;PETG prototype&#34; }, &#34;name&#34;: &#34;Part&#34;, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 Body Closed Volume (mm³) Bounds (mm) Part true 1000 Min: [-10,-5,-2.5]
-Max: [10,5,2.5] Complete published geometry report { &#34;appearance&#34;: &#34;#B80D0A&#34;, &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 10, 5, 2.5 ], &#34;minimum&#34;: [ -10, -5, -2.5 ], &#34;name&#34;: &#34;Part&#34;, &#34;volume_mm3&#34;: 1000 } ], &#34;density_g_cm3&#34;: 1.27, &#34;execution_id&#34;: &#34;752dbe28-cd3f-491b-a9c9-bec91fd9625f&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0130 · passed (adopted)
-Source revision: 8b8e352201b5e99abaa113c49751a638c26ce8a0
-Original execution: 1083e2afdb8ae90545c0bc92bbd99ac601a3b525 · Adoption evidence.
+Max: [10,5,2.5] Complete published geometry report { &#34;appearance&#34;: &#34;#B80D0A&#34;, &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 10, 5, 2.5 ], &#34;minimum&#34;: [ -10, -5, -2.5 ], &#34;name&#34;: &#34;Part&#34;, &#34;volume_mm3&#34;: 1000 } ], &#34;density_g_cm3&#34;: 1.27, &#34;execution_id&#34;: &#34;14526f24-c64a-41db-8ceb-a75e66d71240&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0130 · passed (adopted)
+Source revision: 01f99a81078541a8e6ada2319633df8e18f414a5
+Original execution: df678f89533d93f2a4525a28ea6be1b179d05aca · Adoption evidence.
 Related record Overview API Reference with_appearance Set an independent final-body display color.
 shape.with_appearance(color)
 Apply an opaque RGB hex color without modifying physical material or geometry. Apply after geometry; explicit appearance wins over the material default. Parameters color · str Opaque RGB hex color. Full API Reference
@@ -10955,7 +10955,7 @@ Pinned requirements source">
   <h2>Model</h2>
   
     <figure class="forge-example-preview">
-      <a href="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/d8d2e9b36be72d4f1c2384619e9641643394fbe3/current/step0130/examples/presentation/preview.png"><img src="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/d8d2e9b36be72d4f1c2384619e9641643394fbe3/current/step0130/examples/presentation/preview.png" alt="Native preview of Material and independent appearance" loading="lazy"></a>
+      <a href="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/a5cd715ffa950180436a8bb6a82dce3a20570b4a/current/step0130/examples/presentation/preview.png"><img src="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/a5cd715ffa950180436a8bb6a82dce3a20570b4a/current/step0130/examples/presentation/preview.png" alt="Native preview of Material and independent appearance" loading="lazy"></a>
       <figcaption>Published native model preview</figcaption>
     </figure>
   
@@ -11383,7 +11383,7 @@ Pinned requirements source">
     
   
   <h2>Model source</h2>
-  <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8b8e352201b5e99abaa113c49751a638c26ce8a0/examples/presentation/model.py"><code>examples/presentation/model.py</code></a></p>
+  <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/01f99a81078541a8e6ada2319633df8e18f414a5/examples/presentation/model.py"><code>examples/presentation/model.py</code></a></p>
   <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">cbpf</span> <span class="kn">import</span> <span class="n">Box</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="n">body</span> <span class="o">=</span> <span class="n">Box</span><span class="p">(</span><span class="mi">20</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">&#34;Part&#34;</span><span class="p">)</span><span class="o">.</span><span class="n">with_material</span><span class="p">(</span>
@@ -11476,19 +11476,19 @@ Pinned requirements source">
     }
   ],
   "density_g_cm3": 1.27,
-  "execution_id": "752dbe28-cd3f-491b-a9c9-bec91fd9625f",
+  "execution_id": "14526f24-c64a-41db-8ceb-a75e66d71240",
   "result": "passed"
 }</pre>
     </details>
   
   <h2>Published files</h2>
   
-    <ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d8d2e9b36be72d4f1c2384619e9641643394fbe3/current/step0130/examples/presentation/execution.json">Execution evidence</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d8d2e9b36be72d4f1c2384619e9641643394fbe3/current/step0130/examples/presentation/verification.json">Geometry verification</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d8d2e9b36be72d4f1c2384619e9641643394fbe3/current/step0130/examples/presentation/ir.json">IR</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d8d2e9b36be72d4f1c2384619e9641643394fbe3/current/step0130/examples/presentation/model.sc">Native model</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d8d2e9b36be72d4f1c2384619e9641643394fbe3/current/step0130/examples/presentation/session.json">Native session trace</a></li></ul>
+    <ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a5cd715ffa950180436a8bb6a82dce3a20570b4a/current/step0130/examples/presentation/execution.json">Execution evidence</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a5cd715ffa950180436a8bb6a82dce3a20570b4a/current/step0130/examples/presentation/verification.json">Geometry verification</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a5cd715ffa950180436a8bb6a82dce3a20570b4a/current/step0130/examples/presentation/ir.json">IR</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a5cd715ffa950180436a8bb6a82dce3a20570b4a/current/step0130/examples/presentation/model.sc">Native model</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a5cd715ffa950180436a8bb6a82dce3a20570b4a/current/step0130/examples/presentation/session.json">Native session trace</a></li></ul>
   
   <h2>Qualification context</h2>
   <p>step0130 · passed (adopted)</p>
-  <p>Source revision: <code>8b8e352201b5e99abaa113c49751a638c26ce8a0</code></p>
-  <p>Original execution: <code>1083e2afdb8ae90545c0bc92bbd99ac601a3b525</code> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d8d2e9b36be72d4f1c2384619e9641643394fbe3/current/step0130/adoption.json">Adoption evidence</a>.</p>
+  <p>Source revision: <code>01f99a81078541a8e6ada2319633df8e18f414a5</code></p>
+  <p>Original execution: <code>df678f89533d93f2a4525a28ea6be1b179d05aca</code> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a5cd715ffa950180436a8bb6a82dce3a20570b4a/current/step0130/adoption.json">Adoption evidence</a>.</p>
   
 </section>
 </div>
@@ -12044,15 +12044,15 @@ Apply after geometry. Explicit body appearance overrides the material color.
             
             <p>Direct verification targets: SPEC-PRES-BODY, BKS-SC-PRES-ORDER</p>
             
-              <p>Parent requirements (refines): <a href="#example-req-002" data-forge-record-link>REQ-002</a> <a href="#example-req-010" data-forge-record-link>REQ-010</a> . These are traceability links, not claims of complete requirement satisfaction. <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8b8e352201b5e99abaa113c49751a638c26ce8a0/docs/dhf/requirements/README.md">Read the pinned requirement definitions</a>.</p>
+              <p>Parent requirements (refines): <a href="#example-req-002" data-forge-record-link>REQ-002</a> <a href="#example-req-010" data-forge-record-link>REQ-010</a> . These are traceability links, not claims of complete requirement satisfaction. <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/01f99a81078541a8e6ada2319633df8e18f414a5/docs/dhf/requirements/README.md">Read the pinned requirement definitions</a>.</p>
             
             <h3>Observed cases for this example</h3>
             
               
-                <p><code>TEST-PRES-BODY-EXAMPLE</code> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8b8e352201b5e99abaa113c49751a638c26ce8a0/tests/native_legacy/test_presentation_native.py#L110">Test source</a></p>
-                <code>tests/native_legacy/test_presentation_native.py::test_public_presentation_documented_example</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d8d2e9b36be72d4f1c2384619e9641643394fbe3/current/step0130/native-workers/worker-3/tests/backend.xml">Report</a>
+                <p><code>TEST-PRES-BODY-EXAMPLE</code> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/01f99a81078541a8e6ada2319633df8e18f414a5/tests/native_legacy/test_presentation_native.py#L110">Test source</a></p>
+                <code>tests/native_legacy/test_presentation_native.py::test_public_presentation_documented_example</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a5cd715ffa950180436a8bb6a82dce3a20570b4a/current/step0130/native-workers/worker-3/tests/backend.xml">Report</a>
 
- · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d8d2e9b36be72d4f1c2384619e9641643394fbe3/current/step0130/examples/presentation/session.json">Wire trace</a>
+ · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a5cd715ffa950180436a8bb6a82dce3a20570b4a/current/step0130/examples/presentation/session.json">Wire trace</a>
 
 
               
@@ -12569,7 +12569,7 @@ Apply after geometry. Explicit body appearance overrides the material color.
           <h3>Acceptance criterion</h3>
           <p>Assert typed representation of centered box dimensions; no engine/backend imports.</p>
         
-        <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8b8e352201b5e99abaa113c49751a638c26ce8a0/docs/dhf/requirements/README.md">Pinned requirements source</a></p>
+        <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/01f99a81078541a8e6ada2319633df8e18f414a5/docs/dhf/requirements/README.md">Pinned requirements source</a></p>
       </details>
     
       
@@ -12581,7 +12581,7 @@ Apply after geometry. Explicit body appearance overrides the material color.
           <h3>Acceptance criterion</h3>
           <p>Verify relative translation intent and actual geometry; Box defaults to centered XYZ.</p>
         
-        <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8b8e352201b5e99abaa113c49751a638c26ce8a0/docs/dhf/requirements/README.md">Pinned requirements source</a></p>
+        <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/01f99a81078541a8e6ada2319633df8e18f414a5/docs/dhf/requirements/README.md">Pinned requirements source</a></p>
       </details>
     
   
@@ -12708,7 +12708,7 @@ Apply after geometry. Explicit body appearance overrides the material color.
     </div>
   </dialog>
     <script defer src="/lib.py.cad.cbpf/dev/js/main.min.6f37622a40baf1aea45e427d480317d57c6dffc9eba99e6fe42c4fb361e8c894.js" integrity="sha256-bzdiKkC68a6kXkJ9SAMX1Xxt/8nrqZ5v5CxPs2HoyJQ="></script>
-<script defer src="/lib.py.cad.cbpf/dev/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/dev/en.search.min.1f7b5771a62da4553713637e4b799244658d087fcbc38b5373d10d9ecb568d6c.js" integrity="sha256-H3tXcaYtpFU3E2N&#43;S3mSRGWNCH/Lw4tTc9ENnstWjWw="></script>
+<script defer src="/lib.py.cad.cbpf/dev/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/dev/en.search.min.ee86f31ee67aab41ad5cd4edef11a76d94621568f6948aa59e05aebf0018822b.js" integrity="sha256-7obzHuZ6q0GtXNTt7xGnbZRiFWj2lIqlngWuvwAYgis="></script>
     <script defer src="/lib.py.cad.cbpf/dev/en.search-dialog.min.fda123910557b5b3a328696105af51f85abc3cfc6784387c49b11b5b857b256f.js" integrity="sha256-/aEjkQVXtbOjKGlhBa9R&#43;Fq8PPxnhDh8SbEbW4V7JW8="></script>
   </body>
 </html>

@@ -16,9 +16,9 @@ Model source examples/profile_points_outside/model.py
 from cbpf import Circle2D, Rectangle2D, Sketch hole_mm = 8 with Sketch(&#34;Plate&#34;) as sketch: Rectangle2D(60, 40) Circle2D(d=hole_mm) model = sketch.extrude(10, profiles=[(-20, 0)]) Model parameters Declared parameters from the expected model IR; not measured backend values.
 Name Declared expression Unit hole_mm 8 mm Expected model setup (IR) { &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;direction&#34;: null, &#34;distance&#34;: 10, &#34;profiles&#34;: { &#34;points&#34;: [ [ -20, 0 ] ], &#34;type&#34;: &#34;points&#34; }, &#34;source&#34;: { &#34;entities&#34;: [ { &#34;length&#34;: 60, &#34;position&#34;: [ 0, 0 ], &#34;type&#34;: &#34;rectangle2d&#34;, &#34;width&#34;: 40 }, { &#34;diameter&#34;: { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 8 }, &#34;name&#34;: &#34;hole_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; }, &#34;position&#34;: [ 0, 0 ], &#34;type&#34;: &#34;circle2d&#34; } ], &#34;name&#34;: &#34;Plate&#34;, &#34;plane&#34;: &#34;XY&#34;, &#34;type&#34;: &#34;sketch&#34; }, &#34;type&#34;: &#34;extrude&#34; }, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;parameters&#34;: [ { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 8 }, &#34;name&#34;: &#34;hole_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 Body Closed Volume (mm³) Bounds (mm) Body1 true 23497.34517542563 Min: [-30,-20,0]
-Max: [30,20,10] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 30, 20, 10 ], &#34;minimum&#34;: [ -30, -20, 0 ], &#34;name&#34;: &#34;Body1&#34;, &#34;volume_mm3&#34;: 23497.34517542563 } ], &#34;edited&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 30, 20, 10 ], &#34;minimum&#34;: [ -30, -20, -7.34788079488412e-16 ], &#34;name&#34;: &#34;Body1&#34;, &#34;volume_mm3&#34;: 22869.026644707676 } ], &#34;execution_id&#34;: &#34;29279161-3e65-4ac9-a7f4-8502b09b46c3&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Saved-edit trace Qualification context step0130 · passed (adopted)
-Source revision: 8b8e352201b5e99abaa113c49751a638c26ce8a0
-Original execution: 1083e2afdb8ae90545c0bc92bbd99ac601a3b525 · Adoption evidence." /><link rel="canonical" href="https://brainboxemb.github.io/lib.py.cad.cbpf/dev/examples/profile-points-outside/" itemprop="url" />
+Max: [30,20,10] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 30, 20, 10 ], &#34;minimum&#34;: [ -30, -20, 0 ], &#34;name&#34;: &#34;Body1&#34;, &#34;volume_mm3&#34;: 23497.34517542563 } ], &#34;edited&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 30, 20, 10 ], &#34;minimum&#34;: [ -30, -20, -7.34788079488412e-16 ], &#34;name&#34;: &#34;Body1&#34;, &#34;volume_mm3&#34;: 22869.026644707676 } ], &#34;execution_id&#34;: &#34;6dd44fc8-17b1-4130-ba56-84a7477aebd9&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Saved-edit trace Qualification context step0130 · passed (adopted)
+Source revision: 01f99a81078541a8e6ada2319633df8e18f414a5
+Original execution: df678f89533d93f2a4525a28ea6be1b179d05aca · Adoption evidence." /><link rel="canonical" href="https://brainboxemb.github.io/lib.py.cad.cbpf/dev/examples/profile-points-outside/" itemprop="url" />
 
 <meta property="og:title" content="Plate with a hole">
 <meta
@@ -631,7 +631,7 @@ model = sketch.extrude(10, profiles=[(-20, 0)])
       &#34;volume_mm3&#34;: 22869.026644707676
     }
   ],
-  &#34;execution_id&#34;: &#34;29279161-3e65-4ac9-a7f4-8502b09b46c3&#34;,
+  &#34;execution_id&#34;: &#34;6dd44fc8-17b1-4130-ba56-84a7477aebd9&#34;,
   &#34;result&#34;: &#34;passed&#34;
 }
     
@@ -642,8 +642,8 @@ model = sketch.extrude(10, profiles=[(-20, 0)])
   
   Qualification context
   step0130 · passed (adopted)
-  Source revision: 8b8e352201b5e99abaa113c49751a638c26ce8a0
-  Original execution: 1083e2afdb8ae90545c0bc92bbd99ac601a3b525 · Adoption evidence.
+  Source revision: 01f99a81078541a8e6ada2319633df8e18f414a5
+  Original execution: df678f89533d93f2a4525a28ea6be1b179d05aca · Adoption evidence.
   
 
     
@@ -666,9 +666,9 @@ Model source examples/profile_points_outside/model.py
 from cbpf import Circle2D, Rectangle2D, Sketch hole_mm = 8 with Sketch(&#34;Plate&#34;) as sketch: Rectangle2D(60, 40) Circle2D(d=hole_mm) model = sketch.extrude(10, profiles=[(-20, 0)]) Model parameters Declared parameters from the expected model IR; not measured backend values.
 Name Declared expression Unit hole_mm 8 mm Expected model setup (IR) { &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;direction&#34;: null, &#34;distance&#34;: 10, &#34;profiles&#34;: { &#34;points&#34;: [ [ -20, 0 ] ], &#34;type&#34;: &#34;points&#34; }, &#34;source&#34;: { &#34;entities&#34;: [ { &#34;length&#34;: 60, &#34;position&#34;: [ 0, 0 ], &#34;type&#34;: &#34;rectangle2d&#34;, &#34;width&#34;: 40 }, { &#34;diameter&#34;: { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 8 }, &#34;name&#34;: &#34;hole_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; }, &#34;position&#34;: [ 0, 0 ], &#34;type&#34;: &#34;circle2d&#34; } ], &#34;name&#34;: &#34;Plate&#34;, &#34;plane&#34;: &#34;XY&#34;, &#34;type&#34;: &#34;sketch&#34; }, &#34;type&#34;: &#34;extrude&#34; }, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;parameters&#34;: [ { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 8 }, &#34;name&#34;: &#34;hole_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 Body Closed Volume (mm³) Bounds (mm) Body1 true 23497.34517542563 Min: [-30,-20,0]
-Max: [30,20,10] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 30, 20, 10 ], &#34;minimum&#34;: [ -30, -20, 0 ], &#34;name&#34;: &#34;Body1&#34;, &#34;volume_mm3&#34;: 23497.34517542563 } ], &#34;edited&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 30, 20, 10 ], &#34;minimum&#34;: [ -30, -20, -7.34788079488412e-16 ], &#34;name&#34;: &#34;Body1&#34;, &#34;volume_mm3&#34;: 22869.026644707676 } ], &#34;execution_id&#34;: &#34;29279161-3e65-4ac9-a7f4-8502b09b46c3&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Saved-edit trace Qualification context step0130 · passed (adopted)
-Source revision: 8b8e352201b5e99abaa113c49751a638c26ce8a0
-Original execution: 1083e2afdb8ae90545c0bc92bbd99ac601a3b525 · Adoption evidence.">
+Max: [30,20,10] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 30, 20, 10 ], &#34;minimum&#34;: [ -30, -20, 0 ], &#34;name&#34;: &#34;Body1&#34;, &#34;volume_mm3&#34;: 23497.34517542563 } ], &#34;edited&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 30, 20, 10 ], &#34;minimum&#34;: [ -30, -20, -7.34788079488412e-16 ], &#34;name&#34;: &#34;Body1&#34;, &#34;volume_mm3&#34;: 22869.026644707676 } ], &#34;execution_id&#34;: &#34;6dd44fc8-17b1-4130-ba56-84a7477aebd9&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Saved-edit trace Qualification context step0130 · passed (adopted)
+Source revision: 01f99a81078541a8e6ada2319633df8e18f414a5
+Original execution: df678f89533d93f2a4525a28ea6be1b179d05aca · Adoption evidence.">
 	<meta itemprop="wordCount" content="998">
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="Plate with a hole">
@@ -679,9 +679,9 @@ Model source examples/profile_points_outside/model.py
 from cbpf import Circle2D, Rectangle2D, Sketch hole_mm = 8 with Sketch(&#34;Plate&#34;) as sketch: Rectangle2D(60, 40) Circle2D(d=hole_mm) model = sketch.extrude(10, profiles=[(-20, 0)]) Model parameters Declared parameters from the expected model IR; not measured backend values.
 Name Declared expression Unit hole_mm 8 mm Expected model setup (IR) { &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;direction&#34;: null, &#34;distance&#34;: 10, &#34;profiles&#34;: { &#34;points&#34;: [ [ -20, 0 ] ], &#34;type&#34;: &#34;points&#34; }, &#34;source&#34;: { &#34;entities&#34;: [ { &#34;length&#34;: 60, &#34;position&#34;: [ 0, 0 ], &#34;type&#34;: &#34;rectangle2d&#34;, &#34;width&#34;: 40 }, { &#34;diameter&#34;: { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 8 }, &#34;name&#34;: &#34;hole_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; }, &#34;position&#34;: [ 0, 0 ], &#34;type&#34;: &#34;circle2d&#34; } ], &#34;name&#34;: &#34;Plate&#34;, &#34;plane&#34;: &#34;XY&#34;, &#34;type&#34;: &#34;sketch&#34; }, &#34;type&#34;: &#34;extrude&#34; }, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;parameters&#34;: [ { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 8 }, &#34;name&#34;: &#34;hole_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 Body Closed Volume (mm³) Bounds (mm) Body1 true 23497.34517542563 Min: [-30,-20,0]
-Max: [30,20,10] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 30, 20, 10 ], &#34;minimum&#34;: [ -30, -20, 0 ], &#34;name&#34;: &#34;Body1&#34;, &#34;volume_mm3&#34;: 23497.34517542563 } ], &#34;edited&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 30, 20, 10 ], &#34;minimum&#34;: [ -30, -20, -7.34788079488412e-16 ], &#34;name&#34;: &#34;Body1&#34;, &#34;volume_mm3&#34;: 22869.026644707676 } ], &#34;execution_id&#34;: &#34;29279161-3e65-4ac9-a7f4-8502b09b46c3&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Saved-edit trace Qualification context step0130 · passed (adopted)
-Source revision: 8b8e352201b5e99abaa113c49751a638c26ce8a0
-Original execution: 1083e2afdb8ae90545c0bc92bbd99ac601a3b525 · Adoption evidence.">
+Max: [30,20,10] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 30, 20, 10 ], &#34;minimum&#34;: [ -30, -20, 0 ], &#34;name&#34;: &#34;Body1&#34;, &#34;volume_mm3&#34;: 23497.34517542563 } ], &#34;edited&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 30, 20, 10 ], &#34;minimum&#34;: [ -30, -20, -7.34788079488412e-16 ], &#34;name&#34;: &#34;Body1&#34;, &#34;volume_mm3&#34;: 22869.026644707676 } ], &#34;execution_id&#34;: &#34;6dd44fc8-17b1-4130-ba56-84a7477aebd9&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Saved-edit trace Qualification context step0130 · passed (adopted)
+Source revision: 01f99a81078541a8e6ada2319633df8e18f414a5
+Original execution: df678f89533d93f2a4525a28ea6be1b179d05aca · Adoption evidence.">
 
     <link rel="preload" href="/lib.py.cad.cbpf/dev/css/compiled/main.min.9b182cf15584dbbc771ab692f0f4a71485e34e8d1f9ccd15700d45796c1d8dec.css" as="style" integrity="sha256-mxgs8VWE27x3GraS8PSnFIXjTo0fnM0VcA1FeWwdjew=" />
     <link href="/lib.py.cad.cbpf/dev/css/compiled/main.min.9b182cf15584dbbc771ab692f0f4a71485e34e8d1f9ccd15700d45796c1d8dec.css" rel="stylesheet" integrity="sha256-mxgs8VWE27x3GraS8PSnFIXjTo0fnM0VcA1FeWwdjew=" />
@@ -1210,7 +1210,7 @@ Original execution: 1083e2afdb8ae90545c0bc92bbd99ac601a3b525 · Adoption evidenc
   <h2>Model</h2>
   
     <figure class="forge-example-preview">
-      <a href="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/d8d2e9b36be72d4f1c2384619e9641643394fbe3/current/step0130/examples/profile_points_outside/preview.png"><img src="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/d8d2e9b36be72d4f1c2384619e9641643394fbe3/current/step0130/examples/profile_points_outside/preview.png" alt="Native preview of Plate with a hole" loading="lazy"></a>
+      <a href="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/a5cd715ffa950180436a8bb6a82dce3a20570b4a/current/step0130/examples/profile_points_outside/preview.png"><img src="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/a5cd715ffa950180436a8bb6a82dce3a20570b4a/current/step0130/examples/profile_points_outside/preview.png" alt="Native preview of Plate with a hole" loading="lazy"></a>
       <figcaption>Published native model preview</figcaption>
     </figure>
   
@@ -1645,7 +1645,7 @@ Original execution: 1083e2afdb8ae90545c0bc92bbd99ac601a3b525 · Adoption evidenc
     
   
   <h2>Model source</h2>
-  <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8b8e352201b5e99abaa113c49751a638c26ce8a0/examples/profile_points_outside/model.py"><code>examples/profile_points_outside/model.py</code></a></p>
+  <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/01f99a81078541a8e6ada2319633df8e18f414a5/examples/profile_points_outside/model.py"><code>examples/profile_points_outside/model.py</code></a></p>
   <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">cbpf</span> <span class="kn">import</span> <span class="n">Circle2D</span><span class="p">,</span> <span class="n">Rectangle2D</span><span class="p">,</span> <span class="n">Sketch</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="n">hole_mm</span> <span class="o">=</span> <span class="mi">8</span>
@@ -1807,19 +1807,19 @@ Original execution: 1083e2afdb8ae90545c0bc92bbd99ac601a3b525 · Adoption evidenc
       "volume_mm3": 22869.026644707676
     }
   ],
-  "execution_id": "29279161-3e65-4ac9-a7f4-8502b09b46c3",
+  "execution_id": "6dd44fc8-17b1-4130-ba56-84a7477aebd9",
   "result": "passed"
 }</pre>
     </details>
   
   <h2>Published files</h2>
   
-    <ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d8d2e9b36be72d4f1c2384619e9641643394fbe3/current/step0130/examples/profile_points_outside/execution.json">Execution evidence</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d8d2e9b36be72d4f1c2384619e9641643394fbe3/current/step0130/examples/profile_points_outside/verification.json">Geometry verification</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d8d2e9b36be72d4f1c2384619e9641643394fbe3/current/step0130/examples/profile_points_outside/ir.json">IR</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d8d2e9b36be72d4f1c2384619e9641643394fbe3/current/step0130/examples/profile_points_outside/model.sc">Native model</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d8d2e9b36be72d4f1c2384619e9641643394fbe3/current/step0130/examples/profile_points_outside/session.json">Native session trace</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d8d2e9b36be72d4f1c2384619e9641643394fbe3/current/step0130/examples/profile_points_outside/reopen-session.json">Saved-edit trace</a></li></ul>
+    <ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a5cd715ffa950180436a8bb6a82dce3a20570b4a/current/step0130/examples/profile_points_outside/execution.json">Execution evidence</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a5cd715ffa950180436a8bb6a82dce3a20570b4a/current/step0130/examples/profile_points_outside/verification.json">Geometry verification</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a5cd715ffa950180436a8bb6a82dce3a20570b4a/current/step0130/examples/profile_points_outside/ir.json">IR</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a5cd715ffa950180436a8bb6a82dce3a20570b4a/current/step0130/examples/profile_points_outside/model.sc">Native model</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a5cd715ffa950180436a8bb6a82dce3a20570b4a/current/step0130/examples/profile_points_outside/session.json">Native session trace</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a5cd715ffa950180436a8bb6a82dce3a20570b4a/current/step0130/examples/profile_points_outside/reopen-session.json">Saved-edit trace</a></li></ul>
   
   <h2>Qualification context</h2>
   <p>step0130 · passed (adopted)</p>
-  <p>Source revision: <code>8b8e352201b5e99abaa113c49751a638c26ce8a0</code></p>
-  <p>Original execution: <code>1083e2afdb8ae90545c0bc92bbd99ac601a3b525</code> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d8d2e9b36be72d4f1c2384619e9641643394fbe3/current/step0130/adoption.json">Adoption evidence</a>.</p>
+  <p>Source revision: <code>01f99a81078541a8e6ada2319633df8e18f414a5</code></p>
+  <p>Original execution: <code>df678f89533d93f2a4525a28ea6be1b179d05aca</code> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a5cd715ffa950180436a8bb6a82dce3a20570b4a/current/step0130/adoption.json">Adoption evidence</a>.</p>
   
 </section>
 
@@ -2387,10 +2387,10 @@ region selection and patterned taper. Zero preserves straight extrusion.
             <h3>Observed cases for this example</h3>
             
               
-                <p><code>TEST-PROFSEL-NATIVE-NESTED-POINTS</code> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8b8e352201b5e99abaa113c49751a638c26ce8a0/tests/native_legacy/test_profile_selection_native.py#L81">Test source</a></p>
-                <code>tests/native_legacy/test_profile_selection_native.py::test_exact_nested_points[outside]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d8d2e9b36be72d4f1c2384619e9641643394fbe3/current/step0130/native-workers/worker-1/tests/backend.xml">Report</a>
+                <p><code>TEST-PROFSEL-NATIVE-NESTED-POINTS</code> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/01f99a81078541a8e6ada2319633df8e18f414a5/tests/native_legacy/test_profile_selection_native.py#L81">Test source</a></p>
+                <code>tests/native_legacy/test_profile_selection_native.py::test_exact_nested_points[outside]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a5cd715ffa950180436a8bb6a82dce3a20570b4a/current/step0130/native-workers/worker-1/tests/backend.xml">Report</a>
 
- · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d8d2e9b36be72d4f1c2384619e9641643394fbe3/current/step0130/examples/profile_points_outside/reopen-session.json">Wire trace</a> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d8d2e9b36be72d4f1c2384619e9641643394fbe3/current/step0130/examples/profile_points_outside/session.json">Wire trace</a>
+ · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a5cd715ffa950180436a8bb6a82dce3a20570b4a/current/step0130/examples/profile_points_outside/reopen-session.json">Wire trace</a> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a5cd715ffa950180436a8bb6a82dce3a20570b4a/current/step0130/examples/profile_points_outside/session.json">Wire trace</a>
 
 
               
@@ -3007,7 +3007,7 @@ region selection and patterned taper. Zero preserves straight extrusion.
     </div>
   </dialog>
     <script defer src="/lib.py.cad.cbpf/dev/js/main.min.6f37622a40baf1aea45e427d480317d57c6dffc9eba99e6fe42c4fb361e8c894.js" integrity="sha256-bzdiKkC68a6kXkJ9SAMX1Xxt/8nrqZ5v5CxPs2HoyJQ="></script>
-<script defer src="/lib.py.cad.cbpf/dev/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/dev/en.search.min.1f7b5771a62da4553713637e4b799244658d087fcbc38b5373d10d9ecb568d6c.js" integrity="sha256-H3tXcaYtpFU3E2N&#43;S3mSRGWNCH/Lw4tTc9ENnstWjWw="></script>
+<script defer src="/lib.py.cad.cbpf/dev/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/dev/en.search.min.ee86f31ee67aab41ad5cd4edef11a76d94621568f6948aa59e05aebf0018822b.js" integrity="sha256-7obzHuZ6q0GtXNTt7xGnbZRiFWj2lIqlngWuvwAYgis="></script>
     <script defer src="/lib.py.cad.cbpf/dev/en.search-dialog.min.fda123910557b5b3a328696105af51f85abc3cfc6784387c49b11b5b857b256f.js" integrity="sha256-/aEjkQVXtbOjKGlhBa9R&#43;Fq8PPxnhDh8SbEbW4V7JW8="></script>
   </body>
 </html>
