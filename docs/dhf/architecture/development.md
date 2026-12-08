@@ -74,8 +74,8 @@ acceptance, as specified by Change 0319.
 | Draft opened or updated | Ordinary Markdown-only changes skip software qualification. Software changes receive light `static`, `unit`, `docs` feedback by default, without native CAD. Affected infrastructure modules and reverse dependencies are checked independently. |
 | Draft with explicit request | A valid temporary-branch `build.yml` selects additional or targeted checks; an explicit all-layer request deliberately runs every primary model. Permanent MAIN/DEV source lanes ignore old issue requests and use light feedback. |
 | Ready for review | Classify the complete proposed change, not only the latest commit. Markdown-only changes need the successful classification job; software changes require the complete active qualification configured in `ci.yml`. |
-| Merge | Use the owner-authorized repository policy. The required `qualify-read-only` job must succeed for the current PR head/base and tested merge tree. An ordinary draft pass is exploratory, not acceptance. |
-| Permanent MAIN/DEV integration | Software changes currently execute qualification again and publish exact-source evidence. Ordinary integration publishes under `current/`; only an intentional milestone transition can request historical acceptance. Markdown-only integration skips software qualification. |
+| Merge | Use the owner-authorized repository policy. The required `qualify-read-only` job must succeed for the current PR head/base and tested merge tree. Wait for the current Ready acceptance result; an ordinary draft pass is exploratory, not acceptance. |
+| Permanent MAIN/DEV integration | The trusted merge command dispatches qualification for software changes (permanent pushes also qualify). The same active scope is executed again and exact-source evidence is published. Ordinary integration publishes under `current/`; only an intentional milestone transition can request historical acceptance. Markdown-only integration skips software qualification. |
 
 ```text
 Draft --> light feedback / explicit request

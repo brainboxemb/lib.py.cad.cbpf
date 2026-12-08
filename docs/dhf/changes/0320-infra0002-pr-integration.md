@@ -84,3 +84,29 @@ source/tree, prior run, artifact provenance, inventory, environment and
 runtime. Current post-merge execution is intentionally retained: #623
 records source-bound metadata/receipt concerns and the S125 differing
 runner-kernel negative control. No permanent adoption shortcut is added.
+
+## Align the existing qualification entry points
+
+The repaired light draft run 48073895076 passed (31.8 s source runner,
+no native execution); independent build job 147503840467: 226 passed,
+2 skipped. The eight new cases now pass without changing earlier tests.
+S126 archive tag verified at e600639998b8e515a7698d6ef6d576e418d7e987.
+
+The current CI dispatch passes the string "qualification" through to the
+runner without an active-only flag, whereas ready PRs and permanent pushes
+pass "active-step". With the one current root this does not add model
+executions, but it produces a different scope identity (also recorded by
+#623 for S125). Normalize the two existing CI qualification entry points
+to the same active-only selection; keep manual focused requests, draft
+feedback, independent module dispatch and explicit historical maintenance
+unchanged. No new workflow or option. Verify real ready and permanent
+qualification summaries on the exact revision.
+
+Merge policy review: MAIN owns the trusted /merge implementation and
+requires the latest exact successful primary job, not advisory checks.
+Operationally wait for the actual ready acceptance result, not an earlier
+light draft check. The connector cannot read branch protection (403), so
+no claim is made about protection-level enforcement of the interval before
+a ready-event workflow becomes visible. No merge-policy or ruleset change
+in I002. Any demonstrated readiness race needs an explicit coordinated
+trusted-policy repair, not an additional speculative CI system.
