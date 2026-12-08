@@ -1,8 +1,8 @@
 # Develop, test and verify Forge
 
 Use this route for an approved change or bug fix. Read
-[fundamentals](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8a43457373ae607b74409e78d332df51fdcd4005/docs/dhf/architecture/fundamentals.md), [architecture orientation](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8a43457373ae607b74409e78d332df51fdcd4005/docs/dhf/architecture/orientation.md) and the
-applicable [development policy](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8a43457373ae607b74409e78d332df51fdcd4005/docs/dhf/architecture/development-policy.md) once per relevant
+[fundamentals](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6d34f389bd88c584d22a1de525b72533b3831adb/docs/dhf/architecture/fundamentals.md), [architecture orientation](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6d34f389bd88c584d22a1de525b72533b3831adb/docs/dhf/architecture/orientation.md) and the
+applicable [development policy](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6d34f389bd88c584d22a1de525b72533b3831adb/docs/dhf/architecture/development-policy.md) once per relevant
 context, not every file for every task. Confirm branch, source SHA,
 current issue, approved delta and test owner before editing.
 
@@ -11,14 +11,14 @@ current issue, approved delta and test owner before editing.
 Prerequisites: a clean active-root checkout, Git, Python 3.12 and a fresh
 activated virtual environment (create it with python -m venv .venv, then
 activate it for your shell). Docker and the pinned runtime in
-[runtime.yml](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8a43457373ae607b74409e78d332df51fdcd4005/runtime.yml) are needed only for native execution.
+[runtime.yml](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6d34f389bd88c584d22a1de525b72533b3831adb/runtime.yml) are needed only for native execution.
 Install the existing product and tooling distributions in one command:
 
 ```sh
 python -m pip install -e . ./modules/common ./modules/verification ./modules/documentation ./modules/build
 ```
 
-This is the existing package closure from [modules](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8a43457373ae607b74409e78d332df51fdcd4005/modules/README.md)
+This is the existing package closure from [modules](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6d34f389bd88c584d22a1de525b72533b3831adb/modules/README.md)
 plus an editable product install for quick feedback. No native CAD is
 started. An install error means setup is not complete.
 
@@ -40,13 +40,13 @@ started. An install error means setup is not complete.
 
 Box rejects non-finite, zero, negative and otherwise unsupported input
 at both public construction and direct neutral BoxIR construction.
-Read the [functional specification](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8a43457373ae607b74409e78d332df51fdcd4005/docs/dhf/specifications/primitives3d/box.yml),
-[verification criteria](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8a43457373ae607b74409e78d332df51fdcd4005/docs/dhf/verification/primitives3d/box.yml),
-[public constructor](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8a43457373ae607b74409e78d332df51fdcd4005/src/cbpf/frontend/primitives3d/box.py),
-[BoxIR](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8a43457373ae607b74409e78d332df51fdcd4005/src/cbpf/ir/primitives3d/box.py) and
-[shared dimension validation](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8a43457373ae607b74409e78d332df51fdcd4005/src/cbpf/ir/dimensions.py).
+Read the [functional specification](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6d34f389bd88c584d22a1de525b72533b3831adb/docs/dhf/specifications/primitives3d/box.yml),
+[verification criteria](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6d34f389bd88c584d22a1de525b72533b3831adb/docs/dhf/verification/primitives3d/box.yml),
+[public constructor](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6d34f389bd88c584d22a1de525b72533b3831adb/src/cbpf/frontend/primitives3d/box.py),
+[BoxIR](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6d34f389bd88c584d22a1de525b72533b3831adb/src/cbpf/ir/primitives3d/box.py) and
+[shared dimension validation](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6d34f389bd88c584d22a1de525b72533b3831adb/src/cbpf/ir/dimensions.py).
 The validator is shared, so the Box test is not a complete impact proof.
-The [existing unit test](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8a43457373ae607b74409e78d332df51fdcd4005/tests/unit/test_box.py) checks all
+The [existing unit test](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6d34f389bd88c584d22a1de525b72533b3831adb/tests/unit/test_box.py) checks all
 three axes at both boundaries. Native geometry is a different obligation.
 
 ### Targeted feedback
@@ -98,7 +98,7 @@ Ready --> classify complete PR --> exact acceptance
 The required check is owned by `ci.yml / qualify-read-only`. Independent
 module, Pages and Extended results retain their own purposes; Pages and
 Extended are not merge prerequisites. Independent module results must
-still be reviewed for the affected scope. See the [merge policy](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8a43457373ae607b74409e78d332df51fdcd4005/docs/dhf/architecture/development-policy.md#merge-policy--maintainer-directed-2026-12-05)
+still be reviewed for the affected scope. See the [merge policy](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6d34f389bd88c584d22a1de525b72533b3831adb/docs/dhf/architecture/development-policy.md#merge-policy--maintainer-directed-2026-12-05)
 for authorization, freshness and required checks.
 
 **Evidence reuse.** On an unchanged draft-to-ready transition, existing
@@ -131,6 +131,30 @@ to support this contract. A DEV-only implementation must not be reported
 as live adoption. Original summary and all original step files are retained
 in the qualification artifact; durable current publication preserves the
 original step files plus the explicit adoption receipt.
+
+### Qualification order
+
+On the active root, the layer list in ci.yml is both the default
+selection and the priority of independent checks. A valid branch-owned
+build.yml or explicit focused request can select and prioritize a
+different subset. Ready and permanent qualification use ci.yml. For example:
+
+```yaml
+steps:
+  step0128: [static, unit, docs, integration, backend]
+```
+
+The runner places required setup before its consumers. When static
+leads, lint and format run before installation. Source documentation
+generation and API contract tests run at the docs priority, before native
+runtime preparation. Observed documentation generation and validation
+remain after the selected evidence producers. Backend must follow all
+other selected layers; a backend-only exploratory request is valid.
+Independent checks may overlap, so priority is not a completion-order
+guarantee. A full automatic draft can serve Ready only when its ordered
+selection matches the complete configured acceptance plan. The recorded
+check_plan and job summary show the resolved check order and prerequisites.
+Historic snapshot execution is unchanged.
 
 ### Cheap layer checks
 
@@ -185,7 +209,7 @@ relevant existing tests and any new independent regression pass, required
 documentation agrees, applicable cheap and full gates pass, and the
 evidence identifies the source, runtime and execution scope. Report
 unknown impacts and unexecuted checks. Do not merge until the applicable
-[development policy](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8a43457373ae607b74409e78d332df51fdcd4005/docs/dhf/architecture/development-policy.md) permits it.
+[development policy](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6d34f389bd88c584d22a1de525b72533b3831adb/docs/dhf/architecture/development-policy.md) permits it.
 
 ## Experiment and inspect a model without CAD
 
@@ -278,7 +302,7 @@ the operational pilot. The others are not yet independently demonstrated.
 | Add feature | Modeling guide, architecture, approved change and public contract | Design approval, independent test and qualification |
 | Internal refactor | Architecture owner, current callers and affected tests | Preserve public behavior; no new contract IDs by default |
 | Experiment / probe | Trusted model and model-probe command above | Inspect intent, commands and measurement; not acceptance |
-| Add or modify test | [Test architecture](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8a43457373ae607b74409e78d332df51fdcd4005/docs/dhf/architecture/testing.md) and existing test source | Independent expectation, correct owner, targeted proof |
+| Add or modify test | [Test architecture](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6d34f389bd88c584d22a1de525b72533b3831adb/docs/dhf/architecture/testing.md) and existing test source | Independent expectation, correct owner, targeted proof |
 | Debug native failure | Exact test node, matching report and available trace | Use the exact native reproduction route above; inspect report and trace |
 | Verify or review | Approved delta, exact diff and evidence | Apply completion rules above; distinguish historical evidence |
 
