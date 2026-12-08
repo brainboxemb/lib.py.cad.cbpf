@@ -381,6 +381,11 @@ def _verify_pattern_row(backend, query, screen, plate, rear, identity, row):
     assert feature["id"] == identity and feature["suppressed"] is suppressed
 
     _verify_pattern_geometry(backend, suppressed)
+    components = query(backend, "component.list", {})["components"]
+    definition = next(node for node in components if node["id"] == plate["component"])
+    assert len(definition["bodies"]) == 1
+    expected_ids = {plate["occurrence"]} if suppressed else {plate["occurrence"], rear}
+    assert {item["id"] for item in definition["occurrences"]} == expected_ids
 
     mass = query(backend, "assembly.mass_properties", {"every_placement": True})
     placements = {
