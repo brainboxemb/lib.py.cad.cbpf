@@ -805,6 +805,9 @@ def permanent_candidate(adoption_candidate, tmp_path, monkeypatch):
     )
     monkeypatch.setattr(runner, "capture", lambda *a: args["current_environment"])
     monkeypatch.setattr(
+        runner, "runner_identity", lambda: args["current_environment"]["runner"]
+    )
+    monkeypatch.setattr(
         runner, "prepare", lambda step, output: _write(output, "runtime.json", RUNTIME)
     )
     executions = []
@@ -880,4 +883,4 @@ def test_permanent_reuse_falls_back_to_real_qualification(
     assert runner.run(root, selection, args["binding"]["accepted_sha"], "dev")
     assert fresh == ["step0089"]
     assert not (root / "build/step0089/adoption.json").exists()
-    assert executions == (["install"] if defect in {"kernel", "runtime"} else [])
+    assert executions == (["install"] if defect == "runtime" else [])

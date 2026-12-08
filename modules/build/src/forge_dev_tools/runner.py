@@ -620,6 +620,25 @@ def _reuse_permanent(
             or "sha256:" + hashlib.sha256(data).hexdigest() != binding["digest"]
         ):
             raise ValueError("Candidate archive digest differs")
+        # Refuse a different hosted image/kernel before paying for environment
+        # installation. The complete original archive and actual installed
+        # environments are still validated after setup on the positive path.
+        with zipfile.ZipFile(archive) as bundle:
+            members = [
+                item
+                for item in bundle.infolist()
+                if item.filename == f"{name}/qualification-environment.json"
+            ]
+            if len(members) != 1 or not 0 < members[0].file_size <= 1024 * 1024:
+                raise ValueError("Missing or oversized prior environment")
+            prior = json.loads(bundle.read(members[0]))
+        if (
+            prior.get("available") is not True
+            or prior.get("schema") != 1
+            or prior["runner"]["GITHUB_WORKFLOW_SHA"] != binding["source_sha"]
+            or {**prior["runner"], "GITHUB_WORKFLOW_SHA": source} != runner_identity()
+        ):
+            raise ValueError("Previous runner identity is not equivalent")
         with tempfile.TemporaryDirectory(prefix="forge-validate-adoption-") as work:
             workspace = Path(work)
             retained = workspace / "retained"
