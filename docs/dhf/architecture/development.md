@@ -68,7 +68,10 @@ feedback runs source checks without CAD or a second tooling installation;
 affected infrastructure owners are tested independently. This is not
 installed-package or full primary evidence. Use a branch-local request
 only to select additional layers or targeted model collections; an explicit
-all-layer request deliberately runs every primary model. Full batch native
+all-layer request deliberately runs every primary model. Automatic draft
+feedback from a permanent main/dev source lane uses the same complete
+active-step qualification as ready promotion or synchronization; obsolete
+issue-owned build requests are ignored for these lanes only. Full batch native
 runs use the existing parallel workers regardless of failure strategy.
 Independent clean-environment setup, installation and modern tooling checks
 also overlap under either strategy. Fail-fast stops dispatching after an
