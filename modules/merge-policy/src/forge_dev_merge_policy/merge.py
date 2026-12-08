@@ -7,6 +7,7 @@ CAD CI dependency and no execution of code from the proposed PR.
 from __future__ import annotations
 
 import hashlib
+import io
 import json
 import os
 import re
@@ -14,6 +15,7 @@ import subprocess
 import sys
 import tempfile
 import time
+import zipfile
 from datetime import datetime
 from pathlib import Path
 from urllib.parse import urlencode
@@ -284,6 +286,112 @@ def record_adoption_binding(repo, binding, accepted):
         print(f"Captured permanent qualification binding for {accepted}.")
     except (Refused, KeyError, TypeError, ValueError, OSError) as error:
         print(f"Permanent reuse receipt unavailable: {type(error).__name__}: {error}")
+
+
+def read_adoption_binding(repo, artifact, run, jobs, archive):
+    """Authenticate and decode a small artifact from the trusted owner policy.
+
+    The caller obtains all service objects and bytes through authenticated
+    API reads. The policy workflow may still be dispatching permanent CI;
+    the actual merge job itself must already have succeeded.
+    """
+    owner = repo.split("/")[0]
+    repository = run.get("repository") or {}
+    origin = artifact.get("workflow_run") or {}
+    matching = [job for job in jobs if job.get("name") == "merge"]
+    if (
+        run.get("event") != "issue_comment"
+        or run.get("path") != ".github/workflows/merge-policy.yml"
+        or run.get("head_branch") != "main"
+        or run.get("run_attempt") != 1
+        or (run.get("actor") or {}).get("login") != owner
+        or repository.get("full_name") != repo
+        or (run.get("head_repository") or {}).get("full_name") != repo
+        or type(repository.get("id")) is not int
+        or repository["id"] != (run.get("head_repository") or {}).get("id")
+        or len(matching) != 1
+        or matching[0].get("run_id") != run.get("id")
+        or matching[0].get("run_attempt") != 1
+        or matching[0].get("status") != "completed"
+        or matching[0].get("conclusion") != "success"
+        or artifact.get("name") != "permanent-qualification-binding"
+        or artifact.get("expired") is not False
+        or origin.get("id") != run.get("id")
+        or origin.get("repository_id") != repository["id"]
+        or origin.get("head_repository_id") != repository["id"]
+        or origin.get("head_branch") != "main"
+        or origin.get("head_sha") != exact_sha(run.get("head_sha"))
+        or not 0 < len(archive) <= 64 * 1024
+    ):
+        raise Refused("Artifact is not from the successful trusted MAIN merge job.")
+    verify_artifact_digest(artifact, archive)
+    with zipfile.ZipFile(io.BytesIO(archive)) as bundle:
+        members = bundle.infolist()
+        if (
+            len(members) != 1 or members[0].filename != "forge-adoption.json"
+            or members[0].is_dir() or not 0 < members[0].file_size <= 64 * 1024
+        ):
+            raise Refused("Unexpected trusted binding artifact inventory.")
+        record = json.loads(bundle.read(members[0]))
+    if (
+        not isinstance(record, dict)
+        or type(record.get("schema")) is not int or record["schema"] != 1
+        or record.get("repository") != repo
+        or record.get("policy_run_id") != run["id"]
+        or record.get("policy_run_attempt") != 1
+        or record.get("policy_sha") != run["head_sha"]
+    ):
+        raise Refused("Binding metadata differs from its trusted policy run.")
+    return record
+
+
+def verify_adopted_execution(repo, binding, pr, run, jobs, artifacts, tested, accepted):
+    """Recheck the original execution and actual merged commit after cleanup.
+
+    The authenticated trusted binding supplies the live PR/run association
+    captured before merge. GitHub may remove that association from the run
+    after the temporary head is deleted; never infer it from an unrelated PR.
+    """
+    if (
+        binding.get("repository") != repo
+        or pr.get("merged") is not True or pr.get("state") != "closed"
+        or pr.get("number") != binding["pr"]
+        or pr.get("merge_commit_sha") != binding["accepted_sha"]
+        or pr["head"]["sha"] != binding["head_sha"]
+        or pr["head"]["ref"] != binding["head_ref"]
+        or pr["base"]["ref"] != binding["base_ref"] or binding["base_ref"] != "dev"
+        or not binding["head_ref"].startswith("issue/")
+        or run.get("id") != binding["run_id"]
+        or run.get("workflow_id") != binding["workflow_id"]
+        or run.get("event") != "pull_request"
+        or run.get("path") != ".github/workflows/ci.yml"
+        or run.get("status") != "completed" or run.get("conclusion") != "success"
+        or run.get("run_attempt") != binding["run_attempt"] or run["run_attempt"] != 1
+        or run.get("head_sha") != binding["head_sha"]
+        or run.get("head_branch") != binding["head_ref"]
+        or (run.get("repository") or {}).get("full_name") != repo
+        or (run.get("head_repository") or {}).get("full_name") != repo
+        or tested.get("sha") != binding["source_sha"]
+        or accepted.get("sha") != binding["accepted_sha"]
+        or tested["tree"]["sha"] != binding["tree"]
+        or accepted["tree"]["sha"] != binding["tree"]
+        or [parent["sha"] for parent in tested["parents"]]
+        != [binding["base_sha"], binding["head_sha"]]
+        or [parent["sha"] for parent in accepted["parents"]] != [binding["base_sha"]]
+        or any(item.get("name") == "qualification-reuse" for item in artifacts)
+    ):
+        raise Refused("Original Ready execution or accepted commit differs.")
+    require_primary_job(jobs, run)
+    job = next(item for item in jobs if item["name"] == "qualify-read-only")
+    artifact = qualification_artifact(artifacts, run)
+    if (
+        job.get("id") != binding["job_id"]
+        or artifact["id"] != binding["artifact_id"]
+        or artifact["digest"] != binding["digest"]
+        or artifact["size_in_bytes"] != binding["size_in_bytes"]
+    ):
+        raise Refused("Original Ready job or artifact identity differs.")
+    return artifact
 
 
 def merge(repo, number, command):

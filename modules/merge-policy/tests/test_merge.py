@@ -2,11 +2,13 @@
 
 from copy import deepcopy
 import hashlib
+import io
 import json
 import os
 from pathlib import Path
 import tempfile
 import unittest
+import zipfile
 from unittest.mock import patch
 
 from forge_dev_merge_policy import merge as policy
@@ -409,6 +411,69 @@ class AdoptionBindingTests(unittest.TestCase):
             self.assertEqual(record["policy_run_id"], 300)
             self.assertEqual(record["policy_sha"], BASE)
             self.assertEqual(output.read_text(), f"adoption_receipt={path}\n")
+
+
+    def test_authenticate_trusted_binding_and_original_execution(self):
+        pr, runs, jobs, artifacts, tested, ready = self.fixture()
+        original = runs[0]
+        binding = policy.adoption_binding(REPO, *self.fixture())
+        binding.update(accepted_sha=MERGED, policy_run_id=300,
+                       policy_run_attempt=1, policy_sha=BASE)
+        accepted = {"sha": MERGED, "tree": {"sha": TREE},
+                    "parents": [{"sha": BASE}]}
+        pr.update(merged=True, state="closed", merge_commit_sha=MERGED)
+        original["pull_requests"] = []  # normal post-cleanup service behavior
+        self.assertIs(policy.verify_adopted_execution(
+            REPO, binding, pr, original, jobs, artifacts, tested, accepted),
+            artifacts[0])
+        stream = io.BytesIO()
+        with zipfile.ZipFile(stream, "w") as archive:
+            archive.writestr("forge-adoption.json", json.dumps(binding))
+        data = stream.getvalue()
+        trusted = dict(id=300, event="issue_comment",
+                       path=".github/workflows/merge-policy.yml", head_branch="main",
+                       head_sha=BASE, run_attempt=1, actor={"login": "owner"},
+                       repository={"id": 123, "full_name": REPO},
+                       head_repository={"id": 123, "full_name": REPO})
+        trusted_jobs = [dict(job_fixture(), name="merge", run_id=300)]
+        receipt = {
+            "id": 600, "name": "permanent-qualification-binding", "expired": False,
+            "size_in_bytes": len(data), "digest": "sha256:" + hashlib.sha256(data).hexdigest(),
+            "workflow_run": {"id": 300, "repository_id": 123, "head_repository_id": 123,
+                             "head_branch": "main", "head_sha": BASE},
+        }
+        self.assertEqual(policy.read_adoption_binding(
+            REPO, receipt, trusted, trusted_jobs, data), binding)
+        for changes in ({"head_branch": "dev"}, {"event": "pull_request"},
+                        {"path": ".github/workflows/other.yml"}, {"run_attempt": 2},
+                        {"actor": {"login": "other"}}):
+            with self.subTest(changes=changes), self.assertRaises(policy.Refused):
+                policy.read_adoption_binding(
+                    REPO, receipt, dict(trusted, **changes), trusted_jobs, data)
+        with self.assertRaises(policy.Refused):
+            policy.read_adoption_binding(REPO, receipt, trusted, trusted_jobs, data + b"x")
+        with self.assertRaises(policy.Refused):
+            policy.read_adoption_binding(
+                REPO, receipt, trusted, [dict(trusted_jobs[0], conclusion="failure")], data)
+        for defect in ("tree", "parent", "artifact", "job", "run", "pr"):
+            with self.subTest(defect=defect):
+                p, rr, jj, aa, tt, cc = deepcopy(
+                    (pr, original, jobs, artifacts, tested, accepted))
+                if defect == "tree":
+                    cc["tree"]["sha"] = HEAD
+                elif defect == "parent":
+                    cc["parents"][0]["sha"] = HEAD
+                elif defect == "artifact":
+                    aa[0]["id"] = 501
+                elif defect == "job":
+                    jj[0]["id"] = 201
+                elif defect == "run":
+                    rr["run_attempt"] = 2
+                else:
+                    p["merge_commit_sha"] = HEAD
+                with self.assertRaises(policy.Refused):
+                    policy.verify_adopted_execution(
+                        REPO, binding, p, rr, jj, aa, tt, cc)
 
 
 class MergeTests(unittest.TestCase):
