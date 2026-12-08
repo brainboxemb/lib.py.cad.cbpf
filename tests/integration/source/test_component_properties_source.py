@@ -76,6 +76,8 @@ Pin.instance()
     [
         "model = Pin.with_compensation(Compensation(fixed=0.1))()",
         "model = Pin.with_compensation(Compensation(fixed=0.1)).instance()",
+        "PRINTED = Pin.with_compensation(Compensation(fixed=0.1))\n"
+        "model = PRINTED()",
     ],
 )
 @pytest.mark.verifies("VER-COMPENSATION-PROPERTIES", id="TEST-PROFILE-ROOT")
@@ -131,3 +133,54 @@ Parent.with_compensation(Compensation(fixed=0.1))()
     ).to_dict()
     child = model["objects"][0]["objects"][0]
     assert child["objects"][0]["geometry"]["length"] == 10
+
+
+@pytest.mark.verifies("VER-COMPENSATION-PROPERTIES", id="TEST-PROFILE-CONSTRUCTOR")
+def test_constructor_profile_defaults_and_selection():
+    """Given: A typed class profile and a normal explicit constructor.
+    When: Select a different profile for a standalone root.
+    Then: Bind the new profile only after construction and preserve the input.
+    """
+    source = """
+from cbpf import Box, Compensation, ComponentProperties, component, shrink
+@component
+class Pin:
+    properties = ComponentProperties(compensation=Compensation(fixed=0.1))
+    def __init__(self, diameter_mm=10):
+        self.diameter_mm = diameter_mm
+    def build(self):
+        return Box(shrink(self.diameter_mm, self.properties.compensation), 6, 4)
+"""
+    model = compile_model_source(source + "model = Pin()", "default.py")
+    assert model.objects[0].objects[0].geometry.length.evaluate() == pytest.approx(
+        9.8
+    )
+    variant = compile_model_source(
+        source + "model = Pin.with_compensation(Compensation(fixed=0.2))(12)",
+        "variant.py",
+    )
+    assert [p.name for p in variant.parameters] == ["diameter_mm"]
+    assert variant.objects[0].objects[0].geometry.length.evaluate() == pytest.approx(
+        11.6
+    )
+
+
+@pytest.mark.verifies("VER-COMPENSATION-PROPERTIES", id="TEST-PROFILE-SHADOW")
+def test_constructor_cannot_shadow_typed_profile():
+    """Given: A constructor shadowing an explicitly opted-in profile.
+    When: Instantiate the component.
+    Then: Reject the conflicting declaration instead of discarding user data.
+    """
+    source = """
+from cbpf import Box, ComponentProperties, component
+@component
+class Pin:
+    properties = ComponentProperties()
+    def __init__(self):
+        self.properties = "legacy data"
+    def build(self):
+        return Box(10, 6, 4)
+model = Pin()
+"""
+    with pytest.raises(ForgeError, match="shadow"):
+        compile_model_source(source, "shadow.py")

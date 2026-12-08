@@ -127,8 +127,13 @@ def explicit_instance_root_calls(
         "with_compensation",
     )
     variants = set()
-    for node in parameter_candidates(tree):
-        target = node.targets[0] if isinstance(node, ast.Assign) else node.target
+    for node in tree.body:
+        if isinstance(node, ast.Assign) and len(node.targets) == 1:
+            target = node.targets[0]
+        elif isinstance(node, ast.AnnAssign):
+            target = node.target
+        else:
+            continue
         if (
             isinstance(target, ast.Name)
             and isinstance(node.value, ast.Call)
