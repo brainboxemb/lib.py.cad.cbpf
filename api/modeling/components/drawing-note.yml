@@ -2,33 +2,40 @@
   "id": "components.drawing-note",
   "name": "DrawingNote",
   "form": "constructor",
+  "summary": "Place text on a drawing sheet.",
   "parameters": [
     {
       "name": "content",
       "type": "str",
-      "description": "Drawing content."
+      "description": "Text to display on the sheet."
     },
     {
       "name": "at",
       "type": "XY",
-      "description": "Paper coordinate in millimeters."
+      "description": "Note position as paper XY coordinates in mm."
     },
     {
       "name": "cap_mm",
       "type": "float",
-      "description": "Drawing cap mm.",
+      "description": "Height of capital letters on paper in mm, from 0.5 to 100.",
       "default": 3.5
     },
     {
       "name": "align",
       "type": "str",
-      "description": "Drawing align.",
+      "description": "Text alignment relative to at: left, centre or right.",
       "default": "left"
     }
   ],
   "returns": "DrawingNote",
   "description": "Construct an immutable drawing note presentation value.",
   "return_description": "The DrawingNote value.",
+  "usage": [
+    {
+      "description": "Create a note at a paper coordinate, then pass it to Component.with_drawing(notes=...).",
+      "code": "from cbpf import DrawingNote\n\nnote = DrawingNote(\"All dimensions in mm\", (20, 25))\n"
+    }
+  ],
   "examples": [
     {
       "name": "Technical plate drawing",

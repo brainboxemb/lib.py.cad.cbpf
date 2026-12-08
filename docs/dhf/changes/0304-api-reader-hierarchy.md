@@ -124,3 +124,30 @@ DEV advanced independently; refresh the temporary branch with the
 disjoint current DEV changes (no overwrite of the parallel CI work).
 Final current-base qualification remains required. Consumer register
 reconciliation is separate PR #660; no new model step or source pin.
+
+## Deferred canonical reader follow-up (candidate only, 2026-12-08)
+
+Refs #654 and the S124 release compatibility review. The eleven drawing and
+exploded-view operations lack summary/usage fields; drawing parameter prose
+uses labels rather than explanations. The on_center caption describes a
+center datum that the operation explicitly rejects. Prepare a bounded
+canonical prose candidate, not an accepted S124 maintenance delivery.
+
+1. Add summaries and short usage fragments based on existing exact examples,
+   drawing IR validation and native test_adapter_drawing.py picks. State
+   which values are paper vs model coordinates, and that drawing intent is
+   not sheet creation. Contextual exploded-view fragments use the assembly
+   handles from the complete existing example. No new complete examples.
+2. Clarify only parameter descriptions, retaining every name, type, default,
+   kind, return type, binding and example path/fixture. Correct the caption
+   to Centered on the top face. Preserve canonical IDs and evidence flags.
+3. Compare semantic records independent of prose, run the existing cheap
+   contract/source gates and candidate Pages. Existing short usage parser
+   checks syntax; complete executable examples remain the independent
+   model witnesses. Do not equate usage fragments with native verification.
+4. **Do not merge into frozen S124.** The current maintenance policy excludes
+   api/ changes; carry the exact candidate into a later authorized milestone
+   or explicitly reviewed canonical documentation maintenance decision.
+   No step advance, runtime, renderer override, test change, source pin or
+   historical evidence modification. Stable promotion #662 excludes this
+   branch. No full native run merely for draft prose.
