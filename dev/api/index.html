@@ -9,10 +9,9 @@
 <link rel="apple-touch-icon" href="/lib.py.cad.cbpf/dev/apple-touch-icon.png" sizes="180x180" />
 <link fetchpriority="low" href="/lib.py.cad.cbpf/dev/site.webmanifest" rel="manifest" />
 <title>API Reference – CBPF</title>
-  <meta name="description" content="Categories Shape Primitives 2D Shape 2D Primitives 3D Sketch Components Features Sheet Metal Plastic Transformations Body operations Booleans Parameters CADMath Geometry Operations Snapshot: step0124
-Qualified source: be7e40e2573c721c8b01c52f374de479cc5ca1d0
-Qualification: passed (stale)
-Primitives 2D ArcBy ArcTo Circle2D Close Down Ellipse2D Left LineBy LineTo Path2D Polygon2D Rectangle2D RegularPolygon2D Right RoundedRectangle2D SlotArcCenter2D SlotArcThreePoint2D SlotCenterPoint2D SlotCenterToCenter2D SlotOverall2D Start Text2D Up Shape 2D copy mirror Shape 2D / Named Geometry segments vertices Primitives 3D Box Cone CounterboreHole CountersinkHole Cylinder Hole at Composition copy move on at rotate OvalTube RectTube Sphere TaperedBox ThreadedHole Torus Tube Sketch chain finish line_to tangent_arc_to circular_pattern exclude line linear_pattern mirror rectangular_pattern select Sketch Components align align Assembly assembly at at attach attach child child child Component Composition configure copy copy datum datum datum component DrawingDimension faces linear DrawingNote radial DrawingRevision DrawingView feature feature feature Material move move on on rotate rotate set show_assembled show_exploded with_appearance with_drawing with_exploded_view with_material Features chamfer extrude extrude feature fillet Loft revolve circular_pattern linear_pattern path_pattern rectangular_pattern shell Sheet Metal contour_flange flange fold hem path_flange perforate sheet_metal Plastic Boss Lip at on Rest SnapFit Transformations align at attach mirror move move on rotate Body operations configure copy face feature_suppress_when name rename segments set vertices with_appearance with_material Booleans Addition Cut Cut 2D Intersect Intersect 2D Union Union 2D Parameters half midpoint num Parameter CADMath cadmath.abs cadmath.atan cadmath.floor cadmath.max cadmath.min cadmath.round cadmath.sqrt Geometry Anchor AnchorFrame Axis AxisLine Direction Edges Faces Plane Reference Vector " /><link rel="canonical" href="https://brainboxemb.github.io/lib.py.cad.cbpf/dev/api/" itemprop="url" />
+  <meta name="description" content="Choose what you want to do. Method names include the receiver type, such as Shape.on. A method is not another kind of primitive.
+Categories Create geometry Start with a constructor or factory, or draw a profile in a sketch.
+Primitives 2D Primitives 3D Sketch Work with existing geometry Use methods on a Shape or Shape2D to position, modify or repeat it. Use operators to combine solid shapes." /><link rel="canonical" href="https://brainboxemb.github.io/lib.py.cad.cbpf/dev/api/" itemprop="url" />
 
 <meta property="og:title" content="API Reference">
 <meta
@@ -31,20 +30,18 @@ Primitives 2D ArcBy ArcTo Circle2D Close Down Ellipse2D Left LineBy LineTo Path2
 
 
 	<meta itemprop="name" content="API Reference">
-	<meta itemprop="description" content="Categories Shape Primitives 2D Shape 2D Primitives 3D Sketch Components Features Sheet Metal Plastic Transformations Body operations Booleans Parameters CADMath Geometry Operations Snapshot: step0124
-Qualified source: be7e40e2573c721c8b01c52f374de479cc5ca1d0
-Qualification: passed (stale)
-Primitives 2D ArcBy ArcTo Circle2D Close Down Ellipse2D Left LineBy LineTo Path2D Polygon2D Rectangle2D RegularPolygon2D Right RoundedRectangle2D SlotArcCenter2D SlotArcThreePoint2D SlotCenterPoint2D SlotCenterToCenter2D SlotOverall2D Start Text2D Up Shape 2D copy mirror Shape 2D / Named Geometry segments vertices Primitives 3D Box Cone CounterboreHole CountersinkHole Cylinder Hole at Composition copy move on at rotate OvalTube RectTube Sphere TaperedBox ThreadedHole Torus Tube Sketch chain finish line_to tangent_arc_to circular_pattern exclude line linear_pattern mirror rectangular_pattern select Sketch Components align align Assembly assembly at at attach attach child child child Component Composition configure copy copy datum datum datum component DrawingDimension faces linear DrawingNote radial DrawingRevision DrawingView feature feature feature Material move move on on rotate rotate set show_assembled show_exploded with_appearance with_drawing with_exploded_view with_material Features chamfer extrude extrude feature fillet Loft revolve circular_pattern linear_pattern path_pattern rectangular_pattern shell Sheet Metal contour_flange flange fold hem path_flange perforate sheet_metal Plastic Boss Lip at on Rest SnapFit Transformations align at attach mirror move move on rotate Body operations configure copy face feature_suppress_when name rename segments set vertices with_appearance with_material Booleans Addition Cut Cut 2D Intersect Intersect 2D Union Union 2D Parameters half midpoint num Parameter CADMath cadmath.abs cadmath.atan cadmath.floor cadmath.max cadmath.min cadmath.round cadmath.sqrt Geometry Anchor AnchorFrame Axis AxisLine Direction Edges Faces Plane Reference Vector">
-	<meta itemprop="wordCount" content="232">
+	<meta itemprop="description" content="Choose what you want to do. Method names include the receiver type, such as Shape.on. A method is not another kind of primitive.
+Categories Create geometry Start with a constructor or factory, or draw a profile in a sketch.
+Primitives 2D Primitives 3D Sketch Work with existing geometry Use methods on a Shape or Shape2D to position, modify or repeat it. Use operators to combine solid shapes.">
+	<meta itemprop="wordCount" content="715">
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="API Reference">
-	<meta name="twitter:description" content="Categories Shape Primitives 2D Shape 2D Primitives 3D Sketch Components Features Sheet Metal Plastic Transformations Body operations Booleans Parameters CADMath Geometry Operations Snapshot: step0124
-Qualified source: be7e40e2573c721c8b01c52f374de479cc5ca1d0
-Qualification: passed (stale)
-Primitives 2D ArcBy ArcTo Circle2D Close Down Ellipse2D Left LineBy LineTo Path2D Polygon2D Rectangle2D RegularPolygon2D Right RoundedRectangle2D SlotArcCenter2D SlotArcThreePoint2D SlotCenterPoint2D SlotCenterToCenter2D SlotOverall2D Start Text2D Up Shape 2D copy mirror Shape 2D / Named Geometry segments vertices Primitives 3D Box Cone CounterboreHole CountersinkHole Cylinder Hole at Composition copy move on at rotate OvalTube RectTube Sphere TaperedBox ThreadedHole Torus Tube Sketch chain finish line_to tangent_arc_to circular_pattern exclude line linear_pattern mirror rectangular_pattern select Sketch Components align align Assembly assembly at at attach attach child child child Component Composition configure copy copy datum datum datum component DrawingDimension faces linear DrawingNote radial DrawingRevision DrawingView feature feature feature Material move move on on rotate rotate set show_assembled show_exploded with_appearance with_drawing with_exploded_view with_material Features chamfer extrude extrude feature fillet Loft revolve circular_pattern linear_pattern path_pattern rectangular_pattern shell Sheet Metal contour_flange flange fold hem path_flange perforate sheet_metal Plastic Boss Lip at on Rest SnapFit Transformations align at attach mirror move move on rotate Body operations configure copy face feature_suppress_when name rename segments set vertices with_appearance with_material Booleans Addition Cut Cut 2D Intersect Intersect 2D Union Union 2D Parameters half midpoint num Parameter CADMath cadmath.abs cadmath.atan cadmath.floor cadmath.max cadmath.min cadmath.round cadmath.sqrt Geometry Anchor AnchorFrame Axis AxisLine Direction Edges Faces Plane Reference Vector">
+	<meta name="twitter:description" content="Choose what you want to do. Method names include the receiver type, such as Shape.on. A method is not another kind of primitive.
+Categories Create geometry Start with a constructor or factory, or draw a profile in a sketch.
+Primitives 2D Primitives 3D Sketch Work with existing geometry Use methods on a Shape or Shape2D to position, modify or repeat it. Use operators to combine solid shapes.">
 
-    <link rel="preload" href="/lib.py.cad.cbpf/dev/css/compiled/main.min.5200bf5b9194c8efdda69d6b5ac49dbb2fc46af0ec2c6449c65152f2fd747b0e.css" as="style" integrity="sha256-UgC/W5GUyO/dpp1rWsSduy/EavDsLGRJxlFS8v10ew4=" />
-    <link href="/lib.py.cad.cbpf/dev/css/compiled/main.min.5200bf5b9194c8efdda69d6b5ac49dbb2fc46af0ec2c6449c65152f2fd747b0e.css" rel="stylesheet" integrity="sha256-UgC/W5GUyO/dpp1rWsSduy/EavDsLGRJxlFS8v10ew4=" />
+    <link rel="preload" href="/lib.py.cad.cbpf/dev/css/compiled/main.min.e4d576c34e74d19807f1f585c1e41d325cfb2cf1fcf5b3ba0e6bb26c7445de36.css" as="style" integrity="sha256-5NV2w0500ZgH8fWFweQdMlz7LPH89bO6DmuybHRF3jY=" />
+    <link href="/lib.py.cad.cbpf/dev/css/compiled/main.min.e4d576c34e74d19807f1f585c1e41d325cfb2cf1fcf5b3ba0e6bb26c7445de36.css" rel="stylesheet" integrity="sha256-5NV2w0500ZgH8fWFweQdMlz7LPH89bO6DmuybHRF3jY=" />
 
   
 
@@ -148,7 +145,7 @@ Primitives 2D ArcBy ArcTo Circle2D Close Down Ellipse2D Left LineBy LineTo Path2
               <a
                 href="#modeling-api"
                 class="hx:flex hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [word-break:break-word] hx:cursor-pointer [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:contrast-more:border hx:gap-2 hx:before:opacity-25 hx:before:content-['#'] hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:text-gray-900 hx:contrast-more:dark:text-gray-50 hx:contrast-more:border-transparent hx:contrast-more:hover:border-gray-900 hx:contrast-more:dark:hover:border-gray-50"
-              >Operations</a>
+              >Complete operation index</a>
             </li>
           </ul>
   <div class="hextra-sidebar-children hx:ltr:pr-0 hx:rtl:pl-0 hx:overflow-hidden">
@@ -793,7 +790,27 @@ Primitives 2D ArcBy ArcTo Circle2D Close Down Ellipse2D Left LineBy LineTo Path2
         </a>
       </li>
       <li class="hx:my-2 hx:scroll-my-6 hx:scroll-py-6">
-        <a class="hx:font-medium hx:inline-block hx:rounded-sm hx:text-gray-500 hx:hover:text-gray-900 hx:dark:text-gray-400 hx:dark:hover:text-gray-300 hx:contrast-more:text-gray-900 hx:contrast-more:underline hx:contrast-more:dark:text-gray-50 hx:w-full hx:wrap-break-word hx:hextra-focus-visible-inset" href="#modeling-api">Operations
+        <a class="hx:ltr:pl-4 hx:rtl:pr-4 hx:inline-block hx:rounded-sm hx:text-gray-500 hx:hover:text-gray-900 hx:dark:text-gray-400 hx:dark:hover:text-gray-300 hx:contrast-more:text-gray-900 hx:contrast-more:underline hx:contrast-more:dark:text-gray-50 hx:w-full hx:wrap-break-word hx:hextra-focus-visible-inset" href="#create-geometry">Create geometry
+        </a>
+      </li>
+      <li class="hx:my-2 hx:scroll-my-6 hx:scroll-py-6">
+        <a class="hx:ltr:pl-4 hx:rtl:pr-4 hx:inline-block hx:rounded-sm hx:text-gray-500 hx:hover:text-gray-900 hx:dark:text-gray-400 hx:dark:hover:text-gray-300 hx:contrast-more:text-gray-900 hx:contrast-more:underline hx:contrast-more:dark:text-gray-50 hx:w-full hx:wrap-break-word hx:hextra-focus-visible-inset" href="#work-with-existing-geometry">Work with existing geometry
+        </a>
+      </li>
+      <li class="hx:my-2 hx:scroll-my-6 hx:scroll-py-6">
+        <a class="hx:ltr:pl-4 hx:rtl:pr-4 hx:inline-block hx:rounded-sm hx:text-gray-500 hx:hover:text-gray-900 hx:dark:text-gray-400 hx:dark:hover:text-gray-300 hx:contrast-more:text-gray-900 hx:contrast-more:underline hx:contrast-more:dark:text-gray-50 hx:w-full hx:wrap-break-word hx:hextra-focus-visible-inset" href="#model-specialized-parts">Model specialized parts
+        </a>
+      </li>
+      <li class="hx:my-2 hx:scroll-my-6 hx:scroll-py-6">
+        <a class="hx:ltr:pl-4 hx:rtl:pr-4 hx:inline-block hx:rounded-sm hx:text-gray-500 hx:hover:text-gray-900 hx:dark:text-gray-400 hx:dark:hover:text-gray-300 hx:contrast-more:text-gray-900 hx:contrast-more:underline hx:contrast-more:dark:text-gray-50 hx:w-full hx:wrap-break-word hx:hextra-focus-visible-inset" href="#assemble-and-present">Assemble and present
+        </a>
+      </li>
+      <li class="hx:my-2 hx:scroll-my-6 hx:scroll-py-6">
+        <a class="hx:ltr:pl-4 hx:rtl:pr-4 hx:inline-block hx:rounded-sm hx:text-gray-500 hx:hover:text-gray-900 hx:dark:text-gray-400 hx:dark:hover:text-gray-300 hx:contrast-more:text-gray-900 hx:contrast-more:underline hx:contrast-more:dark:text-gray-50 hx:w-full hx:wrap-break-word hx:hextra-focus-visible-inset" href="#define-parameters-and-references">Define parameters and references
+        </a>
+      </li>
+      <li class="hx:my-2 hx:scroll-my-6 hx:scroll-py-6">
+        <a class="hx:font-medium hx:inline-block hx:rounded-sm hx:text-gray-500 hx:hover:text-gray-900 hx:dark:text-gray-400 hx:dark:hover:text-gray-300 hx:contrast-more:text-gray-900 hx:contrast-more:underline hx:contrast-more:dark:text-gray-50 hx:w-full hx:wrap-break-word hx:hextra-focus-visible-inset" href="#modeling-api">Complete operation index
         </a>
       </li>
       <li class="hx:my-2 hx:scroll-my-6 hx:scroll-py-6">
@@ -809,19 +826,35 @@ Primitives 2D ArcBy ArcTo Circle2D Close Down Ellipse2D Left LineBy LineTo Path2
         </a>
       </li>
       <li class="hx:my-2 hx:scroll-my-6 hx:scroll-py-6">
-        <a class="hx:ltr:pl-4 hx:rtl:pr-4 hx:inline-block hx:rounded-sm hx:text-gray-500 hx:hover:text-gray-900 hx:dark:text-gray-400 hx:dark:hover:text-gray-300 hx:contrast-more:text-gray-900 hx:contrast-more:underline hx:contrast-more:dark:text-gray-50 hx:w-full hx:wrap-break-word hx:hextra-focus-visible-inset" href="#primitives-3d">Primitives 3D
+        <a class="hx:ltr:pl-4 hx:rtl:pr-4 hx:inline-block hx:rounded-sm hx:text-gray-500 hx:hover:text-gray-900 hx:dark:text-gray-400 hx:dark:hover:text-gray-300 hx:contrast-more:text-gray-900 hx:contrast-more:underline hx:contrast-more:dark:text-gray-50 hx:w-full hx:wrap-break-word hx:hextra-focus-visible-inset" href="#primitives-3d--standalone-calls">Primitives 3D — Standalone calls
         </a>
       </li>
       <li class="hx:my-2 hx:scroll-my-6 hx:scroll-py-6">
-        <a class="hx:ltr:pl-4 hx:rtl:pr-4 hx:inline-block hx:rounded-sm hx:text-gray-500 hx:hover:text-gray-900 hx:dark:text-gray-400 hx:dark:hover:text-gray-300 hx:contrast-more:text-gray-900 hx:contrast-more:underline hx:contrast-more:dark:text-gray-50 hx:w-full hx:wrap-break-word hx:hextra-focus-visible-inset" href="#sketch">Sketch
+        <a class="hx:ltr:pl-4 hx:rtl:pr-4 hx:inline-block hx:rounded-sm hx:text-gray-500 hx:hover:text-gray-900 hx:dark:text-gray-400 hx:dark:hover:text-gray-300 hx:contrast-more:text-gray-900 hx:contrast-more:underline hx:contrast-more:dark:text-gray-50 hx:w-full hx:wrap-break-word hx:hextra-focus-visible-inset" href="#primitives-3d--methods-and-operators">Primitives 3D — Methods and operators
         </a>
       </li>
       <li class="hx:my-2 hx:scroll-my-6 hx:scroll-py-6">
-        <a class="hx:ltr:pl-4 hx:rtl:pr-4 hx:inline-block hx:rounded-sm hx:text-gray-500 hx:hover:text-gray-900 hx:dark:text-gray-400 hx:dark:hover:text-gray-300 hx:contrast-more:text-gray-900 hx:contrast-more:underline hx:contrast-more:dark:text-gray-50 hx:w-full hx:wrap-break-word hx:hextra-focus-visible-inset" href="#components">Components
+        <a class="hx:ltr:pl-4 hx:rtl:pr-4 hx:inline-block hx:rounded-sm hx:text-gray-500 hx:hover:text-gray-900 hx:dark:text-gray-400 hx:dark:hover:text-gray-300 hx:contrast-more:text-gray-900 hx:contrast-more:underline hx:contrast-more:dark:text-gray-50 hx:w-full hx:wrap-break-word hx:hextra-focus-visible-inset" href="#sketch--standalone-calls">Sketch — Standalone calls
         </a>
       </li>
       <li class="hx:my-2 hx:scroll-my-6 hx:scroll-py-6">
-        <a class="hx:ltr:pl-4 hx:rtl:pr-4 hx:inline-block hx:rounded-sm hx:text-gray-500 hx:hover:text-gray-900 hx:dark:text-gray-400 hx:dark:hover:text-gray-300 hx:contrast-more:text-gray-900 hx:contrast-more:underline hx:contrast-more:dark:text-gray-50 hx:w-full hx:wrap-break-word hx:hextra-focus-visible-inset" href="#features">Features
+        <a class="hx:ltr:pl-4 hx:rtl:pr-4 hx:inline-block hx:rounded-sm hx:text-gray-500 hx:hover:text-gray-900 hx:dark:text-gray-400 hx:dark:hover:text-gray-300 hx:contrast-more:text-gray-900 hx:contrast-more:underline hx:contrast-more:dark:text-gray-50 hx:w-full hx:wrap-break-word hx:hextra-focus-visible-inset" href="#sketch--methods-and-operators">Sketch — Methods and operators
+        </a>
+      </li>
+      <li class="hx:my-2 hx:scroll-my-6 hx:scroll-py-6">
+        <a class="hx:ltr:pl-4 hx:rtl:pr-4 hx:inline-block hx:rounded-sm hx:text-gray-500 hx:hover:text-gray-900 hx:dark:text-gray-400 hx:dark:hover:text-gray-300 hx:contrast-more:text-gray-900 hx:contrast-more:underline hx:contrast-more:dark:text-gray-50 hx:w-full hx:wrap-break-word hx:hextra-focus-visible-inset" href="#components--standalone-calls">Components — Standalone calls
+        </a>
+      </li>
+      <li class="hx:my-2 hx:scroll-my-6 hx:scroll-py-6">
+        <a class="hx:ltr:pl-4 hx:rtl:pr-4 hx:inline-block hx:rounded-sm hx:text-gray-500 hx:hover:text-gray-900 hx:dark:text-gray-400 hx:dark:hover:text-gray-300 hx:contrast-more:text-gray-900 hx:contrast-more:underline hx:contrast-more:dark:text-gray-50 hx:w-full hx:wrap-break-word hx:hextra-focus-visible-inset" href="#components--methods-and-operators">Components — Methods and operators
+        </a>
+      </li>
+      <li class="hx:my-2 hx:scroll-my-6 hx:scroll-py-6">
+        <a class="hx:ltr:pl-4 hx:rtl:pr-4 hx:inline-block hx:rounded-sm hx:text-gray-500 hx:hover:text-gray-900 hx:dark:text-gray-400 hx:dark:hover:text-gray-300 hx:contrast-more:text-gray-900 hx:contrast-more:underline hx:contrast-more:dark:text-gray-50 hx:w-full hx:wrap-break-word hx:hextra-focus-visible-inset" href="#features--standalone-calls">Features — Standalone calls
+        </a>
+      </li>
+      <li class="hx:my-2 hx:scroll-my-6 hx:scroll-py-6">
+        <a class="hx:ltr:pl-4 hx:rtl:pr-4 hx:inline-block hx:rounded-sm hx:text-gray-500 hx:hover:text-gray-900 hx:dark:text-gray-400 hx:dark:hover:text-gray-300 hx:contrast-more:text-gray-900 hx:contrast-more:underline hx:contrast-more:dark:text-gray-50 hx:w-full hx:wrap-break-word hx:hextra-focus-visible-inset" href="#features--methods-and-operators">Features — Methods and operators
         </a>
       </li>
       <li class="hx:my-2 hx:scroll-my-6 hx:scroll-py-6">
@@ -829,7 +862,11 @@ Primitives 2D ArcBy ArcTo Circle2D Close Down Ellipse2D Left LineBy LineTo Path2
         </a>
       </li>
       <li class="hx:my-2 hx:scroll-my-6 hx:scroll-py-6">
-        <a class="hx:ltr:pl-4 hx:rtl:pr-4 hx:inline-block hx:rounded-sm hx:text-gray-500 hx:hover:text-gray-900 hx:dark:text-gray-400 hx:dark:hover:text-gray-300 hx:contrast-more:text-gray-900 hx:contrast-more:underline hx:contrast-more:dark:text-gray-50 hx:w-full hx:wrap-break-word hx:hextra-focus-visible-inset" href="#plastic">Plastic
+        <a class="hx:ltr:pl-4 hx:rtl:pr-4 hx:inline-block hx:rounded-sm hx:text-gray-500 hx:hover:text-gray-900 hx:dark:text-gray-400 hx:dark:hover:text-gray-300 hx:contrast-more:text-gray-900 hx:contrast-more:underline hx:contrast-more:dark:text-gray-50 hx:w-full hx:wrap-break-word hx:hextra-focus-visible-inset" href="#plastic--standalone-calls">Plastic — Standalone calls
+        </a>
+      </li>
+      <li class="hx:my-2 hx:scroll-my-6 hx:scroll-py-6">
+        <a class="hx:ltr:pl-4 hx:rtl:pr-4 hx:inline-block hx:rounded-sm hx:text-gray-500 hx:hover:text-gray-900 hx:dark:text-gray-400 hx:dark:hover:text-gray-300 hx:contrast-more:text-gray-900 hx:contrast-more:underline hx:contrast-more:dark:text-gray-50 hx:w-full hx:wrap-break-word hx:hextra-focus-visible-inset" href="#plastic--methods-and-operators">Plastic — Methods and operators
         </a>
       </li>
       <li class="hx:my-2 hx:scroll-my-6 hx:scroll-py-6">
@@ -882,234 +919,269 @@ Primitives 2D ArcBy ArcTo Circle2D Close Down Ellipse2D Left LineBy LineTo Path2
         <div class="content">
           <h1>API Reference</h1>
           
-          <h2 data-hextra-search-id="categories">Categories<span class="hx:absolute hx:-mt-20" id="categories"></span>
-    <a href="#categories" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><ul>
-<li><a href="shape/">Shape</a></li>
+          <p>Choose what you want to do. Method names include the receiver type, such as Shape.on. A method is not another kind of primitive.</p>
+<h2 data-hextra-search-id="categories">Categories<span class="hx:absolute hx:-mt-20" id="categories"></span>
+    <a href="#categories" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><h3 data-hextra-search-id="create-geometry">Create geometry<span class="hx:absolute hx:-mt-20" id="create-geometry"></span>
+    <a href="#create-geometry" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p>Start with a constructor or factory, or draw a profile in a sketch.</p>
+<ul>
 <li><a href="primitives2d/">Primitives 2D</a></li>
-<li><a href="shape2d/">Shape 2D</a></li>
 <li><a href="primitives3d/">Primitives 3D</a></li>
 <li><a href="sketch/">Sketch</a></li>
-<li><a href="components/">Components</a></li>
+</ul>
+<h3 data-hextra-search-id="work-with-existing-geometry">Work with existing geometry<span class="hx:absolute hx:-mt-20" id="work-with-existing-geometry"></span>
+    <a href="#work-with-existing-geometry" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p>Use methods on a Shape or Shape2D to position, modify or repeat it. Use operators to combine solid shapes.</p>
+<ul>
+<li><a href="shape/">Shape</a></li>
+<li><a href="shape2d/">Shape2D</a></li>
+<li><a href="transformations/">Transformations</a></li>
 <li><a href="features/">Features</a></li>
+<li><a href="booleans/">Booleans</a></li>
+<li><a href="body/">Body operations</a></li>
+</ul>
+<h3 data-hextra-search-id="model-specialized-parts">Model specialized parts<span class="hx:absolute hx:-mt-20" id="model-specialized-parts"></span>
+    <a href="#model-specialized-parts" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p>Use material-specific modeling operations.</p>
+<ul>
 <li><a href="sheet-metal/">Sheet Metal</a></li>
 <li><a href="plastic/">Plastic</a></li>
-<li><a href="transformations/">Transformations</a></li>
-<li><a href="body/">Body operations</a></li>
-<li><a href="booleans/">Booleans</a></li>
+</ul>
+<h3 data-hextra-search-id="assemble-and-present">Assemble and present<span class="hx:absolute hx:-mt-20" id="assemble-and-present"></span>
+    <a href="#assemble-and-present" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p>Keep component placement, native joints and presentation distinct.</p>
+<ul>
+<li><a href="components/">Components</a></li>
+</ul>
+<h3 data-hextra-search-id="define-parameters-and-references">Define parameters and references<span class="hx:absolute hx:-mt-20" id="define-parameters-and-references"></span>
+    <a href="#define-parameters-and-references" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p>Use dimensions, math, anchors, axes and other supporting values.</p>
+<ul>
 <li><a href="parameters/">Parameters</a></li>
 <li><a href="cadmath/">CADMath</a></li>
 <li><a href="geometry/">Geometry</a></li>
 </ul>
-<h2 data-hextra-search-id="modeling-api">Operations<span class="hx:absolute hx:-mt-20" id="modeling-api"></span>
+<h2 data-hextra-search-id="modeling-api">Complete operation index<span class="hx:absolute hx:-mt-20" id="modeling-api"></span>
     <a href="#modeling-api" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>Snapshot: <strong>step0124</strong></p>
 <p>Qualified source: <code>be7e40e2573c721c8b01c52f374de479cc5ca1d0</code></p>
 <p>Qualification: <strong>passed (stale)</strong></p>
+<p>Use this index for exact operations. Constructors and functions are standalone calls; methods and properties belong to their receiver.</p>
 <h3 data-hextra-search-id="primitives-2d">Primitives 2D<span class="hx:absolute hx:-mt-20" id="primitives-2d"></span>
     <a href="#primitives-2d" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
-<li><span id="primitives2d-arc-by" class="forge-contract-anchor"></span> <a href="primitives2d/#primitives2d-arc-by">ArcBy</a></li>
-<li><span id="primitives2d-arc-to" class="forge-contract-anchor"></span> <a href="primitives2d/#primitives2d-arc-to">ArcTo</a></li>
-<li><span id="primitives2d-circle" class="forge-contract-anchor"></span> <a href="primitives2d/#primitives2d-circle">Circle2D</a></li>
-<li><span id="primitives2d-close" class="forge-contract-anchor"></span> <a href="primitives2d/#primitives2d-close">Close</a></li>
-<li><span id="primitives2d-down" class="forge-contract-anchor"></span> <a href="primitives2d/#primitives2d-down">Down</a></li>
-<li><span id="primitives2d-ellipse" class="forge-contract-anchor"></span> <a href="primitives2d/#primitives2d-ellipse">Ellipse2D</a></li>
-<li><span id="primitives2d-left" class="forge-contract-anchor"></span> <a href="primitives2d/#primitives2d-left">Left</a></li>
-<li><span id="primitives2d-line-by" class="forge-contract-anchor"></span> <a href="primitives2d/#primitives2d-line-by">LineBy</a></li>
-<li><span id="primitives2d-line-to" class="forge-contract-anchor"></span> <a href="primitives2d/#primitives2d-line-to">LineTo</a></li>
-<li><span id="primitives2d-path" class="forge-contract-anchor"></span> <a href="primitives2d/#primitives2d-path">Path2D</a></li>
-<li><span id="primitives2d-polygon" class="forge-contract-anchor"></span> <a href="primitives2d/#primitives2d-polygon">Polygon2D</a></li>
-<li><span id="primitives2d-rectangle" class="forge-contract-anchor"></span> <a href="primitives2d/#primitives2d-rectangle">Rectangle2D</a></li>
-<li><span id="primitives2d-regular-polygon" class="forge-contract-anchor"></span> <a href="primitives2d/#primitives2d-regular-polygon">RegularPolygon2D</a></li>
-<li><span id="primitives2d-right" class="forge-contract-anchor"></span> <a href="primitives2d/#primitives2d-right">Right</a></li>
-<li><span id="primitives2d-rounded-rectangle" class="forge-contract-anchor"></span> <a href="primitives2d/#primitives2d-rounded-rectangle">RoundedRectangle2D</a></li>
-<li><span id="primitives2d-slot-arc-center" class="forge-contract-anchor"></span> <a href="primitives2d/#primitives2d-slot-arc-center">SlotArcCenter2D</a></li>
-<li><span id="primitives2d-slot-arc-three-point" class="forge-contract-anchor"></span> <a href="primitives2d/#primitives2d-slot-arc-three-point">SlotArcThreePoint2D</a></li>
-<li><span id="primitives2d-slot-center-point" class="forge-contract-anchor"></span> <a href="primitives2d/#primitives2d-slot-center-point">SlotCenterPoint2D</a></li>
-<li><span id="primitives2d-slot-center-to-center" class="forge-contract-anchor"></span> <a href="primitives2d/#primitives2d-slot-center-to-center">SlotCenterToCenter2D</a></li>
-<li><span id="primitives2d-slot-overall" class="forge-contract-anchor"></span> <a href="primitives2d/#primitives2d-slot-overall">SlotOverall2D</a></li>
-<li><span id="primitives2d-start" class="forge-contract-anchor"></span> <a href="primitives2d/#primitives2d-start">Start</a></li>
-<li><span id="primitives2d-text" class="forge-contract-anchor"></span> <a href="primitives2d/#primitives2d-text">Text2D</a></li>
-<li><span id="primitives2d-up" class="forge-contract-anchor"></span> <a href="primitives2d/#primitives2d-up">Up</a></li>
+<li><span id="primitives2d-arc-by" class="forge-contract-anchor"></span> <a href="primitives2d/#primitives2d-arc-by">ArcBy</a> — Constructor</li>
+<li><span id="primitives2d-arc-to" class="forge-contract-anchor"></span> <a href="primitives2d/#primitives2d-arc-to">ArcTo</a> — Constructor</li>
+<li><span id="primitives2d-circle" class="forge-contract-anchor"></span> <a href="primitives2d/#primitives2d-circle">Circle2D</a> — Constructor</li>
+<li><span id="primitives2d-close" class="forge-contract-anchor"></span> <a href="primitives2d/#primitives2d-close">Close</a> — Constructor</li>
+<li><span id="primitives2d-down" class="forge-contract-anchor"></span> <a href="primitives2d/#primitives2d-down">Down</a> — Constructor</li>
+<li><span id="primitives2d-ellipse" class="forge-contract-anchor"></span> <a href="primitives2d/#primitives2d-ellipse">Ellipse2D</a> — Constructor</li>
+<li><span id="primitives2d-left" class="forge-contract-anchor"></span> <a href="primitives2d/#primitives2d-left">Left</a> — Constructor</li>
+<li><span id="primitives2d-line-by" class="forge-contract-anchor"></span> <a href="primitives2d/#primitives2d-line-by">LineBy</a> — Constructor</li>
+<li><span id="primitives2d-line-to" class="forge-contract-anchor"></span> <a href="primitives2d/#primitives2d-line-to">LineTo</a> — Constructor</li>
+<li><span id="primitives2d-path" class="forge-contract-anchor"></span> <a href="primitives2d/#primitives2d-path">Path2D</a> — Constructor</li>
+<li><span id="primitives2d-polygon" class="forge-contract-anchor"></span> <a href="primitives2d/#primitives2d-polygon">Polygon2D</a> — Constructor</li>
+<li><span id="primitives2d-rectangle" class="forge-contract-anchor"></span> <a href="primitives2d/#primitives2d-rectangle">Rectangle2D</a> — Constructor</li>
+<li><span id="primitives2d-regular-polygon" class="forge-contract-anchor"></span> <a href="primitives2d/#primitives2d-regular-polygon">RegularPolygon2D</a> — Constructor</li>
+<li><span id="primitives2d-right" class="forge-contract-anchor"></span> <a href="primitives2d/#primitives2d-right">Right</a> — Constructor</li>
+<li><span id="primitives2d-rounded-rectangle" class="forge-contract-anchor"></span> <a href="primitives2d/#primitives2d-rounded-rectangle">RoundedRectangle2D</a> — Constructor</li>
+<li><span id="primitives2d-slot-arc-center" class="forge-contract-anchor"></span> <a href="primitives2d/#primitives2d-slot-arc-center">SlotArcCenter2D</a> — Constructor</li>
+<li><span id="primitives2d-slot-arc-three-point" class="forge-contract-anchor"></span> <a href="primitives2d/#primitives2d-slot-arc-three-point">SlotArcThreePoint2D</a> — Constructor</li>
+<li><span id="primitives2d-slot-center-point" class="forge-contract-anchor"></span> <a href="primitives2d/#primitives2d-slot-center-point">SlotCenterPoint2D</a> — Constructor</li>
+<li><span id="primitives2d-slot-center-to-center" class="forge-contract-anchor"></span> <a href="primitives2d/#primitives2d-slot-center-to-center">SlotCenterToCenter2D</a> — Constructor</li>
+<li><span id="primitives2d-slot-overall" class="forge-contract-anchor"></span> <a href="primitives2d/#primitives2d-slot-overall">SlotOverall2D</a> — Constructor</li>
+<li><span id="primitives2d-start" class="forge-contract-anchor"></span> <a href="primitives2d/#primitives2d-start">Start</a> — Constructor</li>
+<li><span id="primitives2d-text" class="forge-contract-anchor"></span> <a href="primitives2d/#primitives2d-text">Text2D</a> — Constructor</li>
+<li><span id="primitives2d-up" class="forge-contract-anchor"></span> <a href="primitives2d/#primitives2d-up">Up</a> — Constructor</li>
 </ul>
 <h3 data-hextra-search-id="shape-2d">Shape 2D<span class="hx:absolute hx:-mt-20" id="shape-2d"></span>
     <a href="#shape-2d" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
-<li><span id="shape2d-copy" class="forge-contract-anchor"></span> <a href="shape2d/#shape2d-copy">copy</a></li>
-<li><span id="shape2d-mirror" class="forge-contract-anchor"></span> <a href="shape2d/#shape2d-mirror">mirror</a></li>
+<li><span id="shape2d-copy" class="forge-contract-anchor"></span> <a href="shape2d/#shape2d-copy">Contour2D.copy</a> — Method</li>
+<li><span id="shape2d-mirror" class="forge-contract-anchor"></span> <a href="shape2d/#shape2d-mirror">Contour2D.mirror</a> — Method</li>
 </ul>
 <h3 data-hextra-search-id="shape-2d--named-geometry">Shape 2D / Named Geometry<span class="hx:absolute hx:-mt-20" id="shape-2d--named-geometry"></span>
     <a href="#shape-2d--named-geometry" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
-<li><span id="shape2d-named-geometry-segments" class="forge-contract-anchor"></span> <a href="shape2d/named-geometry/#shape2d-named-geometry-segments">segments</a></li>
-<li><span id="shape2d-named-geometry-vertices" class="forge-contract-anchor"></span> <a href="shape2d/named-geometry/#shape2d-named-geometry-vertices">vertices</a></li>
+<li><span id="shape2d-named-geometry-segments" class="forge-contract-anchor"></span> <a href="shape2d/named-geometry/#shape2d-named-geometry-segments">Contour2D.segments</a> — Property</li>
+<li><span id="shape2d-named-geometry-vertices" class="forge-contract-anchor"></span> <a href="shape2d/named-geometry/#shape2d-named-geometry-vertices">Contour2D.vertices</a> — Property</li>
 </ul>
-<h3 data-hextra-search-id="primitives-3d">Primitives 3D<span class="hx:absolute hx:-mt-20" id="primitives-3d"></span>
-    <a href="#primitives-3d" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
-<li><span id="primitives3d-box" class="forge-contract-anchor"></span> <a href="primitives3d/#primitives3d-box">Box</a></li>
-<li><span id="primitives3d-cone" class="forge-contract-anchor"></span> <a href="primitives3d/#primitives3d-cone">Cone</a></li>
-<li><span id="primitives3d-counterbore-hole" class="forge-contract-anchor"></span> <a href="primitives3d/#primitives3d-counterbore-hole">CounterboreHole</a></li>
-<li><span id="primitives3d-countersink-hole" class="forge-contract-anchor"></span> <a href="primitives3d/#primitives3d-countersink-hole">CountersinkHole</a></li>
-<li><span id="primitives3d-cylinder" class="forge-contract-anchor"></span> <a href="primitives3d/#primitives3d-cylinder">Cylinder</a></li>
-<li><span id="primitives3d-hole" class="forge-contract-anchor"></span> <a href="primitives3d/#primitives3d-hole">Hole</a></li>
-<li><span id="primitives3d-hole-at" class="forge-contract-anchor"></span> <a href="primitives3d/#primitives3d-hole-at">at</a></li>
-<li><span id="primitives3d-hole-compose" class="forge-contract-anchor"></span> <a href="primitives3d/#primitives3d-hole-compose">Composition</a></li>
-<li><span id="primitives3d-hole-copy" class="forge-contract-anchor"></span> <a href="primitives3d/#primitives3d-hole-copy">copy</a></li>
-<li><span id="primitives3d-hole-move" class="forge-contract-anchor"></span> <a href="primitives3d/#primitives3d-hole-move">move</a></li>
-<li><span id="primitives3d-hole-on" class="forge-contract-anchor"></span> <a href="primitives3d/#primitives3d-hole-on">on</a></li>
-<li><span id="primitives3d-hole-placed-at" class="forge-contract-anchor"></span> <a href="primitives3d/#primitives3d-hole-placed-at">at</a></li>
-<li><span id="primitives3d-hole-rotate" class="forge-contract-anchor"></span> <a href="primitives3d/#primitives3d-hole-rotate">rotate</a></li>
-<li><span id="primitives3d-oval-tube" class="forge-contract-anchor"></span> <a href="primitives3d/#primitives3d-oval-tube">OvalTube</a></li>
-<li><span id="primitives3d-rect-tube" class="forge-contract-anchor"></span> <a href="primitives3d/#primitives3d-rect-tube">RectTube</a></li>
-<li><span id="primitives3d-sphere" class="forge-contract-anchor"></span> <a href="primitives3d/#primitives3d-sphere">Sphere</a></li>
-<li><span id="primitives3d-tapered-box" class="forge-contract-anchor"></span> <a href="primitives3d/#primitives3d-tapered-box">TaperedBox</a></li>
-<li><span id="primitives3d-threaded-hole" class="forge-contract-anchor"></span> <a href="primitives3d/#primitives3d-threaded-hole">ThreadedHole</a></li>
-<li><span id="primitives3d-torus" class="forge-contract-anchor"></span> <a href="primitives3d/#primitives3d-torus">Torus</a></li>
-<li><span id="primitives3d-tube" class="forge-contract-anchor"></span> <a href="primitives3d/#primitives3d-tube">Tube</a></li>
+<h3 data-hextra-search-id="primitives-3d--standalone-calls">Primitives 3D — Standalone calls<span class="hx:absolute hx:-mt-20" id="primitives-3d--standalone-calls"></span>
+    <a href="#primitives-3d--standalone-calls" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
+<li><span id="primitives3d-box" class="forge-contract-anchor"></span> <a href="primitives3d/#primitives3d-box">Box</a> — Constructor</li>
+<li><span id="primitives3d-cone" class="forge-contract-anchor"></span> <a href="primitives3d/#primitives3d-cone">Cone</a> — Constructor</li>
+<li><span id="primitives3d-counterbore-hole" class="forge-contract-anchor"></span> <a href="primitives3d/#primitives3d-counterbore-hole">CounterboreHole</a> — Constructor</li>
+<li><span id="primitives3d-countersink-hole" class="forge-contract-anchor"></span> <a href="primitives3d/#primitives3d-countersink-hole">CountersinkHole</a> — Constructor</li>
+<li><span id="primitives3d-cylinder" class="forge-contract-anchor"></span> <a href="primitives3d/#primitives3d-cylinder">Cylinder</a> — Constructor</li>
+<li><span id="primitives3d-hole" class="forge-contract-anchor"></span> <a href="primitives3d/#primitives3d-hole">Hole</a> — Constructor</li>
+<li><span id="primitives3d-oval-tube" class="forge-contract-anchor"></span> <a href="primitives3d/#primitives3d-oval-tube">OvalTube</a> — Function</li>
+<li><span id="primitives3d-rect-tube" class="forge-contract-anchor"></span> <a href="primitives3d/#primitives3d-rect-tube">RectTube</a> — Function</li>
+<li><span id="primitives3d-sphere" class="forge-contract-anchor"></span> <a href="primitives3d/#primitives3d-sphere">Sphere</a> — Constructor</li>
+<li><span id="primitives3d-tapered-box" class="forge-contract-anchor"></span> <a href="primitives3d/#primitives3d-tapered-box">TaperedBox</a> — Function</li>
+<li><span id="primitives3d-threaded-hole" class="forge-contract-anchor"></span> <a href="primitives3d/#primitives3d-threaded-hole">ThreadedHole</a> — Constructor</li>
+<li><span id="primitives3d-torus" class="forge-contract-anchor"></span> <a href="primitives3d/#primitives3d-torus">Torus</a> — Constructor</li>
+<li><span id="primitives3d-tube" class="forge-contract-anchor"></span> <a href="primitives3d/#primitives3d-tube">Tube</a> — Function</li>
 </ul>
-<h3 data-hextra-search-id="sketch">Sketch<span class="hx:absolute hx:-mt-20" id="sketch"></span>
-    <a href="#sketch" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
-<li><span id="sketch-chain" class="forge-contract-anchor"></span> <a href="sketch/#sketch-chain">chain</a></li>
-<li><span id="sketch-chain-finish" class="forge-contract-anchor"></span> <a href="sketch/#sketch-chain-finish">finish</a></li>
-<li><span id="sketch-chain-line-to" class="forge-contract-anchor"></span> <a href="sketch/#sketch-chain-line-to">line_to</a></li>
-<li><span id="sketch-chain-tangent-arc-to" class="forge-contract-anchor"></span> <a href="sketch/#sketch-chain-tangent-arc-to">tangent_arc_to</a></li>
-<li><span id="sketch-circular-pattern" class="forge-contract-anchor"></span> <a href="sketch/#sketch-circular-pattern">circular_pattern</a></li>
-<li><span id="sketch-exclude" class="forge-contract-anchor"></span> <a href="sketch/#sketch-exclude">exclude</a></li>
-<li><span id="sketch-line" class="forge-contract-anchor"></span> <a href="sketch/#sketch-line">line</a></li>
-<li><span id="sketch-linear-pattern" class="forge-contract-anchor"></span> <a href="sketch/#sketch-linear-pattern">linear_pattern</a></li>
-<li><span id="sketch-mirror" class="forge-contract-anchor"></span> <a href="sketch/#sketch-mirror">mirror</a></li>
-<li><span id="sketch-rectangular-pattern" class="forge-contract-anchor"></span> <a href="sketch/#sketch-rectangular-pattern">rectangular_pattern</a></li>
-<li><span id="sketch-select" class="forge-contract-anchor"></span> <a href="sketch/#sketch-select">select</a></li>
-<li><span id="sketch-sketch" class="forge-contract-anchor"></span> <a href="sketch/#sketch-sketch">Sketch</a></li>
+<h3 data-hextra-search-id="primitives-3d--methods-and-operators">Primitives 3D — Methods and operators<span class="hx:absolute hx:-mt-20" id="primitives-3d--methods-and-operators"></span>
+    <a href="#primitives-3d--methods-and-operators" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
+<li><span id="primitives3d-hole-at" class="forge-contract-anchor"></span> <a href="primitives3d/#primitives3d-hole-at">Hole.at</a> — Method</li>
+<li><span id="primitives3d-hole-compose" class="forge-contract-anchor"></span> <a href="primitives3d/#primitives3d-hole-compose">Composition</a> — Operator</li>
+<li><span id="primitives3d-hole-copy" class="forge-contract-anchor"></span> <a href="primitives3d/#primitives3d-hole-copy">PlacedHole.copy</a> — Method</li>
+<li><span id="primitives3d-hole-move" class="forge-contract-anchor"></span> <a href="primitives3d/#primitives3d-hole-move">PlacedHole.move</a> — Method</li>
+<li><span id="primitives3d-hole-on" class="forge-contract-anchor"></span> <a href="primitives3d/#primitives3d-hole-on">Hole.on</a> — Method</li>
+<li><span id="primitives3d-hole-placed-at" class="forge-contract-anchor"></span> <a href="primitives3d/#primitives3d-hole-placed-at">PlacedHole.at</a> — Method</li>
+<li><span id="primitives3d-hole-rotate" class="forge-contract-anchor"></span> <a href="primitives3d/#primitives3d-hole-rotate">PlacedHole.rotate</a> — Method</li>
 </ul>
-<h3 data-hextra-search-id="components">Components<span class="hx:absolute hx:-mt-20" id="components"></span>
-    <a href="#components" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
-<li><span id="components-align-component" class="forge-contract-anchor"></span> <a href="components/#components-align-component">align</a></li>
-<li><span id="components-align-occurrence" class="forge-contract-anchor"></span> <a href="components/#components-align-occurrence">align</a></li>
-<li><span id="components-assembly" class="forge-contract-anchor"></span> <a href="components/#components-assembly">Assembly</a></li>
-<li><span id="components-assembly-decorator" class="forge-contract-anchor"></span> <a href="components/#components-assembly-decorator">assembly</a></li>
-<li><span id="components-at-component" class="forge-contract-anchor"></span> <a href="components/#components-at-component">at</a></li>
-<li><span id="components-at-occurrence" class="forge-contract-anchor"></span> <a href="components/#components-at-occurrence">at</a></li>
-<li><span id="components-attach-component" class="forge-contract-anchor"></span> <a href="components/#components-attach-component">attach</a></li>
-<li><span id="components-attach-occurrence" class="forge-contract-anchor"></span> <a href="components/#components-attach-occurrence">attach</a></li>
-<li><span id="components-child-component" class="forge-contract-anchor"></span> <a href="components/#components-child-component">child</a></li>
-<li><span id="components-child-occurrence" class="forge-contract-anchor"></span> <a href="components/#components-child-occurrence">child</a></li>
-<li><span id="components-child-reference" class="forge-contract-anchor"></span> <a href="components/#components-child-reference">child</a></li>
-<li><span id="components-component" class="forge-contract-anchor"></span> <a href="components/#components-component">Component</a></li>
-<li><span id="components-compose" class="forge-contract-anchor"></span> <a href="components/#components-compose">Composition</a></li>
-<li><span id="components-configure" class="forge-contract-anchor"></span> <a href="components/#components-configure">configure</a></li>
-<li><span id="components-copy" class="forge-contract-anchor"></span> <a href="components/#components-copy">copy</a></li>
-<li><span id="components-copy-occurrence" class="forge-contract-anchor"></span> <a href="components/#components-copy-occurrence">copy</a></li>
-<li><span id="components-datum-child" class="forge-contract-anchor"></span> <a href="components/#components-datum-child">datum</a></li>
-<li><span id="components-datum-component" class="forge-contract-anchor"></span> <a href="components/#components-datum-component">datum</a></li>
-<li><span id="components-datum-occurrence" class="forge-contract-anchor"></span> <a href="components/#components-datum-occurrence">datum</a></li>
-<li><span id="components-decorator" class="forge-contract-anchor"></span> <a href="components/#components-decorator">component</a></li>
-<li><span id="components-drawing-dimension" class="forge-contract-anchor"></span> <a href="components/#components-drawing-dimension">DrawingDimension</a></li>
-<li><span id="components-drawing-faces" class="forge-contract-anchor"></span> <a href="components/#components-drawing-faces">faces</a></li>
-<li><span id="components-drawing-linear" class="forge-contract-anchor"></span> <a href="components/#components-drawing-linear">linear</a></li>
-<li><span id="components-drawing-note" class="forge-contract-anchor"></span> <a href="components/#components-drawing-note">DrawingNote</a></li>
-<li><span id="components-drawing-radial" class="forge-contract-anchor"></span> <a href="components/#components-drawing-radial">radial</a></li>
-<li><span id="components-drawing-revision" class="forge-contract-anchor"></span> <a href="components/#components-drawing-revision">DrawingRevision</a></li>
-<li><span id="components-drawing-view" class="forge-contract-anchor"></span> <a href="components/#components-drawing-view">DrawingView</a></li>
-<li><span id="components-feature-component" class="forge-contract-anchor"></span> <a href="components/#components-feature-component">feature</a></li>
-<li><span id="components-feature-occurrence" class="forge-contract-anchor"></span> <a href="components/#components-feature-occurrence">feature</a></li>
-<li><span id="components-feature-reference" class="forge-contract-anchor"></span> <a href="components/#components-feature-reference">feature</a></li>
-<li><span id="components-material" class="forge-contract-anchor"></span> <a href="components/#components-material">Material</a></li>
-<li><span id="components-move-component" class="forge-contract-anchor"></span> <a href="components/#components-move-component">move</a></li>
-<li><span id="components-move-occurrence" class="forge-contract-anchor"></span> <a href="components/#components-move-occurrence">move</a></li>
-<li><span id="components-on-component" class="forge-contract-anchor"></span> <a href="components/#components-on-component">on</a></li>
-<li><span id="components-on-occurrence" class="forge-contract-anchor"></span> <a href="components/#components-on-occurrence">on</a></li>
-<li><span id="components-rotate-component" class="forge-contract-anchor"></span> <a href="components/#components-rotate-component">rotate</a></li>
-<li><span id="components-rotate-occurrence" class="forge-contract-anchor"></span> <a href="components/#components-rotate-occurrence">rotate</a></li>
-<li><span id="components-set" class="forge-contract-anchor"></span> <a href="components/#components-set">set</a></li>
-<li><span id="components-show-assembled" class="forge-contract-anchor"></span> <a href="components/#components-show-assembled">show_assembled</a></li>
-<li><span id="components-show-exploded" class="forge-contract-anchor"></span> <a href="components/#components-show-exploded">show_exploded</a></li>
-<li><span id="components-with-appearance" class="forge-contract-anchor"></span> <a href="components/#components-with-appearance">with_appearance</a></li>
-<li><span id="components-with-drawing" class="forge-contract-anchor"></span> <a href="components/#components-with-drawing">with_drawing</a></li>
-<li><span id="components-with-exploded-view" class="forge-contract-anchor"></span> <a href="components/#components-with-exploded-view">with_exploded_view</a></li>
-<li><span id="components-with-material" class="forge-contract-anchor"></span> <a href="components/#components-with-material">with_material</a></li>
+<h3 data-hextra-search-id="sketch--standalone-calls">Sketch — Standalone calls<span class="hx:absolute hx:-mt-20" id="sketch--standalone-calls"></span>
+    <a href="#sketch--standalone-calls" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
+<li><span id="sketch-sketch" class="forge-contract-anchor"></span> <a href="sketch/#sketch-sketch">Sketch</a> — Constructor</li>
 </ul>
-<h3 data-hextra-search-id="features">Features<span class="hx:absolute hx:-mt-20" id="features"></span>
-    <a href="#features" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
-<li><span id="features-chamfer" class="forge-contract-anchor"></span> <a href="features/#features-chamfer">chamfer</a></li>
-<li><span id="features-extrude" class="forge-contract-anchor"></span> <a href="features/#features-extrude">extrude</a></li>
-<li><span id="features-extrude-sketch" class="forge-contract-anchor"></span> <a href="features/#features-extrude-sketch">extrude</a></li>
-<li><span id="features-feature" class="forge-contract-anchor"></span> <a href="features/#features-feature">feature</a></li>
-<li><span id="features-fillet" class="forge-contract-anchor"></span> <a href="features/#features-fillet">fillet</a></li>
-<li><span id="features-loft" class="forge-contract-anchor"></span> <a href="features/#features-loft">Loft</a></li>
-<li><span id="features-revolve" class="forge-contract-anchor"></span> <a href="features/#features-revolve">revolve</a></li>
-<li><span id="features-shape-circular-pattern" class="forge-contract-anchor"></span> <a href="features/#features-shape-circular-pattern">circular_pattern</a></li>
-<li><span id="features-shape-linear-pattern" class="forge-contract-anchor"></span> <a href="features/#features-shape-linear-pattern">linear_pattern</a></li>
-<li><span id="features-shape-path-pattern" class="forge-contract-anchor"></span> <a href="features/#features-shape-path-pattern">path_pattern</a></li>
-<li><span id="features-shape-rectangular-pattern" class="forge-contract-anchor"></span> <a href="features/#features-shape-rectangular-pattern">rectangular_pattern</a></li>
-<li><span id="features-shell" class="forge-contract-anchor"></span> <a href="features/#features-shell">shell</a></li>
+<h3 data-hextra-search-id="sketch--methods-and-operators">Sketch — Methods and operators<span class="hx:absolute hx:-mt-20" id="sketch--methods-and-operators"></span>
+    <a href="#sketch--methods-and-operators" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
+<li><span id="sketch-chain" class="forge-contract-anchor"></span> <a href="sketch/#sketch-chain">Sketch.chain</a> — Method</li>
+<li><span id="sketch-chain-finish" class="forge-contract-anchor"></span> <a href="sketch/#sketch-chain-finish">SketchChain.finish</a> — Method</li>
+<li><span id="sketch-chain-line-to" class="forge-contract-anchor"></span> <a href="sketch/#sketch-chain-line-to">SketchChain.line_to</a> — Method</li>
+<li><span id="sketch-chain-tangent-arc-to" class="forge-contract-anchor"></span> <a href="sketch/#sketch-chain-tangent-arc-to">SketchChain.tangent_arc_to</a> — Method</li>
+<li><span id="sketch-circular-pattern" class="forge-contract-anchor"></span> <a href="sketch/#sketch-circular-pattern">Sketch.circular_pattern</a> — Method</li>
+<li><span id="sketch-exclude" class="forge-contract-anchor"></span> <a href="sketch/#sketch-exclude">SketchPattern.exclude</a> — Method</li>
+<li><span id="sketch-line" class="forge-contract-anchor"></span> <a href="sketch/#sketch-line">Sketch.line</a> — Method</li>
+<li><span id="sketch-linear-pattern" class="forge-contract-anchor"></span> <a href="sketch/#sketch-linear-pattern">Sketch.linear_pattern</a> — Method</li>
+<li><span id="sketch-mirror" class="forge-contract-anchor"></span> <a href="sketch/#sketch-mirror">Sketch.mirror</a> — Method</li>
+<li><span id="sketch-rectangular-pattern" class="forge-contract-anchor"></span> <a href="sketch/#sketch-rectangular-pattern">Sketch.rectangular_pattern</a> — Method</li>
+<li><span id="sketch-select" class="forge-contract-anchor"></span> <a href="sketch/#sketch-select">SketchPattern.select</a> — Method</li>
+</ul>
+<h3 data-hextra-search-id="components--standalone-calls">Components — Standalone calls<span class="hx:absolute hx:-mt-20" id="components--standalone-calls"></span>
+    <a href="#components--standalone-calls" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
+<li><span id="components-assembly" class="forge-contract-anchor"></span> <a href="components/#components-assembly">Assembly</a> — Constructor</li>
+<li><span id="components-assembly-decorator" class="forge-contract-anchor"></span> <a href="components/#components-assembly-decorator">assembly</a> — Decorator</li>
+<li><span id="components-component" class="forge-contract-anchor"></span> <a href="components/#components-component">Component</a> — Constructor</li>
+<li><span id="components-decorator" class="forge-contract-anchor"></span> <a href="components/#components-decorator">component</a> — Decorator</li>
+<li><span id="components-drawing-dimension" class="forge-contract-anchor"></span> <a href="components/#components-drawing-dimension">DrawingDimension</a> — Constructor</li>
+<li><span id="components-drawing-note" class="forge-contract-anchor"></span> <a href="components/#components-drawing-note">DrawingNote</a> — Constructor</li>
+<li><span id="components-drawing-revision" class="forge-contract-anchor"></span> <a href="components/#components-drawing-revision">DrawingRevision</a> — Constructor</li>
+<li><span id="components-drawing-view" class="forge-contract-anchor"></span> <a href="components/#components-drawing-view">DrawingView</a> — Constructor</li>
+<li><span id="components-material" class="forge-contract-anchor"></span> <a href="components/#components-material">Material</a> — Function</li>
+</ul>
+<h3 data-hextra-search-id="components--methods-and-operators">Components — Methods and operators<span class="hx:absolute hx:-mt-20" id="components--methods-and-operators"></span>
+    <a href="#components--methods-and-operators" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
+<li><span id="components-align-component" class="forge-contract-anchor"></span> <a href="components/#components-align-component">Component.align</a> — Method</li>
+<li><span id="components-align-occurrence" class="forge-contract-anchor"></span> <a href="components/#components-align-occurrence">Occurrence.align</a> — Method</li>
+<li><span id="components-at-component" class="forge-contract-anchor"></span> <a href="components/#components-at-component">Component.at</a> — Method</li>
+<li><span id="components-at-occurrence" class="forge-contract-anchor"></span> <a href="components/#components-at-occurrence">Occurrence.at</a> — Method</li>
+<li><span id="components-attach-component" class="forge-contract-anchor"></span> <a href="components/#components-attach-component">Component.attach</a> — Method</li>
+<li><span id="components-attach-occurrence" class="forge-contract-anchor"></span> <a href="components/#components-attach-occurrence">Occurrence.attach</a> — Method</li>
+<li><span id="components-child-component" class="forge-contract-anchor"></span> <a href="components/#components-child-component">Component.child</a> — Method</li>
+<li><span id="components-child-occurrence" class="forge-contract-anchor"></span> <a href="components/#components-child-occurrence">Occurrence.child</a> — Method</li>
+<li><span id="components-child-reference" class="forge-contract-anchor"></span> <a href="components/#components-child-reference">ChildReference.child</a> — Method</li>
+<li><span id="components-compose" class="forge-contract-anchor"></span> <a href="components/#components-compose">Composition</a> — Operator</li>
+<li><span id="components-configure" class="forge-contract-anchor"></span> <a href="components/#components-configure">Component.configure</a> — Method</li>
+<li><span id="components-copy" class="forge-contract-anchor"></span> <a href="components/#components-copy">Component.copy</a> — Method</li>
+<li><span id="components-copy-occurrence" class="forge-contract-anchor"></span> <a href="components/#components-copy-occurrence">Occurrence.copy</a> — Method</li>
+<li><span id="components-datum-child" class="forge-contract-anchor"></span> <a href="components/#components-datum-child">ChildReference.datum</a> — Method</li>
+<li><span id="components-datum-component" class="forge-contract-anchor"></span> <a href="components/#components-datum-component">Component.datum</a> — Method</li>
+<li><span id="components-datum-occurrence" class="forge-contract-anchor"></span> <a href="components/#components-datum-occurrence">Occurrence.datum</a> — Method</li>
+<li><span id="components-drawing-faces" class="forge-contract-anchor"></span> <a href="components/#components-drawing-faces">DrawingDimension.faces</a> — Method</li>
+<li><span id="components-drawing-linear" class="forge-contract-anchor"></span> <a href="components/#components-drawing-linear">DrawingDimension.linear</a> — Method</li>
+<li><span id="components-drawing-radial" class="forge-contract-anchor"></span> <a href="components/#components-drawing-radial">DrawingDimension.radial</a> — Method</li>
+<li><span id="components-feature-component" class="forge-contract-anchor"></span> <a href="components/#components-feature-component">Component.feature</a> — Method</li>
+<li><span id="components-feature-occurrence" class="forge-contract-anchor"></span> <a href="components/#components-feature-occurrence">Occurrence.feature</a> — Method</li>
+<li><span id="components-feature-reference" class="forge-contract-anchor"></span> <a href="components/#components-feature-reference">ChildReference.feature</a> — Method</li>
+<li><span id="components-move-component" class="forge-contract-anchor"></span> <a href="components/#components-move-component">Component.move</a> — Method</li>
+<li><span id="components-move-occurrence" class="forge-contract-anchor"></span> <a href="components/#components-move-occurrence">Occurrence.move</a> — Method</li>
+<li><span id="components-on-component" class="forge-contract-anchor"></span> <a href="components/#components-on-component">Component.on</a> — Method</li>
+<li><span id="components-on-occurrence" class="forge-contract-anchor"></span> <a href="components/#components-on-occurrence">Occurrence.on</a> — Method</li>
+<li><span id="components-rotate-component" class="forge-contract-anchor"></span> <a href="components/#components-rotate-component">Component.rotate</a> — Method</li>
+<li><span id="components-rotate-occurrence" class="forge-contract-anchor"></span> <a href="components/#components-rotate-occurrence">Occurrence.rotate</a> — Method</li>
+<li><span id="components-set" class="forge-contract-anchor"></span> <a href="components/#components-set">Component.set</a> — Method</li>
+<li><span id="components-show-assembled" class="forge-contract-anchor"></span> <a href="components/#components-show-assembled">Assembly.show_assembled</a> — Method</li>
+<li><span id="components-show-exploded" class="forge-contract-anchor"></span> <a href="components/#components-show-exploded">Assembly.show_exploded</a> — Method</li>
+<li><span id="components-with-appearance" class="forge-contract-anchor"></span> <a href="components/#components-with-appearance">Component.with_appearance</a> — Method</li>
+<li><span id="components-with-drawing" class="forge-contract-anchor"></span> <a href="components/#components-with-drawing">Component.with_drawing</a> — Method</li>
+<li><span id="components-with-exploded-view" class="forge-contract-anchor"></span> <a href="components/#components-with-exploded-view">Assembly.with_exploded_view</a> — Method</li>
+<li><span id="components-with-material" class="forge-contract-anchor"></span> <a href="components/#components-with-material">Component.with_material</a> — Method</li>
+</ul>
+<h3 data-hextra-search-id="features--standalone-calls">Features — Standalone calls<span class="hx:absolute hx:-mt-20" id="features--standalone-calls"></span>
+    <a href="#features--standalone-calls" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
+<li><span id="features-feature" class="forge-contract-anchor"></span> <a href="features/#features-feature">feature</a> — Function</li>
+<li><span id="features-loft" class="forge-contract-anchor"></span> <a href="features/#features-loft">Loft</a> — Function</li>
+</ul>
+<h3 data-hextra-search-id="features--methods-and-operators">Features — Methods and operators<span class="hx:absolute hx:-mt-20" id="features--methods-and-operators"></span>
+    <a href="#features--methods-and-operators" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
+<li><span id="features-chamfer" class="forge-contract-anchor"></span> <a href="features/#features-chamfer">Shape.chamfer</a> — Method</li>
+<li><span id="features-extrude" class="forge-contract-anchor"></span> <a href="features/#features-extrude">Shape2D.extrude</a> — Method</li>
+<li><span id="features-extrude-sketch" class="forge-contract-anchor"></span> <a href="features/#features-extrude-sketch">Sketch.extrude</a> — Method</li>
+<li><span id="features-fillet" class="forge-contract-anchor"></span> <a href="features/#features-fillet">Shape.fillet</a> — Method</li>
+<li><span id="features-revolve" class="forge-contract-anchor"></span> <a href="features/#features-revolve">Sketch.revolve</a> — Method</li>
+<li><span id="features-shape-circular-pattern" class="forge-contract-anchor"></span> <a href="features/#features-shape-circular-pattern">Shape.circular_pattern</a> — Method</li>
+<li><span id="features-shape-linear-pattern" class="forge-contract-anchor"></span> <a href="features/#features-shape-linear-pattern">Shape.linear_pattern</a> — Method</li>
+<li><span id="features-shape-path-pattern" class="forge-contract-anchor"></span> <a href="features/#features-shape-path-pattern">Shape.path_pattern</a> — Method</li>
+<li><span id="features-shape-rectangular-pattern" class="forge-contract-anchor"></span> <a href="features/#features-shape-rectangular-pattern">Shape.rectangular_pattern</a> — Method</li>
+<li><span id="features-shell" class="forge-contract-anchor"></span> <a href="features/#features-shell">Shape.shell</a> — Method</li>
 </ul>
 <h3 data-hextra-search-id="sheet-metal">Sheet Metal<span class="hx:absolute hx:-mt-20" id="sheet-metal"></span>
     <a href="#sheet-metal" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
-<li><span id="features-contour-flange" class="forge-contract-anchor"></span> <a href="sheet-metal/#features-contour-flange">contour_flange</a></li>
-<li><span id="features-flange" class="forge-contract-anchor"></span> <a href="sheet-metal/#features-flange">flange</a></li>
-<li><span id="features-fold" class="forge-contract-anchor"></span> <a href="sheet-metal/#features-fold">fold</a></li>
-<li><span id="features-hem" class="forge-contract-anchor"></span> <a href="sheet-metal/#features-hem">hem</a></li>
-<li><span id="features-path-flange" class="forge-contract-anchor"></span> <a href="sheet-metal/#features-path-flange">path_flange</a></li>
-<li><span id="features-perforate" class="forge-contract-anchor"></span> <a href="sheet-metal/#features-perforate">perforate</a></li>
-<li><span id="features-sheet-metal" class="forge-contract-anchor"></span> <a href="sheet-metal/#features-sheet-metal">sheet_metal</a></li>
+<li><span id="features-contour-flange" class="forge-contract-anchor"></span> <a href="sheet-metal/#features-contour-flange">OpenSketchChain.contour_flange</a> — Method</li>
+<li><span id="features-flange" class="forge-contract-anchor"></span> <a href="sheet-metal/#features-flange">Shape.flange</a> — Method</li>
+<li><span id="features-fold" class="forge-contract-anchor"></span> <a href="sheet-metal/#features-fold">Shape.fold</a> — Method</li>
+<li><span id="features-hem" class="forge-contract-anchor"></span> <a href="sheet-metal/#features-hem">Shape.hem</a> — Method</li>
+<li><span id="features-path-flange" class="forge-contract-anchor"></span> <a href="sheet-metal/#features-path-flange">Shape.path_flange</a> — Method</li>
+<li><span id="features-perforate" class="forge-contract-anchor"></span> <a href="sheet-metal/#features-perforate">Shape.perforate</a> — Method</li>
+<li><span id="features-sheet-metal" class="forge-contract-anchor"></span> <a href="sheet-metal/#features-sheet-metal">Sketch.sheet_metal</a> — Method</li>
 </ul>
-<h3 data-hextra-search-id="plastic">Plastic<span class="hx:absolute hx:-mt-20" id="plastic"></span>
-    <a href="#plastic" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
-<li><span id="features-boss" class="forge-contract-anchor"></span> <a href="plastic/#features-boss">Boss</a></li>
-<li><span id="features-lip" class="forge-contract-anchor"></span> <a href="plastic/#features-lip">Lip</a></li>
-<li><span id="features-plastic-at" class="forge-contract-anchor"></span> <a href="plastic/#features-plastic-at">at</a></li>
-<li><span id="features-plastic-on" class="forge-contract-anchor"></span> <a href="plastic/#features-plastic-on">on</a></li>
-<li><span id="features-rest" class="forge-contract-anchor"></span> <a href="plastic/#features-rest">Rest</a></li>
-<li><span id="features-snap-fit" class="forge-contract-anchor"></span> <a href="plastic/#features-snap-fit">SnapFit</a></li>
+<h3 data-hextra-search-id="plastic--standalone-calls">Plastic — Standalone calls<span class="hx:absolute hx:-mt-20" id="plastic--standalone-calls"></span>
+    <a href="#plastic--standalone-calls" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
+<li><span id="features-boss" class="forge-contract-anchor"></span> <a href="plastic/#features-boss">Boss</a> — Function</li>
+<li><span id="features-lip" class="forge-contract-anchor"></span> <a href="plastic/#features-lip">Lip</a> — Function</li>
+<li><span id="features-rest" class="forge-contract-anchor"></span> <a href="plastic/#features-rest">Rest</a> — Function</li>
+<li><span id="features-snap-fit" class="forge-contract-anchor"></span> <a href="plastic/#features-snap-fit">SnapFit</a> — Function</li>
+</ul>
+<h3 data-hextra-search-id="plastic--methods-and-operators">Plastic — Methods and operators<span class="hx:absolute hx:-mt-20" id="plastic--methods-and-operators"></span>
+    <a href="#plastic--methods-and-operators" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
+<li><span id="features-plastic-at" class="forge-contract-anchor"></span> <a href="plastic/#features-plastic-at">PlasticFeature.at</a> — Method</li>
+<li><span id="features-plastic-on" class="forge-contract-anchor"></span> <a href="plastic/#features-plastic-on">PlasticFeature.on</a> — Method</li>
 </ul>
 <h3 data-hextra-search-id="transformations">Transformations<span class="hx:absolute hx:-mt-20" id="transformations"></span>
     <a href="#transformations" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
-<li><span id="transformations-align" class="forge-contract-anchor"></span> <a href="transformations/#transformations-align">align</a></li>
-<li><span id="transformations-at" class="forge-contract-anchor"></span> <a href="transformations/#transformations-at">at</a></li>
-<li><span id="transformations-attach" class="forge-contract-anchor"></span> <a href="transformations/#transformations-attach">attach</a></li>
-<li><span id="transformations-mirror" class="forge-contract-anchor"></span> <a href="transformations/#transformations-mirror">mirror</a></li>
-<li><span id="transformations-move" class="forge-contract-anchor"></span> <a href="transformations/#transformations-move">move</a></li>
-<li><span id="transformations-move2d" class="forge-contract-anchor"></span> <a href="transformations/#transformations-move2d">move</a></li>
-<li><span id="transformations-on" class="forge-contract-anchor"></span> <a href="transformations/#transformations-on">on</a></li>
-<li><span id="transformations-rotate" class="forge-contract-anchor"></span> <a href="transformations/#transformations-rotate">rotate</a></li>
+<li><span id="transformations-align" class="forge-contract-anchor"></span> <a href="transformations/#transformations-align">Shape.align</a> — Method</li>
+<li><span id="transformations-at" class="forge-contract-anchor"></span> <a href="transformations/#transformations-at">Shape.at</a> — Method</li>
+<li><span id="transformations-attach" class="forge-contract-anchor"></span> <a href="transformations/#transformations-attach">Shape.attach</a> — Method</li>
+<li><span id="transformations-mirror" class="forge-contract-anchor"></span> <a href="transformations/#transformations-mirror">Shape.mirror</a> — Method</li>
+<li><span id="transformations-move" class="forge-contract-anchor"></span> <a href="transformations/#transformations-move">Shape.move</a> — Method</li>
+<li><span id="transformations-move2d" class="forge-contract-anchor"></span> <a href="transformations/#transformations-move2d">Shape2D.move</a> — Method</li>
+<li><span id="transformations-on" class="forge-contract-anchor"></span> <a href="transformations/#transformations-on">Shape.on</a> — Method</li>
+<li><span id="transformations-rotate" class="forge-contract-anchor"></span> <a href="transformations/#transformations-rotate">Shape.rotate</a> — Method</li>
 </ul>
 <h3 data-hextra-search-id="body-operations">Body operations<span class="hx:absolute hx:-mt-20" id="body-operations"></span>
     <a href="#body-operations" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
-<li><span id="body-configure" class="forge-contract-anchor"></span> <a href="body/#body-configure">configure</a></li>
-<li><span id="body-copy" class="forge-contract-anchor"></span> <a href="body/#body-copy">copy</a></li>
-<li><span id="body-face" class="forge-contract-anchor"></span> <a href="body/#body-face">face</a></li>
-<li><span id="body-feature-suppress-when" class="forge-contract-anchor"></span> <a href="body/#body-feature-suppress-when">feature_suppress_when</a></li>
-<li><span id="body-name" class="forge-contract-anchor"></span> <a href="body/#body-name">name</a></li>
-<li><span id="body-rename" class="forge-contract-anchor"></span> <a href="body/#body-rename">rename</a></li>
-<li><span id="body-segments" class="forge-contract-anchor"></span> <a href="body/#body-segments">segments</a></li>
-<li><span id="body-set" class="forge-contract-anchor"></span> <a href="body/#body-set">set</a></li>
-<li><span id="body-vertices" class="forge-contract-anchor"></span> <a href="body/#body-vertices">vertices</a></li>
-<li><span id="body-with-appearance" class="forge-contract-anchor"></span> <a href="body/#body-with-appearance">with_appearance</a></li>
-<li><span id="body-with-material" class="forge-contract-anchor"></span> <a href="body/#body-with-material">with_material</a></li>
+<li><span id="body-configure" class="forge-contract-anchor"></span> <a href="body/#body-configure">Shape.configure</a> — Method</li>
+<li><span id="body-copy" class="forge-contract-anchor"></span> <a href="body/#body-copy">Shape.copy</a> — Method</li>
+<li><span id="body-face" class="forge-contract-anchor"></span> <a href="body/#body-face">Shape.face</a> — Method</li>
+<li><span id="body-feature-suppress-when" class="forge-contract-anchor"></span> <a href="body/#body-feature-suppress-when">Shape.feature_suppress_when</a> — Method</li>
+<li><span id="body-name" class="forge-contract-anchor"></span> <a href="body/#body-name">Shape.name</a> — Property</li>
+<li><span id="body-rename" class="forge-contract-anchor"></span> <a href="body/#body-rename">Shape.rename</a> — Method</li>
+<li><span id="body-segments" class="forge-contract-anchor"></span> <a href="body/#body-segments">Shape.segments</a> — Property</li>
+<li><span id="body-set" class="forge-contract-anchor"></span> <a href="body/#body-set">Shape.set</a> — Method</li>
+<li><span id="body-vertices" class="forge-contract-anchor"></span> <a href="body/#body-vertices">Shape.vertices</a> — Property</li>
+<li><span id="body-with-appearance" class="forge-contract-anchor"></span> <a href="body/#body-with-appearance">Shape.with_appearance</a> — Method</li>
+<li><span id="body-with-material" class="forge-contract-anchor"></span> <a href="body/#body-with-material">Shape.with_material</a> — Method</li>
 </ul>
 <h3 data-hextra-search-id="booleans">Booleans<span class="hx:absolute hx:-mt-20" id="booleans"></span>
     <a href="#booleans" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
-<li><span id="booleans-add" class="forge-contract-anchor"></span> <a href="booleans/#booleans-add">Addition</a></li>
-<li><span id="booleans-cut" class="forge-contract-anchor"></span> <a href="booleans/#booleans-cut">Cut</a></li>
-<li><span id="booleans-cut2d" class="forge-contract-anchor"></span> <a href="booleans/#booleans-cut2d">Cut 2D</a></li>
-<li><span id="booleans-intersect" class="forge-contract-anchor"></span> <a href="booleans/#booleans-intersect">Intersect</a></li>
-<li><span id="booleans-intersect2d" class="forge-contract-anchor"></span> <a href="booleans/#booleans-intersect2d">Intersect 2D</a></li>
-<li><span id="booleans-union" class="forge-contract-anchor"></span> <a href="booleans/#booleans-union">Union</a></li>
-<li><span id="booleans-union2d" class="forge-contract-anchor"></span> <a href="booleans/#booleans-union2d">Union 2D</a></li>
+<li><span id="booleans-add" class="forge-contract-anchor"></span> <a href="booleans/#booleans-add">Addition</a> — Operator</li>
+<li><span id="booleans-cut" class="forge-contract-anchor"></span> <a href="booleans/#booleans-cut">Cut</a> — Operator</li>
+<li><span id="booleans-cut2d" class="forge-contract-anchor"></span> <a href="booleans/#booleans-cut2d">Cut 2D</a> — Operator</li>
+<li><span id="booleans-intersect" class="forge-contract-anchor"></span> <a href="booleans/#booleans-intersect">Intersect</a> — Operator</li>
+<li><span id="booleans-intersect2d" class="forge-contract-anchor"></span> <a href="booleans/#booleans-intersect2d">Intersect 2D</a> — Operator</li>
+<li><span id="booleans-union" class="forge-contract-anchor"></span> <a href="booleans/#booleans-union">Union</a> — Operator</li>
+<li><span id="booleans-union2d" class="forge-contract-anchor"></span> <a href="booleans/#booleans-union2d">Union 2D</a> — Operator</li>
 </ul>
 <h3 data-hextra-search-id="parameters">Parameters<span class="hx:absolute hx:-mt-20" id="parameters"></span>
     <a href="#parameters" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
-<li><span id="parameters-half" class="forge-contract-anchor"></span> <a href="parameters/#parameters-half">half</a></li>
-<li><span id="parameters-midpoint" class="forge-contract-anchor"></span> <a href="parameters/#parameters-midpoint">midpoint</a></li>
-<li><span id="parameters-num" class="forge-contract-anchor"></span> <a href="parameters/#parameters-num">num</a></li>
-<li><span id="parameters-parameter" class="forge-contract-anchor"></span> <a href="parameters/#parameters-parameter">Parameter</a></li>
+<li><span id="parameters-half" class="forge-contract-anchor"></span> <a href="parameters/#parameters-half">half</a> — Function</li>
+<li><span id="parameters-midpoint" class="forge-contract-anchor"></span> <a href="parameters/#parameters-midpoint">midpoint</a> — Function</li>
+<li><span id="parameters-num" class="forge-contract-anchor"></span> <a href="parameters/#parameters-num">num</a> — Function</li>
+<li><span id="parameters-parameter" class="forge-contract-anchor"></span> <a href="parameters/#parameters-parameter">Parameter</a> — Constructor</li>
 </ul>
 <h3 data-hextra-search-id="cadmath">CADMath<span class="hx:absolute hx:-mt-20" id="cadmath"></span>
     <a href="#cadmath" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
-<li><span id="cadmath-abs" class="forge-contract-anchor"></span> <a href="cadmath/#cadmath-abs">cadmath.abs</a></li>
-<li><span id="cadmath-atan" class="forge-contract-anchor"></span> <a href="cadmath/#cadmath-atan">cadmath.atan</a></li>
-<li><span id="cadmath-floor" class="forge-contract-anchor"></span> <a href="cadmath/#cadmath-floor">cadmath.floor</a></li>
-<li><span id="cadmath-max" class="forge-contract-anchor"></span> <a href="cadmath/#cadmath-max">cadmath.max</a></li>
-<li><span id="cadmath-min" class="forge-contract-anchor"></span> <a href="cadmath/#cadmath-min">cadmath.min</a></li>
-<li><span id="cadmath-round" class="forge-contract-anchor"></span> <a href="cadmath/#cadmath-round">cadmath.round</a></li>
-<li><span id="cadmath-sqrt" class="forge-contract-anchor"></span> <a href="cadmath/#cadmath-sqrt">cadmath.sqrt</a></li>
+<li><span id="cadmath-abs" class="forge-contract-anchor"></span> <a href="cadmath/#cadmath-abs">cadmath.abs</a> — Function</li>
+<li><span id="cadmath-atan" class="forge-contract-anchor"></span> <a href="cadmath/#cadmath-atan">cadmath.atan</a> — Function</li>
+<li><span id="cadmath-floor" class="forge-contract-anchor"></span> <a href="cadmath/#cadmath-floor">cadmath.floor</a> — Function</li>
+<li><span id="cadmath-max" class="forge-contract-anchor"></span> <a href="cadmath/#cadmath-max">cadmath.max</a> — Function</li>
+<li><span id="cadmath-min" class="forge-contract-anchor"></span> <a href="cadmath/#cadmath-min">cadmath.min</a> — Function</li>
+<li><span id="cadmath-round" class="forge-contract-anchor"></span> <a href="cadmath/#cadmath-round">cadmath.round</a> — Function</li>
+<li><span id="cadmath-sqrt" class="forge-contract-anchor"></span> <a href="cadmath/#cadmath-sqrt">cadmath.sqrt</a> — Function</li>
 </ul>
 <h3 data-hextra-search-id="geometry">Geometry<span class="hx:absolute hx:-mt-20" id="geometry"></span>
     <a href="#geometry" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
@@ -1177,7 +1249,7 @@ Primitives 2D ArcBy ArcTo Circle2D Close Down Ellipse2D Left LineBy LineTo Path2
     </div>
   </dialog>
     <script defer src="/lib.py.cad.cbpf/dev/js/main.min.6f37622a40baf1aea45e427d480317d57c6dffc9eba99e6fe42c4fb361e8c894.js" integrity="sha256-bzdiKkC68a6kXkJ9SAMX1Xxt/8nrqZ5v5CxPs2HoyJQ="></script>
-<script defer src="/lib.py.cad.cbpf/dev/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/dev/en.search.min.a984ad00ec1e20c5d71cec9e1474a36ef28930f4a6ffd7aa16f20ad8b03cf0af.js" integrity="sha256-qYStAOweIMXXHOyeFHSjbvKJMPSm/9eqFvIK2LA88K8="></script>
+<script defer src="/lib.py.cad.cbpf/dev/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/dev/en.search.min.9d387f65e9fc1b3f865d51bbead6dfa97f87b0d7883e8e1a21e8badf416d4bc1.js" integrity="sha256-nTh/Zen8Gz&#43;GXVG76tbfqX&#43;HsNeIPo4aIei630FtS8E="></script>
     <script defer src="/lib.py.cad.cbpf/dev/en.search-dialog.min.fda123910557b5b3a328696105af51f85abc3cfc6784387c49b11b5b857b256f.js" integrity="sha256-/aEjkQVXtbOjKGlhBa9R&#43;Fq8PPxnhDh8SbEbW4V7JW8="></script>
   </body>
 </html>
