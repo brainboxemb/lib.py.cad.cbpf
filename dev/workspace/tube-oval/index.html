@@ -10,7 +10,7 @@
 <link fetchpriority="low" href="/lib.py.cad.cbpf/dev/site.webmanifest" rel="manifest" />
 <title>OvalTube example – CBPF</title>
   <meta name="description" content="Workspace index · Open normal example page
-Example Cone Mixed diameter and radius frustum Arbitrary direction Diagonal cylinder Negative direction Cylinder by radius Scaled vector Cylinder X Cylinder Y Cylinder Z Moved sphere Simple box Sphere Sphere by diameter TaperedBox example Torus OvalTube example RectTube example Tube example Reusable angled sketch support SlotArcCenter2D cut in plate SlotArcThreePoint2D cut in plate SlotCenterPoint2D cut in plate SlotCenterToCenter2D cut in plate Ellipse2D SlotOverall2D cut in plate Connected profile Connected profile profile_grid_exclude profile_grid_select RegularPolygon2D Individual native corner radii RoundedRectangle2D Plate sketch with radius and diameter circles Raised editable text Independent named copy Asymmetric chamfer Vertical edges extrude_cut extrude_intersection extrude_interval extrude_negative extrude_positive extrude_symmetric extrude_tube extrude_union extrude_xz Countersink on negative extrusion bottom Native planar face selection Face-attached through cut Hole rim Top face edges Vertical edges Copy, rotate and place a hole composition hole_counterbore hole_countersink hole_simple hole_threaded Circular frustum Named polygon Material and independent appearance Entire rectangle without a hole Only the circular disk Plate with a hole Turned cylinder Open tray composite intersect containing intersect curved intersect cut Cut 2D Face hole intersect Intersect 2D Stack two boxes moved cut nested cut Overlapping boxes round boss round through hole Chain three boxes unchanged cut Union 2D Direct consumer Plate Independent rounded contours Mirror an asymmetric body circular pattern Legacy named cut pattern linear pattern Closed contour pattern rectangular pattern Create an associative circular sketch pattern. Linear holes Mirror sketch curves with native symmetry constraints. Create an associative rectangular sketch pattern. Editable compensated dimensions Dimensioned constant in native pattern count and spacing Post-construction length Post-construction length Editable centered box Native mathematical dependencies Editable path width and corner radius Function-based editable plate Editable polygon width and corner radius Static assembly context Static assembly decorator Component context Component decorator Editable class-based plate Component material and appearance Component profile and explicit compensated width Three linked cubes with automatic and manual views Native Hinge Linked native Hinge Linked component copy Ordered occurrence placement Absolute box Absolute placement of a right-nested union Absolute sphere with explicit anchor align top Box with corner origin Horizontal cylinder resting on Z zero Explicit oblique sketch frame Move a box Move, cut, then move again Move a composite Boolean tool Move the result of a nested union Editable plate with movable hole Parametric bottom anchor (consumer regression) Rotate the same body using axis and angle Rotate an asymmetric body Plate sketch Nested assembly placement Attached cutter Side attachment Top attachment of an oriented cylinder Nested named components Centered on the top face on side on top Size table Configured child definition Optional native cut Editable sheet blank Contour flange Edge flange Native fold Hem Path flange Perforate Technical plate drawing Open Primary record Model and source Model Native preview unavailable for this source revision.
+Example Cone Mixed diameter and radius frustum Arbitrary direction Diagonal cylinder Negative direction Cylinder by radius Scaled vector Cylinder X Cylinder Y Cylinder Z Moved sphere Simple box Sphere Sphere by diameter TaperedBox example Torus OvalTube example RectTube example Tube example Reusable angled sketch support SlotArcCenter2D cut in plate SlotArcThreePoint2D cut in plate SlotCenterPoint2D cut in plate SlotCenterToCenter2D cut in plate Ellipse2D SlotOverall2D cut in plate Connected profile Connected profile profile_grid_exclude profile_grid_select RegularPolygon2D Individual native corner radii RoundedRectangle2D Plate sketch with radius and diameter circles Raised editable text Independent named copy Asymmetric chamfer Vertical edges extrude_cut extrude_intersection extrude_interval extrude_negative extrude_positive extrude_symmetric extrude_tube extrude_union extrude_xz Countersink on negative extrusion bottom Native planar face selection Face-attached through cut Hole rim Top face edges Vertical edges Copy, rotate and place a hole composition hole_counterbore hole_countersink hole_simple hole_threaded Circular frustum Named polygon Material and independent appearance Entire rectangle without a hole Only the circular disk Plate with a hole Turned cylinder Open tray composite intersect containing intersect curved intersect cut Cut 2D Face hole intersect Intersect 2D Stack two boxes moved cut nested cut Overlapping boxes round boss round through hole Chain three boxes unchanged cut Union 2D Direct consumer Plate Independent rounded contours Mirror an asymmetric body circular pattern Legacy named cut pattern linear pattern Closed contour pattern rectangular pattern Create an associative circular sketch pattern. Linear holes Mirror sketch curves with native symmetry constraints. Create an associative rectangular sketch pattern. Editable compensated dimensions Dimensioned constant in native pattern count and spacing Post-construction length Post-construction length Editable centered box Native mathematical dependencies Editable path width and corner radius Function-based editable plate Editable polygon width and corner radius Static assembly context Static assembly decorator Component context Component decorator Editable class-based plate Component material and appearance Component profile and explicit compensated width Three linked cubes with automatic and manual views Native Hinge Linked native Hinge Linked component copy Ordered occurrence placement Absolute box Absolute placement of a right-nested union Absolute sphere with explicit anchor align top Box with corner origin Horizontal cylinder resting on Z zero Explicit oblique sketch frame Move a box Move, cut, then move again Move a composite Boolean tool Move the result of a nested union Editable plate with movable hole Parametric bottom anchor (consumer regression) Rotate the same body using axis and angle Rotate an asymmetric body Plate sketch Nested assembly placement Attached cutter Side attachment Top attachment of an oriented cylinder Nested named components Centered on the top face on side on top Display plate positions Size table Configured child definition Optional native cut Editable sheet blank Contour flange Edge flange Native fold Hem Path flange Perforate Technical plate drawing Open Primary record Model and source Model Native preview unavailable for this source revision.
 Design information Authored API example description (exact same model source):
 Create a hollow section.
 Model source examples/tube_oval/model.py
@@ -18,8 +18,8 @@ from cbpf import OvalTube model = OvalTube(60, 40, 2, 30) Model parameters Decla
 No named model parameters declared.
 Expected model setup (IR) { &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;open&#34;: [ &#34;bottom&#34;, &#34;top&#34; ], &#34;source&#34;: { &#34;geometry&#34;: { &#34;direction&#34;: &#34;both&#34;, &#34;distance&#34;: 30, &#34;source&#34;: { &#34;entities&#34;: [ { &#34;length&#34;: 60, &#34;position&#34;: [ 0, 0 ], &#34;type&#34;: &#34;ellipse2d&#34;, &#34;width&#34;: 40 } ], &#34;name&#34;: &#34;Oval tube profile&#34;, &#34;plane&#34;: &#34;XY&#34;, &#34;type&#34;: &#34;sketch&#34; }, &#34;type&#34;: &#34;extrude&#34; }, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;thickness&#34;: 2, &#34;type&#34;: &#34;shell&#34; }, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence No native geometry report is available in this projection.
 Published files No native files are linked in this projection.
-Qualification context step0128 · passed
-Source revision: 7c2e2c1038d682aa040f573e929debeb3b964436
+Qualification context step0129 · passed
+Source revision: 8a43457373ae607b74409e78d332df51fdcd4005
 Related record Overview API Reference OvalTube Create a native elliptical hollow section.
 OvalTube(width, depth, wall, h, *, anchor=Anchor.CENTER)
 Compose an exact ellipse extrusion with an inward native shell. Width must exceed depth, and wall must be below the minimum radius of curvature. Use Tube for equal diameters.
@@ -95,6 +95,8 @@ No explicit example-to-verification evidence link in this projection." /><link r
           
             
               Mixed diameter and radius frustum
+            
+          
             
           
             
@@ -606,6 +608,8 @@ No explicit example-to-verification evidence link in this projection." /><link r
             
           
             
+          
+            
               Reusable angled sketch support
             
           
@@ -731,6 +735,8 @@ No explicit example-to-verification evidence link in this projection." /><link r
           
             
               SlotCenterToCenter2D cut in plate
+            
+          
             
           
             
@@ -1130,6 +1136,8 @@ No explicit example-to-verification evidence link in this projection." /><link r
             
           
             
+          
+            
               extrude_cut
             
           
@@ -1445,6 +1453,8 @@ No explicit example-to-verification evidence link in this projection." /><link r
           
             
               composite intersect
+            
+          
             
           
             
@@ -1796,6 +1806,8 @@ No explicit example-to-verification evidence link in this projection." /><link r
             
           
             
+          
+            
               Direct consumer Plate
             
           
@@ -2064,6 +2076,8 @@ No explicit example-to-verification evidence link in this projection." /><link r
         
       
         
+          
+            
           
             
           
@@ -2498,6 +2512,8 @@ No explicit example-to-verification evidence link in this projection." /><link r
             
           
             
+          
+            
               Three linked cubes with automatic and manual views
             
           
@@ -2741,6 +2757,8 @@ No explicit example-to-verification evidence link in this projection." /><link r
           
             
               Horizontal cylinder resting on Z zero
+            
+          
             
           
             
@@ -3236,6 +3254,8 @@ No explicit example-to-verification evidence link in this projection." /><link r
             
           
             
+          
+            
               Nested named components
             
           
@@ -3431,6 +3451,10 @@ No explicit example-to-verification evidence link in this projection." /><link r
           
             
           
+            
+          
+            
+              Display plate positions
             
           
             
@@ -3942,6 +3966,8 @@ No explicit example-to-verification evidence link in this projection." /><link r
             
           
             
+          
+            
               Editable sheet blank
             
           
@@ -4010,6 +4036,8 @@ No explicit example-to-verification evidence link in this projection." /><link r
         
       
         
+          
+            
           
             
           
@@ -4832,8 +4860,8 @@ model = OvalTube(60, 40, 2, 30)
     No native files are linked in this projection.
   
   Qualification context
-  step0128 · passed
-  Source revision: 7c2e2c1038d682aa040f573e929debeb3b964436
+  step0129 · passed
+  Source revision: 8a43457373ae607b74409e78d332df51fdcd4005
   
   
 
@@ -4894,7 +4922,7 @@ model = OvalTube(60, 40, 2, 30)
 
 	<meta itemprop="name" content="OvalTube example">
 	<meta itemprop="description" content="Workspace index · Open normal example page
-Example Cone Mixed diameter and radius frustum Arbitrary direction Diagonal cylinder Negative direction Cylinder by radius Scaled vector Cylinder X Cylinder Y Cylinder Z Moved sphere Simple box Sphere Sphere by diameter TaperedBox example Torus OvalTube example RectTube example Tube example Reusable angled sketch support SlotArcCenter2D cut in plate SlotArcThreePoint2D cut in plate SlotCenterPoint2D cut in plate SlotCenterToCenter2D cut in plate Ellipse2D SlotOverall2D cut in plate Connected profile Connected profile profile_grid_exclude profile_grid_select RegularPolygon2D Individual native corner radii RoundedRectangle2D Plate sketch with radius and diameter circles Raised editable text Independent named copy Asymmetric chamfer Vertical edges extrude_cut extrude_intersection extrude_interval extrude_negative extrude_positive extrude_symmetric extrude_tube extrude_union extrude_xz Countersink on negative extrusion bottom Native planar face selection Face-attached through cut Hole rim Top face edges Vertical edges Copy, rotate and place a hole composition hole_counterbore hole_countersink hole_simple hole_threaded Circular frustum Named polygon Material and independent appearance Entire rectangle without a hole Only the circular disk Plate with a hole Turned cylinder Open tray composite intersect containing intersect curved intersect cut Cut 2D Face hole intersect Intersect 2D Stack two boxes moved cut nested cut Overlapping boxes round boss round through hole Chain three boxes unchanged cut Union 2D Direct consumer Plate Independent rounded contours Mirror an asymmetric body circular pattern Legacy named cut pattern linear pattern Closed contour pattern rectangular pattern Create an associative circular sketch pattern. Linear holes Mirror sketch curves with native symmetry constraints. Create an associative rectangular sketch pattern. Editable compensated dimensions Dimensioned constant in native pattern count and spacing Post-construction length Post-construction length Editable centered box Native mathematical dependencies Editable path width and corner radius Function-based editable plate Editable polygon width and corner radius Static assembly context Static assembly decorator Component context Component decorator Editable class-based plate Component material and appearance Component profile and explicit compensated width Three linked cubes with automatic and manual views Native Hinge Linked native Hinge Linked component copy Ordered occurrence placement Absolute box Absolute placement of a right-nested union Absolute sphere with explicit anchor align top Box with corner origin Horizontal cylinder resting on Z zero Explicit oblique sketch frame Move a box Move, cut, then move again Move a composite Boolean tool Move the result of a nested union Editable plate with movable hole Parametric bottom anchor (consumer regression) Rotate the same body using axis and angle Rotate an asymmetric body Plate sketch Nested assembly placement Attached cutter Side attachment Top attachment of an oriented cylinder Nested named components Centered on the top face on side on top Size table Configured child definition Optional native cut Editable sheet blank Contour flange Edge flange Native fold Hem Path flange Perforate Technical plate drawing Open Primary record Model and source Model Native preview unavailable for this source revision.
+Example Cone Mixed diameter and radius frustum Arbitrary direction Diagonal cylinder Negative direction Cylinder by radius Scaled vector Cylinder X Cylinder Y Cylinder Z Moved sphere Simple box Sphere Sphere by diameter TaperedBox example Torus OvalTube example RectTube example Tube example Reusable angled sketch support SlotArcCenter2D cut in plate SlotArcThreePoint2D cut in plate SlotCenterPoint2D cut in plate SlotCenterToCenter2D cut in plate Ellipse2D SlotOverall2D cut in plate Connected profile Connected profile profile_grid_exclude profile_grid_select RegularPolygon2D Individual native corner radii RoundedRectangle2D Plate sketch with radius and diameter circles Raised editable text Independent named copy Asymmetric chamfer Vertical edges extrude_cut extrude_intersection extrude_interval extrude_negative extrude_positive extrude_symmetric extrude_tube extrude_union extrude_xz Countersink on negative extrusion bottom Native planar face selection Face-attached through cut Hole rim Top face edges Vertical edges Copy, rotate and place a hole composition hole_counterbore hole_countersink hole_simple hole_threaded Circular frustum Named polygon Material and independent appearance Entire rectangle without a hole Only the circular disk Plate with a hole Turned cylinder Open tray composite intersect containing intersect curved intersect cut Cut 2D Face hole intersect Intersect 2D Stack two boxes moved cut nested cut Overlapping boxes round boss round through hole Chain three boxes unchanged cut Union 2D Direct consumer Plate Independent rounded contours Mirror an asymmetric body circular pattern Legacy named cut pattern linear pattern Closed contour pattern rectangular pattern Create an associative circular sketch pattern. Linear holes Mirror sketch curves with native symmetry constraints. Create an associative rectangular sketch pattern. Editable compensated dimensions Dimensioned constant in native pattern count and spacing Post-construction length Post-construction length Editable centered box Native mathematical dependencies Editable path width and corner radius Function-based editable plate Editable polygon width and corner radius Static assembly context Static assembly decorator Component context Component decorator Editable class-based plate Component material and appearance Component profile and explicit compensated width Three linked cubes with automatic and manual views Native Hinge Linked native Hinge Linked component copy Ordered occurrence placement Absolute box Absolute placement of a right-nested union Absolute sphere with explicit anchor align top Box with corner origin Horizontal cylinder resting on Z zero Explicit oblique sketch frame Move a box Move, cut, then move again Move a composite Boolean tool Move the result of a nested union Editable plate with movable hole Parametric bottom anchor (consumer regression) Rotate the same body using axis and angle Rotate an asymmetric body Plate sketch Nested assembly placement Attached cutter Side attachment Top attachment of an oriented cylinder Nested named components Centered on the top face on side on top Display plate positions Size table Configured child definition Optional native cut Editable sheet blank Contour flange Edge flange Native fold Hem Path flange Perforate Technical plate drawing Open Primary record Model and source Model Native preview unavailable for this source revision.
 Design information Authored API example description (exact same model source):
 Create a hollow section.
 Model source examples/tube_oval/model.py
@@ -4902,19 +4930,19 @@ from cbpf import OvalTube model = OvalTube(60, 40, 2, 30) Model parameters Decla
 No named model parameters declared.
 Expected model setup (IR) { &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;open&#34;: [ &#34;bottom&#34;, &#34;top&#34; ], &#34;source&#34;: { &#34;geometry&#34;: { &#34;direction&#34;: &#34;both&#34;, &#34;distance&#34;: 30, &#34;source&#34;: { &#34;entities&#34;: [ { &#34;length&#34;: 60, &#34;position&#34;: [ 0, 0 ], &#34;type&#34;: &#34;ellipse2d&#34;, &#34;width&#34;: 40 } ], &#34;name&#34;: &#34;Oval tube profile&#34;, &#34;plane&#34;: &#34;XY&#34;, &#34;type&#34;: &#34;sketch&#34; }, &#34;type&#34;: &#34;extrude&#34; }, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;thickness&#34;: 2, &#34;type&#34;: &#34;shell&#34; }, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence No native geometry report is available in this projection.
 Published files No native files are linked in this projection.
-Qualification context step0128 · passed
-Source revision: 7c2e2c1038d682aa040f573e929debeb3b964436
+Qualification context step0129 · passed
+Source revision: 8a43457373ae607b74409e78d332df51fdcd4005
 Related record Overview API Reference OvalTube Create a native elliptical hollow section.
 OvalTube(width, depth, wall, h, *, anchor=Anchor.CENTER)
 Compose an exact ellipse extrusion with an inward native shell. Width must exceed depth, and wall must be below the minimum radius of curvature. Use Tube for equal diameters.
 Parameters width · Scalar (mm) Outer X dimension. depth · Scalar (mm) Outer Y dimension. wall · Scalar (mm) Positive wall thickness. h · Scalar (mm) Axial length. anchor · Anchor | str Outer bounds datum at the authored origin. Full API Reference
 Verification items Only exact shared published artifact links connect an example to an observed test case. API references alone do not prove verification.
 No explicit example-to-verification evidence link in this projection.">
-	<meta itemprop="wordCount" content="730">
+	<meta itemprop="wordCount" content="733">
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="OvalTube example">
 	<meta name="twitter:description" content="Workspace index · Open normal example page
-Example Cone Mixed diameter and radius frustum Arbitrary direction Diagonal cylinder Negative direction Cylinder by radius Scaled vector Cylinder X Cylinder Y Cylinder Z Moved sphere Simple box Sphere Sphere by diameter TaperedBox example Torus OvalTube example RectTube example Tube example Reusable angled sketch support SlotArcCenter2D cut in plate SlotArcThreePoint2D cut in plate SlotCenterPoint2D cut in plate SlotCenterToCenter2D cut in plate Ellipse2D SlotOverall2D cut in plate Connected profile Connected profile profile_grid_exclude profile_grid_select RegularPolygon2D Individual native corner radii RoundedRectangle2D Plate sketch with radius and diameter circles Raised editable text Independent named copy Asymmetric chamfer Vertical edges extrude_cut extrude_intersection extrude_interval extrude_negative extrude_positive extrude_symmetric extrude_tube extrude_union extrude_xz Countersink on negative extrusion bottom Native planar face selection Face-attached through cut Hole rim Top face edges Vertical edges Copy, rotate and place a hole composition hole_counterbore hole_countersink hole_simple hole_threaded Circular frustum Named polygon Material and independent appearance Entire rectangle without a hole Only the circular disk Plate with a hole Turned cylinder Open tray composite intersect containing intersect curved intersect cut Cut 2D Face hole intersect Intersect 2D Stack two boxes moved cut nested cut Overlapping boxes round boss round through hole Chain three boxes unchanged cut Union 2D Direct consumer Plate Independent rounded contours Mirror an asymmetric body circular pattern Legacy named cut pattern linear pattern Closed contour pattern rectangular pattern Create an associative circular sketch pattern. Linear holes Mirror sketch curves with native symmetry constraints. Create an associative rectangular sketch pattern. Editable compensated dimensions Dimensioned constant in native pattern count and spacing Post-construction length Post-construction length Editable centered box Native mathematical dependencies Editable path width and corner radius Function-based editable plate Editable polygon width and corner radius Static assembly context Static assembly decorator Component context Component decorator Editable class-based plate Component material and appearance Component profile and explicit compensated width Three linked cubes with automatic and manual views Native Hinge Linked native Hinge Linked component copy Ordered occurrence placement Absolute box Absolute placement of a right-nested union Absolute sphere with explicit anchor align top Box with corner origin Horizontal cylinder resting on Z zero Explicit oblique sketch frame Move a box Move, cut, then move again Move a composite Boolean tool Move the result of a nested union Editable plate with movable hole Parametric bottom anchor (consumer regression) Rotate the same body using axis and angle Rotate an asymmetric body Plate sketch Nested assembly placement Attached cutter Side attachment Top attachment of an oriented cylinder Nested named components Centered on the top face on side on top Size table Configured child definition Optional native cut Editable sheet blank Contour flange Edge flange Native fold Hem Path flange Perforate Technical plate drawing Open Primary record Model and source Model Native preview unavailable for this source revision.
+Example Cone Mixed diameter and radius frustum Arbitrary direction Diagonal cylinder Negative direction Cylinder by radius Scaled vector Cylinder X Cylinder Y Cylinder Z Moved sphere Simple box Sphere Sphere by diameter TaperedBox example Torus OvalTube example RectTube example Tube example Reusable angled sketch support SlotArcCenter2D cut in plate SlotArcThreePoint2D cut in plate SlotCenterPoint2D cut in plate SlotCenterToCenter2D cut in plate Ellipse2D SlotOverall2D cut in plate Connected profile Connected profile profile_grid_exclude profile_grid_select RegularPolygon2D Individual native corner radii RoundedRectangle2D Plate sketch with radius and diameter circles Raised editable text Independent named copy Asymmetric chamfer Vertical edges extrude_cut extrude_intersection extrude_interval extrude_negative extrude_positive extrude_symmetric extrude_tube extrude_union extrude_xz Countersink on negative extrusion bottom Native planar face selection Face-attached through cut Hole rim Top face edges Vertical edges Copy, rotate and place a hole composition hole_counterbore hole_countersink hole_simple hole_threaded Circular frustum Named polygon Material and independent appearance Entire rectangle without a hole Only the circular disk Plate with a hole Turned cylinder Open tray composite intersect containing intersect curved intersect cut Cut 2D Face hole intersect Intersect 2D Stack two boxes moved cut nested cut Overlapping boxes round boss round through hole Chain three boxes unchanged cut Union 2D Direct consumer Plate Independent rounded contours Mirror an asymmetric body circular pattern Legacy named cut pattern linear pattern Closed contour pattern rectangular pattern Create an associative circular sketch pattern. Linear holes Mirror sketch curves with native symmetry constraints. Create an associative rectangular sketch pattern. Editable compensated dimensions Dimensioned constant in native pattern count and spacing Post-construction length Post-construction length Editable centered box Native mathematical dependencies Editable path width and corner radius Function-based editable plate Editable polygon width and corner radius Static assembly context Static assembly decorator Component context Component decorator Editable class-based plate Component material and appearance Component profile and explicit compensated width Three linked cubes with automatic and manual views Native Hinge Linked native Hinge Linked component copy Ordered occurrence placement Absolute box Absolute placement of a right-nested union Absolute sphere with explicit anchor align top Box with corner origin Horizontal cylinder resting on Z zero Explicit oblique sketch frame Move a box Move, cut, then move again Move a composite Boolean tool Move the result of a nested union Editable plate with movable hole Parametric bottom anchor (consumer regression) Rotate the same body using axis and angle Rotate an asymmetric body Plate sketch Nested assembly placement Attached cutter Side attachment Top attachment of an oriented cylinder Nested named components Centered on the top face on side on top Display plate positions Size table Configured child definition Optional native cut Editable sheet blank Contour flange Edge flange Native fold Hem Path flange Perforate Technical plate drawing Open Primary record Model and source Model Native preview unavailable for this source revision.
 Design information Authored API example description (exact same model source):
 Create a hollow section.
 Model source examples/tube_oval/model.py
@@ -4922,8 +4950,8 @@ from cbpf import OvalTube model = OvalTube(60, 40, 2, 30) Model parameters Decla
 No named model parameters declared.
 Expected model setup (IR) { &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;open&#34;: [ &#34;bottom&#34;, &#34;top&#34; ], &#34;source&#34;: { &#34;geometry&#34;: { &#34;direction&#34;: &#34;both&#34;, &#34;distance&#34;: 30, &#34;source&#34;: { &#34;entities&#34;: [ { &#34;length&#34;: 60, &#34;position&#34;: [ 0, 0 ], &#34;type&#34;: &#34;ellipse2d&#34;, &#34;width&#34;: 40 } ], &#34;name&#34;: &#34;Oval tube profile&#34;, &#34;plane&#34;: &#34;XY&#34;, &#34;type&#34;: &#34;sketch&#34; }, &#34;type&#34;: &#34;extrude&#34; }, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;thickness&#34;: 2, &#34;type&#34;: &#34;shell&#34; }, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence No native geometry report is available in this projection.
 Published files No native files are linked in this projection.
-Qualification context step0128 · passed
-Source revision: 7c2e2c1038d682aa040f573e929debeb3b964436
+Qualification context step0129 · passed
+Source revision: 8a43457373ae607b74409e78d332df51fdcd4005
 Related record Overview API Reference OvalTube Create a native elliptical hollow section.
 OvalTube(width, depth, wall, h, *, anchor=Anchor.CENTER)
 Compose an exact ellipse extrusion with an inward native shell. Width must exceed depth, and wall must be below the minimum radius of curvature. Use Tube for equal diameters.
@@ -5533,6 +5561,8 @@ No explicit example-to-verification evidence link in this projection.">
             
           
             
+          
+            
               <option value="cylinder-arbitrary">Arbitrary direction</option>
             
           
@@ -6023,6 +6053,8 @@ No explicit example-to-verification evidence link in this projection.">
             
           
             
+          
+            
               <option value="reusable-construction-plane">Reusable angled sketch support</option>
             
           
@@ -6148,6 +6180,8 @@ No explicit example-to-verification evidence link in this projection.">
           
             
               <option value="center-to-center-slot">SlotCenterToCenter2D cut in plate</option>
+            
+          
             
           
             
@@ -6547,6 +6581,8 @@ No explicit example-to-verification evidence link in this projection.">
             
           
             
+          
+            
               <option value="extrude-cut">extrude_cut</option>
             
           
@@ -6862,6 +6898,8 @@ No explicit example-to-verification evidence link in this projection.">
           
             
               <option value="composite-intersect">composite intersect</option>
+            
+          
             
           
             
@@ -7213,6 +7251,8 @@ No explicit example-to-verification evidence link in this projection.">
             
           
             
+          
+            
               <option value="consumer-plate">Direct consumer Plate</option>
             
           
@@ -7481,6 +7521,8 @@ No explicit example-to-verification evidence link in this projection.">
         </optgroup>
       
         <optgroup label="Parameters and dependencies">
+          
+            
           
             
           
@@ -7915,6 +7957,8 @@ No explicit example-to-verification evidence link in this projection.">
             
           
             
+          
+            
               <option value="exploded-views">Three linked cubes with automatic and manual views</option>
             
           
@@ -8158,6 +8202,8 @@ No explicit example-to-verification evidence link in this projection.">
           
             
               <option value="anchored-cylinder">Horizontal cylinder resting on Z zero</option>
+            
+          
             
           
             
@@ -8653,6 +8699,8 @@ No explicit example-to-verification evidence link in this projection.">
             
           
             
+          
+            
               <option value="nested-components">Nested named components</option>
             
           
@@ -8848,6 +8896,10 @@ No explicit example-to-verification evidence link in this projection.">
           
             
           
+            
+          
+            
+              <option value="configuration-position">Display plate positions</option>
             
           
             
@@ -9359,6 +9411,8 @@ No explicit example-to-verification evidence link in this projection.">
             
           
             
+          
+            
               <option value="sheet-blank">Editable sheet blank</option>
             
           
@@ -9427,6 +9481,8 @@ No explicit example-to-verification evidence link in this projection.">
         </optgroup>
       
         <optgroup label="Drawings">
+          
+            
           
             
           
@@ -10177,7 +10233,7 @@ No explicit example-to-verification evidence link in this projection.">
     
   
   <h2>Model source</h2>
-  <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/7c2e2c1038d682aa040f573e929debeb3b964436/examples/tube_oval/model.py"><code>examples/tube_oval/model.py</code></a></p>
+  <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8a43457373ae607b74409e78d332df51fdcd4005/examples/tube_oval/model.py"><code>examples/tube_oval/model.py</code></a></p>
   <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">cbpf</span> <span class="kn">import</span> <span class="n">OvalTube</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="n">model</span> <span class="o">=</span> <span class="n">OvalTube</span><span class="p">(</span><span class="mi">60</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">30</span><span class="p">)</span>
@@ -10249,8 +10305,8 @@ No explicit example-to-verification evidence link in this projection.">
     <p>No native files are linked in this projection.</p>
   
   <h2>Qualification context</h2>
-  <p>step0128 · passed</p>
-  <p>Source revision: <code>7c2e2c1038d682aa040f573e929debeb3b964436</code></p>
+  <p>step0129 · passed</p>
+  <p>Source revision: <code>8a43457373ae607b74409e78d332df51fdcd4005</code></p>
   
   
 </section>
@@ -10416,7 +10472,7 @@ No explicit example-to-verification evidence link in this projection.">
     </div>
   </dialog>
     <script defer src="/lib.py.cad.cbpf/dev/js/main.min.6f37622a40baf1aea45e427d480317d57c6dffc9eba99e6fe42c4fb361e8c894.js" integrity="sha256-bzdiKkC68a6kXkJ9SAMX1Xxt/8nrqZ5v5CxPs2HoyJQ="></script>
-<script defer src="/lib.py.cad.cbpf/dev/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/dev/en.search.min.df088d49cf403b0696dcb875f1c13f46fadfbb585d35e66e51af90dc62a321aa.js" integrity="sha256-3wiNSc9AOwaW3Lh18cE/Rvrfu1hdNeZuUa&#43;Q3GKjIao="></script>
+<script defer src="/lib.py.cad.cbpf/dev/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/dev/en.search.min.c1c2dd66d102cd0f78d8d220778c41e9e655530444301a32e726797aaaea7fb3.js" integrity="sha256-wcLdZtECzQ942NIgd4xB6eZVUwREMBoy5yZ5eqrqf7M="></script>
     <script defer src="/lib.py.cad.cbpf/dev/en.search-dialog.min.fda123910557b5b3a328696105af51f85abc3cfc6784387c49b11b5b857b256f.js" integrity="sha256-/aEjkQVXtbOjKGlhBa9R&#43;Fq8PPxnhDh8SbEbW4V7JW8="></script>
   </body>
 </html>
