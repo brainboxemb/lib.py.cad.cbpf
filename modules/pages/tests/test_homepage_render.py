@@ -64,7 +64,9 @@ def test_homepage_information(tmp_path, monkeypatch, lane, available):
     assert page.count("{{< forge-home-info >}}") == 1
     assert page.count("{{< /forge-home-info >}}") == 1
     if available and lane != "test":
-        assert page.index("{{< /forge-routes >}}") < page.index("{{< forge-home-info >}}")
+        assert page.index("{{< /forge-routes >}}") < page.index(
+            "{{< forge-home-info >}}"
+        )
     assert ("No PR output has been published." in page) == (
         lane == "test" and not available
     )
