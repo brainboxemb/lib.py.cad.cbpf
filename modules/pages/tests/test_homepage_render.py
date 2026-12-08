@@ -36,17 +36,14 @@ def test_homepage_information(tmp_path, monkeypatch, lane, available):
         "revision",
         lambda ref: (BUILD if available else None) if "/build/" in ref else SOURCE,
     )
+    evidence_files = ["owner.json"] if lane == "test" else ["step0001/manifest.json"]
     monkeypatch.setattr(
-        reader,
-        "files",
-        lambda ref: (
-            ["owner.json"]
-            if lane == "test"
-            else ["step0001/manifest.json"]
-        ) if ref == BUILD else [],
+        reader, "files", lambda ref: evidence_files if ref == BUILD else []
     )
     monkeypatch.setattr(
-        reader, "read", lambda ref, path: json.dumps(owner if lane == "test" else manifest)
+        reader,
+        "read",
+        lambda ref, path: json.dumps(owner if lane == "test" else manifest),
     )
     monkeypatch.setattr(reader, "candidate_revision", lambda *args: QUALIFIED)
     generator = SiteGenerator(reader, "owner/repo")
@@ -59,7 +56,6 @@ def test_homepage_information(tmp_path, monkeypatch, lane, available):
     page = (folder / "_index.md").read_text()
     assert page.count("{{< forge-home-info >}}") == 1
     assert page.count("{{< /forge-home-info >}}") == 1
-    assert "{{< forge-home-info >}}" in page
     assert ("No PR output has been published." in page) == (
         lane == "test" and not available
     )
