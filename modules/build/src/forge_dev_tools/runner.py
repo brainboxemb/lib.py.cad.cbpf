@@ -1084,11 +1084,7 @@ def _job_summary(
             for name, result in checks.items():
                 spec = step.get("check_plan", {}).get(name, {})
                 needs = ", ".join(spec.get("needs", [])) or "—"
-                execution = (
-                    "Overlap eligible"
-                    if spec.get("overlap")
-                    else "Foreground"
-                )
+                execution = "Overlap eligible" if spec.get("overlap") else "Foreground"
                 lines.append(
                     f"| {name} | {spec.get('layer', '—')} | {result['status']} | "
                     f"{result['duration_seconds']:.1f} | {needs} | {execution} |"

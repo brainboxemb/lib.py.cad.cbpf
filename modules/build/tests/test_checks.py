@@ -406,7 +406,9 @@ def test_clean_setup_order_preserves_independent_install_and_runtime_gate(
 
 
 @pytest.mark.parametrize("strategy", ["fail-fast", "continue-on-error"])
-def test_clean_preparation_overlaps_only_independent_work(tmp_path, monkeypatch, strategy):
+def test_clean_preparation_overlaps_only_independent_work(
+    tmp_path, monkeypatch, strategy
+):
     checks = _checks(
         tmp_path,
         tmp_path / "step0080",
