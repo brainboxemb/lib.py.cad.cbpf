@@ -113,6 +113,23 @@ native scenarios recorded elsewhere. Do not silently convert these
 labels to observed, or require redundant CAD execution for reader styling.
 Review mappings against actual existing TEST evidence separately.
 
+Exact partition of the 29 rows: 24 explicit native: not verified
+overrides in api-bindings.yml; three Tube-family cases without a
+primary execution/verification pair; and two rows using the same
+face_through pair (features.extrude-sketch, body.face). In the accepted
+S124 evidence, face_through/execution.json is passed, non-simulated and
+has execution_id 1c3985c9-13ac-4550-b557-bfb0a68a75db, while its passed
+verification.json has body/sketch/history proof but no execution_id.
+The strict existing common valid_native_evidence correctly rejects
+that unpaired proof. The writer is tests/native_legacy/
+test_face_extrusion_native.py::test_native_supported_sketch, shared by
+seven cases. Handed off to test-infrastructure owner #374. Preserve
+identity checks and native assertions; do not overwrite accepted
+evidence or simply change the support flag. The technical_drawing
+execution/verification pair has matching identity, but the operation
+rows intentionally retain conservative binding overrides; that
+distinction is not a native failure.
+
 Canonical API YAML is outside the frozen-step maintenance allowlist.
 Do not manufacture S125 solely to change captions or add example prose.
 A follow-up canonical edit needs the next authorized product milestone
