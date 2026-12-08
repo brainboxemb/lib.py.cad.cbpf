@@ -1,0 +1,1455 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr"><head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="robots" content="index, follow" />
+  <link rel="icon shortcut" href="/lib.py.cad.cbpf/dev/history/favicon.ico" sizes="32x32" />
+<link rel="icon" href="/lib.py.cad.cbpf/dev/history/favicon.svg" type="image/svg+xml" id="favicon-svg" />
+<link rel="icon" href="/lib.py.cad.cbpf/dev/history/favicon-16x16.png" type="image/png" sizes="16x16" />
+<link rel="icon" href="/lib.py.cad.cbpf/dev/history/favicon-32x32.png" type="image/png" sizes="32x32" />
+<link rel="apple-touch-icon" href="/lib.py.cad.cbpf/dev/history/apple-touch-icon.png" sizes="180x180" />
+<link fetchpriority="low" href="/lib.py.cad.cbpf/dev/history/site.webmanifest" rel="manifest" />
+<title>Sketch profile selection – CBPF history</title>
+  <meta name="description" content="Select initial grid positions.
+Snapshot step0125 · passed
+API reference · Expected behavior · Verification evidence
+profile_grid_select from cbpf import Box, Circle2D, Faces, Sketch, cadmath width_cm = 70 margin_mm = 40 pitch_mm = 76 ny_count = 7 nx_count = cadmath.floor((width_cm - 2 * margin_mm) / pitch_mm) &#43; 1 hole_mm = 20 plate = Box(width_cm, 540, 15) with Sketch(&#34;Hole grid&#34;, plane=plate.face(Faces.TOP)) as sketch: seed = Circle2D(d=hole_mm) grid = sketch.rectangular_pattern( seed, count=(nx_count, ny_count), spacing=pitch_mm, alignment=&#34;center&#34;, ) model = plate - sketch.extrude(through_all=True, profiles=grid.select([(0, 0), (8, 6)])) Native model · Geometry verification · Saved-edit trace" /><link rel="canonical" href="https://brainboxemb.github.io/lib.py.cad.cbpf/dev/history/step0125/specifications/sketch/profile-selection/" itemprop="url" />
+
+<meta property="og:title" content="Sketch profile selection">
+<meta
+  property="og:description"
+  content="
+    
+      Select initial grid positions.
+Snapshot step0125 · passed
+API reference · Expected behavior · Verification evidence
+profile_grid_select
+    
+
+from cbpf import Box, Circle2D, Faces, Sketch, cadmath
+
+width_cm = 70
+margin_mm = 40
+pitch_mm = 76
+ny_count = 7
+nx_count = cadmath.floor((width_cm - 2 * margin_mm) / pitch_mm) &#43; 1
+hole_mm = 20
+
+plate = Box(width_cm, 540, 15)
+with Sketch(&#34;Hole grid&#34;, plane=plate.face(Faces.TOP)) as sketch:
+    seed = Circle2D(d=hole_mm)
+    grid = sketch.rectangular_pattern(
+        seed,
+        count=(nx_count, ny_count),
+        spacing=pitch_mm,
+        alignment=&#34;center&#34;,
+    )
+
+model = plate - sketch.extrude(through_all=True, profiles=grid.select([(0, 0), (8, 6)]))
+  
+    
+
+  
+
+
+Native model · Geometry verification · Saved-edit trace
+    
+  ">
+<meta
+  property="og:type"
+  content="
+    article
+  ">
+<meta property="og:url" content="https://brainboxemb.github.io/lib.py.cad.cbpf/dev/history/step0125/specifications/sketch/profile-selection/"><meta property="article:section" content="step0125">
+
+
+
+
+	<meta itemprop="name" content="Sketch profile selection">
+	<meta itemprop="description" content="Select initial grid positions.
+Snapshot step0125 · passed
+API reference · Expected behavior · Verification evidence
+profile_grid_select from cbpf import Box, Circle2D, Faces, Sketch, cadmath width_cm = 70 margin_mm = 40 pitch_mm = 76 ny_count = 7 nx_count = cadmath.floor((width_cm - 2 * margin_mm) / pitch_mm) &#43; 1 hole_mm = 20 plate = Box(width_cm, 540, 15) with Sketch(&#34;Hole grid&#34;, plane=plate.face(Faces.TOP)) as sketch: seed = Circle2D(d=hole_mm) grid = sketch.rectangular_pattern( seed, count=(nx_count, ny_count), spacing=pitch_mm, alignment=&#34;center&#34;, ) model = plate - sketch.extrude(through_all=True, profiles=grid.select([(0, 0), (8, 6)])) Native model · Geometry verification · Saved-edit trace">
+	<meta itemprop="wordCount" content="2090">
+	<meta name="twitter:card" content="summary">
+	<meta name="twitter:title" content="Sketch profile selection">
+	<meta name="twitter:description" content="Select initial grid positions.
+Snapshot step0125 · passed
+API reference · Expected behavior · Verification evidence
+profile_grid_select from cbpf import Box, Circle2D, Faces, Sketch, cadmath width_cm = 70 margin_mm = 40 pitch_mm = 76 ny_count = 7 nx_count = cadmath.floor((width_cm - 2 * margin_mm) / pitch_mm) &#43; 1 hole_mm = 20 plate = Box(width_cm, 540, 15) with Sketch(&#34;Hole grid&#34;, plane=plate.face(Faces.TOP)) as sketch: seed = Circle2D(d=hole_mm) grid = sketch.rectangular_pattern( seed, count=(nx_count, ny_count), spacing=pitch_mm, alignment=&#34;center&#34;, ) model = plate - sketch.extrude(through_all=True, profiles=grid.select([(0, 0), (8, 6)])) Native model · Geometry verification · Saved-edit trace">
+
+    <link rel="preload" href="/lib.py.cad.cbpf/dev/history/css/compiled/main.min.8a1acb7f3020d9db688a73bbffb16d15b8a7a2187a07afac9e748341bf684528.css" as="style" integrity="sha256-ihrLfzAg2dtoinO7/7FtFbinohh6B6&#43;snnSDQb9oRSg=" />
+    <link href="/lib.py.cad.cbpf/dev/history/css/compiled/main.min.8a1acb7f3020d9db688a73bbffb16d15b8a7a2187a07afac9e748341bf684528.css" rel="stylesheet" integrity="sha256-ihrLfzAg2dtoinO7/7FtFbinohh6B6&#43;snnSDQb9oRSg=" />
+
+  
+
+
+
+
+
+
+<script src="/lib.py.cad.cbpf/dev/history/js/main-head.min.2af169268bdbd71475da0b4c30f443604e43a5b3abd3fa24691aada97fab46cf.js" integrity="sha256-KvFpJovb1xR12gtMMPRDYE5DpbOr0/okaRqtqX&#43;rRs8="></script>
+
+  
+  
+  </head>
+<body>
+    <a href="#content" class="hx:sr-only hx:focus-visible:not-sr-only hx:focus-visible:fixed hx:focus-visible:z-50 hx:focus-visible:top-2 hx:focus-visible:left-2 hx:focus-visible:bg-primary-500 hx:focus-visible:text-white hx:focus-visible:px-4 hx:focus-visible:py-2 hx:focus-visible:rounded-md hx:focus-visible:text-sm hx:focus-visible:font-medium">Skip to content</a><div class="hextra-nav-container hx:sticky hx:top-0 hx:z-20 hx:w-full hx:bg-transparent hx:print:hidden">
+  <div
+    class="hextra-nav-container-blur hx:pointer-events-none hx:absolute hx:z-[-1] hx:h-full hx:w-full hx:bg-white hx:dark:bg-dark hx:shadow-[0_2px_4px_rgba(0,0,0,.02),0_1px_0_rgba(0,0,0,.06)] hx:contrast-more:shadow-[0_0_0_1px_#000] hx:dark:shadow-[0_-1px_0_rgba(255,255,255,.1)_inset] hx:contrast-more:dark:shadow-[0_0_0_1px_#fff]"
+  ></div>
+
+  <nav class="hextra-max-navbar-width hx:mx-auto hx:flex hx:items-center hx:justify-end hx:gap-1 hx:md:gap-2 hx:h-[var(--hextra-navbar-height)] hx:px-6">
+    <a class="hx:flex hx:items-center hx:hover:opacity-75 hx:ltr:mr-auto hx:rtl:ml-auto" href="/lib.py.cad.cbpf/dev/history/">
+    <span class="hx:mr-2 hx:font-extrabold hx:inline hx:select-none">CBPF history</span>
+</a>
+<a
+  title=""
+  href="/lib.py.cad.cbpf/dev/history/"
+  
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:text-gray-600 hx:hover:text-gray-800 hx:dark:text-gray-400 hx:dark:hover:text-gray-200"
+><span class="hx:text-center">History overview</span>
+</a><a
+  title=""
+  href="https://brainboxemb.github.io/lib.py.cad.cbpf/"
+  target="_blank" rel="noreferrer"
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:text-gray-600 hx:hover:text-gray-800 hx:dark:text-gray-400 hx:dark:hover:text-gray-200"
+><span class="hx:text-center">Current stable documentation</span>
+</a><a
+  title=""
+  href="https://brainboxemb.github.io/lib.py.cad.cbpf/dev/"
+  target="_blank" rel="noreferrer"
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:text-gray-600 hx:hover:text-gray-800 hx:dark:text-gray-400 hx:dark:hover:text-gray-200"
+><span class="hx:text-center">Current development documentation</span>
+</a><button type="button" aria-label="Menu" aria-expanded="false" class="hextra-hamburger-menu hx:cursor-pointer hx:-mr-1 hx:rounded-sm hx:p-1 hx:active:bg-gray-400/20 hx:md:hidden hx:hextra-focus-visible-inset"><svg height=24 fill="none" viewBox="0 0 24 24" stroke="currentColor"><g><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8H20"></path></g><g><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16H20"></path></g></svg></button>
+  </nav>
+</div>
+
+  <div class="hx:mx-auto hx:flex hextra-max-page-width">
+    <aside class="hextra-sidebar-container hx:flex hx:flex-col hx:print:hidden hx:md:top-[var(--hextra-navbar-height)] hx:md:shrink-0 hx:md:w-64 hx:md:self-start hx:max-md:[transform:translate3d(0,-100%,0)] hx:md:hidden hx:xl:block">
+  <div class="hextra-scrollbar hx:overflow-y-auto hx:overflow-x-hidden hx:p-4 hx:grow hx:md:h-[calc(100vh-var(--hextra-navbar-height)-var(--menu-height))]">
+    <ul class="hx:flex hx:flex-col hx:gap-1 hx:md:hidden">
+      
+      
+              <li class="open"><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:ltr:pr-8 hx:rtl:pl-8 hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/lib.py.cad.cbpf/dev/history/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">History overview</span>
+    </a>
+      <button type="button" class="hextra-sidebar-collapsible-button hx:absolute hx:top-1/2 hx:-translate-y-1/2 hx:ltr:right-2 hx:rtl:left-2 hx:shrink-0 hx:cursor-pointer hx:p-0 hx:text-gray-500 hx:dark:text-neutral-400 hx:group-hover:text-gray-900 hx:dark:group-hover:text-gray-50 hx:group-data-[active=true]:text-primary-800 hx:group-data-[active=true]:dark:text-primary-600 hx:hextra-focus-visible-inset" aria-label="Toggle section" aria-expanded="true"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true" focusable="false" class="hx:h-[18px] hx:min-w-[18px] hx:rounded-xs hx:p-0.5 hx:hover:bg-gray-800/5 hx:dark:hover:bg-gray-100/5"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" class="hx:origin-center hx:transition-transform hx:rtl:-rotate-180"></path></svg></button>
+  </div></li><li><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="https://brainboxemb.github.io/lib.py.cad.cbpf/"
+      target="_blank" rel="noreferrer"
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">Current stable documentation</span>
+    </a>
+  </div></li><li><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="https://brainboxemb.github.io/lib.py.cad.cbpf/dev/"
+      target="_blank" rel="noreferrer"
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">Current development documentation</span>
+    </a>
+  </div></li>
+    </ul>
+
+    <div class="hx:max-xl:hidden hx:h-0 hx:w-64 hx:shrink-0"></div></div>
+  
+  
+    <div class="hx:md:hidden  hx:sticky hx:bottom-0 hx:max-h-(--menu-height) hx:bg-white hx:dark:bg-dark hx:mx-4 hx:py-4 hx:shadow-[0_-12px_16px_#fff] hx:flex hx:items-center hx:gap-2 hx:border-gray-200 hx:dark:border-neutral-800 hx:dark:shadow-[0_-12px_16px_#111] hx:contrast-more:border-neutral-400 hx:contrast-more:shadow-none hx:contrast-more:dark:shadow-none hx:border-t" data-toggle-animation="show"><div class="hx:flex hx:grow hx:flex-col"><div class="hx:flex hx:justify-items-start hx:group" data-theme="light">
+  <button
+    title="Change theme"
+    data-state="closed"
+    data-location="bottom"
+    class="hextra-theme-toggle hx:cursor-pointer hx:rounded-md hx:text-left hx:font-medium hx:h-7 hx:px-2 hx:text-xs hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:font-medium hx:text-gray-600 hx:transition-colors hx:dark:text-gray-400 hx:grow"
+    type="button"
+    aria-label="Change theme"
+    aria-expanded="false"
+    aria-haspopup="menu"
+  >
+    <div class="hx:flex hx:items-center hx:gap-2 hx:capitalize"><svg height=12 class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=system]:hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg><span class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=system]:hidden">Light</span><svg height=12 class="hx:group-data-[theme=light]:hidden hx:group-data-[theme=system]:hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg><span class="hx:group-data-[theme=light]:hidden hx:group-data-[theme=system]:hidden">Dark</span><svg height=12 class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=light]:hidden" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"  fill="currentColor">
+  <path d="M 11.996094,2 C 6.4986225,2.0192368 2.03125,6.5024993 2.03125,12 c 0,5.497501 4.4673725,9.980763 9.964844,10 H 12 12.0039 c 5.497471,-0.01924 9.964844,-4.502499 9.964844,-10 0,-5.4975007 -4.467373,-9.9807632 -9.964844,-10 H 12 Z M 12,4 c 4.417218,0.017598 7.96875,3.5822356 7.96875,8 0,4.417764 -3.551532,7.982402 -7.96875,8 z" />
+</svg>
+<span class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=light]:hidden">System</span></div>
+  </button>
+  <ul
+    class="hextra-theme-toggle-options hx:hidden hx:z-20 hx:max-h-64 hx:overflow-auto hx:rounded-lg hx:border hx:border-gray-200 hx:bg-white hx:p-1 hx:text-sm hx:shadow-lg hx:dark:border-neutral-700 hx:dark:bg-neutral-900"
+    style="position: fixed; inset: auto auto 0px 0px; margin: 0px; min-width: 100px;"
+    data-theme="light"
+    role="menu"
+  >
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="true"
+        tabindex="-1"
+        data-item="light"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        Light
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=dark]:hidden hx:group-data-[theme=system]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="false"
+        tabindex="-1"
+        data-item="dark"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        Dark
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=light]:hidden hx:group-data-[theme=system]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="false"
+        tabindex="-1"
+        data-item="system"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        System
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=dark]:hidden hx:group-data-[theme=light]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+  </ul>
+</div>
+</div></div></aside>
+    
+<nav class="hextra-toc hx:order-last hx:hidden hx:w-64 hx:shrink-0 hx:xl:block hx:print:hidden hx:px-4" aria-label="Table of contents">
+    <div class="hextra-scrollbar hx:sticky hx:top-[var(--hextra-navbar-height)] hx:overflow-y-auto hx:pr-4 hx:pt-6 hx:text-sm [hyphens:auto] hx:max-h-[calc(100vh-var(--hextra-navbar-height)-env(safe-area-inset-bottom))] hx:ltr:-mr-4 hx:rtl:-ml-4"><p class="hx:mb-4 hx:font-semibold hx:tracking-tight">On this page</p><ul>
+      <li class="hx:my-2 hx:scroll-my-6 hx:scroll-py-6">
+        <a class="hx:font-medium hx:inline-block hx:rounded-sm hx:text-gray-500 hx:hover:text-gray-900 hx:dark:text-gray-400 hx:dark:hover:text-gray-300 hx:contrast-more:text-gray-900 hx:contrast-more:underline hx:contrast-more:dark:text-gray-50 hx:w-full hx:wrap-break-word hx:hextra-focus-visible-inset" href="#profile_grid_select">profile_grid_select
+        </a>
+      </li>
+      <li class="hx:my-2 hx:scroll-my-6 hx:scroll-py-6">
+        <a class="hx:font-medium hx:inline-block hx:rounded-sm hx:text-gray-500 hx:hover:text-gray-900 hx:dark:text-gray-400 hx:dark:hover:text-gray-300 hx:contrast-more:text-gray-900 hx:contrast-more:underline hx:contrast-more:dark:text-gray-50 hx:w-full hx:wrap-break-word hx:hextra-focus-visible-inset" href="#expected-behavior">Expected behavior
+        </a>
+      </li>
+      <li class="hx:my-2 hx:scroll-my-6 hx:scroll-py-6">
+        <a class="hx:font-medium hx:inline-block hx:rounded-sm hx:text-gray-500 hx:hover:text-gray-900 hx:dark:text-gray-400 hx:dark:hover:text-gray-300 hx:contrast-more:text-gray-900 hx:contrast-more:underline hx:contrast-more:dark:text-gray-50 hx:w-full hx:wrap-break-word hx:hextra-focus-visible-inset" href="#verification-evidence">Verification evidence
+        </a>
+      </li></ul>
+      <div class="hx:mt-8 hx:border-t hx:bg-white hx:pt-8 hx:shadow-[0_-12px_16px_white] hx:dark:bg-dark hx:dark:shadow-[0_-12px_16px_#111] hx:sticky hx:bottom-0 hx:flex hx:flex-col hx:items-start hx:gap-2 hx:pb-8 hx:border-gray-200 hx:dark:border-neutral-800 hx:contrast-more:border-t hx:contrast-more:border-neutral-400 hx:contrast-more:shadow-none hx:contrast-more:dark:border-neutral-400">
+        <button id="backToTop" tabindex="-1" class="hx:cursor-pointer hx:transition-all hx:duration-75 hx:opacity-0 hx:text-xs hx:font-medium hx:text-gray-500 hx:hover:text-gray-900 hx:dark:text-gray-400 hx:dark:hover:text-gray-100 hx:contrast-more:text-gray-800 hx:contrast-more:dark:text-gray-50">
+          <span>Scroll to top</span>
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" focusable="false" class="hx:inline hx:ltr:ml-1 hx:rtl:mr-1 hx:h-3.5 hx:w-3.5 hx:rounded-full hx:border hx:border-gray-500 hx:hover:border-gray-900 hx:dark:border-gray-400 hx:dark:hover:border-gray-100 hx:contrast-more:border-gray-800 hx:contrast-more:dark:border-gray-50">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 15.75l7.5-7.5 7.5 7.5" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+
+    <article class="hx:w-full hx:break-words hx:flex hx:min-h-[calc(100vh-var(--hextra-navbar-height))] hx:min-w-0 hx:justify-center hx:pb-8 hx:pr-[calc(env(safe-area-inset-right)-1.5rem)]">
+      <main id="content" class="hx:w-full hx:min-w-0 hextra-max-content-width hx:px-6 hx:pt-4 hx:md:px-12">
+        
+        
+        <br class="hx:mt-1.5 hx:text-sm" />
+        <h1 class="hx:text-center hx:mt-2 hx:text-4xl hx:font-bold hx:tracking-tight hx:text-slate-900 hx:dark:text-slate-100">Sketch profile selection</h1>
+        <div class="hx:mb-16"></div>
+        <div class="content">
+          <nav class="forge-history-nav" aria-label="Step documentation">
+      <a href="/lib.py.cad.cbpf/dev/history/">History overview</a>
+      <a href="/lib.py.cad.cbpf/dev/history/step0125/">step0125 overview</a>
+        <a href="/lib.py.cad.cbpf/dev/history/step0125/api/">API Reference</a>
+        <a href="/lib.py.cad.cbpf/dev/history/step0125/cheatsheet/">Cheatsheet</a>
+        <a href="/lib.py.cad.cbpf/dev/history/step0125/concepts/">Developer Concepts</a>
+        <a href="/lib.py.cad.cbpf/dev/history/step0125/reference/">Developer Reference</a>
+        <a href="/lib.py.cad.cbpf/dev/history/step0125/model-authoring/">Model Authoring Guide</a>
+        <a href="/lib.py.cad.cbpf/dev/history/step0125/modeling-guide/">Modeling Guide</a>
+        <a href="/lib.py.cad.cbpf/dev/history/step0125/specifications/">Specifications</a>
+    </nav>
+          <p>Select initial grid positions.</p>
+<p>Snapshot <strong>step0125</strong> · passed</p>
+<p><a href="../../../api/">API reference</a> · <a href="#expected-behavior">Expected behavior</a> · <a href="#verification-evidence">Verification evidence</a></p>
+<h2 data-hextra-search-id="profile_grid_select">profile_grid_select<span class="hx:absolute hx:-mt-20" id="profile_grid_select"></span>
+    <a href="#profile_grid_select" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">cbpf</span> <span class="kn">import</span> <span class="n">Box</span><span class="p">,</span> <span class="n">Circle2D</span><span class="p">,</span> <span class="n">Faces</span><span class="p">,</span> <span class="n">Sketch</span><span class="p">,</span> <span class="n">cadmath</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">width_cm</span> <span class="o">=</span> <span class="mi">70</span>
+</span></span><span class="line"><span class="cl"><span class="n">margin_mm</span> <span class="o">=</span> <span class="mi">40</span>
+</span></span><span class="line"><span class="cl"><span class="n">pitch_mm</span> <span class="o">=</span> <span class="mi">76</span>
+</span></span><span class="line"><span class="cl"><span class="n">ny_count</span> <span class="o">=</span> <span class="mi">7</span>
+</span></span><span class="line"><span class="cl"><span class="n">nx_count</span> <span class="o">=</span> <span class="n">cadmath</span><span class="o">.</span><span class="n">floor</span><span class="p">((</span><span class="n">width_cm</span> <span class="o">-</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">margin_mm</span><span class="p">)</span> <span class="o">/</span> <span class="n">pitch_mm</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span>
+</span></span><span class="line"><span class="cl"><span class="n">hole_mm</span> <span class="o">=</span> <span class="mi">20</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">plate</span> <span class="o">=</span> <span class="n">Box</span><span class="p">(</span><span class="n">width_cm</span><span class="p">,</span> <span class="mi">540</span><span class="p">,</span> <span class="mi">15</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="k">with</span> <span class="n">Sketch</span><span class="p">(</span><span class="s2">&#34;Hole grid&#34;</span><span class="p">,</span> <span class="n">plane</span><span class="o">=</span><span class="n">plate</span><span class="o">.</span><span class="n">face</span><span class="p">(</span><span class="n">Faces</span><span class="o">.</span><span class="n">TOP</span><span class="p">))</span> <span class="k">as</span> <span class="n">sketch</span><span class="p">:</span>
+</span></span><span class="line"><span class="cl">    <span class="n">seed</span> <span class="o">=</span> <span class="n">Circle2D</span><span class="p">(</span><span class="n">d</span><span class="o">=</span><span class="n">hole_mm</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="n">grid</span> <span class="o">=</span> <span class="n">sketch</span><span class="o">.</span><span class="n">rectangular_pattern</span><span class="p">(</span>
+</span></span><span class="line"><span class="cl">        <span class="n">seed</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">        <span class="n">count</span><span class="o">=</span><span class="p">(</span><span class="n">nx_count</span><span class="p">,</span> <span class="n">ny_count</span><span class="p">),</span>
+</span></span><span class="line"><span class="cl">        <span class="n">spacing</span><span class="o">=</span><span class="n">pitch_mm</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">        <span class="n">alignment</span><span class="o">=</span><span class="s2">&#34;center&#34;</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">    <span class="p">)</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">model</span> <span class="o">=</span> <span class="n">plate</span> <span class="o">-</span> <span class="n">sketch</span><span class="o">.</span><span class="n">extrude</span><span class="p">(</span><span class="n">through_all</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">profiles</span><span class="o">=</span><span class="n">grid</span><span class="o">.</span><span class="n">select</span><span class="p">([(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="mi">6</span><span class="p">)]))</span></span></span></code></pre></div></div><div class="hextra-code-copy-btn-container  hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ce424db66d4b28eab9bc73dcfab8711a40515d8c/step0125/examples/profile_grid_select/model.sc" target="_blank" rel="noopener">Native model</a> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ce424db66d4b28eab9bc73dcfab8711a40515d8c/step0125/examples/profile_grid_select/verification.json" target="_blank" rel="noopener">Geometry verification</a> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ce424db66d4b28eab9bc73dcfab8711a40515d8c/step0125/examples/profile_grid_select/reopen-session.json" target="_blank" rel="noopener">Saved-edit trace</a></p>
+<p><img src="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/ce424db66d4b28eab9bc73dcfab8711a40515d8c/step0125/examples/profile_grid_select/preview.png" alt="Native model preview"  loading="lazy" /></p>
+<h2 data-hextra-search-id="expected-behavior">Expected behavior<span class="hx:absolute hx:-mt-20" id="expected-behavior"></span>
+    <a href="#expected-behavior" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><table>
+	<thead>
+			<tr>
+					<th>Behavior</th>
+					<th>What Forge must do</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><span id="spec-profsel-point" class="forge-contract-anchor">Point</span></td>
+					<td>Explicit finite local XY points select exact closed material regions, not a radius or area. Strictly nested boundaries distinguish the inner disk from surrounding material.</td>
+			</tr>
+			<tr>
+					<td><span id="spec-profsel-grid" class="forge-contract-anchor">Grid</span></td>
+					<td>Select a subset or complement of initial zero-based normal disk positions in a rectangular single-circle grid belonging to the extrusion sketch. Selection does not change sketch construction geometry.</td>
+			</tr>
+			<tr>
+					<td><span id="spec-profsel-validation" class="forge-contract-anchor">Validation</span></td>
+					<td>Reject empty, duplicate or invalid points, foreign sketch selections, invalid or suppressed grid indices and an empty resulting subset.</td>
+			</tr>
+			<tr>
+					<td><span id="spec-profsel-edit" class="forge-contract-anchor">Edit</span></td>
+					<td>Grid selections bind fixed initial native curve identities. Newly created grid positions are not added automatically. Deleting a selected curve can invalidate the extrusion.</td>
+			</tr>
+	</tbody>
+</table>
+<details class="forge-details">
+  <summary>API definition — signatures, parameters and examples</summary>
+  <div class="forge-details-body">
+    <p><a href="../../../api/">Standalone API Reference</a></p>
+<h2 data-hextra-search-id="api-definition">API definition<span class="hx:absolute hx:-mt-20" id="api-definition"></span>
+    <a href="#api-definition" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>Snapshot: <strong>step0125</strong></p>
+<p>Qualified source: <code>543063d153e0f0b36a35adb1716dffb1efd66c16</code></p>
+<p>Qualification: <strong>passed</strong></p>
+<h3 data-hextra-search-id="sketch">Sketch<span class="hx:absolute hx:-mt-20" id="sketch"></span>
+    <a href="#sketch" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><h4 data-hextra-search-id="sketch-select">select<span class="hx:absolute hx:-mt-20" id="sketch-select"></span>
+    <a href="#sketch-select" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p>Select exact normal disk regions from a rectangular single-circle grid. Indices are zero-based in the initial grid along authored directions. This selects fixed native curve identities, not pattern suppression. Newly generated positions are not added after edits. Deleting selected curves can invalidate the extrusion.</p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="n">grid</span><span class="o">.</span><span class="n">select</span><span class="p">(</span><span class="n">indices</span><span class="p">)</span></span></span></code></pre></div></div><div class="hextra-code-copy-btn-container  hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p><strong>Usage</strong></p>
+<p>Choose two holes.</p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">cbpf</span> <span class="kn">import</span> <span class="n">Box</span><span class="p">,</span> <span class="n">Circle2D</span><span class="p">,</span> <span class="n">Faces</span><span class="p">,</span> <span class="n">Sketch</span><span class="p">,</span> <span class="n">cadmath</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">width_cm</span> <span class="o">=</span> <span class="mi">70</span>
+</span></span><span class="line"><span class="cl"><span class="n">margin_mm</span> <span class="o">=</span> <span class="mi">40</span>
+</span></span><span class="line"><span class="cl"><span class="n">pitch_mm</span> <span class="o">=</span> <span class="mi">76</span>
+</span></span><span class="line"><span class="cl"><span class="n">ny_count</span> <span class="o">=</span> <span class="mi">7</span>
+</span></span><span class="line"><span class="cl"><span class="n">nx_count</span> <span class="o">=</span> <span class="n">cadmath</span><span class="o">.</span><span class="n">floor</span><span class="p">((</span><span class="n">width_cm</span> <span class="o">-</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">margin_mm</span><span class="p">)</span> <span class="o">/</span> <span class="n">pitch_mm</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span>
+</span></span><span class="line"><span class="cl"><span class="n">hole_mm</span> <span class="o">=</span> <span class="mi">20</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">plate</span> <span class="o">=</span> <span class="n">Box</span><span class="p">(</span><span class="n">width_cm</span><span class="p">,</span> <span class="mi">540</span><span class="p">,</span> <span class="mi">15</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="k">with</span> <span class="n">Sketch</span><span class="p">(</span><span class="s2">&#34;Hole grid&#34;</span><span class="p">,</span> <span class="n">plane</span><span class="o">=</span><span class="n">plate</span><span class="o">.</span><span class="n">face</span><span class="p">(</span><span class="n">Faces</span><span class="o">.</span><span class="n">TOP</span><span class="p">))</span> <span class="k">as</span> <span class="n">sketch</span><span class="p">:</span>
+</span></span><span class="line"><span class="cl">    <span class="n">seed</span> <span class="o">=</span> <span class="n">Circle2D</span><span class="p">(</span><span class="n">d</span><span class="o">=</span><span class="n">hole_mm</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="n">grid</span> <span class="o">=</span> <span class="n">sketch</span><span class="o">.</span><span class="n">rectangular_pattern</span><span class="p">(</span>
+</span></span><span class="line"><span class="cl">        <span class="n">seed</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">        <span class="n">count</span><span class="o">=</span><span class="p">(</span><span class="n">nx_count</span><span class="p">,</span> <span class="n">ny_count</span><span class="p">),</span>
+</span></span><span class="line"><span class="cl">        <span class="n">spacing</span><span class="o">=</span><span class="n">pitch_mm</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">        <span class="n">alignment</span><span class="o">=</span><span class="s2">&#34;center&#34;</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">    <span class="p">)</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">model</span> <span class="o">=</span> <span class="n">plate</span> <span class="o">-</span> <span class="n">sketch</span><span class="o">.</span><span class="n">extrude</span><span class="p">(</span><span class="n">through_all</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">profiles</span><span class="o">=</span><span class="n">grid</span><span class="o">.</span><span class="n">select</span><span class="p">([(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="mi">6</span><span class="p">)]))</span></span></span></code></pre></div></div><div class="hextra-code-copy-btn-container  hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<table>
+	<thead>
+			<tr>
+					<th>Parameter</th>
+					<th>Type</th>
+					<th>Unit</th>
+					<th>Default</th>
+					<th>Description</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>indices</td>
+					<td>list[tuple[int, int]]</td>
+					<td>—</td>
+					<td>Required</td>
+					<td>Initial grid positions.</td>
+			</tr>
+	</tbody>
+</table>
+<p><strong>Returns:</strong> SketchProfileSelection. Owner-local profile selection for Sketch.extrude.</p>
+<p><strong>Complete examples</strong></p>
+<p><strong>profile_grid_select</strong></p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">cbpf</span> <span class="kn">import</span> <span class="n">Box</span><span class="p">,</span> <span class="n">Circle2D</span><span class="p">,</span> <span class="n">Faces</span><span class="p">,</span> <span class="n">Sketch</span><span class="p">,</span> <span class="n">cadmath</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">width_cm</span> <span class="o">=</span> <span class="mi">70</span>
+</span></span><span class="line"><span class="cl"><span class="n">margin_mm</span> <span class="o">=</span> <span class="mi">40</span>
+</span></span><span class="line"><span class="cl"><span class="n">pitch_mm</span> <span class="o">=</span> <span class="mi">76</span>
+</span></span><span class="line"><span class="cl"><span class="n">ny_count</span> <span class="o">=</span> <span class="mi">7</span>
+</span></span><span class="line"><span class="cl"><span class="n">nx_count</span> <span class="o">=</span> <span class="n">cadmath</span><span class="o">.</span><span class="n">floor</span><span class="p">((</span><span class="n">width_cm</span> <span class="o">-</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">margin_mm</span><span class="p">)</span> <span class="o">/</span> <span class="n">pitch_mm</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span>
+</span></span><span class="line"><span class="cl"><span class="n">hole_mm</span> <span class="o">=</span> <span class="mi">20</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">plate</span> <span class="o">=</span> <span class="n">Box</span><span class="p">(</span><span class="n">width_cm</span><span class="p">,</span> <span class="mi">540</span><span class="p">,</span> <span class="mi">15</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="k">with</span> <span class="n">Sketch</span><span class="p">(</span><span class="s2">&#34;Hole grid&#34;</span><span class="p">,</span> <span class="n">plane</span><span class="o">=</span><span class="n">plate</span><span class="o">.</span><span class="n">face</span><span class="p">(</span><span class="n">Faces</span><span class="o">.</span><span class="n">TOP</span><span class="p">))</span> <span class="k">as</span> <span class="n">sketch</span><span class="p">:</span>
+</span></span><span class="line"><span class="cl">    <span class="n">seed</span> <span class="o">=</span> <span class="n">Circle2D</span><span class="p">(</span><span class="n">d</span><span class="o">=</span><span class="n">hole_mm</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="n">grid</span> <span class="o">=</span> <span class="n">sketch</span><span class="o">.</span><span class="n">rectangular_pattern</span><span class="p">(</span>
+</span></span><span class="line"><span class="cl">        <span class="n">seed</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">        <span class="n">count</span><span class="o">=</span><span class="p">(</span><span class="n">nx_count</span><span class="p">,</span> <span class="n">ny_count</span><span class="p">),</span>
+</span></span><span class="line"><span class="cl">        <span class="n">spacing</span><span class="o">=</span><span class="n">pitch_mm</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">        <span class="n">alignment</span><span class="o">=</span><span class="s2">&#34;center&#34;</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">    <span class="p">)</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">model</span> <span class="o">=</span> <span class="n">plate</span> <span class="o">-</span> <span class="n">sketch</span><span class="o">.</span><span class="n">extrude</span><span class="p">(</span><span class="n">through_all</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">profiles</span><span class="o">=</span><span class="n">grid</span><span class="o">.</span><span class="n">select</span><span class="p">([(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="mi">6</span><span class="p">)]))</span></span></span></code></pre></div></div><div class="hextra-code-copy-btn-container  hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p><strong>Support</strong></p>
+<table>
+	<thead>
+			<tr>
+					<th>Layer</th>
+					<th>Status</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>Frontend</td>
+					<td>available</td>
+			</tr>
+			<tr>
+					<td>SolidCraft</td>
+					<td>observed</td>
+			</tr>
+			<tr>
+					<td>Stub</td>
+					<td>not verified</td>
+			</tr>
+	</tbody>
+</table>
+<ul>
+<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ce424db66d4b28eab9bc73dcfab8711a40515d8c/step0125/examples/profile_grid_select/ir.json" target="_blank" rel="noopener">Ir Evidence</a></li>
+<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ce424db66d4b28eab9bc73dcfab8711a40515d8c/step0125/examples/profile_grid_select/execution.json" target="_blank" rel="noopener">Execution Evidence</a></li>
+<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ce424db66d4b28eab9bc73dcfab8711a40515d8c/step0125/examples/profile_grid_select/verification.json" target="_blank" rel="noopener">Verification Evidence</a></li>
+<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ce424db66d4b28eab9bc73dcfab8711a40515d8c/step0125/api-examples/sketch.select/1.json" target="_blank" rel="noopener">Example 1 Ir</a></li>
+</ul>
+<h4 data-hextra-search-id="sketch-exclude">exclude<span class="hx:absolute hx:-mt-20" id="sketch-exclude"></span>
+    <a href="#sketch-exclude" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p>Select exact normal disk regions from a rectangular single-circle grid. Indices are zero-based in the initial grid along authored directions. This selects fixed native curve identities, not pattern suppression. Newly generated positions are not added after edits. Deleting selected curves can invalidate the extrusion.</p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="n">grid</span><span class="o">.</span><span class="n">exclude</span><span class="p">(</span><span class="n">indices</span><span class="p">)</span></span></span></code></pre></div></div><div class="hextra-code-copy-btn-container  hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p><strong>Usage</strong></p>
+<p>Omit two holes from the extrusion.</p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">cbpf</span> <span class="kn">import</span> <span class="n">Box</span><span class="p">,</span> <span class="n">Circle2D</span><span class="p">,</span> <span class="n">Faces</span><span class="p">,</span> <span class="n">Sketch</span><span class="p">,</span> <span class="n">cadmath</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">width_cm</span> <span class="o">=</span> <span class="mi">70</span>
+</span></span><span class="line"><span class="cl"><span class="n">margin_mm</span> <span class="o">=</span> <span class="mi">40</span>
+</span></span><span class="line"><span class="cl"><span class="n">pitch_mm</span> <span class="o">=</span> <span class="mi">76</span>
+</span></span><span class="line"><span class="cl"><span class="n">ny_count</span> <span class="o">=</span> <span class="mi">7</span>
+</span></span><span class="line"><span class="cl"><span class="n">nx_count</span> <span class="o">=</span> <span class="n">cadmath</span><span class="o">.</span><span class="n">floor</span><span class="p">((</span><span class="n">width_cm</span> <span class="o">-</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">margin_mm</span><span class="p">)</span> <span class="o">/</span> <span class="n">pitch_mm</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span>
+</span></span><span class="line"><span class="cl"><span class="n">hole_mm</span> <span class="o">=</span> <span class="mi">20</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">plate</span> <span class="o">=</span> <span class="n">Box</span><span class="p">(</span><span class="n">width_cm</span><span class="p">,</span> <span class="mi">540</span><span class="p">,</span> <span class="mi">15</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="k">with</span> <span class="n">Sketch</span><span class="p">(</span><span class="s2">&#34;Hole grid&#34;</span><span class="p">,</span> <span class="n">plane</span><span class="o">=</span><span class="n">plate</span><span class="o">.</span><span class="n">face</span><span class="p">(</span><span class="n">Faces</span><span class="o">.</span><span class="n">TOP</span><span class="p">))</span> <span class="k">as</span> <span class="n">sketch</span><span class="p">:</span>
+</span></span><span class="line"><span class="cl">    <span class="n">seed</span> <span class="o">=</span> <span class="n">Circle2D</span><span class="p">(</span><span class="n">d</span><span class="o">=</span><span class="n">hole_mm</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="n">grid</span> <span class="o">=</span> <span class="n">sketch</span><span class="o">.</span><span class="n">rectangular_pattern</span><span class="p">(</span>
+</span></span><span class="line"><span class="cl">        <span class="n">seed</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">        <span class="n">count</span><span class="o">=</span><span class="p">(</span><span class="n">nx_count</span><span class="p">,</span> <span class="n">ny_count</span><span class="p">),</span>
+</span></span><span class="line"><span class="cl">        <span class="n">spacing</span><span class="o">=</span><span class="n">pitch_mm</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">        <span class="n">alignment</span><span class="o">=</span><span class="s2">&#34;center&#34;</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">    <span class="p">)</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">model</span> <span class="o">=</span> <span class="n">plate</span> <span class="o">-</span> <span class="n">sketch</span><span class="o">.</span><span class="n">extrude</span><span class="p">(</span><span class="n">through_all</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">profiles</span><span class="o">=</span><span class="n">grid</span><span class="o">.</span><span class="n">exclude</span><span class="p">([(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="mi">6</span><span class="p">)]))</span></span></span></code></pre></div></div><div class="hextra-code-copy-btn-container  hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<table>
+	<thead>
+			<tr>
+					<th>Parameter</th>
+					<th>Type</th>
+					<th>Unit</th>
+					<th>Default</th>
+					<th>Description</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>indices</td>
+					<td>list[tuple[int, int]]</td>
+					<td>—</td>
+					<td>Required</td>
+					<td>Initial grid positions.</td>
+			</tr>
+	</tbody>
+</table>
+<p><strong>Returns:</strong> SketchProfileSelection. Owner-local profile selection for Sketch.extrude.</p>
+<p><strong>Complete examples</strong></p>
+<p><strong>profile_grid_exclude</strong></p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">cbpf</span> <span class="kn">import</span> <span class="n">Box</span><span class="p">,</span> <span class="n">Circle2D</span><span class="p">,</span> <span class="n">Faces</span><span class="p">,</span> <span class="n">Sketch</span><span class="p">,</span> <span class="n">cadmath</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">width_cm</span> <span class="o">=</span> <span class="mi">70</span>
+</span></span><span class="line"><span class="cl"><span class="n">margin_mm</span> <span class="o">=</span> <span class="mi">40</span>
+</span></span><span class="line"><span class="cl"><span class="n">pitch_mm</span> <span class="o">=</span> <span class="mi">76</span>
+</span></span><span class="line"><span class="cl"><span class="n">ny_count</span> <span class="o">=</span> <span class="mi">7</span>
+</span></span><span class="line"><span class="cl"><span class="n">nx_count</span> <span class="o">=</span> <span class="n">cadmath</span><span class="o">.</span><span class="n">floor</span><span class="p">((</span><span class="n">width_cm</span> <span class="o">-</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">margin_mm</span><span class="p">)</span> <span class="o">/</span> <span class="n">pitch_mm</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span>
+</span></span><span class="line"><span class="cl"><span class="n">hole_mm</span> <span class="o">=</span> <span class="mi">20</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">plate</span> <span class="o">=</span> <span class="n">Box</span><span class="p">(</span><span class="n">width_cm</span><span class="p">,</span> <span class="mi">540</span><span class="p">,</span> <span class="mi">15</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="k">with</span> <span class="n">Sketch</span><span class="p">(</span><span class="s2">&#34;Hole grid&#34;</span><span class="p">,</span> <span class="n">plane</span><span class="o">=</span><span class="n">plate</span><span class="o">.</span><span class="n">face</span><span class="p">(</span><span class="n">Faces</span><span class="o">.</span><span class="n">TOP</span><span class="p">))</span> <span class="k">as</span> <span class="n">sketch</span><span class="p">:</span>
+</span></span><span class="line"><span class="cl">    <span class="n">seed</span> <span class="o">=</span> <span class="n">Circle2D</span><span class="p">(</span><span class="n">d</span><span class="o">=</span><span class="n">hole_mm</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="n">grid</span> <span class="o">=</span> <span class="n">sketch</span><span class="o">.</span><span class="n">rectangular_pattern</span><span class="p">(</span>
+</span></span><span class="line"><span class="cl">        <span class="n">seed</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">        <span class="n">count</span><span class="o">=</span><span class="p">(</span><span class="n">nx_count</span><span class="p">,</span> <span class="n">ny_count</span><span class="p">),</span>
+</span></span><span class="line"><span class="cl">        <span class="n">spacing</span><span class="o">=</span><span class="n">pitch_mm</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">        <span class="n">alignment</span><span class="o">=</span><span class="s2">&#34;center&#34;</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">    <span class="p">)</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">model</span> <span class="o">=</span> <span class="n">plate</span> <span class="o">-</span> <span class="n">sketch</span><span class="o">.</span><span class="n">extrude</span><span class="p">(</span>
+</span></span><span class="line"><span class="cl">    <span class="n">through_all</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">profiles</span><span class="o">=</span><span class="n">grid</span><span class="o">.</span><span class="n">exclude</span><span class="p">([(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="mi">6</span><span class="p">)])</span>
+</span></span><span class="line"><span class="cl"><span class="p">)</span></span></span></code></pre></div></div><div class="hextra-code-copy-btn-container  hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p><strong>Support</strong></p>
+<table>
+	<thead>
+			<tr>
+					<th>Layer</th>
+					<th>Status</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>Frontend</td>
+					<td>available</td>
+			</tr>
+			<tr>
+					<td>SolidCraft</td>
+					<td>observed</td>
+			</tr>
+			<tr>
+					<td>Stub</td>
+					<td>not verified</td>
+			</tr>
+	</tbody>
+</table>
+<ul>
+<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ce424db66d4b28eab9bc73dcfab8711a40515d8c/step0125/examples/profile_grid_exclude/ir.json" target="_blank" rel="noopener">Ir Evidence</a></li>
+<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ce424db66d4b28eab9bc73dcfab8711a40515d8c/step0125/examples/profile_grid_exclude/execution.json" target="_blank" rel="noopener">Execution Evidence</a></li>
+<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ce424db66d4b28eab9bc73dcfab8711a40515d8c/step0125/examples/profile_grid_exclude/verification.json" target="_blank" rel="noopener">Verification Evidence</a></li>
+<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ce424db66d4b28eab9bc73dcfab8711a40515d8c/step0125/api-examples/sketch.exclude/1.json" target="_blank" rel="noopener">Example 1 Ir</a></li>
+</ul>
+<h3 data-hextra-search-id="features">Features<span class="hx:absolute hx:-mt-20" id="features"></span>
+    <a href="#features" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><h4 data-hextra-search-id="features-extrude-sketch">extrude<span class="hx:absolute hx:-mt-20" id="features-extrude-sketch"></span>
+    <a href="#features-extrude-sketch" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p>Create a solid Shape from the original planar intent. Explicit + or - selects the geometric operation. For through_all=True, subtract from the exact support body; no independent infinite solid. Explicit Face support remains unchanged. The bounded cardinal datum path preserves its authored frame, with native face history when equivalent or an associative explicit datum plane when qualified. See the Step0073 design log. Finite joins and cuts on a supported extrusion&rsquo;s historical datum use its original associative frame and the current exact material receiver. Exact simple-profile side datums, literal rotation and bounded union supports follow the Sketch contract. This is distinct from through-all. General cut/intersection extrema and arbitrary contour-side support are not inferred from initial native geometry. A scalar distance follows the sketch normal (negative reverses it). Direction.BOTH splits total thickness equally. A tuple defines independent signed extent bounds spanning zero. Explicit profiles select the closed material region containing each local XY point; a point is not a radius or a selection area. Nested boundaries divide the sketch into distinct regions. In a centered 60 x 40 rectangle with a centered diameter-8 circle, (-20, 0) selects the outer region (plate with hole), (0, 0) selects the disk, and both points select the entire rectangle. Pattern handles select fixed initial grid identities; unlike suppress, they do not change the sketch. Independent profiles use XY. Explicit Sketch preserves the authored plane. Native support is restricted to simple closed sketch regions and strictly nested pairs of rectangles/circles until general planar regions are proven. Keep a through-all cut extrusion in a variable, subtract it from its receiver, then pass that exact variable to the body pattern to repeat the native cut. A finite cut can apply multiple independent closed regions from one detached explicit standard-plane sketch directly to the receiver, when the tool is unnamed, unshifted, not copied and has no sketch patterns. Standalone multi-body extrusion, named/copied tools, and split receiver results are not implied by this contract. Scalar extrusion distance may retain a parameter expression; tuple bounds currently remain literal. Nonzero or symbolic taper_deg supports one finite one-sided rectangle or circle; positive expands, negative contracts. The initial scope excludes through-all, symmetric/interval, explicit region selection and patterned taper. Zero preserves straight extrusion.</p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="n">sketch</span><span class="o">.</span><span class="n">extrude</span><span class="p">(</span><span class="n">distance</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">through_all</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="nb">dir</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">profiles</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">taper_deg</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span></span></span></code></pre></div></div><div class="hextra-code-copy-btn-container  hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p><strong>Usage</strong></p>
+<p>Extrude the source into a solid.</p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">cbpf</span> <span class="kn">import</span> <span class="n">Circle2D</span><span class="p">,</span> <span class="n">Sketch</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">with</span> <span class="n">Sketch</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">&#34;Tube&#34;</span><span class="p">)</span> <span class="k">as</span> <span class="n">sketch</span><span class="p">:</span>
+</span></span><span class="line"><span class="cl">    <span class="n">Circle2D</span><span class="p">(</span><span class="n">d</span><span class="o">=</span><span class="mi">10</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="n">Circle2D</span><span class="p">(</span><span class="n">d</span><span class="o">=</span><span class="mi">8</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">model</span> <span class="o">=</span> <span class="n">sketch</span><span class="o">.</span><span class="n">extrude</span><span class="p">(</span><span class="mi">40</span><span class="p">)</span></span></span></code></pre></div></div><div class="hextra-code-copy-btn-container  hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p>Plate with a hole</p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">cbpf</span> <span class="kn">import</span> <span class="n">Circle2D</span><span class="p">,</span> <span class="n">Rectangle2D</span><span class="p">,</span> <span class="n">Sketch</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">hole_mm</span> <span class="o">=</span> <span class="mi">8</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">with</span> <span class="n">Sketch</span><span class="p">(</span><span class="s2">&#34;Plate&#34;</span><span class="p">)</span> <span class="k">as</span> <span class="n">sketch</span><span class="p">:</span>
+</span></span><span class="line"><span class="cl">    <span class="n">Rectangle2D</span><span class="p">(</span><span class="mi">60</span><span class="p">,</span> <span class="mi">40</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="n">Circle2D</span><span class="p">(</span><span class="n">d</span><span class="o">=</span><span class="n">hole_mm</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">model</span> <span class="o">=</span> <span class="n">sketch</span><span class="o">.</span><span class="n">extrude</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="n">profiles</span><span class="o">=</span><span class="p">[(</span><span class="o">-</span><span class="mi">20</span><span class="p">,</span> <span class="mi">0</span><span class="p">)])</span></span></span></code></pre></div></div><div class="hextra-code-copy-btn-container  hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p>Only the circular disk</p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">cbpf</span> <span class="kn">import</span> <span class="n">Circle2D</span><span class="p">,</span> <span class="n">Rectangle2D</span><span class="p">,</span> <span class="n">Sketch</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">hole_mm</span> <span class="o">=</span> <span class="mi">8</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">with</span> <span class="n">Sketch</span><span class="p">(</span><span class="s2">&#34;Plate&#34;</span><span class="p">)</span> <span class="k">as</span> <span class="n">sketch</span><span class="p">:</span>
+</span></span><span class="line"><span class="cl">    <span class="n">Rectangle2D</span><span class="p">(</span><span class="mi">60</span><span class="p">,</span> <span class="mi">40</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="n">Circle2D</span><span class="p">(</span><span class="n">d</span><span class="o">=</span><span class="n">hole_mm</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">model</span> <span class="o">=</span> <span class="n">sketch</span><span class="o">.</span><span class="n">extrude</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="n">profiles</span><span class="o">=</span><span class="p">[(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">)])</span></span></span></code></pre></div></div><div class="hextra-code-copy-btn-container  hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p>Entire rectangle without a hole</p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">cbpf</span> <span class="kn">import</span> <span class="n">Circle2D</span><span class="p">,</span> <span class="n">Rectangle2D</span><span class="p">,</span> <span class="n">Sketch</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">hole_mm</span> <span class="o">=</span> <span class="mi">8</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">with</span> <span class="n">Sketch</span><span class="p">(</span><span class="s2">&#34;Plate&#34;</span><span class="p">)</span> <span class="k">as</span> <span class="n">sketch</span><span class="p">:</span>
+</span></span><span class="line"><span class="cl">    <span class="n">Rectangle2D</span><span class="p">(</span><span class="mi">60</span><span class="p">,</span> <span class="mi">40</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="n">Circle2D</span><span class="p">(</span><span class="n">d</span><span class="o">=</span><span class="n">hole_mm</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">model</span> <span class="o">=</span> <span class="n">sketch</span><span class="o">.</span><span class="n">extrude</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="n">profiles</span><span class="o">=</span><span class="p">[(</span><span class="o">-</span><span class="mi">20</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">)])</span></span></span></code></pre></div></div><div class="hextra-code-copy-btn-container  hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<table>
+	<thead>
+			<tr>
+					<th>Parameter</th>
+					<th>Type</th>
+					<th>Unit</th>
+					<th>Default</th>
+					<th>Description</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>distance</td>
+					<td>Scalar | tuple[float, float] | None</td>
+					<td>mm</td>
+					<td>None</td>
+					<td>Signed scalar distance or ordered signed extent bounds.</td>
+			</tr>
+			<tr>
+					<td>through_all</td>
+					<td>bool</td>
+					<td>—</td>
+					<td>False</td>
+					<td>Native through cut in exact source subtraction; no distance or dir.</td>
+			</tr>
+			<tr>
+					<td>dir</td>
+					<td><a href="../../../api/geometry/#geometry-direction">Direction</a> | None</td>
+					<td>—</td>
+					<td>None</td>
+					<td>Explicit direction for positive scalar magnitude; BOTH is total thickness.</td>
+			</tr>
+			<tr>
+					<td>name</td>
+					<td>str | None</td>
+					<td>—</td>
+					<td>None</td>
+					<td>Optional authored body name.</td>
+			</tr>
+			<tr>
+					<td>profiles</td>
+					<td>list[tuple[float, float]] | SketchProfileSelection | None</td>
+					<td>—</td>
+					<td>None</td>
+					<td>Exact local XY points or a fixed owner-local grid subset.</td>
+			</tr>
+			<tr>
+					<td>taper_deg</td>
+					<td>Scalar</td>
+					<td>deg</td>
+					<td>0</td>
+					<td>Signed draft angle away from the start plane, strictly between -90 and 90.</td>
+			</tr>
+	</tbody>
+</table>
+<p><strong>Returns:</strong> Shape. An extrusion Shape or deferred through-all tool.</p>
+<p><strong>Complete examples</strong></p>
+<p><strong>Face-attached through cut</strong></p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">cbpf</span> <span class="kn">import</span> <span class="n">Box</span><span class="p">,</span> <span class="n">Circle2D</span><span class="p">,</span> <span class="n">Faces</span><span class="p">,</span> <span class="n">Sketch</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">plate</span> <span class="o">=</span> <span class="n">Box</span><span class="p">(</span><span class="mi">60</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="mi">10</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="k">with</span> <span class="n">Sketch</span><span class="p">(</span><span class="n">plane</span><span class="o">=</span><span class="n">plate</span><span class="o">.</span><span class="n">face</span><span class="p">(</span><span class="n">Faces</span><span class="o">.</span><span class="n">TOP</span><span class="p">))</span> <span class="k">as</span> <span class="n">sketch</span><span class="p">:</span>
+</span></span><span class="line"><span class="cl">    <span class="n">Circle2D</span><span class="p">(</span><span class="n">d</span><span class="o">=</span><span class="mi">8</span><span class="p">)</span><span class="o">.</span><span class="n">move</span><span class="p">(</span><span class="n">x</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="mi">5</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">model</span> <span class="o">=</span> <span class="n">plate</span> <span class="o">-</span> <span class="n">sketch</span><span class="o">.</span><span class="n">extrude</span><span class="p">(</span><span class="n">through_all</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span></span></span></code></pre></div></div><div class="hextra-code-copy-btn-container  hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p><strong>extrude_tube</strong></p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">cbpf</span> <span class="kn">import</span> <span class="n">Circle2D</span><span class="p">,</span> <span class="n">Sketch</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">with</span> <span class="n">Sketch</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">&#34;Tube&#34;</span><span class="p">)</span> <span class="k">as</span> <span class="n">sketch</span><span class="p">:</span>
+</span></span><span class="line"><span class="cl">    <span class="n">Circle2D</span><span class="p">(</span><span class="n">d</span><span class="o">=</span><span class="mi">10</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="n">Circle2D</span><span class="p">(</span><span class="n">d</span><span class="o">=</span><span class="mi">8</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">model</span> <span class="o">=</span> <span class="n">sketch</span><span class="o">.</span><span class="n">extrude</span><span class="p">(</span><span class="mi">40</span><span class="p">)</span></span></span></code></pre></div></div><div class="hextra-code-copy-btn-container  hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p><strong>extrude_xz</strong></p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">cbpf</span> <span class="kn">import</span> <span class="n">Plane</span><span class="p">,</span> <span class="n">Rectangle2D</span><span class="p">,</span> <span class="n">Sketch</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">with</span> <span class="n">Sketch</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">&#34;Side&#34;</span><span class="p">,</span> <span class="n">plane</span><span class="o">=</span><span class="n">Plane</span><span class="o">.</span><span class="n">XZ</span><span class="p">)</span> <span class="k">as</span> <span class="n">sketch</span><span class="p">:</span>
+</span></span><span class="line"><span class="cl">    <span class="n">Rectangle2D</span><span class="p">(</span><span class="mi">60</span><span class="p">,</span> <span class="mi">40</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">model</span> <span class="o">=</span> <span class="n">sketch</span><span class="o">.</span><span class="n">extrude</span><span class="p">(</span><span class="o">-</span><span class="mi">40</span><span class="p">)</span></span></span></code></pre></div></div><div class="hextra-code-copy-btn-container  hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p><strong>Editable plate with movable hole</strong></p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">cbpf</span> <span class="kn">import</span> <span class="n">Circle2D</span><span class="p">,</span> <span class="n">Rectangle2D</span><span class="p">,</span> <span class="n">Sketch</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">width_mm</span> <span class="o">=</span> <span class="mi">60</span>
+</span></span><span class="line"><span class="cl"><span class="n">depth_mm</span> <span class="o">=</span> <span class="mi">40</span>
+</span></span><span class="line"><span class="cl"><span class="n">height_mm</span> <span class="o">=</span> <span class="mi">10</span>
+</span></span><span class="line"><span class="cl"><span class="n">hole_mm</span> <span class="o">=</span> <span class="mi">8</span>
+</span></span><span class="line"><span class="cl"><span class="n">offset_mm</span> <span class="o">=</span> <span class="o">-</span><span class="mi">10</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">with</span> <span class="n">Sketch</span><span class="p">(</span><span class="s2">&#34;Plate&#34;</span><span class="p">)</span> <span class="k">as</span> <span class="n">sketch</span><span class="p">:</span>
+</span></span><span class="line"><span class="cl">    <span class="n">Rectangle2D</span><span class="p">(</span><span class="n">width_mm</span><span class="p">,</span> <span class="n">depth_mm</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="n">Circle2D</span><span class="p">(</span><span class="n">d</span><span class="o">=</span><span class="n">hole_mm</span><span class="p">)</span><span class="o">.</span><span class="n">move</span><span class="p">(</span><span class="n">x</span><span class="o">=</span><span class="n">offset_mm</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">sketch</span><span class="o">.</span><span class="n">extrude</span><span class="p">(</span><span class="n">height_mm</span><span class="p">)</span></span></span></code></pre></div></div><div class="hextra-code-copy-btn-container  hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p><strong>Plate with a hole</strong></p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">cbpf</span> <span class="kn">import</span> <span class="n">Circle2D</span><span class="p">,</span> <span class="n">Rectangle2D</span><span class="p">,</span> <span class="n">Sketch</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">hole_mm</span> <span class="o">=</span> <span class="mi">8</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">with</span> <span class="n">Sketch</span><span class="p">(</span><span class="s2">&#34;Plate&#34;</span><span class="p">)</span> <span class="k">as</span> <span class="n">sketch</span><span class="p">:</span>
+</span></span><span class="line"><span class="cl">    <span class="n">Rectangle2D</span><span class="p">(</span><span class="mi">60</span><span class="p">,</span> <span class="mi">40</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="n">Circle2D</span><span class="p">(</span><span class="n">d</span><span class="o">=</span><span class="n">hole_mm</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">model</span> <span class="o">=</span> <span class="n">sketch</span><span class="o">.</span><span class="n">extrude</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="n">profiles</span><span class="o">=</span><span class="p">[(</span><span class="o">-</span><span class="mi">20</span><span class="p">,</span> <span class="mi">0</span><span class="p">)])</span></span></span></code></pre></div></div><div class="hextra-code-copy-btn-container  hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p><strong>Only the circular disk</strong></p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">cbpf</span> <span class="kn">import</span> <span class="n">Circle2D</span><span class="p">,</span> <span class="n">Rectangle2D</span><span class="p">,</span> <span class="n">Sketch</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">hole_mm</span> <span class="o">=</span> <span class="mi">8</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">with</span> <span class="n">Sketch</span><span class="p">(</span><span class="s2">&#34;Plate&#34;</span><span class="p">)</span> <span class="k">as</span> <span class="n">sketch</span><span class="p">:</span>
+</span></span><span class="line"><span class="cl">    <span class="n">Rectangle2D</span><span class="p">(</span><span class="mi">60</span><span class="p">,</span> <span class="mi">40</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="n">Circle2D</span><span class="p">(</span><span class="n">d</span><span class="o">=</span><span class="n">hole_mm</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">model</span> <span class="o">=</span> <span class="n">sketch</span><span class="o">.</span><span class="n">extrude</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="n">profiles</span><span class="o">=</span><span class="p">[(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">)])</span></span></span></code></pre></div></div><div class="hextra-code-copy-btn-container  hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p><strong>Entire rectangle without a hole</strong></p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">cbpf</span> <span class="kn">import</span> <span class="n">Circle2D</span><span class="p">,</span> <span class="n">Rectangle2D</span><span class="p">,</span> <span class="n">Sketch</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">hole_mm</span> <span class="o">=</span> <span class="mi">8</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">with</span> <span class="n">Sketch</span><span class="p">(</span><span class="s2">&#34;Plate&#34;</span><span class="p">)</span> <span class="k">as</span> <span class="n">sketch</span><span class="p">:</span>
+</span></span><span class="line"><span class="cl">    <span class="n">Rectangle2D</span><span class="p">(</span><span class="mi">60</span><span class="p">,</span> <span class="mi">40</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="n">Circle2D</span><span class="p">(</span><span class="n">d</span><span class="o">=</span><span class="n">hole_mm</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">model</span> <span class="o">=</span> <span class="n">sketch</span><span class="o">.</span><span class="n">extrude</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="n">profiles</span><span class="o">=</span><span class="p">[(</span><span class="o">-</span><span class="mi">20</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">)])</span></span></span></code></pre></div></div><div class="hextra-code-copy-btn-container  hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p><strong>Support</strong></p>
+<table>
+	<thead>
+			<tr>
+					<th>Layer</th>
+					<th>Status</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>Frontend</td>
+					<td>available</td>
+			</tr>
+			<tr>
+					<td>SolidCraft</td>
+					<td>not verified</td>
+			</tr>
+			<tr>
+					<td>Stub</td>
+					<td>not verified</td>
+			</tr>
+	</tbody>
+</table>
+<ul>
+<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ce424db66d4b28eab9bc73dcfab8711a40515d8c/step0125/examples/face_through/ir.json" target="_blank" rel="noopener">Ir Evidence</a></li>
+<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ce424db66d4b28eab9bc73dcfab8711a40515d8c/step0125/examples/face_through/execution.json" target="_blank" rel="noopener">Execution Evidence</a></li>
+<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ce424db66d4b28eab9bc73dcfab8711a40515d8c/step0125/examples/face_through/verification.json" target="_blank" rel="noopener">Verification Evidence</a></li>
+<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ce424db66d4b28eab9bc73dcfab8711a40515d8c/step0125/examples/stub_face_through/execution.json" target="_blank" rel="noopener">Stub Evidence</a></li>
+<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ce424db66d4b28eab9bc73dcfab8711a40515d8c/step0125/api-examples/features.extrude-sketch/1.json" target="_blank" rel="noopener">Example 1 Ir</a></li>
+<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ce424db66d4b28eab9bc73dcfab8711a40515d8c/step0125/api-examples/features.extrude-sketch/2.json" target="_blank" rel="noopener">Example 2 Ir</a></li>
+<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ce424db66d4b28eab9bc73dcfab8711a40515d8c/step0125/api-examples/features.extrude-sketch/3.json" target="_blank" rel="noopener">Example 3 Ir</a></li>
+<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ce424db66d4b28eab9bc73dcfab8711a40515d8c/step0125/api-examples/features.extrude-sketch/4.json" target="_blank" rel="noopener">Example 4 Ir</a></li>
+<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ce424db66d4b28eab9bc73dcfab8711a40515d8c/step0125/api-examples/features.extrude-sketch/5.json" target="_blank" rel="noopener">Example 5 Ir</a></li>
+<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ce424db66d4b28eab9bc73dcfab8711a40515d8c/step0125/api-examples/features.extrude-sketch/6.json" target="_blank" rel="noopener">Example 6 Ir</a></li>
+<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ce424db66d4b28eab9bc73dcfab8711a40515d8c/step0125/api-examples/features.extrude-sketch/7.json" target="_blank" rel="noopener">Example 7 Ir</a></li>
+</ul>
+
+  </div>
+</details>
+
+<details class="forge-details">
+  <summary>Backend specification — how the contract is realized</summary>
+  <div class="forge-details-body">
+    <h4 data-hextra-search-id="bks-sc-profsel-point">solidcraft · Point<span class="hx:absolute hx:-mt-20" id="bks-sc-profsel-point"></span>
+    <a href="#bks-sc-profsel-point" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p>Bind exact local XY points to the native extrusion profile request.</p>
+<p>Realizes: <a href="#spec-profsel-point"><code>SPEC-PROFSEL-POINT</code></a></p>
+<h4 data-hextra-search-id="bks-sc-profsel-grid">solidcraft · Grid<span class="hx:absolute hx:-mt-20" id="bks-sc-profsel-grid"></span>
+    <a href="#bks-sc-profsel-grid" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p>Resolve initial grid positions to observed native circle identities and bind the selected boundaries to the extrusion rather than using all profiles or construction suppression.</p>
+<p>Realizes: <a href="#spec-profsel-grid"><code>SPEC-PROFSEL-GRID</code></a>, <a href="#spec-profsel-edit"><code>SPEC-PROFSEL-EDIT</code></a></p>
+
+  </div>
+</details>
+
+<h2 data-hextra-search-id="verification-evidence">Verification evidence<span class="hx:absolute hx:-mt-20" id="verification-evidence"></span>
+    <a href="#verification-evidence" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p><strong>8 verification obligations</strong> · 4 functional specifications · 2 backend specifications</p>
+<p>Snapshot: <strong>step0125</strong> · Qualification: <strong>passed</strong></p>
+<p>Qualified source: <code>543063d153e0f0b36a35adb1716dffb1efd66c16</code></p>
+<p>Expand a check to see its acceptance criteria, test implementation and observed cases. A declared test is not evidence that it passed or that its assertions are sufficient.</p>
+<p>Native runtime: solidcraft-cli 0.57.0.</p>
+<p><a href="../../verification-matrix/">Full verification matrix</a></p>
+<details class="forge-record">
+  <summary>
+    <span class="forge-record-title">Point wire</span>
+    <span class="forge-record-owner">Legacy unit</span>
+    <span class="forge-status forge-status-ok">1 passed</span>
+  </summary>
+  <div class="forge-record-body" id="ver-profsel-point-wire">
+    <p>Translate an exact point in the outer region of nested rectangle and circle.</p>
+<p><strong>Acceptance criteria</strong></p>
+<ul>
+<li>The native profile field is exactly the authored point.</li>
+</ul>
+<p>Verification ID: <code>VER-PROFSEL-POINT-WIRE</code></p>
+<p>Verifies: <a href="#bks-sc-profsel-point"><code>BKS-SC-PROFSEL-POINT</code></a></p>
+<p>Owner: unit.legacy</p>
+<p>Test: <strong><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/543063d153e0f0b36a35adb1716dffb1efd66c16/tests/unit/test_profile_selection.py#L8" target="_blank" rel="noopener">TEST-PROFSEL-POINT-WIRE</a></strong></p>
+<table>
+	<thead>
+			<tr>
+					<th>Exact pytest case</th>
+					<th>Outcome</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>tests/unit/test_profile_selection.py::test_point_selection</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ce424db66d4b28eab9bc73dcfab8711a40515d8c/step0125/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+	</tbody>
+</table>
+
+  </div>
+</details>
+
+<details class="forge-record">
+  <summary>
+    <span class="forge-record-title">Invalid points</span>
+    <span class="forge-record-owner">Legacy unit</span>
+    <span class="forge-status forge-status-ok">4 passed</span>
+  </summary>
+  <div class="forge-record-body" id="ver-profsel-invalid-points">
+    <p>Request empty, duplicate, nonfinite or boolean point coordinates.</p>
+<p><strong>Acceptance criteria</strong></p>
+<ul>
+<li>All four invalid inputs raise ForgeError.</li>
+</ul>
+<p>Verification ID: <code>VER-PROFSEL-INVALID-POINTS</code></p>
+<p>Verifies: <a href="#spec-profsel-validation"><code>SPEC-PROFSEL-VALIDATION</code></a></p>
+<p>Owner: unit.legacy</p>
+<p>Test: <strong><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/543063d153e0f0b36a35adb1716dffb1efd66c16/tests/unit/test_profile_selection.py#L22" target="_blank" rel="noopener">TEST-PROFSEL-INVALID-POINTS</a></strong></p>
+<table>
+	<thead>
+			<tr>
+					<th>Exact pytest case</th>
+					<th>Outcome</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>tests/unit/test_profile_selection.py::test_invalid_points[points0]</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ce424db66d4b28eab9bc73dcfab8711a40515d8c/step0125/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+			<tr>
+					<td>tests/unit/test_profile_selection.py::test_invalid_points[points1]</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ce424db66d4b28eab9bc73dcfab8711a40515d8c/step0125/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+			<tr>
+					<td>tests/unit/test_profile_selection.py::test_invalid_points[points2]</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ce424db66d4b28eab9bc73dcfab8711a40515d8c/step0125/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+			<tr>
+					<td>tests/unit/test_profile_selection.py::test_invalid_points[points3]</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ce424db66d4b28eab9bc73dcfab8711a40515d8c/step0125/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+	</tbody>
+</table>
+
+  </div>
+</details>
+
+<details class="forge-record">
+  <summary>
+    <span class="forge-record-title">Grid intent</span>
+    <span class="forge-record-owner">Legacy unit</span>
+    <span class="forge-status forge-status-ok">1 passed</span>
+  </summary>
+  <div class="forge-record-body" id="ver-profsel-grid-intent">
+    <p>Resolve subset and complement of a three-position grid.</p>
+<p><strong>Acceptance criteria</strong></p>
+<ul>
+<li>The selected index tuples are exactly the requested first index and its two-index complement.</li>
+</ul>
+<p>Verification ID: <code>VER-PROFSEL-GRID-INTENT</code></p>
+<p>Verifies: <a href="#spec-profsel-grid"><code>SPEC-PROFSEL-GRID</code></a></p>
+<p>Owner: unit.legacy</p>
+<p>Test: <strong><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/543063d153e0f0b36a35adb1716dffb1efd66c16/tests/unit/test_profile_selection.py#L30" target="_blank" rel="noopener">TEST-PROFSEL-GRID-INTENT</a></strong></p>
+<table>
+	<thead>
+			<tr>
+					<th>Exact pytest case</th>
+					<th>Outcome</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>tests/unit/test_profile_selection.py::test_pattern_subset_and_complement</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ce424db66d4b28eab9bc73dcfab8711a40515d8c/step0125/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+	</tbody>
+</table>
+
+  </div>
+</details>
+
+<details class="forge-record">
+  <summary>
+    <span class="forge-record-title">Foreign grid</span>
+    <span class="forge-record-owner">Legacy unit</span>
+    <span class="forge-status forge-status-ok">1 passed</span>
+  </summary>
+  <div class="forge-record-body" id="ver-profsel-foreign-grid">
+    <p>Extrude a second sketch with a selection owned by the first.</p>
+<p><strong>Acceptance criteria</strong></p>
+<ul>
+<li>ForgeError is raised.</li>
+</ul>
+<p>Verification ID: <code>VER-PROFSEL-FOREIGN-GRID</code></p>
+<p>Verifies: <a href="#spec-profsel-validation"><code>SPEC-PROFSEL-VALIDATION</code></a></p>
+<p>Owner: unit.legacy</p>
+<p>Test: <strong><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/543063d153e0f0b36a35adb1716dffb1efd66c16/tests/unit/test_profile_selection.py#L43" target="_blank" rel="noopener">TEST-PROFSEL-FOREIGN-GRID</a></strong></p>
+<table>
+	<thead>
+			<tr>
+					<th>Exact pytest case</th>
+					<th>Outcome</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>tests/unit/test_profile_selection.py::test_other_sketch_is_rejected</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ce424db66d4b28eab9bc73dcfab8711a40515d8c/step0125/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+	</tbody>
+</table>
+
+  </div>
+</details>
+
+<details class="forge-record">
+  <summary>
+    <span class="forge-record-title">Native grid count</span>
+    <span class="forge-record-owner">Legacy native</span>
+    <span class="forge-status forge-status-ok">2 passed</span>
+  </summary>
+  <div class="forge-record-body" id="ver-profsel-native-grid-count">
+    <p>Execute both select and exclude examples, reopen and increase plate width from 70 to 85 cm.</p>
+<p><strong>Acceptance criteria</strong></p>
+<ul>
+<li>Expected IR agrees and material volume proves two or 61 cut disks respectively both before and after the edit. The measured result does not independently establish each boundary identity.</li>
+<li>One closed body has bounds (-350,-270,-7.5) to (350,270,7.5) mm initially and (-425,-270,-7.5) to (425,270,7.5) mm after the edit, with absolute tolerance 1e-6 mm.</li>
+</ul>
+<p>Verification ID: <code>VER-PROFSEL-NATIVE-GRID-COUNT</code></p>
+<p>Verifies: <a href="#spec-profsel-grid"><code>SPEC-PROFSEL-GRID</code></a>, <a href="#spec-profsel-edit"><code>SPEC-PROFSEL-EDIT</code></a></p>
+<p>Owner: native.legacy</p>
+<p>Test: <strong><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/543063d153e0f0b36a35adb1716dffb1efd66c16/tests/native_legacy/test_profile_selection_native.py#L21" target="_blank" rel="noopener">TEST-PROFSEL-NATIVE-GRID-COUNT</a></strong></p>
+<table>
+	<thead>
+			<tr>
+					<th>Exact pytest case</th>
+					<th>Outcome</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>tests/native_legacy/test_profile_selection_native.py::test_grid_selection[exclude-61]</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ce424db66d4b28eab9bc73dcfab8711a40515d8c/step0125/native-workers/worker-1/tests/backend.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+			<tr>
+					<td>tests/native_legacy/test_profile_selection_native.py::test_grid_selection[select-2]</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ce424db66d4b28eab9bc73dcfab8711a40515d8c/step0125/native-workers/worker-1/tests/backend.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+	</tbody>
+</table>
+
+  </div>
+</details>
+
+<details class="forge-record">
+  <summary>
+    <span class="forge-record-title">Native nested points</span>
+    <span class="forge-record-owner">Legacy native</span>
+    <span class="forge-status forge-status-ok">3 passed</span>
+  </summary>
+  <div class="forge-record-body" id="ver-profsel-native-nested-points">
+    <p>Execute outer, inner and combined nested point selections and edit the saved circle diameter.</p>
+<p><strong>Acceptance criteria</strong></p>
+<ul>
+<li>Expected IR, closed bodies and total independent material volumes agree for all three regions at both diameters.</li>
+<li>Exactly one body spans Z = 0 to 10 mm; inside XY bounds are ±4 mm initially and ±6 mm after the edit, while outside and both retain X = ±30 mm and Y = ±20 mm, with absolute tolerance 1e-6 mm.</li>
+</ul>
+<p>Verification ID: <code>VER-PROFSEL-NATIVE-NESTED-POINTS</code></p>
+<p>Verifies: <a href="#spec-profsel-point"><code>SPEC-PROFSEL-POINT</code></a>, <a href="#bks-sc-profsel-point"><code>BKS-SC-PROFSEL-POINT</code></a></p>
+<p>Owner: native.legacy</p>
+<p>Test: <strong><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/543063d153e0f0b36a35adb1716dffb1efd66c16/tests/native_legacy/test_profile_selection_native.py#L81" target="_blank" rel="noopener">TEST-PROFSEL-NATIVE-NESTED-POINTS</a></strong></p>
+<table>
+	<thead>
+			<tr>
+					<th>Exact pytest case</th>
+					<th>Outcome</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>tests/native_legacy/test_profile_selection_native.py::test_exact_nested_points[both]</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ce424db66d4b28eab9bc73dcfab8711a40515d8c/step0125/native-workers/worker-1/tests/backend.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+			<tr>
+					<td>tests/native_legacy/test_profile_selection_native.py::test_exact_nested_points[inside]</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ce424db66d4b28eab9bc73dcfab8711a40515d8c/step0125/native-workers/worker-1/tests/backend.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+			<tr>
+					<td>tests/native_legacy/test_profile_selection_native.py::test_exact_nested_points[outside]</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ce424db66d4b28eab9bc73dcfab8711a40515d8c/step0125/native-workers/worker-1/tests/backend.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+	</tbody>
+</table>
+
+  </div>
+</details>
+
+<details class="forge-record">
+  <summary>
+    <span class="forge-record-title">Invalid grid</span>
+    <span class="forge-record-owner">Frontend unit</span>
+    <span class="forge-status forge-status-ok">7 passed</span>
+  </summary>
+  <div class="forge-record-body" id="ver-profsel-invalid-grid">
+    <p>Extrude a grid with invalid index requests or an empty complement.</p>
+<p><strong>Acceptance criteria</strong></p>
+<ul>
+<li>Seven invalid requests raise ForgeError before backend execution.</li>
+</ul>
+<p>Verification ID: <code>VER-PROFSEL-INVALID-GRID</code></p>
+<p>Verifies: <a href="#spec-profsel-validation"><code>SPEC-PROFSEL-VALIDATION</code></a></p>
+<p>Owner: unit.frontend</p>
+<p>Test: <strong><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/543063d153e0f0b36a35adb1716dffb1efd66c16/tests/unit/frontend/test_profile_selection_validation.py#L30" target="_blank" rel="noopener">TEST-PROFSEL-INVALID-GRID</a></strong></p>
+<table>
+	<thead>
+			<tr>
+					<th>Exact pytest case</th>
+					<th>Outcome</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>tests/unit/frontend/test_profile_selection_validation.py::test_invalid_grid_selection[boolean-index]</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ce424db66d4b28eab9bc73dcfab8711a40515d8c/step0125/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+			<tr>
+					<td>tests/unit/frontend/test_profile_selection_validation.py::test_invalid_grid_selection[duplicate]</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ce424db66d4b28eab9bc73dcfab8711a40515d8c/step0125/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+			<tr>
+					<td>tests/unit/frontend/test_profile_selection_validation.py::test_invalid_grid_selection[empty-complement]</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ce424db66d4b28eab9bc73dcfab8711a40515d8c/step0125/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+			<tr>
+					<td>tests/unit/frontend/test_profile_selection_validation.py::test_invalid_grid_selection[empty-request]</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ce424db66d4b28eab9bc73dcfab8711a40515d8c/step0125/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+			<tr>
+					<td>tests/unit/frontend/test_profile_selection_validation.py::test_invalid_grid_selection[negative]</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ce424db66d4b28eab9bc73dcfab8711a40515d8c/step0125/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+			<tr>
+					<td>tests/unit/frontend/test_profile_selection_validation.py::test_invalid_grid_selection[out-of-range]</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ce424db66d4b28eab9bc73dcfab8711a40515d8c/step0125/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+			<tr>
+					<td>tests/unit/frontend/test_profile_selection_validation.py::test_invalid_grid_selection[suppressed]</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ce424db66d4b28eab9bc73dcfab8711a40515d8c/step0125/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+	</tbody>
+</table>
+
+  </div>
+</details>
+
+<details class="forge-record">
+  <summary>
+    <span class="forge-record-title">Native identities</span>
+    <span class="forge-record-owner">Forge native</span>
+    <span class="forge-status forge-status-ok">1 passed</span>
+  </summary>
+  <div class="forge-record-body" id="ver-profsel-native-identities">
+    <p>Observe selected boundary identities across grid growth and deletion of a selected curve.</p>
+<p><strong>Acceptance criteria</strong></p>
+<ul>
+<li>Initial selected IDs match independently observed positions and remain fixed during growth; deleting one selected curve produces an explicit parameter-change or feature error rather than silent reselection.</li>
+</ul>
+<p>Verification ID: <code>VER-PROFSEL-NATIVE-IDENTITIES</code></p>
+<p>Verifies: <a href="#bks-sc-profsel-grid"><code>BKS-SC-PROFSEL-GRID</code></a>, <a href="#spec-profsel-edit"><code>SPEC-PROFSEL-EDIT</code></a></p>
+<p>Owner: integration.forge</p>
+<p>Test: <strong><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/543063d153e0f0b36a35adb1716dffb1efd66c16/tests/integration/forge/test_profile_identity_native.py#L15" target="_blank" rel="noopener">TEST-PROFSEL-NATIVE-IDENTITIES</a></strong></p>
+<table>
+	<thead>
+			<tr>
+					<th>Exact pytest case</th>
+					<th>Outcome</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>tests/integration/forge/test_profile_identity_native.py::test_fixed_grid_profiles_survive_growth_and_characterize_deletion</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ce424db66d4b28eab9bc73dcfab8711a40515d8c/step0125/native-workers/worker-2/tests/backend.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+	</tbody>
+</table>
+
+  </div>
+</details>
+
+<details class="forge-details">
+  <summary>Controlled specification references</summary>
+  <div class="forge-details-body">
+    <table>
+	<thead>
+			<tr>
+					<th>Identity</th>
+					<th>Contract</th>
+					<th>Refines / realizes</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><a href="#spec-profsel-point"><code>SPEC-PROFSEL-POINT</code></a></td>
+					<td>Point</td>
+					<td>—</td>
+			</tr>
+			<tr>
+					<td><a href="#spec-profsel-grid"><code>SPEC-PROFSEL-GRID</code></a></td>
+					<td>Grid</td>
+					<td>—</td>
+			</tr>
+			<tr>
+					<td><a href="#spec-profsel-validation"><code>SPEC-PROFSEL-VALIDATION</code></a></td>
+					<td>Validation</td>
+					<td>—</td>
+			</tr>
+			<tr>
+					<td><a href="#spec-profsel-edit"><code>SPEC-PROFSEL-EDIT</code></a></td>
+					<td>Edit</td>
+					<td><code>REQ-013</code>, <code>REQ-014</code></td>
+			</tr>
+			<tr>
+					<td><a href="#bks-sc-profsel-point"><code>BKS-SC-PROFSEL-POINT</code></a></td>
+					<td>Point</td>
+					<td><a href="#spec-profsel-point"><code>SPEC-PROFSEL-POINT</code></a></td>
+			</tr>
+			<tr>
+					<td><a href="#bks-sc-profsel-grid"><code>BKS-SC-PROFSEL-GRID</code></a></td>
+					<td>Grid</td>
+					<td><a href="#spec-profsel-grid"><code>SPEC-PROFSEL-GRID</code></a>, <a href="#spec-profsel-edit"><code>SPEC-PROFSEL-EDIT</code></a></td>
+			</tr>
+	</tbody>
+</table>
+
+  </div>
+</details>
+
+
+          
+        </div>
+        <div class="hx:mt-16"></div>
+        
+        
+      </main>
+    </article>
+  </div>
+
+      <footer class="hextra-footer hx:bg-gray-100 hx:pb-[env(safe-area-inset-bottom)] hx:dark:bg-neutral-900 hx:print:bg-transparent"><div class="hx:mx-auto hx:flex hx:gap-2 hx:py-2 hx:px-4 hextra-max-footer-width"><div class="hx:flex hx:justify-items-start hx:group" data-theme="light">
+  <button
+    title="Change theme"
+    data-state="closed"
+    data-location="bottom"
+    class="hextra-theme-toggle hx:cursor-pointer hx:rounded-md hx:text-left hx:font-medium hx:h-7 hx:px-2 hx:text-xs hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:font-medium hx:text-gray-600 hx:transition-colors hx:dark:text-gray-400 hx:grow"
+    type="button"
+    aria-label="Change theme"
+    aria-expanded="false"
+    aria-haspopup="menu"
+  >
+    <div class="hx:flex hx:items-center hx:gap-2 hx:capitalize"><svg height=12 class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=system]:hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg><span class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=system]:hidden">Light</span><svg height=12 class="hx:group-data-[theme=light]:hidden hx:group-data-[theme=system]:hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg><span class="hx:group-data-[theme=light]:hidden hx:group-data-[theme=system]:hidden">Dark</span><svg height=12 class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=light]:hidden" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"  fill="currentColor">
+  <path d="M 11.996094,2 C 6.4986225,2.0192368 2.03125,6.5024993 2.03125,12 c 0,5.497501 4.4673725,9.980763 9.964844,10 H 12 12.0039 c 5.497471,-0.01924 9.964844,-4.502499 9.964844,-10 0,-5.4975007 -4.467373,-9.9807632 -9.964844,-10 H 12 Z M 12,4 c 4.417218,0.017598 7.96875,3.5822356 7.96875,8 0,4.417764 -3.551532,7.982402 -7.96875,8 z" />
+</svg>
+<span class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=light]:hidden">System</span></div>
+  </button>
+  <ul
+    class="hextra-theme-toggle-options hx:hidden hx:z-20 hx:max-h-64 hx:overflow-auto hx:rounded-lg hx:border hx:border-gray-200 hx:bg-white hx:p-1 hx:text-sm hx:shadow-lg hx:dark:border-neutral-700 hx:dark:bg-neutral-900"
+    style="position: fixed; inset: auto auto 0px 0px; margin: 0px; min-width: 100px;"
+    data-theme="light"
+    role="menu"
+  >
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="true"
+        tabindex="-1"
+        data-item="light"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        Light
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=dark]:hidden hx:group-data-[theme=system]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="false"
+        tabindex="-1"
+        data-item="dark"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        Dark
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=light]:hidden hx:group-data-[theme=system]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="false"
+        tabindex="-1"
+        data-item="system"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        System
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=dark]:hidden hx:group-data-[theme=light]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+  </ul>
+</div>
+</div><hr class="hx:border-gray-200 hx:dark:border-neutral-800" /><div class="hextra-custom-footer hextra-max-footer-width hx:mx-auto hx:pl-[max(env(safe-area-inset-left),1.5rem)] hx:pr-[max(env(safe-area-inset-right),1.5rem)] hx:text-gray-600 hx:dark:text-gray-400"></div></footer>
+    
+    
+    <script defer src="/lib.py.cad.cbpf/dev/history/js/main.min.242b7f7c54e85fa407fd319256a2776da69234c4cf27cde3876528992a10e2a9.js" integrity="sha256-JCt/fFToX6QH/TGSVqJ3baaSNMTPJ83jh2UomSoQ4qk="></script>
+
+  </body>
+</html>
