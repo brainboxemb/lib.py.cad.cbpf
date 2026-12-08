@@ -9,6 +9,8 @@ from collections.abc import Callable
 from pathlib import Path, PurePosixPath
 from typing import Any
 
+from forge_dev_tools.evidence import adopted_qualification
+
 _GATES = ("static", "unit", "integration", "docs", "backend")
 
 
@@ -67,18 +69,34 @@ def published_baseline(
     if not isinstance(manifest, dict) or not isinstance(verification, dict):
         return {**index, "reason": "Invalid published evidence objects"}, {}
     revision = manifest.get("source_sha", "")
+    execution = revision
+    branch = manifest.get("branch")
+    adoption_path = f"{root}/adoption.json"
+    adopted = adoption_path in paths
+    if adopted:
+        try:
+            if not root.startswith("current/"):
+                raise ValueError("Historical adoption is not supported")
+            identity = adopted_qualification(
+                manifest, verification, json.loads(read(adoption_path))
+            )
+        except (ValueError, KeyError, TypeError):
+            return {**index, "reason": "Invalid published adoption identity"}, {}
+        revision = identity["source_sha"]
+        execution = identity["execution_source_sha"]
+        branch = identity["branch"]
     if (
         not isinstance(revision, str)
         or not re.fullmatch(r"[a-f0-9]{40}", revision)
         or manifest.get("step") != step
-        or manifest.get("branch") != "dev"
+        or branch != "dev"
         or manifest.get("result") != "passed"
         or manifest.get("exploratory") is not False
         or manifest.get("native_scope") != "primary"
         or manifest.get("gates") != dict.fromkeys(_GATES, "passed")
         or verification.get("schema") != 1
         or verification.get("step") != step
-        or verification.get("source_sha") != revision
+        or verification.get("source_sha") != execution
         or verification.get("source_clean") is not True
         or verification.get("exploratory") is not False
         or verification.get("native_scope") != "primary"
@@ -90,7 +108,16 @@ def published_baseline(
         "status": "available",
         "step": step,
         "source_sha": revision,
-        "relationship": "exact-source" if source == revision else "historical-only",
+        "relationship": (
+            ("adopted-source" if adopted else "exact-source")
+            if source == revision
+            else "historical-only"
+        ),
+        **(
+            {"execution_source_sha": execution, "adoption": adoption_path}
+            if adopted
+            else {}
+        ),
         "manifest": manifest_path,
         "verification": verification_path,
         "tests": len(verification["tests"]),
@@ -134,6 +161,14 @@ def write_baseline(
                 "schema": 1,
                 "kind": index["kind"],
                 "source_sha": index["source_sha"],
+                **(
+                    {
+                        "execution_source_sha": index["execution_source_sha"],
+                        "relationship": index["relationship"],
+                    }
+                    if "execution_source_sha" in index
+                    else {}
+                ),
                 "step": index["step"],
                 "path_base": index["path_base"],
                 **(
@@ -156,6 +191,14 @@ def write_baseline(
                 "schema": 1,
                 "kind": index["kind"],
                 "source_sha": index["source_sha"],
+                **(
+                    {
+                        "execution_source_sha": index["execution_source_sha"],
+                        "relationship": index["relationship"],
+                    }
+                    if "execution_source_sha" in index
+                    else {}
+                ),
                 "step": index["step"],
                 "path_base": index["path_base"],
                 "tests": tests,
