@@ -95,6 +95,89 @@ part.copy().at(x=100, y=20, z=10, rotation=(0, 0, 90))
         backend.save(output / "edited.sc")
 
 
+@pytest.mark.verifies(
+    "VER-FRAME-REUSABLE-PUBLIC", id="TEST-FRAME-REUSABLE-OWNER-ISOLATION"
+)
+def test_reusable_translated_plane_independent_owners(
+    native_case, forge_session, native_query
+):
+    """Given: Two independent definitions consuming an identical translated plane.
+    When: Mirror a body in each definition, then edit the shared plane origin.
+    Then: Each definition has its own native plane and exact local reflection.
+    """
+    source = """
+from cbpf import Box, Component, Parameter, Plane
+offset = Parameter("offset_mm", 3)
+plane = Plane.YZ.move(x=offset)
+with Component("First"):
+    Box(4, 2, 6, name="Plate").move(x=8).mirror(plane)
+with Component("Second") as second:
+    Box(4, 2, 6, name="Plate").move(x=8).mirror(plane)
+second.at(x=50)
+"""
+    output, command = native_case("reusable_plane_independent_owners")
+    with forge_session(output, command) as (forge, backend):
+        forge.execute(forge.load_model(source, filename="plane_owners.py"))
+        commands = [item.to_dict() for item in backend.last_commands]
+        planes = [
+            item["params"]["plane"]
+            for item in commands
+            if item["command"] == "solid.mirror"
+        ]
+        assert len(planes) == 2 and len(set(planes)) == 2
+        assert all(type(plane) is int for plane in planes)
+        assert (
+            sum(item["command"] == "construct.plane.offset" for item in commands) == 2
+        )
+        for offset in (3, -2, 0):
+            edit = native_query(
+                backend, "parameters.change", {"name": "offset_mm", "expression": offset}
+            )
+            assert edit["errors"] == []
+            bodies = sorted(forge.measure(), key=lambda body: body.minimum[0])
+            assert len(bodies) == 2
+            for body, shift in zip(bodies, (0, 50), strict=True):
+                x = 2 * offset - 8 + shift
+                assert body.closed and body.volume_mm3 == pytest.approx(48)
+                assert body.minimum == pytest.approx((x - 2, -1, -3))
+                assert body.maximum == pytest.approx((x + 2, 1, 3))
+        forge.save(output / "model.sc")
+
+
+@pytest.mark.verifies("VER-FRAME-REUSABLE-PUBLIC", id="TEST-FRAME-REUSABLE-BOOLEAN")
+def test_reusable_diagonal_named_copy_join(native_case, forge_session):
+    """Given: A core and a lip overlapping one edge of the core.
+    When: Reflect a named independent copy across X=Y and join both lips.
+    Then: The exact union uses a native mirror and no body rotation substitute.
+    """
+    source = """
+from cbpf import Box, Component, Plane
+with Component("Corner"):
+    diagonal = Plane.XZ.rotate(z=45)
+    core = Box(10, 10, 4, name="Core")
+    lip_y = Box(4, 2, 4, name="LipY").move(y=-5)
+    lip_x = lip_y.copy(name="LipX").mirror(diagonal)
+    core + lip_y + lip_x
+"""
+    output, command = native_case("reusable_diagonal_join")
+    with forge_session(output, command) as (forge, backend):
+        forge.execute(forge.load_model(source, filename="diagonal_join.py"))
+        commands = [item.to_dict() for item in backend.last_commands]
+        names = [item["command"] for item in commands]
+        assert names.count("construct.plane.at_angle") == 1
+        assert names.count("solid.mirror") == 1
+        assert names.count("solid.combine") == 2
+        assert not any(
+            item["command"] == "solid.move" and "angle" in item["params"]
+            for item in commands
+        )
+        (body,) = forge.measure()
+        assert body.closed and body.volume_mm3 == pytest.approx(432)
+        assert body.minimum == pytest.approx((-6, -6, -2))
+        assert body.maximum == pytest.approx((5, 5, 2))
+        forge.save(output / "model.sc")
+
+
 def _verify(backend, query, sketches, component, plane, ax, az, elevation):
     a, b = math.radians(ax), math.radians(az)
     ca, sa, cb, sb = math.cos(a), math.sin(a), math.cos(b), math.sin(b)
