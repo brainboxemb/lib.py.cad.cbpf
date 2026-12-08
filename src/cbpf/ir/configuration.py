@@ -203,19 +203,6 @@ class ConfigurationIR:
         )
 
 
-def _switch_dict(switch: SuppressionSwitchIR, feature: str) -> dict[str, object]:
-    result: dict[str, object] = {"feature": feature}
-    if isinstance(switch.parameter, ParameterIR):
-        result["parameter"] = switch.parameter.name
-    else:
-        result["value"] = switch.parameter
-    if switch.count_expression is None:
-        result["below"] = switch.below
-    else:
-        result["count"] = switch.count_expression.to_dict()
-    return result
-
-
 def local_features(objects: tuple[object, ...]) -> tuple[ShapeIR, ...]:
     """Collect named material history operations of the current definition."""
     result = []
@@ -290,6 +277,19 @@ def validate_value(value: Cell) -> None:
 def invalid_configuration(message: str) -> ForgeError:
     """Return one actionable model-definition error."""
     return ForgeError("INVALID_CONFIGURATION", message, "model_definition")
+
+
+def _switch_dict(switch: SuppressionSwitchIR, feature: str) -> dict[str, object]:
+    result: dict[str, object] = {"feature": feature}
+    if isinstance(switch.parameter, ParameterIR):
+        result["parameter"] = switch.parameter.name
+    else:
+        result["value"] = switch.parameter
+    if switch.count_expression is None:
+        result["below"] = switch.below
+    else:
+        result["count"] = switch.count_expression.to_dict()
+    return result
 
 
 def _nominal_columns(

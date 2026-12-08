@@ -1141,7 +1141,21 @@ def test_layer_dependencies() -> None:
             "cbpf.ir.scalar",
             "cbpf.ir.primitives3d.primitive",
         },
+        "ir/automatic_patterns.py": {
+            "dataclasses",
+            "cbpf.ir.component",
+            "cbpf.ir.configuration",
+            "cbpf.ir.extrude",
+            "cbpf.ir.operations.history",
+            "cbpf.ir.parameter_edits",
+            "cbpf.ir.scalar",
+            "cbpf.ir.shape",
+            "cbpf.ir.sheet_metal",
+            "cbpf.ir.sketch",
+            "cbpf.ir.sketch_pattern",
+        },
         "ir/configuration.py": {
+            "cbpf.ir.parameter_edits",
             "cbpf.ir.sheet_metal",
             "cbpf.ir.operations.history",
             "cbpf.ir.component",
@@ -1165,6 +1179,7 @@ def test_layer_dependencies() -> None:
             "cbpf.ir.parameter",
         },
         "backend/solidcraft/configuration.py": {
+            "cbpf.backend.solidcraft.translators.parameters",
             "cbpf.backend",
             "cbpf.backend.solidcraft.commands.extrude",
             "cbpf.backend.solidcraft.results",
@@ -1177,6 +1192,7 @@ def test_layer_dependencies() -> None:
             "cbpf.shared.diagnostics",
         },
         "ir/model.py": {
+            "cbpf.ir.automatic_patterns",
             "cbpf.ir.exploded_view",
             "cbpf.ir.parameter_edits",
             "cbpf.ir.drawing",
