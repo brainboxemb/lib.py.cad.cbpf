@@ -14,8 +14,8 @@ plane values and arbitrary native mirror are additive CBPF functionality,
 not claimed production parity. Face-derived planes and unqualified revolve,
 loft and path-pattern combinations are not extended. No engine upgrade.
 
-Candidate only: focused 48118039829 passed 1656 unit, 160 integration,
-84 selected native and eight owner modules on I004-integrated DEV.
-Full active S128 qualification, ready gate, permanent evidence and snapshot
-remain required. Actual MFT catalog STEP adoption is separate; keep its
-existing expectations, edit checks and reference unchanged.
+Accepted #687 at 7c2e2c1038d682aa040f573e929debeb3b964436 on I004-integrated
+DEV. Permanent primary and archive 48120777894 passed; immutable
+snapshot/step0128 at 18dfc7c33ce0191dc572619cb4c41fbc374efb17 has the exact
+qualified tree. [Completion review](docs/dhf/history/reviews/step0128-construction-planes.md).
+Actual MFT catalog STEP adoption is separate ([catalog #176](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/issues/176)); keep its existing expectations, edit checks and reference unchanged.
