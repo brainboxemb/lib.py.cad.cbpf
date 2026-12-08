@@ -150,9 +150,8 @@ model = plate - optional.extrude(through_all=True)
                 )
             _domain_state(backend, query, cut, 0, names)
             observed = query(backend, "parameters.list", {"filter": "user"})
-            assert next(
-                row["value"] for row in observed["parameters"] if row["name"] == driver
-            ) == zero
+            values = {row["name"]: row["value"] for row in observed["parameters"]}
+            assert values[driver] == zero
         changed = query(
             backend, "parameters.change", {"name": driver, "expression": zero + 2}
         )
