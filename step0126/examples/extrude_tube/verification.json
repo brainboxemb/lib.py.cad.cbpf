@@ -1,0 +1,506 @@
+{
+  "execution_id": "9e2d9348-793b-4171-a66e-7bd9d3673bcd",
+  "expected": {
+    "body_count": 1,
+    "volume_mm3": 1130.9733552923256,
+    "minimum": [
+      -5,
+      -5,
+      0
+    ],
+    "maximum": [
+      5,
+      5,
+      40
+    ],
+    "sketch_count": 1,
+    "history_count": 2
+  },
+  "observed": {
+    "bodies": [
+      {
+        "name": "Body1",
+        "closed": true,
+        "volume_mm3": 1130.9733552923256,
+        "minimum": [
+          -5.0,
+          -5.0,
+          -4.898587196589414e-16
+        ],
+        "maximum": [
+          5.0,
+          5.0,
+          40.0
+        ]
+      }
+    ],
+    "sketch": {
+      "constraints": [
+        {
+          "id": "k1",
+          "name": "Coincident",
+          "p": 0,
+          "q": 1,
+          "type": "coincident"
+        },
+        {
+          "id": "k2",
+          "name": "Coincident",
+          "p": 0,
+          "q": 2,
+          "type": "coincident"
+        }
+      ],
+      "curves": [
+        {
+          "center": "c1.center",
+          "center_at": [
+            0.0,
+            0.0
+          ],
+          "construction": false,
+          "fixed": false,
+          "fully_constrained": false,
+          "id": "c1",
+          "radius": 5.0,
+          "type": "circle"
+        },
+        {
+          "center": "c2.center",
+          "center_at": [
+            0.0,
+            0.0
+          ],
+          "construction": false,
+          "fixed": false,
+          "fully_constrained": false,
+          "id": "c2",
+          "radius": 4.0,
+          "type": "circle"
+        }
+      ],
+      "dof": 2,
+      "failing": [],
+      "fully_constrained": false,
+      "id": 1,
+      "links": [],
+      "name": "Tube",
+      "planar_dof": 2,
+      "plane": {
+        "origin": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "x_dir": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "y_dir": [
+          0.0,
+          1.0,
+          0.0
+        ]
+      },
+      "points": [
+        {
+          "at": [
+            0.0,
+            0.0
+          ],
+          "fixed": true,
+          "fully_constrained": true,
+          "id": "origin",
+          "link": null,
+          "world": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "at": [
+            0.0,
+            0.0
+          ],
+          "fixed": false,
+          "fully_constrained": true,
+          "id": "c1.center",
+          "link": null,
+          "world": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "at": [
+            0.0,
+            0.0
+          ],
+          "fixed": false,
+          "fully_constrained": true,
+          "id": "c2.center",
+          "link": null,
+          "world": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "profiles": [
+        {
+          "area_mm2": 28.27433388230814,
+          "centroid_sketch": [
+            -4.922409448679052e-16,
+            -8.408612496854872e-16
+          ],
+          "curves": [
+            "c1"
+          ],
+          "holes": [
+            [
+              "c2"
+            ]
+          ],
+          "index": 0
+        },
+        {
+          "area_mm2": 50.26548245743669,
+          "centroid_sketch": [
+            -2.3567463326187083e-17,
+            2.1753873374914092e-16
+          ],
+          "curves": [
+            "c2"
+          ],
+          "holes": [],
+          "index": 1
+        }
+      ],
+      "profiles_3d": [],
+      "status": "solved",
+      "visible": false,
+      "wire_constraints": [],
+      "wires": [],
+      "wires_solve": null,
+      "world_plane": {
+        "origin": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "x_dir": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "y_dir": [
+          0.0,
+          1.0,
+          0.0
+        ]
+      }
+    },
+    "history": {
+      "active_sketch": null,
+      "bodies": [
+        {
+          "feature": 2,
+          "name": "Body1",
+          "visible": true
+        }
+      ],
+      "dirty": true,
+      "hidden_origin": [],
+      "marker": 2,
+      "metadata": {},
+      "name": "Untitled",
+      "params": [],
+      "path": null,
+      "redo": 0,
+      "revision": 6,
+      "selection": [],
+      "sketches": [
+        {
+          "curves": 2,
+          "dof": 2,
+          "id": 1,
+          "name": "Tube",
+          "profiles": 2,
+          "status": "solved",
+          "visible": false,
+          "wires_ok": true
+        }
+      ],
+      "timeline": [
+        {
+          "id": 1,
+          "name": "Tube",
+          "type": "Sketch"
+        },
+        {
+          "id": 2,
+          "name": "Extrude1",
+          "type": "ExtrudeFeature"
+        }
+      ],
+      "timeline_folders": [],
+      "undo": 4,
+      "units": "mm"
+    },
+    "features": [
+      2
+    ]
+  },
+  "reopened": {
+    "bodies": [
+      {
+        "name": "Body1",
+        "closed": true,
+        "volume_mm3": 1130.9733552923256,
+        "minimum": [
+          -5.0,
+          -5.0,
+          -4.898587196589414e-16
+        ],
+        "maximum": [
+          5.0,
+          5.0,
+          40.0
+        ]
+      }
+    ],
+    "sketch": {
+      "constraints": [
+        {
+          "id": "k1",
+          "name": "Coincident",
+          "p": 0,
+          "q": 1,
+          "type": "coincident"
+        },
+        {
+          "id": "k2",
+          "name": "Coincident",
+          "p": 0,
+          "q": 2,
+          "type": "coincident"
+        }
+      ],
+      "curves": [
+        {
+          "center": "c1.center",
+          "center_at": [
+            0.0,
+            0.0
+          ],
+          "construction": false,
+          "fixed": false,
+          "fully_constrained": false,
+          "id": "c1",
+          "radius": 5.0,
+          "type": "circle"
+        },
+        {
+          "center": "c2.center",
+          "center_at": [
+            0.0,
+            0.0
+          ],
+          "construction": false,
+          "fixed": false,
+          "fully_constrained": false,
+          "id": "c2",
+          "radius": 4.0,
+          "type": "circle"
+        }
+      ],
+      "dof": 2,
+      "failing": [],
+      "fully_constrained": false,
+      "id": 1,
+      "links": [],
+      "name": "Tube",
+      "planar_dof": 2,
+      "plane": {
+        "origin": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "x_dir": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "y_dir": [
+          0.0,
+          1.0,
+          0.0
+        ]
+      },
+      "points": [
+        {
+          "at": [
+            0.0,
+            0.0
+          ],
+          "fixed": true,
+          "fully_constrained": true,
+          "id": "origin",
+          "link": null,
+          "world": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "at": [
+            0.0,
+            0.0
+          ],
+          "fixed": false,
+          "fully_constrained": true,
+          "id": "c1.center",
+          "link": null,
+          "world": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "at": [
+            0.0,
+            0.0
+          ],
+          "fixed": false,
+          "fully_constrained": true,
+          "id": "c2.center",
+          "link": null,
+          "world": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "profiles": [
+        {
+          "area_mm2": 28.27433388230814,
+          "centroid_sketch": [
+            -4.922409448679052e-16,
+            -8.408612496854872e-16
+          ],
+          "curves": [
+            "c1"
+          ],
+          "holes": [
+            [
+              "c2"
+            ]
+          ],
+          "index": 0
+        },
+        {
+          "area_mm2": 50.26548245743669,
+          "centroid_sketch": [
+            -2.3567463326187083e-17,
+            2.1753873374914092e-16
+          ],
+          "curves": [
+            "c2"
+          ],
+          "holes": [],
+          "index": 1
+        }
+      ],
+      "profiles_3d": [],
+      "status": "solved",
+      "visible": false,
+      "wire_constraints": [],
+      "wires": [],
+      "wires_solve": null,
+      "world_plane": {
+        "origin": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "x_dir": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "y_dir": [
+          0.0,
+          1.0,
+          0.0
+        ]
+      }
+    },
+    "history": {
+      "active_sketch": null,
+      "bodies": [
+        {
+          "feature": 2,
+          "name": "Body1",
+          "visible": true
+        }
+      ],
+      "dirty": false,
+      "hidden_origin": [],
+      "marker": 2,
+      "metadata": {},
+      "name": "model",
+      "params": [],
+      "path": "/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0126/native-workers/worker-2/examples/extrude_tube/model.sc",
+      "redo": 0,
+      "revision": 2,
+      "selection": [],
+      "sketches": [
+        {
+          "curves": 2,
+          "dof": 2,
+          "id": 1,
+          "name": "Tube",
+          "profiles": 2,
+          "status": "solved",
+          "visible": false,
+          "wires_ok": true
+        }
+      ],
+      "timeline": [
+        {
+          "id": 1,
+          "name": "Tube",
+          "type": "Sketch"
+        },
+        {
+          "id": 2,
+          "name": "Extrude1",
+          "type": "ExtrudeFeature"
+        }
+      ],
+      "timeline_folders": [],
+      "undo": 0,
+      "units": "mm"
+    }
+  },
+  "checks": {
+    "geometry": true,
+    "reopened_geometry": true,
+    "body_identity": true,
+    "sketch_identity": true,
+    "history": true,
+    "reopened_history": true,
+    "reopened_sketch": true,
+    "native_extrusion_count": true,
+    "interval": true
+  },
+  "result": "passed"
+}
