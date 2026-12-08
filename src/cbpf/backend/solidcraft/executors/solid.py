@@ -8,6 +8,7 @@ from dataclasses import replace
 
 from cbpf.backend.core.execution import BodyExecution
 from cbpf.backend.solidcraft.commands.align import AlignCommand
+from cbpf.backend.solidcraft.commands.box import BoxCommand
 from cbpf.backend.solidcraft.commands.edge_modifier import EdgeModifierCommand
 from cbpf.backend.solidcraft.commands.extrude import ExtrudeCommand
 from cbpf.backend.solidcraft.commands.hole import HoleCommand
@@ -248,6 +249,15 @@ class SolidExecutor:
             if isinstance(command, EdgeModifierCommand) and command.name is not None:
                 command = replace(
                     command, name=self._context.physical_feature_name(command.name)
+                )
+            if (
+                isinstance(command, BoxCommand)
+                and command.operation == "new"
+                and step.named_feature is not None
+            ):
+                command = replace(
+                    command,
+                    feature_name=self._context.physical_feature_name(step.named_feature),
                 )
             before_faces = self.topology.before_operation(index, target, bound_faces)
             perforation_before = None

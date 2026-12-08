@@ -51,6 +51,17 @@ specifications:
       Name one supported authored history cut; True means suppressed.
       An initially suppressed cut retains its history and can be restored.
       This contract does not cover arbitrary feature groups.
+  - id: SPEC-CONFIG-COMPONENT-BOX
+    title: Configure independent single-Box components
+    refines: [REQ-014, REQ-016, REQ-017]
+    statement: >-
+      A named Box that is the sole direct body of a component may be an explicit
+      configuration suppression column. True suppresses its native creation
+      feature; False restores it. Independent definitions retain independent
+      states even with identical local labels. Linked occurrences share their
+      definition. The initially selected row is applied after ordinary creation.
+      This does not suppress arbitrary occurrences, feature groups or automatic
+      cut switches.
   - id: SPEC-CONFIG-DEFINITION
     title: Configure reusable components
     refines: [REQ-016, REQ-017]

@@ -222,3 +222,23 @@ verifications:
       - "Physical mass membership and default BOM include only the active bodies."
       - "Saved row activation persists after reopen; the same component and occurrence IDs retain only active definition bodies."
       - "Each STEP export reimports with exactly the active closed geometry."
+
+  - id: VER-CONFIG-SOURCE-COMPONENT-BOX
+    title: Preserve independent creation feature handles
+    verifies: [SPEC-CONFIG-COMPONENT-BOX, features.feature, components.configure]
+    owner: integration.source
+    method: Compile the display model and compare exact owner paths and four rows.
+    criteria:
+      - Both distinct named Box targets retain their exact component owner paths.
+      - The four boolean rows and active row match the authored intent.
+      - Reject root Box and dependent Box creation targets and initially suppressed Boxes.
+  - id: VER-CONFIG-PUBLIC-COMPONENT-BOX
+    title: Switch independently authored display plates
+    verifies: [SPEC-CONFIG-COMPONENT-BOX, BKS-SC-CONFIG-COMPONENT-BOX]
+    owner: integration.forge
+    method: Execute the public display model once, activate and export all four saved rows, then reopen and restore.
+    criteria:
+      - Front, Rear, Both and None contain 2, 2, 3 and 1 closed bodies with exact positions and volumes.
+      - Both creation feature identities and all component and occurrence records survive row activation.
+      - The default BOM includes only active parts with their expected mass.
+      - Each STEP round trip retains only the selected physical geometry.

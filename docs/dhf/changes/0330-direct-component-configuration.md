@@ -18,3 +18,11 @@ Focused run [48151080072](https://github.com/brainboxemb/lib.py.cad.cbpf/actions
 ## CBPF contract boundary
 
 The existing feature context, owner-local feature lookup and configuration table are the intended route. Currently `can_name` and `can_suppress` in ir/operations/history.py permit named cuts (and naming direct revolve joins), not a creation Box. The public feature context and ShapeIR enforce this restriction; automatic cut switches also use can_suppress and must retain their current contract. The translator already carries the named feature target into the native configuration binding. Proposed next design: allow explicitly named single Box creation features as explicit configuration columns using the same feature() and Assembly.configure() calls, without broadening automatic cut switches. No new method or pattern. The product contract is not yet changed or qualified.
+
+## Iteration — native STEP round-trip and CBPF implementation candidate
+
+Focused qualification [48151784444](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/48151784444) passed at d0c5494939ddc6572f7216578ad4ffa2d2cf8ba4, including the fresh STEP imports for all four rows. The backend stage took 44.3 s; evidence artifact 16212165582. This is native feasibility evidence, not the public CBPF acceptance result.
+
+Maintainer continuation: extend the existing named feature and configuration contracts for the direct single-Box component case. Keep automatic cut switches and the initial suppressed=True cut contract unchanged. Realize normal component geometry before activating the configured row. Reuse existing exact authored-to-native feature binding and native name allocation; no pattern or new public method. The example uses independent component definitions and a shared geometry helper, deliberately not a linked instance. Add source and native public-model checks before final acceptance. The single-Box restriction avoids claiming general occurrence or dependent history suppression.
+
+The implementation candidate requires fresh focused qualification and complete Ready qualification before merge. The immutable rejected S130 snapshot remains unchanged. The previous Git tree request failed; reconstruct nonempty entries using individual blob SHAs and validate the resulting tree before advancing the issue branch.

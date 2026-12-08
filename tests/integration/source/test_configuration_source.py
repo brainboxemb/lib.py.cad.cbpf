@@ -1,5 +1,8 @@
 """Final-model configuration intent without a CAD runtime."""
 
+import json
+from pathlib import Path
+
 import pytest
 
 from cbpf.ir.configuration import ConfigurationIR
@@ -417,3 +420,57 @@ def test_editable_sheet_switch_threshold_retains_display_unit():
     assert driver.evaluate() == 100
     assert config.switches[0].nominal_value == 10
     assert not config.switches[0].initially_suppressed
+
+
+@pytest.mark.verifies(
+    "VER-CONFIG-SOURCE-COMPONENT-BOX", id="TEST-CONFIG-SOURCE-COMPONENT-BOX"
+)
+def test_independent_box_creation_columns():
+    """Given: Independent Box definitions sharing a local feature label.
+    When: Compile the display configuration.
+    Then: Preserve distinct targets and exact saved rows.
+    """
+    folder = Path(__file__).resolve().parents[3] / "examples"
+    folder = folder / "configuration_optional_components"
+    source = (folder / "model.py").read_text()
+    model = compile_model_source(source, "optional_components.py")
+    assert model.to_dict() == json.loads((folder / "expected-ir.yml").read_text())
+    assert model.configuration is not None
+    front, rear = model.configuration.columns
+    assert front is not rear
+
+
+@pytest.mark.verifies(
+    "VER-CONFIG-SOURCE-COMPONENT-BOX", id="TEST-CONFIG-SOURCE-INVALID-COMPONENT-BOX"
+)
+@pytest.mark.parametrize(
+    ("source", "code"),
+    [
+        (
+            'with feature("Body") as box:\n    model = Box(80, 2, 50)\n'
+            'model.configure(active="Off", columns=(box,), rows={"Off": (True,)})',
+            "INVALID_CONFIGURATION",
+        ),
+        (
+            'with Component("Part") as model:\n'
+            '    with feature("Body") as box:\n        body = Box(80, 2, 50)\n'
+            '    body - Box(4, 4, 4)\n'
+            'model.configure(active="Off", columns=(box,), rows={"Off": (True,)})',
+            "INVALID_CONFIGURATION",
+        ),
+        (
+            'with feature("Body", suppressed=True):\n    model = Box(80, 2, 50)',
+            "INVALID_FEATURE",
+        ),
+    ],
+)
+def test_creation_feature_rejects_unqualified_targets(source, code):
+    """Given: A Box outside the qualified direct component scope.
+    When: Configure it or request initial suppression.
+    Then: Reject unsupported behavior before native execution.
+    """
+    with pytest.raises(ForgeError) as caught:
+        compile_model_source(
+            "from cbpf import Box, Component, feature\n" + source, "invalid_box.py"
+        )
+    assert caught.value.code == code

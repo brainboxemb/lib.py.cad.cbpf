@@ -1,4 +1,4 @@
-"""Explicit named history references, initially for one authored cut."""
+"""Explicit named history references for supported authored operations."""
 
 from __future__ import annotations
 
@@ -13,7 +13,7 @@ from cbpf.shared.diagnostics import ForgeError
 
 
 class Feature:
-    """Context handle referring to one authored cut, not its body result."""
+    """Context handle referring to one authored operation, not its body result."""
 
     def __init__(self, name: str, *, suppressed: bool = False) -> None:
         """Initialize an unbound semantic feature label."""
@@ -28,7 +28,7 @@ class Feature:
         self._token: Token[Feature | None] | None = None
 
     def __enter__(self) -> Feature:
-        """Begin the scope for exactly one cut."""
+        """Begin the scope for exactly one supported operation."""
         if _ACTIVE.get() is not None or self._intent is not None:
             raise _invalid("Feature contexts cannot nest or be reused.")
         self._token = _ACTIVE.set(self)
@@ -46,7 +46,7 @@ class Feature:
         self._token = None
         if exc_type is None and self._intent is None:
             raise _invalid(
-                "Feature context must contain one cut or native revolve join."
+                "Feature context must contain one Box, cut or native revolve join."
             )
 
     def _configuration_target(self) -> ShapeIR:
@@ -67,7 +67,7 @@ _ACTIVE: ContextVar[Feature | None] = ContextVar("feature", default=None)
 
 
 def feature(name: str, *, suppressed: bool = False) -> Feature:
-    """Name one cut and optionally suppress its native history feature.
+    """Name one supported operation; initial suppression is available for cuts.
 
     Args:
         name: Owner-local semantic feature label.
@@ -104,12 +104,12 @@ def prepare_capture(
         return intents, None
     if len(intents) != 1 or scope._intent is not None:
         raise _invalid(
-            "Feature context requires one cut or native revolve join; author helpers outside."
+            "Feature context requires one Box, cut or native revolve join."
         )
     (intent,) = intents
     if not can_name(intent):
         raise _invalid(
-            "Feature context requires one cut or native revolve join; author helpers outside."
+            "Feature context requires one Box, cut or native revolve join."
         )
     result = replace(
         intent, feature_name=scope._name, feature_suppressed=scope._suppressed
