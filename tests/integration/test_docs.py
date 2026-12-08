@@ -104,8 +104,11 @@ def test_public_api_and_qualified_evidence() -> None:
         "components.rotate-component",
         "components.rotate-occurrence",
         "components.set",
+        "components.show-assembled",
+        "components.show-exploded",
         "components.with-appearance",
         "components.with-drawing",
+        "components.with-exploded-view",
         "components.with-material",
         "features.boss",
         "features.chamfer",
@@ -295,6 +298,14 @@ def test_public_api_and_qualified_evidence() -> None:
     assert "component(cls=None, *, name=None)" in reference
     assert "component.copy(*, name=None)" in reference
     assert "occurrence.copy(*, name=None)" in reference
+
+    for item in data["operations"]:
+        if item["id"] in {
+            "components.show-assembled",
+            "components.show-exploded",
+            "components.with-exploded-view",
+        }:
+            assert item["support"]["SolidCraft"] == "observed"
 
     geometry = {item["name"]: item for item in data["geometry_types"]}
     assert [item["name"] for item in geometry["Plane"]["values"]] == ["XY", "XZ", "YZ"]
