@@ -16,8 +16,8 @@ from cbpf import CountersinkHole, Plane, Rectangle2D, Sketch with Sketch(&#34;Pr
 No named model parameters declared.
 Expected model setup (IR) { &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;depth&#34;: &#34;through_all&#34;, &#34;diameter&#34;: 5.5, &#34;direction&#34;: null, &#34;entry&#34;: [ 10, -5, 0 ], &#34;face&#34;: &#34;bottom&#34;, &#34;face_frame&#34;: &#34;local&#34;, &#34;options&#34;: { &#34;angle&#34;: 90, &#34;diameter&#34;: 10.5, &#34;type&#34;: &#34;countersink&#34; }, &#34;source&#34;: { &#34;geometry&#34;: { &#34;direction&#34;: null, &#34;distance&#34;: -5, &#34;source&#34;: { &#34;entities&#34;: [ { &#34;length&#34;: 60, &#34;position&#34;: [ 0, 0 ], &#34;type&#34;: &#34;rectangle2d&#34;, &#34;width&#34;: 40 } ], &#34;name&#34;: &#34;Profile&#34;, &#34;plane&#34;: &#34;XY&#34;, &#34;type&#34;: &#34;sketch&#34; }, &#34;type&#34;: &#34;extrude&#34; }, &#34;name&#34;: &#34;Plate&#34;, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;type&#34;: &#34;hole&#34; }, &#34;name&#34;: &#34;Plate&#34;, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 Body Closed Volume (mm³) Bounds (mm) Plate true 11810.849942315115 Min: [-30,-20,-5.0000000000000036]
-Max: [30,20,0] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 30, 20, 0 ], &#34;minimum&#34;: [ -30, -20, -5.0000000000000036 ], &#34;name&#34;: &#34;Plate&#34;, &#34;volume_mm3&#34;: 11810.849942315115 } ], &#34;execution_id&#34;: &#34;a72ff903-b1ac-4fdf-89ab-497dce5a3091&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0125 · passed
-Source revision: 543063d153e0f0b36a35adb1716dffb1efd66c16" /><link rel="canonical" href="https://brainboxemb.github.io/lib.py.cad.cbpf/dev/examples/extrusion-hole-bottom/" itemprop="url" />
+Max: [30,20,0] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 30, 20, 0 ], &#34;minimum&#34;: [ -30, -20, -5.0000000000000036 ], &#34;name&#34;: &#34;Plate&#34;, &#34;volume_mm3&#34;: 11810.849942315115 } ], &#34;execution_id&#34;: &#34;85a43d9c-0015-4ff2-b337-ea84f5186d8f&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0125 · passed
+Source revision: f7f2d739d4bb577f25cc567fbd00260f57a65513" /><link rel="canonical" href="https://brainboxemb.github.io/lib.py.cad.cbpf/dev/examples/extrusion-hole-bottom/" itemprop="url" />
 
 <meta property="og:title" content="Countersink on negative extrusion bottom">
 <meta
@@ -570,7 +570,7 @@ model = plate &#43; CountersinkHole(
       &#34;volume_mm3&#34;: 11810.849942315115
     }
   ],
-  &#34;execution_id&#34;: &#34;a72ff903-b1ac-4fdf-89ab-497dce5a3091&#34;,
+  &#34;execution_id&#34;: &#34;85a43d9c-0015-4ff2-b337-ea84f5186d8f&#34;,
   &#34;result&#34;: &#34;passed&#34;
 }
     
@@ -581,7 +581,7 @@ model = plate &#43; CountersinkHole(
   
   Qualification context
   step0125 · passed
-  Source revision: 543063d153e0f0b36a35adb1716dffb1efd66c16
+  Source revision: f7f2d739d4bb577f25cc567fbd00260f57a65513
   
 
     
@@ -604,8 +604,8 @@ from cbpf import CountersinkHole, Plane, Rectangle2D, Sketch with Sketch(&#34;Pr
 No named model parameters declared.
 Expected model setup (IR) { &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;depth&#34;: &#34;through_all&#34;, &#34;diameter&#34;: 5.5, &#34;direction&#34;: null, &#34;entry&#34;: [ 10, -5, 0 ], &#34;face&#34;: &#34;bottom&#34;, &#34;face_frame&#34;: &#34;local&#34;, &#34;options&#34;: { &#34;angle&#34;: 90, &#34;diameter&#34;: 10.5, &#34;type&#34;: &#34;countersink&#34; }, &#34;source&#34;: { &#34;geometry&#34;: { &#34;direction&#34;: null, &#34;distance&#34;: -5, &#34;source&#34;: { &#34;entities&#34;: [ { &#34;length&#34;: 60, &#34;position&#34;: [ 0, 0 ], &#34;type&#34;: &#34;rectangle2d&#34;, &#34;width&#34;: 40 } ], &#34;name&#34;: &#34;Profile&#34;, &#34;plane&#34;: &#34;XY&#34;, &#34;type&#34;: &#34;sketch&#34; }, &#34;type&#34;: &#34;extrude&#34; }, &#34;name&#34;: &#34;Plate&#34;, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;type&#34;: &#34;hole&#34; }, &#34;name&#34;: &#34;Plate&#34;, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 Body Closed Volume (mm³) Bounds (mm) Plate true 11810.849942315115 Min: [-30,-20,-5.0000000000000036]
-Max: [30,20,0] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 30, 20, 0 ], &#34;minimum&#34;: [ -30, -20, -5.0000000000000036 ], &#34;name&#34;: &#34;Plate&#34;, &#34;volume_mm3&#34;: 11810.849942315115 } ], &#34;execution_id&#34;: &#34;a72ff903-b1ac-4fdf-89ab-497dce5a3091&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0125 · passed
-Source revision: 543063d153e0f0b36a35adb1716dffb1efd66c16">
+Max: [30,20,0] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 30, 20, 0 ], &#34;minimum&#34;: [ -30, -20, -5.0000000000000036 ], &#34;name&#34;: &#34;Plate&#34;, &#34;volume_mm3&#34;: 11810.849942315115 } ], &#34;execution_id&#34;: &#34;85a43d9c-0015-4ff2-b337-ea84f5186d8f&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0125 · passed
+Source revision: f7f2d739d4bb577f25cc567fbd00260f57a65513">
 	<meta itemprop="wordCount" content="507">
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="Countersink on negative extrusion bottom">
@@ -616,8 +616,8 @@ from cbpf import CountersinkHole, Plane, Rectangle2D, Sketch with Sketch(&#34;Pr
 No named model parameters declared.
 Expected model setup (IR) { &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;depth&#34;: &#34;through_all&#34;, &#34;diameter&#34;: 5.5, &#34;direction&#34;: null, &#34;entry&#34;: [ 10, -5, 0 ], &#34;face&#34;: &#34;bottom&#34;, &#34;face_frame&#34;: &#34;local&#34;, &#34;options&#34;: { &#34;angle&#34;: 90, &#34;diameter&#34;: 10.5, &#34;type&#34;: &#34;countersink&#34; }, &#34;source&#34;: { &#34;geometry&#34;: { &#34;direction&#34;: null, &#34;distance&#34;: -5, &#34;source&#34;: { &#34;entities&#34;: [ { &#34;length&#34;: 60, &#34;position&#34;: [ 0, 0 ], &#34;type&#34;: &#34;rectangle2d&#34;, &#34;width&#34;: 40 } ], &#34;name&#34;: &#34;Profile&#34;, &#34;plane&#34;: &#34;XY&#34;, &#34;type&#34;: &#34;sketch&#34; }, &#34;type&#34;: &#34;extrude&#34; }, &#34;name&#34;: &#34;Plate&#34;, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;type&#34;: &#34;hole&#34; }, &#34;name&#34;: &#34;Plate&#34;, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 Body Closed Volume (mm³) Bounds (mm) Plate true 11810.849942315115 Min: [-30,-20,-5.0000000000000036]
-Max: [30,20,0] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 30, 20, 0 ], &#34;minimum&#34;: [ -30, -20, -5.0000000000000036 ], &#34;name&#34;: &#34;Plate&#34;, &#34;volume_mm3&#34;: 11810.849942315115 } ], &#34;execution_id&#34;: &#34;a72ff903-b1ac-4fdf-89ab-497dce5a3091&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0125 · passed
-Source revision: 543063d153e0f0b36a35adb1716dffb1efd66c16">
+Max: [30,20,0] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 30, 20, 0 ], &#34;minimum&#34;: [ -30, -20, -5.0000000000000036 ], &#34;name&#34;: &#34;Plate&#34;, &#34;volume_mm3&#34;: 11810.849942315115 } ], &#34;execution_id&#34;: &#34;85a43d9c-0015-4ff2-b337-ea84f5186d8f&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0125 · passed
+Source revision: f7f2d739d4bb577f25cc567fbd00260f57a65513">
 
     <link rel="preload" href="/lib.py.cad.cbpf/dev/css/compiled/main.min.9b182cf15584dbbc771ab692f0f4a71485e34e8d1f9ccd15700d45796c1d8dec.css" as="style" integrity="sha256-mxgs8VWE27x3GraS8PSnFIXjTo0fnM0VcA1FeWwdjew=" />
     <link href="/lib.py.cad.cbpf/dev/css/compiled/main.min.9b182cf15584dbbc771ab692f0f4a71485e34e8d1f9ccd15700d45796c1d8dec.css" rel="stylesheet" integrity="sha256-mxgs8VWE27x3GraS8PSnFIXjTo0fnM0VcA1FeWwdjew=" />
@@ -1136,7 +1136,7 @@ Source revision: 543063d153e0f0b36a35adb1716dffb1efd66c16">
   <h2>Model</h2>
   
     <figure class="forge-example-preview">
-      <a href="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/cef14cf1d81b8b26fdb82d6598b56963f1d979dd/step0125/examples/extrusion_hole_bottom/preview.png"><img src="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/cef14cf1d81b8b26fdb82d6598b56963f1d979dd/step0125/examples/extrusion_hole_bottom/preview.png" alt="Native preview of Countersink on negative extrusion bottom" loading="lazy"></a>
+      <a href="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/f4cbc0e19746f2cd136134623754dc8e8b17be8a/current/step0125/examples/extrusion_hole_bottom/preview.png"><img src="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/f4cbc0e19746f2cd136134623754dc8e8b17be8a/current/step0125/examples/extrusion_hole_bottom/preview.png" alt="Native preview of Countersink on negative extrusion bottom" loading="lazy"></a>
       <figcaption>Published native model preview</figcaption>
     </figure>
   
@@ -1544,7 +1544,7 @@ Source revision: 543063d153e0f0b36a35adb1716dffb1efd66c16">
     
   
   <h2>Model source</h2>
-  <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/543063d153e0f0b36a35adb1716dffb1efd66c16/examples/extrusion_hole_bottom/model.py"><code>examples/extrusion_hole_bottom/model.py</code></a></p>
+  <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f7f2d739d4bb577f25cc567fbd00260f57a65513/examples/extrusion_hole_bottom/model.py"><code>examples/extrusion_hole_bottom/model.py</code></a></p>
   <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">cbpf</span> <span class="kn">import</span> <span class="n">CountersinkHole</span><span class="p">,</span> <span class="n">Plane</span><span class="p">,</span> <span class="n">Rectangle2D</span><span class="p">,</span> <span class="n">Sketch</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="k">with</span> <span class="n">Sketch</span><span class="p">(</span><span class="s2">&#34;Profile&#34;</span><span class="p">,</span> <span class="n">plane</span><span class="o">=</span><span class="n">Plane</span><span class="o">.</span><span class="n">XY</span><span class="p">)</span> <span class="k">as</span> <span class="n">sketch</span><span class="p">:</span>
@@ -1673,18 +1673,18 @@ Source revision: 543063d153e0f0b36a35adb1716dffb1efd66c16">
       "volume_mm3": 11810.849942315115
     }
   ],
-  "execution_id": "a72ff903-b1ac-4fdf-89ab-497dce5a3091",
+  "execution_id": "85a43d9c-0015-4ff2-b337-ea84f5186d8f",
   "result": "passed"
 }</pre>
     </details>
   
   <h2>Published files</h2>
   
-    <ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cef14cf1d81b8b26fdb82d6598b56963f1d979dd/step0125/examples/extrusion_hole_bottom/execution.json">Execution evidence</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cef14cf1d81b8b26fdb82d6598b56963f1d979dd/step0125/examples/extrusion_hole_bottom/verification.json">Geometry verification</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cef14cf1d81b8b26fdb82d6598b56963f1d979dd/step0125/examples/extrusion_hole_bottom/ir.json">IR</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cef14cf1d81b8b26fdb82d6598b56963f1d979dd/step0125/examples/extrusion_hole_bottom/model.sc">Native model</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cef14cf1d81b8b26fdb82d6598b56963f1d979dd/step0125/examples/extrusion_hole_bottom/session.json">Native session trace</a></li></ul>
+    <ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f4cbc0e19746f2cd136134623754dc8e8b17be8a/current/step0125/examples/extrusion_hole_bottom/execution.json">Execution evidence</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f4cbc0e19746f2cd136134623754dc8e8b17be8a/current/step0125/examples/extrusion_hole_bottom/verification.json">Geometry verification</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f4cbc0e19746f2cd136134623754dc8e8b17be8a/current/step0125/examples/extrusion_hole_bottom/ir.json">IR</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f4cbc0e19746f2cd136134623754dc8e8b17be8a/current/step0125/examples/extrusion_hole_bottom/model.sc">Native model</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f4cbc0e19746f2cd136134623754dc8e8b17be8a/current/step0125/examples/extrusion_hole_bottom/session.json">Native session trace</a></li></ul>
   
   <h2>Qualification context</h2>
   <p>step0125 · passed</p>
-  <p>Source revision: <code>543063d153e0f0b36a35adb1716dffb1efd66c16</code></p>
+  <p>Source revision: <code>f7f2d739d4bb577f25cc567fbd00260f57a65513</code></p>
   
 </section>
 
@@ -1853,7 +1853,7 @@ Keep the placed Hole in a variable to use it directly as a pattern source.
     </div>
   </dialog>
     <script defer src="/lib.py.cad.cbpf/dev/js/main.min.6f37622a40baf1aea45e427d480317d57c6dffc9eba99e6fe42c4fb361e8c894.js" integrity="sha256-bzdiKkC68a6kXkJ9SAMX1Xxt/8nrqZ5v5CxPs2HoyJQ="></script>
-<script defer src="/lib.py.cad.cbpf/dev/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/dev/en.search.min.4ad0bc796ed3a2dffdd7c44ba7cd3c83a975164fa3102de583192bb1abc3160d.js" integrity="sha256-StC8eW7Tot/918RLp808g6l1Fk&#43;jEC3lgxkrsavDFg0="></script>
+<script defer src="/lib.py.cad.cbpf/dev/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/dev/en.search.min.5d3ad5fb96e7d3d1f8a1bd0e6240247ffe66a7cca16aca026fe0408cd9446e39.js" integrity="sha256-XTrV&#43;5bn09H4ob0OYkAkf/5mp8yhasoCb&#43;BAjNlEbjk="></script>
     <script defer src="/lib.py.cad.cbpf/dev/en.search-dialog.min.fda123910557b5b3a328696105af51f85abc3cfc6784387c49b11b5b857b256f.js" integrity="sha256-/aEjkQVXtbOjKGlhBa9R&#43;Fq8PPxnhDh8SbEbW4V7JW8="></script>
   </body>
 </html>
