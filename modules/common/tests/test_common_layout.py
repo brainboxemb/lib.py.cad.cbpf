@@ -66,9 +66,7 @@ def test_active_ci_is_sufficient(tmp_path: Path) -> None:
 
 def test_removing_legacy_marker_does_not_offer_new_step(tmp_path: Path) -> None:
     def git(*args: str) -> str:
-        return subprocess.check_output(
-            ["git", *args], cwd=tmp_path, text=True
-        ).strip()
+        return subprocess.check_output(["git", *args], cwd=tmp_path, text=True).strip()
 
     git("init", "-b", "dev")
     git("config", "user.name", "Test")
@@ -77,9 +75,7 @@ def test_removing_legacy_marker_does_not_offer_new_step(tmp_path: Path) -> None:
     marker.write_text("step0125\n")
     (tmp_path / "pyproject.toml").touch()
     config = tmp_path / "ci.yml"
-    config.write_text(
-        "schema: 1\nactive_step: step0125\nsteps: {step0125: [static]}\n"
-    )
+    config.write_text("schema: 1\nactive_step: step0125\nsteps: {step0125: [static]}\n")
     git("add", ".")
     git("commit", "-m", "accepted old layout")
     marker.unlink()
