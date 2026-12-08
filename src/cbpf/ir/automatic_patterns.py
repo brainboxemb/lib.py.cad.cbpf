@@ -105,6 +105,10 @@ def automatic_pattern_configuration(
 
     visit(objects)
     if not switches:
+        if config is not None and any(
+            switch.count_expression is not None for switch in config.switches
+        ):
+            raise invalid_configuration("Expected an opted-in pattern for its switch.")
         return config
     if config is not None:
         if not config.switches:
@@ -118,6 +122,10 @@ def automatic_pattern_configuration(
                 (item for item in switches if item.feature is switch.feature), None
             )
             if match is None:
+                if switch.count_expression is not None:
+                    raise invalid_configuration(
+                        "Expected an opted-in pattern for its switch."
+                    )
                 switches.append(switch)
             elif (
                 match.parameter is not switch.parameter

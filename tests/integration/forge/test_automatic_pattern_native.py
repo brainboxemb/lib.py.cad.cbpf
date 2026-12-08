@@ -149,6 +149,10 @@ model = plate - optional.extrude(through_all=True)
                     {"name": driver, "expression": invalid},
                 )
             _domain_state(backend, query, cut, 0, names)
+            observed = query(backend, "parameters.list", {"filter": "user"})
+            assert next(
+                row["value"] for row in observed["parameters"] if row["name"] == driver
+            ) == zero
         changed = query(
             backend, "parameters.change", {"name": driver, "expression": zero + 2}
         )
@@ -232,8 +236,7 @@ with Component("Assembly") as model:
         assert linked.component == owners["A"].component
         rules = query(backend, "config.table", {})["rules"]
         targets = {
-            rule["condition"]["parameter"]: rule["effect"]["feature"]
-            for rule in rules
+            rule["condition"]["parameter"]: rule["effect"]["feature"] for rule in rules
         }
         assert len(rules) == 4 and len(set(targets.values())) == 2
         assert set(targets) == {"length_a_mm", "length_b_mm"}
@@ -272,9 +275,7 @@ def _sheet_states(backend, query, owners, linked, targets, a, b):
         owner = owners[key]
         node = nodes[owner.component]
         expected = (
-            {owner.occurrence, linked.occurrence}
-            if key == "A"
-            else {owner.occurrence}
+            {owner.occurrence, linked.occurrence} if key == "A" else {owner.occurrence}
         )
         assert {item["id"] for item in node["occurrences"]} == expected
         flat = query(backend, "sheet.flat_pattern", {"body": owner.bodies[0]})
