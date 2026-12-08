@@ -6,6 +6,7 @@ import pytest
 import yaml
 
 from forge_dev_tools.documentation import generate
+from forge_dev_tools.layout import step_name
 from forge_dev_tools.modeling_api import _load_yaml, load_contract, validate_bindings
 from forge_dev_tools.modeling_render import render_cheatsheet, render_reference
 from forge_dev_tools.pages.generator import _modeling_pages
@@ -329,7 +330,7 @@ def test_current_reader_distinguishes_creators_and_receivers(tmp_path: Path) -> 
         ]
         op["support"] = {}
         op["evidence"] = {}
-    data = {"operations": operations, "step": (ROOT / "step.txt").read_text().strip()}
+    data = {"operations": operations, "step": step_name(ROOT)}
     before = json.dumps(data)
     _modeling_pages(tmp_path / "current", data, compact_reference=True)
     _modeling_pages(tmp_path / "history", data)

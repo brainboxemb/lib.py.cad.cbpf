@@ -13,6 +13,7 @@ from urllib.parse import quote
 import griffe
 import yaml
 
+from forge_dev_tools.evidence import adopted_qualification
 from forge_dev_tools.layout import documentation_root, package_name, step_name
 from forge_dev_tools.modeling_api import (
     load_contract,
@@ -571,10 +572,18 @@ def _evidence(
         (directory / "tests/verification.json").read_text(encoding="utf-8")
     )
     sha = manifest.get("source_sha")
+    execution = sha
+    adoption = directory / "adoption.json"
+    if adoption.is_file():
+        identity = adopted_qualification(
+            manifest, report, json.loads(adoption.read_text())
+        )
+        sha = identity["source_sha"]
+        execution = identity["execution_source_sha"]
     if (
         revision["dirty"]
         or sha != revision["source_sha"]
-        or report.get("source_sha") != sha
+        or report.get("source_sha") != execution
         or manifest.get("step") != revision["step"]
         or report.get("step") != revision["step"]
     ):
@@ -607,6 +616,7 @@ def _evidence(
     return {
         "state": "diagnostic" if diagnostic else "observed",
         "source_sha": sha,
+        **({"execution_source_sha": execution} if adoption.is_file() else {}),
         "result": manifest.get("result"),
         "native_scope": report.get("native_scope"),
         "runtime": report.get("runtime"),

@@ -147,22 +147,10 @@ def test_publish_rejects_invalid_evidence(checkout, defect):
     assert not _git(origin, "branch", "--list", "build/dev")
 
 
-@pytest.mark.parametrize(
-    "rejected_path",
-    [
-        "source.txt",
-        ".github/workflows/unknown.yml",
-        ".github/workflows/history-unapproved.yml",
-    ],
-)
-def test_frozen_maintenance_preserves_accepted_evidence(checkout, rejected_path):
+def test_ordinary_integration_preserves_accepted_step(checkout):
     origin, seed, repo, previous = checkout
     shutil.rmtree(seed / "step0001")
     shutil.rmtree(seed / "step0002")
-    (seed / "step.txt").write_text("step0002\n")
-    retired_workflow = seed / ".github/workflows/historical-api-maintenance.yml"
-    retired_workflow.parent.mkdir(parents=True)
-    retired_workflow.write_text("name: Historical API maintenance\n")
     (seed / "pyproject.toml").touch()
     (seed / "ci.yml").write_text(
         json.dumps(
@@ -194,7 +182,7 @@ def test_frozen_maintenance_preserves_accepted_evidence(checkout, rejected_path)
         (repo / "build/step0002/manifest.json").write_text(json.dumps(row))
 
     prepare(accepted)
-    evidence = publish(repo, "dev", accepted)
+    evidence = publish(repo, "dev", accepted, accept_step=True)
     snapshot = _git(
         seed,
         "commit-tree",
@@ -208,41 +196,86 @@ def test_frozen_maintenance_preserves_accepted_evidence(checkout, rejected_path)
     )
     _git(seed, "tag", "snapshot/step0002", snapshot)
     _git(seed, "push", "origin", "refs/tags/snapshot/step0002")
+    original_manifest = _git(origin, "show", f"{evidence}:step0002/manifest.json")
+    assert publish(repo, "dev", accepted, accept_step=True) == ""
 
-    assert publish(repo, "dev", accepted) == ""
-    (seed / "docs").mkdir()
-    (seed / "docs/README.md").write_text("new organization")
-    workflows = seed / ".github/workflows"
-    workflows.mkdir(parents=True, exist_ok=True)
-    retired_workflow.unlink()
-    (workflows / "agent-docs.yml").write_text("name: Agent documentation preview\n")
-    (workflows / "build-request.yml").write_text("name: Build request\n")
-    (workflows / "pr-claim-change.yml").write_text("name: PR claim change\n")
-    (workflows / "history.yml").write_text("name: Independent History Update\n")
-    (workflows / "history-validation.yml").write_text(
-        "name: Independent History Qualification\n"
+    for filename in ("docs/report.md", "tests/test_fixture.py", "source.txt"):
+        target = seed / filename
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_text("ordinary integration")
+        _git(seed, "add", ".")
+        _git(seed, "commit", "-m", filename)
+        _git(seed, "push", "origin", "dev")
+        _git(repo, "pull", "--ff-only")
+        source = _git(repo, "rev-parse", "HEAD")
+        prepare(source)
+        result = publish(repo, "dev", source, accept_step=False)
+        assert (
+            _git(origin, "show", f"{result}:step0002/manifest.json")
+            == original_manifest
+        )
+        current = json.loads(
+            _git(origin, "show", f"{result}:current/step0002/manifest.json")
+        )
+        assert current["source_sha"] == source
+        assert _git(origin, "rev-parse", "snapshot/step0002") == snapshot
+        assert publish(repo, "dev", source, accept_step=False) == result
+        with pytest.raises(ValueError, match="archived"):
+            publish(repo, "dev", source, accept_step=True)
+
+
+def test_main_ordinary_integration_preserves_historical_evidence(checkout):
+    origin, seed, repo, _ = checkout
+    shutil.rmtree(seed / "step0001")
+    shutil.rmtree(seed / "step0002")
+    (seed / "pyproject.toml").touch()
+    gates = dict.fromkeys(
+        ("static", "unit", "integration", "docs", "backend"), "passed"
+    )
+    (seed / "ci.yml").write_text(
+        json.dumps(
+            {
+                "schema": 1,
+                "active_step": "step0002",
+                "steps": {"step0002": list(gates)},
+            }
+        )
     )
     _git(seed, "add", ".")
-    _git(seed, "commit", "-m", "maintenance")
-    _git(seed, "push", "origin", "dev")
-    _git(repo, "pull", "--ff-only")
-    maintenance = _git(repo, "rev-parse", "HEAD")
-    prepare(maintenance)
-    assert publish(repo, "dev", maintenance) == ""
-    assert _git(origin, "rev-parse", "build/dev") == evidence
-    assert _git(origin, "rev-parse", "snapshot/step0002") == snapshot
+    _git(seed, "commit", "-m", "stable source")
+    _git(seed, "push", "origin", "HEAD:main")
+    _git(repo, "fetch", "origin", "main")
+    _git(repo, "checkout", "-b", "main", "FETCH_HEAD")
 
-    (seed / rejected_path).write_text("unapproved change")
-    _git(seed, "add", rejected_path)
-    _git(seed, "commit", "-m", "unsafe change")
-    _git(seed, "push", "origin", "dev")
-    _git(repo, "pull", "--ff-only")
-    prepare(_git(repo, "rev-parse", "HEAD"))
-    with pytest.raises(ValueError, match="requires a new step") as error:
-        publish(repo, "dev", _git(repo, "rev-parse", "HEAD"))
-    assert rejected_path in str(error.value)
-    assert _git(origin, "rev-parse", "build/dev") == evidence
-    assert _git(origin, "rev-parse", "snapshot/step0002") == snapshot
+    def prepare():
+        source = _git(repo, "rev-parse", "HEAD")
+        _prepare(repo, source)
+        summary_path = repo / "build/summary.json"
+        summary = json.loads(summary_path.read_text())
+        row = summary["steps"][0]
+        row.update(branch="main", gates=gates, native_scope="primary")
+        summary_path.write_text(json.dumps(summary))
+        (repo / "build/step0002/manifest.json").write_text(json.dumps(row))
+        return source
+
+    stable = prepare()
+    historical = publish(repo, "main", stable, accept_step=True)
+    tree = _git(origin, "rev-parse", f"{historical}:step0002")
+    (seed / "source.txt").write_text("infrastructure maintenance")
+    _git(seed, "commit", "-am", "maintenance")
+    _git(seed, "push", "origin", "HEAD:main")
+    _git(repo, "fetch", "origin", "main")
+    _git(repo, "merge", "--ff-only", "FETCH_HEAD")
+    source = prepare()
+    current = publish(repo, "main", source, accept_step=False)
+    assert source != stable
+    assert _git(origin, "rev-parse", f"{current}:step0002") == tree
+    manifest = json.loads(
+        _git(origin, "show", f"{current}:current/step0002/manifest.json")
+    )
+    assert manifest["source_sha"] == source
+    assert manifest["branch"] == "main"
+    assert publish(repo, "main", source, accept_step=False) == current
 
 
 def _git(repo: Path, *args: str) -> str:

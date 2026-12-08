@@ -8,6 +8,7 @@ from pathlib import Path
 
 import pytest
 
+from forge_dev_tools.layout import step_name
 from forge_dev_tools.modeling_api import load_contract, specification_api_ids
 from forge_dev_tools.pages.generator import SiteGenerator
 from forge_dev_tools.pages.git_source import GitSource
@@ -33,7 +34,7 @@ def test_dhf_is_the_single_current_authority(tmp_path: Path) -> None:
     legacy = tmp_path / "legacy"
     old = legacy / "docs"
     old.mkdir(parents=True)
-    (legacy / "step.txt").write_text((ROOT / "step.txt").read_text())
+    (legacy / "step.txt").write_text(step_name(ROOT) + "\n")
     for name in ("specifications", "verification"):
         shutil.copytree(docs / "dhf" / name, old / name)
     shutil.copyfile(docs / "dhf/requirements/README.md", old / "requirements.md")

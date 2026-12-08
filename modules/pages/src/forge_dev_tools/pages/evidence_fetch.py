@@ -5,7 +5,7 @@ import re
 import subprocess
 from pathlib import Path
 
-_ROOT = re.compile(r"(?:step[0-9]{4}|agent)")
+_ROOT = re.compile(r"(?:(?:current/)?step[0-9]{4}|agent)")
 _SHA = re.compile(r"[0-9a-f]{40}")
 
 

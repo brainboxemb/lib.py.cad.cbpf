@@ -3,7 +3,7 @@
 {{ $modeling := index hugo.Data.forge.modeling $lane }}
 {{ $observed := dict }}
 {{ $diagnostics := slice }}
-{{ if and $modeling (eq $modeling.source_sha $data.source_sha) $modeling.verification $modeling.verification.source_clean (eq $modeling.verification.source_sha $data.source_sha) (not $modeling.verification.exploratory) }}
+{{ if and $modeling (eq $modeling.source_sha $data.source_sha) $modeling.verification $modeling.verification.source_clean (eq $modeling.verification.source_sha (default $data.source_sha $modeling.execution_source_sha)) (not $modeling.verification.exploratory) }}
   {{ range $modeling.verification.tests }}{{ $observed = merge $observed (dict .id .) }}{{ end }}
   {{ with $modeling.verification.diagnostic_cases }}{{ $diagnostics = . }}{{ end }}
 {{ end }}

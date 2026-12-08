@@ -56,7 +56,7 @@ runs:
           --json databaseId --jq '.[0].databaseId // empty' --limit 5 || true)"
         if [[ -n "$run" ]] && gh run download "$run" --repo "$GITHUB_REPOSITORY" \
           --name step-evidence --dir "$evidence"; then
-          args=(--evidence "$evidence/$(cat step.txt)" --run-id "$run")
+          args=(--evidence "$evidence/$(python -c 'from pathlib import Path; from forge_dev_tools.layout import step_name; print(step_name(Path.cwd()))')" --run-id "$run")
         fi
         python -m forge_dev_tools.pages.specification_preview --root . \
           --out build/site/content/candidate-specification-preview \

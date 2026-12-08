@@ -61,15 +61,65 @@ Expect passing cases for the literal intent and rejection matrix.
 For a regression, observe the failure before repair and the same test
 passing afterward. Do not change the expected result to make CI green.
 
+### PR integration lifecycle
+
+Ordinary changes integrate through an issue branch into DEV. Stable
+promotion (DEV → MAIN) and synchronization (MAIN → DEV) use the same
+draft/ready acceptance stages. A functional milestone is independent of
+PR integration; only an intentional active-step change requests archive
+acceptance, as specified by Change 0319.
+
+| Stage | Checks and outcome |
+| --- | --- |
+| Draft opened or updated | Ordinary Markdown-only changes skip software qualification. Software changes receive light `static`, `unit`, `docs` feedback by default, without native CAD. Affected infrastructure modules and reverse dependencies are checked independently. |
+| Draft with explicit request | A valid temporary-branch `build.yml` selects additional or targeted checks; an explicit all-layer request deliberately runs every primary model. Permanent MAIN/DEV source lanes ignore old issue requests and use light feedback. |
+| Ready for review | Classify the complete proposed change, not only the latest commit. Markdown-only changes need the successful classification job; software changes require the complete active qualification configured in `ci.yml`. |
+| Merge | Use the owner-authorized repository policy. The required `qualify-read-only` job must succeed for the current PR head/base and tested merge tree. Wait for the current Ready acceptance result; an ordinary draft pass is exploratory, not acceptance. |
+| Permanent MAIN/DEV integration | The trusted merge command dispatches qualification for software changes (permanent pushes also qualify). The same active scope is executed again and exact-source evidence is published. Ordinary integration publishes under `current/`; only an intentional milestone transition can request historical acceptance. Markdown-only integration skips software qualification. |
+
+```text
+Draft --> light feedback / explicit request
+                 |
+                 v
+Ready --> classify complete PR --> exact acceptance
+                                  |           |
+                             reuse valid   execute checks
+                                  |           |
+                                  +-----+-----+
+                                        |
+                                 owner /merge
+                                        |
+                             permanent qualification
+                                        |
+                             publish current evidence
+                             or accept new milestone
+```
+
+The required check is owned by `ci.yml / qualify-read-only`. Independent
+module, Pages and Extended results retain their own purposes; Pages and
+Extended are not merge prerequisites. Independent module results must
+still be reviewed for the affected scope. See the [merge policy](development-policy.md#merge-policy--maintainer-directed-2026-12-05)
+for authorization, freshness and required checks.
+
+**Evidence reuse.** On an unchanged draft-to-ready transition, existing
+complete trusted qualification may be reused after verifying the exact
+PR/head/base, tested source/tree, prior run and artifact digest, full
+check/inventory coverage, current installed environment and native runtime.
+A missing, incomplete, failed or mismatched candidate falls back to actual
+qualification. A light or targeted pass is not full acceptance evidence.
+An administrative status change alone does not require rerunning identical
+qualified tests. The receipt records the original run and current validation.
+Permanent post-merge reuse is not implemented: equal Git trees alone do
+not prove equivalent source-bound evidence and execution environment.
+
 ### Cheap layer checks
 
-An ordinary draft PR needs no branch-local `build.yml`. Its automatic
-feedback runs source checks without CAD or a second tooling installation;
-affected infrastructure owners are tested independently. This is not
-installed-package or full primary evidence. Use a branch-local request
-only to select additional layers or targeted model collections; an explicit
-all-layer request deliberately runs every primary model. Full batch native
-runs use the existing parallel workers regardless of failure strategy.
+An ordinary draft PR needs no branch-local `build.yml`. A temporary branch
+may explicitly request additional layers; inherited requests are ignored
+only when proven to be unchanged from the base. Invalid or unproven
+temporary-branch requests fail closed. Ready acceptance uses `ci.yml`,
+not the exploratory override. Full batch native runs use the existing
+parallel workers regardless of failure strategy.
 Independent clean-environment setup, installation and modern tooling checks
 also overlap under either strategy. Fail-fast stops dispatching after an
 observed failure; already dispatched independent commands finish and retain

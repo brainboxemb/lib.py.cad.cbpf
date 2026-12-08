@@ -8,7 +8,7 @@ from pathlib import Path
 
 import yaml
 
-from forge_dev_tools.layout import discover_steps
+from forge_dev_tools.layout import active_step_name, discover_steps
 
 STRATEGIES = ("fail-fast", "continue-on-error")
 LAYERS = ("static", "unit", "integration", "docs", "backend")
@@ -80,8 +80,11 @@ def select(
     models: tuple[str, ...] = ()
     risk_reason = ""
     override = root / "build.yml"
+    # Permanent lanes carry historical issue requests, never draft overrides.
     if auto_focus and (
-        not override.exists() or _inherited_override(root, override, branch)
+        branch in {"main", "dev"}
+        or not override.exists()
+        or _inherited_override(root, override, branch)
     ):
         steps = {
             name: [
@@ -154,7 +157,7 @@ def select(
     # not permit merging a draft or publishing a PR's evidence.
     if (
         auto_focus
-        and (root / "step.txt").is_file()
+        and active_step_name(root) is not None
         and len(full_active) == 1
         and not models
         and steps.keys() == full_active.keys()

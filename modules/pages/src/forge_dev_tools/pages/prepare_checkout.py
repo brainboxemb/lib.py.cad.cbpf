@@ -7,6 +7,7 @@ import subprocess
 import time
 from pathlib import Path
 
+from forge_dev_tools.evidence import adopted_qualification
 from forge_dev_tools.pages.evidence_fetch import prefetch_evidence_text
 from forge_dev_tools.pages.git_source import GitSource
 
@@ -17,7 +18,7 @@ _INDICES = (
     "docs/dhf/history/snapshots.json",
 )
 _SHA = re.compile(r"[0-9a-f]{40}")
-_MANIFEST = re.compile(r"step[0-9]{4}/manifest\.json")
+_MANIFEST = re.compile(r"(?:current/)?step[0-9]{4}/manifest\.json")
 
 
 def main() -> None:
@@ -152,10 +153,13 @@ def _required_sources(
                     required.add(_source_sha(row["commit"]))
         evidence = reader.revision(f"refs/remotes/origin/build/{lane}")
         if evidence is not None:
-            for path in reader.files(evidence):
+            evidence_files = set(reader.files(evidence))
+            for path in evidence_files:
                 if _MANIFEST.fullmatch(path):
                     data = json.loads(reader.read(evidence, path))
-                    sha = data.get("source_sha")
+                    sha = _qualified_source(
+                        reader, evidence, evidence_files, path, data
+                    )
                     if isinstance(sha, str) and _SHA.fullmatch(sha):
                         required.add(sha)
     return required
@@ -171,10 +175,19 @@ def _current_sources(reader: GitSource, repo: Path, lanes: tuple[str, ...]) -> s
             continue
         if lane == "dev":
             prefetch_evidence_text(repo, evidence, "agent", required=False)
+        active = reader.active_step(source)
+        evidence_files = set(reader.files(evidence))
         manifests = sorted(
-            (path for path in reader.files(evidence) if _MANIFEST.fullmatch(path)),
+            (path for path in evidence_files if _MANIFEST.fullmatch(path)),
+            key=lambda path: (path == f"current/{active}/manifest.json", path),
             reverse=True,
         )
+        manifests = [
+            path
+            for path in manifests
+            if not path.startswith("current/")
+            or path == f"current/{active}/manifest.json"
+        ]
         for path in manifests:
             manifest = json.loads(reader.read(evidence, path))
             gates = manifest.get("gates", {})
@@ -185,15 +198,16 @@ def _current_sources(reader: GitSource, repo: Path, lanes: tuple[str, ...]) -> s
             )
             if status != "passed":
                 continue
-            sha = manifest.get("source_sha")
+            root = path.removesuffix("/manifest.json")
+            step = root.split("/")[-1]
+            prefetch_evidence_text(repo, evidence, root)
+            sha = _qualified_source(reader, evidence, evidence_files, path, manifest)
             if isinstance(sha, str) and _SHA.fullmatch(sha):
                 required.add(sha)
-            step = path.split("/")[0]
-            prefetch_evidence_text(repo, evidence, step)
             files = set(reader.files(source))
-            if "step.txt" not in files:
+            active = reader.active_step(source)
+            if active is None:
                 break
-            active = reader.read(source, "step.txt").strip()
             if step >= active or reader.tree(source, step):
                 break
             index = archive_index_path(files)
@@ -217,6 +231,21 @@ def _current_sources(reader: GitSource, repo: Path, lanes: tuple[str, ...]) -> s
                         raise RuntimeError(f"Current snapshot ref moved: {tag}")
             break
     return required
+
+
+def _qualified_source(
+    reader: GitSource, evidence: str, paths: set[str], path: str, manifest: dict
+) -> str | None:
+    root = path.removesuffix("/manifest.json")
+    adoption = f"{root}/adoption.json"
+    if root.startswith("current/") and adoption in paths:
+        identity = adopted_qualification(
+            manifest,
+            json.loads(reader.read(evidence, f"{root}/tests/verification.json")),
+            json.loads(reader.read(evidence, adoption)),
+        )
+        return identity["source_sha"]
+    return manifest.get("source_sha")
 
 
 def _source_sha(value: str) -> str:

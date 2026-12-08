@@ -15,6 +15,7 @@ The <a href="../verification-matrix/">verification matrix</a> lists all obligati
   <div class="forge-details-body">
     <p>{{ $data.qualification }}</p>
     <p>Source revision: <code>{{ $data.source_sha }}</code></p>
+    {{ with $data.execution_source_sha }}<p>Original execution: <code>{{ . }}</code> · <a href="{{ $data.adoption_link }}">Adoption evidence</a>.</p>{{ end }}
   </div>
 </details>
 <nav aria-label="Chapter contents">

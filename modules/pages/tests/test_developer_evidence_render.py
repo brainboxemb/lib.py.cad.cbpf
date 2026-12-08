@@ -14,7 +14,10 @@ SOURCE = "tests/test_demo.py"
 
 
 @pytest.mark.skipif(shutil.which("hugo") is None, reason="Hugo not installed")
-def test_module_page_exact_and_stale_observations(tmp_path: Path) -> None:
+@pytest.mark.parametrize("adopted", [False, True])
+def test_module_page_exact_and_stale_observations(
+    tmp_path: Path, adopted: bool
+) -> None:
     """Matching formal and diagnostic cases render; stale or mismapped do not."""
     (tmp_path / "hugo.toml").write_text('baseURL = "https://example.invalid/"\n')
     layouts = tmp_path / "layouts"
@@ -24,6 +27,7 @@ def test_module_page_exact_and_stale_observations(tmp_path: Path) -> None:
     (layouts / "_default/single.html").write_text("{{ .Content }}")
     for relative in (
         "shortcodes/forge-developer-test-module.html",
+        "shortcodes/forge-developer-tests.html",
         "partials/forge/developer-provenance.html",
         "partials/forge/developer-observed.html",
         "partials/forge/developer-case.html",
@@ -35,9 +39,20 @@ def test_module_page_exact_and_stale_observations(tmp_path: Path) -> None:
         "source_sha": SHA,
         "step": "step0102",
         "repository_url": "https://github.com/example/repo",
+        "tests": {
+            "TEST-DEMO": {
+                "source": SOURCE,
+                "source_link": "https://example.invalid/test_demo.py",
+                "function": "test_formal",
+                "line": 12,
+                "verifies": ["VER-DEMO"],
+                "topics": [],
+            }
+        },
         "test_modules": {
             "demo": {
                 "source": SOURCE,
+                "group": "backend",
                 "definitions": [
                     _definition("test_formal", "TEST-DEMO", 12),
                     _definition("test_wrong", "TEST-WRONG", 20),
@@ -71,6 +86,8 @@ def test_module_page_exact_and_stale_observations(tmp_path: Path) -> None:
             _case("test_diagnostic[b]", "diagnostic-b"),
         ],
     }
+    execution = "c" * 40 if adopted else SHA
+    observed["source_sha"] = execution
     for lane in ("dev", "candidate"):
         developer = {
             **data,
@@ -84,6 +101,12 @@ def test_module_page_exact_and_stale_observations(tmp_path: Path) -> None:
             },
         }
         if lane == "dev":
+            if adopted:
+                developer["accepted_baseline"].update(
+                    source_sha=SHA,
+                    execution_source_sha=execution,
+                    relationship="adopted-source",
+                )
             developer["projection_link"] = "https://example.invalid/doc/manifest.json"
             developer["accepted_baseline"]["index_link"] = (
                 "https://example.invalid/doc/agent/evidence/index.json"
@@ -97,6 +120,7 @@ def test_module_page_exact_and_stale_observations(tmp_path: Path) -> None:
                 "modeling",
                 {
                     "source_sha": SHA if lane == "dev" else "b" * 40,
+                    **({"execution_source_sha": execution} if adopted else {}),
                     "verification": observed,
                 },
             ),
@@ -111,6 +135,13 @@ def test_module_page_exact_and_stale_observations(tmp_path: Path) -> None:
             f"developerLane: {lane}\n"
             "moduleID: demo\n---\n\n"
             "{{< forge-developer-test-module >}}\n"
+        )
+        overview = tmp_path / f"content/{lane}/tests/index.md"
+        overview.parent.mkdir(parents=True)
+        overview.write_text(
+            "---\ntitle: Tests\n"
+            f"developerLane: {lane}\n---\n\n"
+            "{{< forge-developer-tests >}}\n"
         )
     subprocess.run(["hugo", "--source", str(tmp_path)], check=True)
     public = tmp_path / "public"
@@ -128,8 +159,16 @@ def test_module_page_exact_and_stale_observations(tmp_path: Path) -> None:
     assert "https://example.invalid/doc/agent/evidence/index.json" in exact
     assert "https://example.invalid/build/root" in exact
     assert "not the documentation branch" in exact
+    if adopted:
+        assert "Adopted qualification; original execution" in exact
+        assert execution in exact
+        assert "no tests repeated" in exact
     assert "https://example.invalid/build/root" not in stale
     assert "https://example.invalid/doc/manifest.json" not in stale
+    exact_overview = (public / "dev/tests/index.html").read_text()
+    stale_overview = (public / "candidate/tests/index.html").read_text()
+    assert "https://example.invalid/trace/formal.json" in exact_overview
+    assert "https://example.invalid/trace/formal.json" not in stale_overview
 
 
 def _definition(name: str, logical: str | None, line: int) -> dict[str, Any]:
