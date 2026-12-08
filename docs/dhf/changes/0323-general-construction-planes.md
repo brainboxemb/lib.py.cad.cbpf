@@ -142,3 +142,37 @@ standard-plane serialization and commands remain unchanged. The first public
 implementation run stopped at unused import and stale Sketch API contract;
 corrected and adding explicit public method bindings and verification.
 No public qualification claimed yet. Consumer catalog comparison remains open.
+
+
+## Public API focused qualification — 2026-12-08
+
+Exact candidate 0544e2fba91f3773c65ba88a22b45b34e76daac3, run
+[48096199675](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/48096199675):
+static, documentation/API checks, 1656 unit tests, 160 integration tests,
+82 selected native tests (473 deselected, 25.91 s) and all eight tooling
+owner modules green. Artifact 16182303542. The public native test confirms
+two sketches and one named reflected body share the same final plane
+identity, with exact component-local geometry, linked occurrence placement,
+symbolic X/Z angles and elevation edits after save/reopen. The unit test
+retains the existing literal-only origin_position guard and independently
+evaluates symbolic coordinates and resolves their dimensional dependencies.
+No engine/runtime upgrade, standard-plane representation change or
+unqualified face-derived plane API.
+
+Iteration corrections: unused import/stale API signature, Ruff formatting,
+mypy scalar typing, Stepdown declaration ordering and protocol docstrings,
+explicit length coefficients in reflected coordinate expressions, and a
+test incorrectly calling literal-only origin inspection with a symbolic
+coordinate. The failed fail-fast runs were not full qualifications.
+The focused product run is now green.
+
+Catalog handoff remains separate: current MFT source blob eb49349a and
+expectations d8584346 in catalog DEV use two rotate+mirror chains.
+Replace them with a single reusable Plane.XZ.rotate(z=45) and two native
+mirrors. Keep production STEP blob 60d3707736ea6243d167d3044b3b696f681ac056,
+all geometric/material checks, eight cumulative edit states and existing
+tolerances unchanged. Expected intentional command delta: two fewer
+solid.move commands, one shared construction plane (verify actual trace).
+Catalog still pins S121; no catalog source or dependency changed in this
+iteration. Full library regression, additional independent-owner/translation
+and consumer Boolean/STEP proof remain open. No merge requested.
