@@ -1,5 +1,7 @@
 schema: 1
-branch: issue/638-step0126-compensation
+branch: issue/626-step0127-pattern-suppression
 steps: [step0126]
-layers: [static, unit, integration, docs, backend]
+layers: [static, backend]
 run_strategy: fail-fast
+model_collections: [pattern-zero-probe]
+risk_reason: "Isolate the SolidCraft sketch-local zero-count boundary before S127 API design."
