@@ -362,7 +362,9 @@ class TopologyExecutor:
                     )
                 )
             elif after.get("body") != target:
-                raise invalid_response("Expected current topology of the exact receiver.")
+                raise invalid_response(
+                    "Expected current topology of the exact receiver."
+                )
             generated_observation = generated_faces(
                 before_faces, after["faces"], identity
             )
