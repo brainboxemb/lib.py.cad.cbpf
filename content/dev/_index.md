@@ -2,9 +2,25 @@
 title: "Development"
 ---
 
-**History is published independently.**
+{{< forge-home-info >}}
 
-Modeling documentation for the published qualification of this lane.
+Lane: **Development**
+
+Source revision: `5a46b8f6287e4af6e9b0e3968baff04e07d02534`
+
+Evidence revision: `2bc027eba1ce0b4cebe1f52af0da8400f704d2ca`
+
+Only published qualification evidence is shown here. Failed candidate runs remain in GitHub Actions.
+
+Latest source step: **step0124**
+
+Latest published qualification: **[step0124](history/step0124/)**
+
+Qualified source: `be7e40e2573c721c8b01c52f374de479cc5ca1d0`
+
+History is published independently.
+
+{{< /forge-home-info >}}
 
 [Developer workflow](developer/) — change, review and debug the library.
 
@@ -30,21 +46,7 @@ Modeling documentation for the published qualification of this lane.
 
 {{< /forge-routes >}}
 
-Latest published qualification: **[step0124](history/step0124/)**
-
 [Development history](history/)
-
-Qualified source: `be7e40e2573c721c8b01c52f374de479cc5ca1d0`
-
-Lane: **Development**
-
-Source revision: `0309054d7b38b6d3f1d3857d19b9366d9ce94ad2`
-
-Evidence revision: `7011ab1f3a103050f8d5e18c4387cf1f5d2bde4c`
-
-Only published qualification evidence is shown here. Failed candidate runs remain in GitHub Actions.
-
-Latest source step: **step0124**
 
 
 ## Project documentation
