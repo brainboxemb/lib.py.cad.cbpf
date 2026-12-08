@@ -16,8 +16,8 @@ Model source examples/sheet_hem/model.py
 from cbpf import Rectangle2D, Sketch length_mm = 12 with Sketch(&#34;Blank&#34;) as blank: Rectangle2D(80, 40) sheet = blank.sheet_metal(thickness=2, bend_radius=2) model = sheet.hem(edges=[(40, 0, 2)], length=length_mm, gap=4) Model parameters Declared parameters from the expected model IR; not measured backend values.
 Name Declared expression Unit length_mm 12 mm Expected model setup (IR) { &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;edges&#34;: [ [ 40, 0, 2 ] ], &#34;flip&#34;: false, &#34;gap&#34;: 4, &#34;length&#34;: { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 12 }, &#34;name&#34;: &#34;length_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; }, &#34;source&#34;: { &#34;geometry&#34;: { &#34;blank&#34;: { &#34;entities&#34;: [ { &#34;length&#34;: 80, &#34;position&#34;: [ 0, 0 ], &#34;type&#34;: &#34;rectangle2d&#34;, &#34;width&#34;: 40 } ], &#34;name&#34;: &#34;Blank&#34;, &#34;plane&#34;: &#34;XY&#34;, &#34;type&#34;: &#34;sketch&#34; }, &#34;rule&#34;: { &#34;bend_radius&#34;: 2, &#34;k_factor&#34;: 0.5, &#34;name&#34;: &#34;Forge Sheet&#34;, &#34;thickness&#34;: 2 }, &#34;type&#34;: &#34;sheet_base&#34; }, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;type&#34;: &#34;sheet_hem&#34; }, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;parameters&#34;: [ { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 12 }, &#34;name&#34;: &#34;length_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 Body Closed Volume (mm³) Bounds (mm) Body1 true 7793.9822368800005 Min: [-40,-20.000000000000004,-6.000000000000001]
-Max: [44.00000000000001,20,2] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 44.00000000000001, 20, 2 ], &#34;minimum&#34;: [ -40, -20.000000000000004, -6.000000000000001 ], &#34;name&#34;: &#34;Body1&#34;, &#34;volume_mm3&#34;: 7793.9822368800005 } ], &#34;execution_id&#34;: &#34;ec8e58e8-e45d-4076-a95d-10a9a04fc229&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0123 · passed (stale)
-Source revision: 7811650f1ed99a6f3104c23939a305b5ca20e6dc
+Max: [44.00000000000001,20,2] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 44.00000000000001, 20, 2 ], &#34;minimum&#34;: [ -40, -20.000000000000004, -6.000000000000001 ], &#34;name&#34;: &#34;Body1&#34;, &#34;volume_mm3&#34;: 7793.9822368800005 } ], &#34;execution_id&#34;: &#34;72189933-b79a-4a22-8a97-3a943407b96c&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0124 · passed
+Source revision: be7e40e2573c721c8b01c52f374de479cc5ca1d0
 Related record Overview API Reference hem Fold native sheet edges back through 180 degrees.
 shape.hem(*, edges, length, gap=None, flip=False)
 Use fixed XYZ picks or exact straight cardinal sheet boundary selectors, such as Anchor.TOP &#43; Anchor.RIGHT. Each pair must resolve uniquely on the current sheet; ambiguous or unsupported selections fail. Edges.from_profile with an explicit top or bottom skin selects a surviving straight original named profile boundary. The optional gap is twice the inner bend radius; omitted gap retains the native sheet rule default. Parameters edges · list[XYZ] | tuple[XYZ, ...] | Anchor | Edges Fixed XYZ picks, exact cardinal pairs, or named straight base segments with explicit top/bottom skin; ordered unions on one receiver. length · Scalar (mm) Positive hem length. gap · Scalar | None (mm) Optional positive gap. flip · bool Reverse hem direction. Full API Reference
@@ -4527,7 +4527,7 @@ model = sheet.hem(edges=[(40, 0, 2)], length=length_mm, gap=4)
       &#34;volume_mm3&#34;: 7793.9822368800005
     }
   ],
-  &#34;execution_id&#34;: &#34;ec8e58e8-e45d-4076-a95d-10a9a04fc229&#34;,
+  &#34;execution_id&#34;: &#34;72189933-b79a-4a22-8a97-3a943407b96c&#34;,
   &#34;result&#34;: &#34;passed&#34;
 }
     
@@ -4537,8 +4537,8 @@ model = sheet.hem(edges=[(40, 0, 2)], length=length_mm, gap=4)
     Execution evidenceGeometry verificationIRNative modelNative session trace
   
   Qualification context
-  step0123 · passed (stale)
-  Source revision: 7811650f1ed99a6f3104c23939a305b5ca20e6dc
+  step0124 · passed
+  Source revision: be7e40e2573c721c8b01c52f374de479cc5ca1d0
   
 
 
@@ -5610,8 +5610,8 @@ Model source examples/sheet_hem/model.py
 from cbpf import Rectangle2D, Sketch length_mm = 12 with Sketch(&#34;Blank&#34;) as blank: Rectangle2D(80, 40) sheet = blank.sheet_metal(thickness=2, bend_radius=2) model = sheet.hem(edges=[(40, 0, 2)], length=length_mm, gap=4) Model parameters Declared parameters from the expected model IR; not measured backend values.
 Name Declared expression Unit length_mm 12 mm Expected model setup (IR) { &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;edges&#34;: [ [ 40, 0, 2 ] ], &#34;flip&#34;: false, &#34;gap&#34;: 4, &#34;length&#34;: { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 12 }, &#34;name&#34;: &#34;length_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; }, &#34;source&#34;: { &#34;geometry&#34;: { &#34;blank&#34;: { &#34;entities&#34;: [ { &#34;length&#34;: 80, &#34;position&#34;: [ 0, 0 ], &#34;type&#34;: &#34;rectangle2d&#34;, &#34;width&#34;: 40 } ], &#34;name&#34;: &#34;Blank&#34;, &#34;plane&#34;: &#34;XY&#34;, &#34;type&#34;: &#34;sketch&#34; }, &#34;rule&#34;: { &#34;bend_radius&#34;: 2, &#34;k_factor&#34;: 0.5, &#34;name&#34;: &#34;Forge Sheet&#34;, &#34;thickness&#34;: 2 }, &#34;type&#34;: &#34;sheet_base&#34; }, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;type&#34;: &#34;sheet_hem&#34; }, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;parameters&#34;: [ { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 12 }, &#34;name&#34;: &#34;length_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 Body Closed Volume (mm³) Bounds (mm) Body1 true 7793.9822368800005 Min: [-40,-20.000000000000004,-6.000000000000001]
-Max: [44.00000000000001,20,2] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 44.00000000000001, 20, 2 ], &#34;minimum&#34;: [ -40, -20.000000000000004, -6.000000000000001 ], &#34;name&#34;: &#34;Body1&#34;, &#34;volume_mm3&#34;: 7793.9822368800005 } ], &#34;execution_id&#34;: &#34;ec8e58e8-e45d-4076-a95d-10a9a04fc229&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0123 · passed (stale)
-Source revision: 7811650f1ed99a6f3104c23939a305b5ca20e6dc
+Max: [44.00000000000001,20,2] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 44.00000000000001, 20, 2 ], &#34;minimum&#34;: [ -40, -20.000000000000004, -6.000000000000001 ], &#34;name&#34;: &#34;Body1&#34;, &#34;volume_mm3&#34;: 7793.9822368800005 } ], &#34;execution_id&#34;: &#34;72189933-b79a-4a22-8a97-3a943407b96c&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0124 · passed
+Source revision: be7e40e2573c721c8b01c52f374de479cc5ca1d0
 Related record Overview API Reference hem Fold native sheet edges back through 180 degrees.
 shape.hem(*, edges, length, gap=None, flip=False)
 Use fixed XYZ picks or exact straight cardinal sheet boundary selectors, such as Anchor.TOP &#43; Anchor.RIGHT. Each pair must resolve uniquely on the current sheet; ambiguous or unsupported selections fail. Edges.from_profile with an explicit top or bottom skin selects a surviving straight original named profile boundary. The optional gap is twice the inner bend radius; omitted gap retains the native sheet rule default. Parameters edges · list[XYZ] | tuple[XYZ, ...] | Anchor | Edges Fixed XYZ picks, exact cardinal pairs, or named straight base segments with explicit top/bottom skin; ordered unions on one receiver. length · Scalar (mm) Positive hem length. gap · Scalar | None (mm) Optional positive gap. flip · bool Reverse hem direction. Full API Reference
@@ -5631,7 +5631,7 @@ Pinned requirements source
 REQ-014 — Feature history First proof: Later
 Acceptance criterion Preserve ordered model intent and distinguish feature identity from backend handles.
 Pinned requirements source">
-	<meta itemprop="wordCount" content="1223">
+	<meta itemprop="wordCount" content="1222">
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="Hem">
 	<meta name="twitter:description" content="Workspace index · Open normal example page
@@ -5641,8 +5641,8 @@ Model source examples/sheet_hem/model.py
 from cbpf import Rectangle2D, Sketch length_mm = 12 with Sketch(&#34;Blank&#34;) as blank: Rectangle2D(80, 40) sheet = blank.sheet_metal(thickness=2, bend_radius=2) model = sheet.hem(edges=[(40, 0, 2)], length=length_mm, gap=4) Model parameters Declared parameters from the expected model IR; not measured backend values.
 Name Declared expression Unit length_mm 12 mm Expected model setup (IR) { &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;edges&#34;: [ [ 40, 0, 2 ] ], &#34;flip&#34;: false, &#34;gap&#34;: 4, &#34;length&#34;: { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 12 }, &#34;name&#34;: &#34;length_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; }, &#34;source&#34;: { &#34;geometry&#34;: { &#34;blank&#34;: { &#34;entities&#34;: [ { &#34;length&#34;: 80, &#34;position&#34;: [ 0, 0 ], &#34;type&#34;: &#34;rectangle2d&#34;, &#34;width&#34;: 40 } ], &#34;name&#34;: &#34;Blank&#34;, &#34;plane&#34;: &#34;XY&#34;, &#34;type&#34;: &#34;sketch&#34; }, &#34;rule&#34;: { &#34;bend_radius&#34;: 2, &#34;k_factor&#34;: 0.5, &#34;name&#34;: &#34;Forge Sheet&#34;, &#34;thickness&#34;: 2 }, &#34;type&#34;: &#34;sheet_base&#34; }, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;type&#34;: &#34;sheet_hem&#34; }, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;parameters&#34;: [ { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 12 }, &#34;name&#34;: &#34;length_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 Body Closed Volume (mm³) Bounds (mm) Body1 true 7793.9822368800005 Min: [-40,-20.000000000000004,-6.000000000000001]
-Max: [44.00000000000001,20,2] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 44.00000000000001, 20, 2 ], &#34;minimum&#34;: [ -40, -20.000000000000004, -6.000000000000001 ], &#34;name&#34;: &#34;Body1&#34;, &#34;volume_mm3&#34;: 7793.9822368800005 } ], &#34;execution_id&#34;: &#34;ec8e58e8-e45d-4076-a95d-10a9a04fc229&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0123 · passed (stale)
-Source revision: 7811650f1ed99a6f3104c23939a305b5ca20e6dc
+Max: [44.00000000000001,20,2] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 44.00000000000001, 20, 2 ], &#34;minimum&#34;: [ -40, -20.000000000000004, -6.000000000000001 ], &#34;name&#34;: &#34;Body1&#34;, &#34;volume_mm3&#34;: 7793.9822368800005 } ], &#34;execution_id&#34;: &#34;72189933-b79a-4a22-8a97-3a943407b96c&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0124 · passed
+Source revision: be7e40e2573c721c8b01c52f374de479cc5ca1d0
 Related record Overview API Reference hem Fold native sheet edges back through 180 degrees.
 shape.hem(*, edges, length, gap=None, flip=False)
 Use fixed XYZ picks or exact straight cardinal sheet boundary selectors, such as Anchor.TOP &#43; Anchor.RIGHT. Each pair must resolve uniquely on the current sheet; ambiguous or unsupported selections fail. Edges.from_profile with an explicit top or bottom skin selects a surviving straight original named profile boundary. The optional gap is twice the inner bend radius; omitted gap retains the native sheet rule default. Parameters edges · list[XYZ] | tuple[XYZ, ...] | Anchor | Edges Fixed XYZ picks, exact cardinal pairs, or named straight base segments with explicit top/bottom skin; ordered unions on one receiver. length · Scalar (mm) Positive hem length. gap · Scalar | None (mm) Optional positive gap. flip · bool Reverse hem direction. Full API Reference
@@ -10089,7 +10089,7 @@ Pinned requirements source">
   <h2>Model</h2>
   
     <figure class="forge-example-preview">
-      <a href="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/787de2843ed28579b412244b7333bc45f90906ab/step0123/examples/sheet_hem/preview.png"><img src="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/787de2843ed28579b412244b7333bc45f90906ab/step0123/examples/sheet_hem/preview.png" alt="Native preview of Hem" loading="lazy"></a>
+      <a href="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/6203620a83af8bad69175fd51a3808dbd422528a/step0124/examples/sheet_hem/preview.png"><img src="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/6203620a83af8bad69175fd51a3808dbd422528a/step0124/examples/sheet_hem/preview.png" alt="Native preview of Hem" loading="lazy"></a>
       <figcaption>Published native model preview</figcaption>
     </figure>
   
@@ -10504,7 +10504,7 @@ Pinned requirements source">
     
   
   <h2>Model source</h2>
-  <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/7811650f1ed99a6f3104c23939a305b5ca20e6dc/examples/sheet_hem/model.py"><code>examples/sheet_hem/model.py</code></a></p>
+  <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/be7e40e2573c721c8b01c52f374de479cc5ca1d0/examples/sheet_hem/model.py"><code>examples/sheet_hem/model.py</code></a></p>
   <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">cbpf</span> <span class="kn">import</span> <span class="n">Rectangle2D</span><span class="p">,</span> <span class="n">Sketch</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="n">length_mm</span> <span class="o">=</span> <span class="mi">12</span>
@@ -10655,18 +10655,18 @@ Pinned requirements source">
       "volume_mm3": 7793.9822368800005
     }
   ],
-  "execution_id": "ec8e58e8-e45d-4076-a95d-10a9a04fc229",
+  "execution_id": "72189933-b79a-4a22-8a97-3a943407b96c",
   "result": "passed"
 }</pre>
     </details>
   
   <h2>Published files</h2>
   
-    <ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/787de2843ed28579b412244b7333bc45f90906ab/step0123/examples/sheet_hem/execution.json">Execution evidence</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/787de2843ed28579b412244b7333bc45f90906ab/step0123/examples/sheet_hem/verification.json">Geometry verification</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/787de2843ed28579b412244b7333bc45f90906ab/step0123/examples/sheet_hem/ir.json">IR</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/787de2843ed28579b412244b7333bc45f90906ab/step0123/examples/sheet_hem/model.sc">Native model</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/787de2843ed28579b412244b7333bc45f90906ab/step0123/examples/sheet_hem/session.json">Native session trace</a></li></ul>
+    <ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6203620a83af8bad69175fd51a3808dbd422528a/step0124/examples/sheet_hem/execution.json">Execution evidence</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6203620a83af8bad69175fd51a3808dbd422528a/step0124/examples/sheet_hem/verification.json">Geometry verification</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6203620a83af8bad69175fd51a3808dbd422528a/step0124/examples/sheet_hem/ir.json">IR</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6203620a83af8bad69175fd51a3808dbd422528a/step0124/examples/sheet_hem/model.sc">Native model</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6203620a83af8bad69175fd51a3808dbd422528a/step0124/examples/sheet_hem/session.json">Native session trace</a></li></ul>
   
   <h2>Qualification context</h2>
-  <p>step0123 · passed (stale)</p>
-  <p>Source revision: <code>7811650f1ed99a6f3104c23939a305b5ca20e6dc</code></p>
+  <p>step0124 · passed</p>
+  <p>Source revision: <code>be7e40e2573c721c8b01c52f374de479cc5ca1d0</code></p>
   
 </section>
 </div>
@@ -11191,15 +11191,15 @@ the native sheet rule default.
             
             <p>Direct verification targets: features.hem, features.path-flange, features.perforate, SPEC-SHEET-HEM, SPEC-SHEET-PATH-FLANGE, SPEC-SHEET-PERFORATE</p>
             
-              <p>Parent requirements (refines): <a href="#example-req-013" data-forge-record-link>REQ-013</a> <a href="#example-req-014" data-forge-record-link>REQ-014</a> . These are traceability links, not claims of complete requirement satisfaction. <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/7811650f1ed99a6f3104c23939a305b5ca20e6dc/docs/dhf/requirements/README.md">Read the pinned requirement definitions</a>.</p>
+              <p>Parent requirements (refines): <a href="#example-req-013" data-forge-record-link>REQ-013</a> <a href="#example-req-014" data-forge-record-link>REQ-014</a> . These are traceability links, not claims of complete requirement satisfaction. <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/be7e40e2573c721c8b01c52f374de479cc5ca1d0/docs/dhf/requirements/README.md">Read the pinned requirement definitions</a>.</p>
             
             <h3>Observed cases for this example</h3>
             
               
-                <p><code>TEST-SC-SHEET-ADDITIONAL-EXAMPLE</code> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/7811650f1ed99a6f3104c23939a305b5ca20e6dc/tests/integration/forge/test_public_sheet_continuation.py#L58">Test source</a></p>
-                <code>tests/integration/forge/test_public_sheet_continuation.py::test_documented_additional_sheet_continuation[sheet_hem]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/787de2843ed28579b412244b7333bc45f90906ab/step0123/native-workers/worker-3/tests/backend.xml">Report</a>
+                <p><code>TEST-SC-SHEET-ADDITIONAL-EXAMPLE</code> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/be7e40e2573c721c8b01c52f374de479cc5ca1d0/tests/integration/forge/test_public_sheet_continuation.py#L58">Test source</a></p>
+                <code>tests/integration/forge/test_public_sheet_continuation.py::test_documented_additional_sheet_continuation[sheet_hem]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6203620a83af8bad69175fd51a3808dbd422528a/step0124/native-workers/worker-4/tests/backend.xml">Report</a>
 
- · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/787de2843ed28579b412244b7333bc45f90906ab/step0123/examples/sheet_hem/session.json">Wire trace</a>
+ · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6203620a83af8bad69175fd51a3808dbd422528a/step0124/examples/sheet_hem/session.json">Wire trace</a>
 
 
               
@@ -11698,7 +11698,7 @@ the native sheet rule default.
           <h3>Acceptance criterion</h3>
           <p>Change a parameter and verify dependent geometry.</p>
         
-        <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/7811650f1ed99a6f3104c23939a305b5ca20e6dc/docs/dhf/requirements/README.md">Pinned requirements source</a></p>
+        <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/be7e40e2573c721c8b01c52f374de479cc5ca1d0/docs/dhf/requirements/README.md">Pinned requirements source</a></p>
       </details>
     
       
@@ -11710,7 +11710,7 @@ the native sheet rule default.
           <h3>Acceptance criterion</h3>
           <p>Preserve ordered model intent and distinguish feature identity from backend handles.</p>
         
-        <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/7811650f1ed99a6f3104c23939a305b5ca20e6dc/docs/dhf/requirements/README.md">Pinned requirements source</a></p>
+        <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/be7e40e2573c721c8b01c52f374de479cc5ca1d0/docs/dhf/requirements/README.md">Pinned requirements source</a></p>
       </details>
     
   
@@ -11837,7 +11837,7 @@ the native sheet rule default.
     </div>
   </dialog>
     <script defer src="/lib.py.cad.cbpf/dev/js/main.min.6f37622a40baf1aea45e427d480317d57c6dffc9eba99e6fe42c4fb361e8c894.js" integrity="sha256-bzdiKkC68a6kXkJ9SAMX1Xxt/8nrqZ5v5CxPs2HoyJQ="></script>
-<script defer src="/lib.py.cad.cbpf/dev/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/dev/en.search.min.e2247ef884c72bb63ddb99511ca10c4cbb1a729ddde70ccc4ca4435b1fd29b5b.js" integrity="sha256-4iR&#43;&#43;ITHK7Y925lRHKEMTLsacp3d5wzMTKRDWx/Sm1s="></script>
+<script defer src="/lib.py.cad.cbpf/dev/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/dev/en.search.min.2714dac0e45a154ee57d3eb161a826d56bcad43b45eea5c87b869803559e0504.js" integrity="sha256-JxTawORaFU7lfT6xYagm1WvK1DtF7qXIe4aYA1WeBQQ="></script>
     <script defer src="/lib.py.cad.cbpf/dev/en.search-dialog.min.fda123910557b5b3a328696105af51f85abc3cfc6784387c49b11b5b857b256f.js" integrity="sha256-/aEjkQVXtbOjKGlhBa9R&#43;Fq8PPxnhDh8SbEbW4V7JW8="></script>
   </body>
 </html>
