@@ -26,14 +26,6 @@ usage:
       from cbpf import Edges, Polygon2D
       body = Polygon2D([("a", (0, 0)), ("b", (60, 0)), ("c", (60, 40)), ("d", (0, 40))]).extrude(15)
       model = body.chamfer(1, edges=Edges.from_profile("a", sides="both"))
-  - description: Select one original extent along the sketch normal with top or bottom; the default both is unchanged for solids. Sheet flanges and hems require one explicit skin per named straight base segment.
-    code: |
-      from cbpf import Edges, Polygon2D, Sketch
-      with Sketch("Blank") as blank:
-          Polygon2D([("front", (0, 0)), ("right", (80, 0)),
-                     ("back", (80, 40)), ("left", (0, 40))])
-      sheet = blank.sheet_metal(thickness=2, bend_radius=2)
-      model = sheet.flange(edges=Edges.from_profile("right", sides="top"), height=20)
   - description: Named selections follow qualified surviving material edges, not arbitrary 3D topology. Unknown or removed names and ambiguous native lineage fail explicitly.
     code: |
       from cbpf import Cylinder, Edges, Polygon2D

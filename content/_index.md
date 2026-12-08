@@ -2,6 +2,10 @@
 title: "Stable"
 ---
 
+**History is published independently.**
+
+Modeling documentation for the published qualification of this lane.
+
 ## Documentation
 
 {{< forge-routes >}}
@@ -24,27 +28,21 @@ title: "Stable"
 
 {{< /forge-routes >}}
 
-{{< forge-home-info >}}
+Latest published qualification: **[step0124](history/step0124/)**
+
+[Development history](history/)
+
+Qualified source: `81cc3219be05d4f95b80fdba7dd95b36f6d6d042`
 
 Lane: **Stable**
 
-Source revision: `81cc3219be05d4f95b80fdba7dd95b36f6d6d042`
+Source revision: `eca2da5086faebd3f673f7f9fa9105c2e9893b32`
 
-Evidence revision: `44c2cb3a5c43815f872f2564756c6bb7632b8054`
+Evidence revision: `893709a3d80ac9c66c8026b145bc4b9347e797e6`
 
 Only published qualification evidence is shown here. Failed candidate runs remain in GitHub Actions.
 
 Latest source step: **step0124**
-
-Latest published qualification: **[step0124](history/step0124/)**
-
-Qualified source: `81cc3219be05d4f95b80fdba7dd95b36f6d6d042`
-
-History is published independently.
-
-{{< /forge-home-info >}}
-
-[Development history](history/)
 
 
 ## Project documentation
