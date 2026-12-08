@@ -95,7 +95,7 @@ class SiteGenerator:
         build = build or self._source.revision("refs/remotes/origin/build/test")
         evidence = set(self._source.files(build)) if build else set()
         lines = [
-            "# Shared PR preview",
+            "{{< forge-home-info >}}",
             "",
             "Claim this single slot using the pr-output label on an open PR.",
             "",
@@ -138,6 +138,8 @@ class SiteGenerator:
                         "",
                         "Candidate evidence only; not a qualified main/dev release.",
                         "",
+                        "{{< /forge-home-info >}}",
+                        "",
                         "| Step | Qualification | Passed | Failed/errors | Skipped |",
                         "| --- | --- | ---: | ---: | ---: |",
                     ]
@@ -161,9 +163,17 @@ class SiteGenerator:
                     )
                     lines.append(f"| [{step}](steps/{step}/) | {result} |")
             else:
-                lines.append("No current candidate evidence is published.")
+                lines.extend(
+                    [
+                        "No current candidate evidence is published.",
+                        "",
+                        "{{< /forge-home-info >}}",
+                    ]
+                )
         else:
-            lines.append("No PR output has been published.")
+            lines.extend(
+                ["No PR output has been published.", "", "{{< /forge-home-info >}}"]
+            )
         _page(folder / "_index.md", "PR preview", "\n".join(lines))
         _page(
             folder / "steps/_index.md", "PR steps", "Candidate qualification evidence."
@@ -195,9 +205,8 @@ class SiteGenerator:
             step_ids.add(active)
             step_ids.update(self._archive_index(head, source_files))
         steps = sorted(step_ids)
-        lines = [
-            "Modeling documentation for the published qualification of this lane.",
-            "",
+        lines: list[str] = []
+        information = [
             f"Lane: **{'Stable' if lane == 'main' else 'Development'}**",
             "",
             f"Source revision: `{head or 'Unavailable'}`",
@@ -209,9 +218,11 @@ class SiteGenerator:
             "",
         ]
         if steps:
-            lines.extend([f"Latest source step: **{steps[-1]}**", ""])
+            information.extend([f"Latest source step: **{steps[-1]}**", ""])
         if not build:
-            lines.extend(["**No qualified build is published for this lane yet.**", ""])
+            information.extend(
+                ["**No qualified build is published for this lane yet.**", ""]
+            )
         latest = None
         if build:
             for step in reversed(steps):
@@ -229,14 +240,15 @@ class SiteGenerator:
                     latest = step
                     break
         if latest and build:
-            lines[2:2] = [
-                f"Latest published qualification: **[{latest}](history/{latest}/)**",
-                "",
-                "[Development history](history/)",
-                "",
-                f"Qualified source: `{_cell(manifest.get('source_sha', 'Unavailable'))}`",
-                "",
-            ]
+            information.extend(
+                [
+                    f"Latest published qualification: **[{latest}](history/{latest}/)**",
+                    "",
+                    f"Qualified source: `{_cell(manifest.get('source_sha', 'Unavailable'))}`",
+                    "",
+                ]
+            )
+            lines.extend(["[Development history](history/)", ""])
             data = self._modeling_data(
                 build, latest, evidence, head=head, catalog=data_root is not None
             )
@@ -253,7 +265,7 @@ class SiteGenerator:
                 revision = data.get("source_sha", "")
                 guide_source = self._source.revision(revision) if revision else None
                 has_guide = self._authoring_page(folder, latest, guide_source)
-                lines[2:2] = _reader_routes(
+                lines[0:0] = _reader_routes(
                     walkthroughs=walkthroughs,
                     authoring=has_guide,
                     specifications=bool(data.get("specifications")),
@@ -311,18 +323,29 @@ class SiteGenerator:
                             build, "agent/evidence/index.json"
                         )
             write_developer_data(data_root, lane, developer, head=head, build=build)
-            lines[2:2] = [
+            lines[0:0] = [
                 "[Developer workflow](developer/) — change, review and debug the library.",
                 "",
             ]
         if latest is None:
+            if build:
+                information.extend(
+                    ["**No passed qualification is available for this lane.**", ""]
+                )
             lines.extend(["[Development history](history/)", ""])
         if include_history:
             self._history_lane(
                 lane, history, steps, head, build, source_files, evidence
             )
         else:
-            lines[0:0] = ["**History is published independently.**", ""]
+            information.extend(["History is published independently.", ""])
+        lines[0:0] = [
+            "{{< forge-home-info >}}",
+            "",
+            *information,
+            "{{< /forge-home-info >}}",
+            "",
+        ]
         lines.extend(["", "## Project documentation", ""])
         if head:
             for name in ("requirements", "architecture", "design-impact", "plan"):
