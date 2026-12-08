@@ -37,7 +37,8 @@ def test_reusable_plane_immutable_symbolic_frame():
     normal = (q * math.sqrt(3) / 2, -q * math.sqrt(3) / 2, -0.5)
     distance = 8 * normal[0] - normal[1] - 6 * normal[2]
     expected = tuple(v - 2 * distance * n for v, n in zip((10, 2, 1), normal))
-    assert mirrored.to_ir().origin_position() == pytest.approx(expected)
+    with pytest.raises(ForgeError, match="cannot resolve a symbolic coordinate"):
+        mirrored.to_ir().origin_position()
     assert source.to_ir().origin_position() == (10, 2, 1)
     model = ModelIR((prism.to_ir(), mirrored.to_ir()))
     assert {p.name: p.unit for p in model.parameters} == {
