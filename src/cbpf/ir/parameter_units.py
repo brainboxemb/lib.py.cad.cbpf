@@ -121,6 +121,10 @@ def operand_units(value: BinaryIR, unit: str) -> tuple[str, str]:
 
 def function_units(value: FunctionIR, unit: str) -> tuple[str, ...]:
     """Resolve the supported function dimensional contracts."""
+    if value.name in ("sin", "cos"):
+        if unit != "":
+            raise ForgeError("SCALAR_FUNCTION_UNIT", "Expected unitless trig result.", "model_definition")
+        return ("deg",)
     if value.name in ("sqrt", "atan"):
         expected = "deg" if value.name == "atan" else ""
         if unit != expected:
@@ -194,7 +198,7 @@ def _unit_hint(value: ScalarIR) -> str | None:
     if isinstance(value, FunctionIR):
         if value.name == "atan":
             return "deg"
-        if value.name in ("sqrt", "round", "floor"):
+        if value.name in ("sqrt", "round", "floor", "sin", "cos"):
             return ""
         return next(
             (hint for arg in value.arguments if (hint := _unit_hint(arg)) is not None),

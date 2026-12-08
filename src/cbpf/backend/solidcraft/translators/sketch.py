@@ -36,6 +36,7 @@ from cbpf.backend.solidcraft.translators.primitives2d.text import (
     require_text_sketch,
 )
 from cbpf.backend.solidcraft.translators.sketch_pattern import translate_pattern
+from cbpf.ir.construction_plane import ConstructionPlaneIR
 from cbpf.ir.primitives2d.open_chain import OpenChainIR, TangentArcSegmentIR
 from cbpf.ir.scalar import scalar_value
 from cbpf.ir.shape import Face, Reference
@@ -115,6 +116,8 @@ class SketchTranslator:
                 },
                 frame="component",
             )
+        elif isinstance(sketch.plane, ConstructionPlaneIR):
+            create = SketchCreateCommand(sketch.name, sketch.plane)
         elif isinstance(sketch.plane, Plane) and (
             sketch.plane is Plane.XZ
             or sketch.offset != 0

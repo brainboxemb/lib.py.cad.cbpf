@@ -746,6 +746,7 @@ def test_layer_dependencies() -> None:
             "cbpf.backend.solidcraft.commands.command",
         },
         "backend/solidcraft/commands/mirror.py": {
+            "cbpf.ir.construction_plane",
             "dataclasses",
             "cbpf.backend.solidcraft.commands.command",
             "cbpf.shared.geometry",
@@ -756,6 +757,7 @@ def test_layer_dependencies() -> None:
             "cbpf.backend.solidcraft.commands.command",
         },
         "frontend/sketch.py": {
+            "cbpf.frontend.construction_plane",
             "cbpf.frontend.axis_line",
             "cbpf.ir.revolve",
             "cbpf.shared.geometry.vector",
@@ -922,6 +924,8 @@ def test_layer_dependencies() -> None:
             "cbpf.shared.geometry",
         },
         "frontend/primitives3d/shape.py": {
+            "cbpf.frontend.construction_plane",
+            "cbpf.shared.geometry.plane",
             "cbpf.frontend.parameter_edits",
             "cbpf.ir.parameter_edits",
             "cbpf.ir.sheet_metal",
@@ -1069,7 +1073,11 @@ def test_layer_dependencies() -> None:
             "cbpf.ir.sketch",
             "cbpf.backend.solidcraft.translators.primitives2d.text",
         },
-        "shared/geometry/plane.py": {"enum", "cbpf.shared.geometry.frame"},
+        "shared/geometry/plane.py": {
+            "__future__",
+            "dataclasses",
+            "enum", "cbpf.shared.geometry.frame",
+        },
         "shared/geometry/frame.py": {"__future__", "math", "dataclasses"},
         "shared/geometry/vector.py": {
             "math",
@@ -1292,6 +1300,7 @@ def test_layer_dependencies() -> None:
             "cbpf.shared.diagnostics",
         },
         "ir/sketch.py": {
+            "cbpf.ir.construction_plane",
             "cbpf.ir.scalar",
             "cbpf.shared.geometry.frame",
             "cbpf.shared.geometry.rotation",
@@ -1323,6 +1332,33 @@ def test_layer_dependencies() -> None:
             "typing",
             "cbpf.ir.shape",
             "cbpf.ir.operations.history",
+        },
+        "frontend/construction_plane.py": {
+            "cbpf.frontend.parameters",
+            "cbpf.ir.construction_plane",
+            "cbpf.ir.coordinates",
+            "cbpf.shared.diagnostics",
+            "cbpf.shared.geometry.plane",
+        },
+        "ir/construction_plane.py": {
+            "dataclasses",
+            "cbpf.ir.coordinates",
+            "cbpf.ir.dimensions",
+            "cbpf.ir.scalar",
+            "cbpf.shared.diagnostics",
+            "cbpf.shared.geometry.frame",
+            "cbpf.shared.geometry.plane",
+            "cbpf.shared.geometry.rotation",
+        },
+        "backend/solidcraft/commands/construction_plane.py": {
+            "dataclasses",
+            "cbpf.backend.solidcraft.commands.command",
+        },
+        "backend/solidcraft/translators/construction_plane.py": {
+            "cbpf.backend.solidcraft.commands.construction_plane",
+            "cbpf.backend.solidcraft.translators.parameters",
+            "cbpf.ir.construction_plane",
+            "cbpf.shared.geometry.plane",
         },
         "ir/coordinates.py": {
             "math",
@@ -1385,6 +1421,7 @@ def test_layer_dependencies() -> None:
             "cbpf.shared.diagnostics",
         },
         "ir/shape.py": {
+            "cbpf.ir.construction_plane",
             "cbpf.ir.operations.history",
             "cbpf.ir.primitives3d.plastic",
             "cbpf.shared.geometry.faces",
@@ -1543,6 +1580,9 @@ def test_layer_dependencies() -> None:
         },
         "backend/solidcraft/executors/__init__.py": set(),
         "backend/solidcraft/executors/context.py": {
+            "dataclasses",
+            "cbpf.backend.solidcraft.translators.construction_plane",
+            "cbpf.ir.construction_plane",
             "__future__",
             "cbpf.backend",
             "cbpf.backend.solidcraft.commands",
@@ -1555,6 +1595,7 @@ def test_layer_dependencies() -> None:
             "typing",
         },
         "backend/solidcraft/executors/sketch.py": {
+            "cbpf.ir.construction_plane",
             "__future__",
             "cbpf.backend.solidcraft.commands.hole",
             "cbpf.backend.solidcraft.commands.sketch",
@@ -1573,6 +1614,7 @@ def test_layer_dependencies() -> None:
             "math",
         },
         "backend/solidcraft/executors/solid.py": {
+            "cbpf.ir.construction_plane",
             "__future__",
             "cbpf.backend.core.execution",
             "cbpf.backend.solidcraft.commands.align",
@@ -1680,6 +1722,7 @@ def test_layer_dependencies() -> None:
         },
         "backend/solidcraft/commands/command.py": {"abc", "dataclasses", "__future__"},
         "backend/solidcraft/commands/sketch.py": {
+            "cbpf.ir.construction_plane",
             "__future__",
             "dataclasses",
             "typing",
@@ -1875,6 +1918,7 @@ def test_layer_dependencies() -> None:
             "cbpf.backend.solidcraft.translators.sheet_metal",
         },
         "backend/solidcraft/translators/sketch.py": {
+            "cbpf.ir.construction_plane",
             "cbpf.backend.solidcraft.translators.parameters",
             "cbpf.ir.scalar",
             "cbpf.backend.solidcraft.translators.datum",
