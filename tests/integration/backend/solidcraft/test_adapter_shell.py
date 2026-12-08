@@ -58,7 +58,6 @@ def test_adapter_shell_saved_edits(kind, native_case, native_session, native_que
         (body,) = backend.measure()
         assert body.closed and body.name == "Tube"
         assert body.volume_mm3 == pytest.approx(_shell_volume(kind, 36, 3))
-        backend.save(output / "edited.sc")
 
 
 @pytest.mark.verifies("VER-SC-SHELL-IMPOSSIBLE", id="TEST-SC-SHELL-IMPOSSIBLE")

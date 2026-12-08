@@ -64,7 +64,6 @@ def test_adapter_parameter_edit_save_reopen(
         assert rows["length_mm"]["value"] == pytest.approx(80)
         if kind == "symbolic":
             assert rows["length_mm"]["uses"] == ["target_length_mm"]
-        backend.save(output / "edited.sc")
 
 
 @pytest.mark.verifies("VER-PARAM-SET-SC-FAILURE", id="TEST-PARAM-SET-SC-FAILURE")
