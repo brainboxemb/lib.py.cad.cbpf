@@ -10,7 +10,7 @@
 <link fetchpriority="low" href="/lib.py.cad.cbpf/site.webmanifest" rel="manifest" />
 <title>Configured child definition – CBPF</title>
   <meta name="description" content="Workspace index · Open normal example page
-Example Cone Mixed diameter and radius frustum Arbitrary direction Diagonal cylinder Negative direction Cylinder by radius Scaled vector Cylinder X Cylinder Y Cylinder Z Moved sphere Simple box Sphere Sphere by diameter TaperedBox example Torus OvalTube example RectTube example Tube example SlotArcCenter2D cut in plate SlotArcThreePoint2D cut in plate SlotCenterPoint2D cut in plate SlotCenterToCenter2D cut in plate Ellipse2D SlotOverall2D cut in plate Connected profile Connected profile profile_grid_exclude profile_grid_select RegularPolygon2D Individual native corner radii RoundedRectangle2D Plate sketch with radius and diameter circles Raised editable text Independent named copy Asymmetric chamfer Vertical edges extrude_cut extrude_intersection extrude_interval extrude_negative extrude_positive extrude_symmetric extrude_tube extrude_union extrude_xz Countersink on negative extrusion bottom Native planar face selection Face-attached through cut Hole rim Top face edges Vertical edges Copy, rotate and place a hole composition hole_counterbore hole_countersink hole_simple hole_threaded Circular frustum Named polygon Material and independent appearance Entire rectangle without a hole Only the circular disk Plate with a hole Turned cylinder Open tray composite intersect containing intersect curved intersect cut Cut 2D Face hole intersect Intersect 2D Stack two boxes moved cut nested cut Overlapping boxes round boss round through hole Chain three boxes unchanged cut Union 2D Direct consumer Plate Independent rounded contours Mirror an asymmetric body circular pattern Legacy named cut pattern linear pattern Closed contour pattern rectangular pattern Create an associative circular sketch pattern. Linear holes Mirror sketch curves with native symmetry constraints. Create an associative rectangular sketch pattern. Dimensioned constant in native pattern count and spacing Post-construction length Post-construction length Editable centered box Native mathematical dependencies Editable path width and corner radius Function-based editable plate Editable polygon width and corner radius Static assembly context Static assembly decorator Component context Component decorator Editable class-based plate Component material and appearance Three linked cubes with automatic and manual views Native Hinge Linked native Hinge Linked component copy Ordered occurrence placement Absolute box Absolute placement of a right-nested union Absolute sphere with explicit anchor align top Box with corner origin Horizontal cylinder resting on Z zero Explicit oblique sketch frame Move a box Move, cut, then move again Move a composite Boolean tool Move the result of a nested union Editable plate with movable hole Parametric bottom anchor (consumer regression) Rotate the same body using axis and angle Rotate an asymmetric body Plate sketch Nested assembly placement Attached cutter Side attachment Top attachment of an oriented cylinder Nested named components on center on side on top Size table Configured child definition Optional native cut Editable sheet blank Contour flange Edge flange Native fold Hem Path flange Perforate Technical plate drawing Open Primary record Model and source Model Native preview unavailable for this source revision.
+Example Cone Mixed diameter and radius frustum Arbitrary direction Diagonal cylinder Negative direction Cylinder by radius Scaled vector Cylinder X Cylinder Y Cylinder Z Moved sphere Simple box Sphere Sphere by diameter TaperedBox example Torus OvalTube example RectTube example Tube example SlotArcCenter2D cut in plate SlotArcThreePoint2D cut in plate SlotCenterPoint2D cut in plate SlotCenterToCenter2D cut in plate Ellipse2D SlotOverall2D cut in plate Connected profile Connected profile profile_grid_exclude profile_grid_select RegularPolygon2D Individual native corner radii RoundedRectangle2D Plate sketch with radius and diameter circles Raised editable text Independent named copy Asymmetric chamfer Vertical edges extrude_cut extrude_intersection extrude_interval extrude_negative extrude_positive extrude_symmetric extrude_tube extrude_union extrude_xz Countersink on negative extrusion bottom Native planar face selection Face-attached through cut Hole rim Top face edges Vertical edges Copy, rotate and place a hole composition hole_counterbore hole_countersink hole_simple hole_threaded Circular frustum Named polygon Material and independent appearance Entire rectangle without a hole Only the circular disk Plate with a hole Turned cylinder Open tray composite intersect containing intersect curved intersect cut Cut 2D Face hole intersect Intersect 2D Stack two boxes moved cut nested cut Overlapping boxes round boss round through hole Chain three boxes unchanged cut Union 2D Direct consumer Plate Independent rounded contours Mirror an asymmetric body circular pattern Legacy named cut pattern linear pattern Closed contour pattern rectangular pattern Create an associative circular sketch pattern. Linear holes Mirror sketch curves with native symmetry constraints. Create an associative rectangular sketch pattern. Dimensioned constant in native pattern count and spacing Post-construction length Post-construction length Editable centered box Native mathematical dependencies Editable path width and corner radius Function-based editable plate Editable polygon width and corner radius Static assembly context Static assembly decorator Component context Component decorator Editable class-based plate Component material and appearance Native Hinge Linked native Hinge Linked component copy Ordered occurrence placement Absolute box Absolute placement of a right-nested union Absolute sphere with explicit anchor align top Box with corner origin Horizontal cylinder resting on Z zero Explicit oblique sketch frame Move a box Move, cut, then move again Move a composite Boolean tool Move the result of a nested union Editable plate with movable hole Parametric bottom anchor (consumer regression) Rotate the same body using axis and angle Rotate an asymmetric body Plate sketch Nested assembly placement Attached cutter Side attachment Top attachment of an oriented cylinder Nested named components on center on side on top Size table Configured child definition Optional native cut Editable sheet blank Contour flange Edge flange Native fold Hem Path flange Perforate Technical plate drawing Open Primary record Model and source Model Native preview unavailable for this source revision.
 Design information Separate authored model explanation is not available. See the linked API documentation and expected model setup.
 Model source examples/configured_component/model.py
 from cbpf import Box, Component, Cylinder, Parameter, feature size_mm = Parameter(&#34;size_mm&#34;, 80) with Component(&#34;Assembly&#34;) as model: with Component(&#34;Coupler&#34;, occurrence_name=&#34;Left&#34;) as left: body = Box(size_mm, 20, 4) cutter = Cylinder(d=5, h=20) with feature(&#34;panel_pin&#34;): body = body - cutter right = left.copy(name=&#34;Right&#34;) right.at(x=120) pin = model.child(&#34;Right&#34;).feature(&#34;panel_pin&#34;) assert pin is not None assert left.feature(&#34;panel_pin&#34;) is not None assert right.feature(&#34;panel_pin&#34;) is not None model.configure( active=&#34;Medium&#34;, columns=(size_mm, pin), rows={&#34;Small&#34;: (60, True), &#34;Medium&#34;: (80, True), &#34;Large&#34;: (100, False)}, ) Model parameters Declared parameters from the expected model IR; not measured backend values.
@@ -18,8 +18,8 @@ Name Declared expression Unit size_mm 80 mm Configurations Active configuration:
 Configuration parameter:size_mm feature:0/0:panel_pin Large 100 false Medium 80 true Small 60 true Expected model setup (IR) { &#34;configuration&#34;: { &#34;active&#34;: &#34;Medium&#34;, &#34;columns&#34;: [ &#34;parameter:size_mm&#34;, &#34;feature:0/0:panel_pin&#34; ], &#34;drives&#34;: [], &#34;rows&#34;: { &#34;Large&#34;: [ 100, false ], &#34;Medium&#34;: [ 80, true ], &#34;Small&#34;: [ 60, true ] } }, &#34;objects&#34;: [ { &#34;name&#34;: &#34;Assembly&#34;, &#34;objects&#34;: [ { &#34;name&#34;: &#34;Coupler&#34;, &#34;objects&#34;: [ { &#34;feature&#34;: &#34;panel_pin&#34;, &#34;geometry&#34;: { &#34;left&#34;: { &#34;geometry&#34;: { &#34;height&#34;: 4, &#34;length&#34;: { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 80 }, &#34;name&#34;: &#34;size_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; }, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: 20 }, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;operation&#34;: &#34;cut&#34;, &#34;right&#34;: { &#34;geometry&#34;: { &#34;axis&#34;: &#34;Z&#34;, &#34;diameter&#34;: 5, &#34;height&#34;: 20, &#34;type&#34;: &#34;cylinder&#34; }, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;type&#34;: &#34;boolean&#34; }, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;occurrence_name&#34;: &#34;Left&#34;, &#34;type&#34;: &#34;component&#34; }, { &#34;name&#34;: &#34;Right&#34;, &#34;source&#34;: 0, &#34;type&#34;: &#34;occurrence&#34; }, { &#34;operation&#34;: &#34;at&#34;, &#34;target&#34;: 1, &#34;type&#34;: &#34;placement&#34;, &#34;xyz&#34;: [ 120, 0, 0 ] } ], &#34;type&#34;: &#34;component&#34; } ], &#34;parameters&#34;: [ { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 80 }, &#34;name&#34;: &#34;size_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 Body Closed Volume (mm³) Bounds (mm) Box true 6400 Min: [-40,-10,-2]
 Max: [40,10,2] Box (Assembly:1/Coupler:2) true 6400 Min: [80,-10,-2]
-Max: [160,10,2] Complete published geometry report { &#34;definition_body_count&#34;: 1, &#34;execution_id&#34;: &#34;a5521e87-0ff9-45ec-bb01-102bd0769347&#34;, &#34;measured_body_count&#34;: 2, &#34;observed&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 40, 10, 2 ], &#34;minimum&#34;: [ -40, -10, -2 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 6400 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ 160, 10, 2 ], &#34;minimum&#34;: [ 80, -10, -2 ], &#34;name&#34;: &#34;Box (Assembly:1/Coupler:2)&#34;, &#34;volume_mm3&#34;: 6400 } ], &#34;occurrence_count&#34;: 2, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Reopened and restored model Saved-edit trace Qualification context step0124 · passed (stale)
-Source revision: 81cc3219be05d4f95b80fdba7dd95b36f6d6d042
+Max: [160,10,2] Complete published geometry report { &#34;definition_body_count&#34;: 1, &#34;execution_id&#34;: &#34;525dbc0f-c6b7-499c-8e18-006f411c916c&#34;, &#34;measured_body_count&#34;: 2, &#34;observed&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 40, 10, 2 ], &#34;minimum&#34;: [ -40, -10, -2 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 6400 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ 160, 10, 2 ], &#34;minimum&#34;: [ 80, -10, -2 ], &#34;name&#34;: &#34;Box (Assembly:1/Coupler:2)&#34;, &#34;volume_mm3&#34;: 6400 } ], &#34;occurrence_count&#34;: 2, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Reopened and restored model Saved-edit trace Qualification context step0121 · passed
+Source revision: eca2da5086faebd3f673f7f9fa9105c2e9893b32
 Related record Overview API Reference configure Attach native configurations to the completed final component.
 component.configure(*, active, columns, rows, drives=None)
 Configure editable parameters and named history features on a completed final component. Linked occurrences share definition history.
@@ -171,8 +171,6 @@ Pinned requirements source" /><link rel="canonical" href="https://brainboxemb.gi
           
             
               Cylinder Z
-            
-          
             
           
             
@@ -594,8 +592,6 @@ Pinned requirements source" /><link rel="canonical" href="https://brainboxemb.gi
             
           
             
-          
-            
               SlotOverall2D cut in plate
             
           
@@ -777,8 +773,6 @@ Pinned requirements source" /><link rel="canonical" href="https://brainboxemb.gi
           
             
               Vertical edges
-            
-          
             
           
             
@@ -1238,8 +1232,6 @@ Pinned requirements source" /><link rel="canonical" href="https://brainboxemb.gi
             
           
             
-          
-            
               Face hole
             
           
@@ -1497,8 +1489,6 @@ Pinned requirements source" /><link rel="canonical" href="https://brainboxemb.gi
           
             
               Independent rounded contours
-            
-          
             
           
             
@@ -1906,8 +1896,6 @@ Pinned requirements source" /><link rel="canonical" href="https://brainboxemb.gi
             
           
             
-          
-            
               Post-construction length
             
           
@@ -2171,10 +2159,6 @@ Pinned requirements source" /><link rel="canonical" href="https://brainboxemb.gi
           
             
           
-            
-          
-            
-              Three linked cubes with automatic and manual views
             
           
             
@@ -2560,8 +2544,6 @@ Pinned requirements source" /><link rel="canonical" href="https://brainboxemb.gi
             
           
             
-          
-            
               Move a box
             
           
@@ -2759,8 +2741,6 @@ Pinned requirements source" /><link rel="canonical" href="https://brainboxemb.gi
           
             
               Top attachment of an oriented cylinder
-            
-          
             
           
             
@@ -3222,8 +3202,6 @@ Pinned requirements source" /><link rel="canonical" href="https://brainboxemb.gi
             
           
             
-          
-            
               Optional native cut
             
           
@@ -3346,8 +3324,6 @@ Pinned requirements source" /><link rel="canonical" href="https://brainboxemb.gi
         
       
         
-          
-            
           
             
           
@@ -3938,8 +3914,6 @@ Pinned requirements source" /><link rel="canonical" href="https://brainboxemb.gi
             
           
             
-          
-            
               Technical plate drawing
             
           
@@ -4037,8 +4011,6 @@ Pinned requirements source" /><link rel="canonical" href="https://brainboxemb.gi
   
     
   
-    
-  
   
     
     
@@ -4234,12 +4206,6 @@ Pinned requirements source" /><link rel="canonical" href="https://brainboxemb.gi
         
           
         
-      
-    
-      
-    
-      
-    
       
     
       
@@ -4604,7 +4570,7 @@ model.configure(
     Complete published geometry report
       {
   &#34;definition_body_count&#34;: 1,
-  &#34;execution_id&#34;: &#34;a5521e87-0ff9-45ec-bb01-102bd0769347&#34;,
+  &#34;execution_id&#34;: &#34;525dbc0f-c6b7-499c-8e18-006f411c916c&#34;,
   &#34;measured_body_count&#34;: 2,
   &#34;observed&#34;: [
     {
@@ -4648,8 +4614,8 @@ model.configure(
     Execution evidenceGeometry verificationIRNative modelNative session traceReopened and restored modelSaved-edit trace
   
   Qualification context
-  step0124 · passed (stale)
-  Source revision: 81cc3219be05d4f95b80fdba7dd95b36f6d6d042
+  step0121 · passed
+  Source revision: eca2da5086faebd3f673f7f9fa9105c2e9893b32
   
 
 
@@ -4892,8 +4858,6 @@ model.configure(
             
               
             
-              
-            
             
             
               
@@ -4938,10 +4902,6 @@ model.configure(
                 
               
                 
-              
-                
-              
-            
               
                 
               
@@ -5381,8 +5341,6 @@ model.configure(
     
       
     
-      
-    
     
       
         
@@ -5434,10 +5392,6 @@ model.configure(
         
       
         
-      
-        
-      
-    
       
         
       
@@ -5764,7 +5718,7 @@ model.configure(
 
 	<meta itemprop="name" content="Configured child definition">
 	<meta itemprop="description" content="Workspace index · Open normal example page
-Example Cone Mixed diameter and radius frustum Arbitrary direction Diagonal cylinder Negative direction Cylinder by radius Scaled vector Cylinder X Cylinder Y Cylinder Z Moved sphere Simple box Sphere Sphere by diameter TaperedBox example Torus OvalTube example RectTube example Tube example SlotArcCenter2D cut in plate SlotArcThreePoint2D cut in plate SlotCenterPoint2D cut in plate SlotCenterToCenter2D cut in plate Ellipse2D SlotOverall2D cut in plate Connected profile Connected profile profile_grid_exclude profile_grid_select RegularPolygon2D Individual native corner radii RoundedRectangle2D Plate sketch with radius and diameter circles Raised editable text Independent named copy Asymmetric chamfer Vertical edges extrude_cut extrude_intersection extrude_interval extrude_negative extrude_positive extrude_symmetric extrude_tube extrude_union extrude_xz Countersink on negative extrusion bottom Native planar face selection Face-attached through cut Hole rim Top face edges Vertical edges Copy, rotate and place a hole composition hole_counterbore hole_countersink hole_simple hole_threaded Circular frustum Named polygon Material and independent appearance Entire rectangle without a hole Only the circular disk Plate with a hole Turned cylinder Open tray composite intersect containing intersect curved intersect cut Cut 2D Face hole intersect Intersect 2D Stack two boxes moved cut nested cut Overlapping boxes round boss round through hole Chain three boxes unchanged cut Union 2D Direct consumer Plate Independent rounded contours Mirror an asymmetric body circular pattern Legacy named cut pattern linear pattern Closed contour pattern rectangular pattern Create an associative circular sketch pattern. Linear holes Mirror sketch curves with native symmetry constraints. Create an associative rectangular sketch pattern. Dimensioned constant in native pattern count and spacing Post-construction length Post-construction length Editable centered box Native mathematical dependencies Editable path width and corner radius Function-based editable plate Editable polygon width and corner radius Static assembly context Static assembly decorator Component context Component decorator Editable class-based plate Component material and appearance Three linked cubes with automatic and manual views Native Hinge Linked native Hinge Linked component copy Ordered occurrence placement Absolute box Absolute placement of a right-nested union Absolute sphere with explicit anchor align top Box with corner origin Horizontal cylinder resting on Z zero Explicit oblique sketch frame Move a box Move, cut, then move again Move a composite Boolean tool Move the result of a nested union Editable plate with movable hole Parametric bottom anchor (consumer regression) Rotate the same body using axis and angle Rotate an asymmetric body Plate sketch Nested assembly placement Attached cutter Side attachment Top attachment of an oriented cylinder Nested named components on center on side on top Size table Configured child definition Optional native cut Editable sheet blank Contour flange Edge flange Native fold Hem Path flange Perforate Technical plate drawing Open Primary record Model and source Model Native preview unavailable for this source revision.
+Example Cone Mixed diameter and radius frustum Arbitrary direction Diagonal cylinder Negative direction Cylinder by radius Scaled vector Cylinder X Cylinder Y Cylinder Z Moved sphere Simple box Sphere Sphere by diameter TaperedBox example Torus OvalTube example RectTube example Tube example SlotArcCenter2D cut in plate SlotArcThreePoint2D cut in plate SlotCenterPoint2D cut in plate SlotCenterToCenter2D cut in plate Ellipse2D SlotOverall2D cut in plate Connected profile Connected profile profile_grid_exclude profile_grid_select RegularPolygon2D Individual native corner radii RoundedRectangle2D Plate sketch with radius and diameter circles Raised editable text Independent named copy Asymmetric chamfer Vertical edges extrude_cut extrude_intersection extrude_interval extrude_negative extrude_positive extrude_symmetric extrude_tube extrude_union extrude_xz Countersink on negative extrusion bottom Native planar face selection Face-attached through cut Hole rim Top face edges Vertical edges Copy, rotate and place a hole composition hole_counterbore hole_countersink hole_simple hole_threaded Circular frustum Named polygon Material and independent appearance Entire rectangle without a hole Only the circular disk Plate with a hole Turned cylinder Open tray composite intersect containing intersect curved intersect cut Cut 2D Face hole intersect Intersect 2D Stack two boxes moved cut nested cut Overlapping boxes round boss round through hole Chain three boxes unchanged cut Union 2D Direct consumer Plate Independent rounded contours Mirror an asymmetric body circular pattern Legacy named cut pattern linear pattern Closed contour pattern rectangular pattern Create an associative circular sketch pattern. Linear holes Mirror sketch curves with native symmetry constraints. Create an associative rectangular sketch pattern. Dimensioned constant in native pattern count and spacing Post-construction length Post-construction length Editable centered box Native mathematical dependencies Editable path width and corner radius Function-based editable plate Editable polygon width and corner radius Static assembly context Static assembly decorator Component context Component decorator Editable class-based plate Component material and appearance Native Hinge Linked native Hinge Linked component copy Ordered occurrence placement Absolute box Absolute placement of a right-nested union Absolute sphere with explicit anchor align top Box with corner origin Horizontal cylinder resting on Z zero Explicit oblique sketch frame Move a box Move, cut, then move again Move a composite Boolean tool Move the result of a nested union Editable plate with movable hole Parametric bottom anchor (consumer regression) Rotate the same body using axis and angle Rotate an asymmetric body Plate sketch Nested assembly placement Attached cutter Side attachment Top attachment of an oriented cylinder Nested named components on center on side on top Size table Configured child definition Optional native cut Editable sheet blank Contour flange Edge flange Native fold Hem Path flange Perforate Technical plate drawing Open Primary record Model and source Model Native preview unavailable for this source revision.
 Design information Separate authored model explanation is not available. See the linked API documentation and expected model setup.
 Model source examples/configured_component/model.py
 from cbpf import Box, Component, Cylinder, Parameter, feature size_mm = Parameter(&#34;size_mm&#34;, 80) with Component(&#34;Assembly&#34;) as model: with Component(&#34;Coupler&#34;, occurrence_name=&#34;Left&#34;) as left: body = Box(size_mm, 20, 4) cutter = Cylinder(d=5, h=20) with feature(&#34;panel_pin&#34;): body = body - cutter right = left.copy(name=&#34;Right&#34;) right.at(x=120) pin = model.child(&#34;Right&#34;).feature(&#34;panel_pin&#34;) assert pin is not None assert left.feature(&#34;panel_pin&#34;) is not None assert right.feature(&#34;panel_pin&#34;) is not None model.configure( active=&#34;Medium&#34;, columns=(size_mm, pin), rows={&#34;Small&#34;: (60, True), &#34;Medium&#34;: (80, True), &#34;Large&#34;: (100, False)}, ) Model parameters Declared parameters from the expected model IR; not measured backend values.
@@ -5772,8 +5726,8 @@ Name Declared expression Unit size_mm 80 mm Configurations Active configuration:
 Configuration parameter:size_mm feature:0/0:panel_pin Large 100 false Medium 80 true Small 60 true Expected model setup (IR) { &#34;configuration&#34;: { &#34;active&#34;: &#34;Medium&#34;, &#34;columns&#34;: [ &#34;parameter:size_mm&#34;, &#34;feature:0/0:panel_pin&#34; ], &#34;drives&#34;: [], &#34;rows&#34;: { &#34;Large&#34;: [ 100, false ], &#34;Medium&#34;: [ 80, true ], &#34;Small&#34;: [ 60, true ] } }, &#34;objects&#34;: [ { &#34;name&#34;: &#34;Assembly&#34;, &#34;objects&#34;: [ { &#34;name&#34;: &#34;Coupler&#34;, &#34;objects&#34;: [ { &#34;feature&#34;: &#34;panel_pin&#34;, &#34;geometry&#34;: { &#34;left&#34;: { &#34;geometry&#34;: { &#34;height&#34;: 4, &#34;length&#34;: { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 80 }, &#34;name&#34;: &#34;size_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; }, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: 20 }, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;operation&#34;: &#34;cut&#34;, &#34;right&#34;: { &#34;geometry&#34;: { &#34;axis&#34;: &#34;Z&#34;, &#34;diameter&#34;: 5, &#34;height&#34;: 20, &#34;type&#34;: &#34;cylinder&#34; }, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;type&#34;: &#34;boolean&#34; }, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;occurrence_name&#34;: &#34;Left&#34;, &#34;type&#34;: &#34;component&#34; }, { &#34;name&#34;: &#34;Right&#34;, &#34;source&#34;: 0, &#34;type&#34;: &#34;occurrence&#34; }, { &#34;operation&#34;: &#34;at&#34;, &#34;target&#34;: 1, &#34;type&#34;: &#34;placement&#34;, &#34;xyz&#34;: [ 120, 0, 0 ] } ], &#34;type&#34;: &#34;component&#34; } ], &#34;parameters&#34;: [ { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 80 }, &#34;name&#34;: &#34;size_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 Body Closed Volume (mm³) Bounds (mm) Box true 6400 Min: [-40,-10,-2]
 Max: [40,10,2] Box (Assembly:1/Coupler:2) true 6400 Min: [80,-10,-2]
-Max: [160,10,2] Complete published geometry report { &#34;definition_body_count&#34;: 1, &#34;execution_id&#34;: &#34;a5521e87-0ff9-45ec-bb01-102bd0769347&#34;, &#34;measured_body_count&#34;: 2, &#34;observed&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 40, 10, 2 ], &#34;minimum&#34;: [ -40, -10, -2 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 6400 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ 160, 10, 2 ], &#34;minimum&#34;: [ 80, -10, -2 ], &#34;name&#34;: &#34;Box (Assembly:1/Coupler:2)&#34;, &#34;volume_mm3&#34;: 6400 } ], &#34;occurrence_count&#34;: 2, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Reopened and restored model Saved-edit trace Qualification context step0124 · passed (stale)
-Source revision: 81cc3219be05d4f95b80fdba7dd95b36f6d6d042
+Max: [160,10,2] Complete published geometry report { &#34;definition_body_count&#34;: 1, &#34;execution_id&#34;: &#34;525dbc0f-c6b7-499c-8e18-006f411c916c&#34;, &#34;measured_body_count&#34;: 2, &#34;observed&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 40, 10, 2 ], &#34;minimum&#34;: [ -40, -10, -2 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 6400 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ 160, 10, 2 ], &#34;minimum&#34;: [ 80, -10, -2 ], &#34;name&#34;: &#34;Box (Assembly:1/Coupler:2)&#34;, &#34;volume_mm3&#34;: 6400 } ], &#34;occurrence_count&#34;: 2, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Reopened and restored model Saved-edit trace Qualification context step0121 · passed
+Source revision: eca2da5086faebd3f673f7f9fa9105c2e9893b32
 Related record Overview API Reference configure Attach native configurations to the completed final component.
 component.configure(*, active, columns, rows, drives=None)
 Configure editable parameters and named history features on a completed final component. Linked occurrences share definition history.
@@ -5808,11 +5762,11 @@ Pinned requirements source
 REQ-017 — Configurations First proof: Later
 Acceptance criterion Verify selected configuration changes behavior with explicit defaults.
 Pinned requirements source">
-	<meta itemprop="wordCount" content="1470">
+	<meta itemprop="wordCount" content="1461">
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="Configured child definition">
 	<meta name="twitter:description" content="Workspace index · Open normal example page
-Example Cone Mixed diameter and radius frustum Arbitrary direction Diagonal cylinder Negative direction Cylinder by radius Scaled vector Cylinder X Cylinder Y Cylinder Z Moved sphere Simple box Sphere Sphere by diameter TaperedBox example Torus OvalTube example RectTube example Tube example SlotArcCenter2D cut in plate SlotArcThreePoint2D cut in plate SlotCenterPoint2D cut in plate SlotCenterToCenter2D cut in plate Ellipse2D SlotOverall2D cut in plate Connected profile Connected profile profile_grid_exclude profile_grid_select RegularPolygon2D Individual native corner radii RoundedRectangle2D Plate sketch with radius and diameter circles Raised editable text Independent named copy Asymmetric chamfer Vertical edges extrude_cut extrude_intersection extrude_interval extrude_negative extrude_positive extrude_symmetric extrude_tube extrude_union extrude_xz Countersink on negative extrusion bottom Native planar face selection Face-attached through cut Hole rim Top face edges Vertical edges Copy, rotate and place a hole composition hole_counterbore hole_countersink hole_simple hole_threaded Circular frustum Named polygon Material and independent appearance Entire rectangle without a hole Only the circular disk Plate with a hole Turned cylinder Open tray composite intersect containing intersect curved intersect cut Cut 2D Face hole intersect Intersect 2D Stack two boxes moved cut nested cut Overlapping boxes round boss round through hole Chain three boxes unchanged cut Union 2D Direct consumer Plate Independent rounded contours Mirror an asymmetric body circular pattern Legacy named cut pattern linear pattern Closed contour pattern rectangular pattern Create an associative circular sketch pattern. Linear holes Mirror sketch curves with native symmetry constraints. Create an associative rectangular sketch pattern. Dimensioned constant in native pattern count and spacing Post-construction length Post-construction length Editable centered box Native mathematical dependencies Editable path width and corner radius Function-based editable plate Editable polygon width and corner radius Static assembly context Static assembly decorator Component context Component decorator Editable class-based plate Component material and appearance Three linked cubes with automatic and manual views Native Hinge Linked native Hinge Linked component copy Ordered occurrence placement Absolute box Absolute placement of a right-nested union Absolute sphere with explicit anchor align top Box with corner origin Horizontal cylinder resting on Z zero Explicit oblique sketch frame Move a box Move, cut, then move again Move a composite Boolean tool Move the result of a nested union Editable plate with movable hole Parametric bottom anchor (consumer regression) Rotate the same body using axis and angle Rotate an asymmetric body Plate sketch Nested assembly placement Attached cutter Side attachment Top attachment of an oriented cylinder Nested named components on center on side on top Size table Configured child definition Optional native cut Editable sheet blank Contour flange Edge flange Native fold Hem Path flange Perforate Technical plate drawing Open Primary record Model and source Model Native preview unavailable for this source revision.
+Example Cone Mixed diameter and radius frustum Arbitrary direction Diagonal cylinder Negative direction Cylinder by radius Scaled vector Cylinder X Cylinder Y Cylinder Z Moved sphere Simple box Sphere Sphere by diameter TaperedBox example Torus OvalTube example RectTube example Tube example SlotArcCenter2D cut in plate SlotArcThreePoint2D cut in plate SlotCenterPoint2D cut in plate SlotCenterToCenter2D cut in plate Ellipse2D SlotOverall2D cut in plate Connected profile Connected profile profile_grid_exclude profile_grid_select RegularPolygon2D Individual native corner radii RoundedRectangle2D Plate sketch with radius and diameter circles Raised editable text Independent named copy Asymmetric chamfer Vertical edges extrude_cut extrude_intersection extrude_interval extrude_negative extrude_positive extrude_symmetric extrude_tube extrude_union extrude_xz Countersink on negative extrusion bottom Native planar face selection Face-attached through cut Hole rim Top face edges Vertical edges Copy, rotate and place a hole composition hole_counterbore hole_countersink hole_simple hole_threaded Circular frustum Named polygon Material and independent appearance Entire rectangle without a hole Only the circular disk Plate with a hole Turned cylinder Open tray composite intersect containing intersect curved intersect cut Cut 2D Face hole intersect Intersect 2D Stack two boxes moved cut nested cut Overlapping boxes round boss round through hole Chain three boxes unchanged cut Union 2D Direct consumer Plate Independent rounded contours Mirror an asymmetric body circular pattern Legacy named cut pattern linear pattern Closed contour pattern rectangular pattern Create an associative circular sketch pattern. Linear holes Mirror sketch curves with native symmetry constraints. Create an associative rectangular sketch pattern. Dimensioned constant in native pattern count and spacing Post-construction length Post-construction length Editable centered box Native mathematical dependencies Editable path width and corner radius Function-based editable plate Editable polygon width and corner radius Static assembly context Static assembly decorator Component context Component decorator Editable class-based plate Component material and appearance Native Hinge Linked native Hinge Linked component copy Ordered occurrence placement Absolute box Absolute placement of a right-nested union Absolute sphere with explicit anchor align top Box with corner origin Horizontal cylinder resting on Z zero Explicit oblique sketch frame Move a box Move, cut, then move again Move a composite Boolean tool Move the result of a nested union Editable plate with movable hole Parametric bottom anchor (consumer regression) Rotate the same body using axis and angle Rotate an asymmetric body Plate sketch Nested assembly placement Attached cutter Side attachment Top attachment of an oriented cylinder Nested named components on center on side on top Size table Configured child definition Optional native cut Editable sheet blank Contour flange Edge flange Native fold Hem Path flange Perforate Technical plate drawing Open Primary record Model and source Model Native preview unavailable for this source revision.
 Design information Separate authored model explanation is not available. See the linked API documentation and expected model setup.
 Model source examples/configured_component/model.py
 from cbpf import Box, Component, Cylinder, Parameter, feature size_mm = Parameter(&#34;size_mm&#34;, 80) with Component(&#34;Assembly&#34;) as model: with Component(&#34;Coupler&#34;, occurrence_name=&#34;Left&#34;) as left: body = Box(size_mm, 20, 4) cutter = Cylinder(d=5, h=20) with feature(&#34;panel_pin&#34;): body = body - cutter right = left.copy(name=&#34;Right&#34;) right.at(x=120) pin = model.child(&#34;Right&#34;).feature(&#34;panel_pin&#34;) assert pin is not None assert left.feature(&#34;panel_pin&#34;) is not None assert right.feature(&#34;panel_pin&#34;) is not None model.configure( active=&#34;Medium&#34;, columns=(size_mm, pin), rows={&#34;Small&#34;: (60, True), &#34;Medium&#34;: (80, True), &#34;Large&#34;: (100, False)}, ) Model parameters Declared parameters from the expected model IR; not measured backend values.
@@ -5820,8 +5774,8 @@ Name Declared expression Unit size_mm 80 mm Configurations Active configuration:
 Configuration parameter:size_mm feature:0/0:panel_pin Large 100 false Medium 80 true Small 60 true Expected model setup (IR) { &#34;configuration&#34;: { &#34;active&#34;: &#34;Medium&#34;, &#34;columns&#34;: [ &#34;parameter:size_mm&#34;, &#34;feature:0/0:panel_pin&#34; ], &#34;drives&#34;: [], &#34;rows&#34;: { &#34;Large&#34;: [ 100, false ], &#34;Medium&#34;: [ 80, true ], &#34;Small&#34;: [ 60, true ] } }, &#34;objects&#34;: [ { &#34;name&#34;: &#34;Assembly&#34;, &#34;objects&#34;: [ { &#34;name&#34;: &#34;Coupler&#34;, &#34;objects&#34;: [ { &#34;feature&#34;: &#34;panel_pin&#34;, &#34;geometry&#34;: { &#34;left&#34;: { &#34;geometry&#34;: { &#34;height&#34;: 4, &#34;length&#34;: { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 80 }, &#34;name&#34;: &#34;size_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; }, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: 20 }, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;operation&#34;: &#34;cut&#34;, &#34;right&#34;: { &#34;geometry&#34;: { &#34;axis&#34;: &#34;Z&#34;, &#34;diameter&#34;: 5, &#34;height&#34;: 20, &#34;type&#34;: &#34;cylinder&#34; }, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;type&#34;: &#34;boolean&#34; }, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;occurrence_name&#34;: &#34;Left&#34;, &#34;type&#34;: &#34;component&#34; }, { &#34;name&#34;: &#34;Right&#34;, &#34;source&#34;: 0, &#34;type&#34;: &#34;occurrence&#34; }, { &#34;operation&#34;: &#34;at&#34;, &#34;target&#34;: 1, &#34;type&#34;: &#34;placement&#34;, &#34;xyz&#34;: [ 120, 0, 0 ] } ], &#34;type&#34;: &#34;component&#34; } ], &#34;parameters&#34;: [ { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 80 }, &#34;name&#34;: &#34;size_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 Body Closed Volume (mm³) Bounds (mm) Box true 6400 Min: [-40,-10,-2]
 Max: [40,10,2] Box (Assembly:1/Coupler:2) true 6400 Min: [80,-10,-2]
-Max: [160,10,2] Complete published geometry report { &#34;definition_body_count&#34;: 1, &#34;execution_id&#34;: &#34;a5521e87-0ff9-45ec-bb01-102bd0769347&#34;, &#34;measured_body_count&#34;: 2, &#34;observed&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 40, 10, 2 ], &#34;minimum&#34;: [ -40, -10, -2 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 6400 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ 160, 10, 2 ], &#34;minimum&#34;: [ 80, -10, -2 ], &#34;name&#34;: &#34;Box (Assembly:1/Coupler:2)&#34;, &#34;volume_mm3&#34;: 6400 } ], &#34;occurrence_count&#34;: 2, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Reopened and restored model Saved-edit trace Qualification context step0124 · passed (stale)
-Source revision: 81cc3219be05d4f95b80fdba7dd95b36f6d6d042
+Max: [160,10,2] Complete published geometry report { &#34;definition_body_count&#34;: 1, &#34;execution_id&#34;: &#34;525dbc0f-c6b7-499c-8e18-006f411c916c&#34;, &#34;measured_body_count&#34;: 2, &#34;observed&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 40, 10, 2 ], &#34;minimum&#34;: [ -40, -10, -2 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 6400 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ 160, 10, 2 ], &#34;minimum&#34;: [ 80, -10, -2 ], &#34;name&#34;: &#34;Box (Assembly:1/Coupler:2)&#34;, &#34;volume_mm3&#34;: 6400 } ], &#34;occurrence_count&#34;: 2, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Reopened and restored model Saved-edit trace Qualification context step0121 · passed
+Source revision: eca2da5086faebd3f673f7f9fa9105c2e9893b32
 Related record Overview API Reference configure Attach native configurations to the completed final component.
 component.configure(*, active, columns, rows, drives=None)
 Configure editable parameters and named history features on a completed final component. Linked occurrences share definition history.
@@ -6555,8 +6509,6 @@ Pinned requirements source">
             
           
             
-          
-            
               <option value="moved-sphere">Moved sphere</option>
             
           
@@ -6899,8 +6851,6 @@ Pinned requirements source">
             
           
             
-          
-            
               <option value="overall-slot">SlotOverall2D cut in plate</option>
             
           
@@ -7082,8 +7032,6 @@ Pinned requirements source">
           
             
               <option value="chamfer-vertical">Vertical edges</option>
-            
-          
             
           
             
@@ -7543,8 +7491,6 @@ Pinned requirements source">
             
           
             
-          
-            
               <option value="hole-face">Face hole</option>
             
           
@@ -7802,8 +7748,6 @@ Pinned requirements source">
           
             
               <option value="contour-copy-mirror">Independent rounded contours</option>
-            
-          
             
           
             
@@ -8211,8 +8155,6 @@ Pinned requirements source">
             
           
             
-          
-            
               <option value="model-set-component">Post-construction length</option>
             
           
@@ -8476,10 +8418,6 @@ Pinned requirements source">
           
             
           
-            
-          
-            
-              <option value="exploded-views">Three linked cubes with automatic and manual views</option>
             
           
             
@@ -8865,8 +8803,6 @@ Pinned requirements source">
             
           
             
-          
-            
               <option value="move">Move a box</option>
             
           
@@ -9064,8 +9000,6 @@ Pinned requirements source">
           
             
               <option value="attach-top">Top attachment of an oriented cylinder</option>
-            
-          
             
           
             
@@ -9527,8 +9461,6 @@ Pinned requirements source">
             
           
             
-          
-            
               <option value="optional-cut-set">Optional native cut</option>
             
           
@@ -9651,8 +9583,6 @@ Pinned requirements source">
         </optgroup>
       
         <optgroup label="Sheet metal">
-          
-            
           
             
           
@@ -10243,8 +10173,6 @@ Pinned requirements source">
             
           
             
-          
-            
               <option value="technical-drawing">Technical plate drawing</option>
             
           
@@ -10342,8 +10270,6 @@ Pinned requirements source">
   
     
   
-    
-  
   
     
     
@@ -10539,12 +10465,6 @@ Pinned requirements source">
         
           
         
-      
-    
-      
-    
-      
-    
       
     
       
@@ -10698,7 +10618,7 @@ Pinned requirements source">
     
   
   <h2>Model source</h2>
-  <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/81cc3219be05d4f95b80fdba7dd95b36f6d6d042/examples/configured_component/model.py"><code>examples/configured_component/model.py</code></a></p>
+  <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/eca2da5086faebd3f673f7f9fa9105c2e9893b32/examples/configured_component/model.py"><code>examples/configured_component/model.py</code></a></p>
   <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">cbpf</span> <span class="kn">import</span> <span class="n">Box</span><span class="p">,</span> <span class="n">Component</span><span class="p">,</span> <span class="n">Cylinder</span><span class="p">,</span> <span class="n">Parameter</span><span class="p">,</span> <span class="n">feature</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="n">size_mm</span> <span class="o">=</span> <span class="n">Parameter</span><span class="p">(</span><span class="s2">&#34;size_mm&#34;</span><span class="p">,</span> <span class="mi">80</span><span class="p">)</span>
@@ -10909,7 +10829,7 @@ Pinned requirements source">
     <details class="forge-details"><summary>Complete published geometry report</summary>
       <pre>{
   "definition_body_count": 1,
-  "execution_id": "a5521e87-0ff9-45ec-bb01-102bd0769347",
+  "execution_id": "525dbc0f-c6b7-499c-8e18-006f411c916c",
   "measured_body_count": 2,
   "observed": [
     {
@@ -10950,11 +10870,11 @@ Pinned requirements source">
   
   <h2>Published files</h2>
   
-    <ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/893709a3d80ac9c66c8026b145bc4b9347e797e6/step0124/examples/configured_component/execution.json">Execution evidence</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/893709a3d80ac9c66c8026b145bc4b9347e797e6/step0124/examples/configured_component/verification.json">Geometry verification</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/893709a3d80ac9c66c8026b145bc4b9347e797e6/step0124/examples/configured_component/ir.json">IR</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/893709a3d80ac9c66c8026b145bc4b9347e797e6/step0124/examples/configured_component/model.sc">Native model</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/893709a3d80ac9c66c8026b145bc4b9347e797e6/step0124/examples/configured_component/session.json">Native session trace</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/893709a3d80ac9c66c8026b145bc4b9347e797e6/step0124/examples/configured_component/restored.sc">Reopened and restored model</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/893709a3d80ac9c66c8026b145bc4b9347e797e6/step0124/examples/configured_component/reopen-session.json">Saved-edit trace</a></li></ul>
+    <ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a3963726fae7c80777e016863be3df2d57b9b581/step0121/examples/configured_component/execution.json">Execution evidence</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a3963726fae7c80777e016863be3df2d57b9b581/step0121/examples/configured_component/verification.json">Geometry verification</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a3963726fae7c80777e016863be3df2d57b9b581/step0121/examples/configured_component/ir.json">IR</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a3963726fae7c80777e016863be3df2d57b9b581/step0121/examples/configured_component/model.sc">Native model</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a3963726fae7c80777e016863be3df2d57b9b581/step0121/examples/configured_component/session.json">Native session trace</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a3963726fae7c80777e016863be3df2d57b9b581/step0121/examples/configured_component/restored.sc">Reopened and restored model</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a3963726fae7c80777e016863be3df2d57b9b581/step0121/examples/configured_component/reopen-session.json">Saved-edit trace</a></li></ul>
   
   <h2>Qualification context</h2>
-  <p>step0124 · passed (stale)</p>
-  <p>Source revision: <code>81cc3219be05d4f95b80fdba7dd95b36f6d6d042</code></p>
+  <p>step0121 · passed</p>
+  <p>Source revision: <code>eca2da5086faebd3f673f7f9fa9105c2e9893b32</code></p>
   
 </section>
 </div>
@@ -11197,8 +11117,6 @@ Pinned requirements source">
             
               
             
-              
-            
             
             
               
@@ -11243,10 +11161,6 @@ Pinned requirements source">
                 
               
                 
-              
-                
-              
-            
               
                 
               
@@ -11517,15 +11431,15 @@ Pinned requirements source">
             
             <p>Direct verification targets: SPEC-CONFIG-DEFINITION, BKS-SC-CONFIG-SUPPRESSION</p>
             
-              <p>Parent requirements (refines): <a href="#example-req-014" data-forge-record-link>REQ-014</a> <a href="#example-req-017" data-forge-record-link>REQ-017</a> <a href="#example-req-016" data-forge-record-link>REQ-016</a> . These are traceability links, not claims of complete requirement satisfaction. <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/81cc3219be05d4f95b80fdba7dd95b36f6d6d042/docs/dhf/requirements/README.md">Read the pinned requirement definitions</a>.</p>
+              <p>Parent requirements (refines): <a href="#example-req-014" data-forge-record-link>REQ-014</a> <a href="#example-req-017" data-forge-record-link>REQ-017</a> <a href="#example-req-016" data-forge-record-link>REQ-016</a> . These are traceability links, not claims of complete requirement satisfaction. <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/eca2da5086faebd3f673f7f9fa9105c2e9893b32/docs/dhf/requirements/README.md">Read the pinned requirement definitions</a>.</p>
             
             <h3>Observed cases for this example</h3>
             
               
-                <p><code>TEST-CONFIG-PUBLIC-LINKED-DEFINITION</code> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/81cc3219be05d4f95b80fdba7dd95b36f6d6d042/tests/integration/forge/test_configuration_native.py#L273">Test source</a></p>
-                <code>tests/integration/forge/test_configuration_native.py::test_linked_occurrence_configuration_uses_shared_definition</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/893709a3d80ac9c66c8026b145bc4b9347e797e6/step0124/native-workers/worker-3/tests/backend.xml">Report</a>
+                <p><code>TEST-CONFIG-PUBLIC-LINKED-DEFINITION</code> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/eca2da5086faebd3f673f7f9fa9105c2e9893b32/tests/integration/forge/test_configuration_native.py#L273">Test source</a></p>
+                <code>tests/integration/forge/test_configuration_native.py::test_linked_occurrence_configuration_uses_shared_definition</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a3963726fae7c80777e016863be3df2d57b9b581/step0121/native-workers/worker-3/tests/backend.xml">Report</a>
 
- · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/893709a3d80ac9c66c8026b145bc4b9347e797e6/step0124/examples/configured_component/reopen-session.json">Wire trace</a> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/893709a3d80ac9c66c8026b145bc4b9347e797e6/step0124/examples/configured_component/session.json">Wire trace</a>
+ · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a3963726fae7c80777e016863be3df2d57b9b581/step0121/examples/configured_component/reopen-session.json">Wire trace</a> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a3963726fae7c80777e016863be3df2d57b9b581/step0121/examples/configured_component/session.json">Wire trace</a>
 
 
               
@@ -11560,8 +11474,6 @@ Pinned requirements source">
 </p>
           <p>Realizes: <a href="#example-spec-config-suppression" data-forge-record-link>SPEC-CONFIG-SUPPRESSION</a> <a href="#example-spec-config-definition" data-forge-record-link>SPEC-CONFIG-DEFINITION</a> </p>
         </details>
-      
-    
       
     
       
@@ -11739,10 +11651,6 @@ Pinned requirements source">
         
       
         
-      
-        
-      
-    
       
         
       
@@ -12023,7 +11931,7 @@ Pinned requirements source">
           <h3>Acceptance criterion</h3>
           <p>Preserve ordered model intent and distinguish feature identity from backend handles.</p>
         
-        <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/81cc3219be05d4f95b80fdba7dd95b36f6d6d042/docs/dhf/requirements/README.md">Pinned requirements source</a></p>
+        <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/eca2da5086faebd3f673f7f9fa9105c2e9893b32/docs/dhf/requirements/README.md">Pinned requirements source</a></p>
       </details>
     
       
@@ -12035,7 +11943,7 @@ Pinned requirements source">
           <h3>Acceptance criterion</h3>
           <p>Distinguish reusable definitions, occurrences and placement.</p>
         
-        <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/81cc3219be05d4f95b80fdba7dd95b36f6d6d042/docs/dhf/requirements/README.md">Pinned requirements source</a></p>
+        <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/eca2da5086faebd3f673f7f9fa9105c2e9893b32/docs/dhf/requirements/README.md">Pinned requirements source</a></p>
       </details>
     
       
@@ -12047,7 +11955,7 @@ Pinned requirements source">
           <h3>Acceptance criterion</h3>
           <p>Verify selected configuration changes behavior with explicit defaults.</p>
         
-        <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/81cc3219be05d4f95b80fdba7dd95b36f6d6d042/docs/dhf/requirements/README.md">Pinned requirements source</a></p>
+        <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/eca2da5086faebd3f673f7f9fa9105c2e9893b32/docs/dhf/requirements/README.md">Pinned requirements source</a></p>
       </details>
     
   
@@ -12174,7 +12082,7 @@ Pinned requirements source">
     </div>
   </dialog>
     <script defer src="/lib.py.cad.cbpf/js/main.min.40434b07eab5db30ae4e4949dcb5d12798407999e73cb86ef67c2f4ce4849a2e.js" integrity="sha256-QENLB&#43;q12zCuTklJ3LXRJ5hAeZnnPLhu9nwvTOSEmi4="></script>
-<script defer src="/lib.py.cad.cbpf/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/en.search.min.e313358797ad3baa7d828bf62fdab00db58be0f9d8104d6347461f47076b54e0.js" integrity="sha256-4xM1h5etO6p9gov2L9qwDbWL4PnYEE1jR0YfRwdrVOA="></script>
+<script defer src="/lib.py.cad.cbpf/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/en.search.min.0ad6232551edfb29048ceb26d4cf4c12dd5254c6b3f2514cf10f8c9ec09de847.js" integrity="sha256-CtYjJVHt&#43;ykEjOsm1M9MEt1SVMaz8lFM8Q&#43;MnsCd6Ec="></script>
     <script defer src="/lib.py.cad.cbpf/en.search-dialog.min.fda123910557b5b3a328696105af51f85abc3cfc6784387c49b11b5b857b256f.js" integrity="sha256-/aEjkQVXtbOjKGlhBa9R&#43;Fq8PPxnhDh8SbEbW4V7JW8="></script>
   </body>
 </html>
