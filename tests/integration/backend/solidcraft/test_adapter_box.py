@@ -108,7 +108,10 @@ def test_adapter_pattern_one_original_saved_edits(
 def test_persistent_session_diagnostic(native_case, native_session, native_query):
     """Compare fresh processes and catalog-style document reset on one worker.
 
-    Disposable #622 timing experiment, not an accepted qualification test.
+    Given: Eight neutral boxes with reused body and parameter names.
+    When: Compare fresh processes with catalog-style resets in A/B/B/A order.
+    Then: Every box has independent bounds, volume and parameter values,
+          reset removes residual state, and previous execution handles expire.
     """
     import json
     from time import perf_counter
