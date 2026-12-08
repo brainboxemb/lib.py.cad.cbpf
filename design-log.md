@@ -27,8 +27,7 @@ Consumer: #591 confirmed upstream native Loft visibility behavior, not a
 CBPF geometry defect. Runtime adoption and actual catalog requalification
 remain independent. Test infrastructure #374/#622 remains independently owned.
 
-Status: recovery #668 merged on exact DEV 1d2dcf5a; S125 candidate is
-based on that recovered source and includes the existing reader regression
-extended to the eleven new summaries/usages and corrected caption. Full
-qualification, rendered documentation review, permanent evidence,
-snapshot and completion report required before MAIN.
+Status: accepted on DEV by #669 at 543063d1, permanent primary and archive
+48035562285 passed; exact snapshot f18d8963. See the [completion review](docs/dhf/history/reviews/step0125-stabilization.md).
+MAIN promotion remains a separate reviewed action; consumer adoption and
+independent CI work are not S125 acceptance gates.
