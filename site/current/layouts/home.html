@@ -1,0 +1,33 @@
+{{ define "main" }}
+{{ $lane := "main" }}
+{{ if eq .Title "Development" }}{{ $lane = "dev" }}{{ end }}
+{{ if eq .Title "PR preview" }}{{ $lane = "test" }}{{ end }}
+{{ with site.Data.forge.publication }}{{ $lane = .lane }}{{ end }}
+<main id="content" class="forge-home" data-forge-home="{{ $lane }}">
+  <section class="forge-home-hero" aria-labelledby="forge-home-title">
+    <p class="forge-home-eyebrow">CAD-Bridge Python Forge</p>
+    {{ if eq $lane "test" }}
+      <h1 id="forge-home-title">Shared PR preview</h1>
+      <p class="forge-home-lead">Inspect candidate qualification evidence before integration.</p>
+      <span class="forge-home-badge">Test · not a stable release</span>
+    {{ else }}
+      <h1 id="forge-home-title">CBPF</h1>
+      <p class="forge-home-lead">A lightweight, kernel-less Python CAD library. Express parametric models with a backend-independent API and execute them through external CAD backends.</p>
+      <span class="forge-home-badge">{{ .Title }} documentation</span>
+      {{ $api := site.GetPage "/api" }}
+      {{ $cheat := site.GetPage "/cheatsheet" }}
+      {{ $examples := site.GetPage "/examples" }}
+      {{ if or $api $cheat $examples }}
+        <nav class="forge-home-actions" aria-label="Quick start">
+          {{ with $api }}<a class="forge-home-primary" href="{{ .RelPermalink }}">API Reference</a>{{ end }}
+          {{ with $cheat }}<a href="{{ .RelPermalink }}">Cheatsheet</a>{{ end }}
+          {{ with $examples }}<a href="{{ .RelPermalink }}">Examples</a>{{ end }}
+        </nav>
+      {{ end }}
+    {{ end }}
+  </section>
+  <div class="content forge-home-content">
+    {{ .Content }}
+  </div>
+</main>
+{{ end }}

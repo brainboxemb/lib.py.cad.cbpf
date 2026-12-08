@@ -62,6 +62,8 @@ activation, and broader parity. An open issue does not establish a current failu
 
 ## D. S125 stabilization decision
 
+See the [S124 release compatibility review](../research/production-parity-inventory-s124.md) for the exact stable-to-development API delta, pinned production comparison and remaining reader gaps.
+
 Do not infer a new product step from the historic S95 work order. First
 review the current reader/documentation contract (#654), retain all 165
 operation IDs, and qualify actual remaining defects separately using exact
