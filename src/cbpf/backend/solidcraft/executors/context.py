@@ -52,9 +52,7 @@ class ExecutionContext:
         for command in plane_commands(plane, name):
             if identity is not None:
                 command = replace(command, base=identity)
-            command = replace(
-                command, name=self.physical_feature_name(command.name)
-            )
+            command = replace(command, name=self.physical_feature_name(command.name))
             result = self.execute(command)
             feature = result.get("feature")
             if type(feature) is not int or feature < 0:

@@ -1080,7 +1080,8 @@ def test_layer_dependencies() -> None:
             "math",
             "typing",
             "cbpf.shared.diagnostics",
-            "enum", "cbpf.shared.geometry.frame",
+            "enum",
+            "cbpf.shared.geometry.frame",
         },
         "shared/geometry/frame.py": {"__future__", "math", "dataclasses"},
         "shared/geometry/vector.py": {

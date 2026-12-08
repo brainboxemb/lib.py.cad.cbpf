@@ -124,7 +124,9 @@ def function_units(value: FunctionIR, unit: str) -> tuple[str, ...]:
     if value.name in ("sin", "cos"):
         if unit != "":
             raise ForgeError(
-                "SCALAR_FUNCTION_UNIT", "Expected unitless trig result.", "model_definition"
+                "SCALAR_FUNCTION_UNIT",
+                "Expected unitless trig result.",
+                "model_definition",
             )
         return ("deg",)
     if value.name in ("sqrt", "atan"):

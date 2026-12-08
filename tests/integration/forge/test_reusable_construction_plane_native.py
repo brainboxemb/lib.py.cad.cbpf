@@ -127,9 +127,7 @@ def _verify(backend, query, sketches, component, plane, ax, az, elevation):
                 for u, v, h in itertools.product((x0, x0 + 4), (0, 6), (0, 2))
             ]
         )
-    groups += [
-        [(100 - y, 20 + x, 10 + z) for x, y, z in corners] for corners in groups
-    ]
+    groups += [[(100 - y, 20 + x, 10 + z) for x, y, z in corners] for corners in groups]
     expected = []
     for corners in groups:
         axes = tuple(zip(*corners, strict=True))

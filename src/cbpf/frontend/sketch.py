@@ -82,7 +82,12 @@ class Sketch:
         self._rotation = rotation
         support = plane_intent(plane) if isinstance(plane, ConstructionPlane) else plane
         SketchIR(
-            name, support, (), offset=self._offset, origin=self._origin, rotation=rotation
+            name,
+            support,
+            (),
+            offset=self._offset,
+            origin=self._origin,
+            rotation=rotation,
         )
         if isinstance(plane, (Reference, Face)):
             require_owned(plane.owner)

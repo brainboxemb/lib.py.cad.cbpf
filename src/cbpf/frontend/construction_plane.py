@@ -11,7 +11,8 @@ def _scalar(value: object) -> ScalarValue:
     if isinstance(value, (int, float, Expression)):
         return dimension_value(value)
     raise ForgeError(
-        "INVALID_PLANE", "Expected numeric or symbolic plane coordinates.",
+        "INVALID_PLANE",
+        "Expected numeric or symbolic plane coordinates.",
         "model_definition",
     )
 

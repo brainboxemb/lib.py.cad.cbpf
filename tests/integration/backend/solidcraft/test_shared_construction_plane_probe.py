@@ -134,9 +134,7 @@ def _verify(backend, query, sketch, plane, angle, offset):
         assert bodies[name].maximum == pytest.approx(tuple(map(max, axes)), abs=1e-5)
 
 
-@pytest.mark.verifies(
-    "VER-SC-FRAME-REUSABLE-OWNER", id="TEST-SC-FRAME-REUSABLE-OWNER"
-)
+@pytest.mark.verifies("VER-SC-FRAME-REUSABLE-OWNER", id="TEST-SC-FRAME-REUSABLE-OWNER")
 def test_native_plane_owner_and_noncommuting_angles(
     native_case, native_session, native_query
 ):

@@ -797,7 +797,9 @@ class BodyMirrorIR(SourceOperationIR):
             "type": "body_mirror",
             "source": self.source.to_dict(),
             "plane": (
-                self.plane.value if isinstance(self.plane, Plane) else self.plane.to_dict()
+                self.plane.value
+                if isinstance(self.plane, Plane)
+                else self.plane.to_dict()
             ),
         }
 

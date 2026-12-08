@@ -68,16 +68,19 @@ class ConstructionPlaneIR:
         x, y, z = standard_frame(self.base).z
         for rx, ry, rz in self.rotations:
             c, s = _trig(rx)
-            y, z = _difference(_multiply(c, y), _multiply(s, z)), add_scalar(
-                _multiply(s, y), _multiply(c, z)
+            y, z = (
+                _difference(_multiply(c, y), _multiply(s, z)),
+                add_scalar(_multiply(s, y), _multiply(c, z)),
             )
             c, s = _trig(ry)
-            x, z = add_scalar(_multiply(c, x), _multiply(s, z)), _difference(
-                _multiply(c, z), _multiply(s, x)
+            x, z = (
+                add_scalar(_multiply(c, x), _multiply(s, z)),
+                _difference(_multiply(c, z), _multiply(s, x)),
             )
             c, s = _trig(rz)
-            x, y = _difference(_multiply(c, x), _multiply(s, y)), add_scalar(
-                _multiply(s, x), _multiply(c, y)
+            x, y = (
+                _difference(_multiply(c, x), _multiply(s, y)),
+                add_scalar(_multiply(s, x), _multiply(c, y)),
             )
         return x, y, z
 
