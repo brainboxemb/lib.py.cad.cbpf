@@ -55,7 +55,7 @@ native Hugo guide navigation remains authoritative. No new dependency,
 test job or duplicate contract. Parallel #622/#374 infrastructure and
 catalog remediation remain independently owned.
 
-Status: approved objective, implementation and verification pending.
+Status: implemented candidate; exact current-base acceptance pending.
 
 
 ## First candidate and reader review
@@ -100,3 +100,27 @@ Separate mixed categories (e.g. primitives with Hole methods) into
 standalone calls and methods/operators, using the same operation form
 metadata for the three reader surfaces, not additional API records.
 No historical render changes.
+
+## Final candidate checks before base refresh
+
+Third candidate af95efe1: Pages 48015185262 green and actual artifact
+16146852361 inspected offline at desktop and mobile widths. Existing
+forge-anchor shortcode markers now survive Goldmark and the actual
+rendered mobile parameter and cheatsheet rows are readable stacked
+cards; all ten sampled views fit the viewport. No interactive browser
+navigation claim. Constructor/function rows are separate from methods
+and operators in mixed categories. Source gate 48015185131 found one
+missing list annotation; fixed without changing rendering behavior.
+
+Next source gate 48015599641 found the authoring guide's deliberate
+11-example inventory assertion (four additional duplicated snippets).
+Rather than weaken the product test or change the executable witness
+inventory, refer to canonical API examples in the new explanatory
+paragraphs. Independently compared the original 11 fenced executable
+examples byte-for-byte against DEV; all unchanged. No product test edit.
+Exact draft source gate 48016010794 at d85909a1 passed, including all
+eight isolated owner suites. Native geometry not selected.
+DEV advanced independently; refresh the temporary branch with the
+disjoint current DEV changes (no overwrite of the parallel CI work).
+Final current-base qualification remains required. Consumer register
+reconciliation is separate PR #660; no new model step or source pin.
