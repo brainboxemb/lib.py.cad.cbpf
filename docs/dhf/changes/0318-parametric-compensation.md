@@ -67,3 +67,62 @@ zero correction is identity. No promise of arbitrary offset geometry.
 No generic fit framework, global slop, arbitrary profile offset, new
 manufacturing process default or drawing GD&T. Existing geometry,
 reference STEP, native semantics and historical snapshots unchanged.
+
+## Scope amendment — combined component properties, 2026-12-08 11:05 UTC
+
+Maintainer explicitly requests the proposed S127 component-property work
+within S126, as one coherent modeling workflow. No separate S127 is
+allocated. The scalar implementation is only the first slice, not a
+complete deliverable. This amendment supersedes the earlier narrower
+scope. Proposed public names are Compensation, grow, shrink (remove the
+unreleased c_ prefix; no aliases), ComponentProperties, and factory
+with_properties / with_compensation. Existing with_material and
+with_appearance remain supported and retain their semantics.
+
+A typed immutable ComponentProperties value groups material, appearance
+and compensation. Do not add a generic dictionary, new fit framework,
+global state, automatic geometry modification or speculative RenderDetail
+field. Compensation defaults to identity; functional clearance stays an
+explicit design parameter. Material and appearance retain existing
+post-build behavior and body-local precedence; compensation is available
+before build and applies only where the author explicitly calls grow or
+shrink. No retroactive compensation on a completed Component/Occurrence.
+
+Proposed authoring:
+```python
+PRINT = ComponentProperties(
+    material=PETG,
+    appearance="#404040",
+    compensation=Compensation(fixed=0.1),
+)
+PrintedPin = Pin.with_properties(PRINT)
+PrintedPin(diameter_mm=10)
+```
+An opted-in model reads its selected policy (proposed
+self.properties.compensation) during build. Before implementation,
+resolve the exact opt-in/binding contract for class-field and explicit
+constructor models; do not silently overwrite an existing user property,
+reserve a formerly valid field name unconditionally, or publish a policy
+as a native editable parameter. Decide whole-object replacement versus
+field merge explicitly; chained single-field variants must preserve the
+other properties. Use the existing _definition_variant and instance
+identity machinery rather than a parallel component factory. Equal
+effective properties must allow compatible linked instances; unequal
+compensation must not share geometry, and the original factory must
+remain unchanged. Default to no implicit inheritance into children;
+explicit child variant selection is sufficient for the first slice.
+Verify normal standalone root binding, nested model behavior, old
+material/appearance variants and assemblies; do not alter existing
+assembly semantics without a separate reviewed design decision.
+
+Add specification and independent acceptance criteria before implementation:
+no-policy equivalence to S125 geometry, policy affects only explicitly
+selected dimensions, grouped and chained selection yield equivalent
+effective properties, independent variants do not leak, linked definition
+reuse is correctly distinguished, existing material/appearance behavior
+and native editable nominal are preserved. Update canonical contracts,
+guide and examples; run full S126 qualification only after both slices
+are integrated. Pin/socket and dovetail are authoring examples and
+qualification witnesses, not public joiner primitives. Calibration coupon
+is optional if the other witnesses cover the contract; no physical
+printing is claimed or required. No S126 promotion before completion.

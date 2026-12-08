@@ -1,4 +1,4 @@
-# Step0126 — Parametric dimensional compensation for joiners
+# Step0126 — Parametric compensation and reusable component properties
 
 Change 0318 / #638 / #598. Approved 2026-12-08. Baseline S125 stable/dev
 20b2909086ba56a103bfe82b9af16d69975cf00c; immutable f18d8963. Production
@@ -17,6 +17,12 @@ Dovetail normal clearance example is limited to straight symmetric flanks;
 generic offset and selective edges remain #598/#304, automatic pattern
 suppression #626 deferred. No physical print calibration claimed.
 
-Status: initial scalar candidate and independent unit/API contracts authored;
-source-only qualification pending. Native witnesses, joiner examples, coupon
-and permanent S126 acceptance remain pending.
+Maintainer scope amendment: include ComponentProperties and factory
+with_properties/with_compensation in S126, retaining existing material and
+appearance methods. Use grow/shrink as proposed final scalar names. See
+Change 0318 for lifecycle, opt-in and instance identity design constraints.
+No automatic geometry change, global state, or new public joiner primitives.
+
+Status: scalar candidate authored, source-only qualification not yet green;
+component-property design/implementation and qualification pending. Native
+witnesses, examples and permanent S126 acceptance pending. Coupon optional.
