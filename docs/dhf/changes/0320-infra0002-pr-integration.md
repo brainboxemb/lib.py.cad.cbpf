@@ -62,3 +62,25 @@ is input only and must not be merged in its original form. The existing
 not as an accepted change. Permanent post-merge reuse is a separate
 implementation concern unless safely proven within this scope; no gate
 downgrade or speculative shortcut.
+
+## Observed regression and reuse audit
+
+PR #680 red baseline 1d9d609e, run 48073471467, independent build job
+147502280023: 6 new failures (stale, malformed and permanent-owned requests
+on both main/dev), 220 passed and 2 skipped. Absent request already works.
+The ordinary light primary feedback passed, demonstrating that independent
+owner results need review and are not interchangeable with the required
+full ready acceptance gate. The minimal repair short-circuits automatic
+permanent draft selection before looking at an override; the light selection
+and final acceptance paths are otherwise unchanged.
+
+Existing actual reuse witness from #623/#637: ready run 47889561322 reused
+full draft 47888599376, zero repeated qualification test executions,
+37.54 s validation versus 216.2 s original runner; 4385 retained member
+paths and bytes were identical, separate receipt 16092410070. A later
+S123 ready run 47925738238 also reused actual full draft evidence (33.517 s
+validation). Reuse is restricted to exact ready transition and checks
+source/tree, prior run, artifact provenance, inventory, environment and
+runtime. Current post-merge execution is intentionally retained: #623
+records source-bound metadata/receipt concerns and the S125 differing
+runner-kernel negative control. No permanent adoption shortcut is added.

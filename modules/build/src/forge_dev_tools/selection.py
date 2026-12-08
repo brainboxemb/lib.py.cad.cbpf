@@ -80,8 +80,11 @@ def select(
     models: tuple[str, ...] = ()
     risk_reason = ""
     override = root / "build.yml"
+    # Permanent lanes carry historical issue requests, never draft overrides.
     if auto_focus and (
-        not override.exists() or _inherited_override(root, override, branch)
+        branch in {"main", "dev"}
+        or not override.exists()
+        or _inherited_override(root, override, branch)
     ):
         steps = {
             name: [
