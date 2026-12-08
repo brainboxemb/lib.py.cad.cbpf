@@ -5,8 +5,9 @@ Change 0298, #647. Accepted S123 source 7811650f, permanent
 SolidCraft 0.57.0; production comparison 538faa7e999b5b40c111d1a7c105bbceb15c7ce5.
 
 Preserve public modeling contracts including native exploded presentation.
-Reuse exact pre-operation topology from edge and shell binding, and
-the shell post-operation observation for demanded generated lineage.
+Reuse exact pre-operation topology from edge binding for demanded generated
+lineage. Shell and post-mutation reads remain unchanged: planner analysis
+rules out shell as a named operation source.
 No global cache, API extension, or runtime changes. Embedded export
 #645 is parked pending actual guest-side need. CI #641 remains independent.
 Source and native qualification pending.

@@ -330,7 +330,6 @@ class TopologyExecutor:
         session = self._context.session
         shell_observation: tuple[int, ShellFaceNames] | None = None
         generated_observation: frozenset[str] | None = None
-        shell_after = None
         if step.shell is not None and shell_before is not None:
             identity = feature_identity(
                 response, "Missing native shell feature identity."
@@ -353,21 +352,13 @@ class TopologyExecutor:
             identity = feature_identity(
                 response, "Missing named native operation identity."
             )
-            after = shell_after
-            if after is None:
-                after = native_payload(
-                    session.call(
-                        "execute",
-                        {"command": "model.faces", "params": {"body": target}},
-                    )
+            after_faces = native_payload(
+                session.call(
+                    "execute",
+                    {"command": "model.faces", "params": {"body": target}},
                 )
-            elif after.get("body") != target:
-                raise invalid_response(
-                    "Expected current topology of the exact receiver."
-                )
-            generated_observation = generated_faces(
-                before_faces, after["faces"], identity
-            )
+            )["faces"]
+            generated_observation = generated_faces(before_faces, after_faces, identity)
         return TopologyObservation(shell_observation, generated_observation)
 
     def verify_join(self, index: int, target: str | None) -> None:

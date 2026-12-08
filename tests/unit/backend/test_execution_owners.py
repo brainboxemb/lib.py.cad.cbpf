@@ -378,6 +378,31 @@ def test_solid_reuses_only_current_edge_binding_faces():
         context.session.close()
 
 
+def test_reused_prior_faces_reject_foreign_receiver():
+    """Given: A demanded modifier and a face response from a different body.
+    When: Attempt to reuse the response as the pre-mutation observation.
+    Then: Reject the foreign identity without any additional native request.
+    """
+    context = _context(_fixture()[:2])
+    executor = TopologyExecutor(context)
+    source = PlannedCommand(
+        EdgeModifierCommand(1, Edges.ALL, body="Body", name="outer")
+    )
+    consumer = PlannedCommand(
+        EdgeModifierCommand(1, Edges.from_operation("outer"), body="Body"),
+        target=0,
+        named_groups=((),),
+        operation_sources=(0,),
+        face_pairs=(None,),
+    )
+    try:
+        executor.begin([source, consumer])
+        with pytest.raises(ForgeError, match="exact receiver"):
+            executor.before_operation(0, "Body", {"body": "Other", "faces": []})
+    finally:
+        context.session.close()
+
+
 def _exchange(identity, command, params, response):
     return {
         "request": {
