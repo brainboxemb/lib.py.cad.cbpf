@@ -131,3 +131,38 @@ trusted digest/size, exact source/target/tree, strategy, installed
 environment and runtime, and rejects mixed source-bound metadata.
 It preserves the original member bytes. This is not a publication
 authorization or a replacement for the existing gate.
+
+## Current implementation and integration checkpoints
+
+PR #686 now connects the authenticated binding to the existing permanent
+qualification runner and publisher. The ordinary DEV dispatcher can pass
+the optional service artifact ID; the runner uses the existing setup plan
+and complete primary receipt checks, rejects moved or milestone-changing
+sources, retains original bytes and emits the separate adoption.json.
+Durable current publication rechecks accepted tree/parent/run identity,
+original documents and file inventory, current environment/setup proof
+and native runtime; archive acceptance remains excluded. Pages, agent,
+developer context and Extended read the shared identity without rewriting
+the original verification source or requiring the temporary test-merge
+commit for source links. Current pages explicitly distinguish accepted
+and original execution revisions. All original workflows still exist;
+only optional inputs/steps are added.
+
+Offline runner fixtures prove setup-only adoption and fresh fallback
+for changed kernel/runtime, milestone, tampered binding and rerun.
+A real local bare Git repository publication test proves original
+manifest/verification bytes, current-only publication and unchanged
+historical tree, plus refusal of wrong acceptance intent or run.
+The actual modeling data reader test proves accepted source links,
+original observation SHA, stale labeling and malformed receipt refusal.
+Independent module CI 48096655129 passed all eight owners
+(build 267 passed/2 skipped, verification 75, Pages 230 passed/11 skipped),
+light source feedback 23.3 s (1645 unit). Earlier Ruff-only failures
+were fixed before requesting full Ready qualification.
+
+The live deployment boundary remains: MAIN still owns the original
+merge and current Pages workflows. A green candidate cannot demonstrate
+actual post-merge adoption until the reviewed policy and reader rollout.
+The first live witness must prove no repeated test executions and real
+durable provenance; do not manufacture a trusted binding from retrospective
+metadata. Fresh permanent qualification remains the live route until then.

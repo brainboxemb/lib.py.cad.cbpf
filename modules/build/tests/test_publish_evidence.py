@@ -272,7 +272,11 @@ def test_adoption_publishes_only_current_and_preserves_original_execution(
     tree = _git(repo, "rev-parse", "HEAD^{tree}")
     head = _git(seed, "commit-tree", tree, "-p", base, "-m", "issue head")
     execution = _git(seed, "commit-tree", tree, "-p", base, "-p", head, "-m", "tested")
-    manifest.update(source_sha=execution, branch="issue/7")
+    manifest.update(
+        source_sha=execution,
+        branch="issue/7",
+        artifacts=["runtime.json", "tests/verification.json"],
+    )
     summary.update(source_sha=execution)
     summary_path.write_text(json.dumps(summary))
     manifest_path.write_text(json.dumps(manifest))
@@ -288,6 +292,7 @@ def test_adoption_publishes_only_current_and_preserves_original_execution(
     (folder / "tests").mkdir()
     verification_path = folder / "tests/verification.json"
     verification_path.write_text(json.dumps(verification))
+    (folder / "runtime.json").write_text(json.dumps(verification["runtime"]))
     binding = {
         "source_sha": execution,
         "accepted_sha": accepted,
@@ -313,6 +318,8 @@ def test_adoption_publishes_only_current_and_preserves_original_execution(
         "binding_artifact_id": 600,
         "binding_digest": "sha256:" + "2" * 64,
         "test_executions": 0,
+        "setup_checks": {"install": {"status": "passed"}},
+        "environment": {"runner": {"GITHUB_WORKFLOW_SHA": accepted}},
         "validation": {
             "execution_source_sha": execution,
             "accepted_source_sha": accepted,
@@ -354,6 +361,10 @@ def test_adoption_publishes_only_current_and_preserves_original_execution(
     )
     with pytest.raises(ValueError, match="ordinary current DEV"):
         publish(repo, "dev", accepted, accept_step=True)
+    (folder / "runtime.json").unlink()
+    with pytest.raises(ValueError, match="Incomplete adopted"):
+        publish(repo, "dev", accepted, accept_step=False)
+    (folder / "runtime.json").write_text(json.dumps(verification["runtime"]))
     monkeypatch.setenv("GITHUB_RUN_ID", "401")
     with pytest.raises(ValueError, match="publication source"):
         publish(repo, "dev", accepted, accept_step=False)

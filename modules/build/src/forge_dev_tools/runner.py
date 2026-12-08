@@ -16,7 +16,7 @@ from pathlib import Path
 from typing import Any
 
 from forge_dev_tools.checks import Check, CheckResult, CheckRunner
-from forge_dev_tools.evidence import qualification_document_digest
+from forge_dev_tools.evidence import adopted_qualification, qualification_document_digest
 from forge_dev_tools.evidence_archive import MAX_BYTES, extract_evidence
 from forge_dev_tools.layout import (
     documentation_root,
@@ -685,6 +685,9 @@ def _reuse_permanent(
                 "test_executions": 0,
                 "validation_seconds": time.monotonic() - started,
             }
+            identity = adopted_qualification(manifest, verification, receipt)
+            if identity["source_sha"] != source:
+                raise ValueError("Adoption receipt does not identify current source")
             for target in (build / name, build / "summary.json"):
                 if target.exists():
                     raise ValueError("Unexpected pre-existing qualification evidence")
@@ -697,7 +700,15 @@ def _reuse_permanent(
         print(
             f"Adopted qualification for {source} from execution {binding['source_sha']}."
         )
-        _job_summary(summary, reuse={**receipt, "run_id": binding["run_id"]})
+        _job_summary(
+            summary,
+            reuse={
+                **receipt,
+                "run_id": binding["run_id"],
+                "accepted_source_sha": source,
+                "execution_source_sha": binding["source_sha"],
+            },
+        )
         return True
     except (
         OSError,
@@ -1231,9 +1242,18 @@ def _job_summary(
 ) -> None:
     lines = [f"## Forge {summary['mode']}: {summary['result']}"]
     if reuse is not None:
+        if "accepted_source_sha" in reuse:
+            lines.extend(
+                [
+                    f"Adopted qualification from run {reuse['run_id']}.",
+                    f"Original execution: {reuse['execution_source_sha']}",
+                    f"Accepted source: {reuse['accepted_source_sha']}",
+                ]
+            )
+        else:
+            lines.append(f"Reused exact qualification from run {reuse['run_id']}.")
         lines.extend(
             [
-                f"Reused exact qualification from run {reuse['run_id']}.",
                 f"Validation duration: {reuse['validation_seconds']:.1f} seconds",
                 "No tests re-executed. The results and check timings below "
                 "describe the original execution.",

@@ -231,6 +231,25 @@ def _evidence_steps(
             or revision_step(repo, "HEAD") != path.parent.name
         ):
             raise ValueError("Adoption does not apply to this publication source")
+        expected = set(manifest["artifacts"])
+        actual = {
+            file.relative_to(path.parent).as_posix()
+            for file in path.parent.rglob("*")
+            if file.is_file()
+        }
+        setup = record["setup_checks"]
+        if (
+            len(expected) != len(manifest["artifacts"])
+            or actual != expected | {"manifest.json", "adoption.json"}
+            or {"manifest.json", "adoption.json"} & expected
+            or any(file.is_symlink() for file in path.parent.rglob("*"))
+            or not setup
+            or any(result["status"] != "passed" for result in setup.values())
+            or record["environment"]["runner"]["GITHUB_WORKFLOW_SHA"] != source
+            or json.loads((path.parent / "runtime.json").read_text())
+            != verification["runtime"]
+        ):
+            raise ValueError("Incomplete adopted publication evidence")
         execution_source = identity["execution_source_sha"]
         execution_branch = identity["execution_branch"]
     if (

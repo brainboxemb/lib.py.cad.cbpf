@@ -476,8 +476,8 @@ def prepare_permanent_reuse():
         with Path(os.environ["GITHUB_OUTPUT"]).open("a", encoding="utf-8") as stream:
             stream.write(f"candidate={directory}\n")
         print(f"Trusted permanent reuse candidate: original run {original_id}.")
-    except (Refused, ApiError, KeyError, TypeError, ValueError, OSError,
-            subprocess.SubprocessError, zipfile.BadZipFile) as error:
+    except (Refused, ApiError, AttributeError, IndexError, KeyError, TypeError,
+            ValueError, OSError, subprocess.SubprocessError, zipfile.BadZipFile) as error:
         print(f"Permanent reuse unavailable: {type(error).__name__}: {error}")
 
 
