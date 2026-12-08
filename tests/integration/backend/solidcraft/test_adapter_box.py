@@ -72,7 +72,7 @@ def test_adapter_pattern_one_original_saved_edits(
         )
     model = ModelIR((ShapeIR(pattern),))
     design = output / "model.sc"
-    with native_session(output, command) as backend:
+    with native_session(output, command, role="build") as backend:
         executed = backend.execute(model)
         (original,) = executed.created_bodies
         identity = executed.created_features[-1]
@@ -86,7 +86,9 @@ def test_adapter_pattern_one_original_saved_edits(
         assert ("bodies" in native) is not applied
         _verify_pattern_one(backend, native_query, original, applied, 1)
         backend.save(design)
-    with native_session(output, command, "reopen-session.json") as backend:
+    with native_session(
+        output, command, "reopen-session.json", role="verify"
+    ) as backend:
         native_query(backend, "doc.open", {"path": str(design)})
         _verify_pattern_one(backend, native_query, original, applied, 1)
         for value in (2, 1):
