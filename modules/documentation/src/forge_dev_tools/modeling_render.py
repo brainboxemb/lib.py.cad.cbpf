@@ -76,7 +76,9 @@ def render_reference(
             ]
         )
         if reader and op.get("summary"):
-            lines.extend(["**Behavior and limitations**", "", *_paragraphs(op["description"])])
+            lines.extend(
+                ["**Behavior and limitations**", "", *_paragraphs(op["description"])]
+            )
         lines.extend(["**Complete examples**", ""])
         for example in op["examples"]:
             lines.extend(
@@ -122,21 +124,16 @@ def render_cheatsheet(
     )
     lines = [heading, "", *_provenance(data)]
     current = None
+    compact = compact_destinations is not None
+    table_header = (
+        ["| Operation | Kind | Syntax | Description |", "| --- | --- | --- | --- |"]
+        if compact
+        else ["| Operation | Syntax | Description |", "| --- | --- | --- |"]
+    )
     for op in data["operations"]:
         category = " / ".join(c["title"] for c in op["categories"])
         if category != current:
-            lines.extend(
-                [
-                    "",
-                    f"## {_text(category)}",
-                    "",
-                    *(
-                        ["| Operation | Kind | Syntax | Description |", "| --- | --- | --- | --- |"]
-                        if compact_destinations is not None
-                        else ["| Operation | Syntax | Description |", "| --- | --- | --- |"]
-                    ),
-                ]
-            )
+            lines.extend(["", f"## {_text(category)}", "", *table_header])
             current = category
         syntax = op["syntax"].replace("\n", " / ").replace("|", r"\|")
         if not re.fullmatch(r"[a-zA-Z0-9_.,=+&|/()* \\'\"-]+", syntax):
@@ -146,8 +143,8 @@ def render_cheatsheet(
             if compact_destinations is not None
             else f"#{operation_anchor(op['id'])}"
         )
-        label = operation_label(op) if compact_destinations is not None else op["name"]
-        kind = f"{operation_kind(op) or 'Operation'} | " if compact_destinations is not None else ""
+        label = operation_label(op) if compact else op["name"]
+        kind = f"{operation_kind(op) or 'Operation'} | " if compact else ""
         lines.append(
             f"| [{_text(label)}]({reference}{target}) | {kind}"
             f"`{syntax}` | {_text(op.get('summary', op['description']))} |"

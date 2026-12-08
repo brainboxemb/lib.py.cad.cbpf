@@ -1163,14 +1163,13 @@ def _modeling_pages(
         reference = render_reference(data, geometry_path="geometry/")
     navigation = "\n".join(["## Categories", "", *links, ""])
     if compact_reference:
-        navigation = (
-            "Start with a constructor or factory to create geometry. "
-            "Then use methods on the returned object to position, modify or "
-            "repeat it, or use operators to combine shapes. "
-            "Methods are listed with their receiver type, such as Shape.on. "
-            "Component placement and mechanical joints have their own contracts.\n\n"
-            + navigation
-        )
+        reader_routes = {
+            key: titles[key] for key in categories if "/" not in key
+        }
+        reader_routes.update({slug: title for slug, (title, _) in overviews.items()})
+        if geometry:
+            reader_routes["geometry"] = "Geometry"
+        navigation = _api_task_navigation(reader_routes)
     _page(folder / "api/_index.md", "API Reference", navigation + "\n" + reference)
     legacy_features = []
     if compact_reference:
@@ -1236,14 +1235,70 @@ def _modeling_pages(
     return walkthroughs
 
 
+def _api_task_navigation(routes: dict[str, str]) -> str:
+    """Group existing category routes by the reader's modeling task."""
+    groups = (
+        (
+            "Create geometry",
+            "Start with a constructor or factory, or draw a profile in a sketch.",
+            ("primitives", "primitives2d", "primitives3d", "sketch"),
+        ),
+        (
+            "Work with existing geometry",
+            "Use methods on a Shape or Shape2D to position, modify or repeat it. "
+            "Use operators to combine solid shapes.",
+            ("shape", "shape2d", "transformations", "features", "booleans", "body"),
+        ),
+        (
+            "Model specialized parts",
+            "Use material-specific modeling operations.",
+            ("sheet-metal", "plastic"),
+        ),
+        (
+            "Assemble and present",
+            "Keep component placement, native joints and presentation distinct.",
+            ("components",),
+        ),
+        (
+            "Define parameters and references",
+            "Use dimensions, math, anchors, axes and other supporting values.",
+            ("parameters", "cadmath", "geometry"),
+        ),
+    )
+    remaining = dict(routes)
+    lines = [
+        "Choose what you want to do. Method names include the receiver type, "
+        "such as Shape.on. A method is not another kind of primitive.",
+        "",
+        "## Categories",
+        "",
+    ]
+    for title, description, keys in groups:
+        links = [
+            f"- [{_cell(remaining.pop(key))}]({key}/)"
+            for key in keys
+            if key in remaining
+        ]
+        if links:
+            lines.extend([f"### {title}", "", description, "", *links, ""])
+    if remaining:
+        lines.extend(["### Other categories", ""])
+        lines.extend(f"- [{_cell(title)}]({key}/)" for key, title in remaining.items())
+        lines.append("")
+    return "\n".join(lines)
+
+
 def _compact_api_index(data: dict[str, Any], destinations: dict[str, str]) -> str:
     """Retain old root fragments as direct links, without duplicating details."""
     lines = [
         render_reference(
             {**data, "operations": []},
             include_geometry=False,
-            section_heading="Operations {#modeling-api}",
+            section_heading="Complete operation index {#modeling-api}",
         ),
+        "",
+        "Use this index for exact operations. Constructors and functions are "
+        "standalone calls; methods and properties belong to their receiver.",
         "",
     ]
     current = None

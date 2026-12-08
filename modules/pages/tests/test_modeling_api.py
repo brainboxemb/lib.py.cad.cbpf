@@ -321,8 +321,8 @@ def test_current_reader_distinguishes_creators_and_receivers(tmp_path: Path) -> 
     """Use actual canonical records and bindings; keep historical labels and IDs."""
     operations = load_contract(ROOT)
     bindings = _load_yaml(ROOT / "api-bindings.yml")["operations"]
-    expected = (ROOT / "tests/integration/fixtures/modeling-operation-ids.txt").read_text()
-    assert [op["id"] for op in operations] == expected.splitlines()
+    inventory = ROOT / "tests/integration/fixtures/modeling-operation-ids.txt"
+    assert [op["id"] for op in operations] == inventory.read_text().splitlines()
     for op in operations:
         op["implementation"] = [
             {"symbol": symbol} for symbol in bindings[op["id"]]["symbols"]
@@ -341,6 +341,10 @@ def test_current_reader_distinguishes_creators_and_receivers(tmp_path: Path) -> 
     primitive = (api / "primitives3d/_index.md").read_text()
     positioning = (api / "transformations/_index.md").read_text()
     components = (api / "components/_index.md").read_text()
+    assert root.index("### Create geometry") < root.index(
+        "### Work with existing geometry"
+    )
+    assert root.index("[Primitives 3D](primitives3d/)") < root.index("[Shape](shape/)")
     assert "[Box](primitives3d/#primitives3d-box) — Constructor" in root
     assert "[Shape.on](transformations/#transformations-on) — Method" in root
     assert "[Component.on](components/#components-on-component) — Method" in root
