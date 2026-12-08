@@ -47,3 +47,38 @@ processes exited zero. Backend wall time 100.1 s in the candidate vs
 
 The 120-second full fresh qualification objective remains unproven;
 same-host comparison is required for causal timing claims.
+
+## Combined full evidence
+
+PR #672, tested head `5d3ef22f18f482e910440ecee13425aea1e0ec2f`,
+[run 48038207591](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/48038207591),
+artifact 16157442084, all five gates passed. DEV advanced to
+20b29090 before PR creation through an ancestry-only commit: comparison
+against 0363e7357 has zero changed paths, so the exact payload is unchanged.
+
+Independent artifact comparison with accepted S125 16156033329:
+- 1599 unit / 525 native / 150 integration (one new lifecycle regression);
+  exact old JUnit node identities and outcomes, static 6, tooling 310,
+  docs 1 and active API 1 unchanged.
+- 305 TEST IDs and all 700 VER/case/status/native/trace-path mappings
+  identical. All 689 trace references have matching actual SHA-256;
+  all 165 modeling operations' support and evidence links identical
+  and every linked target exists.
+- 821 -> 811 native launches, same runtime digest, both shared roles
+  exit zero, no incomplete/preparation/cleanup errors. Canonical traces
+  712 -> 712, all exact JSON-RPC request/response ID multisets match.
+- 583 -> 530 save calls; 635 -> 582 .sc files (2,264,890 fewer uncompressed
+  bytes). All 274 doc.open requests and exact opened path strings retained.
+  522 -> 516 parameter.change calls. The only other command count
+  differences are the 84 reset calls in 12 role phases: 12 each of
+  file.new, measure, parameters.list, document.inspect, component.list
+  and 24 document.revision. No other canonical command changes.
+- Full runner 131.16 s, native 81.09 s, four workers. Accepted S125
+  permanent 159.49 s / 106.08 s. Cross-host and different failure policy;
+  not a controlled causal speedup. The 120 s fresh goal is not reached.
+  Candidate runtime health alone 12.26 s; no CAD initialization before
+  required source checks is a current explicit contract.
+
+No site publication was performed. Actual API evidence links are valid
+and conditional native-file links remain the generator contract; full
+rendered-site link audit is outstanding. Do not merge on a frozen step.
