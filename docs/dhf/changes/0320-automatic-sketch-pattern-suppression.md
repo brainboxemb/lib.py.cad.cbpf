@@ -100,3 +100,34 @@ Do not publish an auto_suppress option that merely clamps zero to one.
 
 Status: source audit completed; native feasibility not yet executed.
 No production implementation, accepted S127 qualification or merge claimed.
+
+## Iteration — exact native saved-edit path
+
+2026-12-08: verified the pinned release's
+[Document::apply_pattern_values](https://github.com/tangency-labs/solidcraft/blob/7e2995b7b28dc8bde00ff9159c191839a95634f6/crates/doc/src/document.rs#L8599).
+It evaluates retained count expressions on every solve and rejects values
+outside 1..500 or with a fractional part before calling update_pattern.
+The native sketch pattern structure validates that instances.len() equals
+n1*n2-1. Thus even a *later* logical zero is not represented by this
+native pattern contract. The
+[construction command schema](https://github.com/tangency-labs/solidcraft/blob/7e2995b7b28dc8bde00ff9159c191839a95634f6/crates/engine/src/schema/sketch_session.rs#L536)
+only accepts an optional literal boolean, no parameter expression or
+persistent sketch-local rule. The config rule effect enum has no curve or
+pattern target. These are source-level blockers, awaiting runtime evidence.
+
+Draft #681 adds an exploratory mixed-sketch probe with a fixed 80x80x4 mm
+plate to isolate the count condition from receiver resize. Two mandatory
+R2 circles and initially two optional R2 circles share one physical cut.
+The independently expected positive states have 4, 3, 5, 3, 4 holes for
+L=250,150,350,91.7,250 respectively. At L=50 record actual native
+response and geometry if valid rather than calling a rejected edit a
+successful suppression. Save/reopen, retained seed/cut identity and
+native rule target rejection are inspected. The real length-driven stock,
+linked definitions and sheet-specific cases remain acceptance gates, not
+claims based on this probe.
+
+First draft run 48073792777 stopped at Ruff format (one long test
+signature); lint passed and eight owner modules passed. No native run
+occurred. Correct formatting before reattempt. The current impact selector
+expands the requested collection to core and primary-smoke too; retain
+that existing policy, do not bypass the additional regressions.

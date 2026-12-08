@@ -8,7 +8,9 @@ import pytest
 from cbpf.shared.diagnostics import ForgeError
 
 
-def test_native_mixed_sketch_zero_count_probe(native_case, native_session, native_query):
+def test_native_mixed_sketch_zero_count_probe(
+    native_case, native_session, native_query
+):
     """Given: A plate with mandatory and optional two-circle sketch rows.
     When: Save, reopen and edit the optional count through zero, one and three.
     Then: Measure each valid positive state and record the actual zero behavior.
