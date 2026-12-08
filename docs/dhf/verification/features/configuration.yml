@@ -200,3 +200,26 @@ verifications:
       - Independent edits including equality preserve unaffected feature state and exact linked ownership.
       - Fixed-only native construction emits no table, rule or parameter declaration and retains the exact fixed cut states after reopen.
       - Closed-body bounds and analytic volume, physical openings and flat bend dimensions agree before and after reopen.
+
+  - id: VER-CONFIG-PUBLIC-POSITION
+    title: Switch a display plate between saved positions
+    verifies: [components.configure, SPEC-CONFIG-ROWS, SPEC-OCCURRENCE-EDITABLE-TRANSLATION]
+    owner: integration.forge
+    method: Build the documented display assembly once, reopen and activate each native row.
+    criteria:
+      - Exactly two closed bodies retain volumes of 40000 and 8000 mm3 within 0.001 mm3.
+      - The screen bounds remain fixed; the plate follows the Front, Rear, Below and Service Y/Z coordinates within 0.001 mm.
+      - The same two child occurrence IDs persist, the native table matches every requested row, and Front is restored.
+      - Save the native document, row previews and measured geometry evidence.
+
+  - id: VER-CONFIG-SC-PATTERN-PLACEMENT
+    title: Characterize saved component-pattern suppression
+    verifies: [BKS-SC-CONFIG-TABLE]
+    owner: integration.backend.solidcraft
+    method: Activate Front and Both rows for a plate seed and its pattern-owned rear copy, including save and reopen of Front.
+    criteria:
+      - "Exactly two or three closed physical bodies match independent bounds and volume; the front seed remains in both rows."
+      - "The same pattern feature and rear occurrence identity return after restoration."
+      - "Physical mass membership and BOM quantities agree with the active placements."
+      - "STEP exports of both rows reimport as the exact active closed geometry."
+      - "The result characterizes the two supported states only; independent seed suppression is not asserted."
