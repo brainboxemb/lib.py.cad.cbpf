@@ -1,5 +1,7 @@
 schema: 1
-branch: issue/647-step0124-backend-simplification
+branch: issue/622-persistent-session-probe
 steps: [step0124]
-layers: [static, unit, integration, docs, backend]
+layers: [static, backend]
 run_strategy: fail-fast
+model_collections: [core]
+risk_reason: Disposable same-worker persistent native session reset feasibility and timing probe; not full qualification.
