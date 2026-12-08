@@ -98,3 +98,20 @@ Focused edge/shell run 48006768358 at a3342629 passed 1594 unit,
 60.47 s native pytest. Four-worker CI #641 has separately merged
 on DEV f87b889c; no changed-file overlap, current PR merge tree
 includes that base. Final full evidence remains necessary.
+
+## Combined acceptance candidate
+
+Second source-only run 48007476482 failed at formatting, corrected
+without native work. 48007668497 passed at 0a84c2ba: 1599 unit,
+149 integration, 38.6 s runner. Existing ten direct cut pattern unit
+node identities retained; five additional cylinder join cases prove
+valid and malformed replies using the same scripted transport.
+
+Integrate the independently qualified #649 / Change 0300 exact payload
+from c8a0198a2ed90f09c587d9e8243905b828d99e39 at the approved
+modeling/test boundary. Checked all four paths against current DEV
+f87b889c and this candidate: modified original blob identities match;
+new paths absent; no conflicts. Preserve the 165 ordered API IDs and
+all final generated-document evidence checks. This moves the stale
+inventory failure before CAD without new checks or workflows.
+Full active primary required for the combined candidate.

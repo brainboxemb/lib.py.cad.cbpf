@@ -12,4 +12,5 @@ Extend existing root unnamed applied pattern response reuse to native
 cylinder/cone/extrude/revolve feature results with all prior scope guards.
 No global cache, API extension, or runtime changes. Embedded export
 #645 is parked pending actual guest-side need. CI #641 remains independent.
-Source and native qualification pending.
+Source 48007668497 and focused edge/shell 48006768358 passed.
+Exact independent #649 API preflight payload incorporated; full primary pending.
