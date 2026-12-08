@@ -88,10 +88,7 @@ def test_applied_additive_pattern_native(
             item for item in commands if item["command"] == "solid.pattern.rectangular"
         ]
         assert not any(
-            row.get("request", {})
-            .get("params", {})
-            .get("arguments", {})
-            .get("command")
+            row.get("request", {}).get("params", {}).get("arguments", {}).get("command")
             == "timeline.inspect"
             for row in backend.trace
         )

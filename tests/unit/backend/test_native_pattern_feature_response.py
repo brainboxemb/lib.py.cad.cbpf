@@ -1,4 +1,4 @@
-"""Native cut pattern bindings consume observed feature result identities."""
+"""Native applied pattern bindings consume observed feature result identities."""
 
 import json
 from pathlib import Path
@@ -12,16 +12,16 @@ from cbpf.ir.shape import BodyPatternIR, BooleanIR
 from cbpf.shared.diagnostics import ForgeError
 
 
-@pytest.mark.parametrize(
-    "kind, operation", [("cylinder", "cut"), ("cone", "cut"), ("cylinder", "join")]
-)
+@pytest.mark.parametrize("kind", ["cylinder", "cone", "cylinder-join"])
 @pytest.mark.parametrize("fault", [None, "id", "missing-name", "empty-name", "type"])
-def test_direct_cut_pattern_uses_native_feature_response(kind, operation, fault):
+def test_direct_cut_pattern_uses_native_feature_response(kind, fault):
     """Given: A neutral applied cut or join with a native feature reply.
     When: Bind a subsequent pattern through a strict scripted transport.
     Then: Use the actual returned name, without inspect or a guessed name;
           reject malformed evidence before sending the pattern.
     """
+    operation = "join" if kind == "cylinder-join" else "cut"
+    kind = kind.split("-")[0]
     base = ShapeIR(BoxIR(60, 40, 8), name="Plate")
     primitive = CylinderIR(5, 20) if kind == "cylinder" else ConeIR(5, 20, 2)
     tool = ShapeIR(primitive, position=(-10, 0, 0))
@@ -39,9 +39,7 @@ def test_direct_cut_pattern_uses_native_feature_response(kind, operation, fault)
             operation_ref=0,
         )
     else:
-        intent = BodyPatternIR(
-            applied, "linear", (2,), (12,), (1, 0, 0), source_step=0
-        )
+        intent = BodyPatternIR(applied, "linear", (2,), (12,), (1, 0, 0), source_step=0)
     root = ShapeIR(intent)
 
     box = {
