@@ -7,8 +7,10 @@ def test_public_api_and_qualified_evidence() -> None:
     docs = Path(os.environ["FORGE_EVIDENCE"]) / "docs"
     data = json.loads((docs / "modeling.json").read_text(encoding="utf-8"))
     expected = (
-        Path(__file__).parent / "fixtures" / "modeling-operation-ids.txt"
-    ).read_text(encoding="utf-8").splitlines()
+        (Path(__file__).parent / "fixtures" / "modeling-operation-ids.txt")
+        .read_text(encoding="utf-8")
+        .splitlines()
+    )
     assert [item["id"] for item in data["operations"]] == expected
     for item in data["operations"]:
         assert item["support"]["Frontend"] == "available"
