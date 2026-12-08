@@ -83,7 +83,12 @@ def validate_squash_environment(
         any(
             not isinstance(value, str) or not re.fullmatch(r"[a-f0-9]{40}", value)
             for value in (
-                tested, accepted, tested_tree, accepted_tree, base_sha, head_sha
+                tested,
+                accepted,
+                tested_tree,
+                accepted_tree,
+                base_sha,
+                head_sha,
             )
         )
         or len({tested, accepted, base_sha, head_sha}) != 4

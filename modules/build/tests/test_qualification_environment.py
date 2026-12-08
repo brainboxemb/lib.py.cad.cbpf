@@ -202,9 +202,7 @@ def test_squash_environment_rejects_non_equivalence(squash_environment, change):
     elif change == "workers":
         current["runner"]["native_workers"] = "3"
     elif change in {"host", "dev", "clean"}:
-        current["interpreters"][change]["distributions"]["example"]["sha256"] = (
-            "3" * 64
-        )
+        current["interpreters"][change]["distributions"]["example"]["sha256"] = "3" * 64
     elif change == "missing_interpreter":
         del current["interpreters"]["clean"]
     elif change == "missing_runner":
