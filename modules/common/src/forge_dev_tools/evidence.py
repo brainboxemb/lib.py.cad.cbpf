@@ -73,7 +73,9 @@ def adopted_qualification(
             or manifest.get("native_scope") != "primary"
             or manifest.get("exploratory") is not False
             or manifest.get("gates")
-            != dict.fromkeys(("static", "unit", "integration", "docs", "backend"), "passed")
+            != dict.fromkeys(
+                ("static", "unit", "integration", "docs", "backend"), "passed"
+            )
             or verification.get("schema") != 1
             or verification.get("source_clean") is not True
             or verification.get("exploratory") is not False

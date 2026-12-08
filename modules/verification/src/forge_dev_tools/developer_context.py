@@ -575,7 +575,9 @@ def _evidence(
     execution = sha
     adoption = directory / "adoption.json"
     if adoption.is_file():
-        identity = adopted_qualification(manifest, report, json.loads(adoption.read_text()))
+        identity = adopted_qualification(
+            manifest, report, json.loads(adoption.read_text())
+        )
         sha = identity["source_sha"]
         execution = identity["execution_source_sha"]
     if (

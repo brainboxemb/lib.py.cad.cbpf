@@ -236,7 +236,9 @@ def test_adoption_publishes_only_current_and_preserves_original_execution(
     shutil.rmtree(seed / "step0001")
     shutil.rmtree(seed / "step0002")
     (seed / "pyproject.toml").touch()
-    gates = dict.fromkeys(("static", "unit", "integration", "docs", "backend"), "passed")
+    gates = dict.fromkeys(
+        ("static", "unit", "integration", "docs", "backend"), "passed"
+    )
     (seed / "ci.yml").write_text(
         json.dumps(
             {
@@ -343,10 +345,13 @@ def test_adoption_publishes_only_current_and_preserves_original_execution(
     assert _git(origin, "show", f"{result}:current/step0002/manifest.json") == (
         manifest_path.read_text()
     )
-    assert _git(origin, "show", f"{result}:current/step0002/tests/verification.json") == (
-        verification_path.read_text()
+    assert _git(
+        origin, "show", f"{result}:current/step0002/tests/verification.json"
+    ) == (verification_path.read_text())
+    assert (
+        json.loads(_git(origin, "show", f"{result}:current/step0002/adoption.json"))
+        == receipt
     )
-    assert json.loads(_git(origin, "show", f"{result}:current/step0002/adoption.json")) == receipt
     with pytest.raises(ValueError, match="ordinary current DEV"):
         publish(repo, "dev", accepted, accept_step=True)
     monkeypatch.setenv("GITHUB_RUN_ID", "401")

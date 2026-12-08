@@ -203,7 +203,9 @@ def _current_sources(reader: GitSource, repo: Path, lanes: tuple[str, ...]) -> s
             ):
                 identity = adopted_qualification(
                     manifest,
-                    json.loads(reader.read(evidence, f"{root}/tests/verification.json")),
+                    json.loads(
+                        reader.read(evidence, f"{root}/tests/verification.json")
+                    ),
                     json.loads(reader.read(evidence, f"{root}/adoption.json")),
                 )
                 sha = identity["source_sha"]
