@@ -1,0 +1,152 @@
+{
+  "result": "passed",
+  "execution_id": "4ecd519e-2804-428a-a4d2-e6ed402c24ea",
+  "bodies": [
+    {
+      "name": "Body1",
+      "closed": true,
+      "volume_mm3": 14137.166941154068,
+      "minimum": [
+        -30.0,
+        -15.0,
+        0.0
+      ],
+      "maximum": [
+        30.0,
+        15.0,
+        10.0
+      ]
+    }
+  ],
+  "sketch": {
+    "constraints": [],
+    "curves": [
+      {
+        "center": "p1",
+        "center_at": [
+          0.0,
+          0.0
+        ],
+        "construction": false,
+        "fixed": false,
+        "fully_constrained": false,
+        "id": "e1",
+        "major": "p2",
+        "major_at": [
+          30.0,
+          0.0
+        ],
+        "minor_radius": 15.0,
+        "type": "ellipse"
+      }
+    ],
+    "dof": 5,
+    "failing": [],
+    "fully_constrained": false,
+    "id": 1,
+    "links": [],
+    "name": "Profile1",
+    "planar_dof": 5,
+    "plane": {
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "x_dir": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "y_dir": [
+        0.0,
+        1.0,
+        0.0
+      ]
+    },
+    "points": [
+      {
+        "at": [
+          0.0,
+          0.0
+        ],
+        "fixed": true,
+        "fully_constrained": true,
+        "id": "origin",
+        "link": null,
+        "world": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "at": [
+          0.0,
+          0.0
+        ],
+        "fixed": false,
+        "fully_constrained": false,
+        "id": "p1",
+        "link": null,
+        "world": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "at": [
+          30.0,
+          0.0
+        ],
+        "fixed": false,
+        "fully_constrained": false,
+        "id": "p2",
+        "link": null,
+        "world": [
+          30.0,
+          0.0,
+          0.0
+        ]
+      }
+    ],
+    "profiles": [
+      {
+        "area_mm2": 1413.7166941154069,
+        "centroid_sketch": [
+          8.042092050706675e-17,
+          1.202439362216989e-15
+        ],
+        "curves": [
+          "e1"
+        ],
+        "holes": [],
+        "index": 0
+      }
+    ],
+    "profiles_3d": [],
+    "status": "solved",
+    "visible": false,
+    "wire_constraints": [],
+    "wires": [],
+    "wires_solve": null,
+    "world_plane": {
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "x_dir": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "y_dir": [
+        0.0,
+        1.0,
+        0.0
+      ]
+    }
+  }
+}
