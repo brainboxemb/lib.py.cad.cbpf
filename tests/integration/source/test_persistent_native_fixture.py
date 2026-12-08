@@ -20,7 +20,7 @@ def native_query():
 
 
 def test_persistent_native_roles_and_failure_cleanup(
-    native_session, monkeypatch, tmp_path
+    request, monkeypatch, tmp_path
 ):
     """Given: A controlled native adapter and worker evidence tree.
     When: Reuse build, reopen separately, fail a phase, and request isolation.
@@ -31,6 +31,7 @@ def test_persistent_native_roles_and_failure_cleanup(
     monkeypatch.setattr(native_batch, "_active", _CommandBatch())
     monkeypatch.setenv("FORGE_EVIDENCE", str(tmp_path))
     monkeypatch.setenv("FORGE_NATIVE_BATCH_MODE", "batch")
+    native_session = request.getfixturevalue("native_session")
 
     def workspace(name):
         output = tmp_path / "examples" / name
