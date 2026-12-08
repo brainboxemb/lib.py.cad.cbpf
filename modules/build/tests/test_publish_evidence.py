@@ -8,6 +8,7 @@ from pathlib import Path
 import pytest
 
 from forge_dev_tools import publish_evidence
+from forge_dev_tools.evidence import qualification_document_digest
 from forge_dev_tools.publish_evidence import publish
 
 
@@ -226,3 +227,129 @@ def test_ordinary_integration_preserves_accepted_step(checkout):
 
 def _git(repo: Path, *args: str) -> str:
     return subprocess.check_output(["git", *args], cwd=repo, text=True).strip()
+
+
+def test_adoption_publishes_only_current_and_preserves_original_execution(
+    checkout, monkeypatch
+):
+    origin, seed, repo, _ = checkout
+    shutil.rmtree(seed / "step0001")
+    shutil.rmtree(seed / "step0002")
+    (seed / "pyproject.toml").touch()
+    gates = dict.fromkeys(("static", "unit", "integration", "docs", "backend"), "passed")
+    (seed / "ci.yml").write_text(
+        json.dumps(
+            {
+                "schema": 1,
+                "active_step": "step0002",
+                "steps": {"step0002": list(gates)},
+            }
+        )
+    )
+    _git(seed, "add", ".")
+    _git(seed, "commit", "-m", "modern root")
+    _git(seed, "push", "origin", "dev")
+    _git(repo, "pull", "--ff-only")
+    base = _git(repo, "rev-parse", "HEAD")
+    _prepare(repo, base)
+    folder = repo / "build/step0002"
+    summary_path = repo / "build/summary.json"
+    manifest_path = folder / "manifest.json"
+    summary = json.loads(summary_path.read_text())
+    manifest = summary["steps"][0]
+    manifest.update(gates=gates, native_scope="primary")
+    summary_path.write_text(json.dumps(summary))
+    manifest_path.write_text(json.dumps(manifest))
+    history = publish(repo, "dev", base, accept_step=True)
+    history_tree = _git(origin, "rev-parse", f"{history}:step0002")
+    (seed / "source.txt").write_text("ordinary integration")
+    _git(seed, "commit", "-am", "ordinary")
+    _git(seed, "push", "origin", "dev")
+    _git(repo, "pull", "--ff-only")
+    accepted = _git(repo, "rev-parse", "HEAD")
+    tree = _git(repo, "rev-parse", "HEAD^{tree}")
+    head = _git(seed, "commit-tree", tree, "-p", base, "-m", "issue head")
+    execution = _git(seed, "commit-tree", tree, "-p", base, "-p", head, "-m", "tested")
+    manifest.update(source_sha=execution, branch="issue/7")
+    summary.update(source_sha=execution)
+    summary_path.write_text(json.dumps(summary))
+    manifest_path.write_text(json.dumps(manifest))
+    verification = {
+        "schema": 1,
+        "step": "step0002",
+        "source_sha": execution,
+        "source_clean": True,
+        "native_scope": "primary",
+        "exploratory": False,
+        "runtime": {"cli_version": "0.57.0"},
+    }
+    (folder / "tests").mkdir()
+    verification_path = folder / "tests/verification.json"
+    verification_path.write_text(json.dumps(verification))
+    binding = {
+        "source_sha": execution,
+        "accepted_sha": accepted,
+        "base_sha": base,
+        "head_sha": head,
+        "tree": tree,
+        "policy_sha": "f" * 40,
+        "repository": "owner/repo",
+        "base_ref": "dev",
+        "head_ref": "issue/7",
+        "run_id": 100,
+        "artifact_id": 500,
+        "policy_run_id": 300,
+        "run_attempt": 1,
+        "policy_run_attempt": 1,
+        "digest": "sha256:" + "1" * 64,
+    }
+    receipt = {
+        "schema": 1,
+        "kind": "qualification-adoption",
+        "binding": binding,
+        "validation_run_id": 400,
+        "binding_artifact_id": 600,
+        "binding_digest": "sha256:" + "2" * 64,
+        "test_executions": 0,
+        "validation": {
+            "execution_source_sha": execution,
+            "accepted_source_sha": accepted,
+            "tree": tree,
+            "run_id": 100,
+            "artifact_id": 500,
+            "digest": binding["digest"],
+            "validated": {
+                "source_sha": execution,
+                "step": "step0002",
+                "runtime": verification["runtime"],
+            },
+        },
+        "manifest_digest": qualification_document_digest(manifest),
+        "verification_digest": qualification_document_digest(verification),
+    }
+    (folder / "adoption.json").write_text(json.dumps(receipt))
+    for key, value in {
+        "GITHUB_ACTIONS": "true",
+        "GITHUB_EVENT_NAME": "workflow_dispatch",
+        "GITHUB_RUN_ATTEMPT": "1",
+        "GITHUB_REF_NAME": "dev",
+        "GITHUB_SHA": accepted,
+        "GITHUB_RUN_ID": "400",
+        "GITHUB_REPOSITORY": "owner/repo",
+    }.items():
+        monkeypatch.setenv(key, value)
+    result = publish(repo, "dev", accepted, accept_step=False)
+    assert _git(origin, "rev-parse", f"{result}:step0002") == history_tree
+    assert _git(origin, "show", f"{result}:current/step0002/manifest.json") == (
+        manifest_path.read_text()
+    )
+    assert _git(origin, "show", f"{result}:current/step0002/tests/verification.json") == (
+        verification_path.read_text()
+    )
+    assert json.loads(_git(origin, "show", f"{result}:current/step0002/adoption.json")) == receipt
+    with pytest.raises(ValueError, match="ordinary current DEV"):
+        publish(repo, "dev", accepted, accept_step=True)
+    monkeypatch.setenv("GITHUB_RUN_ID", "401")
+    with pytest.raises(ValueError, match="publication source"):
+        publish(repo, "dev", accepted, accept_step=False)
+    assert _git(origin, "rev-parse", "build/dev") == result

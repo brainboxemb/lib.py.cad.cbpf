@@ -69,6 +69,15 @@ def adopted_qualification(
             or manifest["branch"] != binding["head_ref"]
             or verification["source_sha"] != execution
             or verification["step"] != manifest["step"]
+            or manifest.get("result") != "passed"
+            or manifest.get("native_scope") != "primary"
+            or manifest.get("exploratory") is not False
+            or manifest.get("gates")
+            != dict.fromkeys(("static", "unit", "integration", "docs", "backend"), "passed")
+            or verification.get("schema") != 1
+            or verification.get("source_clean") is not True
+            or verification.get("exploratory") is not False
+            or verification.get("native_scope") != "primary"
             or proof["execution_source_sha"] != execution
             or proof["accepted_source_sha"] != accepted
             or proof["tree"] != binding["tree"]
