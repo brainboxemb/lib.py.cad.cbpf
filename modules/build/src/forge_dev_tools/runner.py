@@ -16,7 +16,10 @@ from pathlib import Path
 from typing import Any
 
 from forge_dev_tools.checks import Check, CheckResult, CheckRunner
-from forge_dev_tools.evidence import adopted_qualification, qualification_document_digest
+from forge_dev_tools.evidence import (
+    adopted_qualification,
+    qualification_document_digest,
+)
 from forge_dev_tools.evidence_archive import MAX_BYTES, extract_evidence
 from forge_dev_tools.layout import (
     documentation_root,

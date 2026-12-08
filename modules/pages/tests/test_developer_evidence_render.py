@@ -14,7 +14,8 @@ SOURCE = "tests/test_demo.py"
 
 
 @pytest.mark.skipif(shutil.which("hugo") is None, reason="Hugo not installed")
-def test_module_page_exact_and_stale_observations(tmp_path: Path) -> None:
+@pytest.mark.parametrize("adopted", [False, True])
+def test_module_page_exact_and_stale_observations(tmp_path: Path, adopted: bool) -> None:
     """Matching formal and diagnostic cases render; stale or mismapped do not."""
     (tmp_path / "hugo.toml").write_text('baseURL = "https://example.invalid/"\n')
     layouts = tmp_path / "layouts"
@@ -71,6 +72,8 @@ def test_module_page_exact_and_stale_observations(tmp_path: Path) -> None:
             _case("test_diagnostic[b]", "diagnostic-b"),
         ],
     }
+    execution = "c" * 40 if adopted else SHA
+    observed["source_sha"] = execution
     for lane in ("dev", "candidate"):
         developer = {
             **data,
@@ -84,6 +87,12 @@ def test_module_page_exact_and_stale_observations(tmp_path: Path) -> None:
             },
         }
         if lane == "dev":
+            if adopted:
+                developer["accepted_baseline"].update(
+                    source_sha=SHA,
+                    execution_source_sha=execution,
+                    relationship="adopted-source",
+                )
             developer["projection_link"] = "https://example.invalid/doc/manifest.json"
             developer["accepted_baseline"]["index_link"] = (
                 "https://example.invalid/doc/agent/evidence/index.json"
@@ -97,6 +106,7 @@ def test_module_page_exact_and_stale_observations(tmp_path: Path) -> None:
                 "modeling",
                 {
                     "source_sha": SHA if lane == "dev" else "b" * 40,
+                    **({"execution_source_sha": execution} if adopted else {}),
                     "verification": observed,
                 },
             ),
@@ -128,6 +138,10 @@ def test_module_page_exact_and_stale_observations(tmp_path: Path) -> None:
     assert "https://example.invalid/doc/agent/evidence/index.json" in exact
     assert "https://example.invalid/build/root" in exact
     assert "not the documentation branch" in exact
+    if adopted:
+        assert "Adopted qualification; original execution" in exact
+        assert execution in exact
+        assert "no tests repeated" in exact
     assert "https://example.invalid/build/root" not in stale
     assert "https://example.invalid/doc/manifest.json" not in stale
 
