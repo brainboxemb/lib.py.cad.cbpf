@@ -6,7 +6,8 @@ import pytest
 
 from cbpf import Box, ForgeError, Parameter, Plane, Rectangle2D, Sketch
 from cbpf.ir.model import ModelIR
-from cbpf.ir.scalar import scalar_value
+from cbpf.ir.parameter_units import resolve_parameters
+from cbpf.ir.scalar import ScalarIR, scalar_value
 
 
 @pytest.mark.verifies("VER-FRAME-REUSABLE-INTENT", id="TEST-FRAME-REUSABLE-INTENT")
@@ -46,6 +47,18 @@ def test_reusable_plane_immutable_symbolic_frame():
     assert tuple(
         map(scalar_value, mirrored.to_ir().origin_coordinates())
     ) == pytest.approx(expected)
+
+    reflected = mirrored.to_ir().origin_coordinates()
+    resolved = resolve_parameters(
+        (),
+        extra_scalars=tuple(
+            (value, "mm") for value in reflected if isinstance(value, ScalarIR)
+        ),
+    )
+    assert {p.name: p.unit for p in resolved} == {
+        "height_mm": "mm",
+        "angle_deg": "deg",
+    }
 
 
 @pytest.mark.verifies("VER-FRAME-REUSABLE-INTENT", id="TEST-FRAME-REUSABLE-DIAGONAL")

@@ -11,6 +11,7 @@ from cbpf.ir.coordinates import (
     subtract_xyz,
 )
 from cbpf.ir.dimensions import dimension_dict
+from cbpf.ir.parameter import DimensionedLiteralIR
 from cbpf.ir.scalar import (
     BinaryIR,
     FunctionIR,
@@ -93,6 +94,8 @@ class ConstructionPlaneIR:
         relative = subtract_xyz(point, self.origin)
         distance: ScalarValue = 0
         for value, direction in zip(relative, normal, strict=True):
+            if isinstance(direction, ScalarIR) and not isinstance(value, ScalarIR):
+                value = DimensionedLiteralIR(value, "mm")
             distance = add_scalar(distance, _multiply(value, direction))
         x, y, z = (
             _difference(value, scale_scalar(_multiply(distance, direction), 2))
