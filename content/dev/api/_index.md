@@ -22,11 +22,11 @@ title: "API Reference"
 
 ## Operations {#modeling-api}
 
-Snapshot: **step0123**
+Snapshot: **step0124**
 
-Qualified source: `7811650f1ed99a6f3104c23939a305b5ca20e6dc`
+Qualified source: `be7e40e2573c721c8b01c52f374de479cc5ca1d0`
 
-Qualification: **passed (stale)**
+Qualification: **passed**
 
 
 
