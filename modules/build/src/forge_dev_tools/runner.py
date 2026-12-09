@@ -15,7 +15,7 @@ from dataclasses import asdict, replace
 from pathlib import Path
 from typing import Any
 
-from forge_dev_tools.checks import Check, CheckResult, CheckRunner
+from forge_dev_tools.checks import CheckResult, CheckRunner
 from forge_dev_tools.evidence import (
     adopted_qualification,
     qualification_document_digest,
@@ -23,9 +23,7 @@ from forge_dev_tools.evidence import (
 from forge_dev_tools.evidence_archive import MAX_BYTES, extract_evidence
 from forge_dev_tools.layout import (
     documentation_root,
-    package_name,
     revision_step,
-    step_name,
     step_path,
 )
 from forge_dev_tools.migration_audit import (
@@ -36,6 +34,18 @@ from forge_dev_tools.model_collections import ModelPlan, plan_models
 from forge_dev_tools.modeling_api import load_contract, specification_api_ids
 from forge_dev_tools.native_parallel import primary_worker_count
 from forge_dev_tools.qualification_environment import capture, runner_identity
+from forge_dev_tools.qualification_plan import (
+    build_checks,
+    describe_checks,
+    python_executable,
+    tool_sources,
+)
+from forge_dev_tools.qualification_report import (
+    installed_dependencies,
+    native_batch_summary,
+    slowest_tests,
+    write_job_summary,
+)
 from forge_dev_tools.qualification_scope import load_scope
 from forge_dev_tools.runtime import prepare
 from forge_dev_tools.selection import (
@@ -44,11 +54,8 @@ from forge_dev_tools.selection import (
     RunSelection,
     resolve_library_tests,
     select,
-    validate_layer_order,
 )
-from forge_dev_tools.source_setup import qualification_packages, source_path
 from forge_dev_tools.specifications import load_specifications
-from forge_dev_tools.test_layout import layered, native_roots
 from forge_dev_tools.verification_links import collect_results, declarations
 
 
@@ -144,7 +151,7 @@ def run(root: Path, selection: RunSelection, source: str, branch: str) -> bool:
         "regression-summary.json" if selection.mode == "all-steps" else "summary.json"
     )
     _write_json(build / name, summary)
-    _job_summary(summary)
+    write_job_summary(summary)
     return success
 
 
@@ -228,7 +235,7 @@ def run_step(
         clean = Path(directory) / "clean"
         env = {
             **os.environ,
-            "FORGE_CLEAN_PYTHON": _python(clean),
+            "FORGE_CLEAN_PYTHON": python_executable(clean),
             "FORGE_EVIDENCE": str(output),
             "FORGE_STEP": str(step),
             "FORGE_CONTRACT_SCOPE": contract_scope,
@@ -266,9 +273,9 @@ def run_step(
             )
         if (root / "modules/build").is_dir():
             env["MYPYPATH"] = os.pathsep.join(
-                (str(step / "src"), *map(str, _tool_sources(root)))
+                (str(step / "src"), *map(str, tool_sources(root)))
             )
-        checks = _checks(
+        checks = build_checks(
             root,
             step,
             output,
@@ -299,7 +306,7 @@ def run_step(
                 replace(
                     check,
                     command=(
-                        _python(dev),
+                        python_executable(dev),
                         "-m",
                         "forge_dev_tools.native_parallel",
                         str(workers),
@@ -349,7 +356,7 @@ def run_step(
             and not models.requested
             and os.environ.get("GITHUB_ACTIONS") == "true"
         ):
-            environment = capture(_python(dev), _python(clean))
+            environment = capture(python_executable(dev), python_executable(clean))
             _write_json(output / "qualification-environment.json", environment)
             print(f"Qualification environment captured: {environment['available']}")
         manifest = {
@@ -363,9 +370,9 @@ def run_step(
             "gates": {layer: gates[layer] for layer in layers},
             "layer_status": gates,
             "checks": {key: asdict(value) for key, value in results.items()},
-            "check_plan": _check_plan(checks),
+            "check_plan": describe_checks(checks),
             "python": sys.version.split()[0],
-            "dependencies": _dependencies(output),
+            "dependencies": installed_dependencies(output),
             "model_collections": model_plan,
             "docs_scope": docs_scope,
             "contract_scope": contract_scope,
@@ -377,8 +384,8 @@ def run_step(
                 "pending" if native_scope == "primary" else "not_applicable"
             ),
             "duration_seconds": time.monotonic() - started,
-            "slowest_tests": _slowest_tests(output),
-            "native_batch": _native_batch_summary(output),
+            "slowest_tests": slowest_tests(output),
+            "native_batch": native_batch_summary(output),
             "artifacts": sorted(
                 str(path.relative_to(output))
                 for path in output.rglob("*")
@@ -472,7 +479,7 @@ def _reuse_primary(
             dev, clean = workspace / "dev", workspace / "clean"
             output = workspace / "setup"
             output.mkdir()
-            checks = _checks(
+            checks = build_checks(
                 root,
                 step,
                 output,
@@ -488,7 +495,7 @@ def _reuse_primary(
                 source,
                 branch,
                 {check.name: check.layer for check in checks},
-                expected_plan=_check_plan(checks),
+                expected_plan=describe_checks(checks),
             )
             setup = [
                 check
@@ -502,7 +509,7 @@ def _reuse_primary(
                 result.status != "passed" for result in observed.values()
             ):
                 raise ValueError("Current environment setup failed")
-            environment = capture(_python(dev), _python(clean))
+            environment = capture(python_executable(dev), python_executable(clean))
             if environment != prior:
                 raise ValueError("Installed environments are not equivalent")
             prepare(step, output)
@@ -531,7 +538,7 @@ def _reuse_primary(
             copied.append(build / "qualification-reuse.json")
             _write_json(build / "qualification-reuse.json", receipt)
         summary = json.loads((build / "summary.json").read_text(encoding="utf-8"))
-        _job_summary(summary, reuse=receipt)
+        write_job_summary(summary, reuse=receipt)
         return True
     except (
         OSError,
@@ -666,7 +673,7 @@ def _reuse_permanent(
             dev, clean = workspace / "dev", workspace / "clean"
             output = workspace / "setup"
             output.mkdir()
-            checks = _checks(
+            checks = build_checks(
                 root,
                 step,
                 output,
@@ -688,7 +695,7 @@ def _reuse_permanent(
                 result.status != "passed" for result in observed.values()
             ):
                 raise ValueError("Current environment setup failed")
-            environment = capture(_python(dev), _python(clean))
+            environment = capture(python_executable(dev), python_executable(clean))
             prepare(step, output)
             runtime = json.loads((output / "runtime.json").read_text())
             validated = validate_adoption_receipt(
@@ -699,7 +706,7 @@ def _reuse_permanent(
                 tested_commit=provenance["tested_commit"],
                 accepted_commit=provenance["accepted_commit"],
                 expected_checks={check.name: check.layer for check in checks},
-                expected_plan=_check_plan(checks),
+                expected_plan=describe_checks(checks),
                 expected_strategy=selection.strategy,
                 current_environment=environment,
                 current_runtime=runtime,
@@ -740,7 +747,7 @@ def _reuse_permanent(
         print(
             f"Adopted qualification for {source} from execution {binding['source_sha']}."
         )
-        _job_summary(
+        write_job_summary(
             summary,
             reuse={
                 **receipt,
@@ -771,496 +778,6 @@ def _reuse_permanent(
         return False
 
 
-def _checks(
-    root: Path,
-    step: Path,
-    output: Path,
-    layers: list[str],
-    dev: Path,
-    clean: Path,
-    strategy: str,
-    runtime_cache: Path,
-    *,
-    complete_docs: bool = True,
-    fast_source: bool = False,
-    aggregate_tooling: bool = True,
-) -> list[Check]:
-    host = sys.executable
-    ordered = step == root and (root / "modules/build").is_dir()
-    if ordered:
-        validate_layer_order(layers)
-    if fast_source and set(layers) & {"integration", "backend"}:
-        raise ValueError("Source feedback cannot run integration or native tests")
-    python = host if fast_source else _python(dev)
-    source_tooling = ordered and os.environ.get("PYTHONPATH") == source_path(
-        qualification_packages(root)
-    )
-    dev_needs = () if fast_source else ("dev_install",)
-    tests = output / "tests"
-    checks: list[Check] = []
-    stop = ("-x",) if strategy == "fail-fast" else ()
-    if "static" in layers:
-        paths: tuple[str, ...] = (
-            str(step / "src"),
-            str(step / "tests"),
-            str(step / "examples"),
-        )
-        paths += tuple(map(str, (*_tool_sources(root), *_tool_tests(root))))
-        checks.extend(
-            [
-                Check("lint", "static", (host, "-m", "ruff", "check", *paths)),
-                Check(
-                    "format", "static", (host, "-m", "ruff", "format", "--diff", *paths)
-                ),
-            ]
-        )
-    if "docs" in layers:
-        checks.append(
-            Check(
-                "api_preflight",
-                "docs",
-                (
-                    host,
-                    "-m",
-                    "forge_dev_tools.docs_cli",
-                    str(step),
-                    str(output / "docs"),
-                ),
-            )
-        )
-        contract_test = step / "tests/integration/test_docs_contract.py"
-        if contract_test.is_file():
-            checks.append(
-                Check(
-                    "api_contract",
-                    "docs",
-                    (
-                        host,
-                        "-m",
-                        "pytest",
-                        *stop,
-                        str(contract_test),
-                        f"--junitxml={tests / 'docs-contract.xml'}",
-                    ),
-                    ("api_preflight",),
-                )
-            )
-    overlap_clean = "integration" in layers
-    clean_env = Check(
-        "clean_env", "setup", (host, "-m", "venv", str(clean)), overlap=overlap_clean
-    )
-    clean_install = Check(
-        "clean_install",
-        "setup",
-        (_python(clean), "-I", "-m", "pip", "install", str(step))
-        if source_tooling
-        else (_python(clean), "-m", "pip", "install", str(step)),
-        ("clean_env", "dev_install"),
-        overlap=overlap_clean,
-    )
-    if fast_source:
-        checks.append(Check("versions", "setup", (python, "-m", "pip", "freeze")))
-    elif set(layers) & {"static", "unit", "integration", "backend"}:
-        checks.append(Check("dev_env", "setup", (host, "-m", "venv", str(dev))))
-        if overlap_clean:
-            checks.append(clean_env)
-        checks.extend(
-            [
-                Check(
-                    "dev_install",
-                    "setup",
-                    (
-                        python,
-                        "-I",
-                        str(
-                            root / "modules/common/src/forge_dev_tools/source_setup.py"
-                        ),
-                        "--product",
-                        str(step),
-                        *map(str, _tool_packages(root)),
-                    )
-                    if source_tooling
-                    else (
-                        python,
-                        "-m",
-                        "pip",
-                        "install",
-                        str(step),
-                        *map(str, _tool_packages(root)),
-                    ),
-                    ("dev_env",),
-                ),
-                Check(
-                    "versions",
-                    "setup",
-                    (python, "-m", "pip", "freeze"),
-                    ("dev_install",),
-                ),
-            ]
-        )
-        if overlap_clean:
-            # Both installations may write to the snapshot's setuptools metadata.
-            # Prepare the second venv concurrently, not two builds of one source.
-            checks.append(clean_install)
-    if "static" in layers:
-        checks.extend(
-            [
-                Check(
-                    "types",
-                    "static",
-                    (
-                        python,
-                        "-m",
-                        "mypy",
-                        *(
-                            ("--explicit-package-bases",)
-                            if (root / "modules/build").is_dir()
-                            else ()
-                        ),
-                        str(step / "src"),
-                        *map(str, _tool_sources(root)),
-                    ),
-                    dev_needs,
-                ),
-                Check(
-                    "architecture",
-                    "static",
-                    (
-                        host,
-                        "-m",
-                        "pytest",
-                        *stop,
-                        str(step / "tests/static"),
-                        f"--junitxml={tests / 'static.xml'}",
-                    ),
-                ),
-            ]
-        )
-        if aggregate_tooling:
-            checks.append(
-                Check(
-                    "tooling_tests",
-                    "static",
-                    (
-                        host,
-                        "-m",
-                        "pytest",
-                        *stop,
-                        *(str(package / "tests") for package in _tool_packages(root)),
-                        f"--ignore={_api_test_path(root)}",
-                        f"--junitxml={tests / 'tooling.xml'}",
-                    ),
-                    # Use the existing background worker for independent source
-                    # tests; runtime_health still requires tooling success.
-                    overlap=(step == root and (root / "modules/build").is_dir()),
-                )
-            )
-        checks.extend(_api_checks(root, step, tests, stop))
-    if "static" in layers and (step / "composition.yml").is_file():
-        checks.append(
-            Check(
-                "composition_contract",
-                "static",
-                (
-                    host,
-                    "-m",
-                    "forge_dev_tools.composition",
-                    "validate",
-                    str(step),
-                    str(output),
-                ),
-            )
-        )
-    if "unit" in layers:
-        checks.append(
-            Check(
-                "unit",
-                "unit",
-                (
-                    python,
-                    "-m",
-                    "pytest",
-                    *stop,
-                    "-p",
-                    "forge_dev_tools.verification_collection",
-                    str(step / "tests/unit"),
-                    f"--cov={package_name(step)}",
-                    f"--cov-report=xml:{tests / 'coverage.xml'}",
-                    f"--junitxml={tests / 'unit.xml'}",
-                ),
-                dev_needs,
-            )
-        )
-    if "static" in layers and layered(step):
-        checks.append(
-            Check(
-                "test_contracts",
-                "static",
-                (
-                    host,
-                    "-m",
-                    "forge_dev_tools.test_layout",
-                    str(step),
-                    str(tests / "review-inventory.json"),
-                ),
-            )
-        )
-    if "integration" in layers:
-        checks.append(
-            Check(
-                "integration",
-                "integration",
-                (
-                    python,
-                    "-m",
-                    "pytest",
-                    *stop,
-                    "-p",
-                    "forge_dev_tools.verification_collection",
-                    str(step / "tests/integration"),
-                    *(
-                        f"--ignore={path}"
-                        for path in native_roots(step)
-                        if layered(step)
-                    ),
-                    f"--ignore={step / 'tests/integration/test_docs.py'}",
-                    f"--ignore={step / 'tests/integration/test_docs_contract.py'}",
-                    f"--junitxml={tests / 'integration.xml'}",
-                ),
-                ("dev_install", "clean_install"),
-            )
-        )
-    if "integration" in layers and (step / "api/modeling").is_dir():
-        checks.append(
-            Check(
-                "api_examples",
-                "integration",
-                (
-                    host,
-                    "-m",
-                    "forge_dev_tools.contract_examples",
-                    str(step),
-                    str(output),
-                    _python(clean),
-                ),
-                ("clean_install",),
-            )
-        )
-    if "backend" in layers:
-        # Do not initialize CAD when a required cheap source check has failed.
-        preconditions = tuple(
-            check.name
-            for check in checks
-            if check.name
-            in {
-                "lint",
-                "format",
-                "api_preflight",
-                "api_contract",
-                "active_api_contract",
-                "architecture",
-                "tooling_tests",
-                "types",
-                "unit",
-                "integration",
-                "api_examples",
-                "composition_contract",
-                "test_contracts",
-                "dev_install",
-            }
-        )
-        checks.extend(
-            [
-                Check(
-                    "runtime_health",
-                    "setup",
-                    (
-                        host,
-                        "-m",
-                        "forge_dev_tools.runtime",
-                        str(step),
-                        str(output),
-                        "--cache",
-                        str(runtime_cache),
-                    ),
-                    preconditions,
-                ),
-                Check(
-                    "backend",
-                    "backend",
-                    (
-                        python,
-                        "-m",
-                        "pytest",
-                        *stop,
-                        "-v",
-                        "-p",
-                        "forge_dev_tools.model_collections",
-                        "-p",
-                        "forge_dev_tools.verification_collection",
-                        *map(str, native_roots(step)),
-                        f"--junitxml={tests / 'backend.xml'}",
-                    ),
-                    ("dev_install", "runtime_health"),
-                ),
-            ]
-        )
-    if "backend" in layers and (step / "composition.yml").is_file():
-        checks.append(
-            Check(
-                "composition_evidence",
-                "backend",
-                (
-                    host,
-                    "-m",
-                    "forge_dev_tools.composition",
-                    "collect",
-                    str(step),
-                    str(output),
-                ),
-                ("runtime_health",),
-            )
-        )
-    if "docs" in layers and (
-        complete_docs or "integration" in layers or "backend" in layers
-    ):
-        # Regenerate from observed artifacts, never from preflight placeholders.
-        checks.append(
-            Check(
-                "api_generate",
-                "docs",
-                (
-                    host,
-                    "-m",
-                    "forge_dev_tools.docs_cli",
-                    str(step),
-                    str(output / "docs"),
-                ),
-                ("api_preflight",),
-            )
-        )
-        if complete_docs:
-            checks.append(
-                Check(
-                    "api_validate",
-                    "docs",
-                    (
-                        host,
-                        "-m",
-                        "pytest",
-                        *stop,
-                        str(step / "tests/integration/test_docs.py"),
-                        f"--junitxml={tests / 'docs.xml'}",
-                    ),
-                    ("api_generate",),
-                )
-            )
-    return _ordered_checks(checks, layers) if ordered else checks
-
-
-def _ordered_checks(checks: list[Check], layers: list[str]) -> list[Check]:
-    """Apply layer priority without moving setup or final evidence past consumers."""
-    final_names = {"api_generate", "api_validate"}
-    setup = [
-        check
-        for check in checks
-        if check.layer == "setup" and check.name != "runtime_health"
-    ]
-    final = [check for check in checks if check.name in final_names]
-    plan: list[Check] = []
-    for layer in layers:
-        group = [
-            check
-            for check in checks
-            if check.name not in final_names
-            and (
-                check.layer == layer
-                or (layer == "backend" and check.name == "runtime_health")
-            )
-        ]
-        if setup and layer != "docs":
-            # Keep inexpensive lint/format before installation when static leads.
-            if layer == "static":
-                early = [c for c in group if c.name in {"lint", "format"}]
-                plan.extend(early)
-                group = [c for c in group if c not in early]
-            plan.extend(setup)
-            setup = []
-        plan.extend(group)
-    return [*plan, *setup, *final]
-
-
-def _check_plan(checks: list[Check]) -> dict[str, dict[str, Any]]:
-    """Record the exact order, prerequisites and overlap policy."""
-    return {
-        check.name: {
-            "layer": check.layer,
-            "needs": list(check.needs),
-            "overlap": check.overlap,
-        }
-        for check in checks
-    }
-
-
-def _tool_packages(
-    root: Path, *, include_publication: bool = False
-) -> tuple[Path, ...]:
-    """Resolve qualification owners; retain legacy and full static audit scope."""
-    if not (root / "modules/build").is_dir():
-        return (root / "tools",)
-    packages = qualification_packages(root)
-    if include_publication:
-        packages += (root / "modules/archive", root / "modules/pages")
-    return packages
-
-
-def _tool_sources(root: Path) -> tuple[Path, ...]:
-    return tuple(
-        package / "src" for package in _tool_packages(root, include_publication=True)
-    )
-
-
-def _tool_tests(root: Path) -> tuple[Path, ...]:
-    return tuple(
-        package / "tests" for package in _tool_packages(root, include_publication=True)
-    )
-
-
-def _api_test_path(root: Path) -> Path:
-    if (root / "modules/build").is_dir():
-        return root / "modules/documentation/tests/test_api_contracts.py"
-    return root / "tools/tests/test_api_contracts.py"
-
-
-def _api_checks(
-    root: Path,
-    step: Path,
-    tests: Path,
-    stop: tuple[str, ...],
-) -> list[Check]:
-    """Validate only the selected snapshot; history is separate maintenance."""
-    module = _api_test_path(root)
-    command = (sys.executable, "-m", "pytest", *stop)
-    checks = []
-
-    def node(owner: Path) -> str:
-        return f"{module}::test_real_contracts_and_bindings[{step_name(owner)}]"
-
-    if (step / "api/modeling").is_dir():
-        checks.append(
-            Check(
-                "active_api_contract",
-                "static",
-                (
-                    *command,
-                    node(step),
-                    f"--junitxml={tests / 'api-active.xml'}",
-                ),
-            )
-        )
-    return checks
-
-
 def _source_clean(root: Path, source: str) -> bool:
     try:
         actual = subprocess.check_output(
@@ -1283,157 +800,5 @@ def _status(results: list[CheckResult]) -> str:
     return "passed"
 
 
-def _python(path: Path) -> str:
-    return str(path / ("Scripts/python.exe" if os.name == "nt" else "bin/python"))
-
-
-def _slowest_tests(output: Path) -> list[dict[str, Any]]:
-    """Read measured testcase durations, retaining the slowest twenty."""
-    rows: list[dict[str, Any]] = []
-    for path in sorted((output / "tests").glob("*.xml")):
-        if path.name == "coverage.xml":
-            continue
-        try:
-            tests = ET.parse(path).iter("testcase")
-        except ET.ParseError:
-            continue
-        for test in tests:
-            rows.append(
-                {
-                    "layer": path.stem,
-                    "test": f"{test.get('classname')}::{test.get('name')}",
-                    "duration_seconds": float(test.get("time", "0")),
-                }
-            )
-    return sorted(rows, key=lambda row: row["duration_seconds"], reverse=True)[:20]
-
-
-def _native_batch_summary(output: Path) -> dict[str, Any]:
-    """Expose measured native process/container costs without copying raw records."""
-    path = output / "runtime-batch.json"
-    if not path.is_file():
-        return {}
-    data = json.loads(path.read_text(encoding="utf-8"))
-    return {
-        key: data[key]
-        for key in (
-            "mode",
-            "batch_container_starts",
-            "container_start_seconds",
-            "observed_cli_launches",
-            "completed_cli_launches_by_role",
-            "completed_cli_seconds",
-            "isolated_session_container_starts",
-            "duration_seconds",
-        )
-    }
-
-
-def _dependencies(output: Path) -> list[str]:
-    path = output / "logs/versions.log"
-    if not path.is_file():
-        return []
-    return path.read_text(encoding="utf-8", errors="replace").splitlines()[1:]
-
-
 def _write_json(path: Path, value: dict[str, Any]) -> None:
     path.write_text(json.dumps(value, indent=2) + "\n", encoding="utf-8")
-
-
-def _job_summary(
-    summary: dict[str, Any], *, reuse: dict[str, Any] | None = None
-) -> None:
-    lines = [f"## Forge {summary['mode']}: {summary['result']}"]
-    if reuse is not None:
-        if "accepted_source_sha" in reuse:
-            lines.extend(
-                [
-                    f"Adopted qualification from run {reuse['run_id']}.",
-                    f"Original execution: {reuse['execution_source_sha']}",
-                    f"Accepted source: {reuse['accepted_source_sha']}",
-                ]
-            )
-        else:
-            lines.append(f"Reused exact qualification from run {reuse['run_id']}.")
-        lines.extend(
-            [
-                f"Validation duration: {reuse['validation_seconds']:.1f} seconds",
-                "No tests re-executed. The results and check timings below "
-                "describe the original execution.",
-            ]
-        )
-    duration_label = "Original execution duration" if reuse is not None else "Duration"
-    lines.extend(
-        [
-            f"Strategy: {summary['run_strategy']} ({summary['strategy_source']})",
-            f"{duration_label}: {summary['duration_seconds']:.1f} seconds",
-            "",
-            "| Step | Static | Unit | Integration | Docs | Backend | Result |",
-            "| --- | --- | --- | --- | --- | --- | --- |",
-        ]
-    )
-    for step in summary["steps"]:
-        values = [
-            step["step"],
-            *(step["layer_status"].get(layer, "not_applicable") for layer in LAYERS),
-            step["result"],
-        ]
-        lines.append("| " + " | ".join(values) + " |")
-    for step in summary["steps"]:
-        if "docs_scope" in step:
-            lines.extend(
-                [
-                    "",
-                    f"{step['step']} docs: {step['docs_scope']}; "
-                    f"historical contracts: {step['contract_scope']}",
-                ]
-            )
-        if checks := step.get("checks"):
-            lines.extend(
-                [
-                    "",
-                    f"### {step['step']} checks",
-                    "",
-                    "| Check | Layer | Status | Seconds | Prerequisites | Execution |",
-                    "| --- | --- | --- | ---: | --- | --- |",
-                ]
-            )
-            for name, result in checks.items():
-                spec = step.get("check_plan", {}).get(name, {})
-                needs = ", ".join(spec.get("needs", [])) or "—"
-                execution = "Overlap eligible" if spec.get("overlap") else "Foreground"
-                lines.append(
-                    f"| {name} | {spec.get('layer', '—')} | {result['status']} | "
-                    f"{result['duration_seconds']:.1f} | {needs} | {execution} |"
-                )
-        if plan := step.get("model_collections"):
-            lines.append(
-                f"Requested: {plan['requested']}; effective: {plan['effective']}; "
-                f"risk: {plan['escalation'] or plan['reason']}"
-            )
-        if step.get("source_feedback"):
-            lines.append("Source feedback uses the prepared tooling interpreter.")
-        if step.get("aggregate_tooling") is False:
-            lines.append(
-                "Aggregate tooling deferred; affected modules run independently."
-            )
-        if execution := step.get("native_execution_plan"):
-            lines.append(
-                f"Native execution plan: {execution['workers']} workers; "
-                f"{execution['reason']}"
-            )
-        if batch := step.get("native_batch"):
-            lines.extend(
-                [
-                    "",
-                    f"{step['step']} native runtime mode: {batch['mode']}; "
-                    f"{batch['batch_container_starts']} batch containers, "
-                    f"{batch['observed_cli_launches']} observed CLI launches, "
-                    f"{batch['duration_seconds']:.1f}s session wall time.",
-                ]
-            )
-    text = "\n".join(lines) + "\n"
-    print(text, end="", flush=True)
-    if path := os.environ.get("GITHUB_STEP_SUMMARY"):
-        with Path(path).open("a", encoding="utf-8") as stream:
-            stream.write(text)

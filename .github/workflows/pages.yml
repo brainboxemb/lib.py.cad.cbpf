@@ -199,13 +199,7 @@ jobs:
       - name: Generate the lane projection without write permission
         env:
           LANE: ${{ inputs.lane }}
-        run: |
-          set -euo pipefail
-          scope=()
-          if [[ "$CURRENT_ONLY" == true ]]; then scope=(--current-only); fi
-          python -m forge_dev_tools.pages.prepare_checkout --repo . --lane "$LANE" "${scope[@]}"
-          python -m forge_dev_tools.pages.doc_projection --root . --out build/projection \
-            --repository "$GITHUB_REPOSITORY" --lane "$LANE" --independent "${scope[@]}"
+        run: python -m forge_dev_tools.pages.lane_workflow generate
       - uses: actions/upload-artifact@v4
         with:
           name: lane-documents
@@ -240,19 +234,7 @@ jobs:
         id: publish
         env:
           LANE: ${{ inputs.lane }}
-        shell: bash
-        run: |
-          set -euo pipefail
-          scope=()
-          if [[ "$CURRENT_ONLY" == true ]]; then scope=(--current-only); fi
-          result="$(python -m forge_dev_tools.pages.doc_publish --root . \
-            --repository "$GITHUB_REPOSITORY" --lane "$LANE" \
-            --projection "$RUNNER_TEMP/lane-documents" "${scope[@]}")"
-          for name in source_sha doc_sha; do
-            sha="$(jq -er --arg key "$name" '.[$key]' <<< "$result")"
-            [[ "$sha" =~ ^[0-9a-f]{40}$ ]]
-            echo "$name=$sha" >> "$GITHUB_OUTPUT"
-          done
+        run: python -m forge_dev_tools.pages.lane_workflow publish-documents
 
   render-lane:
     needs: publish-documents
@@ -287,24 +269,7 @@ jobs:
         env:
           LANE: ${{ inputs.lane }}
           DOC_SHA: ${{ needs.publish-documents.outputs.doc_sha }}
-        shell: bash
-        run: |
-          set -euo pipefail
-          args=()
-          if [[ -n "$DOC_SHA" ]]; then args=(--doc-sha "$DOC_SHA"); fi
-          scope=()
-          render_scope=full
-          if [[ "$CURRENT_ONLY" == true ]]; then
-            scope=(--current-only)
-            render_scope=current
-          fi
-          echo "scope=$render_scope" >> "$GITHUB_OUTPUT"
-          refs="$(python -m forge_dev_tools.pages.doc_compose --root . \
-            --out build/projection --repository "$GITHUB_REPOSITORY" \
-            --lane "$LANE" "${args[@]}" "${scope[@]}")"
-          echo "expected-refs=$refs" >> "$GITHUB_OUTPUT"
-          python -m forge_dev_tools.pages.site_build --site site \
-            --projection build/projection --build build/lane --lane "$LANE" "${scope[@]}"
+        run: python -m forge_dev_tools.pages.lane_workflow render
       - uses: actions/upload-artifact@v4
         with:
           name: lane-site
@@ -341,36 +306,11 @@ jobs:
           LANE: ${{ inputs.lane }}
           EXPECTED_REFS: ${{ needs.render-lane.outputs.expected-refs }}
           RENDER_SCOPE: ${{ needs.render-lane.outputs.scope }}
-        shell: bash
-        run: |
-          set -euo pipefail
-          test -n "$EXPECTED_REFS"
-          scope=()
-          case "$RENDER_SCOPE" in
-            current)
-              [[ "$LANE" != test && "$CURRENT_ONLY" == true ]]
-              test ! -e "$RUNNER_TEMP/lane-site/history"
-              test ! -e "$RUNNER_TEMP/lane-site/steps"
-              scope=(--current-only)
-              ;;
-            full)
-              [[ "$CURRENT_ONLY" != true ]]
-              if [[ "$LANE" != test ]]; then
-                test -f "$RUNNER_TEMP/lane-site/history/index.html"
-                test -f "$RUNNER_TEMP/lane-site/steps/index.html"
-              fi
-              ;;
-            *) echo "::error::Missing or invalid render scope"; exit 1 ;;
-          esac
-          python -m forge_dev_tools.pages.publish --repo . --site "$RUNNER_TEMP/lane-site" \
-            --lane "$LANE" --expected-refs-json "$EXPECTED_REFS" "${scope[@]}"
+        run: python -m forge_dev_tools.pages.lane_workflow publish
       - name: Request Pages hosting refresh if enabled
         env:
           GH_TOKEN: ${{ github.token }}
-        run: |
-          if ! gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"; then
-            echo "::warning::Hosting refresh unavailable. The static lane is published."
-          fi
+        run: python modules/pages/src/forge_dev_tools/pages/hosting.py
 
   reconcile-test-claim:
     # A claim notification is a wake-up only; all authority comes from live
@@ -397,6 +337,17 @@ jobs:
     steps:
       # An all-skipped notifier workflow can itself report success. Verify
       # the actual notification job before installing the publisher.
+      - name: Checkout the exact trusted notifier entry point
+        if: github.event_name == 'workflow_run' && github.event.workflow_run.name == 'PR claim change'
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          path: notification-source
+          fetch-depth: 1
+          fetch-tags: false
+          persist-credentials: false
+          sparse-checkout: modules/pages/src/forge_dev_tools/pages/claim_notification.py
+          sparse-checkout-cone-mode: false
       - name: Confirm the notifier actually ran
         id: notification
         if: github.event_name == 'workflow_run' && github.event.workflow_run.name == 'PR claim change'
@@ -404,19 +355,12 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           RUN_ID: ${{ github.event.workflow_run.id }}
           ATTEMPT: ${{ github.event.workflow_run.run_attempt }}
-        shell: bash
-        run: |
-          set -euo pipefail
-          [[ "$RUN_ID" =~ ^[0-9]+$ && "$ATTEMPT" =~ ^[0-9]+$ ]]
-          jobs="$(gh api --paginate "repos/$GITHUB_REPOSITORY/actions/runs/$RUN_ID/attempts/$ATTEMPT/jobs" \
-            --jq '.jobs[] | select(.name == "notify" and .conclusion == "success") | .id')"
-          if [[ -z "$jobs" ]]; then
-            echo "reconcile=false" >> "$GITHUB_OUTPUT"
-          fi
+        run: python3 notification-source/modules/pages/src/forge_dev_tools/pages/claim_notification.py
       - uses: actions/checkout@v4
         if: steps.notification.outputs.reconcile != 'false'
         with:
           ref: main
+          path: publisher-source
           fetch-depth: 1
       - uses: actions/setup-python@v5
         if: steps.notification.outputs.reconcile != 'false'
@@ -424,16 +368,19 @@ jobs:
           python-version: "3.12"
       - name: Install trusted projection dependencies
         if: steps.notification.outputs.reconcile != 'false'
+        working-directory: publisher-source
         run: python -m pip install ./modules/{common,verification,documentation,archive,pages}
       - name: Publish current claim
         id: claim
         if: steps.notification.outputs.reconcile != 'false'
         env:
           GH_TOKEN: ${{ github.token }}
+        working-directory: publisher-source
         run: python -m forge_dev_tools.pr_output
       - name: Request independent Pages refresh
         # A manual dispatch or rerun can recover a previously failed dispatch.
         if: steps.notification.outputs.reconcile != 'false' && (steps.claim.outputs.changed == 'true' || github.event_name == 'workflow_dispatch' || github.run_attempt != '1')
         env:
           GH_TOKEN: ${{ github.token }}
+        working-directory: publisher-source
         run: gh workflow run pages.yml --ref main --repo "$GITHUB_REPOSITORY" -f lane=test

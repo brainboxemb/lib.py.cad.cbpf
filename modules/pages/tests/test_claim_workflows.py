@@ -74,24 +74,42 @@ def test_claim_notification_wakes_only_the_existing_trusted_publisher() -> None:
         "pull-requests": "read",
     }
     steps = job["steps"]
-    notification = steps[0]
+    trusted, notification, publisher_checkout = steps[:3]
+    assert trusted["uses"].startswith("actions/checkout@")
+    assert trusted["if"] == notification["if"]
+    assert trusted["with"]["ref"] == "${{ github.sha }}"
+    assert trusted["with"]["path"] == "notification-source"
+    assert trusted["with"]["persist-credentials"] == "false"
+    assert trusted["with"]["sparse-checkout"] == (
+        "modules/pages/src/forge_dev_tools/pages/claim_notification.py"
+    )
     assert notification["id"] == "notification"
     assert "github.event.workflow_run.name == 'PR claim change'" in notification["if"]
-    assert "attempts/$ATTEMPT/jobs" in notification["run"]
-    assert '.name == "notify" and .conclusion == "success"' in notification["run"]
-    assert 'echo "reconcile=false"' in notification["run"]
+    assert notification["run"] == (
+        "python3 notification-source/modules/pages/src/forge_dev_tools/pages/"
+        "claim_notification.py"
+    )
     assert notification["env"]["RUN_ID"] == "${{ github.event.workflow_run.id }}"
-    assert steps[1]["uses"].startswith("actions/checkout@")
-    assert steps[1]["with"]["ref"] == "main"
+    assert notification["env"]["ATTEMPT"] == (
+        "${{ github.event.workflow_run.run_attempt }}"
+    )
+    assert publisher_checkout["uses"].startswith("actions/checkout@")
+    assert publisher_checkout["with"]["ref"] == "main"
+    assert publisher_checkout["with"]["path"] == "publisher-source"
     assert all(
         "steps.notification.outputs.reconcile != 'false'" in step["if"]
-        for step in steps[1:]
+        for step in steps[2:]
     )
-    assert [step["run"] for step in steps[1:] if "run" in step] == [
+    assert [step["run"] for step in steps[2:] if "run" in step] == [
         "python -m pip install ./modules/{common,verification,documentation,archive,pages}",
         "python -m forge_dev_tools.pr_output",
         'gh workflow run pages.yml --ref main --repo "$GITHUB_REPOSITORY" -f lane=test',
     ]
+    assert all(
+        step["working-directory"] == "publisher-source"
+        for step in steps[2:]
+        if "run" in step
+    )
     assert all(
         step.get("uses", "").split("@")[0]
         in {"", "actions/checkout", "actions/setup-python"}
@@ -155,8 +173,8 @@ def test_pages_prs_keep_current_checks_without_history():
         for step in jobs["render-lane"]["steps"]
         if step.get("name") == "Render exactly this lane's own document projection"
     )
-    assert 'if [[ "$CURRENT_ONLY" == true ]]' in publish["run"]
-    assert '--lane "$LANE" "${scope[@]}"' in publish["run"]
+    assert publish["run"] == "python -m forge_dev_tools.pages.lane_workflow render"
+    assert publish["env"]["DOC_SHA"] == "${{ needs.publish-documents.outputs.doc_sha }}"
     assert (
         jobs["verify-current-templates"]["if"] == "github.event_name == 'pull_request'"
     )
@@ -207,27 +225,46 @@ def test_permanent_current_scope_is_consistent_and_independent():
         "(inputs.lane == 'main' || inputs.lane == 'dev') }}"
     )
     stages = {
-        "generate-documents": ("prepare_checkout", "doc_projection"),
-        "publish-documents": ("doc_publish",),
-        "render-lane": ("doc_compose", "site_build"),
-        "publish-lane": ("pages.publish",),
+        "generate-documents": "generate",
+        "publish-documents": "publish-documents",
+        "render-lane": "render",
+        "publish-lane": "publish",
     }
-    for name, commands in stages.items():
+    for name, operation in stages.items():
         steps = workflow["jobs"][name]["steps"]
-        scoped = [
-            step["run"]
-            for step in steps
-            if "scope=(--current-only)" in step.get("run", "")
-        ]
-        assert len(scoped) == 1
-        if name == "publish-lane":
-            assert 'case "$RENDER_SCOPE" in' in scoped[0]
-            assert 'test -f "$RUNNER_TEMP/lane-site/history/index.html"' in scoped[0]
-            assert "needs.render-lane.outputs.scope" in str(steps)
-        else:
-            assert 'if [[ "$CURRENT_ONLY" == true ]]' in scoped[0]
-        assert all(command in scoped[0] for command in commands)
-        assert scoped[0].count('"${scope[@]}"') == len(commands)
+        commands = [step for step in steps if "lane_workflow" in step.get("run", "")]
+        assert len(commands) == 1
+        assert commands[0]["run"] == (
+            f"python -m forge_dev_tools.pages.lane_workflow {operation}"
+        )
+        assert commands[0]["env"]["LANE"] == "${{ inputs.lane }}"
+    assert workflow["jobs"]["publish-documents"]["outputs"] == {
+        "source_sha": "${{ steps.publish.outputs.source_sha }}",
+        "doc_sha": "${{ steps.publish.outputs.doc_sha }}",
+    }
+    assert workflow["jobs"]["render-lane"]["outputs"] == {
+        "expected-refs": "${{ steps.render.outputs.expected-refs }}",
+        "scope": "${{ steps.render.outputs.scope }}",
+    }
+    publish = next(
+        step
+        for step in workflow["jobs"]["publish-lane"]["steps"]
+        if "lane_workflow" in step.get("run", "")
+    )
+    assert publish["env"]["EXPECTED_REFS"] == (
+        "${{ needs.render-lane.outputs.expected-refs }}"
+    )
+    assert publish["env"]["RENDER_SCOPE"] == "${{ needs.render-lane.outputs.scope }}"
+
+    hosting = workflow["jobs"]["publish-lane"]["steps"][-1]
+    assert hosting["run"] == "python modules/pages/src/forge_dev_tools/pages/hosting.py"
+    assert hosting["env"]["GH_TOKEN"] == "${{ github.token }}"
+    assert all(
+        len(step["run"].splitlines()) == 1
+        for job in workflow["jobs"].values()
+        for step in job["steps"]
+        if "run" in step
+    )
 
 
 def test_history_is_independently_dispatched_from_new_acceptance():
