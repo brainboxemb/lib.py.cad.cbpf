@@ -29,7 +29,7 @@ assembly.show_assembled()
 model = assembly.show_exploded("Manual")
 ```
 
-[Native model](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5fc2fbb1a97ca17d6e13af0d5ecae66622205cda/current/step0133/examples/exploded_views/model.sc) · [Geometry verification](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5fc2fbb1a97ca17d6e13af0d5ecae66622205cda/current/step0133/examples/exploded_views/verification.json) · [Native session trace](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5fc2fbb1a97ca17d6e13af0d5ecae66622205cda/current/step0133/examples/exploded_views/session.json) · [IR](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5fc2fbb1a97ca17d6e13af0d5ecae66622205cda/current/step0133/examples/exploded_views/ir.json) · [Execution evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5fc2fbb1a97ca17d6e13af0d5ecae66622205cda/current/step0133/examples/exploded_views/execution.json)
+[Native model](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a2b9da1aee93040a4d1751ea0dfeb79833576861/current/step0133/examples/exploded_views/model.sc) · [Geometry verification](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a2b9da1aee93040a4d1751ea0dfeb79833576861/current/step0133/examples/exploded_views/verification.json) · [Native session trace](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a2b9da1aee93040a4d1751ea0dfeb79833576861/current/step0133/examples/exploded_views/session.json) · [IR](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a2b9da1aee93040a4d1751ea0dfeb79833576861/current/step0133/examples/exploded_views/ir.json) · [Execution evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a2b9da1aee93040a4d1751ea0dfeb79833576861/current/step0133/examples/exploded_views/execution.json)
 
 ## Expected behavior
 
@@ -45,7 +45,7 @@ model = assembly.show_exploded("Manual")
 
 Snapshot: **step0133**
 
-Qualified source: `515244b09ae0b7182f2f402df6cf9190e0b59fa2`
+Qualified source: `d99a63fbf65ca410eba6e59beff8efeb0443ab53`
 
 Qualification: **passed (adopted)**
 
@@ -112,10 +112,10 @@ model = assembly.show_exploded("Manual")
 | SolidCraft | observed |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5fc2fbb1a97ca17d6e13af0d5ecae66622205cda/current/step0133/examples/exploded_views/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5fc2fbb1a97ca17d6e13af0d5ecae66622205cda/current/step0133/examples/exploded_views/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5fc2fbb1a97ca17d6e13af0d5ecae66622205cda/current/step0133/examples/exploded_views/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5fc2fbb1a97ca17d6e13af0d5ecae66622205cda/current/step0133/api-examples/components.with-exploded-view/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a2b9da1aee93040a4d1751ea0dfeb79833576861/current/step0133/examples/exploded_views/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a2b9da1aee93040a4d1751ea0dfeb79833576861/current/step0133/examples/exploded_views/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a2b9da1aee93040a4d1751ea0dfeb79833576861/current/step0133/examples/exploded_views/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a2b9da1aee93040a4d1751ea0dfeb79833576861/current/step0133/api-examples/components.with-exploded-view/1.json)
 
 #### show_exploded {#components-show-exploded}
 
@@ -168,10 +168,10 @@ model = assembly.show_exploded("Manual")
 | SolidCraft | observed |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5fc2fbb1a97ca17d6e13af0d5ecae66622205cda/current/step0133/examples/exploded_views/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5fc2fbb1a97ca17d6e13af0d5ecae66622205cda/current/step0133/examples/exploded_views/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5fc2fbb1a97ca17d6e13af0d5ecae66622205cda/current/step0133/examples/exploded_views/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5fc2fbb1a97ca17d6e13af0d5ecae66622205cda/current/step0133/api-examples/components.show-exploded/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a2b9da1aee93040a4d1751ea0dfeb79833576861/current/step0133/examples/exploded_views/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a2b9da1aee93040a4d1751ea0dfeb79833576861/current/step0133/examples/exploded_views/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a2b9da1aee93040a4d1751ea0dfeb79833576861/current/step0133/examples/exploded_views/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a2b9da1aee93040a4d1751ea0dfeb79833576861/current/step0133/api-examples/components.show-exploded/1.json)
 
 #### show_assembled {#components-show-assembled}
 
@@ -223,10 +223,10 @@ model = assembly.show_exploded("Manual")
 | SolidCraft | observed |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5fc2fbb1a97ca17d6e13af0d5ecae66622205cda/current/step0133/examples/exploded_views/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5fc2fbb1a97ca17d6e13af0d5ecae66622205cda/current/step0133/examples/exploded_views/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5fc2fbb1a97ca17d6e13af0d5ecae66622205cda/current/step0133/examples/exploded_views/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5fc2fbb1a97ca17d6e13af0d5ecae66622205cda/current/step0133/api-examples/components.show-assembled/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a2b9da1aee93040a4d1751ea0dfeb79833576861/current/step0133/examples/exploded_views/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a2b9da1aee93040a4d1751ea0dfeb79833576861/current/step0133/examples/exploded_views/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a2b9da1aee93040a4d1751ea0dfeb79833576861/current/step0133/examples/exploded_views/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a2b9da1aee93040a4d1751ea0dfeb79833576861/current/step0133/api-examples/components.show-assembled/1.json)
 
 
 {{< /forge-details >}}
@@ -247,7 +247,7 @@ Realizes: [`SPEC-EXPLODED-VIEWS`](#spec-exploded-views)
 
 Snapshot: **step0133** · Qualification: **passed (adopted)**
 
-Qualified source: `515244b09ae0b7182f2f402df6cf9190e0b59fa2`
+Qualified source: `d99a63fbf65ca410eba6e59beff8efeb0443ab53`
 
 Expand a check to see its acceptance criteria, test implementation and observed cases. A declared test is not evidence that it passed or that its assertions are sufficient.
 
@@ -274,17 +274,17 @@ Verifies: [`SPEC-EXPLODED-VIEWS`](#spec-exploded-views), [`BKS-SC-EXPLODED-VIEWS
 
 Owner: integration.backend.solidcraft
 
-Test: **[TEST-EXPLODED-SC-NATIVE](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/515244b09ae0b7182f2f402df6cf9190e0b59fa2/tests/integration/backend/solidcraft/test_adapter_exploded_view.py#L15)**
+Test: **[TEST-EXPLODED-SC-NATIVE](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d99a63fbf65ca410eba6e59beff8efeb0443ab53/tests/integration/backend/solidcraft/test_adapter_exploded_view.py#L15)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/integration/backend/solidcraft/test_adapter_exploded_view.py::test_native_exploded_views | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5fc2fbb1a97ca17d6e13af0d5ecae66622205cda/current/step0133/native-workers/worker-3/tests/backend.xml) |
+| tests/integration/backend/solidcraft/test_adapter_exploded_view.py::test_native_exploded_views | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a2b9da1aee93040a4d1751ea0dfeb79833576861/current/step0133/native-workers/worker-3/tests/backend.xml) |
 
-Test: **[TEST-EXPLODED-SC-NESTED](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/515244b09ae0b7182f2f402df6cf9190e0b59fa2/tests/integration/backend/solidcraft/test_adapter_exploded_view.py#L160)**
+Test: **[TEST-EXPLODED-SC-NESTED](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d99a63fbf65ca410eba6e59beff8efeb0443ab53/tests/integration/backend/solidcraft/test_adapter_exploded_view.py#L160)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/integration/backend/solidcraft/test_adapter_exploded_view.py::test_native_nested_exploded_view | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5fc2fbb1a97ca17d6e13af0d5ecae66622205cda/current/step0133/native-workers/worker-3/tests/backend.xml) |
+| tests/integration/backend/solidcraft/test_adapter_exploded_view.py::test_native_nested_exploded_view | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a2b9da1aee93040a4d1751ea0dfeb79833576861/current/step0133/native-workers/worker-3/tests/backend.xml) |
 
 {{< /forge-record >}}
 
