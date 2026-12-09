@@ -2,8 +2,8 @@
 
 import pytest
 
+from cbpf.compilation.compiler import compile_model_source
 from cbpf.ir.component import ComponentIR
-from cbpf.model_compiler import compile_model_source
 
 
 @pytest.mark.parametrize(

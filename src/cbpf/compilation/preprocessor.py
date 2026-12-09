@@ -2,7 +2,7 @@
 
 import ast
 
-from cbpf.model_parser import dimensioned_constant_candidates, parameter_candidates
+from cbpf.compilation.parser import dimensioned_constant_candidates, parameter_candidates
 
 BINDING_NAME = "_forge_bind_parameter"
 ROOT_BINDING_NAME = "_forge_bind_root"
