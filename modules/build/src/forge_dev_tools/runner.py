@@ -32,7 +32,7 @@ from forge_dev_tools.migration_audit import (
     validate_adoption_receipt,
     validate_primary_receipt,
 )
-from forge_dev_tools.model_collections import plan_models
+from forge_dev_tools.model_collections import ModelPlan, plan_models
 from forge_dev_tools.modeling_api import load_contract, specification_api_ids
 from forge_dev_tools.native_parallel import primary_worker_count
 from forge_dev_tools.qualification_environment import capture, runner_identity
@@ -42,6 +42,7 @@ from forge_dev_tools.selection import (
     LAYERS,
     STRATEGIES,
     RunSelection,
+    resolve_library_tests,
     select,
     validate_layer_order,
 )
@@ -174,13 +175,26 @@ def run_step(
         else []
     )
     source_clean = _source_clean(root, source) if verification is not None else False
-    models = plan_models(
-        root,
-        step,
-        selection.model_collections,
-        selection.risk_reason,
-        feedback_only=selection.targeted_feedback,
-    )
+    if selection.library_tests:
+        if step != root or selection.mode != "focused" or "backend" not in layers:
+            raise ValueError("Library test paths are exploratory backend feedback only")
+        models = ModelPlan(
+            requested=selection.library_tests,
+            effective=resolve_library_tests(step, selection.library_tests),
+            reason="Explicit library test paths",
+            feedback_only=True,
+        )
+    else:
+        models = plan_models(
+            root,
+            step,
+            selection.model_collections,
+            selection.risk_reason,
+            feedback_only=selection.targeted_feedback,
+        )
+    model_plan = asdict(models)
+    if selection.library_tests:
+        model_plan["selection_kind"] = "paths"
     inventory = load_scope(step)
     native_scope = (
         "legacy"
@@ -205,7 +219,7 @@ def run_step(
     print(
         f"{name}: mode={selection.mode}; layers={layers}; "
         f"docs={docs_scope}; historical contracts={contract_scope}; "
-        f"native_scope={native_scope}; model_plan={json.dumps(asdict(models))}",
+        f"native_scope={native_scope}; model_plan={json.dumps(model_plan)}",
         flush=True,
     )
     with tempfile.TemporaryDirectory(prefix="forge-step-") as directory:
@@ -217,7 +231,7 @@ def run_step(
             "FORGE_EVIDENCE": str(output),
             "FORGE_STEP": str(step),
             "FORGE_CONTRACT_SCOPE": contract_scope,
-            "FORGE_MODEL_PLAN": json.dumps(asdict(models)),
+            "FORGE_MODEL_PLAN": json.dumps(model_plan),
             "FORGE_NATIVE_SCOPE": native_scope,
             "FORGE_COMPOSITION_SOURCE": source,
             "FORGE_VERIFICATION_SOURCE": source if verification is not None else "",
@@ -351,7 +365,7 @@ def run_step(
             "check_plan": _check_plan(checks),
             "python": sys.version.split()[0],
             "dependencies": _dependencies(output),
-            "model_collections": asdict(models),
+            "model_collections": model_plan,
             "docs_scope": docs_scope,
             "contract_scope": contract_scope,
             "native_scope": native_scope,
@@ -393,6 +407,7 @@ def _reuse_primary(
             or selection.scope != "active-step"
             or selection.automatic_draft
             or selection.model_collections
+            or selection.library_tests
             or len(selection.steps) != 1
             or not _source_clean(root, source)
         ):
@@ -559,6 +574,7 @@ def _reuse_permanent(
             or selection.strategy_source != "ci.yml"
             or selection.automatic_draft
             or selection.model_collections
+            or selection.library_tests
             or len(selection.steps) != 1
             or not _source_clean(root, source)
         ):

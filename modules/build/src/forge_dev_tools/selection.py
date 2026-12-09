@@ -4,11 +4,13 @@ import os
 import re
 import subprocess
 from dataclasses import dataclass
-from pathlib import Path
+from pathlib import Path, PureWindowsPath
 
 import yaml
 
 from forge_dev_tools.layout import active_step_name, discover_steps
+from forge_dev_tools.qualification_scope import load_scope
+from forge_dev_tools.test_layout import native_modules
 
 STRATEGIES = ("fail-fast", "continue-on-error")
 LAYERS = ("static", "unit", "integration", "docs", "backend")
@@ -27,6 +29,7 @@ class RunSelection:
     risk_reason: str = ""
     targeted_feedback: bool = False
     automatic_draft: bool = False
+    library_tests: tuple[str, ...] = ()
 
 
 def select(
@@ -81,6 +84,7 @@ def select(
     _validate_strategy(selected_strategy)
     source = "ci.yml"
     models: tuple[str, ...] = ()
+    library_tests: tuple[str, ...] = ()
     risk_reason = ""
     override = root / "build.yml"
     # Permanent lanes carry historical issue requests, never draft overrides.
@@ -105,7 +109,7 @@ def select(
     elif focus and not explicit and branch not in {"main", "dev"} and override.exists():
         data = yaml.safe_load(override.read_text(encoding="utf-8"))
         required = {"schema", "branch", "steps", "layers"}
-        optional = {"run_strategy", "model_collections", "risk_reason"}
+        optional = {"run_strategy", "model_collections", "risk_reason", "library_tests"}
         if (
             not isinstance(data, dict)
             or not required <= set(data) <= required | optional
@@ -120,7 +124,24 @@ def select(
             selected_strategy = data["run_strategy"]
             _validate_strategy(selected_strategy)
             source = "build.yml"
+        if "library_tests" in data:
+            if {"model_collections", "risk_reason"} & set(data):
+                raise ValueError("Choose library_tests instead of model collections")
+            value = data["library_tests"]
+            if value != "all":
+                if (
+                    active_step_name(root) is None
+                    or data["steps"] != [active]
+                    or "backend" not in data["layers"]
+                ):
+                    raise ValueError("library_tests paths require the active backend layer")
+                library_tests = _library_paths(value)
+                resolve_library_tests(root, library_tests)
         if "model_collections" in data or "risk_reason" in data:
+            if active_step_name(root) is not None and not (
+                root / "model-collections.yml"
+            ).is_file():
+                raise ValueError("Use library_tests instead of model collections")
             requested = data.get("model_collections")
             reason = data.get("risk_reason")
             if (
@@ -166,6 +187,7 @@ def select(
         and active_step_name(root) is not None
         and len(full_active) == 1
         and not models
+        and not library_tests
         and steps.keys() == full_active.keys()
         and all(
             set(layers) == set(LAYERS) == set(steps[name])
@@ -210,13 +232,70 @@ def select(
         risk_reason,
         targeted_feedback and bool(models),
         auto_focus,
+        library_tests,
     )
+
+
+def resolve_library_tests(step: Path, selectors: tuple[str, ...]) -> tuple[str, ...]:
+    """Resolve every requested path to eligible primary test files."""
+    inventory = load_scope(step)
+    if inventory is None:
+        raise ValueError("library_tests requires qualification.yml")
+    root = (step / "tests").resolve()
+    modules = {
+        path.relative_to(step / "tests").as_posix()
+        for name, path in native_modules(step).items()
+        if name in inventory["primary"]
+    }
+    selected: set[str] = set()
+    for selector in selectors:
+        target = root / selector
+        if not target.is_relative_to(root) or target.resolve() != target:
+            raise ValueError(f"Unsafe library test path: {selector}")
+        matches = {
+            path
+            for path in modules
+            if (root / path == target and target.is_file())
+            or (target.is_dir() and (root / path).is_relative_to(target))
+        }
+        if not matches or any(
+            (root / path).resolve() != root / path or not (root / path).is_file()
+            for path in matches
+        ):
+            raise ValueError(f"No eligible primary tests at: {selector}")
+        selected.update(matches)
+    if not selected:
+        raise ValueError("Empty library test selection")
+    return tuple(sorted(selected))
 
 
 def validate_layer_order(layers: list[str]) -> None:
     """Reject native execution before any selected source layer."""
     if "backend" in layers and layers[-1] != "backend":
         raise ValueError("backend must follow all selected source layers")
+
+
+def _library_paths(value: object) -> tuple[str, ...]:
+    if not isinstance(value, list) or not value:
+        raise ValueError("library_tests must be all or a non-empty list of paths")
+    paths: list[str] = []
+    for item in value:
+        if not isinstance(item, str) or not item or "\x00" in item:
+            raise ValueError("Invalid library test path")
+        normalized = item.replace("\\", "/").rstrip("/")
+        path = Path(normalized)
+        if (
+            path.is_absolute()
+            or PureWindowsPath(normalized).drive
+            or not path.parts
+            or ".." in path.parts
+        ):
+            raise ValueError(f"Unsafe library test path: {item}")
+        canonical = path.as_posix()
+        if canonical in paths:
+            raise ValueError(f"Duplicate library test path: {canonical}")
+        paths.append(canonical)
+    return tuple(paths)
 
 
 def _inherited_override(root: Path, override: Path, branch: str) -> bool:

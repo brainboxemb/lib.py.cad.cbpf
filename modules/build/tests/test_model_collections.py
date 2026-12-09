@@ -8,6 +8,7 @@ import pytest
 
 from forge_dev_tools.layout import active_step_name
 from forge_dev_tools.model_collections import load_config, plan_models
+from forge_dev_tools.qualification_scope import load_scope
 from forge_dev_tools.test_layout import native_modules
 
 
@@ -225,6 +226,11 @@ def test_active_root_model_collections_cover_native_inventory():
     root = Path(__file__).resolve().parents[3]
     if active_step_name(root) is None:
         pytest.skip("Active-root collection check is not a historical gate")
+    if not (root / "model-collections.yml").is_file():
+        inventory = load_scope(root)
+        assert inventory is not None
+        assert set().union(*inventory.values()) == set(native_modules(root))
+        return
     groups, dependencies = load_config(root)
     assert dependencies == {}, "Active-root dependency inference is not used"
     members = {module for group in groups.values() for module in group}
