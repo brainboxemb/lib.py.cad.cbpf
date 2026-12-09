@@ -17,7 +17,7 @@ from cbpf.shared.diagnostics import ForgeError
 def test_expression_preserves_named_dependencies():
     """Given: Width 60 mm, wall 3 mm and a derived inner dimension.
     When: Evaluate the expressions and inspect the neutral dependency.
-    Then: The inner value is 54 mm and the named expression retains its operands.
+    Then: The inner value is 54 mm; the subtraction and width operand remain.
     """
     width = Parameter("width_mm", 60)
     wall = Parameter("wall_mm", 3)
@@ -66,7 +66,7 @@ def test_explicit_parameter_not_rewrapped():
 def test_num_returns_plain_numbers_without_mutating_expression():
     """Given: A 6 cm parameter and arithmetic expressions.
     When: Evaluate with num.
-    Then: Return canonical plain numbers without changing expression identity.
+    Then: Return plain canonical numbers and retain symbolic arithmetic.
     """
     width = Parameter("width_cm", 6)
     assert type(num(width)) is int
