@@ -7,6 +7,11 @@ from copy import deepcopy
 import pytest
 
 from forge_dev_tools import qualification_environment as environment
+from forge_dev_tools.source_setup import (
+    SOURCE_TOOLING_ID,
+    qualification_packages,
+    source_path,
+)
 
 
 def installed(prefix, content=b"pass\n", version="1.0"):
@@ -95,6 +100,37 @@ def test_capture_requires_actual_runner_and_all_three_interpreters(monkeypatch):
     assert not environment.capture("dev", "clean")["available"]
 
 
+@pytest.mark.parametrize("bad_origin", [False, True])
+def test_source_capture_verifies_actual_import_roots(tmp_path, monkeypatch, bad_origin):
+    monkeypatch.chdir(tmp_path)
+    for key in environment._AMBIENT_KEYS:
+        monkeypatch.delenv(key, raising=False)
+    for key in environment._RUNNER_KEYS:
+        monkeypatch.setenv(key, "a" * 40 if key == "GITHUB_WORKFLOW_SHA" else key)
+    packages = qualification_packages(tmp_path)
+    for package in packages:
+        (package / "src/forge_dev_tools").mkdir(parents=True)
+    monkeypatch.setenv("PYTHONPATH", source_path(packages))
+    expected = [str(package / "src/forge_dev_tools") for package in packages]
+
+    def inspect(command, *, text):
+        if command[1] == "-I":
+            distributions = {"pip": {}}
+            if command[0] != environment.sys.executable:
+                distributions["cbpf"] = {}
+            return json.dumps({"distributions": distributions})
+        return json.dumps(expected[:-1] if bad_origin else expected)
+
+    monkeypatch.setattr(environment.subprocess, "check_output", inspect)
+    captured = environment.capture("dev", "clean")
+    assert captured["available"] is not bad_origin
+    if not bad_origin:
+        assert captured["schema"] == 2
+        assert captured["runner"]["tooling_source"] == SOURCE_TOOLING_ID
+    monkeypatch.setenv("PYTHONPATH", source_path(packages) + ":/unexpected")
+    assert not environment.capture("dev", "clean")["available"]
+
+
 @pytest.fixture
 def squash_environment():
     tested, accepted, base, head, tree = (c * 40 for c in "abcde")
@@ -143,6 +179,24 @@ def test_squash_environment_allows_only_proven_workflow_sha(squash_environment):
     before = deepcopy((prior, current, binding))
     environment.validate_squash_environment(prior, current, **binding)
     assert (prior, current, binding) == before
+
+
+def test_source_squash_requires_same_tooling_and_product_boundaries(squash_environment):
+    prior, current, binding = squash_environment
+    for captured in (prior, current):
+        captured["schema"] = 2
+        captured["runner"]["tooling_source"] = SOURCE_TOOLING_ID
+        for role in ("dev", "clean"):
+            captured["interpreters"][role]["distributions"]["cbpf"] = {"version": "0.1"}
+    environment.validate_squash_environment(prior, current, **binding)
+
+    current["interpreters"]["dev"]["distributions"]["forge-dev-build"] = {}
+    with pytest.raises(ValueError, match="Installed repository tooling"):
+        environment.validate_squash_environment(prior, current, **binding)
+    del current["interpreters"]["dev"]["distributions"]["forge-dev-build"]
+    del current["interpreters"]["clean"]["distributions"]["cbpf"]
+    with pytest.raises(ValueError, match="Incorrect installed product boundary"):
+        environment.validate_squash_environment(prior, current, **binding)
 
 
 @pytest.mark.parametrize(

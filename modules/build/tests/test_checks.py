@@ -9,6 +9,7 @@ import pytest
 from forge_dev_tools.checks import Check, CheckResult, CheckRunner
 from forge_dev_tools.runner import _checks, _job_summary, run
 from forge_dev_tools.selection import RunSelection
+from forge_dev_tools.source_setup import qualification_packages, source_path
 
 
 @pytest.mark.parametrize("strategy", ["fail-fast", "continue-on-error"])
@@ -541,6 +542,38 @@ def test_qualification_excludes_publication_packages(tmp_path, modern):
     else:
         assert str(tmp_path / "tools/tests") in tooling
         assert str(tmp_path / "tools") in installation
+
+
+def test_source_tooling_preserves_product_installations(tmp_path, monkeypatch):
+    """The source route installs external tooling and the product, not tooling wheels."""
+    packages = qualification_packages(tmp_path)
+    for package in packages:
+        (package / "src").mkdir(parents=True)
+    monkeypatch.setenv("PYTHONPATH", source_path(packages))
+    checks = _checks(
+        tmp_path,
+        tmp_path,
+        tmp_path / "output",
+        ["static", "integration"],
+        tmp_path / "dev",
+        tmp_path / "clean",
+        "continue-on-error",
+        tmp_path / "runtime",
+    )
+    by_name = {check.name: check for check in checks}
+    command = by_name["dev_install"].command
+    assert command[1:5] == (
+        "-I",
+        str(tmp_path / "modules/common/src/forge_dev_tools/source_setup.py"),
+        "--product",
+        str(tmp_path),
+    )
+    assert command[5:] == tuple(map(str, packages))
+    assert by_name["clean_install"].command[1:] == (
+        "-I", "-m", "pip", "install", str(tmp_path)
+    )
+    assert by_name["clean_install"].needs == ("clean_env", "dev_install")
+    assert set(by_name["integration"].needs) == {"dev_install", "clean_install"}
 
 
 @pytest.mark.parametrize("strategy", ["fail-fast", "continue-on-error"])

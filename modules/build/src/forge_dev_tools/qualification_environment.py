@@ -15,6 +15,8 @@ from collections.abc import Iterable
 from pathlib import Path, PurePosixPath
 from typing import Any
 
+# This module also runs as an isolated script. Source-tooling imports stay in
+# host-only functions so the clean interpreter needs no tooling dependencies.
 _RUNNER_KEYS = (
     "ImageOS",
     "ImageVersion",
@@ -32,7 +34,7 @@ _AMBIENT_KEYS = (
 
 
 def capture(dev: str, clean: str) -> dict[str, Any]:
-    """Capture installed host/dev/clean environments; unavailable is not reusable."""
+    """Capture installed environments and source roots; unavailable is not reusable."""
     try:
         runner = runner_identity()
         script = str(Path(__file__).resolve())
