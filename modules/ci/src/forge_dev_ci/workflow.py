@@ -30,14 +30,20 @@ def main() -> None:
     elif args.command == "extended":
         request_extended(Path.cwd())
     else:
-        test_module(Path.cwd())
+        run_module_tests(Path.cwd())
 
 
 def request_workflow(workflow: str, ref: str, **inputs: str) -> None:
     """Request downstream work without invalidating successful primary evidence."""
     command = [
-        "gh", "workflow", "run", workflow, "--ref", ref,
-        "--repo", os.environ["GITHUB_REPOSITORY"],
+        "gh",
+        "workflow",
+        "run",
+        workflow,
+        "--ref",
+        ref,
+        "--repo",
+        os.environ["GITHUB_REPOSITORY"],
     ]
     for name, value in inputs.items():
         command.extend(("-f", f"{name}={value}"))
@@ -69,7 +75,7 @@ def request_extended(root: Path) -> None:
         )
 
 
-def test_module(root: Path) -> None:
+def run_module_tests(root: Path) -> None:
     """Install exactly the matrix closure and run its owned tests without CAD."""
     module = os.environ["MODULE"]
     runner = os.environ["RUNNER"]
@@ -85,12 +91,21 @@ def test_module(root: Path) -> None:
         raise ValueError("Missing module installation closure")
     env = {**os.environ, "VIRTUAL_ENV": str(prefix)}
     env["PATH"] = str(Path(python).parent) + os.pathsep + env["PATH"]
-    subprocess.run([python, "-m", "pip", "install", *packages], cwd=root, env=env, check=True)
+    subprocess.run(
+        [python, "-m", "pip", "install", *packages], cwd=root, env=env, check=True
+    )
     subprocess.run([python, "-m", "pip", "check"], cwd=root, env=env, check=True)
     if module == "pages":
         subprocess.run(
-            [python, "-c", 'from importlib.util import find_spec; assert find_spec("forge_dev_tools.runner") is None'],
-            cwd=root, env=env, check=True,
+            [
+                python,
+                "-c",
+                "from importlib.util import find_spec; "
+                'assert find_spec("forge_dev_tools.runner") is None',
+            ],
+            cwd=root,
+            env=env,
+            check=True,
         )
 
     output = root / "build/module-tests"
@@ -98,16 +113,31 @@ def test_module(root: Path) -> None:
     tests = f"modules/{module}/tests"
     if runner == "pytest":
         subprocess.run(
-            [python, "-m", "pytest", tests, "-q", f"--junitxml={output / (module + '.xml')}"],
-            cwd=root, env=env, check=True,
+            [
+                python,
+                "-m",
+                "pytest",
+                tests,
+                "-q",
+                f"--junitxml={output / (module + '.xml')}",
+            ],
+            cwd=root,
+            env=env,
+            check=True,
         )
         return
 
-    command = [python, "-m", "unittest", "discover", "-s", tests, "-p", "test_*.py", "-v"]
+    command = [
+        python, "-m", "unittest", "discover", "-s", tests, "-p", "test_*.py", "-v"
+    ]
     with (output / f"{module}.log").open("w", encoding="utf-8") as log:
         with subprocess.Popen(
-            command, cwd=root, env=env, stdout=subprocess.PIPE,
-            stderr=subprocess.STDOUT, text=True,
+            command,
+            cwd=root,
+            env=env,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.STDOUT,
+            text=True,
         ) as process:
             assert process.stdout is not None
             for line in process.stdout:

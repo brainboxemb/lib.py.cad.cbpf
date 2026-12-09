@@ -85,7 +85,7 @@ jobs:
       - name: Validate PR branch roles before qualification
         env:
           PYTHONPATH: modules/merge-policy/src
-        run: python3 -c 'from forge_dev_merge_policy.merge import validate_pr_branch; validate_pr_branch()'
+        run: python3 -m forge_dev_merge_policy.merge validate-pr-branch
       - name: Verify repository merge governance
         env:
           PYTHONPATH: modules/merge-policy/src
@@ -95,7 +95,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           PYTHONPATH: modules/merge-policy/src
-        run: python3 -c 'from forge_dev_merge_policy.merge import verify_changed_policy; verify_changed_policy()'
+        run: python3 -m forge_dev_merge_policy.merge verify-changed-policy
       - id: changes
         uses: ./.github/actions/software-changes
       - name: Locate previous exact qualification
@@ -104,7 +104,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           PYTHONPATH: modules/merge-policy/src
-        run: python3 -c 'from forge_dev_merge_policy.merge import prepare_reuse; prepare_reuse()'
+        run: python3 -m forge_dev_merge_policy.merge prepare-reuse
       - uses: ./.github/actions/qualify
         if: steps.changes.outputs.software == 'true'
         with:
@@ -146,7 +146,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           PYTHONPATH: modules/merge-policy/src
           FORGE_ADOPTION_ARTIFACT_ID: ${{ inputs.adoption_artifact_id }}
-        run: python3 -c 'from forge_dev_merge_policy.merge import prepare_permanent_reuse; prepare_permanent_reuse()'
+        run: python3 -m forge_dev_merge_policy.merge prepare-permanent-reuse
       - uses: ./.github/actions/qualify
         if: steps.changes.outputs.software == 'true'
         with:
@@ -197,7 +197,9 @@ jobs:
         with:
           path: workflow-source
           persist-credentials: false
-          sparse-checkout: modules/archive/src
+          sparse-checkout: |
+            modules/archive/src
+            modules/ci/src
       - name: Validate immutable inputs
         id: identity
         env:
@@ -225,19 +227,12 @@ jobs:
           SOURCE: ${{ steps.identity.outputs.source }}
           EVIDENCE: ${{ steps.identity.outputs.evidence }}
         run: python workflow-source/modules/archive/src/forge_dev_tools/archive_workflow.py archive accepted-source
-      - name: Check out the CI dispatch owner
-        if: steps.archive.outputs.new_step != ''
-        uses: actions/checkout@v4
-        with:
-          path: dispatch-source
-          persist-credentials: false
-          sparse-checkout: modules/ci/src
       - name: Request independent history append for new acceptance
         if: steps.archive.outputs.new_step != ''
         env:
           GH_TOKEN: ${{ github.token }}
           STEP: ${{ steps.archive.outputs.new_step }}
-        run: python dispatch-source/modules/ci/src/forge_dev_ci/workflow.py history dev
+        run: python workflow-source/modules/ci/src/forge_dev_ci/workflow.py history dev
 
   # Publish the DEV agent view after qualification and any required archive.
   publish-agent:
@@ -308,7 +303,7 @@ jobs:
       - name: Validate PR branch roles before qualification
         env:
           PYTHONPATH: modules/merge-policy/src
-        run: python3 -c 'from forge_dev_merge_policy.merge import validate_pr_branch; validate_pr_branch()'
+        run: python3 -m forge_dev_merge_policy.merge validate-pr-branch
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"

@@ -40,7 +40,12 @@ def fetch_ancestry(repo: Path) -> None:
     """Fetch only the three required archive ancestry refs without tags/blobs."""
     subprocess.run(
         [
-            "git", "fetch", "--unshallow", "--no-tags", "--filter=blob:none", "origin",
+            "git",
+            "fetch",
+            "--unshallow",
+            "--no-tags",
+            "--filter=blob:none",
+            "origin",
             "+refs/heads/dev:refs/remotes/origin/dev",
             "+refs/heads/build/dev:refs/remotes/origin/build/dev",
             "+refs/heads/archive/steps:refs/remotes/origin/archive/steps",
@@ -65,23 +70,52 @@ def archive_checkout(repo: Path, source: str, evidence: str) -> None:
     )
     env = {**os.environ, "PYTHONPATH": os.pathsep.join(map(str, roots))}
     _git(repo, "config", "user.name", "github-actions[bot]")
-    _git(repo, "config", "user.email", "41898282+github-actions[bot]@users.noreply.github.com")
+    _git(
+        repo,
+        "config",
+        "user.email",
+        "41898282+github-actions[bot]@users.noreply.github.com",
+    )
     if (repo / "modules/common").is_dir():
         subprocess.run(
             [sys.executable, "-m", "pip", "install", "./modules/common"],
-            cwd=repo, env=env, stdout=sys.stderr, check=True,
+            cwd=repo,
+            env=env,
+            stdout=sys.stderr,
+            check=True,
         )
-    step = (repo / "step.txt").read_text(encoding="utf-8").strip() if (repo / "step.txt").is_file() else subprocess.check_output(
-        [sys.executable, "-c", "from pathlib import Path; from forge_dev_tools.layout import step_name; print(step_name(Path.cwd()))"],
-        cwd=repo, env=env, text=True,
-    ).strip()
+    marker = repo / "step.txt"
+    if marker.is_file():
+        step = marker.read_text(encoding="utf-8").strip()
+    else:
+        step = subprocess.check_output(
+            [
+                sys.executable,
+                "-c",
+                "from pathlib import Path; from forge_dev_tools.layout import "
+                "step_name; print(step_name(Path.cwd()))",
+            ],
+            cwd=repo,
+            env=env,
+            text=True,
+        ).strip()
     if not re.fullmatch(r"step[0-9]{4}", step):
         raise ValueError("Invalid archive step")
     prior = _git(repo, "ls-remote", "--refs", "origin", f"refs/tags/snapshot/{step}")
     subprocess.run(
-        [sys.executable, "-m", "forge_dev_tools.archive", "archive",
-         "--source", source, "--evidence", evidence],
-        cwd=repo, env=env, check=True,
+        [
+            sys.executable,
+            "-m",
+            "forge_dev_tools.archive",
+            "archive",
+            "--source",
+            source,
+            "--evidence",
+            evidence,
+        ],
+        cwd=repo,
+        env=env,
+        check=True,
     )
     if not prior:
         _output(new_step=step)

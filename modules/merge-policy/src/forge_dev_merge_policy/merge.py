@@ -897,5 +897,21 @@ def main():
     return 0
 
 
+def cli(args: list[str]) -> int:
+    """Expose the existing read-only checks and trusted owner entry point."""
+    if not args:
+        return main()
+    commands = {
+        "validate-pr-branch": validate_pr_branch,
+        "verify-changed-policy": verify_changed_policy,
+        "prepare-reuse": prepare_reuse,
+        "prepare-permanent-reuse": prepare_permanent_reuse,
+    }
+    if len(args) != 1 or args[0] not in commands:
+        raise ValueError("Unknown merge-policy CI command.")
+    commands[args[0]]()
+    return 0
+
+
 if __name__ == "__main__":
-    raise SystemExit(main())
+    raise SystemExit(cli(sys.argv[1:]))
