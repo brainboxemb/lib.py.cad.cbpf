@@ -46,6 +46,7 @@ from forge_dev_tools.selection import (
     select,
     validate_layer_order,
 )
+from forge_dev_tools.source_setup import qualification_packages, source_path
 from forge_dev_tools.specifications import load_specifications
 from forge_dev_tools.test_layout import layered, native_roots
 from forge_dev_tools.verification_links import collect_results, declarations
@@ -463,7 +464,7 @@ def _reuse_primary(
                 (retained / name / "qualification-environment.json").read_text()
             )
             if (
-                prior.get("schema") != 1
+                prior.get("schema") not in (1, 2)
                 or prior.get("available") is not True
                 or prior.get("runner") != runner_identity()
             ):
@@ -653,7 +654,7 @@ def _reuse_permanent(
             prior = json.loads(bundle.read(members[0]))
         if (
             prior.get("available") is not True
-            or prior.get("schema") != 1
+            or prior.get("schema") not in (1, 2)
             or prior["runner"]["GITHUB_WORKFLOW_SHA"] != binding["source_sha"]
             or {**prior["runner"], "GITHUB_WORKFLOW_SHA": source} != runner_identity()
         ):
@@ -791,6 +792,9 @@ def _checks(
     if fast_source and set(layers) & {"integration", "backend"}:
         raise ValueError("Source feedback cannot run integration or native tests")
     python = host if fast_source else _python(dev)
+    source_tooling = ordered and os.environ.get("PYTHONPATH") == source_path(
+        qualification_packages(root)
+    )
     dev_needs = () if fast_source else ("dev_install",)
     tests = output / "tests"
     checks: list[Check] = []
@@ -848,7 +852,9 @@ def _checks(
     clean_install = Check(
         "clean_install",
         "setup",
-        (_python(clean), "-m", "pip", "install", str(step)),
+        (_python(clean), "-I", "-m", "pip", "install", str(step))
+        if source_tooling
+        else (_python(clean), "-m", "pip", "install", str(step)),
         ("clean_env", "dev_install"),
         overlap=overlap_clean,
     )
@@ -864,6 +870,17 @@ def _checks(
                     "dev_install",
                     "setup",
                     (
+                        python,
+                        "-I",
+                        str(
+                            root / "modules/common/src/forge_dev_tools/source_setup.py"
+                        ),
+                        "--product",
+                        str(step),
+                        *map(str, _tool_packages(root)),
+                    )
+                    if source_tooling
+                    else (
                         python,
                         "-m",
                         "pip",
@@ -1191,10 +1208,10 @@ def _tool_packages(
     """Resolve qualification owners; retain legacy and full static audit scope."""
     if not (root / "modules/build").is_dir():
         return (root / "tools",)
-    names: tuple[str, ...] = ("common", "verification", "documentation", "build")
+    packages = qualification_packages(root)
     if include_publication:
-        names += ("archive", "pages")
-    return tuple(root / "modules" / name for name in names)
+        packages += (root / "modules/archive", root / "modules/pages")
+    return packages
 
 
 def _tool_sources(root: Path) -> tuple[Path, ...]:

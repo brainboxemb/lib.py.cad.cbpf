@@ -1,10 +1,11 @@
-"""Prepare the pinned native backend runtime only for backend tests."""
+"""Prepare the pinned SolidCraft runtime only for backend tests."""
 
 import argparse
 import hashlib
 import json
 import subprocess
 from pathlib import Path
+from time import monotonic
 
 import yaml
 
@@ -49,11 +50,16 @@ def prepare(step: Path, output: Path, *, cache: Path | None = None) -> None:
 
 
 def _inspect(image: str) -> dict[str, object]:
+    started = monotonic()
     subprocess.run(["docker", "pull", image], check=True)
+    print(f"Docker image pull: {monotonic() - started:.3f} s", flush=True)
+    started = monotonic()
     metadata = json.loads(
         subprocess.check_output(["docker", "image", "inspect", image], text=True)
     )[0]
     image_id = metadata["Id"]
+    print(f"Docker image inspection: {monotonic() - started:.3f} s", flush=True)
+    started = monotonic()
     version = subprocess.check_output(
         [
             "docker",
@@ -67,6 +73,7 @@ def _inspect(image: str) -> dict[str, object]:
         ],
         text=True,
     ).strip()
+    print(f"SolidCraft CLI version probe: {monotonic() - started:.3f} s", flush=True)
     return {
         "image": image,
         "image_id": image_id,

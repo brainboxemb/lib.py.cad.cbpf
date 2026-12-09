@@ -16,8 +16,13 @@ from forge_dev_tools.selection import select
 def main() -> None:
     """Emit the immutable evidence SHA for independent downstream jobs."""
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--accept-step", action="store_true")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--accept-step", action="store_true")
+    mode.add_argument("--integrated", action="store_true")
     args = parser.parse_args()
+    if args.integrated:
+        publish_integrated(Path.cwd())
+        return
     print(
         publish(
             Path.cwd(),
@@ -26,6 +31,25 @@ def main() -> None:
             accept_step=args.accept_step,
         )
     )
+
+
+def publish_integrated(repo: Path) -> None:
+    """Publish the integrated revision and report its explicit acceptance intent."""
+    current = revision_step(repo, "HEAD")
+    previous = revision_step(repo, "HEAD^1")
+    if current is None:
+        raise ValueError("Integrated revision has no active milestone")
+    accept = current != previous
+    evidence = publish(
+        repo,
+        os.environ["GITHUB_REF_NAME"],
+        os.environ["GITHUB_SHA"],
+        accept_step=accept,
+    )
+    with Path(os.environ["GITHUB_OUTPUT"]).open("a", encoding="utf-8") as output:
+        output.write(f"evidence_sha={evidence}\n")
+        output.write(f"accept_step={str(accept).lower()}\n")
+        output.write(f"step={current}\n")
 
 
 def publish(

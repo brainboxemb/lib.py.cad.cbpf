@@ -61,7 +61,14 @@ Inspect live GitHub issues, PRs and accepted evidence before acting.
 | S130 | Independent component configuration suppression (#700); direct creation-feature route | Accepted #712 at `f8c6121c`; permanent 48244667195 and current evidence `335a3b7f` verified. Rejected snapshot unchanged. [Review](../dhf/history/reviews/step0130-component-configuration.md). |
 | S131 | Modeling fundamentals, specifications, verification and Hugo traceability (#702) | Accepted #719 at `a1b8b6ce`; permanent 48257268631 and exact snapshot `69989ce0` verified. [Review](../dhf/history/reviews/step0131-functional-specifications.md). Test selection accepted in S132; further family reviews in #562. |
 | S132 | Direct test selection and retirement of the active model group registry (#734, #201) | Accepted #737 at `9bb23bdba`; permanent 48264754441 and exact snapshot `b4814567` verified. [Review](../dhf/history/reviews/step0132-direct-test-selection.md). |
-| S133 | Signed principal axis directions (#741) | Approved Change 0344; source-only draft feedback before complete qualification. |
+| S133 | Signed principal axis directions (#741) | Accepted #744 at `3555e92d`; permanent 48277546828, Extended 48278500546 and snapshot `e516b0b0` verified. [Review](../dhf/history/reviews/step0133-signed-principal-axis.md). |
+| S134 | Symmetric rounded slot investigation (#752) | Closeout proposed; both mirror constructions and exact grouped mouth feasibility passed. No accepted product milestone, cut selector or catalog implementation. [Change 0348](../dhf/changes/0348-cut-contour-edge-lineage.md). |
+| S135 (proposed) | Reconcile functional design and current architecture (#477, #475, #752) | Review the operation identity, references, patterns and composition contract before product implementation. Requires S134 disposition. |
+| S136 (proposed) | Applied operation identity and history | Reuse existing receiver history and distinguish identity from capability. Requires approved S135 contract. |
+| S137 (proposed) | Feature patterns | Qualify individual modifiers, then dependent operation sets if supported; retain existing cases. |
+| S138 (proposed) | Geometric references and selection | Unify exact cut, join and modifier lineage and face scope without coordinate fallback. |
+| S139 (proposed) | Edge modifiers and composition | Verify connected groups, operation identity, replay and performance where grouping is required. |
+| S140 (proposed) | Integrated consumer verification | Simple MFT, Flex Bench Dog and existing pattern/attachment regression models. Catalog adoption separate. |
 | Deferred | Associative in-plane plastic feature placement (#210) | Maintainer decision 15:34 UTC: extra capability, not missing production parity; no reserved step. |
 | Later | Sheet-metal manufacturing/export and unfold/refold (#413) | Existing verification evidence retained; new public API deferred for separate review. |
 | Later joint phase | Native rigid/as-built/revolute relationships (#412) | Separate delivery after static assemblies; exact milestone position remains for review. |

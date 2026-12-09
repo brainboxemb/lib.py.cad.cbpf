@@ -148,8 +148,8 @@ def test_pages_prs_keep_current_checks_without_history():
         if step.get("name") == "Verify actual lane-local rendering"
     )
     assert proof["if"] == "!github.event.pull_request.draft"
-    assert '--lane "$lane" --current-only' in proof["run"]
-    assert "history-content" not in proof["run"]
+    assert proof["run"] == "python -m forge_dev_tools.pages.preview_workflow lanes"
+    assert render["permissions"] == {"contents": "read", "actions": "read"}
     publish = next(
         step
         for step in jobs["render-lane"]["steps"]
@@ -163,7 +163,13 @@ def test_pages_prs_keep_current_checks_without_history():
     assert not (WORKFLOWS / "agent-docs.yml").exists()
     template_steps = jobs["verify-current-templates"]["steps"]
     commands = "\n".join(step.get("run", "") for step in template_steps)
-    assert commands.count("--agent-out build/agent") == 1
+    assert (
+        commands.count("python -m forge_dev_tools.pages.preview_workflow templates")
+        == 1
+    )
+    assert (
+        commands.count("python -m forge_dev_tools.pages.preview_workflow family") == 1
+    )
     assert any(
         step.get("with", {}).get("name") == "agent-documentation"
         for step in template_steps
@@ -176,9 +182,20 @@ def test_pages_prs_keep_current_checks_without_history():
         Loader=yaml.BaseLoader,
     )
     assert composite["inputs"]["current-only"]["default"] == "false"
-    commands = "\n".join(step.get("run", "") for step in composite["runs"]["steps"])
-    assert commands.count("args=(--current-only)") == 2
-    assert "forge_dev_tools.pages.chapter_audit" in commands
+    composite_steps = composite["runs"]["steps"]
+    assert not any("setup-python" in step.get("uses", "") for step in composite_steps)
+    assert [step["run"] for step in composite_steps if "run" in step] == [
+        "python -m forge_dev_tools.pages.preview_workflow markdown",
+        "python -m forge_dev_tools.pages.preview_workflow candidate",
+        "python -m forge_dev_tools.pages.preview_workflow render",
+    ]
+    for step in (composite_steps[-3], composite_steps[-1]):
+        assert step["env"]["CURRENT_ONLY"] == "${{ inputs.current-only }}"
+    for job in (render, jobs["verify-current-templates"]):
+        commands = [step["run"] for step in job["steps"] if "run" in step]
+        assert sum("source_setup.py" in command for command in commands) == 1
+        assert not any("pip install ./modules" in command for command in commands)
+        assert all(len(command.splitlines()) == 1 for command in commands)
 
 
 def test_permanent_current_scope_is_consistent_and_independent():
@@ -269,20 +286,35 @@ def test_history_is_independently_dispatched_from_new_acceptance():
     )
     assert "inputs.mode != 'archive'" in ci["qualify-read-only"]["if"]
     assert "inputs.mode == 'qualification'" in ci["qualify-and-publish"]["if"]
-    assert archive["steps"][1]["with"]["ref"] == (
-        "${{ steps.identity.outputs.source }}"
-    )
-    assert archive["steps"][0]["id"] == "identity"
-    assert 'SOURCE="$MANUAL_SOURCE"' in archive["steps"][0]["run"]
-    assert 'EVIDENCE="$MANUAL_EVIDENCE"' in archive["steps"][0]["run"]
-    assert 'SOURCE="$AUTO_SOURCE"' in archive["steps"][0]["run"]
-    assert 'EVIDENCE="$AUTO_EVIDENCE"' in archive["steps"][0]["run"]
+    entry, identity, checkout = archive["steps"][:3]
+    assert entry["with"]["path"] == "workflow-source"
+    assert entry["with"]["persist-credentials"] == "false"
+    assert set(entry["with"]["sparse-checkout"].split()) == {
+        "modules/archive/src",
+        "modules/ci/src",
+    }
+    assert identity["id"] == "identity"
+    assert identity["env"] == {
+        "MODE": "${{ inputs.mode }}",
+        "MANUAL_SOURCE": "${{ inputs.source_sha }}",
+        "MANUAL_EVIDENCE": "${{ inputs.evidence_sha }}",
+        "AUTO_SOURCE": "${{ github.sha }}",
+        "AUTO_EVIDENCE": "${{ needs.qualify-and-publish.outputs.evidence_sha }}",
+    }
+    assert identity["run"].endswith("archive_workflow.py identity")
+    assert checkout["with"]["ref"] == "${{ steps.identity.outputs.source }}"
+    assert checkout["with"]["path"] == "accepted-source"
     assert ci["publish-agent"]["needs"] == ["qualify-and-publish", "archive-accepted"]
+    append = next(step for step in archive["steps"] if step.get("id") == "archive")
+    assert append["env"] == {
+        "SOURCE": "${{ steps.identity.outputs.source }}",
+        "EVIDENCE": "${{ steps.identity.outputs.evidence }}",
+    }
+    assert append["run"].endswith("archive_workflow.py archive accepted-source")
     dispatch = archive["steps"][-1]
     assert dispatch["if"] == "steps.archive.outputs.new_step != ''"
-    assert "gh workflow run history.yml --ref main" in dispatch["run"]
-    assert "-f lane=dev" in dispatch["run"]
-    assert "git ls-remote --refs origin" in archive["steps"][-2]["run"]
+    assert dispatch["env"]["STEP"] == "${{ steps.archive.outputs.new_step }}"
+    assert dispatch["run"].endswith("workflow.py history dev")
     stable = next(
         step
         for step in ci["qualify-and-publish"]["steps"]
@@ -297,10 +329,9 @@ def test_history_is_independently_dispatched_from_new_acceptance():
         for step in ci["qualify-and-publish"]["steps"]
         if step.get("id") == "publish"
     )
-    assert 'revision_step(root, "HEAD^1")' in publish["run"]
-    assert "current != previous" in publish["run"]
-    assert 'if [[ "$accept_step" == true ]]' in publish["run"]
-    assert "-f lane=main" in stable["run"]
+    assert publish["run"] == "python -m forge_dev_tools.publish_evidence --integrated"
+    assert stable["env"]["STEP"] == "${{ steps.publish.outputs.step }}"
+    assert stable["run"].endswith("workflow.py history main")
     assert "history" not in str(ci["request-dev-pages"]["needs"])
 
 

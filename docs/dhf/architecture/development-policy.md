@@ -32,7 +32,9 @@ infrastructure as independently owned `modules/<id>/{ci.yml,pyproject.toml,src,t
 items, matching Production Forge and the CAD project. Keep the product package
 `src/cbpf`, API, examples and product tests at root. Workflow YAML only
 bootstraps the owning module; do not put implementation or duplicate tests
-in .github. Explicit module dependencies, no hidden CAD dependency in Pages,
+in .github. Use concise comments to explain non-obvious decisions,
+constraints and dependencies, as in Python code. Keep broader architecture
+and usage documentation with the owning module. Explicit module dependencies, no hidden CAD dependency in Pages,
 public/high-level definitions first. Keep current and history Hugo roots
 separate. Migrate incrementally with preserved test contracts and historical
 checkout compatibility; don't invent empty modules or combine this with an

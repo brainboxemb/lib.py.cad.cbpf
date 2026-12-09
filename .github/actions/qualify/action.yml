@@ -28,14 +28,9 @@ runs:
         cache: pip
         cache-dependency-path: |
           **/pyproject.toml
-    - name: Install shared tools
+    - name: Install external tooling dependencies
       shell: bash
-      run: |
-        if [[ -d modules/build ]]; then
-          python -m pip install ./modules/{common,verification,documentation,build}
-        else
-          python -m pip install ./tools
-        fi
+      run: python -I modules/common/src/forge_dev_tools/source_setup.py --github-env "$GITHUB_ENV" modules/{common,verification,documentation,build}
     - name: Run selected checks
       shell: bash
       env:
@@ -48,25 +43,7 @@ runs:
         RUN_STRATEGY: ${{ inputs.run_strategy }}
         SELECTED_STEP: ${{ inputs.step }}
         SELECTED_LAYER: ${{ inputs.layer }}
-      run: |
-        args=(--branch "$SOURCE_BRANCH")
-        case "$RUN_MODE" in
-          auto-focus) args+=(--auto-focus) ;;
-          active-step) args+=(--active-step) ;;
-          focused) args+=(--focus) ;;
-          all-steps) args+=(--all-steps) ;;
-          qualification) ;;
-          *) echo "::error::Invalid qualification mode"; exit 1 ;;
-        esac
-        if [[ -n "$SELECTED_STEP" || "$SELECTED_LAYER" != all ]]; then
-          if [[ "$RUN_MODE" != focused ]]; then
-            echo "::error::Step/layer selection requires focused mode"; exit 1
-          fi
-          if [[ -n "$SELECTED_STEP" ]]; then args+=(--step "$SELECTED_STEP"); fi
-          if [[ "$SELECTED_LAYER" != all ]]; then args+=(--layer "$SELECTED_LAYER"); fi
-        fi
-        if [[ "$RUN_STRATEGY" != default ]]; then args+=(--run-strategy "$RUN_STRATEGY"); fi
-        python -m forge_dev_tools "${args[@]}"
+      run: python -m forge_dev_tools.workflow
     - uses: actions/upload-artifact@v4
       if: always()
       with:

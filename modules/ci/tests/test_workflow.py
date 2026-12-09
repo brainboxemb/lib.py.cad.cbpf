@@ -1,0 +1,145 @@
+"""Check the workflow wiring without dispatching real GitHub jobs."""
+
+import contextlib
+import io
+import json
+import os
+import subprocess
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+from unittest.mock import patch
+
+import yaml
+
+from forge_dev_ci import workflow
+
+
+class WorkflowTests(unittest.TestCase):
+    def test_primary_workflow_contains_only_single_command_invocations(self):
+        root = Path(__file__).resolve().parents[3]
+        source = (root / ".github/workflows/ci.yml").read_text(encoding="utf-8")
+        config = yaml.safe_load(source)
+        jobs = config["jobs"]
+        self.assertEqual(set(jobs), {
+            "qualify-read-only", "qualify-and-publish", "archive-accepted",
+            "publish-agent", "request-dev-pages", "module-select", "module-tests",
+        })
+        self.assertEqual(config["permissions"], {"contents": "read"})
+        self.assertEqual(
+            jobs["qualify-read-only"]["permissions"],
+            {"contents": "read", "actions": "read"},
+        )
+        for name, job in jobs.items():
+            for step in job["steps"]:
+                if "run" in step:
+                    with self.subTest(job=name, step=step.get("name")):
+                        self.assertEqual(len(step["run"].splitlines()), 1)
+                        self.assertNotIn("python3 -c ", step["run"])
+                        self.assertNotIn("python -c ", step["run"])
+
+    def test_history_dispatch_uses_exact_lane_and_step(self):
+        for lane in ("main", "dev"):
+            with self.subTest(lane=lane):
+                with patch.dict(os.environ, {"STEP": "step0133"}):
+                    with patch.object(sys, "argv", ["workflow.py", "history", lane]):
+                        with patch.object(workflow, "request_workflow") as request:
+                            workflow.main()
+                            request.assert_called_once_with(
+                                "history.yml", "main", mode="append",
+                                lane=lane, step="step0133",
+                            )
+
+    def test_downstream_dispatch_failure_is_a_warning(self):
+        with patch.dict(os.environ, {"GITHUB_REPOSITORY": "owner/repo"}):
+            with patch.object(workflow.subprocess, "run") as run:
+                run.side_effect = subprocess.CalledProcessError(1, ["gh"])
+                output = io.StringIO()
+                with contextlib.redirect_stdout(output):
+                    workflow.request_workflow("pages.yml", "main", lane="dev")
+                run.assert_called_once_with(
+                    [
+                        "gh", "workflow", "run", "pages.yml", "--ref", "main",
+                        "--repo", "owner/repo", "-f", "lane=dev",
+                    ],
+                    check=True,
+                )
+                self.assertIn("::warning::pages.yml", output.getvalue())
+
+    def test_extended_uses_only_primary_manifest_and_exact_input(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            for name, scope in (("step0001", "primary"), ("step0002", "extended")):
+                path = root / "build" / name / "manifest.json"
+                path.parent.mkdir(parents=True)
+                path.write_text(json.dumps({"step": name, "native_scope": scope}))
+            env = {
+                "GITHUB_REF_NAME": "dev",
+                "GITHUB_SHA": "a" * 40,
+                "EVIDENCE_SHA": "b" * 40,
+            }
+            with patch.dict(os.environ, env):
+                with patch.object(workflow, "request_workflow") as request:
+                    workflow.request_extended(root)
+                    request.assert_called_once_with(
+                        "extended-models.yml", "dev",
+                        source_sha=env["GITHUB_SHA"], step="step0001",
+                        evidence_sha=env["EVIDENCE_SHA"],
+                    )
+
+    def test_module_test_preserves_installation_and_failure(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            env = {
+                "MODULE": "pages", "RUNNER": "pytest",
+                "PACKAGES": "./modules/common ./modules/pages[test]",
+                "RUNNER_TEMP": directory,
+            }
+            with patch.dict(os.environ, env):
+                with patch.object(workflow.venv, "EnvBuilder"):
+                    with patch.object(workflow.subprocess, "run") as run:
+                        run.side_effect = [
+                            None, None, None,
+                            subprocess.CalledProcessError(1, ["pytest"]),
+                        ]
+                        with self.assertRaises(subprocess.CalledProcessError):
+                            workflow.run_module_tests(root)
+                        commands = [call.args[0][1:] for call in run.call_args_list]
+                        self.assertEqual(commands[0], [
+                            "-m", "pip", "install",
+                            "./modules/common", "./modules/pages[test]",
+                        ])
+                        self.assertEqual(commands[1], ["-m", "pip", "check"])
+                        self.assertIn("forge_dev_tools.runner", commands[2][-1])
+                        self.assertEqual(commands[3][:4], [
+                            "-m", "pytest", "modules/pages/tests", "-q",
+                        ])
+                        self.assertTrue(commands[3][-1].endswith("pages.xml"))
+                        self.assertTrue(all(call.kwargs["check"] for call in run.call_args_list))
+
+    def test_unittest_failure_is_not_hidden_by_log_capture(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            env = {
+                "MODULE": "ci", "RUNNER": "unittest",
+                "PACKAGES": "./modules/ci", "RUNNER_TEMP": directory,
+            }
+            with patch.dict(os.environ, env):
+                with patch.object(workflow.venv, "EnvBuilder"):
+                    with patch.object(workflow.subprocess, "run"):
+                        with patch.object(workflow.subprocess, "Popen") as popen:
+                            process = popen.return_value.__enter__.return_value
+                            process.stdout = iter(["failed test\n"])
+                            process.wait.return_value = 1
+                            process.returncode = 1
+                            with self.assertRaises(subprocess.CalledProcessError):
+                                workflow.run_module_tests(root)
+                            self.assertEqual(
+                                (root / "build/module-tests/ci.log").read_text(),
+                                "failed test\n",
+                            )
+
+
+if __name__ == "__main__":
+    unittest.main()

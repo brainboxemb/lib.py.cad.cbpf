@@ -12,6 +12,36 @@ from forge_dev_tools.evidence import qualification_document_digest
 from forge_dev_tools.publish_evidence import publish
 
 
+@pytest.mark.parametrize("previous", ["step0132", "step0133"])
+def test_integrated_publication_reports_acceptance_intent(
+    tmp_path, monkeypatch, previous
+):
+    source = "a" * 40
+    evidence = "b" * 40
+    output = tmp_path / "github-output"
+    monkeypatch.setenv("GITHUB_REF_NAME", "dev")
+    monkeypatch.setenv("GITHUB_SHA", source)
+    monkeypatch.setenv("GITHUB_OUTPUT", str(output))
+    monkeypatch.setattr(
+        publish_evidence,
+        "revision_step",
+        lambda repo, revision: "step0133" if revision == "HEAD" else previous,
+    )
+    calls = []
+
+    def publish_stub(repo, branch, revision, *, accept_step):
+        calls.append((repo, branch, revision, accept_step))
+        return evidence
+
+    monkeypatch.setattr(publish_evidence, "publish", publish_stub)
+    publish_evidence.publish_integrated(tmp_path)
+    accepted = previous != "step0133"
+    assert calls == [(tmp_path, "dev", source, accepted)]
+    assert output.read_text() == (
+        f"evidence_sha={evidence}\naccept_step={str(accepted).lower()}\nstep=step0133\n"
+    )
+
+
 @pytest.fixture
 def checkout(tmp_path):
     origin = tmp_path / "origin.git"
