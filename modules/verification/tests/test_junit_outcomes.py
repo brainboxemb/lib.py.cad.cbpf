@@ -38,7 +38,7 @@ def test_failed_call_and_teardown_preserve_both_causes(tmp_path: Path) -> None:
         "    folder.mkdir(parents=True)\n"
         "    record_native_workspace(folder)\n"
         "    (folder / 'wire.json').write_text("
-        "'[{\"request\":{\"jsonrpc\":\"2.0\",\"id\":1}}]')\n"
+        '\'[{"request":{"jsonrpc":"2.0","id":1}}]\')\n'
         "    assert False, 'call cause'\n"
         '@pytest.mark.verifies("VER-BOX", id="TEST-BOX")\n'
         "def test_marked(broken_teardown): emit_and_fail('marked')\n"
@@ -119,9 +119,7 @@ def test_other_duplicate_junit_records_are_rejected(
 ) -> None:
     xml = tmp_path / "report.xml"
     xml.write_text(
-        "<testsuite>"
-        + "".join(_case(record) for record in records)
-        + "</testsuite>"
+        "<testsuite>" + "".join(_case(record) for record in records) + "</testsuite>"
     )
     with pytest.raises(ValueError, match="Ambiguous JUnit"):
         _junit_results(xml, {"test_case::test_model"})
