@@ -90,7 +90,9 @@ def test_native_plastic_saved_edit(kind, native_case, native_session, native_que
             forge.save(output / "model.sc")
         finally:
             (output / "session.json").write_text(json.dumps(backend.trace, indent=2))
-    with native_session(output, command, "reopen-session.json") as backend:
+    with native_session(
+        output, command, "reopen-session.json", role="verify"
+    ) as backend:
         native_query(backend, "doc.open", {"path": str(output / "model.sc")})
         _verify(backend, kind, initial, base)
         edit = native_query(
@@ -154,7 +156,9 @@ for x, y in ((-39, -24.5), (19, -24.5), (-39, 24.5), (19, 24.5)):
             forge.save(output / "model.sc")
         finally:
             (output / "session.json").write_text(json.dumps(backend.trace, indent=2))
-    with native_session(output, command, "reopen-session.json") as backend:
+    with native_session(
+        output, command, "reopen-session.json", role="verify"
+    ) as backend:
         native_query(backend, "doc.open", {"path": str(output / "model.sc")})
         _verify_boss_support(backend, native_query, 2, 4)
         for name, value, wall, height in (
