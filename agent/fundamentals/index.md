@@ -7,12 +7,12 @@ Measured topology, CAD models, drawings and runtime handles belong to the backen
 
 ## Learn from one executable example
 
-Read [parametric bottom box](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3555e92d0377154c0b580289580f858210fa4173/examples/parametric_bottom_box/model.py).
+Read [parametric bottom box](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/97b5eeac604b4fdcce0995fe91173678c24364ac/examples/parametric_bottom_box/model.py).
 It declares three independent dimensions, constructs a Box, and places
 its bottom datum at the origin. A script need not assign a variable
 called model: the loader collects the final unconsumed roots.
-For the next modeling task, see the [shape placement and composition specification](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3555e92d0377154c0b580289580f858210fa4173/docs/dhf/specifications/features/shape-composition.yml).
-The [model authoring guide](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3555e92d0377154c0b580289580f858210fa4173/model-authoring.md) explains
+For the next modeling task, see the [shape placement and composition specification](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/97b5eeac604b4fdcce0995fe91173678c24364ac/docs/dhf/specifications/features/shape-composition.yml).
+The [model authoring guide](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/97b5eeac604b4fdcce0995fe91173678c24364ac/model-authoring.md) explains
 selection of explicit roots, functions, components and instances.
 
 | Concept | Meaning for a developer |
@@ -36,8 +36,8 @@ selection of explicit roots, functions, components and instances.
   their respective boundaries. Avoid proving the translator with its own
   output as the expected value.
 
-Next read the [architecture orientation](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3555e92d0377154c0b580289580f858210fa4173/docs/dhf/architecture/orientation.md) for ownership and
-dependency direction, then the [developer workflow](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3555e92d0377154c0b580289580f858210fa4173/docs/dhf/architecture/development.md).
+Next read the [architecture orientation](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/97b5eeac604b4fdcce0995fe91173678c24364ac/docs/dhf/architecture/orientation.md) for ownership and
+dependency direction, then the [developer workflow](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/97b5eeac604b4fdcce0995fe91173678c24364ac/docs/dhf/architecture/development.md).
 This orientation is not a second public API specification; use the
-current [model authoring guide](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3555e92d0377154c0b580289580f858210fa4173/model-authoring.md),
-[API](https://github.com/brainboxemb/lib.py.cad.cbpf/tree/3555e92d0377154c0b580289580f858210fa4173/api) and relevant formal contracts for exact behavior.
+current [model authoring guide](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/97b5eeac604b4fdcce0995fe91173678c24364ac/model-authoring.md),
+[API](https://github.com/brainboxemb/lib.py.cad.cbpf/tree/97b5eeac604b4fdcce0995fe91173678c24364ac/api) and relevant formal contracts for exact behavior.
