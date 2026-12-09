@@ -742,7 +742,9 @@ class SiteGenerator:
                 if isinstance(observed, list):
                     summary += f" Bodies: {len(observed)}."
                 if isinstance(observed, dict) and "volume_mm3" in observed:
-                    summary += f" Volume: {table_cell(str(observed['volume_mm3']))} mm³."
+                    summary += (
+                        f" Volume: {table_cell(str(observed['volume_mm3']))} mm³."
+                    )
                 if isinstance(observed, dict) and "body_count" in observed:
                     summary += f" Bodies: {table_cell(str(observed['body_count']))}."
                 lines.extend([summary, ""])
