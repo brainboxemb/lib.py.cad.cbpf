@@ -72,8 +72,7 @@ def test_history_workflow_has_single_commands_and_preserves_trust_boundaries():
         "pages": "write",
     }
     assert not any(
-        "gh workflow run" in step.get("run", "")
-        for step in jobs["publish"]["steps"]
+        "gh workflow run" in step.get("run", "") for step in jobs["publish"]["steps"]
     )
     assert jobs["bootstrap"]["permissions"] == {"contents": "write"}
     assert jobs["verify-history"]["permissions"] == {"contents": "read"}
