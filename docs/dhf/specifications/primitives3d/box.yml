@@ -1,15 +1,39 @@
 title: Box
+guide:
+  overview: >-
+    Create rectangular stock with known length, width and height. Choose
+    the center, a face center, an edge midpoint or a corner as the origin
+    so the model can be placed and resized from a known point.
+  example_api: primitives3d.box
+  example_title: Create a rectangular plate
+  example_intro: A 60 by 40 mm plate is 10 mm thick and centered at the origin.
+  example_result: The solid occupies X from -30 to 30, Y from -20 to 20 and Z from -5 to 5 mm.
 api: [primitives3d.box]
 specifications:
   - id: SPEC-BOX-GEOMETRY
-    refines: [REQ-010]
-    statement: >
-      Create one closed rectangular solid with length along local X,
-      width along local Y and height along local Z; default origin is center.
+    title: Rectangular solid
+    statement: >-
+      A standalone Box produces one closed rectangular solid when
+      evaluated successfully. Length, width and height are measured along
+      the local X, Y and Z axes in millimeters. Its six planar faces are
+      perpendicular to those axes in opposing pairs. The default local
+      origin is the center of the solid.
   - id: SPEC-BOX-DIMENSIONS
-    statement: Dimensions must be finite and strictly positive.
+    title: Valid dimensions
+    statement: >-
+      Each dimension must initially evaluate to a finite number greater
+      than zero. Literal dimensions must be integers or floating-point
+      numbers, not booleans. Reject an invalid dimension with
+      INVALID_DIMENSION during model definition.
+  - id: SPEC-BOX-ANCHOR-SELECTION
+    title: Select the origin
+    statement: >-
+      An unplaced, unrotated Box supports 27 origin positions by selecting
+      the minimum, midpoint or maximum of the bounds along each axis.
+      The selected point coincides with the local origin.
   - id: SPEC-BOX-ANCHOR
-    refines: [REQ-013]
-    statement: >
-      The selected bounds datum remains invariant when editable
-      symbolic dimensions change.
+    title: Keep the origin fixed during resizing
+    statement: >-
+      When valid dimension parameters change and placement using the
+      constructor anchor remains unchanged, the selected bounds point
+      remains at the same position in the owning coordinate system.

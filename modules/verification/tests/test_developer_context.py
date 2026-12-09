@@ -135,7 +135,8 @@ def test_reverse_test_and_contract_navigation(context_query) -> None:
     assert any(row["id"] == "SPEC-BOX-GEOMETRY" for row in context["specifications"])
     assert any(row["id"] == "primitives3d.box" for row in context["api"])
     assert context["evidence"]["state"] == "unavailable"
-    assert context["requirements"]
+    assert context["requirements"] == []
+    assert all("refines" not in row for row in context["specifications"])
     assert context["reading"]
 
 

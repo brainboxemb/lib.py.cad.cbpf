@@ -3,7 +3,6 @@ api: [parameters.compensation, parameters.grow, parameters.shrink, components.co
 specifications:
   - id: SPEC-COMPENSATION-ARITHMETIC
     title: Explicit signed per-side correction
-    refines: [REQ-001, REQ-002]
     statement: >
       Compute fixed plus relative times nominal, clamp to optional finite
       lower and upper per-side bounds, then add or subtract one or two
@@ -12,14 +11,12 @@ specifications:
       or imply a physical manufacturing tolerance.
   - id: SPEC-COMPENSATION-DEPENDENCIES
     title: Preserve editable dimensions
-    refines: [REQ-002, REQ-013]
     statement: >
       Retain symbolic nominal and explicit correction dependencies with
       canonical length arithmetic. Do not publish additional editable
       parameters or replace expressions with initial numeric values.
   - id: SPEC-COMPENSATION-PROPERTIES
     title: Explicit immutable component profile
-    refines: [REQ-001, REQ-002, REQ-013]
     statement: >
       Bind a selected typed profile only to an opted-in class before build.
       Replace the complete profile or one selected field without mutating
@@ -29,7 +26,6 @@ specifications:
       existing material and appearance precedence and ordinary class fields.
   - id: SPEC-COMPENSATION-APPLICATION
     title: Explicit application to mating dimensions
-    refines: [REQ-001, REQ-002]
     statement: >
       Authors can use the scalar API in ordinary models to allocate a
       single functional clearance and separate process corrections, including

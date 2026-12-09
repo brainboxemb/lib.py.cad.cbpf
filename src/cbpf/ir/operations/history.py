@@ -129,12 +129,15 @@ def at_history_offset(receiver: ShapeIR, offset: int) -> ShapeIR:
 
 
 def can_name(node: ShapeIR) -> bool:
-    """Preserve the existing cut or direct-revolve naming contract."""
+    """Allow explicit naming of a Box creation, cut or direct revolve join."""
+    from cbpf.ir.primitives3d.box import BoxIR
     from cbpf.ir.shape import BooleanIR
 
     geometry = node.geometry
-    return can_suppress(node) or (
-        isinstance(geometry, BooleanIR) and geometry.is_direct_revolve_join()
+    return (
+        isinstance(geometry, BoxIR)
+        or can_suppress(node)
+        or (isinstance(geometry, BooleanIR) and geometry.is_direct_revolve_join())
     )
 
 

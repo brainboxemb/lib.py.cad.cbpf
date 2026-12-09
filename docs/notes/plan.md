@@ -58,12 +58,12 @@ Inspect live GitHub issues, PRs and accepted evidence before acting.
 | S127 | Automatic exclusive pattern-cut suppression (#626) | Accepted #681 at ae2c76e7 on I003-integrated DEV; permanent 48087751264 primary and archive passed, exact snapshot 656e2b6d verified. [Review](../dhf/history/reviews/step0127-pattern-suppression.md). MAIN promotion separate. |
 | S128 | General reusable construction planes and native arbitrary-plane mirror (#297) | Accepted #687 at 7c2e2c1 on I004-integrated DEV; permanent 48120777894 primary and archive passed, exact snapshot 18dfc7c3 verified. [Review](../dhf/history/reviews/step0128-construction-planes.md). Actual catalog MFT STEP qualification [#176](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/issues/176) and MAIN promotion separate. |
 | S129 | Assembly configuration examples (#693) | Accepted #694 at `8a434573`, permanent 48136880942 and exact snapshot `0f415216` verified. [Review](../dhf/history/reviews/step0129-assembly-configurations.md). Feature-owned component placement feasibility transferred to S130. |
-| S130 | Feature-owned component placement feasibility (#700); follow-up to S129 only | Candidate #704; Front/Both native proof, independent seed activation blocked (#705). Acceptance qualification pending. |
-| S131 | Modeling fundamentals, specifications, verification and Hugo traceability (#702) | Allocated; starts after S130 acceptance. |
+| S130 | Independent component configuration suppression (#700); direct creation-feature route | Accepted #712 at `f8c6121c`; permanent 48244667195 and current evidence `335a3b7f` verified. Rejected snapshot unchanged. [Review](../dhf/history/reviews/step0130-component-configuration.md). |
+| S131 | Modeling fundamentals, specifications, verification and Hugo traceability (#702) | In progress, Change 0334 / #719. A01–A05 pilot passed focused checks and rendered-site checks; A06 engineering review complete; full qualification and acceptance pending. Test selection proposal deferred to a separate infrastructure review. |
 | Deferred | Associative in-plane plastic feature placement (#210) | Maintainer decision 15:34 UTC: extra capability, not missing production parity; no reserved step. |
 | Later | Sheet-metal manufacturing/export and unfold/refold (#413) | Existing verification evidence retained; new public API deferred for separate review. |
 | Later joint phase | Native rigid/as-built/revolute relationships (#412) | Separate delivery after static assemblies; exact milestone position remains for review. |
-| Later | Remaining requirements | See open issues |
+| Later | Remaining work | See open issues |
 
 CI Change 0103 continues with shared support dependency selection (#360,
 accepted d5736c18). Ordinary Markdown-only edits do not need software
@@ -181,7 +181,7 @@ development. Coordinate eventual integration at an appropriate boundary.
 
 Maintainer-approved 2026-12-04: [#374](https://github.com/brainboxemb/lib.py.cad.cbpf/issues/374) tracks T01–T10 in a separate continuing chat. See [the program](planning/test-infrastructure-program.md) for ownership, integration boundaries, the measured baseline and incremental enforcement. Modeling continues on the existing step roadmap; the test track does not allocate modeling step numbers or require wholesale legacy migration. Both deliver to dev using short-lived PRs and existing qualification rules.
 
-## Backlog and open requirements
+## Backlog and open issues
 
 Keep actual open issues authoritative for details. S83 is the approved repository restructuring, not a new modeling feature.
 S84 addresses the bounded documentation/readability and test-ownership review.
