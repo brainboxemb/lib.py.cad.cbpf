@@ -19,8 +19,9 @@ Expected model setup (IR) { &#34;objects&#34;: [ { &#34;name&#34;: &#34;Bracket&
 Body Closed Volume (mm³) Bounds (mm) Box true 24000 Min: [-140,-20,-5]
 Max: [-100,40,5] Box (Bracket:2) true 24000 Min: [-20,-20,-5]
 Max: [40,20,5] Box (Bracket:3) true 24000 Min: [100,-20,-5]
-Max: [160,20,5] Complete published geometry report { &#34;definition_body_count&#34;: 1, &#34;execution_id&#34;: &#34;4efbed94-153b-4494-a8f5-5f0e6b2d1209&#34;, &#34;observed&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ -100, 40, 5 ], &#34;minimum&#34;: [ -140, -20, -5 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 24000 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ 40, 20, 5 ], &#34;minimum&#34;: [ -20, -20, -5 ], &#34;name&#34;: &#34;Box (Bracket:2)&#34;, &#34;volume_mm3&#34;: 24000 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ 160, 20, 5 ], &#34;minimum&#34;: [ 100, -20, -5 ], &#34;name&#34;: &#34;Box (Bracket:3)&#34;, &#34;volume_mm3&#34;: 24000 } ], &#34;occurrence_count&#34;: 3, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Saved-edit trace Qualification context step0132 · passed
-Source revision: 9bb23bdba99ffe8b459ea0006028aadfc33be7f1
+Max: [160,20,5] Complete published geometry report { &#34;definition_body_count&#34;: 1, &#34;execution_id&#34;: &#34;812911f8-14ad-482f-9ca0-89b1320413d8&#34;, &#34;observed&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ -100, 40, 5 ], &#34;minimum&#34;: [ -140, -20, -5 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 24000 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ 40, 20, 5 ], &#34;minimum&#34;: [ -20, -20, -5 ], &#34;name&#34;: &#34;Box (Bracket:2)&#34;, &#34;volume_mm3&#34;: 24000 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ 160, 20, 5 ], &#34;minimum&#34;: [ 100, -20, -5 ], &#34;name&#34;: &#34;Box (Bracket:3)&#34;, &#34;volume_mm3&#34;: 24000 } ], &#34;occurrence_count&#34;: 3, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Saved-edit trace Qualification context step0132 · passed (adopted)
+Source revision: acd3d10e1e5195470d9926b4390b8c465b9dd155
+Original execution: ef6f2bbe46377511958901ca35138525972785fe · Adoption evidence.
 Related record Overview API Reference at Set the absolute origin; preserve orientation unless explicitly supplied.
 component.at(x=0, y=0, z=0, *, rotation=None)
 Set the absolute origin; preserve orientation unless explicitly supplied. The component definition remains unchanged; returns the same handle. Editable length expressions require the first placement of an identity occurrence. Fixed dimensioned constants are also accepted; later symbolic composition is deferred. Parameters x · Scalar (mm) X coordinate. y · Scalar (mm) Y coordinate. z · Scalar (mm) Z coordinate. rotation · tuple[float, float, float] | None Absolute XYZ degrees or preserve orientation. Full API Reference
@@ -5053,7 +5054,7 @@ bracket.at(x=-120)
     Complete published geometry report
       {
   &#34;definition_body_count&#34;: 1,
-  &#34;execution_id&#34;: &#34;4efbed94-153b-4494-a8f5-5f0e6b2d1209&#34;,
+  &#34;execution_id&#34;: &#34;812911f8-14ad-482f-9ca0-89b1320413d8&#34;,
   &#34;observed&#34;: [
     {
       &#34;closed&#34;: true,
@@ -5111,9 +5112,9 @@ bracket.at(x=-120)
     Execution evidenceGeometry verificationIRNative modelNative session traceSaved-edit trace
   
   Qualification context
-  step0132 · passed
-  Source revision: 9bb23bdba99ffe8b459ea0006028aadfc33be7f1
-  
+  step0132 · passed (adopted)
+  Source revision: acd3d10e1e5195470d9926b4390b8c465b9dd155
+  Original execution: ef6f2bbe46377511958901ca35138525972785fe · Adoption evidence.
   
 
 
@@ -5285,8 +5286,9 @@ Expected model setup (IR) { &#34;objects&#34;: [ { &#34;name&#34;: &#34;Bracket&
 Body Closed Volume (mm³) Bounds (mm) Box true 24000 Min: [-140,-20,-5]
 Max: [-100,40,5] Box (Bracket:2) true 24000 Min: [-20,-20,-5]
 Max: [40,20,5] Box (Bracket:3) true 24000 Min: [100,-20,-5]
-Max: [160,20,5] Complete published geometry report { &#34;definition_body_count&#34;: 1, &#34;execution_id&#34;: &#34;4efbed94-153b-4494-a8f5-5f0e6b2d1209&#34;, &#34;observed&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ -100, 40, 5 ], &#34;minimum&#34;: [ -140, -20, -5 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 24000 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ 40, 20, 5 ], &#34;minimum&#34;: [ -20, -20, -5 ], &#34;name&#34;: &#34;Box (Bracket:2)&#34;, &#34;volume_mm3&#34;: 24000 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ 160, 20, 5 ], &#34;minimum&#34;: [ 100, -20, -5 ], &#34;name&#34;: &#34;Box (Bracket:3)&#34;, &#34;volume_mm3&#34;: 24000 } ], &#34;occurrence_count&#34;: 3, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Saved-edit trace Qualification context step0132 · passed
-Source revision: 9bb23bdba99ffe8b459ea0006028aadfc33be7f1
+Max: [160,20,5] Complete published geometry report { &#34;definition_body_count&#34;: 1, &#34;execution_id&#34;: &#34;812911f8-14ad-482f-9ca0-89b1320413d8&#34;, &#34;observed&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ -100, 40, 5 ], &#34;minimum&#34;: [ -140, -20, -5 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 24000 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ 40, 20, 5 ], &#34;minimum&#34;: [ -20, -20, -5 ], &#34;name&#34;: &#34;Box (Bracket:2)&#34;, &#34;volume_mm3&#34;: 24000 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ 160, 20, 5 ], &#34;minimum&#34;: [ 100, -20, -5 ], &#34;name&#34;: &#34;Box (Bracket:3)&#34;, &#34;volume_mm3&#34;: 24000 } ], &#34;occurrence_count&#34;: 3, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Saved-edit trace Qualification context step0132 · passed (adopted)
+Source revision: acd3d10e1e5195470d9926b4390b8c465b9dd155
+Original execution: ef6f2bbe46377511958901ca35138525972785fe · Adoption evidence.
 Related record Overview API Reference at Set the absolute origin; preserve orientation unless explicitly supplied.
 component.at(x=0, y=0, z=0, *, rotation=None)
 Set the absolute origin; preserve orientation unless explicitly supplied. The component definition remains unchanged; returns the same handle. Editable length expressions require the first placement of an identity occurrence. Fixed dimensioned constants are also accepted; later symbolic composition is deferred. Parameters x · Scalar (mm) X coordinate. y · Scalar (mm) Y coordinate. z · Scalar (mm) Z coordinate. rotation · tuple[float, float, float] | None Absolute XYZ degrees or preserve orientation. Full API Reference
@@ -5307,7 +5309,7 @@ occurrence.rotate(axis, angle) occurrence.rotate(*, x=0, y=0, z=0)
 Rotate about its own origin in parent X, Y, Z order, in degrees. Use either a principal Axis and its angle, or keyword-only XYZ degrees. The two forms are equivalent; do not combine them. The component definition remains unchanged; returns the same handle. Unlike Shape.rotate, this changes placement, not body geometry. Parameters axis · Axis | None Principal parent axis for the axis-angle form. angle · float | None (degrees) Required with axis. x · float | None (degrees) Rotation about parent X; omitted means zero. y · float | None (degrees) Rotation about parent Y; omitted means zero. z · float | None (degrees) Rotation about parent Z; omitted means zero. Full API Reference
 Verification items Only exact shared published artifact links connect an example to an observed test case. API references alone do not prove verification.
 No explicit example-to-verification evidence link in this projection.">
-	<meta itemprop="wordCount" content="1457">
+	<meta itemprop="wordCount" content="1464">
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="Ordered occurrence placement">
 	<meta name="twitter:description" content="Workspace index · Open normal example page
@@ -5320,8 +5322,9 @@ Expected model setup (IR) { &#34;objects&#34;: [ { &#34;name&#34;: &#34;Bracket&
 Body Closed Volume (mm³) Bounds (mm) Box true 24000 Min: [-140,-20,-5]
 Max: [-100,40,5] Box (Bracket:2) true 24000 Min: [-20,-20,-5]
 Max: [40,20,5] Box (Bracket:3) true 24000 Min: [100,-20,-5]
-Max: [160,20,5] Complete published geometry report { &#34;definition_body_count&#34;: 1, &#34;execution_id&#34;: &#34;4efbed94-153b-4494-a8f5-5f0e6b2d1209&#34;, &#34;observed&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ -100, 40, 5 ], &#34;minimum&#34;: [ -140, -20, -5 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 24000 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ 40, 20, 5 ], &#34;minimum&#34;: [ -20, -20, -5 ], &#34;name&#34;: &#34;Box (Bracket:2)&#34;, &#34;volume_mm3&#34;: 24000 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ 160, 20, 5 ], &#34;minimum&#34;: [ 100, -20, -5 ], &#34;name&#34;: &#34;Box (Bracket:3)&#34;, &#34;volume_mm3&#34;: 24000 } ], &#34;occurrence_count&#34;: 3, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Saved-edit trace Qualification context step0132 · passed
-Source revision: 9bb23bdba99ffe8b459ea0006028aadfc33be7f1
+Max: [160,20,5] Complete published geometry report { &#34;definition_body_count&#34;: 1, &#34;execution_id&#34;: &#34;812911f8-14ad-482f-9ca0-89b1320413d8&#34;, &#34;observed&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ -100, 40, 5 ], &#34;minimum&#34;: [ -140, -20, -5 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 24000 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ 40, 20, 5 ], &#34;minimum&#34;: [ -20, -20, -5 ], &#34;name&#34;: &#34;Box (Bracket:2)&#34;, &#34;volume_mm3&#34;: 24000 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ 160, 20, 5 ], &#34;minimum&#34;: [ 100, -20, -5 ], &#34;name&#34;: &#34;Box (Bracket:3)&#34;, &#34;volume_mm3&#34;: 24000 } ], &#34;occurrence_count&#34;: 3, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Saved-edit trace Qualification context step0132 · passed (adopted)
+Source revision: acd3d10e1e5195470d9926b4390b8c465b9dd155
+Original execution: ef6f2bbe46377511958901ca35138525972785fe · Adoption evidence.
 Related record Overview API Reference at Set the absolute origin; preserve orientation unless explicitly supplied.
 component.at(x=0, y=0, z=0, *, rotation=None)
 Set the absolute origin; preserve orientation unless explicitly supplied. The component definition remains unchanged; returns the same handle. Editable length expressions require the first placement of an identity occurrence. Fixed dimensioned constants are also accepted; later symbolic composition is deferred. Parameters x · Scalar (mm) X coordinate. y · Scalar (mm) Y coordinate. z · Scalar (mm) Z coordinate. rotation · tuple[float, float, float] | None Absolute XYZ degrees or preserve orientation. Full API Reference
@@ -10219,7 +10222,7 @@ No explicit example-to-verification evidence link in this projection.">
   <h2>Model</h2>
   
     <figure class="forge-example-preview">
-      <a href="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/7c358c667081efb5bd7323ccc5ac958b0173a674/step0132/examples/occurrence_placement/preview.png"><img src="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/7c358c667081efb5bd7323ccc5ac958b0173a674/step0132/examples/occurrence_placement/preview.png" alt="Native preview of Ordered occurrence placement" loading="lazy"></a>
+      <a href="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/1e21ea6c322b9dec61c4476f0798f8faa05c615c/current/step0132/examples/occurrence_placement/preview.png"><img src="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/1e21ea6c322b9dec61c4476f0798f8faa05c615c/current/step0132/examples/occurrence_placement/preview.png" alt="Native preview of Ordered occurrence placement" loading="lazy"></a>
       <figcaption>Published native model preview</figcaption>
     </figure>
   
@@ -10686,7 +10689,7 @@ No explicit example-to-verification evidence link in this projection.">
     
   
   <h2>Model source</h2>
-  <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/9bb23bdba99ffe8b459ea0006028aadfc33be7f1/examples/occurrence_placement/model.py"><code>examples/occurrence_placement/model.py</code></a></p>
+  <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/acd3d10e1e5195470d9926b4390b8c465b9dd155/examples/occurrence_placement/model.py"><code>examples/occurrence_placement/model.py</code></a></p>
   <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">cbpf</span> <span class="kn">import</span> <span class="n">Axis</span><span class="p">,</span> <span class="n">Box</span><span class="p">,</span> <span class="n">Component</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="k">with</span> <span class="n">Component</span><span class="p">(</span><span class="s2">&#34;Bracket&#34;</span><span class="p">)</span> <span class="k">as</span> <span class="n">bracket</span><span class="p">:</span>
@@ -10867,7 +10870,7 @@ No explicit example-to-verification evidence link in this projection.">
     <details class="forge-details"><summary>Complete published geometry report</summary>
       <pre>{
   "definition_body_count": 1,
-  "execution_id": "4efbed94-153b-4494-a8f5-5f0e6b2d1209",
+  "execution_id": "812911f8-14ad-482f-9ca0-89b1320413d8",
   "observed": [
     {
       "closed": true,
@@ -10922,12 +10925,12 @@ No explicit example-to-verification evidence link in this projection.">
   
   <h2>Published files</h2>
   
-    <ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/7c358c667081efb5bd7323ccc5ac958b0173a674/step0132/examples/occurrence_placement/execution.json">Execution evidence</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/7c358c667081efb5bd7323ccc5ac958b0173a674/step0132/examples/occurrence_placement/verification.json">Geometry verification</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/7c358c667081efb5bd7323ccc5ac958b0173a674/step0132/examples/occurrence_placement/ir.json">IR</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/7c358c667081efb5bd7323ccc5ac958b0173a674/step0132/examples/occurrence_placement/model.sc">Native model</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/7c358c667081efb5bd7323ccc5ac958b0173a674/step0132/examples/occurrence_placement/session.json">Native session trace</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/7c358c667081efb5bd7323ccc5ac958b0173a674/step0132/examples/occurrence_placement/reopen-session.json">Saved-edit trace</a></li></ul>
+    <ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1e21ea6c322b9dec61c4476f0798f8faa05c615c/current/step0132/examples/occurrence_placement/execution.json">Execution evidence</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1e21ea6c322b9dec61c4476f0798f8faa05c615c/current/step0132/examples/occurrence_placement/verification.json">Geometry verification</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1e21ea6c322b9dec61c4476f0798f8faa05c615c/current/step0132/examples/occurrence_placement/ir.json">IR</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1e21ea6c322b9dec61c4476f0798f8faa05c615c/current/step0132/examples/occurrence_placement/model.sc">Native model</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1e21ea6c322b9dec61c4476f0798f8faa05c615c/current/step0132/examples/occurrence_placement/session.json">Native session trace</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1e21ea6c322b9dec61c4476f0798f8faa05c615c/current/step0132/examples/occurrence_placement/reopen-session.json">Saved-edit trace</a></li></ul>
   
   <h2>Qualification context</h2>
-  <p>step0132 · passed</p>
-  <p>Source revision: <code>9bb23bdba99ffe8b459ea0006028aadfc33be7f1</code></p>
-  
+  <p>step0132 · passed (adopted)</p>
+  <p>Source revision: <code>acd3d10e1e5195470d9926b4390b8c465b9dd155</code></p>
+  <p>Original execution: <code>ef6f2bbe46377511958901ca35138525972785fe</code> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1e21ea6c322b9dec61c4476f0798f8faa05c615c/current/step0132/adoption.json">Adoption evidence</a>.</p>
   
 </section>
 </div>
@@ -11195,7 +11198,7 @@ Unlike Shape.rotate, this changes placement, not body geometry.
     </div>
   </dialog>
     <script defer src="/lib.py.cad.cbpf/dev/js/main.min.6f37622a40baf1aea45e427d480317d57c6dffc9eba99e6fe42c4fb361e8c894.js" integrity="sha256-bzdiKkC68a6kXkJ9SAMX1Xxt/8nrqZ5v5CxPs2HoyJQ="></script>
-<script defer src="/lib.py.cad.cbpf/dev/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/dev/en.search.min.140a49b434e4f2e5fc3a083e3a053239309d79f8cbc5122b25109c40fa6fde0d.js" integrity="sha256-FApJtDTk8uX8Ogg&#43;OgUyOTCdefjLxRIrJRCcQPpv3g0="></script>
+<script defer src="/lib.py.cad.cbpf/dev/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/dev/en.search.min.ebf3a76c569b4c22d1a4d770494047e19e86d8e5848404078c0282b749d99ef8.js" integrity="sha256-6/OnbFabTCLRpNdwSUBH4Z6G2OWEhAQHjAKCt0nZnvg="></script>
     <script defer src="/lib.py.cad.cbpf/dev/en.search-dialog.min.fda123910557b5b3a328696105af51f85abc3cfc6784387c49b11b5b857b256f.js" integrity="sha256-/aEjkQVXtbOjKGlhBa9R&#43;Fq8PPxnhDh8SbEbW4V7JW8="></script>
   </body>
 </html>
