@@ -119,7 +119,9 @@ def write_modeling_pages(
                 anchor = operation_anchor(op["id"])
                 marker = f'{{{{< forge-anchor "{anchor}" "" >}}}}'
                 target = f"../{material_category}/#{anchor}"
-                legacy_features.append(f"- {marker} [{table_cell(op['name'])}]({target})")
+                legacy_features.append(
+                    f"- {marker} [{table_cell(op['name'])}]({target})"
+                )
     for key, operations in categories.items():
         subset = {**data, "operations": operations}
         children = [
@@ -282,7 +284,9 @@ def _api_task_navigation(routes: dict[str, str]) -> str:
             lines.extend([f"### {title}", "", description, "", *links, ""])
     if remaining:
         lines.extend(["### Other categories", ""])
-        lines.extend(f"- [{table_cell(title)}]({key}/)" for key, title in remaining.items())
+        lines.extend(
+            f"- [{table_cell(title)}]({key}/)" for key, title in remaining.items()
+        )
         lines.append("")
     return "\n".join(lines)
 
