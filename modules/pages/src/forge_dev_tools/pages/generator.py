@@ -1419,7 +1419,7 @@ def _reader_routes(
         routes.append(
             (
                 "modeling-guide/",
-                "Learn by example",
+                "Modeling Guide",
                 "Start with a practical modeling task.",
             )
         )
@@ -1428,13 +1428,13 @@ def _reader_routes(
             [
                 (
                     "specifications/",
-                    "Understand expected behavior",
-                    "Read the modeling contracts and their limitations.",
+                    "Specifications",
+                    "Functional requirements and supported behavior.",
                 ),
                 (
                     "specifications/verification-matrix/",
-                    "Inspect verification",
-                    "Find observed test outcomes and trace their source.",
+                    "Verification",
+                    "Acceptance criteria, test cases and observed results.",
                 ),
             ]
         )
@@ -1442,7 +1442,7 @@ def _reader_routes(
         routes.append(
             (
                 "model-authoring/",
-                "Write reliable models",
+                "Model Authoring",
                 "Read the modeling rules for this published revision.",
             )
         )
@@ -1696,15 +1696,35 @@ def _family_reading_view(
         [
             "## Expected behavior",
             "",
-            "| Behavior | What Forge must do |",
-            "| --- | --- |",
+            "| Specification | Required behavior | Verification |",
+            "| --- | --- | --- |",
         ]
     )
     for clause in clauses:
         title = _spec_title(clause)
         anchor = clause["id"].lower()
         label = f'{{{{< forge-anchor "{anchor}" {json.dumps(title, ensure_ascii=False)} >}}}}'
-        lines.append(f"| {label} | {_cell(clause['statement'])} |")
+        label += f"<br>`{clause['id']}`"
+        direct = [
+            record for record in verifications if clause["id"] in record["verifies"]
+        ]
+        backend_ids = {
+            record["id"] for record in backends if clause["id"] in record["realizes"]
+        }
+        indirect = [
+            record
+            for record in verifications
+            if record not in direct and backend_ids.intersection(record["verifies"])
+        ]
+        links = ", ".join(
+            f"[{_spec_title(record)}](#{record['id'].lower()})" for record in direct
+        ) or "No direct verification"
+        if indirect:
+            links += "<br>Via backend: " + ", ".join(
+                f"[{_spec_title(record)}](#{record['id'].lower()})"
+                for record in indirect
+            )
+        lines.append(f"| {label} | {_cell(clause['statement'])} | {links} |")
     lines.append("")
     if selected or selected_geometry:
         lines.extend(

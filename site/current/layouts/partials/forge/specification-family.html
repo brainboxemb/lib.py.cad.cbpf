@@ -45,9 +45,28 @@
     {{ with $example.artifacts }}<ul>{{ range $label, $url := . }}<li><a href="{{ $url }}">{{ $label }}</a></li>{{ end }}</ul>{{ end }}
   {{ end }}
   <h3 id="{{ replace $family.key "/" "-" }}-behavior">Expected behavior</h3>
-  <table><thead><tr><th>Behavior</th><th>What Forge must do</th></tr></thead><tbody>
-  {{ range $family.specifications }}
-    <tr id="{{ lower .id }}"><td><strong>{{ partial "forge/record-title.html" . }}</strong><br><code>{{ .id }}</code></td><td>{{ .statement }}</td></tr>
+  <table><thead><tr><th>Specification</th><th>Required behavior</th><th>Verification</th></tr></thead><tbody>
+  {{ $local := slice }}
+  {{ range $clause := $family.specifications }}
+    {{ $local = $local | append $clause.id }}
+    {{ $direct := slice }}
+    {{ $indirect := slice }}
+    {{ $backendIDs := slice }}
+    {{ range $.backends }}
+      {{ if in .realizes $clause.id }}{{ $backendIDs = $backendIDs | append .id }}{{ end }}
+    {{ end }}
+    {{ range $.verifications }}
+      {{ if in .verifies $clause.id }}{{ $direct = $direct | append . }}
+      {{ else if intersect .verifies $backendIDs }}{{ $indirect = $indirect | append . }}{{ end }}
+    {{ end }}
+    <tr id="{{ lower $clause.id }}">
+      <td><strong>{{ partial "forge/record-title.html" $clause }}</strong><br><code>{{ $clause.id }}</code></td>
+      <td>{{ $clause.statement }}</td>
+      <td>
+        {{ range $i, $record := $direct }}{{ if $i }}, {{ end }}<a href="#{{ lower $record.id }}">{{ partial "forge/record-title.html" $record }}</a>{{ else }}No direct verification{{ end }}
+        {{ with $indirect }}<br>Via backend: {{ range $i, $record := . }}{{ if $i }}, {{ end }}<a href="#{{ lower $record.id }}">{{ partial "forge/record-title.html" $record }}</a>{{ end }}{{ end }}
+      </td>
+    </tr>
   {{ end }}
   </tbody></table>
   {{ with .backends }}
@@ -55,6 +74,7 @@
     <summary>Backend specification ({{ len . }})</summary>
     <div class="forge-details-body">
     {{ range . }}
+      {{ $local = $local | append .id }}
       <p class="forge-contract-anchor" id="{{ lower .id }}">{{ partial "forge/record-title.html" . }} · {{ .backend }}<br><code>{{ .id }}</code></p>
       <p>{{ .statement }}</p>
       <p>Realizes: {{ range .realizes }}<code>{{ . }}</code> {{ end }}</p>
@@ -65,6 +85,6 @@
   <h3 id="{{ replace $family.key "/" "-" }}-verification">Verification evidence</h3>
   <p>{{ len .verifications }} obligations. A declaration is not proof of completeness.</p>
   {{ range .verifications }}
-    {{ partial "forge/verification-record.html" (dict "data" $data "record" .) }}
+    {{ partial "forge/verification-record.html" (dict "data" $data "record" . "local" $local) }}
   {{ end }}
 </section>

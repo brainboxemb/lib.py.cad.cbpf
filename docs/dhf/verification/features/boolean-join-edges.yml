@@ -1,79 +1,100 @@
 verifications:
   - id: VER-JOINEDGE-INTENT
+    title: Preserve source names and face order
     verifies: [SPEC-JOINEDGE-INTENT]
     owner: unit.frontend
-    method: "Build the named join spine with moved and mirrored copied tools and combine two scoped selectors."
+    method: "Join Base with a moved LipY and a mirrored copy LipX; combine two edge selectors."
     criteria:
-      - "Receiver name is Base; exact first serialized selector and ordered member serialization agree."
+      - "The resulting body name is Base."
+      - "The first selector has kind join_between, names Base and LipY, faces right and back, and no point picks."
+      - "The combined selector contains the two original selectors in order."
   - id: VER-JOINEDGE-OVERLOADS
+    title: Preserve existing selection forms
     verifies: [SPEC-JOINEDGE-COMPAT]
     owner: unit.frontend
     method: "Construct old name/name and cardinal/cardinal selectors and a scoped pair of equal directions."
     criteria:
       - "Both old serializations are unchanged and the scoped selector retains equal cardinal directions."
   - id: VER-JOINEDGE-INVALID
+    title: Reject invalid selection arguments
     verifies: [SPEC-JOINEDGE-INTENT]
     owner: unit.frontend
     method: "Construct eight invalid scoped names and cardinal combinations."
     criteria:
       - "Every combination raises the expected ForgeError."
   - id: VER-JOINEDGE-ROLES
+    title: Reject incorrect solid names
     verifies: [SPEC-JOINEDGE-ROLES]
     owner: unit.frontend
     method: "Request three reversed, missing or unrelated receiver/tool pairs."
     criteria:
       - "Every request raises the unique named receiver and tool diagnostic."
   - id: VER-JOINEDGE-HISTORY
+    title: Reject ambiguous names and interrupted join history
     verifies: [SPEC-JOINEDGE-ROLES, SPEC-JOINEDGE-SCOPE]
     owner: unit.frontend
     method: "Request a repeated tool label and a join followed by a cut."
     criteria:
       - "Each fails with its explicit identity or uninterrupted-history diagnostic."
   - id: VER-JOINEDGE-PLAN
+    title: Plan the exact source joins
     verifies: [BKS-SC-JOINEDGE-PLAN]
     owner: unit.backend
     method: "Plan three separately realized joins and two root selectors, then plan an ordinary selector."
     criteria:
       - "Exact join ordinals, predecessor targets and ordered cardinals agree; no named picks; ordinary plan has no join-edge requests."
   - id: VER-JOINEDGE-DIRECT
+    title: Reject directly applied tools for scoped selection
     verifies: [SPEC-JOINEDGE-SCOPE, BKS-SC-JOINEDGE-PLAN]
     owner: unit.backend
     method: "Plan scoped and ordinary selectors on a directly lowered primitive join."
     criteria:
       - "Scoped selector fails with the separately realized operands diagnostic; ordinary lowering has no CombineCommand."
   - id: VER-JOINEDGE-OBSERVE
+    title: Resolve the original faces after joining
     verifies: [BKS-SC-JOINEDGE-OBSERVE, BKS-SC-JOINEDGE-SURVIVE]
     owner: unit.backend
     method: "Observe two operand pairs and their topology through two joins with a mirrored identity and distractor."
     criteria:
       - "Exact receiver and tool identities survive, pending pair remains unresolved before its join, and each pair binds its current expected index."
   - id: VER-JOINEDGE-BAD-INPUT
+    title: Reject invalid source face observations
     verifies: [BKS-SC-JOINEDGE-OBSERVE]
     owner: unit.backend
     method: "Supply four invalid pre-join source-face observations."
     criteria:
       - "Missing, ambiguous, nonexact and overlapping identities all raise ForgeError."
   - id: VER-JOINEDGE-BAD-RESULT
+    title: Reject ambiguous or lost edges
     verifies: [BKS-SC-JOINEDGE-SURVIVE]
     owner: unit.backend
     method: "Supply four invalid subsequent topology results."
     criteria:
       - "Missing, split, nonexact and unrelated adjacency all raise ForgeError."
   - id: VER-JOINEDGE-NATIVE-FILLET
+    title: Round the intended two edges and edit the saved model
     verifies: [SPEC-JOINEDGE-INTENT, SPEC-JOINEDGE-EDIT, BKS-SC-JOINEDGE-SURVIVE]
     owner: integration.forge
-    method: "Execute two root fillets after four joins, reopen and edit height from 20 to 22."
+    method: "Join two lips and two lugs to Base. Round the two lip roots in one fillet, save, reopen and change height from 20 to 22 mm."
     criteria:
-      - "One modifier has exactly two references; one closed named body retains independent volume and bounds and two radius 0.8 cylinders with exact expected centers and vertical axes throughout."
+      - "One fillet command has exactly two edge references."
+      - "At creation, reopen and after the edit, one closed body named Base remains."
+      - "For height h in mm, volume is 100*h + 520 + 2*(1 - pi/4)*0.8^2*16 mm³ (absolute tolerance 0.00001 mm³)."
+      - "Bounds are (-10, -10, 0) to (5, 5, h) mm."
+      - "Exactly two cylindrical faces have radius 0.8 mm, vertical axes and XY axis positions (-4.2, 0.8) and (0.8, -4.2) mm."
   - id: VER-JOINEDGE-DEMAND-RUNTIME
+    title: Avoid topology queries for ordinary joins
     verifies: [BKS-SC-JOINEDGE-DEMAND]
     owner: unit.backend
     method: "Execute an ordinary join history with a scripted runtime and inspect the join-provenance observation calls."
     criteria:
       - "No join-provenance topology query is issued; the existing pure planning assertion alone is not runtime proof."
   - id: VER-JOINEDGE-NATIVE-CHAMFER
+    title: Chamfer the intended edge
     verifies: [SPEC-JOINEDGE-INTENT, BKS-SC-JOINEDGE-SURVIVE]
     owner: integration.forge
-    method: "Execute a scoped native chamfer with independent asymmetric join-edge geometry expectations."
+    method: "Join a 6 × 3 × 16 mm lip to the base and chamfer the selected concave edge by 0.8 mm."
     criteria:
-      - "The exact selected root bevel is independently measured; the native fillet test is not a chamfer proof."
+      - "One closed body named Base has volume 2245.12 mm³ and bounds (-10, -10, 0) to (5, 0, 20) mm."
+      - "Exactly one diagonal plane has normal (sqrt(0.5), sqrt(0.5), 0) and centroid (0.4, -4.6, 10) mm, each within absolute tolerance 0.000001."
+      - "The bevel area is 0.8*sqrt(2)*16 mm²."

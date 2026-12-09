@@ -29,19 +29,19 @@
 {{ else if and (eq (len $states) 1) (isset $states "passed") }}
   {{ $state = "ok" }}
 {{ end }}
-<details class="forge-record" id="{{ lower $record.id }}">
+<details class="forge-record">
   <summary>
     <span class="forge-record-title">{{ partial "forge/record-title.html" $record }}</span>
     <span class="forge-record-owner">{{ default $record.owner (index hugo.Data.forge.verification_owners $record.owner) }}</span>
     <span class="forge-status forge-status-{{ $state }}">{{ $label }}</span>
   </summary>
-  <div class="forge-record-body">
+  <div class="forge-record-body" id="{{ lower $record.id }}">
     <p>{{ $record.method }}</p>
     <p><strong>Acceptance criteria</strong></p>
     <ul>{{ range $record.criteria }}<li>{{ . }}</li>{{ end }}</ul>
     <p>Verification ID: <code>{{ $record.id }}</code></p>
     <p>Owner: <code>{{ $record.owner }}</code></p>
-    <p>Verifies: {{ range $record.verifies }}<code>{{ . }}</code> {{ end }}</p>
+    <p>Verifies: {{ range $record.verifies }}{{ if in $.local . }}<a href="#{{ lower . }}"><code>{{ . }}</code></a>{{ else }}<code>{{ . }}</code>{{ end }} {{ end }}</p>
     {{ range $tests }}
       <p>{{ with .source_link }}<a href="{{ . }}">{{ end }}<code>{{ .id }}</code>{{ if .source_link }}</a>{{ end }}</p>
       {{ with .cases }}

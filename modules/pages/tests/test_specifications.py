@@ -78,6 +78,33 @@ def test_box_combined_page_reuses_actual_api(tmp_path: Path) -> None:
     assert box["syntax"] in api.read_text(encoding="utf-8")
 
 
+def test_join_edge_specifications_link_to_their_verifications(
+    tmp_path: Path, modeling_data: dict[str, Any]
+) -> None:
+    """Check direct and backend-mediated links against the authored family."""
+    _modeling_pages(tmp_path, modeling_data)
+    page = (tmp_path / "specifications/features/boolean-join-edges/index.md").read_text()
+    assert "A retaining lip is joined to a base." in page
+    assert "| Specification | Required behavior | Verification |" in page
+    intent = next(
+        line for line in page.splitlines() if 'forge-anchor "spec-joinedge-intent"' in line
+    )
+    direct, indirect = intent.split("Via backend: ")
+    assert "SPEC-JOINEDGE-INTENT" in direct
+    for target in ("intent", "invalid", "native-fillet", "native-chamfer"):
+        assert f"(#ver-joinedge-{target})" in direct
+        assert f"(#ver-joinedge-{target})" not in indirect
+    assert "(#ver-joinedge-observe)" in indirect
+    assert "(#ver-joinedge-overloads)" not in intent
+    edit = next(
+        line for line in page.splitlines() if 'forge-anchor "spec-joinedge-edit"' in line
+    )
+    assert "(#ver-joinedge-native-fillet)" in edit
+    assert "[`SPEC-JOINEDGE-EDIT`](#spec-joinedge-edit)" in page
+    assert 'forge-record "ver-joinedge-native-fillet"' in page
+    assert "Evidence: **Mapping unavailable**." in page
+
+
 def test_configuration_reader_starts_with_exact_example(
     tmp_path: Path, modeling_data: dict[str, Any]
 ) -> None:
