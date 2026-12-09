@@ -1,6 +1,6 @@
 verifications:
   - id: VER-BOX-NATIVE-GEOMETRY
-    title: Closed solid, bounds and volume
+    title: Closed solid, bounds, volume and planar faces
     verifies: [SPEC-BOX-GEOMETRY]
     owner: integration.backend.solidcraft
     method: Evaluate neutral BoxIR(60, 40, 10) and measure the SolidCraft model.
@@ -8,14 +8,17 @@ verifications:
       - Exactly one closed body is created and measured without simulation.
       - Minimum bounds are (-30, -20, -5) mm and maximum bounds are (30, 20, 5) mm.
       - Volume is 24000 mm³.
+      - Six planar faces have the opposing X, Y and Z normals; their centroids are at the corresponding bounds face centers.
+      - The opposing X, Y and Z face pairs have areas 400, 600 and 2400 mm² per face, respectively.
   - id: VER-BOX-API-DIMENSIONS
-    title: Reject invalid literal dimensions
+    title: Reject invalid dimensions
     verifies: [primitives3d.box, SPEC-BOX-DIMENSIONS]
     owner: unit.legacy
-    method: Construct Box and BoxIR with one invalid literal at a time in each dimension.
+    method: Construct Box and BoxIR with one invalid literal or initially invalid parameter at a time in each dimension.
     criteria:
       - Reject True, the string "10", None, zero, -1, NaN, infinity and 10 raised to the power of 1000.
-      - Each of the 48 cases raises ForgeError with code INVALID_DIMENSION.
+      - Reject a size parameter initially equal to zero or -1.
+      - Each of the 60 cases raises ForgeError with code INVALID_DIMENSION during model_definition.
   - id: VER-BOX-ANCHOR-SELECTION
     title: All 27 origin positions
     verifies: [SPEC-BOX-ANCHOR-SELECTION]

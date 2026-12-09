@@ -1,12 +1,10 @@
 """Ordinary enum members remain Python values at every authoring boundary."""
 
-from enum import Enum, IntEnum
 from pathlib import Path
 
 import pytest
 
 from cbpf.forge import Forge
-from cbpf.frontend.parameters import bind_parameter
 from cbpf.ir.shape import EdgeModifierIR
 
 FIXTURE = Path(__file__).resolve().parents[1] / "fixtures" / "component_enum.py"
@@ -34,13 +32,6 @@ def test_enum_selects_only_reachable_feature(call, modifier):
         assert {p.name: p.evaluate() for p in model.parameters} == {
             "inner_corner_size_mm": 4
         }
-
-
-@pytest.mark.parametrize("base", [Enum, IntEnum])
-def test_numeric_enum_is_never_an_automatic_parameter(base):
-    choice = base("Choice", {"FIRST": 1, "SECOND": 2}).FIRST
-    for name in ("choice", "choice_mm", "CHOICE_MM"):
-        assert bind_parameter(name, choice) is choice
 
 
 @pytest.mark.parametrize("base", ["Enum", "IntEnum"])

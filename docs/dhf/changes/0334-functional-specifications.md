@@ -232,3 +232,37 @@ cadlib/tests or all, validated by modules/ci/src/cad_library_ci/config.py
 and test_selection.py. Reuse this naming and approach in a reviewed
 CBPF simplification rather than inventing a new selection vocabulary.
 No SCPF files were changed.
+
+## A03 measured pilot checkpoint
+
+Run 48251215620 at 2812b045 passed all selected layers and all eight
+tooling modules. Unit 1656, integration 164, 93 SolidCraft cases passed
+(468 deselected, 43.5 s CAD checks). The new relative stepped-box test
+passed, including the placed frame, closed solid, exact bounds,
+analytic bore volume, measured top area and cylindrical wall. Evidence
+artifact 16258118336. Pages run 48251215615 passed template, rendering,
+link and workspace browser checks; chapter audit recorded 317
+verification rows and three guide cards. The rendered reader regression
+checks the actual model code and order of behavior and evidence.
+No full qualification or permanent publication is claimed.
+
+Close two bounded Box proof gaps without another CAD model. Extend the
+existing measured Box test with one face query to check six face
+normals, centroids and areas. Extend the existing invalid-dimension
+test with initially zero/negative parameters at both construction
+boundaries and an exact diagnostic phase. Existing TEST IDs and all
+previous assertions are retained. The saved bottom-anchor proof still
+does not establish every possible edited anchor or placement history.
+
+A04 additional measured comparison: prior I009 JUnit case times sum
+to 35.568 s for the 79 automatic smoke cases versus 8.316 s for the 13
+explicit composition/placement cases. These are cumulative case times,
+not measured draft wall-clock savings. The current qualification
+inventory also repeats directory-owned scope for 63 already migrated
+modules; the remaining 51 legacy modules need an explicit migration
+boundary. Consider deriving modern scope from the existing directories
+after review, rather than maintain another list. Do not remove the
+primary/extended/retired guarantees or historical compatibility.
+
+Refresh against accepted I010 and its retrospective (DEV 77473031).
+All nine intervening paths are disjoint from S131; retain them exactly.
