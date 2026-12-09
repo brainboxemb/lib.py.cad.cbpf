@@ -5,8 +5,8 @@ from pathlib import Path
 
 import pytest
 
+from cbpf.compilation.compiler import compile_model_source
 from cbpf.forge import Forge
-from cbpf.model_compiler import compile_model_source
 from cbpf.shared.diagnostics import ForgeError
 
 EXAMPLES = Path(__file__).resolve().parents[2] / "examples"

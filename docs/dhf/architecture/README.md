@@ -9,6 +9,8 @@ the functional specifications define the required product behavior.
 | --- | --- |
 | Understand the modeling concepts | [Modeling fundamentals](fundamentals.md) |
 | Understand the actual software | [Software architecture](software-architecture.md) |
+| Follow source compilation and CAD execution | [Compilation flow](software-architecture.md#22-compilation-flow), [execution flow](software-architecture.md#51-backend-execution-flow), [ordered parameter edits](software-architecture.md#61-ordered-parameter-edits) |
+| Understand module ownership and structure debt | [Package boundaries](software-architecture.md#2-package-boundaries), [source organization program](software-architecture.md#8-source-organization-improvement-program) |
 | Understand required behavior | [Functional specifications](../specifications/) |
 | Verify behavior | [Verification authoring](../verification/authoring.md) and [test architecture](testing.md) |
 | Understand the engineering records and website | [Traceability](traceability.md) and [documentation ownership](documentation.md) |

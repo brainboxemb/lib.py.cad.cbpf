@@ -9,12 +9,14 @@ import subprocess
 from pathlib import Path
 from typing import Any
 
+from forge_dev_tools.archive import INVESTIGATIONS, validate_investigation
 from forge_dev_tools.pages.git_snapshot import fetch_tips, push_snapshots, remote_refs
 from forge_dev_tools.pages.git_source import GitSource
 from forge_dev_tools.pages.history_bootstrap import bootstrap_index
 from forge_dev_tools.pages.history_projection import (
     prefetch_step_evidence,
     project_accepted_step,
+    project_investigation_step,
     validate_accepted_step,
 )
 from forge_dev_tools.pages.history_publish import (
@@ -60,7 +62,7 @@ def main() -> None:
 
 def resolve_accepted(repo: Path, step: str) -> tuple[str, str, str]:
     """Fetch one immutable tag and its exact source/evidence, never all tags."""
-    if not _STEP.fullmatch(step):
+    if not _STEP.fullmatch(step) or step in INVESTIGATIONS:
         raise ValueError("Invalid history step")
     tag = f"refs/tags/snapshot/{step}"
     snapshot = remote_refs(repo, (tag,))[tag]
@@ -99,6 +101,26 @@ def resolve_accepted(repo: Path, step: str) -> tuple[str, str, str]:
         raise ValueError("Accepted source or evidence is unavailable")
     validate_accepted_step(reader, repo, step, snapshot, source, evidence)
     return snapshot, source, evidence
+
+
+def resolve_archived(repo: Path, step: str, lane: str) -> tuple[str, str, str]:
+    """Resolve an investigation only for development history, not qualification."""
+    if step not in INVESTIGATIONS:
+        return resolve_accepted(repo, step)
+    if lane != "dev":
+        raise ValueError("Investigation is not a qualified stable milestone")
+    tag = f"refs/tags/snapshot/{step}"
+    snapshot = remote_refs(repo, (tag,))[tag]
+    if snapshot is None:
+        raise ValueError("Investigation snapshot tag is missing")
+    # Keep the closure and evidence parents, including the original tested heads.
+    _git(
+        repo, "fetch", "--depth=4", "--no-tags", "--no-filter", "origin", f"{tag}:{tag}"
+    )
+    if GitSource(repo).revision(tag) != snapshot:
+        raise RuntimeError("Investigation snapshot tag moved")
+    evidence = validate_investigation(repo, step, snapshot)
+    return snapshot, INVESTIGATIONS[step].source, evidence
 
 
 def stable_visibility(repo: Path, step: str) -> dict[str, str]:
@@ -149,7 +171,7 @@ def prepare_update(
         raise ValueError("History bundle destination exists")
     if lane not in {"main", "dev"}:
         raise ValueError("Invalid history lane")
-    snapshot, source, evidence = resolve_accepted(repo, step)
+    snapshot, source, evidence = resolve_archived(repo, step, lane)
     visibility = stable_visibility(repo, step) if lane == "main" else None
     _, lease, records = _published(repo, lane)
     bundle.mkdir(parents=True)
@@ -168,10 +190,15 @@ def prepare_update(
             raise ValueError("Existing history identity differs")
     else:
         projection = bundle / "projection"
-        prefetch_step_evidence(repo, evidence, step)
-        record = project_accepted_step(
-            repo, repository, step, snapshot, source, evidence, projection
-        )
+        if step in INVESTIGATIONS:
+            record = project_investigation_step(
+                repo, repository, step, snapshot, source, evidence, projection
+            )
+        else:
+            prefetch_step_evidence(repo, evidence, step)
+            record = project_accepted_step(
+                repo, repository, step, snapshot, source, evidence, projection
+            )
         build = bundle / "build"
         render_append(repo / "site", projection, build, lane, records, record)
         shutil.move(str(build / "public"), str(bundle / "public"))
@@ -203,7 +230,7 @@ def publish_update(repo: Path, lane: str, step: str, bundle: Path) -> bool:
     ):
         raise ValueError("Unsafe history bundle")
     metadata = json.loads((bundle / "manifest.json").read_text(encoding="utf-8"))
-    snapshot, source, evidence = resolve_accepted(repo, step)
+    snapshot, source, evidence = resolve_archived(repo, step, lane)
     visibility = stable_visibility(repo, step) if lane == "main" else None
     if (
         metadata.get("schema") != 1

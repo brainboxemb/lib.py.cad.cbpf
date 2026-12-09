@@ -62,6 +62,156 @@ Sources: `tests/unit.xml`, `tests/backend.xml`, `tests/model-selection.json`, `t
 
 Legacy proportions: 945/1078 unit nodes (87.7%) and 375/391 primary native nodes (95.9%). Prior module-count inventory is not equivalent to node counts. Fixture closure and cross-test imports remain to be collected reproducibly; no claims about full semantic coverage or all code having been audited.
 
+## Current priorities — maintainer direction, 2026-12-09
+
+This is the single active plan for #374. The objective is a small,
+understandable and verifiable infrastructure, not an unlimited series of
+optimization iterations. The product workstream remains independent.
+
+| Priority | Work | Current evidence and remaining acceptance |
+| --- | --- | --- |
+| P0 | Maintain the central development plan | This table is the current scope and order; update it in place. |
+| P0 | Restore and execute existing branch cleanup | Shared cleanup restored in #828/#829 and executed; conservative policy deleted no unique tips. 83 branches inspected. Three duplicate archive-recovery staging refs were removed atomically by [cleanup run 48385732273](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/48385732273) after exact source, evidence-tree and parent comparison. The immutable tags and published history remain intact. The temporary cleanup command was removed in MAIN #839. Do not delete unrelated unique or active work. |
+| P1 | Review architecture and directory structure | CI, test and traceability diagrams are in the existing DHF architecture documents (#827); module ownership and dependency closure belong in modules/README.md. Historical test migration inventory is no longer in the root. #831/#835 corrected test owners and all mapped VER owners. |
+| P1 | Identify and remove unnecessary infrastructure | Retired the completed S134–136 reconstruction route and two S83/S84 skip-only tests in #838/#839. Retain the actual archived source, evidence, validation and ordinary archive/maintenance paths. Do not introduce new frameworks or remove current test obligations. |
+| P2 | Integrate outstanding test improvements | I038 integrated. I039 (#815) refreshed after #838; its test file was byte-identical to the original S136 base before applying the existing 13 role arguments. Preserve lifecycle and geometry observations. Research-only I036/I040 are not integration candidates. |
+| P2 | Measure performance again | Compare full primary qualification and unchanged scope using pinned manifests. Do not count focused runs as full runs. |
+| P3 | Further optimization only from measurements | No new experiment unless a measured cost and a concrete unnecessary operation are identified. The 120 s target is not an excuse to weaken coverage. |
+
+### Measured current baseline
+
+| Full primary manifest | S136 accepted | Current DEV at a48d0972 |
+| --- | ---: | ---: |
+| Runner wall time | 224.685 s | 236.508 s |
+| SolidCraft backend check | 149.798 s | 155.912 s |
+| CLI launches | 807 | 794 |
+| Workers | 4 | 4 |
+| All five gates | Passed | Passed |
+
+Exact evidence: [S136](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ee89af50624466d03eab3dc40994c0133157d395/step0136/manifest.json);
+[current DEV](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e3109287ca1fd9c4ca8e8a3cf7916e0d4654c64c/current/step0136/manifest.json).
+These are separate hosted runs on different source revisions, not a paired
+benchmark. Fewer launches have not yet produced a demonstrated improvement
+in total wall time. Do not claim a speedup from them.
+
+### Completion criteria
+
+Use the current controlled architecture and verification guides as the
+authoritative documents. Update them in place. Historical change records
+remain history; do not create an additional root report or a parallel plan.
+Complete the priority above before opening another optimization. Compare
+exact source and test case identities and preserve independently specified
+assertions, all required gates, and historical evidence. Maintain readable
+engineering English and explicit Given/When/Then descriptions. Remaining
+legacy functions are visible review debt, not failed tests and not a
+justification for moving every file without a reason.
+
+Initial S136 inventory: 1065 function records; 584 documented owner
+structure, 481 legacy-pending. #835 accepted evidence: 622 documented,
+447 legacy-pending; 360 logical tests, 826 linked passing cases, no mapped
+VER owner mismatch. Two intentionally held Tube obligations remain
+unmapped. The current module and test source are the authority for further
+review; the earlier detailed migration notes below record reviewed
+identity mappings, not additional open work.
+
+### Reviewed case relocation
+
+The Box adapter module previously contained four pattern cases unrelated to
+rectangular-solid geometry. Move the unchanged pattern test and its helper
+to `tests/integration/backend/solidcraft/test_adapter_pattern.py`. The
+logical TEST-SOLPAT-COUNT-ONE-EDIT and its VER identity are unchanged.
+All four original suffixes (False-linear, False-rectangular, True-linear,
+True-rectangular) map to the same function and suffix in the new module.
+The original Box geometry case stays in place. Scope remains primary.
+The two scheduling weights are derived from the exact S136 permanent JUnit
+report (0.506 s Box; 0.751 + 0.522 + 0.862 + 0.860 = 2.995 s Pattern).
+This is an ownership correction, not a performance claim.
+
+The documented Shell example already asserts its IR, body identity,
+closed state and independent 22112 mm³ material volume. Link it to an
+explicit verification criterion instead of leaving it diagnostic-only.
+The Shell lineage criterion must distinguish a unique surviving split
+face from an ambiguous split: the existing test intentionally accepts the
+former and rejects the latter. No product behavior changes.
+
+### Source owner migration — Box and Hole
+
+The Box dimension matrix currently mixes public construction and direct IR
+construction. Separate the two boundaries without reducing its 60 cases:
+the existing API test and VER retain 30 public cases; 30 direct IR cases
+receive TEST-BOX-IR-DIMENSIONS and VER-BOX-IR-DIMENSIONS. Each retains the
+same dimension, invalid value, diagnostic code and phase. Direct IR inputs
+use ParameterIR and LiteralIR rather than a frontend Parameter. The literal
+Box intent case stays with the frontend test. Update the developer command
+and direct specification query to reflect both owners.
+
+The existing four Hole composition functions use public authoring and neutral
+IR only: move the complete module to unit/frontend. The first five functions
+of the flat Hole module inspect both authored intent and translated commands:
+move them unchanged to integration/source/test_hole_translation.py. The last
+two functions exercise HoleIR option validation; move them to unit/ir using
+a direct ShapeIR(BoxIR(...)) receiver. Do not mix public construction into
+these IR tests. Keep all existing markers, parameter values and assertions.
+The VER owner fields follow their test source. No modeling behavior or CAD
+scope changes.
+
+Acceptance: compare the full baseline and candidate JUnit sets, allowing
+only the documented file/layer moves and removal of the Box owner suffix
+from each separated matrix. Verify the 30 API and 30 IR cases, four
+composition cases, eight translation cases and six option cases.
+The old Box owner-specific VER coverage is partitioned, not removed.
+All remaining cases and their outcomes must agree.
+
+### Parameter edit and sheet verification ownership
+
+The current evidence has thirteen sheet verification records using the
+generic backend-integration label instead of the actual SolidCraft owner.
+Use the concrete owner already used by the remaining sheet criteria; do
+not change test code or acceptance values.
+
+The flat parameter-edit module has two command-translation cases built
+from neutral IR and one direct IR cycle rejection. Move the first two
+to unit/backend/test_parameter_edits.py and the third to
+unit/ir/test_parameter_edit_cycle.py. Keep all three test IDs and
+assertions. The existing VER-PARAM-SET-IR retains the two translation
+cases and their neutral input observations. Give the cycle rejection its
+own VER-PARAM-SET-CYCLE, linked to SPEC-PARAM-SET and owned by unit.ir.
+No change to the modeling contract or runtime; the verification relationship
+now identifies the source boundary that can independently reject a cycle.
+
+Acceptance: identical case outcomes and counts after the three documented
+path changes, unchanged sheet criteria and primary/Extended selection.
+The two explicitly held Tube criteria remain unmapped: retirement is a
+prior maintainer decision and is not changed by this ownership correction.
+
+### Backend source and attachment ownership
+
+Review the remaining flat tests of command serialization, attachment
+translation, face selection and the execution ledger. These cases do not
+require CAD. Move each function to the boundary it actually exercises:
+
+| Former module in tests/unit | Destination |
+| --- | --- |
+| test_attachment.py; first function of test_native_attachment_plan.py | tests/integration/source/test_attachment_translation.py |
+| second function of test_native_attachment_plan.py | tests/unit/backend/test_commands.py |
+| test_specialized_translators.py | tests/unit/backend/test_translation.py |
+| test_native_edge_adjacency.py | tests/unit/backend/test_native_edge_adjacency.py |
+| test_shared_backend_execution.py | tests/unit/backend/test_shared_backend_execution.py |
+| test_shared_backend_references.py | tests/integration/source/test_shared_backend_references.py |
+| test_backend_core_contracts.py | tests/integration/source/test_backend_core_contracts.py |
+
+Keep the function names and parameter suffixes. The direct backend tests
+import Plane and ForgeError from their shared owners, not the public
+frontend facade. Preserve public authoring and compatibility import
+observations in source integration. Consolidate only the small attachment,
+command and translation modules with the existing relevant owner; do not
+add new helper layers or remove any assertion. Add concrete descriptions
+of the existing behavior, without inventing formal VER relationships.
+
+Acceptance: identical full case identities and outcomes after the stated
+path moves and source-layer changes. No change in CAD scope, product code,
+formal requirements, or archived evidence.
+
 ## Execution
 
 Both chats resume independently with the agreed autonomous roughly 30-minute productive-work target, subject to session limits. Continue independent approved tasks while CI runs. At batch completion report actual evidence, work done, blockers, decisions, necessary vs avoidable waits and the next package. Do not wait merely because a PR exists or claim unattended work.

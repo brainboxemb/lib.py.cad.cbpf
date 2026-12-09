@@ -6,7 +6,7 @@ from pathlib import Path
 import pytest
 
 from cbpf import ForgeError
-from cbpf.model_compiler import compile_model_source
+from cbpf.compilation.compiler import compile_model_source
 
 EXAMPLE = Path(__file__).resolve().parents[3] / "examples/component_properties"
 PIN = """

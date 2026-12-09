@@ -8,12 +8,13 @@ from cbpf.backend.solidcraft import SolidCraftBackend
 from cbpf.forge import Forge
 
 
+@pytest.mark.verifies("VER-SHELL-PUBLIC-EXAMPLE", id="TEST-SHELL-PUBLIC-EXAMPLE")
 def test_documented_shell_box(native_case, snapshot_examples, write_model_evidence):
-    """Prove the published Shell example through the public Forge chain.
+    """Verify the public open-top tray example.
 
-    Given: The documented shell_box Python source and independent expected IR.
-    When: Forge loads, executes, measures, saves and renders the example.
-    Then: The closed named Tray has volume 22112 mm³ and publishes its evidence.
+    Given: An 80 x 50 x 30 mm box with a 2 mm wall and open top.
+    When: Load and execute the documented shell_box example through Forge.
+    Then: IR matches the example; the closed Tray has volume 22112 mm³.
     """
     output, command = native_case("shell_box")
     folder = snapshot_examples / "shell_box"
@@ -26,7 +27,7 @@ def test_documented_shell_box(native_case, snapshot_examples, write_model_eviden
         result = forge.execute(model)
         (body,) = forge.measure()
         assert body.closed and body.name == "Tray"
-        assert body.volume_mm3 == pytest.approx(22112)
+        assert body.volume_mm3 == pytest.approx(80 * 50 * 30 - 76 * 46 * 28)
         forge.save(output / "model.sc")
         forge.screenshot(output / "preview.png")
     write_model_evidence(output, model, result, body, backend)

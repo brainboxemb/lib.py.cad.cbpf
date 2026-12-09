@@ -43,7 +43,8 @@ def is_imported_root_function(function: object) -> bool:
     """Recognize plain Python root functions without binding Forge API calls."""
     return (
         inspect.isfunction(function)
-        and (function.__module__ or "").partition(".")[0] != __package__
+        and (function.__module__ or "").partition(".")[0]
+        != (__package__ or "").partition(".")[0]
         and not hasattr(function, "__wrapped__")
     )
 

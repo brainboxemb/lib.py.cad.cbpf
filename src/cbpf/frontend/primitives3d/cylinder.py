@@ -1,7 +1,7 @@
 """Public cylinder primitive."""
 
+from cbpf.frontend.bodies.shape import Shape
 from cbpf.frontend.parameters import Scalar, dimension_value, round_dimension
-from cbpf.frontend.primitives3d.shape import Shape
 from cbpf.ir import CylinderIR, ShapeIR
 from cbpf.shared.geometry import Anchor, Axis, Vector
 

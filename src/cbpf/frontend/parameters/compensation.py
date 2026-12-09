@@ -3,7 +3,7 @@
 import math
 from dataclasses import dataclass
 
-from cbpf.frontend.parameters import Expression, Scalar, scalar_function
+from cbpf.frontend.parameters.expressions import Expression, Scalar, scalar_function
 from cbpf.shared.diagnostics import ForgeError
 
 

@@ -1,10 +1,16 @@
+"""Verify the body and feature execution ledger with opaque identities."""
+
 import pytest
 
-from cbpf import ForgeError
 from cbpf.backend.execution import BodyExecution
+from cbpf.shared.diagnostics import ForgeError
 
 
 def test_opaque_identity_lifecycle_and_owner_scope():
+    """Given: Two opaque body identities and one feature identity.
+    When: Record and consume the bodies, then use an independent ledger.
+    Then: Only the surviving body and correct feature remain; owners stay separate.
+    """
     execution: BodyExecution[tuple[str, int], int] = BodyExecution()
     first = ("body", 1)
     second = ("body", 2)
@@ -23,6 +29,10 @@ def test_opaque_identity_lifecycle_and_owner_scope():
 
 
 def test_copy_retains_source_and_split_requires_single_operand():
+    """Given: One original body, a copy and two results of splitting the copy.
+    When: Record the split and resolve the surviving roots.
+    Then: Original and split parts survive, but the split has no single operand.
+    """
     execution: BodyExecution[str, str] = BodyExecution()
     execution.record(("source",))
     execution.record(("copy",))
@@ -33,6 +43,10 @@ def test_copy_retains_source_and_split_requires_single_operand():
 
 
 def test_reject_stale_duplicate_and_missing_results():
+    """Given: One live body and three inconsistent transitions.
+    When: Attempt each transition and request missing final or feature identities.
+    Then: All invalid requests raise ForgeError without changing the live body.
+    """
     execution: BodyExecution[str, int] = BodyExecution()
     execution.record(("source",))
     for result, consumed in [

@@ -50,7 +50,7 @@ def context_query():
             "features.shell",
             "features/shell",
             (6, 3, 13, 13),
-            "src/cbpf/frontend/primitives3d/shape.py",
+            "src/cbpf/frontend/bodies/shape.py",
         ),
         (
             "components.at-occurrence",
@@ -159,8 +159,14 @@ def test_direct_scope_keeps_explicit_change_and_debug_relationships(
     focused = context_query(query, scope="direct")
     assert [row["id"] for row in focused["specifications"]] == [query]
     assert not focused["backends"]
-    assert [row["id"] for row in focused["verifications"]] == ["VER-BOX-API-DIMENSIONS"]
-    assert [row["id"] for row in focused["tests"]] == ["TEST-BOX-API-DIMENSIONS"]
+    assert {row["id"] for row in focused["verifications"]} == {
+        "VER-BOX-API-DIMENSIONS",
+        "VER-BOX-IR-DIMENSIONS",
+    }
+    assert {row["id"] for row in focused["tests"]} == {
+        "TEST-BOX-API-DIMENSIONS",
+        "TEST-BOX-IR-DIMENSIONS",
+    }
     assert [row["id"] for row in focused["api"]] == ["primitives3d.box"]
     assert any("omits broader" in warning for warning in focused["warnings"])
     a = render_context(full, "md-grouped")
