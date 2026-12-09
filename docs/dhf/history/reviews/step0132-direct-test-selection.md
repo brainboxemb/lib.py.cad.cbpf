@@ -17,7 +17,7 @@ An explicit `library_tests` list selects primary backend cases in files or direc
 | Static architecture | 6 passed |
 | API and documentation contracts | Passed |
 
-All eight infrastructure modules passed on the reconciled implementation draft 48263533883. Full Ready 48263932921 passed (124.0 s backend, 202.4 s runner). Permanent 48264754441 passed (97.5 s backend, 156.2 s runner), including publication, archive and agent publication. Extended qualification is independently dispatched in 48265381451; its final outcome was not yet observed when preparing this review.
+All eight infrastructure modules passed on the reconciled implementation draft 48263533883. Full Ready 48263932921 passed (124.0 s backend, 202.4 s runner). Permanent 48264754441 passed (97.5 s backend, 156.2 s runner), including publication, archive and agent publication. Extended qualification 48265381451 completed successfully.
 
 Accepted source: `9bb23bdba99ffe8b459ea0006028aadfc33be7f1`. Tested merge and accepted snapshot share exact tree `d6f41f2556b33492e23dcd4b34124c569b292d13`. Immutable snapshot: `b4814567113f25744cf1a3805caabdbfdccaed60` (snapshot/step0132). Published evidence: `436ab865360ac83643dd260ae415f01f9f75cf04`, `step0132/`.
 
