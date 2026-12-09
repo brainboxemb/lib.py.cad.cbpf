@@ -60,31 +60,28 @@ jobs:
       pull-requests: read
       actions: write
     steps:
+      - name: Checkout exact trusted workflow implementation
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: workflow-source
+          fetch-depth: 1
+          fetch-tags: false
+          persist-credentials: false
+          sparse-checkout: modules/merge-policy/src
       - name: Identify exact merged durable revision
         id: merged
         env:
           GH_TOKEN: ${{ github.token }}
           PR: ${{ github.event.issue.number }}
-          REPO: ${{ github.repository }}
-        run: |
-          set -euo pipefail
-          pr="$(gh api "repos/$REPO/pulls/$PR")"
-          test "$(jq -r '.merged' <<< "$pr")" = true
-          ref="$(jq -er '.base.ref' <<< "$pr")"
-          sha="$(jq -er '.merge_commit_sha' <<< "$pr")"
-          if [[ "$ref" != main && "$ref" != dev ]]; then
-            echo "No permanent qualification for $ref"
-            exit 0
-          fi
-          [[ "$sha" =~ ^[0-9a-f]{40}$ ]]
-          test "$(gh api "repos/$REPO/git/ref/heads/$ref" --jq .object.sha)" = "$sha"
-          echo "ref=$ref" >> "$GITHUB_OUTPUT"
-          echo "sha=$sha" >> "$GITHUB_OUTPUT"
+          PYTHONPATH: workflow-source/modules/merge-policy/src
+        run: python3 -m forge_dev_merge_policy.workflow merged
 
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         if: steps.merged.outputs.sha != ''
         with:
           ref: ${{ steps.merged.outputs.sha }}
+          path: accepted-source
           fetch-depth: 2
           persist-credentials: false
 
@@ -92,37 +89,50 @@ jobs:
         if: steps.merged.outputs.sha != ''
         env:
           GH_TOKEN: ${{ github.token }}
-          REPO: ${{ github.repository }}
           TARGET: ${{ steps.merged.outputs.ref }}
           EXPECTED: ${{ steps.merged.outputs.sha }}
           ADOPTION_ARTIFACT_ID: ${{ needs.merge.outputs.adoption_artifact_id }}
-        run: |
-          set -euo pipefail
-          test "$(git rev-parse HEAD)" = "$EXPECTED"
-          software="$(python - <<'PY'
-          import subprocess
-          paths = subprocess.check_output(
-              ["git", "diff", "--no-renames", "--name-only", "-z", "HEAD^1", "HEAD"]
-          ).split(b"\0")
-          print("yes" if any(p and not p.endswith(b".md") for p in paths) else "no")
-          PY
-          )"
-          if [[ "$software" = no ]]; then
-            echo "Markdown-only or empty merge; no software qualification."
-            exit 0
-          fi
-          test "$(gh api "repos/$REPO/git/ref/heads/$TARGET" --jq .object.sha)" = "$EXPECTED"
-          if [[ "$TARGET" == dev && "$ADOPTION_ARTIFACT_ID" =~ ^[1-9][0-9]*$ ]] &&
-             grep -q '^      adoption_artifact_id:' .github/workflows/ci.yml; then
-            if gh workflow run ci.yml --repo "$REPO" --ref "$TARGET" -f mode=qualification -f adoption_artifact_id="$ADOPTION_ARTIFACT_ID"; then
-              exit 0
-            fi
-            echo "::warning::Optional adoption dispatch unavailable; running fresh qualification."
-          fi
-          gh workflow run ci.yml --repo "$REPO" --ref "$TARGET" -f mode=qualification
+          ACCEPTED_SOURCE: accepted-source
+          PYTHONPATH: workflow-source/modules/merge-policy/src
+        run: python3 -m forge_dev_merge_policy.workflow qualification
+
+  parse-dispatch:
+    if: >-
+      !github.event.issue.pull_request &&
+      github.actor == github.repository_owner &&
+      github.event.comment.user.login == github.repository_owner &&
+      (startsWith(github.event.comment.body, '/build ') ||
+       startsWith(github.event.comment.body, '/maintenance ') ||
+       startsWith(github.event.comment.body, '/history '))
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    outputs:
+      workflow: ${{ steps.parse.outputs.workflow }}
+      ref: ${{ steps.parse.outputs.ref }}
+      inputs: ${{ steps.parse.outputs.inputs }}
+      summary: ${{ steps.parse.outputs.summary }}
+    steps:
+      - name: Checkout exact trusted workflow implementation
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: workflow-source
+          fetch-depth: 1
+          fetch-tags: false
+          persist-credentials: false
+          sparse-checkout: modules/merge-policy/src
+      - name: Validate owner request without write authority
+        id: parse
+        env:
+          PYTHONPATH: workflow-source/modules/merge-policy/src
+        run: python3 -m forge_dev_merge_policy.workflow parse-dispatch
 
   dispatch:
+    needs: parse-dispatch
     if: >-
+      needs.parse-dispatch.result == 'success' &&
       !github.event.issue.pull_request &&
       github.actor == github.repository_owner &&
       github.event.comment.user.login == github.repository_owner &&
@@ -134,63 +144,15 @@ jobs:
     permissions:
       actions: write
     steps:
-      - name: Validate and dispatch qualification or regression
-        shell: bash
+      - name: Dispatch the validated owner request
         env:
           GH_TOKEN: ${{ github.token }}
-          REQUEST: ${{ github.event.comment.body }}
-        run: |
-          set -euo pipefail
-          if [[ "$REQUEST" =~ ^/history\ bootstrap\ (main|dev)$ ]]; then
-            gh workflow run history.yml --repo "$GITHUB_REPOSITORY" --ref main \
-              -f mode=bootstrap -f lane="${BASH_REMATCH[1]}"
-            echo "History index bootstrap requested." >> "$GITHUB_STEP_SUMMARY"
-            exit 0
-          fi
-          if [[ "$REQUEST" =~ ^/history\ append\ (main|dev)\ (step[0-9]{4})$ ]]; then
-            gh workflow run history.yml --repo "$GITHUB_REPOSITORY" --ref main \
-              -f mode=append -f lane="${BASH_REMATCH[1]}" -f step="${BASH_REMATCH[2]}"
-            echo "Single accepted history step requested." >> "$GITHUB_STEP_SUMMARY"
-            exit 0
-          fi
-          if [[ "$REQUEST" =~ ^/history\ current\ (main|dev)$ ]]; then
-            gh workflow run pages.yml --repo "$GITHUB_REPOSITORY" --ref main \
-              -f lane="${BASH_REMATCH[1]}"
-            echo "Current Pages publication requested." >> "$GITHUB_STEP_SUMMARY"
-            exit 0
-          fi
-          if [[ "$REQUEST" == /history* ]]; then
-            echo "::error::Use /history bootstrap main|dev, /history append main|dev stepXXXX, or /history current main|dev."
-            exit 2
-          fi
-          if [[ "$REQUEST" == "/maintenance contracts all" ]]; then
-            gh workflow run maintenance.yml --repo "$GITHUB_REPOSITORY" --ref main -f operation=contracts
-            echo "Explicit legacy API corpus validation requested." >> "$GITHUB_STEP_SUMMARY"
-            exit 0
-          fi
-          if [[ "$REQUEST" =~ ^/maintenance\ (verify|qualify|publish)\ (all|step[0-9]{4})$ ]]; then
-            gh workflow run maintenance.yml --repo "$GITHUB_REPOSITORY" --ref main \
-              -f operation="${BASH_REMATCH[1]}" -f step="${BASH_REMATCH[2]}"
-            echo "Explicit historical maintenance requested." >> "$GITHUB_STEP_SUMMARY"
-            exit 0
-          fi
-          if [[ "$REQUEST" == "/build main qualification" ]]; then
-            gh workflow run ci.yml --repo "$GITHUB_REPOSITORY" --ref main -f mode=qualification
-            echo "Explicit stable qualification requested." >> "$GITHUB_STEP_SUMMARY"
-            exit 0
-          fi
-          case "$REQUEST" in
-            '/build dev all-steps')
-              gh workflow run maintenance.yml --repo "$GITHUB_REPOSITORY" --ref main \
-                -f operation=qualify -f step=all
-              exit 0
-              ;;
-            '/build main all-steps')
-              gh workflow run maintenance.yml --repo "$GITHUB_REPOSITORY" --ref main -f operation=qualify -f step=all
-              exit 0
-              ;;
-            *)
-              echo "::error::Unsupported request. Use /maintenance verify|qualify|publish all|stepXXXX or /maintenance contracts all."
-              exit 2
-              ;;
-          esac
+          WORKFLOW: ${{ needs.parse-dispatch.outputs.workflow }}
+          REF: ${{ needs.parse-dispatch.outputs.ref }}
+          INPUTS: ${{ needs.parse-dispatch.outputs.inputs }}
+        run: printf '%s' "$INPUTS" | gh workflow run "$WORKFLOW" --repo "$GITHUB_REPOSITORY" --ref "$REF" --json
+      - name: Record the request
+        if: needs.parse-dispatch.outputs.summary != ''
+        env:
+          SUMMARY: ${{ needs.parse-dispatch.outputs.summary }}
+        run: printf '%s\n' "$SUMMARY" >> "$GITHUB_STEP_SUMMARY"
