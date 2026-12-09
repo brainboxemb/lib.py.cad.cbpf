@@ -94,13 +94,8 @@ jobs:
         if: github.event_name == 'pull_request'
         env:
           GH_TOKEN: ${{ github.token }}
-        shell: bash
-        run: |
-          set -euo pipefail
-          if git diff --quiet HEAD^1 HEAD -- .github/merge-policy modules/merge-policy .github/workflows/merge-policy.yml .github/workflows/ci.yml; then
-            exit 0
-          fi
-          PYTHONPATH=modules/merge-policy/src python3 -c 'from forge_dev_merge_policy.merge import verify_live_context; verify_live_context()'
+          PYTHONPATH: modules/merge-policy/src
+        run: python3 -c 'from forge_dev_merge_policy.merge import verify_changed_policy; verify_changed_policy()'
       - id: changes
         uses: ./.github/actions/software-changes
       - name: Locate previous exact qualification
@@ -163,56 +158,24 @@ jobs:
       - name: Publish qualified evidence
         if: steps.changes.outputs.software == 'true'
         id: publish
-        shell: bash
-        run: |
-          set -euo pipefail
-          # Only an intentional change of the active milestone on the
-          # integrated first-parent revision requests step acceptance.
-          accept_step="$(python -c 'from pathlib import Path; from forge_dev_tools.layout import revision_step; root=Path.cwd(); current=revision_step(root, "HEAD"); previous=revision_step(root, "HEAD^1"); assert current; print(str(current != previous).lower())')"
-          args=()
-          if [[ "$accept_step" == true ]]; then args+=(--accept-step); fi
-          evidence_sha="$(python -m forge_dev_tools.publish_evidence "${args[@]}")"
-          echo "evidence_sha=$evidence_sha" >> "$GITHUB_OUTPUT"
-          echo "accept_step=$accept_step" >> "$GITHUB_OUTPUT"
+        run: python -m forge_dev_tools.publish_evidence --integrated
       - name: Request independent Pages publication
         if: github.ref_name == 'main'
         env:
           GH_TOKEN: ${{ github.token }}
-        shell: bash
-        run: |
-          if ! gh workflow run pages.yml --ref main --repo "$GITHUB_REPOSITORY" -f lane=main; then
-            echo "::warning::Pages dispatch unavailable; use the owner-authorized /history current main request."
-          fi
+        run: python modules/ci/src/forge_dev_ci/workflow.py pages main
       - name: Request independent stable history for newly promoted milestone
         if: github.ref_name == 'main' && steps.publish.outputs.accept_step == 'true' && steps.publish.outputs.evidence_sha != ''
         env:
           GH_TOKEN: ${{ github.token }}
-        run: |
-          set -euo pipefail
-          step="$(python -c 'from pathlib import Path; from forge_dev_tools.layout import step_name; print(step_name(Path.cwd()))')"
-          [[ "$step" =~ ^step[0-9]{4}$ ]]
-          if ! gh workflow run history.yml --ref main --repo "$GITHUB_REPOSITORY" \
-            -f mode=append -f lane=main -f step="$step"; then
-            echo "::warning::Stable history dispatch failed; run Independent History Update for $step."
-          fi
+          STEP: ${{ steps.publish.outputs.step }}
+        run: python modules/ci/src/forge_dev_ci/workflow.py history main
       - name: Request independent extended model qualification
         if: steps.publish.outputs.evidence_sha != ''
         env:
           GH_TOKEN: ${{ github.token }}
           EVIDENCE_SHA: ${{ steps.publish.outputs.evidence_sha }}
-        shell: bash
-        run: |
-          set -euo pipefail
-          for manifest in build/step*/manifest.json; do
-            if ! jq -e '.native_scope == "primary"' "$manifest" >/dev/null; then continue; fi
-            step="$(jq -r '.step' "$manifest")"
-            if ! gh workflow run extended-models.yml --ref "$GITHUB_REF_NAME" \
-              --repo "$GITHUB_REPOSITORY" \
-              -f source_sha="$GITHUB_SHA" -f step="$step" \
-              -f evidence_sha="$EVIDENCE_SHA"; then
-              echo "::warning::Extended qualification dispatch failed for $step at $GITHUB_SHA; retry with published evidence $EVIDENCE_SHA."
-            fi
-          done
+        run: python modules/ci/src/forge_dev_ci/workflow.py extended
 
   # Archive accepted DEV evidence only; explicit recovery uses the same verified archive path.
   archive-accepted:
@@ -229,6 +192,12 @@ jobs:
       group: archive-steps
       cancel-in-progress: false
     steps:
+      - name: Check out the current archive entry point
+        uses: actions/checkout@v4
+        with:
+          path: workflow-source
+          persist-credentials: false
+          sparse-checkout: modules/archive/src
       - name: Validate immutable inputs
         id: identity
         env:
@@ -237,30 +206,16 @@ jobs:
           MANUAL_EVIDENCE: ${{ inputs.evidence_sha }}
           AUTO_SOURCE: ${{ github.sha }}
           AUTO_EVIDENCE: ${{ needs.qualify-and-publish.outputs.evidence_sha }}
-        run: |
-          set -euo pipefail
-          if [[ "$MODE" == archive ]]; then
-            SOURCE="$MANUAL_SOURCE"
-            EVIDENCE="$MANUAL_EVIDENCE"
-          else
-            SOURCE="$AUTO_SOURCE"
-            EVIDENCE="$AUTO_EVIDENCE"
-          fi
-          [[ "$SOURCE" =~ ^[0-9a-f]{40}$ && "$EVIDENCE" =~ ^[0-9a-f]{40}$ ]]
-          echo "source=$SOURCE" >> "$GITHUB_OUTPUT"
-          echo "evidence=$EVIDENCE" >> "$GITHUB_OUTPUT"
+        run: python3 workflow-source/modules/archive/src/forge_dev_tools/archive_workflow.py identity
       - uses: actions/checkout@v4
         with:
           ref: ${{ steps.identity.outputs.source }}
+          path: accepted-source
           fetch-depth: 1
           fetch-tags: false
           filter: blob:none
       - name: Fetch required archive ancestry only
-        run: |
-          git fetch --unshallow --no-tags --filter=blob:none origin \
-            +refs/heads/dev:refs/remotes/origin/dev \
-            +refs/heads/build/dev:refs/remotes/origin/build/dev \
-            +refs/heads/archive/steps:refs/remotes/origin/archive/steps
+        run: python3 workflow-source/modules/archive/src/forge_dev_tools/archive_workflow.py fetch accepted-source
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -269,37 +224,20 @@ jobs:
         env:
           SOURCE: ${{ steps.identity.outputs.source }}
           EVIDENCE: ${{ steps.identity.outputs.evidence }}
-        run: |
-          if [[ -d modules/archive ]]; then
-            export PYTHONPATH=modules/common/src:modules/archive/src
-          else
-            export PYTHONPATH=tools/src
-          fi
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          set -euo pipefail
-          if [[ -d modules/common ]]; then
-            python -m pip install ./modules/common >&2
-          fi
-          if [[ -f step.txt ]]; then
-            step="$(cat step.txt)"
-          else
-            step="$(python -c 'from pathlib import Path; from forge_dev_tools.layout import step_name; print(step_name(Path.cwd()))')"
-          fi
-          [[ "$step" =~ ^step[0-9]{4}$ ]]
-          prior="$(git ls-remote --refs origin "refs/tags/snapshot/$step")"
-          python -m forge_dev_tools.archive archive --source "$SOURCE" --evidence "$EVIDENCE"
-          if [[ -z "$prior" ]]; then echo "new_step=$step" >> "$GITHUB_OUTPUT"; fi
+        run: python workflow-source/modules/archive/src/forge_dev_tools/archive_workflow.py archive accepted-source
+      - name: Check out the CI dispatch owner
+        if: steps.archive.outputs.new_step != ''
+        uses: actions/checkout@v4
+        with:
+          path: dispatch-source
+          persist-credentials: false
+          sparse-checkout: modules/ci/src
       - name: Request independent history append for new acceptance
         if: steps.archive.outputs.new_step != ''
         env:
           GH_TOKEN: ${{ github.token }}
           STEP: ${{ steps.archive.outputs.new_step }}
-        run: |
-          if ! gh workflow run history.yml --ref main --repo "$GITHUB_REPOSITORY" \
-            -f mode=append -f lane=dev -f step="$STEP"; then
-            echo "::warning::History dispatch failed; run Independent History Update for $STEP."
-          fi
+        run: python dispatch-source/modules/ci/src/forge_dev_ci/workflow.py history dev
 
   # Publish the DEV agent view after qualification and any required archive.
   publish-agent:
@@ -341,14 +279,14 @@ jobs:
       contents: read
       actions: write
     steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: modules/ci/src
       - name: Request independent Pages publication
         env:
           GH_TOKEN: ${{ github.token }}
-        shell: bash
-        run: |
-          if ! gh workflow run pages.yml --ref main --repo "$GITHUB_REPOSITORY" -f lane=dev; then
-            echo "::warning::Pages dispatch unavailable; use Pages workflow manually after bootstrap."
-          fi
+        run: python3 modules/ci/src/forge_dev_ci/workflow.py pages dev
 
   # Select affected owners and reverse dependencies from the exact PR diff or manual request.
   module-select:
@@ -396,35 +334,12 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Install only module and its dependency closure
-        shell: bash
+      - name: Install and test the independent module
         env:
           MODULE: ${{ matrix.module }}
           PACKAGES: ${{ matrix.packages }}
-        run: |
-          set -euo pipefail
-          python -m venv "$RUNNER_TEMP/module-venv"
-          source "$RUNNER_TEMP/module-venv/bin/activate"
-          read -r -a packages <<< "$PACKAGES"
-          python -m pip install "${packages[@]}"
-          python -m pip check
-          if [[ "$MODULE" == pages ]]; then
-            python -c 'from importlib.util import find_spec; assert find_spec("forge_dev_tools.runner") is None'
-          fi
-      - name: Execute owned tests without CAD
-        shell: bash
-        env:
-          MODULE: ${{ matrix.module }}
           RUNNER: ${{ matrix.runner }}
-        run: |
-          set -euo pipefail
-          source "$RUNNER_TEMP/module-venv/bin/activate"
-          mkdir -p build/module-tests
-          if [[ "$RUNNER" == unittest ]]; then
-            python -m unittest discover -s "modules/$MODULE/tests" -p 'test_*.py' -v 2>&1 | tee "build/module-tests/$MODULE.log"
-          else
-            python -m pytest "modules/$MODULE/tests" -q --junitxml="build/module-tests/$MODULE.xml"
-          fi
+        run: python modules/ci/src/forge_dev_ci/workflow.py module-test
       - uses: actions/upload-artifact@v4
         if: always()
         with:

@@ -641,6 +641,22 @@ def prepare_reuse():
         print(f"Qualification reuse unavailable: {type(error).__name__}: {error}")
 
 
+def verify_changed_policy() -> None:
+    """Verify live metadata only when the exact PR diff changes governance."""
+    result = subprocess.run(
+        [
+            "git", "diff", "--quiet", "HEAD^1", "HEAD", "--",
+            ".github/merge-policy", "modules/merge-policy",
+            ".github/workflows/merge-policy.yml", ".github/workflows/ci.yml",
+        ],
+        check=False,
+    )
+    if result.returncode == 1:
+        verify_live_context()
+    elif result.returncode != 0:
+        result.check_returncode()
+
+
 def verify_live_context():
     """Read-only integration check of GitHub metadata in a policy-changing PR."""
     if os.environ["GITHUB_EVENT_NAME"] != "pull_request":

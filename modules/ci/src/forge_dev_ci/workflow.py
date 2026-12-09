@@ -1,0 +1,121 @@
+"""GitHub workflow operations owned by CI; no CAD dependency."""
+
+import argparse
+import json
+import os
+import re
+import subprocess
+import sys
+import venv
+from pathlib import Path
+
+
+def main() -> None:
+    """Run one explicitly selected workflow operation."""
+    parser = argparse.ArgumentParser(description=__doc__)
+    commands = parser.add_subparsers(dest="command", required=True)
+    for name in ("pages", "history"):
+        command = commands.add_parser(name)
+        command.add_argument("lane", choices=("main", "dev"))
+    commands.add_parser("extended")
+    commands.add_parser("module-test")
+    args = parser.parse_args()
+    if args.command == "pages":
+        request_workflow("pages.yml", "main", lane=args.lane)
+    elif args.command == "history":
+        step = os.environ["STEP"]
+        if not re.fullmatch(r"step[0-9]{4}", step):
+            raise ValueError("Invalid history step")
+        request_workflow("history.yml", "main", mode="append", lane=args.lane, step=step)
+    elif args.command == "extended":
+        request_extended(Path.cwd())
+    else:
+        test_module(Path.cwd())
+
+
+def request_workflow(workflow: str, ref: str, **inputs: str) -> None:
+    """Request downstream work without invalidating successful primary evidence."""
+    command = [
+        "gh", "workflow", "run", workflow, "--ref", ref,
+        "--repo", os.environ["GITHUB_REPOSITORY"],
+    ]
+    for name, value in inputs.items():
+        command.extend(("-f", f"{name}={value}"))
+    try:
+        subprocess.run(command, check=True)
+    except (OSError, subprocess.CalledProcessError) as error:
+        print(
+            f"::warning::{workflow} dispatch failed for {ref}, "
+            f"{inputs!r}; retry the independent workflow: {error}",
+            flush=True,
+        )
+
+
+def request_extended(root: Path) -> None:
+    """Request Extended only for the published primary qualification manifests."""
+    for manifest in sorted((root / "build").glob("step*/manifest.json")):
+        try:
+            row = json.loads(manifest.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            continue
+        if row.get("native_scope") != "primary":
+            continue
+        request_workflow(
+            "extended-models.yml",
+            os.environ["GITHUB_REF_NAME"],
+            source_sha=os.environ["GITHUB_SHA"],
+            step=row["step"],
+            evidence_sha=os.environ["EVIDENCE_SHA"],
+        )
+
+
+def test_module(root: Path) -> None:
+    """Install exactly the matrix closure and run its owned tests without CAD."""
+    module = os.environ["MODULE"]
+    runner = os.environ["RUNNER"]
+    if not re.fullmatch(r"[a-z][a-z0-9-]*", module):
+        raise ValueError("Invalid module name")
+    if runner not in {"pytest", "unittest"}:
+        raise ValueError("Unknown module test runner")
+    prefix = Path(os.environ["RUNNER_TEMP"]) / "module-venv"
+    venv.EnvBuilder(with_pip=True).create(prefix)
+    python = str(prefix / ("Scripts/python.exe" if os.name == "nt" else "bin/python"))
+    packages = os.environ["PACKAGES"].split()
+    if not packages:
+        raise ValueError("Missing module installation closure")
+    env = {**os.environ, "VIRTUAL_ENV": str(prefix)}
+    env["PATH"] = str(Path(python).parent) + os.pathsep + env["PATH"]
+    subprocess.run([python, "-m", "pip", "install", *packages], cwd=root, env=env, check=True)
+    subprocess.run([python, "-m", "pip", "check"], cwd=root, env=env, check=True)
+    if module == "pages":
+        subprocess.run(
+            [python, "-c", 'from importlib.util import find_spec; assert find_spec("forge_dev_tools.runner") is None'],
+            cwd=root, env=env, check=True,
+        )
+
+    output = root / "build/module-tests"
+    output.mkdir(parents=True, exist_ok=True)
+    tests = f"modules/{module}/tests"
+    if runner == "pytest":
+        subprocess.run(
+            [python, "-m", "pytest", tests, "-q", f"--junitxml={output / (module + '.xml')}"],
+            cwd=root, env=env, check=True,
+        )
+        return
+
+    command = [python, "-m", "unittest", "discover", "-s", tests, "-p", "test_*.py", "-v"]
+    with (output / f"{module}.log").open("w", encoding="utf-8") as log:
+        with subprocess.Popen(
+            command, cwd=root, env=env, stdout=subprocess.PIPE,
+            stderr=subprocess.STDOUT, text=True,
+        ) as process:
+            assert process.stdout is not None
+            for line in process.stdout:
+                print(line, end="", flush=True)
+                log.write(line)
+            if process.wait():
+                raise subprocess.CalledProcessError(process.returncode, command)
+
+
+if __name__ == "__main__":
+    main()
