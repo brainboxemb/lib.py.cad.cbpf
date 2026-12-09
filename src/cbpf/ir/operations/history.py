@@ -98,8 +98,7 @@ def operation_matches(receiver: ShapeIR, source_key: object) -> tuple[ShapeIR, .
     for node in receiver_history(receiver):
         lineage = lineage_of(node)
         if lineage is not None and (
-            node is source_key
-            or any(key is source_key for key in lineage.source_keys)
+            node is source_key or any(key is source_key for key in lineage.source_keys)
         ):
             matches.append(node)
     return tuple(matches)
