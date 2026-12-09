@@ -97,3 +97,15 @@ architecture tests, the public API check and composition contract.
 The test-description contract rejected a missing Given/When/Then in
 new regression docstrings. Add the independently stated scenario and
 expected result to each new test; no assertion changes.
+
+Draft 48388395661 passed 1,682 unit tests, eight architecture tests and
+all selected source and API checks. Full Ready 48388613201 passed at
+head d94b448a and base eabcc3e4: 1,682 unit, 189 integration, 512 tooling,
+544 SolidCraft integration cases and all configured gates. Independent
+source comparison confirmed identical Git blobs for the three moved
+reference modules, the same Shape class outside the extracted method
+and three adapted call sites, and the same selector algorithm after
+method-to-function adaptation and formatting. DEV advanced through
+I039 #815 while Ready was running; synchronize with b6ee7a25. The
+three changed paths from I039 do not overlap this slice. Fresh Ready
+qualification is required; the earlier pass is not current-base acceptance.

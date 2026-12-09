@@ -1,6 +1,6 @@
 # Software architecture
 
-**S135 architecture description, updated by Changes 0366, 0368, 0372, 0373 and 0374.**
+**Current S136 software structure, including Changes 0366, 0368, 0372, 0373 and 0374.**
 The original review baseline is product source `9a0900da24c7ba1a045ec890f1c3857aa93a5851` (S133).
 The S136 change below concerns neutral source identification, not new
 SolidCraft pattern support. See the [S135 design proposal](../../notes/proposals/s135-operation-composition.md)
@@ -507,8 +507,9 @@ historical decisions in Changes and immutable accepted records.
 
 ## 8. Source organization improvement program
 
-The directory tree below shows the actual product organization after
-the A03b candidate change. It is not a proposed final architecture.
+The directory tree below shows the product organization described by
+this revision, including the reference ownership change. It is not a
+proposed final architecture.
 Package initializers are omitted except the public root; ellipses stand
 for existing modules not listed individually.
 
@@ -540,7 +541,7 @@ src/cbpf/
 └── shared/              Geometry values and diagnostics
 ```
 
-The S136 baseline had 233 Python files. The A03b candidate has 237,
+The S136 baseline had 233 Python files. This revision has 237,
 including package initializers. File count is not a quality measure:
 new package initializers are expected. The important change is clearer
 ownership and dependency direction.
@@ -550,8 +551,8 @@ ownership and dependency direction.
 | A01 — scalar authoring | Frontend parameters own expressions and CAD math. Public exports retain their implementation identity. |
 | A02 — compilation | Parsing, loading, preprocessing, binding and compilation have one package owner. |
 | A03a — bodies | Shape is no longer a primitive. Its application and registration responsibilities remain in the common facade. |
-| A03b — references | The candidate places authored geometric references in one package and extracts named selector normalization. Qualification is tracked in #841. |
-| A04 — sketches and components | Inspect actual responsibilities and dependencies before selecting extraction boundaries. |
+| A03b — references | Authored geometric references belong to one package, which owns named selector normalization. |
+| A04 — sketches and components | [Sketch scope and handles (#842)](https://github.com/brainboxemb/lib.py.cad.cbpf/issues/842) and [component factory ownership (#843)](https://github.com/brainboxemb/lib.py.cad.cbpf/issues/843) have separate design proposals. Neither is part of this source revision. |
 | A05 — neutral IR | The 25 modules directly in the IR root include shape.py, which still combines body, operation, placement and reference responsibilities. Establish a coherent domain map without breaking type identity or serialization. |
 | A06 — backend | Audit coordinator, connection, topology and presentation ownership against the existing command, translator and executor boundaries. |
 
