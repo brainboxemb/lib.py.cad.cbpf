@@ -11,7 +11,10 @@ from cbpf.backend.solidcraft.edges import adjacent_faces
 
 @pytest.mark.parametrize("kind", ["hole-and-chamfer", "chamfer-only"])
 def test_modifier_pattern_probe(kind, native_case, native_session, native_query):
-    """Compare two different feature selections on the same independent plate."""
+    """Given: One circular through hole or an existing four-hole grid.
+    When: Repeat the hole and its bevel, or only the bevel, then edit saved inputs.
+    Then: One closed plate has the exact four beveled bores and independent volume.
+    """
     output, command = native_case(f"modifier_pattern_{kind}")
     values = {
         "thickness_mm": 8,
