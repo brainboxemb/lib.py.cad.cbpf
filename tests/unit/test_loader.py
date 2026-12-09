@@ -51,7 +51,7 @@ def test_missing_file(tmp_path: Path) -> None:
 def test_shape_substitution(tmp_path: Path) -> None:
     script = tmp_path / "model.py"
     script.write_text(
-        "from cbpf.frontend.primitives3d.shape import Shape\n"
+        "from cbpf.frontend.bodies.shape import Shape\n"
         "from cbpf.ir.shape import ShapeIR\n"
         "from cbpf.ir import BoxIR\n"
         "class Other(Shape):\n"

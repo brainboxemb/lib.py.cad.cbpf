@@ -232,7 +232,7 @@ def test_registration_failure_restores_shared_owner_dictionary(monkeypatch):
     When: Catch the commit error inside an active named feature.
     Then: Restore both ordered dictionaries in place and allow recovery.
     """
-    import cbpf.frontend.primitives3d.shape as shape_module
+    import cbpf.frontend.bodies.shape as shape_module
 
     original = shape_module.register
 

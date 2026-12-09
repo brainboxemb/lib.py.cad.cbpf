@@ -3,7 +3,7 @@
 import pytest
 
 from cbpf import Box, ForgeError
-from cbpf.frontend.primitives3d.shape import Shape
+from cbpf.frontend.bodies.shape import Shape
 from cbpf.ir import BodyMoveIR, BooleanIR, BoxIR, ShapeIR
 
 

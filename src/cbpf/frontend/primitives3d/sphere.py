@@ -1,7 +1,7 @@
 """Public sphere primitive."""
 
+from cbpf.frontend.bodies.shape import Shape
 from cbpf.frontend.parameters import Scalar, round_dimension
-from cbpf.frontend.primitives3d.shape import Shape
 from cbpf.ir import ShapeIR, SphereIR
 from cbpf.shared.diagnostics import invalid_dimension
 from cbpf.shared.geometry import Anchor

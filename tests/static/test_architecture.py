@@ -111,7 +111,7 @@ def test_layer_dependencies() -> None:
         },
         "frontend/loft.py": {
             "cbpf.frontend.authoring",
-            "cbpf.frontend.primitives3d.shape",
+            "cbpf.frontend.bodies.shape",
             "cbpf.frontend.sketch",
             "cbpf.ir.loft",
             "cbpf.ir.shape",
@@ -397,7 +397,7 @@ def test_layer_dependencies() -> None:
             "cbpf.frontend.authoring",
             "cbpf.frontend.components.component",
             "cbpf.frontend.primitives2d.shape",
-            "cbpf.frontend.primitives3d.shape",
+            "cbpf.frontend.bodies.shape",
             "cbpf.frontend.sketch",
             "cbpf.ir.component",
             "cbpf.ir.model",
@@ -562,7 +562,6 @@ def test_layer_dependencies() -> None:
             "traceback",
             "types",
             "pathlib",
-            "cbpf.frontend.primitives3d.shape",
             "cbpf.frontend.sketch",
             "cbpf.frontend.primitives2d.shape",
             "cbpf.backend",
@@ -659,7 +658,7 @@ def test_layer_dependencies() -> None:
             "contextlib",
             "types",
             "cbpf.frontend.authoring",
-            "cbpf.frontend.primitives3d.shape",
+            "cbpf.frontend.bodies.shape",
             "cbpf.frontend.sketch",
             "cbpf.ir.component",
             "cbpf.shared.diagnostics",
@@ -772,7 +771,7 @@ def test_layer_dependencies() -> None:
             "cbpf.ir.scalar",
             "cbpf.frontend.parameters",
             "cbpf.frontend.authoring",
-            "cbpf.frontend.primitives3d.shape",
+            "cbpf.frontend.bodies.shape",
             "cbpf.shared.geometry.direction",
             "cbpf.ir.extrude",
             "cbpf.ir.shape",
@@ -813,7 +812,7 @@ def test_layer_dependencies() -> None:
             "copy",
             "typing",
             "cbpf.frontend.authoring",
-            "cbpf.frontend.primitives3d.shape",
+            "cbpf.frontend.bodies.shape",
             "cbpf.frontend.sketch",
             "cbpf.ir.extrude",
             "cbpf.ir.shape",
@@ -917,16 +916,17 @@ def test_layer_dependencies() -> None:
             "cbpf.frontend.primitives3d.cone",
             "cbpf.frontend.primitives3d.torus",
             "cbpf.frontend.primitives3d.sphere",
-            "cbpf.frontend.primitives3d.shape",
+            "cbpf.frontend.bodies.shape",
             "cbpf.frontend.primitives3d.hole",
         },
         "frontend/primitives3d/box.py": {
             "cbpf.frontend.parameters",
             "cbpf.ir",
-            "cbpf.frontend.primitives3d.shape",
+            "cbpf.frontend.bodies.shape",
             "cbpf.shared.geometry",
         },
-        "frontend/primitives3d/shape.py": {
+        "frontend/bodies/__init__.py": set(),
+        "frontend/bodies/shape.py": {
             "cbpf.frontend.construction_plane",
             "cbpf.shared.geometry.plane",
             "cbpf.frontend.parameters.edits",
@@ -958,7 +958,7 @@ def test_layer_dependencies() -> None:
         },
         "frontend/primitives3d/cone.py": {
             "cbpf.frontend.parameters",
-            "cbpf.frontend.primitives3d.shape",
+            "cbpf.frontend.bodies.shape",
             "cbpf.ir",
             "cbpf.shared.geometry",
         },
@@ -966,7 +966,7 @@ def test_layer_dependencies() -> None:
             "cbpf.frontend.parameters.cadmath",
             "cbpf.frontend.parameters",
             "cbpf.frontend.primitives2d.rectangle",
-            "cbpf.frontend.primitives3d.shape",
+            "cbpf.frontend.bodies.shape",
             "cbpf.frontend.sketch",
             "cbpf.ir.dimensions",
             "cbpf.ir.scalar",
@@ -978,7 +978,7 @@ def test_layer_dependencies() -> None:
             "cbpf.frontend.primitives2d.ellipse",
             "cbpf.frontend.primitives3d.box",
             "cbpf.frontend.primitives3d.cylinder",
-            "cbpf.frontend.primitives3d.shape",
+            "cbpf.frontend.bodies.shape",
             "cbpf.frontend.sketch",
             "cbpf.ir.dimensions",
             "cbpf.ir.scalar",
@@ -987,20 +987,20 @@ def test_layer_dependencies() -> None:
         },
         "frontend/primitives3d/torus.py": {
             "cbpf.frontend.parameters",
-            "cbpf.frontend.primitives3d.shape",
+            "cbpf.frontend.bodies.shape",
             "cbpf.ir",
             "cbpf.shared.geometry",
         },
         "frontend/primitives3d/cylinder.py": {
             "cbpf.frontend.parameters",
-            "cbpf.frontend.primitives3d.shape",
+            "cbpf.frontend.bodies.shape",
             "cbpf.shared.geometry",
             "cbpf.ir",
         },
         "frontend/primitives3d/sphere.py": {
             "cbpf.shared.diagnostics",
             "cbpf.frontend.parameters",
-            "cbpf.frontend.primitives3d.shape",
+            "cbpf.frontend.bodies.shape",
             "cbpf.ir",
             "cbpf.shared.geometry",
         },
@@ -2019,6 +2019,33 @@ def test_layer_dependencies() -> None:
         assert actual <= imports
 
 
+def test_body_facade_has_no_runtime_primitive_imports() -> None:
+    """The common body facade cannot initialize concrete primitive packages."""
+    tree = ast.parse((SOURCE / "frontend/bodies/shape.py").read_text(encoding="utf-8"))
+    prefix = "cbpf.frontend.primitives3d"
+    for statement in tree.body:
+        if (
+            isinstance(statement, ast.If)
+            and isinstance(statement.test, ast.Name)
+            and statement.test.id == "TYPE_CHECKING"
+        ):
+            roots = statement.orelse
+        else:
+            roots = [statement]
+        for root in roots:
+            for node in ast.walk(root):
+                if isinstance(node, ast.Import):
+                    modules = [alias.name for alias in node.names]
+                elif isinstance(node, ast.ImportFrom):
+                    modules = [node.module]
+                else:
+                    continue
+                assert not any(
+                    module == prefix or (module or "").startswith(prefix + ".")
+                    for module in modules
+                )
+
+
 def test_public_definitions_precede_private_helpers() -> None:
     for path in SOURCE.rglob("*.py"):
         tree = ast.parse(path.read_text(encoding="utf-8"))
@@ -2118,7 +2145,7 @@ def test_boundary_policy_examples() -> None:
     assert _allowed_boundary("cbpf.backend.core.contracts", "cbpf.ir.model")
     assert _allowed_boundary("cbpf.backend.solidcraft.backend", "cbpf.backend.core")
     assert _allowed_boundary("cbpf.backend.mitcad.backend", "cbpf.backend")
-    assert _allowed_boundary("cbpf.frontend.body.shape", "cbpf.ir.shape")
+    assert _allowed_boundary("cbpf.frontend.bodies.shape", "cbpf.ir.shape")
     assert not _allowed_boundary("cbpf.backend.core.execution", "cbpf.backend.mitcad")
     assert not _allowed_boundary("cbpf.backend.core.transport", "cbpf.ir.shape")
     assert not _allowed_boundary("cbpf.backend.core.contracts", "cbpf")
@@ -2132,7 +2159,7 @@ def test_boundary_policy_examples() -> None:
     assert not _allowed_boundary("cbpf.ir.shape", "cbpf.frontend")
     assert not _allowed_boundary("cbpf.ir.shape", "cbpf.backend")
     assert not _allowed_boundary("cbpf.shared.geometry", "cbpf.ir.shape")
-    assert not _allowed_boundary("cbpf.frontend.body.shape", "cbpf.backend")
+    assert not _allowed_boundary("cbpf.frontend.bodies.shape", "cbpf.backend")
     assert not _allowed_boundary("cbpf.frontend.parameters.cadmath", "cbpf")
     assert _allowed_boundary("cbpf.compilation.compiler", "cbpf.frontend.authoring")
     assert _allowed_boundary("cbpf.compilation.loader", "cbpf.ir.model")
@@ -2140,7 +2167,7 @@ def test_boundary_policy_examples() -> None:
     assert not _allowed_boundary("cbpf.compilation.loader", "cbpf.backend")
     assert not _allowed_boundary("cbpf.ir.shape", "cbpf.compilation.parser")
     assert not _allowed_boundary("cbpf.shared.geometry", "cbpf.compilation.loader")
-    assert not _allowed_boundary("cbpf.frontend.body.shape", "cbpf.compilation.loader")
+    assert not _allowed_boundary("cbpf.frontend.bodies.shape", "cbpf.compilation.loader")
 
 
 def _allowed_boundary(module: str, imported: str) -> bool:

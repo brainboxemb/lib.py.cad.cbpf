@@ -9,10 +9,10 @@ from typing import TYPE_CHECKING
 
 from cbpf.frontend.authoring import register, require_owned
 from cbpf.frontend.axis_line import AxisLine
+from cbpf.frontend.bodies.shape import Shape
 from cbpf.frontend.construction_plane import plane_intent
 from cbpf.frontend.coordinates import Point, point2d
 from cbpf.frontend.parameters import Scalar, dimension_value
-from cbpf.frontend.primitives3d.shape import Shape
 from cbpf.ir.extrude import ExtrudeIR
 from cbpf.ir.primitives2d.contour import LineSegmentIR
 from cbpf.ir.primitives2d.open_chain import OpenChainIR, TangentArcSegmentIR
