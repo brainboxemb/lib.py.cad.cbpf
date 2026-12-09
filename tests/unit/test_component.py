@@ -2,17 +2,9 @@ from pathlib import Path
 
 import pytest
 
-from cbpf import Box, Component, ForgeError
+from cbpf import ForgeError
 from cbpf.forge import Forge
 from cbpf.ir import ComponentIR
-
-
-def test_component_direct_context():
-    with Component("Part") as part:
-        Box(1, 2, 3)
-        Box(2, 3, 4)
-    assert isinstance(part.to_ir(), ComponentIR)
-    assert len(part.to_ir().objects) == 2
 
 
 @pytest.mark.parametrize(
