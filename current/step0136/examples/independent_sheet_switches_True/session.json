@@ -2,56 +2,215 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 1,
-      "method": "initialize",
+      "id": 890,
+      "method": "tools/call",
       "params": {
-        "protocolVersion": "2025-06-18",
-        "capabilities": {},
-        "clientInfo": {
-          "name": "forge-dev",
-          "version": "0.1.0"
+        "name": "execute",
+        "arguments": {
+          "command": "document.revision",
+          "params": {}
         }
       }
     }
   },
   {
     "response": {
-      "id": 1,
+      "id": 890,
       "jsonrpc": "2.0",
       "result": {
-        "capabilities": {
-          "completions": {},
-          "prompts": {
-            "listChanged": false
-          },
-          "resources": {
-            "listChanged": true,
-            "subscribe": true
-          },
-          "tools": {
-            "listChanged": false
+        "content": [
+          {
+            "text": "{\n  \"document_id\": \"db3ad6dfa116f8c245047e5f431962ca-21\",\n  \"revision\": 3530681393180743\n}",
+            "type": "text"
           }
-        },
-        "instructions": "SolidCraft is an independent parametric 3D CAD app, and these tools drive it: when its window is open the user watches the model appear, otherwise a headless session builds it. When asked to design or build a part, do it with these tools straight away. Units are millimetres and degrees in expressions, Z is up.\n\nStart: for anything beyond one primitive, call `skill_reference {\"skill\":\"solidcraft-modeling\"}` first (command shapes, ids, plane axes, worked examples and the known traps of this version; `file: \"SKILL.md\"` has the workflow). Then `inspect_design {\"measure\":false,\"sketches\":false}` to see what is already there.\n\nPlan: work the numbers out first (the parameters, the expected volume and bounding box after each stage, the world point you will use for each edge or face pick). Then build in a few `batch` calls (all-or-nothing; the reply names the failing step; `save`, `measure` and `set_parameter` can be steps). Use `verbose: false`. Name every feature. `find_commands {\"query\": words}` gives the matching command ids with their parameters; `call_command {\"id\", \"params\"}` runs one, checked against its schema first.\n\nRoutes: a plate, block, boss, standoff or hole is cheapest as a primitive with expression fields (`solid.box`, `solid.cylinder`, `solid.hole`, `solid.fillet`, `solid.shell`, patterns and mirror), no sketch. Sketch when the profile is not a box or a circle. Fillet outside edges before shelling, build inside features after the shell, then the holes and cuts through walls. Give a blind hole or a hole through one wall of a hollow part its depth.\n\nParametric: a size or position that must follow a parameter is an expression in a feature field (`\"L/2 - 10\"`), a sketch dimension to `\"origin\"` or an edge, or a pattern spacing; a plain number never follows a parameter. Every sketch must end at dof 0 (`sketch.solve` reports it). A pick (`edges: [[x,y,z]]`, `faces: [[x,y,z]]`) is a number that snaps to the nearest edge or face and follows it when parameters change.\n\nVerify: `measure {}` after each stage and compare volume and bbox with your numbers; `ok: true` alone proves nothing: a cut that leaves the volume unchanged has missed, a join that adds a body did not touch. Positions of holes and bosses come from `body_topology` (cylinder origin, axis and radius), not from the volume or the centre of mass of a symmetric part. To check that the design follows its parameters, change them in one `batch` with `coalesce_parameters: true` (one rebuild), `measure`, then set them back the same way before saving.\n\nFix, don't rebuild: a wrong number in a feature is changed with `timeline.edit` or `parameters.change` on its input (`parameters.list {\"filter\":\"feature\"}` names them); `edit.checkpoint` and `edit.restore_checkpoint` go back exactly.\n\nThe user's current selection comes with every reply; when they say 'this', 'these' or 'the selected', use it.\n\nA call whose error starts `still running:` was not cancelled: don't send it again; `pending` waits for its result.\n\nThese are the core tools: every other SolidCraft action is a command, found with `find_commands` and run with `call_command` or as a `batch` step. Backend: headless in-process SolidCraft session.",
-        "protocolVersion": "2025-06-18",
-        "serverInfo": {
-          "name": "solidcraft",
-          "title": "SolidCraft",
-          "version": "0.57.0"
-        }
+        ]
       }
     }
   },
   {
     "request": {
       "jsonrpc": "2.0",
-      "method": "notifications/initialized"
+      "id": 891,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "file.new",
+          "params": {}
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 891,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"name\": \"Untitled\"\n}",
+            "type": "text"
+          }
+        ]
+      }
     }
   },
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 2,
+      "id": 892,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "document.revision",
+          "params": {}
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 892,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"document_id\": \"db3ad6dfa116f8c245047e5f431962ca-22\",\n  \"revision\": 3530681393180745\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 893,
+      "method": "tools/call",
+      "params": {
+        "name": "measure",
+        "arguments": {
+          "summary": true
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 893,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [],\n  \"body_count\": 0,\n  \"total\": {\n    \"volume_mm3\": -0.0\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 894,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.list",
+          "params": {
+            "filter": "all"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 894,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"count\": 0,\n  \"cycles\": [],\n  \"parameters\": []\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 895,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "document.inspect",
+          "params": {
+            "bodies": "names",
+            "timeline": "summary"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 895,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"active_sketch\": null,\n  \"bodies\": [],\n  \"dirty\": false,\n  \"hidden_origin\": [],\n  \"marker\": 0,\n  \"metadata\": {},\n  \"name\": \"Untitled\",\n  \"params\": [],\n  \"path\": null,\n  \"redo\": 0,\n  \"revision\": 2,\n  \"selection\": [],\n  \"sketches\": [],\n  \"timeline\": [],\n  \"timeline_folders\": [],\n  \"undo\": 0,\n  \"units\": \"mm\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 896,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "component.list",
+          "params": {
+            "compact": true
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 896,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"active\": 0,\n  \"active_path\": [],\n  \"components\": [\n    {\n      \"bodies\": 0,\n      \"children\": [],\n      \"construction\": 0,\n      \"features\": 0,\n      \"id\": 0,\n      \"name\": \"Untitled\",\n      \"occurrences\": [],\n      \"parent\": null,\n      \"sketches\": 0\n    }\n  ],\n  \"pending_moves\": []\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 897,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -69,7 +228,7 @@
   },
   {
     "response": {
-      "id": 2,
+      "id": 897,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -84,7 +243,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 3,
+      "id": 898,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -101,7 +260,7 @@
   },
   {
     "response": {
-      "id": 3,
+      "id": 898,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -116,7 +275,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 4,
+      "id": 899,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -129,7 +288,7 @@
   },
   {
     "response": {
-      "id": 4,
+      "id": 899,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -144,7 +303,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 5,
+      "id": 900,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -163,7 +322,7 @@
   },
   {
     "response": {
-      "id": 5,
+      "id": 900,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -178,7 +337,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 6,
+      "id": 901,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -196,12 +355,12 @@
   },
   {
     "response": {
-      "id": 6,
+      "id": 901,
       "jsonrpc": "2.0",
       "result": {
         "content": [
           {
-            "text": "{\n  \"active_sketch\": null,\n  \"dirty\": true,\n  \"hidden_origin\": [],\n  \"marker\": 0,\n  \"metadata\": {},\n  \"name\": \"Untitled\",\n  \"params\": [],\n  \"path\": null,\n  \"redo\": 0,\n  \"revision\": 4,\n  \"selection\": [],\n  \"sketches\": [],\n  \"timeline\": [],\n  \"timeline_folders\": [],\n  \"undo\": 3,\n  \"units\": \"mm\"\n}",
+            "text": "{\n  \"active_sketch\": null,\n  \"dirty\": true,\n  \"hidden_origin\": [],\n  \"marker\": 0,\n  \"metadata\": {},\n  \"name\": \"Untitled\",\n  \"params\": [],\n  \"path\": null,\n  \"redo\": 0,\n  \"revision\": 5,\n  \"selection\": [],\n  \"sketches\": [],\n  \"timeline\": [],\n  \"timeline_folders\": [],\n  \"undo\": 3,\n  \"units\": \"mm\"\n}",
             "type": "text"
           }
         ]
@@ -211,7 +370,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 7,
+      "id": 902,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -227,7 +386,7 @@
   },
   {
     "response": {
-      "id": 7,
+      "id": 902,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -242,7 +401,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 8,
+      "id": 903,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -270,7 +429,7 @@
   },
   {
     "response": {
-      "id": 8,
+      "id": 903,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -285,7 +444,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 9,
+      "id": 904,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -298,7 +457,7 @@
   },
   {
     "response": {
-      "id": 9,
+      "id": 904,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -313,7 +472,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 10,
+      "id": 905,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -328,7 +487,7 @@
   },
   {
     "response": {
-      "id": 10,
+      "id": 905,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -343,7 +502,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 11,
+      "id": 906,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -361,12 +520,12 @@
   },
   {
     "response": {
-      "id": 11,
+      "id": 906,
       "jsonrpc": "2.0",
       "result": {
         "content": [
           {
-            "text": "{\n  \"bodies\": [\n    \"Sheet\"\n  ],\n  \"changed_bodies\": [],\n  \"created_bodies\": [\n    \"Sheet\"\n  ],\n  \"feature\": 6,\n  \"ms\": 2.5693119999999996,\n  \"name\": \"BaseFlange1\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
+            "text": "{\n  \"bodies\": [\n    \"Sheet\"\n  ],\n  \"changed_bodies\": [],\n  \"created_bodies\": [\n    \"Sheet\"\n  ],\n  \"feature\": 6,\n  \"ms\": 1.889995,\n  \"name\": \"BaseFlange1\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
             "type": "text"
           }
         ]
@@ -376,7 +535,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 12,
+      "id": 907,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -395,7 +554,7 @@
   },
   {
     "response": {
-      "id": 12,
+      "id": 907,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -410,7 +569,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 13,
+      "id": 908,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -443,7 +602,7 @@
   },
   {
     "response": {
-      "id": 13,
+      "id": 908,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -458,7 +617,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 14,
+      "id": 909,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -483,7 +642,7 @@
   },
   {
     "response": {
-      "id": 14,
+      "id": 909,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -498,7 +657,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 15,
+      "id": 910,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -511,7 +670,7 @@
   },
   {
     "response": {
-      "id": 15,
+      "id": 910,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -526,7 +685,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 16,
+      "id": 911,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -547,12 +706,12 @@
   },
   {
     "response": {
-      "id": 16,
+      "id": 911,
       "jsonrpc": "2.0",
       "result": {
         "content": [
           {
-            "text": "{\n  \"bodies\": [\n    \"Sheet\"\n  ],\n  \"changed_bodies\": [\n    \"Sheet\"\n  ],\n  \"created_bodies\": [],\n  \"feature\": 8,\n  \"ms\": 9.615101,\n  \"name\": \"Extrude1\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
+            "text": "{\n  \"bodies\": [\n    \"Sheet\"\n  ],\n  \"changed_bodies\": [\n    \"Sheet\"\n  ],\n  \"created_bodies\": [],\n  \"feature\": 8,\n  \"ms\": 9.882415,\n  \"name\": \"Extrude1\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
             "type": "text"
           }
         ]
@@ -562,7 +721,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 17,
+      "id": 912,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -601,7 +760,7 @@
   },
   {
     "response": {
-      "id": 17,
+      "id": 912,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -616,7 +775,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 18,
+      "id": 913,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -641,7 +800,7 @@
   },
   {
     "response": {
-      "id": 18,
+      "id": 913,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -656,7 +815,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 19,
+      "id": 914,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -669,7 +828,7 @@
   },
   {
     "response": {
-      "id": 19,
+      "id": 914,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -684,7 +843,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 20,
+      "id": 915,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -705,12 +864,12 @@
   },
   {
     "response": {
-      "id": 20,
+      "id": 915,
       "jsonrpc": "2.0",
       "result": {
         "content": [
           {
-            "text": "{\n  \"bodies\": [\n    \"Sheet\"\n  ],\n  \"changed_bodies\": [\n    \"Sheet\"\n  ],\n  \"created_bodies\": [],\n  \"feature\": 10,\n  \"ms\": 9.806423,\n  \"name\": \"Extrude2\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
+            "text": "{\n  \"bodies\": [\n    \"Sheet\"\n  ],\n  \"changed_bodies\": [\n    \"Sheet\"\n  ],\n  \"created_bodies\": [],\n  \"feature\": 10,\n  \"ms\": 10.553969,\n  \"name\": \"Extrude2\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
             "type": "text"
           }
         ]
@@ -720,7 +879,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 21,
+      "id": 916,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -741,7 +900,7 @@
   },
   {
     "response": {
-      "id": 21,
+      "id": 916,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -756,7 +915,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 22,
+      "id": 917,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -772,7 +931,7 @@
   },
   {
     "response": {
-      "id": 22,
+      "id": 917,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -787,7 +946,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 23,
+      "id": 918,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -819,7 +978,7 @@
   },
   {
     "response": {
-      "id": 23,
+      "id": 918,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -834,7 +993,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 24,
+      "id": 919,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -847,7 +1006,7 @@
   },
   {
     "response": {
-      "id": 24,
+      "id": 919,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -862,7 +1021,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 25,
+      "id": 920,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -877,7 +1036,7 @@
   },
   {
     "response": {
-      "id": 25,
+      "id": 920,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -892,7 +1051,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 26,
+      "id": 921,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -917,12 +1076,12 @@
   },
   {
     "response": {
-      "id": 26,
+      "id": 921,
       "jsonrpc": "2.0",
       "result": {
         "content": [
           {
-            "text": "{\n  \"bodies\": [\n    \"Sheet\"\n  ],\n  \"changed_bodies\": [\n    \"Sheet\"\n  ],\n  \"created_bodies\": [],\n  \"feature\": 12,\n  \"ms\": 21.858542,\n  \"name\": \"Fold1\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
+            "text": "{\n  \"bodies\": [\n    \"Sheet\"\n  ],\n  \"changed_bodies\": [\n    \"Sheet\"\n  ],\n  \"created_bodies\": [],\n  \"feature\": 12,\n  \"ms\": 26.95683,\n  \"name\": \"Fold1\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
             "type": "text"
           }
         ]
@@ -932,7 +1091,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 27,
+      "id": 922,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -951,7 +1110,7 @@
   },
   {
     "response": {
-      "id": 27,
+      "id": 922,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -966,7 +1125,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 28,
+      "id": 923,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -981,7 +1140,7 @@
   },
   {
     "response": {
-      "id": 28,
+      "id": 923,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -996,7 +1155,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 29,
+      "id": 924,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -1013,7 +1172,7 @@
   },
   {
     "response": {
-      "id": 29,
+      "id": 924,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -1028,7 +1187,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 30,
+      "id": 925,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -1041,7 +1200,7 @@
   },
   {
     "response": {
-      "id": 30,
+      "id": 925,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -1056,7 +1215,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 31,
+      "id": 926,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -1075,7 +1234,7 @@
   },
   {
     "response": {
-      "id": 31,
+      "id": 926,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -1090,7 +1249,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 32,
+      "id": 927,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -1108,12 +1267,12 @@
   },
   {
     "response": {
-      "id": 32,
+      "id": 927,
       "jsonrpc": "2.0",
       "result": {
         "content": [
           {
-            "text": "{\n  \"active_sketch\": null,\n  \"dirty\": true,\n  \"hidden_origin\": [],\n  \"marker\": 8,\n  \"metadata\": {},\n  \"name\": \"Untitled\",\n  \"params\": [],\n  \"path\": null,\n  \"redo\": 0,\n  \"revision\": 23,\n  \"selection\": [],\n  \"sketches\": [\n    {\n      \"curves\": 6,\n      \"dof\": 2,\n      \"id\": 5,\n      \"name\": \"Blank\",\n      \"profiles\": 1,\n      \"status\": \"solved\",\n      \"visible\": false,\n      \"wires_ok\": true\n    },\n    {\n      \"curves\": 1,\n      \"dof\": 3,\n      \"id\": 7,\n      \"name\": \"Required\",\n      \"profiles\": 1,\n      \"status\": \"solved\",\n      \"visible\": false,\n      \"wires_ok\": true\n    },\n    {\n      \"curves\": 1,\n      \"dof\": 3,\n      \"id\": 9,\n      \"name\": \"Optional\",\n      \"profiles\": 1,\n      \"status\": \"solved\",\n      \"visible\": false,\n      \"wires_ok\": true\n    },\n    {\n      \"curves\": 1,\n      \"dof\": 4,\n      \"id\": 11,\n      \"name\": \"Fold line\",\n      \"profiles\": 0,\n      \"status\": \"solved\",\n      \"visible\": true,\n      \"wires_ok\": true\n    }\n  ],\n  \"timeline\": [\n    {\n      \"id\": 5,\n      \"name\": \"Blank\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 6,\n      \"name\": \"BaseFlange1\",\n      \"type\": \"BaseFlangeFeature\"\n    },\n    {\n      \"id\": 7,\n      \"name\": \"Required\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 8,\n      \"name\": \"Extrude1\",\n      \"type\": \"ExtrudeFeature\"\n    },\n    {\n      \"id\": 9,\n      \"name\": \"Optional\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 10,\n      \"name\": \"Extrude2\",\n      \"type\": \"ExtrudeFeature\"\n    },\n    {\n      \"id\": 11,\n      \"name\": \"Fold line\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 12,\n      \"name\": \"Fold1\",\n      \"type\": \"FoldFeature\"\n    }\n  ],\n  \"timeline_folders\": [],\n  \"undo\": 17,\n  \"units\": \"mm\"\n}",
+            "text": "{\n  \"active_sketch\": null,\n  \"dirty\": true,\n  \"hidden_origin\": [],\n  \"marker\": 8,\n  \"metadata\": {},\n  \"name\": \"Untitled\",\n  \"params\": [],\n  \"path\": null,\n  \"redo\": 0,\n  \"revision\": 24,\n  \"selection\": [],\n  \"sketches\": [\n    {\n      \"curves\": 6,\n      \"dof\": 2,\n      \"id\": 5,\n      \"name\": \"Blank\",\n      \"profiles\": 1,\n      \"status\": \"solved\",\n      \"visible\": false,\n      \"wires_ok\": true\n    },\n    {\n      \"curves\": 1,\n      \"dof\": 3,\n      \"id\": 7,\n      \"name\": \"Required\",\n      \"profiles\": 1,\n      \"status\": \"solved\",\n      \"visible\": false,\n      \"wires_ok\": true\n    },\n    {\n      \"curves\": 1,\n      \"dof\": 3,\n      \"id\": 9,\n      \"name\": \"Optional\",\n      \"profiles\": 1,\n      \"status\": \"solved\",\n      \"visible\": false,\n      \"wires_ok\": true\n    },\n    {\n      \"curves\": 1,\n      \"dof\": 4,\n      \"id\": 11,\n      \"name\": \"Fold line\",\n      \"profiles\": 0,\n      \"status\": \"solved\",\n      \"visible\": true,\n      \"wires_ok\": true\n    }\n  ],\n  \"timeline\": [\n    {\n      \"id\": 5,\n      \"name\": \"Blank\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 6,\n      \"name\": \"BaseFlange1\",\n      \"type\": \"BaseFlangeFeature\"\n    },\n    {\n      \"id\": 7,\n      \"name\": \"Required\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 8,\n      \"name\": \"Extrude1\",\n      \"type\": \"ExtrudeFeature\"\n    },\n    {\n      \"id\": 9,\n      \"name\": \"Optional\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 10,\n      \"name\": \"Extrude2\",\n      \"type\": \"ExtrudeFeature\"\n    },\n    {\n      \"id\": 11,\n      \"name\": \"Fold line\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 12,\n      \"name\": \"Fold1\",\n      \"type\": \"FoldFeature\"\n    }\n  ],\n  \"timeline_folders\": [],\n  \"undo\": 17,\n  \"units\": \"mm\"\n}",
             "type": "text"
           }
         ]
@@ -1123,7 +1282,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 33,
+      "id": 928,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -1139,7 +1298,7 @@
   },
   {
     "response": {
-      "id": 33,
+      "id": 928,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -1154,7 +1313,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 34,
+      "id": 929,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -1182,7 +1341,7 @@
   },
   {
     "response": {
-      "id": 34,
+      "id": 929,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -1197,7 +1356,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 35,
+      "id": 930,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -1210,7 +1369,7 @@
   },
   {
     "response": {
-      "id": 35,
+      "id": 930,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -1225,7 +1384,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 36,
+      "id": 931,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -1240,7 +1399,7 @@
   },
   {
     "response": {
-      "id": 36,
+      "id": 931,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -1255,7 +1414,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 37,
+      "id": 932,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -1273,12 +1432,12 @@
   },
   {
     "response": {
-      "id": 37,
+      "id": 932,
       "jsonrpc": "2.0",
       "result": {
         "content": [
           {
-            "text": "{\n  \"bodies\": [\n    \"Sheet\",\n    \"Body1\"\n  ],\n  \"changed_bodies\": [],\n  \"created_bodies\": [\n    \"Body1\"\n  ],\n  \"feature\": 16,\n  \"ms\": 1.6133709999999999,\n  \"name\": \"BaseFlange2\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
+            "text": "{\n  \"bodies\": [\n    \"Sheet\",\n    \"Body1\"\n  ],\n  \"changed_bodies\": [],\n  \"created_bodies\": [\n    \"Body1\"\n  ],\n  \"feature\": 16,\n  \"ms\": 1.5876,\n  \"name\": \"BaseFlange2\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
             "type": "text"
           }
         ]
@@ -1288,7 +1447,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 38,
+      "id": 933,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -1307,7 +1466,7 @@
   },
   {
     "response": {
-      "id": 38,
+      "id": 933,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -1322,7 +1481,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 39,
+      "id": 934,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -1340,12 +1499,12 @@
   },
   {
     "response": {
-      "id": 39,
+      "id": 934,
       "jsonrpc": "2.0",
       "result": {
         "content": [
           {
-            "text": "{\n  \"active_sketch\": null,\n  \"dirty\": true,\n  \"hidden_origin\": [],\n  \"marker\": 10,\n  \"metadata\": {},\n  \"name\": \"Untitled\",\n  \"params\": [],\n  \"path\": null,\n  \"redo\": 0,\n  \"revision\": 27,\n  \"selection\": [],\n  \"sketches\": [\n    {\n      \"curves\": 6,\n      \"dof\": 2,\n      \"id\": 5,\n      \"name\": \"Blank\",\n      \"profiles\": 1,\n      \"status\": \"solved\",\n      \"visible\": false,\n      \"wires_ok\": true\n    },\n    {\n      \"curves\": 1,\n      \"dof\": 3,\n      \"id\": 7,\n      \"name\": \"Required\",\n      \"profiles\": 1,\n      \"status\": \"solved\",\n      \"visible\": false,\n      \"wires_ok\": true\n    },\n    {\n      \"curves\": 1,\n      \"dof\": 3,\n      \"id\": 9,\n      \"name\": \"Optional\",\n      \"profiles\": 1,\n      \"status\": \"solved\",\n      \"visible\": false,\n      \"wires_ok\": true\n    },\n    {\n      \"curves\": 1,\n      \"dof\": 4,\n      \"id\": 11,\n      \"name\": \"Fold line\",\n      \"profiles\": 0,\n      \"status\": \"solved\",\n      \"visible\": true,\n      \"wires_ok\": true\n    },\n    {\n      \"curves\": 6,\n      \"dof\": 2,\n      \"id\": 15,\n      \"name\": \"Blank (2)\",\n      \"profiles\": 1,\n      \"status\": \"solved\",\n      \"visible\": false,\n      \"wires_ok\": true\n    }\n  ],\n  \"timeline\": [\n    {\n      \"id\": 5,\n      \"name\": \"Blank\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 6,\n      \"name\": \"BaseFlange1\",\n      \"type\": \"BaseFlangeFeature\"\n    },\n    {\n      \"id\": 7,\n      \"name\": \"Required\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 8,\n      \"name\": \"Extrude1\",\n      \"type\": \"ExtrudeFeature\"\n    },\n    {\n      \"id\": 9,\n      \"name\": \"Optional\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 10,\n      \"name\": \"Extrude2\",\n      \"type\": \"ExtrudeFeature\"\n    },\n    {\n      \"id\": 11,\n      \"name\": \"Fold line\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 12,\n      \"name\": \"Fold1\",\n      \"type\": \"FoldFeature\"\n    },\n    {\n      \"id\": 15,\n      \"name\": \"Blank (2)\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 16,\n      \"name\": \"BaseFlange2\",\n      \"type\": \"BaseFlangeFeature\"\n    }\n  ],\n  \"timeline_folders\": [],\n  \"undo\": 20,\n  \"units\": \"mm\"\n}",
+            "text": "{\n  \"active_sketch\": null,\n  \"dirty\": true,\n  \"hidden_origin\": [],\n  \"marker\": 10,\n  \"metadata\": {},\n  \"name\": \"Untitled\",\n  \"params\": [],\n  \"path\": null,\n  \"redo\": 0,\n  \"revision\": 28,\n  \"selection\": [],\n  \"sketches\": [\n    {\n      \"curves\": 6,\n      \"dof\": 2,\n      \"id\": 5,\n      \"name\": \"Blank\",\n      \"profiles\": 1,\n      \"status\": \"solved\",\n      \"visible\": false,\n      \"wires_ok\": true\n    },\n    {\n      \"curves\": 1,\n      \"dof\": 3,\n      \"id\": 7,\n      \"name\": \"Required\",\n      \"profiles\": 1,\n      \"status\": \"solved\",\n      \"visible\": false,\n      \"wires_ok\": true\n    },\n    {\n      \"curves\": 1,\n      \"dof\": 3,\n      \"id\": 9,\n      \"name\": \"Optional\",\n      \"profiles\": 1,\n      \"status\": \"solved\",\n      \"visible\": false,\n      \"wires_ok\": true\n    },\n    {\n      \"curves\": 1,\n      \"dof\": 4,\n      \"id\": 11,\n      \"name\": \"Fold line\",\n      \"profiles\": 0,\n      \"status\": \"solved\",\n      \"visible\": true,\n      \"wires_ok\": true\n    },\n    {\n      \"curves\": 6,\n      \"dof\": 2,\n      \"id\": 15,\n      \"name\": \"Blank (2)\",\n      \"profiles\": 1,\n      \"status\": \"solved\",\n      \"visible\": false,\n      \"wires_ok\": true\n    }\n  ],\n  \"timeline\": [\n    {\n      \"id\": 5,\n      \"name\": \"Blank\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 6,\n      \"name\": \"BaseFlange1\",\n      \"type\": \"BaseFlangeFeature\"\n    },\n    {\n      \"id\": 7,\n      \"name\": \"Required\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 8,\n      \"name\": \"Extrude1\",\n      \"type\": \"ExtrudeFeature\"\n    },\n    {\n      \"id\": 9,\n      \"name\": \"Optional\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 10,\n      \"name\": \"Extrude2\",\n      \"type\": \"ExtrudeFeature\"\n    },\n    {\n      \"id\": 11,\n      \"name\": \"Fold line\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 12,\n      \"name\": \"Fold1\",\n      \"type\": \"FoldFeature\"\n    },\n    {\n      \"id\": 15,\n      \"name\": \"Blank (2)\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 16,\n      \"name\": \"BaseFlange2\",\n      \"type\": \"BaseFlangeFeature\"\n    }\n  ],\n  \"timeline_folders\": [],\n  \"undo\": 20,\n  \"units\": \"mm\"\n}",
             "type": "text"
           }
         ]
@@ -1355,7 +1514,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 40,
+      "id": 935,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -1388,7 +1547,7 @@
   },
   {
     "response": {
-      "id": 40,
+      "id": 935,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -1403,7 +1562,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 41,
+      "id": 936,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -1428,7 +1587,7 @@
   },
   {
     "response": {
-      "id": 41,
+      "id": 936,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -1443,7 +1602,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 42,
+      "id": 937,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -1456,7 +1615,7 @@
   },
   {
     "response": {
-      "id": 42,
+      "id": 937,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -1471,7 +1630,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 43,
+      "id": 938,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -1492,12 +1651,12 @@
   },
   {
     "response": {
-      "id": 43,
+      "id": 938,
       "jsonrpc": "2.0",
       "result": {
         "content": [
           {
-            "text": "{\n  \"bodies\": [\n    \"Sheet\",\n    \"Body1\"\n  ],\n  \"changed_bodies\": [\n    \"Body1\"\n  ],\n  \"created_bodies\": [],\n  \"feature\": 18,\n  \"ms\": 5.186884999999999,\n  \"name\": \"Extrude3\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
+            "text": "{\n  \"bodies\": [\n    \"Sheet\",\n    \"Body1\"\n  ],\n  \"changed_bodies\": [\n    \"Body1\"\n  ],\n  \"created_bodies\": [],\n  \"feature\": 18,\n  \"ms\": 9.341598,\n  \"name\": \"Extrude3\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
             "type": "text"
           }
         ]
@@ -1507,7 +1666,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 44,
+      "id": 939,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -1531,12 +1690,12 @@
   },
   {
     "response": {
-      "id": 44,
+      "id": 939,
       "jsonrpc": "2.0",
       "result": {
         "content": [
           {
-            "text": "{\n  \"active_sketch\": null,\n  \"dirty\": true,\n  \"hidden_origin\": [],\n  \"marker\": 12,\n  \"metadata\": {},\n  \"name\": \"Untitled\",\n  \"params\": [],\n  \"path\": null,\n  \"redo\": 0,\n  \"revision\": 31,\n  \"selection\": [],\n  \"sketches\": [\n    {\n      \"curves\": 6,\n      \"dof\": 2,\n      \"id\": 5,\n      \"name\": \"Blank\",\n      \"profiles\": 1,\n      \"status\": \"solved\",\n      \"visible\": false,\n      \"wires_ok\": true\n    },\n    {\n      \"curves\": 1,\n      \"dof\": 3,\n      \"id\": 7,\n      \"name\": \"Required\",\n      \"profiles\": 1,\n      \"status\": \"solved\",\n      \"visible\": false,\n      \"wires_ok\": true\n    },\n    {\n      \"curves\": 1,\n      \"dof\": 3,\n      \"id\": 9,\n      \"name\": \"Optional\",\n      \"profiles\": 1,\n      \"status\": \"solved\",\n      \"visible\": false,\n      \"wires_ok\": true\n    },\n    {\n      \"curves\": 1,\n      \"dof\": 4,\n      \"id\": 11,\n      \"name\": \"Fold line\",\n      \"profiles\": 0,\n      \"status\": \"solved\",\n      \"visible\": true,\n      \"wires_ok\": true\n    },\n    {\n      \"curves\": 6,\n      \"dof\": 2,\n      \"id\": 15,\n      \"name\": \"Blank (2)\",\n      \"profiles\": 1,\n      \"status\": \"solved\",\n      \"visible\": false,\n      \"wires_ok\": true\n    },\n    {\n      \"curves\": 1,\n      \"dof\": 3,\n      \"id\": 17,\n      \"name\": \"Required (2)\",\n      \"profiles\": 1,\n      \"status\": \"solved\",\n      \"visible\": false,\n      \"wires_ok\": true\n    }\n  ],\n  \"timeline\": [\n    {\n      \"id\": 5,\n      \"name\": \"Blank\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 6,\n      \"name\": \"BaseFlange1\",\n      \"type\": \"BaseFlangeFeature\"\n    },\n    {\n      \"id\": 7,\n      \"name\": \"Required\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 8,\n      \"name\": \"Extrude1\",\n      \"type\": \"ExtrudeFeature\"\n    },\n    {\n      \"id\": 9,\n      \"name\": \"Optional\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 10,\n      \"name\": \"Extrude2\",\n      \"type\": \"ExtrudeFeature\"\n    },\n    {\n      \"id\": 11,\n      \"name\": \"Fold line\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 12,\n      \"name\": \"Fold1\",\n      \"type\": \"FoldFeature\"\n    },\n    {\n      \"id\": 15,\n      \"name\": \"Blank (2)\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 16,\n      \"name\": \"BaseFlange2\",\n      \"type\": \"BaseFlangeFeature\"\n    },\n    {\n      \"id\": 17,\n      \"name\": \"Required (2)\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 18,\n      \"name\": \"Extrude3\",\n      \"type\": \"ExtrudeFeature\"\n    }\n  ],\n  \"timeline_folders\": [],\n  \"undo\": 23,\n  \"units\": \"mm\"\n}",
+            "text": "{\n  \"active_sketch\": null,\n  \"dirty\": true,\n  \"hidden_origin\": [],\n  \"marker\": 12,\n  \"metadata\": {},\n  \"name\": \"Untitled\",\n  \"params\": [],\n  \"path\": null,\n  \"redo\": 0,\n  \"revision\": 32,\n  \"selection\": [],\n  \"sketches\": [\n    {\n      \"curves\": 6,\n      \"dof\": 2,\n      \"id\": 5,\n      \"name\": \"Blank\",\n      \"profiles\": 1,\n      \"status\": \"solved\",\n      \"visible\": false,\n      \"wires_ok\": true\n    },\n    {\n      \"curves\": 1,\n      \"dof\": 3,\n      \"id\": 7,\n      \"name\": \"Required\",\n      \"profiles\": 1,\n      \"status\": \"solved\",\n      \"visible\": false,\n      \"wires_ok\": true\n    },\n    {\n      \"curves\": 1,\n      \"dof\": 3,\n      \"id\": 9,\n      \"name\": \"Optional\",\n      \"profiles\": 1,\n      \"status\": \"solved\",\n      \"visible\": false,\n      \"wires_ok\": true\n    },\n    {\n      \"curves\": 1,\n      \"dof\": 4,\n      \"id\": 11,\n      \"name\": \"Fold line\",\n      \"profiles\": 0,\n      \"status\": \"solved\",\n      \"visible\": true,\n      \"wires_ok\": true\n    },\n    {\n      \"curves\": 6,\n      \"dof\": 2,\n      \"id\": 15,\n      \"name\": \"Blank (2)\",\n      \"profiles\": 1,\n      \"status\": \"solved\",\n      \"visible\": false,\n      \"wires_ok\": true\n    },\n    {\n      \"curves\": 1,\n      \"dof\": 3,\n      \"id\": 17,\n      \"name\": \"Required (2)\",\n      \"profiles\": 1,\n      \"status\": \"solved\",\n      \"visible\": false,\n      \"wires_ok\": true\n    }\n  ],\n  \"timeline\": [\n    {\n      \"id\": 5,\n      \"name\": \"Blank\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 6,\n      \"name\": \"BaseFlange1\",\n      \"type\": \"BaseFlangeFeature\"\n    },\n    {\n      \"id\": 7,\n      \"name\": \"Required\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 8,\n      \"name\": \"Extrude1\",\n      \"type\": \"ExtrudeFeature\"\n    },\n    {\n      \"id\": 9,\n      \"name\": \"Optional\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 10,\n      \"name\": \"Extrude2\",\n      \"type\": \"ExtrudeFeature\"\n    },\n    {\n      \"id\": 11,\n      \"name\": \"Fold line\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 12,\n      \"name\": \"Fold1\",\n      \"type\": \"FoldFeature\"\n    },\n    {\n      \"id\": 15,\n      \"name\": \"Blank (2)\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 16,\n      \"name\": \"BaseFlange2\",\n      \"type\": \"BaseFlangeFeature\"\n    },\n    {\n      \"id\": 17,\n      \"name\": \"Required (2)\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 18,\n      \"name\": \"Extrude3\",\n      \"type\": \"ExtrudeFeature\"\n    }\n  ],\n  \"timeline_folders\": [],\n  \"undo\": 23,\n  \"units\": \"mm\"\n}",
             "type": "text"
           }
         ]
@@ -1546,7 +1705,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 45,
+      "id": 940,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -1579,7 +1738,7 @@
   },
   {
     "response": {
-      "id": 45,
+      "id": 940,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -1594,7 +1753,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 46,
+      "id": 941,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -1619,7 +1778,7 @@
   },
   {
     "response": {
-      "id": 46,
+      "id": 941,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -1634,7 +1793,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 47,
+      "id": 942,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -1647,7 +1806,7 @@
   },
   {
     "response": {
-      "id": 47,
+      "id": 942,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -1662,7 +1821,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 48,
+      "id": 943,
       "method": "tools/call",
       "params": {
         "name": "measure",
@@ -1674,7 +1833,7 @@
   },
   {
     "response": {
-      "id": 48,
+      "id": 943,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -1689,7 +1848,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 49,
+      "id": 944,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -1720,7 +1879,7 @@
   },
   {
     "response": {
-      "id": 49,
+      "id": 944,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -1735,7 +1894,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 50,
+      "id": 945,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -1756,7 +1915,7 @@
   },
   {
     "response": {
-      "id": 50,
+      "id": 945,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -1771,7 +1930,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 51,
+      "id": 946,
       "method": "tools/call",
       "params": {
         "name": "measure",
@@ -1783,7 +1942,7 @@
   },
   {
     "response": {
-      "id": 51,
+      "id": 946,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -1798,7 +1957,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 52,
+      "id": 947,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -1813,7 +1972,7 @@
   },
   {
     "response": {
-      "id": 52,
+      "id": 947,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -1828,7 +1987,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 53,
+      "id": 948,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -1846,12 +2005,12 @@
   },
   {
     "response": {
-      "id": 53,
+      "id": 948,
       "jsonrpc": "2.0",
       "result": {
         "content": [
           {
-            "text": "{\n  \"active_sketch\": null,\n  \"dirty\": true,\n  \"hidden_origin\": [],\n  \"marker\": 14,\n  \"metadata\": {},\n  \"name\": \"Untitled\",\n  \"params\": [],\n  \"path\": null,\n  \"redo\": 0,\n  \"revision\": 35,\n  \"selection\": [],\n  \"sketches\": [\n    {\n      \"curves\": 6,\n      \"dof\": 2,\n      \"id\": 5,\n      \"name\": \"Blank\",\n      \"profiles\": 1,\n      \"status\": \"solved\",\n      \"visible\": false,\n      \"wires_ok\": true\n    },\n    {\n      \"curves\": 1,\n      \"dof\": 3,\n      \"id\": 7,\n      \"name\": \"Required\",\n      \"profiles\": 1,\n      \"status\": \"solved\",\n      \"visible\": false,\n      \"wires_ok\": true\n    },\n    {\n      \"curves\": 1,\n      \"dof\": 3,\n      \"id\": 9,\n      \"name\": \"Optional\",\n      \"profiles\": 1,\n      \"status\": \"solved\",\n      \"visible\": false,\n      \"wires_ok\": true\n    },\n    {\n      \"curves\": 1,\n      \"dof\": 4,\n      \"id\": 11,\n      \"name\": \"Fold line\",\n      \"profiles\": 0,\n      \"status\": \"solved\",\n      \"visible\": true,\n      \"wires_ok\": true\n    },\n    {\n      \"curves\": 6,\n      \"dof\": 2,\n      \"id\": 15,\n      \"name\": \"Blank (2)\",\n      \"profiles\": 1,\n      \"status\": \"solved\",\n      \"visible\": false,\n      \"wires_ok\": true\n    },\n    {\n      \"curves\": 1,\n      \"dof\": 3,\n      \"id\": 17,\n      \"name\": \"Required (2)\",\n      \"profiles\": 1,\n      \"status\": \"solved\",\n      \"visible\": false,\n      \"wires_ok\": true\n    },\n    {\n      \"curves\": 1,\n      \"dof\": 3,\n      \"id\": 19,\n      \"name\": \"Optional (2)\",\n      \"profiles\": 1,\n      \"status\": \"solved\",\n      \"visible\": false,\n      \"wires_ok\": true\n    }\n  ],\n  \"timeline\": [\n    {\n      \"id\": 5,\n      \"name\": \"Blank\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 6,\n      \"name\": \"BaseFlange1\",\n      \"type\": \"BaseFlangeFeature\"\n    },\n    {\n      \"id\": 7,\n      \"name\": \"Required\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 8,\n      \"name\": \"Extrude1\",\n      \"type\": \"ExtrudeFeature\"\n    },\n    {\n      \"id\": 9,\n      \"name\": \"Optional\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 10,\n      \"name\": \"Extrude2\",\n      \"type\": \"ExtrudeFeature\"\n    },\n    {\n      \"id\": 11,\n      \"name\": \"Fold line\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 12,\n      \"name\": \"Fold1\",\n      \"type\": \"FoldFeature\"\n    },\n    {\n      \"id\": 15,\n      \"name\": \"Blank (2)\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 16,\n      \"name\": \"BaseFlange2\",\n      \"type\": \"BaseFlangeFeature\"\n    },\n    {\n      \"id\": 17,\n      \"name\": \"Required (2)\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 18,\n      \"name\": \"Extrude3\",\n      \"type\": \"ExtrudeFeature\"\n    },\n    {\n      \"id\": 19,\n      \"name\": \"Optional (2)\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 20,\n      \"name\": \"CBPF Optional Cut 19\",\n      \"suppressed\": true,\n      \"type\": \"ExtrudeFeature\"\n    }\n  ],\n  \"timeline_folders\": [],\n  \"undo\": 26,\n  \"units\": \"mm\"\n}",
+            "text": "{\n  \"active_sketch\": null,\n  \"dirty\": true,\n  \"hidden_origin\": [],\n  \"marker\": 14,\n  \"metadata\": {},\n  \"name\": \"Untitled\",\n  \"params\": [],\n  \"path\": null,\n  \"redo\": 0,\n  \"revision\": 36,\n  \"selection\": [],\n  \"sketches\": [\n    {\n      \"curves\": 6,\n      \"dof\": 2,\n      \"id\": 5,\n      \"name\": \"Blank\",\n      \"profiles\": 1,\n      \"status\": \"solved\",\n      \"visible\": false,\n      \"wires_ok\": true\n    },\n    {\n      \"curves\": 1,\n      \"dof\": 3,\n      \"id\": 7,\n      \"name\": \"Required\",\n      \"profiles\": 1,\n      \"status\": \"solved\",\n      \"visible\": false,\n      \"wires_ok\": true\n    },\n    {\n      \"curves\": 1,\n      \"dof\": 3,\n      \"id\": 9,\n      \"name\": \"Optional\",\n      \"profiles\": 1,\n      \"status\": \"solved\",\n      \"visible\": false,\n      \"wires_ok\": true\n    },\n    {\n      \"curves\": 1,\n      \"dof\": 4,\n      \"id\": 11,\n      \"name\": \"Fold line\",\n      \"profiles\": 0,\n      \"status\": \"solved\",\n      \"visible\": true,\n      \"wires_ok\": true\n    },\n    {\n      \"curves\": 6,\n      \"dof\": 2,\n      \"id\": 15,\n      \"name\": \"Blank (2)\",\n      \"profiles\": 1,\n      \"status\": \"solved\",\n      \"visible\": false,\n      \"wires_ok\": true\n    },\n    {\n      \"curves\": 1,\n      \"dof\": 3,\n      \"id\": 17,\n      \"name\": \"Required (2)\",\n      \"profiles\": 1,\n      \"status\": \"solved\",\n      \"visible\": false,\n      \"wires_ok\": true\n    },\n    {\n      \"curves\": 1,\n      \"dof\": 3,\n      \"id\": 19,\n      \"name\": \"Optional (2)\",\n      \"profiles\": 1,\n      \"status\": \"solved\",\n      \"visible\": false,\n      \"wires_ok\": true\n    }\n  ],\n  \"timeline\": [\n    {\n      \"id\": 5,\n      \"name\": \"Blank\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 6,\n      \"name\": \"BaseFlange1\",\n      \"type\": \"BaseFlangeFeature\"\n    },\n    {\n      \"id\": 7,\n      \"name\": \"Required\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 8,\n      \"name\": \"Extrude1\",\n      \"type\": \"ExtrudeFeature\"\n    },\n    {\n      \"id\": 9,\n      \"name\": \"Optional\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 10,\n      \"name\": \"Extrude2\",\n      \"type\": \"ExtrudeFeature\"\n    },\n    {\n      \"id\": 11,\n      \"name\": \"Fold line\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 12,\n      \"name\": \"Fold1\",\n      \"type\": \"FoldFeature\"\n    },\n    {\n      \"id\": 15,\n      \"name\": \"Blank (2)\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 16,\n      \"name\": \"BaseFlange2\",\n      \"type\": \"BaseFlangeFeature\"\n    },\n    {\n      \"id\": 17,\n      \"name\": \"Required (2)\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 18,\n      \"name\": \"Extrude3\",\n      \"type\": \"ExtrudeFeature\"\n    },\n    {\n      \"id\": 19,\n      \"name\": \"Optional (2)\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 20,\n      \"name\": \"CBPF Optional Cut 19\",\n      \"suppressed\": true,\n      \"type\": \"ExtrudeFeature\"\n    }\n  ],\n  \"timeline_folders\": [],\n  \"undo\": 26,\n  \"units\": \"mm\"\n}",
             "type": "text"
           }
         ]
@@ -1861,7 +2020,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 54,
+      "id": 949,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -1877,7 +2036,7 @@
   },
   {
     "response": {
-      "id": 54,
+      "id": 949,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -1892,7 +2051,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 55,
+      "id": 950,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -1924,7 +2083,7 @@
   },
   {
     "response": {
-      "id": 55,
+      "id": 950,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -1939,7 +2098,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 56,
+      "id": 951,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -1952,7 +2111,7 @@
   },
   {
     "response": {
-      "id": 56,
+      "id": 951,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -1967,7 +2126,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 57,
+      "id": 952,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -1982,7 +2141,7 @@
   },
   {
     "response": {
-      "id": 57,
+      "id": 952,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -1997,7 +2156,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 58,
+      "id": 953,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -2022,12 +2181,12 @@
   },
   {
     "response": {
-      "id": 58,
+      "id": 953,
       "jsonrpc": "2.0",
       "result": {
         "content": [
           {
-            "text": "{\n  \"bodies\": [\n    \"Sheet\",\n    \"Body1\"\n  ],\n  \"changed_bodies\": [\n    \"Body1\"\n  ],\n  \"created_bodies\": [],\n  \"feature\": 22,\n  \"ms\": 22.937262999999998,\n  \"name\": \"Fold2\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
+            "text": "{\n  \"bodies\": [\n    \"Sheet\",\n    \"Body1\"\n  ],\n  \"changed_bodies\": [\n    \"Body1\"\n  ],\n  \"created_bodies\": [],\n  \"feature\": 22,\n  \"ms\": 31.695194000000004,\n  \"name\": \"Fold2\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
             "type": "text"
           }
         ]
@@ -2037,7 +2196,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 59,
+      "id": 954,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -2056,7 +2215,7 @@
   },
   {
     "response": {
-      "id": 59,
+      "id": 954,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -2071,7 +2230,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 60,
+      "id": 955,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -2086,7 +2245,7 @@
   },
   {
     "response": {
-      "id": 60,
+      "id": 955,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -2101,7 +2260,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 61,
+      "id": 956,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -2118,7 +2277,7 @@
   },
   {
     "response": {
-      "id": 61,
+      "id": 956,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -2133,7 +2292,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 62,
+      "id": 957,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -2146,7 +2305,7 @@
   },
   {
     "response": {
-      "id": 62,
+      "id": 957,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -2161,7 +2320,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 63,
+      "id": 958,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -2180,7 +2339,7 @@
   },
   {
     "response": {
-      "id": 63,
+      "id": 958,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -2195,7 +2354,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 64,
+      "id": 959,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -2213,12 +2372,12 @@
   },
   {
     "response": {
-      "id": 64,
+      "id": 959,
       "jsonrpc": "2.0",
       "result": {
         "content": [
           {
-            "text": "{\n  \"active_sketch\": null,\n  \"dirty\": true,\n  \"hidden_origin\": [],\n  \"marker\": 16,\n  \"metadata\": {},\n  \"name\": \"Untitled\",\n  \"params\": [],\n  \"path\": null,\n  \"redo\": 0,\n  \"revision\": 42,\n  \"selection\": [],\n  \"sketches\": [\n    {\n      \"curves\": 6,\n      \"dof\": 2,\n      \"id\": 5,\n      \"name\": \"Blank\",\n      \"profiles\": 1,\n      \"status\": \"solved\",\n      \"visible\": false,\n      \"wires_ok\": true\n    },\n    {\n      \"curves\": 1,\n      \"dof\": 3,\n      \"id\": 7,\n      \"name\": \"Required\",\n      \"profiles\": 1,\n      \"status\": \"solved\",\n      \"visible\": false,\n      \"wires_ok\": true\n    },\n    {\n      \"curves\": 1,\n      \"dof\": 3,\n      \"id\": 9,\n      \"name\": \"Optional\",\n      \"profiles\": 1,\n      \"status\": \"solved\",\n      \"visible\": false,\n      \"wires_ok\": true\n    },\n    {\n      \"curves\": 1,\n      \"dof\": 4,\n      \"id\": 11,\n      \"name\": \"Fold line\",\n      \"profiles\": 0,\n      \"status\": \"solved\",\n      \"visible\": true,\n      \"wires_ok\": true\n    },\n    {\n      \"curves\": 6,\n      \"dof\": 2,\n      \"id\": 15,\n      \"name\": \"Blank (2)\",\n      \"profiles\": 1,\n      \"status\": \"solved\",\n      \"visible\": false,\n      \"wires_ok\": true\n    },\n    {\n      \"curves\": 1,\n      \"dof\": 3,\n      \"id\": 17,\n      \"name\": \"Required (2)\",\n      \"profiles\": 1,\n      \"status\": \"solved\",\n      \"visible\": false,\n      \"wires_ok\": true\n    },\n    {\n      \"curves\": 1,\n      \"dof\": 3,\n      \"id\": 19,\n      \"name\": \"Optional (2)\",\n      \"profiles\": 1,\n      \"status\": \"solved\",\n      \"visible\": false,\n      \"wires_ok\": true\n    },\n    {\n      \"curves\": 1,\n      \"dof\": 4,\n      \"id\": 21,\n      \"name\": \"Fold line (2)\",\n      \"profiles\": 0,\n      \"status\": \"solved\",\n      \"visible\": true,\n      \"wires_ok\": true\n    }\n  ],\n  \"timeline\": [\n    {\n      \"id\": 5,\n      \"name\": \"Blank\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 6,\n      \"name\": \"BaseFlange1\",\n      \"type\": \"BaseFlangeFeature\"\n    },\n    {\n      \"id\": 7,\n      \"name\": \"Required\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 8,\n      \"name\": \"Extrude1\",\n      \"type\": \"ExtrudeFeature\"\n    },\n    {\n      \"id\": 9,\n      \"name\": \"Optional\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 10,\n      \"name\": \"Extrude2\",\n      \"type\": \"ExtrudeFeature\"\n    },\n    {\n      \"id\": 11,\n      \"name\": \"Fold line\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 12,\n      \"name\": \"Fold1\",\n      \"type\": \"FoldFeature\"\n    },\n    {\n      \"id\": 15,\n      \"name\": \"Blank (2)\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 16,\n      \"name\": \"BaseFlange2\",\n      \"type\": \"BaseFlangeFeature\"\n    },\n    {\n      \"id\": 17,\n      \"name\": \"Required (2)\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 18,\n      \"name\": \"Extrude3\",\n      \"type\": \"ExtrudeFeature\"\n    },\n    {\n      \"id\": 19,\n      \"name\": \"Optional (2)\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 20,\n      \"name\": \"CBPF Optional Cut 19\",\n      \"suppressed\": true,\n      \"type\": \"ExtrudeFeature\"\n    },\n    {\n      \"id\": 21,\n      \"name\": \"Fold line (2)\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 22,\n      \"name\": \"Fold2\",\n      \"type\": \"FoldFeature\"\n    }\n  ],\n  \"timeline_folders\": [],\n  \"undo\": 31,\n  \"units\": \"mm\"\n}",
+            "text": "{\n  \"active_sketch\": null,\n  \"dirty\": true,\n  \"hidden_origin\": [],\n  \"marker\": 16,\n  \"metadata\": {},\n  \"name\": \"Untitled\",\n  \"params\": [],\n  \"path\": null,\n  \"redo\": 0,\n  \"revision\": 43,\n  \"selection\": [],\n  \"sketches\": [\n    {\n      \"curves\": 6,\n      \"dof\": 2,\n      \"id\": 5,\n      \"name\": \"Blank\",\n      \"profiles\": 1,\n      \"status\": \"solved\",\n      \"visible\": false,\n      \"wires_ok\": true\n    },\n    {\n      \"curves\": 1,\n      \"dof\": 3,\n      \"id\": 7,\n      \"name\": \"Required\",\n      \"profiles\": 1,\n      \"status\": \"solved\",\n      \"visible\": false,\n      \"wires_ok\": true\n    },\n    {\n      \"curves\": 1,\n      \"dof\": 3,\n      \"id\": 9,\n      \"name\": \"Optional\",\n      \"profiles\": 1,\n      \"status\": \"solved\",\n      \"visible\": false,\n      \"wires_ok\": true\n    },\n    {\n      \"curves\": 1,\n      \"dof\": 4,\n      \"id\": 11,\n      \"name\": \"Fold line\",\n      \"profiles\": 0,\n      \"status\": \"solved\",\n      \"visible\": true,\n      \"wires_ok\": true\n    },\n    {\n      \"curves\": 6,\n      \"dof\": 2,\n      \"id\": 15,\n      \"name\": \"Blank (2)\",\n      \"profiles\": 1,\n      \"status\": \"solved\",\n      \"visible\": false,\n      \"wires_ok\": true\n    },\n    {\n      \"curves\": 1,\n      \"dof\": 3,\n      \"id\": 17,\n      \"name\": \"Required (2)\",\n      \"profiles\": 1,\n      \"status\": \"solved\",\n      \"visible\": false,\n      \"wires_ok\": true\n    },\n    {\n      \"curves\": 1,\n      \"dof\": 3,\n      \"id\": 19,\n      \"name\": \"Optional (2)\",\n      \"profiles\": 1,\n      \"status\": \"solved\",\n      \"visible\": false,\n      \"wires_ok\": true\n    },\n    {\n      \"curves\": 1,\n      \"dof\": 4,\n      \"id\": 21,\n      \"name\": \"Fold line (2)\",\n      \"profiles\": 0,\n      \"status\": \"solved\",\n      \"visible\": true,\n      \"wires_ok\": true\n    }\n  ],\n  \"timeline\": [\n    {\n      \"id\": 5,\n      \"name\": \"Blank\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 6,\n      \"name\": \"BaseFlange1\",\n      \"type\": \"BaseFlangeFeature\"\n    },\n    {\n      \"id\": 7,\n      \"name\": \"Required\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 8,\n      \"name\": \"Extrude1\",\n      \"type\": \"ExtrudeFeature\"\n    },\n    {\n      \"id\": 9,\n      \"name\": \"Optional\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 10,\n      \"name\": \"Extrude2\",\n      \"type\": \"ExtrudeFeature\"\n    },\n    {\n      \"id\": 11,\n      \"name\": \"Fold line\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 12,\n      \"name\": \"Fold1\",\n      \"type\": \"FoldFeature\"\n    },\n    {\n      \"id\": 15,\n      \"name\": \"Blank (2)\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 16,\n      \"name\": \"BaseFlange2\",\n      \"type\": \"BaseFlangeFeature\"\n    },\n    {\n      \"id\": 17,\n      \"name\": \"Required (2)\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 18,\n      \"name\": \"Extrude3\",\n      \"type\": \"ExtrudeFeature\"\n    },\n    {\n      \"id\": 19,\n      \"name\": \"Optional (2)\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 20,\n      \"name\": \"CBPF Optional Cut 19\",\n      \"suppressed\": true,\n      \"type\": \"ExtrudeFeature\"\n    },\n    {\n      \"id\": 21,\n      \"name\": \"Fold line (2)\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 22,\n      \"name\": \"Fold2\",\n      \"type\": \"FoldFeature\"\n    }\n  ],\n  \"timeline_folders\": [],\n  \"undo\": 31,\n  \"units\": \"mm\"\n}",
             "type": "text"
           }
         ]
@@ -2228,7 +2387,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 65,
+      "id": 960,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -2244,7 +2403,7 @@
   },
   {
     "response": {
-      "id": 65,
+      "id": 960,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -2259,7 +2418,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 66,
+      "id": 961,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -2287,7 +2446,7 @@
   },
   {
     "response": {
-      "id": 66,
+      "id": 961,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -2302,7 +2461,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 67,
+      "id": 962,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -2315,7 +2474,7 @@
   },
   {
     "response": {
-      "id": 67,
+      "id": 962,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -2330,7 +2489,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 68,
+      "id": 963,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -2345,7 +2504,7 @@
   },
   {
     "response": {
-      "id": 68,
+      "id": 963,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -2360,7 +2519,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 69,
+      "id": 964,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -2378,12 +2537,12 @@
   },
   {
     "response": {
-      "id": 69,
+      "id": 964,
       "jsonrpc": "2.0",
       "result": {
         "content": [
           {
-            "text": "{\n  \"bodies\": [\n    \"Sheet\",\n    \"Body1\",\n    \"Body2\"\n  ],\n  \"changed_bodies\": [],\n  \"created_bodies\": [\n    \"Body2\"\n  ],\n  \"feature\": 26,\n  \"ms\": 1.101275,\n  \"name\": \"BaseFlange3\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
+            "text": "{\n  \"bodies\": [\n    \"Sheet\",\n    \"Body1\",\n    \"Body2\"\n  ],\n  \"changed_bodies\": [],\n  \"created_bodies\": [\n    \"Body2\"\n  ],\n  \"feature\": 26,\n  \"ms\": 1.653967,\n  \"name\": \"BaseFlange3\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
             "type": "text"
           }
         ]
@@ -2393,7 +2552,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 70,
+      "id": 965,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -2412,7 +2571,7 @@
   },
   {
     "response": {
-      "id": 70,
+      "id": 965,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -2427,7 +2586,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 71,
+      "id": 966,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -2445,12 +2604,12 @@
   },
   {
     "response": {
-      "id": 71,
+      "id": 966,
       "jsonrpc": "2.0",
       "result": {
         "content": [
           {
-            "text": "{\n  \"active_sketch\": null,\n  \"dirty\": true,\n  \"hidden_origin\": [],\n  \"marker\": 18,\n  \"metadata\": {},\n  \"name\": \"Untitled\",\n  \"params\": [],\n  \"path\": null,\n  \"redo\": 0,\n  \"revision\": 46,\n  \"selection\": [],\n  \"sketches\": [\n    {\n      \"curves\": 6,\n      \"dof\": 2,\n      \"id\": 5,\n      \"name\": \"Blank\",\n      \"profiles\": 1,\n      \"status\": \"solved\",\n      \"visible\": false,\n      \"wires_ok\": true\n    },\n    {\n      \"curves\": 1,\n      \"dof\": 3,\n      \"id\": 7,\n      \"name\": \"Required\",\n      \"profiles\": 1,\n      \"status\": \"solved\",\n      \"visible\": false,\n      \"wires_ok\": true\n    },\n    {\n      \"curves\": 1,\n      \"dof\": 3,\n      \"id\": 9,\n      \"name\": \"Optional\",\n      \"profiles\": 1,\n      \"status\": \"solved\",\n      \"visible\": false,\n      \"wires_ok\": true\n    },\n    {\n      \"curves\": 1,\n      \"dof\": 4,\n      \"id\": 11,\n      \"name\": \"Fold line\",\n      \"profiles\": 0,\n      \"status\": \"solved\",\n      \"visible\": true,\n      \"wires_ok\": true\n    },\n    {\n      \"curves\": 6,\n      \"dof\": 2,\n      \"id\": 15,\n      \"name\": \"Blank (2)\",\n      \"profiles\": 1,\n      \"status\": \"solved\",\n      \"visible\": false,\n      \"wires_ok\": true\n    },\n    {\n      \"curves\": 1,\n      \"dof\": 3,\n      \"id\": 17,\n      \"name\": \"Required (2)\",\n      \"profiles\": 1,\n      \"status\": \"solved\",\n      \"visible\": false,\n      \"wires_ok\": true\n    },\n    {\n      \"curves\": 1,\n      \"dof\": 3,\n      \"id\": 19,\n      \"name\": \"Optional (2)\",\n      \"profiles\": 1,\n      \"status\": \"solved\",\n      \"visible\": false,\n      \"wires_ok\": true\n    },\n    {\n      \"curves\": 1,\n      \"dof\": 4,\n      \"id\": 21,\n      \"name\": \"Fold line (2)\",\n      \"profiles\": 0,\n      \"status\": \"solved\",\n      \"visible\": true,\n      \"wires_ok\": true\n    },\n    {\n      \"curves\": 6,\n      \"dof\": 2,\n      \"id\": 25,\n      \"name\": \"Blank (3)\",\n      \"profiles\": 1,\n      \"status\": \"solved\",\n      \"visible\": false,\n      \"wires_ok\": true\n    }\n  ],\n  \"timeline\": [\n    {\n      \"id\": 5,\n      \"name\": \"Blank\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 6,\n      \"name\": \"BaseFlange1\",\n      \"type\": \"BaseFlangeFeature\"\n    },\n    {\n      \"id\": 7,\n      \"name\": \"Required\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 8,\n      \"name\": \"Extrude1\",\n      \"type\": \"ExtrudeFeature\"\n    },\n    {\n      \"id\": 9,\n      \"name\": \"Optional\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 10,\n      \"name\": \"Extrude2\",\n      \"type\": \"ExtrudeFeature\"\n    },\n    {\n      \"id\": 11,\n      \"name\": \"Fold line\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 12,\n      \"name\": \"Fold1\",\n      \"type\": \"FoldFeature\"\n    },\n    {\n      \"id\": 15,\n      \"name\": \"Blank (2)\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 16,\n      \"name\": \"BaseFlange2\",\n      \"type\": \"BaseFlangeFeature\"\n    },\n    {\n      \"id\": 17,\n      \"name\": \"Required (2)\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 18,\n      \"name\": \"Extrude3\",\n      \"type\": \"ExtrudeFeature\"\n    },\n    {\n      \"id\": 19,\n      \"name\": \"Optional (2)\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 20,\n      \"name\": \"CBPF Optional Cut 19\",\n      \"suppressed\": true,\n      \"type\": \"ExtrudeFeature\"\n    },\n    {\n      \"id\": 21,\n      \"name\": \"Fold line (2)\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 22,\n      \"name\": \"Fold2\",\n      \"type\": \"FoldFeature\"\n    },\n    {\n      \"id\": 25,\n      \"name\": \"Blank (3)\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 26,\n      \"name\": \"BaseFlange3\",\n      \"type\": \"BaseFlangeFeature\"\n    }\n  ],\n  \"timeline_folders\": [],\n  \"undo\": 34,\n  \"units\": \"mm\"\n}",
+            "text": "{\n  \"active_sketch\": null,\n  \"dirty\": true,\n  \"hidden_origin\": [],\n  \"marker\": 18,\n  \"metadata\": {},\n  \"name\": \"Untitled\",\n  \"params\": [],\n  \"path\": null,\n  \"redo\": 0,\n  \"revision\": 47,\n  \"selection\": [],\n  \"sketches\": [\n    {\n      \"curves\": 6,\n      \"dof\": 2,\n      \"id\": 5,\n      \"name\": \"Blank\",\n      \"profiles\": 1,\n      \"status\": \"solved\",\n      \"visible\": false,\n      \"wires_ok\": true\n    },\n    {\n      \"curves\": 1,\n      \"dof\": 3,\n      \"id\": 7,\n      \"name\": \"Required\",\n      \"profiles\": 1,\n      \"status\": \"solved\",\n      \"visible\": false,\n      \"wires_ok\": true\n    },\n    {\n      \"curves\": 1,\n      \"dof\": 3,\n      \"id\": 9,\n      \"name\": \"Optional\",\n      \"profiles\": 1,\n      \"status\": \"solved\",\n      \"visible\": false,\n      \"wires_ok\": true\n    },\n    {\n      \"curves\": 1,\n      \"dof\": 4,\n      \"id\": 11,\n      \"name\": \"Fold line\",\n      \"profiles\": 0,\n      \"status\": \"solved\",\n      \"visible\": true,\n      \"wires_ok\": true\n    },\n    {\n      \"curves\": 6,\n      \"dof\": 2,\n      \"id\": 15,\n      \"name\": \"Blank (2)\",\n      \"profiles\": 1,\n      \"status\": \"solved\",\n      \"visible\": false,\n      \"wires_ok\": true\n    },\n    {\n      \"curves\": 1,\n      \"dof\": 3,\n      \"id\": 17,\n      \"name\": \"Required (2)\",\n      \"profiles\": 1,\n      \"status\": \"solved\",\n      \"visible\": false,\n      \"wires_ok\": true\n    },\n    {\n      \"curves\": 1,\n      \"dof\": 3,\n      \"id\": 19,\n      \"name\": \"Optional (2)\",\n      \"profiles\": 1,\n      \"status\": \"solved\",\n      \"visible\": false,\n      \"wires_ok\": true\n    },\n    {\n      \"curves\": 1,\n      \"dof\": 4,\n      \"id\": 21,\n      \"name\": \"Fold line (2)\",\n      \"profiles\": 0,\n      \"status\": \"solved\",\n      \"visible\": true,\n      \"wires_ok\": true\n    },\n    {\n      \"curves\": 6,\n      \"dof\": 2,\n      \"id\": 25,\n      \"name\": \"Blank (3)\",\n      \"profiles\": 1,\n      \"status\": \"solved\",\n      \"visible\": false,\n      \"wires_ok\": true\n    }\n  ],\n  \"timeline\": [\n    {\n      \"id\": 5,\n      \"name\": \"Blank\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 6,\n      \"name\": \"BaseFlange1\",\n      \"type\": \"BaseFlangeFeature\"\n    },\n    {\n      \"id\": 7,\n      \"name\": \"Required\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 8,\n      \"name\": \"Extrude1\",\n      \"type\": \"ExtrudeFeature\"\n    },\n    {\n      \"id\": 9,\n      \"name\": \"Optional\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 10,\n      \"name\": \"Extrude2\",\n      \"type\": \"ExtrudeFeature\"\n    },\n    {\n      \"id\": 11,\n      \"name\": \"Fold line\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 12,\n      \"name\": \"Fold1\",\n      \"type\": \"FoldFeature\"\n    },\n    {\n      \"id\": 15,\n      \"name\": \"Blank (2)\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 16,\n      \"name\": \"BaseFlange2\",\n      \"type\": \"BaseFlangeFeature\"\n    },\n    {\n      \"id\": 17,\n      \"name\": \"Required (2)\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 18,\n      \"name\": \"Extrude3\",\n      \"type\": \"ExtrudeFeature\"\n    },\n    {\n      \"id\": 19,\n      \"name\": \"Optional (2)\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 20,\n      \"name\": \"CBPF Optional Cut 19\",\n      \"suppressed\": true,\n      \"type\": \"ExtrudeFeature\"\n    },\n    {\n      \"id\": 21,\n      \"name\": \"Fold line (2)\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 22,\n      \"name\": \"Fold2\",\n      \"type\": \"FoldFeature\"\n    },\n    {\n      \"id\": 25,\n      \"name\": \"Blank (3)\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 26,\n      \"name\": \"BaseFlange3\",\n      \"type\": \"BaseFlangeFeature\"\n    }\n  ],\n  \"timeline_folders\": [],\n  \"undo\": 34,\n  \"units\": \"mm\"\n}",
             "type": "text"
           }
         ]
@@ -2460,7 +2619,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 72,
+      "id": 967,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -2493,7 +2652,7 @@
   },
   {
     "response": {
-      "id": 72,
+      "id": 967,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -2508,7 +2667,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 73,
+      "id": 968,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -2533,7 +2692,7 @@
   },
   {
     "response": {
-      "id": 73,
+      "id": 968,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -2548,7 +2707,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 74,
+      "id": 969,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -2561,7 +2720,7 @@
   },
   {
     "response": {
-      "id": 74,
+      "id": 969,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -2576,7 +2735,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 75,
+      "id": 970,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -2597,12 +2756,12 @@
   },
   {
     "response": {
-      "id": 75,
+      "id": 970,
       "jsonrpc": "2.0",
       "result": {
         "content": [
           {
-            "text": "{\n  \"bodies\": [\n    \"Sheet\",\n    \"Body1\",\n    \"Body2\"\n  ],\n  \"changed_bodies\": [\n    \"Body2\"\n  ],\n  \"created_bodies\": [],\n  \"feature\": 28,\n  \"ms\": 6.883279,\n  \"name\": \"Extrude4\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
+            "text": "{\n  \"bodies\": [\n    \"Sheet\",\n    \"Body1\",\n    \"Body2\"\n  ],\n  \"changed_bodies\": [\n    \"Body2\"\n  ],\n  \"created_bodies\": [],\n  \"feature\": 28,\n  \"ms\": 9.278468,\n  \"name\": \"Extrude4\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
             "type": "text"
           }
         ]
@@ -2612,7 +2771,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 76,
+      "id": 971,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -2636,12 +2795,12 @@
   },
   {
     "response": {
-      "id": 76,
+      "id": 971,
       "jsonrpc": "2.0",
       "result": {
         "content": [
           {
-            "text": "{\n  \"active_sketch\": null,\n  \"dirty\": true,\n  \"hidden_origin\": [],\n  \"marker\": 20,\n  \"metadata\": {},\n  \"name\": \"Untitled\",\n  \"params\": [],\n  \"path\": null,\n  \"redo\": 0,\n  \"revision\": 50,\n  \"selection\": [],\n  \"sketches\": [\n    {\n      \"curves\": 6,\n      \"dof\": 2,\n      \"id\": 5,\n      \"name\": \"Blank\",\n      \"profiles\": 1,\n      \"status\": \"solved\",\n      \"visible\": false,\n      \"wires_ok\": true\n    },\n    {\n      \"curves\": 1,\n      \"dof\": 3,\n      \"id\": 7,\n      \"name\": \"Required\",\n      \"profiles\": 1,\n      \"status\": \"solved\",\n      \"visible\": false,\n      \"wires_ok\": true\n    },\n    {\n      \"curves\": 1,\n      \"dof\": 3,\n      \"id\": 9,\n      \"name\": \"Optional\",\n      \"profiles\": 1,\n      \"status\": \"solved\",\n      \"visible\": false,\n      \"wires_ok\": true\n    },\n    {\n      \"curves\": 1,\n      \"dof\": 4,\n      \"id\": 11,\n      \"name\": \"Fold line\",\n      \"profiles\": 0,\n      \"status\": \"solved\",\n      \"visible\": true,\n      \"wires_ok\": true\n    },\n    {\n      \"curves\": 6,\n      \"dof\": 2,\n      \"id\": 15,\n      \"name\": \"Blank (2)\",\n      \"profiles\": 1,\n      \"status\": \"solved\",\n      \"visible\": false,\n      \"wires_ok\": true\n    },\n    {\n      \"curves\": 1,\n      \"dof\": 3,\n      \"id\": 17,\n      \"name\": \"Required (2)\",\n      \"profiles\": 1,\n      \"status\": \"solved\",\n      \"visible\": false,\n      \"wires_ok\": true\n    },\n    {\n      \"curves\": 1,\n      \"dof\": 3,\n      \"id\": 19,\n      \"name\": \"Optional (2)\",\n      \"profiles\": 1,\n      \"status\": \"solved\",\n      \"visible\": false,\n      \"wires_ok\": true\n    },\n    {\n      \"curves\": 1,\n      \"dof\": 4,\n      \"id\": 21,\n      \"name\": \"Fold line (2)\",\n      \"profiles\": 0,\n      \"status\": \"solved\",\n      \"visible\": true,\n      \"wires_ok\": true\n    },\n    {\n      \"curves\": 6,\n      \"dof\": 2,\n      \"id\": 25,\n      \"name\": \"Blank (3)\",\n      \"profiles\": 1,\n      \"status\": \"solved\",\n      \"visible\": false,\n      \"wires_ok\": true\n    },\n    {\n      \"curves\": 1,\n      \"dof\": 3,\n      \"id\": 27,\n      \"name\": \"Required (3)\",\n      \"profiles\": 1,\n      \"status\": \"solved\",\n      \"visible\": false,\n      \"wires_ok\": true\n    }\n  ],\n  \"timeline\": [\n    {\n      \"id\": 5,\n      \"name\": \"Blank\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 6,\n      \"name\": \"BaseFlange1\",\n      \"type\": \"BaseFlangeFeature\"\n    },\n    {\n      \"id\": 7,\n      \"name\": \"Required\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 8,\n      \"name\": \"Extrude1\",\n      \"type\": \"ExtrudeFeature\"\n    },\n    {\n      \"id\": 9,\n      \"name\": \"Optional\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 10,\n      \"name\": \"Extrude2\",\n      \"type\": \"ExtrudeFeature\"\n    },\n    {\n      \"id\": 11,\n      \"name\": \"Fold line\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 12,\n      \"name\": \"Fold1\",\n      \"type\": \"FoldFeature\"\n    },\n    {\n      \"id\": 15,\n      \"name\": \"Blank (2)\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 16,\n      \"name\": \"BaseFlange2\",\n      \"type\": \"BaseFlangeFeature\"\n    },\n    {\n      \"id\": 17,\n      \"name\": \"Required (2)\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 18,\n      \"name\": \"Extrude3\",\n      \"type\": \"ExtrudeFeature\"\n    },\n    {\n      \"id\": 19,\n      \"name\": \"Optional (2)\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 20,\n      \"name\": \"CBPF Optional Cut 19\",\n      \"suppressed\": true,\n      \"type\": \"ExtrudeFeature\"\n    },\n    {\n      \"id\": 21,\n      \"name\": \"Fold line (2)\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 22,\n      \"name\": \"Fold2\",\n      \"type\": \"FoldFeature\"\n    },\n    {\n      \"id\": 25,\n      \"name\": \"Blank (3)\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 26,\n      \"name\": \"BaseFlange3\",\n      \"type\": \"BaseFlangeFeature\"\n    },\n    {\n      \"id\": 27,\n      \"name\": \"Required (3)\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 28,\n      \"name\": \"Extrude4\",\n      \"type\": \"ExtrudeFeature\"\n    }\n  ],\n  \"timeline_folders\": [],\n  \"undo\": 37,\n  \"units\": \"mm\"\n}",
+            "text": "{\n  \"active_sketch\": null,\n  \"dirty\": true,\n  \"hidden_origin\": [],\n  \"marker\": 20,\n  \"metadata\": {},\n  \"name\": \"Untitled\",\n  \"params\": [],\n  \"path\": null,\n  \"redo\": 0,\n  \"revision\": 51,\n  \"selection\": [],\n  \"sketches\": [\n    {\n      \"curves\": 6,\n      \"dof\": 2,\n      \"id\": 5,\n      \"name\": \"Blank\",\n      \"profiles\": 1,\n      \"status\": \"solved\",\n      \"visible\": false,\n      \"wires_ok\": true\n    },\n    {\n      \"curves\": 1,\n      \"dof\": 3,\n      \"id\": 7,\n      \"name\": \"Required\",\n      \"profiles\": 1,\n      \"status\": \"solved\",\n      \"visible\": false,\n      \"wires_ok\": true\n    },\n    {\n      \"curves\": 1,\n      \"dof\": 3,\n      \"id\": 9,\n      \"name\": \"Optional\",\n      \"profiles\": 1,\n      \"status\": \"solved\",\n      \"visible\": false,\n      \"wires_ok\": true\n    },\n    {\n      \"curves\": 1,\n      \"dof\": 4,\n      \"id\": 11,\n      \"name\": \"Fold line\",\n      \"profiles\": 0,\n      \"status\": \"solved\",\n      \"visible\": true,\n      \"wires_ok\": true\n    },\n    {\n      \"curves\": 6,\n      \"dof\": 2,\n      \"id\": 15,\n      \"name\": \"Blank (2)\",\n      \"profiles\": 1,\n      \"status\": \"solved\",\n      \"visible\": false,\n      \"wires_ok\": true\n    },\n    {\n      \"curves\": 1,\n      \"dof\": 3,\n      \"id\": 17,\n      \"name\": \"Required (2)\",\n      \"profiles\": 1,\n      \"status\": \"solved\",\n      \"visible\": false,\n      \"wires_ok\": true\n    },\n    {\n      \"curves\": 1,\n      \"dof\": 3,\n      \"id\": 19,\n      \"name\": \"Optional (2)\",\n      \"profiles\": 1,\n      \"status\": \"solved\",\n      \"visible\": false,\n      \"wires_ok\": true\n    },\n    {\n      \"curves\": 1,\n      \"dof\": 4,\n      \"id\": 21,\n      \"name\": \"Fold line (2)\",\n      \"profiles\": 0,\n      \"status\": \"solved\",\n      \"visible\": true,\n      \"wires_ok\": true\n    },\n    {\n      \"curves\": 6,\n      \"dof\": 2,\n      \"id\": 25,\n      \"name\": \"Blank (3)\",\n      \"profiles\": 1,\n      \"status\": \"solved\",\n      \"visible\": false,\n      \"wires_ok\": true\n    },\n    {\n      \"curves\": 1,\n      \"dof\": 3,\n      \"id\": 27,\n      \"name\": \"Required (3)\",\n      \"profiles\": 1,\n      \"status\": \"solved\",\n      \"visible\": false,\n      \"wires_ok\": true\n    }\n  ],\n  \"timeline\": [\n    {\n      \"id\": 5,\n      \"name\": \"Blank\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 6,\n      \"name\": \"BaseFlange1\",\n      \"type\": \"BaseFlangeFeature\"\n    },\n    {\n      \"id\": 7,\n      \"name\": \"Required\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 8,\n      \"name\": \"Extrude1\",\n      \"type\": \"ExtrudeFeature\"\n    },\n    {\n      \"id\": 9,\n      \"name\": \"Optional\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 10,\n      \"name\": \"Extrude2\",\n      \"type\": \"ExtrudeFeature\"\n    },\n    {\n      \"id\": 11,\n      \"name\": \"Fold line\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 12,\n      \"name\": \"Fold1\",\n      \"type\": \"FoldFeature\"\n    },\n    {\n      \"id\": 15,\n      \"name\": \"Blank (2)\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 16,\n      \"name\": \"BaseFlange2\",\n      \"type\": \"BaseFlangeFeature\"\n    },\n    {\n      \"id\": 17,\n      \"name\": \"Required (2)\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 18,\n      \"name\": \"Extrude3\",\n      \"type\": \"ExtrudeFeature\"\n    },\n    {\n      \"id\": 19,\n      \"name\": \"Optional (2)\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 20,\n      \"name\": \"CBPF Optional Cut 19\",\n      \"suppressed\": true,\n      \"type\": \"ExtrudeFeature\"\n    },\n    {\n      \"id\": 21,\n      \"name\": \"Fold line (2)\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 22,\n      \"name\": \"Fold2\",\n      \"type\": \"FoldFeature\"\n    },\n    {\n      \"id\": 25,\n      \"name\": \"Blank (3)\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 26,\n      \"name\": \"BaseFlange3\",\n      \"type\": \"BaseFlangeFeature\"\n    },\n    {\n      \"id\": 27,\n      \"name\": \"Required (3)\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 28,\n      \"name\": \"Extrude4\",\n      \"type\": \"ExtrudeFeature\"\n    }\n  ],\n  \"timeline_folders\": [],\n  \"undo\": 37,\n  \"units\": \"mm\"\n}",
             "type": "text"
           }
         ]
@@ -2651,7 +2810,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 77,
+      "id": 972,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -2684,7 +2843,7 @@
   },
   {
     "response": {
-      "id": 77,
+      "id": 972,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -2699,7 +2858,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 78,
+      "id": 973,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -2724,7 +2883,7 @@
   },
   {
     "response": {
-      "id": 78,
+      "id": 973,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -2739,7 +2898,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 79,
+      "id": 974,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -2752,7 +2911,7 @@
   },
   {
     "response": {
-      "id": 79,
+      "id": 974,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -2767,7 +2926,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 80,
+      "id": 975,
       "method": "tools/call",
       "params": {
         "name": "measure",
@@ -2779,7 +2938,7 @@
   },
   {
     "response": {
-      "id": 80,
+      "id": 975,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -2794,7 +2953,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 81,
+      "id": 976,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -2825,7 +2984,7 @@
   },
   {
     "response": {
-      "id": 81,
+      "id": 976,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -2840,7 +2999,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 82,
+      "id": 977,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -2861,7 +3020,7 @@
   },
   {
     "response": {
-      "id": 82,
+      "id": 977,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -2876,7 +3035,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 83,
+      "id": 978,
       "method": "tools/call",
       "params": {
         "name": "measure",
@@ -2888,7 +3047,7 @@
   },
   {
     "response": {
-      "id": 83,
+      "id": 978,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -2903,7 +3062,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 84,
+      "id": 979,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -2918,7 +3077,7 @@
   },
   {
     "response": {
-      "id": 84,
+      "id": 979,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -2933,7 +3092,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 85,
+      "id": 980,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -2951,12 +3110,12 @@
   },
   {
     "response": {
-      "id": 85,
+      "id": 980,
       "jsonrpc": "2.0",
       "result": {
         "content": [
           {
-            "text": "{\n  \"active_sketch\": null,\n  \"dirty\": true,\n  \"hidden_origin\": [],\n  \"marker\": 22,\n  \"metadata\": {},\n  \"name\": \"Untitled\",\n  \"params\": [],\n  \"path\": null,\n  \"redo\": 0,\n  \"revision\": 54,\n  \"selection\": [],\n  \"sketches\": [\n    {\n      \"curves\": 6,\n      \"dof\": 2,\n      \"id\": 5,\n      \"name\": \"Blank\",\n      \"profiles\": 1,\n      \"status\": \"solved\",\n      \"visible\": false,\n      \"wires_ok\": true\n    },\n    {\n      \"curves\": 1,\n      \"dof\": 3,\n      \"id\": 7,\n      \"name\": \"Required\",\n      \"profiles\": 1,\n      \"status\": \"solved\",\n      \"visible\": false,\n      \"wires_ok\": true\n    },\n    {\n      \"curves\": 1,\n      \"dof\": 3,\n      \"id\": 9,\n      \"name\": \"Optional\",\n      \"profiles\": 1,\n      \"status\": \"solved\",\n      \"visible\": false,\n      \"wires_ok\": true\n    },\n    {\n      \"curves\": 1,\n      \"dof\": 4,\n      \"id\": 11,\n      \"name\": \"Fold line\",\n      \"profiles\": 0,\n      \"status\": \"solved\",\n      \"visible\": true,\n      \"wires_ok\": true\n    },\n    {\n      \"curves\": 6,\n      \"dof\": 2,\n      \"id\": 15,\n      \"name\": \"Blank (2)\",\n      \"profiles\": 1,\n      \"status\": \"solved\",\n      \"visible\": false,\n      \"wires_ok\": true\n    },\n    {\n      \"curves\": 1,\n      \"dof\": 3,\n      \"id\": 17,\n      \"name\": \"Required (2)\",\n      \"profiles\": 1,\n      \"status\": \"solved\",\n      \"visible\": false,\n      \"wires_ok\": true\n    },\n    {\n      \"curves\": 1,\n      \"dof\": 3,\n      \"id\": 19,\n      \"name\": \"Optional (2)\",\n      \"profiles\": 1,\n      \"status\": \"solved\",\n      \"visible\": false,\n      \"wires_ok\": true\n    },\n    {\n      \"curves\": 1,\n      \"dof\": 4,\n      \"id\": 21,\n      \"name\": \"Fold line (2)\",\n      \"profiles\": 0,\n      \"status\": \"solved\",\n      \"visible\": true,\n      \"wires_ok\": true\n    },\n    {\n      \"curves\": 6,\n      \"dof\": 2,\n      \"id\": 25,\n      \"name\": \"Blank (3)\",\n      \"profiles\": 1,\n      \"status\": \"solved\",\n      \"visible\": false,\n      \"wires_ok\": true\n    },\n    {\n      \"curves\": 1,\n      \"dof\": 3,\n      \"id\": 27,\n      \"name\": \"Required (3)\",\n      \"profiles\": 1,\n      \"status\": \"solved\",\n      \"visible\": false,\n      \"wires_ok\": true\n    },\n    {\n      \"curves\": 1,\n      \"dof\": 3,\n      \"id\": 29,\n      \"name\": \"Optional (3)\",\n      \"profiles\": 1,\n      \"status\": \"solved\",\n      \"visible\": false,\n      \"wires_ok\": true\n    }\n  ],\n  \"timeline\": [\n    {\n      \"id\": 5,\n      \"name\": \"Blank\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 6,\n      \"name\": \"BaseFlange1\",\n      \"type\": \"BaseFlangeFeature\"\n    },\n    {\n      \"id\": 7,\n      \"name\": \"Required\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 8,\n      \"name\": \"Extrude1\",\n      \"type\": \"ExtrudeFeature\"\n    },\n    {\n      \"id\": 9,\n      \"name\": \"Optional\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 10,\n      \"name\": \"Extrude2\",\n      \"type\": \"ExtrudeFeature\"\n    },\n    {\n      \"id\": 11,\n      \"name\": \"Fold line\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 12,\n      \"name\": \"Fold1\",\n      \"type\": \"FoldFeature\"\n    },\n    {\n      \"id\": 15,\n      \"name\": \"Blank (2)\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 16,\n      \"name\": \"BaseFlange2\",\n      \"type\": \"BaseFlangeFeature\"\n    },\n    {\n      \"id\": 17,\n      \"name\": \"Required (2)\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 18,\n      \"name\": \"Extrude3\",\n      \"type\": \"ExtrudeFeature\"\n    },\n    {\n      \"id\": 19,\n      \"name\": \"Optional (2)\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 20,\n      \"name\": \"CBPF Optional Cut 19\",\n      \"suppressed\": true,\n      \"type\": \"ExtrudeFeature\"\n    },\n    {\n      \"id\": 21,\n      \"name\": \"Fold line (2)\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 22,\n      \"name\": \"Fold2\",\n      \"type\": \"FoldFeature\"\n    },\n    {\n      \"id\": 25,\n      \"name\": \"Blank (3)\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 26,\n      \"name\": \"BaseFlange3\",\n      \"type\": \"BaseFlangeFeature\"\n    },\n    {\n      \"id\": 27,\n      \"name\": \"Required (3)\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 28,\n      \"name\": \"Extrude4\",\n      \"type\": \"ExtrudeFeature\"\n    },\n    {\n      \"id\": 29,\n      \"name\": \"Optional (3)\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 30,\n      \"name\": \"CBPF Optional Cut 29\",\n      \"suppressed\": true,\n      \"type\": \"ExtrudeFeature\"\n    }\n  ],\n  \"timeline_folders\": [],\n  \"undo\": 40,\n  \"units\": \"mm\"\n}",
+            "text": "{\n  \"active_sketch\": null,\n  \"dirty\": true,\n  \"hidden_origin\": [],\n  \"marker\": 22,\n  \"metadata\": {},\n  \"name\": \"Untitled\",\n  \"params\": [],\n  \"path\": null,\n  \"redo\": 0,\n  \"revision\": 55,\n  \"selection\": [],\n  \"sketches\": [\n    {\n      \"curves\": 6,\n      \"dof\": 2,\n      \"id\": 5,\n      \"name\": \"Blank\",\n      \"profiles\": 1,\n      \"status\": \"solved\",\n      \"visible\": false,\n      \"wires_ok\": true\n    },\n    {\n      \"curves\": 1,\n      \"dof\": 3,\n      \"id\": 7,\n      \"name\": \"Required\",\n      \"profiles\": 1,\n      \"status\": \"solved\",\n      \"visible\": false,\n      \"wires_ok\": true\n    },\n    {\n      \"curves\": 1,\n      \"dof\": 3,\n      \"id\": 9,\n      \"name\": \"Optional\",\n      \"profiles\": 1,\n      \"status\": \"solved\",\n      \"visible\": false,\n      \"wires_ok\": true\n    },\n    {\n      \"curves\": 1,\n      \"dof\": 4,\n      \"id\": 11,\n      \"name\": \"Fold line\",\n      \"profiles\": 0,\n      \"status\": \"solved\",\n      \"visible\": true,\n      \"wires_ok\": true\n    },\n    {\n      \"curves\": 6,\n      \"dof\": 2,\n      \"id\": 15,\n      \"name\": \"Blank (2)\",\n      \"profiles\": 1,\n      \"status\": \"solved\",\n      \"visible\": false,\n      \"wires_ok\": true\n    },\n    {\n      \"curves\": 1,\n      \"dof\": 3,\n      \"id\": 17,\n      \"name\": \"Required (2)\",\n      \"profiles\": 1,\n      \"status\": \"solved\",\n      \"visible\": false,\n      \"wires_ok\": true\n    },\n    {\n      \"curves\": 1,\n      \"dof\": 3,\n      \"id\": 19,\n      \"name\": \"Optional (2)\",\n      \"profiles\": 1,\n      \"status\": \"solved\",\n      \"visible\": false,\n      \"wires_ok\": true\n    },\n    {\n      \"curves\": 1,\n      \"dof\": 4,\n      \"id\": 21,\n      \"name\": \"Fold line (2)\",\n      \"profiles\": 0,\n      \"status\": \"solved\",\n      \"visible\": true,\n      \"wires_ok\": true\n    },\n    {\n      \"curves\": 6,\n      \"dof\": 2,\n      \"id\": 25,\n      \"name\": \"Blank (3)\",\n      \"profiles\": 1,\n      \"status\": \"solved\",\n      \"visible\": false,\n      \"wires_ok\": true\n    },\n    {\n      \"curves\": 1,\n      \"dof\": 3,\n      \"id\": 27,\n      \"name\": \"Required (3)\",\n      \"profiles\": 1,\n      \"status\": \"solved\",\n      \"visible\": false,\n      \"wires_ok\": true\n    },\n    {\n      \"curves\": 1,\n      \"dof\": 3,\n      \"id\": 29,\n      \"name\": \"Optional (3)\",\n      \"profiles\": 1,\n      \"status\": \"solved\",\n      \"visible\": false,\n      \"wires_ok\": true\n    }\n  ],\n  \"timeline\": [\n    {\n      \"id\": 5,\n      \"name\": \"Blank\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 6,\n      \"name\": \"BaseFlange1\",\n      \"type\": \"BaseFlangeFeature\"\n    },\n    {\n      \"id\": 7,\n      \"name\": \"Required\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 8,\n      \"name\": \"Extrude1\",\n      \"type\": \"ExtrudeFeature\"\n    },\n    {\n      \"id\": 9,\n      \"name\": \"Optional\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 10,\n      \"name\": \"Extrude2\",\n      \"type\": \"ExtrudeFeature\"\n    },\n    {\n      \"id\": 11,\n      \"name\": \"Fold line\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 12,\n      \"name\": \"Fold1\",\n      \"type\": \"FoldFeature\"\n    },\n    {\n      \"id\": 15,\n      \"name\": \"Blank (2)\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 16,\n      \"name\": \"BaseFlange2\",\n      \"type\": \"BaseFlangeFeature\"\n    },\n    {\n      \"id\": 17,\n      \"name\": \"Required (2)\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 18,\n      \"name\": \"Extrude3\",\n      \"type\": \"ExtrudeFeature\"\n    },\n    {\n      \"id\": 19,\n      \"name\": \"Optional (2)\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 20,\n      \"name\": \"CBPF Optional Cut 19\",\n      \"suppressed\": true,\n      \"type\": \"ExtrudeFeature\"\n    },\n    {\n      \"id\": 21,\n      \"name\": \"Fold line (2)\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 22,\n      \"name\": \"Fold2\",\n      \"type\": \"FoldFeature\"\n    },\n    {\n      \"id\": 25,\n      \"name\": \"Blank (3)\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 26,\n      \"name\": \"BaseFlange3\",\n      \"type\": \"BaseFlangeFeature\"\n    },\n    {\n      \"id\": 27,\n      \"name\": \"Required (3)\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 28,\n      \"name\": \"Extrude4\",\n      \"type\": \"ExtrudeFeature\"\n    },\n    {\n      \"id\": 29,\n      \"name\": \"Optional (3)\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 30,\n      \"name\": \"CBPF Optional Cut 29\",\n      \"suppressed\": true,\n      \"type\": \"ExtrudeFeature\"\n    }\n  ],\n  \"timeline_folders\": [],\n  \"undo\": 40,\n  \"units\": \"mm\"\n}",
             "type": "text"
           }
         ]
@@ -2966,7 +3125,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 86,
+      "id": 981,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -2982,7 +3141,7 @@
   },
   {
     "response": {
-      "id": 86,
+      "id": 981,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -2997,7 +3156,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 87,
+      "id": 982,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -3029,7 +3188,7 @@
   },
   {
     "response": {
-      "id": 87,
+      "id": 982,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -3044,7 +3203,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 88,
+      "id": 983,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -3057,7 +3216,7 @@
   },
   {
     "response": {
-      "id": 88,
+      "id": 983,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -3072,7 +3231,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 89,
+      "id": 984,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -3087,7 +3246,7 @@
   },
   {
     "response": {
-      "id": 89,
+      "id": 984,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -3102,7 +3261,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 90,
+      "id": 985,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -3127,12 +3286,12 @@
   },
   {
     "response": {
-      "id": 90,
+      "id": 985,
       "jsonrpc": "2.0",
       "result": {
         "content": [
           {
-            "text": "{\n  \"bodies\": [\n    \"Sheet\",\n    \"Body1\",\n    \"Body2\"\n  ],\n  \"changed_bodies\": [\n    \"Body2\"\n  ],\n  \"created_bodies\": [],\n  \"feature\": 32,\n  \"ms\": 29.434973,\n  \"name\": \"Fold3\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
+            "text": "{\n  \"bodies\": [\n    \"Sheet\",\n    \"Body1\",\n    \"Body2\"\n  ],\n  \"changed_bodies\": [\n    \"Body2\"\n  ],\n  \"created_bodies\": [],\n  \"feature\": 32,\n  \"ms\": 25.637419,\n  \"name\": \"Fold3\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
             "type": "text"
           }
         ]
@@ -3142,7 +3301,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 91,
+      "id": 986,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -3161,7 +3320,7 @@
   },
   {
     "response": {
-      "id": 91,
+      "id": 986,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -3176,7 +3335,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 92,
+      "id": 987,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -3191,7 +3350,7 @@
   },
   {
     "response": {
-      "id": 92,
+      "id": 987,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -3206,7 +3365,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 93,
+      "id": 988,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -3223,7 +3382,7 @@
   },
   {
     "response": {
-      "id": 93,
+      "id": 988,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -3238,7 +3397,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 94,
+      "id": 989,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -3251,7 +3410,7 @@
   },
   {
     "response": {
-      "id": 94,
+      "id": 989,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -3266,7 +3425,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 95,
+      "id": 990,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -3285,7 +3444,7 @@
   },
   {
     "response": {
-      "id": 95,
+      "id": 990,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -3300,7 +3459,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 96,
+      "id": 991,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -3318,12 +3477,12 @@
   },
   {
     "response": {
-      "id": 96,
+      "id": 991,
       "jsonrpc": "2.0",
       "result": {
         "content": [
           {
-            "text": "{\n  \"active_sketch\": null,\n  \"dirty\": true,\n  \"hidden_origin\": [],\n  \"marker\": 24,\n  \"metadata\": {},\n  \"name\": \"Untitled\",\n  \"params\": [],\n  \"path\": null,\n  \"redo\": 0,\n  \"revision\": 61,\n  \"selection\": [],\n  \"sketches\": [\n    {\n      \"curves\": 6,\n      \"dof\": 2,\n      \"id\": 5,\n      \"name\": \"Blank\",\n      \"profiles\": 1,\n      \"status\": \"solved\",\n      \"visible\": false,\n      \"wires_ok\": true\n    },\n    {\n      \"curves\": 1,\n      \"dof\": 3,\n      \"id\": 7,\n      \"name\": \"Required\",\n      \"profiles\": 1,\n      \"status\": \"solved\",\n      \"visible\": false,\n      \"wires_ok\": true\n    },\n    {\n      \"curves\": 1,\n      \"dof\": 3,\n      \"id\": 9,\n      \"name\": \"Optional\",\n      \"profiles\": 1,\n      \"status\": \"solved\",\n      \"visible\": false,\n      \"wires_ok\": true\n    },\n    {\n      \"curves\": 1,\n      \"dof\": 4,\n      \"id\": 11,\n      \"name\": \"Fold line\",\n      \"profiles\": 0,\n      \"status\": \"solved\",\n      \"visible\": true,\n      \"wires_ok\": true\n    },\n    {\n      \"curves\": 6,\n      \"dof\": 2,\n      \"id\": 15,\n      \"name\": \"Blank (2)\",\n      \"profiles\": 1,\n      \"status\": \"solved\",\n      \"visible\": false,\n      \"wires_ok\": true\n    },\n    {\n      \"curves\": 1,\n      \"dof\": 3,\n      \"id\": 17,\n      \"name\": \"Required (2)\",\n      \"profiles\": 1,\n      \"status\": \"solved\",\n      \"visible\": false,\n      \"wires_ok\": true\n    },\n    {\n      \"curves\": 1,\n      \"dof\": 3,\n      \"id\": 19,\n      \"name\": \"Optional (2)\",\n      \"profiles\": 1,\n      \"status\": \"solved\",\n      \"visible\": false,\n      \"wires_ok\": true\n    },\n    {\n      \"curves\": 1,\n      \"dof\": 4,\n      \"id\": 21,\n      \"name\": \"Fold line (2)\",\n      \"profiles\": 0,\n      \"status\": \"solved\",\n      \"visible\": true,\n      \"wires_ok\": true\n    },\n    {\n      \"curves\": 6,\n      \"dof\": 2,\n      \"id\": 25,\n      \"name\": \"Blank (3)\",\n      \"profiles\": 1,\n      \"status\": \"solved\",\n      \"visible\": false,\n      \"wires_ok\": true\n    },\n    {\n      \"curves\": 1,\n      \"dof\": 3,\n      \"id\": 27,\n      \"name\": \"Required (3)\",\n      \"profiles\": 1,\n      \"status\": \"solved\",\n      \"visible\": false,\n      \"wires_ok\": true\n    },\n    {\n      \"curves\": 1,\n      \"dof\": 3,\n      \"id\": 29,\n      \"name\": \"Optional (3)\",\n      \"profiles\": 1,\n      \"status\": \"solved\",\n      \"visible\": false,\n      \"wires_ok\": true\n    },\n    {\n      \"curves\": 1,\n      \"dof\": 4,\n      \"id\": 31,\n      \"name\": \"Fold line (3)\",\n      \"profiles\": 0,\n      \"status\": \"solved\",\n      \"visible\": true,\n      \"wires_ok\": true\n    }\n  ],\n  \"timeline\": [\n    {\n      \"id\": 5,\n      \"name\": \"Blank\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 6,\n      \"name\": \"BaseFlange1\",\n      \"type\": \"BaseFlangeFeature\"\n    },\n    {\n      \"id\": 7,\n      \"name\": \"Required\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 8,\n      \"name\": \"Extrude1\",\n      \"type\": \"ExtrudeFeature\"\n    },\n    {\n      \"id\": 9,\n      \"name\": \"Optional\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 10,\n      \"name\": \"Extrude2\",\n      \"type\": \"ExtrudeFeature\"\n    },\n    {\n      \"id\": 11,\n      \"name\": \"Fold line\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 12,\n      \"name\": \"Fold1\",\n      \"type\": \"FoldFeature\"\n    },\n    {\n      \"id\": 15,\n      \"name\": \"Blank (2)\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 16,\n      \"name\": \"BaseFlange2\",\n      \"type\": \"BaseFlangeFeature\"\n    },\n    {\n      \"id\": 17,\n      \"name\": \"Required (2)\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 18,\n      \"name\": \"Extrude3\",\n      \"type\": \"ExtrudeFeature\"\n    },\n    {\n      \"id\": 19,\n      \"name\": \"Optional (2)\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 20,\n      \"name\": \"CBPF Optional Cut 19\",\n      \"suppressed\": true,\n      \"type\": \"ExtrudeFeature\"\n    },\n    {\n      \"id\": 21,\n      \"name\": \"Fold line (2)\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 22,\n      \"name\": \"Fold2\",\n      \"type\": \"FoldFeature\"\n    },\n    {\n      \"id\": 25,\n      \"name\": \"Blank (3)\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 26,\n      \"name\": \"BaseFlange3\",\n      \"type\": \"BaseFlangeFeature\"\n    },\n    {\n      \"id\": 27,\n      \"name\": \"Required (3)\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 28,\n      \"name\": \"Extrude4\",\n      \"type\": \"ExtrudeFeature\"\n    },\n    {\n      \"id\": 29,\n      \"name\": \"Optional (3)\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 30,\n      \"name\": \"CBPF Optional Cut 29\",\n      \"suppressed\": true,\n      \"type\": \"ExtrudeFeature\"\n    },\n    {\n      \"id\": 31,\n      \"name\": \"Fold line (3)\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 32,\n      \"name\": \"Fold3\",\n      \"type\": \"FoldFeature\"\n    }\n  ],\n  \"timeline_folders\": [],\n  \"undo\": 45,\n  \"units\": \"mm\"\n}",
+            "text": "{\n  \"active_sketch\": null,\n  \"dirty\": true,\n  \"hidden_origin\": [],\n  \"marker\": 24,\n  \"metadata\": {},\n  \"name\": \"Untitled\",\n  \"params\": [],\n  \"path\": null,\n  \"redo\": 0,\n  \"revision\": 62,\n  \"selection\": [],\n  \"sketches\": [\n    {\n      \"curves\": 6,\n      \"dof\": 2,\n      \"id\": 5,\n      \"name\": \"Blank\",\n      \"profiles\": 1,\n      \"status\": \"solved\",\n      \"visible\": false,\n      \"wires_ok\": true\n    },\n    {\n      \"curves\": 1,\n      \"dof\": 3,\n      \"id\": 7,\n      \"name\": \"Required\",\n      \"profiles\": 1,\n      \"status\": \"solved\",\n      \"visible\": false,\n      \"wires_ok\": true\n    },\n    {\n      \"curves\": 1,\n      \"dof\": 3,\n      \"id\": 9,\n      \"name\": \"Optional\",\n      \"profiles\": 1,\n      \"status\": \"solved\",\n      \"visible\": false,\n      \"wires_ok\": true\n    },\n    {\n      \"curves\": 1,\n      \"dof\": 4,\n      \"id\": 11,\n      \"name\": \"Fold line\",\n      \"profiles\": 0,\n      \"status\": \"solved\",\n      \"visible\": true,\n      \"wires_ok\": true\n    },\n    {\n      \"curves\": 6,\n      \"dof\": 2,\n      \"id\": 15,\n      \"name\": \"Blank (2)\",\n      \"profiles\": 1,\n      \"status\": \"solved\",\n      \"visible\": false,\n      \"wires_ok\": true\n    },\n    {\n      \"curves\": 1,\n      \"dof\": 3,\n      \"id\": 17,\n      \"name\": \"Required (2)\",\n      \"profiles\": 1,\n      \"status\": \"solved\",\n      \"visible\": false,\n      \"wires_ok\": true\n    },\n    {\n      \"curves\": 1,\n      \"dof\": 3,\n      \"id\": 19,\n      \"name\": \"Optional (2)\",\n      \"profiles\": 1,\n      \"status\": \"solved\",\n      \"visible\": false,\n      \"wires_ok\": true\n    },\n    {\n      \"curves\": 1,\n      \"dof\": 4,\n      \"id\": 21,\n      \"name\": \"Fold line (2)\",\n      \"profiles\": 0,\n      \"status\": \"solved\",\n      \"visible\": true,\n      \"wires_ok\": true\n    },\n    {\n      \"curves\": 6,\n      \"dof\": 2,\n      \"id\": 25,\n      \"name\": \"Blank (3)\",\n      \"profiles\": 1,\n      \"status\": \"solved\",\n      \"visible\": false,\n      \"wires_ok\": true\n    },\n    {\n      \"curves\": 1,\n      \"dof\": 3,\n      \"id\": 27,\n      \"name\": \"Required (3)\",\n      \"profiles\": 1,\n      \"status\": \"solved\",\n      \"visible\": false,\n      \"wires_ok\": true\n    },\n    {\n      \"curves\": 1,\n      \"dof\": 3,\n      \"id\": 29,\n      \"name\": \"Optional (3)\",\n      \"profiles\": 1,\n      \"status\": \"solved\",\n      \"visible\": false,\n      \"wires_ok\": true\n    },\n    {\n      \"curves\": 1,\n      \"dof\": 4,\n      \"id\": 31,\n      \"name\": \"Fold line (3)\",\n      \"profiles\": 0,\n      \"status\": \"solved\",\n      \"visible\": true,\n      \"wires_ok\": true\n    }\n  ],\n  \"timeline\": [\n    {\n      \"id\": 5,\n      \"name\": \"Blank\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 6,\n      \"name\": \"BaseFlange1\",\n      \"type\": \"BaseFlangeFeature\"\n    },\n    {\n      \"id\": 7,\n      \"name\": \"Required\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 8,\n      \"name\": \"Extrude1\",\n      \"type\": \"ExtrudeFeature\"\n    },\n    {\n      \"id\": 9,\n      \"name\": \"Optional\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 10,\n      \"name\": \"Extrude2\",\n      \"type\": \"ExtrudeFeature\"\n    },\n    {\n      \"id\": 11,\n      \"name\": \"Fold line\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 12,\n      \"name\": \"Fold1\",\n      \"type\": \"FoldFeature\"\n    },\n    {\n      \"id\": 15,\n      \"name\": \"Blank (2)\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 16,\n      \"name\": \"BaseFlange2\",\n      \"type\": \"BaseFlangeFeature\"\n    },\n    {\n      \"id\": 17,\n      \"name\": \"Required (2)\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 18,\n      \"name\": \"Extrude3\",\n      \"type\": \"ExtrudeFeature\"\n    },\n    {\n      \"id\": 19,\n      \"name\": \"Optional (2)\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 20,\n      \"name\": \"CBPF Optional Cut 19\",\n      \"suppressed\": true,\n      \"type\": \"ExtrudeFeature\"\n    },\n    {\n      \"id\": 21,\n      \"name\": \"Fold line (2)\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 22,\n      \"name\": \"Fold2\",\n      \"type\": \"FoldFeature\"\n    },\n    {\n      \"id\": 25,\n      \"name\": \"Blank (3)\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 26,\n      \"name\": \"BaseFlange3\",\n      \"type\": \"BaseFlangeFeature\"\n    },\n    {\n      \"id\": 27,\n      \"name\": \"Required (3)\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 28,\n      \"name\": \"Extrude4\",\n      \"type\": \"ExtrudeFeature\"\n    },\n    {\n      \"id\": 29,\n      \"name\": \"Optional (3)\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 30,\n      \"name\": \"CBPF Optional Cut 29\",\n      \"suppressed\": true,\n      \"type\": \"ExtrudeFeature\"\n    },\n    {\n      \"id\": 31,\n      \"name\": \"Fold line (3)\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 32,\n      \"name\": \"Fold3\",\n      \"type\": \"FoldFeature\"\n    }\n  ],\n  \"timeline_folders\": [],\n  \"undo\": 45,\n  \"units\": \"mm\"\n}",
             "type": "text"
           }
         ]
@@ -3333,7 +3492,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 97,
+      "id": 992,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -3349,7 +3508,7 @@
   },
   {
     "response": {
-      "id": 97,
+      "id": 992,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -3364,7 +3523,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 98,
+      "id": 993,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -3392,7 +3551,7 @@
   },
   {
     "response": {
-      "id": 98,
+      "id": 993,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -3407,7 +3566,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 99,
+      "id": 994,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -3420,7 +3579,7 @@
   },
   {
     "response": {
-      "id": 99,
+      "id": 994,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -3435,7 +3594,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 100,
+      "id": 995,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -3450,7 +3609,7 @@
   },
   {
     "response": {
-      "id": 100,
+      "id": 995,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -3465,7 +3624,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 101,
+      "id": 996,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -3483,12 +3642,12 @@
   },
   {
     "response": {
-      "id": 101,
+      "id": 996,
       "jsonrpc": "2.0",
       "result": {
         "content": [
           {
-            "text": "{\n  \"bodies\": [\n    \"Sheet\",\n    \"Body1\",\n    \"Body2\",\n    \"Body3\"\n  ],\n  \"changed_bodies\": [],\n  \"created_bodies\": [\n    \"Body3\"\n  ],\n  \"feature\": 36,\n  \"ms\": 1.652819,\n  \"name\": \"BaseFlange4\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
+            "text": "{\n  \"bodies\": [\n    \"Sheet\",\n    \"Body1\",\n    \"Body2\",\n    \"Body3\"\n  ],\n  \"changed_bodies\": [],\n  \"created_bodies\": [\n    \"Body3\"\n  ],\n  \"feature\": 36,\n  \"ms\": 1.4449269999999999,\n  \"name\": \"BaseFlange4\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
             "type": "text"
           }
         ]
@@ -3498,7 +3657,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 102,
+      "id": 997,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -3517,7 +3676,7 @@
   },
   {
     "response": {
-      "id": 102,
+      "id": 997,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -3532,7 +3691,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 103,
+      "id": 998,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -3550,12 +3709,12 @@
   },
   {
     "response": {
-      "id": 103,
+      "id": 998,
       "jsonrpc": "2.0",
       "result": {
         "content": [
           {
-            "text": "{\n  \"active_sketch\": null,\n  \"dirty\": true,\n  \"hidden_origin\": [],\n  \"marker\": 26,\n  \"metadata\": {},\n  \"name\": \"Untitled\",\n  \"params\": [],\n  \"path\": null,\n  \"redo\": 0,\n  \"revision\": 65,\n  \"selection\": [],\n  \"sketches\": [\n    {\n      \"curves\": 6,\n      \"dof\": 2,\n      \"id\": 5,\n      \"name\": \"Blank\",\n      \"profiles\": 1,\n      \"status\": \"solved\",\n      \"visible\": false,\n      \"wires_ok\": true\n    },\n    {\n      \"curves\": 1,\n      \"dof\": 3,\n      \"id\": 7,\n      \"name\": \"Required\",\n      \"profiles\": 1,\n      \"status\": \"solved\",\n      \"visible\": false,\n      \"wires_ok\": true\n    },\n    {\n      \"curves\": 1,\n      \"dof\": 3,\n      \"id\": 9,\n      \"name\": \"Optional\",\n      \"profiles\": 1,\n      \"status\": \"solved\",\n      \"visible\": false,\n      \"wires_ok\": true\n    },\n    {\n      \"curves\": 1,\n      \"dof\": 4,\n      \"id\": 11,\n      \"name\": \"Fold line\",\n      \"profiles\": 0,\n      \"status\": \"solved\",\n      \"visible\": true,\n      \"wires_ok\": true\n    },\n    {\n      \"curves\": 6,\n      \"dof\": 2,\n      \"id\": 15,\n      \"name\": \"Blank (2)\",\n      \"profiles\": 1,\n      \"status\": \"solved\",\n      \"visible\": false,\n      \"wires_ok\": true\n    },\n    {\n      \"curves\": 1,\n      \"dof\": 3,\n      \"id\": 17,\n      \"name\": \"Required (2)\",\n      \"profiles\": 1,\n      \"status\": \"solved\",\n      \"visible\": false,\n      \"wires_ok\": true\n    },\n    {\n      \"curves\": 1,\n      \"dof\": 3,\n      \"id\": 19,\n      \"name\": \"Optional (2)\",\n      \"profiles\": 1,\n      \"status\": \"solved\",\n      \"visible\": false,\n      \"wires_ok\": true\n    },\n    {\n      \"curves\": 1,\n      \"dof\": 4,\n      \"id\": 21,\n      \"name\": \"Fold line (2)\",\n      \"profiles\": 0,\n      \"status\": \"solved\",\n      \"visible\": true,\n      \"wires_ok\": true\n    },\n    {\n      \"curves\": 6,\n      \"dof\": 2,\n      \"id\": 25,\n      \"name\": \"Blank (3)\",\n      \"profiles\": 1,\n      \"status\": \"solved\",\n      \"visible\": false,\n      \"wires_ok\": true\n    },\n    {\n      \"curves\": 1,\n      \"dof\": 3,\n      \"id\": 27,\n      \"name\": \"Required (3)\",\n      \"profiles\": 1,\n      \"status\": \"solved\",\n      \"visible\": false,\n      \"wires_ok\": true\n    },\n    {\n      \"curves\": 1,\n      \"dof\": 3,\n      \"id\": 29,\n      \"name\": \"Optional (3)\",\n      \"profiles\": 1,\n      \"status\": \"solved\",\n      \"visible\": false,\n      \"wires_ok\": true\n    },\n    {\n      \"curves\": 1,\n      \"dof\": 4,\n      \"id\": 31,\n      \"name\": \"Fold line (3)\",\n      \"profiles\": 0,\n      \"status\": \"solved\",\n      \"visible\": true,\n      \"wires_ok\": true\n    },\n    {\n      \"curves\": 6,\n      \"dof\": 2,\n      \"id\": 35,\n      \"name\": \"Blank (4)\",\n      \"profiles\": 1,\n      \"status\": \"solved\",\n      \"visible\": false,\n      \"wires_ok\": true\n    }\n  ],\n  \"timeline\": [\n    {\n      \"id\": 5,\n      \"name\": \"Blank\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 6,\n      \"name\": \"BaseFlange1\",\n      \"type\": \"BaseFlangeFeature\"\n    },\n    {\n      \"id\": 7,\n      \"name\": \"Required\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 8,\n      \"name\": \"Extrude1\",\n      \"type\": \"ExtrudeFeature\"\n    },\n    {\n      \"id\": 9,\n      \"name\": \"Optional\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 10,\n      \"name\": \"Extrude2\",\n      \"type\": \"ExtrudeFeature\"\n    },\n    {\n      \"id\": 11,\n      \"name\": \"Fold line\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 12,\n      \"name\": \"Fold1\",\n      \"type\": \"FoldFeature\"\n    },\n    {\n      \"id\": 15,\n      \"name\": \"Blank (2)\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 16,\n      \"name\": \"BaseFlange2\",\n      \"type\": \"BaseFlangeFeature\"\n    },\n    {\n      \"id\": 17,\n      \"name\": \"Required (2)\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 18,\n      \"name\": \"Extrude3\",\n      \"type\": \"ExtrudeFeature\"\n    },\n    {\n      \"id\": 19,\n      \"name\": \"Optional (2)\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 20,\n      \"name\": \"CBPF Optional Cut 19\",\n      \"suppressed\": true,\n      \"type\": \"ExtrudeFeature\"\n    },\n    {\n      \"id\": 21,\n      \"name\": \"Fold line (2)\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 22,\n      \"name\": \"Fold2\",\n      \"type\": \"FoldFeature\"\n    },\n    {\n      \"id\": 25,\n      \"name\": \"Blank (3)\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 26,\n      \"name\": \"BaseFlange3\",\n      \"type\": \"BaseFlangeFeature\"\n    },\n    {\n      \"id\": 27,\n      \"name\": \"Required (3)\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 28,\n      \"name\": \"Extrude4\",\n      \"type\": \"ExtrudeFeature\"\n    },\n    {\n      \"id\": 29,\n      \"name\": \"Optional (3)\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 30,\n      \"name\": \"CBPF Optional Cut 29\",\n      \"suppressed\": true,\n      \"type\": \"ExtrudeFeature\"\n    },\n    {\n      \"id\": 31,\n      \"name\": \"Fold line (3)\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 32,\n      \"name\": \"Fold3\",\n      \"type\": \"FoldFeature\"\n    },\n    {\n      \"id\": 35,\n      \"name\": \"Blank (4)\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 36,\n      \"name\": \"BaseFlange4\",\n      \"type\": \"BaseFlangeFeature\"\n    }\n  ],\n  \"timeline_folders\": [],\n  \"undo\": 48,\n  \"units\": \"mm\"\n}",
+            "text": "{\n  \"active_sketch\": null,\n  \"dirty\": true,\n  \"hidden_origin\": [],\n  \"marker\": 26,\n  \"metadata\": {},\n  \"name\": \"Untitled\",\n  \"params\": [],\n  \"path\": null,\n  \"redo\": 0,\n  \"revision\": 66,\n  \"selection\": [],\n  \"sketches\": [\n    {\n      \"curves\": 6,\n      \"dof\": 2,\n      \"id\": 5,\n      \"name\": \"Blank\",\n      \"profiles\": 1,\n      \"status\": \"solved\",\n      \"visible\": false,\n      \"wires_ok\": true\n    },\n    {\n      \"curves\": 1,\n      \"dof\": 3,\n      \"id\": 7,\n      \"name\": \"Required\",\n      \"profiles\": 1,\n      \"status\": \"solved\",\n      \"visible\": false,\n      \"wires_ok\": true\n    },\n    {\n      \"curves\": 1,\n      \"dof\": 3,\n      \"id\": 9,\n      \"name\": \"Optional\",\n      \"profiles\": 1,\n      \"status\": \"solved\",\n      \"visible\": false,\n      \"wires_ok\": true\n    },\n    {\n      \"curves\": 1,\n      \"dof\": 4,\n      \"id\": 11,\n      \"name\": \"Fold line\",\n      \"profiles\": 0,\n      \"status\": \"solved\",\n      \"visible\": true,\n      \"wires_ok\": true\n    },\n    {\n      \"curves\": 6,\n      \"dof\": 2,\n      \"id\": 15,\n      \"name\": \"Blank (2)\",\n      \"profiles\": 1,\n      \"status\": \"solved\",\n      \"visible\": false,\n      \"wires_ok\": true\n    },\n    {\n      \"curves\": 1,\n      \"dof\": 3,\n      \"id\": 17,\n      \"name\": \"Required (2)\",\n      \"profiles\": 1,\n      \"status\": \"solved\",\n      \"visible\": false,\n      \"wires_ok\": true\n    },\n    {\n      \"curves\": 1,\n      \"dof\": 3,\n      \"id\": 19,\n      \"name\": \"Optional (2)\",\n      \"profiles\": 1,\n      \"status\": \"solved\",\n      \"visible\": false,\n      \"wires_ok\": true\n    },\n    {\n      \"curves\": 1,\n      \"dof\": 4,\n      \"id\": 21,\n      \"name\": \"Fold line (2)\",\n      \"profiles\": 0,\n      \"status\": \"solved\",\n      \"visible\": true,\n      \"wires_ok\": true\n    },\n    {\n      \"curves\": 6,\n      \"dof\": 2,\n      \"id\": 25,\n      \"name\": \"Blank (3)\",\n      \"profiles\": 1,\n      \"status\": \"solved\",\n      \"visible\": false,\n      \"wires_ok\": true\n    },\n    {\n      \"curves\": 1,\n      \"dof\": 3,\n      \"id\": 27,\n      \"name\": \"Required (3)\",\n      \"profiles\": 1,\n      \"status\": \"solved\",\n      \"visible\": false,\n      \"wires_ok\": true\n    },\n    {\n      \"curves\": 1,\n      \"dof\": 3,\n      \"id\": 29,\n      \"name\": \"Optional (3)\",\n      \"profiles\": 1,\n      \"status\": \"solved\",\n      \"visible\": false,\n      \"wires_ok\": true\n    },\n    {\n      \"curves\": 1,\n      \"dof\": 4,\n      \"id\": 31,\n      \"name\": \"Fold line (3)\",\n      \"profiles\": 0,\n      \"status\": \"solved\",\n      \"visible\": true,\n      \"wires_ok\": true\n    },\n    {\n      \"curves\": 6,\n      \"dof\": 2,\n      \"id\": 35,\n      \"name\": \"Blank (4)\",\n      \"profiles\": 1,\n      \"status\": \"solved\",\n      \"visible\": false,\n      \"wires_ok\": true\n    }\n  ],\n  \"timeline\": [\n    {\n      \"id\": 5,\n      \"name\": \"Blank\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 6,\n      \"name\": \"BaseFlange1\",\n      \"type\": \"BaseFlangeFeature\"\n    },\n    {\n      \"id\": 7,\n      \"name\": \"Required\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 8,\n      \"name\": \"Extrude1\",\n      \"type\": \"ExtrudeFeature\"\n    },\n    {\n      \"id\": 9,\n      \"name\": \"Optional\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 10,\n      \"name\": \"Extrude2\",\n      \"type\": \"ExtrudeFeature\"\n    },\n    {\n      \"id\": 11,\n      \"name\": \"Fold line\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 12,\n      \"name\": \"Fold1\",\n      \"type\": \"FoldFeature\"\n    },\n    {\n      \"id\": 15,\n      \"name\": \"Blank (2)\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 16,\n      \"name\": \"BaseFlange2\",\n      \"type\": \"BaseFlangeFeature\"\n    },\n    {\n      \"id\": 17,\n      \"name\": \"Required (2)\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 18,\n      \"name\": \"Extrude3\",\n      \"type\": \"ExtrudeFeature\"\n    },\n    {\n      \"id\": 19,\n      \"name\": \"Optional (2)\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 20,\n      \"name\": \"CBPF Optional Cut 19\",\n      \"suppressed\": true,\n      \"type\": \"ExtrudeFeature\"\n    },\n    {\n      \"id\": 21,\n      \"name\": \"Fold line (2)\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 22,\n      \"name\": \"Fold2\",\n      \"type\": \"FoldFeature\"\n    },\n    {\n      \"id\": 25,\n      \"name\": \"Blank (3)\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 26,\n      \"name\": \"BaseFlange3\",\n      \"type\": \"BaseFlangeFeature\"\n    },\n    {\n      \"id\": 27,\n      \"name\": \"Required (3)\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 28,\n      \"name\": \"Extrude4\",\n      \"type\": \"ExtrudeFeature\"\n    },\n    {\n      \"id\": 29,\n      \"name\": \"Optional (3)\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 30,\n      \"name\": \"CBPF Optional Cut 29\",\n      \"suppressed\": true,\n      \"type\": \"ExtrudeFeature\"\n    },\n    {\n      \"id\": 31,\n      \"name\": \"Fold line (3)\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 32,\n      \"name\": \"Fold3\",\n      \"type\": \"FoldFeature\"\n    },\n    {\n      \"id\": 35,\n      \"name\": \"Blank (4)\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 36,\n      \"name\": \"BaseFlange4\",\n      \"type\": \"BaseFlangeFeature\"\n    }\n  ],\n  \"timeline_folders\": [],\n  \"undo\": 48,\n  \"units\": \"mm\"\n}",
             "type": "text"
           }
         ]
@@ -3565,7 +3724,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 104,
+      "id": 999,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -3598,7 +3757,7 @@
   },
   {
     "response": {
-      "id": 104,
+      "id": 999,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -3613,7 +3772,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 105,
+      "id": 1000,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -3638,7 +3797,7 @@
   },
   {
     "response": {
-      "id": 105,
+      "id": 1000,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -3653,7 +3812,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 106,
+      "id": 1001,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -3666,7 +3825,7 @@
   },
   {
     "response": {
-      "id": 106,
+      "id": 1001,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -3681,7 +3840,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 107,
+      "id": 1002,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -3702,12 +3861,12 @@
   },
   {
     "response": {
-      "id": 107,
+      "id": 1002,
       "jsonrpc": "2.0",
       "result": {
         "content": [
           {
-            "text": "{\n  \"bodies\": [\n    \"Sheet\",\n    \"Body1\",\n    \"Body2\",\n    \"Body3\"\n  ],\n  \"changed_bodies\": [\n    \"Body3\"\n  ],\n  \"created_bodies\": [],\n  \"feature\": 38,\n  \"ms\": 9.408866999999999,\n  \"name\": \"Extrude5\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
+            "text": "{\n  \"bodies\": [\n    \"Sheet\",\n    \"Body1\",\n    \"Body2\",\n    \"Body3\"\n  ],\n  \"changed_bodies\": [\n    \"Body3\"\n  ],\n  \"created_bodies\": [],\n  \"feature\": 38,\n  \"ms\": 8.688994000000001,\n  \"name\": \"Extrude5\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
             "type": "text"
           }
         ]
@@ -3717,7 +3876,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 108,
+      "id": 1003,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -3741,12 +3900,12 @@
   },
   {
     "response": {
-      "id": 108,
+      "id": 1003,
       "jsonrpc": "2.0",
       "result": {
         "content": [
           {
-            "text": "{\n  \"active_sketch\": null,\n  \"dirty\": true,\n  \"hidden_origin\": [],\n  \"marker\": 28,\n  \"metadata\": {},\n  \"name\": \"Untitled\",\n  \"params\": [],\n  \"path\": null,\n  \"redo\": 0,\n  \"revision\": 69,\n  \"selection\": [],\n  \"sketches\": [\n    {\n      \"curves\": 6,\n      \"dof\": 2,\n      \"id\": 5,\n      \"name\": \"Blank\",\n      \"profiles\": 1,\n      \"status\": \"solved\",\n      \"visible\": false,\n      \"wires_ok\": true\n    },\n    {\n      \"curves\": 1,\n      \"dof\": 3,\n      \"id\": 7,\n      \"name\": \"Required\",\n      \"profiles\": 1,\n      \"status\": \"solved\",\n      \"visible\": false,\n      \"wires_ok\": true\n    },\n    {\n      \"curves\": 1,\n      \"dof\": 3,\n      \"id\": 9,\n      \"name\": \"Optional\",\n      \"profiles\": 1,\n      \"status\": \"solved\",\n      \"visible\": false,\n      \"wires_ok\": true\n    },\n    {\n      \"curves\": 1,\n      \"dof\": 4,\n      \"id\": 11,\n      \"name\": \"Fold line\",\n      \"profiles\": 0,\n      \"status\": \"solved\",\n      \"visible\": true,\n      \"wires_ok\": true\n    },\n    {\n      \"curves\": 6,\n      \"dof\": 2,\n      \"id\": 15,\n      \"name\": \"Blank (2)\",\n      \"profiles\": 1,\n      \"status\": \"solved\",\n      \"visible\": false,\n      \"wires_ok\": true\n    },\n    {\n      \"curves\": 1,\n      \"dof\": 3,\n      \"id\": 17,\n      \"name\": \"Required (2)\",\n      \"profiles\": 1,\n      \"status\": \"solved\",\n      \"visible\": false,\n      \"wires_ok\": true\n    },\n    {\n      \"curves\": 1,\n      \"dof\": 3,\n      \"id\": 19,\n      \"name\": \"Optional (2)\",\n      \"profiles\": 1,\n      \"status\": \"solved\",\n      \"visible\": false,\n      \"wires_ok\": true\n    },\n    {\n      \"curves\": 1,\n      \"dof\": 4,\n      \"id\": 21,\n      \"name\": \"Fold line (2)\",\n      \"profiles\": 0,\n      \"status\": \"solved\",\n      \"visible\": true,\n      \"wires_ok\": true\n    },\n    {\n      \"curves\": 6,\n      \"dof\": 2,\n      \"id\": 25,\n      \"name\": \"Blank (3)\",\n      \"profiles\": 1,\n      \"status\": \"solved\",\n      \"visible\": false,\n      \"wires_ok\": true\n    },\n    {\n      \"curves\": 1,\n      \"dof\": 3,\n      \"id\": 27,\n      \"name\": \"Required (3)\",\n      \"profiles\": 1,\n      \"status\": \"solved\",\n      \"visible\": false,\n      \"wires_ok\": true\n    },\n    {\n      \"curves\": 1,\n      \"dof\": 3,\n      \"id\": 29,\n      \"name\": \"Optional (3)\",\n      \"profiles\": 1,\n      \"status\": \"solved\",\n      \"visible\": false,\n      \"wires_ok\": true\n    },\n    {\n      \"curves\": 1,\n      \"dof\": 4,\n      \"id\": 31,\n      \"name\": \"Fold line (3)\",\n      \"profiles\": 0,\n      \"status\": \"solved\",\n      \"visible\": true,\n      \"wires_ok\": true\n    },\n    {\n      \"curves\": 6,\n      \"dof\": 2,\n      \"id\": 35,\n      \"name\": \"Blank (4)\",\n      \"profiles\": 1,\n      \"status\": \"solved\",\n      \"visible\": false,\n      \"wires_ok\": true\n    },\n    {\n      \"curves\": 1,\n      \"dof\": 3,\n      \"id\": 37,\n      \"name\": \"Required (4)\",\n      \"profiles\": 1,\n      \"status\": \"solved\",\n      \"visible\": false,\n      \"wires_ok\": true\n    }\n  ],\n  \"timeline\": [\n    {\n      \"id\": 5,\n      \"name\": \"Blank\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 6,\n      \"name\": \"BaseFlange1\",\n      \"type\": \"BaseFlangeFeature\"\n    },\n    {\n      \"id\": 7,\n      \"name\": \"Required\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 8,\n      \"name\": \"Extrude1\",\n      \"type\": \"ExtrudeFeature\"\n    },\n    {\n      \"id\": 9,\n      \"name\": \"Optional\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 10,\n      \"name\": \"Extrude2\",\n      \"type\": \"ExtrudeFeature\"\n    },\n    {\n      \"id\": 11,\n      \"name\": \"Fold line\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 12,\n      \"name\": \"Fold1\",\n      \"type\": \"FoldFeature\"\n    },\n    {\n      \"id\": 15,\n      \"name\": \"Blank (2)\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 16,\n      \"name\": \"BaseFlange2\",\n      \"type\": \"BaseFlangeFeature\"\n    },\n    {\n      \"id\": 17,\n      \"name\": \"Required (2)\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 18,\n      \"name\": \"Extrude3\",\n      \"type\": \"ExtrudeFeature\"\n    },\n    {\n      \"id\": 19,\n      \"name\": \"Optional (2)\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 20,\n      \"name\": \"CBPF Optional Cut 19\",\n      \"suppressed\": true,\n      \"type\": \"ExtrudeFeature\"\n    },\n    {\n      \"id\": 21,\n      \"name\": \"Fold line (2)\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 22,\n      \"name\": \"Fold2\",\n      \"type\": \"FoldFeature\"\n    },\n    {\n      \"id\": 25,\n      \"name\": \"Blank (3)\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 26,\n      \"name\": \"BaseFlange3\",\n      \"type\": \"BaseFlangeFeature\"\n    },\n    {\n      \"id\": 27,\n      \"name\": \"Required (3)\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 28,\n      \"name\": \"Extrude4\",\n      \"type\": \"ExtrudeFeature\"\n    },\n    {\n      \"id\": 29,\n      \"name\": \"Optional (3)\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 30,\n      \"name\": \"CBPF Optional Cut 29\",\n      \"suppressed\": true,\n      \"type\": \"ExtrudeFeature\"\n    },\n    {\n      \"id\": 31,\n      \"name\": \"Fold line (3)\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 32,\n      \"name\": \"Fold3\",\n      \"type\": \"FoldFeature\"\n    },\n    {\n      \"id\": 35,\n      \"name\": \"Blank (4)\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 36,\n      \"name\": \"BaseFlange4\",\n      \"type\": \"BaseFlangeFeature\"\n    },\n    {\n      \"id\": 37,\n      \"name\": \"Required (4)\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 38,\n      \"name\": \"Extrude5\",\n      \"type\": \"ExtrudeFeature\"\n    }\n  ],\n  \"timeline_folders\": [],\n  \"undo\": 51,\n  \"units\": \"mm\"\n}",
+            "text": "{\n  \"active_sketch\": null,\n  \"dirty\": true,\n  \"hidden_origin\": [],\n  \"marker\": 28,\n  \"metadata\": {},\n  \"name\": \"Untitled\",\n  \"params\": [],\n  \"path\": null,\n  \"redo\": 0,\n  \"revision\": 70,\n  \"selection\": [],\n  \"sketches\": [\n    {\n      \"curves\": 6,\n      \"dof\": 2,\n      \"id\": 5,\n      \"name\": \"Blank\",\n      \"profiles\": 1,\n      \"status\": \"solved\",\n      \"visible\": false,\n      \"wires_ok\": true\n    },\n    {\n      \"curves\": 1,\n      \"dof\": 3,\n      \"id\": 7,\n      \"name\": \"Required\",\n      \"profiles\": 1,\n      \"status\": \"solved\",\n      \"visible\": false,\n      \"wires_ok\": true\n    },\n    {\n      \"curves\": 1,\n      \"dof\": 3,\n      \"id\": 9,\n      \"name\": \"Optional\",\n      \"profiles\": 1,\n      \"status\": \"solved\",\n      \"visible\": false,\n      \"wires_ok\": true\n    },\n    {\n      \"curves\": 1,\n      \"dof\": 4,\n      \"id\": 11,\n      \"name\": \"Fold line\",\n      \"profiles\": 0,\n      \"status\": \"solved\",\n      \"visible\": true,\n      \"wires_ok\": true\n    },\n    {\n      \"curves\": 6,\n      \"dof\": 2,\n      \"id\": 15,\n      \"name\": \"Blank (2)\",\n      \"profiles\": 1,\n      \"status\": \"solved\",\n      \"visible\": false,\n      \"wires_ok\": true\n    },\n    {\n      \"curves\": 1,\n      \"dof\": 3,\n      \"id\": 17,\n      \"name\": \"Required (2)\",\n      \"profiles\": 1,\n      \"status\": \"solved\",\n      \"visible\": false,\n      \"wires_ok\": true\n    },\n    {\n      \"curves\": 1,\n      \"dof\": 3,\n      \"id\": 19,\n      \"name\": \"Optional (2)\",\n      \"profiles\": 1,\n      \"status\": \"solved\",\n      \"visible\": false,\n      \"wires_ok\": true\n    },\n    {\n      \"curves\": 1,\n      \"dof\": 4,\n      \"id\": 21,\n      \"name\": \"Fold line (2)\",\n      \"profiles\": 0,\n      \"status\": \"solved\",\n      \"visible\": true,\n      \"wires_ok\": true\n    },\n    {\n      \"curves\": 6,\n      \"dof\": 2,\n      \"id\": 25,\n      \"name\": \"Blank (3)\",\n      \"profiles\": 1,\n      \"status\": \"solved\",\n      \"visible\": false,\n      \"wires_ok\": true\n    },\n    {\n      \"curves\": 1,\n      \"dof\": 3,\n      \"id\": 27,\n      \"name\": \"Required (3)\",\n      \"profiles\": 1,\n      \"status\": \"solved\",\n      \"visible\": false,\n      \"wires_ok\": true\n    },\n    {\n      \"curves\": 1,\n      \"dof\": 3,\n      \"id\": 29,\n      \"name\": \"Optional (3)\",\n      \"profiles\": 1,\n      \"status\": \"solved\",\n      \"visible\": false,\n      \"wires_ok\": true\n    },\n    {\n      \"curves\": 1,\n      \"dof\": 4,\n      \"id\": 31,\n      \"name\": \"Fold line (3)\",\n      \"profiles\": 0,\n      \"status\": \"solved\",\n      \"visible\": true,\n      \"wires_ok\": true\n    },\n    {\n      \"curves\": 6,\n      \"dof\": 2,\n      \"id\": 35,\n      \"name\": \"Blank (4)\",\n      \"profiles\": 1,\n      \"status\": \"solved\",\n      \"visible\": false,\n      \"wires_ok\": true\n    },\n    {\n      \"curves\": 1,\n      \"dof\": 3,\n      \"id\": 37,\n      \"name\": \"Required (4)\",\n      \"profiles\": 1,\n      \"status\": \"solved\",\n      \"visible\": false,\n      \"wires_ok\": true\n    }\n  ],\n  \"timeline\": [\n    {\n      \"id\": 5,\n      \"name\": \"Blank\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 6,\n      \"name\": \"BaseFlange1\",\n      \"type\": \"BaseFlangeFeature\"\n    },\n    {\n      \"id\": 7,\n      \"name\": \"Required\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 8,\n      \"name\": \"Extrude1\",\n      \"type\": \"ExtrudeFeature\"\n    },\n    {\n      \"id\": 9,\n      \"name\": \"Optional\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 10,\n      \"name\": \"Extrude2\",\n      \"type\": \"ExtrudeFeature\"\n    },\n    {\n      \"id\": 11,\n      \"name\": \"Fold line\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 12,\n      \"name\": \"Fold1\",\n      \"type\": \"FoldFeature\"\n    },\n    {\n      \"id\": 15,\n      \"name\": \"Blank (2)\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 16,\n      \"name\": \"BaseFlange2\",\n      \"type\": \"BaseFlangeFeature\"\n    },\n    {\n      \"id\": 17,\n      \"name\": \"Required (2)\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 18,\n      \"name\": \"Extrude3\",\n      \"type\": \"ExtrudeFeature\"\n    },\n    {\n      \"id\": 19,\n      \"name\": \"Optional (2)\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 20,\n      \"name\": \"CBPF Optional Cut 19\",\n      \"suppressed\": true,\n      \"type\": \"ExtrudeFeature\"\n    },\n    {\n      \"id\": 21,\n      \"name\": \"Fold line (2)\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 22,\n      \"name\": \"Fold2\",\n      \"type\": \"FoldFeature\"\n    },\n    {\n      \"id\": 25,\n      \"name\": \"Blank (3)\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 26,\n      \"name\": \"BaseFlange3\",\n      \"type\": \"BaseFlangeFeature\"\n    },\n    {\n      \"id\": 27,\n      \"name\": \"Required (3)\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 28,\n      \"name\": \"Extrude4\",\n      \"type\": \"ExtrudeFeature\"\n    },\n    {\n      \"id\": 29,\n      \"name\": \"Optional (3)\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 30,\n      \"name\": \"CBPF Optional Cut 29\",\n      \"suppressed\": true,\n      \"type\": \"ExtrudeFeature\"\n    },\n    {\n      \"id\": 31,\n      \"name\": \"Fold line (3)\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 32,\n      \"name\": \"Fold3\",\n      \"type\": \"FoldFeature\"\n    },\n    {\n      \"id\": 35,\n      \"name\": \"Blank (4)\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 36,\n      \"name\": \"BaseFlange4\",\n      \"type\": \"BaseFlangeFeature\"\n    },\n    {\n      \"id\": 37,\n      \"name\": \"Required (4)\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 38,\n      \"name\": \"Extrude5\",\n      \"type\": \"ExtrudeFeature\"\n    }\n  ],\n  \"timeline_folders\": [],\n  \"undo\": 51,\n  \"units\": \"mm\"\n}",
             "type": "text"
           }
         ]
@@ -3756,7 +3915,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 109,
+      "id": 1004,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -3789,7 +3948,7 @@
   },
   {
     "response": {
-      "id": 109,
+      "id": 1004,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -3804,7 +3963,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 110,
+      "id": 1005,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -3829,7 +3988,7 @@
   },
   {
     "response": {
-      "id": 110,
+      "id": 1005,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -3844,7 +4003,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 111,
+      "id": 1006,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -3857,7 +4016,7 @@
   },
   {
     "response": {
-      "id": 111,
+      "id": 1006,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -3872,7 +4031,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 112,
+      "id": 1007,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -3893,12 +4052,12 @@
   },
   {
     "response": {
-      "id": 112,
+      "id": 1007,
       "jsonrpc": "2.0",
       "result": {
         "content": [
           {
-            "text": "{\n  \"bodies\": [\n    \"Sheet\",\n    \"Body1\",\n    \"Body2\",\n    \"Body3\"\n  ],\n  \"changed_bodies\": [\n    \"Body3\"\n  ],\n  \"created_bodies\": [],\n  \"feature\": 40,\n  \"ms\": 8.52349,\n  \"name\": \"Extrude6\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
+            "text": "{\n  \"bodies\": [\n    \"Sheet\",\n    \"Body1\",\n    \"Body2\",\n    \"Body3\"\n  ],\n  \"changed_bodies\": [\n    \"Body3\"\n  ],\n  \"created_bodies\": [],\n  \"feature\": 40,\n  \"ms\": 9.769615,\n  \"name\": \"Extrude6\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
             "type": "text"
           }
         ]
@@ -3908,7 +4067,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 113,
+      "id": 1008,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -3929,7 +4088,7 @@
   },
   {
     "response": {
-      "id": 113,
+      "id": 1008,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -3944,7 +4103,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 114,
+      "id": 1009,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -3962,12 +4121,12 @@
   },
   {
     "response": {
-      "id": 114,
+      "id": 1009,
       "jsonrpc": "2.0",
       "result": {
         "content": [
           {
-            "text": "{\n  \"active_sketch\": null,\n  \"dirty\": true,\n  \"hidden_origin\": [],\n  \"marker\": 30,\n  \"metadata\": {},\n  \"name\": \"Untitled\",\n  \"params\": [],\n  \"path\": null,\n  \"redo\": 0,\n  \"revision\": 73,\n  \"selection\": [],\n  \"sketches\": [\n    {\n      \"curves\": 6,\n      \"dof\": 2,\n      \"id\": 5,\n      \"name\": \"Blank\",\n      \"profiles\": 1,\n      \"status\": \"solved\",\n      \"visible\": false,\n      \"wires_ok\": true\n    },\n    {\n      \"curves\": 1,\n      \"dof\": 3,\n      \"id\": 7,\n      \"name\": \"Required\",\n      \"profiles\": 1,\n      \"status\": \"solved\",\n      \"visible\": false,\n      \"wires_ok\": true\n    },\n    {\n      \"curves\": 1,\n      \"dof\": 3,\n      \"id\": 9,\n      \"name\": \"Optional\",\n      \"profiles\": 1,\n      \"status\": \"solved\",\n      \"visible\": false,\n      \"wires_ok\": true\n    },\n    {\n      \"curves\": 1,\n      \"dof\": 4,\n      \"id\": 11,\n      \"name\": \"Fold line\",\n      \"profiles\": 0,\n      \"status\": \"solved\",\n      \"visible\": true,\n      \"wires_ok\": true\n    },\n    {\n      \"curves\": 6,\n      \"dof\": 2,\n      \"id\": 15,\n      \"name\": \"Blank (2)\",\n      \"profiles\": 1,\n      \"status\": \"solved\",\n      \"visible\": false,\n      \"wires_ok\": true\n    },\n    {\n      \"curves\": 1,\n      \"dof\": 3,\n      \"id\": 17,\n      \"name\": \"Required (2)\",\n      \"profiles\": 1,\n      \"status\": \"solved\",\n      \"visible\": false,\n      \"wires_ok\": true\n    },\n    {\n      \"curves\": 1,\n      \"dof\": 3,\n      \"id\": 19,\n      \"name\": \"Optional (2)\",\n      \"profiles\": 1,\n      \"status\": \"solved\",\n      \"visible\": false,\n      \"wires_ok\": true\n    },\n    {\n      \"curves\": 1,\n      \"dof\": 4,\n      \"id\": 21,\n      \"name\": \"Fold line (2)\",\n      \"profiles\": 0,\n      \"status\": \"solved\",\n      \"visible\": true,\n      \"wires_ok\": true\n    },\n    {\n      \"curves\": 6,\n      \"dof\": 2,\n      \"id\": 25,\n      \"name\": \"Blank (3)\",\n      \"profiles\": 1,\n      \"status\": \"solved\",\n      \"visible\": false,\n      \"wires_ok\": true\n    },\n    {\n      \"curves\": 1,\n      \"dof\": 3,\n      \"id\": 27,\n      \"name\": \"Required (3)\",\n      \"profiles\": 1,\n      \"status\": \"solved\",\n      \"visible\": false,\n      \"wires_ok\": true\n    },\n    {\n      \"curves\": 1,\n      \"dof\": 3,\n      \"id\": 29,\n      \"name\": \"Optional (3)\",\n      \"profiles\": 1,\n      \"status\": \"solved\",\n      \"visible\": false,\n      \"wires_ok\": true\n    },\n    {\n      \"curves\": 1,\n      \"dof\": 4,\n      \"id\": 31,\n      \"name\": \"Fold line (3)\",\n      \"profiles\": 0,\n      \"status\": \"solved\",\n      \"visible\": true,\n      \"wires_ok\": true\n    },\n    {\n      \"curves\": 6,\n      \"dof\": 2,\n      \"id\": 35,\n      \"name\": \"Blank (4)\",\n      \"profiles\": 1,\n      \"status\": \"solved\",\n      \"visible\": false,\n      \"wires_ok\": true\n    },\n    {\n      \"curves\": 1,\n      \"dof\": 3,\n      \"id\": 37,\n      \"name\": \"Required (4)\",\n      \"profiles\": 1,\n      \"status\": \"solved\",\n      \"visible\": false,\n      \"wires_ok\": true\n    },\n    {\n      \"curves\": 1,\n      \"dof\": 3,\n      \"id\": 39,\n      \"name\": \"Optional (4)\",\n      \"profiles\": 1,\n      \"status\": \"solved\",\n      \"visible\": false,\n      \"wires_ok\": true\n    }\n  ],\n  \"timeline\": [\n    {\n      \"id\": 5,\n      \"name\": \"Blank\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 6,\n      \"name\": \"BaseFlange1\",\n      \"type\": \"BaseFlangeFeature\"\n    },\n    {\n      \"id\": 7,\n      \"name\": \"Required\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 8,\n      \"name\": \"Extrude1\",\n      \"type\": \"ExtrudeFeature\"\n    },\n    {\n      \"id\": 9,\n      \"name\": \"Optional\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 10,\n      \"name\": \"Extrude2\",\n      \"type\": \"ExtrudeFeature\"\n    },\n    {\n      \"id\": 11,\n      \"name\": \"Fold line\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 12,\n      \"name\": \"Fold1\",\n      \"type\": \"FoldFeature\"\n    },\n    {\n      \"id\": 15,\n      \"name\": \"Blank (2)\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 16,\n      \"name\": \"BaseFlange2\",\n      \"type\": \"BaseFlangeFeature\"\n    },\n    {\n      \"id\": 17,\n      \"name\": \"Required (2)\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 18,\n      \"name\": \"Extrude3\",\n      \"type\": \"ExtrudeFeature\"\n    },\n    {\n      \"id\": 19,\n      \"name\": \"Optional (2)\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 20,\n      \"name\": \"CBPF Optional Cut 19\",\n      \"suppressed\": true,\n      \"type\": \"ExtrudeFeature\"\n    },\n    {\n      \"id\": 21,\n      \"name\": \"Fold line (2)\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 22,\n      \"name\": \"Fold2\",\n      \"type\": \"FoldFeature\"\n    },\n    {\n      \"id\": 25,\n      \"name\": \"Blank (3)\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 26,\n      \"name\": \"BaseFlange3\",\n      \"type\": \"BaseFlangeFeature\"\n    },\n    {\n      \"id\": 27,\n      \"name\": \"Required (3)\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 28,\n      \"name\": \"Extrude4\",\n      \"type\": \"ExtrudeFeature\"\n    },\n    {\n      \"id\": 29,\n      \"name\": \"Optional (3)\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 30,\n      \"name\": \"CBPF Optional Cut 29\",\n      \"suppressed\": true,\n      \"type\": \"ExtrudeFeature\"\n    },\n    {\n      \"id\": 31,\n      \"name\": \"Fold line (3)\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 32,\n      \"name\": \"Fold3\",\n      \"type\": \"FoldFeature\"\n    },\n    {\n      \"id\": 35,\n      \"name\": \"Blank (4)\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 36,\n      \"name\": \"BaseFlange4\",\n      \"type\": \"BaseFlangeFeature\"\n    },\n    {\n      \"id\": 37,\n      \"name\": \"Required (4)\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 38,\n      \"name\": \"Extrude5\",\n      \"type\": \"ExtrudeFeature\"\n    },\n    {\n      \"id\": 39,\n      \"name\": \"Optional (4)\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 40,\n      \"name\": \"Extrude6\",\n      \"type\": \"ExtrudeFeature\"\n    }\n  ],\n  \"timeline_folders\": [],\n  \"undo\": 54,\n  \"units\": \"mm\"\n}",
+            "text": "{\n  \"active_sketch\": null,\n  \"dirty\": true,\n  \"hidden_origin\": [],\n  \"marker\": 30,\n  \"metadata\": {},\n  \"name\": \"Untitled\",\n  \"params\": [],\n  \"path\": null,\n  \"redo\": 0,\n  \"revision\": 74,\n  \"selection\": [],\n  \"sketches\": [\n    {\n      \"curves\": 6,\n      \"dof\": 2,\n      \"id\": 5,\n      \"name\": \"Blank\",\n      \"profiles\": 1,\n      \"status\": \"solved\",\n      \"visible\": false,\n      \"wires_ok\": true\n    },\n    {\n      \"curves\": 1,\n      \"dof\": 3,\n      \"id\": 7,\n      \"name\": \"Required\",\n      \"profiles\": 1,\n      \"status\": \"solved\",\n      \"visible\": false,\n      \"wires_ok\": true\n    },\n    {\n      \"curves\": 1,\n      \"dof\": 3,\n      \"id\": 9,\n      \"name\": \"Optional\",\n      \"profiles\": 1,\n      \"status\": \"solved\",\n      \"visible\": false,\n      \"wires_ok\": true\n    },\n    {\n      \"curves\": 1,\n      \"dof\": 4,\n      \"id\": 11,\n      \"name\": \"Fold line\",\n      \"profiles\": 0,\n      \"status\": \"solved\",\n      \"visible\": true,\n      \"wires_ok\": true\n    },\n    {\n      \"curves\": 6,\n      \"dof\": 2,\n      \"id\": 15,\n      \"name\": \"Blank (2)\",\n      \"profiles\": 1,\n      \"status\": \"solved\",\n      \"visible\": false,\n      \"wires_ok\": true\n    },\n    {\n      \"curves\": 1,\n      \"dof\": 3,\n      \"id\": 17,\n      \"name\": \"Required (2)\",\n      \"profiles\": 1,\n      \"status\": \"solved\",\n      \"visible\": false,\n      \"wires_ok\": true\n    },\n    {\n      \"curves\": 1,\n      \"dof\": 3,\n      \"id\": 19,\n      \"name\": \"Optional (2)\",\n      \"profiles\": 1,\n      \"status\": \"solved\",\n      \"visible\": false,\n      \"wires_ok\": true\n    },\n    {\n      \"curves\": 1,\n      \"dof\": 4,\n      \"id\": 21,\n      \"name\": \"Fold line (2)\",\n      \"profiles\": 0,\n      \"status\": \"solved\",\n      \"visible\": true,\n      \"wires_ok\": true\n    },\n    {\n      \"curves\": 6,\n      \"dof\": 2,\n      \"id\": 25,\n      \"name\": \"Blank (3)\",\n      \"profiles\": 1,\n      \"status\": \"solved\",\n      \"visible\": false,\n      \"wires_ok\": true\n    },\n    {\n      \"curves\": 1,\n      \"dof\": 3,\n      \"id\": 27,\n      \"name\": \"Required (3)\",\n      \"profiles\": 1,\n      \"status\": \"solved\",\n      \"visible\": false,\n      \"wires_ok\": true\n    },\n    {\n      \"curves\": 1,\n      \"dof\": 3,\n      \"id\": 29,\n      \"name\": \"Optional (3)\",\n      \"profiles\": 1,\n      \"status\": \"solved\",\n      \"visible\": false,\n      \"wires_ok\": true\n    },\n    {\n      \"curves\": 1,\n      \"dof\": 4,\n      \"id\": 31,\n      \"name\": \"Fold line (3)\",\n      \"profiles\": 0,\n      \"status\": \"solved\",\n      \"visible\": true,\n      \"wires_ok\": true\n    },\n    {\n      \"curves\": 6,\n      \"dof\": 2,\n      \"id\": 35,\n      \"name\": \"Blank (4)\",\n      \"profiles\": 1,\n      \"status\": \"solved\",\n      \"visible\": false,\n      \"wires_ok\": true\n    },\n    {\n      \"curves\": 1,\n      \"dof\": 3,\n      \"id\": 37,\n      \"name\": \"Required (4)\",\n      \"profiles\": 1,\n      \"status\": \"solved\",\n      \"visible\": false,\n      \"wires_ok\": true\n    },\n    {\n      \"curves\": 1,\n      \"dof\": 3,\n      \"id\": 39,\n      \"name\": \"Optional (4)\",\n      \"profiles\": 1,\n      \"status\": \"solved\",\n      \"visible\": false,\n      \"wires_ok\": true\n    }\n  ],\n  \"timeline\": [\n    {\n      \"id\": 5,\n      \"name\": \"Blank\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 6,\n      \"name\": \"BaseFlange1\",\n      \"type\": \"BaseFlangeFeature\"\n    },\n    {\n      \"id\": 7,\n      \"name\": \"Required\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 8,\n      \"name\": \"Extrude1\",\n      \"type\": \"ExtrudeFeature\"\n    },\n    {\n      \"id\": 9,\n      \"name\": \"Optional\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 10,\n      \"name\": \"Extrude2\",\n      \"type\": \"ExtrudeFeature\"\n    },\n    {\n      \"id\": 11,\n      \"name\": \"Fold line\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 12,\n      \"name\": \"Fold1\",\n      \"type\": \"FoldFeature\"\n    },\n    {\n      \"id\": 15,\n      \"name\": \"Blank (2)\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 16,\n      \"name\": \"BaseFlange2\",\n      \"type\": \"BaseFlangeFeature\"\n    },\n    {\n      \"id\": 17,\n      \"name\": \"Required (2)\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 18,\n      \"name\": \"Extrude3\",\n      \"type\": \"ExtrudeFeature\"\n    },\n    {\n      \"id\": 19,\n      \"name\": \"Optional (2)\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 20,\n      \"name\": \"CBPF Optional Cut 19\",\n      \"suppressed\": true,\n      \"type\": \"ExtrudeFeature\"\n    },\n    {\n      \"id\": 21,\n      \"name\": \"Fold line (2)\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 22,\n      \"name\": \"Fold2\",\n      \"type\": \"FoldFeature\"\n    },\n    {\n      \"id\": 25,\n      \"name\": \"Blank (3)\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 26,\n      \"name\": \"BaseFlange3\",\n      \"type\": \"BaseFlangeFeature\"\n    },\n    {\n      \"id\": 27,\n      \"name\": \"Required (3)\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 28,\n      \"name\": \"Extrude4\",\n      \"type\": \"ExtrudeFeature\"\n    },\n    {\n      \"id\": 29,\n      \"name\": \"Optional (3)\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 30,\n      \"name\": \"CBPF Optional Cut 29\",\n      \"suppressed\": true,\n      \"type\": \"ExtrudeFeature\"\n    },\n    {\n      \"id\": 31,\n      \"name\": \"Fold line (3)\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 32,\n      \"name\": \"Fold3\",\n      \"type\": \"FoldFeature\"\n    },\n    {\n      \"id\": 35,\n      \"name\": \"Blank (4)\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 36,\n      \"name\": \"BaseFlange4\",\n      \"type\": \"BaseFlangeFeature\"\n    },\n    {\n      \"id\": 37,\n      \"name\": \"Required (4)\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 38,\n      \"name\": \"Extrude5\",\n      \"type\": \"ExtrudeFeature\"\n    },\n    {\n      \"id\": 39,\n      \"name\": \"Optional (4)\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 40,\n      \"name\": \"Extrude6\",\n      \"type\": \"ExtrudeFeature\"\n    }\n  ],\n  \"timeline_folders\": [],\n  \"undo\": 54,\n  \"units\": \"mm\"\n}",
             "type": "text"
           }
         ]
@@ -3977,7 +4136,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 115,
+      "id": 1010,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -3993,7 +4152,7 @@
   },
   {
     "response": {
-      "id": 115,
+      "id": 1010,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -4008,7 +4167,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 116,
+      "id": 1011,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -4040,7 +4199,7 @@
   },
   {
     "response": {
-      "id": 116,
+      "id": 1011,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -4055,7 +4214,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 117,
+      "id": 1012,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -4068,7 +4227,7 @@
   },
   {
     "response": {
-      "id": 117,
+      "id": 1012,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -4083,7 +4242,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 118,
+      "id": 1013,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -4098,7 +4257,7 @@
   },
   {
     "response": {
-      "id": 118,
+      "id": 1013,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -4113,7 +4272,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 119,
+      "id": 1014,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -4138,12 +4297,12 @@
   },
   {
     "response": {
-      "id": 119,
+      "id": 1014,
       "jsonrpc": "2.0",
       "result": {
         "content": [
           {
-            "text": "{\n  \"bodies\": [\n    \"Sheet\",\n    \"Body1\",\n    \"Body2\",\n    \"Body3\"\n  ],\n  \"changed_bodies\": [\n    \"Body3\"\n  ],\n  \"created_bodies\": [],\n  \"feature\": 42,\n  \"ms\": 22.745661000000002,\n  \"name\": \"Fold4\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
+            "text": "{\n  \"bodies\": [\n    \"Sheet\",\n    \"Body1\",\n    \"Body2\",\n    \"Body3\"\n  ],\n  \"changed_bodies\": [\n    \"Body3\"\n  ],\n  \"created_bodies\": [],\n  \"feature\": 42,\n  \"ms\": 32.916449,\n  \"name\": \"Fold4\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
             "type": "text"
           }
         ]
@@ -4153,7 +4312,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 120,
+      "id": 1015,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -4172,7 +4331,7 @@
   },
   {
     "response": {
-      "id": 120,
+      "id": 1015,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -4187,7 +4346,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 121,
+      "id": 1016,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -4202,7 +4361,7 @@
   },
   {
     "response": {
-      "id": 121,
+      "id": 1016,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -4217,7 +4376,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 122,
+      "id": 1017,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -4232,7 +4391,7 @@
   },
   {
     "response": {
-      "id": 122,
+      "id": 1017,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -4247,7 +4406,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 123,
+      "id": 1018,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -4262,7 +4421,7 @@
   },
   {
     "response": {
-      "id": 123,
+      "id": 1018,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -4277,7 +4436,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 124,
+      "id": 1019,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -4290,7 +4449,7 @@
   },
   {
     "response": {
-      "id": 124,
+      "id": 1019,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -4305,7 +4464,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 125,
+      "id": 1020,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -4348,7 +4507,7 @@
   },
   {
     "response": {
-      "id": 125,
+      "id": 1020,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -4363,7 +4522,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 126,
+      "id": 1021,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -4406,7 +4565,7 @@
   },
   {
     "response": {
-      "id": 126,
+      "id": 1021,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -4421,7 +4580,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 127,
+      "id": 1022,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -4464,7 +4623,7 @@
   },
   {
     "response": {
-      "id": 127,
+      "id": 1022,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -4479,7 +4638,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 128,
+      "id": 1023,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -4522,7 +4681,7 @@
   },
   {
     "response": {
-      "id": 128,
+      "id": 1023,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -4537,7 +4696,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 129,
+      "id": 1024,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -4550,7 +4709,7 @@
   },
   {
     "response": {
-      "id": 129,
+      "id": 1024,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -4565,7 +4724,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 130,
+      "id": 1025,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -4580,7 +4739,7 @@
   },
   {
     "response": {
-      "id": 130,
+      "id": 1025,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -4595,7 +4754,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 131,
+      "id": 1026,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -4610,7 +4769,7 @@
   },
   {
     "response": {
-      "id": 131,
+      "id": 1026,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -4625,7 +4784,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 132,
+      "id": 1027,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -4640,7 +4799,7 @@
   },
   {
     "response": {
-      "id": 132,
+      "id": 1027,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -4655,7 +4814,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 133,
+      "id": 1028,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -4670,7 +4829,7 @@
   },
   {
     "response": {
-      "id": 133,
+      "id": 1028,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -4685,7 +4844,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 134,
+      "id": 1029,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -4700,7 +4859,7 @@
   },
   {
     "response": {
-      "id": 134,
+      "id": 1029,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -4715,7 +4874,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 135,
+      "id": 1030,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -4730,7 +4889,7 @@
   },
   {
     "response": {
-      "id": 135,
+      "id": 1030,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -4745,7 +4904,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 136,
+      "id": 1031,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -4760,7 +4919,7 @@
   },
   {
     "response": {
-      "id": 136,
+      "id": 1031,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -4775,7 +4934,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 137,
+      "id": 1032,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -4790,7 +4949,7 @@
   },
   {
     "response": {
-      "id": 137,
+      "id": 1032,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -4805,7 +4964,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 138,
+      "id": 1033,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -4818,7 +4977,7 @@
   },
   {
     "response": {
-      "id": 138,
+      "id": 1033,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -4833,7 +4992,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 139,
+      "id": 1034,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -4848,7 +5007,7 @@
   },
   {
     "response": {
-      "id": 139,
+      "id": 1034,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -4863,7 +5022,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 140,
+      "id": 1035,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -4878,7 +5037,7 @@
   },
   {
     "response": {
-      "id": 140,
+      "id": 1035,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -4893,7 +5052,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 141,
+      "id": 1036,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -4908,7 +5067,7 @@
   },
   {
     "response": {
-      "id": 141,
+      "id": 1036,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -4923,7 +5082,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 142,
+      "id": 1037,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -4938,7 +5097,7 @@
   },
   {
     "response": {
-      "id": 142,
+      "id": 1037,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -4953,7 +5112,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 143,
+      "id": 1038,
       "method": "tools/call",
       "params": {
         "name": "measure",
@@ -4965,7 +5124,7 @@
   },
   {
     "response": {
-      "id": 143,
+      "id": 1038,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -4980,7 +5139,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 144,
+      "id": 1039,
       "method": "tools/call",
       "params": {
         "name": "save",
@@ -4993,12 +5152,12 @@
   },
   {
     "response": {
-      "id": 144,
+      "id": 1039,
       "jsonrpc": "2.0",
       "result": {
         "content": [
           {
-            "text": "{\n  \"bytes\": 60565,\n  \"name\": \"independent\",\n  \"path\": \"/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0136/native-workers/worker-1/examples/independent_sheet_switches_True/independent.sc\"\n}",
+            "text": "{\n  \"bytes\": 60574,\n  \"name\": \"independent\",\n  \"path\": \"/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0136/native-workers/worker-1/examples/independent_sheet_switches_True/independent.sc\"\n}",
             "type": "text"
           }
         ]

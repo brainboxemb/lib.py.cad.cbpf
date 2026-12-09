@@ -2,56 +2,215 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 1,
-      "method": "initialize",
+      "id": 1070,
+      "method": "tools/call",
       "params": {
-        "protocolVersion": "2025-06-18",
-        "capabilities": {},
-        "clientInfo": {
-          "name": "forge-dev",
-          "version": "0.1.0"
+        "name": "execute",
+        "arguments": {
+          "command": "document.revision",
+          "params": {}
         }
       }
     }
   },
   {
     "response": {
-      "id": 1,
+      "id": 1070,
       "jsonrpc": "2.0",
       "result": {
-        "capabilities": {
-          "completions": {},
-          "prompts": {
-            "listChanged": false
-          },
-          "resources": {
-            "listChanged": true,
-            "subscribe": true
-          },
-          "tools": {
-            "listChanged": false
+        "content": [
+          {
+            "text": "{\n  \"document_id\": \"db3ad6dfa116f8c245047e5f431962ca-23\",\n  \"revision\": 3530681393180896\n}",
+            "type": "text"
           }
-        },
-        "instructions": "SolidCraft is an independent parametric 3D CAD app, and these tools drive it: when its window is open the user watches the model appear, otherwise a headless session builds it. When asked to design or build a part, do it with these tools straight away. Units are millimetres and degrees in expressions, Z is up.\n\nStart: for anything beyond one primitive, call `skill_reference {\"skill\":\"solidcraft-modeling\"}` first (command shapes, ids, plane axes, worked examples and the known traps of this version; `file: \"SKILL.md\"` has the workflow). Then `inspect_design {\"measure\":false,\"sketches\":false}` to see what is already there.\n\nPlan: work the numbers out first (the parameters, the expected volume and bounding box after each stage, the world point you will use for each edge or face pick). Then build in a few `batch` calls (all-or-nothing; the reply names the failing step; `save`, `measure` and `set_parameter` can be steps). Use `verbose: false`. Name every feature. `find_commands {\"query\": words}` gives the matching command ids with their parameters; `call_command {\"id\", \"params\"}` runs one, checked against its schema first.\n\nRoutes: a plate, block, boss, standoff or hole is cheapest as a primitive with expression fields (`solid.box`, `solid.cylinder`, `solid.hole`, `solid.fillet`, `solid.shell`, patterns and mirror), no sketch. Sketch when the profile is not a box or a circle. Fillet outside edges before shelling, build inside features after the shell, then the holes and cuts through walls. Give a blind hole or a hole through one wall of a hollow part its depth.\n\nParametric: a size or position that must follow a parameter is an expression in a feature field (`\"L/2 - 10\"`), a sketch dimension to `\"origin\"` or an edge, or a pattern spacing; a plain number never follows a parameter. Every sketch must end at dof 0 (`sketch.solve` reports it). A pick (`edges: [[x,y,z]]`, `faces: [[x,y,z]]`) is a number that snaps to the nearest edge or face and follows it when parameters change.\n\nVerify: `measure {}` after each stage and compare volume and bbox with your numbers; `ok: true` alone proves nothing: a cut that leaves the volume unchanged has missed, a join that adds a body did not touch. Positions of holes and bosses come from `body_topology` (cylinder origin, axis and radius), not from the volume or the centre of mass of a symmetric part. To check that the design follows its parameters, change them in one `batch` with `coalesce_parameters: true` (one rebuild), `measure`, then set them back the same way before saving.\n\nFix, don't rebuild: a wrong number in a feature is changed with `timeline.edit` or `parameters.change` on its input (`parameters.list {\"filter\":\"feature\"}` names them); `edit.checkpoint` and `edit.restore_checkpoint` go back exactly.\n\nThe user's current selection comes with every reply; when they say 'this', 'these' or 'the selected', use it.\n\nA call whose error starts `still running:` was not cancelled: don't send it again; `pending` waits for its result.\n\nThese are the core tools: every other SolidCraft action is a command, found with `find_commands` and run with `call_command` or as a `batch` step. Backend: headless in-process SolidCraft session.",
-        "protocolVersion": "2025-06-18",
-        "serverInfo": {
-          "name": "solidcraft",
-          "title": "SolidCraft",
-          "version": "0.57.0"
-        }
+        ]
       }
     }
   },
   {
     "request": {
       "jsonrpc": "2.0",
-      "method": "notifications/initialized"
+      "id": 1071,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "file.new",
+          "params": {}
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 1071,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"name\": \"Untitled\"\n}",
+            "type": "text"
+          }
+        ]
+      }
     }
   },
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 2,
+      "id": 1072,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "document.revision",
+          "params": {}
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 1072,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"document_id\": \"db3ad6dfa116f8c245047e5f431962ca-24\",\n  \"revision\": 3530681393180898\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 1073,
+      "method": "tools/call",
+      "params": {
+        "name": "measure",
+        "arguments": {
+          "summary": true
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 1073,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [],\n  \"body_count\": 0,\n  \"total\": {\n    \"volume_mm3\": -0.0\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 1074,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.list",
+          "params": {
+            "filter": "all"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 1074,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"count\": 0,\n  \"cycles\": [],\n  \"parameters\": []\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 1075,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "document.inspect",
+          "params": {
+            "bodies": "names",
+            "timeline": "summary"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 1075,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"active_sketch\": null,\n  \"bodies\": [],\n  \"dirty\": false,\n  \"hidden_origin\": [],\n  \"marker\": 0,\n  \"metadata\": {},\n  \"name\": \"Untitled\",\n  \"params\": [],\n  \"path\": null,\n  \"redo\": 0,\n  \"revision\": 2,\n  \"selection\": [],\n  \"sketches\": [],\n  \"timeline\": [],\n  \"timeline_folders\": [],\n  \"undo\": 0,\n  \"units\": \"mm\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 1076,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "component.list",
+          "params": {
+            "compact": true
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 1076,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"active\": 0,\n  \"active_path\": [],\n  \"components\": [\n    {\n      \"bodies\": 0,\n      \"children\": [],\n      \"construction\": 0,\n      \"features\": 0,\n      \"id\": 0,\n      \"name\": \"Untitled\",\n      \"occurrences\": [],\n      \"parent\": null,\n      \"sketches\": 0\n    }\n  ],\n  \"pending_moves\": []\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 1077,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -68,7 +227,7 @@
   },
   {
     "response": {
-      "id": 2,
+      "id": 1077,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -83,7 +242,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 3,
+      "id": 1078,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -100,7 +259,7 @@
   },
   {
     "response": {
-      "id": 3,
+      "id": 1078,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -115,7 +274,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 4,
+      "id": 1079,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -132,7 +291,7 @@
   },
   {
     "response": {
-      "id": 4,
+      "id": 1079,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -147,7 +306,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 5,
+      "id": 1080,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -164,7 +323,7 @@
   },
   {
     "response": {
-      "id": 5,
+      "id": 1080,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -179,7 +338,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 6,
+      "id": 1081,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -192,7 +351,7 @@
   },
   {
     "response": {
-      "id": 6,
+      "id": 1081,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -207,7 +366,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 7,
+      "id": 1082,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -226,7 +385,7 @@
   },
   {
     "response": {
-      "id": 7,
+      "id": 1082,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -241,7 +400,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 8,
+      "id": 1083,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -257,7 +416,7 @@
   },
   {
     "response": {
-      "id": 8,
+      "id": 1083,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -272,7 +431,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 9,
+      "id": 1084,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -311,7 +470,7 @@
   },
   {
     "response": {
-      "id": 9,
+      "id": 1084,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -326,7 +485,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 10,
+      "id": 1085,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -339,7 +498,7 @@
   },
   {
     "response": {
-      "id": 10,
+      "id": 1085,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -354,7 +513,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 11,
+      "id": 1086,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -372,12 +531,12 @@
   },
   {
     "response": {
-      "id": 11,
+      "id": 1086,
       "jsonrpc": "2.0",
       "result": {
         "content": [
           {
-            "text": "{\n  \"bodies\": [\n    \"Sheet\"\n  ],\n  \"changed_bodies\": [],\n  \"created_bodies\": [\n    \"Sheet\"\n  ],\n  \"feature\": 2,\n  \"ms\": 2.537436,\n  \"name\": \"BaseFlange1\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
+            "text": "{\n  \"bodies\": [\n    \"Sheet\"\n  ],\n  \"changed_bodies\": [],\n  \"created_bodies\": [\n    \"Sheet\"\n  ],\n  \"feature\": 2,\n  \"ms\": 2.114761,\n  \"name\": \"BaseFlange1\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
             "type": "text"
           }
         ]
@@ -387,7 +546,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 12,
+      "id": 1087,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -408,7 +567,7 @@
   },
   {
     "response": {
-      "id": 12,
+      "id": 1087,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -423,7 +582,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 13,
+      "id": 1088,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -438,7 +597,7 @@
   },
   {
     "response": {
-      "id": 13,
+      "id": 1088,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -453,7 +612,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 14,
+      "id": 1089,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -468,7 +627,7 @@
   },
   {
     "response": {
-      "id": 14,
+      "id": 1089,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -483,7 +642,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 15,
+      "id": 1090,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -498,7 +657,7 @@
   },
   {
     "response": {
-      "id": 15,
+      "id": 1090,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -513,7 +672,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 16,
+      "id": 1091,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -528,7 +687,7 @@
   },
   {
     "response": {
-      "id": 16,
+      "id": 1091,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -543,7 +702,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 17,
+      "id": 1092,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -574,12 +733,12 @@
   },
   {
     "response": {
-      "id": 17,
+      "id": 1092,
       "jsonrpc": "2.0",
       "result": {
         "content": [
           {
-            "text": "{\n  \"bodies\": [\n    \"Sheet\"\n  ],\n  \"changed_bodies\": [\n    \"Sheet\"\n  ],\n  \"created_bodies\": [],\n  \"feature\": 3,\n  \"ms\": 22.072244,\n  \"name\": \"EdgeFlange1\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
+            "text": "{\n  \"bodies\": [\n    \"Sheet\"\n  ],\n  \"changed_bodies\": [\n    \"Sheet\"\n  ],\n  \"created_bodies\": [],\n  \"feature\": 3,\n  \"ms\": 22.734038,\n  \"name\": \"EdgeFlange1\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
             "type": "text"
           }
         ]
@@ -589,7 +748,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 18,
+      "id": 1093,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -610,7 +769,7 @@
   },
   {
     "response": {
-      "id": 18,
+      "id": 1093,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -625,7 +784,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 19,
+      "id": 1094,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -640,7 +799,7 @@
   },
   {
     "response": {
-      "id": 19,
+      "id": 1094,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -655,7 +814,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 20,
+      "id": 1095,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -681,12 +840,12 @@
   },
   {
     "response": {
-      "id": 20,
+      "id": 1095,
       "jsonrpc": "2.0",
       "result": {
         "content": [
           {
-            "text": "{\n  \"bodies\": [\n    \"Sheet\"\n  ],\n  \"changed_bodies\": [\n    \"Sheet\"\n  ],\n  \"created_bodies\": [],\n  \"feature\": 4,\n  \"ms\": 40.47072,\n  \"name\": \"EdgeFlange2\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
+            "text": "{\n  \"bodies\": [\n    \"Sheet\"\n  ],\n  \"changed_bodies\": [\n    \"Sheet\"\n  ],\n  \"created_bodies\": [],\n  \"feature\": 4,\n  \"ms\": 59.873519,\n  \"name\": \"EdgeFlange2\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
             "type": "text"
           }
         ]
@@ -696,7 +855,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 21,
+      "id": 1096,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -717,7 +876,7 @@
   },
   {
     "response": {
-      "id": 21,
+      "id": 1096,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -732,7 +891,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 22,
+      "id": 1097,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -747,7 +906,7 @@
   },
   {
     "response": {
-      "id": 22,
+      "id": 1097,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -762,7 +921,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 23,
+      "id": 1098,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -785,12 +944,12 @@
   },
   {
     "response": {
-      "id": 23,
+      "id": 1098,
       "jsonrpc": "2.0",
       "result": {
         "content": [
           {
-            "text": "{\n  \"bodies\": [\n    \"Sheet\"\n  ],\n  \"changed_bodies\": [\n    \"Sheet\"\n  ],\n  \"created_bodies\": [],\n  \"feature\": 5,\n  \"ms\": 253.97424400000003,\n  \"name\": \"Hem1\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
+            "text": "{\n  \"bodies\": [\n    \"Sheet\"\n  ],\n  \"changed_bodies\": [\n    \"Sheet\"\n  ],\n  \"created_bodies\": [],\n  \"feature\": 5,\n  \"ms\": 66.935732,\n  \"name\": \"Hem1\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
             "type": "text"
           }
         ]
@@ -800,7 +959,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 24,
+      "id": 1099,
       "method": "tools/call",
       "params": {
         "name": "measure",
@@ -818,7 +977,7 @@
   },
   {
     "response": {
-      "id": 24,
+      "id": 1099,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -833,7 +992,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 25,
+      "id": 1100,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -848,7 +1007,7 @@
   },
   {
     "response": {
-      "id": 25,
+      "id": 1100,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -863,7 +1022,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 26,
+      "id": 1101,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -880,7 +1039,7 @@
   },
   {
     "response": {
-      "id": 26,
+      "id": 1101,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -895,7 +1054,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 27,
+      "id": 1102,
       "method": "tools/call",
       "params": {
         "name": "save",
@@ -908,12 +1067,12 @@
   },
   {
     "response": {
-      "id": 27,
+      "id": 1102,
       "jsonrpc": "2.0",
       "result": {
         "content": [
           {
-            "text": "{\n  \"bytes\": 93563,\n  \"name\": \"semantic-bracket\",\n  \"path\": \"/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0136/native-workers/worker-1/examples/sheet_bracket_named_edge_names/semantic-bracket.sc\"\n}",
+            "text": "{\n  \"bytes\": 93556,\n  \"name\": \"semantic-bracket\",\n  \"path\": \"/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0136/native-workers/worker-1/examples/sheet_bracket_named_edge_names/semantic-bracket.sc\"\n}",
             "type": "text"
           }
         ]
