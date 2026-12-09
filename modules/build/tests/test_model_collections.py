@@ -353,9 +353,7 @@ def test_direct_path_collection_exact_nodes(tmp_path, paths, scope, feedback, ex
         f"step/tests/backend/test_{name}.py::test_{name}"
         for name in ("box", "hole", "consumer", "retired")
     }
-    selected = {
-        f"step/tests/backend/test_{name}.py::test_{name}" for name in expected
-    }
+    selected = {f"step/tests/backend/test_{name}.py::test_{name}" for name in expected}
     assert set(data["collected"]) == all_nodes
     assert set(data["selected"]) == selected
     assert set(data["omitted"]) == all_nodes - selected

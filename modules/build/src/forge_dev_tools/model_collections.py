@@ -177,8 +177,10 @@ def pytest_collection_modifyitems(
             if item.path.resolve().relative_to(root).as_posix() in allowed
         ]
         actual = {item.path.resolve().relative_to(root).as_posix() for item in selected}
-        if not allowed or actual != allowed or any(
-            item.path.name not in inventory["primary"] for item in selected
+        if (
+            not allowed
+            or actual != allowed
+            or any(item.path.name not in inventory["primary"] for item in selected)
         ):
             raise pytest.UsageError(
                 f"Incomplete library test selection: {allowed ^ actual}"

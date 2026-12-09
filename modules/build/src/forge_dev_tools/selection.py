@@ -140,9 +140,10 @@ def select(
                 library_tests = _library_paths(value)
                 resolve_library_tests(root, library_tests)
         if "model_collections" in data or "risk_reason" in data:
-            if active_step_name(root) is not None and not (
-                root / "model-collections.yml"
-            ).is_file():
+            if (
+                active_step_name(root) is not None
+                and not (root / "model-collections.yml").is_file()
+            ):
                 raise ValueError("Use library_tests instead of model collections")
             requested = data.get("model_collections")
             reason = data.get("risk_reason")
