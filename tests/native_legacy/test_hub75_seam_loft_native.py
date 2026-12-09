@@ -205,6 +205,7 @@ def _verify(forge, backend, sections, size, fit, height):
 def _write(output, label, value):
     (output / (label + ".json")).write_text(json.dumps(value, indent=2))
 
+
 def _diagnostic_compare_spacing(backend, output, ref_name, baseline):
     results = [{"fit_mm": 0.25, "spacing_mm": 0.25, "comparison": baseline}]
     for fit_mm in (0.25, 0.31, 0.45, 0.25):
@@ -235,4 +236,3 @@ def _diagnostic_compare_spacing(backend, output, ref_name, baseline):
             )
     _write(output, "diagnostic-compare-spacing", results)
     assert results[-3]["comparison"]["identical"]
-
