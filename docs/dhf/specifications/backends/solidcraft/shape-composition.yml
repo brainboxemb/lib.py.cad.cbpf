@@ -22,8 +22,8 @@ specifications:
     title: Attach to the exact joined receiver
     realizes: [SPEC-SHAPE-PLACE-ON, SPEC-SHAPE-TOP-OFFSET-EDIT]
     statement: >-
-      For supported composite top placement, resolve an exact live
-      receiver in the same owner. Join the placed child to that receiver.
+      For supported composite top placement, resolve the existing receiving
+      solid in the same model or component. Join the placed child to that solid.
       Preserve supported symbolic tangent offsets in the saved SolidCraft
       model. Do not substitute an unrelated solid or fall back to a
       numeric frame when the required support is unavailable.

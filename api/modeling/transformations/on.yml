@@ -9,9 +9,9 @@ description: |
   not valid targets for on. For a composite TOP, SolidCraft resolves the
   actual top face when evaluating the model. The supported child is a Box
   or Cylinder aligned with the Cartesian axes; its target must be the same
-  receiving shape in the same component. Other composite references are
+  receiving shape in the same model or component. Other composite references are
   not supported by this placement method.
-  SolidCraft supports symbolic dimensions and offsets for Box placement on TOP or BOTTOM when the exact target is an earlier separate root in the same owner. Supported composite TOP placement also retains symbolic dimensions and offsets. Other relative placement paths require numeric coordinates and report a backend limitation otherwise.
+  SolidCraft supports symbolic dimensions and offsets for Box placement on TOP or BOTTOM when the target is an earlier, separate shape in the same model or component. Supported composite TOP placement also retains symbolic dimensions and offsets. Other relative placement paths require numeric coordinates and report a backend limitation otherwise.
 usage:
   - description: Place, join and drill a stepped block.
     code: |
