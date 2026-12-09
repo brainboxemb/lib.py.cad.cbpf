@@ -1,4 +1,4 @@
-"""Backend-only lowering of symbolic shell thickness and native face binding."""
+"""Translate shell thickness and resolve SolidCraft face identities without CAD."""
 
 import pytest
 
@@ -16,11 +16,9 @@ from cbpf.shared.geometry import Faces
 
 @pytest.mark.verifies("VER-SC-SHELL-WIRE-BINDING", id="TEST-SC-SHELL-WIRE-BINDING")
 def test_shell_binds_symbolic_thickness():
-    """Preserve native wall expression when binding selected face identities.
-
-    Given: Neutral ShellIR with a named wall parameter and two cardinal openings.
-    When: The adapter translates and binds the actual body and face names.
-    Then: The native command uses the parameter name instead of its literal value.
+    """Given: ShellIR with wall_mm and top and bottom openings.
+    When: Translate and bind the command to Tray and the two face names.
+    Then: The solid.shell command retains wall_mm, both names and inward direction.
     """
     wall = ParameterIR("wall_mm", LiteralIR(2), "mm")
     source = ShapeIR(BoxIR(80, 50, 30), name="Tray")
@@ -48,8 +46,8 @@ def test_shell_binds_symbolic_thickness():
 @pytest.mark.verifies("VER-SC-SHELL-INVALID-BINDINGS", id="TEST-SC-SHELL-INVALID-FACES")
 def test_shell_rejects_missing_or_duplicate_bound_faces(names):
     """Given: A shell intent with two distinct openings.
-    When: Bind missing, incomplete or duplicate native face names.
-    Then: Reject the invalid binding before native command serialization.
+    When: Bind missing, incomplete or duplicate SolidCraft face names.
+    Then: ValueError rejects the binding before command serialization.
     """
     source = ShapeIR(BoxIR(80, 50, 30))
     command = ShellCommand(2, (Face(source, Faces.TOP), Face(source, Faces.BOTTOM)))
@@ -64,7 +62,7 @@ def test_shell_rejects_missing_or_duplicate_bound_faces(names):
 def test_shell_requires_target_and_exact_face_bindings():
     """Given: A shell command with one neutral opening.
     When: Serialize without target or without exact face name.
-    Then: Reject incomplete native binding.
+    Then: ValueError rejects a missing body or face binding.
     """
     source = ShapeIR(BoxIR(80, 50, 30))
     command = ShellCommand(2, (Face(source, Faces.TOP),))
@@ -80,7 +78,8 @@ def test_shell_requires_target_and_exact_face_bindings():
 def test_shell_lineage_distinguishes_floor_rim_and_stale_faces():
     """Given: Exact source and generated planes with a distractor parallel plane.
     When: Bind shell-relative selectors using observed feature and plane identity.
-    Then: Removed, ambiguous and subsequently missing identities fail closed.
+    Then: Floor, exterior and rim names resolve; a unique split descendant
+          survives, while missing or ambiguous identities are rejected.
     """
     source = ShapeIR(BoxIR(80, 50, 30))
     shell = ShellIR(source, 2, (Faces.TOP,))
@@ -137,7 +136,7 @@ def test_shell_lineage_distinguishes_floor_rim_and_stale_faces():
 
 def test_shell_face_provenance_preserves_native_history_boundaries():
     """Given: An observed shell and same-receiver and independent transformations.
-    When: Resolve the shell-relative native face name.
+    When: Resolve the shell-relative SolidCraft face name.
     Then: Follow the move but reject copied or unqualified rotated ancestry.
     """
     source = ShapeIR(BoxIR(80, 50, 30))

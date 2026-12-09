@@ -105,6 +105,13 @@ The two scheduling weights are derived from the exact S136 permanent JUnit
 report (0.506 s Box; 0.751 + 0.522 + 0.862 + 0.860 = 2.995 s Pattern).
 This is an ownership correction, not a performance claim.
 
+The documented Shell example already asserts its IR, body identity,
+closed state and independent 22112 mm³ material volume. Link it to an
+explicit verification criterion instead of leaving it diagnostic-only.
+The Shell lineage criterion must distinguish a unique surviving split
+face from an ambiguous split: the existing test intentionally accepts the
+former and rejects the latter. No product behavior changes.
+
 ## Execution
 
 Both chats resume independently with the agreed autonomous roughly 30-minute productive-work target, subject to session limits. Continue independent approved tasks while CI runs. At batch completion report actual evidence, work done, blockers, decisions, necessary vs avoidable waits and the next package. Do not wait merely because a PR exists or claim unattended work.

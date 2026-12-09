@@ -1,4 +1,4 @@
-"""Public shell-relative face and rim selection against actual native geometry."""
+"""Check shell-relative face attachment and rim rounding on SolidCraft models."""
 
 import json
 import math
@@ -48,7 +48,7 @@ _EDITED = (100, 70, 28, 3, 6)
 @pytest.mark.verifies("VER-SHELL-NATIVE-RIM", id="TEST-SHELL-NATIVE-RIM")
 def test_shell_outer_rim_edge(native_case, native_session, native_query):
     """Given: The rounded shell's exterior and interior rear rim edges.
-    When: Select the exact outer rear edge and apply native R1 fillet.
+    When: Select the exterior rear edge and apply a 1 mm fillet.
     Then: Only the outer edge is rounded and persists after saved edits.
     """
     output, command = native_case("shell_outer_rim")
@@ -97,9 +97,10 @@ def test_shell_outer_rim_edge(native_case, native_session, native_query):
     id="TEST-SHELL-NATIVE-FACE-ATTACHMENT",
 )
 def test_shell_exact_face_attachment(rim, native_case, native_session, native_query):
-    """Given: A rounded native shell with editable dimensions.
+    """Given: A rounded 95 x 66 x 24 mm tray with 2 mm walls.
     When: Attach exact exterior port, inner engraving and exterior floor vent.
-    Then: Persist the native links, one-sided cuts and independent volume.
+    Then: Sketch origins, text link, closed bounds and calculated material
+          volume agree before and after the five saved edits.
     """
     case = "shell_combined" if rim else "shell_face_references"
     output, command = native_case(case)
