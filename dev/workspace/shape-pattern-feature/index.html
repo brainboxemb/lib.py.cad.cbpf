@@ -15,8 +15,8 @@ Model source examples/shape_pattern_feature/model.py
 from cbpf import Axis, Box, Cylinder, feature count_count = 4 pitch_mm = 30 plate = Box(200, 80, 10) cutter = Cylinder(d=8, h=20).move(x=-60) with feature(&#34;hole&#34;) as hole: plate = plate - cutter model = plate.linear_pattern( feature=hole, count=count_count, spacing=pitch_mm, direction=Axis.X ) Model parameters Declared parameters from the expected model IR; not measured backend values.
 Name Declared expression Unit count_count 4 — pitch_mm 30 mm Expected model setup (IR) { &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;alignment&#34;: [ &#34;start&#34; ], &#34;angle&#34;: 360, &#34;counts&#34;: [ { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 4 }, &#34;name&#34;: &#34;count_count&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;&#34; } ], &#34;direction&#34;: [ 1, 0, 0 ], &#34;direction2&#34;: null, &#34;feature&#34;: &#34;hole&#34;, &#34;kind&#34;: &#34;linear&#34;, &#34;reversed&#34;: [ false ], &#34;source&#34;: { &#34;feature&#34;: &#34;hole&#34;, &#34;geometry&#34;: { &#34;left&#34;: { &#34;geometry&#34;: { &#34;height&#34;: 10, &#34;length&#34;: 200, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: 80 }, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;operation&#34;: &#34;cut&#34;, &#34;right&#34;: { &#34;geometry&#34;: { &#34;axis&#34;: &#34;Z&#34;, &#34;diameter&#34;: 8, &#34;height&#34;: 20, &#34;type&#34;: &#34;cylinder&#34; }, &#34;position&#34;: [ -60, 0, 0 ] }, &#34;type&#34;: &#34;boolean&#34; }, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;spacing&#34;: [ { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 30 }, &#34;name&#34;: &#34;pitch_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; } ], &#34;type&#34;: &#34;body_pattern&#34; }, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;parameters&#34;: [ { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 4 }, &#34;name&#34;: &#34;count_count&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;&#34; }, { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 30 }, &#34;name&#34;: &#34;pitch_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 Body Closed Volume (mm³) Bounds (mm) Box true 157989.38070170252 Min: [-100,-40,-5]
-Max: [100,40,5] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 100, 40, 5 ], &#34;minimum&#34;: [ -100, -40, -5 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 157989.38070170252 } ], &#34;edited&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 100, 40, 5 ], &#34;minimum&#34;: [ -100, -40, -5 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 156984.0710525538 } ], &#34;execution_id&#34;: &#34;01cfea05-0ba4-49c1-9932-a98573cd892c&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Saved-edit trace Qualification context step0130 · passed
-Source revision: f8c6121c35adb67c94fc561f1ccd20356825d5fb
+Max: [100,40,5] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 100, 40, 5 ], &#34;minimum&#34;: [ -100, -40, -5 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 157989.38070170252 } ], &#34;edited&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 100, 40, 5 ], &#34;minimum&#34;: [ -100, -40, -5 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 156984.0710525538 } ], &#34;execution_id&#34;: &#34;e5e3462f-76e9-4c66-ace6-935baf7a3db7&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Saved-edit trace Qualification context step0130 · passed
+Source revision: 1b68e6b1549283228ef319231bfb7422da1f8a38
 Related record Overview API Reference feature Explicitly name one supported authored history operation.
 feature(name, *, suppressed=False)
 A Feature is an optional semantic history label, not a body or a requirement for patterns. Prefer direct applied Hole/cutter references for patterns. This context retains explicit naming for configuration columns. A cut may start suppressed via suppressed=True; native history remains available to restore it. Completed component definitions expose exact named features with feature(name). A named Box can be an explicit configuration column when it is the sole direct body of a component. Initial suppression remains cut-only. Exactly one supported operation is permitted. Parameters name · str Owner-local feature label. suppressed · bool Initial native suppression state for cuts. Full API Reference
@@ -5050,7 +5050,7 @@ model = plate.linear_pattern(
       &#34;volume_mm3&#34;: 156984.0710525538
     }
   ],
-  &#34;execution_id&#34;: &#34;01cfea05-0ba4-49c1-9932-a98573cd892c&#34;,
+  &#34;execution_id&#34;: &#34;e5e3462f-76e9-4c66-ace6-935baf7a3db7&#34;,
   &#34;result&#34;: &#34;passed&#34;
 }
     
@@ -5061,7 +5061,7 @@ model = plate.linear_pattern(
   
   Qualification context
   step0130 · passed
-  Source revision: f8c6121c35adb67c94fc561f1ccd20356825d5fb
+  Source revision: 1b68e6b1549283228ef319231bfb7422da1f8a38
   
   
 
@@ -6204,8 +6204,8 @@ Model source examples/shape_pattern_feature/model.py
 from cbpf import Axis, Box, Cylinder, feature count_count = 4 pitch_mm = 30 plate = Box(200, 80, 10) cutter = Cylinder(d=8, h=20).move(x=-60) with feature(&#34;hole&#34;) as hole: plate = plate - cutter model = plate.linear_pattern( feature=hole, count=count_count, spacing=pitch_mm, direction=Axis.X ) Model parameters Declared parameters from the expected model IR; not measured backend values.
 Name Declared expression Unit count_count 4 — pitch_mm 30 mm Expected model setup (IR) { &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;alignment&#34;: [ &#34;start&#34; ], &#34;angle&#34;: 360, &#34;counts&#34;: [ { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 4 }, &#34;name&#34;: &#34;count_count&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;&#34; } ], &#34;direction&#34;: [ 1, 0, 0 ], &#34;direction2&#34;: null, &#34;feature&#34;: &#34;hole&#34;, &#34;kind&#34;: &#34;linear&#34;, &#34;reversed&#34;: [ false ], &#34;source&#34;: { &#34;feature&#34;: &#34;hole&#34;, &#34;geometry&#34;: { &#34;left&#34;: { &#34;geometry&#34;: { &#34;height&#34;: 10, &#34;length&#34;: 200, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: 80 }, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;operation&#34;: &#34;cut&#34;, &#34;right&#34;: { &#34;geometry&#34;: { &#34;axis&#34;: &#34;Z&#34;, &#34;diameter&#34;: 8, &#34;height&#34;: 20, &#34;type&#34;: &#34;cylinder&#34; }, &#34;position&#34;: [ -60, 0, 0 ] }, &#34;type&#34;: &#34;boolean&#34; }, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;spacing&#34;: [ { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 30 }, &#34;name&#34;: &#34;pitch_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; } ], &#34;type&#34;: &#34;body_pattern&#34; }, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;parameters&#34;: [ { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 4 }, &#34;name&#34;: &#34;count_count&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;&#34; }, { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 30 }, &#34;name&#34;: &#34;pitch_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 Body Closed Volume (mm³) Bounds (mm) Box true 157989.38070170252 Min: [-100,-40,-5]
-Max: [100,40,5] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 100, 40, 5 ], &#34;minimum&#34;: [ -100, -40, -5 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 157989.38070170252 } ], &#34;edited&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 100, 40, 5 ], &#34;minimum&#34;: [ -100, -40, -5 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 156984.0710525538 } ], &#34;execution_id&#34;: &#34;01cfea05-0ba4-49c1-9932-a98573cd892c&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Saved-edit trace Qualification context step0130 · passed
-Source revision: f8c6121c35adb67c94fc561f1ccd20356825d5fb
+Max: [100,40,5] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 100, 40, 5 ], &#34;minimum&#34;: [ -100, -40, -5 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 157989.38070170252 } ], &#34;edited&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 100, 40, 5 ], &#34;minimum&#34;: [ -100, -40, -5 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 156984.0710525538 } ], &#34;execution_id&#34;: &#34;e5e3462f-76e9-4c66-ace6-935baf7a3db7&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Saved-edit trace Qualification context step0130 · passed
+Source revision: 1b68e6b1549283228ef319231bfb7422da1f8a38
 Related record Overview API Reference feature Explicitly name one supported authored history operation.
 feature(name, *, suppressed=False)
 A Feature is an optional semantic history label, not a body or a requirement for patterns. Prefer direct applied Hole/cutter references for patterns. This context retains explicit naming for configuration columns. A cut may start suppressed via suppressed=True; native history remains available to restore it. Completed component definitions expose exact named features with feature(name). A named Box can be an explicit configuration column when it is the sole direct body of a component. Initial suppression remains cut-only. Exactly one supported operation is permitted. Parameters name · str Owner-local feature label. suppressed · bool Initial native suppression state for cuts. Full API Reference
@@ -6243,8 +6243,8 @@ Model source examples/shape_pattern_feature/model.py
 from cbpf import Axis, Box, Cylinder, feature count_count = 4 pitch_mm = 30 plate = Box(200, 80, 10) cutter = Cylinder(d=8, h=20).move(x=-60) with feature(&#34;hole&#34;) as hole: plate = plate - cutter model = plate.linear_pattern( feature=hole, count=count_count, spacing=pitch_mm, direction=Axis.X ) Model parameters Declared parameters from the expected model IR; not measured backend values.
 Name Declared expression Unit count_count 4 — pitch_mm 30 mm Expected model setup (IR) { &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;alignment&#34;: [ &#34;start&#34; ], &#34;angle&#34;: 360, &#34;counts&#34;: [ { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 4 }, &#34;name&#34;: &#34;count_count&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;&#34; } ], &#34;direction&#34;: [ 1, 0, 0 ], &#34;direction2&#34;: null, &#34;feature&#34;: &#34;hole&#34;, &#34;kind&#34;: &#34;linear&#34;, &#34;reversed&#34;: [ false ], &#34;source&#34;: { &#34;feature&#34;: &#34;hole&#34;, &#34;geometry&#34;: { &#34;left&#34;: { &#34;geometry&#34;: { &#34;height&#34;: 10, &#34;length&#34;: 200, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: 80 }, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;operation&#34;: &#34;cut&#34;, &#34;right&#34;: { &#34;geometry&#34;: { &#34;axis&#34;: &#34;Z&#34;, &#34;diameter&#34;: 8, &#34;height&#34;: 20, &#34;type&#34;: &#34;cylinder&#34; }, &#34;position&#34;: [ -60, 0, 0 ] }, &#34;type&#34;: &#34;boolean&#34; }, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;spacing&#34;: [ { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 30 }, &#34;name&#34;: &#34;pitch_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; } ], &#34;type&#34;: &#34;body_pattern&#34; }, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;parameters&#34;: [ { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 4 }, &#34;name&#34;: &#34;count_count&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;&#34; }, { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 30 }, &#34;name&#34;: &#34;pitch_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 Body Closed Volume (mm³) Bounds (mm) Box true 157989.38070170252 Min: [-100,-40,-5]
-Max: [100,40,5] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 100, 40, 5 ], &#34;minimum&#34;: [ -100, -40, -5 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 157989.38070170252 } ], &#34;edited&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 100, 40, 5 ], &#34;minimum&#34;: [ -100, -40, -5 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 156984.0710525538 } ], &#34;execution_id&#34;: &#34;01cfea05-0ba4-49c1-9932-a98573cd892c&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Saved-edit trace Qualification context step0130 · passed
-Source revision: f8c6121c35adb67c94fc561f1ccd20356825d5fb
+Max: [100,40,5] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 100, 40, 5 ], &#34;minimum&#34;: [ -100, -40, -5 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 157989.38070170252 } ], &#34;edited&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 100, 40, 5 ], &#34;minimum&#34;: [ -100, -40, -5 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 156984.0710525538 } ], &#34;execution_id&#34;: &#34;e5e3462f-76e9-4c66-ace6-935baf7a3db7&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Saved-edit trace Qualification context step0130 · passed
+Source revision: 1b68e6b1549283228ef319231bfb7422da1f8a38
 Related record Overview API Reference feature Explicitly name one supported authored history operation.
 feature(name, *, suppressed=False)
 A Feature is an optional semantic history label, not a body or a requirement for patterns. Prefer direct applied Hole/cutter references for patterns. This context retains explicit naming for configuration columns. A cut may start suppressed via suppressed=True; native history remains available to restore it. Completed component definitions expose exact named features with feature(name). A named Box can be an explicit configuration column when it is the sole direct body of a component. Initial suppression remains cut-only. Exactly one supported operation is permitted. Parameters name · str Owner-local feature label. suppressed · bool Initial native suppression state for cuts. Full API Reference
@@ -11150,7 +11150,7 @@ Pinned requirements source">
   <h2>Model</h2>
   
     <figure class="forge-example-preview">
-      <a href="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/1fae96657182e9ddf2d6d21290642b1553af7af2/current/step0130/examples/shape_pattern_feature/preview.png"><img src="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/1fae96657182e9ddf2d6d21290642b1553af7af2/current/step0130/examples/shape_pattern_feature/preview.png" alt="Native preview of Legacy named cut pattern" loading="lazy"></a>
+      <a href="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/05f6ae8dfe36861f808d050795dea0a110db0bbf/current/step0130/examples/shape_pattern_feature/preview.png"><img src="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/05f6ae8dfe36861f808d050795dea0a110db0bbf/current/step0130/examples/shape_pattern_feature/preview.png" alt="Native preview of Legacy named cut pattern" loading="lazy"></a>
       <figcaption>Published native model preview</figcaption>
     </figure>
   
@@ -11580,7 +11580,7 @@ Pinned requirements source">
     
   
   <h2>Model source</h2>
-  <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f8c6121c35adb67c94fc561f1ccd20356825d5fb/examples/shape_pattern_feature/model.py"><code>examples/shape_pattern_feature/model.py</code></a></p>
+  <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1b68e6b1549283228ef319231bfb7422da1f8a38/examples/shape_pattern_feature/model.py"><code>examples/shape_pattern_feature/model.py</code></a></p>
   <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">cbpf</span> <span class="kn">import</span> <span class="n">Axis</span><span class="p">,</span> <span class="n">Box</span><span class="p">,</span> <span class="n">Cylinder</span><span class="p">,</span> <span class="n">feature</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="n">count_count</span> <span class="o">=</span> <span class="mi">4</span>
@@ -11791,18 +11791,18 @@ Pinned requirements source">
       "volume_mm3": 156984.0710525538
     }
   ],
-  "execution_id": "01cfea05-0ba4-49c1-9932-a98573cd892c",
+  "execution_id": "e5e3462f-76e9-4c66-ace6-935baf7a3db7",
   "result": "passed"
 }</pre>
     </details>
   
   <h2>Published files</h2>
   
-    <ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1fae96657182e9ddf2d6d21290642b1553af7af2/current/step0130/examples/shape_pattern_feature/execution.json">Execution evidence</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1fae96657182e9ddf2d6d21290642b1553af7af2/current/step0130/examples/shape_pattern_feature/verification.json">Geometry verification</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1fae96657182e9ddf2d6d21290642b1553af7af2/current/step0130/examples/shape_pattern_feature/ir.json">IR</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1fae96657182e9ddf2d6d21290642b1553af7af2/current/step0130/examples/shape_pattern_feature/model.sc">Native model</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1fae96657182e9ddf2d6d21290642b1553af7af2/current/step0130/examples/shape_pattern_feature/session.json">Native session trace</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1fae96657182e9ddf2d6d21290642b1553af7af2/current/step0130/examples/shape_pattern_feature/reopen-session.json">Saved-edit trace</a></li></ul>
+    <ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/05f6ae8dfe36861f808d050795dea0a110db0bbf/current/step0130/examples/shape_pattern_feature/execution.json">Execution evidence</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/05f6ae8dfe36861f808d050795dea0a110db0bbf/current/step0130/examples/shape_pattern_feature/verification.json">Geometry verification</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/05f6ae8dfe36861f808d050795dea0a110db0bbf/current/step0130/examples/shape_pattern_feature/ir.json">IR</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/05f6ae8dfe36861f808d050795dea0a110db0bbf/current/step0130/examples/shape_pattern_feature/model.sc">Native model</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/05f6ae8dfe36861f808d050795dea0a110db0bbf/current/step0130/examples/shape_pattern_feature/session.json">Native session trace</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/05f6ae8dfe36861f808d050795dea0a110db0bbf/current/step0130/examples/shape_pattern_feature/reopen-session.json">Saved-edit trace</a></li></ul>
   
   <h2>Qualification context</h2>
   <p>step0130 · passed</p>
-  <p>Source revision: <code>f8c6121c35adb67c94fc561f1ccd20356825d5fb</code></p>
+  <p>Source revision: <code>1b68e6b1549283228ef319231bfb7422da1f8a38</code></p>
   
   
 </section>
@@ -12381,15 +12381,15 @@ new source/receiver combinations require separate native qualification. SolidCra
             
             <p>Direct verification targets: SPEC-SOLPAT-BODY, SPEC-SOLPAT-PLACEMENT, SPEC-SOLPAT-PATH, SPEC-SOLPAT-EDIT</p>
             
-              <p>Parent requirements (refines): <a href="#example-req-013" data-forge-record-link>REQ-013</a> . These are traceability links, not claims of complete requirement satisfaction. <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f8c6121c35adb67c94fc561f1ccd20356825d5fb/docs/dhf/requirements/README.md">Read the pinned requirement definitions</a>.</p>
+              <p>Parent requirements (refines): <a href="#example-req-013" data-forge-record-link>REQ-013</a> . These are traceability links, not claims of complete requirement satisfaction. <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1b68e6b1549283228ef319231bfb7422da1f8a38/docs/dhf/requirements/README.md">Read the pinned requirement definitions</a>.</p>
             
             <h3>Observed cases for this example</h3>
             
               
-                <p><code>TEST-SOLPAT-NATIVE-EXAMPLES</code> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f8c6121c35adb67c94fc561f1ccd20356825d5fb/tests/integration/forge/test_shape_patterns_native.py#L17">Test source</a></p>
-                <code>tests/integration/forge/test_shape_patterns_native.py::test_shape_pattern[feature]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1fae96657182e9ddf2d6d21290642b1553af7af2/current/step0130/native-workers/worker-1/tests/backend.xml">Report</a>
+                <p><code>TEST-SOLPAT-NATIVE-EXAMPLES</code> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1b68e6b1549283228ef319231bfb7422da1f8a38/tests/integration/forge/test_shape_patterns_native.py#L17">Test source</a></p>
+                <code>tests/integration/forge/test_shape_patterns_native.py::test_shape_pattern[feature]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/05f6ae8dfe36861f808d050795dea0a110db0bbf/current/step0130/native-workers/worker-1/tests/backend.xml">Report</a>
 
- · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1fae96657182e9ddf2d6d21290642b1553af7af2/current/step0130/examples/shape_pattern_feature/reopen-session.json">Wire trace</a> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1fae96657182e9ddf2d6d21290642b1553af7af2/current/step0130/examples/shape_pattern_feature/session.json">Wire trace</a>
+ · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/05f6ae8dfe36861f808d050795dea0a110db0bbf/current/step0130/examples/shape_pattern_feature/reopen-session.json">Wire trace</a> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/05f6ae8dfe36861f808d050795dea0a110db0bbf/current/step0130/examples/shape_pattern_feature/session.json">Wire trace</a>
 
 
               
@@ -12918,7 +12918,7 @@ new source/receiver combinations require separate native qualification. SolidCra
           <h3>Acceptance criterion</h3>
           <p>Change a parameter and verify dependent geometry.</p>
         
-        <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f8c6121c35adb67c94fc561f1ccd20356825d5fb/docs/dhf/requirements/README.md">Pinned requirements source</a></p>
+        <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1b68e6b1549283228ef319231bfb7422da1f8a38/docs/dhf/requirements/README.md">Pinned requirements source</a></p>
       </details>
     
   
@@ -13045,7 +13045,7 @@ new source/receiver combinations require separate native qualification. SolidCra
     </div>
   </dialog>
     <script defer src="/lib.py.cad.cbpf/dev/js/main.min.6f37622a40baf1aea45e427d480317d57c6dffc9eba99e6fe42c4fb361e8c894.js" integrity="sha256-bzdiKkC68a6kXkJ9SAMX1Xxt/8nrqZ5v5CxPs2HoyJQ="></script>
-<script defer src="/lib.py.cad.cbpf/dev/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/dev/en.search.min.5cf15285d983524f65323a89a5699d3baa96777d43684ad676c1a91363a4e941.js" integrity="sha256-XPFShdmDUk9lMjqJpWmdO6qWd31DaErWdsGpE2Ok6UE="></script>
+<script defer src="/lib.py.cad.cbpf/dev/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/dev/en.search.min.a13d1f93f7eea065dedf621f680e05361dc561e24d7ced95d5309e9fb361d526.js" integrity="sha256-oT0fk/fuoGXe32IfaA4FNh3FYeJNfO2V1TCen7Nh1SY="></script>
     <script defer src="/lib.py.cad.cbpf/dev/en.search-dialog.min.fda123910557b5b3a328696105af51f85abc3cfc6784387c49b11b5b857b256f.js" integrity="sha256-/aEjkQVXtbOjKGlhBa9R&#43;Fq8PPxnhDh8SbEbW4V7JW8="></script>
   </body>
 </html>
