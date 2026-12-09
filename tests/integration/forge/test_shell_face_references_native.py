@@ -80,7 +80,9 @@ def test_shell_outer_rim_edge(native_case, native_session, native_query):
             forge.save(output / "model.sc")
         finally:
             (output / "session.json").write_text(json.dumps(backend.trace, indent=2))
-    with native_session(output, command, "reopen-session.json") as backend:
+    with native_session(
+        output, command, "reopen-session.json", role="verify"
+    ) as backend:
         native_query(backend, "doc.open", {"path": str(output / "model.sc")})
         _verify_rim(backend, native_query, *_INITIAL)
         _edit(backend, native_query)
@@ -115,7 +117,9 @@ def test_shell_exact_face_attachment(rim, native_case, native_session, native_qu
             forge.save(output / "model.sc")
         finally:
             (output / "session.json").write_text(json.dumps(backend.trace, indent=2))
-    with native_session(output, command, "reopen-session.json") as backend:
+    with native_session(
+        output, command, "reopen-session.json", role="verify"
+    ) as backend:
         native_query(backend, "doc.open", {"path": str(output / "model.sc")})
         _verify_cuts(backend, native_query, *_INITIAL, rim=rim)
         _edit(backend, native_query)
