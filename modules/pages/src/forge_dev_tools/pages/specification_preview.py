@@ -92,7 +92,9 @@ def render_preview(
         lines.extend(["[Developer workflow preview](developer/)", ""])
     if observed is not None and run_id is not None:
         lines.append(f"[Exact qualification run]({base}/actions/runs/{run_id})")
-    write_page(output / "_index.md", "Candidate specification preview", "\n".join(lines))
+    write_page(
+        output / "_index.md", "Candidate specification preview", "\n".join(lines)
+    )
 
 
 def _copy_size_previews(
