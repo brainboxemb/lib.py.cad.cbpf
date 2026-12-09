@@ -400,6 +400,30 @@ def build_checks(
     return _ordered_checks(checks, layers) if ordered else checks
 
 
+def describe_checks(checks: list[Check]) -> dict[str, dict[str, Any]]:
+    """Record the exact order, prerequisites and overlap policy."""
+    return {
+        check.name: {
+            "layer": check.layer,
+            "needs": list(check.needs),
+            "overlap": check.overlap,
+        }
+        for check in checks
+    }
+
+
+def tool_sources(root: Path) -> tuple[Path, ...]:
+    """Return source roots for the full static tooling audit."""
+    return tuple(
+        package / "src" for package in _tool_packages(root, include_publication=True)
+    )
+
+
+def python_executable(path: Path) -> str:
+    """Resolve the interpreter path within a virtual environment."""
+    return str(path / ("Scripts/python.exe" if os.name == "nt" else "bin/python"))
+
+
 def _ordered_checks(checks: list[Check], layers: list[str]) -> list[Check]:
     """Apply layer priority without moving setup or final evidence past consumers."""
     final_names = {"api_generate", "api_validate"}
@@ -432,18 +456,6 @@ def _ordered_checks(checks: list[Check], layers: list[str]) -> list[Check]:
     return [*plan, *setup, *final]
 
 
-def describe_checks(checks: list[Check]) -> dict[str, dict[str, Any]]:
-    """Record the exact order, prerequisites and overlap policy."""
-    return {
-        check.name: {
-            "layer": check.layer,
-            "needs": list(check.needs),
-            "overlap": check.overlap,
-        }
-        for check in checks
-    }
-
-
 def _tool_packages(
     root: Path, *, include_publication: bool = False
 ) -> tuple[Path, ...]:
@@ -454,13 +466,6 @@ def _tool_packages(
     if include_publication:
         packages += (root / "modules/archive", root / "modules/pages")
     return packages
-
-
-def tool_sources(root: Path) -> tuple[Path, ...]:
-    """Return source roots for the full static tooling audit."""
-    return tuple(
-        package / "src" for package in _tool_packages(root, include_publication=True)
-    )
 
 
 def _tool_tests(root: Path) -> tuple[Path, ...]:
@@ -502,8 +507,3 @@ def _api_checks(
             )
         )
     return checks
-
-
-def python_executable(path: Path) -> str:
-    """Resolve the interpreter path within a virtual environment."""
-    return str(path / ("Scripts/python.exe" if os.name == "nt" else "bin/python"))
