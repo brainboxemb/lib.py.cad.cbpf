@@ -2,7 +2,7 @@ id: features.extrude
 name: extrude
 form: method
 receiver: profile
-summary: Extrude an authored planar source into a solid.
+summary: Extrude a planar profile to create a solid.
 description: |
   Create a solid directly from an independent planar profile.
 
@@ -16,9 +16,9 @@ description: |
   Sketch preserves its authored plane. This overload does not provide
   public coordinate-based region selection.
 
-  **Supported regions.** Native extrusion supports simple closed sketch
-  regions and strictly nested rectangle or circle pairs. General planar
-  regions are not yet qualified.
+  **Supported regions.** SolidCraft extrusion is verified for simple
+  closed sketch regions and strictly nested pairs of rectangles or
+  circles. General planar regions have not yet been verified.
 
   **Taper.** A nonzero or symbolic taper_deg is supported for one finite,
   one-sided rectangle or circle. Positive angles expand the extrusion;
@@ -45,7 +45,7 @@ parameters:
     type: str | None
     kind: keyword-only
     default: null
-    description: Optional authored body name.
+    description: Optional name of the resulting body.
   - name: taper_deg
     type: Scalar
     kind: keyword-only

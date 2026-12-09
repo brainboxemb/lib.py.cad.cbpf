@@ -2,10 +2,11 @@ id: features.extrude-sketch
 name: extrude
 form: method
 receiver: sketch
-summary: Extrude an authored planar source into a solid.
+summary: Extrude a sketch to create a solid or a cutting tool.
 description: |
-  Create a solid from a completed Sketch. Use + to add material or -
-  to remove material from another body.
+  Extrude a completed sketch along its plane normal. Use the resulting
+  solid on its own, add it to another body with +, or subtract it with -.
+  A through-all extrusion is a cutting tool, not a standalone solid.
 
   **Distance and direction.** A positive distance follows the sketch normal;
   a negative distance reverses it. Direction.BOTH divides the total
@@ -21,37 +22,44 @@ description: |
   diameter 8 mm, select (-20, 0) for the plate with a hole, (0, 0) for the
   circular disk, or both points for the entire rectangle.
 
-  Pattern handles select fixed initial grid identities. Unlike suppression,
-  selecting these identities does not modify the sketch itself.
+  To extrude only selected members of a sketch pattern, pass a selection
+  from that pattern. The selection refers to positions in the original
+  grid. It does not suppress or remove curves from the sketch.
 
   **Through-all cuts.** Set through_all=True and subtract the resulting
   tool from its exact support body. This creates a through cut, not an
   independent infinite solid. To repeat the cut with a body pattern,
   retain the extrusion in a variable and pass that exact variable as
-  the pattern source after subtraction.
+  the pattern source after subtraction. Omit distance, dir and name
+  when using through_all=True.
 
   **Sketch plane and attached geometry.** An explicit Sketch retains
-  its authored plane; independent profiles use XY. Explicit Face
-  support remains unchanged. Supported cardinal datums preserve their
-  authored frame, using native face history when equivalent or an
-  associative explicit datum plane when qualified.
+  its plane; independent profiles use XY. A sketch defined on a Face
+  remains attached to that face. A sketch on a supported top, bottom,
+  front, back, left or right datum retains the coordinate system of
+  that datum. SolidCraft uses the corresponding face or a construction
+  plane linked to the source geometry, where supported.
 
-  Finite joins and cuts on a supported extrusion's historical datum
-  use its original associative frame and the current exact material
-  receiver. This is separate from through-all. Supported simple-profile
-  side datums, literal rotation and bounded union supports follow
-  the Sketch contract. General cut or intersection extrema and arbitrary
-  contour-side support are not inferred from initial native geometry.
+  A finite extrusion used to add or remove material from a body can
+  refer to a supported datum of an earlier extrusion. Its position and
+  orientation follow that datum, while the Boolean operation acts on
+  the current body. This is separate from through-all cutting.
 
-  **Supported regions.** Native extrusion supports simple closed sketch
-  regions and strictly nested rectangle or circle pairs. General planar
-  regions are not yet qualified.
+  See the Sketch definition for supported side datums on simple profiles,
+  fixed rotations and datums on joined bodies. Forge does not derive
+  arbitrary contour-side datums or general extreme points of a cut or
+  intersection from the initial SolidCraft geometry.
 
-  A finite cut can apply multiple independent closed regions directly
-  to a receiver from a detached explicit standard-plane sketch, provided
-  the tool is unnamed, unshifted, not copied and has no sketch patterns.
-  This does not imply support for standalone multi-body extrusion,
-  named or copied multi-region tools, or split receiver results.
+  **Supported regions.** SolidCraft extrusion is verified for simple
+  closed sketch regions and strictly nested pairs of rectangles or
+  circles. General planar regions have not yet been verified.
+
+  A finite cut may use several separate closed regions in a sketch on
+  a standard plane that is not attached to another body. The cutting
+  tool must be unnamed, must not be moved or copied, and the sketch
+  must not contain patterns. This does not establish support for
+  standalone extrusion into multiple bodies, named or copied tools
+  with multiple regions, or cuts that split the target body.
 
   **Taper.** A nonzero or symbolic taper_deg is supported for one finite,
   one-sided rectangle or circle. Positive angles expand the extrusion;
@@ -111,7 +119,7 @@ parameters:
     type: bool
     kind: keyword-only
     default: false
-    description: Native through cut in exact source subtraction; no distance or dir.
+    description: Cut through the entire support body. Use only in subtraction; omit distance, dir and name.
   - name: dir
     type: Direction | None
     kind: keyword-only
@@ -121,12 +129,12 @@ parameters:
     type: str | None
     kind: keyword-only
     default: null
-    description: Optional authored body name.
+    description: Optional name of the resulting body.
   - name: profiles
     type: "list[tuple[float, float]] | SketchProfileSelection | None"
     kind: keyword-only
     default: null
-    description: Exact local XY points or a fixed owner-local grid subset.
+    description: Points in the sketch XY plane identifying closed regions, or a selection from a pattern in the same sketch.
   - name: taper_deg
     type: Scalar
     kind: keyword-only
@@ -134,7 +142,7 @@ parameters:
     unit: deg
     description: Signed draft angle away from the start plane, strictly between -90 and 90.
 returns: Shape
-return_description: An extrusion Shape or deferred through-all tool.
+return_description: A solid Shape or a cutting tool to subtract from the support body.
 examples:
   - name: Face-attached through cut
     file: examples/face_through/model.py

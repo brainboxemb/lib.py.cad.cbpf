@@ -5,7 +5,28 @@ selected experimental track, consult that track's plan and handoff instead.
 Main is a stable release snapshot, not an independently maintained live plan.
 Inspect live GitHub issues, PRs and accepted evidence before acting.
 
-## Current execution order (maintainer decision 2026-12-04)
+## Current priority — API documentation first (maintainer decision 2026-12-09)
+
+The public API reference is the primary deliverable. Suspend the product
+source restructuring program #809, including the unmerged A03b #841 and
+the prepared A04a/A04b changes. Preserve their branches and evidence.
+Do not start A05/A06 or new modeling functionality during this review.
+
+1. Complete the extrusion pilot #845/#846 and inspect its actual Hugo page.
+2. Inventory every active API operation and geometric value type; review
+   in coherent modeling families against the current source, specification
+   and examples. Fix content, terminology and presentation.
+3. Check all reader-facing API text, including generated labels, for the
+   prohibited descriptive term and other unclear engineering wording.
+4. Qualify, publish to DEV and review the actual API Reference and Cheatsheet.
+   Track outstanding entries and do not claim completion from a green build.
+5. Resume the remaining product architecture work only after the API
+   documentation is corrected. The independent test-infrastructure
+   workstream is not changed by this product-track priority decision.
+
+Writing and acceptance rules: [API writing standard](../dhf/architecture/documentation.md#api-writing-and-review-standard).
+
+## Existing execution order and accepted history (2026-12-04 onward)
 
 | Step | Scope | State / dependency |
 | --- | --- | --- |

@@ -4,6 +4,51 @@ Status: change 0015 supersedes the original source-only modeling reference direc
 
 The normative modeling API lives in each snapshot's api/modeling/ category tree. One operation per YAML file, with typed parameters, defaults, units, descriptions, constraints and executable examples. api-bindings.yml links those stable operation IDs to the Python implementation. Griffe validates signatures and generates the separate developer reference. Modeling reference, cheatsheet and modeling.json are projections of the same public contract.
 
+## API writing and review standard
+
+Maintainer decision, 2026-12-09 (#845): correct the complete current
+public API reference before resuming the product source restructuring.
+The API is written for a mechanical designer using Forge, not for the
+developer of its CAD adapter.
+
+- Use ordinary, precise engineering English. Explain the modeling task
+  first, then the required input, expected result and practical usage.
+  Define unfamiliar terms when first needed. Do not write implementation
+  shorthand or invent jargon.
+- Use short paragraphs, descriptive topic labels and concrete examples
+  with dimensions and units. Do not concatenate unrelated obligations
+  into one paragraph. Prefer purpose, syntax, parameters, usage,
+  behavior and limitations in a consistent reading order.
+- Describe parameter meaning, units, defaults, valid ranges, direction,
+  reference frame and failure conditions where applicable. Explain what
+  the resulting body or operation does, including parameter changes
+  when part of the existing contract.
+- The word "native" is forbidden as a descriptive term, including
+  summaries, parameter descriptions, examples' reader-facing titles,
+  captions and support labels. Use SolidCraft or MitCAD where the
+  actual system matters, or describe the actual CAD feature, model,
+  drawing, command or measured result. Do not rename code identifiers,
+  stable IDs, paths, protocol fields or frozen historical sources.
+- Keep the public behavior and limits explicit. Internal class names,
+  implementation mechanisms, qualification history and step numbers
+  belong to the relevant specification, architecture, verification or
+  change record, not to basic usage instructions. Name a CAD system
+  in an API limitation only if the distinction affects the user.
+- Review each operation against its existing API contract, source,
+  relevant specifications and executable examples. Do not silently
+  broaden support or remove a restriction. Preserve signatures,
+  defaults, units, IDs, example code and evidence.
+- Review the actual published-looking Hugo page, not just YAML or
+  generated Markdown. Check paragraph structure, example usefulness,
+  terminology and navigation. A green build does not prove that the
+  explanation is understandable.
+
+Use the existing API YAML as the single source and existing rendering
+pipeline. Work through every active operation and value type, recording
+reviewed, corrected and pending entries. A word scan or paragraph
+length scan is an aid, not acceptance. Do not resume product source
+restructuring merely because the first example is corrected.
+
 ## Tool selection
 
 [Griffe](https://mkdocstrings.github.io/griffe/) is used for source-based implementation validation and developer reference extraction. Test source-only mode with runtime dependencies absent. [Sphinx autodoc](https://www.sphinx-doc.org/en/master/usage/extensions/autodoc.html), [Napoleon](https://www.sphinx-doc.org/en/master/usage/extensions/napoleon.html) and autosummary are an alternative; conventional autodoc imports modules, which is a consideration for backend-free generation.

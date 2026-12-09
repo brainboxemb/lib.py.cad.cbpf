@@ -37,3 +37,18 @@ contracts, stable IDs and support evidence.
 4. Qualify through existing gates; no new CAD step or historical
    snapshot changes. Audit other dense descriptions separately using
    their existing source and verification contracts.
+
+## Maintainer priority change — 2026-12-09
+
+API documentation is now the primary product workstream. Preserve the
+unmerged architecture changes without further implementation. The
+existing AGENTS.md already prohibited descriptive use of the word
+"native"; the first extrusion draft failed to observe that rule.
+Correct all reader-facing prose in both extrusion contracts, including
+summaries, parameters and returns. The additional through-all name
+restriction is already enforced in Sketch.extrude and is documented
+here, not introduced by this change. Preserve code, IDs, signatures,
+defaults and evidence. Define the API writing/review standard in the
+existing documentation guide and update the current plan. Inventory
+197 YAML files across twelve API categories (includes category and
+value-type definitions; not an operation count). Full review pending.

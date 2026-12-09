@@ -10,6 +10,13 @@ CBPF is an independent kernel-less Python CAD library, not production
 Forge (scpf). Work on dev unless another track is explicitly selected. Inspect
 live issues/PRs; resume only the assigned workstream.
 
+## Current priority
+
+Follow the API documentation-first decision in the current development
+plan. Review the [API writing standard](docs/dhf/architecture/documentation.md#api-writing-and-review-standard)
+before editing any public API description. Do not resume the suspended
+product architecture work until the API review is complete.
+
 ## Start here
 
 - New to Forge: [fundamentals](docs/dhf/architecture/fundamentals.md), then
