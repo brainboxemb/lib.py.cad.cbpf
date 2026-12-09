@@ -1111,7 +1111,11 @@ class Shape:
         for index, operation in enumerate(self._intent.pattern_history()):
             if operation is target:
                 return None, index, None
-        return None, None, history_offset(self._intent, target, eligible=is_pattern_source)
+        return (
+            None,
+            None,
+            history_offset(self._intent, target, eligible=is_pattern_source),
+        )
 
     def _pattern(self, intent: BodyPatternIR) -> Shape:
         require_owned(self)
