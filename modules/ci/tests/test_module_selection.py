@@ -1,15 +1,18 @@
 """Verify the supplemental selector independently of CAD and primary CI."""
 
 import json
+import os
 import subprocess
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 from forge_dev_ci.module_selection import (
     changed_paths,
     execution_matrix,
     load_modules,
+    main,
     manual_selection,
     select_modules,
 )
@@ -101,6 +104,37 @@ class ModuleSelectionTests(unittest.TestCase):
             tuple(sorted(modules)),
         )
 
+    def test_actual_root_contract_watches_and_i016_delta(self):
+        modules = load_modules(Path(__file__).resolve().parents[3])
+        self.assertEqual(
+            select_modules(modules, ("qualification.yml",)),
+            ("build", "pages", "verification"),
+        )
+        self.assertEqual(
+            select_modules(modules, ("composition.yml",)), ("build", "pages")
+        )
+        paths = (
+            "qualification.yml", "composition.yml",
+            "docs/dhf/changes/0343-infra0016-copy-parameter-edit-test-ownership.md",
+            "tests/native_legacy/test_body_copy_native.py",
+            "tests/integration/forge/test_body_copy_native.py",
+            "tests/native_legacy/test_parameter_transforms_native.py",
+            "tests/integration/forge/test_parameter_transforms_native.py",
+            "tests/native_legacy/test_parameter_sketch_move_native.py",
+            "tests/integration/forge/test_parameter_sketch_move_native.py",
+        )
+        self.assertEqual(
+            select_modules(modules, paths), ("build", "pages", "verification")
+        )
+        self.assertEqual(
+            select_modules(modules, paths + ("unknown-root.yml",)),
+            tuple(sorted(modules)),
+        )
+        self.assertEqual(
+            select_modules(modules, paths + (".github/workflows/ci.yml",)),
+            tuple(sorted(modules)),
+        )
+
     def test_manual_install_closure_does_not_run_dependencies(self):
         modules = load_modules(self.root)
         selection = manual_selection(modules, "pages")
@@ -140,8 +174,39 @@ class ModuleSelectionTests(unittest.TestCase):
         self.assertEqual(set(paths), {"guide.md", "modules/pages/source.py"})
         self.assertEqual(select_modules(load_modules(self.root), paths), ("pages",))
         event["pull_request"]["head"]["sha"] = "0" * 40
-        self.assertIsNone(changed_paths(self.root, event))
-        self.assertIsNone(changed_paths(self.root, {}))
+        with self.assertRaisesRegex(ValueError, "Invalid PR base/head"):
+            changed_paths(self.root, event)
+        with self.assertRaisesRegex(ValueError, "Missing PR base/head"):
+            changed_paths(self.root, {})
+
+    def test_stale_pr_cli_never_emits_a_matrix(self):
+        self.git("init", "-q", "-b", "main")
+        self.git("config", "user.email", "test@example.invalid")
+        self.git("config", "user.name", "Test")
+        old_base = self.commit("guide.md", "old")
+        self.git("checkout", "-qb", "candidate")
+        head = self.commit("report.md", "report")
+        self.git("checkout", "-q", "main")
+        self.commit("unrelated.py", "base-only")
+        self.git("merge", "--no-ff", "-qm", "merge candidate", "candidate")
+        event = self.root / "event.json"
+        event.write_text(json.dumps({
+            "pull_request": {"base": {"sha": old_base}, "head": {"sha": head}},
+        }))
+        output = self.root / "github-output"
+        old = Path.cwd()
+        try:
+            os.chdir(self.root)
+            with patch.dict(os.environ, {
+                "GITHUB_EVENT_NAME": "pull_request",
+                "GITHUB_EVENT_PATH": str(event),
+                "GITHUB_OUTPUT": str(output),
+            }):
+                with self.assertRaisesRegex(ValueError, "checkout parents differ"):
+                    main()
+        finally:
+            os.chdir(old)
+        self.assertFalse(output.exists())
 
     def test_actual_repository_module_dependencies(self):
         root = Path(__file__).resolve().parents[3]

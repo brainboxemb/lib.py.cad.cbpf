@@ -104,7 +104,7 @@ def _check_browser(
             )
             assert len(options) >= 2, options
             spec = next(value for value in options if value.startswith("example-spec-"))
-            req = next(value for value in options if value.startswith("example-req-"))
+            ver = next(value for value in options if value.startswith("example-ver-"))
             left.evaluate("(pane) => { pane.scrollTop = 80; }")
             left_scroll = left.evaluate("(pane) => pane.scrollTop")
             assert left_scroll > 0, "Selected model must exercise actual scrolling"
@@ -154,7 +154,9 @@ def _check_browser(
             primary.select_option("")
             page.screenshot(path=str(output / "desktop.png"))
             primary.select_option(spec)
-            select.select_option(req)
+            select.select_option(ver)
+            expect(primary).to_have_value(spec)
+            expect(select).to_have_value(ver)
             page.screenshot(path=str(output / "desktop-records.png"))
 
         # Reopening the browser with the same profile exercises real storage.
