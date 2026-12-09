@@ -9,48 +9,35 @@
 <link rel="apple-touch-icon" href="/lib.py.cad.cbpf/dev/apple-touch-icon.png" sizes="180x180" />
 <link fetchpriority="low" href="/lib.py.cad.cbpf/dev/site.webmanifest" rel="manifest" />
 <title>shape2d.mirror – CBPF</title>
-  <meta name="description" content="Source-only developer context — 4e0c50f547170d7e88717e1c4ac705b79545a732 (step0133). Declarations are not test results.
-Stale source: the current lane is 154e257e8fbe91a8156857102e8d8748defd9530. Read the current source before making a change.
+  <meta name="description" content="Source-only developer context — 2f184266831bbd1c5ea7b396c4fef51d8c00b007 (step0136). Declarations are not test results.
 Exact documentation projection manifest.
-Published qualification baseline — step0136 · 154e257e8fbe91a8156857102e8d8748defd9530. Historical evidence only; not qualification of the developer source above. Manifest · Observed verification.
+Published qualification baseline — step0136 · 2f184266831bbd1c5ea7b396c4fef51d8c00b007. Adopted qualification; original execution 6d493eaf1f9144f4b33c445630b8c2a0d9053b1a, no tests repeated. Manifest · Observed verification · Selective test evidence index.
+Relative raw paths in the copied evidence records resolve against the exact original build revision, not the documentation branch.
 Find a feature · Developer workflow
 Reflect one independent contour in local sketch coordinates.
-contour.mirror(axis) Authoritative public API
-Where to make the change cbpf.frontend.primitives2d.contour.Contour2D.mirror Executable examples Independent rounded contours Behavior to preserve or change Functional contracts Copy a Polygon2D or Path2D as a distinct authored contour retaining names, symbolic dimensions, exact arcs and radii. Independent movement or reflection does not change the original. — SPEC-CMIRROR-INDEPENDENT Axis.X reflects local Y and Axis.Y reflects local X through the origin. A standalone reflection returns an independent value and reflects the separate translation consistently. — SPEC-CMIRROR-REFLECT Modify an owned contour only in its active sketch; reject closed or foreign sketch use and nonplanar reflection axes. — SPEC-CMIRROR-OWNER Independent contours retain separate authored geometry and do not imply an associative native sketch mirror pattern. — SPEC-CMIRROR-NATIVE Backend contracts Realize independent authored contours with their exact arcs and rounded corners, without a native associative mirror dependency between them. — BKS-SC-CMIRROR-CONTOURS How to verify the change Copy, reflect and independently move a named symbolic polygon inside its sketch. Three distinct contours retain expected placements, segment names, corner radius and exact symbolic negation. VER-CMIRROR-OWNED-COPY · unit.frontend" /><link rel="canonical" href="https://brainboxemb.github.io/lib.py.cad.cbpf/dev/developer/topics/shape2d-mirror/" itemprop="url" />
+contour.mirror(axis) Authoritative public API" /><link rel="canonical" href="https://brainboxemb.github.io/lib.py.cad.cbpf/dev/developer/topics/shape2d-mirror/" itemprop="url" />
 
 <meta property="og:title" content="shape2d.mirror">
 <meta
   property="og:description"
   content="
     
-      Source-only developer context — 4e0c50f547170d7e88717e1c4ac705b79545a732 (step0133). Declarations are not test results.
-Stale source: the current lane is 154e257e8fbe91a8156857102e8d8748defd9530. Read the current source before making a change.
+      Source-only developer context — 2f184266831bbd1c5ea7b396c4fef51d8c00b007 (step0136). Declarations are not test results.
+
 
 Exact documentation projection manifest.
 
 
-Published qualification baseline — step0136 · 154e257e8fbe91a8156857102e8d8748defd9530.
-Historical evidence only; not qualification of the developer source above.
-Manifest · Observed verification.
-
+Published qualification baseline — step0136 · 2f184266831bbd1c5ea7b396c4fef51d8c00b007.
+Adopted qualification; original execution 6d493eaf1f9144f4b33c445630b8c2a0d9053b1a, no tests repeated.
+Manifest · Observed verification · Selective test evidence index.
+Relative raw paths in the copied evidence records resolve against the exact original build revision, not the documentation branch.
 
 
 Find a feature · Developer workflow
 Reflect one independent contour in local sketch coordinates.
 contour.mirror(axis)
 Authoritative public API
-Where to make the change
-cbpf.frontend.primitives2d.contour.Contour2D.mirror
-Executable examplesIndependent rounded contours
-Behavior to preserve or change
-
-Functional contractsCopy a Polygon2D or Path2D as a distinct authored contour retaining names, symbolic dimensions, exact arcs and radii. Independent movement or reflection does not change the original. — SPEC-CMIRROR-INDEPENDENTAxis.X reflects local Y and Axis.Y reflects local X through the origin. A standalone reflection returns an independent value and reflects the separate translation consistently. — SPEC-CMIRROR-REFLECTModify an owned contour only in its active sketch; reject closed or foreign sketch use and nonplanar reflection axes. — SPEC-CMIRROR-OWNERIndependent contours retain separate authored geometry and do not imply an associative native sketch mirror pattern. — SPEC-CMIRROR-NATIVE
-Backend contractsRealize independent authored contours with their exact arcs and rounded corners, without a native associative mirror dependency between them. — BKS-SC-CMIRROR-CONTOURS
-How to verify the change
-
-Copy, reflect and independently move a named symbolic polygon inside its sketch.
-Three distinct contours retain expected placements, segment names, corner radius and exact symbolic negation.VER-CMIRROR-OWNED-COPY · unit.frontend
-
     
   ">
 <meta
@@ -64,25 +51,23 @@ Three distinct contours retain expected placements, segment names, corner radius
 
 
 	<meta itemprop="name" content="shape2d.mirror">
-	<meta itemprop="description" content="Source-only developer context — 4e0c50f547170d7e88717e1c4ac705b79545a732 (step0133). Declarations are not test results.
-Stale source: the current lane is 154e257e8fbe91a8156857102e8d8748defd9530. Read the current source before making a change.
+	<meta itemprop="description" content="Source-only developer context — 2f184266831bbd1c5ea7b396c4fef51d8c00b007 (step0136). Declarations are not test results.
 Exact documentation projection manifest.
-Published qualification baseline — step0136 · 154e257e8fbe91a8156857102e8d8748defd9530. Historical evidence only; not qualification of the developer source above. Manifest · Observed verification.
+Published qualification baseline — step0136 · 2f184266831bbd1c5ea7b396c4fef51d8c00b007. Adopted qualification; original execution 6d493eaf1f9144f4b33c445630b8c2a0d9053b1a, no tests repeated. Manifest · Observed verification · Selective test evidence index.
+Relative raw paths in the copied evidence records resolve against the exact original build revision, not the documentation branch.
 Find a feature · Developer workflow
 Reflect one independent contour in local sketch coordinates.
-contour.mirror(axis) Authoritative public API
-Where to make the change cbpf.frontend.primitives2d.contour.Contour2D.mirror Executable examples Independent rounded contours Behavior to preserve or change Functional contracts Copy a Polygon2D or Path2D as a distinct authored contour retaining names, symbolic dimensions, exact arcs and radii. Independent movement or reflection does not change the original. — SPEC-CMIRROR-INDEPENDENT Axis.X reflects local Y and Axis.Y reflects local X through the origin. A standalone reflection returns an independent value and reflects the separate translation consistently. — SPEC-CMIRROR-REFLECT Modify an owned contour only in its active sketch; reject closed or foreign sketch use and nonplanar reflection axes. — SPEC-CMIRROR-OWNER Independent contours retain separate authored geometry and do not imply an associative native sketch mirror pattern. — SPEC-CMIRROR-NATIVE Backend contracts Realize independent authored contours with their exact arcs and rounded corners, without a native associative mirror dependency between them. — BKS-SC-CMIRROR-CONTOURS How to verify the change Copy, reflect and independently move a named symbolic polygon inside its sketch. Three distinct contours retain expected placements, segment names, corner radius and exact symbolic negation. VER-CMIRROR-OWNED-COPY · unit.frontend">
-	<meta itemprop="wordCount" content="402">
+contour.mirror(axis) Authoritative public API">
+	<meta itemprop="wordCount" content="409">
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="shape2d.mirror">
-	<meta name="twitter:description" content="Source-only developer context — 4e0c50f547170d7e88717e1c4ac705b79545a732 (step0133). Declarations are not test results.
-Stale source: the current lane is 154e257e8fbe91a8156857102e8d8748defd9530. Read the current source before making a change.
+	<meta name="twitter:description" content="Source-only developer context — 2f184266831bbd1c5ea7b396c4fef51d8c00b007 (step0136). Declarations are not test results.
 Exact documentation projection manifest.
-Published qualification baseline — step0136 · 154e257e8fbe91a8156857102e8d8748defd9530. Historical evidence only; not qualification of the developer source above. Manifest · Observed verification.
+Published qualification baseline — step0136 · 2f184266831bbd1c5ea7b396c4fef51d8c00b007. Adopted qualification; original execution 6d493eaf1f9144f4b33c445630b8c2a0d9053b1a, no tests repeated. Manifest · Observed verification · Selective test evidence index.
+Relative raw paths in the copied evidence records resolve against the exact original build revision, not the documentation branch.
 Find a feature · Developer workflow
 Reflect one independent contour in local sketch coordinates.
-contour.mirror(axis) Authoritative public API
-Where to make the change cbpf.frontend.primitives2d.contour.Contour2D.mirror Executable examples Independent rounded contours Behavior to preserve or change Functional contracts Copy a Polygon2D or Path2D as a distinct authored contour retaining names, symbolic dimensions, exact arcs and radii. Independent movement or reflection does not change the original. — SPEC-CMIRROR-INDEPENDENT Axis.X reflects local Y and Axis.Y reflects local X through the origin. A standalone reflection returns an independent value and reflects the separate translation consistently. — SPEC-CMIRROR-REFLECT Modify an owned contour only in its active sketch; reject closed or foreign sketch use and nonplanar reflection axes. — SPEC-CMIRROR-OWNER Independent contours retain separate authored geometry and do not imply an associative native sketch mirror pattern. — SPEC-CMIRROR-NATIVE Backend contracts Realize independent authored contours with their exact arcs and rounded corners, without a native associative mirror dependency between them. — BKS-SC-CMIRROR-CONTOURS How to verify the change Copy, reflect and independently move a named symbolic polygon inside its sketch. Three distinct contours retain expected placements, segment names, corner radius and exact symbolic negation. VER-CMIRROR-OWNED-COPY · unit.frontend">
+contour.mirror(axis) Authoritative public API">
 
     <link rel="preload" href="/lib.py.cad.cbpf/dev/css/compiled/main.min.9b182cf15584dbbc771ab692f0f4a71485e34e8d1f9ccd15700d45796c1d8dec.css" as="style" integrity="sha256-mxgs8VWE27x3GraS8PSnFIXjTo0fnM0VcA1FeWwdjew=" />
     <link href="/lib.py.cad.cbpf/dev/css/compiled/main.min.9b182cf15584dbbc771ab692f0f4a71485e34e8d1f9ccd15700d45796c1d8dec.css" rel="stylesheet" integrity="sha256-mxgs8VWE27x3GraS8PSnFIXjTo0fnM0VcA1FeWwdjew=" />
@@ -609,48 +594,48 @@ Where to make the change cbpf.frontend.primitives2d.contour.Contour2D.mirror Exe
           
           
 
-<p><strong>Source-only developer context</strong> — <code>4e0c50f547170d7e88717e1c4ac705b79545a732</code> (step0133). Declarations are not test results.</p>
-<p><strong>Stale source:</strong> the current lane is <code>154e257e8fbe91a8156857102e8d8748defd9530</code>. Read the current source before making a change.</p>
-
-<p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/59f4fe37cced4ef9409698f29f7483384ad5cdf6/manifest.json">Exact documentation projection manifest</a>.</p>
+<p><strong>Source-only developer context</strong> — <code>2f184266831bbd1c5ea7b396c4fef51d8c00b007</code> (step0136). Declarations are not test results.</p>
 
 
-<p><strong>Published qualification baseline</strong> — step0136 · <code>154e257e8fbe91a8156857102e8d8748defd9530</code>.
-Historical evidence only; not qualification of the developer source above.
-<a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ee89af50624466d03eab3dc40994c0133157d395/step0136/manifest.json">Manifest</a> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ee89af50624466d03eab3dc40994c0133157d395/step0136/tests/verification.json">Observed verification</a>.</p>
+<p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ff19b7ba13e40d5be94f29fc36300af50cb8da/manifest.json">Exact documentation projection manifest</a>.</p>
 
+
+<p><strong>Published qualification baseline</strong> — step0136 · <code>2f184266831bbd1c5ea7b396c4fef51d8c00b007</code>.
+Adopted qualification; original execution <code>6d493eaf1f9144f4b33c445630b8c2a0d9053b1a</code>, no tests repeated.
+<a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/76feed34c731d896b944c2aaa24ba1a7276f04e6/current/step0136/manifest.json">Manifest</a> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/76feed34c731d896b944c2aaa24ba1a7276f04e6/current/step0136/tests/verification.json">Observed verification</a> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ff19b7ba13e40d5be94f29fc36300af50cb8da/agent/evidence/index.json">Selective test evidence index</a>.</p>
+<p>Relative raw paths in the copied evidence records resolve against the <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/tree/76feed34c731d896b944c2aaa24ba1a7276f04e6">exact original build revision</a>, not the documentation branch.</p>
 
 
 <p><a href="../">Find a feature</a> · <a href="../../">Developer workflow</a></p>
 <p>Reflect one independent contour in local sketch coordinates.</p>
 <pre><code>contour.mirror(axis)</code></pre>
-<p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4e0c50f547170d7e88717e1c4ac705b79545a732/api/modeling/shape2d/mirror.yml#L1">Authoritative public API</a></p>
+<p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2f184266831bbd1c5ea7b396c4fef51d8c00b007/api/modeling/shape2d/mirror.yml#L1">Authoritative public API</a></p>
 <h2 id="implementation">Where to make the change</h2>
-<ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4e0c50f547170d7e88717e1c4ac705b79545a732/src/cbpf/frontend/primitives2d/contour.py#L39"><code>cbpf.frontend.primitives2d.contour.Contour2D.mirror</code></a></li></ul>
-<h3>Executable examples</h3><ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4e0c50f547170d7e88717e1c4ac705b79545a732/examples/contour_copy_mirror/model.py">Independent rounded contours</a></li></ul>
+<ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2f184266831bbd1c5ea7b396c4fef51d8c00b007/src/cbpf/frontend/primitives2d/contour.py#L39"><code>cbpf.frontend.primitives2d.contour.Contour2D.mirror</code></a></li></ul>
+<h3>Executable examples</h3><ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2f184266831bbd1c5ea7b396c4fef51d8c00b007/examples/contour_copy_mirror/model.py">Independent rounded contours</a></li></ul>
 <h2 id="behavior">Behavior to preserve or change</h2>
 
-<h3>Functional contracts</h3><ul><li>Copy a Polygon2D or Path2D as a distinct authored contour retaining names, symbolic dimensions, exact arcs and radii. Independent movement or reflection does not change the original. — <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4e0c50f547170d7e88717e1c4ac705b79545a732/docs/dhf/specifications/shape2d/contour-transformations.yml#L4">SPEC-CMIRROR-INDEPENDENT</a></li><li>Axis.X reflects local Y and Axis.Y reflects local X through the origin. A standalone reflection returns an independent value and reflects the separate translation consistently. — <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4e0c50f547170d7e88717e1c4ac705b79545a732/docs/dhf/specifications/shape2d/contour-transformations.yml#L6">SPEC-CMIRROR-REFLECT</a></li><li>Modify an owned contour only in its active sketch; reject closed or foreign sketch use and nonplanar reflection axes. — <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4e0c50f547170d7e88717e1c4ac705b79545a732/docs/dhf/specifications/shape2d/contour-transformations.yml#L8">SPEC-CMIRROR-OWNER</a></li><li>Independent contours retain separate authored geometry and do not imply an associative native sketch mirror pattern. — <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4e0c50f547170d7e88717e1c4ac705b79545a732/docs/dhf/specifications/shape2d/contour-transformations.yml#L10">SPEC-CMIRROR-NATIVE</a></li></ul>
-<h3>Backend contracts</h3><ul><li>Realize independent authored contours with their exact arcs and rounded corners, without a native associative mirror dependency between them. — <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4e0c50f547170d7e88717e1c4ac705b79545a732/docs/dhf/specifications/backends/solidcraft/mirror.yml#L6">BKS-SC-CMIRROR-CONTOURS</a></li></ul>
+<h3>Functional contracts</h3><ul><li>Copy a Polygon2D or Path2D as a distinct authored contour retaining names, symbolic dimensions, exact arcs and radii. Independent movement or reflection does not change the original. — <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2f184266831bbd1c5ea7b396c4fef51d8c00b007/docs/dhf/specifications/shape2d/contour-transformations.yml#L4">SPEC-CMIRROR-INDEPENDENT</a></li><li>Axis.X reflects local Y and Axis.Y reflects local X through the origin. A standalone reflection returns an independent value and reflects the separate translation consistently. — <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2f184266831bbd1c5ea7b396c4fef51d8c00b007/docs/dhf/specifications/shape2d/contour-transformations.yml#L6">SPEC-CMIRROR-REFLECT</a></li><li>Modify an owned contour only in its active sketch; reject closed or foreign sketch use and nonplanar reflection axes. — <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2f184266831bbd1c5ea7b396c4fef51d8c00b007/docs/dhf/specifications/shape2d/contour-transformations.yml#L8">SPEC-CMIRROR-OWNER</a></li><li>Independent contours retain separate authored geometry and do not imply an associative native sketch mirror pattern. — <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2f184266831bbd1c5ea7b396c4fef51d8c00b007/docs/dhf/specifications/shape2d/contour-transformations.yml#L10">SPEC-CMIRROR-NATIVE</a></li></ul>
+<h3>Backend contracts</h3><ul><li>Realize independent authored contours with their exact arcs and rounded corners, without a native associative mirror dependency between them. — <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2f184266831bbd1c5ea7b396c4fef51d8c00b007/docs/dhf/specifications/backends/solidcraft/mirror.yml#L6">BKS-SC-CMIRROR-CONTOURS</a></li></ul>
 <h2 id="verification">How to verify the change</h2>
 
 <details class="forge-record"><summary>Copy, reflect and independently move a named symbolic polygon inside its sketch.</summary><div class="forge-record-body">
-<ul><li>Three distinct contours retain expected placements, segment names, corner radius and exact symbolic negation.</li></ul><p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4e0c50f547170d7e88717e1c4ac705b79545a732/docs/dhf/verification/shape2d/contour-transformations.yml#L2">VER-CMIRROR-OWNED-COPY</a> · unit.frontend</p>
+<ul><li>Three distinct contours retain expected placements, segment names, corner radius and exact symbolic negation.</li></ul><p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2f184266831bbd1c5ea7b396c4fef51d8c00b007/docs/dhf/verification/shape2d/contour-transformations.yml#L2">VER-CMIRROR-OWNED-COPY</a> · unit.frontend</p>
 </div></details>
 
 <details class="forge-record"><summary>Reflect a moved standalone arc contour across X.</summary><div class="forge-record-body">
-<ul><li>Original and reflected offsets, reflected arc through-point and retained segment names match independent expected values.</li></ul><p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4e0c50f547170d7e88717e1c4ac705b79545a732/docs/dhf/verification/shape2d/contour-transformations.yml#L8">VER-CMIRROR-STANDALONE</a> · unit.frontend</p>
+<ul><li>Original and reflected offsets, reflected arc through-point and retained segment names match independent expected values.</li></ul><p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2f184266831bbd1c5ea7b396c4fef51d8c00b007/docs/dhf/verification/shape2d/contour-transformations.yml#L8">VER-CMIRROR-STANDALONE</a> · unit.frontend</p>
 </div></details>
 
 <details class="forge-record"><summary>Attempt invalid owner-scope operations and a nonplanar reflection.</summary><div class="forge-record-body">
-<ul><li>All four invalid operations raise ForgeError.</li></ul><p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4e0c50f547170d7e88717e1c4ac705b79545a732/docs/dhf/verification/shape2d/contour-transformations.yml#L14">VER-CMIRROR-INVALID-OWNER</a> · unit.frontend</p>
+<ul><li>All four invalid operations raise ForgeError.</li></ul><p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2f184266831bbd1c5ea7b396c4fef51d8c00b007/docs/dhf/verification/shape2d/contour-transformations.yml#L14">VER-CMIRROR-INVALID-OWNER</a> · unit.frontend</p>
 </div></details>
 
 <details class="forge-record"><summary>Execute the documented independent rounded contours and inspect the reopened sketch.</summary><div class="forge-record-body">
-<ul><li>Expected IR agrees, 15 normal curves, three arcs with exact centers and radii, three independent profile areas and stable curve IDs are observed. Three native sketch fillets execute and no solid bodies are created.</li></ul><p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4e0c50f547170d7e88717e1c4ac705b79545a732/docs/dhf/verification/shape2d/contour-transformations.yml#L20">VER-SC-CMIRROR-REOPEN</a> · native.legacy</p>
+<ul><li>Expected IR agrees, 15 normal curves, three arcs with exact centers and radii, three independent profile areas and stable curve IDs are observed. Three native sketch fillets execute and no solid bodies are created.</li></ul><p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2f184266831bbd1c5ea7b396c4fef51d8c00b007/docs/dhf/verification/shape2d/contour-transformations.yml#L20">VER-SC-CMIRROR-REOPEN</a> · native.legacy</p>
 </div></details>
 
-<h3>Declared tests</h3><ul><li><a href="../../tests/#test-sc-cmirror-reopen">TEST-SC-CMIRROR-REOPEN</a> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4e0c50f547170d7e88717e1c4ac705b79545a732/tests/native_legacy/test_contour_transformations_native.py#L18">Source</a></li><li><a href="../../tests/#test-cmirror-owned-copy">TEST-CMIRROR-OWNED-COPY</a> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4e0c50f547170d7e88717e1c4ac705b79545a732/tests/unit/frontend/test_contour_transformations.py#L21">Source</a> — Keep copied sketch contours independent.</li><li><a href="../../tests/#test-cmirror-standalone">TEST-CMIRROR-STANDALONE</a> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4e0c50f547170d7e88717e1c4ac705b79545a732/tests/unit/frontend/test_contour_transformations.py#L52">Source</a> — Reflect a moved standalone arc contour.</li><li><a href="../../tests/#test-cmirror-invalid-owner">TEST-CMIRROR-INVALID-OWNER</a> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4e0c50f547170d7e88717e1c4ac705b79545a732/tests/unit/frontend/test_contour_transformations.py#L76">Source</a> — Reject transformations outside the contour owner.</li></ul>
+<h3>Declared tests</h3><ul><li><a href="../../tests/#test-sc-cmirror-reopen">TEST-SC-CMIRROR-REOPEN</a> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2f184266831bbd1c5ea7b396c4fef51d8c00b007/tests/native_legacy/test_contour_transformations_native.py#L18">Source</a></li><li><a href="../../tests/#test-cmirror-owned-copy">TEST-CMIRROR-OWNED-COPY</a> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2f184266831bbd1c5ea7b396c4fef51d8c00b007/tests/unit/frontend/test_contour_transformations.py#L21">Source</a> — Keep copied sketch contours independent.</li><li><a href="../../tests/#test-cmirror-standalone">TEST-CMIRROR-STANDALONE</a> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2f184266831bbd1c5ea7b396c4fef51d8c00b007/tests/unit/frontend/test_contour_transformations.py#L52">Source</a> — Reflect a moved standalone arc contour.</li><li><a href="../../tests/#test-cmirror-invalid-owner">TEST-CMIRROR-INVALID-OWNER</a> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2f184266831bbd1c5ea7b396c4fef51d8c00b007/tests/unit/frontend/test_contour_transformations.py#L76">Source</a> — Reject transformations outside the contour owner.</li></ul>
 <h2>Limits of this reading plan</h2>
 <ul><li>Family membership is advisory, not clause-level dependency proof.</li><li>No transitive dependency closure or automatic test-selection authority.</li><li>Static TEST declarations are not observed execution outcomes.</li><li>Backend implementation symbol mapping is unavailable; inspect backend source.</li></ul>
 
@@ -769,7 +754,7 @@ Historical evidence only; not qualification of the developer source above.
     </div>
   </dialog>
     <script defer src="/lib.py.cad.cbpf/dev/js/main.min.6f37622a40baf1aea45e427d480317d57c6dffc9eba99e6fe42c4fb361e8c894.js" integrity="sha256-bzdiKkC68a6kXkJ9SAMX1Xxt/8nrqZ5v5CxPs2HoyJQ="></script>
-<script defer src="/lib.py.cad.cbpf/dev/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/dev/en.search.min.52b5a5b07c8b72fbe4662333bc591d3f932ca3416f5af000cada425c8e03fe1b.js" integrity="sha256-UrWlsHyLcvvkZiMzvFkdP5Mso0FvWvAAytpCXI4D/hs="></script>
+<script defer src="/lib.py.cad.cbpf/dev/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/dev/en.search.min.b7487358af6f64c891ee87cf89d0b47b08434dd40080f47aae089b120da59b47.js" integrity="sha256-t0hzWK9vZMiR7ofPidC0ewhDTdQAgPR6rgibEg2lm0c="></script>
     <script defer src="/lib.py.cad.cbpf/dev/en.search-dialog.min.fda123910557b5b3a328696105af51f85abc3cfc6784387c49b11b5b857b256f.js" integrity="sha256-/aEjkQVXtbOjKGlhBa9R&#43;Fq8PPxnhDh8SbEbW4V7JW8="></script>
   </body>
 </html>
