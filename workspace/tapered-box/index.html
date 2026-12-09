@@ -17,8 +17,8 @@ from cbpf import Anchor, TaperedBox model = TaperedBox(60, 40, 10, from_z=5, ins
 No named model parameters declared.
 Expected model setup (IR) { &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;left&#34;: { &#34;geometry&#34;: { &#34;direction&#34;: null, &#34;distance&#34;: 5, &#34;source&#34;: { &#34;entities&#34;: [ { &#34;length&#34;: 60, &#34;position&#34;: [ 0, 0 ], &#34;type&#34;: &#34;rectangle2d&#34;, &#34;width&#34;: 40 } ], &#34;name&#34;: &#34;DraftBox base&#34;, &#34;origin&#34;: [ 0, 0, 0 ], &#34;plane&#34;: &#34;XY&#34;, &#34;type&#34;: &#34;sketch&#34; }, &#34;type&#34;: &#34;extrude&#34; }, &#34;name&#34;: &#34;DraftBox&#34;, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;operation&#34;: &#34;join&#34;, &#34;right&#34;: { &#34;geometry&#34;: { &#34;direction&#34;: null, &#34;distance&#34;: 5, &#34;source&#34;: { &#34;entities&#34;: [ { &#34;length&#34;: 60, &#34;position&#34;: [ 0, 0 ], &#34;type&#34;: &#34;rectangle2d&#34;, &#34;width&#34;: 40 } ], &#34;name&#34;: &#34;DraftBox upper&#34;, &#34;plane&#34;: { &#34;name&#34;: &#34;top&#34;, &#34;owner&#34;: { &#34;geometry&#34;: { &#34;direction&#34;: null, &#34;distance&#34;: 5, &#34;source&#34;: { &#34;entities&#34;: [ { &#34;length&#34;: 60, &#34;position&#34;: [ 0, 0 ], &#34;type&#34;: &#34;rectangle2d&#34;, &#34;width&#34;: 40 } ], &#34;name&#34;: &#34;DraftBox base&#34;, &#34;origin&#34;: [ 0, 0, 0 ], &#34;plane&#34;: &#34;XY&#34;, &#34;type&#34;: &#34;sketch&#34; }, &#34;type&#34;: &#34;extrude&#34; }, &#34;name&#34;: &#34;DraftBox&#34;, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;type&#34;: &#34;datum&#34; }, &#34;type&#34;: &#34;sketch&#34; }, &#34;taper_deg&#34;: -45, &#34;type&#34;: &#34;extrude&#34; }, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;type&#34;: &#34;boolean&#34; }, &#34;name&#34;: &#34;DraftBox&#34;, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 Body Closed Volume (mm³) Bounds (mm) DraftBox true 21666.666666666664 Min: [-30,-20,0]
-Max: [30,20,10] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 30, 20, 10 ], &#34;minimum&#34;: [ -30, -20, 0 ], &#34;name&#34;: &#34;DraftBox&#34;, &#34;volume_mm3&#34;: 21666.666666666664 } ], &#34;execution_id&#34;: &#34;2073b714-dec4-43fc-9b73-59f4ce39b1eb&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0125 · passed
-Source revision: 4b6779ae5f51ab952d2162aa5ef40095ead7f5fc
+Max: [30,20,10] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 30, 20, 10 ], &#34;minimum&#34;: [ -30, -20, 0 ], &#34;name&#34;: &#34;DraftBox&#34;, &#34;volume_mm3&#34;: 21666.666666666664 } ], &#34;execution_id&#34;: &#34;250e7127-f123-433b-b484-6bff5f18b14c&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0125 · passed
+Source revision: c1968a4b47a54b82f5958aef9e833c27863e1b60
 Related record Overview API Reference TaperedBox Create a straight rectangular base and inward drafted top.
 TaperedBox(length, width, height, *, from_z, inset, anchor=Anchor.CENTER, name=None)
 The transition is measured from the bottom. The inset is the inward offset of each side at the top. Compose a straight extrusion and a native tapered extrusion joined to the exact lower body.
@@ -4562,7 +4562,7 @@ model = TaperedBox(60, 40, 10, from_z=5, inset=5, anchor=Anchor.BOTTOM, name=&#3
       &#34;volume_mm3&#34;: 21666.666666666664
     }
   ],
-  &#34;execution_id&#34;: &#34;2073b714-dec4-43fc-9b73-59f4ce39b1eb&#34;,
+  &#34;execution_id&#34;: &#34;250e7127-f123-433b-b484-6bff5f18b14c&#34;,
   &#34;result&#34;: &#34;passed&#34;
 }
     
@@ -4573,7 +4573,7 @@ model = TaperedBox(60, 40, 10, from_z=5, inset=5, anchor=Anchor.BOTTOM, name=&#3
   
   Qualification context
   step0125 · passed
-  Source revision: 4b6779ae5f51ab952d2162aa5ef40095ead7f5fc
+  Source revision: c1968a4b47a54b82f5958aef9e833c27863e1b60
   
   
 
@@ -5645,8 +5645,8 @@ from cbpf import Anchor, TaperedBox model = TaperedBox(60, 40, 10, from_z=5, ins
 No named model parameters declared.
 Expected model setup (IR) { &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;left&#34;: { &#34;geometry&#34;: { &#34;direction&#34;: null, &#34;distance&#34;: 5, &#34;source&#34;: { &#34;entities&#34;: [ { &#34;length&#34;: 60, &#34;position&#34;: [ 0, 0 ], &#34;type&#34;: &#34;rectangle2d&#34;, &#34;width&#34;: 40 } ], &#34;name&#34;: &#34;DraftBox base&#34;, &#34;origin&#34;: [ 0, 0, 0 ], &#34;plane&#34;: &#34;XY&#34;, &#34;type&#34;: &#34;sketch&#34; }, &#34;type&#34;: &#34;extrude&#34; }, &#34;name&#34;: &#34;DraftBox&#34;, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;operation&#34;: &#34;join&#34;, &#34;right&#34;: { &#34;geometry&#34;: { &#34;direction&#34;: null, &#34;distance&#34;: 5, &#34;source&#34;: { &#34;entities&#34;: [ { &#34;length&#34;: 60, &#34;position&#34;: [ 0, 0 ], &#34;type&#34;: &#34;rectangle2d&#34;, &#34;width&#34;: 40 } ], &#34;name&#34;: &#34;DraftBox upper&#34;, &#34;plane&#34;: { &#34;name&#34;: &#34;top&#34;, &#34;owner&#34;: { &#34;geometry&#34;: { &#34;direction&#34;: null, &#34;distance&#34;: 5, &#34;source&#34;: { &#34;entities&#34;: [ { &#34;length&#34;: 60, &#34;position&#34;: [ 0, 0 ], &#34;type&#34;: &#34;rectangle2d&#34;, &#34;width&#34;: 40 } ], &#34;name&#34;: &#34;DraftBox base&#34;, &#34;origin&#34;: [ 0, 0, 0 ], &#34;plane&#34;: &#34;XY&#34;, &#34;type&#34;: &#34;sketch&#34; }, &#34;type&#34;: &#34;extrude&#34; }, &#34;name&#34;: &#34;DraftBox&#34;, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;type&#34;: &#34;datum&#34; }, &#34;type&#34;: &#34;sketch&#34; }, &#34;taper_deg&#34;: -45, &#34;type&#34;: &#34;extrude&#34; }, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;type&#34;: &#34;boolean&#34; }, &#34;name&#34;: &#34;DraftBox&#34;, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 Body Closed Volume (mm³) Bounds (mm) DraftBox true 21666.666666666664 Min: [-30,-20,0]
-Max: [30,20,10] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 30, 20, 10 ], &#34;minimum&#34;: [ -30, -20, 0 ], &#34;name&#34;: &#34;DraftBox&#34;, &#34;volume_mm3&#34;: 21666.666666666664 } ], &#34;execution_id&#34;: &#34;2073b714-dec4-43fc-9b73-59f4ce39b1eb&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0125 · passed
-Source revision: 4b6779ae5f51ab952d2162aa5ef40095ead7f5fc
+Max: [30,20,10] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 30, 20, 10 ], &#34;minimum&#34;: [ -30, -20, 0 ], &#34;name&#34;: &#34;DraftBox&#34;, &#34;volume_mm3&#34;: 21666.666666666664 } ], &#34;execution_id&#34;: &#34;250e7127-f123-433b-b484-6bff5f18b14c&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0125 · passed
+Source revision: c1968a4b47a54b82f5958aef9e833c27863e1b60
 Related record Overview API Reference TaperedBox Create a straight rectangular base and inward drafted top.
 TaperedBox(length, width, height, *, from_z, inset, anchor=Anchor.CENTER, name=None)
 The transition is measured from the bottom. The inset is the inward offset of each side at the top. Compose a straight extrusion and a native tapered extrusion joined to the exact lower body.
@@ -5686,8 +5686,8 @@ from cbpf import Anchor, TaperedBox model = TaperedBox(60, 40, 10, from_z=5, ins
 No named model parameters declared.
 Expected model setup (IR) { &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;left&#34;: { &#34;geometry&#34;: { &#34;direction&#34;: null, &#34;distance&#34;: 5, &#34;source&#34;: { &#34;entities&#34;: [ { &#34;length&#34;: 60, &#34;position&#34;: [ 0, 0 ], &#34;type&#34;: &#34;rectangle2d&#34;, &#34;width&#34;: 40 } ], &#34;name&#34;: &#34;DraftBox base&#34;, &#34;origin&#34;: [ 0, 0, 0 ], &#34;plane&#34;: &#34;XY&#34;, &#34;type&#34;: &#34;sketch&#34; }, &#34;type&#34;: &#34;extrude&#34; }, &#34;name&#34;: &#34;DraftBox&#34;, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;operation&#34;: &#34;join&#34;, &#34;right&#34;: { &#34;geometry&#34;: { &#34;direction&#34;: null, &#34;distance&#34;: 5, &#34;source&#34;: { &#34;entities&#34;: [ { &#34;length&#34;: 60, &#34;position&#34;: [ 0, 0 ], &#34;type&#34;: &#34;rectangle2d&#34;, &#34;width&#34;: 40 } ], &#34;name&#34;: &#34;DraftBox upper&#34;, &#34;plane&#34;: { &#34;name&#34;: &#34;top&#34;, &#34;owner&#34;: { &#34;geometry&#34;: { &#34;direction&#34;: null, &#34;distance&#34;: 5, &#34;source&#34;: { &#34;entities&#34;: [ { &#34;length&#34;: 60, &#34;position&#34;: [ 0, 0 ], &#34;type&#34;: &#34;rectangle2d&#34;, &#34;width&#34;: 40 } ], &#34;name&#34;: &#34;DraftBox base&#34;, &#34;origin&#34;: [ 0, 0, 0 ], &#34;plane&#34;: &#34;XY&#34;, &#34;type&#34;: &#34;sketch&#34; }, &#34;type&#34;: &#34;extrude&#34; }, &#34;name&#34;: &#34;DraftBox&#34;, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;type&#34;: &#34;datum&#34; }, &#34;type&#34;: &#34;sketch&#34; }, &#34;taper_deg&#34;: -45, &#34;type&#34;: &#34;extrude&#34; }, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;type&#34;: &#34;boolean&#34; }, &#34;name&#34;: &#34;DraftBox&#34;, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 Body Closed Volume (mm³) Bounds (mm) DraftBox true 21666.666666666664 Min: [-30,-20,0]
-Max: [30,20,10] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 30, 20, 10 ], &#34;minimum&#34;: [ -30, -20, 0 ], &#34;name&#34;: &#34;DraftBox&#34;, &#34;volume_mm3&#34;: 21666.666666666664 } ], &#34;execution_id&#34;: &#34;2073b714-dec4-43fc-9b73-59f4ce39b1eb&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0125 · passed
-Source revision: 4b6779ae5f51ab952d2162aa5ef40095ead7f5fc
+Max: [30,20,10] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 30, 20, 10 ], &#34;minimum&#34;: [ -30, -20, 0 ], &#34;name&#34;: &#34;DraftBox&#34;, &#34;volume_mm3&#34;: 21666.666666666664 } ], &#34;execution_id&#34;: &#34;250e7127-f123-433b-b484-6bff5f18b14c&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0125 · passed
+Source revision: c1968a4b47a54b82f5958aef9e833c27863e1b60
 Related record Overview API Reference TaperedBox Create a straight rectangular base and inward drafted top.
 TaperedBox(length, width, height, *, from_z, inset, anchor=Anchor.CENTER, name=None)
 The transition is measured from the bottom. The inset is the inward offset of each side at the top. Compose a straight extrusion and a native tapered extrusion joined to the exact lower body.
@@ -10143,7 +10143,7 @@ Pinned requirements source">
   <h2>Model</h2>
   
     <figure class="forge-example-preview">
-      <a href="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/3e602e1baf79c9ec1ddd9d5e3017d6367bef6681/current/step0125/examples/tapered_box/preview.png"><img src="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/3e602e1baf79c9ec1ddd9d5e3017d6367bef6681/current/step0125/examples/tapered_box/preview.png" alt="Native preview of TaperedBox example" loading="lazy"></a>
+      <a href="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/d60b6d8e2f13e903be3e0c41cd7ae3c387c55481/current/step0125/examples/tapered_box/preview.png"><img src="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/d60b6d8e2f13e903be3e0c41cd7ae3c387c55481/current/step0125/examples/tapered_box/preview.png" alt="Native preview of TaperedBox example" loading="lazy"></a>
       <figcaption>Published native model preview</figcaption>
     </figure>
   
@@ -10554,7 +10554,7 @@ Pinned requirements source">
     
   
   <h2>Model source</h2>
-  <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4b6779ae5f51ab952d2162aa5ef40095ead7f5fc/examples/tapered_box/model.py"><code>examples/tapered_box/model.py</code></a></p>
+  <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c1968a4b47a54b82f5958aef9e833c27863e1b60/examples/tapered_box/model.py"><code>examples/tapered_box/model.py</code></a></p>
   <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">cbpf</span> <span class="kn">import</span> <span class="n">Anchor</span><span class="p">,</span> <span class="n">TaperedBox</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="n">model</span> <span class="o">=</span> <span class="n">TaperedBox</span><span class="p">(</span><span class="mi">60</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="n">from_z</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span> <span class="n">inset</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span> <span class="n">anchor</span><span class="o">=</span><span class="n">Anchor</span><span class="o">.</span><span class="n">BOTTOM</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">&#34;DraftBox&#34;</span><span class="p">)</span>
@@ -10734,18 +10734,18 @@ Pinned requirements source">
       "volume_mm3": 21666.666666666664
     }
   ],
-  "execution_id": "2073b714-dec4-43fc-9b73-59f4ce39b1eb",
+  "execution_id": "250e7127-f123-433b-b484-6bff5f18b14c",
   "result": "passed"
 }</pre>
     </details>
   
   <h2>Published files</h2>
   
-    <ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3e602e1baf79c9ec1ddd9d5e3017d6367bef6681/current/step0125/examples/tapered_box/execution.json">Execution evidence</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3e602e1baf79c9ec1ddd9d5e3017d6367bef6681/current/step0125/examples/tapered_box/verification.json">Geometry verification</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3e602e1baf79c9ec1ddd9d5e3017d6367bef6681/current/step0125/examples/tapered_box/ir.json">IR</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3e602e1baf79c9ec1ddd9d5e3017d6367bef6681/current/step0125/examples/tapered_box/model.sc">Native model</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3e602e1baf79c9ec1ddd9d5e3017d6367bef6681/current/step0125/examples/tapered_box/session.json">Native session trace</a></li></ul>
+    <ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d60b6d8e2f13e903be3e0c41cd7ae3c387c55481/current/step0125/examples/tapered_box/execution.json">Execution evidence</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d60b6d8e2f13e903be3e0c41cd7ae3c387c55481/current/step0125/examples/tapered_box/verification.json">Geometry verification</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d60b6d8e2f13e903be3e0c41cd7ae3c387c55481/current/step0125/examples/tapered_box/ir.json">IR</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d60b6d8e2f13e903be3e0c41cd7ae3c387c55481/current/step0125/examples/tapered_box/model.sc">Native model</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d60b6d8e2f13e903be3e0c41cd7ae3c387c55481/current/step0125/examples/tapered_box/session.json">Native session trace</a></li></ul>
   
   <h2>Qualification context</h2>
   <p>step0125 · passed</p>
-  <p>Source revision: <code>4b6779ae5f51ab952d2162aa5ef40095ead7f5fc</code></p>
+  <p>Source revision: <code>c1968a4b47a54b82f5958aef9e833c27863e1b60</code></p>
   
   
 </section>
@@ -11261,15 +11261,15 @@ Pinned requirements source">
             
             <p>Direct verification targets: SPEC-TAPERED-BOX, BKS-SC-TAPERED-BOX</p>
             
-              <p>Parent requirements (refines): <a href="#example-req-002" data-forge-record-link>REQ-002</a> <a href="#example-req-010" data-forge-record-link>REQ-010</a> <a href="#example-req-014" data-forge-record-link>REQ-014</a> . These are traceability links, not claims of complete requirement satisfaction. <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4b6779ae5f51ab952d2162aa5ef40095ead7f5fc/docs/dhf/requirements/README.md">Read the pinned requirement definitions</a>.</p>
+              <p>Parent requirements (refines): <a href="#example-req-002" data-forge-record-link>REQ-002</a> <a href="#example-req-010" data-forge-record-link>REQ-010</a> <a href="#example-req-014" data-forge-record-link>REQ-014</a> . These are traceability links, not claims of complete requirement satisfaction. <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c1968a4b47a54b82f5958aef9e833c27863e1b60/docs/dhf/requirements/README.md">Read the pinned requirement definitions</a>.</p>
             
             <h3>Observed cases for this example</h3>
             
               
-                <p><code>TEST-TAPERED-BOX-EXAMPLE</code> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4b6779ae5f51ab952d2162aa5ef40095ead7f5fc/tests/integration/forge/test_tapered_extrude_native.py#L158">Test source</a></p>
-                <code>tests/integration/forge/test_tapered_extrude_native.py::test_tapered_box_documented_example</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3e602e1baf79c9ec1ddd9d5e3017d6367bef6681/current/step0125/native-workers/worker-1/tests/backend.xml">Report</a>
+                <p><code>TEST-TAPERED-BOX-EXAMPLE</code> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c1968a4b47a54b82f5958aef9e833c27863e1b60/tests/integration/forge/test_tapered_extrude_native.py#L158">Test source</a></p>
+                <code>tests/integration/forge/test_tapered_extrude_native.py::test_tapered_box_documented_example</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d60b6d8e2f13e903be3e0c41cd7ae3c387c55481/current/step0125/native-workers/worker-1/tests/backend.xml">Report</a>
 
- · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3e602e1baf79c9ec1ddd9d5e3017d6367bef6681/current/step0125/examples/tapered_box/session.json">Wire trace</a>
+ · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d60b6d8e2f13e903be3e0c41cd7ae3c387c55481/current/step0125/examples/tapered_box/session.json">Wire trace</a>
 
 
               
@@ -11764,7 +11764,7 @@ Pinned requirements source">
           <h3>Acceptance criterion</h3>
           <p>Assert typed representation of centered box dimensions; no engine/backend imports.</p>
         
-        <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4b6779ae5f51ab952d2162aa5ef40095ead7f5fc/docs/dhf/requirements/README.md">Pinned requirements source</a></p>
+        <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c1968a4b47a54b82f5958aef9e833c27863e1b60/docs/dhf/requirements/README.md">Pinned requirements source</a></p>
       </details>
     
       
@@ -11776,7 +11776,7 @@ Pinned requirements source">
           <h3>Acceptance criterion</h3>
           <p>Verify relative translation intent and actual geometry; Box defaults to centered XYZ.</p>
         
-        <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4b6779ae5f51ab952d2162aa5ef40095ead7f5fc/docs/dhf/requirements/README.md">Pinned requirements source</a></p>
+        <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c1968a4b47a54b82f5958aef9e833c27863e1b60/docs/dhf/requirements/README.md">Pinned requirements source</a></p>
       </details>
     
       
@@ -11788,7 +11788,7 @@ Pinned requirements source">
           <h3>Acceptance criterion</h3>
           <p>Preserve ordered model intent and distinguish feature identity from backend handles.</p>
         
-        <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4b6779ae5f51ab952d2162aa5ef40095ead7f5fc/docs/dhf/requirements/README.md">Pinned requirements source</a></p>
+        <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c1968a4b47a54b82f5958aef9e833c27863e1b60/docs/dhf/requirements/README.md">Pinned requirements source</a></p>
       </details>
     
   
@@ -11915,7 +11915,7 @@ Pinned requirements source">
     </div>
   </dialog>
     <script defer src="/lib.py.cad.cbpf/js/main.min.40434b07eab5db30ae4e4949dcb5d12798407999e73cb86ef67c2f4ce4849a2e.js" integrity="sha256-QENLB&#43;q12zCuTklJ3LXRJ5hAeZnnPLhu9nwvTOSEmi4="></script>
-<script defer src="/lib.py.cad.cbpf/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/en.search.min.720eb377d0118ea4c7a4fab947a3135e0eb5b332b87059f5f831cadfb5f722fb.js" integrity="sha256-cg6zd9ARjqTHpPq5R6MTXg61szK4cFn1&#43;DHK37X3Ivs="></script>
+<script defer src="/lib.py.cad.cbpf/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/en.search.min.92fd29c3820e7f0ea8333dff29512db7c86d0ea94a1dde980f6c71d24e29370a.js" integrity="sha256-kv0pw4IOfw6oMz3/KVEtt8htDqlKHd6YD2xx0k4pNwo="></script>
     <script defer src="/lib.py.cad.cbpf/en.search-dialog.min.fda123910557b5b3a328696105af51f85abc3cfc6784387c49b11b5b857b256f.js" integrity="sha256-/aEjkQVXtbOjKGlhBa9R&#43;Fq8PPxnhDh8SbEbW4V7JW8="></script>
   </body>
 </html>
