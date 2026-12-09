@@ -30,3 +30,20 @@ These are observed individual runner intervals, not a controlled benchmark.
    selector and agent publication intervals. Full Pages writes still use
    the trusted MAIN workflow until reviewed promotion; no new live write
    test in a PR or premature performance claim.
+
+## Draft evidence (2026-12-09)
+
+- Selector: run 48332463247, job 148404378219, source preparation
+  to selector invocation 1.402 s, versus the previous 3.441 s.
+  No local tooling wheel built; only PyYAML 6.0.2 installed.
+- Atomic publisher: run 48332463461, job 148404379216, source
+  preparation 1.619 s; 14 tests passed in 4.05 s. The previous
+  I031 run 48329913565, job 148395207882, took 4.155 s to prepare
+  and 4.57 s for the same 14 tests, with unpinned pytest 9.2.0.
+  I034 uses the declared pytest 8.3.5 pin.
+- All eight independent installed-distribution jobs and PR Pages checks
+  passed on the subsequent draft head (run 48334263566 and Pages
+  48334263561). These are separate hosted-runner observations, not
+  controlled comparisons or full qualification time savings.
+- Agent publication and trusted Pages writes remain unmeasured. Ready
+  acceptance must use the current DEV base after I033 integration.
