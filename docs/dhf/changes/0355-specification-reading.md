@@ -1,0 +1,49 @@
+# Change 0355 — Readable specifications and verification navigation (#772)
+
+Status: proposed reading and documentation correction, 2026-12-09.
+Baseline DEV: `0f4c163a018e9a40813ea685824d7f186974ccfe`. Related #562 (writing quality), #374 (test/documentation), #570 (workspace).
+This slice addresses the maintainer's concrete join-edge example. It does not replace the older Box draft #567, advance the product milestone, or change modeling behavior.
+
+## Purpose
+
+A specification is a controlled description of observable required product behavior. A reader must understand the feature, its limits and how to verify it without reconstructing the implementation. API Reference owns syntax and usage; architecture owns responsibilities and interfaces; backend specifications own backend-specific realization; verification defines independent acceptance criteria; test code and observed reports supply evidence. The website presents those authorities and their relationships, not new contracts.
+
+The actual published DEV family at source 97b5eeac has five functional clauses and fourteen family verification obligations. Each VER links to its targets, but the SPEC table has no link in the other direction. The homepage label "Understand expected behavior" hides the recognizable Specifications section. The current join-edge specification starts with implementation terminology instead of its purpose.
+
+## First slice
+
+- Rename the homepage cards to the existing section names: Specifications, Verification, Modeling Guide and Model Authoring. Retain all destinations and the primary API/cheatsheet order.
+- Use the existing family guide overview and optional titles to explain a base and a joined lip, name the original solids and state the five existing obligations in clear English. Preserve identities, semantics, supported scope and serialization constraints. Do not silently add an obligation or imply arbitrary cuts are supported.
+- Give VER records meaningful titles and clarify the measured acceptance criteria for the existing fillet and chamfer tests. Keep all existing markers, criteria, coverage and tolerances. No changed assertions or fabricated evidence.
+- Present each SPEC with its ID, statement and links to directly associated VER records; show additional VER links through backend specifications separately. The relation is derived from existing verifies/realizes records, not another stored mapping. Apply the same visible navigation in chapter and family views; preserve the reverse link to the SPEC and exact-revision test/evidence.
+- Retain explicit unmapped/no-evidence states. Existing family-level API associations are not inferred clause-level proof. Use the existing disclosure anchors and browser fragment behavior, not a second navigation framework.
+
+Affected owners: DHF functional/verification YAML and existing Pages generator, Hugo partials and their tests. No product source, IR, transport, public API, data schema, test marker, archived snapshot or release process change. Do not publish draft source over older accepted evidence.
+
+## Acceptance
+
+1. Read the actual join-edge page and explain what can be selected, which face directions refer to which solids, limits and failure behavior. Every clause is recognizable by title and ID.
+2. The INTENT row links directly to the four existing direct VER items; indirect BKS obligations are distinguished. The EDIT row directly links to the fillet verification. Every target resolves and the disclosure is readable when followed. Reverse links resolve. Check the existing chapter view as well as detailed family page; retain unknown evidence, not an inferred pass.
+3. Existing exact-revision test and result links remain unchanged. Preserve all five SPEC, four BKS and thirteen local VER identities and their relationships. One additional family verification from another source is not discarded.
+4. Existing API/cheatsheet entry points remain first, using plain section labels. Test the actual generated content and review a browser rendering; qualify with the existing Pages owner checks. A source-only preview is not execution evidence.
+
+## DHF ownership audit (separate decision)
+
+The current architecture folder contains ten Markdown files:
+
+| File | Actual role | Proposed disposition |
+| --- | --- | --- |
+| README.md | Current architecture plus S1–S118 history and obsolete paths | Short index; extract a single current product architecture, retain historical records by reference |
+| orientation.md | Navigation and source map | Consolidate into architecture index |
+| fundamentals.md | Modeling concepts and developer introduction | Modeling guide, not architecture |
+| development.md | Setup, workflow, qualification instructions | Developer guide |
+| development-policy.md | Governance and approvals | Development policy, retain authority and links |
+| testing.md | Test boundaries, layout and operational review rules | Test architecture/verification responsibility; separate operational instructions |
+| traceability.md | SPEC/BKS/VER/TEST/evidence relations | Verification/document control, not product architecture |
+| documentation.md | Documentation tooling design and dated decisions | Owning documentation/Pages module design; retain relevant controlled publication constraints |
+| stable-promotion-s107.md | Dated accepted promotion decision | DHF history, not current design |
+| implementation-checklist.md | Proposed development review aid | Development guidance, not a normative product requirement |
+
+The DHF already requires one authority per subject. Avoid inventing another requirements layer or duplicating the current SPEC and API sources. Before file moves, inventory incoming links, Hugo publication inputs, automated checks, actual source owners and historical coverage. Maintain redirects or update all consumers. Move in a separate reviewed slice; no broad relocation in this pilot. The current active architecture cannot be reliably reconstructed by merely deleting historic paragraphs.
+
+Review #567 before any general authoring-policy change: it is an older draft with explicit unmapped obligations, not an accepted writing standard. Coordinate with #374 before integrating overlapping work.
