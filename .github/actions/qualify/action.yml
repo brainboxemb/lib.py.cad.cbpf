@@ -28,11 +28,12 @@ runs:
         cache: pip
         cache-dependency-path: |
           **/pyproject.toml
-    - name: Install shared tools
+    - name: Install external tooling dependencies
       shell: bash
       run: |
         if [[ -d modules/build ]]; then
-          python -m pip install ./modules/{common,verification,documentation,build}
+          python -I modules/common/src/forge_dev_tools/source_setup.py \
+            --github-env "$GITHUB_ENV" modules/{common,verification,documentation,build}
         else
           python -m pip install ./tools
         fi

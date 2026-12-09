@@ -17,7 +17,13 @@ without forwarding modules or duplicate files.
 | ci | Software change classification |
 | merge-policy | Owner-authorized integration policy (separate trusted workflow) |
 
-Install the qualification packages together from the repository root in a
+Current CI runs the qualification tools directly from their four source
+roots. It installs their declared external dependencies, not local wheels.
+The product is still installed in the development and clean environments.
+Independent module installation tests retain their existing purpose.
+
+For an explicit installed-tooling route (including older snapshots),
+install the qualification packages together from the repository root in a
 fresh virtual environment (the paths also work in PowerShell):
 
 ~~~sh

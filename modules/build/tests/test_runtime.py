@@ -1,6 +1,7 @@
 import json
+import subprocess
 from pathlib import Path
-from unittest.mock import Mock
+from unittest.mock import Mock, call
 
 import pytest
 
@@ -34,6 +35,86 @@ def test_reuse_is_job_local_and_preserves_step_evidence(tmp_path, monkeypatch):
         second / "runtime.json"
     ).read_bytes()
     assert json.loads((third / "runtime.json").read_text())["image_id"] == "sha256:b"
+
+
+def test_preparation_times_only_executed_commands(tmp_path, monkeypatch, capsys):
+    """Cold preparation logs three durations; cache reuse logs none."""
+    pull = Mock()
+    command = Mock(
+        side_effect=[
+            json.dumps([{"Id": "sha256:a", "RepoDigests": ["image@sha256:a"]}]),
+            "solidcraft-cli 0.50.0\n",
+        ]
+    )
+    clock = Mock(side_effect=[10.0, 16.25, 16.25, 16.5, 16.5, 18.0])
+    monkeypatch.setattr("forge_dev_tools.runtime.subprocess.run", pull)
+    monkeypatch.setattr("forge_dev_tools.runtime.subprocess.check_output", command)
+    monkeypatch.setattr("forge_dev_tools.runtime.monotonic", clock)
+    cache = tmp_path / "cache"
+    cache.mkdir()
+    first = _step(tmp_path, "first", IMAGE, "0.50.0")
+    second = _step(tmp_path, "second", IMAGE, "0.50.0")
+
+    prepare(first, first, cache=cache)
+    assert capsys.readouterr().out.splitlines() == [
+        "Docker image pull: 6.250 s",
+        "Docker image inspection: 0.250 s",
+        "SolidCraft CLI version probe: 1.500 s",
+        "solidcraft-cli 0.50.0",
+    ]
+    prepare(second, second, cache=cache)
+    assert capsys.readouterr().out.splitlines() == [
+        f"Reusing prepared runtime {IMAGE}",
+        "solidcraft-cli 0.50.0",
+    ]
+    pull.assert_called_once_with(["docker", "pull", IMAGE], check=True)
+    assert command.call_args_list == [
+        call(["docker", "image", "inspect", IMAGE], text=True),
+        call(
+            [
+                "docker",
+                "run",
+                "--rm",
+                "--network",
+                "none",
+                "sha256:a",
+                "solidcraft-cli",
+                "--version",
+            ],
+            text=True,
+        ),
+    ]
+    expected = {
+        "image": IMAGE,
+        "image_id": "sha256:a",
+        "repo_digests": ["image@sha256:a"],
+        "cli_version": "solidcraft-cli 0.50.0",
+    }
+    evidence = (json.dumps(expected, indent=2) + "\n").encode()
+    assert (first / "runtime.json").read_bytes() == evidence
+    assert (second / "runtime.json").read_bytes() == evidence
+    assert next(cache.iterdir()).read_bytes() == evidence
+    assert clock.call_count == 6
+
+
+def test_failed_pull_does_not_log_success_or_write_evidence(
+    tmp_path, monkeypatch, capsys
+):
+    pull = Mock(side_effect=subprocess.CalledProcessError(1, ["docker", "pull"]))
+    command = Mock()
+    clock = Mock(return_value=10.0)
+    monkeypatch.setattr("forge_dev_tools.runtime.subprocess.run", pull)
+    monkeypatch.setattr("forge_dev_tools.runtime.subprocess.check_output", command)
+    monkeypatch.setattr("forge_dev_tools.runtime.monotonic", clock)
+    cache = tmp_path / "cache"
+    cache.mkdir()
+    step = _step(tmp_path, "failed", IMAGE, "0.50.0")
+    with pytest.raises(subprocess.CalledProcessError):
+        prepare(step, step, cache=cache)
+    assert capsys.readouterr().out == ""
+    command.assert_not_called()
+    assert not list(cache.iterdir())
+    assert not (step / "runtime.json").exists()
 
 
 def test_reused_runtime_still_checks_step_version(tmp_path, monkeypatch):

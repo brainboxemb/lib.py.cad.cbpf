@@ -12,15 +12,18 @@ Prerequisites: a clean active-root checkout, Git, Python 3.12 and a fresh
 activated virtual environment (create it with python -m venv .venv, then
 activate it for your shell). Docker and the pinned runtime in
 [runtime.yml](../../../runtime.yml) are needed only for native execution.
-Install the existing product and tooling distributions in one command:
+For local development, the explicit installed-tooling route remains available
+in one command:
 
 ```sh
 python -m pip install -e . ./modules/common ./modules/verification ./modules/documentation ./modules/build
 ```
 
-This is the existing package closure from [modules](../../../modules/README.md)
-plus an editable product install for quick feedback. No native CAD is
-started. An install error means setup is not complete.
+Current CI instead executes the four qualification module source roots and
+installs only their declared external dependencies. The installed route above
+remains useful for local feedback and historical checkouts. See the [module
+instructions](../../../modules/README.md) for ownership and installation. No CAD
+runtime is started. An install error means setup is not complete.
 
 ## Modify or fix a feature — first executable route
 

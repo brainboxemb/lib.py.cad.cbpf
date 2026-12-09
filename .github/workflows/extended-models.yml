@@ -49,6 +49,14 @@ jobs:
           ref: ${{ inputs.evidence_sha }}
           path: primary-evidence
           persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /${{ inputs.step }}/manifest.json
+            /${{ inputs.step }}/runtime.json
+            /current/${{ inputs.step }}/manifest.json
+            /current/${{ inputs.step }}/runtime.json
+            /current/${{ inputs.step }}/adoption.json
+            /current/${{ inputs.step }}/tests/verification.json
       - name: Verify primary qualification and source pin
         shell: bash
         env:
