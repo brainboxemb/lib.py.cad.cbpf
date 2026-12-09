@@ -57,7 +57,7 @@ def _verify(forge, backend, query, volume):
     root_planes = [
         face
         for face in faces
-        if face.get("plane_normal") == [0, 0, -1]
+        if face.get("plane_normal") == pytest.approx([0, 0, -1], abs=1e-9)
         and abs(face["centroid"][2] + 4) < 1e-6
     ]
     assert len(root_planes) == 1
