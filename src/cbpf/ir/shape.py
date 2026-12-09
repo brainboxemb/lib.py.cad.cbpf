@@ -186,7 +186,7 @@ class ShapeIR:
             if not can_name(self):
                 raise ForgeError(
                     "INVALID_FEATURE",
-                    "Expected one cut or native revolve join.",
+                    "Expected one Box, cut or native revolve join.",
                     "model_definition",
                 )
             body_label(self.feature_name)

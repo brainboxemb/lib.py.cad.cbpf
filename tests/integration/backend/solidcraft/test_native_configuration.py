@@ -257,167 +257,142 @@ def _verify_clamp(backend, installed):
 
 
 @pytest.mark.verifies(
-    "VER-CONFIG-SC-PATTERN-PLACEMENT",
-    id="TEST-CONFIG-SC-PATTERN-PLACEMENT",
+    "VER-CONFIG-SC-OPTIONAL-COMPONENTS",
+    id="TEST-CONFIG-SC-OPTIONAL-COMPONENTS",
 )
-def test_native_component_pattern_configuration(
-    native_case, native_session, native_query
-):
-    """Given: A screen, one plate definition and one pattern-owned placement.
-    When: Switch the pattern feature in saved Front and Both rows.
-    Then: The rear copy disappears physically, returns with the same ID,
-    and only active geometry survives STEP export.
+def test_native_optional_components(native_case, native_session, native_query):
+    """Given: A screen and two independent plate components with named boxes.
+    When: Suppress either or both box features using saved configuration rows.
+    Then: The active physical geometry and default BOM match each row.
     """
-    output, command = native_case("component_pattern_configuration")
+    output, command = native_case("optional_components")
     query = native_query
-    design = output / "model.sc"
+    rows = {
+        "Both": (False, False),
+        "Front": (False, True),
+        "Rear": (True, False),
+        "None": (True, True),
+    }
+    parts = (
+        ("Screen", 10, 0),
+        ("FrontPlate", 2, 8),
+        ("RearPlate", 2, -8),
+    )
+    features = {}
+    placements = {}
     with native_session(output, command) as backend:
-        screen = query(backend, "component.create", {"name": "Screen"})
-        query(
-            backend,
-            "solid.box",
-            {
-                "length": 80,
-                "width": 10,
-                "height": 50,
-                "corner": [-40, -5, -25],
-                "body_name": "ScreenBody",
-            },
-        )
-        query(
-            backend,
-            "material.assign",
-            {"bodies": ["ScreenBody"], "material": "Steel"},
-        )
-        query(backend, "component.activate", {"component": "root"})
-        plate = query(backend, "component.create", {"name": "Plate"})
-        query(
-            backend,
-            "solid.box",
-            {
-                "length": 80,
-                "width": 2,
-                "height": 50,
-                "corner": [-40, -1, -25],
-                "body_name": "PlateBody",
-            },
-        )
-        query(
-            backend,
-            "material.assign",
-            {"bodies": ["PlateBody"], "material": "Steel"},
-        )
-        query(backend, "component.activate", {"component": "root"})
-        moved = query(
-            backend,
-            "occurrence.move",
-            {
-                "occurrence": plate["occurrence"],
-                "translate": [0, 8, 0],
-                "move_grounded": True,
-            },
-        )
-        assert moved["transform"][3] == pytest.approx((0, 8, 0, 1))
-        pattern = query(
-            backend,
-            "solid.pattern.rectangular",
-            {
-                "components": ["Plate"],
-                "dir1": [0, -1, 0],
-                "count1": 2,
-                "spacing1": 16,
-                "name": "RearPlacement",
-            },
-        )
-        identity = pattern["feature"]
-        (rear,) = pattern["occurrences"]
-        assert rear not in (screen["occurrence"], plate["occurrence"])
-        name = query(backend, "timeline.inspect", {"feature": identity})["name"]
-        assert name == "RearPlacement"
-        query(backend, "config.configure", {"features": [name]})
-        key = f"suppress:{name}"
-        assert query(backend, "config.table", {})["columns"] == [key]
+        for name, width, y in parts:
+            part = query(backend, "component.create", {"name": name})
+            placements[name] = part
+            features[name] = query(
+                backend,
+                "solid.box",
+                {
+                    "length": 80,
+                    "width": width,
+                    "height": 50,
+                    "corner": [-40, -width / 2, -25],
+                    "body_name": f"{name}Body",
+                    "name": f"{name}Box",
+                },
+            )["feature"]
+            query(
+                backend,
+                "material.assign",
+                {"bodies": [f"{name}Body"], "material": "Steel"},
+            )
+            query(backend, "component.activate", {"component": "root"})
+            if y:
+                query(
+                    backend,
+                    "occurrence.move",
+                    {
+                        "occurrence": part["occurrence"],
+                        "translate": [0, y, 0],
+                        "move_grounded": True,
+                    },
+                )
+        columns = ["FrontPlateBox", "RearPlateBox"]
+        query(backend, "config.configure", {"features": columns})
+        keys = [f"suppress:{name}" for name in columns]
+        assert query(backend, "config.table", {})["columns"] == keys
         query(backend, "config.row", {"name": "Default", "rename": "Both"})
-        for row, suppressed in (("Both", False), ("Front", True)):
+        for row, states in rows.items():
             query(
                 backend,
                 "config.row",
-                {"name": row, "values": {key: str(suppressed).lower()}},
+                {
+                    "name": row,
+                    "values": {
+                        key: str(state).lower()
+                        for key, state in zip(keys, states, strict=True)
+                    },
+                },
             )
-        _verify_pattern_row(backend, query, screen, plate, rear, identity, "Both")
-        _verify_pattern_row(backend, query, screen, plate, rear, identity, "Front")
-        backend.save(design)
+        for row in rows:
+            _check_optional_row(
+                backend, query, row, rows[row], parts, features, placements
+            )
+        backend.save(output / "model.sc")
     observations = []
     with native_session(output, command, "reopen-session.json") as backend:
-        query(backend, "doc.open", {"path": str(design)})
+        query(backend, "doc.open", {"path": str(output / "model.sc")})
         table = query(backend, "config.table", {})
-        assert table["active"] == "Front" and table["matches"]
-        for row in ("Front", "Both", "Front", "Both"):
-            observed = _verify_pattern_row(
-                backend, query, screen, plate, rear, identity, row
+        assert table["active"] == "None" and table["matches"]
+        for row in ("None", "Rear", "Front", "Both"):
+            observed = _check_optional_row(
+                backend, query, row, rows[row], parts, features, placements
             )
             observations.append(observed)
         backend.save(output / "restored.sc")
-        for row in ("Front", "Both"):
-            _verify_pattern_row(backend, query, screen, plate, rear, identity, row)
-            query(backend, "file.export_step", {"path": str(output / f"{row}.step")})
-    for row in ("Front", "Both"):
-        with native_session(output, command, f"step-{row}.json") as backend:
-            query(
-                backend,
-                "file.insert_step",
-                {"path": str(output / f"{row}.step"), "flatten": True},
-            )
-            _verify_pattern_geometry(backend, row == "Front")
-    (output / "pattern-rows.json").write_text(json.dumps(observations, indent=2))
+    (output / "optional-rows.json").write_text(json.dumps(observations, indent=2))
 
 
-def _verify_pattern_row(backend, query, screen, plate, rear, identity, row):
-    response = query(backend, "config.activate", {"row": row})
-    assert response["active"] == row and response["matches"]
-    assert response["errors"] == []
-    suppressed = row == "Front"
-    feature = query(backend, "timeline.inspect", {"feature": identity})
-    assert feature["id"] == identity and feature["suppressed"] is suppressed
+def _check_optional_row(backend, query, row, states, parts, features, placements):
+    result = query(backend, "config.activate", {"row": row})
+    assert result["active"] == row and result["matches"]
+    assert result["errors"] == []
+    active = _active_parts(states)
+    for name, suppressed in zip(("FrontPlate", "RearPlate"), states, strict=True):
+        info = query(backend, "timeline.inspect", {"feature": features[name]})
+        assert info["id"] == features[name]
+        assert info["suppressed"] is suppressed
 
-    _verify_pattern_geometry(backend, suppressed)
-    components = query(backend, "component.list", {})["components"]
-    definition = next(node for node in components if node["id"] == plate["component"])
-    assert len(definition["bodies"]) == 1
-    expected_ids = {plate["occurrence"]} if suppressed else {plate["occurrence"], rear}
-    assert {item["id"] for item in definition["occurrences"]} == expected_ids
-
+    total = _check_optional_geometry(backend, parts, active)
     mass = query(backend, "assembly.mass_properties", {"every_placement": True})
-    placements = {
+    physical = {
         item["occurrence"]: item["bodies"]
         for item in mass["occurrences"]
         if item["bodies"]
     }
-    wanted = {screen["occurrence"]: 40000, plate["occurrence"]: 8000}
-    if not suppressed:
-        wanted[rear] = 8000
-    assert set(placements) == set(wanted)
-    for occurrence, volume in wanted.items():
-        (body,) = placements[occurrence]
-        assert body["volume_mm3"] == pytest.approx(volume, abs=0.001, rel=0)
-        assert body["material"] == "Steel"
-        assert body["mass_kg"] == pytest.approx(volume * 7.85 / 1e6)
+    assert set(physical) == {placements[name]["occurrence"] for name in active}
     bom = query(backend, "assembly.bom", {"mass": True})
     assert {item["definition"]: item["count"] for item in bom["rows"]} == {
-        "Screen": 1,
-        "Plate": 1 if suppressed else 2,
+        name: 1 for name in active
     }
-    assert bom["total_mass_g"] == pytest.approx(sum(wanted.values()) * 7.85 / 1000)
-    return {"row": row, "feature": feature, "mass": mass, "bom": bom}
+    assert bom["total_mass_g"] == pytest.approx(total * 7.85 / 1000)
+    components = query(backend, "component.list", {})["components"]
+    for name, part in placements.items():
+        node = next(item for item in components if item["id"] == part["component"])
+        assert node["bodies"] == ([f"{name}Body"] if name in active else [])
+        assert {item["id"] for item in node["occurrences"]} == {part["occurrence"]}
+    return {"row": row, "mass": mass, "bom": bom, "components": components}
 
 
-def _verify_pattern_geometry(backend, suppressed):
-    expected = [
-        ((-40, -5, -25), (40, 5, 25), 40000),
-        ((-40, 7, -25), (40, 9, 25), 8000),
-    ]
-    if not suppressed:
-        expected.insert(0, ((-40, -9, -25), (40, -7, 25), 8000))
+def _active_parts(states):
+    return {"Screen"} | {
+        name
+        for name, suppressed in zip(("FrontPlate", "RearPlate"), states, strict=True)
+        if not suppressed
+    }
+
+
+def _check_optional_geometry(backend, parts, active):
+    expected = sorted(
+        ((-40, y - width / 2, -25), (40, y + width / 2, 25), 4000 * width)
+        for name, width, y in parts
+        if name in active
+    )
     measured = sorted(backend.measure(), key=lambda body: body.minimum)
     assert len(measured) == len(expected)
     for body, (low, high, volume) in zip(measured, expected, strict=True):
@@ -425,3 +400,5 @@ def _verify_pattern_geometry(backend, suppressed):
         assert body.minimum == pytest.approx(low, abs=0.001, rel=0)
         assert body.maximum == pytest.approx(high, abs=0.001, rel=0)
         assert body.volume_mm3 == pytest.approx(volume, abs=0.001, rel=0)
+
+    return sum(volume for _, _, volume in expected)

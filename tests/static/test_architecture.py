@@ -592,6 +592,7 @@ def test_layer_dependencies() -> None:
             "cbpf.ir.shape",
         },
         "ir/operations/history.py": {
+            "cbpf.ir.primitives3d.box",
             "__future__",
             "collections.abc",
             "dataclasses",
@@ -1168,6 +1169,7 @@ def test_layer_dependencies() -> None:
             "cbpf.ir.sketch_pattern",
         },
         "ir/configuration.py": {
+            "cbpf.ir.primitives3d.box",
             "cbpf.ir.parameter_edits",
             "cbpf.ir.sheet_metal",
             "cbpf.ir.operations.history",
@@ -1620,6 +1622,7 @@ def test_layer_dependencies() -> None:
             "math",
         },
         "backend/solidcraft/executors/solid.py": {
+            "cbpf.backend.solidcraft.commands.box",
             "cbpf.ir.construction_plane",
             "__future__",
             "cbpf.backend.core.execution",
