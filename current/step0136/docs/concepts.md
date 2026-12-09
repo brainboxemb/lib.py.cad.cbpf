@@ -2061,7 +2061,7 @@ Load model intent and control an optional configured CAD backend.
 
 Backend execution: not present.
 
-## Boolean operations: `cbpf.frontend.primitives3d.shape.Shape`
+## Boolean operations: `cbpf.frontend.bodies.shape.Shape`
 
 A geometry object with shared placement and composition operations.
 

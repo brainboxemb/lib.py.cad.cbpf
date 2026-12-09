@@ -1901,7 +1901,7 @@ Compatibility API: save the active native design to a chosen path.
 Compatibility API: capture a PNG to a chosen path.
 
 - `session_directory: Path | None`
-## cbpf.frontend.primitives3d.shape.Shape
+## cbpf.frontend.bodies.shape.Shape
 
 A geometry object with shared placement and composition operations.
 
