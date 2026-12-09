@@ -9,8 +9,8 @@ import xml.etree.ElementTree as ET
 import pytest
 
 from forge_dev_tools.native_parallel import verify_junit
-from forge_dev_tools.qualification_scope import load_scope
 from forge_dev_tools.qualification_plan import build_checks
+from forge_dev_tools.qualification_scope import load_scope
 from forge_dev_tools.test_layout import native_roots, review_inventory
 
 _BODY = '''"""Owned behavior of this test module."""
