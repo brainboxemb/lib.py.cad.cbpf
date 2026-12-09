@@ -4,6 +4,7 @@ on:
   pull_request:
     branches: [main, dev]
     paths:
+      - "modules/archive/src/forge_dev_tools/archive.py"
       - "modules/pages/src/forge_dev_tools/pages/history_*.py"
       - "modules/pages/src/forge_dev_tools/pages/evidence_fetch.py"
       - "modules/pages/src/forge_dev_tools/pages/publish.py"
@@ -20,12 +21,12 @@ on:
         options: [dev, main]
         default: dev
       mode:
-        description: Append accepted step, bootstrap existing index, or validate read-only
+        description: Append archived step, bootstrap existing index, or validate read-only
         type: choice
         options: [append, bootstrap, validate]
         default: append
       step:
-        description: Accepted snapshot step (required for append)
+        description: Archived snapshot step (required for append)
         type: string
         required: false
 
@@ -84,6 +85,7 @@ jobs:
     permissions:
       contents: write
       pages: write
+      actions: write
     steps:
       - uses: actions/checkout@v4
         with:
@@ -114,6 +116,13 @@ jobs:
           if ! gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"; then
             echo "::warning::Hosting refresh unavailable. History Git trees are published."
           fi
+
+      - name: Request next recovered history step
+        if: inputs.lane == 'dev' && (inputs.step == 'step0134' || inputs.step == 'step0135')
+        env:
+          GH_TOKEN: ${{ github.token }}
+          STEP: ${{ inputs.step == 'step0134' && 'step0135' || 'step0136' }}
+        run: gh workflow run history.yml --repo "$GITHUB_REPOSITORY" --ref main -f mode=append -f lane=dev -f step="$STEP"
 
   bootstrap:
     if: github.event_name == 'workflow_dispatch' && github.ref_name == 'main' && inputs.mode == 'bootstrap'
