@@ -357,9 +357,7 @@ def test_legacy_policy_filters_matches_before_rejecting_ambiguity():
     assert resolve_applied(intersect, tool) is cut
     assert can_suppress(cut)
     assert not can_suppress(intersect)
-    pattern = BodyPatternIR(
-        intersect, "linear", (2,), (5,), (1, 0, 0), operation_ref=1
-    )
+    pattern = BodyPatternIR(intersect, "linear", (2,), (5,), (1, 0, 0), operation_ref=1)
     assert pattern.feature_source() is cut
     serialized = pattern.to_dict()
     assert serialized["operation_ref"] == 1
