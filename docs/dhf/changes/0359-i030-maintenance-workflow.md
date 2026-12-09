@@ -33,3 +33,14 @@ trigger changes.
    requalification and publication remain dispatch-only.
 4. Integrate after preceding accepted infrastructure work; no active
    milestone advance. Reviewed promotion is required for stable use.
+
+## Draft diagnostic finding
+
+The existing source-route launcher failed before executing the pilot:
+`forge_dev_tools.layout` belongs to common, but the workflow exposed only
+build/src (run 48324341531). Restore the common source root and install
+only its declared external dependency. The disposable pilot must not
+inherit launcher Python import overrides; it proves the installed guide
+route in its own virtual environment. Preserve the existing failure
+injection and all oracle assertions. The pinned legacy corpus and actual
+Box/impossible-shell diagnostics already passed in that run.
