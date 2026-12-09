@@ -183,6 +183,18 @@ def pytest_collection_modifyitems(
         stages = {"full": selected}
     if inventory is not None and scope != "legacy":
         scope_modules = scoped_modules(inventory, scope)
+        if plan["requested"] and plan["effective"]:
+            eligible = {item.path.name for item in selected} & scope_modules
+            unavailable = sorted(
+                name
+                for name in plan["requested"]
+                if not eligible.intersection(groups[name])
+            )
+            if unavailable:
+                raise pytest.UsageError(
+                    f"Requested model collections have no tests in {scope} scope: "
+                    f"{unavailable}"
+                )
         stages = {
             name: [item for item in stage if item.path.name in scope_modules]
             for name, stage in stages.items()
