@@ -378,6 +378,7 @@ def test_history_is_independently_dispatched_from_new_acceptance():
     assert ci["publish-agent"]["needs"] == ["qualify-and-publish", "archive-accepted"]
     append = next(step for step in archive["steps"] if step.get("id") == "archive")
     assert append["env"] == {
+        "GH_TOKEN": "${{ github.token }}",
         "SOURCE": "${{ steps.identity.outputs.source }}",
         "EVIDENCE": "${{ steps.identity.outputs.evidence }}",
         "MODE": "${{ inputs.mode }}",

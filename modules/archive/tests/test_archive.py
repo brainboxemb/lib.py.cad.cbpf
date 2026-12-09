@@ -1,5 +1,6 @@
 """Prove archive immutability and publication with a real local Git remote."""
 
+import hashlib
 import json
 import subprocess
 from pathlib import Path
@@ -71,8 +72,11 @@ def test_archive_two_consecutive_nonaccepted_steps(
 
 
 def test_current_accepted_step_order() -> None:
+    assert archive._next_accepted_step("step0090") == "step0092"
     assert archive._next_accepted_step("step0132") == "step0133"
-    assert archive._next_accepted_step("step0133") == "step0136"
+    assert archive._next_accepted_step("step0133") == "step0134"
+    assert archive._next_accepted_step("step0134") == "step0135"
+    assert archive._next_accepted_step("step0135") == "step0136"
     assert archive._next_accepted_step("step0136") == "step0137"
 
 
@@ -93,16 +97,16 @@ def test_explicit_recovery_archives_exact_old_source_with_current_policy(
     git("init", "-b", "dev")
     git("config", "user.name", "Test")
     git("config", "user.email", "test@example.invalid")
-    (repo / "step0133").mkdir()
-    (repo / "step0133/README.md").write_text("previous accepted source")
+    (repo / "step0090").mkdir()
+    (repo / "step0090/README.md").write_text("previous accepted source")
     git("add", ".")
     git("commit", "-m", "legacy fixture")
     baseline = git("rev-parse", "HEAD")
-    tree = git("rev-parse", f"{baseline}:step0133")
-    parent = git("commit-tree", tree, "-p", baseline, "-m", "Archive step0133")
+    tree = git("rev-parse", f"{baseline}:step0090")
+    parent = git("commit-tree", tree, "-p", baseline, "-m", "Archive step0090")
     git("branch", "archive/steps", parent)
-    git("tag", "snapshot/step0133", parent)
-    git("rm", "-r", "step0133")
+    git("tag", "snapshot/step0090", parent)
+    git("rm", "-r", "step0090")
     index = repo / archive.INDEX
     index.parent.mkdir(parents=True)
     index.write_text(
@@ -112,18 +116,18 @@ def test_explicit_recovery_archives_exact_old_source_with_current_policy(
                 "archive": "archive/steps",
                 "legacy_source": baseline,
                 "steps": {
-                    "step0133": {
+                    "step0090": {
                         "commit": parent,
                         "tree": tree,
                         "legacy_source": baseline,
-                        "legacy_path": "step0133",
+                        "legacy_path": "step0090",
                     }
                 },
             }
         )
     )
     (repo / "ci.yml").write_text(
-        "schema: 1\nactive_step: step0136\nsteps: {step0136: [static]}\n"
+        "schema: 1\nactive_step: step0092\nsteps: {step0092: [static]}\n"
     )
     (repo / "pyproject.toml").write_text("[project]\nname = 'old-source'\n")
     # Neither the implicit cwd nor the old archive source may be imported.
@@ -136,12 +140,12 @@ def test_explicit_recovery_archives_exact_old_source_with_current_policy(
     git("commit", "-m", "qualified old source")
     source = git("rev-parse", "HEAD")
     git("switch", "--orphan", "build/dev")
-    (repo / "step0136").mkdir()
-    manifest = repo / "step0136/manifest.json"
+    (repo / "step0092").mkdir()
+    manifest = repo / "step0092/manifest.json"
     data = {
         "source_sha": baseline,
         "branch": "dev",
-        "step": "step0136",
+        "step": "step0092",
         "exploratory": False,
         "result": "passed",
         "native_scope": "primary",
@@ -196,10 +200,10 @@ def test_explicit_recovery_archives_exact_old_source_with_current_policy(
     assert not output.exists()
     archive_workflow.archive_checkout(repo, source, evidence, recovery=True)
     assert len(setup_calls) == 2
-    assert output.read_text() == "new_step=step0136\n"
-    tag = git("ls-remote", "--refs", "origin", "refs/tags/snapshot/step0136")
+    assert output.read_text() == "new_step=step0092\n"
+    tag = git("ls-remote", "--refs", "origin", "refs/tags/snapshot/step0092")
     commit, ref = tag.split()
-    assert ref == "refs/tags/snapshot/step0136"
+    assert ref == "refs/tags/snapshot/step0092"
     assert git("rev-parse", f"{commit}^1") == parent
     assert git("rev-parse", f"{commit}^2") == source
     assert git("rev-parse", f"{commit}^{{tree}}") == git(
@@ -208,8 +212,8 @@ def test_explicit_recovery_archives_exact_old_source_with_current_policy(
     assert git("rev-parse", "HEAD") == source
     assert not git("status", "--porcelain")
     assert set(git("ls-remote", "--tags", "origin").splitlines()) == {
-        f"{parent}\trefs/tags/snapshot/step0133",
-        f"{commit}\trefs/tags/snapshot/step0136",
+        f"{parent}\trefs/tags/snapshot/step0090",
+        f"{commit}\trefs/tags/snapshot/step0092",
     }
 
 
@@ -433,3 +437,192 @@ def _check_archive(
     git("push", "origin", f":refs/tags/snapshot/{step_name}")
     with pytest.raises(ValueError, match="Archive tip differs"):
         maintenance_entries(repo, "all")
+
+
+def test_recovery_archives_investigations_and_accepted_step_atomically(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Preserve real trees, failed evidence, research parents and qualification order."""
+    repo = tmp_path / "source"
+    remote = tmp_path / "remote.git"
+    repo.mkdir()
+    subprocess.run(["git", "init", "--bare", str(remote)], check=True)
+
+    def git(*args: str) -> str:
+        return subprocess.check_output(
+            ["git", "-C", str(repo), *args], text=True
+        ).strip()
+
+    git("init", "-b", "dev")
+    git("config", "user.name", "Test")
+    git("config", "user.email", "test@example.invalid")
+    (repo / "step0133").mkdir()
+    (repo / "step0133/README.md").write_text("previous accepted source")
+    git("add", ".")
+    git("commit", "-m", "legacy fixture")
+    baseline = git("rev-parse", "HEAD")
+    tree = git("rev-parse", f"{baseline}:step0133")
+    previous = git("commit-tree", tree, "-p", baseline, "-m", "Archive step0133")
+    git("branch", "archive/steps", previous)
+    git("tag", "snapshot/step0133", previous)
+    git("rm", "-r", "step0133")
+    index = repo / archive.INDEX
+    index.parent.mkdir(parents=True)
+    index.write_text(
+        json.dumps(
+            {
+                "schema": 1,
+                "archive": "archive/steps",
+                "legacy_source": baseline,
+                "steps": {
+                    "step0133": {
+                        "commit": previous,
+                        "tree": tree,
+                        "legacy_source": baseline,
+                        "legacy_path": "step0133",
+                    }
+                },
+            }
+        )
+    )
+    marker = repo / "step.txt"
+    marker.write_text("step0133\n")
+    investigations = {}
+    payloads = {}
+    for number, status, results in (
+        (134, "research", ("failed", "passed (focused)")),
+        (135, "design", ("passed (focused)",)),
+    ):
+        (repo / "closure.md").write_text(f"Original {status} closure")
+        git("add", ".")
+        git("commit", "-m", f"Close S{number}")
+        source = git("rev-parse", "HEAD")
+        tree = git("rev-parse", f"{source}^{{tree}}")
+        artifacts = []
+        for ordinal, result in enumerate(results):
+            identifier = number * 10 + ordinal
+            head = git("commit-tree", tree, "-p", source, "-m", f"Probe {identifier}")
+            checkout = git(
+                "commit-tree",
+                tree,
+                "-p",
+                source,
+                "-p",
+                head,
+                "-m",
+                f"Tested merge {identifier}",
+            )
+            git("branch", f"research/{identifier}", checkout)
+            payload = f"original evidence {identifier}: {result}".encode()
+            payloads[identifier] = payload
+            artifacts.append(
+                archive.EvidenceArtifact(
+                    identifier,
+                    identifier,
+                    hashlib.sha256(payload).hexdigest(),
+                    head,
+                    checkout,
+                    result,
+                )
+            )
+        investigations[f"step{number:04d}"] = archive.Investigation(
+            status, source, tree, tuple(artifacts)
+        )
+    marker.write_text("step0136\n")
+    git("add", ".")
+    git("commit", "-m", "Accept S136")
+    source = git("rev-parse", "HEAD")
+    git("switch", "--orphan", "build/dev")
+    manifest = repo / "step0136/manifest.json"
+    manifest.parent.mkdir()
+    manifest.write_text(
+        json.dumps(
+            {
+                "source_sha": source,
+                "branch": "dev",
+                "step": "step0136",
+                "exploratory": False,
+                "result": "passed",
+                "native_scope": "primary",
+                "gates": dict.fromkeys(
+                    ("static", "unit", "integration", "docs", "backend"), "passed"
+                ),
+            }
+        )
+    )
+    git("add", ".")
+    git("commit", "-m", "Original qualified evidence")
+    evidence = git("rev-parse", "HEAD")
+    (repo / "other.txt").write_text("different evidence identity")
+    git("add", ".")
+    git("commit", "-m", "Other evidence")
+    other = git("rev-parse", "HEAD")
+    git("switch", "--detach", source)
+    git("remote", "add", "origin", str(remote))
+    git("push", "origin", "--all")
+    git("push", "origin", "--tags")
+    monkeypatch.setattr(archive, "INVESTIGATIONS", investigations)
+    monkeypatch.setattr(archive, "_RECOVERY", (source, evidence))
+    before = git("ls-remote", "--refs", "origin")
+    downloads = []
+    bad = True
+
+    def download(_repo, artifact, path):
+        downloads.append(artifact.artifact)
+        data = payloads[artifact.artifact]
+        path.write_bytes(b"corrupt" if bad and artifact.artifact == 1350 else data)
+
+    monkeypatch.setattr(archive, "_download_investigation", download)
+    with pytest.raises(ValueError, match="advance in accepted step order"):
+        archive_accepted(repo, source, other)
+    assert not downloads
+    with pytest.raises(ValueError, match="evidence digest differs"):
+        archive_accepted(repo, source, evidence)
+    assert git("ls-remote", "--refs", "origin") == before
+    bad = False
+    final = archive_accepted(repo, source, evidence)
+    rows = maintenance_entries(repo, "all")
+    assert [row["step"] for row in rows] == [
+        "step0133",
+        "step0134",
+        "step0135",
+        "step0136",
+    ]
+    assert [row.get("status") for row in rows] == [None, "research", "design", None]
+    parent = previous
+    for row in rows[1:3]:
+        step = row["step"]
+        snapshot = row["archive"]
+        record = investigations[step]
+        assert git("rev-parse", f"{snapshot}^1") == parent
+        assert git("rev-parse", f"{snapshot}^2") == record.source
+        assert git("rev-parse", f"{snapshot}^{{tree}}") == record.tree
+        retained = archive.validate_investigation(repo, step, snapshot)
+        assert git("show", "-s", "--format=%P", retained).split() == [
+            item.checkout for item in record.artifacts
+        ]
+        for item in record.artifacts:
+            data = subprocess.check_output(
+                ["git", "show", f"{retained}:{archive._artifact_name(item)}"],
+                cwd=repo,
+            )
+            assert data == payloads[item.artifact]
+        with pytest.raises(ValueError, match="not an accepted software milestone"):
+            maintenance_entries(repo, step, qualify=True)
+        parent = snapshot
+    assert git("rev-parse", f"{final}^1") == parent
+    assert git("rev-parse", f"{final}^2") == source
+    assert git("rev-parse", f"{final}^{{tree}}") == git(
+        "rev-parse", f"{source}^{{tree}}"
+    )
+    assert [row["step"] for row in maintenance_entries(repo, "all", qualify=True)] == [
+        "step0133",
+        "step0136",
+    ]
+    published = git("ls-remote", "--refs", "origin")
+    downloads.clear()
+    assert archive_accepted(repo, source, evidence) == final
+    assert not downloads
+    assert git("ls-remote", "--refs", "origin") == published
+    assert git("rev-parse", "HEAD") == source
+    assert not git("status", "--porcelain")

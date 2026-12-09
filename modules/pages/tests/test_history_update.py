@@ -1,5 +1,6 @@
 """Exercise standalone history orchestration against a real Git origin."""
 
+import hashlib
 import json
 import os
 import subprocess
@@ -7,6 +8,7 @@ from pathlib import Path
 
 import pytest
 
+from forge_dev_tools import archive
 from forge_dev_tools.pages import history_update
 from forge_dev_tools.pages.git_snapshot import stage
 
@@ -208,3 +210,87 @@ def test_history_fetch_excludes_previous_evidence_and_unread_binary(history_orig
     assert available("step0114/docs/current.json")
     assert not available("step0113/prior.json")
     assert not available("step0114/examples/preview.png")
+
+
+def test_investigation_history_uses_exact_evidence_without_qualification(
+    tmp_path, history_origin, monkeypatch
+):
+    origin, checkout, identity, _ = history_origin
+    step = "step0114"
+    source = identity[1]
+    tree = _git(origin, "rev-parse", f"{source}^{{tree}}")
+    _git(origin, "config", "user.name", "Test")
+    _git(origin, "config", "user.email", "test@example.invalid")
+    head = _git(origin, "commit-tree", tree, "-p", source, "-m", "research")
+    tested = _git(origin, "commit-tree", tree, "-p", source, "-p", head, "-m", "tested")
+    payload = b"original failed exploratory evidence"
+    artifact = archive.EvidenceArtifact(
+        123, 456, hashlib.sha256(payload).hexdigest(), head, tested, "failed"
+    )
+    record = archive.Investigation("research", source, tree, (artifact,))
+    monkeypatch.setitem(archive.INVESTIGATIONS, step, record)
+
+    def blob(data):
+        return (
+            subprocess.check_output(
+                ["git", "hash-object", "-w", "--stdin"], cwd=origin, input=data
+            )
+            .decode()
+            .strip()
+        )
+
+    manifest = blob(archive._identity(record).encode())
+    data = blob(payload)
+    name = archive._artifact_name(artifact)
+    entries = f"100644 blob {manifest}\tidentity.json\n100644 blob {data}\t{name}\n"
+    evidence_tree = subprocess.check_output(
+        ["git", "mktree"], cwd=origin, input=entries, text=True
+    ).strip()
+    evidence = _git(
+        origin, "commit-tree", evidence_tree, "-p", tested, "-m", "retained evidence"
+    )
+    snapshot = _git(
+        origin,
+        "commit-tree",
+        tree,
+        "-p",
+        identity[0],
+        "-p",
+        source,
+        "-p",
+        evidence,
+        "-m",
+        archive._investigation_message(step, record, evidence),
+    )
+    _git(origin, "update-ref", f"refs/tags/snapshot/{step}", snapshot)
+    with pytest.raises(ValueError, match="Invalid history step"):
+        history_update.resolve_accepted(checkout, step)
+    with pytest.raises(ValueError, match="not a qualified stable milestone"):
+        history_update.resolve_archived(checkout, step, "main")
+    assert history_update.resolve_archived(checkout, step, "dev") == (
+        snapshot,
+        source,
+        evidence,
+    )
+    assert history_update.publish_bootstrap(checkout, "dev")
+
+    def render(site, projection, build, lane, records, projected):
+        page = (projection / "content" / step / "_index.md").read_text()
+        assert "not qualified software" in page
+        assert tested in page and name in page and "failed" in page
+        assert projected["row"] == "Research closure | Not qualified | — | — | —"
+        return _render_stub(site, projection, build, lane, records, projected)
+
+    monkeypatch.setattr(history_update, "render_append", render)
+    bundle = tmp_path / "investigation"
+    history_update.prepare_update(checkout, "owner/repo", "dev", step, bundle)
+    metadata = json.loads((bundle / "manifest.json").read_text())
+    assert metadata["record"]["source"] == source
+    assert metadata["record"]["evidence"] == evidence
+    assert history_update.publish_update(checkout, "dev", step, bundle)
+    published = _git(origin, "show", "gh-pages:dev/history/.forge-history-records.json")
+    assert json.loads(published)[step]["row"] == metadata["record"]["row"]
+    with pytest.raises(ValueError, match="not a qualified stable milestone"):
+        history_update.prepare_update(
+            checkout, "owner/repo", "main", step, tmp_path / "stable"
+        )
