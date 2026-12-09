@@ -1,10 +1,9 @@
-"""Native edit proof for parameter-driven sketch positions."""
+"""Geometry after editing a parameter-driven sketch position in SolidCraft."""
 
 import json
 import math
 
 import pytest
-from test_parameters_native import _query, _runtime
 
 from cbpf import Circle2D, Parameter, Rectangle2D, Sketch
 from cbpf.backend.solidcraft import SolidCraftBackend
@@ -12,8 +11,12 @@ from cbpf.forge import Forge
 from cbpf.ir.model import ModelIR
 
 
-def test_native_moved_hole_parameter():
-    output, command = _runtime("parameter_moved_hole")
+def test_native_moved_hole_parameter(native_case, native_query):
+    """Given: A plate sketch with a parameter-driven circular hole center.
+    When: Edit the offset from -10 to 15 mm in SolidCraft.
+    Then: The center changes; the radius and final plate volume match.
+    """
+    output, command = native_case("parameter_moved_hole")
     offset = Parameter("offset_mm", -10)
     with Sketch("Plate") as sketch:
         Rectangle2D(60, 40)
@@ -26,15 +29,15 @@ def test_native_moved_hole_parameter():
         try:
             result = forge.execute(model)
             identity = result.created_sketches[0]
-            before = _query(backend, "sketch.inspect", {"sketch": identity})
+            before = native_query(backend, "sketch.inspect", {"sketch": identity})
             _verify_center(before, -10)
-            changed = _query(
+            changed = native_query(
                 backend,
                 "parameters.change",
                 {"name": "offset_mm", "expression": 15},
             )
             assert changed["errors"] == []
-            after = _query(backend, "sketch.inspect", {"sketch": identity})
+            after = native_query(backend, "sketch.inspect", {"sketch": identity})
             _verify_center(after, 15)
             (body,) = forge.measure()
             assert body.closed

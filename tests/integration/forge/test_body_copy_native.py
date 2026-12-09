@@ -1,8 +1,8 @@
+"""Body copy history, geometry and names through the public Forge API."""
+
 import json
 import math
-import os
 from dataclasses import asdict
-from pathlib import Path
 
 import pytest
 
@@ -10,19 +10,19 @@ from cbpf import Box, Cylinder, Plane, Rectangle2D, Sketch, Sphere
 from cbpf.backend.solidcraft import SolidCraftBackend
 from cbpf.forge import Forge
 from cbpf.ir import ModelIR
-from forge_dev_tools.native_batch import native_command
-
-STEP = Path(__file__).resolve().parents[2]
 
 
-def test_native_copy_retains_one_source_history_and_independent_geometry():
-    evidence = Path(os.environ["FORGE_EVIDENCE"])
-    output = evidence / "examples/body_copy"
-    output.mkdir(parents=True, exist_ok=True)
-    command = native_command(output)
+def test_native_copy_retains_one_source_history_and_independent_geometry(
+    native_case, snapshot_examples
+):
+    """Given: The body-copy example with a shared source and independent cuts.
+    When: Execute, measure, save and reopen the model in SolidCraft.
+    Then: Source history is shared; both named bodies retain their geometry.
+    """
+    output, command = native_case("body_copy")
     forge = Forge()
     forge.configure_logging(output / "logs")
-    ir = forge.load_file_model(STEP / "examples/body_copy/model.py")
+    ir = forge.load_file_model(snapshot_examples / "body_copy/model.py")
     backend = SolidCraftBackend(command, workspace=output)
     forge.configure_backend(backend)
     (output / "ir.json").write_text(json.dumps(ir.to_dict(), indent=2))
@@ -99,11 +99,12 @@ def test_native_copy_retains_one_source_history_and_independent_geometry():
         "rotation",
     ],
 )
-def test_native_body_name_edges(case):
-    evidence = Path(os.environ["FORGE_EVIDENCE"])
-    output = evidence / "examples" / f"body_name_{case}"
-    output.mkdir(parents=True, exist_ok=True)
-    command = native_command(output)
+def test_native_body_name_edges(case, native_case):
+    """Given: A body definition and one of seven naming or placement cases.
+    When: Execute the authored roots and inspect the resulting commands.
+    Then: The names, geometry and copy commands match the case expectations.
+    """
+    output, command = native_case(f"body_name_{case}")
     if case == "unnamed":
         source = Sphere(5)
         copy = source.copy().move(x=30)
