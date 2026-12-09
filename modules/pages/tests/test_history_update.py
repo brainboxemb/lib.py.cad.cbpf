@@ -222,9 +222,7 @@ def test_investigation_history_uses_exact_evidence_without_qualification(
     _git(origin, "config", "user.name", "Test")
     _git(origin, "config", "user.email", "test@example.invalid")
     head = _git(origin, "commit-tree", tree, "-p", source, "-m", "research")
-    tested = _git(
-        origin, "commit-tree", tree, "-p", source, "-p", head, "-m", "tested"
-    )
+    tested = _git(origin, "commit-tree", tree, "-p", source, "-p", head, "-m", "tested")
     payload = b"original failed exploratory evidence"
     artifact = archive.EvidenceArtifact(
         123, 456, hashlib.sha256(payload).hexdigest(), head, tested, "failed"
@@ -233,9 +231,13 @@ def test_investigation_history_uses_exact_evidence_without_qualification(
     monkeypatch.setitem(archive.INVESTIGATIONS, step, record)
 
     def blob(data):
-        return subprocess.check_output(
-            ["git", "hash-object", "-w", "--stdin"], cwd=origin, input=data
-        ).decode().strip()
+        return (
+            subprocess.check_output(
+                ["git", "hash-object", "-w", "--stdin"], cwd=origin, input=data
+            )
+            .decode()
+            .strip()
+        )
 
     manifest = blob(archive._identity(record).encode())
     data = blob(payload)
@@ -286,9 +288,7 @@ def test_investigation_history_uses_exact_evidence_without_qualification(
     assert metadata["record"]["source"] == source
     assert metadata["record"]["evidence"] == evidence
     assert history_update.publish_update(checkout, "dev", step, bundle)
-    published = _git(
-        origin, "show", "gh-pages:dev/history/.forge-history-records.json"
-    )
+    published = _git(origin, "show", "gh-pages:dev/history/.forge-history-records.json")
     assert json.loads(published)[step]["row"] == metadata["record"]["row"]
     with pytest.raises(ValueError, match="not a qualified stable milestone"):
         history_update.prepare_update(
