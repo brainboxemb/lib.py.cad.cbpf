@@ -6,11 +6,8 @@ import pytest
 
 from forge_dev_tools.evidence import qualification_document_digest
 from forge_dev_tools.modeling_render import render_cheatsheet, render_reference
-from forge_dev_tools.pages.generator import (
-    SiteGenerator,
-    _modeling_pages,
-    _reader_routes,
-)
+from forge_dev_tools.pages.api_pages import reader_routes, write_modeling_pages
+from forge_dev_tools.pages.generator import SiteGenerator
 from forge_dev_tools.pages.git_source import GitSource
 from forge_dev_tools.pages.prepare_checkout import _qualified_source
 from forge_dev_tools.pages.test_reports import TestReport as JUnitReport
@@ -19,7 +16,7 @@ from forge_dev_tools.pages.test_reports import coverage_percent
 
 def test_primary_reference_routes_keep_exact_names_and_order() -> None:
     for optional in (False, True):
-        lines = _reader_routes(
+        lines = reader_routes(
             walkthroughs=optional, authoring=optional, specifications=optional
         )
         cards = [line for line in lines if line.startswith("{{< forge-route ")]
@@ -328,7 +325,7 @@ def test_geometry_pages_from_dev_evidence(tmp_path: Path) -> None:
             "evidence": {},
         }
     ]
-    _modeling_pages(tmp_path, data)
+    write_modeling_pages(tmp_path, data)
     api = tmp_path / "api"
     assert "[Axis](geometry/#geometry-axis)" in (api / "_index.md").read_text()
     assert (
@@ -350,7 +347,7 @@ def test_geometry_pages_from_dev_evidence(tmp_path: Path) -> None:
     )
 
     compact = tmp_path / "compact"
-    _modeling_pages(compact, data, compact_reference=True)
+    write_modeling_pages(compact, data, compact_reference=True)
     root = (compact / "api/_index.md").read_text()
     cheat = (compact / "cheatsheet/index.md").read_text()
     detail = (compact / "api/primitives/_index.md").read_text()
@@ -483,7 +480,7 @@ def test_planar_move_is_a_transformation(tmp_path: Path) -> None:
     data["operations"][2]["implementation"] = [
         {"symbol": "forge.frontend.primitives3d.shape.Shape.move"}
     ]
-    _modeling_pages(tmp_path, data)
+    write_modeling_pages(tmp_path, data)
     api = tmp_path / "api"
     primitives = (api / "primitives2d/_index.md").read_text()
     transforms = (api / "transformations/_index.md").read_text()
@@ -508,7 +505,7 @@ def test_planar_move_is_a_transformation(tmp_path: Path) -> None:
     assert "[Shape2D](shape2d/)" in index
 
     compact = tmp_path / "compact"
-    _modeling_pages(compact, data, compact_reference=True)
+    write_modeling_pages(compact, data, compact_reference=True)
     index = (compact / "api/_index.md").read_text()
     cheat = (compact / "cheatsheet/index.md").read_text()
     primitives = (compact / "api/primitives2d/_index.md").read_text()

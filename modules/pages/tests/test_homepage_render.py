@@ -51,7 +51,7 @@ def test_homepage_information(tmp_path, monkeypatch, lane, available):
         generator, "_modeling_data", lambda *args, **kwargs: {} if available else None
     )
     monkeypatch.setattr(
-        "forge_dev_tools.pages.generator._modeling_pages",
+        "forge_dev_tools.pages.generator.write_modeling_pages",
         lambda *args, **kwargs: False,
     )
     monkeypatch.setattr(generator, "_authoring_page", lambda *args: False)

@@ -9,7 +9,7 @@ from pathlib import Path
 import pytest
 
 from forge_dev_tools.modeling_api import load_contract, specification_api_ids
-from forge_dev_tools.pages.generator import _verification_cases
+from forge_dev_tools.pages.specification_pages import _verification_cases
 from forge_dev_tools.specifications import load_specifications
 from forge_dev_tools.verification_links import collect_results, declarations
 
