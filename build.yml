@@ -1,8 +1,7 @@
 schema: 1
-branch: issue/739-i016-copy-parameter-edits
+branch: issue/734-step0132-test-paths
 steps: [step0132]
 layers: [static, unit, docs, integration, backend]
 library_tests:
-  - integration/forge/test_body_copy_native.py
-  - integration/forge/test_parameter_transforms_native.py
-  - integration/forge/test_parameter_sketch_move_native.py
+  - integration/forge/test_composite_reference_native.py
+  - native_legacy/test_parametric_placement_native.py

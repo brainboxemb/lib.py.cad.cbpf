@@ -1,12 +1,10 @@
-"""Native full and partial revolution, and saved symbolic angle edits."""
+"""Public Forge full and partial revolution and saved angle edits."""
 
 import json
 import math
 from dataclasses import asdict
-from pathlib import Path
 
 import pytest
-from test_parameters_native import _query, _runtime
 
 from cbpf import Axis, AxisLine, Parameter, Plane, Rectangle2D, Sketch
 from cbpf.backend.solidcraft import SolidCraftBackend
@@ -15,9 +13,13 @@ from cbpf.ir.model import ModelIR
 
 
 @pytest.mark.verifies("VER-SC-REVOLVE-EXAMPLE", id="TEST-SC-REVOLVE-EXAMPLE")
-def test_revolve_documented_example():
-    output, command = _runtime("revolve_cylinder")
-    folder = Path(__file__).resolve().parents[2] / "examples" / "revolve_cylinder"
+def test_revolve_documented_example(native_case, snapshot_examples):
+    """Given: The documented full cylinder revolution and expected representation.
+    When: Execute the example and save the model, preview and execution evidence.
+    Then: The exact closed body, bounds, volume and sketch count agree.
+    """
+    output, command = native_case("revolve_cylinder")
+    folder = snapshot_examples / "revolve_cylinder"
     forge = Forge()
     backend = SolidCraftBackend(command, workspace=output)
     forge.configure_backend(backend)
@@ -49,8 +51,12 @@ def test_revolve_documented_example():
 
 @pytest.mark.parametrize("sym", [False, True])
 @pytest.mark.verifies("VER-SC-REVOLVE-SAVED-EDIT", id="TEST-SC-REVOLVE-SAVED-EDIT")
-def test_shifted_revolve_saved_angle(sym):
-    output, command = _runtime(f"revolve_partial_{sym}")
+def test_shifted_revolve_saved_angle(sym, native_case, native_query):
+    """Given: A shifted profile and partial revolution with each symmetry mode.
+    When: Execute, reopen and change offset, radius and angle in sequence.
+    Then: Every measured volume and sketch-plane origin matches the expected values.
+    """
+    output, command = native_case(f"revolve_partial_{sym}")
     offset = Parameter("offset_mm", 5)
     radius = Parameter("radius_mm", 4)
     angle = Parameter("sweep_deg", 120)
@@ -68,34 +74,34 @@ def test_shifted_revolve_saved_angle(sym):
     with forge:
         result = forge.execute(ModelIR((body.to_ir(),)))
         (sketch_id,) = result.created_sketches
-        _verify(forge, backend, sketch_id, 5, 4, 120)
+        _verify(native_query, forge, backend, sketch_id, 5, 4, 120)
         forge.save(output / "model.sc")
     fresh = Forge()
     reopened = SolidCraftBackend(command, workspace=output)
     fresh.configure_backend(reopened)
     with fresh:
-        _query(reopened, "doc.open", {"path": str(output / "model.sc")})
-        _verify(fresh, reopened, sketch_id, 5, 4, 120)
+        native_query(reopened, "doc.open", {"path": str(output / "model.sc")})
+        _verify(native_query, fresh, reopened, sketch_id, 5, 4, 120)
         for name, value, expected in (
             ("offset_mm", 7, (7, 4, 120)),
             ("radius_mm", 5, (7, 5, 120)),
             ("sweep_deg", 180, (7, 5, 180)),
         ):
-            changed = _query(
+            changed = native_query(
                 reopened, "parameters.change", {"name": name, "expression": value}
             )
             assert changed["errors"] == []
-            _verify(fresh, reopened, sketch_id, *expected)
+            _verify(native_query, fresh, reopened, sketch_id, *expected)
         fresh.save(output / "edited.sc")
     _write(output, "session", backend.trace)
     _write(output, "reopen-session", reopened.trace)
 
 
-def _verify(forge, backend, sketch_id, offset, radius, angle):
+def _verify(query, forge, backend, sketch_id, offset, radius, angle):
     (body,) = forge.measure()
     assert body.closed and body.name == "Turned"
     assert body.volume_mm3 == pytest.approx(math.pi * radius**2 * 10 * angle / 360)
-    plane = _query(backend, "sketch.inspect", {"sketch": sketch_id})["world_plane"]
+    plane = query(backend, "sketch.inspect", {"sketch": sketch_id})["world_plane"]
     assert plane["origin"] == pytest.approx((0, 0, offset))
 
 

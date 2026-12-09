@@ -20,14 +20,14 @@ verifications:
       - Target and applied feature pattern source identities match the exact planned operation.
   - id: VER-SC-REVOLVE-EXAMPLE
     verifies: [features.revolve, BKS-SC-REVOLVE-NATIVE]
-    owner: native.legacy
+    owner: integration.forge
     method: Execute the documented native revolve example.
     criteria:
       - Neutral IR matches the committed expected IR.
       - One closed named body has the expected analytic bounds and volume and one sketch is created.
   - id: VER-SC-REVOLVE-SAVED-EDIT
     verifies: [SPEC-REVOLVE-SWEEP, BKS-SC-REVOLVE-NATIVE]
-    owner: native.legacy
+    owner: integration.forge
     method: Save and reopen shifted revolve in both symmetric flag modes and edit offset, radius and sweep independently.
     criteria:
       - Closed named body volume equals the independent sector volume after each edit.
