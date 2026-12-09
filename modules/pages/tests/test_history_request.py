@@ -33,8 +33,7 @@ def test_history_request_retains_owner_only_non_pr_gate():
     )
     assert job["permissions"] == {"actions": "write"}
     assert " ".join(job["if"].split()) == (
-        "needs.parse-dispatch.result == 'success' && "
-        + " ".join(parser["if"].split())
+        "needs.parse-dispatch.result == 'success' && " + " ".join(parser["if"].split())
     )
     assert parser["permissions"] == {"contents": "read"}
     assert parser["steps"][0]["with"]["ref"] == "${{ github.sha }}"
