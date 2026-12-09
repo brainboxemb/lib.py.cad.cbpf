@@ -7,9 +7,9 @@ title: "Sheet Metal"
 
 Snapshot: **step0136**
 
-Qualified source: `043ee7f3cbbc734f9ea36ef8d92d8f3d3e067f09`
+Qualified source: `5e503e35a3a2c3590abf2a9eaacd660d77d436f7`
 
-Qualification: **passed**
+Qualification: **passed (stale)**
 
 {{< forge-anchor "forge-api-reference-marker" "" >}}
 
@@ -93,10 +93,10 @@ model = contour.contour_flange(
 | SolidCraft | observed |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/efadec4012e3db1375850bde3d87b17cd0729dcc/current/step0136/examples/sheet_contour/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/efadec4012e3db1375850bde3d87b17cd0729dcc/current/step0136/examples/sheet_contour/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/efadec4012e3db1375850bde3d87b17cd0729dcc/current/step0136/examples/sheet_contour/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/efadec4012e3db1375850bde3d87b17cd0729dcc/current/step0136/api-examples/features.contour-flange/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/59ded70142c693fdfe5e958eaf68ea7c0800a3f1/current/step0136/examples/sheet_contour/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/59ded70142c693fdfe5e958eaf68ea7c0800a3f1/current/step0136/examples/sheet_contour/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/59ded70142c693fdfe5e958eaf68ea7c0800a3f1/current/step0136/examples/sheet_contour/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/59ded70142c693fdfe5e958eaf68ea7c0800a3f1/current/step0136/api-examples/features.contour-flange/1.json)
 
 #### Shape.flange {#features-flange}
 
@@ -188,10 +188,10 @@ model = sheet.flange(edges=[(40, 0, 2)], height=height_mm)
 | SolidCraft | observed |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/efadec4012e3db1375850bde3d87b17cd0729dcc/current/step0136/examples/sheet_edge_flange/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/efadec4012e3db1375850bde3d87b17cd0729dcc/current/step0136/examples/sheet_edge_flange/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/efadec4012e3db1375850bde3d87b17cd0729dcc/current/step0136/examples/sheet_edge_flange/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/efadec4012e3db1375850bde3d87b17cd0729dcc/current/step0136/api-examples/features.flange/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/59ded70142c693fdfe5e958eaf68ea7c0800a3f1/current/step0136/examples/sheet_edge_flange/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/59ded70142c693fdfe5e958eaf68ea7c0800a3f1/current/step0136/examples/sheet_edge_flange/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/59ded70142c693fdfe5e958eaf68ea7c0800a3f1/current/step0136/examples/sheet_edge_flange/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/59ded70142c693fdfe5e958eaf68ea7c0800a3f1/current/step0136/api-examples/features.flange/1.json)
 
 #### Shape.fold {#features-fold}
 
@@ -263,10 +263,10 @@ model = sheet.fold(line=line, angle=angle_deg, fixed=(-30, 0, 0))
 | SolidCraft | observed |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/efadec4012e3db1375850bde3d87b17cd0729dcc/current/step0136/examples/sheet_fold/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/efadec4012e3db1375850bde3d87b17cd0729dcc/current/step0136/examples/sheet_fold/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/efadec4012e3db1375850bde3d87b17cd0729dcc/current/step0136/examples/sheet_fold/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/efadec4012e3db1375850bde3d87b17cd0729dcc/current/step0136/api-examples/features.fold/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/59ded70142c693fdfe5e958eaf68ea7c0800a3f1/current/step0136/examples/sheet_fold/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/59ded70142c693fdfe5e958eaf68ea7c0800a3f1/current/step0136/examples/sheet_fold/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/59ded70142c693fdfe5e958eaf68ea7c0800a3f1/current/step0136/examples/sheet_fold/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/59ded70142c693fdfe5e958eaf68ea7c0800a3f1/current/step0136/api-examples/features.fold/1.json)
 
 #### Shape.hem {#features-hem}
 
@@ -356,10 +356,10 @@ model = sheet.hem(edges=[(40, 0, 2)], length=length_mm, gap=4)
 | SolidCraft | observed |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/efadec4012e3db1375850bde3d87b17cd0729dcc/current/step0136/examples/sheet_hem/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/efadec4012e3db1375850bde3d87b17cd0729dcc/current/step0136/examples/sheet_hem/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/efadec4012e3db1375850bde3d87b17cd0729dcc/current/step0136/examples/sheet_hem/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/efadec4012e3db1375850bde3d87b17cd0729dcc/current/step0136/api-examples/features.hem/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/59ded70142c693fdfe5e958eaf68ea7c0800a3f1/current/step0136/examples/sheet_hem/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/59ded70142c693fdfe5e958eaf68ea7c0800a3f1/current/step0136/examples/sheet_hem/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/59ded70142c693fdfe5e958eaf68ea7c0800a3f1/current/step0136/examples/sheet_hem/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/59ded70142c693fdfe5e958eaf68ea7c0800a3f1/current/step0136/api-examples/features.hem/1.json)
 
 #### Shape.path_flange {#features-path-flange}
 
@@ -429,10 +429,10 @@ model = sheet.path_flange(edge=(40, 0, 2), path=path, radius=radius_mm)
 | SolidCraft | observed |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/efadec4012e3db1375850bde3d87b17cd0729dcc/current/step0136/examples/sheet_path_flange/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/efadec4012e3db1375850bde3d87b17cd0729dcc/current/step0136/examples/sheet_path_flange/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/efadec4012e3db1375850bde3d87b17cd0729dcc/current/step0136/examples/sheet_path_flange/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/efadec4012e3db1375850bde3d87b17cd0729dcc/current/step0136/api-examples/features.path-flange/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/59ded70142c693fdfe5e958eaf68ea7c0800a3f1/current/step0136/examples/sheet_path_flange/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/59ded70142c693fdfe5e958eaf68ea7c0800a3f1/current/step0136/examples/sheet_path_flange/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/59ded70142c693fdfe5e958eaf68ea7c0800a3f1/current/step0136/examples/sheet_path_flange/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/59ded70142c693fdfe5e958eaf68ea7c0800a3f1/current/step0136/api-examples/features.path-flange/1.json)
 
 #### Shape.perforate {#features-perforate}
 
@@ -497,10 +497,10 @@ model = sheet.perforate(diameter=diameter_mm, pitch=10, margin=5, pattern="squar
 | SolidCraft | observed |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/efadec4012e3db1375850bde3d87b17cd0729dcc/current/step0136/examples/sheet_perforate/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/efadec4012e3db1375850bde3d87b17cd0729dcc/current/step0136/examples/sheet_perforate/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/efadec4012e3db1375850bde3d87b17cd0729dcc/current/step0136/examples/sheet_perforate/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/efadec4012e3db1375850bde3d87b17cd0729dcc/current/step0136/api-examples/features.perforate/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/59ded70142c693fdfe5e958eaf68ea7c0800a3f1/current/step0136/examples/sheet_perforate/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/59ded70142c693fdfe5e958eaf68ea7c0800a3f1/current/step0136/examples/sheet_perforate/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/59ded70142c693fdfe5e958eaf68ea7c0800a3f1/current/step0136/examples/sheet_perforate/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/59ded70142c693fdfe5e958eaf68ea7c0800a3f1/current/step0136/api-examples/features.perforate/1.json)
 
 #### Sketch.sheet_metal {#features-sheet-metal}
 
@@ -563,8 +563,8 @@ model = blank.sheet_metal(thickness=thickness_mm, bend_radius=2, k_factor=0.44)
 | SolidCraft | observed |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/efadec4012e3db1375850bde3d87b17cd0729dcc/current/step0136/examples/sheet_blank/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/efadec4012e3db1375850bde3d87b17cd0729dcc/current/step0136/examples/sheet_blank/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/efadec4012e3db1375850bde3d87b17cd0729dcc/current/step0136/examples/sheet_blank/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/efadec4012e3db1375850bde3d87b17cd0729dcc/current/step0136/api-examples/features.sheet-metal/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/59ded70142c693fdfe5e958eaf68ea7c0800a3f1/current/step0136/examples/sheet_blank/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/59ded70142c693fdfe5e958eaf68ea7c0800a3f1/current/step0136/examples/sheet_blank/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/59ded70142c693fdfe5e958eaf68ea7c0800a3f1/current/step0136/examples/sheet_blank/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/59ded70142c693fdfe5e958eaf68ea7c0800a3f1/current/step0136/api-examples/features.sheet-metal/1.json)
 

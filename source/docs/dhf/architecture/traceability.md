@@ -92,8 +92,9 @@ do not add a manually maintained duplicate registry.
 | Concrete case | `tests/integration/backend/solidcraft/test_adapter_box.py::test_adapter_box_geometry` |
 | Observed result | Same-revision `tests/verification.json`, `tests/backend.xml` and `manifest.json`, with the actual worker report and retained trace when present |
 
-The invalid-dimension tests link a different criterion
-(`VER-BOX-API-DIMENSIONS`). Their sixty parameterized source cases prove
+The invalid-dimension tests link two distinct criteria
+(`VER-BOX-API-DIMENSIONS` and `VER-BOX-IR-DIMENSIONS`). Their thirty cases
+at each source boundary prove
 input rejection, not SolidCraft geometry. A geometry pass cannot replace
 them. Conversely, valid IR does not establish that the six faces actually
 exist. This is the reason for distinct tests at distinct boundaries.

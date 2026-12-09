@@ -49,15 +49,16 @@ Read the [functional specification](../specifications/primitives3d/box.yml),
 [BoxIR](../../../src/cbpf/ir/primitives3d/box.py) and
 [shared dimension validation](../../../src/cbpf/ir/dimensions.py).
 The validator is shared, so the Box test is not a complete impact proof.
-The [existing unit test](../../../tests/unit/test_box.py) checks all
-three axes at both boundaries. Native geometry is a different obligation.
+The [frontend test](../../../tests/unit/frontend/test_box.py) and
+[direct IR test](../../../tests/unit/ir/test_box_dimensions.py) check all
+three axes independently. Measured SolidCraft geometry is a different obligation.
 
 ### Targeted feedback
 
 In the prepared environment, run the exact module:
 
 ```sh
-python -m pytest -q tests/unit/test_box.py
+python -m pytest -q tests/unit/frontend/test_box.py tests/unit/ir/test_box_dimensions.py
 ```
 
 Expect passing cases for the literal intent and rejection matrix.
