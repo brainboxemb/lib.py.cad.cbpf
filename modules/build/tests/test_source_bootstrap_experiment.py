@@ -59,13 +59,19 @@ def test_source_tooling_bootstrap(
         report = _measure(tree, mode)
         observations.append(report)
         with capsys.disabled():
-            print(f"I022_RESULT {json.dumps(report, sort_keys=True)}", flush=True)
+            print(
+                f"I022_RESULT {mode}: {report['setup_seconds']}, "
+                f"total {report['total_seconds']} s; {report['test_result']}",
+                flush=True,
+            )
 
     for other in observations[1:]:
         assert other["dependencies"] == observations[0]["dependencies"]
         assert other["tool_hashes"] == observations[0]["tool_hashes"]
     with capsys.disabled():
-        print(f"I022_ALL {json.dumps(observations, sort_keys=True)}", flush=True)
+        print(
+            f"I022_MATCH: {len(observations)} trials; dependency and source hashes agree"
+        )
 
 
 def _measure(tree: Path, mode: str) -> dict[str, object]:
@@ -94,12 +100,14 @@ def _measure(tree: Path, mode: str) -> dict[str, object]:
         for key, value in os.environ.items()
         if key not in {"PYTHONPATH", "PYTHONHOME", "VIRTUAL_ENV", "PYTEST_ADDOPTS"}
     }
+    base_env["PIP_DISABLE_PIP_VERSION_CHECK"] = "1"
     env = dict(base_env)
     if mode == "source":
         env["PYTHONPATH"] = os.pathsep.join(source_paths)
 
     times = {}
     versions = {}
+    test_result = ""
     for role in ("host", "dev"):
         started = time.monotonic()
         prefix = tree.parent / role
@@ -149,7 +157,7 @@ def _measure(tree: Path, mode: str) -> dict[str, object]:
                 )
             ]
             result = _run(python, ["-m", "pytest", "-q", *tests], env)
-            print(f"I022_TESTS {mode}: {result}", flush=True)
+            test_result = result.strip().splitlines()[-1]
 
     return {
         "mode": mode,
@@ -157,6 +165,7 @@ def _measure(tree: Path, mode: str) -> dict[str, object]:
         "total_seconds": round(sum(times.values()), 3),
         "dependencies": versions,
         "tool_hashes": expected,
+        "test_result": test_result,
     }
 
 
