@@ -10,16 +10,15 @@
 <link fetchpriority="low" href="/lib.py.cad.cbpf/dev/site.webmanifest" rel="manifest" />
 <title>Static assembly context – CBPF</title>
   <meta name="description" content="Workspace index · Open normal example page
-Example Cone Mixed diameter and radius frustum Arbitrary direction Diagonal cylinder Negative direction Cylinder by radius Scaled vector Cylinder X Cylinder Y Cylinder Z Moved sphere Simple box Sphere Sphere by diameter TaperedBox example Torus OvalTube example RectTube example Tube example Reusable angled sketch support SlotArcCenter2D cut in plate SlotArcThreePoint2D cut in plate SlotCenterPoint2D cut in plate SlotCenterToCenter2D cut in plate Ellipse2D SlotOverall2D cut in plate Connected profile Connected profile profile_grid_exclude profile_grid_select RegularPolygon2D Individual native corner radii RoundedRectangle2D Plate sketch with radius and diameter circles Raised editable text Independent named copy Asymmetric chamfer Vertical edges extrude_cut extrude_intersection extrude_interval extrude_negative extrude_positive extrude_symmetric extrude_tube extrude_union extrude_xz Countersink on negative extrusion bottom Native planar face selection Face-attached through cut Hole rim Top face edges Vertical edges Copy, rotate and place a hole composition hole_counterbore hole_countersink hole_simple hole_threaded Circular frustum Named polygon Material and independent appearance Entire rectangle without a hole Only the circular disk Plate with a hole Turned cylinder Open tray composite intersect containing intersect curved intersect cut Cut 2D Face hole intersect Intersect 2D Stack two boxes moved cut nested cut Overlapping boxes round boss round through hole Chain three boxes unchanged cut Union 2D Direct consumer Plate Independent rounded contours Mirror an asymmetric body circular pattern Legacy named cut pattern linear pattern Closed contour pattern rectangular pattern Create an associative circular sketch pattern. Linear holes Mirror sketch curves with native symmetry constraints. Create an associative rectangular sketch pattern. Editable compensated dimensions Dimensioned constant in native pattern count and spacing Post-construction length Post-construction length Editable centered box Native mathematical dependencies Editable path width and corner radius Function-based editable plate Editable polygon width and corner radius Static assembly context Static assembly decorator Component context Component decorator Editable class-based plate Component material and appearance Component profile and explicit compensated width Three linked cubes with automatic and manual views Native Hinge Linked native Hinge Linked component copy Ordered occurrence placement Absolute box Absolute placement of a right-nested union Absolute sphere with explicit anchor align top Box with corner origin Horizontal cylinder resting on Z zero Explicit oblique sketch frame Move a box Move, cut, then move again Move a composite Boolean tool Move the result of a nested union Editable plate with movable hole Parametric bottom anchor (consumer regression) Rotate the same body using axis and angle Rotate an asymmetric body Plate sketch Nested assembly placement Attached cutter Side attachment Top attachment of an oriented cylinder Nested named components Centered on the top face on side on top Display plate positions Size table Configured child definition Optional native cut Editable sheet blank Contour flange Edge flange Native fold Hem Path flange Perforate Technical plate drawing Open Primary record Model and source Model Published native model preview Design information Separate authored model explanation is not available. See the linked API documentation and expected model setup.
+Example Cone Mixed diameter and radius frustum Arbitrary direction Diagonal cylinder Negative direction Cylinder by radius Scaled vector Cylinder X Cylinder Y Cylinder Z Moved sphere Simple box Sphere Sphere by diameter TaperedBox example Torus OvalTube example RectTube example Tube example SlotArcCenter2D cut in plate SlotArcThreePoint2D cut in plate SlotCenterPoint2D cut in plate SlotCenterToCenter2D cut in plate Ellipse2D SlotOverall2D cut in plate Connected profile Connected profile profile_grid_exclude profile_grid_select RegularPolygon2D Individual native corner radii RoundedRectangle2D Plate sketch with radius and diameter circles Raised editable text Reusable angled sketch support Independent named copy Asymmetric chamfer Vertical edges extrude_cut extrude_intersection extrude_interval extrude_negative extrude_positive extrude_symmetric extrude_tube extrude_union extrude_xz Countersink on negative extrusion bottom Native planar face selection Face-attached through cut Hole rim Top face edges Vertical edges Copy, rotate and place a hole composition hole_counterbore hole_countersink hole_simple hole_threaded Circular frustum Named polygon Material and independent appearance Entire rectangle without a hole Only the circular disk Plate with a hole Turned cylinder Open tray composite intersect containing intersect curved intersect cut Cut 2D Face hole intersect Intersect 2D Stack two boxes moved cut nested cut Overlapping boxes round boss round through hole Chain three boxes unchanged cut Union 2D Direct consumer Plate Independent rounded contours Mirror an asymmetric body circular pattern Legacy named cut pattern linear pattern Closed contour pattern rectangular pattern Create an associative circular sketch pattern. Linear holes Mirror sketch curves with native symmetry constraints. Create an associative rectangular sketch pattern. Editable compensated dimensions Dimensioned constant in native pattern count and spacing Post-construction length Post-construction length Editable centered box Native mathematical dependencies Editable path width and corner radius Function-based editable plate Editable polygon width and corner radius Static assembly context Static assembly decorator Component context Component decorator Editable class-based plate Component material and appearance Component profile and explicit compensated width Three linked cubes with automatic and manual views Native Hinge Linked native Hinge Linked component copy Ordered occurrence placement Absolute box Absolute placement of a right-nested union Absolute sphere with explicit anchor align top Box with corner origin Horizontal cylinder resting on Z zero Explicit oblique sketch frame Move a box Move, cut, then move again Move a composite Boolean tool Move the result of a nested union Editable plate with movable hole Parametric bottom anchor (consumer regression) Rotate the same body using axis and angle Rotate an asymmetric body Plate sketch Nested assembly placement Attached cutter Side attachment Top attachment of an oriented cylinder Nested named components Centered on the top face on side on top Optional front and rear display plates Display plate positions Size table Configured child definition Optional native cut Editable sheet blank Contour flange Edge flange Native fold Hem Path flange Perforate Technical plate drawing Open Primary record Model and source Model Published native model preview Design information Separate authored model explanation is not available. See the linked API documentation and expected model setup.
 Model source examples/assembly_context/model.py
 from cbpf import Assembly, Box, Component with Assembly(&#34;Frame&#34;) as model: with Component(&#34;Board&#34;) as board: Box(60, 40, 10) other = board.copy(name=&#34;Second&#34;) other.at(x=80) Model parameters Declared parameters from the expected model IR; not measured backend values.
 No named model parameters declared.
 Expected model setup (IR) { &#34;objects&#34;: [ { &#34;assembly&#34;: true, &#34;name&#34;: &#34;Frame&#34;, &#34;objects&#34;: [ { &#34;name&#34;: &#34;Board&#34;, &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;height&#34;: 10, &#34;length&#34;: 60, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: 40 }, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;type&#34;: &#34;component&#34; }, { &#34;name&#34;: &#34;Second&#34;, &#34;source&#34;: 0, &#34;type&#34;: &#34;occurrence&#34; }, { &#34;operation&#34;: &#34;at&#34;, &#34;target&#34;: 1, &#34;type&#34;: &#34;placement&#34;, &#34;xyz&#34;: [ 80, 0, 0 ] } ], &#34;type&#34;: &#34;component&#34; } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 Body Closed Volume (mm³) Bounds (mm) Box true 24000 Min: [-30,-20,-5]
 Max: [30,20,5] Box (Frame:1/Board:2) true 24000 Min: [50,-20,-5]
-Max: [110,20,5] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 30, 20, 5 ], &#34;minimum&#34;: [ -30, -20, -5 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 24000 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ 110, 20, 5 ], &#34;minimum&#34;: [ 50, -20, -5 ], &#34;name&#34;: &#34;Box (Frame:1/Board:2)&#34;, &#34;volume_mm3&#34;: 24000 } ], &#34;execution_id&#34;: &#34;61357775-fe5a-4423-911a-5f3a95b23196&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Saved-edit trace Qualification context step0130 · passed (adopted)
-Source revision: 01f99a81078541a8e6ada2319633df8e18f414a5
-Original execution: df678f89533d93f2a4525a28ea6be1b179d05aca · Adoption evidence.
+Max: [110,20,5] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 30, 20, 5 ], &#34;minimum&#34;: [ -30, -20, -5 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 24000 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ 110, 20, 5 ], &#34;minimum&#34;: [ 50, -20, -5 ], &#34;name&#34;: &#34;Box (Frame:1/Board:2)&#34;, &#34;volume_mm3&#34;: 24000 } ], &#34;execution_id&#34;: &#34;b97ee8c1-d70f-4aa6-a305-0184fbf7b0b6&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Saved-edit trace Qualification context step0130 · passed
+Source revision: f8c6121c35adb67c94fc561f1ccd20356825d5fb
 Related record Overview API Reference Assembly Author a named assembly of independent component occurrences.
 Assembly(name, *, occurrence_name=None)
 Collect only component occurrences and nested assemblies in a named owner. No implicit material union or mechanical joint is created. Named assemblies use existing component placement and linked-copy behavior. Adding sibling components or assemblies produces an unnamed selection; addition chains do not introduce a native folder for each operator. Name a reusable assembly through an explicit scope or the assembly decorator before moving or copying the whole group. Parameters name · str User-facing assembly definition name. occurrence_name · str | None Optional first occurrence label. Full API Reference
@@ -94,6 +93,8 @@ No explicit example-to-verification evidence link in this projection." /><link r
           
             
               Mixed diameter and radius frustum
+            
+          
             
           
             
@@ -397,316 +398,6 @@ No explicit example-to-verification evidence link in this projection." /><link r
             
           
             
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-              Reusable angled sketch support
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-        
-      
-        
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
               SlotArcCenter2D cut in plate
             
           
@@ -734,6 +425,8 @@ No explicit example-to-verification evidence link in this projection." /><link r
           
             
               SlotCenterToCenter2D cut in plate
+            
+          
             
           
             
@@ -1061,6 +754,318 @@ No explicit example-to-verification evidence link in this projection." /><link r
             
           
             
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+              Reusable angled sketch support
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+        
+      
+        
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
               Independent named copy
             
           
@@ -1074,6 +1079,8 @@ No explicit example-to-verification evidence link in this projection." /><link r
           
             
               Vertical edges
+            
+          
             
           
             
@@ -1469,6 +1476,8 @@ No explicit example-to-verification evidence link in this projection." /><link r
             
           
             
+          
+            
               containing intersect
             
           
@@ -1807,6 +1816,8 @@ No explicit example-to-verification evidence link in this projection." /><link r
             
           
             
+          
+            
               Direct consumer Plate
             
           
@@ -2075,6 +2086,8 @@ No explicit example-to-verification evidence link in this projection." /><link r
         
       
         
+          
+            
           
             
           
@@ -2513,6 +2526,8 @@ No explicit example-to-verification evidence link in this projection." /><link r
             
           
             
+          
+            
               Three linked cubes with automatic and manual views
             
           
@@ -2756,6 +2771,8 @@ No explicit example-to-verification evidence link in this projection." /><link r
           
             
               Horizontal cylinder resting on Z zero
+            
+          
             
           
             
@@ -3255,6 +3272,8 @@ No explicit example-to-verification evidence link in this projection." /><link r
             
           
             
+          
+            
               Nested named components
             
           
@@ -3450,6 +3469,10 @@ No explicit example-to-verification evidence link in this projection." /><link r
           
             
           
+            
+          
+            
+              Optional front and rear display plates
             
           
             
@@ -3967,6 +3990,8 @@ No explicit example-to-verification evidence link in this projection." /><link r
             
           
             
+          
+            
               Editable sheet blank
             
           
@@ -4035,6 +4060,8 @@ No explicit example-to-verification evidence link in this projection." /><link r
         
       
         
+          
+            
           
             
           
@@ -4926,7 +4953,7 @@ with Assembly(&#34;Frame&#34;) as model:
       &#34;volume_mm3&#34;: 24000
     }
   ],
-  &#34;execution_id&#34;: &#34;61357775-fe5a-4423-911a-5f3a95b23196&#34;,
+  &#34;execution_id&#34;: &#34;b97ee8c1-d70f-4aa6-a305-0184fbf7b0b6&#34;,
   &#34;result&#34;: &#34;passed&#34;
 }
     
@@ -4936,9 +4963,9 @@ with Assembly(&#34;Frame&#34;) as model:
     Execution evidenceGeometry verificationIRNative modelNative session traceSaved-edit trace
   
   Qualification context
-  step0130 · passed (adopted)
-  Source revision: 01f99a81078541a8e6ada2319633df8e18f414a5
-  Original execution: df678f89533d93f2a4525a28ea6be1b179d05aca · Adoption evidence.
+  step0130 · passed
+  Source revision: f8c6121c35adb67c94fc561f1ccd20356825d5fb
+  
   
 
 
@@ -5005,35 +5032,33 @@ before moving or copying the whole group.
 
 	<meta itemprop="name" content="Static assembly context">
 	<meta itemprop="description" content="Workspace index · Open normal example page
-Example Cone Mixed diameter and radius frustum Arbitrary direction Diagonal cylinder Negative direction Cylinder by radius Scaled vector Cylinder X Cylinder Y Cylinder Z Moved sphere Simple box Sphere Sphere by diameter TaperedBox example Torus OvalTube example RectTube example Tube example Reusable angled sketch support SlotArcCenter2D cut in plate SlotArcThreePoint2D cut in plate SlotCenterPoint2D cut in plate SlotCenterToCenter2D cut in plate Ellipse2D SlotOverall2D cut in plate Connected profile Connected profile profile_grid_exclude profile_grid_select RegularPolygon2D Individual native corner radii RoundedRectangle2D Plate sketch with radius and diameter circles Raised editable text Independent named copy Asymmetric chamfer Vertical edges extrude_cut extrude_intersection extrude_interval extrude_negative extrude_positive extrude_symmetric extrude_tube extrude_union extrude_xz Countersink on negative extrusion bottom Native planar face selection Face-attached through cut Hole rim Top face edges Vertical edges Copy, rotate and place a hole composition hole_counterbore hole_countersink hole_simple hole_threaded Circular frustum Named polygon Material and independent appearance Entire rectangle without a hole Only the circular disk Plate with a hole Turned cylinder Open tray composite intersect containing intersect curved intersect cut Cut 2D Face hole intersect Intersect 2D Stack two boxes moved cut nested cut Overlapping boxes round boss round through hole Chain three boxes unchanged cut Union 2D Direct consumer Plate Independent rounded contours Mirror an asymmetric body circular pattern Legacy named cut pattern linear pattern Closed contour pattern rectangular pattern Create an associative circular sketch pattern. Linear holes Mirror sketch curves with native symmetry constraints. Create an associative rectangular sketch pattern. Editable compensated dimensions Dimensioned constant in native pattern count and spacing Post-construction length Post-construction length Editable centered box Native mathematical dependencies Editable path width and corner radius Function-based editable plate Editable polygon width and corner radius Static assembly context Static assembly decorator Component context Component decorator Editable class-based plate Component material and appearance Component profile and explicit compensated width Three linked cubes with automatic and manual views Native Hinge Linked native Hinge Linked component copy Ordered occurrence placement Absolute box Absolute placement of a right-nested union Absolute sphere with explicit anchor align top Box with corner origin Horizontal cylinder resting on Z zero Explicit oblique sketch frame Move a box Move, cut, then move again Move a composite Boolean tool Move the result of a nested union Editable plate with movable hole Parametric bottom anchor (consumer regression) Rotate the same body using axis and angle Rotate an asymmetric body Plate sketch Nested assembly placement Attached cutter Side attachment Top attachment of an oriented cylinder Nested named components Centered on the top face on side on top Display plate positions Size table Configured child definition Optional native cut Editable sheet blank Contour flange Edge flange Native fold Hem Path flange Perforate Technical plate drawing Open Primary record Model and source Model Published native model preview Design information Separate authored model explanation is not available. See the linked API documentation and expected model setup.
+Example Cone Mixed diameter and radius frustum Arbitrary direction Diagonal cylinder Negative direction Cylinder by radius Scaled vector Cylinder X Cylinder Y Cylinder Z Moved sphere Simple box Sphere Sphere by diameter TaperedBox example Torus OvalTube example RectTube example Tube example SlotArcCenter2D cut in plate SlotArcThreePoint2D cut in plate SlotCenterPoint2D cut in plate SlotCenterToCenter2D cut in plate Ellipse2D SlotOverall2D cut in plate Connected profile Connected profile profile_grid_exclude profile_grid_select RegularPolygon2D Individual native corner radii RoundedRectangle2D Plate sketch with radius and diameter circles Raised editable text Reusable angled sketch support Independent named copy Asymmetric chamfer Vertical edges extrude_cut extrude_intersection extrude_interval extrude_negative extrude_positive extrude_symmetric extrude_tube extrude_union extrude_xz Countersink on negative extrusion bottom Native planar face selection Face-attached through cut Hole rim Top face edges Vertical edges Copy, rotate and place a hole composition hole_counterbore hole_countersink hole_simple hole_threaded Circular frustum Named polygon Material and independent appearance Entire rectangle without a hole Only the circular disk Plate with a hole Turned cylinder Open tray composite intersect containing intersect curved intersect cut Cut 2D Face hole intersect Intersect 2D Stack two boxes moved cut nested cut Overlapping boxes round boss round through hole Chain three boxes unchanged cut Union 2D Direct consumer Plate Independent rounded contours Mirror an asymmetric body circular pattern Legacy named cut pattern linear pattern Closed contour pattern rectangular pattern Create an associative circular sketch pattern. Linear holes Mirror sketch curves with native symmetry constraints. Create an associative rectangular sketch pattern. Editable compensated dimensions Dimensioned constant in native pattern count and spacing Post-construction length Post-construction length Editable centered box Native mathematical dependencies Editable path width and corner radius Function-based editable plate Editable polygon width and corner radius Static assembly context Static assembly decorator Component context Component decorator Editable class-based plate Component material and appearance Component profile and explicit compensated width Three linked cubes with automatic and manual views Native Hinge Linked native Hinge Linked component copy Ordered occurrence placement Absolute box Absolute placement of a right-nested union Absolute sphere with explicit anchor align top Box with corner origin Horizontal cylinder resting on Z zero Explicit oblique sketch frame Move a box Move, cut, then move again Move a composite Boolean tool Move the result of a nested union Editable plate with movable hole Parametric bottom anchor (consumer regression) Rotate the same body using axis and angle Rotate an asymmetric body Plate sketch Nested assembly placement Attached cutter Side attachment Top attachment of an oriented cylinder Nested named components Centered on the top face on side on top Optional front and rear display plates Display plate positions Size table Configured child definition Optional native cut Editable sheet blank Contour flange Edge flange Native fold Hem Path flange Perforate Technical plate drawing Open Primary record Model and source Model Published native model preview Design information Separate authored model explanation is not available. See the linked API documentation and expected model setup.
 Model source examples/assembly_context/model.py
 from cbpf import Assembly, Box, Component with Assembly(&#34;Frame&#34;) as model: with Component(&#34;Board&#34;) as board: Box(60, 40, 10) other = board.copy(name=&#34;Second&#34;) other.at(x=80) Model parameters Declared parameters from the expected model IR; not measured backend values.
 No named model parameters declared.
 Expected model setup (IR) { &#34;objects&#34;: [ { &#34;assembly&#34;: true, &#34;name&#34;: &#34;Frame&#34;, &#34;objects&#34;: [ { &#34;name&#34;: &#34;Board&#34;, &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;height&#34;: 10, &#34;length&#34;: 60, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: 40 }, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;type&#34;: &#34;component&#34; }, { &#34;name&#34;: &#34;Second&#34;, &#34;source&#34;: 0, &#34;type&#34;: &#34;occurrence&#34; }, { &#34;operation&#34;: &#34;at&#34;, &#34;target&#34;: 1, &#34;type&#34;: &#34;placement&#34;, &#34;xyz&#34;: [ 80, 0, 0 ] } ], &#34;type&#34;: &#34;component&#34; } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 Body Closed Volume (mm³) Bounds (mm) Box true 24000 Min: [-30,-20,-5]
 Max: [30,20,5] Box (Frame:1/Board:2) true 24000 Min: [50,-20,-5]
-Max: [110,20,5] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 30, 20, 5 ], &#34;minimum&#34;: [ -30, -20, -5 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 24000 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ 110, 20, 5 ], &#34;minimum&#34;: [ 50, -20, -5 ], &#34;name&#34;: &#34;Box (Frame:1/Board:2)&#34;, &#34;volume_mm3&#34;: 24000 } ], &#34;execution_id&#34;: &#34;61357775-fe5a-4423-911a-5f3a95b23196&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Saved-edit trace Qualification context step0130 · passed (adopted)
-Source revision: 01f99a81078541a8e6ada2319633df8e18f414a5
-Original execution: df678f89533d93f2a4525a28ea6be1b179d05aca · Adoption evidence.
+Max: [110,20,5] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 30, 20, 5 ], &#34;minimum&#34;: [ -30, -20, -5 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 24000 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ 110, 20, 5 ], &#34;minimum&#34;: [ 50, -20, -5 ], &#34;name&#34;: &#34;Box (Frame:1/Board:2)&#34;, &#34;volume_mm3&#34;: 24000 } ], &#34;execution_id&#34;: &#34;b97ee8c1-d70f-4aa6-a305-0184fbf7b0b6&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Saved-edit trace Qualification context step0130 · passed
+Source revision: f8c6121c35adb67c94fc561f1ccd20356825d5fb
 Related record Overview API Reference Assembly Author a named assembly of independent component occurrences.
 Assembly(name, *, occurrence_name=None)
 Collect only component occurrences and nested assemblies in a named owner. No implicit material union or mechanical joint is created. Named assemblies use existing component placement and linked-copy behavior. Adding sibling components or assemblies produces an unnamed selection; addition chains do not introduce a native folder for each operator. Name a reusable assembly through an explicit scope or the assembly decorator before moving or copying the whole group. Parameters name · str User-facing assembly definition name. occurrence_name · str | None Optional first occurrence label. Full API Reference
 Verification items Only exact shared published artifact links connect an example to an observed test case. API references alone do not prove verification.
 No explicit example-to-verification evidence link in this projection.">
-	<meta itemprop="wordCount" content="852">
+	<meta itemprop="wordCount" content="851">
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="Static assembly context">
 	<meta name="twitter:description" content="Workspace index · Open normal example page
-Example Cone Mixed diameter and radius frustum Arbitrary direction Diagonal cylinder Negative direction Cylinder by radius Scaled vector Cylinder X Cylinder Y Cylinder Z Moved sphere Simple box Sphere Sphere by diameter TaperedBox example Torus OvalTube example RectTube example Tube example Reusable angled sketch support SlotArcCenter2D cut in plate SlotArcThreePoint2D cut in plate SlotCenterPoint2D cut in plate SlotCenterToCenter2D cut in plate Ellipse2D SlotOverall2D cut in plate Connected profile Connected profile profile_grid_exclude profile_grid_select RegularPolygon2D Individual native corner radii RoundedRectangle2D Plate sketch with radius and diameter circles Raised editable text Independent named copy Asymmetric chamfer Vertical edges extrude_cut extrude_intersection extrude_interval extrude_negative extrude_positive extrude_symmetric extrude_tube extrude_union extrude_xz Countersink on negative extrusion bottom Native planar face selection Face-attached through cut Hole rim Top face edges Vertical edges Copy, rotate and place a hole composition hole_counterbore hole_countersink hole_simple hole_threaded Circular frustum Named polygon Material and independent appearance Entire rectangle without a hole Only the circular disk Plate with a hole Turned cylinder Open tray composite intersect containing intersect curved intersect cut Cut 2D Face hole intersect Intersect 2D Stack two boxes moved cut nested cut Overlapping boxes round boss round through hole Chain three boxes unchanged cut Union 2D Direct consumer Plate Independent rounded contours Mirror an asymmetric body circular pattern Legacy named cut pattern linear pattern Closed contour pattern rectangular pattern Create an associative circular sketch pattern. Linear holes Mirror sketch curves with native symmetry constraints. Create an associative rectangular sketch pattern. Editable compensated dimensions Dimensioned constant in native pattern count and spacing Post-construction length Post-construction length Editable centered box Native mathematical dependencies Editable path width and corner radius Function-based editable plate Editable polygon width and corner radius Static assembly context Static assembly decorator Component context Component decorator Editable class-based plate Component material and appearance Component profile and explicit compensated width Three linked cubes with automatic and manual views Native Hinge Linked native Hinge Linked component copy Ordered occurrence placement Absolute box Absolute placement of a right-nested union Absolute sphere with explicit anchor align top Box with corner origin Horizontal cylinder resting on Z zero Explicit oblique sketch frame Move a box Move, cut, then move again Move a composite Boolean tool Move the result of a nested union Editable plate with movable hole Parametric bottom anchor (consumer regression) Rotate the same body using axis and angle Rotate an asymmetric body Plate sketch Nested assembly placement Attached cutter Side attachment Top attachment of an oriented cylinder Nested named components Centered on the top face on side on top Display plate positions Size table Configured child definition Optional native cut Editable sheet blank Contour flange Edge flange Native fold Hem Path flange Perforate Technical plate drawing Open Primary record Model and source Model Published native model preview Design information Separate authored model explanation is not available. See the linked API documentation and expected model setup.
+Example Cone Mixed diameter and radius frustum Arbitrary direction Diagonal cylinder Negative direction Cylinder by radius Scaled vector Cylinder X Cylinder Y Cylinder Z Moved sphere Simple box Sphere Sphere by diameter TaperedBox example Torus OvalTube example RectTube example Tube example SlotArcCenter2D cut in plate SlotArcThreePoint2D cut in plate SlotCenterPoint2D cut in plate SlotCenterToCenter2D cut in plate Ellipse2D SlotOverall2D cut in plate Connected profile Connected profile profile_grid_exclude profile_grid_select RegularPolygon2D Individual native corner radii RoundedRectangle2D Plate sketch with radius and diameter circles Raised editable text Reusable angled sketch support Independent named copy Asymmetric chamfer Vertical edges extrude_cut extrude_intersection extrude_interval extrude_negative extrude_positive extrude_symmetric extrude_tube extrude_union extrude_xz Countersink on negative extrusion bottom Native planar face selection Face-attached through cut Hole rim Top face edges Vertical edges Copy, rotate and place a hole composition hole_counterbore hole_countersink hole_simple hole_threaded Circular frustum Named polygon Material and independent appearance Entire rectangle without a hole Only the circular disk Plate with a hole Turned cylinder Open tray composite intersect containing intersect curved intersect cut Cut 2D Face hole intersect Intersect 2D Stack two boxes moved cut nested cut Overlapping boxes round boss round through hole Chain three boxes unchanged cut Union 2D Direct consumer Plate Independent rounded contours Mirror an asymmetric body circular pattern Legacy named cut pattern linear pattern Closed contour pattern rectangular pattern Create an associative circular sketch pattern. Linear holes Mirror sketch curves with native symmetry constraints. Create an associative rectangular sketch pattern. Editable compensated dimensions Dimensioned constant in native pattern count and spacing Post-construction length Post-construction length Editable centered box Native mathematical dependencies Editable path width and corner radius Function-based editable plate Editable polygon width and corner radius Static assembly context Static assembly decorator Component context Component decorator Editable class-based plate Component material and appearance Component profile and explicit compensated width Three linked cubes with automatic and manual views Native Hinge Linked native Hinge Linked component copy Ordered occurrence placement Absolute box Absolute placement of a right-nested union Absolute sphere with explicit anchor align top Box with corner origin Horizontal cylinder resting on Z zero Explicit oblique sketch frame Move a box Move, cut, then move again Move a composite Boolean tool Move the result of a nested union Editable plate with movable hole Parametric bottom anchor (consumer regression) Rotate the same body using axis and angle Rotate an asymmetric body Plate sketch Nested assembly placement Attached cutter Side attachment Top attachment of an oriented cylinder Nested named components Centered on the top face on side on top Optional front and rear display plates Display plate positions Size table Configured child definition Optional native cut Editable sheet blank Contour flange Edge flange Native fold Hem Path flange Perforate Technical plate drawing Open Primary record Model and source Model Published native model preview Design information Separate authored model explanation is not available. See the linked API documentation and expected model setup.
 Model source examples/assembly_context/model.py
 from cbpf import Assembly, Box, Component with Assembly(&#34;Frame&#34;) as model: with Component(&#34;Board&#34;) as board: Box(60, 40, 10) other = board.copy(name=&#34;Second&#34;) other.at(x=80) Model parameters Declared parameters from the expected model IR; not measured backend values.
 No named model parameters declared.
 Expected model setup (IR) { &#34;objects&#34;: [ { &#34;assembly&#34;: true, &#34;name&#34;: &#34;Frame&#34;, &#34;objects&#34;: [ { &#34;name&#34;: &#34;Board&#34;, &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;height&#34;: 10, &#34;length&#34;: 60, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: 40 }, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;type&#34;: &#34;component&#34; }, { &#34;name&#34;: &#34;Second&#34;, &#34;source&#34;: 0, &#34;type&#34;: &#34;occurrence&#34; }, { &#34;operation&#34;: &#34;at&#34;, &#34;target&#34;: 1, &#34;type&#34;: &#34;placement&#34;, &#34;xyz&#34;: [ 80, 0, 0 ] } ], &#34;type&#34;: &#34;component&#34; } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 Body Closed Volume (mm³) Bounds (mm) Box true 24000 Min: [-30,-20,-5]
 Max: [30,20,5] Box (Frame:1/Board:2) true 24000 Min: [50,-20,-5]
-Max: [110,20,5] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 30, 20, 5 ], &#34;minimum&#34;: [ -30, -20, -5 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 24000 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ 110, 20, 5 ], &#34;minimum&#34;: [ 50, -20, -5 ], &#34;name&#34;: &#34;Box (Frame:1/Board:2)&#34;, &#34;volume_mm3&#34;: 24000 } ], &#34;execution_id&#34;: &#34;61357775-fe5a-4423-911a-5f3a95b23196&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Saved-edit trace Qualification context step0130 · passed (adopted)
-Source revision: 01f99a81078541a8e6ada2319633df8e18f414a5
-Original execution: df678f89533d93f2a4525a28ea6be1b179d05aca · Adoption evidence.
+Max: [110,20,5] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 30, 20, 5 ], &#34;minimum&#34;: [ -30, -20, -5 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 24000 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ 110, 20, 5 ], &#34;minimum&#34;: [ 50, -20, -5 ], &#34;name&#34;: &#34;Box (Frame:1/Board:2)&#34;, &#34;volume_mm3&#34;: 24000 } ], &#34;execution_id&#34;: &#34;b97ee8c1-d70f-4aa6-a305-0184fbf7b0b6&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Saved-edit trace Qualification context step0130 · passed
+Source revision: f8c6121c35adb67c94fc561f1ccd20356825d5fb
 Related record Overview API Reference Assembly Author a named assembly of independent component occurrences.
 Assembly(name, *, occurrence_name=None)
 Collect only component occurrences and nested assemblies in a named owner. No implicit material union or mechanical joint is created. Named assemblies use existing component placement and linked-copy behavior. Adding sibling components or assemblies produces an unnamed selection; addition chains do not introduce a native folder for each operator. Name a reusable assembly through an explicit scope or the assembly decorator before moving or copying the whole group. Parameters name · str User-facing assembly definition name. occurrence_name · str | None Optional first occurrence label. Full API Reference
@@ -5644,6 +5669,8 @@ No explicit example-to-verification evidence link in this projection.">
             
           
             
+          
+            
               <option value="cylinder-arbitrary">Arbitrary direction</option>
             
           
@@ -5909,7 +5936,349 @@ No explicit example-to-verification evidence link in this projection.">
           
         </optgroup>
       
+        <optgroup label="Sketches and profiles">
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+              <option value="arc-center-slot">SlotArcCenter2D cut in plate</option>
+            
+          
+            
+              <option value="arc-three-point-slot">SlotArcThreePoint2D cut in plate</option>
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+              <option value="center-point-slot">SlotCenterPoint2D cut in plate</option>
+            
+          
+            
+              <option value="center-to-center-slot">SlotCenterToCenter2D cut in plate</option>
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+              <option value="ellipse2d">Ellipse2D</option>
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+              <option value="overall-slot">SlotOverall2D cut in plate</option>
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+              <option value="path-absolute">Connected profile</option>
+            
+          
+            
+              <option value="path-mixed">Connected profile</option>
+            
+          
+            
+          
+            
+          
+            
+              <option value="profile-grid-exclude">profile_grid_exclude</option>
+            
+          
+            
+              <option value="profile-grid-select">profile_grid_select</option>
+            
+          
+            
+          
+            
+          
+            
+          
+            
+              <option value="regular-polygon2d">RegularPolygon2D</option>
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+              <option value="rounded-rectangle">Individual native corner radii</option>
+            
+          
+            
+              <option value="rounded-rectangle2d">RoundedRectangle2D</option>
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+              <option value="sketch-plate-radius">Plate sketch with radius and diameter circles</option>
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+              <option value="text2d">Raised editable text</option>
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+        </optgroup>
+      
         <optgroup label="Transformations">
+          
+            
           
             
           
@@ -6219,344 +6588,6 @@ No explicit example-to-verification evidence link in this projection.">
           
         </optgroup>
       
-        <optgroup label="Sketches and profiles">
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-              <option value="arc-center-slot">SlotArcCenter2D cut in plate</option>
-            
-          
-            
-              <option value="arc-three-point-slot">SlotArcThreePoint2D cut in plate</option>
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-              <option value="center-point-slot">SlotCenterPoint2D cut in plate</option>
-            
-          
-            
-              <option value="center-to-center-slot">SlotCenterToCenter2D cut in plate</option>
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-              <option value="ellipse2d">Ellipse2D</option>
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-              <option value="overall-slot">SlotOverall2D cut in plate</option>
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-              <option value="path-absolute">Connected profile</option>
-            
-          
-            
-              <option value="path-mixed">Connected profile</option>
-            
-          
-            
-          
-            
-          
-            
-              <option value="profile-grid-exclude">profile_grid_exclude</option>
-            
-          
-            
-              <option value="profile-grid-select">profile_grid_select</option>
-            
-          
-            
-          
-            
-          
-            
-          
-            
-              <option value="regular-polygon2d">RegularPolygon2D</option>
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-              <option value="rounded-rectangle">Individual native corner radii</option>
-            
-          
-            
-              <option value="rounded-rectangle2d">RoundedRectangle2D</option>
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-              <option value="sketch-plate-radius">Plate sketch with radius and diameter circles</option>
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-              <option value="text2d">Raised editable text</option>
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-        </optgroup>
-      
         <optgroup label="Features and faces">
           
             
@@ -6601,6 +6632,8 @@ No explicit example-to-verification evidence link in this projection.">
           
             
               <option value="chamfer-vertical">Vertical edges</option>
+            
+          
             
           
             
@@ -6996,6 +7029,8 @@ No explicit example-to-verification evidence link in this projection.">
             
           
             
+          
+            
               <option value="containing-intersect">containing intersect</option>
             
           
@@ -7334,6 +7369,8 @@ No explicit example-to-verification evidence link in this projection.">
             
           
             
+          
+            
               <option value="consumer-plate">Direct consumer Plate</option>
             
           
@@ -7602,6 +7639,8 @@ No explicit example-to-verification evidence link in this projection.">
         </optgroup>
       
         <optgroup label="Parameters and dependencies">
+          
+            
           
             
           
@@ -8040,6 +8079,8 @@ No explicit example-to-verification evidence link in this projection.">
             
           
             
+          
+            
               <option value="exploded-views">Three linked cubes with automatic and manual views</option>
             
           
@@ -8283,6 +8324,8 @@ No explicit example-to-verification evidence link in this projection.">
           
             
               <option value="anchored-cylinder">Horizontal cylinder resting on Z zero</option>
+            
+          
             
           
             
@@ -8782,6 +8825,8 @@ No explicit example-to-verification evidence link in this projection.">
             
           
             
+          
+            
               <option value="nested-components">Nested named components</option>
             
           
@@ -8977,6 +9022,10 @@ No explicit example-to-verification evidence link in this projection.">
           
             
           
+            
+          
+            
+              <option value="configuration-optional-components">Optional front and rear display plates</option>
             
           
             
@@ -9240,6 +9289,8 @@ No explicit example-to-verification evidence link in this projection.">
         </optgroup>
       
         <optgroup label="Sheet metal">
+          
+            
           
             
           
@@ -9850,6 +9901,8 @@ No explicit example-to-verification evidence link in this projection.">
             
           
             
+          
+            
               <option value="technical-drawing">Technical plate drawing</option>
             
           
@@ -9888,7 +9941,7 @@ No explicit example-to-verification evidence link in this projection.">
   <h2>Model</h2>
   
     <figure class="forge-example-preview">
-      <a href="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/a5cd715ffa950180436a8bb6a82dce3a20570b4a/current/step0130/examples/assembly_context/preview.png"><img src="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/a5cd715ffa950180436a8bb6a82dce3a20570b4a/current/step0130/examples/assembly_context/preview.png" alt="Native preview of Static assembly context" loading="lazy"></a>
+      <a href="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/1fae96657182e9ddf2d6d21290642b1553af7af2/current/step0130/examples/assembly_context/preview.png"><img src="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/1fae96657182e9ddf2d6d21290642b1553af7af2/current/step0130/examples/assembly_context/preview.png" alt="Native preview of Static assembly context" loading="lazy"></a>
       <figcaption>Published native model preview</figcaption>
     </figure>
   
@@ -10312,7 +10365,7 @@ No explicit example-to-verification evidence link in this projection.">
     
   
   <h2>Model source</h2>
-  <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/01f99a81078541a8e6ada2319633df8e18f414a5/examples/assembly_context/model.py"><code>examples/assembly_context/model.py</code></a></p>
+  <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f8c6121c35adb67c94fc561f1ccd20356825d5fb/examples/assembly_context/model.py"><code>examples/assembly_context/model.py</code></a></p>
   <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">cbpf</span> <span class="kn">import</span> <span class="n">Assembly</span><span class="p">,</span> <span class="n">Box</span><span class="p">,</span> <span class="n">Component</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="k">with</span> <span class="n">Assembly</span><span class="p">(</span><span class="s2">&#34;Frame&#34;</span><span class="p">)</span> <span class="k">as</span> <span class="n">model</span><span class="p">:</span>
@@ -10453,19 +10506,19 @@ No explicit example-to-verification evidence link in this projection.">
       "volume_mm3": 24000
     }
   ],
-  "execution_id": "61357775-fe5a-4423-911a-5f3a95b23196",
+  "execution_id": "b97ee8c1-d70f-4aa6-a305-0184fbf7b0b6",
   "result": "passed"
 }</pre>
     </details>
   
   <h2>Published files</h2>
   
-    <ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a5cd715ffa950180436a8bb6a82dce3a20570b4a/current/step0130/examples/assembly_context/execution.json">Execution evidence</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a5cd715ffa950180436a8bb6a82dce3a20570b4a/current/step0130/examples/assembly_context/verification.json">Geometry verification</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a5cd715ffa950180436a8bb6a82dce3a20570b4a/current/step0130/examples/assembly_context/ir.json">IR</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a5cd715ffa950180436a8bb6a82dce3a20570b4a/current/step0130/examples/assembly_context/model.sc">Native model</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a5cd715ffa950180436a8bb6a82dce3a20570b4a/current/step0130/examples/assembly_context/session.json">Native session trace</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a5cd715ffa950180436a8bb6a82dce3a20570b4a/current/step0130/examples/assembly_context/reopen-session.json">Saved-edit trace</a></li></ul>
+    <ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1fae96657182e9ddf2d6d21290642b1553af7af2/current/step0130/examples/assembly_context/execution.json">Execution evidence</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1fae96657182e9ddf2d6d21290642b1553af7af2/current/step0130/examples/assembly_context/verification.json">Geometry verification</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1fae96657182e9ddf2d6d21290642b1553af7af2/current/step0130/examples/assembly_context/ir.json">IR</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1fae96657182e9ddf2d6d21290642b1553af7af2/current/step0130/examples/assembly_context/model.sc">Native model</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1fae96657182e9ddf2d6d21290642b1553af7af2/current/step0130/examples/assembly_context/session.json">Native session trace</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1fae96657182e9ddf2d6d21290642b1553af7af2/current/step0130/examples/assembly_context/reopen-session.json">Saved-edit trace</a></li></ul>
   
   <h2>Qualification context</h2>
-  <p>step0130 · passed (adopted)</p>
-  <p>Source revision: <code>01f99a81078541a8e6ada2319633df8e18f414a5</code></p>
-  <p>Original execution: <code>df678f89533d93f2a4525a28ea6be1b179d05aca</code> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a5cd715ffa950180436a8bb6a82dce3a20570b4a/current/step0130/adoption.json">Adoption evidence</a>.</p>
+  <p>step0130 · passed</p>
+  <p>Source revision: <code>f8c6121c35adb67c94fc561f1ccd20356825d5fb</code></p>
+  
   
 </section>
 </div>
@@ -10637,7 +10690,7 @@ before moving or copying the whole group.
     </div>
   </dialog>
     <script defer src="/lib.py.cad.cbpf/dev/js/main.min.6f37622a40baf1aea45e427d480317d57c6dffc9eba99e6fe42c4fb361e8c894.js" integrity="sha256-bzdiKkC68a6kXkJ9SAMX1Xxt/8nrqZ5v5CxPs2HoyJQ="></script>
-<script defer src="/lib.py.cad.cbpf/dev/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/dev/en.search.min.ee86f31ee67aab41ad5cd4edef11a76d94621568f6948aa59e05aebf0018822b.js" integrity="sha256-7obzHuZ6q0GtXNTt7xGnbZRiFWj2lIqlngWuvwAYgis="></script>
+<script defer src="/lib.py.cad.cbpf/dev/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/dev/en.search.min.5cf15285d983524f65323a89a5699d3baa96777d43684ad676c1a91363a4e941.js" integrity="sha256-XPFShdmDUk9lMjqJpWmdO6qWd31DaErWdsGpE2Ok6UE="></script>
     <script defer src="/lib.py.cad.cbpf/dev/en.search-dialog.min.fda123910557b5b3a328696105af51f85abc3cfc6784387c49b11b5b857b256f.js" integrity="sha256-/aEjkQVXtbOjKGlhBa9R&#43;Fq8PPxnhDh8SbEbW4V7JW8="></script>
   </body>
 </html>
