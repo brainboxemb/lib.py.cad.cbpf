@@ -10,10 +10,36 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
+import yaml
+
 from forge_dev_ci import workflow
 
 
 class WorkflowTests(unittest.TestCase):
+    def test_primary_workflow_contains_only_single_command_invocations(self):
+        root = Path(__file__).resolve().parents[3]
+        config = yaml.safe_load(
+            (root / ".github/workflows/ci.yml").read_text(encoding="utf-8")
+        )
+        jobs = config["jobs"]
+        self.assertEqual(set(jobs), {
+            "qualify-read-only", "qualify-and-publish", "archive-accepted",
+            "publish-agent", "request-dev-pages", "module-select", "module-tests",
+        })
+        self.assertEqual(config["permissions"], {"contents": "read"})
+        self.assertEqual(
+            jobs["qualify-read-only"]["permissions"],
+            {"contents": "read", "actions": "read"},
+        )
+        for name, job in jobs.items():
+            for step in job["steps"]:
+                if "run" in step:
+                    with self.subTest(job=name, step=step.get("name")):
+                        self.assertEqual(len(step["run"].splitlines()), 1)
+                        self.assertNotIn("python3 -c ", step["run"])
+                        self.assertNotIn("python -c ", step["run"])
+
+
     def test_downstream_dispatch_failure_is_a_warning(self):
         with patch.dict(os.environ, {"GITHUB_REPOSITORY": "owner/repo"}):
             with patch.object(workflow.subprocess, "run") as run:
