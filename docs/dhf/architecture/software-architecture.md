@@ -1,6 +1,6 @@
 # Software architecture
 
-**S135 architecture description, updated by Changes 0366 and 0368.**
+**S135 architecture description, updated by Changes 0366, 0368 and 0372.**
 The original review baseline is product source `9a0900da24c7ba1a045ec890f1c3857aa93a5851` (S133).
 The S136 change below concerns neutral source identification, not new
 SolidCraft pattern support. See the [S135 design proposal](../../notes/proposals/s135-operation-composition.md)
@@ -73,7 +73,7 @@ implementation: it exports the frontend module itself.
 | Scalar authoring | [frontend/parameters/](../../../src/cbpf/frontend/parameters/) | Public symbolic expressions, declaration tracking, CAD math, compensation and conversion of authored edits |
 | Neutral model | [ir/](../../../src/cbpf/ir/) | Immutable geometry and operation descriptions, parameters, references and component relations |
 | Shared values | [shared/](../../../src/cbpf/shared/) | Geometry vocabulary, frames and diagnostics |
-| Model loading | [model_loader.py](../../../src/cbpf/model_loader.py), [model_compiler.py](../../../src/cbpf/model_compiler.py) | Execute trusted Python in scoped authoring, bind parameters and collect model roots |
+| Model loading | [compilation/](../../../src/cbpf/compilation/) | Execute trusted Python in scoped authoring, bind parameters and collect model roots |
 | Application | [forge.py](../../../src/cbpf/forge.py) | Configure backend, own session lifecycle, load/execute and expose independent result operations |
 | Backend contract | [backend/core/](../../../src/cbpf/backend/core/) | Backend interface and results, neutral execution bookkeeping and assembly planning |
 | SolidCraft adapter | [backend/solidcraft/](../../../src/cbpf/backend/solidcraft/) | Plan typed CAD commands, realize model intent, resolve observed topology and validate results |
@@ -130,7 +130,15 @@ the export identity test in
 [tests/unit/test_cadmath.py](../../../tests/unit/test_cadmath.py)
 checks the facade against the owning implementation.
 
-### 2.2 Compilation flow
+### 2.2 Compilation flow (Change 0372)
+
+The five compilation modules now have a single owner: `compilation/`.
+The parser selects source candidates; the preprocessor inserts binding calls;
+the loader executes them in a scoped namespace; the compiler collects and
+validates the final model. Signature binding distinguishes library factories
+from ordinary model-author functions by their top-level package identity,
+not the location of the binding module. Compilation depends only on the
+frontend, neutral IR and shared values; it never imports Forge or a backend.
 
 The file and memory loading routes share the same compiler.
 [Forge.load_file_model](../../../src/cbpf/forge.py) reads source bytes,
@@ -142,9 +150,9 @@ flowchart TD
     File["Python file"] --> Read["Forge.load_file_model: read bytes"]
     Read --> Load["Forge.load_model: scoped imports"]
     Memory["Source text or bytes"] --> Load
-    Load --> Compile["model_compiler: collect_roots context"]
-    Compile --> Parse["model_loader / model_parser: parse and find root calls"]
-    Parse --> Preprocess["model_preprocessor: insert parameter bindings"]
+    Load --> Compile["compiler.py: collect_roots context"]
+    Compile --> Parse["loader.py / parser.py: parse and find root calls"]
+    Parse --> Preprocess["preprocessor.py: insert parameter bindings"]
     Preprocess --> Exec["Execute trusted Python with declaration and num tracking"]
     Exec --> Verify{"Declarations and final-root rules valid?"}
     Verify -->|No| Error["ForgeError: model load or definition"]
@@ -158,10 +166,10 @@ flowchart TD
 ```
 
 Source owners:
-[model_loader](../../../src/cbpf/model_loader.py),
-[model_compiler](../../../src/cbpf/model_compiler.py),
-[model_preprocessor](../../../src/cbpf/model_preprocessor.py),
-[root_parameter_binding](../../../src/cbpf/root_parameter_binding.py)
+[model_loader](../../../src/cbpf/compilation/loader.py),
+[model_compiler](../../../src/cbpf/compilation/compiler.py),
+[model_preprocessor](../../../src/cbpf/compilation/preprocessor.py),
+[root_parameter_binding](../../../src/cbpf/compilation/root_parameter_binding.py)
 and [ModelIR](../../../src/cbpf/ir/model.py).
 The parameter and ownership tracking contexts are scoped to model authoring.
 The return value retains declared dependencies, not runtime body handles.

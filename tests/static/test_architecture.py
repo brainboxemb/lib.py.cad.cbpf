@@ -384,7 +384,8 @@ def test_layer_dependencies() -> None:
             "cbpf.ir.scalar",
             "cbpf.shared.diagnostics",
         },
-        "model_compiler.py": {
+        "compilation/__init__.py": set(),
+        "compilation/compiler.py": {
             "cbpf.ir.exploded_view",
             "cbpf.frontend.parameters",
             "cbpf.ir.parameter",
@@ -400,26 +401,26 @@ def test_layer_dependencies() -> None:
             "cbpf.frontend.sketch",
             "cbpf.ir.component",
             "cbpf.ir.model",
-            "cbpf.model_loader",
+            "cbpf.compilation.loader",
             "cbpf.shared.diagnostics",
         },
-        "model_loader.py": {
+        "compilation/loader.py": {
             "cbpf.ir.parameter",
             "__future__",
             "typing",
             "logging",
             "collections.abc",
-            "cbpf.root_parameter_binding",
+            "cbpf.compilation.root_parameter_binding",
             "cbpf.frontend.components.parameters",
             "dataclasses",
             "pathlib",
             "cbpf.frontend.parameters",
             "cbpf.ir.model",
-            "cbpf.model_parser",
-            "cbpf.model_preprocessor",
+            "cbpf.compilation.parser",
+            "cbpf.compilation.preprocessor",
             "cbpf.shared.diagnostics",
         },
-        "model_parser.py": {
+        "compilation/parser.py": {
             "cbpf.ir.parameter",
             "__future__",
             "ast",
@@ -427,14 +428,14 @@ def test_layer_dependencies() -> None:
             "pathlib",
             "cbpf.shared.diagnostics",
         },
-        "root_parameter_binding.py": {
+        "compilation/root_parameter_binding.py": {
             "inspect",
             "collections.abc",
             "cbpf.frontend.parameters",
             "cbpf.ir.parameter",
             "cbpf.shared.diagnostics",
         },
-        "model_preprocessor.py": {"ast", "cbpf.model_parser"},
+        "compilation/preprocessor.py": {"ast", "cbpf.compilation.parser"},
         "frontend/parameters/__init__.py": {"cbpf.frontend.parameters.expressions"},
         "frontend/parameters/expressions.py": {
             "enum",
@@ -548,7 +549,7 @@ def test_layer_dependencies() -> None:
             "__future__",
             "sys",
             "typing",
-            "cbpf.model_compiler",
+            "cbpf.compilation.compiler",
             "cbpf.ir.component",
             "logging",
             "collections.abc",
@@ -557,7 +558,7 @@ def test_layer_dependencies() -> None:
             "cbpf.frontend.authoring",
             "cbpf.frontend.components.component",
             "re",
-            "cbpf.model_loader",
+            "cbpf.compilation.loader",
             "traceback",
             "types",
             "pathlib",
@@ -2126,13 +2127,20 @@ def test_boundary_policy_examples() -> None:
     )
     assert not _allowed_boundary("cbpf.backend.mitcad.backend", "cbpf.frontend")
     assert not _allowed_boundary(
-        "cbpf.backend.solidcraft.backend", "cbpf.model_compiler"
+        "cbpf.backend.solidcraft.backend", "cbpf.compilation.compiler"
     )
     assert not _allowed_boundary("cbpf.ir.shape", "cbpf.frontend")
     assert not _allowed_boundary("cbpf.ir.shape", "cbpf.backend")
     assert not _allowed_boundary("cbpf.shared.geometry", "cbpf.ir.shape")
     assert not _allowed_boundary("cbpf.frontend.body.shape", "cbpf.backend")
     assert not _allowed_boundary("cbpf.frontend.parameters.cadmath", "cbpf")
+    assert _allowed_boundary("cbpf.compilation.compiler", "cbpf.frontend.authoring")
+    assert _allowed_boundary("cbpf.compilation.loader", "cbpf.ir.model")
+    assert not _allowed_boundary("cbpf.compilation.compiler", "cbpf.forge")
+    assert not _allowed_boundary("cbpf.compilation.loader", "cbpf.backend")
+    assert not _allowed_boundary("cbpf.ir.shape", "cbpf.compilation.parser")
+    assert not _allowed_boundary("cbpf.shared.geometry", "cbpf.compilation.loader")
+    assert not _allowed_boundary("cbpf.frontend.body.shape", "cbpf.compilation.loader")
 
 
 def _allowed_boundary(module: str, imported: str) -> bool:
@@ -2146,9 +2154,7 @@ def _allowed_boundary(module: str, imported: str) -> bool:
         if imported == "cbpf" or imports_any(
             "cbpf.frontend",
             "cbpf.forge",
-            "cbpf.model_compiler",
-            "cbpf.model_parser",
-            "cbpf.model_loader",
+            "cbpf.compilation",
             "cbpf.backend.solidcraft",
             "cbpf.backend.mitcad",
         ):
@@ -2167,20 +2173,24 @@ def _allowed_boundary(module: str, imported: str) -> bool:
                 f"cbpf.backend.{other}",
                 "cbpf.frontend",
                 "cbpf.forge",
-                "cbpf.model_compiler",
-                "cbpf.model_parser",
-                "cbpf.model_loader",
+                "cbpf.compilation",
             )
     if belongs(module, "cbpf.ir"):
-        return imported != "cbpf" and not imports_any("cbpf.frontend", "cbpf.backend")
+        return imported != "cbpf" and not imports_any(
+            "cbpf.frontend", "cbpf.backend", "cbpf.compilation", "cbpf.forge"
+        )
     if belongs(module, "cbpf.frontend"):
         return imported != "cbpf" and not imports_any(
-            "cbpf.backend", "cbpf.forge", "cbpf.model_compiler"
+            "cbpf.backend", "cbpf.forge", "cbpf.compilation"
         )
+    if belongs(module, "cbpf.compilation"):
+        return imported != "cbpf" and not imports_any("cbpf.backend", "cbpf.forge")
     if belongs(module, "cbpf.shared"):
         return imported != "cbpf" and not imports_any(
             "cbpf.ir",
             "cbpf.frontend",
             "cbpf.backend",
+            "cbpf.compilation",
+            "cbpf.forge",
         )
     return True

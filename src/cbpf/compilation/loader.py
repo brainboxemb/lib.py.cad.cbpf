@@ -6,6 +6,27 @@ from collections.abc import Callable
 from dataclasses import dataclass
 from typing import TYPE_CHECKING, Protocol
 
+from cbpf.compilation.parser import (
+    explicit_instance_root_calls,
+    imported_root_calls,
+    module_writes,
+    parse_model_bytes,
+    root_component_call,
+    root_function_call,
+)
+from cbpf.compilation.preprocessor import (
+    BINDING_NAME,
+    COMPONENT_ROOT_BINDING_NAME,
+    IMPORTED_ROOT_BINDING_NAME,
+    INSTANCE_ROOT_BINDING_NAME,
+    ROOT_BINDING_NAME,
+    preprocess_model,
+)
+from cbpf.compilation.root_parameter_binding import (
+    bind_root_arguments,
+    is_imported_root_function,
+    register_declaration,
+)
 from cbpf.frontend.components.parameters import (
     is_component_factory,
     select_component_root,
@@ -18,27 +39,6 @@ from cbpf.frontend.parameters import (
 )
 from cbpf.ir.model import ModelIR
 from cbpf.ir.parameter import ParameterIR
-from cbpf.model_parser import (
-    explicit_instance_root_calls,
-    imported_root_calls,
-    module_writes,
-    parse_model_bytes,
-    root_component_call,
-    root_function_call,
-)
-from cbpf.model_preprocessor import (
-    BINDING_NAME,
-    COMPONENT_ROOT_BINDING_NAME,
-    IMPORTED_ROOT_BINDING_NAME,
-    INSTANCE_ROOT_BINDING_NAME,
-    ROOT_BINDING_NAME,
-    preprocess_model,
-)
-from cbpf.root_parameter_binding import (
-    bind_root_arguments,
-    is_imported_root_function,
-    register_declaration,
-)
 from cbpf.shared.diagnostics import ForgeError
 
 if TYPE_CHECKING:
