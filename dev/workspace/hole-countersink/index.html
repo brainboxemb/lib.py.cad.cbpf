@@ -17,9 +17,9 @@ from cbpf import Box, CountersinkHole, Vector model = Box(60, 40, 10, name=&#34;
 No named model parameters declared.
 Expected model setup (IR) { &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;depth&#34;: &#34;through_all&#34;, &#34;diameter&#34;: 6, &#34;direction&#34;: [ 0, 0, -1 ], &#34;entry&#34;: [ 0, 0, 5 ], &#34;options&#34;: { &#34;angle&#34;: 90, &#34;diameter&#34;: 12, &#34;type&#34;: &#34;countersink&#34; }, &#34;source&#34;: { &#34;geometry&#34;: { &#34;height&#34;: 10, &#34;length&#34;: 60, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: 40 }, &#34;name&#34;: &#34;Plate&#34;, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;type&#34;: &#34;hole&#34; }, &#34;name&#34;: &#34;Plate&#34;, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 Body Closed Volume (mm³) Bounds (mm) Plate true 23604.159325647684 Min: [-30,-20,-5]
-Max: [30,20,5.000000000000002] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 30, 20, 5.000000000000002 ], &#34;minimum&#34;: [ -30, -20, -5 ], &#34;name&#34;: &#34;Plate&#34;, &#34;volume_mm3&#34;: 23604.159325647684 } ], &#34;execution_id&#34;: &#34;cadf1f5f-66d9-455d-992a-95b16e538e74&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0131 · passed (adopted)
-Source revision: 60572962901f700b1a7559ec618496e09c523464
-Original execution: 46bccf00516fe877c3775dc8cd910cf4dbc206ca · Adoption evidence.
+Max: [30,20,5.000000000000002] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 30, 20, 5.000000000000002 ], &#34;minimum&#34;: [ -30, -20, -5 ], &#34;name&#34;: &#34;Plate&#34;, &#34;volume_mm3&#34;: 23604.159325647684 } ], &#34;execution_id&#34;: &#34;83cdc937-cee1-46a4-9163-a99d48470ccd&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0131 · passed (adopted)
+Source revision: 96dbd95682aff4832ae31e68d12961fce3636a61
+Original execution: ac324f9f8887893df16f78cb167ba8119fb080b3 · Adoption evidence.
 Related record Overview API Reference CountersinkHole Create a conical head recess above the drill.
 CountersinkHole(*, d=None, r=None, countersink_d=None, countersink_r=None, countersink_angle=90, depth=None, through_all=None, direction=None)
 Create a conical head recess above the drill. A hole is a target-dependent operation, not a standalone solid. Place the entry and apply using &#43; to the receiving body. Absolute entry must lie on its actual surface. Specify exactly one of each radius/diameter pair. Omit depth and through_all for a through-all hole, or specify through_all=True. A blind hole needs a positive depth.
@@ -4959,7 +4959,7 @@ model = Box(60, 40, 10, name=&#34;Plate&#34;) &#43; CountersinkHole(
       &#34;volume_mm3&#34;: 23604.159325647684
     }
   ],
-  &#34;execution_id&#34;: &#34;cadf1f5f-66d9-455d-992a-95b16e538e74&#34;,
+  &#34;execution_id&#34;: &#34;83cdc937-cee1-46a4-9163-a99d48470ccd&#34;,
   &#34;result&#34;: &#34;passed&#34;
 }
     
@@ -4970,8 +4970,8 @@ model = Box(60, 40, 10, name=&#34;Plate&#34;) &#43; CountersinkHole(
   
   Qualification context
   step0131 · passed (adopted)
-  Source revision: 60572962901f700b1a7559ec618496e09c523464
-  Original execution: 46bccf00516fe877c3775dc8cd910cf4dbc206ca · Adoption evidence.
+  Source revision: 96dbd95682aff4832ae31e68d12961fce3636a61
+  Original execution: ac324f9f8887893df16f78cb167ba8119fb080b3 · Adoption evidence.
   
 
 
@@ -6106,9 +6106,9 @@ from cbpf import Box, CountersinkHole, Vector model = Box(60, 40, 10, name=&#34;
 No named model parameters declared.
 Expected model setup (IR) { &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;depth&#34;: &#34;through_all&#34;, &#34;diameter&#34;: 6, &#34;direction&#34;: [ 0, 0, -1 ], &#34;entry&#34;: [ 0, 0, 5 ], &#34;options&#34;: { &#34;angle&#34;: 90, &#34;diameter&#34;: 12, &#34;type&#34;: &#34;countersink&#34; }, &#34;source&#34;: { &#34;geometry&#34;: { &#34;height&#34;: 10, &#34;length&#34;: 60, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: 40 }, &#34;name&#34;: &#34;Plate&#34;, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;type&#34;: &#34;hole&#34; }, &#34;name&#34;: &#34;Plate&#34;, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 Body Closed Volume (mm³) Bounds (mm) Plate true 23604.159325647684 Min: [-30,-20,-5]
-Max: [30,20,5.000000000000002] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 30, 20, 5.000000000000002 ], &#34;minimum&#34;: [ -30, -20, -5 ], &#34;name&#34;: &#34;Plate&#34;, &#34;volume_mm3&#34;: 23604.159325647684 } ], &#34;execution_id&#34;: &#34;cadf1f5f-66d9-455d-992a-95b16e538e74&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0131 · passed (adopted)
-Source revision: 60572962901f700b1a7559ec618496e09c523464
-Original execution: 46bccf00516fe877c3775dc8cd910cf4dbc206ca · Adoption evidence.
+Max: [30,20,5.000000000000002] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 30, 20, 5.000000000000002 ], &#34;minimum&#34;: [ -30, -20, -5 ], &#34;name&#34;: &#34;Plate&#34;, &#34;volume_mm3&#34;: 23604.159325647684 } ], &#34;execution_id&#34;: &#34;83cdc937-cee1-46a4-9163-a99d48470ccd&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0131 · passed (adopted)
+Source revision: 96dbd95682aff4832ae31e68d12961fce3636a61
+Original execution: ac324f9f8887893df16f78cb167ba8119fb080b3 · Adoption evidence.
 Related record Overview API Reference CountersinkHole Create a conical head recess above the drill.
 CountersinkHole(*, d=None, r=None, countersink_d=None, countersink_r=None, countersink_angle=90, depth=None, through_all=None, direction=None)
 Create a conical head recess above the drill. A hole is a target-dependent operation, not a standalone solid. Place the entry and apply using &#43; to the receiving body. Absolute entry must lie on its actual surface. Specify exactly one of each radius/diameter pair. Omit depth and through_all for a through-all hole, or specify through_all=True. A blind hole needs a positive depth.
@@ -6138,9 +6138,9 @@ from cbpf import Box, CountersinkHole, Vector model = Box(60, 40, 10, name=&#34;
 No named model parameters declared.
 Expected model setup (IR) { &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;depth&#34;: &#34;through_all&#34;, &#34;diameter&#34;: 6, &#34;direction&#34;: [ 0, 0, -1 ], &#34;entry&#34;: [ 0, 0, 5 ], &#34;options&#34;: { &#34;angle&#34;: 90, &#34;diameter&#34;: 12, &#34;type&#34;: &#34;countersink&#34; }, &#34;source&#34;: { &#34;geometry&#34;: { &#34;height&#34;: 10, &#34;length&#34;: 60, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: 40 }, &#34;name&#34;: &#34;Plate&#34;, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;type&#34;: &#34;hole&#34; }, &#34;name&#34;: &#34;Plate&#34;, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 Body Closed Volume (mm³) Bounds (mm) Plate true 23604.159325647684 Min: [-30,-20,-5]
-Max: [30,20,5.000000000000002] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 30, 20, 5.000000000000002 ], &#34;minimum&#34;: [ -30, -20, -5 ], &#34;name&#34;: &#34;Plate&#34;, &#34;volume_mm3&#34;: 23604.159325647684 } ], &#34;execution_id&#34;: &#34;cadf1f5f-66d9-455d-992a-95b16e538e74&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0131 · passed (adopted)
-Source revision: 60572962901f700b1a7559ec618496e09c523464
-Original execution: 46bccf00516fe877c3775dc8cd910cf4dbc206ca · Adoption evidence.
+Max: [30,20,5.000000000000002] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 30, 20, 5.000000000000002 ], &#34;minimum&#34;: [ -30, -20, -5 ], &#34;name&#34;: &#34;Plate&#34;, &#34;volume_mm3&#34;: 23604.159325647684 } ], &#34;execution_id&#34;: &#34;83cdc937-cee1-46a4-9163-a99d48470ccd&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0131 · passed (adopted)
+Source revision: 96dbd95682aff4832ae31e68d12961fce3636a61
+Original execution: ac324f9f8887893df16f78cb167ba8119fb080b3 · Adoption evidence.
 Related record Overview API Reference CountersinkHole Create a conical head recess above the drill.
 CountersinkHole(*, d=None, r=None, countersink_d=None, countersink_r=None, countersink_angle=90, depth=None, through_all=None, direction=None)
 Create a conical head recess above the drill. A hole is a target-dependent operation, not a standalone solid. Place the entry and apply using &#43; to the receiving body. Absolute entry must lie on its actual surface. Specify exactly one of each radius/diameter pair. Omit depth and through_all for a through-all hole, or specify through_all=True. A blind hole needs a positive depth.
@@ -11036,7 +11036,7 @@ Full specification">
   <h2>Model</h2>
   
     <figure class="forge-example-preview">
-      <a href="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/5e0bc5f1acf6ef5e7e3eda28d17563a07dadc149/current/step0131/examples/hole_countersink/preview.png"><img src="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/5e0bc5f1acf6ef5e7e3eda28d17563a07dadc149/current/step0131/examples/hole_countersink/preview.png" alt="Native preview of hole_countersink" loading="lazy"></a>
+      <a href="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/7df8ae92cafaf1d11aff937b3cd191b8e085b19d/current/step0131/examples/hole_countersink/preview.png"><img src="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/7df8ae92cafaf1d11aff937b3cd191b8e085b19d/current/step0131/examples/hole_countersink/preview.png" alt="Native preview of hole_countersink" loading="lazy"></a>
       <figcaption>Published native model preview</figcaption>
     </figure>
   
@@ -11481,7 +11481,7 @@ Full specification">
     
   
   <h2>Model source</h2>
-  <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/60572962901f700b1a7559ec618496e09c523464/examples/hole_countersink/model.py"><code>examples/hole_countersink/model.py</code></a></p>
+  <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/96dbd95682aff4832ae31e68d12961fce3636a61/examples/hole_countersink/model.py"><code>examples/hole_countersink/model.py</code></a></p>
   <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">cbpf</span> <span class="kn">import</span> <span class="n">Box</span><span class="p">,</span> <span class="n">CountersinkHole</span><span class="p">,</span> <span class="n">Vector</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="n">model</span> <span class="o">=</span> <span class="n">Box</span><span class="p">(</span><span class="mi">60</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">&#34;Plate&#34;</span><span class="p">)</span> <span class="o">+</span> <span class="n">CountersinkHole</span><span class="p">(</span>
@@ -11593,19 +11593,19 @@ Full specification">
       "volume_mm3": 23604.159325647684
     }
   ],
-  "execution_id": "cadf1f5f-66d9-455d-992a-95b16e538e74",
+  "execution_id": "83cdc937-cee1-46a4-9163-a99d48470ccd",
   "result": "passed"
 }</pre>
     </details>
   
   <h2>Published files</h2>
   
-    <ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5e0bc5f1acf6ef5e7e3eda28d17563a07dadc149/current/step0131/examples/hole_countersink/execution.json">Execution evidence</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5e0bc5f1acf6ef5e7e3eda28d17563a07dadc149/current/step0131/examples/hole_countersink/verification.json">Geometry verification</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5e0bc5f1acf6ef5e7e3eda28d17563a07dadc149/current/step0131/examples/hole_countersink/ir.json">IR</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5e0bc5f1acf6ef5e7e3eda28d17563a07dadc149/current/step0131/examples/hole_countersink/model.sc">Native model</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5e0bc5f1acf6ef5e7e3eda28d17563a07dadc149/current/step0131/examples/hole_countersink/session.json">Native session trace</a></li></ul>
+    <ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/7df8ae92cafaf1d11aff937b3cd191b8e085b19d/current/step0131/examples/hole_countersink/execution.json">Execution evidence</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/7df8ae92cafaf1d11aff937b3cd191b8e085b19d/current/step0131/examples/hole_countersink/verification.json">Geometry verification</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/7df8ae92cafaf1d11aff937b3cd191b8e085b19d/current/step0131/examples/hole_countersink/ir.json">IR</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/7df8ae92cafaf1d11aff937b3cd191b8e085b19d/current/step0131/examples/hole_countersink/model.sc">Native model</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/7df8ae92cafaf1d11aff937b3cd191b8e085b19d/current/step0131/examples/hole_countersink/session.json">Native session trace</a></li></ul>
   
   <h2>Qualification context</h2>
   <p>step0131 · passed (adopted)</p>
-  <p>Source revision: <code>60572962901f700b1a7559ec618496e09c523464</code></p>
-  <p>Original execution: <code>46bccf00516fe877c3775dc8cd910cf4dbc206ca</code> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5e0bc5f1acf6ef5e7e3eda28d17563a07dadc149/current/step0131/adoption.json">Adoption evidence</a>.</p>
+  <p>Source revision: <code>96dbd95682aff4832ae31e68d12961fce3636a61</code></p>
+  <p>Original execution: <code>ac324f9f8887893df16f78cb167ba8119fb080b3</code> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/7df8ae92cafaf1d11aff937b3cd191b8e085b19d/current/step0131/adoption.json">Adoption evidence</a>.</p>
   
 </section>
 </div>
@@ -12177,10 +12177,10 @@ Full specification">
             <h3>Observed cases for this example</h3>
             
               
-                <p><code>TEST-DRILL-VARIANTS</code> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/60572962901f700b1a7559ec618496e09c523464/tests/integration/forge/test_hole_native.py#L58">Test source</a></p>
-                <code>tests/integration/forge/test_hole_native.py::test_native_hole_variants[countersink]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5e0bc5f1acf6ef5e7e3eda28d17563a07dadc149/current/step0131/native-workers/worker-3/tests/backend.xml">Report</a>
+                <p><code>TEST-DRILL-VARIANTS</code> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/96dbd95682aff4832ae31e68d12961fce3636a61/tests/integration/forge/test_hole_native.py#L58">Test source</a></p>
+                <code>tests/integration/forge/test_hole_native.py::test_native_hole_variants[countersink]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/7df8ae92cafaf1d11aff937b3cd191b8e085b19d/current/step0131/native-workers/worker-3/tests/backend.xml">Report</a>
 
- · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5e0bc5f1acf6ef5e7e3eda28d17563a07dadc149/current/step0131/examples/hole_countersink/session.json">Wire trace</a>
+ · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/7df8ae92cafaf1d11aff937b3cd191b8e085b19d/current/step0131/examples/hole_countersink/session.json">Wire trace</a>
 
 
               
@@ -12838,7 +12838,7 @@ Full specification">
     </div>
   </dialog>
     <script defer src="/lib.py.cad.cbpf/dev/js/main.min.6f37622a40baf1aea45e427d480317d57c6dffc9eba99e6fe42c4fb361e8c894.js" integrity="sha256-bzdiKkC68a6kXkJ9SAMX1Xxt/8nrqZ5v5CxPs2HoyJQ="></script>
-<script defer src="/lib.py.cad.cbpf/dev/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/dev/en.search.min.30001911078049ad5a78f183d4f26a6fbe5211b8bd4c09571d07cc8d2997c8ce.js" integrity="sha256-MAAZEQeASa1aePGD1PJqb75SEbi9TAlXHQfMjSmXyM4="></script>
+<script defer src="/lib.py.cad.cbpf/dev/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/dev/en.search.min.9fc46bd977381b70200dd773c832d304308b8d3f898c416718e1533c8262a518.js" integrity="sha256-n8Rr2Xc4G3AgDddzyDLTBDCLjT&#43;JjEFnGOFTPIJipRg="></script>
     <script defer src="/lib.py.cad.cbpf/dev/en.search-dialog.min.fda123910557b5b3a328696105af51f85abc3cfc6784387c49b11b5b857b256f.js" integrity="sha256-/aEjkQVXtbOjKGlhBa9R&#43;Fq8PPxnhDh8SbEbW4V7JW8="></script>
   </body>
 </html>
