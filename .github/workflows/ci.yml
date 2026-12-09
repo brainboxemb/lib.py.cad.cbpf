@@ -82,6 +82,10 @@ jobs:
         with:
           persist-credentials: false
           fetch-depth: 2
+      - name: Validate PR branch roles before qualification
+        env:
+          PYTHONPATH: modules/merge-policy/src
+        run: python3 -c 'from forge_dev_merge_policy.merge import validate_pr_branch; validate_pr_branch()'
       - name: Verify repository merge governance
         env:
           PYTHONPATH: modules/merge-policy/src
@@ -363,6 +367,10 @@ jobs:
         with:
           persist-credentials: false
           fetch-depth: 2
+      - name: Validate PR branch roles before qualification
+        env:
+          PYTHONPATH: modules/merge-policy/src
+        run: python3 -c 'from forge_dev_merge_policy.merge import validate_pr_branch; validate_pr_branch()'
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
