@@ -12,6 +12,7 @@ from cbpf.ir.operations.history import (
     history_offset,
     lineage_of,
     material_dependencies,
+    operation_matches,
     receiver_history,
     resolve_applied,
 )
@@ -269,3 +270,54 @@ def test_named_operation_policy_does_not_expand_with_generic_selection():
     assert local_features((copy,))[0] is cut
     with pytest.raises(ForgeError):
         resolve_applied(copy, cut)
+
+
+@pytest.mark.parametrize("kind", ["fillet", "chamfer"])
+def test_operation_identity_is_independent_of_feature_eligibility(kind):
+    """Given: A modifier followed by a cut and a receiver move.
+    When: Match the exact earlier modifier independently of its use.
+    Then: Identify the modifier but retain existing feature restrictions.
+    """
+    base = ShapeIR(BoxIR(20, 20, 6))
+    modifier = ShapeIR(EdgeModifierIR(base, 1, Edges.VERTICAL, kind=kind))
+    equal = ShapeIR(EdgeModifierIR(base, 1, Edges.VERTICAL, kind=kind))
+    tool = ShapeIR(BoxIR(2, 2, 8))
+    cut = ShapeIR(BooleanIR(modifier, tool, "cut"))
+    moved = ShapeIR(BodyMoveIR(cut, (1, 0, 0)))
+
+    (matched,) = operation_matches(moved, modifier)
+    assert matched is modifier
+    assert equal == modifier and equal is not modifier
+    assert operation_matches(moved, equal) == ()
+    assert not can_suppress(modifier)
+    with pytest.raises(ForgeError, match="exactly one applied cut"):
+        resolve_applied(moved, modifier)
+    with pytest.raises(ForgeError):
+        history_offset(moved, modifier)
+    with pytest.raises(ForgeError):
+        at_history_offset(moved, 2)
+    assert history_offset(moved, cut) == 1
+    assert at_history_offset(moved, 1) is cut
+    assert operation_matches(ShapeIR(BodyCopyIR(moved)), modifier) == ()
+
+
+def test_operation_matches_expose_ambiguous_operand_without_guessing():
+    """Given: The same operand applied twice and an equal unrelated operand.
+    When: Match operands and exact result snapshots.
+    Then: Report both applications in history order, without equality fallback.
+    """
+    base = ShapeIR(BoxIR(20, 20, 6))
+    tool = ShapeIR(BoxIR(2, 2, 8))
+    equal = ShapeIR(BoxIR(2, 2, 8))
+    first = ShapeIR(BooleanIR(base, tool, "cut"))
+    second = ShapeIR(BooleanIR(first, tool, "cut"))
+
+    latest, earliest = operation_matches(second, tool)
+    assert latest is second
+    assert earliest is first
+    (matched,) = operation_matches(second, first)
+    assert matched is first
+    assert operation_matches(second, equal) == ()
+    with pytest.raises(ForgeError, match="exactly one applied cut"):
+        resolve_applied(second, tool)
+    assert resolve_applied(second, first) is first
