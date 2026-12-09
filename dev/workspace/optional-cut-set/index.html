@@ -18,9 +18,9 @@ from cbpf import Box, Cylinder size_mm = 80 body = Box(size_mm, 20, 4) cutter = 
 Name Declared expression Unit size_mm 80 mm Configurations Active configuration: Default
 Configuration parameter:size_mm feature:@final Default 80 false Expected model setup (IR) { &#34;configuration&#34;: { &#34;active&#34;: &#34;Default&#34;, &#34;columns&#34;: [ &#34;parameter:size_mm&#34;, &#34;feature:@final&#34; ], &#34;drives&#34;: [], &#34;rows&#34;: { &#34;Default&#34;: [ 80, false ] }, &#34;switches&#34;: [ { &#34;below&#34;: 60, &#34;feature&#34;: &#34;feature:@final&#34;, &#34;parameter&#34;: &#34;size_mm&#34; } ] }, &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;left&#34;: { &#34;geometry&#34;: { &#34;height&#34;: 4, &#34;length&#34;: { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 80 }, &#34;name&#34;: &#34;size_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; }, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: 20 }, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;operation&#34;: &#34;cut&#34;, &#34;right&#34;: { &#34;geometry&#34;: { &#34;axis&#34;: &#34;Z&#34;, &#34;diameter&#34;: 5, &#34;height&#34;: 20, &#34;type&#34;: &#34;cylinder&#34; }, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;type&#34;: &#34;boolean&#34; }, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;parameter_edits&#34;: [ { &#34;changes&#34;: { &#34;size_mm&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 50 } } } ], &#34;parameters&#34;: [ { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 80 }, &#34;name&#34;: &#34;size_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 Body Closed Volume (mm³) Bounds (mm) Box true 4000.0000000000005 Min: [-25,-10,-2]
-Max: [25,10,2] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 25, 10, 2 ], &#34;minimum&#34;: [ -25, -10, -2 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 4000.0000000000005 } ], &#34;execution_id&#34;: &#34;0ac4aee2-3c85-4302-a7a8-74ec309c8ea7&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Saved-edit trace Qualification context step0132 · passed (adopted)
-Source revision: acd3d10e1e5195470d9926b4390b8c465b9dd155
-Original execution: ef6f2bbe46377511958901ca35138525972785fe · Adoption evidence.
+Max: [25,10,2] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 25, 10, 2 ], &#34;minimum&#34;: [ -25, -10, -2 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 4000.0000000000005 } ], &#34;execution_id&#34;: &#34;0c87d0cf-69d2-4ab1-b7db-a14ee28ae94b&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Saved-edit trace Qualification context step0132 · passed (adopted)
+Source revision: 57159194aee570ea6f36e6012c84c253dca4a8fb
+Original execution: 1a4d4ef0858b4a772b5b69fc0ed038c578006b3a · Adoption evidence.
 Related record Overview API Reference feature_suppress_when Automatically suppress an applied cut below an input threshold.
 shape.feature_suppress_when(source, parameter, *, below)
 Pass the exact previously applied cutter or placed Hole, just as for applied feature patterns. No explicit feature context or name is needed. On an ordinary solid, the cut must be the final direct operation and active in the nominal design. On native sheet metal, an ordinary full-depth XY cut on flat stock may precede folds; declare the switch on the completed sheet, including within a reusable component. Initially absent sheet cuts are recorded suppressed at the requested length. Independent sheet definitions can each declare one automatic switch; linked occurrences share the definition. A fixed numeric or parameter-free length expression for sheet metal selects the native feature&#39;s nominal state without adding an editable parameter or a rule. The threshold is in the editable input&#39;s declared unit, or canonical millimeters for a fixed length. Derived parameter-dependent expressions are not supported as switch drivers. Below it the cut is suppressed; at or above it the same native cut is restored. Keep pattern counts positive. For editable inputs SolidCraft stores complementary native rules and a nominal row; normal edits rebuild without Python replay. Combined with set, the final edit happens after the rules are installed. Combining automatic switches with manual configurations remains deferred.
@@ -5017,7 +5017,7 @@ model.set(size_mm=50)
       &#34;volume_mm3&#34;: 4000.0000000000005
     }
   ],
-  &#34;execution_id&#34;: &#34;0ac4aee2-3c85-4302-a7a8-74ec309c8ea7&#34;,
+  &#34;execution_id&#34;: &#34;0c87d0cf-69d2-4ab1-b7db-a14ee28ae94b&#34;,
   &#34;result&#34;: &#34;passed&#34;
 }
     
@@ -5028,8 +5028,8 @@ model.set(size_mm=50)
   
   Qualification context
   step0132 · passed (adopted)
-  Source revision: acd3d10e1e5195470d9926b4390b8c465b9dd155
-  Original execution: ef6f2bbe46377511958901ca35138525972785fe · Adoption evidence.
+  Source revision: 57159194aee570ea6f36e6012c84c253dca4a8fb
+  Original execution: 1a4d4ef0858b4a772b5b69fc0ed038c578006b3a · Adoption evidence.
   
 
 
@@ -6159,9 +6159,9 @@ from cbpf import Box, Cylinder size_mm = 80 body = Box(size_mm, 20, 4) cutter = 
 Name Declared expression Unit size_mm 80 mm Configurations Active configuration: Default
 Configuration parameter:size_mm feature:@final Default 80 false Expected model setup (IR) { &#34;configuration&#34;: { &#34;active&#34;: &#34;Default&#34;, &#34;columns&#34;: [ &#34;parameter:size_mm&#34;, &#34;feature:@final&#34; ], &#34;drives&#34;: [], &#34;rows&#34;: { &#34;Default&#34;: [ 80, false ] }, &#34;switches&#34;: [ { &#34;below&#34;: 60, &#34;feature&#34;: &#34;feature:@final&#34;, &#34;parameter&#34;: &#34;size_mm&#34; } ] }, &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;left&#34;: { &#34;geometry&#34;: { &#34;height&#34;: 4, &#34;length&#34;: { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 80 }, &#34;name&#34;: &#34;size_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; }, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: 20 }, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;operation&#34;: &#34;cut&#34;, &#34;right&#34;: { &#34;geometry&#34;: { &#34;axis&#34;: &#34;Z&#34;, &#34;diameter&#34;: 5, &#34;height&#34;: 20, &#34;type&#34;: &#34;cylinder&#34; }, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;type&#34;: &#34;boolean&#34; }, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;parameter_edits&#34;: [ { &#34;changes&#34;: { &#34;size_mm&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 50 } } } ], &#34;parameters&#34;: [ { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 80 }, &#34;name&#34;: &#34;size_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 Body Closed Volume (mm³) Bounds (mm) Box true 4000.0000000000005 Min: [-25,-10,-2]
-Max: [25,10,2] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 25, 10, 2 ], &#34;minimum&#34;: [ -25, -10, -2 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 4000.0000000000005 } ], &#34;execution_id&#34;: &#34;0ac4aee2-3c85-4302-a7a8-74ec309c8ea7&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Saved-edit trace Qualification context step0132 · passed (adopted)
-Source revision: acd3d10e1e5195470d9926b4390b8c465b9dd155
-Original execution: ef6f2bbe46377511958901ca35138525972785fe · Adoption evidence.
+Max: [25,10,2] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 25, 10, 2 ], &#34;minimum&#34;: [ -25, -10, -2 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 4000.0000000000005 } ], &#34;execution_id&#34;: &#34;0c87d0cf-69d2-4ab1-b7db-a14ee28ae94b&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Saved-edit trace Qualification context step0132 · passed (adopted)
+Source revision: 57159194aee570ea6f36e6012c84c253dca4a8fb
+Original execution: 1a4d4ef0858b4a772b5b69fc0ed038c578006b3a · Adoption evidence.
 Related record Overview API Reference feature_suppress_when Automatically suppress an applied cut below an input threshold.
 shape.feature_suppress_when(source, parameter, *, below)
 Pass the exact previously applied cutter or placed Hole, just as for applied feature patterns. No explicit feature context or name is needed. On an ordinary solid, the cut must be the final direct operation and active in the nominal design. On native sheet metal, an ordinary full-depth XY cut on flat stock may precede folds; declare the switch on the completed sheet, including within a reusable component. Initially absent sheet cuts are recorded suppressed at the requested length. Independent sheet definitions can each declare one automatic switch; linked occurrences share the definition. A fixed numeric or parameter-free length expression for sheet metal selects the native feature&#39;s nominal state without adding an editable parameter or a rule. The threshold is in the editable input&#39;s declared unit, or canonical millimeters for a fixed length. Derived parameter-dependent expressions are not supported as switch drivers. Below it the cut is suppressed; at or above it the same native cut is restored. Keep pattern counts positive. For editable inputs SolidCraft stores complementary native rules and a nominal row; normal edits rebuild without Python replay. Combined with set, the final edit happens after the rules are installed. Combining automatic switches with manual configurations remains deferred.
@@ -6185,9 +6185,9 @@ from cbpf import Box, Cylinder size_mm = 80 body = Box(size_mm, 20, 4) cutter = 
 Name Declared expression Unit size_mm 80 mm Configurations Active configuration: Default
 Configuration parameter:size_mm feature:@final Default 80 false Expected model setup (IR) { &#34;configuration&#34;: { &#34;active&#34;: &#34;Default&#34;, &#34;columns&#34;: [ &#34;parameter:size_mm&#34;, &#34;feature:@final&#34; ], &#34;drives&#34;: [], &#34;rows&#34;: { &#34;Default&#34;: [ 80, false ] }, &#34;switches&#34;: [ { &#34;below&#34;: 60, &#34;feature&#34;: &#34;feature:@final&#34;, &#34;parameter&#34;: &#34;size_mm&#34; } ] }, &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;left&#34;: { &#34;geometry&#34;: { &#34;height&#34;: 4, &#34;length&#34;: { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 80 }, &#34;name&#34;: &#34;size_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; }, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: 20 }, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;operation&#34;: &#34;cut&#34;, &#34;right&#34;: { &#34;geometry&#34;: { &#34;axis&#34;: &#34;Z&#34;, &#34;diameter&#34;: 5, &#34;height&#34;: 20, &#34;type&#34;: &#34;cylinder&#34; }, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;type&#34;: &#34;boolean&#34; }, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;parameter_edits&#34;: [ { &#34;changes&#34;: { &#34;size_mm&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 50 } } } ], &#34;parameters&#34;: [ { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 80 }, &#34;name&#34;: &#34;size_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 Body Closed Volume (mm³) Bounds (mm) Box true 4000.0000000000005 Min: [-25,-10,-2]
-Max: [25,10,2] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 25, 10, 2 ], &#34;minimum&#34;: [ -25, -10, -2 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 4000.0000000000005 } ], &#34;execution_id&#34;: &#34;0ac4aee2-3c85-4302-a7a8-74ec309c8ea7&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Saved-edit trace Qualification context step0132 · passed (adopted)
-Source revision: acd3d10e1e5195470d9926b4390b8c465b9dd155
-Original execution: ef6f2bbe46377511958901ca35138525972785fe · Adoption evidence.
+Max: [25,10,2] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 25, 10, 2 ], &#34;minimum&#34;: [ -25, -10, -2 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 4000.0000000000005 } ], &#34;execution_id&#34;: &#34;0c87d0cf-69d2-4ab1-b7db-a14ee28ae94b&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Saved-edit trace Qualification context step0132 · passed (adopted)
+Source revision: 57159194aee570ea6f36e6012c84c253dca4a8fb
+Original execution: 1a4d4ef0858b4a772b5b69fc0ed038c578006b3a · Adoption evidence.
 Related record Overview API Reference feature_suppress_when Automatically suppress an applied cut below an input threshold.
 shape.feature_suppress_when(source, parameter, *, below)
 Pass the exact previously applied cutter or placed Hole, just as for applied feature patterns. No explicit feature context or name is needed. On an ordinary solid, the cut must be the final direct operation and active in the nominal design. On native sheet metal, an ordinary full-depth XY cut on flat stock may precede folds; declare the switch on the completed sheet, including within a reusable component. Initially absent sheet cuts are recorded suppressed at the requested length. Independent sheet definitions can each declare one automatic switch; linked occurrences share the definition. A fixed numeric or parameter-free length expression for sheet metal selects the native feature&#39;s nominal state without adding an editable parameter or a rule. The threshold is in the editable input&#39;s declared unit, or canonical millimeters for a fixed length. Derived parameter-dependent expressions are not supported as switch drivers. Below it the cut is suppressed; at or above it the same native cut is restored. Keep pattern counts positive. For editable inputs SolidCraft stores complementary native rules and a nominal row; normal edits rebuild without Python replay. Combined with set, the final edit happens after the rules are installed. Combining automatic switches with manual configurations remains deferred.
@@ -11520,7 +11520,7 @@ Linked specifications BKS-SC-PARAM-SET-SWITCH Use one nominal configuration row 
     
   
   <h2>Model source</h2>
-  <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/acd3d10e1e5195470d9926b4390b8c465b9dd155/examples/optional_cut_set/model.py"><code>examples/optional_cut_set/model.py</code></a></p>
+  <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/57159194aee570ea6f36e6012c84c253dca4a8fb/examples/optional_cut_set/model.py"><code>examples/optional_cut_set/model.py</code></a></p>
   <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">cbpf</span> <span class="kn">import</span> <span class="n">Box</span><span class="p">,</span> <span class="n">Cylinder</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="n">size_mm</span> <span class="o">=</span> <span class="mi">80</span>
@@ -11697,19 +11697,19 @@ Linked specifications BKS-SC-PARAM-SET-SWITCH Use one nominal configuration row 
       "volume_mm3": 4000.0000000000005
     }
   ],
-  "execution_id": "0ac4aee2-3c85-4302-a7a8-74ec309c8ea7",
+  "execution_id": "0c87d0cf-69d2-4ab1-b7db-a14ee28ae94b",
   "result": "passed"
 }</pre>
     </details>
   
   <h2>Published files</h2>
   
-    <ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1e21ea6c322b9dec61c4476f0798f8faa05c615c/current/step0132/examples/optional_cut_set/execution.json">Execution evidence</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1e21ea6c322b9dec61c4476f0798f8faa05c615c/current/step0132/examples/optional_cut_set/verification.json">Geometry verification</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1e21ea6c322b9dec61c4476f0798f8faa05c615c/current/step0132/examples/optional_cut_set/ir.json">IR</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1e21ea6c322b9dec61c4476f0798f8faa05c615c/current/step0132/examples/optional_cut_set/model.sc">Native model</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1e21ea6c322b9dec61c4476f0798f8faa05c615c/current/step0132/examples/optional_cut_set/session.json">Native session trace</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1e21ea6c322b9dec61c4476f0798f8faa05c615c/current/step0132/examples/optional_cut_set/reopen-session.json">Saved-edit trace</a></li></ul>
+    <ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6262804cc532cfd40dd0d61d08308db5db6e0cce/current/step0132/examples/optional_cut_set/execution.json">Execution evidence</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6262804cc532cfd40dd0d61d08308db5db6e0cce/current/step0132/examples/optional_cut_set/verification.json">Geometry verification</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6262804cc532cfd40dd0d61d08308db5db6e0cce/current/step0132/examples/optional_cut_set/ir.json">IR</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6262804cc532cfd40dd0d61d08308db5db6e0cce/current/step0132/examples/optional_cut_set/model.sc">Native model</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6262804cc532cfd40dd0d61d08308db5db6e0cce/current/step0132/examples/optional_cut_set/session.json">Native session trace</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6262804cc532cfd40dd0d61d08308db5db6e0cce/current/step0132/examples/optional_cut_set/reopen-session.json">Saved-edit trace</a></li></ul>
   
   <h2>Qualification context</h2>
   <p>step0132 · passed (adopted)</p>
-  <p>Source revision: <code>acd3d10e1e5195470d9926b4390b8c465b9dd155</code></p>
-  <p>Original execution: <code>ef6f2bbe46377511958901ca35138525972785fe</code> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1e21ea6c322b9dec61c4476f0798f8faa05c615c/current/step0132/adoption.json">Adoption evidence</a>.</p>
+  <p>Source revision: <code>57159194aee570ea6f36e6012c84c253dca4a8fb</code></p>
+  <p>Original execution: <code>1a4d4ef0858b4a772b5b69fc0ed038c578006b3a</code> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6262804cc532cfd40dd0d61d08308db5db6e0cce/current/step0132/adoption.json">Adoption evidence</a>.</p>
   
 </section>
 </div>
@@ -12280,10 +12280,10 @@ Linked specifications BKS-SC-PARAM-SET-SWITCH Use one nominal configuration row 
             <h3>Observed cases for this example</h3>
             
               
-                <p><code>TEST-PARAM-SET-SWITCH</code> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/acd3d10e1e5195470d9926b4390b8c465b9dd155/tests/integration/forge/test_configuration_native.py#L398">Test source</a></p>
-                <code>tests/integration/forge/test_configuration_native.py::test_public_optional_cut_set[cutter]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1e21ea6c322b9dec61c4476f0798f8faa05c615c/current/step0132/native-workers/worker-3/tests/backend.xml">Report</a>
+                <p><code>TEST-PARAM-SET-SWITCH</code> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/57159194aee570ea6f36e6012c84c253dca4a8fb/tests/integration/forge/test_configuration_native.py#L398">Test source</a></p>
+                <code>tests/integration/forge/test_configuration_native.py::test_public_optional_cut_set[cutter]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6262804cc532cfd40dd0d61d08308db5db6e0cce/current/step0132/native-workers/worker-3/tests/backend.xml">Report</a>
 
- · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1e21ea6c322b9dec61c4476f0798f8faa05c615c/current/step0132/examples/optional_cut_set/reopen-session.json">Wire trace</a> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1e21ea6c322b9dec61c4476f0798f8faa05c615c/current/step0132/examples/optional_cut_set/session.json">Wire trace</a>
+ · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6262804cc532cfd40dd0d61d08308db5db6e0cce/current/step0132/examples/optional_cut_set/reopen-session.json">Wire trace</a> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6262804cc532cfd40dd0d61d08308db5db6e0cce/current/step0132/examples/optional_cut_set/session.json">Wire trace</a>
 
 
               
@@ -12936,7 +12936,7 @@ Linked specifications BKS-SC-PARAM-SET-SWITCH Use one nominal configuration row 
     </div>
   </dialog>
     <script defer src="/lib.py.cad.cbpf/dev/js/main.min.6f37622a40baf1aea45e427d480317d57c6dffc9eba99e6fe42c4fb361e8c894.js" integrity="sha256-bzdiKkC68a6kXkJ9SAMX1Xxt/8nrqZ5v5CxPs2HoyJQ="></script>
-<script defer src="/lib.py.cad.cbpf/dev/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/dev/en.search.min.ebf3a76c569b4c22d1a4d770494047e19e86d8e5848404078c0282b749d99ef8.js" integrity="sha256-6/OnbFabTCLRpNdwSUBH4Z6G2OWEhAQHjAKCt0nZnvg="></script>
+<script defer src="/lib.py.cad.cbpf/dev/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/dev/en.search.min.a926b65e96b6d84a185ada850d7a65b2fcb675a584c6611cd46d18f321ee098e.js" integrity="sha256-qSa2Xpa22EoYWtqFDXplsvy2daWExmEc1G0Y8yHuCY4="></script>
     <script defer src="/lib.py.cad.cbpf/dev/en.search-dialog.min.fda123910557b5b3a328696105af51f85abc3cfc6784387c49b11b5b857b256f.js" integrity="sha256-/aEjkQVXtbOjKGlhBa9R&#43;Fq8PPxnhDh8SbEbW4V7JW8="></script>
   </body>
 </html>
