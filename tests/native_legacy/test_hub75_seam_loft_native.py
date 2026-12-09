@@ -236,3 +236,32 @@ def _diagnostic_compare_spacing(backend, output, ref_name, baseline):
             )
     _write(output, "diagnostic-compare-spacing", results)
     assert results[-3]["comparison"]["identical"]
+
+    # A local 0.4 mm diameter, 0.1 mm deep defect on the flat support.
+    # Its ideal volume is below the existing 0.05 mm3 volume assertion.
+    _query(
+        backend,
+        "solid.hole",
+        {
+            "targets": ["Base"],
+            "position": [35, 0, 35],
+            "direction": [0, -1, 0],
+            "diameter": 0.4,
+            "depth": 0.1,
+        },
+    )
+    local = []
+    for spacing_mm in (0.25, 0.5, 1.0):
+        comparison = _query(
+            backend,
+            "inspect.compare",
+            {
+                "a": "Base",
+                "b": ref_name,
+                "tolerance": 0.05,
+                "spacing": spacing_mm,
+                "measure_regions": False,
+            },
+        )
+        local.append({"spacing_mm": spacing_mm, "comparison": comparison})
+    _write(output, "diagnostic-local-defect", local)
