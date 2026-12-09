@@ -11,17 +11,17 @@ language is not the input of an isolated backend test.
 | Frontend unit | Public Python modeling call | Typed IR and errors | No |
 | IR unit | IR data | Validated neutral model, dependencies | No |
 | Engine unit | IR and controlled backend | Lifecycle, orchestration, errors | No |
-| Backend unit | IR or native command | Translation, identity, protocol handling | No |
-| Backend integration | Typed IR or native command | Actual runtime response and geometry | Yes |
+| Backend unit | IR or SolidCraft command | Translation, identity, protocol handling | No |
+| Backend integration | Typed IR or SolidCraft command | Actual runtime response and geometry | Yes |
 | Forge integration | Public Python model | Complete chain, geometry and persistence | Yes |
 | Extended integration | Complex consumer patterns, exhaustive edit matrices | Regression behavior | Yes |
 
 Keep ordinary source integration (clean-package, CLI, simulated collaboration)
-separate from native integration. Consumer product acceptance remains owned by
+separate from integration that executes SolidCraft. Consumer product acceptance remains owned by
 the CAD catalog. A representative Forge composition regression can still be
 necessary when it proves a unique library contract.
 
-## Layout for new snapshots
+## Active test layout
 
 ```text
 tests/
@@ -42,13 +42,34 @@ tests/
     retired/                  # preserved, explicitly excluded old probes
 ```
 
-Qualification schema 2 opts in to native integration directories. The existing
-primary/extended/retired module inventory remains complete and disjoint. Both
-backend and Forge integration are primary. Module basenames must be unique.
-The legacy layer selector `backend` and `tests/backend.xml` report remain
-compatibility names, not a claim about architectural ownership. Native workers
-still share the existing three-worker execution lane. Old snapshots continue
-to use their original test layout and assertions.
+Qualification schema 2 defines the CAD integration directories. The
+primary, Extended and retired module inventories in `qualification.yml`
+are complete and disjoint. Backend and Forge integration directories belong
+to primary qualification. Module basenames must be unique. The existing
+layer selector `backend` and report `tests/backend.xml` cover both
+CAD integration owners; these compatibility names do not describe
+architectural ownership. Accepted snapshots retain their own layout and
+assertions.
+
+## What runs and why
+
+| Question | Authority |
+| --- | --- |
+| Which cases exist? | Test source and pytest collection |
+| Which SolidCraft tests are primary, Extended or retired? | `qualification.yml` |
+| Which active milestone and layers are required for acceptance? | Root `ci.yml` |
+| Which tests are requested for focused developer feedback? | Branch-owned `build.yml`, including optional `library_tests` paths |
+| Which functional criteria does a test claim to verify? | Explicit `pytest.mark.verifies` TEST and VER identities |
+| Which tests actually ran and passed? | Exact collection, JUnit and qualification manifest |
+
+Ordinary drafts run the source checks selected by the developer workflow.
+Focused CAD feedback may select exact primary test paths; it is not acceptance.
+Complete hosted primary qualification uses four independent workers with
+the configured runtime image. A targeted path request or Extended run uses
+one worker. The worker count is an execution setting, not a test scope.
+Ready and permanent qualification retain the complete active acceptance
+plan. See [the developer workflow](development.md#pr-integration-lifecycle)
+for the commands, selection and integration rules.
 
 ## Test code is the review source
 
@@ -60,7 +81,7 @@ to use their original test layout and assertions.
 - Arrange, act and assert should be readable without traversing several helpers.
   Do not hide the important assertions or CAD intent inside generic helpers.
 - Parameterized inputs need readable IDs when the raw values are ambiguous.
-- One main behavior per test; combine related observations on the same native
+- One main behavior per test; combine related observations on the same SolidCraft
   model where it avoids rebuilding, without losing failure diagnostics.
 - Save/reopen, edit matrices, rendering and consumer scenarios require a reason
   to be in the primary gate. Move coverage only after identifying its owner
@@ -71,7 +92,7 @@ to use their original test layout and assertions.
 ### Illustrative direct backend contract
 
 ```python
-"""Native SolidCraft adapter: primitive execution and measured geometry."""
+"""SolidCraft adapter: primitive execution and measured geometry."""
 
 import pytest
 
@@ -98,15 +119,14 @@ def test_box_adapter_realizes_expected_geometry(native_backend):
     assert body.maximum == pytest.approx((30, 20, 5))
 ```
 
-This example shows the proposed fixture boundary; the actual fixture is to be
-owned by the new snapshot. It deliberately does not instantiate Forge or call
-the public Box frontend. A full Forge integration test instead authors a real
+This example uses the existing direct-adapter fixture boundary. It deliberately
+does not instantiate Forge or call the public Box frontend. A full Forge integration test instead authors a real
 model and uses Forge to execute it; that test should focus on the collaboration
 contract rather than repeating every adapter geometry assertion.
 
 ## Automated review
 
-For schema 2, the static gate validates every active native module and every
+For schema 2, the static gate validates every active CAD integration module and every
 source test in an owned directory. It requires nonempty ordered Given/When/Then
 contracts and checks direct imports against the tested owner. Engine units
 may use the abstract Backend boundary, not a concrete adapter; shared units
@@ -121,13 +141,13 @@ This check cannot prove the prose is true, the assertions sufficient, or
 indirect helper dependencies correct. Review those explicitly. The source
 layout, review inventory and actual JUnit results provide distinct evidence.
 Start migration with representative adapter/Forge pairs and preserve the
-previous native inventory until unique coverage is reviewed. Do not edit
+previous CAD test inventory until unique coverage is reviewed. Do not edit
 accepted snapshots to force adoption.
 
-## Transitional native inventory
+## Transitional test inventory
 
-Step0081 adopts the reviewed test families in production. Unmigrated native
-modules temporarily live in `tests/native_legacy/` at their original depth
+Step0081 introduced the reviewed test families. Unmigrated CAD integration
+modules live in `tests/native_legacy/` at their original depth
 so their independent fixtures, source references and test imports retain
 meaning. Every such module must be explicitly listed in `qualification.yml`
 under `legacy` and still belong to exactly one primary/extended/retired
@@ -142,5 +162,5 @@ Keep reviewed test bodies and independent expected results unchanged when
 moving legacy source tests. Move modules into their actual owner, add
 Given/When/Then descriptions, adjust only import-relative fixture paths if
 needed, and prove identical collected test count. Do not count unreviewed
-native legacy cases as migrated. Review coverage from the generated
+legacy CAD cases as migrated. Review coverage from the generated
 review inventory, not merely the folder names.
