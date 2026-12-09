@@ -31,7 +31,7 @@ def test_invalid_appearance(color):
 def test_repeated_annotation_replaces_only_its_category():
     """Given: A box with an explicit appearance.
     When: Apply two different material annotations in sequence.
-    Then: Retain the color, keep only the last material and leave the original unchanged.
+    Then: Keep the color and last material; leave the original unchanged.
     """
     original = Box(1, 1, 1).with_appearance("#112233")
     result = original.with_material("First", density_g_cm3=1).with_material(
