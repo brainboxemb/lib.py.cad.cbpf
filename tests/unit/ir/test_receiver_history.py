@@ -12,6 +12,7 @@ from cbpf.ir.operations.history import (
     history_offset,
     lineage_of,
     material_dependencies,
+    operation_matches,
     receiver_history,
     resolve_applied,
 )
@@ -59,6 +60,9 @@ def test_receiver_spine_excludes_tool_history():
     assert lineage_of(base) is None
     assert resolve_applied(renamed, private_cut) is join
     assert resolve_applied(renamed, cutter) is cut
+    (matched_shell,) = operation_matches(renamed, shell)
+    assert matched_shell is shell
+    assert operation_matches(renamed, private_cutter) == ()
     with pytest.raises(ForgeError, match="exactly one applied cut"):
         resolve_applied(renamed, private_cutter)
     assert cut.cut_history() == (cut,)
@@ -135,6 +139,10 @@ def test_independent_body_history_stops_at_boundary(kind):
     assert relation is not None and relation.continuity is Continuity.BOUNDARY
     assert tuple(map(id, receiver_history(moved))) == (id(moved), id(boundary))
     assert material_dependencies(boundary)[0] is cut
+    assert operation_matches(moved, tool) == ()
+    assert operation_matches(moved, cut) == ()
+    (matched_boundary,) = operation_matches(moved, boundary)
+    assert matched_boundary is boundary
     for selected in (tool, cut, boundary, moved):
         with pytest.raises(ForgeError):
             resolve_applied(moved, selected)
@@ -162,6 +170,10 @@ def test_placement_retains_two_dependencies_but_stops_receiver_history(kind):
     )
     assert tuple(map(id, material_dependencies(placed))) == (id(child), id(target))
     assert tuple(map(id, receiver_history(placed))) == (id(placed),)
+    (matched,) = operation_matches(placed, placed)
+    assert matched is placed
+    assert operation_matches(placed, target) == ()
+    assert operation_matches(placed, child) == ()
 
 
 def test_feature_pattern_keeps_continuity_without_becoming_seed():
@@ -180,6 +192,8 @@ def test_feature_pattern_keeps_continuity_without_becoming_seed():
     assert resolve_applied(pattern, tool) is cut
     assert history_offset(pattern, cut) == 1
     assert at_history_offset(pattern, 1) is cut
+    (matched_pattern,) = operation_matches(pattern, pattern)
+    assert matched_pattern is pattern
     with pytest.raises(ForgeError):
         resolve_applied(pattern, pattern)
     for offset in (0, -1, True, 2):
@@ -201,6 +215,11 @@ def test_intersection_is_ancestry_not_an_applied_feature_seed():
     assert resolve_applied(moved, tool) is cut
     assert history_offset(moved, cut) == 2
     assert at_history_offset(moved, 2) is cut
+    (matched_intersection,) = operation_matches(moved, mask)
+    assert matched_intersection is intersect
+    (matched_move,) = operation_matches(moved, moved)
+    assert matched_move is moved
+    assert operation_matches(moved, base) == ()
     for selected in (mask, intersect, moved, base):
         with pytest.raises(ForgeError):
             resolve_applied(moved, selected)
@@ -269,3 +288,78 @@ def test_named_operation_policy_does_not_expand_with_generic_selection():
     assert local_features((copy,))[0] is cut
     with pytest.raises(ForgeError):
         resolve_applied(copy, cut)
+
+
+@pytest.mark.parametrize("kind", ["fillet", "chamfer"])
+def test_operation_identity_is_independent_of_feature_eligibility(kind):
+    """Given: A modifier followed by a cut and a receiver move.
+    When: Match the exact earlier modifier independently of its use.
+    Then: Identify the modifier but retain existing feature restrictions.
+    """
+    base = ShapeIR(BoxIR(20, 20, 6))
+    modifier = ShapeIR(EdgeModifierIR(base, 1, Edges.VERTICAL, kind=kind))
+    equal = ShapeIR(EdgeModifierIR(base, 1, Edges.VERTICAL, kind=kind))
+    tool = ShapeIR(BoxIR(2, 2, 8))
+    cut = ShapeIR(BooleanIR(modifier, tool, "cut"))
+    moved = ShapeIR(BodyMoveIR(cut, (1, 0, 0)))
+
+    (matched,) = operation_matches(moved, modifier)
+    assert matched is modifier
+    assert equal == modifier and equal is not modifier
+    assert operation_matches(moved, equal) == ()
+    assert not can_suppress(modifier)
+    with pytest.raises(ForgeError, match="exactly one applied cut"):
+        resolve_applied(moved, modifier)
+    with pytest.raises(ForgeError):
+        history_offset(moved, modifier)
+    with pytest.raises(ForgeError):
+        at_history_offset(moved, 2)
+    assert history_offset(moved, cut) == 1
+    assert at_history_offset(moved, 1) is cut
+    assert operation_matches(ShapeIR(BodyCopyIR(moved)), modifier) == ()
+
+
+def test_operation_matches_expose_ambiguous_operand_without_guessing():
+    """Given: The same operand applied twice and an equal unrelated operand.
+    When: Match operands and exact result snapshots.
+    Then: Report both applications in history order, without equality fallback.
+    """
+    base = ShapeIR(BoxIR(20, 20, 6))
+    tool = ShapeIR(BoxIR(2, 2, 8))
+    equal = ShapeIR(BoxIR(2, 2, 8))
+    first = ShapeIR(BooleanIR(base, tool, "cut"))
+    second = ShapeIR(BooleanIR(first, tool, "cut"))
+
+    latest, earliest = operation_matches(second, tool)
+    assert latest is second
+    assert earliest is first
+    (matched,) = operation_matches(second, first)
+    assert matched is first
+    assert operation_matches(second, equal) == ()
+    with pytest.raises(ForgeError, match="exactly one applied cut"):
+        resolve_applied(second, tool)
+    assert resolve_applied(second, first) is first
+
+
+def test_legacy_policy_filters_matches_before_rejecting_ambiguity():
+    """Given: The same operand used for a cut and then an intersection.
+    When: Match its identity and apply the existing cut/join policy.
+    Then: Retain both identity matches but resolve only the eligible cut.
+    """
+    base = ShapeIR(BoxIR(20, 20, 6))
+    tool = ShapeIR(BoxIR(2, 2, 8))
+    cut = ShapeIR(BooleanIR(base, tool, "cut"), feature_name="Bore")
+    intersect = ShapeIR(BooleanIR(cut, tool, "intersect"))
+
+    latest, earliest = operation_matches(intersect, tool)
+    assert latest is intersect
+    assert earliest is cut
+    assert resolve_applied(intersect, tool) is cut
+    assert can_suppress(cut)
+    assert not can_suppress(intersect)
+    pattern = BodyPatternIR(intersect, "linear", (2,), (5,), (1, 0, 0), operation_ref=1)
+    assert pattern.feature_source() is cut
+    serialized = pattern.to_dict()
+    assert serialized["operation_ref"] == 1
+    assert serialized["feature"] is None
+    assert "source_step" not in serialized
