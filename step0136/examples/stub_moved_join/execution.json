@@ -1,0 +1,270 @@
+{
+  "execution_id": "bf7a4ed8-827f-4ab2-9253-12e37d063151",
+  "backend": "solidcraft",
+  "created_bodies": [
+    "FixtureBody"
+  ],
+  "simulated": true,
+  "created_sketches": [],
+  "created_features": [],
+  "created_components": [],
+  "created_occurrences": [],
+  "placements": [],
+  "status": "passed",
+  "connector": "stub",
+  "fixture": "examples/moved_join/connector-fixture.json",
+  "trace": [
+    {
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "initialize",
+        "params": {
+          "protocolVersion": "2025-06-18",
+          "capabilities": {},
+          "clientInfo": {
+            "name": "forge-dev",
+            "version": "0.1.0"
+          }
+        }
+      }
+    },
+    {
+      "response": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "result": {
+          "protocolVersion": "2025-06-18"
+        }
+      }
+    },
+    {
+      "request": {
+        "jsonrpc": "2.0",
+        "method": "notifications/initialized"
+      }
+    },
+    {
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 2,
+        "method": "tools/call",
+        "params": {
+          "name": "execute",
+          "arguments": {
+            "command": "solid.box",
+            "params": {
+              "length": 20.0,
+              "width": 20.0,
+              "height": 8.0,
+              "operation": "new",
+              "corner": [
+                -10.0,
+                -10.0,
+                2.5
+              ],
+              "body_name": "Box"
+            }
+          }
+        }
+      }
+    },
+    {
+      "response": {
+        "jsonrpc": "2.0",
+        "id": 2,
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"created_bodies\":[\"FixtureBody\"],\"changed_bodies\":[],\"removed_bodies\":[],\"bodies\":[\"FixtureBody\"]}"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 3,
+        "method": "tools/call",
+        "params": {
+          "name": "execute",
+          "arguments": {
+            "command": "solid.box",
+            "params": {
+              "length": 10.0,
+              "width": 10.0,
+              "height": 5.0,
+              "operation": "join",
+              "corner": [
+                -5.0,
+                -5.0,
+                10.5
+              ],
+              "targets": [
+                "FixtureBody"
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "response": {
+        "jsonrpc": "2.0",
+        "id": 3,
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"created_bodies\":[],\"changed_bodies\":[\"FixtureBody\"],\"removed_bodies\":[],\"bodies\":[\"FixtureBody\"]}"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 4,
+        "method": "tools/call",
+        "params": {
+          "name": "execute",
+          "arguments": {
+            "command": "solid.box",
+            "params": {
+              "length": 30.0,
+              "width": 30.0,
+              "height": 5.0,
+              "operation": "join",
+              "corner": [
+                -15.0,
+                -15.0,
+                -2.5
+              ],
+              "targets": [
+                "FixtureBody"
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "response": {
+        "jsonrpc": "2.0",
+        "id": 4,
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"created_bodies\":[],\"changed_bodies\":[\"FixtureBody\"],\"removed_bodies\":[],\"bodies\":[\"FixtureBody\"]}"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 5,
+        "method": "tools/call",
+        "params": {
+          "name": "execute",
+          "arguments": {
+            "command": "solid.move",
+            "params": {
+              "bodies": [
+                "FixtureBody"
+              ],
+              "translate": [
+                2.0,
+                0.0,
+                0.0
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "response": {
+        "jsonrpc": "2.0",
+        "id": 5,
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"created_bodies\":[],\"changed_bodies\":[\"FixtureBody\"],\"removed_bodies\":[],\"bodies\":[\"FixtureBody\"]}"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "translated_commands": [
+    {
+      "command": "solid.box",
+      "params": {
+        "length": 20.0,
+        "width": 20.0,
+        "height": 8.0,
+        "operation": "new",
+        "corner": [
+          -10.0,
+          -10.0,
+          2.5
+        ],
+        "body_name": "Box"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "length": 10.0,
+        "width": 10.0,
+        "height": 5.0,
+        "operation": "join",
+        "corner": [
+          -5.0,
+          -5.0,
+          10.5
+        ],
+        "targets": [
+          "FixtureBody"
+        ]
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "length": 30.0,
+        "width": 30.0,
+        "height": 5.0,
+        "operation": "join",
+        "corner": [
+          -15.0,
+          -15.0,
+          -2.5
+        ],
+        "targets": [
+          "FixtureBody"
+        ]
+      }
+    },
+    {
+      "command": "solid.move",
+      "params": {
+        "bodies": [
+          "FixtureBody"
+        ],
+        "translate": [
+          2.0,
+          0.0,
+          0.0
+        ]
+      }
+    }
+  ]
+}
