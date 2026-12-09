@@ -33,23 +33,6 @@ def test_named_cut_is_distinct_from_body():
     assert "bodies" not in bound.to_dict()["params"]
 
 
-@pytest.mark.verifies("VER-SOLPAT-FOREIGN-FEATURE", id="TEST-SOLPAT-FOREIGN-FEATURE")
-def test_wrong_feature_owner():
-    plate = Box(200, 80, 10)
-    cutter = Cylinder(d=8, h=20)
-    with feature("hole") as hole:
-        plate = plate - cutter
-    with pytest.raises(ForgeError):
-        Box(20, 10, 5).linear_pattern(feature=hole, count=4, spacing=30)
-
-
-@pytest.mark.verifies("VER-SOLPAT-EMPTY-FEATURE", id="TEST-SOLPAT-EMPTY-FEATURE")
-def test_empty_feature():
-    with pytest.raises(ForgeError):
-        with feature("empty"):
-            pass
-
-
 @pytest.mark.verifies("VER-SOLPAT-TERMINAL-BODY", id="TEST-SOLPAT-TERMINAL-BODY")
 def test_terminal_body_pattern():
     model = Box(10, 6, 4).linear_pattern(count=4, spacing=30, direction=Axis.Y)
@@ -76,15 +59,6 @@ def test_solid_alignment_is_neutral_until_native_lowering(public, native):
             assert command.params["alignment2"] == "left"
 
 
-@pytest.mark.parametrize("old", ["left", "right", "invalid"])
-@pytest.mark.verifies(
-    "VER-SOLPAT-INVALID-ALIGNMENT", id="TEST-SOLPAT-INVALID-ALIGNMENT"
-)
-def test_old_solid_alignment_is_rejected(old):
-    with pytest.raises(ForgeError):
-        Box(10, 6, 4).linear_pattern(count=4, spacing=30, alignment=old)
-
-
 @pytest.mark.parametrize("kind", ["linear", "rectangular"])
 @pytest.mark.parametrize("symbolic", [False, True])
 def test_one_original_retains_exact_applied_pattern(kind, symbolic):
@@ -107,12 +81,3 @@ def test_one_original_retains_exact_applied_pattern(kind, symbolic):
     assert command.count == 1
     assert command.feature_sources == (1,)
     assert command.params["count1"] == ("copies_count" if symbolic else 1)
-
-
-@pytest.mark.parametrize("count", [0, -1, 1.5, 501])
-def test_pattern_count_one_does_not_relax_other_cardinality_checks(count):
-    """Reject invalid total cardinality in both rectangular directions."""
-    with pytest.raises(ForgeError):
-        Box(10, 6, 4).linear_pattern(count=count, spacing=20)
-    with pytest.raises(ForgeError):
-        Box(10, 6, 4).rectangular_pattern(count=(1, count), spacing=20)

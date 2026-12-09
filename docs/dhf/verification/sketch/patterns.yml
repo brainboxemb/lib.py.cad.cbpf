@@ -13,25 +13,25 @@ verifications:
       - "The second operation refers to the first pattern, angle has degree units and the command binds the three supplied curve names."
   - id: VER-SKPAT-INVALID-COUNT
     verifies: [SPEC-SKPAT-COUNTS]
-    owner: unit.legacy
+    owner: unit.frontend
     method: "Author five invalid literal linear counts."
     criteria:
       - "Each invalid count raises ForgeError."
   - id: VER-SKPAT-INVALID-OWNER
     verifies: [SPEC-SKPAT-SOURCE]
-    owner: unit.legacy
+    owner: unit.frontend
     method: "Use a foreign seed and a closed sketch."
     criteria:
       - "Both operations raise ForgeError."
   - id: VER-SKPAT-INVALID-COUNT-UNIT
     verifies: [SPEC-SKPAT-COUNTS]
-    owner: unit.legacy
+    owner: unit.frontend
     method: "Use a length parameter as the pattern count."
     criteria:
       - "ModelIR rejects the dimensional mismatch."
   - id: VER-SKPAT-INVALID-COUNT-RATIO
     verifies: [SPEC-SKPAT-COUNTS]
-    owner: unit.legacy
+    owner: unit.frontend
     method: "Use an incompatible length to angle ratio as count."
     criteria:
       - "ModelIR raises ForgeError."
@@ -43,7 +43,7 @@ verifications:
       - "The two corner indices and the center resolve to the independently expected curve IDs."
   - id: VER-SKPAT-INVALID-SUPPRESSION
     verifies: [SPEC-SKPAT-SUPPRESSION]
-    owner: unit.legacy
+    owner: unit.frontend
     method: "Request seed, duplicate or out of range suppression positions."
     criteria:
       - "All four requests raise ForgeError."
@@ -61,13 +61,13 @@ verifications:
       - "Four copies, normalized diagonal direction and one second-axis count match expected values."
   - id: VER-SKPAT-INVALID-DIRECTION
     verifies: [SPEC-SKPAT-ALIGNMENT]
-    owner: unit.legacy
+    owner: unit.frontend
     method: "Construct rows with out of plane or zero directions."
     criteria:
       - "All three invalid directions raise ForgeError."
   - id: VER-SKPAT-GRID-COUNT-PAIR
     verifies: [SPEC-SKPAT-COUNTS]
-    owner: unit.legacy
+    owner: unit.frontend
     method: "Provide one scalar rectangular count."
     criteria:
       - "ForgeError names the count requirement."
@@ -79,7 +79,7 @@ verifications:
       - "Both linear and circular patterns preserve the neutral value and lower to the independently expected native value."
   - id: VER-SKPAT-INVALID-ALIGNMENT
     verifies: [SPEC-SKPAT-ALIGNMENT]
-    owner: unit.legacy
+    owner: unit.frontend
     method: "Use two obsolete and one invalid alignment value."
     criteria:
       - "Each raises ForgeError."
@@ -135,7 +135,7 @@ verifications:
       - "The cut, original expression and editable declaration retain identity; the only declared input is the authored driver; native count uses zero-only conditional."
   - id: VER-SKPAT-AUTO-INVALID
     verifies: [SPEC-SKPAT-AUTO-SUPPRESSION]
-    owner: unit.legacy
+    owner: unit.frontend
     method: "Author invalid initial counts and unsupported opted-in contexts."
     criteria:
       - "Each invalid count, mixed sketch, selected profile, unattached extrusion or non-cut use raises ForgeError before native execution."
