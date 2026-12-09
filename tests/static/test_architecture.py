@@ -6,9 +6,9 @@ SOURCE = Path(__file__).resolve().parents[2] / "src/cbpf"
 
 def test_layer_dependencies() -> None:
     allowed = {
-        "frontend/parameter_edits.py": {
+        "frontend/parameters/edits.py": {
             "cbpf.frontend.authoring",
-            "cbpf.frontend.parameters",
+            "cbpf.frontend.parameters.expressions",
             "cbpf.ir.parameter_edits",
             "cbpf.ir.scalar",
         },
@@ -435,7 +435,8 @@ def test_layer_dependencies() -> None:
             "cbpf.shared.diagnostics",
         },
         "model_preprocessor.py": {"ast", "cbpf.model_parser"},
-        "frontend/parameters.py": {
+        "frontend/parameters/__init__.py": {"cbpf.frontend.parameters.expressions"},
+        "frontend/parameters/expressions.py": {
             "enum",
             "__future__",
             "collections.abc",
@@ -490,26 +491,26 @@ def test_layer_dependencies() -> None:
             "cbpf.ir.scalar",
             "cbpf.shared.diagnostics",
         },
-        "cadmath.py": {
+        "frontend/parameters/cadmath.py": {
             "typing",
-            "cbpf.frontend.parameters",
+            "cbpf.frontend.parameters.expressions",
             "cbpf.ir.scalar",
         },
-        "frontend/compensation.py": {
+        "frontend/parameters/compensation.py": {
             "math",
             "dataclasses",
-            "cbpf.frontend.parameters",
+            "cbpf.frontend.parameters.expressions",
             "cbpf.shared.diagnostics",
         },
         "frontend/components/properties.py": {
             "dataclasses",
-            "cbpf.frontend.compensation",
+            "cbpf.frontend.parameters.compensation",
             "cbpf.ir.presentation",
             "cbpf.shared.diagnostics",
         },
         "__init__.py": {
             "cbpf.shared.geometry.plane",
-            "cbpf.frontend.compensation",
+            "cbpf.frontend.parameters.compensation",
             "cbpf.frontend.components.properties",
             "cbpf.shared.geometry.anchor_frame",
             "cbpf.ir.drawing",
@@ -520,7 +521,6 @@ def test_layer_dependencies() -> None:
             "cbpf.frontend.axis_line",
             "cbpf.frontend.primitives3d",
             "cbpf.frontend.features.feature",
-            "cbpf",
             "cbpf.frontend",
             "cbpf.frontend.components.component",
             "cbpf.frontend.parameters",
@@ -631,11 +631,11 @@ def test_layer_dependencies() -> None:
         "frontend/features/__init__.py": set(),
         "frontend/transformations/__init__.py": set(),
         "frontend/components/component.py": {
-            "cbpf.frontend.compensation",
+            "cbpf.frontend.parameters.compensation",
             "cbpf.frontend.components.properties",
             "cbpf.ir.exploded_view",
             "cbpf.shared.geometry.anchor_frame",
-            "cbpf.frontend.parameter_edits",
+            "cbpf.frontend.parameters.edits",
             "cbpf.ir.parameter_edits",
             "cbpf.ir.drawing",
             "cbpf.ir.assembly_placement",
@@ -928,7 +928,7 @@ def test_layer_dependencies() -> None:
         "frontend/primitives3d/shape.py": {
             "cbpf.frontend.construction_plane",
             "cbpf.shared.geometry.plane",
-            "cbpf.frontend.parameter_edits",
+            "cbpf.frontend.parameters.edits",
             "cbpf.ir.parameter_edits",
             "cbpf.ir.sheet_metal",
             "cbpf.shared.geometry.frame",
@@ -962,7 +962,7 @@ def test_layer_dependencies() -> None:
             "cbpf.shared.geometry",
         },
         "frontend/primitives3d/tapered_box.py": {
-            "cbpf.cadmath",
+            "cbpf.frontend.parameters.cadmath",
             "cbpf.frontend.parameters",
             "cbpf.frontend.primitives2d.rectangle",
             "cbpf.frontend.primitives3d.shape",
@@ -2132,6 +2132,7 @@ def test_boundary_policy_examples() -> None:
     assert not _allowed_boundary("cbpf.ir.shape", "cbpf.backend")
     assert not _allowed_boundary("cbpf.shared.geometry", "cbpf.ir.shape")
     assert not _allowed_boundary("cbpf.frontend.body.shape", "cbpf.backend")
+    assert not _allowed_boundary("cbpf.frontend.parameters.cadmath", "cbpf")
 
 
 def _allowed_boundary(module: str, imported: str) -> bool:
@@ -2173,7 +2174,9 @@ def _allowed_boundary(module: str, imported: str) -> bool:
     if belongs(module, "cbpf.ir"):
         return imported != "cbpf" and not imports_any("cbpf.frontend", "cbpf.backend")
     if belongs(module, "cbpf.frontend"):
-        return not imports_any("cbpf.backend", "cbpf.forge", "cbpf.model_compiler")
+        return imported != "cbpf" and not imports_any(
+            "cbpf.backend", "cbpf.forge", "cbpf.model_compiler"
+        )
     if belongs(module, "cbpf.shared"):
         return imported != "cbpf" and not imports_any(
             "cbpf.ir",
