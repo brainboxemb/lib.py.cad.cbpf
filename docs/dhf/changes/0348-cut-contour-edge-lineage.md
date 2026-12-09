@@ -337,3 +337,29 @@ constructions. Recompute groups after each mutation rather than
 assuming initial edge names/indices remain stable. This is feasibility
 evidence, not a new selector or a claim that arbitrary cut lineage
 has been solved.
+
+### Existing split lineage reuse
+
+Further source audit identifies an already-supported backend rule:
+`faces._same_lineage` recognizes an exact source face or its native
+split discriminator, used by shell descendant resolution. Do not
+invent another parser. Offline replay of the retained 3D trace shows
+that every one of the initial 35 post-cut faces matches exactly one
+of the pre-cut operand faces by that existing rule. Excluding the
+one original BOTTOM face and using existing select_provenance_edges
+recovers all 29 intended edges. Across the four prior mouth
+mutations, the remaining sets contain 29, 22, 15, and 8 edges and
+include every originally selected group. Edge names alone are not
+stable identifiers for a stored list across mutations (two names
+were reused by different selected edges during the four operations).
+
+Update the probe to use the existing split-lineage rule and
+select_provenance_edges; retain the cylindrical/conical receiver
+classifier solely as an independent test oracle. Assert the full
+41-edge boundary and its 12 excluded bottom edges before blending.
+Reject ambiguous origins. This establishes whether reuse suffices
+for this restricted immediate cut, not arbitrary history.
+
+Run 48307768773 stopped before CAD on formatting (1.9 s runner);
+apply the exact formatter output while incorporating the lineage
+audit into the next probe.
