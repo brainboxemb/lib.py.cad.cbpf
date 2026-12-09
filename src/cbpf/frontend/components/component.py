@@ -325,7 +325,7 @@ class Component:
         return self
 
     def feature(self, name: str) -> Feature:
-        """Resolve one exact local named cut in this component definition."""
+        """Resolve one exact local named feature in this component definition."""
         return feature_reference(self.to_ir().objects, name)
 
     def copy(self, *, name: str | None = None) -> Occurrence:
@@ -505,7 +505,7 @@ class Occurrence:
         return _copy_occurrence(self, self._intent, name)
 
     def feature(self, name: str) -> Feature:
-        """Resolve a named cut in the shared component definition."""
+        """Resolve a named feature in the shared component definition."""
         return feature_reference(definition_of(self._intent).objects, name)
 
     def child(self, name: str) -> ChildReference:
@@ -755,7 +755,7 @@ class ChildReference:
         return label_of(self.path[-1]) or definition_of(self.path[-1]).name
 
     def feature(self, name: str) -> Feature:
-        """Resolve one named cut in this child's shared definition."""
+        """Resolve one named feature in this child's shared definition."""
         return feature_reference(definition_of(self.path[-1]).objects, name)
 
     def datum(self, anchor: Anchor, *, body: str | None = None) -> OccurrenceDatum:

@@ -1,14 +1,16 @@
 id: features.feature
 name: feature
 form: function
-summary: Explicitly name one authored cut in the body history.
+summary: Explicitly name one supported authored history operation.
 description: |
   A Feature is an optional semantic history label, not a body or a requirement for patterns.
   Prefer direct applied Hole/cutter references for patterns. This context retains
   explicit naming for configuration columns. A cut may start suppressed via
   suppressed=True; native history remains available to restore it. Completed
-  component definitions expose exact named cuts with feature(name). Exactly
-  one cut is permitted.
+  component definitions expose exact named features with feature(name). A named
+  Box can be an explicit configuration column when it is the sole direct body
+  of a component. Initial suppression remains cut-only. Exactly one supported
+  operation is permitted.
 usage:
   - description: Give one applied cut a stable authored history label.
     code: |

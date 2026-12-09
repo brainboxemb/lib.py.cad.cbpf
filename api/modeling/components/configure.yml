@@ -4,7 +4,7 @@
   "form": "method",
   "receiver": "component",
   "summary": "Attach native configurations to the completed final component.",
-  "description": "Configure editable parameters and named history features on a completed final component. Parameter columns can change occurrence positions. Linked occurrences share definition history; independent occurrence suppression is not supported.",
+  "description": "Configure editable parameters and named history features on a completed final component. Parameter columns can change occurrence positions. Linked occurrences share definition history; independent occurrence suppression is not supported. An independent single-Box component may be switched off and on through its named creation feature. This changes its physical geometry, not the occurrence record.",
   "usage": [
     {
       "description": "Configure a reusable child feature from the final component.",
@@ -50,6 +50,11 @@
       "name": "Display plate positions",
       "file": "examples/configuration_position/model.py",
       "expected_file": "examples/configuration_position/expected-ir.yml"
+    },
+    {
+      "name": "Optional front and rear display plates",
+      "file": "examples/configuration_optional_components/model.py",
+      "expected_file": "examples/configuration_optional_components/expected-ir.yml"
     }
   ]
 }
