@@ -97,7 +97,7 @@ Complete payloads: session.json.
   "result": {
     "content": [
       {
-        "text": "{\n  \"bodies\": [\n    \"Box\"\n  ],\n  \"changed_bodies\": [],\n  \"created_bodies\": [\n    \"Box\"\n  ],\n  \"feature\": 1,\n  \"ms\": 3.723961,\n  \"name\": \"Box1\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
+        "text": "{\n  \"bodies\": [\n    \"Box\"\n  ],\n  \"changed_bodies\": [],\n  \"created_bodies\": [\n    \"Box\"\n  ],\n  \"feature\": 1,\n  \"ms\": 7.188433,\n  \"name\": \"Box1\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
         "type": "text"
       }
     ]
@@ -157,7 +157,7 @@ Complete payloads: session.json.
   "result": {
     "content": [
       {
-        "text": "{\n  \"bodies\": [\n    \"Box\"\n  ],\n  \"changed_bodies\": [\n    \"Box\"\n  ],\n  \"created_bodies\": [],\n  \"feature\": 2,\n  \"ms\": 13.173608,\n  \"name\": \"Cylinder1\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
+        "text": "{\n  \"bodies\": [\n    \"Box\"\n  ],\n  \"changed_bodies\": [\n    \"Box\"\n  ],\n  \"created_bodies\": [],\n  \"feature\": 2,\n  \"ms\": 17.029569000000002,\n  \"name\": \"Cylinder1\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
         "type": "text"
       }
     ]
