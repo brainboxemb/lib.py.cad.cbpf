@@ -25,3 +25,18 @@ jobs:
       development_branches: '["dev"]'
       permanent_branches: '["archive/steps","build/dev","build/main","build/test","doc/dev","doc/main","doc/test","gh-pages"]'
       temporary_branch_prefixes: '["issue/","fix/","feature/","accept/","promote/","docs/","chore/","prepare/","probe/","review/","refactor/","design/","audit/","archive/recovery-"]'
+  retire:
+    if: >-
+      startsWith(github.event.comment.body, '/retire-branches') &&
+      github.actor == github.repository_owner
+    permissions:
+      contents: write
+      pull-requests: read
+      issues: write
+    uses: brainboxemb/tool.cad.ci/.github/workflows/reusable-branch-retirement.yml@8a9acb8ea69581728a3850c658b4c1ae2db6ff5a
+    with:
+      command: ${{ github.event.comment.body }}
+      issue_number: ${{ github.event.issue.number }}
+      stable_branch: main
+      development_branches: '["dev"]'
+      permanent_branches: '["archive/steps","build/dev","build/main","build/test","doc/dev","doc/main","doc/test","gh-pages"]'
