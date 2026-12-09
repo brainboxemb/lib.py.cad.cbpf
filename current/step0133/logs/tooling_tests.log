@@ -4,12 +4,12 @@ platform linux -- Python 3.12.16, pytest-8.3.5, pluggy-1.7.0
 rootdir: /home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf
 configfile: pyproject.toml
 plugins: cov-6.1.1
-collected 513 items
+collected 514 items
 
 modules/common/tests/test_common_layout.py .....                         [  0%]
-modules/common/tests/test_source_setup.py ....                           [  1%]
+modules/common/tests/test_source_setup.py .....                          [  1%]
 modules/verification/tests/test_agent_bundle.py ....                     [  2%]
-modules/verification/tests/test_developer_context.py Context pilot primitives3d.box: (4, 2, 6, 6), context projection 0.019s, MD=9850 JSON=11104 compact JSON=8929 YAML=8912 bytes; grouped MD=9223; index MD=5604 index grouped MD=4881 index compact JSON=4902 bytes
+modules/verification/tests/test_developer_context.py Context pilot primitives3d.box: (4, 2, 6, 6), context projection 0.020s, MD=9850 JSON=11104 compact JSON=8929 YAML=8912 bytes; grouped MD=9223; index MD=5604 index grouped MD=4881 index compact JSON=4902 bytes
 Example grouped index for review:
 # Developer context
 
@@ -18,7 +18,7 @@ Query: `primitives3d.box`
 ## Revision
 
 - **step:** step0133
-- **source sha:** 949f496372852c240c823f211026bfdece9e3cb2
+- **source sha:** 4e0c50f547170d7e88717e1c4ac705b79545a732
 - **dirty:** False
 - **repository url:** https://github.com/brainboxemb/lib.py.cad.cbpf
 
@@ -164,17 +164,17 @@ family
 - **state:** unavailable
 - **reason:** Source-only query; no observed results
 
-.Context pilot features.shell: (6, 3, 13, 13), context projection 0.031s, MD=14556 JSON=16842 compact JSON=13049 YAML=12974 bytes; grouped MD=12751; index MD=10375 index grouped MD=8462 index compact JSON=9118 bytes
-.Context pilot components.at-occurrence: (5, 5, 15, 18), context projection 0.058s, MD=23209 JSON=26212 compact JSON=21230 YAML=21321 bytes; grouped MD=20752; index MD=15051 index grouped MD=12464 index compact JSON=13373 bytes
+.Context pilot features.shell: (6, 3, 13, 13), context projection 0.033s, MD=14556 JSON=16842 compact JSON=13049 YAML=12974 bytes; grouped MD=12751; index MD=10375 index grouped MD=8462 index compact JSON=9118 bytes
+.Context pilot components.at-occurrence: (5, 5, 15, 18), context projection 0.059s, MD=23209 JSON=26212 compact JSON=21230 YAML=21321 bytes; grouped MD=20752; index MD=15051 index grouped MD=12464 index compact JSON=13373 bytes
 ...Direct scope SPEC-BOX-DIMENSIONS: family=9229, direct=3622 bytes
 ......         [  4%]
 modules/verification/tests/test_junit_outcomes.py .........              [  6%]
 modules/verification/tests/test_publish_agent.py .....                   [  7%]
-modules/verification/tests/test_published_evidence.py .................. [ 10%]
+modules/verification/tests/test_published_evidence.py .................. [ 11%]
 ....                                                                     [ 11%]
 modules/verification/tests/test_test_catalog.py ..                       [ 12%]
 modules/verification/tests/test_test_collection.py ......                [ 13%]
-modules/verification/tests/test_verification_artifacts.py ...            [ 13%]
+modules/verification/tests/test_verification_artifacts.py ...            [ 14%]
 modules/verification/tests/test_verification_delta.py .................. [ 17%]
 ..                                                                       [ 17%]
 modules/verification/tests/test_verification_impact.py ..........        [ 19%]
@@ -207,4 +207,4 @@ modules/build/tests/test_test_layout.py ..........................       [ 96%]
 modules/build/tests/test_workflow.py .................                   [100%]
 
 - generated xml file: /home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0133/tests/tooling.xml -
-======================= 511 passed, 2 skipped in 36.07s ========================
+======================= 512 passed, 2 skipped in 34.33s ========================
