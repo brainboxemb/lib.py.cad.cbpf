@@ -57,6 +57,12 @@ def test_archive_module_index_exact_source_and_evidence(
     )
 
 
+def test_current_accepted_step_order() -> None:
+    assert archive._next_accepted_step("step0132") == "step0133"
+    assert archive._next_accepted_step("step0133") == "step0136"
+    assert archive._next_accepted_step("step0136") == "step0137"
+
+
 def test_archive_index_rejects_missing_or_multiple_paths(tmp_path: Path) -> None:
     with pytest.raises(ValueError, match="exactly one legacy snapshot index"):
         verify_legacy(tmp_path)

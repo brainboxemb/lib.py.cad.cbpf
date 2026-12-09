@@ -15,8 +15,8 @@ INDEX = "modules/archive/data/legacy-snapshots.json"
 LEGACY_INDICES = ("docs/history/snapshots.json", "docs/dhf/history/snapshots.json")
 STEP = re.compile(r"step[0-9]{4}")
 SHA = re.compile(r"[0-9a-f]{40}")
-# Maintainer-approved non-accepted milestone: #403 / Change 0141.
-PARKED_STEPS = frozenset({"step0091"})
+# Non-accepted milestones: #403 / Change 0141; #752 / #781; #784 / #786.
+PARKED_STEPS = frozenset({"step0091", "step0134", "step0135"})
 
 
 def verify_legacy(repo: Path) -> dict[str, dict[str, str]]:
