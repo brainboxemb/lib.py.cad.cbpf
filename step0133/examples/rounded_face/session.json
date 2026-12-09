@@ -1,0 +1,537 @@
+[
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "method": "initialize",
+      "params": {
+        "protocolVersion": "2025-06-18",
+        "capabilities": {},
+        "clientInfo": {
+          "name": "forge-dev",
+          "version": "0.1.0"
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 1,
+      "jsonrpc": "2.0",
+      "result": {
+        "capabilities": {
+          "completions": {},
+          "prompts": {
+            "listChanged": false
+          },
+          "resources": {
+            "listChanged": true,
+            "subscribe": true
+          },
+          "tools": {
+            "listChanged": false
+          }
+        },
+        "instructions": "SolidCraft is an independent parametric 3D CAD app, and these tools drive it: when its window is open the user watches the model appear, otherwise a headless session builds it. When asked to design or build a part, do it with these tools straight away. Units are millimetres and degrees in expressions, Z is up.\n\nStart: for anything beyond one primitive, call `skill_reference {\"skill\":\"solidcraft-modeling\"}` first (command shapes, ids, plane axes, worked examples and the known traps of this version; `file: \"SKILL.md\"` has the workflow). Then `inspect_design {\"measure\":false,\"sketches\":false}` to see what is already there.\n\nPlan: work the numbers out first (the parameters, the expected volume and bounding box after each stage, the world point you will use for each edge or face pick). Then build in a few `batch` calls (all-or-nothing; the reply names the failing step; `save`, `measure` and `set_parameter` can be steps). Use `verbose: false`. Name every feature. `find_commands {\"query\": words}` gives the matching command ids with their parameters; `call_command {\"id\", \"params\"}` runs one, checked against its schema first.\n\nRoutes: a plate, block, boss, standoff or hole is cheapest as a primitive with expression fields (`solid.box`, `solid.cylinder`, `solid.hole`, `solid.fillet`, `solid.shell`, patterns and mirror), no sketch. Sketch when the profile is not a box or a circle. Fillet outside edges before shelling, build inside features after the shell, then the holes and cuts through walls. Give a blind hole or a hole through one wall of a hollow part its depth.\n\nParametric: a size or position that must follow a parameter is an expression in a feature field (`\"L/2 - 10\"`), a sketch dimension to `\"origin\"` or an edge, or a pattern spacing; a plain number never follows a parameter. Every sketch must end at dof 0 (`sketch.solve` reports it). A pick (`edges: [[x,y,z]]`, `faces: [[x,y,z]]`) is a number that snaps to the nearest edge or face and follows it when parameters change.\n\nVerify: `measure {}` after each stage and compare volume and bbox with your numbers; `ok: true` alone proves nothing: a cut that leaves the volume unchanged has missed, a join that adds a body did not touch. Positions of holes and bosses come from `body_topology` (cylinder origin, axis and radius), not from the volume or the centre of mass of a symmetric part. To check that the design follows its parameters, change them in one `batch` with `coalesce_parameters: true` (one rebuild), `measure`, then set them back the same way before saving.\n\nFix, don't rebuild: a wrong number in a feature is changed with `timeline.edit` or `parameters.change` on its input (`parameters.list {\"filter\":\"feature\"}` names them); `edit.checkpoint` and `edit.restore_checkpoint` go back exactly.\n\nThe user's current selection comes with every reply; when they say 'this', 'these' or 'the selected', use it.\n\nA call whose error starts `still running:` was not cancelled: don't send it again; `pending` waits for its result.\n\nThese are the core tools: every other SolidCraft action is a command, found with `find_commands` and run with `call_command` or as a `batch` step. Backend: headless in-process SolidCraft session.",
+        "protocolVersion": "2025-06-18",
+        "serverInfo": {
+          "name": "solidcraft",
+          "title": "SolidCraft",
+          "version": "0.57.0"
+        }
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "method": "notifications/initialized"
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 2,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "solid.box",
+          "params": {
+            "length": 160.0,
+            "width": 120.0,
+            "height": 10.0,
+            "operation": "new",
+            "corner": [
+              -80.0,
+              -60.0,
+              -5.0
+            ],
+            "body_name": "Box"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 2,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    \"Box\"\n  ],\n  \"changed_bodies\": [],\n  \"created_bodies\": [\n    \"Box\"\n  ],\n  \"feature\": 1,\n  \"ms\": 4.84955,\n  \"name\": \"Box1\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 3,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "model.faces",
+          "params": {
+            "body": "Box"
+          }
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 3,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"body\": \"Box\",\n  \"faces\": [\n    {\n      \"area\": 19199.999999999996,\n      \"centroid\": [\n        0.0,\n        0.0,\n        5.0\n      ],\n      \"exact\": true,\n      \"index\": 0,\n      \"name\": \"F1:+z\",\n      \"plane_normal\": [\n        0.0,\n        0.0,\n        1.0\n      ],\n      \"point\": [\n        -40.0,\n        -20.0,\n        5.0\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 1600.0,\n      \"centroid\": [\n        0.0,\n        60.0,\n        0.0\n      ],\n      \"exact\": true,\n      \"index\": 1,\n      \"name\": \"F1:+y\",\n      \"plane_normal\": [\n        0.0,\n        1.0,\n        0.0\n      ],\n      \"point\": [\n        75.15609770940699,\n        60.0,\n        -0.156097709406987\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 1200.0,\n      \"centroid\": [\n        -80.0,\n        0.0,\n        0.0\n      ],\n      \"exact\": true,\n      \"index\": 2,\n      \"name\": \"F1:-x\",\n      \"plane_normal\": [\n        -1.0,\n        0.0,\n        0.0\n      ],\n      \"point\": [\n        -80.0,\n        55.207972893961475,\n        -0.20797289396147714\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 1600.0,\n      \"centroid\": [\n        0.0,\n        -60.0,\n        0.0\n      ],\n      \"exact\": true,\n      \"index\": 3,\n      \"name\": \"F1:-y\",\n      \"plane_normal\": [\n        0.0,\n        -1.0,\n        0.0\n      ],\n      \"point\": [\n        -75.15609770940699,\n        -60.0,\n        -0.156097709406987\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 1200.0,\n      \"centroid\": [\n        80.0,\n        0.0,\n        0.0\n      ],\n      \"exact\": true,\n      \"index\": 4,\n      \"name\": \"F1:+x\",\n      \"plane_normal\": [\n        1.0,\n        0.0,\n        0.0\n      ],\n      \"point\": [\n        80.0,\n        -55.207972893961475,\n        -0.20797289396147714\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 19199.999999999996,\n      \"centroid\": [\n        0.0,\n        0.0,\n        -5.0\n      ],\n      \"exact\": true,\n      \"index\": 5,\n      \"name\": \"F1:-z\",\n      \"plane_normal\": [\n        0.0,\n        0.0,\n        -1.0\n      ],\n      \"point\": [\n        -40.0,\n        -20.0,\n        -5.0\n      ],\n      \"surface_type\": \"plane\"\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 4,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "sketch.create",
+          "params": {
+            "name": "Sketch",
+            "plane": {
+              "face": [
+                -40.0,
+                -20.0,
+                5.0
+              ],
+              "body": "Box",
+              "index": 0
+            },
+            "project_edges": false
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 4,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"attachment\": \"exact_face\",\n  \"created\": {\n    \"constraints\": [],\n    \"curves\": [],\n    \"dimensions\": [],\n    \"points\": []\n  },\n  \"name\": \"Sketch\",\n  \"projected\": null,\n  \"sketch\": 2,\n  \"sketching_view\": 1\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 5,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "sketch.line",
+          "params": {
+            "points": [
+              [
+                -30,
+                -20
+              ],
+              [
+                30,
+                -20
+              ],
+              [
+                30,
+                20
+              ],
+              [
+                -30,
+                20
+              ]
+            ],
+            "closed": true
+          }
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 5,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"constraints\": [],\n  \"created\": {\n    \"constraints\": [],\n    \"curves\": [\n      \"l1\",\n      \"l2\",\n      \"l3\",\n      \"l4\"\n    ],\n    \"dimensions\": [],\n    \"points\": [\n      \"l1.start\",\n      \"l1.end\",\n      \"l2.end\",\n      \"l3.end\"\n    ]\n  },\n  \"curves\": [\n    \"l1\",\n    \"l2\",\n    \"l3\",\n    \"l4\"\n  ],\n  \"sketch\": {\n    \"dof\": 8,\n    \"solved\": true\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 6,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "sketch.fillet",
+          "params": {
+            "a": "l4",
+            "b": "l1",
+            "radius": 3.0
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 6,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"constraints\": [\n    \"k1\",\n    \"k2\",\n    \"k3\"\n  ],\n  \"created\": {\n    \"constraints\": [\n      \"k1\",\n      \"k2\"\n    ],\n    \"curves\": [\n      \"a1\"\n    ],\n    \"dimensions\": [\n      \"k3\"\n    ],\n    \"points\": [\n      \"p1\",\n      \"p2\",\n      \"a1.center\"\n    ]\n  },\n  \"curves\": [\n    \"a1\"\n  ],\n  \"moved_to_virtual_corner\": [],\n  \"param\": \"d4\",\n  \"sketch\": {\n    \"dof\": 8,\n    \"solved\": true\n  },\n  \"virtual_corners\": []\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 7,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "sketch.fillet",
+          "params": {
+            "a": "l1",
+            "b": "l2",
+            "radius": 5.0
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 7,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"constraints\": [\n    \"k4\",\n    \"k5\",\n    \"k6\"\n  ],\n  \"created\": {\n    \"constraints\": [\n      \"k4\",\n      \"k5\"\n    ],\n    \"curves\": [\n      \"a2\"\n    ],\n    \"dimensions\": [\n      \"k6\"\n    ],\n    \"points\": [\n      \"p3\",\n      \"p4\",\n      \"a2.center\"\n    ]\n  },\n  \"curves\": [\n    \"a2\"\n  ],\n  \"moved_to_virtual_corner\": [],\n  \"param\": \"d5\",\n  \"sketch\": {\n    \"dof\": 8,\n    \"solved\": true\n  },\n  \"virtual_corners\": []\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 8,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "sketch.fillet",
+          "params": {
+            "a": "l3",
+            "b": "l4",
+            "radius": 5.0
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 8,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"constraints\": [\n    \"k7\",\n    \"k8\",\n    \"k9\"\n  ],\n  \"created\": {\n    \"constraints\": [\n      \"k7\",\n      \"k8\"\n    ],\n    \"curves\": [\n      \"a3\"\n    ],\n    \"dimensions\": [\n      \"k9\"\n    ],\n    \"points\": [\n      \"p5\",\n      \"p6\",\n      \"a3.center\"\n    ]\n  },\n  \"curves\": [\n    \"a3\"\n  ],\n  \"moved_to_virtual_corner\": [],\n  \"param\": \"d6\",\n  \"sketch\": {\n    \"dof\": 8,\n    \"solved\": true\n  },\n  \"virtual_corners\": []\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 9,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "sketch.finish",
+          "params": {}
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 9,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"profiles\": 1,\n  \"sketch\": 2\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 10,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "sketch.inspect",
+          "params": {
+            "sketch": 2
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 10,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"constraints\": [\n    {\n      \"a\": 3,\n      \"b\": 4,\n      \"id\": \"k1\",\n      \"name\": \"Tangent\",\n      \"type\": \"tangent\"\n    },\n    {\n      \"a\": 0,\n      \"b\": 4,\n      \"id\": \"k2\",\n      \"name\": \"Tangent\",\n      \"type\": \"tangent\"\n    },\n    {\n      \"c\": 4,\n      \"expression\": \"3\",\n      \"id\": \"k3\",\n      \"name\": \"RadialDimension\",\n      \"param\": \"d4\",\n      \"type\": \"radius\",\n      \"value\": 3.0\n    },\n    {\n      \"a\": 0,\n      \"b\": 5,\n      \"id\": \"k4\",\n      \"name\": \"Tangent\",\n      \"type\": \"tangent\"\n    },\n    {\n      \"a\": 1,\n      \"b\": 5,\n      \"id\": \"k5\",\n      \"name\": \"Tangent\",\n      \"type\": \"tangent\"\n    },\n    {\n      \"c\": 5,\n      \"expression\": \"5\",\n      \"id\": \"k6\",\n      \"name\": \"RadialDimension\",\n      \"param\": \"d5\",\n      \"type\": \"radius\",\n      \"value\": 5.0\n    },\n    {\n      \"a\": 2,\n      \"b\": 6,\n      \"id\": \"k7\",\n      \"name\": \"Tangent\",\n      \"type\": \"tangent\"\n    },\n    {\n      \"a\": 3,\n      \"b\": 6,\n      \"id\": \"k8\",\n      \"name\": \"Tangent\",\n      \"type\": \"tangent\"\n    },\n    {\n      \"c\": 6,\n      \"expression\": \"5\",\n      \"id\": \"k9\",\n      \"name\": \"RadialDimension\",\n      \"param\": \"d6\",\n      \"type\": \"radius\",\n      \"value\": 5.0\n    }\n  ],\n  \"curves\": [\n    {\n      \"construction\": false,\n      \"end\": \"p3\",\n      \"end_at\": [\n        25.0,\n        -20.0\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"l1\",\n      \"start\": \"p2\",\n      \"start_at\": [\n        -27.0,\n        -20.0\n      ],\n      \"type\": \"line\"\n    },\n    {\n      \"construction\": false,\n      \"end\": \"l2.end\",\n      \"end_at\": [\n        30.0,\n        20.0\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"l2\",\n      \"start\": \"p4\",\n      \"start_at\": [\n        30.0,\n        -15.0\n      ],\n      \"type\": \"line\"\n    },\n    {\n      \"construction\": false,\n      \"end\": \"p5\",\n      \"end_at\": [\n        -25.0,\n        20.0\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"l3\",\n      \"start\": \"l2.end\",\n      \"start_at\": [\n        30.0,\n        20.0\n      ],\n      \"type\": \"line\"\n    },\n    {\n      \"construction\": false,\n      \"end\": \"p1\",\n      \"end_at\": [\n        -30.0,\n        -17.0\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"l4\",\n      \"start\": \"p6\",\n      \"start_at\": [\n        -30.0,\n        15.0\n      ],\n      \"type\": \"line\"\n    },\n    {\n      \"center\": \"a1.center\",\n      \"center_at\": [\n        -27.0,\n        -17.0\n      ],\n      \"construction\": false,\n      \"end\": \"p2\",\n      \"end_at\": [\n        -27.0,\n        -20.0\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"a1\",\n      \"radius\": 3.0,\n      \"start\": \"p1\",\n      \"start_at\": [\n        -30.0,\n        -17.0\n      ],\n      \"type\": \"arc\"\n    },\n    {\n      \"center\": \"a2.center\",\n      \"center_at\": [\n        25.0,\n        -15.0\n      ],\n      \"construction\": false,\n      \"end\": \"p4\",\n      \"end_at\": [\n        30.0,\n        -15.0\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"a2\",\n      \"radius\": 5.0,\n      \"start\": \"p3\",\n      \"start_at\": [\n        25.0,\n        -20.0\n      ],\n      \"type\": \"arc\"\n    },\n    {\n      \"center\": \"a3.center\",\n      \"center_at\": [\n        -25.0,\n        15.0\n      ],\n      \"construction\": false,\n      \"end\": \"p6\",\n      \"end_at\": [\n        -30.0,\n        15.0\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"a3\",\n      \"radius\": 5.0,\n      \"start\": \"p5\",\n      \"start_at\": [\n        -25.0,\n        20.0\n      ],\n      \"type\": \"arc\"\n    }\n  ],\n  \"dof\": 8,\n  \"failing\": [],\n  \"fully_constrained\": false,\n  \"id\": 2,\n  \"links\": [],\n  \"name\": \"Sketch\",\n  \"planar_dof\": 8,\n  \"plane\": {\n    \"origin\": [\n      0.0,\n      0.0,\n      5.0\n    ],\n    \"x_dir\": [\n      1.0,\n      0.0,\n      0.0\n    ],\n    \"y_dir\": [\n      0.0,\n      1.0,\n      0.0\n    ]\n  },\n  \"points\": [\n    {\n      \"at\": [\n        0.0,\n        0.0\n      ],\n      \"fixed\": true,\n      \"fully_constrained\": true,\n      \"id\": \"origin\",\n      \"link\": null,\n      \"world\": [\n        0.0,\n        0.0,\n        5.0\n      ]\n    },\n    {\n      \"at\": [\n        30.0,\n        20.0\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"l2.end\",\n      \"link\": null,\n      \"world\": [\n        30.0,\n        20.0,\n        5.0\n      ]\n    },\n    {\n      \"at\": [\n        -30.0,\n        -17.0\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"p1\",\n      \"link\": null,\n      \"world\": [\n        -30.0,\n        -17.0,\n        5.0\n      ]\n    },\n    {\n      \"at\": [\n        -27.0,\n        -20.0\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"p2\",\n      \"link\": null,\n      \"world\": [\n        -27.0,\n        -20.0,\n        5.0\n      ]\n    },\n    {\n      \"at\": [\n        -27.0,\n        -17.0\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"a1.center\",\n      \"link\": null,\n      \"world\": [\n        -27.0,\n        -17.0,\n        5.0\n      ]\n    },\n    {\n      \"at\": [\n        25.0,\n        -20.0\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"p3\",\n      \"link\": null,\n      \"world\": [\n        25.0,\n        -20.0,\n        5.0\n      ]\n    },\n    {\n      \"at\": [\n        30.0,\n        -15.0\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"p4\",\n      \"link\": null,\n      \"world\": [\n        30.0,\n        -15.0,\n        5.0\n      ]\n    },\n    {\n      \"at\": [\n        25.0,\n        -15.0\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"a2.center\",\n      \"link\": null,\n      \"world\": [\n        25.0,\n        -15.0,\n        5.0\n      ]\n    },\n    {\n      \"at\": [\n        -25.0,\n        20.0\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"p5\",\n      \"link\": null,\n      \"world\": [\n        -25.0,\n        20.0,\n        5.0\n      ]\n    },\n    {\n      \"at\": [\n        -30.0,\n        15.0\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"p6\",\n      \"link\": null,\n      \"world\": [\n        -30.0,\n        15.0,\n        5.0\n      ]\n    },\n    {\n      \"at\": [\n        -25.0,\n        15.0\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"a3.center\",\n      \"link\": null,\n      \"world\": [\n        -25.0,\n        15.0,\n        5.0\n      ]\n    }\n  ],\n  \"profiles\": [\n    {\n      \"area_mm2\": 2387.3384916404493,\n      \"centroid_sketch\": [\n        0.023765374374737292,\n        0.015662411253709752\n      ],\n      \"curves\": [\n        \"l1\",\n        \"a2\",\n        \"l2\",\n        \"l3\",\n        \"a3\",\n        \"l4\",\n        \"a1\"\n      ],\n      \"holes\": [],\n      \"index\": 0\n    }\n  ],\n  \"profiles_3d\": [],\n  \"status\": \"solved\",\n  \"visible\": true,\n  \"wire_constraints\": [],\n  \"wires\": [],\n  \"wires_solve\": null,\n  \"world_plane\": {\n    \"origin\": [\n      0.0,\n      0.0,\n      5.0\n    ],\n    \"x_dir\": [\n      1.0,\n      0.0,\n      0.0\n    ],\n    \"y_dir\": [\n      0.0,\n      1.0,\n      0.0\n    ]\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 11,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "solid.extrude",
+          "params": {
+            "sketch": 2,
+            "direction": "negative",
+            "operation": "cut",
+            "through_all": true,
+            "targets": [
+              "Box"
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 11,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    \"Box\"\n  ],\n  \"changed_bodies\": [\n    \"Box\"\n  ],\n  \"created_bodies\": [],\n  \"feature\": 3,\n  \"ms\": 49.473101,\n  \"name\": \"Extrude1\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 12,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "sketch.inspect",
+          "params": {
+            "sketch": 2
+          }
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 12,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"constraints\": [\n    {\n      \"a\": 3,\n      \"b\": 4,\n      \"id\": \"k1\",\n      \"name\": \"Tangent\",\n      \"type\": \"tangent\"\n    },\n    {\n      \"a\": 0,\n      \"b\": 4,\n      \"id\": \"k2\",\n      \"name\": \"Tangent\",\n      \"type\": \"tangent\"\n    },\n    {\n      \"c\": 4,\n      \"expression\": \"3\",\n      \"id\": \"k3\",\n      \"name\": \"RadialDimension\",\n      \"param\": \"d4\",\n      \"type\": \"radius\",\n      \"value\": 3.0\n    },\n    {\n      \"a\": 0,\n      \"b\": 5,\n      \"id\": \"k4\",\n      \"name\": \"Tangent\",\n      \"type\": \"tangent\"\n    },\n    {\n      \"a\": 1,\n      \"b\": 5,\n      \"id\": \"k5\",\n      \"name\": \"Tangent\",\n      \"type\": \"tangent\"\n    },\n    {\n      \"c\": 5,\n      \"expression\": \"5\",\n      \"id\": \"k6\",\n      \"name\": \"RadialDimension\",\n      \"param\": \"d5\",\n      \"type\": \"radius\",\n      \"value\": 5.0\n    },\n    {\n      \"a\": 2,\n      \"b\": 6,\n      \"id\": \"k7\",\n      \"name\": \"Tangent\",\n      \"type\": \"tangent\"\n    },\n    {\n      \"a\": 3,\n      \"b\": 6,\n      \"id\": \"k8\",\n      \"name\": \"Tangent\",\n      \"type\": \"tangent\"\n    },\n    {\n      \"c\": 6,\n      \"expression\": \"5\",\n      \"id\": \"k9\",\n      \"name\": \"RadialDimension\",\n      \"param\": \"d6\",\n      \"type\": \"radius\",\n      \"value\": 5.0\n    }\n  ],\n  \"curves\": [\n    {\n      \"construction\": false,\n      \"end\": \"p3\",\n      \"end_at\": [\n        25.0,\n        -20.0\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"l1\",\n      \"start\": \"p2\",\n      \"start_at\": [\n        -27.0,\n        -20.0\n      ],\n      \"type\": \"line\"\n    },\n    {\n      \"construction\": false,\n      \"end\": \"l2.end\",\n      \"end_at\": [\n        30.0,\n        20.0\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"l2\",\n      \"start\": \"p4\",\n      \"start_at\": [\n        30.0,\n        -15.0\n      ],\n      \"type\": \"line\"\n    },\n    {\n      \"construction\": false,\n      \"end\": \"p5\",\n      \"end_at\": [\n        -25.0,\n        20.0\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"l3\",\n      \"start\": \"l2.end\",\n      \"start_at\": [\n        30.0,\n        20.0\n      ],\n      \"type\": \"line\"\n    },\n    {\n      \"construction\": false,\n      \"end\": \"p1\",\n      \"end_at\": [\n        -30.0,\n        -17.0\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"l4\",\n      \"start\": \"p6\",\n      \"start_at\": [\n        -30.0,\n        15.0\n      ],\n      \"type\": \"line\"\n    },\n    {\n      \"center\": \"a1.center\",\n      \"center_at\": [\n        -27.0,\n        -17.0\n      ],\n      \"construction\": false,\n      \"end\": \"p2\",\n      \"end_at\": [\n        -27.0,\n        -20.0\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"a1\",\n      \"radius\": 3.0,\n      \"start\": \"p1\",\n      \"start_at\": [\n        -30.0,\n        -17.0\n      ],\n      \"type\": \"arc\"\n    },\n    {\n      \"center\": \"a2.center\",\n      \"center_at\": [\n        25.0,\n        -15.0\n      ],\n      \"construction\": false,\n      \"end\": \"p4\",\n      \"end_at\": [\n        30.0,\n        -15.0\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"a2\",\n      \"radius\": 5.0,\n      \"start\": \"p3\",\n      \"start_at\": [\n        25.0,\n        -20.0\n      ],\n      \"type\": \"arc\"\n    },\n    {\n      \"center\": \"a3.center\",\n      \"center_at\": [\n        -25.0,\n        15.0\n      ],\n      \"construction\": false,\n      \"end\": \"p6\",\n      \"end_at\": [\n        -30.0,\n        15.0\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"a3\",\n      \"radius\": 5.0,\n      \"start\": \"p5\",\n      \"start_at\": [\n        -25.0,\n        20.0\n      ],\n      \"type\": \"arc\"\n    }\n  ],\n  \"dof\": 8,\n  \"failing\": [],\n  \"fully_constrained\": false,\n  \"id\": 2,\n  \"links\": [],\n  \"name\": \"Sketch\",\n  \"planar_dof\": 8,\n  \"plane\": {\n    \"origin\": [\n      0.0,\n      0.0,\n      5.0\n    ],\n    \"x_dir\": [\n      1.0,\n      0.0,\n      0.0\n    ],\n    \"y_dir\": [\n      0.0,\n      1.0,\n      0.0\n    ]\n  },\n  \"points\": [\n    {\n      \"at\": [\n        0.0,\n        0.0\n      ],\n      \"fixed\": true,\n      \"fully_constrained\": true,\n      \"id\": \"origin\",\n      \"link\": null,\n      \"world\": [\n        0.0,\n        0.0,\n        5.0\n      ]\n    },\n    {\n      \"at\": [\n        30.0,\n        20.0\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"l2.end\",\n      \"link\": null,\n      \"world\": [\n        30.0,\n        20.0,\n        5.0\n      ]\n    },\n    {\n      \"at\": [\n        -30.0,\n        -17.0\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"p1\",\n      \"link\": null,\n      \"world\": [\n        -30.0,\n        -17.0,\n        5.0\n      ]\n    },\n    {\n      \"at\": [\n        -27.0,\n        -20.0\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"p2\",\n      \"link\": null,\n      \"world\": [\n        -27.0,\n        -20.0,\n        5.0\n      ]\n    },\n    {\n      \"at\": [\n        -27.0,\n        -17.0\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"a1.center\",\n      \"link\": null,\n      \"world\": [\n        -27.0,\n        -17.0,\n        5.0\n      ]\n    },\n    {\n      \"at\": [\n        25.0,\n        -20.0\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"p3\",\n      \"link\": null,\n      \"world\": [\n        25.0,\n        -20.0,\n        5.0\n      ]\n    },\n    {\n      \"at\": [\n        30.0,\n        -15.0\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"p4\",\n      \"link\": null,\n      \"world\": [\n        30.0,\n        -15.0,\n        5.0\n      ]\n    },\n    {\n      \"at\": [\n        25.0,\n        -15.0\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"a2.center\",\n      \"link\": null,\n      \"world\": [\n        25.0,\n        -15.0,\n        5.0\n      ]\n    },\n    {\n      \"at\": [\n        -25.0,\n        20.0\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"p5\",\n      \"link\": null,\n      \"world\": [\n        -25.0,\n        20.0,\n        5.0\n      ]\n    },\n    {\n      \"at\": [\n        -30.0,\n        15.0\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"p6\",\n      \"link\": null,\n      \"world\": [\n        -30.0,\n        15.0,\n        5.0\n      ]\n    },\n    {\n      \"at\": [\n        -25.0,\n        15.0\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"a3.center\",\n      \"link\": null,\n      \"world\": [\n        -25.0,\n        15.0,\n        5.0\n      ]\n    }\n  ],\n  \"profiles\": [\n    {\n      \"area_mm2\": 2387.3384916404493,\n      \"centroid_sketch\": [\n        0.023765374374737292,\n        0.015662411253709752\n      ],\n      \"curves\": [\n        \"l1\",\n        \"a2\",\n        \"l2\",\n        \"l3\",\n        \"a3\",\n        \"l4\",\n        \"a1\"\n      ],\n      \"holes\": [],\n      \"index\": 0\n    }\n  ],\n  \"profiles_3d\": [],\n  \"status\": \"solved\",\n  \"visible\": false,\n  \"wire_constraints\": [],\n  \"wires\": [],\n  \"wires_solve\": null,\n  \"world_plane\": {\n    \"origin\": [\n      0.0,\n      0.0,\n      5.0\n    ],\n    \"x_dir\": [\n      1.0,\n      0.0,\n      0.0\n    ],\n    \"y_dir\": [\n      0.0,\n      1.0,\n      0.0\n    ]\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 13,
+      "method": "tools/call",
+      "params": {
+        "name": "measure",
+        "arguments": {
+          "summary": true
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 13,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    {\n      \"bbox\": {\n        \"max\": [\n          80.0,\n          60.0,\n          5.0\n        ],\n        \"min\": [\n          -80.0,\n          -60.0,\n          -5.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 13,\n      \"name\": \"Box\",\n      \"volume_mm3\": 168126.61508359545\n    }\n  ],\n  \"body_count\": 1,\n  \"total\": {\n    \"volume_mm3\": 168126.61508359545\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 14,
+      "method": "tools/call",
+      "params": {
+        "name": "save",
+        "arguments": {
+          "path": "/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0133/native-workers/worker-4/examples/rounded_face/model.sc",
+          "overwrite": true
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 14,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bytes\": 43454,\n  \"name\": \"model\",\n  \"path\": \"/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0133/native-workers/worker-4/examples/rounded_face/model.sc\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 15,
+      "method": "tools/call",
+      "params": {
+        "name": "screenshot",
+        "arguments": {
+          "view": "iso",
+          "width": 800,
+          "height": 600,
+          "grid": false,
+          "axes": false
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 15,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "data": "iVBORw0KGgoAAAANSUhEUgAAAyAAAAJYCAYAAACadoJwAACoP0lEQVR4Ae3AA6AkWZbG8f937o3IzKdyS2Oubdu2bdu2bdu2bWmMnpZKr54yMyLu+Xa3anqmhztr1a/u7i/NVVddddVVV1111VVXXXXVfz6Cq6666qqrrrrqqquuuuqq/xoEV1111VVXXXXVVVddddVV/zUIrrrqqquuuuqqq6666qqr/msQXHXVVVddddVVV1111VVX/dcguOqqq6666qqrrrrqqquu+q9BcNVVV1111VVXXXXVVVdd9V+D4Kqrrrrqqquuuuqqq6666r8G1Vx11VVXXXXVVVddddVVV/2XoGKuuuqqq6666qqrrrrqqqv+KxBcddVVV1111VVXXXXVVVf91yC46qqrrrrqqquuuuqqq676r0EFc9VVV1111VVXXXXVVVdd9V+A4Kqrrrrqqquuuuqqq6666r8GwVVXXXXVVVddddVVV1111X8Ngquuuuqqq6666qqrrrrqqv8aBFddddVVV1111VVXXXXVVf81CK666qqrrrrqqquuuuqqq/5rEFx11VVXXXXVVVddddVVV/3XILjqqquuuuqqq6666qqrrvqvQXDVVVddddVVV1111VVXXfVfg+Cqq6666qqrrrrqqquuuuq/BsFVV1111VVXXXXVVVddddV/DYKrrrrqqquuuuqqq6666qr/GlRz1VVXXXXVVVddddVVV131X4Lgqquuuuqqq6666qqrrrrqvwbBVVddddVVV1111VVXXXXVfw0q5qqrrrrqqquuuuqqq6666r8CwVVXXXXVVVddddVVV1111X8Ngquuuuqqq6666qqrrrrqqv8aBFddddVVV1111VVXXXXVVf81CK666qqrrrrqqquuuuqqq/5rEFx11VVXXXXVVVddddVVV/3XILjqqquuuuqqq6666qqrrvqvQXDVVVddddVVV1111VVXXfVfgwrmqquuuuqqq6666qqrrrrqvwDBVVddddVVV1111VVXXXXVfw2Cq6666qqrrrrqqquuuuqq/xoEV1111VVXXXXVVVddddVV/zUIrrrqqquuuuqqq6666qqr/msQXHXVVVddddVVV1111VVX/degmquuuuqqq6666qqrrrrqqv8SBFddddVVV1111VVXXXXVVf81CK666qqrrrrqqquuuuqqq/5rEFx11VVXXXXVVVddddVVV/3XoGKuuuqqq6666qqrrrrqqqv+KxBcddVVV1111VVXXXXVVVf91yC46qqrrrrqqquuuuqqq676r0Fw1VVXXXXVVVddddVVV131X4Pgqquuuuqqq6666qqrrrrqvwbBVVddddVVV1111VVXXXXVfw2Cq6666qqrrrrqqquuuuqq/xoEV1111VVXXXXVVVddddVV/zUIrrrqqquuuuqqq6666qqr/msQXHXVVVddddVVV1111VVX/dcguOqqq6666qqrrrrqqquu+q9BcNVVV1111VVXXXXVVVdd9V+Daq666qqrrrrqqquuuuqqq/5LUMFcddVVV1111VVXXXXVVVf9FyC46qqrrrrqqquuuuqqq676r0Fw1VVXXXXVVVddddVVV131X4Pgqquuuuqqq6666qqrrrrqvwbBVVddddVVV1111VVXXXXVfw2Cq6666qqrrrrqqquuuuqq/xpUzFVXXXXVVVddddVVV1111X8Fgquuuuqqq6666qqrrrrqqv8aBFddddVVV1111VVXXXXVVf81CK666qqrrrrqqquuuuqqq/5rEFx11VVXXXXVVVddddVVV/3XILjqqquuuuqqq6666qqrrvqvQXDVVVddddVVV1111VVXXfVfg+Cqq6666qqrrrrqqquuuuq/BsFVV1111VVXXXXVVVddddV/Daq56qqrrrrqqquuuuqqq676L0Fw1VVXXXXVVVddddVVV131X4Pgqquuuuqqq6666qqrrrrqvwbBVVddddVVV1111VVXXXXVfw2Cq6666qqrrrrqqquuuuqq/xoEV1111VVXXXXVVVddddVV/zUIrrrqqquuuuqqq6666qqr/msQXHXVVVddddVVV1111VVX/deggrnqqquuuuqqq6666qqrrvovQMVcddVVV1111VVXXXXVVVf9VyC46qqrrrrqqquuuuqqq676r0Fw1VVXXXXVVVddddVVV131X4Pgqquuuuqqq6666qqrrrrqvwbBVVddddVVV1111VVXXXXVfw2Cq6666qqrrrrqqquuuuqq/xoEV1111VVXXXXVVVddddVV/zWo5qqrrrrqqquuuuqqq6666r8EwVVXXXXVVVddddVVV1111X8Ngquuuuqqq6666qqrrrrqqv8aBFddddVVV1111VVXXXXVVf81CK666qqrrrrqqquuuuqqq/5rEFx11VVXXXXVVVddddVVV/3XILjqqquuuuqqq6666qqrrvqvQXDVVVddddVVV1111VVXXfVfg+Cqq6666qqrrrrqqquuuuq/BsFVV1111VVXXXXVVVddddV/DYKrrrrqqquuuuqqq6666qr/GlTMVVddddVVV1111VVXXXXVfwWCq6666qqrrrrqqquuuuqq/xoEV1111VVXXXXVVVddddVV/zUIrrrqqquuuuqqq6666qqr/mtQwVx11VVXXXXVVVddddVVV/0XoJqrrrrqqquuuuqqq6666qr/EgRXXXXVVVddddVVV1111VX/NQiuuuqqq6666qqrrrrqqqv+axBcddVVV1111VVXXXXVVVf91yC46qqrrrrqqquuuuqqq676r0Fw1VVXXXXVVVddddVVV131X4Pgqquuuuqqq6666qqrrrrqvwbBVVddddVVV1111VVXXXXVfw2Cq6666qqrrrrqqquuuuqq/xoEV1111VVXXXXVVVddddVV/zUIrrrqqquuuuqqq6666qqr/msQXHXVVVddddVVV1111VVX/dcguOqqq6666qqrrrrqqquu+q9BxVx11VVXXXXVVVddddVVV/1XILjqqquuuuqqq6666qqrrvqvQXDVVVddddVVV1111VVXXfVfg+Cqq6666qqrrrrqqquuuuq/BtVcddVVV1111VVXXXXVVVf9lyC46qqrrrrqqquuuuqqq676r0Fw1VVXXXXVVVddddVVV131X4Pgqquuuuqqq6666qqrrrrqvwbBVVddddVVV1111VVXXXXVfw0qmKuuuuqqq6666qqrrrrqqv8CBFddddVVV1111VVXXXXVVf81CK666qqrrrrqqquuuuqqq/5rEFx11VVXXXXVVVddddVVV/3XILjqqquuuuqqq6666qqrrvqvQXDVVVddddVVV1111VVXXfVfg+Cqq6666qqrrrrqqquuuuq/BsFVV1111VVXXXXVVVddddV/DYKrrrrqqquuuuqqq6666qr/GlTMVVddddVVV1111VVXXXXVfwWCq6666qqrrrrqqquuuuqq/xpUc9VVV1111VVXXXXVVVdd9V+C4Kqrrrrqqv/RDg8PecYznsFVV1111VVX/R9AcNVVV1111f9Yv/M7v8N7v/f78j7v8358+7d/B8MwcNVVV1111VX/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9Ae/97v8/u/+Nn3X8ajHPIZTp07x32maJp76lKdw+2238WIv9mJ84Ad9EA9+8IO56qr/h9CTnn63ueqqq656IYZh4Ed/5Ef4yZ/8STa3tnixl3gJTpw4wX+n9XrNEx//eG6//XYe/ohH8gZv9CacOn2aq6666v+3Jz3xCfzqL/4CBwf7POzhD+eWBz2I/2533H47T3nyk9nZ2eEDPvADedVXfVWuuur/MfSkp99trrrqqqteBPfecw/f8z3fw+///u9zw4038pgXezHm8zn/nfYuXeJxf//3XLx4kZd/xVfmNV/ndZnP51x11VX/v5y97z5+9Zd+gac//WncdNNNPPwRj6DrOv47XbxwgSc84QkM6zXv8A7vwNu/wztQSuGqq/6fQ096+t3mqquuuupf4e//7u/41m/9Vm677TYe9ohH8IhHPhJJ/He6+667eNzf/z2SeL03eCNe+uVenquuuur/vtVyyW//5q/zF3/2p5w4eZJHPfrRbG1t8d9peXTEk5/0JO69915e67Vei/d+n/fh1KlTXHXVVZehJz79bnPVVVdd9W/wK7/8y3zf934v4zjyYi/xElx3/fX8d8pMnvrkJ/OUJz+Z02eu4Y3e9M140IMfwlVXXfV/05//6Z/wW7/+a0jwqMc8hmuuuYb/Tq01nv60p3Hr05/Owx/xCD7gAz6ARz360Vx11VXPAT3x6Xebq6666qp/o+Vyyfd/3/fxS7/4ixw7fpwXe4mXYGdnh/9Oy+WSJz7+8dx5xx085sVenNd/wzfm2PHjXHXVVf83PP2pT+VXf/kXuHD+PA992MN40IMfjCT+O91999086QlPYLFY8D7v9368zuu8DlddddXzhZ749LvNVVddddW/05133MF3fsd38Od//ufcfMstPPoxj6GfzfjvdPHCBf7h7/6Og4NDXvlVX43XeO3XodbKVVdd9b/TxQsX+PVf/WWe+PjHcf0NN/CIRz6S2WzGf6dLly7xxMc/noODA97mbd6Gd3znd2Y2m3HVVVe9QOiJT7/bXHXVVVf9B/nLv/xLvvWbv5n7zp7lkY96FA992MP473bH7bfz+Mc9jq7reMM3flNe7CVekquuuup/j2EY+L3f+S3+5A//gO2dHR796Eezc+wY/53W6zVPftKTuPuuu3jlV3kV3vt93ofrr7+eq6666l+Envj0u81VV1111X+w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4z/2Y/zUT/4EJ06c4H3e9/14lVd9Va666qqrrvofCf39k243V1111VVXXfW/3B133MHJkyfZ2Njgqquuuuqq/7GoXHXVVVddddX/ATfddBNXXXXVVVf9j0c1V1111VVXXXXVVVddddVV/yUIrrrqqquuuuqqq6666qqr/mtQMVddddVVV1111VVXXXXVVf8VCK666qqrrrrqqquuuuqqq/5rEFx11VVXXXXVVVddddVVV/3XILjqqquuuuqqq6666qqrrvqvQXDVVVddddVVV1111VVXXfVfg+Cqq6666qqrrrrqqquuuuq/BsFVV1111VVXXXXVVVddddV/DYKrrrrqqquuuuqqq6666qr/GgRXXXXVVVddddVVV1111VX/Nahgrrrqqquuuuqqq6666qqr/gsQXHXVVVddddVVV1111VVX/dcguOqqq6666qqrrrrqqquu+q9BcNVVV1111VVXXXXVVVdd9V+D4Kqrrrrqqquuuuqqq6666r8G1Vx11VVXXXXVVVddddVVV/2XILjqqquuuuqqq6666qqrrvqvQXDVVVddddVVV1111VVXXfVfg+Cqq6666qqrrrrqqquuuuq/BhVz1VVXXXXVVVddddVVV131X4Hgqquuuuqqq6666qqrrrrqvwbBVVddddVVV1111VVXXXXVfw2Cq6666qqrrrrqqquuuuqq/xoEV1111VVXXXXVVVddddVV/zUIrrrqqquuuuqqq6666qqr/msQXHXVVVddddVVV1111VVX/dcguOqqq6666qqrrrrqqquu+q9BcNVVV1111VVXXXXVVVdd9V+D4Kqrrrrqqquuuuqqq6666r8GwVVXXXXVVVddddVVV1111X8Ngquuuuqqq6666qqrrrrqqv8aBFddddVVV1111VVXXXXVVf81qOaqq6666qqrrrrqqquuuuq/BBXMVVddddVVV1111VVXXXXVfwGCq6666qqrrrrqqquuuuqq/xoEV1111VVXXXXVVVddddVV/zUIrrrqqquuuuqqq6666qqr/mtQMVddddVVV1111VVXXXXVVf8VCK666qqrrrrqqquuuuqqq/5rEFx11VVXXXXVVVddddVVV/3XILjqqquuuuqqq6666qqrrvqvQXDVVVddddVVV1111VVXXfVfg+Cqq6666qqrrrrqqquuuuq/BsFVV1111VVXXXXVVVddddV/DYKrrrrqqquuuuqqq6666qr/GgRXXXXVVVddddVVV1111VX/NQiuuuqqq6666qqrrrrqqqv+axBcddVVV1111VVXXXXVVVf916Caq6666qqrrrrqqquuuuqq/xIEV1111VVXXXXVVVddddVV/zUIrrrqqquuuuqqq6666qqr/msQXHXVVVddddVVV1111VVX/dcguOqqq6666qqrrrrqqquu+q9BcNVVV1111VVXXXXVVVdd9V+D4Kqrrrrqqquuuuqqq6666r8GFXPVVVddddVVV1111VVXXfVfgQrmqquuuuqqq6666qqrrrrqvwDBVVddddVVV1111VVXXXXVfw2Cq6666qqrrrrqqquuuuqq/xoEV1111VVXXXXVVVddddVV/zUIrrrqqquuuuqqq6666qqr/msQXHXVVVddddVVV1111VVX/dcguOqqq6666qqrrrrqqquu+q9BcNVVV1111VVXXXXVVVdd9V+Daq666qqrrrrqqquuuuqqq/5LEFx11VVXXXXVVVddddVVV/3XILjqqquuuuqqq6666qqrrvqvQXDVVVddddVVV1111VVXXfVfg+Cqq6666qqrrrrqqquuuuq/BsFVV1111VVXXXXVVVddddV/DYKrrrrqqquuuuqqq6666qr/GgRXXXXVVVddddVVV1111VX/NQiuuuqqq6666qqrrrrqqqv+a1AxV1111VVXXXXVVVddddVV/xUIrrrqqquuuuqqq6666qqr/msQXHXVVVddddVVV1111VVX/dcguOqqq6666qqrrrrqqquu+q9BcNVVV1111VVXXXXVVVdd9V+D4Kqrrrrqqquuuuqqq6666r8GFcxVV1111VVXXXXVVVddddV/Aaq56qqrrrrqqquuuuqqq676L0Fw1VVXXXXVVVddddVVV131X4Pgqquuuuqqq6666qqrrrrqvwbBVVddddVVV1111VVXXXXVfw2Cq6666qqrrrrqqquuuuqq/xoEV1111VVXXXXVVVddddVV/zUIrrrqqquuuuqqq6666qqr/msQXHXVVVddddVVV1111VVX/dcguOqqq6666qqrrrrqqquu+q9BcNVVV1111VVXXXXVVVdd9V+D4Kqrrrrqqquuuuqqq6666r8GwVVXXXXVVVddddVVV1111X8NKuaqq6666qqrrrrqqquuuuq/AsFVV1111VVXXXXVVVddddV/DYKrrrrqqquuuuqqq6666qr/GgRXXXXVVVddddVVV1111VX/Najmqquuuuqqq6666qqrrrrqvwTBVVddddVVV1111VVXXXXVfw2Cq6666qqrrrrqqquuuuqq/xoEV1111VVXXXXVVVddddVV/zUIrrrqqquuuuqqq6666qqr/msQXHXVVVddddVVV1111VVX/deggrnqqquuuuqqq6666qqrrvovQHDVVVddddVVV1111VVXXfVfg+Cqq6666qqrrrrqqquuuuq/BsFVV1111VVXXXXVVVddddV/DYKrrrrqqquuuuqqq6666qr/GgRXXXXVVVddddVVV1111VX/NQiuuuqqq6666qqrrrrqqqv+axBcddVVV1111VVXXXXVVVf916Birrrqqquuuuqqq6666qqr/isQXHXVVVddddVVV1111VVX/dcguOqqq6666qqrrrrqqquu+q9BNVddddVVV1111VVXXXXVVf8lCK666qqrrrrqqquuuuqqq/5rEFx11VVXXXXVVVddddVVV/3XILjqqquuuuqqq6666qqrrvqvQXDVVVddddVVV1111VVXXfVfg+Cqq6666qqrrrrqqquuuuq/BsFVV1111VVXXXXVVVddddV/DYKrrrrqqquuuuqqq6666qr/GgRXXXXVVVddddVVV1111VX/NQiuuuqqq6666qqrrrrqqqv+axBcddVVV1111VVXXXXVVVf91yC46qqrrrrqqquuuuqqq676r0EFc9VVV1111VVXXXXVVVdd9V+A4Kqrrrrqqquuuuqqq6666r8GwVVXXXXVVVddddVVV1111X8NKuaqq6666qqrrrrqqquuuuq/AtVcddVVV1111VVXXXXVVVf9lyC46qqrrrrqqquuuuqqq676r0Fw1VVXXXXVVVddddVVV131X4Pgqquuuuqqq6666qqrrrrqvwbBVVddddVVV1111VVXXXXVfw2Cq6666qqrrrrqqquuuuqq/xoEV1111VVXXXXVVVddddVV/zUIrrrqqquuuuqqq6666qqr/mvwj3vnrx6AZisGAAAAAElFTkSuQmCC",
+            "mimeType": "image/png",
+            "type": "image"
+          },
+          {
+            "text": "{\"bytes\":43128,\"height\":600,\"path\":null,\"renderer\":\"cpu\",\"source\":\"model\",\"warning\":\"drawn by the CPU rasterizer (no GPU adapter qualified, or SOLIDCRAFT_GPU=cpu): surface analysis colours, highlights and legends are not drawn; `solidcraft-cli gpu` lists the adapters\",\"width\":800}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  }
+]
