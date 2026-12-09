@@ -47,9 +47,7 @@ def test_composite_join_preserves_exact_symbolic_support():
     assert caught.value.code == "BACKEND_UNSUPPORTED_OPERATION"
 
 
-@pytest.mark.verifies(
-    "VER-SHAPE-TOP-PROJECTION", id="TEST-SHAPE-TOP-PROJECTION"
-)
+@pytest.mark.verifies("VER-SHAPE-TOP-PROJECTION", id="TEST-SHAPE-TOP-PROJECTION")
 def test_local_top_projects_actual_plane_points_and_explicit_face_stays_strict():
     """Given: A rotated owner and two matching observed plane normals.
     When: Resolve its local top and an explicit right face.

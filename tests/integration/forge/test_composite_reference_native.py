@@ -125,9 +125,7 @@ def test_composite_top_equal_height_is_ambiguous(native_case):
     assert caught.value.phase == "backend_execution"
 
 
-@pytest.mark.verifies(
-    "VER-SHAPE-TOP-OFFSET-EDIT", id="TEST-SHAPE-TOP-OFFSET-EDIT"
-)
+@pytest.mark.verifies("VER-SHAPE-TOP-OFFSET-EDIT", id="TEST-SHAPE-TOP-OFFSET-EDIT")
 def test_composite_top_symbolic_offset_after_join(native_case, native_query):
     """Given: A stepped plate and a child joined at a named TOP offset.
     When: Save, reopen and change the offset from +2 to -2 mm.

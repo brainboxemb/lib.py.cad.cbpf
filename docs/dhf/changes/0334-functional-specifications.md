@@ -168,3 +168,53 @@ existing smoke selection. Review the actual result before extending.
 
 DEV advanced by the I009 Markdown retrospective only; retain that file
 in a two-parent synchronization while keeping the S131 changes separate.
+
+Run 48250485644: all four affected tooling modules passed, along with
+unit (1656), integration (164), architecture and API documentation.
+The formatting check rejected three multiline marker decorators;
+the selected CAD checks were blocked. Apply the exact formatter
+output. No measured result is claimed for the new stepped-box test.
+Add a reader regression for the actual stepped-block code, specification
+and verification section order using the existing Pages tests.
+
+## A04 test selection audit — observed scope, not a new selector
+
+Accepted I009 evidence: build/dev 05f6ae8dfe36861f808d050795dea0a110db0bbf,
+source 1b68e6b1549283228ef319231bfb7422da1f8a38, current/step0130.
+543 primary CAD cases passed; 207 have explicit verification links,
+336 do not. Count concrete case identities, not test functions.
+This is accepted baseline evidence, not the current S131 candidate.
+
+The active model collection file contains 47 groups, 144 memberships,
+114 distinct test modules, and 24 modules in multiple groups.
+The qualification file separately records 106 primary, three extended,
+five retired and 51 legacy modules. The latter is a migration inventory,
+not an additional execution scope.
+
+| Requested groups | Effective modules | Baseline cases | Linked | Unlinked |
+| --- | ---: | ---: | ---: | ---: |
+| Mandatory core and primary-smoke only | 10 | 79 | 20 | 59 |
+| configurations plus mandatory groups | 12 | 92 | 33 | 59 |
+| composite-reference and placement-parity plus mandatory groups | 12 | 92 | 21 | 71 |
+
+The last row precedes the new S131 test and new links. The actual
+runner selects whole modules by basename and adds core and
+primary-smoke, then intersects the primary qualification scope.
+A selector using only existing verification markers would omit
+336 primary cases overall and 71 in the last baseline row. It cannot
+replace the current coverage without an explicit decision.
+
+Proposed simplification for maintainer review: keep ci.yml for
+permanent qualification and qualification.yml for primary/extended/
+retired policy. Let build.yml request exact pytest module paths or
+node IDs for draft feedback. Resolve semantic SPEC/VER/TEST queries
+to those same paths through the existing developer context, not a
+second group registry. Decide how to retain or revise mandatory
+smoke selection explicitly; it currently represents 79 cases.
+Show requested, selected and omitted node IDs and reject unknown
+requests. Retain the full Ready/permanent qualification independent
+of a draft selection. Once equivalence and policy are approved,
+retire model-collections.yml from the active root while keeping
+historical readers. Do not silently drop unmarked tests or introduce
+another list of functional categories. No CI implementation change
+is made by this audit.

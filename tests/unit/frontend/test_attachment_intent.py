@@ -101,9 +101,7 @@ def test_diagonal_frame_mating() -> None:
         box.attach(parent.top, box.bottom)
 
 
-@pytest.mark.verifies(
-    "VER-SHAPE-REFERENCE-OWNER", id="TEST-SHAPE-REFERENCE-OWNER"
-)
+@pytest.mark.verifies("VER-SHAPE-REFERENCE-OWNER", id="TEST-SHAPE-REFERENCE-OWNER")
 def test_reference_ownership_and_explicit_scope() -> None:
     """Keep attachment references tied to their exact immutable owner.
 
