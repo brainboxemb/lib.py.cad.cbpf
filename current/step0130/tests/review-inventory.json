@@ -578,6 +578,42 @@
   {
     "owner": "forge",
     "scope": "primary",
+    "source": "tests/integration/forge/test_composite_reference_native.py",
+    "line": 17,
+    "test": "test_consumer_bolted_flange",
+    "contract": "Given: A catalog-derived stepped flange with eight independent editable inputs.\nWhen: Build, save, reopen and cumulatively edit the public composite model.\nThen: Exact native join/holes, analytic geometry and every bore ray match.",
+    "documentation_status": "documented"
+  },
+  {
+    "owner": "forge",
+    "scope": "primary",
+    "source": "tests/integration/forge/test_composite_reference_native.py",
+    "line": 88,
+    "test": "test_composite_top_generic_stepped_box",
+    "contract": "Given: A 60 by 40 plate joined to a raised 20 by 20 box.\nWhen: Drill through the composite's actual highest TOP datum.\nThen: One closed body reaches Z=18 and loses the analytic bore volume.",
+    "documentation_status": "documented"
+  },
+  {
+    "owner": "forge",
+    "scope": "primary",
+    "source": "tests/integration/forge/test_composite_reference_native.py",
+    "line": 108,
+    "test": "test_composite_top_equal_height_is_ambiguous",
+    "contract": "Given: Two separate raised regions at the same highest elevation.\nWhen: Use the composite TOP as a hole attachment.\nThen: The native execution rejects the ambiguous support face.",
+    "documentation_status": "documented"
+  },
+  {
+    "owner": "forge",
+    "scope": "primary",
+    "source": "tests/integration/forge/test_composite_reference_native.py",
+    "line": 127,
+    "test": "test_composite_top_symbolic_offset_after_join",
+    "contract": "Given: A stepped plate and a child joined at a named TOP offset.\nWhen: Save, reopen and change the offset from +2 to -2 mm.\nThen: The closed body and exact top-face centroid follow the saved parameter.",
+    "documentation_status": "documented"
+  },
+  {
+    "owner": "forge",
+    "scope": "primary",
     "source": "tests/integration/forge/test_configuration_native.py",
     "line": 14,
     "test": "test_public_configuration_saved_rows_and_drive",
@@ -1616,42 +1652,6 @@
     "source": "tests/native_legacy/test_component_parameter_scope.py",
     "line": 105,
     "test": "test_native_component_class_root",
-    "contract": "",
-    "documentation_status": "legacy-pending"
-  },
-  {
-    "owner": "native.legacy",
-    "scope": "primary",
-    "source": "tests/native_legacy/test_composite_reference_native.py",
-    "line": 18,
-    "test": "test_consumer_bolted_flange",
-    "contract": "",
-    "documentation_status": "legacy-pending"
-  },
-  {
-    "owner": "native.legacy",
-    "scope": "primary",
-    "source": "tests/native_legacy/test_composite_reference_native.py",
-    "line": 85,
-    "test": "test_composite_top_generic_stepped_box",
-    "contract": "",
-    "documentation_status": "legacy-pending"
-  },
-  {
-    "owner": "native.legacy",
-    "scope": "primary",
-    "source": "tests/native_legacy/test_composite_reference_native.py",
-    "line": 101,
-    "test": "test_composite_top_equal_height_is_ambiguous",
-    "contract": "",
-    "documentation_status": "legacy-pending"
-  },
-  {
-    "owner": "native.legacy",
-    "scope": "primary",
-    "source": "tests/native_legacy/test_composite_reference_native.py",
-    "line": 116,
-    "test": "test_composite_top_symbolic_offset_after_join",
     "contract": "",
     "documentation_status": "legacy-pending"
   },
@@ -3584,6 +3584,51 @@
   {
     "owner": "unit.frontend",
     "scope": "source",
+    "source": "tests/unit/frontend/test_body_name_intent.py",
+    "line": 10,
+    "test": "test_authored_names_without_backend",
+    "contract": "Given: Unnamed and explicitly named primitives and an extrusion.\nWhen: Read their authored names without a backend.\nThen: Each name matches the constructor intent.",
+    "documentation_status": "documented"
+  },
+  {
+    "owner": "unit.frontend",
+    "scope": "source",
+    "source": "tests/unit/frontend/test_body_name_intent.py",
+    "line": 21,
+    "test": "test_name_propagation",
+    "contract": "Given: A named plate and a named cutting cylinder.\nWhen: Subtract the cylinder, move and mirror the result.\nThen: The plate name is preserved.",
+    "documentation_status": "documented"
+  },
+  {
+    "owner": "unit.frontend",
+    "scope": "source",
+    "source": "tests/unit/frontend/test_body_name_intent.py",
+    "line": 32,
+    "test": "test_copy_and_rename_root_semantics",
+    "contract": "Given: A named body in an active root collection.\nWhen: Copy the body and rename the copy.\nThen: Copy and rename IR preserve source identity and the intended roots.",
+    "documentation_status": "documented"
+  },
+  {
+    "owner": "unit.frontend",
+    "scope": "source",
+    "source": "tests/unit/frontend/test_body_name_intent.py",
+    "line": 52,
+    "test": "test_invalid_body_name",
+    "contract": "Given: An empty, whitespace, oversized or non-string name.\nWhen: Construct a named box.\nThen: Reject the invalid name.",
+    "documentation_status": "documented"
+  },
+  {
+    "owner": "unit.frontend",
+    "scope": "source",
+    "source": "tests/unit/frontend/test_body_name_intent.py",
+    "line": 61,
+    "test": "test_stale_copy_source_rejected",
+    "contract": "Given: A body replaced by a moved root.\nWhen: Attempt to copy the obsolete source.\nThen: Reject the stale root reference.",
+    "documentation_status": "documented"
+  },
+  {
+    "owner": "unit.frontend",
+    "scope": "source",
     "source": "tests/unit/frontend/test_body_rotation_intent.py",
     "line": 10,
     "test": "test_rotation_preserves_authored_origin_and_name",
@@ -3813,6 +3858,96 @@
     "line": 76,
     "test": "test_contour_transform_scope_is_explicit",
     "contract": "Reject transformations outside the contour owner.\n\nGiven: Standalone and sketch-owned polygons in distinct contexts.\nWhen: Try invalid copy scopes and a nonplanar mirror axis.\nThen: Each invalid ownership or direction raises ForgeError.",
+    "documentation_status": "documented"
+  },
+  {
+    "owner": "unit.frontend",
+    "scope": "source",
+    "source": "tests/unit/frontend/test_edge_modifier_intent.py",
+    "line": 8,
+    "test": "test_fillet_preserves_source_and_selection",
+    "contract": "Given: A named plate and a top-face selector.\nWhen: Author a fillet and serialize its IR.\nThen: Retain the plate name, exact source and selected face.",
+    "documentation_status": "documented"
+  },
+  {
+    "owner": "unit.frontend",
+    "scope": "source",
+    "source": "tests/unit/frontend/test_edge_modifier_intent.py",
+    "line": 21,
+    "test": "test_invalid_radius",
+    "contract": "Given: A zero, negative, nonfinite or Boolean radius.\nWhen: Author a fillet.\nThen: Reject the invalid radius.",
+    "documentation_status": "documented"
+  },
+  {
+    "owner": "unit.frontend",
+    "scope": "source",
+    "source": "tests/unit/frontend/test_edge_modifier_intent.py",
+    "line": 30,
+    "test": "test_empty_selection_rejected",
+    "contract": "Given: An empty edge selection.\nWhen: Author a fillet.\nThen: Reject the selection.",
+    "documentation_status": "documented"
+  },
+  {
+    "owner": "unit.frontend",
+    "scope": "source",
+    "source": "tests/unit/frontend/test_edge_modifier_intent.py",
+    "line": 39,
+    "test": "test_consumer_cardinal_pair_and_direction_ir",
+    "contract": "Given: Cardinal faces, a direction vector and invalid anchors.\nWhen: Author or validate edge selections.\nThen: Preserve the face pair and normalized direction; reject invalid anchors.",
+    "documentation_status": "documented"
+  },
+  {
+    "owner": "unit.frontend",
+    "scope": "source",
+    "source": "tests/unit/frontend/test_edge_modifier_intent.py",
+    "line": 63,
+    "test": "test_invalid_chamfer_options",
+    "contract": "Given: Invalid asymmetric distance and flip combinations.\nWhen: Author a chamfer.\nThen: Reject the invalid options.",
+    "documentation_status": "documented"
+  },
+  {
+    "owner": "unit.frontend",
+    "scope": "source",
+    "source": "tests/unit/frontend/test_edge_modifier_intent.py",
+    "line": 72,
+    "test": "test_asymmetric_chamfer_intent",
+    "contract": "Given: A box and an asymmetric chamfer with a face pair.\nWhen: Serialize the chamfer IR.\nThen: Preserve both distances, flip and edge selection.",
+    "documentation_status": "documented"
+  },
+  {
+    "owner": "unit.frontend",
+    "scope": "source",
+    "source": "tests/unit/frontend/test_edge_modifier_intent.py",
+    "line": 89,
+    "test": "test_tangent_chain_requires_boolean",
+    "contract": "Given: Fillet and chamfer with non-Boolean chain values.\nWhen: Author each edge modifier.\nThen: Reject every invalid chain value.",
+    "documentation_status": "documented"
+  },
+  {
+    "owner": "unit.frontend",
+    "scope": "source",
+    "source": "tests/unit/frontend/test_edge_selector_intent.py",
+    "line": 9,
+    "test": "test_between_requires_two_distinct_exact_names",
+    "contract": "Given: Repeated, empty or non-string segment names.\nWhen: Construct a between selector.\nThen: Reject invalid names.",
+    "documentation_status": "documented"
+  },
+  {
+    "owner": "unit.frontend",
+    "scope": "source",
+    "source": "tests/unit/frontend/test_edge_selector_intent.py",
+    "line": 18,
+    "test": "test_group_preserves_typed_reference_ownership",
+    "contract": "Given: Two separate contours with identical vertex names.\nWhen: Combine a local selector with a foreign typed vertex and apply it.\nThen: Reject the foreign contour reference.",
+    "documentation_status": "documented"
+  },
+  {
+    "owner": "unit.frontend",
+    "scope": "source",
+    "source": "tests/unit/frontend/test_edge_selector_intent.py",
+    "line": 34,
+    "test": "test_invalid_endpoint_selector",
+    "contract": "Given: Empty, whitespace or non-string endpoint names.\nWhen: Construct a start selector.\nThen: Reject each invalid name.",
     "documentation_status": "documented"
   },
   {
@@ -5331,52 +5466,7 @@
     "owner": "unit.legacy",
     "scope": "source",
     "source": "tests/unit/test_body_names.py",
-    "line": 20,
-    "test": "test_authored_names_without_backend",
-    "contract": "",
-    "documentation_status": "legacy-pending"
-  },
-  {
-    "owner": "unit.legacy",
-    "scope": "source",
-    "source": "tests/unit/test_body_names.py",
-    "line": 27,
-    "test": "test_name_propagation",
-    "contract": "",
-    "documentation_status": "legacy-pending"
-  },
-  {
-    "owner": "unit.legacy",
-    "scope": "source",
-    "source": "tests/unit/test_body_names.py",
-    "line": 34,
-    "test": "test_copy_and_rename_root_semantics",
-    "contract": "",
-    "documentation_status": "legacy-pending"
-  },
-  {
-    "owner": "unit.legacy",
-    "scope": "source",
-    "source": "tests/unit/test_body_names.py",
-    "line": 50,
-    "test": "test_invalid_body_name",
-    "contract": "",
-    "documentation_status": "legacy-pending"
-  },
-  {
-    "owner": "unit.legacy",
-    "scope": "source",
-    "source": "tests/unit/test_body_names.py",
-    "line": 55,
-    "test": "test_stale_copy_source_rejected",
-    "contract": "",
-    "documentation_status": "legacy-pending"
-  },
-  {
-    "owner": "unit.legacy",
-    "scope": "source",
-    "source": "tests/unit/test_body_names.py",
-    "line": 63,
+    "line": 21,
     "test": "test_copy_is_native_not_a_second_source_realization",
     "contract": "",
     "documentation_status": "legacy-pending"
@@ -5385,7 +5475,7 @@
     "owner": "unit.legacy",
     "scope": "source",
     "source": "tests/unit/test_body_names.py",
-    "line": 78,
+    "line": 36,
     "test": "test_copy_precedes_later_source_cut",
     "contract": "",
     "documentation_status": "legacy-pending"
@@ -5394,7 +5484,7 @@
     "owner": "unit.legacy",
     "scope": "source",
     "source": "tests/unit/test_body_names.py",
-    "line": 93,
+    "line": 51,
     "test": "test_equal_shapes_are_distinct_copy_sources",
     "contract": "",
     "documentation_status": "legacy-pending"
@@ -5403,7 +5493,7 @@
     "owner": "unit.legacy",
     "scope": "source",
     "source": "tests/unit/test_body_names.py",
-    "line": 109,
+    "line": 67,
     "test": "test_explicit_copy_selection_removes_only_source",
     "contract": "",
     "documentation_status": "legacy-pending"
@@ -5412,7 +5502,7 @@
     "owner": "unit.legacy",
     "scope": "source",
     "source": "tests/unit/test_body_names.py",
-    "line": 122,
+    "line": 80,
     "test": "test_duplicate_explicit_final_names_are_rejected",
     "contract": "",
     "documentation_status": "legacy-pending"
@@ -5421,7 +5511,7 @@
     "owner": "unit.legacy",
     "scope": "source",
     "source": "tests/unit/test_body_names.py",
-    "line": 138,
+    "line": 96,
     "test": "test_invalid_native_copy_or_rename_response",
     "contract": "",
     "documentation_status": "legacy-pending"
@@ -5430,7 +5520,7 @@
     "owner": "unit.legacy",
     "scope": "source",
     "source": "tests/unit/test_body_names.py",
-    "line": 150,
+    "line": 108,
     "test": "test_cross_group_copy_is_not_rebuilt",
     "contract": "",
     "documentation_status": "legacy-pending"
@@ -5439,7 +5529,7 @@
     "owner": "unit.legacy",
     "scope": "source",
     "source": "tests/unit/test_body_names.py",
-    "line": 171,
+    "line": 129,
     "test": "test_copy_within_component_is_one_native_source",
     "contract": "",
     "documentation_status": "legacy-pending"
@@ -5448,7 +5538,7 @@
     "owner": "unit.legacy",
     "scope": "source",
     "source": "tests/unit/test_body_names.py",
-    "line": 184,
+    "line": 142,
     "test": "test_component_rename_reserves_free_physical_name",
     "contract": "",
     "documentation_status": "legacy-pending"
@@ -5457,7 +5547,7 @@
     "owner": "unit.legacy",
     "scope": "source",
     "source": "tests/unit/test_body_names.py",
-    "line": 195,
+    "line": 153,
     "test": "test_component_fallback_checks_exact_native_owner",
     "contract": "",
     "documentation_status": "legacy-pending"
@@ -6178,33 +6268,6 @@
     "scope": "source",
     "source": "tests/unit/test_edge_modifiers.py",
     "line": 9,
-    "test": "test_fillet_preserves_source_and_selection",
-    "contract": "",
-    "documentation_status": "legacy-pending"
-  },
-  {
-    "owner": "unit.legacy",
-    "scope": "source",
-    "source": "tests/unit/test_edge_modifiers.py",
-    "line": 18,
-    "test": "test_invalid_radius",
-    "contract": "",
-    "documentation_status": "legacy-pending"
-  },
-  {
-    "owner": "unit.legacy",
-    "scope": "source",
-    "source": "tests/unit/test_edge_modifiers.py",
-    "line": 23,
-    "test": "test_empty_selection_rejected",
-    "contract": "",
-    "documentation_status": "legacy-pending"
-  },
-  {
-    "owner": "unit.legacy",
-    "scope": "source",
-    "source": "tests/unit/test_edge_modifiers.py",
-    "line": 28,
     "test": "test_select_edges_excludes_seams_and_includes_hole_rim",
     "contract": "",
     "documentation_status": "legacy-pending"
@@ -6213,16 +6276,7 @@
     "owner": "unit.legacy",
     "scope": "source",
     "source": "tests/unit/test_edge_modifiers.py",
-    "line": 59,
-    "test": "test_consumer_cardinal_pair_and_direction_ir",
-    "contract": "",
-    "documentation_status": "legacy-pending"
-  },
-  {
-    "owner": "unit.legacy",
-    "scope": "source",
-    "source": "tests/unit/test_edge_modifiers.py",
-    "line": 70,
+    "line": 40,
     "test": "test_group_selection_with_curved_adjacency",
     "contract": "",
     "documentation_status": "legacy-pending"
@@ -6231,25 +6285,7 @@
     "owner": "unit.legacy",
     "scope": "source",
     "source": "tests/unit/test_edge_modifiers.py",
-    "line": 127,
-    "test": "test_invalid_chamfer_options",
-    "contract": "",
-    "documentation_status": "legacy-pending"
-  },
-  {
-    "owner": "unit.legacy",
-    "scope": "source",
-    "source": "tests/unit/test_edge_modifiers.py",
-    "line": 132,
-    "test": "test_asymmetric_chamfer_intent",
-    "contract": "",
-    "documentation_status": "legacy-pending"
-  },
-  {
-    "owner": "unit.legacy",
-    "scope": "source",
-    "source": "tests/unit/test_edge_modifiers.py",
-    "line": 143,
+    "line": 88,
     "test": "test_unqualified_native_flip_is_rejected_before_geometry_plan",
     "contract": "",
     "documentation_status": "legacy-pending"
@@ -6258,7 +6294,7 @@
     "owner": "unit.legacy",
     "scope": "source",
     "source": "tests/unit/test_edge_modifiers.py",
-    "line": 153,
+    "line": 98,
     "test": "test_group_selects_union_without_dropping_invalid_member",
     "contract": "",
     "documentation_status": "legacy-pending"
@@ -6267,17 +6303,8 @@
     "owner": "unit.legacy",
     "scope": "source",
     "source": "tests/unit/test_edge_modifiers.py",
-    "line": 172,
+    "line": 117,
     "test": "test_tangent_chain_intent_and_native_command",
-    "contract": "",
-    "documentation_status": "legacy-pending"
-  },
-  {
-    "owner": "unit.legacy",
-    "scope": "source",
-    "source": "tests/unit/test_edge_modifiers.py",
-    "line": 188,
-    "test": "test_tangent_chain_requires_boolean",
     "contract": "",
     "documentation_status": "legacy-pending"
   },
@@ -6303,16 +6330,7 @@
     "owner": "unit.legacy",
     "scope": "source",
     "source": "tests/unit/test_edges_between.py",
-    "line": 36,
-    "test": "test_between_requires_two_distinct_exact_names",
-    "contract": "",
-    "documentation_status": "legacy-pending"
-  },
-  {
-    "owner": "unit.legacy",
-    "scope": "source",
-    "source": "tests/unit/test_edges_between.py",
-    "line": 41,
+    "line": 35,
     "test": "test_between_does_not_invent_removed_rounded_vertex",
     "contract": "",
     "documentation_status": "legacy-pending"
@@ -6321,7 +6339,7 @@
     "owner": "unit.legacy",
     "scope": "source",
     "source": "tests/unit/test_edges_between.py",
-    "line": 59,
+    "line": 53,
     "test": "test_endpoint_matches_shared_vertex",
     "contract": "",
     "documentation_status": "legacy-pending"
@@ -6330,7 +6348,7 @@
     "owner": "unit.legacy",
     "scope": "source",
     "source": "tests/unit/test_edges_between.py",
-    "line": 72,
+    "line": 66,
     "test": "test_endpoint_composition_retains_members_and_deduplicates_provenance",
     "contract": "",
     "documentation_status": "legacy-pending"
@@ -6339,7 +6357,7 @@
     "owner": "unit.legacy",
     "scope": "source",
     "source": "tests/unit/test_edges_between.py",
-    "line": 89,
+    "line": 83,
     "test": "test_missing_endpoint_is_not_guessed",
     "contract": "",
     "documentation_status": "legacy-pending"
@@ -6348,7 +6366,7 @@
     "owner": "unit.legacy",
     "scope": "source",
     "source": "tests/unit/test_edges_between.py",
-    "line": 98,
+    "line": 92,
     "test": "test_endpoint_does_not_invent_removed_rounded_vertex",
     "contract": "",
     "documentation_status": "legacy-pending"
@@ -6357,7 +6375,7 @@
     "owner": "unit.legacy",
     "scope": "source",
     "source": "tests/unit/test_edges_between.py",
-    "line": 107,
+    "line": 101,
     "test": "test_reversed_segment_traversal",
     "contract": "",
     "documentation_status": "legacy-pending"
@@ -6366,7 +6384,7 @@
     "owner": "unit.legacy",
     "scope": "source",
     "source": "tests/unit/test_edges_between.py",
-    "line": 124,
+    "line": 118,
     "test": "test_arc_endpoint_retains_sharp_vertex",
     "contract": "",
     "documentation_status": "legacy-pending"
@@ -6375,25 +6393,7 @@
     "owner": "unit.legacy",
     "scope": "source",
     "source": "tests/unit/test_edges_between.py",
-    "line": 142,
-    "test": "test_group_preserves_typed_reference_ownership",
-    "contract": "",
-    "documentation_status": "legacy-pending"
-  },
-  {
-    "owner": "unit.legacy",
-    "scope": "source",
-    "source": "tests/unit/test_edges_between.py",
-    "line": 154,
-    "test": "test_invalid_endpoint_selector",
-    "contract": "",
-    "documentation_status": "legacy-pending"
-  },
-  {
-    "owner": "unit.legacy",
-    "scope": "source",
-    "source": "tests/unit/test_edges_between.py",
-    "line": 161,
+    "line": 137,
     "test": "test_between_operation_and_profile_keeps_exact_receiver_provenance",
     "contract": "",
     "documentation_status": "legacy-pending"
@@ -6402,7 +6402,7 @@
     "owner": "unit.legacy",
     "scope": "source",
     "source": "tests/unit/test_edges_between.py",
-    "line": 176,
+    "line": 152,
     "test": "test_between_two_named_operations_and_reject_collision",
     "contract": "",
     "documentation_status": "legacy-pending"
