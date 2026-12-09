@@ -1,4 +1,4 @@
-"""Research probe for repeating a circular bore and its top chamfer."""
+"""Research probe for repeating a circular bore and its top chamfer or fillet."""
 
 import json
 import math
@@ -9,17 +9,21 @@ import pytest
 from cbpf.backend.solidcraft.edges import adjacent_faces
 
 
-@pytest.mark.parametrize("kind", ["hole-and-chamfer", "chamfer-only"])
-def test_modifier_pattern_probe(kind, native_case, native_session, native_query):
+@pytest.mark.parametrize("modifier", ["chamfer", "fillet"])
+@pytest.mark.parametrize("combined", [True, False])
+def test_modifier_pattern_probe(
+    modifier, combined, native_case, native_session, native_query
+):
     """Given: One circular through hole or an existing four-hole grid.
-    When: Repeat the hole and its bevel, or only the bevel, then edit saved inputs.
-    Then: One closed plate has the exact four beveled bores and independent volume.
+    When: Repeat the hole and its edge modifier, or only the modifier, then edit saved inputs.
+    Then: One closed plate has the exact four modified bores and independent volume.
     """
-    output, command = native_case(f"modifier_pattern_{kind}")
+    kind = "combined" if combined else "modifier_only"
+    output, command = native_case(f"{modifier}_pattern_{kind}")
     values = {
         "thickness_mm": 8,
         "diameter_mm": 6,
-        "chamfer_mm": 0.5,
+        "modifier_mm": 0.5,
         "pitch_x_mm": 40,
         "pitch_y_mm": 30,
     }
@@ -54,35 +58,36 @@ def test_modifier_pattern_probe(kind, native_case, native_session, native_query)
             },
         )
         bore = _observed_name(backend, native_query, hole)
-        if kind == "chamfer-only":
+        if not combined:
             _pattern(backend, native_query, [bore], "HoleGrid")
-            _verify(backend, native_query, values, holes=4, chamfers=0)
+            _verify(backend, native_query, values, modifier, holes=4, modified=0)
         else:
-            _verify(backend, native_query, values, holes=1, chamfers=0)
+            _verify(backend, native_query, values, modifier, holes=1, modified=0)
         seed = _seed_edge(backend, native_query)
-        modifier = native_query(
+        operation = native_query(
             backend,
-            "solid.chamfer",
+            f"solid.{modifier}",
             {
                 "body": "Plate",
                 "edges": [{"body": "Plate", "index": seed}],
-                "distance": "chamfer_mm",
-                "name": "BoreChamfer",
+                ("distance" if modifier == "chamfer" else "radius"): "modifier_mm",
+                "name": "BoreModifier",
                 "tangent_chain": False,
             },
         )
-        chamfer = _observed_name(backend, native_query, modifier)
+        modified = _observed_name(backend, native_query, operation)
         _verify(
             backend,
             native_query,
             values,
-            holes=4 if kind == "chamfer-only" else 1,
-            chamfers=1,
+            modifier,
+            holes=1 if combined else 4,
+            modified=1,
         )
         backend.save(output / "before-pattern.sc")
-        features = [bore, chamfer] if kind == "hole-and-chamfer" else [chamfer]
+        features = [bore, modified] if combined else [modified]
         started = time.monotonic()
-        result = _pattern(backend, native_query, features, "ChamferedGrid")
+        result = _pattern(backend, native_query, features, "ModifiedGrid")
         elapsed = time.monotonic() - started
         observed = _observed_name(backend, native_query, result)
         (output / "pattern.json").write_text(
@@ -91,20 +96,20 @@ def test_modifier_pattern_probe(kind, native_case, native_session, native_query)
                 indent=2,
             )
         )
-        _verify(backend, native_query, values)
+        _verify(backend, native_query, values, modifier)
         backend.save(design)
     with native_session(
         output, command, "reopen-session.json", role="verify"
     ) as backend:
         native_query(backend, "doc.open", {"path": str(design)})
-        _verify(backend, native_query, values)
+        _verify(backend, native_query, values, modifier)
         for name, value in (
             ("pitch_x_mm", 36),
             ("pitch_y_mm", 27),
             ("diameter_mm", 7),
             ("thickness_mm", 10),
-            ("chamfer_mm", 0.7),
-            ("chamfer_mm", 0.5),
+            ("modifier_mm", 0.7),
+            ("modifier_mm", 0.5),
             ("thickness_mm", 8),
             ("diameter_mm", 6),
             ("pitch_y_mm", 30),
@@ -115,7 +120,7 @@ def test_modifier_pattern_probe(kind, native_case, native_session, native_query)
             )
             assert edit["errors"] == [], (name, value, edit)
             values[name] = value
-            _verify(backend, native_query, values)
+            _verify(backend, native_query, values, modifier)
         backend.save(output / "restored.sc")
 
 
@@ -163,24 +168,31 @@ def _seed_edge(backend, query):
     return edge["index"]
 
 
-def _verify(backend, query, values, *, holes=4, chamfers=4):
+def _verify(backend, query, values, modifier, *, holes=4, modified=4):
     thickness = values["thickness_mm"]
     radius = values["diameter_mm"] / 2
-    distance = values["chamfer_mm"]
+    distance = values["modifier_mm"]
     px, py = values["pitch_x_mm"], values["pitch_y_mm"]
     (body,) = backend.measure()
     assert body.name == "Plate" and body.closed
     assert body.minimum == pytest.approx((-40, -30, 0), abs=1e-6)
     assert body.maximum == pytest.approx((40, 30, thickness), abs=1e-6)
+    if modifier == "chamfer":
+        removal = math.pi * distance**2 * (radius + distance / 3)
+    else:
+        # Revolve the square-minus-quarter-circle cross section. Its area
+        # and radial first moment give the volume by Pappus's theorem.
+        removal = 2 * math.pi * (
+            radius * distance**2 * (1 - math.pi / 4)
+            + distance**3 * (5 / 6 - math.pi / 4)
+        )
     expected = (
-        80 * 60 * thickness
-        - holes * math.pi * radius**2 * thickness
-        - chamfers * math.pi * distance**2 * (radius + distance / 3)
+        80 * 60 * thickness - holes * math.pi * radius**2 * thickness - modified * removal
     )
     assert body.volume_mm3 == pytest.approx(expected, abs=1e-4, rel=0)
     faces = query(backend, "model.faces", {"body": "Plate"})["faces"]
-    centers = {
-        tuple(round(v, 6) for v in f["cylinder"]["origin"][:2])
+    bores = {
+        f["name"]: tuple(round(v, 6) for v in f["cylinder"]["origin"][:2])
         for f in faces
         if f.get("cylinder") and f["cylinder"]["radius"] == pytest.approx(radius)
     }
@@ -189,36 +201,53 @@ def _verify(backend, query, values, *, holes=4, chamfers=4):
         if holes == 1
         else {(-20 + i * px, -15 + j * py) for i in range(2) for j in range(2)}
     )
-    assert centers == stations
-    cones = [f for f in faces if f.get("cone")]
-    assert len(cones) == chamfers
-    conical_centers = {tuple(round(v, 6) for v in f["cone"]["apex"][:2]) for f in cones}
-    expected_chamfers = (
-        stations if holes == chamfers else ({(-20, -15)} if chamfers == 1 else set())
+    assert len(bores) == holes and set(bores.values()) == stations
+    modified_stations = (
+        stations if holes == modified else ({(-20, -15)} if modified == 1 else set())
     )
-    assert conical_centers == expected_chamfers
+    for f in faces:
+        if f["name"] in bores:
+            height = thickness - (
+                distance if bores[f["name"]] in modified_stations else 0
+            )
+            assert f["area"] == pytest.approx(2 * math.pi * radius * height)
+    if modifier == "chamfer":
+        cones = [f for f in faces if f.get("cone")]
+        assert len(cones) == modified
+        assert {
+            tuple(round(v, 6) for v in f["cone"]["apex"][:2]) for f in cones
+        } == modified_stations
     edges = query(backend, "model.edges", {"body": "Plate"})["edges"]
     names = {f["name"] for f in faces}
-    for normal, count, circumference in (
-        ([0, 0, -1], holes, 2 * math.pi * radius),
-        ([0, 0, 1], chamfers, 2 * math.pi * (radius + distance)),
-    ):
-        (cap,) = [
-            f["name"]
-            for f in faces
-            if f.get("plane_normal") == pytest.approx(normal, abs=1e-9)
-        ]
-        circular = {
-            f["name"]
-            for f in faces
-            if (f.get("cylinder") if normal[2] == -1 else f.get("cone"))
-        }
-        rim = [
-            e
-            for e in edges
-            if (pair := adjacent_faces(e["name"], names))
-            and cap in pair
-            and pair & circular
-        ]
-        assert len(rim) == count
-        assert [e["length"] for e in rim] == pytest.approx([circumference] * count)
+    rings = [(adjacent_faces(e["name"], names), e["length"]) for e in edges]
+    (top,) = [
+        f["name"]
+        for f in faces
+        if f.get("plane_normal") == pytest.approx([0, 0, 1], abs=1e-9)
+    ]
+    (bottom,) = [
+        f["name"]
+        for f in faces
+        if f.get("plane_normal") == pytest.approx([0, 0, -1], abs=1e-9)
+    ]
+    for bore, center in bores.items():
+        (lower,) = [length for pair, length in rings if pair == {bore, bottom}]
+        assert lower == pytest.approx(2 * math.pi * radius)
+        if center in modified_stations:
+            # Associate each larger top ring with its original bore through
+            # the intervening chamfer/fillet face, not a guessed face label.
+            (blend,) = [
+                next(iter(pair - {bore}))
+                for pair, length in rings
+                if pair
+                and len(pair) == 2
+                and bore in pair
+                and bottom not in pair
+                and length == pytest.approx(2 * math.pi * radius)
+            ]
+            assert blend not in {top, bottom} and blend not in bores
+            (upper,) = [length for pair, length in rings if pair == {blend, top}]
+            assert upper == pytest.approx(2 * math.pi * (radius + distance))
+        else:
+            (upper,) = [length for pair, length in rings if pair == {bore, top}]
+            assert upper == pytest.approx(2 * math.pi * radius)
