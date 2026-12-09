@@ -117,7 +117,9 @@ def test_qualification_preserves_layers_and_provenance(
     selection.assert_called_once_with(
         {STEP: layers}, "continue-on-error", "maintenance", "qualification", "selected"
     )
-    run.assert_called_once_with(tmp_path, selection.return_value, SOURCE, "archive/steps")
+    run.assert_called_once_with(
+        tmp_path, selection.return_value, SOURCE, "archive/steps"
+    )
     assert json.loads((tmp_path / "build/archive-provenance.json").read_text()) == {
         "step": STEP,
         "archive": ARCHIVE,
