@@ -18,7 +18,12 @@ STEP = Path(__file__).resolve().parents[2]
     ("case", "x"),
     [("independent_bodies", 40), ("overlapping_bodies", 0)],
 )
+@pytest.mark.verifies("VER-SHAPE-INDEPENDENT", id="TEST-SHAPE-INDEPENDENT")
 def test_independent_native_bodies(case, x) -> None:
+    """Given: Two separate Boxes that may overlap.
+    When: Evaluate, save and reopen the model.
+    Then: Both solids retain their individual bounds, volumes and identities.
+    """
     evidence = Path(os.environ["FORGE_EVIDENCE"])
     output = evidence / "examples" / case
     output.mkdir(parents=True, exist_ok=True)

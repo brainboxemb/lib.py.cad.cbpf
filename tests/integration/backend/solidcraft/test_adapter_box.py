@@ -12,12 +12,12 @@ from cbpf.ir.shape import BodyPatternIR, BooleanIR
 
 
 @pytest.mark.verifies("VER-BOX-NATIVE-GEOMETRY", id="TEST-BOX-NATIVE-GEOMETRY")
-def test_adapter_box_geometry(native_backend):
+def test_adapter_box_geometry(native_backend, native_query):
     """Realize the centered box without frontend or engine.
 
     Given: Neutral IR for a centered 60 x 40 x 10 mm box.
     When: The open SolidCraft adapter executes that IR.
-    Then: One closed body has volume 24000 mm³ and exact centered bounds.
+    Then: One closed solid has the expected volume, bounds and six planar faces.
     """
     model = ModelIR((ShapeIR(BoxIR(60, 40, 10)),))
     result = native_backend.execute(model)
@@ -29,6 +29,23 @@ def test_adapter_box_geometry(native_backend):
     assert body.volume_mm3 == pytest.approx(60 * 40 * 10)
     assert body.minimum == pytest.approx((-30, -20, -5))
     assert body.maximum == pytest.approx((30, 20, 5))
+
+    faces = native_query(native_backend, "model.faces", {"body": body.name})["faces"]
+    assert len(faces) == 6
+    expected = (
+        ((-1, 0, 0), (-30, 0, 0), 400),
+        ((1, 0, 0), (30, 0, 0), 400),
+        ((0, -1, 0), (0, -20, 0), 600),
+        ((0, 1, 0), (0, 20, 0), 600),
+        ((0, 0, -1), (0, 0, -5), 2400),
+        ((0, 0, 1), (0, 0, 5), 2400),
+    )
+    for normal, centroid, area in expected:
+        (face,) = [
+            face for face in faces if face["plane_normal"] == pytest.approx(normal)
+        ]
+        assert face["centroid"] == pytest.approx(centroid)
+        assert face["area"] == pytest.approx(area)
 
 
 @pytest.mark.parametrize("kind", ["linear", "rectangular"])

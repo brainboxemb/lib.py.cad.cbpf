@@ -10,21 +10,25 @@ Live work packages and status belong in issue #374 and the
 ## Authorities and relationships
 
 The functional specification is the normative description of Forge behavior.
-Requirements, root public API and backend specifications must agree; reconcile
+The root public API and backend specifications must agree with it; reconcile
 a contradiction in a reviewed change rather than silently choose implementation.
 Public signatures, types, defaults, usage and public examples remain canonical
 in root api/. No VER declarations or copied API contracts belong there.
 
 | Entity | Identity | Authority |
 | --- | --- | --- |
-| System requirement | REQ-* | [Requirements](../requirements/README.md) |
-| Functional specification | SPEC-* | docs/dhf/specifications/ family YAML; refines REQ |
+| Functional specification | SPEC-* | docs/dhf/specifications/ family YAML |
 | Public API | Existing API ID | root api/; linked by the family api list |
 | Backend specification | BKS-* | docs/dhf/specifications/backends/; realizes SPEC |
 | Verification obligation | VER-* | docs/dhf/verification/; verifies SPEC/API/BKS, owner, method and acceptance criteria |
 | Logical test | TEST-* | pytest marker; verifies one or more VER IDs |
 | Concrete case | Exact pytest node ID | Collected test inventory and JUnit |
 | Outcome | Source SHA, run, scope, case | Observed qualification artifacts |
+
+The [initial repository requirements](../../notes/archive/repository-requirements.md)
+are historical development context, not a current product contract. Do not
+add REQ or refines links to current specifications. Keep historical input
+and published evidence readable without changing old snapshots.
 
 Many-to-many links are intentional. An API family association is advisory, not
 an independently asserted clause-to-operation proof. Reverse links are
