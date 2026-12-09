@@ -86,5 +86,5 @@ functional specifications and actual modeling problems, not the
 historical repository bootstrap requirements. Retire that obsolete
 requirements layer from current product traceability and keep historical
 snapshots intact. Use clear engineering English; name the actual CAD
-system, operation, saved document or measured geometry instead of vague
-execution terminology. No new registry or qualification gate.
+system, operation, CAD model, drawing or measured geometry instead of
+vague execution terminology. No new registry or qualification gate.

@@ -43,8 +43,11 @@ live issues/PRs; resume only the assigned workstream.
   API merge. Do not race another track's accepted step publication.
 - Write clear, ordinary engineering English in all new and revised prose.
   Do not use the word `native` as a descriptive term. Name the actual
-  system or operation: SolidCraft command, saved SolidCraft document,
-  measured solid, or backend integration test. Preserve exact existing
+  system and the object or operation being described: SolidCraft model for
+  a CAD model, SolidCraft drawing for a drawing, SolidCraft command for a
+  command. Use document only when referring to a document as such, not as
+  a generic substitute for model or drawing. Use measured geometry or
+  backend integration test where those are the actual subjects. Preserve exact existing
   code identifiers, paths, protocol fields and historical quotations.
   Do not invent jargon or rename identifiers merely for wording cleanup.
   Report verified results, gaps and evidence to the user in their language.
