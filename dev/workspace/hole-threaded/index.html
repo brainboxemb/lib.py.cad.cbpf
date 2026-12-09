@@ -17,9 +17,8 @@ from cbpf import Box, ThreadedHole, Vector model = Box(60, 40, 10, name=&#34;Pla
 No named model parameters declared.
 Expected model setup (IR) { &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;depth&#34;: &#34;through_all&#34;, &#34;diameter&#34;: null, &#34;direction&#34;: [ 0, 0, -1 ], &#34;entry&#34;: [ 0, 0, 5 ], &#34;options&#34;: { &#34;depth&#34;: null, &#34;ease_out&#34;: null, &#34;hand&#34;: &#34;right&#34;, &#34;modeled&#34;: false, &#34;thread&#34;: &#34;M6&#34;, &#34;type&#34;: &#34;threaded&#34; }, &#34;source&#34;: { &#34;geometry&#34;: { &#34;height&#34;: 10, &#34;length&#34;: 60, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: 40 }, &#34;name&#34;: &#34;Plate&#34;, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;type&#34;: &#34;hole&#34; }, &#34;name&#34;: &#34;Plate&#34;, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 Body Closed Volume (mm³) Bounds (mm) Plate true 23803.65045915064 Min: [-30,-20,-5]
-Max: [30,20,5] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 30, 20, 5 ], &#34;minimum&#34;: [ -30, -20, -5 ], &#34;name&#34;: &#34;Plate&#34;, &#34;volume_mm3&#34;: 23803.65045915064 } ], &#34;execution_id&#34;: &#34;51e1a0f0-a4da-41d8-8ae3-95cf33ff64ce&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0136 · passed (adopted)
-Source revision: e6170fe8351a8926e1112b30fa2ced9cfa86abe0
-Original execution: 3b405abfe1928eb0c0bfe87f24e81ce40e1081fa · Adoption evidence.
+Max: [30,20,5] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 30, 20, 5 ], &#34;minimum&#34;: [ -30, -20, -5 ], &#34;name&#34;: &#34;Plate&#34;, &#34;volume_mm3&#34;: 23803.65045915064 } ], &#34;execution_id&#34;: &#34;e807cdf6-52ee-4b89-a7f4-e94ab857c2e0&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0136 · passed
+Source revision: a48d0972041815067a7c74eb86c1f1f93982b43f
 Related record Overview API Reference ThreadedHole Create a native tapped hole; cosmetic unless modeled.
 ThreadedHole(*, thread, d=None, r=None, depth=None, through_all=None, direction=None, hand=&#39;right&#39;, thread_depth=None, modeled=False, ease_out=None)
 Create a native tapped hole; cosmetic unless modeled. A hole is a target-dependent operation, not a standalone solid. Place the entry and apply using &#43; to the receiving body. Absolute entry must lie on its actual surface. Specify exactly one of each radius/diameter pair, or omit both for the standard drill. Omit depth and through_all for a through-all hole, or specify through_all=True. A blind hole needs a positive depth.
@@ -4962,7 +4961,7 @@ model = Box(60, 40, 10, name=&#34;Plate&#34;) &#43; ThreadedHole(
       &#34;volume_mm3&#34;: 23803.65045915064
     }
   ],
-  &#34;execution_id&#34;: &#34;51e1a0f0-a4da-41d8-8ae3-95cf33ff64ce&#34;,
+  &#34;execution_id&#34;: &#34;e807cdf6-52ee-4b89-a7f4-e94ab857c2e0&#34;,
   &#34;result&#34;: &#34;passed&#34;
 }
     
@@ -4972,9 +4971,9 @@ model = Box(60, 40, 10, name=&#34;Plate&#34;) &#43; ThreadedHole(
     Execution evidenceGeometry verificationIRNative modelNative session trace
   
   Qualification context
-  step0136 · passed (adopted)
-  Source revision: e6170fe8351a8926e1112b30fa2ced9cfa86abe0
-  Original execution: 3b405abfe1928eb0c0bfe87f24e81ce40e1081fa · Adoption evidence.
+  step0136 · passed
+  Source revision: a48d0972041815067a7c74eb86c1f1f93982b43f
+  
   
 
 
@@ -6113,9 +6112,8 @@ from cbpf import Box, ThreadedHole, Vector model = Box(60, 40, 10, name=&#34;Pla
 No named model parameters declared.
 Expected model setup (IR) { &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;depth&#34;: &#34;through_all&#34;, &#34;diameter&#34;: null, &#34;direction&#34;: [ 0, 0, -1 ], &#34;entry&#34;: [ 0, 0, 5 ], &#34;options&#34;: { &#34;depth&#34;: null, &#34;ease_out&#34;: null, &#34;hand&#34;: &#34;right&#34;, &#34;modeled&#34;: false, &#34;thread&#34;: &#34;M6&#34;, &#34;type&#34;: &#34;threaded&#34; }, &#34;source&#34;: { &#34;geometry&#34;: { &#34;height&#34;: 10, &#34;length&#34;: 60, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: 40 }, &#34;name&#34;: &#34;Plate&#34;, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;type&#34;: &#34;hole&#34; }, &#34;name&#34;: &#34;Plate&#34;, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 Body Closed Volume (mm³) Bounds (mm) Plate true 23803.65045915064 Min: [-30,-20,-5]
-Max: [30,20,5] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 30, 20, 5 ], &#34;minimum&#34;: [ -30, -20, -5 ], &#34;name&#34;: &#34;Plate&#34;, &#34;volume_mm3&#34;: 23803.65045915064 } ], &#34;execution_id&#34;: &#34;51e1a0f0-a4da-41d8-8ae3-95cf33ff64ce&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0136 · passed (adopted)
-Source revision: e6170fe8351a8926e1112b30fa2ced9cfa86abe0
-Original execution: 3b405abfe1928eb0c0bfe87f24e81ce40e1081fa · Adoption evidence.
+Max: [30,20,5] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 30, 20, 5 ], &#34;minimum&#34;: [ -30, -20, -5 ], &#34;name&#34;: &#34;Plate&#34;, &#34;volume_mm3&#34;: 23803.65045915064 } ], &#34;execution_id&#34;: &#34;e807cdf6-52ee-4b89-a7f4-e94ab857c2e0&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0136 · passed
+Source revision: a48d0972041815067a7c74eb86c1f1f93982b43f
 Related record Overview API Reference ThreadedHole Create a native tapped hole; cosmetic unless modeled.
 ThreadedHole(*, thread, d=None, r=None, depth=None, through_all=None, direction=None, hand=&#39;right&#39;, thread_depth=None, modeled=False, ease_out=None)
 Create a native tapped hole; cosmetic unless modeled. A hole is a target-dependent operation, not a standalone solid. Place the entry and apply using &#43; to the receiving body. Absolute entry must lie on its actual surface. Specify exactly one of each radius/diameter pair, or omit both for the standard drill. Omit depth and through_all for a through-all hole, or specify through_all=True. A blind hole needs a positive depth.
@@ -6134,7 +6132,7 @@ Realizes: SPEC-DRILL-OPTIONS SPEC-DRILL-FACE SPEC-DRILL-FACE Face-relative place
 Full specification
 SPEC-DRILL-OPTIONS Support simple, cylindrical counterbore, conical countersink and native standard tapped holes. Standard threaded holes are cosmetic unless modeled. This bounded family does not independently qualify the modeled groove, runout or advanced thread options.
 Full specification">
-	<meta itemprop="wordCount" content="1205">
+	<meta itemprop="wordCount" content="1198">
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="hole_threaded">
 	<meta name="twitter:description" content="Workspace index · Open normal example page
@@ -6145,9 +6143,8 @@ from cbpf import Box, ThreadedHole, Vector model = Box(60, 40, 10, name=&#34;Pla
 No named model parameters declared.
 Expected model setup (IR) { &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;depth&#34;: &#34;through_all&#34;, &#34;diameter&#34;: null, &#34;direction&#34;: [ 0, 0, -1 ], &#34;entry&#34;: [ 0, 0, 5 ], &#34;options&#34;: { &#34;depth&#34;: null, &#34;ease_out&#34;: null, &#34;hand&#34;: &#34;right&#34;, &#34;modeled&#34;: false, &#34;thread&#34;: &#34;M6&#34;, &#34;type&#34;: &#34;threaded&#34; }, &#34;source&#34;: { &#34;geometry&#34;: { &#34;height&#34;: 10, &#34;length&#34;: 60, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: 40 }, &#34;name&#34;: &#34;Plate&#34;, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;type&#34;: &#34;hole&#34; }, &#34;name&#34;: &#34;Plate&#34;, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 Body Closed Volume (mm³) Bounds (mm) Plate true 23803.65045915064 Min: [-30,-20,-5]
-Max: [30,20,5] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 30, 20, 5 ], &#34;minimum&#34;: [ -30, -20, -5 ], &#34;name&#34;: &#34;Plate&#34;, &#34;volume_mm3&#34;: 23803.65045915064 } ], &#34;execution_id&#34;: &#34;51e1a0f0-a4da-41d8-8ae3-95cf33ff64ce&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0136 · passed (adopted)
-Source revision: e6170fe8351a8926e1112b30fa2ced9cfa86abe0
-Original execution: 3b405abfe1928eb0c0bfe87f24e81ce40e1081fa · Adoption evidence.
+Max: [30,20,5] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 30, 20, 5 ], &#34;minimum&#34;: [ -30, -20, -5 ], &#34;name&#34;: &#34;Plate&#34;, &#34;volume_mm3&#34;: 23803.65045915064 } ], &#34;execution_id&#34;: &#34;e807cdf6-52ee-4b89-a7f4-e94ab857c2e0&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0136 · passed
+Source revision: a48d0972041815067a7c74eb86c1f1f93982b43f
 Related record Overview API Reference ThreadedHole Create a native tapped hole; cosmetic unless modeled.
 ThreadedHole(*, thread, d=None, r=None, depth=None, through_all=None, direction=None, hand=&#39;right&#39;, thread_depth=None, modeled=False, ease_out=None)
 Create a native tapped hole; cosmetic unless modeled. A hole is a target-dependent operation, not a standalone solid. Place the entry and apply using &#43; to the receiving body. Absolute entry must lie on its actual surface. Specify exactly one of each radius/diameter pair, or omit both for the standard drill. Omit depth and through_all for a through-all hole, or specify through_all=True. A blind hole needs a positive depth.
@@ -11043,7 +11040,7 @@ Full specification">
   <h2>Model</h2>
   
     <figure class="forge-example-preview">
-      <a href="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/1b7f5666b7e8fd58fe09234bfb4f0c759b1790a3/current/step0136/examples/hole_threaded/preview.png"><img src="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/1b7f5666b7e8fd58fe09234bfb4f0c759b1790a3/current/step0136/examples/hole_threaded/preview.png" alt="Native preview of hole_threaded" loading="lazy"></a>
+      <a href="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/1f5ccdc943c0baca52aff6c719660fe514403084/current/step0136/examples/hole_threaded/preview.png"><img src="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/1f5ccdc943c0baca52aff6c719660fe514403084/current/step0136/examples/hole_threaded/preview.png" alt="Native preview of hole_threaded" loading="lazy"></a>
       <figcaption>Published native model preview</figcaption>
     </figure>
   
@@ -11488,7 +11485,7 @@ Full specification">
     
   
   <h2>Model source</h2>
-  <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e6170fe8351a8926e1112b30fa2ced9cfa86abe0/examples/hole_threaded/model.py"><code>examples/hole_threaded/model.py</code></a></p>
+  <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a48d0972041815067a7c74eb86c1f1f93982b43f/examples/hole_threaded/model.py"><code>examples/hole_threaded/model.py</code></a></p>
   <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">cbpf</span> <span class="kn">import</span> <span class="n">Box</span><span class="p">,</span> <span class="n">ThreadedHole</span><span class="p">,</span> <span class="n">Vector</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="n">model</span> <span class="o">=</span> <span class="n">Box</span><span class="p">(</span><span class="mi">60</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">&#34;Plate&#34;</span><span class="p">)</span> <span class="o">+</span> <span class="n">ThreadedHole</span><span class="p">(</span>
@@ -11603,19 +11600,19 @@ Full specification">
       "volume_mm3": 23803.65045915064
     }
   ],
-  "execution_id": "51e1a0f0-a4da-41d8-8ae3-95cf33ff64ce",
+  "execution_id": "e807cdf6-52ee-4b89-a7f4-e94ab857c2e0",
   "result": "passed"
 }</pre>
     </details>
   
   <h2>Published files</h2>
   
-    <ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1b7f5666b7e8fd58fe09234bfb4f0c759b1790a3/current/step0136/examples/hole_threaded/execution.json">Execution evidence</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1b7f5666b7e8fd58fe09234bfb4f0c759b1790a3/current/step0136/examples/hole_threaded/verification.json">Geometry verification</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1b7f5666b7e8fd58fe09234bfb4f0c759b1790a3/current/step0136/examples/hole_threaded/ir.json">IR</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1b7f5666b7e8fd58fe09234bfb4f0c759b1790a3/current/step0136/examples/hole_threaded/model.sc">Native model</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1b7f5666b7e8fd58fe09234bfb4f0c759b1790a3/current/step0136/examples/hole_threaded/session.json">Native session trace</a></li></ul>
+    <ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1f5ccdc943c0baca52aff6c719660fe514403084/current/step0136/examples/hole_threaded/execution.json">Execution evidence</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1f5ccdc943c0baca52aff6c719660fe514403084/current/step0136/examples/hole_threaded/verification.json">Geometry verification</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1f5ccdc943c0baca52aff6c719660fe514403084/current/step0136/examples/hole_threaded/ir.json">IR</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1f5ccdc943c0baca52aff6c719660fe514403084/current/step0136/examples/hole_threaded/model.sc">Native model</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1f5ccdc943c0baca52aff6c719660fe514403084/current/step0136/examples/hole_threaded/session.json">Native session trace</a></li></ul>
   
   <h2>Qualification context</h2>
-  <p>step0136 · passed (adopted)</p>
-  <p>Source revision: <code>e6170fe8351a8926e1112b30fa2ced9cfa86abe0</code></p>
-  <p>Original execution: <code>3b405abfe1928eb0c0bfe87f24e81ce40e1081fa</code> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1b7f5666b7e8fd58fe09234bfb4f0c759b1790a3/current/step0136/adoption.json">Adoption evidence</a>.</p>
+  <p>step0136 · passed</p>
+  <p>Source revision: <code>a48d0972041815067a7c74eb86c1f1f93982b43f</code></p>
+  
   
 </section>
 </div>
@@ -12189,10 +12186,10 @@ Full specification">
             <h3>Observed cases for this example</h3>
             
               
-                <p><code>TEST-DRILL-VARIANTS</code> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e6170fe8351a8926e1112b30fa2ced9cfa86abe0/tests/integration/forge/test_hole_native.py#L56">Test source</a></p>
-                <code>tests/integration/forge/test_hole_native.py::test_native_hole_variants[threaded]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1b7f5666b7e8fd58fe09234bfb4f0c759b1790a3/current/step0136/native-workers/worker-3/tests/backend.xml">Report</a>
+                <p><code>TEST-DRILL-VARIANTS</code> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a48d0972041815067a7c74eb86c1f1f93982b43f/tests/integration/forge/test_hole_native.py#L56">Test source</a></p>
+                <code>tests/integration/forge/test_hole_native.py::test_native_hole_variants[threaded]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1f5ccdc943c0baca52aff6c719660fe514403084/current/step0136/native-workers/worker-3/tests/backend.xml">Report</a>
 
- · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1b7f5666b7e8fd58fe09234bfb4f0c759b1790a3/current/step0136/examples/hole_threaded/session.json">Wire trace</a>
+ · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1f5ccdc943c0baca52aff6c719660fe514403084/current/step0136/examples/hole_threaded/session.json">Wire trace</a>
 
 
               
@@ -12852,7 +12849,7 @@ Full specification">
     </div>
   </dialog>
     <script defer src="/lib.py.cad.cbpf/dev/js/main.min.6f37622a40baf1aea45e427d480317d57c6dffc9eba99e6fe42c4fb361e8c894.js" integrity="sha256-bzdiKkC68a6kXkJ9SAMX1Xxt/8nrqZ5v5CxPs2HoyJQ="></script>
-<script defer src="/lib.py.cad.cbpf/dev/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/dev/en.search.min.377aab02f2cc22c711de38b575b7da9695b13e59ee81b687a139f3f66b35cfba.js" integrity="sha256-N3qrAvLMIscR3ji1dbfalpWxPlnugbaHoTnz9ms1z7o="></script>
+<script defer src="/lib.py.cad.cbpf/dev/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/dev/en.search.min.72cf4b24daa61de19e64179f61b66a55c39d18e9a2202ca2a34ea0a13d3fd1e4.js" integrity="sha256-cs9LJNqmHeGeZBefYbZqVcOdGOmiICyio06goT0/0eQ="></script>
     <script defer src="/lib.py.cad.cbpf/dev/en.search-dialog.min.fda123910557b5b3a328696105af51f85abc3cfc6784387c49b11b5b857b256f.js" integrity="sha256-/aEjkQVXtbOjKGlhBa9R&#43;Fq8PPxnhDh8SbEbW4V7JW8="></script>
   </body>
 </html>

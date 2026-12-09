@@ -10,16 +10,15 @@
 <link fetchpriority="low" href="/lib.py.cad.cbpf/dev/site.webmanifest" rel="manifest" />
 <title>SlotArcCenter2D cut in plate – CBPF</title>
   <meta name="description" content="Workspace index · Open normal example page
-Example Cone Mixed diameter and radius frustum Arbitrary direction Diagonal cylinder Negative direction Cylinder by radius Scaled vector Cylinder X Cylinder Y Cylinder Z Moved sphere Simple box Sphere Sphere by diameter TaperedBox example Torus OvalTube example RectTube example Tube example SlotArcCenter2D cut in plate SlotArcThreePoint2D cut in plate SlotCenterPoint2D cut in plate SlotCenterToCenter2D cut in plate Ellipse2D SlotOverall2D cut in plate Connected profile Connected profile profile_grid_exclude profile_grid_select RegularPolygon2D Individual native corner radii RoundedRectangle2D Plate sketch with radius and diameter circles Raised editable text Reusable angled sketch support Independent named copy Asymmetric chamfer Vertical edges extrude_cut extrude_intersection extrude_interval extrude_negative extrude_positive extrude_symmetric extrude_tube extrude_union extrude_xz Countersink on negative extrusion bottom Native planar face selection Face-attached through cut Hole rim Top face edges Vertical edges Copy, rotate and place a hole composition hole_counterbore hole_countersink hole_simple hole_threaded Circular frustum Named polygon Material and independent appearance Entire rectangle without a hole Only the circular disk Plate with a hole Turned cylinder Open tray composite intersect containing intersect curved intersect cut Cut 2D Face hole intersect Intersect 2D Stack two boxes moved cut nested cut Overlapping boxes round boss round through hole Chain three boxes unchanged cut Union 2D Direct consumer Plate Independent rounded contours Mirror an asymmetric body circular pattern Legacy named cut pattern linear pattern Closed contour pattern rectangular pattern Create an associative circular sketch pattern. Linear holes Mirror sketch curves with native symmetry constraints. Create an associative rectangular sketch pattern. Editable compensated dimensions Dimensioned constant in native pattern count and spacing Post-construction length Post-construction length Editable centered box Native mathematical dependencies Editable path width and corner radius Function-based editable plate Editable polygon width and corner radius Static assembly context Static assembly decorator Component context Component decorator Editable class-based plate Component material and appearance Component profile and explicit compensated width Three linked cubes with automatic and manual views Native Hinge Linked native Hinge Linked component copy Ordered occurrence placement Absolute box Absolute placement of a right-nested union Absolute sphere with explicit anchor align top Box with corner origin Horizontal cylinder resting on Z zero Explicit oblique sketch frame Move a box Move, cut, then move again Move a composite Boolean tool Move the result of a nested union Editable plate with movable hole Parametric bottom anchor (consumer regression) Rotate the same body using axis and angle Rotate an asymmetric body Plate sketch Nested assembly placement Attached cutter Side attachment Top attachment of an oriented cylinder Nested named components Centered on the top face on side on top Optional front and rear display plates Display plate positions Size table Configured child definition Optional native cut Editable sheet blank Contour flange Edge flange Native fold Hem Path flange Perforate Technical plate drawing Open Primary record Model and source Model Published native model preview Design information Authored API example description (exact same model source):
+Example Cone Mixed diameter and radius frustum Arbitrary direction Diagonal cylinder Negative direction Cylinder by radius Scaled vector Cylinder X Cylinder Y Cylinder Z Moved sphere Simple box Sphere Sphere by diameter TaperedBox example Torus OvalTube example RectTube example Tube example Reusable angled sketch support SlotArcCenter2D cut in plate SlotArcThreePoint2D cut in plate SlotCenterPoint2D cut in plate SlotCenterToCenter2D cut in plate Ellipse2D SlotOverall2D cut in plate Connected profile Connected profile profile_grid_exclude profile_grid_select RegularPolygon2D Individual native corner radii RoundedRectangle2D Plate sketch with radius and diameter circles Raised editable text Independent named copy Asymmetric chamfer Vertical edges extrude_cut extrude_intersection extrude_interval extrude_negative extrude_positive extrude_symmetric extrude_tube extrude_union extrude_xz Countersink on negative extrusion bottom Native planar face selection Face-attached through cut Hole rim Top face edges Vertical edges Copy, rotate and place a hole composition hole_counterbore hole_countersink hole_simple hole_threaded Circular frustum Named polygon Material and independent appearance Entire rectangle without a hole Only the circular disk Plate with a hole Turned cylinder Open tray composite intersect containing intersect curved intersect cut Cut 2D Face hole intersect Intersect 2D Stack two boxes moved cut nested cut Overlapping boxes round boss round through hole Chain three boxes unchanged cut Union 2D Direct consumer Plate Independent rounded contours Mirror an asymmetric body circular pattern Legacy named cut pattern linear pattern Closed contour pattern rectangular pattern Create an associative circular sketch pattern. Linear holes Mirror sketch curves with native symmetry constraints. Create an associative rectangular sketch pattern. Editable compensated dimensions Dimensioned constant in native pattern count and spacing Post-construction length Post-construction length Editable centered box Native mathematical dependencies Editable path width and corner radius Function-based editable plate Editable polygon width and corner radius Static assembly context Static assembly decorator Component context Component decorator Editable class-based plate Component material and appearance Component profile and explicit compensated width Three linked cubes with automatic and manual views Native Hinge Linked native Hinge Linked component copy Ordered occurrence placement Absolute box Absolute placement of a right-nested union Absolute sphere with explicit anchor align top Box with corner origin Horizontal cylinder resting on Z zero Explicit oblique sketch frame Move a box Move, cut, then move again Move a composite Boolean tool Move the result of a nested union Editable plate with movable hole Parametric bottom anchor (consumer regression) Rotate the same body using axis and angle Rotate an asymmetric body Plate sketch Nested assembly placement Attached cutter Side attachment Top attachment of an oriented cylinder Nested named components Centered on the top face on side on top Optional front and rear display plates Display plate positions Size table Configured child definition Optional native cut Editable sheet blank Contour flange Edge flange Native fold Hem Path flange Perforate Technical plate drawing Open Primary record Model and source Model Published native model preview Design information Authored API example description (exact same model source):
 Cut a slot through a plate.
 Model source examples/arc_center_slot/model.py
 from cbpf import Box, Faces, Sketch, SlotArcCenter2D plate = Box(80, 80, 5) with Sketch(&#34;Slots&#34;, plane=plate.face(Faces.TOP)) as sketch: SlotArcCenter2D((0, 0), (20, 0), 6, sweep=120) model = plate - sketch.extrude(through_all=True) Model parameters Declared parameters from the expected model IR; not measured backend values.
 No named model parameters declared.
 Expected model setup (IR) { &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;left&#34;: { &#34;geometry&#34;: { &#34;height&#34;: 5, &#34;length&#34;: 80, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: 80 }, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;operation&#34;: &#34;cut&#34;, &#34;right&#34;: { &#34;geometry&#34;: { &#34;direction&#34;: null, &#34;distance&#34;: null, &#34;source&#34;: { &#34;entities&#34;: [ { &#34;center&#34;: [ 0, 0 ], &#34;construction&#34;: &#34;arc_center&#34;, &#34;position&#34;: [ 0, 0 ], &#34;start&#34;: [ 20, 0 ], &#34;sweep&#34;: 120, &#34;type&#34;: &#34;curved_slot2d&#34;, &#34;width&#34;: 6 } ], &#34;name&#34;: &#34;Slots&#34;, &#34;plane&#34;: { &#34;owner&#34;: { &#34;geometry&#34;: { &#34;height&#34;: 5, &#34;length&#34;: 80, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: 80 }, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;selector&#34;: &#34;top&#34;, &#34;type&#34;: &#34;face&#34; }, &#34;type&#34;: &#34;sketch&#34; }, &#34;through_all&#34;: true, &#34;type&#34;: &#34;extrude&#34; }, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;type&#34;: &#34;boolean&#34; }, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 Body Closed Volume (mm³) Bounds (mm) Box true 30601.991269152542 Min: [-40,-40,-2.5000000000000027]
-Max: [40,40,2.5000000000000004] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 40, 40, 2.5000000000000004 ], &#34;minimum&#34;: [ -40, -40, -2.5000000000000027 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 30601.991269152542 } ], &#34;execution_id&#34;: &#34;bca996af-8875-442f-b3bc-e55945272f8b&#34;, &#34;result&#34;: &#34;passed&#34;, &#34;sketch&#34;: { &#34;constraints&#34;: [ { &#34;a&#34;: 0, &#34;b&#34;: 2, &#34;id&#34;: &#34;k1&#34;, &#34;name&#34;: &#34;Tangent&#34;, &#34;type&#34;: &#34;tangent&#34; }, { &#34;a&#34;: 1, &#34;b&#34;: 2, &#34;id&#34;: &#34;k2&#34;, &#34;name&#34;: &#34;Tangent&#34;, &#34;type&#34;: &#34;tangent&#34; }, { &#34;a&#34;: 0, &#34;b&#34;: 3, &#34;id&#34;: &#34;k3&#34;, &#34;name&#34;: &#34;Tangent&#34;, &#34;type&#34;: &#34;tangent&#34; }, { &#34;a&#34;: 1, &#34;b&#34;: 3, &#34;id&#34;: &#34;k4&#34;, &#34;name&#34;: &#34;Tangent&#34;, &#34;type&#34;: &#34;tangent&#34; }, { &#34;c&#34;: 4, &#34;id&#34;: &#34;k5&#34;, &#34;name&#34;: &#34;Coincident&#34;, &#34;p&#34;: 4, &#34;type&#34;: &#34;point_on_curve&#34; }, { &#34;a&#34;: 5, &#34;b&#34;: 6, &#34;id&#34;: &#34;k6&#34;, &#34;name&#34;: &#34;Equal&#34;, &#34;type&#34;: &#34;equal&#34; }, { &#34;c&#34;: 4, &#34;expression&#34;: &#34;20&#34;, &#34;id&#34;: &#34;k7&#34;, &#34;name&#34;: &#34;RadialDimension&#34;, &#34;param&#34;: &#34;d4&#34;, &#34;type&#34;: &#34;radius&#34;, &#34;value&#34;: 20 }, { &#34;c&#34;: 4, &#34;expression&#34;: &#34;120&#34;, &#34;id&#34;: &#34;k8&#34;, &#34;name&#34;: &#34;AngularDimension&#34;, &#34;param&#34;: &#34;d5&#34;, &#34;type&#34;: &#34;arc_sweep&#34;, &#34;value&#34;: 2.0943951023931953 }, { &#34;c&#34;: 7, &#34;id&#34;: &#34;k9&#34;, &#34;name&#34;: &#34;Coincident&#34;, &#34;p&#34;: 1, &#34;type&#34;: &#34;point_on_curve&#34; }, { &#34;c&#34;: 8, &#34;id&#34;: &#34;k10&#34;, &#34;name&#34;: &#34;Coincident&#34;, &#34;p&#34;: 1, &#34;type&#34;: &#34;point_on_curve&#34; }, { &#34;c&#34;: 8, &#34;id&#34;: &#34;k11&#34;, &#34;name&#34;: &#34;Coincident&#34;, &#34;p&#34;: 2, &#34;type&#34;: &#34;point_on_curve&#34; }, { &#34;expression&#34;: &#34;23 mm&#34;, &#34;id&#34;: &#34;k12&#34;, &#34;name&#34;: &#34;LinearDimension&#34;, &#34;p&#34;: 0, &#34;param&#34;: &#34;d6&#34;, &#34;q&#34;: 5, &#34;type&#34;: &#34;distance_x&#34;, &#34;value&#34;: 23 } ], &#34;curves&#34;: [ { &#34;center&#34;: &#34;p1&#34;, &#34;center_at&#34;: [ 0, 0 ], &#34;construction&#34;: false, &#34;end&#34;: &#34;p7&#34;, &#34;end_at&#34;: [ -11.499999999999995, 19.91858428704209 ], &#34;fixed&#34;: false, &#34;fully_constrained&#34;: true, &#34;id&#34;: &#34;a1&#34;, &#34;radius&#34;: 23, &#34;start&#34;: &#34;p5&#34;, &#34;start_at&#34;: [ 23, 0 ], &#34;type&#34;: &#34;arc&#34; }, { &#34;center&#34;: &#34;p1&#34;, &#34;center_at&#34;: [ 0, 0 ], &#34;construction&#34;: false, &#34;end&#34;: &#34;p8&#34;, &#34;end_at&#34;: [ -8.499999999999996, 14.722431864335459 ], &#34;fixed&#34;: false, &#34;fully_constrained&#34;: true, &#34;id&#34;: &#34;a2&#34;, &#34;radius&#34;: 17, &#34;start&#34;: &#34;p6&#34;, &#34;start_at&#34;: [ 17, 0 ], &#34;type&#34;: &#34;arc&#34; }, { &#34;center&#34;: &#34;p3&#34;, &#34;center_at&#34;: [ -9.999999999999996, 17.320508075688775 ], &#34;construction&#34;: false, &#34;end&#34;: &#34;p8&#34;, &#34;end_at&#34;: [ -8.499999999999996, 14.722431864335459 ], &#34;fixed&#34;: false, &#34;fully_constrained&#34;: true, &#34;id&#34;: &#34;a3&#34;, &#34;radius&#34;: 2.999999999999999, &#34;start&#34;: &#34;p7&#34;, &#34;start_at&#34;: [ -11.499999999999995, 19.91858428704209 ], &#34;type&#34;: &#34;arc&#34; }, { &#34;center&#34;: &#34;p2&#34;, &#34;center_at&#34;: [ 20, 0 ], &#34;construction&#34;: false, &#34;end&#34;: &#34;p5&#34;, &#34;end_at&#34;: [ 23, 0 ], &#34;fixed&#34;: false, &#34;fully_constrained&#34;: true, &#34;id&#34;: &#34;a4&#34;, &#34;radius&#34;: 3, &#34;start&#34;: &#34;p6&#34;, &#34;start_at&#34;: [ 17, 0 ], &#34;type&#34;: &#34;arc&#34; }, { &#34;center&#34;: &#34;p1&#34;, &#34;center_at&#34;: [ 0, 0 ], &#34;construction&#34;: true, &#34;end&#34;: &#34;p3&#34;, &#34;end_at&#34;: [ -9.999999999999996, 17.320508075688775 ], &#34;fixed&#34;: false, &#34;fully_constrained&#34;: true, &#34;id&#34;: &#34;a5&#34;, &#34;radius&#34;: 20, &#34;start&#34;: &#34;p2&#34;, &#34;start_at&#34;: [ 20, 0 ], &#34;type&#34;: &#34;arc&#34; }, { &#34;construction&#34;: true, &#34;end&#34;: &#34;p2&#34;, &#34;end_at&#34;: [ 20, 0 ], &#34;fixed&#34;: false, &#34;fully_constrained&#34;: true, &#34;id&#34;: &#34;l1&#34;, &#34;start&#34;: &#34;p4&#34;, &#34;start_at&#34;: [ 10.000000000000002, 17.32050807568877 ], &#34;type&#34;: &#34;line&#34; }, { &#34;construction&#34;: true, &#34;end&#34;: &#34;p3&#34;, &#34;end_at&#34;: [ -9.999999999999996, 17.320508075688775 ], &#34;fixed&#34;: false, &#34;fully_constrained&#34;: true, &#34;id&#34;: &#34;l2&#34;, &#34;start&#34;: &#34;p4&#34;, &#34;start_at&#34;: [ 10.000000000000002, 17.32050807568877 ], &#34;type&#34;: &#34;line&#34; }, { &#34;construction&#34;: true, &#34;end&#34;: &#34;p10&#34;, &#34;end_at&#34;: [ 0, 100 ], &#34;fixed&#34;: true, &#34;fully_constrained&#34;: true, &#34;id&#34;: &#34;l3&#34;, &#34;link&#34;: &#34;j1&#34;, &#34;start&#34;: &#34;p9&#34;, &#34;start_at&#34;: [ 0, -100 ], &#34;type&#34;: &#34;line&#34; }, { &#34;construction&#34;: true, &#34;end&#34;: &#34;p12&#34;, &#34;end_at&#34;: [ 100, 0 ], &#34;fixed&#34;: true, &#34;fully_constrained&#34;: true, &#34;id&#34;: &#34;l4&#34;, &#34;link&#34;: &#34;j2&#34;, &#34;start&#34;: &#34;p11&#34;, &#34;start_at&#34;: [ -100, 0 ], &#34;type&#34;: &#34;line&#34; } ], &#34;dof&#34;: 0, &#34;failing&#34;: [], &#34;fully_constrained&#34;: true, &#34;id&#34;: 2, &#34;links&#34;: [ { &#34;id&#34;: &#34;j1&#34;, &#34;kind&#34;: &#34;project&#34;, &#34;source&#34;: { &#34;name&#34;: &#34;y&#34;, &#34;type&#34;: &#34;sketch_axis&#34; } }, { &#34;id&#34;: &#34;j2&#34;, &#34;kind&#34;: &#34;project&#34;, &#34;source&#34;: { &#34;name&#34;: &#34;x&#34;, &#34;type&#34;: &#34;sketch_axis&#34; } } ], &#34;name&#34;: &#34;Slots&#34;, &#34;planar_dof&#34;: 0, &#34;plane&#34;: { &#34;origin&#34;: [ 0, 0, 2.5 ], &#34;x_dir&#34;: [ 1, 0, 0 ], &#34;y_dir&#34;: [ 0, 1, 0 ] }, &#34;points&#34;: [ { &#34;at&#34;: [ 0, 0 ], &#34;fixed&#34;: true, &#34;fully_constrained&#34;: true, &#34;id&#34;: &#34;origin&#34;, &#34;link&#34;: null, &#34;world&#34;: [ 0, 0, 2.5 ] }, { &#34;at&#34;: [ 0, 0 ], &#34;fixed&#34;: false, &#34;fully_constrained&#34;: true, &#34;id&#34;: &#34;p1&#34;, &#34;link&#34;: null, &#34;world&#34;: [ 0, 0, 2.5 ] }, { &#34;at&#34;: [ 20, 0 ], &#34;fixed&#34;: false, &#34;fully_constrained&#34;: true, &#34;id&#34;: &#34;p2&#34;, &#34;link&#34;: null, &#34;world&#34;: [ 20, 0, 2.5 ] }, { &#34;at&#34;: [ -9.999999999999996, 17.320508075688775 ], &#34;fixed&#34;: false, &#34;fully_constrained&#34;: true, &#34;id&#34;: &#34;p3&#34;, &#34;link&#34;: null, &#34;world&#34;: [ -9.999999999999996, 17.320508075688775, 2.5 ] }, { &#34;at&#34;: [ 10.000000000000002, 17.32050807568877 ], &#34;fixed&#34;: false, &#34;fully_constrained&#34;: true, &#34;id&#34;: &#34;p4&#34;, &#34;link&#34;: null, &#34;world&#34;: [ 10.000000000000002, 17.32050807568877, 2.5 ] }, { &#34;at&#34;: [ 23, 0 ], &#34;fixed&#34;: false, &#34;fully_constrained&#34;: true, &#34;id&#34;: &#34;p5&#34;, &#34;link&#34;: null, &#34;world&#34;: [ 23, 0, 2.5 ] }, { &#34;at&#34;: [ 17, 0 ], &#34;fixed&#34;: false, &#34;fully_constrained&#34;: true, &#34;id&#34;: &#34;p6&#34;, &#34;link&#34;: null, &#34;world&#34;: [ 17, 0, 2.5 ] }, { &#34;at&#34;: [ -11.499999999999995, 19.91858428704209 ], &#34;fixed&#34;: false, &#34;fully_constrained&#34;: true, &#34;id&#34;: &#34;p7&#34;, &#34;link&#34;: null, &#34;world&#34;: [ -11.499999999999995, 19.91858428704209, 2.5 ] }, { &#34;at&#34;: [ -8.499999999999996, 14.722431864335459 ], &#34;fixed&#34;: false, &#34;fully_constrained&#34;: true, &#34;id&#34;: &#34;p8&#34;, &#34;link&#34;: null, &#34;world&#34;: [ -8.499999999999996, 14.722431864335459, 2.5 ] }, { &#34;at&#34;: [ 0, -100 ], &#34;fixed&#34;: true, &#34;fully_constrained&#34;: true, &#34;id&#34;: &#34;p9&#34;, &#34;link&#34;: &#34;j1&#34;, &#34;world&#34;: [ 0, -100, 2.5 ] }, { &#34;at&#34;: [ 0, 100 ], &#34;fixed&#34;: true, &#34;fully_constrained&#34;: true, &#34;id&#34;: &#34;p10&#34;, &#34;link&#34;: &#34;j1&#34;, &#34;world&#34;: [ 0, 100, 2.5 ] }, { &#34;at&#34;: [ -100, 0 ], &#34;fixed&#34;: true, &#34;fully_constrained&#34;: true, &#34;id&#34;: &#34;p11&#34;, &#34;link&#34;: &#34;j2&#34;, &#34;world&#34;: [ -100, 0, 2.5 ] }, { &#34;at&#34;: [ 100, 0 ], &#34;fixed&#34;: true, &#34;fully_constrained&#34;: true, &#34;id&#34;: &#34;p12&#34;, &#34;link&#34;: &#34;j2&#34;, &#34;world&#34;: [ 100, 0, 2.5 ] } ], &#34;profiles&#34;: [ { &#34;area_mm2&#34;: 279.6017461694916, &#34;centroid_sketch&#34;: [ 7.939179601336162, 13.751062439928651 ], &#34;curves&#34;: [ &#34;a1&#34;, &#34;a3&#34;, &#34;a2&#34;, &#34;a4&#34; ], &#34;holes&#34;: [], &#34;index&#34;: 0 } ], &#34;profiles_3d&#34;: [], &#34;status&#34;: &#34;solved&#34;, &#34;visible&#34;: false, &#34;wire_constraints&#34;: [], &#34;wires&#34;: [], &#34;wires_solve&#34;: null, &#34;world_plane&#34;: { &#34;origin&#34;: [ 0, 0, 2.5 ], &#34;x_dir&#34;: [ 1, 0, 0 ], &#34;y_dir&#34;: [ 0, 1, 0 ] } } } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0136 · passed (adopted)
-Source revision: e6170fe8351a8926e1112b30fa2ced9cfa86abe0
-Original execution: 3b405abfe1928eb0c0bfe87f24e81ce40e1081fa · Adoption evidence.
+Max: [40,40,2.5000000000000004] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 40, 40, 2.5000000000000004 ], &#34;minimum&#34;: [ -40, -40, -2.5000000000000027 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 30601.991269152542 } ], &#34;execution_id&#34;: &#34;eea990d5-d1ca-4dc1-a5a0-49d8fa4086dd&#34;, &#34;result&#34;: &#34;passed&#34;, &#34;sketch&#34;: { &#34;constraints&#34;: [ { &#34;a&#34;: 0, &#34;b&#34;: 2, &#34;id&#34;: &#34;k1&#34;, &#34;name&#34;: &#34;Tangent&#34;, &#34;type&#34;: &#34;tangent&#34; }, { &#34;a&#34;: 1, &#34;b&#34;: 2, &#34;id&#34;: &#34;k2&#34;, &#34;name&#34;: &#34;Tangent&#34;, &#34;type&#34;: &#34;tangent&#34; }, { &#34;a&#34;: 0, &#34;b&#34;: 3, &#34;id&#34;: &#34;k3&#34;, &#34;name&#34;: &#34;Tangent&#34;, &#34;type&#34;: &#34;tangent&#34; }, { &#34;a&#34;: 1, &#34;b&#34;: 3, &#34;id&#34;: &#34;k4&#34;, &#34;name&#34;: &#34;Tangent&#34;, &#34;type&#34;: &#34;tangent&#34; }, { &#34;c&#34;: 4, &#34;id&#34;: &#34;k5&#34;, &#34;name&#34;: &#34;Coincident&#34;, &#34;p&#34;: 4, &#34;type&#34;: &#34;point_on_curve&#34; }, { &#34;a&#34;: 5, &#34;b&#34;: 6, &#34;id&#34;: &#34;k6&#34;, &#34;name&#34;: &#34;Equal&#34;, &#34;type&#34;: &#34;equal&#34; }, { &#34;c&#34;: 4, &#34;expression&#34;: &#34;20&#34;, &#34;id&#34;: &#34;k7&#34;, &#34;name&#34;: &#34;RadialDimension&#34;, &#34;param&#34;: &#34;d4&#34;, &#34;type&#34;: &#34;radius&#34;, &#34;value&#34;: 20 }, { &#34;c&#34;: 4, &#34;expression&#34;: &#34;120&#34;, &#34;id&#34;: &#34;k8&#34;, &#34;name&#34;: &#34;AngularDimension&#34;, &#34;param&#34;: &#34;d5&#34;, &#34;type&#34;: &#34;arc_sweep&#34;, &#34;value&#34;: 2.0943951023931953 }, { &#34;c&#34;: 7, &#34;id&#34;: &#34;k9&#34;, &#34;name&#34;: &#34;Coincident&#34;, &#34;p&#34;: 1, &#34;type&#34;: &#34;point_on_curve&#34; }, { &#34;c&#34;: 8, &#34;id&#34;: &#34;k10&#34;, &#34;name&#34;: &#34;Coincident&#34;, &#34;p&#34;: 1, &#34;type&#34;: &#34;point_on_curve&#34; }, { &#34;c&#34;: 8, &#34;id&#34;: &#34;k11&#34;, &#34;name&#34;: &#34;Coincident&#34;, &#34;p&#34;: 2, &#34;type&#34;: &#34;point_on_curve&#34; }, { &#34;expression&#34;: &#34;23 mm&#34;, &#34;id&#34;: &#34;k12&#34;, &#34;name&#34;: &#34;LinearDimension&#34;, &#34;p&#34;: 0, &#34;param&#34;: &#34;d6&#34;, &#34;q&#34;: 5, &#34;type&#34;: &#34;distance_x&#34;, &#34;value&#34;: 23 } ], &#34;curves&#34;: [ { &#34;center&#34;: &#34;p1&#34;, &#34;center_at&#34;: [ 0, 0 ], &#34;construction&#34;: false, &#34;end&#34;: &#34;p7&#34;, &#34;end_at&#34;: [ -11.499999999999995, 19.91858428704209 ], &#34;fixed&#34;: false, &#34;fully_constrained&#34;: true, &#34;id&#34;: &#34;a1&#34;, &#34;radius&#34;: 23, &#34;start&#34;: &#34;p5&#34;, &#34;start_at&#34;: [ 23, 0 ], &#34;type&#34;: &#34;arc&#34; }, { &#34;center&#34;: &#34;p1&#34;, &#34;center_at&#34;: [ 0, 0 ], &#34;construction&#34;: false, &#34;end&#34;: &#34;p8&#34;, &#34;end_at&#34;: [ -8.499999999999996, 14.722431864335459 ], &#34;fixed&#34;: false, &#34;fully_constrained&#34;: true, &#34;id&#34;: &#34;a2&#34;, &#34;radius&#34;: 17, &#34;start&#34;: &#34;p6&#34;, &#34;start_at&#34;: [ 17, 0 ], &#34;type&#34;: &#34;arc&#34; }, { &#34;center&#34;: &#34;p3&#34;, &#34;center_at&#34;: [ -9.999999999999996, 17.320508075688775 ], &#34;construction&#34;: false, &#34;end&#34;: &#34;p8&#34;, &#34;end_at&#34;: [ -8.499999999999996, 14.722431864335459 ], &#34;fixed&#34;: false, &#34;fully_constrained&#34;: true, &#34;id&#34;: &#34;a3&#34;, &#34;radius&#34;: 2.999999999999999, &#34;start&#34;: &#34;p7&#34;, &#34;start_at&#34;: [ -11.499999999999995, 19.91858428704209 ], &#34;type&#34;: &#34;arc&#34; }, { &#34;center&#34;: &#34;p2&#34;, &#34;center_at&#34;: [ 20, 0 ], &#34;construction&#34;: false, &#34;end&#34;: &#34;p5&#34;, &#34;end_at&#34;: [ 23, 0 ], &#34;fixed&#34;: false, &#34;fully_constrained&#34;: true, &#34;id&#34;: &#34;a4&#34;, &#34;radius&#34;: 3, &#34;start&#34;: &#34;p6&#34;, &#34;start_at&#34;: [ 17, 0 ], &#34;type&#34;: &#34;arc&#34; }, { &#34;center&#34;: &#34;p1&#34;, &#34;center_at&#34;: [ 0, 0 ], &#34;construction&#34;: true, &#34;end&#34;: &#34;p3&#34;, &#34;end_at&#34;: [ -9.999999999999996, 17.320508075688775 ], &#34;fixed&#34;: false, &#34;fully_constrained&#34;: true, &#34;id&#34;: &#34;a5&#34;, &#34;radius&#34;: 20, &#34;start&#34;: &#34;p2&#34;, &#34;start_at&#34;: [ 20, 0 ], &#34;type&#34;: &#34;arc&#34; }, { &#34;construction&#34;: true, &#34;end&#34;: &#34;p2&#34;, &#34;end_at&#34;: [ 20, 0 ], &#34;fixed&#34;: false, &#34;fully_constrained&#34;: true, &#34;id&#34;: &#34;l1&#34;, &#34;start&#34;: &#34;p4&#34;, &#34;start_at&#34;: [ 10.000000000000002, 17.32050807568877 ], &#34;type&#34;: &#34;line&#34; }, { &#34;construction&#34;: true, &#34;end&#34;: &#34;p3&#34;, &#34;end_at&#34;: [ -9.999999999999996, 17.320508075688775 ], &#34;fixed&#34;: false, &#34;fully_constrained&#34;: true, &#34;id&#34;: &#34;l2&#34;, &#34;start&#34;: &#34;p4&#34;, &#34;start_at&#34;: [ 10.000000000000002, 17.32050807568877 ], &#34;type&#34;: &#34;line&#34; }, { &#34;construction&#34;: true, &#34;end&#34;: &#34;p10&#34;, &#34;end_at&#34;: [ 0, 100 ], &#34;fixed&#34;: true, &#34;fully_constrained&#34;: true, &#34;id&#34;: &#34;l3&#34;, &#34;link&#34;: &#34;j1&#34;, &#34;start&#34;: &#34;p9&#34;, &#34;start_at&#34;: [ 0, -100 ], &#34;type&#34;: &#34;line&#34; }, { &#34;construction&#34;: true, &#34;end&#34;: &#34;p12&#34;, &#34;end_at&#34;: [ 100, 0 ], &#34;fixed&#34;: true, &#34;fully_constrained&#34;: true, &#34;id&#34;: &#34;l4&#34;, &#34;link&#34;: &#34;j2&#34;, &#34;start&#34;: &#34;p11&#34;, &#34;start_at&#34;: [ -100, 0 ], &#34;type&#34;: &#34;line&#34; } ], &#34;dof&#34;: 0, &#34;failing&#34;: [], &#34;fully_constrained&#34;: true, &#34;id&#34;: 2, &#34;links&#34;: [ { &#34;id&#34;: &#34;j1&#34;, &#34;kind&#34;: &#34;project&#34;, &#34;source&#34;: { &#34;name&#34;: &#34;y&#34;, &#34;type&#34;: &#34;sketch_axis&#34; } }, { &#34;id&#34;: &#34;j2&#34;, &#34;kind&#34;: &#34;project&#34;, &#34;source&#34;: { &#34;name&#34;: &#34;x&#34;, &#34;type&#34;: &#34;sketch_axis&#34; } } ], &#34;name&#34;: &#34;Slots&#34;, &#34;planar_dof&#34;: 0, &#34;plane&#34;: { &#34;origin&#34;: [ 0, 0, 2.5 ], &#34;x_dir&#34;: [ 1, 0, 0 ], &#34;y_dir&#34;: [ 0, 1, 0 ] }, &#34;points&#34;: [ { &#34;at&#34;: [ 0, 0 ], &#34;fixed&#34;: true, &#34;fully_constrained&#34;: true, &#34;id&#34;: &#34;origin&#34;, &#34;link&#34;: null, &#34;world&#34;: [ 0, 0, 2.5 ] }, { &#34;at&#34;: [ 0, 0 ], &#34;fixed&#34;: false, &#34;fully_constrained&#34;: true, &#34;id&#34;: &#34;p1&#34;, &#34;link&#34;: null, &#34;world&#34;: [ 0, 0, 2.5 ] }, { &#34;at&#34;: [ 20, 0 ], &#34;fixed&#34;: false, &#34;fully_constrained&#34;: true, &#34;id&#34;: &#34;p2&#34;, &#34;link&#34;: null, &#34;world&#34;: [ 20, 0, 2.5 ] }, { &#34;at&#34;: [ -9.999999999999996, 17.320508075688775 ], &#34;fixed&#34;: false, &#34;fully_constrained&#34;: true, &#34;id&#34;: &#34;p3&#34;, &#34;link&#34;: null, &#34;world&#34;: [ -9.999999999999996, 17.320508075688775, 2.5 ] }, { &#34;at&#34;: [ 10.000000000000002, 17.32050807568877 ], &#34;fixed&#34;: false, &#34;fully_constrained&#34;: true, &#34;id&#34;: &#34;p4&#34;, &#34;link&#34;: null, &#34;world&#34;: [ 10.000000000000002, 17.32050807568877, 2.5 ] }, { &#34;at&#34;: [ 23, 0 ], &#34;fixed&#34;: false, &#34;fully_constrained&#34;: true, &#34;id&#34;: &#34;p5&#34;, &#34;link&#34;: null, &#34;world&#34;: [ 23, 0, 2.5 ] }, { &#34;at&#34;: [ 17, 0 ], &#34;fixed&#34;: false, &#34;fully_constrained&#34;: true, &#34;id&#34;: &#34;p6&#34;, &#34;link&#34;: null, &#34;world&#34;: [ 17, 0, 2.5 ] }, { &#34;at&#34;: [ -11.499999999999995, 19.91858428704209 ], &#34;fixed&#34;: false, &#34;fully_constrained&#34;: true, &#34;id&#34;: &#34;p7&#34;, &#34;link&#34;: null, &#34;world&#34;: [ -11.499999999999995, 19.91858428704209, 2.5 ] }, { &#34;at&#34;: [ -8.499999999999996, 14.722431864335459 ], &#34;fixed&#34;: false, &#34;fully_constrained&#34;: true, &#34;id&#34;: &#34;p8&#34;, &#34;link&#34;: null, &#34;world&#34;: [ -8.499999999999996, 14.722431864335459, 2.5 ] }, { &#34;at&#34;: [ 0, -100 ], &#34;fixed&#34;: true, &#34;fully_constrained&#34;: true, &#34;id&#34;: &#34;p9&#34;, &#34;link&#34;: &#34;j1&#34;, &#34;world&#34;: [ 0, -100, 2.5 ] }, { &#34;at&#34;: [ 0, 100 ], &#34;fixed&#34;: true, &#34;fully_constrained&#34;: true, &#34;id&#34;: &#34;p10&#34;, &#34;link&#34;: &#34;j1&#34;, &#34;world&#34;: [ 0, 100, 2.5 ] }, { &#34;at&#34;: [ -100, 0 ], &#34;fixed&#34;: true, &#34;fully_constrained&#34;: true, &#34;id&#34;: &#34;p11&#34;, &#34;link&#34;: &#34;j2&#34;, &#34;world&#34;: [ -100, 0, 2.5 ] }, { &#34;at&#34;: [ 100, 0 ], &#34;fixed&#34;: true, &#34;fully_constrained&#34;: true, &#34;id&#34;: &#34;p12&#34;, &#34;link&#34;: &#34;j2&#34;, &#34;world&#34;: [ 100, 0, 2.5 ] } ], &#34;profiles&#34;: [ { &#34;area_mm2&#34;: 279.6017461694916, &#34;centroid_sketch&#34;: [ 7.939179601336162, 13.751062439928651 ], &#34;curves&#34;: [ &#34;a1&#34;, &#34;a3&#34;, &#34;a2&#34;, &#34;a4&#34; ], &#34;holes&#34;: [], &#34;index&#34;: 0 } ], &#34;profiles_3d&#34;: [], &#34;status&#34;: &#34;solved&#34;, &#34;visible&#34;: false, &#34;wire_constraints&#34;: [], &#34;wires&#34;: [], &#34;wires_solve&#34;: null, &#34;world_plane&#34;: { &#34;origin&#34;: [ 0, 0, 2.5 ], &#34;x_dir&#34;: [ 1, 0, 0 ], &#34;y_dir&#34;: [ 0, 1, 0 ] } } } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0136 · passed
+Source revision: a48d0972041815067a7c74eb86c1f1f93982b43f
 Related record Overview API Reference SlotArcCenter2D Create a native curved slot profile.
 SlotArcCenter2D(center, start, width, *, end=None, sweep=None)
 Center and start define radius; supply exactly one of end direction or positive counter-clockwise sweep in degrees. Width is full cap diameter. Symbolic support is limited to qualified native expressions. Equivalent half-circle centerline of radius 20 mm and width 6 mm: SlotArcCenter2D((0, 0), (20, 0), 6, sweep=180) and SlotArcThreePoint2D((20, 0), (0, 20), (-20, 0), 6). In the center form the first point is the arc center, not a point on the slot. In the three-point form all three points lie on the centerline. The inner and outer radii of this example are 17 and 23 mm.
@@ -400,6 +399,318 @@ No explicit example-to-verification evidence link in this projection." /><link r
             
           
             
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+              Reusable angled sketch support
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+        
+      
+        
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
               SlotArcCenter2D cut in plate
             
           
@@ -707,318 +1018,6 @@ No explicit example-to-verification evidence link in this projection." /><link r
           
             
               Raised editable text
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-        
-      
-        
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-              Reusable angled sketch support
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
             
           
             
@@ -4985,7 +4984,7 @@ model = plate - sketch.extrude(through_all=True)
       &#34;volume_mm3&#34;: 30601.991269152542
     }
   ],
-  &#34;execution_id&#34;: &#34;bca996af-8875-442f-b3bc-e55945272f8b&#34;,
+  &#34;execution_id&#34;: &#34;eea990d5-d1ca-4dc1-a5a0-49d8fa4086dd&#34;,
   &#34;result&#34;: &#34;passed&#34;,
   &#34;sketch&#34;: {
     &#34;constraints&#34;: [
@@ -5555,9 +5554,9 @@ model = plate - sketch.extrude(through_all=True)
     Execution evidenceGeometry verificationIRNative modelNative session trace
   
   Qualification context
-  step0136 · passed (adopted)
-  Source revision: e6170fe8351a8926e1112b30fa2ced9cfa86abe0
-  Original execution: 3b405abfe1928eb0c0bfe87f24e81ce40e1081fa · Adoption evidence.
+  step0136 · passed
+  Source revision: a48d0972041815067a7c74eb86c1f1f93982b43f
+  
   
 
 
@@ -5619,36 +5618,34 @@ Equivalent half-circle centerline of radius 20 mm and width 6 mm: SlotArcCenter2
 
 	<meta itemprop="name" content="SlotArcCenter2D cut in plate">
 	<meta itemprop="description" content="Workspace index · Open normal example page
-Example Cone Mixed diameter and radius frustum Arbitrary direction Diagonal cylinder Negative direction Cylinder by radius Scaled vector Cylinder X Cylinder Y Cylinder Z Moved sphere Simple box Sphere Sphere by diameter TaperedBox example Torus OvalTube example RectTube example Tube example SlotArcCenter2D cut in plate SlotArcThreePoint2D cut in plate SlotCenterPoint2D cut in plate SlotCenterToCenter2D cut in plate Ellipse2D SlotOverall2D cut in plate Connected profile Connected profile profile_grid_exclude profile_grid_select RegularPolygon2D Individual native corner radii RoundedRectangle2D Plate sketch with radius and diameter circles Raised editable text Reusable angled sketch support Independent named copy Asymmetric chamfer Vertical edges extrude_cut extrude_intersection extrude_interval extrude_negative extrude_positive extrude_symmetric extrude_tube extrude_union extrude_xz Countersink on negative extrusion bottom Native planar face selection Face-attached through cut Hole rim Top face edges Vertical edges Copy, rotate and place a hole composition hole_counterbore hole_countersink hole_simple hole_threaded Circular frustum Named polygon Material and independent appearance Entire rectangle without a hole Only the circular disk Plate with a hole Turned cylinder Open tray composite intersect containing intersect curved intersect cut Cut 2D Face hole intersect Intersect 2D Stack two boxes moved cut nested cut Overlapping boxes round boss round through hole Chain three boxes unchanged cut Union 2D Direct consumer Plate Independent rounded contours Mirror an asymmetric body circular pattern Legacy named cut pattern linear pattern Closed contour pattern rectangular pattern Create an associative circular sketch pattern. Linear holes Mirror sketch curves with native symmetry constraints. Create an associative rectangular sketch pattern. Editable compensated dimensions Dimensioned constant in native pattern count and spacing Post-construction length Post-construction length Editable centered box Native mathematical dependencies Editable path width and corner radius Function-based editable plate Editable polygon width and corner radius Static assembly context Static assembly decorator Component context Component decorator Editable class-based plate Component material and appearance Component profile and explicit compensated width Three linked cubes with automatic and manual views Native Hinge Linked native Hinge Linked component copy Ordered occurrence placement Absolute box Absolute placement of a right-nested union Absolute sphere with explicit anchor align top Box with corner origin Horizontal cylinder resting on Z zero Explicit oblique sketch frame Move a box Move, cut, then move again Move a composite Boolean tool Move the result of a nested union Editable plate with movable hole Parametric bottom anchor (consumer regression) Rotate the same body using axis and angle Rotate an asymmetric body Plate sketch Nested assembly placement Attached cutter Side attachment Top attachment of an oriented cylinder Nested named components Centered on the top face on side on top Optional front and rear display plates Display plate positions Size table Configured child definition Optional native cut Editable sheet blank Contour flange Edge flange Native fold Hem Path flange Perforate Technical plate drawing Open Primary record Model and source Model Published native model preview Design information Authored API example description (exact same model source):
+Example Cone Mixed diameter and radius frustum Arbitrary direction Diagonal cylinder Negative direction Cylinder by radius Scaled vector Cylinder X Cylinder Y Cylinder Z Moved sphere Simple box Sphere Sphere by diameter TaperedBox example Torus OvalTube example RectTube example Tube example Reusable angled sketch support SlotArcCenter2D cut in plate SlotArcThreePoint2D cut in plate SlotCenterPoint2D cut in plate SlotCenterToCenter2D cut in plate Ellipse2D SlotOverall2D cut in plate Connected profile Connected profile profile_grid_exclude profile_grid_select RegularPolygon2D Individual native corner radii RoundedRectangle2D Plate sketch with radius and diameter circles Raised editable text Independent named copy Asymmetric chamfer Vertical edges extrude_cut extrude_intersection extrude_interval extrude_negative extrude_positive extrude_symmetric extrude_tube extrude_union extrude_xz Countersink on negative extrusion bottom Native planar face selection Face-attached through cut Hole rim Top face edges Vertical edges Copy, rotate and place a hole composition hole_counterbore hole_countersink hole_simple hole_threaded Circular frustum Named polygon Material and independent appearance Entire rectangle without a hole Only the circular disk Plate with a hole Turned cylinder Open tray composite intersect containing intersect curved intersect cut Cut 2D Face hole intersect Intersect 2D Stack two boxes moved cut nested cut Overlapping boxes round boss round through hole Chain three boxes unchanged cut Union 2D Direct consumer Plate Independent rounded contours Mirror an asymmetric body circular pattern Legacy named cut pattern linear pattern Closed contour pattern rectangular pattern Create an associative circular sketch pattern. Linear holes Mirror sketch curves with native symmetry constraints. Create an associative rectangular sketch pattern. Editable compensated dimensions Dimensioned constant in native pattern count and spacing Post-construction length Post-construction length Editable centered box Native mathematical dependencies Editable path width and corner radius Function-based editable plate Editable polygon width and corner radius Static assembly context Static assembly decorator Component context Component decorator Editable class-based plate Component material and appearance Component profile and explicit compensated width Three linked cubes with automatic and manual views Native Hinge Linked native Hinge Linked component copy Ordered occurrence placement Absolute box Absolute placement of a right-nested union Absolute sphere with explicit anchor align top Box with corner origin Horizontal cylinder resting on Z zero Explicit oblique sketch frame Move a box Move, cut, then move again Move a composite Boolean tool Move the result of a nested union Editable plate with movable hole Parametric bottom anchor (consumer regression) Rotate the same body using axis and angle Rotate an asymmetric body Plate sketch Nested assembly placement Attached cutter Side attachment Top attachment of an oriented cylinder Nested named components Centered on the top face on side on top Optional front and rear display plates Display plate positions Size table Configured child definition Optional native cut Editable sheet blank Contour flange Edge flange Native fold Hem Path flange Perforate Technical plate drawing Open Primary record Model and source Model Published native model preview Design information Authored API example description (exact same model source):
 Cut a slot through a plate.
 Model source examples/arc_center_slot/model.py
 from cbpf import Box, Faces, Sketch, SlotArcCenter2D plate = Box(80, 80, 5) with Sketch(&#34;Slots&#34;, plane=plate.face(Faces.TOP)) as sketch: SlotArcCenter2D((0, 0), (20, 0), 6, sweep=120) model = plate - sketch.extrude(through_all=True) Model parameters Declared parameters from the expected model IR; not measured backend values.
 No named model parameters declared.
 Expected model setup (IR) { &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;left&#34;: { &#34;geometry&#34;: { &#34;height&#34;: 5, &#34;length&#34;: 80, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: 80 }, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;operation&#34;: &#34;cut&#34;, &#34;right&#34;: { &#34;geometry&#34;: { &#34;direction&#34;: null, &#34;distance&#34;: null, &#34;source&#34;: { &#34;entities&#34;: [ { &#34;center&#34;: [ 0, 0 ], &#34;construction&#34;: &#34;arc_center&#34;, &#34;position&#34;: [ 0, 0 ], &#34;start&#34;: [ 20, 0 ], &#34;sweep&#34;: 120, &#34;type&#34;: &#34;curved_slot2d&#34;, &#34;width&#34;: 6 } ], &#34;name&#34;: &#34;Slots&#34;, &#34;plane&#34;: { &#34;owner&#34;: { &#34;geometry&#34;: { &#34;height&#34;: 5, &#34;length&#34;: 80, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: 80 }, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;selector&#34;: &#34;top&#34;, &#34;type&#34;: &#34;face&#34; }, &#34;type&#34;: &#34;sketch&#34; }, &#34;through_all&#34;: true, &#34;type&#34;: &#34;extrude&#34; }, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;type&#34;: &#34;boolean&#34; }, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 Body Closed Volume (mm³) Bounds (mm) Box true 30601.991269152542 Min: [-40,-40,-2.5000000000000027]
-Max: [40,40,2.5000000000000004] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 40, 40, 2.5000000000000004 ], &#34;minimum&#34;: [ -40, -40, -2.5000000000000027 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 30601.991269152542 } ], &#34;execution_id&#34;: &#34;bca996af-8875-442f-b3bc-e55945272f8b&#34;, &#34;result&#34;: &#34;passed&#34;, &#34;sketch&#34;: { &#34;constraints&#34;: [ { &#34;a&#34;: 0, &#34;b&#34;: 2, &#34;id&#34;: &#34;k1&#34;, &#34;name&#34;: &#34;Tangent&#34;, &#34;type&#34;: &#34;tangent&#34; }, { &#34;a&#34;: 1, &#34;b&#34;: 2, &#34;id&#34;: &#34;k2&#34;, &#34;name&#34;: &#34;Tangent&#34;, &#34;type&#34;: &#34;tangent&#34; }, { &#34;a&#34;: 0, &#34;b&#34;: 3, &#34;id&#34;: &#34;k3&#34;, &#34;name&#34;: &#34;Tangent&#34;, &#34;type&#34;: &#34;tangent&#34; }, { &#34;a&#34;: 1, &#34;b&#34;: 3, &#34;id&#34;: &#34;k4&#34;, &#34;name&#34;: &#34;Tangent&#34;, &#34;type&#34;: &#34;tangent&#34; }, { &#34;c&#34;: 4, &#34;id&#34;: &#34;k5&#34;, &#34;name&#34;: &#34;Coincident&#34;, &#34;p&#34;: 4, &#34;type&#34;: &#34;point_on_curve&#34; }, { &#34;a&#34;: 5, &#34;b&#34;: 6, &#34;id&#34;: &#34;k6&#34;, &#34;name&#34;: &#34;Equal&#34;, &#34;type&#34;: &#34;equal&#34; }, { &#34;c&#34;: 4, &#34;expression&#34;: &#34;20&#34;, &#34;id&#34;: &#34;k7&#34;, &#34;name&#34;: &#34;RadialDimension&#34;, &#34;param&#34;: &#34;d4&#34;, &#34;type&#34;: &#34;radius&#34;, &#34;value&#34;: 20 }, { &#34;c&#34;: 4, &#34;expression&#34;: &#34;120&#34;, &#34;id&#34;: &#34;k8&#34;, &#34;name&#34;: &#34;AngularDimension&#34;, &#34;param&#34;: &#34;d5&#34;, &#34;type&#34;: &#34;arc_sweep&#34;, &#34;value&#34;: 2.0943951023931953 }, { &#34;c&#34;: 7, &#34;id&#34;: &#34;k9&#34;, &#34;name&#34;: &#34;Coincident&#34;, &#34;p&#34;: 1, &#34;type&#34;: &#34;point_on_curve&#34; }, { &#34;c&#34;: 8, &#34;id&#34;: &#34;k10&#34;, &#34;name&#34;: &#34;Coincident&#34;, &#34;p&#34;: 1, &#34;type&#34;: &#34;point_on_curve&#34; }, { &#34;c&#34;: 8, &#34;id&#34;: &#34;k11&#34;, &#34;name&#34;: &#34;Coincident&#34;, &#34;p&#34;: 2, &#34;type&#34;: &#34;point_on_curve&#34; }, { &#34;expression&#34;: &#34;23 mm&#34;, &#34;id&#34;: &#34;k12&#34;, &#34;name&#34;: &#34;LinearDimension&#34;, &#34;p&#34;: 0, &#34;param&#34;: &#34;d6&#34;, &#34;q&#34;: 5, &#34;type&#34;: &#34;distance_x&#34;, &#34;value&#34;: 23 } ], &#34;curves&#34;: [ { &#34;center&#34;: &#34;p1&#34;, &#34;center_at&#34;: [ 0, 0 ], &#34;construction&#34;: false, &#34;end&#34;: &#34;p7&#34;, &#34;end_at&#34;: [ -11.499999999999995, 19.91858428704209 ], &#34;fixed&#34;: false, &#34;fully_constrained&#34;: true, &#34;id&#34;: &#34;a1&#34;, &#34;radius&#34;: 23, &#34;start&#34;: &#34;p5&#34;, &#34;start_at&#34;: [ 23, 0 ], &#34;type&#34;: &#34;arc&#34; }, { &#34;center&#34;: &#34;p1&#34;, &#34;center_at&#34;: [ 0, 0 ], &#34;construction&#34;: false, &#34;end&#34;: &#34;p8&#34;, &#34;end_at&#34;: [ -8.499999999999996, 14.722431864335459 ], &#34;fixed&#34;: false, &#34;fully_constrained&#34;: true, &#34;id&#34;: &#34;a2&#34;, &#34;radius&#34;: 17, &#34;start&#34;: &#34;p6&#34;, &#34;start_at&#34;: [ 17, 0 ], &#34;type&#34;: &#34;arc&#34; }, { &#34;center&#34;: &#34;p3&#34;, &#34;center_at&#34;: [ -9.999999999999996, 17.320508075688775 ], &#34;construction&#34;: false, &#34;end&#34;: &#34;p8&#34;, &#34;end_at&#34;: [ -8.499999999999996, 14.722431864335459 ], &#34;fixed&#34;: false, &#34;fully_constrained&#34;: true, &#34;id&#34;: &#34;a3&#34;, &#34;radius&#34;: 2.999999999999999, &#34;start&#34;: &#34;p7&#34;, &#34;start_at&#34;: [ -11.499999999999995, 19.91858428704209 ], &#34;type&#34;: &#34;arc&#34; }, { &#34;center&#34;: &#34;p2&#34;, &#34;center_at&#34;: [ 20, 0 ], &#34;construction&#34;: false, &#34;end&#34;: &#34;p5&#34;, &#34;end_at&#34;: [ 23, 0 ], &#34;fixed&#34;: false, &#34;fully_constrained&#34;: true, &#34;id&#34;: &#34;a4&#34;, &#34;radius&#34;: 3, &#34;start&#34;: &#34;p6&#34;, &#34;start_at&#34;: [ 17, 0 ], &#34;type&#34;: &#34;arc&#34; }, { &#34;center&#34;: &#34;p1&#34;, &#34;center_at&#34;: [ 0, 0 ], &#34;construction&#34;: true, &#34;end&#34;: &#34;p3&#34;, &#34;end_at&#34;: [ -9.999999999999996, 17.320508075688775 ], &#34;fixed&#34;: false, &#34;fully_constrained&#34;: true, &#34;id&#34;: &#34;a5&#34;, &#34;radius&#34;: 20, &#34;start&#34;: &#34;p2&#34;, &#34;start_at&#34;: [ 20, 0 ], &#34;type&#34;: &#34;arc&#34; }, { &#34;construction&#34;: true, &#34;end&#34;: &#34;p2&#34;, &#34;end_at&#34;: [ 20, 0 ], &#34;fixed&#34;: false, &#34;fully_constrained&#34;: true, &#34;id&#34;: &#34;l1&#34;, &#34;start&#34;: &#34;p4&#34;, &#34;start_at&#34;: [ 10.000000000000002, 17.32050807568877 ], &#34;type&#34;: &#34;line&#34; }, { &#34;construction&#34;: true, &#34;end&#34;: &#34;p3&#34;, &#34;end_at&#34;: [ -9.999999999999996, 17.320508075688775 ], &#34;fixed&#34;: false, &#34;fully_constrained&#34;: true, &#34;id&#34;: &#34;l2&#34;, &#34;start&#34;: &#34;p4&#34;, &#34;start_at&#34;: [ 10.000000000000002, 17.32050807568877 ], &#34;type&#34;: &#34;line&#34; }, { &#34;construction&#34;: true, &#34;end&#34;: &#34;p10&#34;, &#34;end_at&#34;: [ 0, 100 ], &#34;fixed&#34;: true, &#34;fully_constrained&#34;: true, &#34;id&#34;: &#34;l3&#34;, &#34;link&#34;: &#34;j1&#34;, &#34;start&#34;: &#34;p9&#34;, &#34;start_at&#34;: [ 0, -100 ], &#34;type&#34;: &#34;line&#34; }, { &#34;construction&#34;: true, &#34;end&#34;: &#34;p12&#34;, &#34;end_at&#34;: [ 100, 0 ], &#34;fixed&#34;: true, &#34;fully_constrained&#34;: true, &#34;id&#34;: &#34;l4&#34;, &#34;link&#34;: &#34;j2&#34;, &#34;start&#34;: &#34;p11&#34;, &#34;start_at&#34;: [ -100, 0 ], &#34;type&#34;: &#34;line&#34; } ], &#34;dof&#34;: 0, &#34;failing&#34;: [], &#34;fully_constrained&#34;: true, &#34;id&#34;: 2, &#34;links&#34;: [ { &#34;id&#34;: &#34;j1&#34;, &#34;kind&#34;: &#34;project&#34;, &#34;source&#34;: { &#34;name&#34;: &#34;y&#34;, &#34;type&#34;: &#34;sketch_axis&#34; } }, { &#34;id&#34;: &#34;j2&#34;, &#34;kind&#34;: &#34;project&#34;, &#34;source&#34;: { &#34;name&#34;: &#34;x&#34;, &#34;type&#34;: &#34;sketch_axis&#34; } } ], &#34;name&#34;: &#34;Slots&#34;, &#34;planar_dof&#34;: 0, &#34;plane&#34;: { &#34;origin&#34;: [ 0, 0, 2.5 ], &#34;x_dir&#34;: [ 1, 0, 0 ], &#34;y_dir&#34;: [ 0, 1, 0 ] }, &#34;points&#34;: [ { &#34;at&#34;: [ 0, 0 ], &#34;fixed&#34;: true, &#34;fully_constrained&#34;: true, &#34;id&#34;: &#34;origin&#34;, &#34;link&#34;: null, &#34;world&#34;: [ 0, 0, 2.5 ] }, { &#34;at&#34;: [ 0, 0 ], &#34;fixed&#34;: false, &#34;fully_constrained&#34;: true, &#34;id&#34;: &#34;p1&#34;, &#34;link&#34;: null, &#34;world&#34;: [ 0, 0, 2.5 ] }, { &#34;at&#34;: [ 20, 0 ], &#34;fixed&#34;: false, &#34;fully_constrained&#34;: true, &#34;id&#34;: &#34;p2&#34;, &#34;link&#34;: null, &#34;world&#34;: [ 20, 0, 2.5 ] }, { &#34;at&#34;: [ -9.999999999999996, 17.320508075688775 ], &#34;fixed&#34;: false, &#34;fully_constrained&#34;: true, &#34;id&#34;: &#34;p3&#34;, &#34;link&#34;: null, &#34;world&#34;: [ -9.999999999999996, 17.320508075688775, 2.5 ] }, { &#34;at&#34;: [ 10.000000000000002, 17.32050807568877 ], &#34;fixed&#34;: false, &#34;fully_constrained&#34;: true, &#34;id&#34;: &#34;p4&#34;, &#34;link&#34;: null, &#34;world&#34;: [ 10.000000000000002, 17.32050807568877, 2.5 ] }, { &#34;at&#34;: [ 23, 0 ], &#34;fixed&#34;: false, &#34;fully_constrained&#34;: true, &#34;id&#34;: &#34;p5&#34;, &#34;link&#34;: null, &#34;world&#34;: [ 23, 0, 2.5 ] }, { &#34;at&#34;: [ 17, 0 ], &#34;fixed&#34;: false, &#34;fully_constrained&#34;: true, &#34;id&#34;: &#34;p6&#34;, &#34;link&#34;: null, &#34;world&#34;: [ 17, 0, 2.5 ] }, { &#34;at&#34;: [ -11.499999999999995, 19.91858428704209 ], &#34;fixed&#34;: false, &#34;fully_constrained&#34;: true, &#34;id&#34;: &#34;p7&#34;, &#34;link&#34;: null, &#34;world&#34;: [ -11.499999999999995, 19.91858428704209, 2.5 ] }, { &#34;at&#34;: [ -8.499999999999996, 14.722431864335459 ], &#34;fixed&#34;: false, &#34;fully_constrained&#34;: true, &#34;id&#34;: &#34;p8&#34;, &#34;link&#34;: null, &#34;world&#34;: [ -8.499999999999996, 14.722431864335459, 2.5 ] }, { &#34;at&#34;: [ 0, -100 ], &#34;fixed&#34;: true, &#34;fully_constrained&#34;: true, &#34;id&#34;: &#34;p9&#34;, &#34;link&#34;: &#34;j1&#34;, &#34;world&#34;: [ 0, -100, 2.5 ] }, { &#34;at&#34;: [ 0, 100 ], &#34;fixed&#34;: true, &#34;fully_constrained&#34;: true, &#34;id&#34;: &#34;p10&#34;, &#34;link&#34;: &#34;j1&#34;, &#34;world&#34;: [ 0, 100, 2.5 ] }, { &#34;at&#34;: [ -100, 0 ], &#34;fixed&#34;: true, &#34;fully_constrained&#34;: true, &#34;id&#34;: &#34;p11&#34;, &#34;link&#34;: &#34;j2&#34;, &#34;world&#34;: [ -100, 0, 2.5 ] }, { &#34;at&#34;: [ 100, 0 ], &#34;fixed&#34;: true, &#34;fully_constrained&#34;: true, &#34;id&#34;: &#34;p12&#34;, &#34;link&#34;: &#34;j2&#34;, &#34;world&#34;: [ 100, 0, 2.5 ] } ], &#34;profiles&#34;: [ { &#34;area_mm2&#34;: 279.6017461694916, &#34;centroid_sketch&#34;: [ 7.939179601336162, 13.751062439928651 ], &#34;curves&#34;: [ &#34;a1&#34;, &#34;a3&#34;, &#34;a2&#34;, &#34;a4&#34; ], &#34;holes&#34;: [], &#34;index&#34;: 0 } ], &#34;profiles_3d&#34;: [], &#34;status&#34;: &#34;solved&#34;, &#34;visible&#34;: false, &#34;wire_constraints&#34;: [], &#34;wires&#34;: [], &#34;wires_solve&#34;: null, &#34;world_plane&#34;: { &#34;origin&#34;: [ 0, 0, 2.5 ], &#34;x_dir&#34;: [ 1, 0, 0 ], &#34;y_dir&#34;: [ 0, 1, 0 ] } } } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0136 · passed (adopted)
-Source revision: e6170fe8351a8926e1112b30fa2ced9cfa86abe0
-Original execution: 3b405abfe1928eb0c0bfe87f24e81ce40e1081fa · Adoption evidence.
+Max: [40,40,2.5000000000000004] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 40, 40, 2.5000000000000004 ], &#34;minimum&#34;: [ -40, -40, -2.5000000000000027 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 30601.991269152542 } ], &#34;execution_id&#34;: &#34;eea990d5-d1ca-4dc1-a5a0-49d8fa4086dd&#34;, &#34;result&#34;: &#34;passed&#34;, &#34;sketch&#34;: { &#34;constraints&#34;: [ { &#34;a&#34;: 0, &#34;b&#34;: 2, &#34;id&#34;: &#34;k1&#34;, &#34;name&#34;: &#34;Tangent&#34;, &#34;type&#34;: &#34;tangent&#34; }, { &#34;a&#34;: 1, &#34;b&#34;: 2, &#34;id&#34;: &#34;k2&#34;, &#34;name&#34;: &#34;Tangent&#34;, &#34;type&#34;: &#34;tangent&#34; }, { &#34;a&#34;: 0, &#34;b&#34;: 3, &#34;id&#34;: &#34;k3&#34;, &#34;name&#34;: &#34;Tangent&#34;, &#34;type&#34;: &#34;tangent&#34; }, { &#34;a&#34;: 1, &#34;b&#34;: 3, &#34;id&#34;: &#34;k4&#34;, &#34;name&#34;: &#34;Tangent&#34;, &#34;type&#34;: &#34;tangent&#34; }, { &#34;c&#34;: 4, &#34;id&#34;: &#34;k5&#34;, &#34;name&#34;: &#34;Coincident&#34;, &#34;p&#34;: 4, &#34;type&#34;: &#34;point_on_curve&#34; }, { &#34;a&#34;: 5, &#34;b&#34;: 6, &#34;id&#34;: &#34;k6&#34;, &#34;name&#34;: &#34;Equal&#34;, &#34;type&#34;: &#34;equal&#34; }, { &#34;c&#34;: 4, &#34;expression&#34;: &#34;20&#34;, &#34;id&#34;: &#34;k7&#34;, &#34;name&#34;: &#34;RadialDimension&#34;, &#34;param&#34;: &#34;d4&#34;, &#34;type&#34;: &#34;radius&#34;, &#34;value&#34;: 20 }, { &#34;c&#34;: 4, &#34;expression&#34;: &#34;120&#34;, &#34;id&#34;: &#34;k8&#34;, &#34;name&#34;: &#34;AngularDimension&#34;, &#34;param&#34;: &#34;d5&#34;, &#34;type&#34;: &#34;arc_sweep&#34;, &#34;value&#34;: 2.0943951023931953 }, { &#34;c&#34;: 7, &#34;id&#34;: &#34;k9&#34;, &#34;name&#34;: &#34;Coincident&#34;, &#34;p&#34;: 1, &#34;type&#34;: &#34;point_on_curve&#34; }, { &#34;c&#34;: 8, &#34;id&#34;: &#34;k10&#34;, &#34;name&#34;: &#34;Coincident&#34;, &#34;p&#34;: 1, &#34;type&#34;: &#34;point_on_curve&#34; }, { &#34;c&#34;: 8, &#34;id&#34;: &#34;k11&#34;, &#34;name&#34;: &#34;Coincident&#34;, &#34;p&#34;: 2, &#34;type&#34;: &#34;point_on_curve&#34; }, { &#34;expression&#34;: &#34;23 mm&#34;, &#34;id&#34;: &#34;k12&#34;, &#34;name&#34;: &#34;LinearDimension&#34;, &#34;p&#34;: 0, &#34;param&#34;: &#34;d6&#34;, &#34;q&#34;: 5, &#34;type&#34;: &#34;distance_x&#34;, &#34;value&#34;: 23 } ], &#34;curves&#34;: [ { &#34;center&#34;: &#34;p1&#34;, &#34;center_at&#34;: [ 0, 0 ], &#34;construction&#34;: false, &#34;end&#34;: &#34;p7&#34;, &#34;end_at&#34;: [ -11.499999999999995, 19.91858428704209 ], &#34;fixed&#34;: false, &#34;fully_constrained&#34;: true, &#34;id&#34;: &#34;a1&#34;, &#34;radius&#34;: 23, &#34;start&#34;: &#34;p5&#34;, &#34;start_at&#34;: [ 23, 0 ], &#34;type&#34;: &#34;arc&#34; }, { &#34;center&#34;: &#34;p1&#34;, &#34;center_at&#34;: [ 0, 0 ], &#34;construction&#34;: false, &#34;end&#34;: &#34;p8&#34;, &#34;end_at&#34;: [ -8.499999999999996, 14.722431864335459 ], &#34;fixed&#34;: false, &#34;fully_constrained&#34;: true, &#34;id&#34;: &#34;a2&#34;, &#34;radius&#34;: 17, &#34;start&#34;: &#34;p6&#34;, &#34;start_at&#34;: [ 17, 0 ], &#34;type&#34;: &#34;arc&#34; }, { &#34;center&#34;: &#34;p3&#34;, &#34;center_at&#34;: [ -9.999999999999996, 17.320508075688775 ], &#34;construction&#34;: false, &#34;end&#34;: &#34;p8&#34;, &#34;end_at&#34;: [ -8.499999999999996, 14.722431864335459 ], &#34;fixed&#34;: false, &#34;fully_constrained&#34;: true, &#34;id&#34;: &#34;a3&#34;, &#34;radius&#34;: 2.999999999999999, &#34;start&#34;: &#34;p7&#34;, &#34;start_at&#34;: [ -11.499999999999995, 19.91858428704209 ], &#34;type&#34;: &#34;arc&#34; }, { &#34;center&#34;: &#34;p2&#34;, &#34;center_at&#34;: [ 20, 0 ], &#34;construction&#34;: false, &#34;end&#34;: &#34;p5&#34;, &#34;end_at&#34;: [ 23, 0 ], &#34;fixed&#34;: false, &#34;fully_constrained&#34;: true, &#34;id&#34;: &#34;a4&#34;, &#34;radius&#34;: 3, &#34;start&#34;: &#34;p6&#34;, &#34;start_at&#34;: [ 17, 0 ], &#34;type&#34;: &#34;arc&#34; }, { &#34;center&#34;: &#34;p1&#34;, &#34;center_at&#34;: [ 0, 0 ], &#34;construction&#34;: true, &#34;end&#34;: &#34;p3&#34;, &#34;end_at&#34;: [ -9.999999999999996, 17.320508075688775 ], &#34;fixed&#34;: false, &#34;fully_constrained&#34;: true, &#34;id&#34;: &#34;a5&#34;, &#34;radius&#34;: 20, &#34;start&#34;: &#34;p2&#34;, &#34;start_at&#34;: [ 20, 0 ], &#34;type&#34;: &#34;arc&#34; }, { &#34;construction&#34;: true, &#34;end&#34;: &#34;p2&#34;, &#34;end_at&#34;: [ 20, 0 ], &#34;fixed&#34;: false, &#34;fully_constrained&#34;: true, &#34;id&#34;: &#34;l1&#34;, &#34;start&#34;: &#34;p4&#34;, &#34;start_at&#34;: [ 10.000000000000002, 17.32050807568877 ], &#34;type&#34;: &#34;line&#34; }, { &#34;construction&#34;: true, &#34;end&#34;: &#34;p3&#34;, &#34;end_at&#34;: [ -9.999999999999996, 17.320508075688775 ], &#34;fixed&#34;: false, &#34;fully_constrained&#34;: true, &#34;id&#34;: &#34;l2&#34;, &#34;start&#34;: &#34;p4&#34;, &#34;start_at&#34;: [ 10.000000000000002, 17.32050807568877 ], &#34;type&#34;: &#34;line&#34; }, { &#34;construction&#34;: true, &#34;end&#34;: &#34;p10&#34;, &#34;end_at&#34;: [ 0, 100 ], &#34;fixed&#34;: true, &#34;fully_constrained&#34;: true, &#34;id&#34;: &#34;l3&#34;, &#34;link&#34;: &#34;j1&#34;, &#34;start&#34;: &#34;p9&#34;, &#34;start_at&#34;: [ 0, -100 ], &#34;type&#34;: &#34;line&#34; }, { &#34;construction&#34;: true, &#34;end&#34;: &#34;p12&#34;, &#34;end_at&#34;: [ 100, 0 ], &#34;fixed&#34;: true, &#34;fully_constrained&#34;: true, &#34;id&#34;: &#34;l4&#34;, &#34;link&#34;: &#34;j2&#34;, &#34;start&#34;: &#34;p11&#34;, &#34;start_at&#34;: [ -100, 0 ], &#34;type&#34;: &#34;line&#34; } ], &#34;dof&#34;: 0, &#34;failing&#34;: [], &#34;fully_constrained&#34;: true, &#34;id&#34;: 2, &#34;links&#34;: [ { &#34;id&#34;: &#34;j1&#34;, &#34;kind&#34;: &#34;project&#34;, &#34;source&#34;: { &#34;name&#34;: &#34;y&#34;, &#34;type&#34;: &#34;sketch_axis&#34; } }, { &#34;id&#34;: &#34;j2&#34;, &#34;kind&#34;: &#34;project&#34;, &#34;source&#34;: { &#34;name&#34;: &#34;x&#34;, &#34;type&#34;: &#34;sketch_axis&#34; } } ], &#34;name&#34;: &#34;Slots&#34;, &#34;planar_dof&#34;: 0, &#34;plane&#34;: { &#34;origin&#34;: [ 0, 0, 2.5 ], &#34;x_dir&#34;: [ 1, 0, 0 ], &#34;y_dir&#34;: [ 0, 1, 0 ] }, &#34;points&#34;: [ { &#34;at&#34;: [ 0, 0 ], &#34;fixed&#34;: true, &#34;fully_constrained&#34;: true, &#34;id&#34;: &#34;origin&#34;, &#34;link&#34;: null, &#34;world&#34;: [ 0, 0, 2.5 ] }, { &#34;at&#34;: [ 0, 0 ], &#34;fixed&#34;: false, &#34;fully_constrained&#34;: true, &#34;id&#34;: &#34;p1&#34;, &#34;link&#34;: null, &#34;world&#34;: [ 0, 0, 2.5 ] }, { &#34;at&#34;: [ 20, 0 ], &#34;fixed&#34;: false, &#34;fully_constrained&#34;: true, &#34;id&#34;: &#34;p2&#34;, &#34;link&#34;: null, &#34;world&#34;: [ 20, 0, 2.5 ] }, { &#34;at&#34;: [ -9.999999999999996, 17.320508075688775 ], &#34;fixed&#34;: false, &#34;fully_constrained&#34;: true, &#34;id&#34;: &#34;p3&#34;, &#34;link&#34;: null, &#34;world&#34;: [ -9.999999999999996, 17.320508075688775, 2.5 ] }, { &#34;at&#34;: [ 10.000000000000002, 17.32050807568877 ], &#34;fixed&#34;: false, &#34;fully_constrained&#34;: true, &#34;id&#34;: &#34;p4&#34;, &#34;link&#34;: null, &#34;world&#34;: [ 10.000000000000002, 17.32050807568877, 2.5 ] }, { &#34;at&#34;: [ 23, 0 ], &#34;fixed&#34;: false, &#34;fully_constrained&#34;: true, &#34;id&#34;: &#34;p5&#34;, &#34;link&#34;: null, &#34;world&#34;: [ 23, 0, 2.5 ] }, { &#34;at&#34;: [ 17, 0 ], &#34;fixed&#34;: false, &#34;fully_constrained&#34;: true, &#34;id&#34;: &#34;p6&#34;, &#34;link&#34;: null, &#34;world&#34;: [ 17, 0, 2.5 ] }, { &#34;at&#34;: [ -11.499999999999995, 19.91858428704209 ], &#34;fixed&#34;: false, &#34;fully_constrained&#34;: true, &#34;id&#34;: &#34;p7&#34;, &#34;link&#34;: null, &#34;world&#34;: [ -11.499999999999995, 19.91858428704209, 2.5 ] }, { &#34;at&#34;: [ -8.499999999999996, 14.722431864335459 ], &#34;fixed&#34;: false, &#34;fully_constrained&#34;: true, &#34;id&#34;: &#34;p8&#34;, &#34;link&#34;: null, &#34;world&#34;: [ -8.499999999999996, 14.722431864335459, 2.5 ] }, { &#34;at&#34;: [ 0, -100 ], &#34;fixed&#34;: true, &#34;fully_constrained&#34;: true, &#34;id&#34;: &#34;p9&#34;, &#34;link&#34;: &#34;j1&#34;, &#34;world&#34;: [ 0, -100, 2.5 ] }, { &#34;at&#34;: [ 0, 100 ], &#34;fixed&#34;: true, &#34;fully_constrained&#34;: true, &#34;id&#34;: &#34;p10&#34;, &#34;link&#34;: &#34;j1&#34;, &#34;world&#34;: [ 0, 100, 2.5 ] }, { &#34;at&#34;: [ -100, 0 ], &#34;fixed&#34;: true, &#34;fully_constrained&#34;: true, &#34;id&#34;: &#34;p11&#34;, &#34;link&#34;: &#34;j2&#34;, &#34;world&#34;: [ -100, 0, 2.5 ] }, { &#34;at&#34;: [ 100, 0 ], &#34;fixed&#34;: true, &#34;fully_constrained&#34;: true, &#34;id&#34;: &#34;p12&#34;, &#34;link&#34;: &#34;j2&#34;, &#34;world&#34;: [ 100, 0, 2.5 ] } ], &#34;profiles&#34;: [ { &#34;area_mm2&#34;: 279.6017461694916, &#34;centroid_sketch&#34;: [ 7.939179601336162, 13.751062439928651 ], &#34;curves&#34;: [ &#34;a1&#34;, &#34;a3&#34;, &#34;a2&#34;, &#34;a4&#34; ], &#34;holes&#34;: [], &#34;index&#34;: 0 } ], &#34;profiles_3d&#34;: [], &#34;status&#34;: &#34;solved&#34;, &#34;visible&#34;: false, &#34;wire_constraints&#34;: [], &#34;wires&#34;: [], &#34;wires_solve&#34;: null, &#34;world_plane&#34;: { &#34;origin&#34;: [ 0, 0, 2.5 ], &#34;x_dir&#34;: [ 1, 0, 0 ], &#34;y_dir&#34;: [ 0, 1, 0 ] } } } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0136 · passed
+Source revision: a48d0972041815067a7c74eb86c1f1f93982b43f
 Related record Overview API Reference SlotArcCenter2D Create a native curved slot profile.
 SlotArcCenter2D(center, start, width, *, end=None, sweep=None)
 Center and start define radius; supply exactly one of end direction or positive counter-clockwise sweep in degrees. Width is full cap diameter. Symbolic support is limited to qualified native expressions. Equivalent half-circle centerline of radius 20 mm and width 6 mm: SlotArcCenter2D((0, 0), (20, 0), 6, sweep=180) and SlotArcThreePoint2D((20, 0), (0, 20), (-20, 0), 6). In the center form the first point is the arc center, not a point on the slot. In the three-point form all three points lie on the centerline. The inner and outer radii of this example are 17 and 23 mm.
 Parameters center · tuple[Scalar, Scalar] Center of the arc. start · tuple[Scalar, Scalar] Start point on the centerline. width · Scalar (mm) Full slot width. end · tuple[Scalar, Scalar] | None Optional end direction. sweep · Scalar | None (deg) Optional counter-clockwise angle in degrees. Full API Reference
 Verification items Only exact shared published artifact links connect an example to an observed test case. API references alone do not prove verification.
 No explicit example-to-verification evidence link in this projection.">
-	<meta itemprop="wordCount" content="1790">
+	<meta itemprop="wordCount" content="1783">
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="SlotArcCenter2D cut in plate">
 	<meta name="twitter:description" content="Workspace index · Open normal example page
-Example Cone Mixed diameter and radius frustum Arbitrary direction Diagonal cylinder Negative direction Cylinder by radius Scaled vector Cylinder X Cylinder Y Cylinder Z Moved sphere Simple box Sphere Sphere by diameter TaperedBox example Torus OvalTube example RectTube example Tube example SlotArcCenter2D cut in plate SlotArcThreePoint2D cut in plate SlotCenterPoint2D cut in plate SlotCenterToCenter2D cut in plate Ellipse2D SlotOverall2D cut in plate Connected profile Connected profile profile_grid_exclude profile_grid_select RegularPolygon2D Individual native corner radii RoundedRectangle2D Plate sketch with radius and diameter circles Raised editable text Reusable angled sketch support Independent named copy Asymmetric chamfer Vertical edges extrude_cut extrude_intersection extrude_interval extrude_negative extrude_positive extrude_symmetric extrude_tube extrude_union extrude_xz Countersink on negative extrusion bottom Native planar face selection Face-attached through cut Hole rim Top face edges Vertical edges Copy, rotate and place a hole composition hole_counterbore hole_countersink hole_simple hole_threaded Circular frustum Named polygon Material and independent appearance Entire rectangle without a hole Only the circular disk Plate with a hole Turned cylinder Open tray composite intersect containing intersect curved intersect cut Cut 2D Face hole intersect Intersect 2D Stack two boxes moved cut nested cut Overlapping boxes round boss round through hole Chain three boxes unchanged cut Union 2D Direct consumer Plate Independent rounded contours Mirror an asymmetric body circular pattern Legacy named cut pattern linear pattern Closed contour pattern rectangular pattern Create an associative circular sketch pattern. Linear holes Mirror sketch curves with native symmetry constraints. Create an associative rectangular sketch pattern. Editable compensated dimensions Dimensioned constant in native pattern count and spacing Post-construction length Post-construction length Editable centered box Native mathematical dependencies Editable path width and corner radius Function-based editable plate Editable polygon width and corner radius Static assembly context Static assembly decorator Component context Component decorator Editable class-based plate Component material and appearance Component profile and explicit compensated width Three linked cubes with automatic and manual views Native Hinge Linked native Hinge Linked component copy Ordered occurrence placement Absolute box Absolute placement of a right-nested union Absolute sphere with explicit anchor align top Box with corner origin Horizontal cylinder resting on Z zero Explicit oblique sketch frame Move a box Move, cut, then move again Move a composite Boolean tool Move the result of a nested union Editable plate with movable hole Parametric bottom anchor (consumer regression) Rotate the same body using axis and angle Rotate an asymmetric body Plate sketch Nested assembly placement Attached cutter Side attachment Top attachment of an oriented cylinder Nested named components Centered on the top face on side on top Optional front and rear display plates Display plate positions Size table Configured child definition Optional native cut Editable sheet blank Contour flange Edge flange Native fold Hem Path flange Perforate Technical plate drawing Open Primary record Model and source Model Published native model preview Design information Authored API example description (exact same model source):
+Example Cone Mixed diameter and radius frustum Arbitrary direction Diagonal cylinder Negative direction Cylinder by radius Scaled vector Cylinder X Cylinder Y Cylinder Z Moved sphere Simple box Sphere Sphere by diameter TaperedBox example Torus OvalTube example RectTube example Tube example Reusable angled sketch support SlotArcCenter2D cut in plate SlotArcThreePoint2D cut in plate SlotCenterPoint2D cut in plate SlotCenterToCenter2D cut in plate Ellipse2D SlotOverall2D cut in plate Connected profile Connected profile profile_grid_exclude profile_grid_select RegularPolygon2D Individual native corner radii RoundedRectangle2D Plate sketch with radius and diameter circles Raised editable text Independent named copy Asymmetric chamfer Vertical edges extrude_cut extrude_intersection extrude_interval extrude_negative extrude_positive extrude_symmetric extrude_tube extrude_union extrude_xz Countersink on negative extrusion bottom Native planar face selection Face-attached through cut Hole rim Top face edges Vertical edges Copy, rotate and place a hole composition hole_counterbore hole_countersink hole_simple hole_threaded Circular frustum Named polygon Material and independent appearance Entire rectangle without a hole Only the circular disk Plate with a hole Turned cylinder Open tray composite intersect containing intersect curved intersect cut Cut 2D Face hole intersect Intersect 2D Stack two boxes moved cut nested cut Overlapping boxes round boss round through hole Chain three boxes unchanged cut Union 2D Direct consumer Plate Independent rounded contours Mirror an asymmetric body circular pattern Legacy named cut pattern linear pattern Closed contour pattern rectangular pattern Create an associative circular sketch pattern. Linear holes Mirror sketch curves with native symmetry constraints. Create an associative rectangular sketch pattern. Editable compensated dimensions Dimensioned constant in native pattern count and spacing Post-construction length Post-construction length Editable centered box Native mathematical dependencies Editable path width and corner radius Function-based editable plate Editable polygon width and corner radius Static assembly context Static assembly decorator Component context Component decorator Editable class-based plate Component material and appearance Component profile and explicit compensated width Three linked cubes with automatic and manual views Native Hinge Linked native Hinge Linked component copy Ordered occurrence placement Absolute box Absolute placement of a right-nested union Absolute sphere with explicit anchor align top Box with corner origin Horizontal cylinder resting on Z zero Explicit oblique sketch frame Move a box Move, cut, then move again Move a composite Boolean tool Move the result of a nested union Editable plate with movable hole Parametric bottom anchor (consumer regression) Rotate the same body using axis and angle Rotate an asymmetric body Plate sketch Nested assembly placement Attached cutter Side attachment Top attachment of an oriented cylinder Nested named components Centered on the top face on side on top Optional front and rear display plates Display plate positions Size table Configured child definition Optional native cut Editable sheet blank Contour flange Edge flange Native fold Hem Path flange Perforate Technical plate drawing Open Primary record Model and source Model Published native model preview Design information Authored API example description (exact same model source):
 Cut a slot through a plate.
 Model source examples/arc_center_slot/model.py
 from cbpf import Box, Faces, Sketch, SlotArcCenter2D plate = Box(80, 80, 5) with Sketch(&#34;Slots&#34;, plane=plate.face(Faces.TOP)) as sketch: SlotArcCenter2D((0, 0), (20, 0), 6, sweep=120) model = plate - sketch.extrude(through_all=True) Model parameters Declared parameters from the expected model IR; not measured backend values.
 No named model parameters declared.
 Expected model setup (IR) { &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;left&#34;: { &#34;geometry&#34;: { &#34;height&#34;: 5, &#34;length&#34;: 80, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: 80 }, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;operation&#34;: &#34;cut&#34;, &#34;right&#34;: { &#34;geometry&#34;: { &#34;direction&#34;: null, &#34;distance&#34;: null, &#34;source&#34;: { &#34;entities&#34;: [ { &#34;center&#34;: [ 0, 0 ], &#34;construction&#34;: &#34;arc_center&#34;, &#34;position&#34;: [ 0, 0 ], &#34;start&#34;: [ 20, 0 ], &#34;sweep&#34;: 120, &#34;type&#34;: &#34;curved_slot2d&#34;, &#34;width&#34;: 6 } ], &#34;name&#34;: &#34;Slots&#34;, &#34;plane&#34;: { &#34;owner&#34;: { &#34;geometry&#34;: { &#34;height&#34;: 5, &#34;length&#34;: 80, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: 80 }, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;selector&#34;: &#34;top&#34;, &#34;type&#34;: &#34;face&#34; }, &#34;type&#34;: &#34;sketch&#34; }, &#34;through_all&#34;: true, &#34;type&#34;: &#34;extrude&#34; }, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;type&#34;: &#34;boolean&#34; }, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 Body Closed Volume (mm³) Bounds (mm) Box true 30601.991269152542 Min: [-40,-40,-2.5000000000000027]
-Max: [40,40,2.5000000000000004] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 40, 40, 2.5000000000000004 ], &#34;minimum&#34;: [ -40, -40, -2.5000000000000027 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 30601.991269152542 } ], &#34;execution_id&#34;: &#34;bca996af-8875-442f-b3bc-e55945272f8b&#34;, &#34;result&#34;: &#34;passed&#34;, &#34;sketch&#34;: { &#34;constraints&#34;: [ { &#34;a&#34;: 0, &#34;b&#34;: 2, &#34;id&#34;: &#34;k1&#34;, &#34;name&#34;: &#34;Tangent&#34;, &#34;type&#34;: &#34;tangent&#34; }, { &#34;a&#34;: 1, &#34;b&#34;: 2, &#34;id&#34;: &#34;k2&#34;, &#34;name&#34;: &#34;Tangent&#34;, &#34;type&#34;: &#34;tangent&#34; }, { &#34;a&#34;: 0, &#34;b&#34;: 3, &#34;id&#34;: &#34;k3&#34;, &#34;name&#34;: &#34;Tangent&#34;, &#34;type&#34;: &#34;tangent&#34; }, { &#34;a&#34;: 1, &#34;b&#34;: 3, &#34;id&#34;: &#34;k4&#34;, &#34;name&#34;: &#34;Tangent&#34;, &#34;type&#34;: &#34;tangent&#34; }, { &#34;c&#34;: 4, &#34;id&#34;: &#34;k5&#34;, &#34;name&#34;: &#34;Coincident&#34;, &#34;p&#34;: 4, &#34;type&#34;: &#34;point_on_curve&#34; }, { &#34;a&#34;: 5, &#34;b&#34;: 6, &#34;id&#34;: &#34;k6&#34;, &#34;name&#34;: &#34;Equal&#34;, &#34;type&#34;: &#34;equal&#34; }, { &#34;c&#34;: 4, &#34;expression&#34;: &#34;20&#34;, &#34;id&#34;: &#34;k7&#34;, &#34;name&#34;: &#34;RadialDimension&#34;, &#34;param&#34;: &#34;d4&#34;, &#34;type&#34;: &#34;radius&#34;, &#34;value&#34;: 20 }, { &#34;c&#34;: 4, &#34;expression&#34;: &#34;120&#34;, &#34;id&#34;: &#34;k8&#34;, &#34;name&#34;: &#34;AngularDimension&#34;, &#34;param&#34;: &#34;d5&#34;, &#34;type&#34;: &#34;arc_sweep&#34;, &#34;value&#34;: 2.0943951023931953 }, { &#34;c&#34;: 7, &#34;id&#34;: &#34;k9&#34;, &#34;name&#34;: &#34;Coincident&#34;, &#34;p&#34;: 1, &#34;type&#34;: &#34;point_on_curve&#34; }, { &#34;c&#34;: 8, &#34;id&#34;: &#34;k10&#34;, &#34;name&#34;: &#34;Coincident&#34;, &#34;p&#34;: 1, &#34;type&#34;: &#34;point_on_curve&#34; }, { &#34;c&#34;: 8, &#34;id&#34;: &#34;k11&#34;, &#34;name&#34;: &#34;Coincident&#34;, &#34;p&#34;: 2, &#34;type&#34;: &#34;point_on_curve&#34; }, { &#34;expression&#34;: &#34;23 mm&#34;, &#34;id&#34;: &#34;k12&#34;, &#34;name&#34;: &#34;LinearDimension&#34;, &#34;p&#34;: 0, &#34;param&#34;: &#34;d6&#34;, &#34;q&#34;: 5, &#34;type&#34;: &#34;distance_x&#34;, &#34;value&#34;: 23 } ], &#34;curves&#34;: [ { &#34;center&#34;: &#34;p1&#34;, &#34;center_at&#34;: [ 0, 0 ], &#34;construction&#34;: false, &#34;end&#34;: &#34;p7&#34;, &#34;end_at&#34;: [ -11.499999999999995, 19.91858428704209 ], &#34;fixed&#34;: false, &#34;fully_constrained&#34;: true, &#34;id&#34;: &#34;a1&#34;, &#34;radius&#34;: 23, &#34;start&#34;: &#34;p5&#34;, &#34;start_at&#34;: [ 23, 0 ], &#34;type&#34;: &#34;arc&#34; }, { &#34;center&#34;: &#34;p1&#34;, &#34;center_at&#34;: [ 0, 0 ], &#34;construction&#34;: false, &#34;end&#34;: &#34;p8&#34;, &#34;end_at&#34;: [ -8.499999999999996, 14.722431864335459 ], &#34;fixed&#34;: false, &#34;fully_constrained&#34;: true, &#34;id&#34;: &#34;a2&#34;, &#34;radius&#34;: 17, &#34;start&#34;: &#34;p6&#34;, &#34;start_at&#34;: [ 17, 0 ], &#34;type&#34;: &#34;arc&#34; }, { &#34;center&#34;: &#34;p3&#34;, &#34;center_at&#34;: [ -9.999999999999996, 17.320508075688775 ], &#34;construction&#34;: false, &#34;end&#34;: &#34;p8&#34;, &#34;end_at&#34;: [ -8.499999999999996, 14.722431864335459 ], &#34;fixed&#34;: false, &#34;fully_constrained&#34;: true, &#34;id&#34;: &#34;a3&#34;, &#34;radius&#34;: 2.999999999999999, &#34;start&#34;: &#34;p7&#34;, &#34;start_at&#34;: [ -11.499999999999995, 19.91858428704209 ], &#34;type&#34;: &#34;arc&#34; }, { &#34;center&#34;: &#34;p2&#34;, &#34;center_at&#34;: [ 20, 0 ], &#34;construction&#34;: false, &#34;end&#34;: &#34;p5&#34;, &#34;end_at&#34;: [ 23, 0 ], &#34;fixed&#34;: false, &#34;fully_constrained&#34;: true, &#34;id&#34;: &#34;a4&#34;, &#34;radius&#34;: 3, &#34;start&#34;: &#34;p6&#34;, &#34;start_at&#34;: [ 17, 0 ], &#34;type&#34;: &#34;arc&#34; }, { &#34;center&#34;: &#34;p1&#34;, &#34;center_at&#34;: [ 0, 0 ], &#34;construction&#34;: true, &#34;end&#34;: &#34;p3&#34;, &#34;end_at&#34;: [ -9.999999999999996, 17.320508075688775 ], &#34;fixed&#34;: false, &#34;fully_constrained&#34;: true, &#34;id&#34;: &#34;a5&#34;, &#34;radius&#34;: 20, &#34;start&#34;: &#34;p2&#34;, &#34;start_at&#34;: [ 20, 0 ], &#34;type&#34;: &#34;arc&#34; }, { &#34;construction&#34;: true, &#34;end&#34;: &#34;p2&#34;, &#34;end_at&#34;: [ 20, 0 ], &#34;fixed&#34;: false, &#34;fully_constrained&#34;: true, &#34;id&#34;: &#34;l1&#34;, &#34;start&#34;: &#34;p4&#34;, &#34;start_at&#34;: [ 10.000000000000002, 17.32050807568877 ], &#34;type&#34;: &#34;line&#34; }, { &#34;construction&#34;: true, &#34;end&#34;: &#34;p3&#34;, &#34;end_at&#34;: [ -9.999999999999996, 17.320508075688775 ], &#34;fixed&#34;: false, &#34;fully_constrained&#34;: true, &#34;id&#34;: &#34;l2&#34;, &#34;start&#34;: &#34;p4&#34;, &#34;start_at&#34;: [ 10.000000000000002, 17.32050807568877 ], &#34;type&#34;: &#34;line&#34; }, { &#34;construction&#34;: true, &#34;end&#34;: &#34;p10&#34;, &#34;end_at&#34;: [ 0, 100 ], &#34;fixed&#34;: true, &#34;fully_constrained&#34;: true, &#34;id&#34;: &#34;l3&#34;, &#34;link&#34;: &#34;j1&#34;, &#34;start&#34;: &#34;p9&#34;, &#34;start_at&#34;: [ 0, -100 ], &#34;type&#34;: &#34;line&#34; }, { &#34;construction&#34;: true, &#34;end&#34;: &#34;p12&#34;, &#34;end_at&#34;: [ 100, 0 ], &#34;fixed&#34;: true, &#34;fully_constrained&#34;: true, &#34;id&#34;: &#34;l4&#34;, &#34;link&#34;: &#34;j2&#34;, &#34;start&#34;: &#34;p11&#34;, &#34;start_at&#34;: [ -100, 0 ], &#34;type&#34;: &#34;line&#34; } ], &#34;dof&#34;: 0, &#34;failing&#34;: [], &#34;fully_constrained&#34;: true, &#34;id&#34;: 2, &#34;links&#34;: [ { &#34;id&#34;: &#34;j1&#34;, &#34;kind&#34;: &#34;project&#34;, &#34;source&#34;: { &#34;name&#34;: &#34;y&#34;, &#34;type&#34;: &#34;sketch_axis&#34; } }, { &#34;id&#34;: &#34;j2&#34;, &#34;kind&#34;: &#34;project&#34;, &#34;source&#34;: { &#34;name&#34;: &#34;x&#34;, &#34;type&#34;: &#34;sketch_axis&#34; } } ], &#34;name&#34;: &#34;Slots&#34;, &#34;planar_dof&#34;: 0, &#34;plane&#34;: { &#34;origin&#34;: [ 0, 0, 2.5 ], &#34;x_dir&#34;: [ 1, 0, 0 ], &#34;y_dir&#34;: [ 0, 1, 0 ] }, &#34;points&#34;: [ { &#34;at&#34;: [ 0, 0 ], &#34;fixed&#34;: true, &#34;fully_constrained&#34;: true, &#34;id&#34;: &#34;origin&#34;, &#34;link&#34;: null, &#34;world&#34;: [ 0, 0, 2.5 ] }, { &#34;at&#34;: [ 0, 0 ], &#34;fixed&#34;: false, &#34;fully_constrained&#34;: true, &#34;id&#34;: &#34;p1&#34;, &#34;link&#34;: null, &#34;world&#34;: [ 0, 0, 2.5 ] }, { &#34;at&#34;: [ 20, 0 ], &#34;fixed&#34;: false, &#34;fully_constrained&#34;: true, &#34;id&#34;: &#34;p2&#34;, &#34;link&#34;: null, &#34;world&#34;: [ 20, 0, 2.5 ] }, { &#34;at&#34;: [ -9.999999999999996, 17.320508075688775 ], &#34;fixed&#34;: false, &#34;fully_constrained&#34;: true, &#34;id&#34;: &#34;p3&#34;, &#34;link&#34;: null, &#34;world&#34;: [ -9.999999999999996, 17.320508075688775, 2.5 ] }, { &#34;at&#34;: [ 10.000000000000002, 17.32050807568877 ], &#34;fixed&#34;: false, &#34;fully_constrained&#34;: true, &#34;id&#34;: &#34;p4&#34;, &#34;link&#34;: null, &#34;world&#34;: [ 10.000000000000002, 17.32050807568877, 2.5 ] }, { &#34;at&#34;: [ 23, 0 ], &#34;fixed&#34;: false, &#34;fully_constrained&#34;: true, &#34;id&#34;: &#34;p5&#34;, &#34;link&#34;: null, &#34;world&#34;: [ 23, 0, 2.5 ] }, { &#34;at&#34;: [ 17, 0 ], &#34;fixed&#34;: false, &#34;fully_constrained&#34;: true, &#34;id&#34;: &#34;p6&#34;, &#34;link&#34;: null, &#34;world&#34;: [ 17, 0, 2.5 ] }, { &#34;at&#34;: [ -11.499999999999995, 19.91858428704209 ], &#34;fixed&#34;: false, &#34;fully_constrained&#34;: true, &#34;id&#34;: &#34;p7&#34;, &#34;link&#34;: null, &#34;world&#34;: [ -11.499999999999995, 19.91858428704209, 2.5 ] }, { &#34;at&#34;: [ -8.499999999999996, 14.722431864335459 ], &#34;fixed&#34;: false, &#34;fully_constrained&#34;: true, &#34;id&#34;: &#34;p8&#34;, &#34;link&#34;: null, &#34;world&#34;: [ -8.499999999999996, 14.722431864335459, 2.5 ] }, { &#34;at&#34;: [ 0, -100 ], &#34;fixed&#34;: true, &#34;fully_constrained&#34;: true, &#34;id&#34;: &#34;p9&#34;, &#34;link&#34;: &#34;j1&#34;, &#34;world&#34;: [ 0, -100, 2.5 ] }, { &#34;at&#34;: [ 0, 100 ], &#34;fixed&#34;: true, &#34;fully_constrained&#34;: true, &#34;id&#34;: &#34;p10&#34;, &#34;link&#34;: &#34;j1&#34;, &#34;world&#34;: [ 0, 100, 2.5 ] }, { &#34;at&#34;: [ -100, 0 ], &#34;fixed&#34;: true, &#34;fully_constrained&#34;: true, &#34;id&#34;: &#34;p11&#34;, &#34;link&#34;: &#34;j2&#34;, &#34;world&#34;: [ -100, 0, 2.5 ] }, { &#34;at&#34;: [ 100, 0 ], &#34;fixed&#34;: true, &#34;fully_constrained&#34;: true, &#34;id&#34;: &#34;p12&#34;, &#34;link&#34;: &#34;j2&#34;, &#34;world&#34;: [ 100, 0, 2.5 ] } ], &#34;profiles&#34;: [ { &#34;area_mm2&#34;: 279.6017461694916, &#34;centroid_sketch&#34;: [ 7.939179601336162, 13.751062439928651 ], &#34;curves&#34;: [ &#34;a1&#34;, &#34;a3&#34;, &#34;a2&#34;, &#34;a4&#34; ], &#34;holes&#34;: [], &#34;index&#34;: 0 } ], &#34;profiles_3d&#34;: [], &#34;status&#34;: &#34;solved&#34;, &#34;visible&#34;: false, &#34;wire_constraints&#34;: [], &#34;wires&#34;: [], &#34;wires_solve&#34;: null, &#34;world_plane&#34;: { &#34;origin&#34;: [ 0, 0, 2.5 ], &#34;x_dir&#34;: [ 1, 0, 0 ], &#34;y_dir&#34;: [ 0, 1, 0 ] } } } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0136 · passed (adopted)
-Source revision: e6170fe8351a8926e1112b30fa2ced9cfa86abe0
-Original execution: 3b405abfe1928eb0c0bfe87f24e81ce40e1081fa · Adoption evidence.
+Max: [40,40,2.5000000000000004] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 40, 40, 2.5000000000000004 ], &#34;minimum&#34;: [ -40, -40, -2.5000000000000027 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 30601.991269152542 } ], &#34;execution_id&#34;: &#34;eea990d5-d1ca-4dc1-a5a0-49d8fa4086dd&#34;, &#34;result&#34;: &#34;passed&#34;, &#34;sketch&#34;: { &#34;constraints&#34;: [ { &#34;a&#34;: 0, &#34;b&#34;: 2, &#34;id&#34;: &#34;k1&#34;, &#34;name&#34;: &#34;Tangent&#34;, &#34;type&#34;: &#34;tangent&#34; }, { &#34;a&#34;: 1, &#34;b&#34;: 2, &#34;id&#34;: &#34;k2&#34;, &#34;name&#34;: &#34;Tangent&#34;, &#34;type&#34;: &#34;tangent&#34; }, { &#34;a&#34;: 0, &#34;b&#34;: 3, &#34;id&#34;: &#34;k3&#34;, &#34;name&#34;: &#34;Tangent&#34;, &#34;type&#34;: &#34;tangent&#34; }, { &#34;a&#34;: 1, &#34;b&#34;: 3, &#34;id&#34;: &#34;k4&#34;, &#34;name&#34;: &#34;Tangent&#34;, &#34;type&#34;: &#34;tangent&#34; }, { &#34;c&#34;: 4, &#34;id&#34;: &#34;k5&#34;, &#34;name&#34;: &#34;Coincident&#34;, &#34;p&#34;: 4, &#34;type&#34;: &#34;point_on_curve&#34; }, { &#34;a&#34;: 5, &#34;b&#34;: 6, &#34;id&#34;: &#34;k6&#34;, &#34;name&#34;: &#34;Equal&#34;, &#34;type&#34;: &#34;equal&#34; }, { &#34;c&#34;: 4, &#34;expression&#34;: &#34;20&#34;, &#34;id&#34;: &#34;k7&#34;, &#34;name&#34;: &#34;RadialDimension&#34;, &#34;param&#34;: &#34;d4&#34;, &#34;type&#34;: &#34;radius&#34;, &#34;value&#34;: 20 }, { &#34;c&#34;: 4, &#34;expression&#34;: &#34;120&#34;, &#34;id&#34;: &#34;k8&#34;, &#34;name&#34;: &#34;AngularDimension&#34;, &#34;param&#34;: &#34;d5&#34;, &#34;type&#34;: &#34;arc_sweep&#34;, &#34;value&#34;: 2.0943951023931953 }, { &#34;c&#34;: 7, &#34;id&#34;: &#34;k9&#34;, &#34;name&#34;: &#34;Coincident&#34;, &#34;p&#34;: 1, &#34;type&#34;: &#34;point_on_curve&#34; }, { &#34;c&#34;: 8, &#34;id&#34;: &#34;k10&#34;, &#34;name&#34;: &#34;Coincident&#34;, &#34;p&#34;: 1, &#34;type&#34;: &#34;point_on_curve&#34; }, { &#34;c&#34;: 8, &#34;id&#34;: &#34;k11&#34;, &#34;name&#34;: &#34;Coincident&#34;, &#34;p&#34;: 2, &#34;type&#34;: &#34;point_on_curve&#34; }, { &#34;expression&#34;: &#34;23 mm&#34;, &#34;id&#34;: &#34;k12&#34;, &#34;name&#34;: &#34;LinearDimension&#34;, &#34;p&#34;: 0, &#34;param&#34;: &#34;d6&#34;, &#34;q&#34;: 5, &#34;type&#34;: &#34;distance_x&#34;, &#34;value&#34;: 23 } ], &#34;curves&#34;: [ { &#34;center&#34;: &#34;p1&#34;, &#34;center_at&#34;: [ 0, 0 ], &#34;construction&#34;: false, &#34;end&#34;: &#34;p7&#34;, &#34;end_at&#34;: [ -11.499999999999995, 19.91858428704209 ], &#34;fixed&#34;: false, &#34;fully_constrained&#34;: true, &#34;id&#34;: &#34;a1&#34;, &#34;radius&#34;: 23, &#34;start&#34;: &#34;p5&#34;, &#34;start_at&#34;: [ 23, 0 ], &#34;type&#34;: &#34;arc&#34; }, { &#34;center&#34;: &#34;p1&#34;, &#34;center_at&#34;: [ 0, 0 ], &#34;construction&#34;: false, &#34;end&#34;: &#34;p8&#34;, &#34;end_at&#34;: [ -8.499999999999996, 14.722431864335459 ], &#34;fixed&#34;: false, &#34;fully_constrained&#34;: true, &#34;id&#34;: &#34;a2&#34;, &#34;radius&#34;: 17, &#34;start&#34;: &#34;p6&#34;, &#34;start_at&#34;: [ 17, 0 ], &#34;type&#34;: &#34;arc&#34; }, { &#34;center&#34;: &#34;p3&#34;, &#34;center_at&#34;: [ -9.999999999999996, 17.320508075688775 ], &#34;construction&#34;: false, &#34;end&#34;: &#34;p8&#34;, &#34;end_at&#34;: [ -8.499999999999996, 14.722431864335459 ], &#34;fixed&#34;: false, &#34;fully_constrained&#34;: true, &#34;id&#34;: &#34;a3&#34;, &#34;radius&#34;: 2.999999999999999, &#34;start&#34;: &#34;p7&#34;, &#34;start_at&#34;: [ -11.499999999999995, 19.91858428704209 ], &#34;type&#34;: &#34;arc&#34; }, { &#34;center&#34;: &#34;p2&#34;, &#34;center_at&#34;: [ 20, 0 ], &#34;construction&#34;: false, &#34;end&#34;: &#34;p5&#34;, &#34;end_at&#34;: [ 23, 0 ], &#34;fixed&#34;: false, &#34;fully_constrained&#34;: true, &#34;id&#34;: &#34;a4&#34;, &#34;radius&#34;: 3, &#34;start&#34;: &#34;p6&#34;, &#34;start_at&#34;: [ 17, 0 ], &#34;type&#34;: &#34;arc&#34; }, { &#34;center&#34;: &#34;p1&#34;, &#34;center_at&#34;: [ 0, 0 ], &#34;construction&#34;: true, &#34;end&#34;: &#34;p3&#34;, &#34;end_at&#34;: [ -9.999999999999996, 17.320508075688775 ], &#34;fixed&#34;: false, &#34;fully_constrained&#34;: true, &#34;id&#34;: &#34;a5&#34;, &#34;radius&#34;: 20, &#34;start&#34;: &#34;p2&#34;, &#34;start_at&#34;: [ 20, 0 ], &#34;type&#34;: &#34;arc&#34; }, { &#34;construction&#34;: true, &#34;end&#34;: &#34;p2&#34;, &#34;end_at&#34;: [ 20, 0 ], &#34;fixed&#34;: false, &#34;fully_constrained&#34;: true, &#34;id&#34;: &#34;l1&#34;, &#34;start&#34;: &#34;p4&#34;, &#34;start_at&#34;: [ 10.000000000000002, 17.32050807568877 ], &#34;type&#34;: &#34;line&#34; }, { &#34;construction&#34;: true, &#34;end&#34;: &#34;p3&#34;, &#34;end_at&#34;: [ -9.999999999999996, 17.320508075688775 ], &#34;fixed&#34;: false, &#34;fully_constrained&#34;: true, &#34;id&#34;: &#34;l2&#34;, &#34;start&#34;: &#34;p4&#34;, &#34;start_at&#34;: [ 10.000000000000002, 17.32050807568877 ], &#34;type&#34;: &#34;line&#34; }, { &#34;construction&#34;: true, &#34;end&#34;: &#34;p10&#34;, &#34;end_at&#34;: [ 0, 100 ], &#34;fixed&#34;: true, &#34;fully_constrained&#34;: true, &#34;id&#34;: &#34;l3&#34;, &#34;link&#34;: &#34;j1&#34;, &#34;start&#34;: &#34;p9&#34;, &#34;start_at&#34;: [ 0, -100 ], &#34;type&#34;: &#34;line&#34; }, { &#34;construction&#34;: true, &#34;end&#34;: &#34;p12&#34;, &#34;end_at&#34;: [ 100, 0 ], &#34;fixed&#34;: true, &#34;fully_constrained&#34;: true, &#34;id&#34;: &#34;l4&#34;, &#34;link&#34;: &#34;j2&#34;, &#34;start&#34;: &#34;p11&#34;, &#34;start_at&#34;: [ -100, 0 ], &#34;type&#34;: &#34;line&#34; } ], &#34;dof&#34;: 0, &#34;failing&#34;: [], &#34;fully_constrained&#34;: true, &#34;id&#34;: 2, &#34;links&#34;: [ { &#34;id&#34;: &#34;j1&#34;, &#34;kind&#34;: &#34;project&#34;, &#34;source&#34;: { &#34;name&#34;: &#34;y&#34;, &#34;type&#34;: &#34;sketch_axis&#34; } }, { &#34;id&#34;: &#34;j2&#34;, &#34;kind&#34;: &#34;project&#34;, &#34;source&#34;: { &#34;name&#34;: &#34;x&#34;, &#34;type&#34;: &#34;sketch_axis&#34; } } ], &#34;name&#34;: &#34;Slots&#34;, &#34;planar_dof&#34;: 0, &#34;plane&#34;: { &#34;origin&#34;: [ 0, 0, 2.5 ], &#34;x_dir&#34;: [ 1, 0, 0 ], &#34;y_dir&#34;: [ 0, 1, 0 ] }, &#34;points&#34;: [ { &#34;at&#34;: [ 0, 0 ], &#34;fixed&#34;: true, &#34;fully_constrained&#34;: true, &#34;id&#34;: &#34;origin&#34;, &#34;link&#34;: null, &#34;world&#34;: [ 0, 0, 2.5 ] }, { &#34;at&#34;: [ 0, 0 ], &#34;fixed&#34;: false, &#34;fully_constrained&#34;: true, &#34;id&#34;: &#34;p1&#34;, &#34;link&#34;: null, &#34;world&#34;: [ 0, 0, 2.5 ] }, { &#34;at&#34;: [ 20, 0 ], &#34;fixed&#34;: false, &#34;fully_constrained&#34;: true, &#34;id&#34;: &#34;p2&#34;, &#34;link&#34;: null, &#34;world&#34;: [ 20, 0, 2.5 ] }, { &#34;at&#34;: [ -9.999999999999996, 17.320508075688775 ], &#34;fixed&#34;: false, &#34;fully_constrained&#34;: true, &#34;id&#34;: &#34;p3&#34;, &#34;link&#34;: null, &#34;world&#34;: [ -9.999999999999996, 17.320508075688775, 2.5 ] }, { &#34;at&#34;: [ 10.000000000000002, 17.32050807568877 ], &#34;fixed&#34;: false, &#34;fully_constrained&#34;: true, &#34;id&#34;: &#34;p4&#34;, &#34;link&#34;: null, &#34;world&#34;: [ 10.000000000000002, 17.32050807568877, 2.5 ] }, { &#34;at&#34;: [ 23, 0 ], &#34;fixed&#34;: false, &#34;fully_constrained&#34;: true, &#34;id&#34;: &#34;p5&#34;, &#34;link&#34;: null, &#34;world&#34;: [ 23, 0, 2.5 ] }, { &#34;at&#34;: [ 17, 0 ], &#34;fixed&#34;: false, &#34;fully_constrained&#34;: true, &#34;id&#34;: &#34;p6&#34;, &#34;link&#34;: null, &#34;world&#34;: [ 17, 0, 2.5 ] }, { &#34;at&#34;: [ -11.499999999999995, 19.91858428704209 ], &#34;fixed&#34;: false, &#34;fully_constrained&#34;: true, &#34;id&#34;: &#34;p7&#34;, &#34;link&#34;: null, &#34;world&#34;: [ -11.499999999999995, 19.91858428704209, 2.5 ] }, { &#34;at&#34;: [ -8.499999999999996, 14.722431864335459 ], &#34;fixed&#34;: false, &#34;fully_constrained&#34;: true, &#34;id&#34;: &#34;p8&#34;, &#34;link&#34;: null, &#34;world&#34;: [ -8.499999999999996, 14.722431864335459, 2.5 ] }, { &#34;at&#34;: [ 0, -100 ], &#34;fixed&#34;: true, &#34;fully_constrained&#34;: true, &#34;id&#34;: &#34;p9&#34;, &#34;link&#34;: &#34;j1&#34;, &#34;world&#34;: [ 0, -100, 2.5 ] }, { &#34;at&#34;: [ 0, 100 ], &#34;fixed&#34;: true, &#34;fully_constrained&#34;: true, &#34;id&#34;: &#34;p10&#34;, &#34;link&#34;: &#34;j1&#34;, &#34;world&#34;: [ 0, 100, 2.5 ] }, { &#34;at&#34;: [ -100, 0 ], &#34;fixed&#34;: true, &#34;fully_constrained&#34;: true, &#34;id&#34;: &#34;p11&#34;, &#34;link&#34;: &#34;j2&#34;, &#34;world&#34;: [ -100, 0, 2.5 ] }, { &#34;at&#34;: [ 100, 0 ], &#34;fixed&#34;: true, &#34;fully_constrained&#34;: true, &#34;id&#34;: &#34;p12&#34;, &#34;link&#34;: &#34;j2&#34;, &#34;world&#34;: [ 100, 0, 2.5 ] } ], &#34;profiles&#34;: [ { &#34;area_mm2&#34;: 279.6017461694916, &#34;centroid_sketch&#34;: [ 7.939179601336162, 13.751062439928651 ], &#34;curves&#34;: [ &#34;a1&#34;, &#34;a3&#34;, &#34;a2&#34;, &#34;a4&#34; ], &#34;holes&#34;: [], &#34;index&#34;: 0 } ], &#34;profiles_3d&#34;: [], &#34;status&#34;: &#34;solved&#34;, &#34;visible&#34;: false, &#34;wire_constraints&#34;: [], &#34;wires&#34;: [], &#34;wires_solve&#34;: null, &#34;world_plane&#34;: { &#34;origin&#34;: [ 0, 0, 2.5 ], &#34;x_dir&#34;: [ 1, 0, 0 ], &#34;y_dir&#34;: [ 0, 1, 0 ] } } } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0136 · passed
+Source revision: a48d0972041815067a7c74eb86c1f1f93982b43f
 Related record Overview API Reference SlotArcCenter2D Create a native curved slot profile.
 SlotArcCenter2D(center, start, width, *, end=None, sweep=None)
 Center and start define radius; supply exactly one of end direction or positive counter-clockwise sweep in degrees. Width is full cap diameter. Symbolic support is limited to qualified native expressions. Equivalent half-circle centerline of radius 20 mm and width 6 mm: SlotArcCenter2D((0, 0), (20, 0), 6, sweep=180) and SlotArcThreePoint2D((20, 0), (0, 20), (-20, 0), 6). In the center form the first point is the arc center, not a point on the slot. In the three-point form all three points lie on the centerline. The inner and outer radii of this example are 17 and 23 mm.
@@ -6527,6 +6524,318 @@ No explicit example-to-verification evidence link in this projection.">
           
         </optgroup>
       
+        <optgroup label="Transformations">
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+              <option value="reusable-construction-plane">Reusable angled sketch support</option>
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+        </optgroup>
+      
         <optgroup label="Sketches and profiles">
           
             
@@ -6849,318 +7158,6 @@ No explicit example-to-verification evidence link in this projection.">
           
             
               <option value="text2d">Raised editable text</option>
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-        </optgroup>
-      
-        <optgroup label="Transformations">
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-              <option value="reusable-construction-plane">Reusable angled sketch support</option>
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
             
           
             
@@ -10532,7 +10529,7 @@ No explicit example-to-verification evidence link in this projection.">
   <h2>Model</h2>
   
     <figure class="forge-example-preview">
-      <a href="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/1b7f5666b7e8fd58fe09234bfb4f0c759b1790a3/current/step0136/examples/arc_center_slot/preview.png"><img src="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/1b7f5666b7e8fd58fe09234bfb4f0c759b1790a3/current/step0136/examples/arc_center_slot/preview.png" alt="Native preview of SlotArcCenter2D cut in plate" loading="lazy"></a>
+      <a href="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/1f5ccdc943c0baca52aff6c719660fe514403084/current/step0136/examples/arc_center_slot/preview.png"><img src="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/1f5ccdc943c0baca52aff6c719660fe514403084/current/step0136/examples/arc_center_slot/preview.png" alt="Native preview of SlotArcCenter2D cut in plate" loading="lazy"></a>
       <figcaption>Published native model preview</figcaption>
     </figure>
   
@@ -10977,7 +10974,7 @@ No explicit example-to-verification evidence link in this projection.">
     
   
   <h2>Model source</h2>
-  <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e6170fe8351a8926e1112b30fa2ced9cfa86abe0/examples/arc_center_slot/model.py"><code>examples/arc_center_slot/model.py</code></a></p>
+  <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a48d0972041815067a7c74eb86c1f1f93982b43f/examples/arc_center_slot/model.py"><code>examples/arc_center_slot/model.py</code></a></p>
   <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">cbpf</span> <span class="kn">import</span> <span class="n">Box</span><span class="p">,</span> <span class="n">Faces</span><span class="p">,</span> <span class="n">Sketch</span><span class="p">,</span> <span class="n">SlotArcCenter2D</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="n">plate</span> <span class="o">=</span> <span class="n">Box</span><span class="p">(</span><span class="mi">80</span><span class="p">,</span> <span class="mi">80</span><span class="p">,</span> <span class="mi">5</span><span class="p">)</span>
@@ -11127,7 +11124,7 @@ No explicit example-to-verification evidence link in this projection.">
       "volume_mm3": 30601.991269152542
     }
   ],
-  "execution_id": "bca996af-8875-442f-b3bc-e55945272f8b",
+  "execution_id": "eea990d5-d1ca-4dc1-a5a0-49d8fa4086dd",
   "result": "passed",
   "sketch": {
     "constraints": [
@@ -11694,12 +11691,12 @@ No explicit example-to-verification evidence link in this projection.">
   
   <h2>Published files</h2>
   
-    <ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1b7f5666b7e8fd58fe09234bfb4f0c759b1790a3/current/step0136/examples/arc_center_slot/execution.json">Execution evidence</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1b7f5666b7e8fd58fe09234bfb4f0c759b1790a3/current/step0136/examples/arc_center_slot/verification.json">Geometry verification</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1b7f5666b7e8fd58fe09234bfb4f0c759b1790a3/current/step0136/examples/arc_center_slot/ir.json">IR</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1b7f5666b7e8fd58fe09234bfb4f0c759b1790a3/current/step0136/examples/arc_center_slot/model.sc">Native model</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1b7f5666b7e8fd58fe09234bfb4f0c759b1790a3/current/step0136/examples/arc_center_slot/session.json">Native session trace</a></li></ul>
+    <ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1f5ccdc943c0baca52aff6c719660fe514403084/current/step0136/examples/arc_center_slot/execution.json">Execution evidence</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1f5ccdc943c0baca52aff6c719660fe514403084/current/step0136/examples/arc_center_slot/verification.json">Geometry verification</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1f5ccdc943c0baca52aff6c719660fe514403084/current/step0136/examples/arc_center_slot/ir.json">IR</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1f5ccdc943c0baca52aff6c719660fe514403084/current/step0136/examples/arc_center_slot/model.sc">Native model</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1f5ccdc943c0baca52aff6c719660fe514403084/current/step0136/examples/arc_center_slot/session.json">Native session trace</a></li></ul>
   
   <h2>Qualification context</h2>
-  <p>step0136 · passed (adopted)</p>
-  <p>Source revision: <code>e6170fe8351a8926e1112b30fa2ced9cfa86abe0</code></p>
-  <p>Original execution: <code>3b405abfe1928eb0c0bfe87f24e81ce40e1081fa</code> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1b7f5666b7e8fd58fe09234bfb4f0c759b1790a3/current/step0136/adoption.json">Adoption evidence</a>.</p>
+  <p>step0136 · passed</p>
+  <p>Source revision: <code>a48d0972041815067a7c74eb86c1f1f93982b43f</code></p>
+  
   
 </section>
 </div>
@@ -11866,7 +11863,7 @@ Equivalent half-circle centerline of radius 20 mm and width 6 mm: SlotArcCenter2
     </div>
   </dialog>
     <script defer src="/lib.py.cad.cbpf/dev/js/main.min.6f37622a40baf1aea45e427d480317d57c6dffc9eba99e6fe42c4fb361e8c894.js" integrity="sha256-bzdiKkC68a6kXkJ9SAMX1Xxt/8nrqZ5v5CxPs2HoyJQ="></script>
-<script defer src="/lib.py.cad.cbpf/dev/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/dev/en.search.min.377aab02f2cc22c711de38b575b7da9695b13e59ee81b687a139f3f66b35cfba.js" integrity="sha256-N3qrAvLMIscR3ji1dbfalpWxPlnugbaHoTnz9ms1z7o="></script>
+<script defer src="/lib.py.cad.cbpf/dev/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/dev/en.search.min.72cf4b24daa61de19e64179f61b66a55c39d18e9a2202ca2a34ea0a13d3fd1e4.js" integrity="sha256-cs9LJNqmHeGeZBefYbZqVcOdGOmiICyio06goT0/0eQ="></script>
     <script defer src="/lib.py.cad.cbpf/dev/en.search-dialog.min.fda123910557b5b3a328696105af51f85abc3cfc6784387c49b11b5b857b256f.js" integrity="sha256-/aEjkQVXtbOjKGlhBa9R&#43;Fq8PPxnhDh8SbEbW4V7JW8="></script>
   </body>
 </html>
