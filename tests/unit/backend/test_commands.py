@@ -27,7 +27,7 @@ def test_native_box_command() -> None:
 
 def test_native_alignment_command_uses_structured_exact_frames():
     """Serialize an alignment between two observed face identities.
-    
+
     Given: Child and Target with exact bottom and top face names.
     When: Bind the alignment and serialize the command.
     Then: The two structured face frames retain their respective body names.

@@ -185,7 +185,7 @@ def test_composite_tool_is_not_flattened() -> None:
 
 def test_specialized_box_coordinate_convention() -> None:
     """Translate a box positioned away from the origin.
-    
+
     Given: A 10 x 4 x 2 mm BoxIR centered at (3, 5, 7).
     When: Translate the primitive as a new body named Part.
     Then: The solid.box command uses corner (-2, 3, 6) and exact dimensions.
@@ -206,7 +206,7 @@ def test_specialized_box_coordinate_convention() -> None:
 
 def test_sketch_translation_is_an_ordered_command_list() -> None:
     """Translate the two sketch entities in their authored order.
-    
+
     Given: An XY sketch with a circle at (10, 5) and a 60 x 40 mm rectangle.
     When: Translate the sketch without running CAD.
     Then: The command list creates the sketch, circle and rectangle, then finishes.

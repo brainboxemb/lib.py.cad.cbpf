@@ -8,7 +8,7 @@ from cbpf.ir.model import ModelIR
 
 def test_attachment_axis_and_native_binding() -> None:
     """Bind a cylinder attachment as a directed join.
-    
+
     Given: A 60 x 40 x 10 mm box and an 8 mm diameter, 20 mm long cylinder.
     When: Attach the cylinder bottom to the box right face and translate the join.
     Then: The command starts at (30, 0, 0), points along X and targets Observed.
@@ -34,7 +34,7 @@ def test_attachment_axis_and_native_binding() -> None:
 
 def test_native_attachment_keeps_nonconsuming_support_and_symbolic_offset():
     """Retain the support and independent attached body.
-    
+
     Given: Two boxes, an editable support height and editable attachment offset.
     When: Place the smaller box on the support and plan the model.
     Then: Both roots survive; alignment refers to the original faces and the
