@@ -2,56 +2,215 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 1,
-      "method": "initialize",
+      "id": 308,
+      "method": "tools/call",
       "params": {
-        "protocolVersion": "2025-06-18",
-        "capabilities": {},
-        "clientInfo": {
-          "name": "forge-dev",
-          "version": "0.1.0"
+        "name": "execute",
+        "arguments": {
+          "command": "document.revision",
+          "params": {}
         }
       }
     }
   },
   {
     "response": {
-      "id": 1,
+      "id": 308,
       "jsonrpc": "2.0",
       "result": {
-        "capabilities": {
-          "completions": {},
-          "prompts": {
-            "listChanged": false
-          },
-          "resources": {
-            "listChanged": true,
-            "subscribe": true
-          },
-          "tools": {
-            "listChanged": false
+        "content": [
+          {
+            "text": "{\n  \"document_id\": \"c4d66a5d5fad7cbadd39c29f5fb37fc4-14\",\n  \"revision\": 84884578345063\n}",
+            "type": "text"
           }
-        },
-        "instructions": "SolidCraft is an independent parametric 3D CAD app, and these tools drive it: when its window is open the user watches the model appear, otherwise a headless session builds it. When asked to design or build a part, do it with these tools straight away. Units are millimetres and degrees in expressions, Z is up.\n\nStart: for anything beyond one primitive, call `skill_reference {\"skill\":\"solidcraft-modeling\"}` first (command shapes, ids, plane axes, worked examples and the known traps of this version; `file: \"SKILL.md\"` has the workflow). Then `inspect_design {\"measure\":false,\"sketches\":false}` to see what is already there.\n\nPlan: work the numbers out first (the parameters, the expected volume and bounding box after each stage, the world point you will use for each edge or face pick). Then build in a few `batch` calls (all-or-nothing; the reply names the failing step; `save`, `measure` and `set_parameter` can be steps). Use `verbose: false`. Name every feature. `find_commands {\"query\": words}` gives the matching command ids with their parameters; `call_command {\"id\", \"params\"}` runs one, checked against its schema first.\n\nRoutes: a plate, block, boss, standoff or hole is cheapest as a primitive with expression fields (`solid.box`, `solid.cylinder`, `solid.hole`, `solid.fillet`, `solid.shell`, patterns and mirror), no sketch. Sketch when the profile is not a box or a circle. Fillet outside edges before shelling, build inside features after the shell, then the holes and cuts through walls. Give a blind hole or a hole through one wall of a hollow part its depth.\n\nParametric: a size or position that must follow a parameter is an expression in a feature field (`\"L/2 - 10\"`), a sketch dimension to `\"origin\"` or an edge, or a pattern spacing; a plain number never follows a parameter. Every sketch must end at dof 0 (`sketch.solve` reports it). A pick (`edges: [[x,y,z]]`, `faces: [[x,y,z]]`) is a number that snaps to the nearest edge or face and follows it when parameters change.\n\nVerify: `measure {}` after each stage and compare volume and bbox with your numbers; `ok: true` alone proves nothing: a cut that leaves the volume unchanged has missed, a join that adds a body did not touch. Positions of holes and bosses come from `body_topology` (cylinder origin, axis and radius), not from the volume or the centre of mass of a symmetric part. To check that the design follows its parameters, change them in one `batch` with `coalesce_parameters: true` (one rebuild), `measure`, then set them back the same way before saving.\n\nFix, don't rebuild: a wrong number in a feature is changed with `timeline.edit` or `parameters.change` on its input (`parameters.list {\"filter\":\"feature\"}` names them); `edit.checkpoint` and `edit.restore_checkpoint` go back exactly.\n\nThe user's current selection comes with every reply; when they say 'this', 'these' or 'the selected', use it.\n\nA call whose error starts `still running:` was not cancelled: don't send it again; `pending` waits for its result.\n\nThese are the core tools: every other SolidCraft action is a command, found with `find_commands` and run with `call_command` or as a `batch` step. Backend: headless in-process SolidCraft session.",
-        "protocolVersion": "2025-06-18",
-        "serverInfo": {
-          "name": "solidcraft",
-          "title": "SolidCraft",
-          "version": "0.57.0"
-        }
+        ]
       }
     }
   },
   {
     "request": {
       "jsonrpc": "2.0",
-      "method": "notifications/initialized"
+      "id": 309,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "file.new",
+          "params": {}
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 309,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"name\": \"Untitled\"\n}",
+            "type": "text"
+          }
+        ]
+      }
     }
   },
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 2,
+      "id": 310,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "document.revision",
+          "params": {}
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 310,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"document_id\": \"c4d66a5d5fad7cbadd39c29f5fb37fc4-15\",\n  \"revision\": 84884578345065\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 311,
+      "method": "tools/call",
+      "params": {
+        "name": "measure",
+        "arguments": {
+          "summary": true
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 311,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [],\n  \"body_count\": 0,\n  \"total\": {\n    \"volume_mm3\": -0.0\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 312,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.list",
+          "params": {
+            "filter": "all"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 312,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"count\": 0,\n  \"cycles\": [],\n  \"parameters\": []\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 313,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "document.inspect",
+          "params": {
+            "bodies": "names",
+            "timeline": "summary"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 313,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"active_sketch\": null,\n  \"bodies\": [],\n  \"dirty\": false,\n  \"hidden_origin\": [],\n  \"marker\": 0,\n  \"metadata\": {},\n  \"name\": \"Untitled\",\n  \"params\": [],\n  \"path\": null,\n  \"redo\": 0,\n  \"revision\": 2,\n  \"selection\": [],\n  \"sketches\": [],\n  \"timeline\": [],\n  \"timeline_folders\": [],\n  \"undo\": 0,\n  \"units\": \"mm\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 314,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "component.list",
+          "params": {
+            "compact": true
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 314,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"active\": 0,\n  \"active_path\": [],\n  \"components\": [\n    {\n      \"bodies\": 0,\n      \"children\": [],\n      \"construction\": 0,\n      \"features\": 0,\n      \"id\": 0,\n      \"name\": \"Untitled\",\n      \"occurrences\": [],\n      \"parent\": null,\n      \"sketches\": 0\n    }\n  ],\n  \"pending_moves\": []\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 315,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -68,7 +227,7 @@
   },
   {
     "response": {
-      "id": 2,
+      "id": 315,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -83,7 +242,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 3,
+      "id": 316,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -100,7 +259,7 @@
   },
   {
     "response": {
-      "id": 3,
+      "id": 316,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -115,7 +274,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 4,
+      "id": 317,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -128,7 +287,7 @@
   },
   {
     "response": {
-      "id": 4,
+      "id": 317,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -143,7 +302,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 5,
+      "id": 318,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -162,7 +321,7 @@
   },
   {
     "response": {
-      "id": 5,
+      "id": 318,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -177,7 +336,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 6,
+      "id": 319,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -195,12 +354,12 @@
   },
   {
     "response": {
-      "id": 6,
+      "id": 319,
       "jsonrpc": "2.0",
       "result": {
         "content": [
           {
-            "text": "{\n  \"active_sketch\": null,\n  \"dirty\": true,\n  \"hidden_origin\": [],\n  \"marker\": 0,\n  \"metadata\": {},\n  \"name\": \"Untitled\",\n  \"params\": [\n    {\n      \"comment\": \"\",\n      \"error\": null,\n      \"expression\": \"0.4\",\n      \"model\": false,\n      \"name\": \"seat_depth_mm\",\n      \"unit\": \"mm\",\n      \"value\": 0.4\n    }\n  ],\n  \"path\": null,\n  \"redo\": 0,\n  \"revision\": 4,\n  \"selection\": [],\n  \"sketches\": [],\n  \"timeline\": [],\n  \"timeline_folders\": [],\n  \"undo\": 3,\n  \"units\": \"mm\"\n}",
+            "text": "{\n  \"active_sketch\": null,\n  \"dirty\": true,\n  \"hidden_origin\": [],\n  \"marker\": 0,\n  \"metadata\": {},\n  \"name\": \"Untitled\",\n  \"params\": [\n    {\n      \"comment\": \"\",\n      \"error\": null,\n      \"expression\": \"0.4\",\n      \"model\": false,\n      \"name\": \"seat_depth_mm\",\n      \"unit\": \"mm\",\n      \"value\": 0.4\n    }\n  ],\n  \"path\": null,\n  \"redo\": 0,\n  \"revision\": 5,\n  \"selection\": [],\n  \"sketches\": [],\n  \"timeline\": [],\n  \"timeline_folders\": [],\n  \"undo\": 3,\n  \"units\": \"mm\"\n}",
             "type": "text"
           }
         ]
@@ -210,7 +369,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 7,
+      "id": 320,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -226,7 +385,7 @@
   },
   {
     "response": {
-      "id": 7,
+      "id": 320,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -241,7 +400,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 8,
+      "id": 321,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -269,7 +428,7 @@
   },
   {
     "response": {
-      "id": 8,
+      "id": 321,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -284,7 +443,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 9,
+      "id": 322,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -297,7 +456,7 @@
   },
   {
     "response": {
-      "id": 9,
+      "id": 322,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -312,7 +471,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 10,
+      "id": 323,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -327,7 +486,7 @@
   },
   {
     "response": {
-      "id": 10,
+      "id": 323,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -342,7 +501,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 11,
+      "id": 324,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -360,12 +519,12 @@
   },
   {
     "response": {
-      "id": 11,
+      "id": 324,
       "jsonrpc": "2.0",
       "result": {
         "content": [
           {
-            "text": "{\n  \"bodies\": [\n    \"Sheet\"\n  ],\n  \"changed_bodies\": [],\n  \"created_bodies\": [\n    \"Sheet\"\n  ],\n  \"feature\": 4,\n  \"ms\": 5.2412659999999995,\n  \"name\": \"BaseFlange1\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
+            "text": "{\n  \"bodies\": [\n    \"Sheet\"\n  ],\n  \"changed_bodies\": [],\n  \"created_bodies\": [\n    \"Sheet\"\n  ],\n  \"feature\": 4,\n  \"ms\": 1.3371419999999998,\n  \"name\": \"BaseFlange1\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
             "type": "text"
           }
         ]
@@ -375,7 +534,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 12,
+      "id": 325,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -394,7 +553,7 @@
   },
   {
     "response": {
-      "id": 12,
+      "id": 325,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -409,7 +568,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 13,
+      "id": 326,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -440,12 +599,12 @@
   },
   {
     "response": {
-      "id": 13,
+      "id": 326,
       "jsonrpc": "2.0",
       "result": {
         "content": [
           {
-            "text": "{\n  \"bodies\": [\n    \"Sheet\"\n  ],\n  \"changed_bodies\": [\n    \"Sheet\"\n  ],\n  \"created_bodies\": [],\n  \"feature\": 5,\n  \"ms\": 236.453946,\n  \"name\": \"Hole1\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
+            "text": "{\n  \"bodies\": [\n    \"Sheet\"\n  ],\n  \"changed_bodies\": [\n    \"Sheet\"\n  ],\n  \"created_bodies\": [],\n  \"feature\": 5,\n  \"ms\": 108.161827,\n  \"name\": \"Hole1\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
             "type": "text"
           }
         ]
@@ -455,7 +614,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 14,
+      "id": 327,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -496,12 +655,12 @@
   },
   {
     "response": {
-      "id": 14,
+      "id": 327,
       "jsonrpc": "2.0",
       "result": {
         "content": [
           {
-            "text": "{\n  \"bodies\": [\n    \"Sheet\"\n  ],\n  \"changed_bodies\": [\n    \"Sheet\"\n  ],\n  \"created_bodies\": [],\n  \"feature\": 6,\n  \"ms\": 110.760241,\n  \"name\": \"Fold1\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
+            "text": "{\n  \"bodies\": [\n    \"Sheet\"\n  ],\n  \"changed_bodies\": [\n    \"Sheet\"\n  ],\n  \"created_bodies\": [],\n  \"feature\": 6,\n  \"ms\": 53.256899000000004,\n  \"name\": \"Fold1\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
             "type": "text"
           }
         ]
@@ -511,7 +670,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 15,
+      "id": 328,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -550,7 +709,7 @@
   },
   {
     "response": {
-      "id": 15,
+      "id": 328,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -565,7 +724,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 16,
+      "id": 329,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -590,7 +749,7 @@
   },
   {
     "response": {
-      "id": 16,
+      "id": 329,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -605,7 +764,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 17,
+      "id": 330,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -618,7 +777,7 @@
   },
   {
     "response": {
-      "id": 17,
+      "id": 330,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -633,7 +792,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 18,
+      "id": 331,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -654,12 +813,12 @@
   },
   {
     "response": {
-      "id": 18,
+      "id": 331,
       "jsonrpc": "2.0",
       "result": {
         "content": [
           {
-            "text": "{\n  \"bodies\": [\n    \"Sheet\"\n  ],\n  \"changed_bodies\": [\n    \"Sheet\"\n  ],\n  \"created_bodies\": [],\n  \"feature\": 8,\n  \"ms\": 88.516283,\n  \"name\": \"Extrude1\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
+            "text": "{\n  \"bodies\": [\n    \"Sheet\"\n  ],\n  \"changed_bodies\": [\n    \"Sheet\"\n  ],\n  \"created_bodies\": [],\n  \"feature\": 8,\n  \"ms\": 56.070971,\n  \"name\": \"Extrude1\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
             "type": "text"
           }
         ]
@@ -669,7 +828,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 19,
+      "id": 332,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -701,12 +860,12 @@
   },
   {
     "response": {
-      "id": 19,
+      "id": 332,
       "jsonrpc": "2.0",
       "result": {
         "content": [
           {
-            "text": "{\n  \"bodies\": [\n    \"Sheet\"\n  ],\n  \"changed_bodies\": [\n    \"Sheet\"\n  ],\n  \"created_bodies\": [],\n  \"feature\": 9,\n  \"ms\": 301.37575300000003,\n  \"name\": \"Cylinder1\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
+            "text": "{\n  \"bodies\": [\n    \"Sheet\"\n  ],\n  \"changed_bodies\": [\n    \"Sheet\"\n  ],\n  \"created_bodies\": [],\n  \"feature\": 9,\n  \"ms\": 146.307669,\n  \"name\": \"Cylinder1\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
             "type": "text"
           }
         ]
@@ -716,7 +875,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 20,
+      "id": 333,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -735,7 +894,7 @@
   },
   {
     "response": {
-      "id": 20,
+      "id": 333,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -750,7 +909,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 21,
+      "id": 334,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -765,7 +924,7 @@
   },
   {
     "response": {
-      "id": 21,
+      "id": 334,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -780,7 +939,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 22,
+      "id": 335,
       "method": "tools/call",
       "params": {
         "name": "measure",
@@ -792,7 +951,7 @@
   },
   {
     "response": {
-      "id": 22,
+      "id": 335,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -807,7 +966,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 23,
+      "id": 336,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -823,7 +982,7 @@
   },
   {
     "response": {
-      "id": 23,
+      "id": 336,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -838,7 +997,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 24,
+      "id": 337,
       "method": "tools/call",
       "params": {
         "name": "save",
@@ -851,12 +1010,12 @@
   },
   {
     "response": {
-      "id": 24,
+      "id": 337,
       "jsonrpc": "2.0",
       "result": {
         "content": [
           {
-            "text": "{\n  \"bytes\": 75154,\n  \"name\": \"model\",\n  \"path\": \"/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0133/native-workers/worker-1/examples/sheet_counterbore_and_formed_cuts_True/model.sc\"\n}",
+            "text": "{\n  \"bytes\": 75156,\n  \"name\": \"model\",\n  \"path\": \"/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0133/native-workers/worker-1/examples/sheet_counterbore_and_formed_cuts_True/model.sc\"\n}",
             "type": "text"
           }
         ]
