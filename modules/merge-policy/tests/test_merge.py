@@ -5,6 +5,7 @@ import hashlib
 import io
 import json
 import os
+import subprocess
 from pathlib import Path
 import tempfile
 import unittest
@@ -46,6 +47,31 @@ def job_fixture(**changes):
         "name": "qualify-read-only", "run_id": 100, "run_attempt": 1,
         "status": "completed", "conclusion": "success", **changes,
     }
+
+
+class WorkflowEntryTests(unittest.TestCase):
+    def test_live_check_only_for_governance_changes(self):
+        with patch.object(policy, "verify_live_context") as verify:
+            with patch.object(policy.subprocess, "run") as run:
+                run.return_value.returncode = 0
+                policy.verify_changed_policy()
+                verify.assert_not_called()
+                run.return_value.returncode = 1
+                policy.verify_changed_policy()
+                verify.assert_called_once_with()
+                run.return_value = subprocess.CompletedProcess(["git"], 128)
+                with self.assertRaises(subprocess.CalledProcessError):
+                    policy.verify_changed_policy()
+
+    def test_cli_delegates_to_existing_check(self):
+        with patch.object(policy, "validate_pr_branch") as validate:
+            self.assertEqual(policy.cli(["validate-pr-branch"]), 0)
+            validate.assert_called_once_with()
+        with patch.object(policy, "main", return_value=3) as main:
+            self.assertEqual(policy.cli([]), 3)
+            main.assert_called_once_with()
+        with self.assertRaises(ValueError):
+            policy.cli(["unknown"])
 
 
 class QualificationTests(unittest.TestCase):
