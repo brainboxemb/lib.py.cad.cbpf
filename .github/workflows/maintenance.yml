@@ -50,6 +50,9 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Install external archive selection dependencies
+        working-directory: selected-source
+        run: python -I modules/common/src/forge_dev_tools/source_setup.py modules/common modules/archive
       - name: Resolve verified archive entries
         id: select
         working-directory: selected-source
