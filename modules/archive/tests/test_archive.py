@@ -71,8 +71,11 @@ def test_archive_two_consecutive_nonaccepted_steps(
 
 
 def test_current_accepted_step_order() -> None:
+    assert archive._next_accepted_step("step0090") == "step0092"
     assert archive._next_accepted_step("step0132") == "step0133"
-    assert archive._next_accepted_step("step0133") == "step0136"
+    assert archive._next_accepted_step("step0133") == "step0134"
+    assert archive._next_accepted_step("step0134") == "step0135"
+    assert archive._next_accepted_step("step0135") == "step0136"
     assert archive._next_accepted_step("step0136") == "step0137"
 
 
@@ -93,16 +96,16 @@ def test_explicit_recovery_archives_exact_old_source_with_current_policy(
     git("init", "-b", "dev")
     git("config", "user.name", "Test")
     git("config", "user.email", "test@example.invalid")
-    (repo / "step0133").mkdir()
-    (repo / "step0133/README.md").write_text("previous accepted source")
+    (repo / "step0090").mkdir()
+    (repo / "step0090/README.md").write_text("previous accepted source")
     git("add", ".")
     git("commit", "-m", "legacy fixture")
     baseline = git("rev-parse", "HEAD")
-    tree = git("rev-parse", f"{baseline}:step0133")
-    parent = git("commit-tree", tree, "-p", baseline, "-m", "Archive step0133")
+    tree = git("rev-parse", f"{baseline}:step0090")
+    parent = git("commit-tree", tree, "-p", baseline, "-m", "Archive step0090")
     git("branch", "archive/steps", parent)
-    git("tag", "snapshot/step0133", parent)
-    git("rm", "-r", "step0133")
+    git("tag", "snapshot/step0090", parent)
+    git("rm", "-r", "step0090")
     index = repo / archive.INDEX
     index.parent.mkdir(parents=True)
     index.write_text(
@@ -112,18 +115,18 @@ def test_explicit_recovery_archives_exact_old_source_with_current_policy(
                 "archive": "archive/steps",
                 "legacy_source": baseline,
                 "steps": {
-                    "step0133": {
+                    "step0090": {
                         "commit": parent,
                         "tree": tree,
                         "legacy_source": baseline,
-                        "legacy_path": "step0133",
+                        "legacy_path": "step0090",
                     }
                 },
             }
         )
     )
     (repo / "ci.yml").write_text(
-        "schema: 1\nactive_step: step0136\nsteps: {step0136: [static]}\n"
+        "schema: 1\nactive_step: step0092\nsteps: {step0092: [static]}\n"
     )
     (repo / "pyproject.toml").write_text("[project]\nname = 'old-source'\n")
     # Neither the implicit cwd nor the old archive source may be imported.
@@ -136,12 +139,12 @@ def test_explicit_recovery_archives_exact_old_source_with_current_policy(
     git("commit", "-m", "qualified old source")
     source = git("rev-parse", "HEAD")
     git("switch", "--orphan", "build/dev")
-    (repo / "step0136").mkdir()
-    manifest = repo / "step0136/manifest.json"
+    (repo / "step0092").mkdir()
+    manifest = repo / "step0092/manifest.json"
     data = {
         "source_sha": baseline,
         "branch": "dev",
-        "step": "step0136",
+        "step": "step0092",
         "exploratory": False,
         "result": "passed",
         "native_scope": "primary",
@@ -196,10 +199,10 @@ def test_explicit_recovery_archives_exact_old_source_with_current_policy(
     assert not output.exists()
     archive_workflow.archive_checkout(repo, source, evidence, recovery=True)
     assert len(setup_calls) == 2
-    assert output.read_text() == "new_step=step0136\n"
-    tag = git("ls-remote", "--refs", "origin", "refs/tags/snapshot/step0136")
+    assert output.read_text() == "new_step=step0092\n"
+    tag = git("ls-remote", "--refs", "origin", "refs/tags/snapshot/step0092")
     commit, ref = tag.split()
-    assert ref == "refs/tags/snapshot/step0136"
+    assert ref == "refs/tags/snapshot/step0092"
     assert git("rev-parse", f"{commit}^1") == parent
     assert git("rev-parse", f"{commit}^2") == source
     assert git("rev-parse", f"{commit}^{{tree}}") == git(
@@ -208,8 +211,8 @@ def test_explicit_recovery_archives_exact_old_source_with_current_policy(
     assert git("rev-parse", "HEAD") == source
     assert not git("status", "--porcelain")
     assert set(git("ls-remote", "--tags", "origin").splitlines()) == {
-        f"{parent}\trefs/tags/snapshot/step0133",
-        f"{commit}\trefs/tags/snapshot/step0136",
+        f"{parent}\trefs/tags/snapshot/step0090",
+        f"{commit}\trefs/tags/snapshot/step0092",
     }
 
 
