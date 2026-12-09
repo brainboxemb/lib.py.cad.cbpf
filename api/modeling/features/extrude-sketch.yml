@@ -4,43 +4,60 @@ form: method
 receiver: sketch
 summary: Extrude an authored planar source into a solid.
 description: |
-  Create a solid Shape from the original planar intent. Explicit + or -
-  selects the geometric operation. For through_all=True, subtract from the
-  exact support body; no independent infinite solid. Explicit Face support
-  remains unchanged. The bounded cardinal datum path preserves its authored
-  frame, with native face history when equivalent or an associative explicit
-  datum plane when qualified. See the Step0073 design log.
-  Finite joins and cuts on a supported extrusion's historical datum use
-  its original associative frame and the current exact material receiver.
-  Exact simple-profile side datums, literal rotation and bounded union
-  supports follow the Sketch contract. This is distinct from through-all.
-  General cut/intersection extrema and arbitrary contour-side support are
-  not inferred from initial native geometry.
-  A scalar distance follows the sketch normal (negative reverses it).
-  Direction.BOTH splits total thickness equally. A tuple defines independent
-  signed extent bounds spanning zero.
-  Explicit profiles select the closed material region containing each local
-  XY point; a point is not a radius or a selection area. Nested boundaries
-  divide the sketch into distinct regions. In a centered 60 x 40 rectangle
-  with a centered diameter-8 circle, (-20, 0) selects the outer region
-  (plate with hole), (0, 0) selects the disk, and both points select the
-  entire rectangle. Pattern handles select fixed initial grid identities;
-  unlike suppress, they do not change the sketch.
-  Independent profiles use XY. Explicit Sketch preserves the authored plane.
-  Native support is restricted to simple closed sketch regions and strictly
-  nested pairs of rectangles/circles until general planar regions are proven.
-  Keep a through-all cut extrusion in a variable, subtract it from its receiver,
-  then pass that exact variable to the body pattern to repeat the native cut.
-  A finite cut can apply multiple independent closed regions from one
-  detached explicit standard-plane sketch directly to the receiver, when
+  Create a solid from a completed Sketch. Use + to add material or -
+  to remove material from another body.
+
+  **Distance and direction.** A positive distance follows the sketch normal;
+  a negative distance reverses it. Direction.BOTH divides the total
+  thickness equally on either side of the sketch. Alternatively, specify
+  two signed extent bounds spanning zero. A scalar distance may be
+  parametric; tuple bounds must currently be literal values.
+
+  **Profile selection.** Use local XY points to select the closed material
+  regions to extrude. Each point identifies a region, not a radius or
+  selection area. Nested boundaries form distinct regions.
+
+  For a centered 60 x 40 mm rectangle containing a centered circle of
+  diameter 8 mm, select (-20, 0) for the plate with a hole, (0, 0) for the
+  circular disk, or both points for the entire rectangle.
+
+  Pattern handles select fixed initial grid identities. Unlike suppression,
+  selecting these identities does not modify the sketch itself.
+
+  **Through-all cuts.** Set through_all=True and subtract the resulting
+  tool from its exact support body. This creates a through cut, not an
+  independent infinite solid. To repeat the cut with a body pattern,
+  retain the extrusion in a variable and pass that exact variable as
+  the pattern source after subtraction.
+
+  **Sketch plane and attached geometry.** An explicit Sketch retains
+  its authored plane; independent profiles use XY. Explicit Face
+  support remains unchanged. Supported cardinal datums preserve their
+  authored frame, using native face history when equivalent or an
+  associative explicit datum plane when qualified.
+
+  Finite joins and cuts on a supported extrusion's historical datum
+  use its original associative frame and the current exact material
+  receiver. This is separate from through-all. Supported simple-profile
+  side datums, literal rotation and bounded union supports follow
+  the Sketch contract. General cut or intersection extrema and arbitrary
+  contour-side support are not inferred from initial native geometry.
+
+  **Supported regions.** Native extrusion supports simple closed sketch
+  regions and strictly nested rectangle or circle pairs. General planar
+  regions are not yet qualified.
+
+  A finite cut can apply multiple independent closed regions directly
+  to a receiver from a detached explicit standard-plane sketch, provided
   the tool is unnamed, unshifted, not copied and has no sketch patterns.
-  Standalone multi-body extrusion, named/copied tools, and split receiver
-  results are not implied by this contract.
-  Scalar extrusion distance may retain a parameter expression; tuple bounds
-  currently remain literal. Nonzero or symbolic taper_deg supports one
-  finite one-sided rectangle or circle; positive expands, negative contracts.
-  The initial scope excludes through-all, symmetric/interval, explicit
-  region selection and patterned taper. Zero preserves straight extrusion.
+  This does not imply support for standalone multi-body extrusion,
+  named or copied multi-region tools, or split receiver results.
+
+  **Taper.** A nonzero or symbolic taper_deg is supported for one finite,
+  one-sided rectangle or circle. Positive angles expand the extrusion;
+  negative angles contract it. Zero produces a straight extrusion.
+  Taper currently excludes through-all, symmetric or interval extents,
+  explicit region selection and patterned taper.
 usage:
   - description: Extrude the source into a solid.
     code: |

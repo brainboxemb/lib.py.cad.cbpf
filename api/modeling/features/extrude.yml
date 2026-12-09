@@ -4,18 +4,27 @@ form: method
 receiver: profile
 summary: Extrude an authored planar source into a solid.
 description: |
-  Create a solid Shape from the original planar intent.
-  A scalar distance follows the sketch normal (negative reverses it).
-  Direction.BOTH splits total thickness equally. A tuple defines independent
-  signed extent bounds spanning zero. No public coordinate-based region pick.
-  Independent profiles use XY. Explicit Sketch preserves the authored plane.
-  Native support is restricted to simple closed sketch regions and strictly
-  nested pairs of rectangles/circles until general planar regions are proven.
-  Scalar extrusion distance may retain a parameter expression; tuple bounds
-  currently remain literal. Nonzero or symbolic taper_deg supports one
-  finite one-sided rectangle or circle; positive expands, negative contracts.
-  The initial scope excludes through-all, symmetric/interval, explicit
-  region selection and patterned taper. Zero preserves straight extrusion.
+  Create a solid directly from an independent planar profile.
+
+  **Distance and direction.** A positive distance follows the profile
+  normal; a negative distance reverses it. Direction.BOTH divides the
+  total thickness equally on either side. Alternatively, specify two
+  signed extent bounds spanning zero. A scalar distance may be parametric;
+  tuple bounds must currently be literal values.
+
+  **Plane and profile selection.** Independent profiles use XY. An explicit
+  Sketch preserves its authored plane. This overload does not provide
+  public coordinate-based region selection.
+
+  **Supported regions.** Native extrusion supports simple closed sketch
+  regions and strictly nested rectangle or circle pairs. General planar
+  regions are not yet qualified.
+
+  **Taper.** A nonzero or symbolic taper_deg is supported for one finite,
+  one-sided rectangle or circle. Positive angles expand the extrusion;
+  negative angles contract it. Zero produces a straight extrusion.
+  Taper currently excludes through-all, symmetric or interval extents,
+  explicit region selection and patterned taper.
 usage:
   - description: Extrude the source into a solid.
     code: |
