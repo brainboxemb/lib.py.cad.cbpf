@@ -2167,7 +2167,9 @@ def test_boundary_policy_examples() -> None:
     assert not _allowed_boundary("cbpf.compilation.loader", "cbpf.backend")
     assert not _allowed_boundary("cbpf.ir.shape", "cbpf.compilation.parser")
     assert not _allowed_boundary("cbpf.shared.geometry", "cbpf.compilation.loader")
-    assert not _allowed_boundary("cbpf.frontend.bodies.shape", "cbpf.compilation.loader")
+    assert not _allowed_boundary(
+        "cbpf.frontend.bodies.shape", "cbpf.compilation.loader"
+    )
 
 
 def _allowed_boundary(module: str, imported: str) -> bool:

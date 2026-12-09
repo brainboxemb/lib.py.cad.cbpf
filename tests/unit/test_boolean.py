@@ -60,7 +60,6 @@ def test_ordered_cut_and_intersection() -> None:
         a & 1
 
 
-
 def test_common_body_identity_in_fresh_process() -> None:
     """Given: The normal public modeling import in a new Python process.
     When: Construct and combine two primitive bodies.
