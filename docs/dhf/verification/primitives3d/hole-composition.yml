@@ -1,7 +1,7 @@
 verifications:
   - id: VER-HOLE-ORDER-POSE
     verifies: [SPEC-HOLE-COMPOSITION-ORDER, SPEC-HOLE-ROTATION, SPEC-HOLE-PARAMETERS]
-    owner: unit.legacy
+    owner: unit.frontend
     method: Inspect composed and repeatedly applied neutral hole history.
     criteria:
       - Ordered positions and directions match the explicit orthogonal rotation and translation.
@@ -9,14 +9,14 @@ verifications:
       - The original first entry and direction are unchanged and both named parameters remain present.
   - id: VER-HOLE-MIXED-ROTATION
     verifies: [SPEC-HOLE-ROTATION]
-    owner: unit.legacy
+    owner: unit.frontend
     method: Rotate a two-entry intent around a nonzero pivot.
     criteria:
       - Both resulting entries and directions match independent expected coordinates.
       - The original first entry remains unchanged.
   - id: VER-HOLE-OPTIONS-APPLICATION
     verifies: [SPEC-HOLE-COMPOSITION-ORDER, SPEC-HOLE-PARAMETERS]
-    owner: unit.legacy
+    owner: unit.frontend
     method: Apply all four hole option kinds twice.
     criteria:
       - Eight authored identities are distinct.
@@ -31,7 +31,7 @@ verifications:
       - Original identities remain unchanged.
   - id: VER-HOLE-INVALID-INTENT
     verifies: [SPEC-HOLE-UNSUPPORTED]
-    owner: unit.legacy
+    owner: unit.frontend
     method: Exercise unsupported placed-hole operations.
     criteria:
       - Each of the eleven currently enumerated operations raises ForgeError.
