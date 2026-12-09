@@ -3,9 +3,17 @@ name: "on"
 form: method
 summary: Place the local bottom on a target datum.
 description: |
-  Mate the child's local bottom to the target cardinal datum. Apply x and y along the target's local tangent axes. The child rotates as with attach; no implicit Boolean. Origin and center targets are unsupported. For a composite TOP datum, actual support resolution is deferred to the backend. The bounded native case supports a Cartesian Box or Cylinder on an exact live same-owner receiver, including a join. Other composite references remain unsupported.
-  Symbolic dimensions and offsets are supported in the bounded native Box TOP/BOTTOM case when the exact target is an earlier separate root in the same owner. The native composite TOP path also preserves symbolic dimensions and offsets. Other relative placement paths remain numeric-only and report backend capability limits.
+  Mate the child's local bottom to the target cardinal datum. Apply x and y along the target's local tangent axes. The child rotates as with attach; no implicit Boolean. Origin and center targets are unsupported. For a composite TOP datum, actual support resolution is deferred to the backend. The supported SolidCraft case supports a Cartesian Box or Cylinder on an exact live same-owner receiver, including a join. Other composite references remain unsupported.
+  SolidCraft supports symbolic dimensions and offsets for Box placement on TOP or BOTTOM when the exact target is an earlier separate root in the same owner. Supported composite TOP placement also retains symbolic dimensions and offsets. Other relative placement paths require numeric coordinates and report a backend limitation otherwise.
 usage:
+  - description: Place, join and drill a stepped block.
+    code: |
+      from cbpf import Anchor, Box, Hole
+
+      base = Box(60, 40, 10, anchor=Anchor.BOTTOM)
+      upper = Box(20, 20, 8).on(base.top)
+      joined = base + upper
+      model = joined + Hole(d=4).on(joined.top)
   - description: Place the local bottom on a target datum.
     code: |
       from cbpf import Box, Cylinder

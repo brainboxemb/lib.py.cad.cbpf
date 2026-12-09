@@ -136,3 +136,35 @@ all symbolic rejection paths; the saved bottom-anchor edits do not
 prove all 27 anchors after CAD parameter edits. Record those gaps
 explicitly for A03 rather than claim them verified or add broad tests
 without review. Continue the shape/placement/composition pilot next.
+
+## A02 composition pilot and focused qualification
+
+The Box update passed focused source qualification 48249396061
+(1656 unit, 164 integration, all eight tooling modules) at e0dc9caf.
+Pages preview and workspace browser checks also passed. No CAD
+qualification was claimed for the Box update.
+
+Add one coherent shape placement and composition family to the
+existing solid modeling chapter. Describe separate solids, explicit
+Boolean operations, placement, exact reference ownership, composite
+top selection and the measured offset-edit case. Keep existing API IDs
+and distinguish current supported behavior from unproved behavior.
+Correct the stale split-cut limitation in the API. The old mixed
+cardinality test contains both split-cut success and an empty
+intersection diagnostic; leave the new split-cut verification unmapped
+rather than attach a function-level marker to both unlike cases.
+The prior measured split-cut evidence is retained.
+
+Reuse existing tests for order, separate solids, placement, ownership,
+plane projection, ambiguity and saved offset edits. Add one missing
+end-to-end witness using Box.on(base.top), join and a centered through
+hole on the joined top. Check the placed frame, final bounds, volume,
+observed highest face and cylindrical wall. The pre-drill 27200 mm3
+volume is an independent analytic expectation, not a separately measured
+intermediate solid. No export or import check, new test collection,
+public modeling operation or geometry implementation. Use the existing
+composite-reference and placement-parity groups plus the runner's
+existing smoke selection. Review the actual result before extending.
+
+DEV advanced by the I009 Markdown retrospective only; retain that file
+in a two-parent synchronization while keeping the S131 changes separate.

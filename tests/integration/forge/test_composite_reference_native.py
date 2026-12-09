@@ -105,10 +105,11 @@ def test_composite_top_generic_stepped_box(native_case):
         assert body.volume_mm3 == pytest.approx(27200 - math.pi * 4 * 18)
 
 
+@pytest.mark.verifies("VER-SHAPE-TOP-AMBIGUITY", id="TEST-SHAPE-TOP-AMBIGUITY")
 def test_composite_top_equal_height_is_ambiguous(native_case):
     """Given: Two separate raised regions at the same highest elevation.
     When: Use the composite TOP as a hole attachment.
-    Then: The native execution rejects the ambiguous support face.
+    Then: SolidCraft execution rejects the ambiguous support face.
     """
     output, command = native_case("composite_top_tie")
     plate = Box(60, 40, 10, anchor=Anchor.BOTTOM)
@@ -124,6 +125,9 @@ def test_composite_top_equal_height_is_ambiguous(native_case):
     assert caught.value.phase == "backend_execution"
 
 
+@pytest.mark.verifies(
+    "VER-SHAPE-TOP-OFFSET-EDIT", id="TEST-SHAPE-TOP-OFFSET-EDIT"
+)
 def test_composite_top_symbolic_offset_after_join(native_case, native_query):
     """Given: A stepped plate and a child joined at a named TOP offset.
     When: Save, reopen and change the offset from +2 to -2 mm.
@@ -152,6 +156,52 @@ def test_composite_top_symbolic_offset_after_join(native_case, native_query):
         )
         assert response["errors"] == []
         _verify_offset(fresh, reopened, native_query, -2)
+
+
+@pytest.mark.verifies("VER-SHAPE-TOP-STEP", id="TEST-SHAPE-TOP-STEP")
+def test_relative_stepped_box_with_through_hole(native_case, native_query):
+    """Given: A bottom-anchored base and an upper Box placed on its top.
+    When: Join the boxes and drill a centered through hole on the joined top.
+    Then: Bounds, volume, highest planar face and cylindrical wall agree.
+    """
+    output, command = native_case("relative_stepped_box")
+    base = Box(60, 40, 10, anchor=Anchor.BOTTOM)
+    upper = Box(20, 20, 8).on(base.top)
+    joined = base + upper
+    model = joined + Hole(d=4).on(joined.top)
+    assert upper.bottom.frame().point == (0, 0, 10)
+    assert upper.top.frame().point == (0, 0, 18)
+    assert upper.bottom.frame().z == (0, 0, -1)
+    assert base.top.frame().z == (0, 0, 1)
+
+    forge = Forge()
+    backend = SolidCraftBackend(command, workspace=output)
+    forge.configure_backend(backend)
+    with forge:
+        forge.execute(ModelIR((model.to_ir(),)))
+        (body,) = forge.measure()
+        assert body.closed
+        assert body.minimum == pytest.approx((-30, -20, 0))
+        assert body.maximum == pytest.approx((30, 20, 18))
+        assert body.volume_mm3 == pytest.approx(27200 - 72 * math.pi)
+
+        faces = native_query(backend, "model.faces", {"body": body.name})["faces"]
+        top = [
+            face
+            for face in faces
+            if face["plane_normal"] == pytest.approx((0, 0, 1))
+            and face["point"][2] == pytest.approx(18)
+        ]
+        assert len(top) == 1
+        assert top[0]["area"] == pytest.approx(400 - 4 * math.pi)
+        walls = [face for face in faces if face.get("cylinder")]
+        assert walls
+        for wall in walls:
+            cylinder = wall["cylinder"]
+            assert cylinder["radius"] == pytest.approx(2)
+            assert cylinder["origin"][:2] == pytest.approx((0, 0))
+            assert tuple(map(abs, cylinder["axis"])) == pytest.approx((0, 0, 1))
+        assert sum(wall["area"] for wall in walls) == pytest.approx(72 * math.pi)
 
 
 def _verify_offset(forge, backend, native_query, offset):

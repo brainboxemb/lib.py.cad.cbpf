@@ -47,7 +47,14 @@ def test_composite_join_preserves_exact_symbolic_support():
     assert caught.value.code == "BACKEND_UNSUPPORTED_OPERATION"
 
 
+@pytest.mark.verifies(
+    "VER-SHAPE-TOP-PROJECTION", id="TEST-SHAPE-TOP-PROJECTION"
+)
 def test_local_top_projects_actual_plane_points_and_explicit_face_stays_strict():
+    """Given: A rotated owner and two matching observed plane normals.
+    When: Resolve its local top and an explicit right face.
+    Then: Local top selects the highest plane; explicit right is ambiguous.
+    """
     owner = Cylinder(d=20, h=10, axis=Axis.X) + Box(5, 5, 5)
     reference = Hole(d=3).on(owner.top).face
     candidates = [
