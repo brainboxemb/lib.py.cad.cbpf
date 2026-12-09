@@ -1,7 +1,10 @@
 schema: 1
-branch: issue/734-step0132-test-paths
-steps: [step0132]
-layers: [static, unit, docs, integration, backend]
+branch: issue/818-i040-native-command-profile
+steps: [step0136]
+layers: [static, backend]
 library_tests:
-  - integration/forge/test_composite_reference_native.py
-  - native_legacy/test_parametric_placement_native.py
+  - integration/forge/test_hole_composition_native.py
+  - integration/forge/test_composed_cut_pattern_native.py
+  - integration/forge/test_shell_face_references_native.py
+  - native_legacy/test_mounting_rail_native.py
+  - native_legacy/test_hub75_seam_loft_native.py
