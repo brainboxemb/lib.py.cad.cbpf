@@ -144,7 +144,7 @@ a newly run SolidCraft or CBPF result.
 | Cut and Hole | Existing legacy qualified cases | VER-SOLPAT-NATIVE-DIRECT-HOLE, -VENT, -PLATE; do not assume arbitrary later history |
 | Composed cylinder/cone cutter | One authored source, ordered feature span, rectangular | VER-SOLPAT-NATIVE-COMPOSED |
 | Boolean intersection | Not a direct feature seed | Original DSD exclusion; no new evidence |
-| Chamfer or fillet | Rejected by neutral eligibility | Three CBPF gates; rectangular chamfer-only and hole+chamfer proven at runtime below CBPF; fillet still a separate witness |
+| Chamfer or fillet | Rejected by neutral eligibility | Three CBPF gates; both modifiers proven in rectangular modifier-only and hole+modifier constructions at the CAD boundary |
 | Shell / plastic | Shell not eligible; placed plastic may resolve but repeat lowering is restricted | Boss command unsupported in recorded 0.54.1 test; reassess current version, not infer from a cylinder join |
 | Prior feature pattern | Not a direct feature seed | Upstream pattern-of-pattern / mirror source witness; dependency semantics require review |
 | Move / rotate / rename | Traversable, not repeat seed | Coordinate and operation ordering need separate evidence |
@@ -198,6 +198,39 @@ Those failures were corrected; they do not establish CAD-operation
 failures. Research inventory and selection are temporary and must not
 be merged.
 
+### Executed fillet and stronger boundary verification
+
+[Run 48330491627](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/48330491627)
+extends the independent plate witness to both chamfer and fillet,
+with modifier-only and hole-plus-modifier construction. All four
+cases passed, including the ten saved edits/restores per case.
+Each larger top rim is now connected to its original bore through the
+observed intervening modifier face; the lower rim stays sharp and the
+cylindrical wall area proves the correct axial extent.
+
+For a round of radius c, the independently integrated removed
+cross-section is a square minus a quarter circle. Its area
+A = c²(1 − π/4) and radial first moment M = c³(5/6 − π/4)
+give removed volume 2π(rA + M). A separate CadQuery 2.8 construction
+agreed with this expression within 8e-12 mm³ at r=3, c=0.5 and
+r=3.5, c=0.7 mm.
+
+| Repeated features | Pattern command only, including RPC |
+| --- | ---: |
+| Hole and chamfer | 0.095 s |
+| Chamfer only | 0.044 s |
+| Hole and fillet | 0.107 s |
+| Fillet only | 0.073 s |
+
+These are single observations, not comparative performance claims.
+Four tests took 7.45 s; backend 7.7 s, focused runner 38.8 s.
+Research head `afce5eeb5d6438d5adeb5c72ef1060261ea1c5e9`,
+artifact 16299420484,
+`sha256:b982b02456664f3d135820d24de84215c0620dbc57f60a945d487f26d992f084`.
+The downloaded archive digest and its per-case timing files were
+checked. The earlier stale-base and format-only failures did not
+exercise geometry.
+
 ### MFT composition choice
 
 The [catalog source](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/f362355f2279b42b6f8dca833086135bf0066147/models/components/simple_mft/cbpf/SimpleMFT.py)
@@ -232,6 +265,9 @@ bevel centers, cylindrical wall areas, outer bounds, analytic volume,
 saved reopen, pitch 76 → 75 mm, setback 0.5 → 0.7 mm and restoration.
 Pytest 27.40 s, backend stage 27.6 s, whole focused runner 58.4 s,
 session wall 25.7 s. Static and selected module checks passed.
+The downloaded artifact verifies the 3.724 s pattern command time,
+93 → 144 faces and nominal material volume 7,397,527.729136 →
+7,397,120.500188 mm³. Its SHA-256 agrees with the workflow digest.
 Artifact 16298705084, digest
 `sha256:e98ae54a9e2caeed93143364d165bb4ea23cbcf39c003434d29d9f2c8e680f26`.
 
@@ -263,6 +299,32 @@ fixtures, not to the catalog products.
 | Independent body, copied receiver or foreign component | Rejects an application outside the applicable owner/receiver history |
 | Fillet/chamfer result | Identifiable without requiring a CAD session; identifying it does not assert repeat support |
 | Existing cut suppression and legacy pattern selectors | Existing applicability, serialized selectors and diagnostics retained |
+
+Recommended internal change sequence (pending design approval):
+
+- In `ir/operations/history.py`, use one receiver spine and exact
+  identity matching. Let the requesting use supply its admissibility
+  rule. Keep the existing JOIN/CUT rule for the suppression call path
+  and retain `can_suppress` as the cut-only final policy. Do not treat
+  every operation inheriting MODIFIER as an edge modifier.
+- For feature selection, recognize exact `EdgeModifierIR` results
+  in addition to the current source types. Use the same rule for
+  source lookup and both offset directions. Keep the existing
+  contiguous legacy cut/revolve history, serialized `source_step`,
+  named feature and single `operation_ref` meanings. A modifier's
+  offset is its position on the full receiver spine, not a renumbered
+  list of eligible nodes.
+- In `frontend/primitives3d/shape.py` and `BodyPatternIR`, preserve
+  mutual exclusion of selectors and owner checks. A successful
+  identity lookup is not permission to claim runtime realization.
+  In S137 change the adapter gates, not the history to conceal
+  unsupported CAD cases.
+- Extend the existing receiver-history and generic-pattern-source
+  unit tests. Include shell and all sheet-forming operations, invalid
+  offsets, duplicate/equal values, independent bodies, reuse of a
+  cutter, legacy named feature addressing and suppression behavior.
+  Keep all existing tests; update only expectations explicitly
+  changed by approved specifications.
 
 Run these checks at the authoring and IR layers. Inspect operation
 identity, root ownership and exact serialized selectors, not just
