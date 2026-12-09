@@ -38,9 +38,7 @@ def test_integrated_publication_reports_acceptance_intent(
     accepted = previous != "step0133"
     assert calls == [(tmp_path, "dev", source, accepted)]
     assert output.read_text() == (
-        f"evidence_sha={evidence}\n"
-        f"accept_step={str(accepted).lower()}\n"
-        "step=step0133\n"
+        f"evidence_sha={evidence}\naccept_step={str(accepted).lower()}\nstep=step0133\n"
     )
 
 

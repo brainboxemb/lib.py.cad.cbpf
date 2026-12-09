@@ -5,6 +5,7 @@ import io
 import json
 import os
 import subprocess
+import sys
 import tempfile
 import unittest
 from pathlib import Path
@@ -39,6 +40,18 @@ class WorkflowTests(unittest.TestCase):
                         self.assertNotIn("python3 -c ", step["run"])
                         self.assertNotIn("python -c ", step["run"])
 
+
+    def test_history_dispatch_uses_exact_lane_and_step(self):
+        for lane in ("main", "dev"):
+            with self.subTest(lane=lane):
+                with patch.dict(os.environ, {"STEP": "step0133"}):
+                    with patch.object(sys, "argv", ["workflow.py", "history", lane]):
+                        with patch.object(workflow, "request_workflow") as request:
+                            workflow.main()
+                            request.assert_called_once_with(
+                                "history.yml", "main", mode="append",
+                                lane=lane, step="step0133",
+                            )
 
     def test_downstream_dispatch_failure_is_a_warning(self):
         with patch.dict(os.environ, {"GITHUB_REPOSITORY": "owner/repo"}):

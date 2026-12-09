@@ -53,12 +53,21 @@ def test_archive_uses_exact_checkout_and_reports_only_new_snapshot(
 
     assert git.call_args_list[0].args == (tmp_path, "rev-parse", "HEAD")
     assert git.call_args_list[-1].args == (
-        tmp_path, "ls-remote", "--refs", "origin", "refs/tags/snapshot/step0133"
+        tmp_path,
+        "ls-remote",
+        "--refs",
+        "origin",
+        "refs/tags/snapshot/step0133",
     )
     call = run.call_args
     assert call.args[0][1:] == [
-        "-m", "forge_dev_tools.archive", "archive",
-        "--source", SOURCE, "--evidence", EVIDENCE,
+        "-m",
+        "forge_dev_tools.archive",
+        "archive",
+        "--source",
+        SOURCE,
+        "--evidence",
+        EVIDENCE,
     ]
     assert call.kwargs["cwd"] == tmp_path
     roots = ("modules/common/src", "modules/archive/src") if modern else ("tools/src",)
