@@ -9,7 +9,9 @@ publication and archive behavior remain with their respective owners.
 [`.github/workflows/ci.yml`](../../.github/workflows/ci.yml) contains only
 the executable workflow wiring: triggers, inputs, permissions, dependencies,
 conditions, named steps, commands and artifact declarations. Implementation
-belongs to the owning Python module; explanatory prose belongs in Markdown.
+belongs to the owning Python module. Concise YAML comments explain
+non-obvious constraints and dependencies; this README describes the
+broader lifecycle and usage.
 
 | Entry point | Behavior |
 | --- | --- |

@@ -53,6 +53,7 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
+  # Required PR acceptance check. Candidate checkouts must never publish evidence.
   qualify-read-only:
     if: >-
       github.event_name == 'pull_request' ||
@@ -88,6 +89,7 @@ jobs:
         run: python3 -m forge_dev_merge_policy.merge verify-changed-policy
       - id: changes
         uses: ./.github/actions/software-changes
+      # Reuse is eligible only on the Ready transition, not ordinary draft feedback.
       - name: Locate previous exact qualification
         id: reuse
         if: steps.changes.outputs.software == 'true' && github.event_name == 'pull_request' && github.event.action == 'ready_for_review'
@@ -104,6 +106,7 @@ jobs:
           layer: ${{ inputs.layer || 'all' }}
           run_strategy: ${{ inputs.run_strategy || 'default' }}
 
+  # Only permanent branches qualify and publish durable evidence.
   qualify-and-publish:
     if: >-
       (github.event_name == 'push' ||
@@ -127,6 +130,7 @@ jobs:
           fetch-depth: 2
       - id: changes
         uses: ./.github/actions/software-changes
+      # A missing or invalid adoption candidate falls back to fresh qualification.
       - name: Locate trusted permanent qualification candidate
         id: adoption
         continue-on-error: true
@@ -166,6 +170,7 @@ jobs:
           EVIDENCE_SHA: ${{ steps.publish.outputs.evidence_sha }}
         run: python modules/ci/src/forge_dev_ci/workflow.py extended
 
+  # Archive only a newly accepted milestone or an explicit recovery request.
   archive-accepted:
     needs: qualify-and-publish
     if: >-
@@ -180,6 +185,7 @@ jobs:
       group: archive-steps
       cancel-in-progress: false
     steps:
+      # Historical revisions may predate the current archive entry point.
       - name: Check out the current archive entry point
         uses: actions/checkout@v4
         with:
@@ -247,6 +253,8 @@ jobs:
         run: python -m forge_dev_tools.publish_agent
 
   request-dev-pages:
+    # Let agent publication settle before Pages pins build/dev.
+    # An agent failure must not block independent Pages delivery.
     needs: [qualify-and-publish, publish-agent]
     if: >-
       always() &&
@@ -296,6 +304,7 @@ jobs:
       - id: selection
         run: python -m forge_dev_ci.module_selection
 
+  # Independent module feedback supplements, but never replaces, primary qualification.
   module-tests:
     needs: module-select
     if: needs.module-select.outputs.run == 'true'

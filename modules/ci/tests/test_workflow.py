@@ -20,7 +20,6 @@ class WorkflowTests(unittest.TestCase):
     def test_primary_workflow_contains_only_single_command_invocations(self):
         root = Path(__file__).resolve().parents[3]
         source = (root / ".github/workflows/ci.yml").read_text(encoding="utf-8")
-        self.assertFalse(any(line.lstrip().startswith("#") for line in source.splitlines()))
         config = yaml.safe_load(source)
         jobs = config["jobs"]
         self.assertEqual(set(jobs), {
