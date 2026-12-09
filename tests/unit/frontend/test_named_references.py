@@ -166,6 +166,4 @@ def test_unused_ambiguous_segment_collection_is_not_resolved():
     with pytest.raises(ForgeError, match="same name"):
         _ = body.segments
     result = body.fillet(1, edges=Edges.VERTICAL + Edges.from_vertices("b"))
-    assert result.to_ir().geometry.edges == (
-        Edges.VERTICAL + Edges.from_vertices("b")
-    )
+    assert result.to_ir().geometry.edges == (Edges.VERTICAL + Edges.from_vertices("b"))

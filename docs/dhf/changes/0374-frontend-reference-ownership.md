@@ -78,3 +78,9 @@ algorithm with an explicit owner. The three existing Shape call sites
 retain their application and registration order. Added mixed-union,
 unused-collection and public AxisLine identity witnesses; extended the
 existing architecture checks. Candidate CI and evidence review pending.
+
+Draft 48387239831 stopped at two formatting differences; applied the
+reported Ruff formatting without changing the algorithm or assertions.
+A02 run 48378524715 had successful primary qualification and Pages
+request, but its independent agent publication stopped because DEV
+moved. The workflow's overall failure was not a primary test failure.

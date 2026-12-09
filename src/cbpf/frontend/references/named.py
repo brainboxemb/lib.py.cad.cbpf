@@ -83,18 +83,14 @@ def normalize_edges(owner: Shape, selection: Edges) -> Edges:
             ),
         )
     if selection.kind in ("vertices", "profile"):
-        collection = (
-            owner.vertices if selection.kind == "vertices" else owner.segments
-        )
+        collection = owner.vertices if selection.kind == "vertices" else owner.segments
         names: list[str] = []
         for item in selection.names:
             if isinstance(item, str):
                 if item in collection:
                     matches = [item]
                 else:
-                    matches = [
-                        name for name in collection if fnmatchcase(name, item)
-                    ]
+                    matches = [name for name in collection if fnmatchcase(name, item)]
             else:
                 actual = collection.get(item.name)
                 matches = (
