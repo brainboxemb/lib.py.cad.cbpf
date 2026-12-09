@@ -766,7 +766,7 @@ def test_adapter_sheet_components_saved_edits(
         assembly=True,
     )
     design = output / "model.sc"
-    with native_session(output, command) as backend:
+    with native_session(output, command, role="build") as backend:
         result = backend.execute(ModelIR((assembly,)))
         formed, flat = [item for item in result.created_components if item.bodies]
         (copy,) = result.created_occurrences
@@ -785,7 +785,9 @@ def test_adapter_sheet_components_saved_edits(
             backend, native_query, formed, flat, copy, rules, initial_count
         )
         backend.save(design)
-    with native_session(output, command, "reopen-session.json") as backend:
+    with native_session(
+        output, command, "reopen-session.json", role="verify"
+    ) as backend:
         native_query(backend, "doc.open", {"path": str(design)})
         _verify_sheet_components(
             backend, native_query, formed, flat, copy, rules, initial_count
@@ -1320,7 +1322,7 @@ def test_adapter_grouped_sheet_bodies_saved_edits(
         assembly=True,
     )
     design = output / "model.sc"
-    with native_session(output, command) as backend:
+    with native_session(output, command, role="build") as backend:
         result = backend.execute(ModelIR((assembly,)))
         (owner,) = [item for item in result.created_components if item.bodies]
         (copy,) = result.created_occurrences
@@ -1335,7 +1337,9 @@ def test_adapter_grouped_sheet_bodies_saved_edits(
         assert len(rules) == 2 and rules[0]["name"] != rules[1]["name"]
         _verify_grouped_sheet_bodies(backend, native_query, owner, copy, rules, 3)
         backend.save(design)
-    with native_session(output, command, "reopen-session.json") as backend:
+    with native_session(
+        output, command, "reopen-session.json", role="verify"
+    ) as backend:
         native_query(backend, "doc.open", {"path": str(design)})
         _verify_grouped_sheet_bodies(backend, native_query, owner, copy, rules, 3)
         for value in (2.5, 3):
@@ -1449,7 +1453,7 @@ def test_adapter_optional_cut_before_fold_in_linked_component(
     model = ModelIR((assembly,), configuration=configuration)
     design = output / "absent.sc"
     query = native_query
-    with native_session(output, command) as backend:
+    with native_session(output, command, role="build") as backend:
         executed = backend.execute(model)
         (owner,) = [item for item in executed.created_components if item.bodies]
         (copy,) = executed.created_occurrences
@@ -1479,7 +1483,9 @@ def test_adapter_optional_cut_before_fold_in_linked_component(
             assert edit["errors"] == []
             _verify_linked_optional_cut(backend, query, owner, copy, identity, value)
         backend.save(design)
-    with native_session(output, command, "reopen-session.json") as backend:
+    with native_session(
+        output, command, "reopen-session.json", role="verify"
+    ) as backend:
         query(backend, "doc.open", {"path": str(design)})
         _verify_linked_optional_cut(backend, query, owner, copy, identity, 50)
         for value in (120, 50):
@@ -1585,7 +1591,7 @@ def test_adapter_independent_sheet_switches_saved_edits(
     )
     query = native_query
     path = output / "independent.sc"
-    with native_session(output, command) as backend:
+    with native_session(output, command, role="build") as backend:
         executed = backend.execute(model)
         owners = [item for item in executed.created_components if item.bodies]
         assert len(owners) == 4
@@ -1648,7 +1654,9 @@ def test_adapter_independent_sheet_switches_saved_edits(
                     backend, query, owners, copy, targets, fixed_states, a, b
                 )
         backend.save(path)
-    with native_session(output, command, "reopen-session.json") as backend:
+    with native_session(
+        output, command, "reopen-session.json", role="verify"
+    ) as backend:
         query(backend, "doc.open", {"path": str(path)})
         _verify_independent_sheet_switches(
             backend, query, owners, copy, targets, fixed_states, initial_a, 50
@@ -1844,7 +1852,7 @@ def test_adapter_bracket_semantic_edge_names(
     )
     query = native_query
     saved = output / "semantic-bracket.sc"
-    with native_session(output, command) as backend:
+    with native_session(output, command, role="build") as backend:
         executed = backend.execute(ModelIR((model,)))
         (name,) = executed.created_bodies
         base, long_id, end_id, hem_id = executed.created_features
@@ -1864,7 +1872,9 @@ def test_adapter_bracket_semantic_edge_names(
             backend, query, output / "semantic-initial.json", expected
         )
         backend.save(saved)
-    with native_session(output, command, "reopen-session.json") as backend:
+    with native_session(
+        output, command, "reopen-session.json", role="verify"
+    ) as backend:
         query(backend, "doc.open", {"path": str(saved)})
         _verify_bracket_shape(backend, query, name, 120, 60)
         # The old right and back XYZ picks are now far from their intended edges.
@@ -1895,7 +1905,9 @@ def test_adapter_bracket_semantic_edge_names(
         )
         _verify_bracket_names(backend, query, output / "thicker.json", expected)
         backend.save(output / "thicker.sc")
-    with native_session(output, command, "reopen-thicker.json") as backend:
+    with native_session(
+        output, command, "reopen-thicker.json", role="verify"
+    ) as backend:
         query(backend, "doc.open", {"path": str(output / "thicker.sc")})
         (reopened,) = backend.measure()
         assert reopened.closed
@@ -2017,7 +2029,7 @@ def test_adapter_semantic_sheet_owner(named, native_case, native_session, native
     )
     query = native_query
     saved = output / "owners.sc"
-    with native_session(output, command) as backend:
+    with native_session(output, command, role="build") as backend:
         executed = backend.execute(ModelIR((assembly,)))
         owners = [item for item in executed.created_components if item.bodies]
         (copy,) = executed.created_occurrences
@@ -2057,7 +2069,9 @@ def test_adapter_semantic_sheet_owner(named, native_case, native_session, native
             expected[flange["id"]] = [edge_name]
         _verify_sheet_edge_owners(backend, query, owners, copy, 20)
         backend.save(saved)
-    with native_session(output, command, "reopen-session.json") as backend:
+    with native_session(
+        output, command, "reopen-session.json", role="verify"
+    ) as backend:
         query(backend, "doc.open", {"path": str(saved)})
         for value in (20, 32, 20):
             _edit(backend, query, "owner_height_mm", value)
