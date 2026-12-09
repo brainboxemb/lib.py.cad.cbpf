@@ -3,6 +3,7 @@
 import pytest
 
 from cbpf.ir.model import ModelIR
+from cbpf.ir.operations.history import is_pattern_source, operation_matches
 from cbpf.ir.parameter import ParameterIR
 from cbpf.ir.scalar import LiteralIR
 from cbpf.ir.shape import ShapeIR
@@ -89,6 +90,8 @@ def test_sheet_continuation_angle_and_height_units():
     flange = SheetEdgeFlangeIR(folded, ((20, 0, 20),), height, angle)
     model = ModelIR((ShapeIR(flange),))
     assert flange.source is folded
+    assert not is_pattern_source(folded)
+    assert not is_pattern_source(ShapeIR(flange))
     assert flange.angle is angle
     assert [(p.name, p.unit) for p in model.parameters] == [
         ("angle_deg", "deg"),
@@ -145,6 +148,11 @@ def test_sheet_additional_continuations_keep_scalar_roles():
     intent = SheetPerforateIR(hem, diameter, 10)
     model = ModelIR((ShapeIR(intent),))
     assert intent.source is hem
+    perforated = ShapeIR(intent)
+    (matched,) = operation_matches(perforated, hem)
+    assert matched is hem
+    assert not is_pattern_source(hem)
+    assert not is_pattern_source(perforated)
     assert intent.diameter is diameter
     assert intent.pattern == "staggered"
     assert intent.to_dict()["type"] == "sheet_perforate"

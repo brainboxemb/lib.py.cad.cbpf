@@ -33,7 +33,12 @@ from cbpf.frontend.primitives3d.plastic import PlacedPlasticFeature, PlasticFeat
 from cbpf.frontend.provenance import contours
 from cbpf.frontend.transformations.rotation import rotation_arguments
 from cbpf.ir.configuration import Cell, ConfigurationIR, invalid_configuration
-from cbpf.ir.operations.history import Relation, history_offset, resolve_applied
+from cbpf.ir.operations.history import (
+    Relation,
+    history_offset,
+    is_pattern_source,
+    resolve_applied,
+)
 from cbpf.ir.operations.origin import SourceOperationIR
 from cbpf.ir.parameter_edits import ParameterEditIR
 from cbpf.ir.presentation import MaterialIR, rgb_color
@@ -1102,11 +1107,11 @@ class Shape:
             )
         key = source._source_key()
         require_owned(self, key)
-        target = resolve_applied(self._intent, key)
+        target = resolve_applied(self._intent, key, eligible=is_pattern_source)
         for index, operation in enumerate(self._intent.pattern_history()):
             if operation is target:
                 return None, index, None
-        return None, None, history_offset(self._intent, target)
+        return None, None, history_offset(self._intent, target, eligible=is_pattern_source)
 
     def _pattern(self, intent: BodyPatternIR) -> Shape:
         require_owned(self)
