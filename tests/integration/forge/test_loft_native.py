@@ -16,7 +16,7 @@ from cbpf.ir.model import ModelIR
 def test_loft_documented_example(native_case, snapshot_examples):
     """Given: The documented circular frustum and expected model representation.
     When: Load and execute the example and save its model and preview.
-    Then: The exact bounds, volume, closure and two sketch identities agree.
+    Then: The exact bounds, volume, closure and sketch count agree.
     """
     output, command = native_case("loft_frustum")
     folder = snapshot_examples / "loft_frustum"

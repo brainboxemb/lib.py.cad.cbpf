@@ -53,7 +53,7 @@ def test_public_final_body_presentation(appearance_first, native_case, native_qu
 
 @pytest.mark.verifies("VER-PRES-COPY-NATIVE", id="TEST-PRES-COPY-NATIVE")
 def test_public_copy_material_reuse_and_saved_edit(native_case, native_query):
-    """Given: A material-annotated source, colored copy and case-insensitive material reuse.
+    """Given: A material-annotated source, colored copy and shared material.
     When: Execute, save, reopen and change the height parameter.
     Then: One material is created and each checked mass, volume and RGB is correct.
     """
@@ -99,7 +99,7 @@ def test_public_copy_material_reuse_and_saved_edit(native_case, native_query):
 
 @pytest.mark.verifies("VER-PRES-BODY-CONFLICT", id="TEST-PRES-BODY-CONFLICT")
 def test_public_conflicting_materials_fail_before_geometry(native_case):
-    """Given: Two bodies with case-insensitive equal material names and different densities.
+    """Given: Two bodies with equal material names but different densities.
     When: Execute the model through Forge.
     Then: Reject the conflict before recording any geometry or commands.
     """
@@ -126,9 +126,7 @@ def test_public_presentation_documented_example(
     """
     output, command = native_case("presentation")
     forge = Forge()
-    model = forge.load_file_model(
-        snapshot_examples / "presentation" / "model.py"
-    )
+    model = forge.load_file_model(snapshot_examples / "presentation" / "model.py")
     backend = SolidCraftBackend(command, workspace=output)
     forge.configure_backend(backend)
     with forge:
