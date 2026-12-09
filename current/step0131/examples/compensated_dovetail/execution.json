@@ -1,0 +1,159 @@
+{
+  "execution_id": "776883bb-44b3-4e9d-9334-2c058cf6bfbb",
+  "backend": "solidcraft",
+  "created_bodies": [
+    "Rail",
+    "Socket"
+  ],
+  "simulated": false,
+  "created_sketches": [
+    1,
+    4
+  ],
+  "created_features": [
+    2,
+    5
+  ],
+  "created_components": [],
+  "created_occurrences": [],
+  "placements": [],
+  "status": "passed",
+  "commands": [
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "clearance_mm",
+        "expression": 0.2,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Profile1",
+        "plane": "XY"
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            -4,
+            0
+          ],
+          [
+            4,
+            0
+          ],
+          [
+            8,
+            8
+          ],
+          [
+            -8,
+            8
+          ]
+        ],
+        "closed": true
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": 1,
+        "direction": "positive",
+        "operation": "new",
+        "distance": 12,
+        "body_name": "Rail"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "length": 30.0,
+        "width": 10.0,
+        "height": 12.0,
+        "operation": "new",
+        "corner": [
+          25.0,
+          0.0,
+          0.0
+        ],
+        "body_name": "Socket"
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Profile3",
+        "plane": "XY"
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "(40 mm - ((7 mm + (2 * (clearance_mm * 1.118033988749895))) / 2))",
+            -1
+          ],
+          [
+            "(40 mm + ((7 mm + (2 * (clearance_mm * 1.118033988749895))) / 2))",
+            -1
+          ],
+          [
+            "(40 mm + ((16 mm + (2 * (clearance_mm * 1.118033988749895))) / 2))",
+            8
+          ],
+          [
+            "(40 mm - ((16 mm + (2 * (clearance_mm * 1.118033988749895))) / 2))",
+            8
+          ]
+        ],
+        "closed": true
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": 4,
+        "direction": "positive",
+        "operation": "new",
+        "distance": 14
+      }
+    },
+    {
+      "command": "solid.move",
+      "params": {
+        "bodies": [
+          "Body1"
+        ],
+        "translate": [
+          0.0,
+          0.0,
+          -1.0
+        ]
+      }
+    },
+    {
+      "command": "solid.combine",
+      "params": {
+        "operation": "cut",
+        "target": "Socket",
+        "tools": [
+          "Body1"
+        ],
+        "keep_tools": false
+      }
+    }
+  ]
+}

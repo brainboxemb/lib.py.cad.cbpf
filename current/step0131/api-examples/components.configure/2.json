@@ -1,0 +1,122 @@
+{
+  "type": "model",
+  "objects": [
+    {
+      "type": "component",
+      "name": "Display",
+      "objects": [
+        {
+          "type": "component",
+          "name": "Screen",
+          "objects": [
+            {
+              "geometry": {
+                "type": "box",
+                "length": 80.0,
+                "width": 10.0,
+                "height": 50.0
+              },
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          ]
+        },
+        {
+          "type": "component",
+          "name": "Plate",
+          "objects": [
+            {
+              "geometry": {
+                "type": "box",
+                "length": 80.0,
+                "width": 2.0,
+                "height": 50.0
+              },
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          ]
+        },
+        {
+          "type": "placement",
+          "target": 1,
+          "operation": "at",
+          "xyz": [
+            0,
+            {
+              "type": "parameter",
+              "name": "plate_y_mm",
+              "unit": "mm",
+              "expression": {
+                "type": "literal",
+                "value": 8.0
+              }
+            },
+            {
+              "type": "parameter",
+              "name": "plate_z_mm",
+              "unit": "mm",
+              "expression": {
+                "type": "literal",
+                "value": 0.0
+              }
+            }
+          ]
+        }
+      ],
+      "assembly": true
+    }
+  ],
+  "parameters": [
+    {
+      "type": "parameter",
+      "name": "plate_y_mm",
+      "unit": "mm",
+      "expression": {
+        "type": "literal",
+        "value": 8.0
+      }
+    },
+    {
+      "type": "parameter",
+      "name": "plate_z_mm",
+      "unit": "mm",
+      "expression": {
+        "type": "literal",
+        "value": 0.0
+      }
+    }
+  ],
+  "configuration": {
+    "active": "Front",
+    "columns": [
+      "parameter:plate_y_mm",
+      "parameter:plate_z_mm"
+    ],
+    "rows": {
+      "Front": [
+        8,
+        0
+      ],
+      "Rear": [
+        -8,
+        0
+      ],
+      "Below": [
+        0,
+        -55
+      ],
+      "Service": [
+        25,
+        0
+      ]
+    },
+    "drives": []
+  }
+}
