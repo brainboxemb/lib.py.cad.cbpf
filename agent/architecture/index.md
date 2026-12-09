@@ -1,9 +1,9 @@
 # Architecture orientation
 
-Read [fundamentals](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f8c6121c35adb67c94fc561f1ccd20356825d5fb/docs/dhf/architecture/fundamentals.md) first if the Forge modeling semantics
+Read [fundamentals](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1b68e6b1549283228ef319231bfb7422da1f8a38/docs/dhf/architecture/fundamentals.md) first if the Forge modeling semantics
 are unfamiliar. This is a navigation view, not a second architecture
-contract. The [controlled architecture](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f8c6121c35adb67c94fc561f1ccd20356825d5fb/docs/dhf/architecture/README.md) and current
-[design log](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f8c6121c35adb67c94fc561f1ccd20356825d5fb/design-log.md) are authoritative for constraints
+contract. The [controlled architecture](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1b68e6b1549283228ef319231bfb7422da1f8a38/docs/dhf/architecture/README.md) and current
+[design log](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1b68e6b1549283228ef319231bfb7422da1f8a38/design-log.md) are authoritative for constraints
 and design decisions. Their historical sections describe earlier steps,
 not necessarily the current implementation.
 
@@ -17,13 +17,13 @@ Python model -> Frontend -> Neutral IR -> Forge execution -> Adapter -> CAD runt
 
 | Responsibility | Entry / source | First feedback |
 | --- | --- | --- |
-| Public modeling intent | [frontend](https://github.com/brainboxemb/lib.py.cad.cbpf/tree/f8c6121c35adb67c94fc561f1ccd20356825d5fb/src/cbpf/frontend) and [public API](https://github.com/brainboxemb/lib.py.cad.cbpf/tree/f8c6121c35adb67c94fc561f1ccd20356825d5fb/api) | [frontend unit tests](https://github.com/brainboxemb/lib.py.cad.cbpf/tree/f8c6121c35adb67c94fc561f1ccd20356825d5fb/tests/unit/frontend) |
-| Typed geometry, expressions, parameters and authored dependencies | [IR](https://github.com/brainboxemb/lib.py.cad.cbpf/tree/f8c6121c35adb67c94fc561f1ccd20356825d5fb/src/cbpf/ir) | [IR unit tests](https://github.com/brainboxemb/lib.py.cad.cbpf/tree/f8c6121c35adb67c94fc561f1ccd20356825d5fb/tests/unit/ir) |
-| Load, execute and coordinate the backend lifecycle | [Forge entry point](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f8c6121c35adb67c94fc561f1ccd20356825d5fb/src/cbpf/forge.py) | [engine unit tests](https://github.com/brainboxemb/lib.py.cad.cbpf/tree/f8c6121c35adb67c94fc561f1ccd20356825d5fb/tests/unit/engine) |
-| Neutral planning and native realization | [backend](https://github.com/brainboxemb/lib.py.cad.cbpf/tree/f8c6121c35adb67c94fc561f1ccd20356825d5fb/src/cbpf/backend) | [backend unit tests](https://github.com/brainboxemb/lib.py.cad.cbpf/tree/f8c6121c35adb67c94fc561f1ccd20356825d5fb/tests/unit/backend), then [native adapter tests](https://github.com/brainboxemb/lib.py.cad.cbpf/tree/f8c6121c35adb67c94fc561f1ccd20356825d5fb/tests/integration/backend) |
-| Complete user-to-CAD behavior | [model authoring guide](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f8c6121c35adb67c94fc561f1ccd20356825d5fb/model-authoring.md) and [examples](https://github.com/brainboxemb/lib.py.cad.cbpf/tree/f8c6121c35adb67c94fc561f1ccd20356825d5fb/examples) | [Forge integration](https://github.com/brainboxemb/lib.py.cad.cbpf/tree/f8c6121c35adb67c94fc561f1ccd20356825d5fb/tests/integration/forge) |
-| Shared value types and diagnostics | [shared](https://github.com/brainboxemb/lib.py.cad.cbpf/tree/f8c6121c35adb67c94fc561f1ccd20356825d5fb/src/cbpf/shared) | [shared unit tests](https://github.com/brainboxemb/lib.py.cad.cbpf/tree/f8c6121c35adb67c94fc561f1ccd20356825d5fb/tests/unit/shared) |
-| Development tooling and evidence | [infrastructure modules](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f8c6121c35adb67c94fc561f1ccd20356825d5fb/modules/README.md) | independently owned module tests, no CAD by default |
+| Public modeling intent | [frontend](https://github.com/brainboxemb/lib.py.cad.cbpf/tree/1b68e6b1549283228ef319231bfb7422da1f8a38/src/cbpf/frontend) and [public API](https://github.com/brainboxemb/lib.py.cad.cbpf/tree/1b68e6b1549283228ef319231bfb7422da1f8a38/api) | [frontend unit tests](https://github.com/brainboxemb/lib.py.cad.cbpf/tree/1b68e6b1549283228ef319231bfb7422da1f8a38/tests/unit/frontend) |
+| Typed geometry, expressions, parameters and authored dependencies | [IR](https://github.com/brainboxemb/lib.py.cad.cbpf/tree/1b68e6b1549283228ef319231bfb7422da1f8a38/src/cbpf/ir) | [IR unit tests](https://github.com/brainboxemb/lib.py.cad.cbpf/tree/1b68e6b1549283228ef319231bfb7422da1f8a38/tests/unit/ir) |
+| Load, execute and coordinate the backend lifecycle | [Forge entry point](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1b68e6b1549283228ef319231bfb7422da1f8a38/src/cbpf/forge.py) | [engine unit tests](https://github.com/brainboxemb/lib.py.cad.cbpf/tree/1b68e6b1549283228ef319231bfb7422da1f8a38/tests/unit/engine) |
+| Neutral planning and native realization | [backend](https://github.com/brainboxemb/lib.py.cad.cbpf/tree/1b68e6b1549283228ef319231bfb7422da1f8a38/src/cbpf/backend) | [backend unit tests](https://github.com/brainboxemb/lib.py.cad.cbpf/tree/1b68e6b1549283228ef319231bfb7422da1f8a38/tests/unit/backend), then [native adapter tests](https://github.com/brainboxemb/lib.py.cad.cbpf/tree/1b68e6b1549283228ef319231bfb7422da1f8a38/tests/integration/backend) |
+| Complete user-to-CAD behavior | [model authoring guide](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1b68e6b1549283228ef319231bfb7422da1f8a38/model-authoring.md) and [examples](https://github.com/brainboxemb/lib.py.cad.cbpf/tree/1b68e6b1549283228ef319231bfb7422da1f8a38/examples) | [Forge integration](https://github.com/brainboxemb/lib.py.cad.cbpf/tree/1b68e6b1549283228ef319231bfb7422da1f8a38/tests/integration/forge) |
+| Shared value types and diagnostics | [shared](https://github.com/brainboxemb/lib.py.cad.cbpf/tree/1b68e6b1549283228ef319231bfb7422da1f8a38/src/cbpf/shared) | [shared unit tests](https://github.com/brainboxemb/lib.py.cad.cbpf/tree/1b68e6b1549283228ef319231bfb7422da1f8a38/tests/unit/shared) |
+| Development tooling and evidence | [infrastructure modules](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1b68e6b1549283228ef319231bfb7422da1f8a38/modules/README.md) | independently owned module tests, no CAD by default |
 
 Frontend may construct IR; neither owns native execution state. The
 engine owns lifecycle, the adapter owns native command translation and
@@ -32,12 +32,12 @@ topology. Do not leak backend handles into neutral intent. A simulated
 result is not a native geometry observation.
 
 For current placement, reference, parameter and operation ownership,
-read the relevant current sections of the [controlled architecture](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f8c6121c35adb67c94fc561f1ccd20356825d5fb/docs/dhf/architecture/README.md)
-and [design log](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f8c6121c35adb67c94fc561f1ccd20356825d5fb/design-log.md); do not infer behavior from an
+read the relevant current sections of the [controlled architecture](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1b68e6b1549283228ef319231bfb7422da1f8a38/docs/dhf/architecture/README.md)
+and [design log](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1b68e6b1549283228ef319231bfb7422da1f8a38/design-log.md); do not infer behavior from an
 early historical step. A material ownership or dependency change needs
-approved design impact. See [test architecture](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f8c6121c35adb67c94fc561f1ccd20356825d5fb/docs/dhf/architecture/testing.md) for what each
+approved design impact. See [test architecture](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1b68e6b1549283228ef319231bfb7422da1f8a38/docs/dhf/architecture/testing.md) for what each
 layer may prove.
 
-Next choose the [developer workflow](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f8c6121c35adb67c94fc561f1ccd20356825d5fb/docs/dhf/architecture/development.md). Look up a feature
+Next choose the [developer workflow](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1b68e6b1549283228ef319231bfb7422da1f8a38/docs/dhf/architecture/development.md). Look up a feature
 or test in the generated reference only when needed; an internal refactor
 or failure may start from an architecture owner or a test node instead.
