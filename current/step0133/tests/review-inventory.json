@@ -5349,7 +5349,7 @@
     "owner": "unit.ir",
     "scope": "source",
     "source": "tests/unit/ir/test_receiver_history.py",
-    "line": 39,
+    "line": 40,
     "test": "test_receiver_spine_excludes_tool_history",
     "contract": "Given: A join with a separately cut tool and later receiver operations.\nWhen: Inspect the receiver history and immediate material dependencies.\nThen: Retain exact receiver nodes without following the tool's private cut.",
     "documentation_status": "documented"
@@ -5358,7 +5358,7 @@
     "owner": "unit.ir",
     "scope": "source",
     "source": "tests/unit/ir/test_receiver_history.py",
-    "line": 69,
+    "line": 73,
     "test": "test_equal_and_reused_boolean_tools_require_exact_identity",
     "contract": "Given: Two equal tools and repeated use of one authored tool.\nWhen: Resolve the selected operand or exact applied result.\nThen: Reject equality and ambiguous reuse but accept a unique result.",
     "documentation_status": "documented"
@@ -5367,7 +5367,7 @@
     "owner": "unit.ir",
     "scope": "source",
     "source": "tests/unit/ir/test_receiver_history.py",
-    "line": 92,
+    "line": 96,
     "test": "test_native_applications_use_authored_keys_not_dimensions",
     "contract": "Given: A drill and Boss on a common receiver, with repeated drill use.\nWhen: Resolve the authored tokens and exact intermediate application.\nThen: Keep neutral CUT/JOIN semantics and reject ambiguous drill identity.",
     "documentation_status": "documented"
@@ -5376,7 +5376,7 @@
     "owner": "unit.ir",
     "scope": "source",
     "source": "tests/unit/ir/test_receiver_history.py",
-    "line": 118,
+    "line": 122,
     "test": "test_independent_body_history_stops_at_boundary",
     "contract": "Given: A receiver with a cut, followed by an independent body operation.\nWhen: Inspect the new body's receiver history and dependencies.\nThen: Retain the boundary and source dependency but reject the old cut.",
     "documentation_status": "documented"
@@ -5385,7 +5385,7 @@
     "owner": "unit.ir",
     "scope": "source",
     "source": "tests/unit/ir/test_receiver_history.py",
-    "line": 144,
+    "line": 152,
     "test": "test_placement_retains_two_dependencies_but_stops_receiver_history",
     "contract": "Given: Two separately authored bodies with cardinal references.\nWhen: Attach or align the child to its target.\nThen: Expose both dependencies without crossing the placement boundary.",
     "documentation_status": "documented"
@@ -5394,7 +5394,7 @@
     "owner": "unit.ir",
     "scope": "source",
     "source": "tests/unit/ir/test_receiver_history.py",
-    "line": 167,
+    "line": 179,
     "test": "test_feature_pattern_keeps_continuity_without_becoming_seed",
     "contract": "Given: A selected cut repeated by a legacy feature pattern.\nWhen: Inspect the lineage of the resulting receiver.\nThen: Locate the original cut but not the pattern itself as a new seed.",
     "documentation_status": "documented"
@@ -5403,7 +5403,7 @@
     "owner": "unit.ir",
     "scope": "source",
     "source": "tests/unit/ir/test_receiver_history.py",
-    "line": 190,
+    "line": 204,
     "test": "test_intersection_is_ancestry_not_an_applied_feature_seed",
     "contract": "Given: A cut followed by an intersection and a move.\nWhen: Resolve the earlier cut and inspect invalid seed offsets.\nThen: Preserve the receiver chain but exclude intersection and transforms.",
     "documentation_status": "documented"
@@ -5412,7 +5412,7 @@
     "owner": "unit.ir",
     "scope": "source",
     "source": "tests/unit/ir/test_receiver_history.py",
-    "line": 212,
+    "line": 231,
     "test": "test_receiver_walk_rejects_cycles_by_identity",
     "contract": "Given: A deliberately corrupted circular IR dependency.\nWhen: Walk the receiver history.\nThen: Raise a neutral diagnostic instead of hanging or recursing.",
     "documentation_status": "documented"
@@ -5421,7 +5421,7 @@
     "owner": "unit.ir",
     "scope": "source",
     "source": "tests/unit/ir/test_receiver_history.py",
-    "line": 237,
+    "line": 256,
     "test": "test_invalid_or_multiple_operation_selectors",
     "contract": "Given: An applied cut with a receiver-spine source.\nWhen: Construct an invalid offset or multiple selectors directly in IR.\nThen: Reject the inconsistent authored intent before backend use.",
     "documentation_status": "documented"
@@ -5430,9 +5430,36 @@
     "owner": "unit.ir",
     "scope": "source",
     "source": "tests/unit/ir/test_receiver_history.py",
-    "line": 251,
+    "line": 270,
     "test": "test_named_operation_policy_does_not_expand_with_generic_selection",
     "contract": "Given: A named modifier, cut and additive join on one receiver.\nWhen: Inspect named provenance and naming/suppression eligibility.\nThen: Keep cut eligibility and modifier lineage separate from pattern seeds.",
+    "documentation_status": "documented"
+  },
+  {
+    "owner": "unit.ir",
+    "scope": "source",
+    "source": "tests/unit/ir/test_receiver_history.py",
+    "line": 294,
+    "test": "test_operation_identity_is_independent_of_feature_eligibility",
+    "contract": "Given: A modifier followed by a cut and a receiver move.\nWhen: Match the exact earlier modifier independently of its use.\nThen: Identify the modifier but retain existing feature restrictions.",
+    "documentation_status": "documented"
+  },
+  {
+    "owner": "unit.ir",
+    "scope": "source",
+    "source": "tests/unit/ir/test_receiver_history.py",
+    "line": 322,
+    "test": "test_operation_matches_expose_ambiguous_operand_without_guessing",
+    "contract": "Given: The same operand applied twice and an equal unrelated operand.\nWhen: Match operands and exact result snapshots.\nThen: Report both applications in history order, without equality fallback.",
+    "documentation_status": "documented"
+  },
+  {
+    "owner": "unit.ir",
+    "scope": "source",
+    "source": "tests/unit/ir/test_receiver_history.py",
+    "line": 344,
+    "test": "test_legacy_policy_filters_matches_before_rejecting_ambiguity",
+    "contract": "Given: The same operand used for a cut and then an intersection.\nWhen: Match its identity and apply the existing cut/join policy.\nThen: Retain both identity matches but resolve only the eligible cut.",
     "documentation_status": "documented"
   },
   {
