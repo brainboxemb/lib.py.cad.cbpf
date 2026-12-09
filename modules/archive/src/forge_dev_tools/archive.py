@@ -5,7 +5,6 @@ import hashlib
 import json
 import re
 import subprocess
-import tempfile
 from dataclasses import asdict, dataclass
 from pathlib import Path
 from typing import Any
@@ -146,7 +145,7 @@ def verify_legacy(repo: Path) -> dict[str, dict[str, str]]:
 
 
 def archive_accepted(repo: Path, source: str, evidence: str) -> str:
-    """Append an accepted milestone, including the pinned historical recovery."""
+    """Append the next accepted milestone, or verify its immutable existing tag."""
     _require_sha(source)
     _require_sha(evidence)
     if _git(repo, "rev-parse", "HEAD") != source:
@@ -212,14 +211,6 @@ def archive_accepted(repo: Path, source: str, evidence: str) -> str:
         if match is None:
             raise ValueError("Archive must advance in accepted step order")
         previous_step = match[1]
-        if (source, evidence) == _RECOVERY and previous_step == "step0133":
-            for step in ("step0134", "step0135"):
-                if step != _next_accepted_step(previous_step):
-                    raise ValueError("Invalid investigation order")
-                parent = _archive_investigation(
-                    repo, step, parent, refs, pushes, source
-                )
-                previous_step = step
         if name != _next_accepted_step(previous_step):
             raise ValueError("Archive must advance in accepted step order")
         commit = _git(
@@ -341,71 +332,6 @@ def _verify_recovery_retry(
         raise ValueError("Recovered archive predecessor differs")
 
 
-def _archive_investigation(
-    repo: Path,
-    step: str,
-    parent: str,
-    refs: dict[str, str],
-    pushes: list[str],
-    accepted_source: str,
-) -> str:
-    record = INVESTIGATIONS[step]
-    if f"{TAG_PREFIX}{step}" in refs:
-        raise ValueError("Unexpected existing investigation tag")
-    _git(repo, "merge-base", "--is-ancestor", record.source, accepted_source)
-    if _git(repo, "rev-parse", f"{record.source}^{{tree}}") != record.tree:
-        raise ValueError("Investigation source tree differs")
-    with tempfile.TemporaryDirectory() as directory:
-        folder = Path(directory)
-        identity = folder / "identity.json"
-        identity.write_text(_identity(record), encoding="utf-8")
-        files = [identity]
-        for artifact in record.artifacts:
-            _git(repo, "fetch", "--no-tags", "origin", artifact.checkout)
-            _verify_checkout(repo, artifact)
-            payload = folder / _artifact_name(artifact)
-            _download_investigation(repo, artifact, payload)
-            if hashlib.sha256(payload.read_bytes()).hexdigest() != artifact.digest:
-                raise ValueError("Investigation evidence digest differs")
-            files.append(payload)
-        entries = "".join(
-            f"100644 blob {_git(repo, 'hash-object', '-w', str(path))}\t{path.name}\n"
-            for path in sorted(files)
-        )
-        tree = subprocess.check_output(
-            ["git", "mktree"], cwd=repo, input=entries, text=True
-        ).strip()
-    parents = [
-        argument
-        for artifact in record.artifacts
-        for argument in ("-p", artifact.checkout)
-    ]
-    evidence = _git(
-        repo,
-        "commit-tree",
-        tree,
-        *parents,
-        "-m",
-        f"Retain {step} investigation evidence",
-    )
-    snapshot = _git(
-        repo,
-        "commit-tree",
-        record.tree,
-        "-p",
-        parent,
-        "-p",
-        record.source,
-        "-p",
-        evidence,
-        "-m",
-        _investigation_message(step, record, evidence),
-    )
-    validate_investigation(repo, step, snapshot)
-    _add_tag(pushes, refs, step, snapshot)
-    return snapshot
-
-
 def _identity(record: Investigation) -> str:
     return json.dumps(asdict(record), sort_keys=True) + "\n"
 
@@ -424,20 +350,6 @@ def _investigation_message(step: str, record: Investigation, evidence: str) -> s
         f"Archive {step}\n\nStatus {record.status}\n"
         f"Closeout source {record.source}\nEvidence {evidence}"
     )
-
-
-def _download_investigation(repo: Path, artifact: EvidenceArtifact, path: Path) -> None:
-    with path.open("wb") as stream:
-        subprocess.run(
-            [
-                "gh",
-                "api",
-                f"repos/brainboxemb/lib.py.cad.cbpf/actions/artifacts/{artifact.artifact}/zip",
-            ],
-            cwd=repo,
-            stdout=stream,
-            check=True,
-        )
 
 
 def main() -> None:

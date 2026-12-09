@@ -25,29 +25,3 @@ jobs:
       development_branches: '["dev"]'
       permanent_branches: '["archive/steps","build/dev","build/main","build/test","doc/dev","doc/main","doc/test","gh-pages"]'
       temporary_branch_prefixes: '["issue/","fix/","feature/","accept/","promote/","docs/","chore/","prepare/","probe/","review/","refactor/","design/","audit/","archive/recovery-"]'
-
-  # One-time retirement of the failed archive attempt after exact source,
-  # evidence-tree and research-parent equivalence to the published tags.
-  recovery-refs:
-    if: >-
-      github.event.comment.body == '/cleanup-archive-recovery' &&
-      github.actor == github.repository_owner
-    runs-on: ubuntu-latest
-    concurrency:
-      group: branch-cleanup-${{ github.repository }}
-      cancel-in-progress: false
-    permissions:
-      contents: write
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: ${{ github.sha }}
-          fetch-depth: 1
-      - name: Confirm the permanent S134 snapshot
-        run: test "$(git ls-remote --refs origin refs/tags/snapshot/step0134 | cut -f1)" = 83c58c59b9d6f0442879fb68c88fbc11f1697ee5
-      - name: Confirm the permanent S135 snapshot
-        run: test "$(git ls-remote --refs origin refs/tags/snapshot/step0135 | cut -f1)" = 244d69ba59a857b3dfab2f3e2f85b721d806a486
-      - name: Confirm the permanent S136 snapshot
-        run: test "$(git ls-remote --refs origin refs/tags/snapshot/step0136 | cut -f1)" = 889dc2fc87db0fcc8e41643bff72a07665c5fd71
-      - name: Delete only the three inspected staging refs atomically
-        run: git push --atomic --force-with-lease=refs/heads/archive/recovery-step0134:c16ee1a4c4b9c4e8e7612b5968cf946110a7b529 --force-with-lease=refs/heads/archive/recovery-step0135:eb03552248a75b8af78263eab169ff4b3c7585eb --force-with-lease=refs/heads/archive/recovery-step0136:1f86038f413149c0147ec66feacd9b5c0d67c2d4 origin :refs/heads/archive/recovery-step0134 :refs/heads/archive/recovery-step0135 :refs/heads/archive/recovery-step0136
