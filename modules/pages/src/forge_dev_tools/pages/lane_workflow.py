@@ -6,13 +6,6 @@ import os
 import re
 from pathlib import Path
 
-from forge_dev_tools.pages.doc_compose import compose_lane
-from forge_dev_tools.pages.doc_projection import project_lane
-from forge_dev_tools.pages.doc_publish import accept_projection
-from forge_dev_tools.pages.git_source import GitSource
-from forge_dev_tools.pages.prepare_checkout import prepare_checkout
-from forge_dev_tools.pages.publish import publish_lane
-from forge_dev_tools.pages.site_build import render_lane
 
 
 def main() -> None:
@@ -61,6 +54,10 @@ def generate_documents(
     root: Path, repository: str, lane: str, *, current_only: bool
 ) -> None:
     """Prepare and generate a read-only projection of the selected source."""
+    from forge_dev_tools.pages.doc_projection import project_lane
+    from forge_dev_tools.pages.git_source import GitSource
+    from forge_dev_tools.pages.prepare_checkout import prepare_checkout
+
     prepare_checkout(root.resolve(), lane=lane, current_only=current_only)
     project_lane(
         GitSource(root),
@@ -82,6 +79,8 @@ def publish_documents(
     current_only: bool,
 ) -> None:
     """Accept the projection and return validated identities to the workflow."""
+    from forge_dev_tools.pages.doc_publish import accept_projection
+
     source, document = accept_projection(
         root, repository, lane, projection, current_only=current_only
     )
@@ -100,6 +99,9 @@ def render_documents(
     current_only: bool,
 ) -> None:
     """Render a single projection and record its exact publication inputs."""
+    from forge_dev_tools.pages.doc_compose import compose_lane
+    from forge_dev_tools.pages.site_build import render_lane
+
     projection = root / "build/projection"
     refs = compose_lane(
         root, repository, lane, projection, doc_sha=doc_sha, current_only=current_only
@@ -128,6 +130,9 @@ def publish_site(
     current_only: bool,
 ) -> None:
     """Reject inconsistent render scope before invoking the atomic publisher."""
+    # The static publisher needs only the common and Pages source modules.
+    from forge_dev_tools.pages.publish import publish_lane
+
     if not expected_refs:
         raise ValueError("Missing expected publication refs")
     if scope == "current":
