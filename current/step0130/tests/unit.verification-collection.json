@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "step": "step0130",
-  "source_sha": "1b68e6b1549283228ef319231bfb7422da1f8a38",
+  "source_sha": "6878d7af0d080b5e9a362c3bb399304d9f04f72b",
   "native_scope": "primary",
   "nodes": [
     {
@@ -842,6 +842,76 @@
       "id": "TEST-PRES-IMMUTABLE-FACTORY",
       "verifies": [
         "VER-PRES-IMMUTABLE-FACTORY"
+      ]
+    },
+    {
+      "nodeid": "tests/unit/frontend/test_component_presentation_intent.py::test_context_and_fluent_defaults_match",
+      "id": "TEST-PRES-CONTEXT",
+      "verifies": [
+        "VER-PRES-CONTEXT"
+      ]
+    },
+    {
+      "nodeid": "tests/unit/frontend/test_component_presentation_intent.py::test_existing_factory_fields_not_intercepted",
+      "id": "TEST-PRES-FACTORY",
+      "verifies": [
+        "VER-PRES-FACTORY"
+      ]
+    },
+    {
+      "nodeid": "tests/unit/frontend/test_component_presentation_intent.py::test_assignment_after_exposure_rejected[copy]",
+      "id": "TEST-PRES-EXPOSURE",
+      "verifies": [
+        "VER-PRES-EXPOSURE"
+      ]
+    },
+    {
+      "nodeid": "tests/unit/frontend/test_component_presentation_intent.py::test_assignment_after_exposure_rejected[move]",
+      "id": "TEST-PRES-EXPOSURE",
+      "verifies": [
+        "VER-PRES-EXPOSURE"
+      ]
+    },
+    {
+      "nodeid": "tests/unit/frontend/test_component_presentation_intent.py::test_assignment_after_exposure_rejected[to_ir]",
+      "id": "TEST-PRES-EXPOSURE",
+      "verifies": [
+        "VER-PRES-EXPOSURE"
+      ]
+    },
+    {
+      "nodeid": "tests/unit/frontend/test_component_presentation_intent.py::test_assignment_after_exposure_rejected[child]",
+      "id": "TEST-PRES-EXPOSURE",
+      "verifies": [
+        "VER-PRES-EXPOSURE"
+      ]
+    },
+    {
+      "nodeid": "tests/unit/frontend/test_component_presentation_intent.py::test_assignment_after_exposure_rejected[feature]",
+      "id": "TEST-PRES-EXPOSURE",
+      "verifies": [
+        "VER-PRES-EXPOSURE"
+      ]
+    },
+    {
+      "nodeid": "tests/unit/frontend/test_component_presentation_intent.py::test_frozen_child_and_linked_definition_identity",
+      "id": "TEST-PRES-LINK-INTENT",
+      "verifies": [
+        "VER-PRES-LINK-INTENT"
+      ]
+    },
+    {
+      "nodeid": "tests/unit/frontend/test_component_presentation_intent.py::test_invalid_component_defaults_rejected",
+      "id": "TEST-PRES-INVALID-COMPONENT",
+      "verifies": [
+        "VER-PRES-INVALID-COMPONENT"
+      ]
+    },
+    {
+      "nodeid": "tests/unit/frontend/test_component_presentation_intent.py::test_configuration_seals_component_defaults",
+      "id": "TEST-PRES-CONFIG-SEAL",
+      "verifies": [
+        "VER-PRES-CONFIG-SEAL"
       ]
     },
     {
@@ -2238,80 +2308,10 @@
       ]
     },
     {
-      "nodeid": "tests/unit/test_component_presentation.py::test_context_and_fluent_defaults_match",
-      "id": "TEST-PRES-CONTEXT",
-      "verifies": [
-        "VER-PRES-CONTEXT"
-      ]
-    },
-    {
-      "nodeid": "tests/unit/test_component_presentation.py::test_existing_factory_fields_not_intercepted",
-      "id": "TEST-PRES-FACTORY",
-      "verifies": [
-        "VER-PRES-FACTORY"
-      ]
-    },
-    {
-      "nodeid": "tests/unit/test_component_presentation.py::test_assignment_after_exposure_rejected[copy]",
-      "id": "TEST-PRES-EXPOSURE",
-      "verifies": [
-        "VER-PRES-EXPOSURE"
-      ]
-    },
-    {
-      "nodeid": "tests/unit/test_component_presentation.py::test_assignment_after_exposure_rejected[move]",
-      "id": "TEST-PRES-EXPOSURE",
-      "verifies": [
-        "VER-PRES-EXPOSURE"
-      ]
-    },
-    {
-      "nodeid": "tests/unit/test_component_presentation.py::test_assignment_after_exposure_rejected[to_ir]",
-      "id": "TEST-PRES-EXPOSURE",
-      "verifies": [
-        "VER-PRES-EXPOSURE"
-      ]
-    },
-    {
-      "nodeid": "tests/unit/test_component_presentation.py::test_assignment_after_exposure_rejected[child]",
-      "id": "TEST-PRES-EXPOSURE",
-      "verifies": [
-        "VER-PRES-EXPOSURE"
-      ]
-    },
-    {
-      "nodeid": "tests/unit/test_component_presentation.py::test_assignment_after_exposure_rejected[feature]",
-      "id": "TEST-PRES-EXPOSURE",
-      "verifies": [
-        "VER-PRES-EXPOSURE"
-      ]
-    },
-    {
-      "nodeid": "tests/unit/test_component_presentation.py::test_frozen_child_and_linked_definition_identity",
-      "id": "TEST-PRES-LINK-INTENT",
-      "verifies": [
-        "VER-PRES-LINK-INTENT"
-      ]
-    },
-    {
       "nodeid": "tests/unit/test_component_presentation.py::test_plan_explicit_copy_annotations_and_default_precedence",
       "id": "TEST-PRES-PRECEDENCE-PLAN",
       "verifies": [
         "VER-PRES-PRECEDENCE-PLAN"
-      ]
-    },
-    {
-      "nodeid": "tests/unit/test_component_presentation.py::test_invalid_component_defaults_rejected",
-      "id": "TEST-PRES-INVALID-COMPONENT",
-      "verifies": [
-        "VER-PRES-INVALID-COMPONENT"
-      ]
-    },
-    {
-      "nodeid": "tests/unit/test_component_presentation.py::test_configuration_seals_component_defaults",
-      "id": "TEST-PRES-CONFIG-SEAL",
-      "verifies": [
-        "VER-PRES-CONFIG-SEAL"
       ]
     },
     {

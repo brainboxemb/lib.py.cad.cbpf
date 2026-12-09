@@ -3737,6 +3737,33 @@
   {
     "owner": "unit.frontend",
     "scope": "source",
+    "source": "tests/unit/frontend/test_component_authoring.py",
+    "line": 9,
+    "test": "test_component_direct_context",
+    "contract": "Given: A named component context with two authored boxes.\nWhen: Complete the component and inspect its neutral representation.\nThen: The component contains both body definitions.",
+    "documentation_status": "documented"
+  },
+  {
+    "owner": "unit.frontend",
+    "scope": "source",
+    "source": "tests/unit/frontend/test_component_authoring.py",
+    "line": 21,
+    "test": "test_constructor_and_single_shape",
+    "contract": "Given: A component class with a constructor argument and one box.\nWhen: Create an instance with a length of 40 and create two more instances.\nThen: The name and authored length agree, and instances are independent.",
+    "documentation_status": "documented"
+  },
+  {
+    "owner": "unit.frontend",
+    "scope": "source",
+    "source": "tests/unit/frontend/test_component_authoring.py",
+    "line": 43,
+    "test": "test_invalid_class",
+    "contract": "Given: The built-in object class without a component build method.\nWhen: Apply the component decorator.\nThen: Reject the unsupported class with the expected diagnostic.",
+    "documentation_status": "documented"
+  },
+  {
+    "owner": "unit.frontend",
+    "scope": "source",
     "source": "tests/unit/frontend/test_component_instances.py",
     "line": 22,
     "test": "test_instances_share_canonical_arguments_but_not_placement",
@@ -3795,6 +3822,60 @@
     "line": 180,
     "test": "test_reusable_named_assembly_instances_share_child_definitions",
     "contract": "Given: A named reusable assembly containing two linked part instances.\nWhen: Instantiate the complete assembly twice with independent placements.\nThen: Share the assembly definition and retain its local child identities.",
+    "documentation_status": "documented"
+  },
+  {
+    "owner": "unit.frontend",
+    "scope": "source",
+    "source": "tests/unit/frontend/test_component_presentation_intent.py",
+    "line": 11,
+    "test": "test_context_and_fluent_defaults_match",
+    "contract": "Given: Two equivalent components with the same material and appearance.\nWhen: Author defaults in the context or apply them after completion.\nThen: The neutral representations agree without introducing parameters.",
+    "documentation_status": "documented"
+  },
+  {
+    "owner": "unit.frontend",
+    "scope": "source",
+    "source": "tests/unit/frontend/test_component_presentation_intent.py",
+    "line": 29,
+    "test": "test_existing_factory_fields_not_intercepted",
+    "contract": "Given: A component constructor accepting material and appearance arguments.\nWhen: Use the arguments to annotate its box.\nThen: The body receives the annotations without setting a component default.",
+    "documentation_status": "documented"
+  },
+  {
+    "owner": "unit.frontend",
+    "scope": "source",
+    "source": "tests/unit/frontend/test_component_presentation_intent.py",
+    "line": 57,
+    "test": "test_assignment_after_exposure_rejected",
+    "contract": "Given: A completed component and one of five exposure operations.\nWhen: Attempt to change appearance after exposing the component.\nThen: Reject the change and preserve the existing neutral representation.",
+    "documentation_status": "documented"
+  },
+  {
+    "owner": "unit.frontend",
+    "scope": "source",
+    "source": "tests/unit/frontend/test_component_presentation_intent.py",
+    "line": 83,
+    "test": "test_frozen_child_and_linked_definition_identity",
+    "contract": "Given: A child component with a material and a linked copy.\nWhen: Inspect the parent and try to change the exposed child.\nThen: The copy shares the exact definition and the later change is rejected.",
+    "documentation_status": "documented"
+  },
+  {
+    "owner": "unit.frontend",
+    "scope": "source",
+    "source": "tests/unit/frontend/test_component_presentation_intent.py",
+    "line": 102,
+    "test": "test_invalid_component_defaults_rejected",
+    "contract": "Given: An invalid material argument, color and zero material density.\nWhen: Construct the component or material.\nThen: Each invalid declaration raises ForgeError.",
+    "documentation_status": "documented"
+  },
+  {
+    "owner": "unit.frontend",
+    "scope": "source",
+    "source": "tests/unit/frontend/test_component_presentation_intent.py",
+    "line": 116,
+    "test": "test_configuration_seals_component_defaults",
+    "contract": "Given: A component with a material and editable height.\nWhen: Attach a configuration and then attempt to change its appearance.\nThen: Reject the change after the component has been exposed.",
     "documentation_status": "documented"
   },
   {
@@ -3948,6 +4029,15 @@
     "line": 34,
     "test": "test_invalid_endpoint_selector",
     "contract": "Given: Empty, whitespace or non-string endpoint names.\nWhen: Construct a start selector.\nThen: Reject each invalid name.",
+    "documentation_status": "documented"
+  },
+  {
+    "owner": "unit.frontend",
+    "scope": "source",
+    "source": "tests/unit/frontend/test_enum_binding.py",
+    "line": 11,
+    "test": "test_numeric_enum_is_never_an_automatic_parameter",
+    "contract": "Given: A numeric Enum or IntEnum member.\nWhen: Bind it using ordinary, dimensioned and uppercase names.\nThen: Every binding retains the original member identity.",
     "documentation_status": "documented"
   },
   {
@@ -5655,16 +5745,7 @@
     "owner": "unit.legacy",
     "scope": "source",
     "source": "tests/unit/test_component.py",
-    "line": 10,
-    "test": "test_component_direct_context",
-    "contract": "",
-    "documentation_status": "legacy-pending"
-  },
-  {
-    "owner": "unit.legacy",
-    "scope": "source",
-    "source": "tests/unit/test_component.py",
-    "line": 31,
+    "line": 23,
     "test": "test_invalid_component_context",
     "contract": "",
     "documentation_status": "legacy-pending"
@@ -5673,7 +5754,7 @@
     "owner": "unit.legacy",
     "scope": "source",
     "source": "tests/unit/test_component.py",
-    "line": 38,
+    "line": 30,
     "test": "test_failed_scope_restores_root",
     "contract": "",
     "documentation_status": "legacy-pending"
@@ -5682,7 +5763,7 @@
     "owner": "unit.legacy",
     "scope": "source",
     "source": "tests/unit/test_component.py",
-    "line": 48,
+    "line": 40,
     "test": "test_explicit_component_selection",
     "contract": "",
     "documentation_status": "legacy-pending"
@@ -5691,16 +5772,7 @@
     "owner": "unit.legacy",
     "scope": "source",
     "source": "tests/unit/test_component_decorator.py",
-    "line": 9,
-    "test": "test_constructor_and_single_shape",
-    "contract": "",
-    "documentation_status": "legacy-pending"
-  },
-  {
-    "owner": "unit.legacy",
-    "scope": "source",
-    "source": "tests/unit/test_component_decorator.py",
-    "line": 26,
+    "line": 8,
     "test": "test_declaration_does_not_author_geometry",
     "contract": "",
     "documentation_status": "legacy-pending"
@@ -5709,7 +5781,7 @@
     "owner": "unit.legacy",
     "scope": "source",
     "source": "tests/unit/test_component_decorator.py",
-    "line": 45,
+    "line": 27,
     "test": "test_invalid_build_restores_root",
     "contract": "",
     "documentation_status": "legacy-pending"
@@ -5718,7 +5790,7 @@
     "owner": "unit.legacy",
     "scope": "source",
     "source": "tests/unit/test_component_decorator.py",
-    "line": 58,
+    "line": 40,
     "test": "test_failed_build_restores_root",
     "contract": "",
     "documentation_status": "legacy-pending"
@@ -5726,17 +5798,8 @@
   {
     "owner": "unit.legacy",
     "scope": "source",
-    "source": "tests/unit/test_component_decorator.py",
-    "line": 70,
-    "test": "test_invalid_class",
-    "contract": "",
-    "documentation_status": "legacy-pending"
-  },
-  {
-    "owner": "unit.legacy",
-    "scope": "source",
     "source": "tests/unit/test_component_enum.py",
-    "line": 24,
+    "line": 22,
     "test": "test_enum_selects_only_reachable_feature",
     "contract": "",
     "documentation_status": "legacy-pending"
@@ -5745,16 +5808,7 @@
     "owner": "unit.legacy",
     "scope": "source",
     "source": "tests/unit/test_component_enum.py",
-    "line": 40,
-    "test": "test_numeric_enum_is_never_an_automatic_parameter",
-    "contract": "",
-    "documentation_status": "legacy-pending"
-  },
-  {
-    "owner": "unit.legacy",
-    "scope": "source",
-    "source": "tests/unit/test_component_enum.py",
-    "line": 47,
+    "line": 38,
     "test": "test_numeric_members_in_inherited_fields_and_nested_calls",
     "contract": "",
     "documentation_status": "legacy-pending"
@@ -5763,7 +5817,7 @@
     "owner": "unit.legacy",
     "scope": "source",
     "source": "tests/unit/test_component_enum.py",
-    "line": 101,
+    "line": 92,
     "test": "test_explicit_constructor_preserves_enum_identity",
     "contract": "",
     "documentation_status": "legacy-pending"
@@ -5853,43 +5907,7 @@
     "owner": "unit.legacy",
     "scope": "source",
     "source": "tests/unit/test_component_presentation.py",
-    "line": 12,
-    "test": "test_context_and_fluent_defaults_match",
-    "contract": "",
-    "documentation_status": "legacy-pending"
-  },
-  {
-    "owner": "unit.legacy",
-    "scope": "source",
-    "source": "tests/unit/test_component_presentation.py",
-    "line": 26,
-    "test": "test_existing_factory_fields_not_intercepted",
-    "contract": "",
-    "documentation_status": "legacy-pending"
-  },
-  {
-    "owner": "unit.legacy",
-    "scope": "source",
-    "source": "tests/unit/test_component_presentation.py",
-    "line": 49,
-    "test": "test_assignment_after_exposure_rejected",
-    "contract": "",
-    "documentation_status": "legacy-pending"
-  },
-  {
-    "owner": "unit.legacy",
-    "scope": "source",
-    "source": "tests/unit/test_component_presentation.py",
-    "line": 71,
-    "test": "test_frozen_child_and_linked_definition_identity",
-    "contract": "",
-    "documentation_status": "legacy-pending"
-  },
-  {
-    "owner": "unit.legacy",
-    "scope": "source",
-    "source": "tests/unit/test_component_presentation.py",
-    "line": 86,
+    "line": 11,
     "test": "test_plan_explicit_copy_annotations_and_default_precedence",
     "contract": "",
     "documentation_status": "legacy-pending"
@@ -5898,25 +5916,7 @@
     "owner": "unit.legacy",
     "scope": "source",
     "source": "tests/unit/test_component_presentation.py",
-    "line": 118,
-    "test": "test_invalid_component_defaults_rejected",
-    "contract": "",
-    "documentation_status": "legacy-pending"
-  },
-  {
-    "owner": "unit.legacy",
-    "scope": "source",
-    "source": "tests/unit/test_component_presentation.py",
-    "line": 128,
-    "test": "test_configuration_seals_component_defaults",
-    "contract": "",
-    "documentation_status": "legacy-pending"
-  },
-  {
-    "owner": "unit.legacy",
-    "scope": "source",
-    "source": "tests/unit/test_component_presentation.py",
-    "line": 140,
+    "line": 43,
     "test": "test_multi_body_pattern_defaults_fail_before_execution",
     "contract": "",
     "documentation_status": "legacy-pending"
