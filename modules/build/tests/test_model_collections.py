@@ -8,6 +8,7 @@ import pytest
 
 from forge_dev_tools.layout import active_step_name
 from forge_dev_tools.model_collections import load_config, plan_models
+from forge_dev_tools.qualification_scope import load_scope
 from forge_dev_tools.test_layout import native_modules
 
 
@@ -221,10 +222,15 @@ def test_layered_shared_support_changes_escalate(
 
 
 def test_active_root_model_collections_cover_native_inventory():
-    """Detect unmapped native modules before requesting a focused CAD run."""
+    """Require the current inventory; retain the historical group check."""
     root = Path(__file__).resolve().parents[3]
     if active_step_name(root) is None:
         pytest.skip("Active-root collection check is not a historical gate")
+    if not (root / "model-collections.yml").is_file():
+        inventory = load_scope(root)
+        assert inventory is not None
+        assert set().union(*inventory.values()) == set(native_modules(root))
+        return
     groups, dependencies = load_config(root)
     assert dependencies == {}, "Active-root dependency inference is not used"
     members = {module for group in groups.values() for module in group}
@@ -264,3 +270,91 @@ def test_active_root_model_selection_does_not_infer_dependencies(
     assert not plan_models(root, root, (), "").effective
     with pytest.raises(ValueError, match="Unknown"):
         plan_models(root, root, ("unknown",), "local", feedback_only=feedback_only)
+
+
+@pytest.mark.parametrize(
+    ("paths", "scope", "feedback", "expected"),
+    [
+        (["backend/test_box.py"], "primary", True, {"box"}),
+        (["backend/test_hole.py"], "primary", True, {"hole"}),
+        (
+            ["backend/test_box.py", "backend/test_hole.py"],
+            "primary",
+            True,
+            {"box", "hole"},
+        ),
+        (["backend/test_consumer.py"], "primary", True, None),
+        (["backend/test_retired.py"], "primary", True, None),
+        (["backend/test_missing.py"], "primary", True, None),
+        (["backend/test_box.py", "backend/test_missing.py"], "primary", True, None),
+        ([], "primary", True, None),
+        (["backend/test_box.py"], "all", True, None),
+        (["backend/test_box.py"], "primary", False, None),
+    ],
+)
+def test_direct_path_collection_exact_nodes(tmp_path, paths, scope, feedback, expected):
+    step = tmp_path / "step"
+    test_dir = step / "tests/backend"
+    test_dir.mkdir(parents=True)
+    for name in ("box", "hole", "consumer", "retired"):
+        (test_dir / f"test_{name}.py").write_text(
+            f"def test_{name}():\n    assert True\n"
+        )
+    (step / "qualification.yml").write_text(
+        json.dumps(
+            {
+                "schema": 1,
+                "primary": ["test_box.py", "test_hole.py"],
+                "extended": ["test_consumer.py"],
+                "retired": ["test_retired.py"],
+            }
+        )
+    )
+    evidence = tmp_path / "evidence"
+    (evidence / "tests").mkdir(parents=True)
+    plan = {
+        "requested": paths,
+        "effective": paths,
+        "reason": "Explicit library test paths",
+        "escalation": "",
+        "selection_kind": "paths",
+        "feedback_only": feedback,
+    }
+    result = subprocess.run(
+        [
+            sys.executable,
+            "-m",
+            "pytest",
+            "-p",
+            "forge_dev_tools.model_collections",
+            str(test_dir),
+            "-q",
+        ],
+        env={
+            **os.environ,
+            "FORGE_STEP": str(step),
+            "FORGE_EVIDENCE": str(evidence),
+            "FORGE_NATIVE_SCOPE": scope,
+            "FORGE_MODEL_PLAN": json.dumps(plan),
+        },
+        cwd=tmp_path,
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    report = evidence / "tests/model-selection.json"
+    if expected is None:
+        assert result.returncode == 4, result.stdout + result.stderr
+        assert not report.exists()
+        return
+    assert result.returncode == 0, result.stdout + result.stderr
+    data = json.loads(report.read_text())
+    all_nodes = {
+        f"step/tests/backend/test_{name}.py::test_{name}"
+        for name in ("box", "hole", "consumer", "retired")
+    }
+    selected = {f"step/tests/backend/test_{name}.py::test_{name}" for name in expected}
+    assert set(data["collected"]) == all_nodes
+    assert set(data["selected"]) == selected
+    assert set(data["omitted"]) == all_nodes - selected
+    assert data["stages"] == {"targeted": data["selected"]}
