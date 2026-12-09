@@ -1,0 +1,170 @@
+# S135 — Operation composition and architecture recovery
+
+Status: **design preparation**, #784. No approved public extension or
+new product milestone. Baseline `9a0900da24c7ba1a045ec890f1c3857aa93a5851`, accepted S133. S134
+[Change 0348](../../dhf/changes/0348-cut-contour-edge-lineage.md) records
+the investigation and proposed disposition; review it before S136
+implementation. The sequence is in the [current plan](../plan.md).
+
+## Problem
+
+The Simple MFT needs a chamfer on repeated circular dog holes without
+altering the slots or outside perimeter. The Flex Bench Dog needs an
+exact selection of cut-generated slot boundaries and reliable blending.
+Both are ordinary model compositions, not a request for a new
+consumer-specific primitive.
+
+The original [M1 design A1.4a](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/93f32513925b777b8d7cd146fead08478ac7d350/docs/design/oo-modeling-dsd/01-operations.md)
+explicitly excluded fillet, chamfer, shell and previous pattern results
+as repeat sources in A. [Change 0198](../../dhf/changes/0198-generic-operations-and-backend-core.md)
+accepted a bounded initial subset. The [M1–M4 review](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/93f32513925b777b8d7cd146fead08478ac7d350/docs/design/oo-modeling-dsd/10-s103-closeout-review.md)
+retained these exclusions. Thus the original structural design was not
+a promise that every combination worked. The gap is that those
+deliberate boundaries were never reconciled with the broader
+SPEC-SOLPAT-SOURCE wording and later user requirements. We must not
+mistake passing tests of bounded behavior for complete composition.
+
+## Current implementation findings
+
+| Owner | Actual restriction | Impact |
+| --- | --- | --- |
+| [history.py](../../../src/cbpf/ir/operations/history.py) | resolve_applied, history_offset and at_history_offset share JOIN/CUT-only eligibility | Chamfer and fillet have modifier lineage but cannot be selected as applied pattern sources |
+| [Shape](../../../src/cbpf/frontend/primitives3d/shape.py) | _pattern_source binds one exact source; feature_suppress_when also calls resolve_applied | Changing the common predicate alone may change suppression behavior; preserve cut-only applicability and diagnostics |
+| [BodyPatternIR](../../../src/cbpf/ir/shape.py) | Three mutually exclusive legacy/name/offset selectors, each for one authored operation | A dependent set of independently authored operations has no representation; one composed cutter already realizes several features |
+| [pattern_sources.py](../../../src/cbpf/backend/solidcraft/pattern_sources.py) and [patterns.py](../../../src/cbpf/backend/solidcraft/translators/patterns.py) | Every operation_ref requires immediate rectangular additive cylinder or exact face-attached extrusion; one feature command | Earlier cuts and other structurally identified applications are blocked, independently of actual runtime capability |
+| [ShapeTranslator._realize](../../../src/cbpf/backend/solidcraft/translators/shape.py) | Demanded pattern span accepted only for HoleIR or BooleanIR with a matching operation command | A second backend gate would reject modifier seeds even if the frontend and pattern planner were changed |
+| [shell_faces.py](../../../src/cbpf/backend/solidcraft/shell_faces.py) | Reuses the immediate additive predicate for shell lineage | Broader pattern eligibility must not silently assert survival of shell faces |
+| [modifiers.py](../../../src/cbpf/backend/solidcraft/translators/modifiers.py) | _operation_source recognizes named EdgeModifierCommand; join selection demands a pure join spine | Cut-derived edges cannot use the same operation reference contract |
+| [PatternCommand](../../../src/cbpf/backend/solidcraft/commands/pattern.py) and [SolidExecutor](../../../src/cbpf/backend/solidcraft/executors/solid.py) | Already bind a distinct ordered tuple of observed feature names from plan indices | Reuse the existing execution path; no new general pattern command or duplicate registry needed |
+
+These are code-inspection findings, not new execution results. No single
+predicate or type-list edit can implement the intended system. Reuse
+the existing history, typed command plan, exact feature span, topology
+executor and BodyExecution; change ownership only where demonstrated.
+
+## Required design distinctions
+
+The following are proposed functional design rules, not accepted new
+SPEC records. After review, update the existing functional and backend
+authorities before implementation.
+
+1. **Identify an application.** An exact authored result shall identify
+   its operation on the current receiver. An operand may identify its
+   unique application. Equal but unrelated objects, ambiguous multiple
+   applications and foreign ownership shall not be silently resolved.
+   History traversal respects independent body and component boundaries.
+2. **Choose a use.** Being identifiable does not mean an operation can
+   be repeated, suppressed or used to select surviving edges. Each use
+   defines applicable operations and errors. A cut-only suppression
+   operation remains cut-only. Preserve existing legacy selector meaning
+   and serialization. Do not make a neutral history predicate a list of
+   SolidCraft capabilities.
+3. **Repeat operations.** A body pattern repeats a body. A feature pattern
+   repeats the selected applied operation on the receiver. A dependent
+   group of explicitly selected applied operations, if accepted and
+   supported, repeats them in their original application order at each
+   placement. Do not confuse multiple logical sources with a single
+   authored operation that realizes several commands. Do not include
+   unrelated dependencies, create new standalone bodies, or replace a
+   pattern with a Python loop. Public syntax for multiple sources is
+   deliberately not chosen.
+4. **Select generated geometry.** An authored operation reference
+   identifies the origin of geometry; the adapter resolves its surviving
+   geometry on the current receiver. Scope the requested face side or
+   relation explicitly. Reject unsupported, missing or ambiguous
+   observations; do not guess by coordinates or global names.
+   Selection is distinct from execution grouping.
+5. **Apply a modifier.** Apply the requested radius/setback only to the
+   selected material edges. If a logical modifier needs several CAD
+   feature commands, preserve exact grouping and resulting feature
+   identities; an incomplete modification is not a successful result.
+   Re-observe after changes where necessary, and never retry a failed
+   mutation as though the model were unchanged.
+
+The public code for ordinary operations should remain simple and not
+require explicit CAD feature IDs or a mandatory feature context. Select
+the final syntax only after comparing existing direct-source and named
+selector semantics and actual runtime feasibility.
+
+## Composition matrix — first audited slice
+
+This matrix is a review aid for the affected operation families, not a
+new machine-readable capability database. "Proven" below refers to the
+existing bounded contract and its identified verification, not every
+combination. "Source witness" is upstream test source inspected, not
+a newly run SolidCraft or CBPF result.
+
+| Application | Current CBPF direct feature source | Actual limitation / witness |
+| --- | --- | --- |
+| Root primitive, extrusion, revolution, loft | Not an applied seed | Whole-body repetition is a different operation |
+| Immediate additive cylinder / face-attached extrusion | Rectangular, proven subset | VER-SOLPAT-NATIVE-ADDITIVE |
+| Other additive join, earlier application, other modes | Neutral source may resolve; realization restricted | VER-SOLPAT-ADDITIVE-SCOPE proves fail-closed behavior; upstream join+later cut witness |
+| Cut and Hole | Existing legacy qualified cases | VER-SOLPAT-NATIVE-DIRECT-HOLE, -VENT, -PLATE; do not assume arbitrary later history |
+| Composed cylinder/cone cutter | One authored source, ordered feature span, rectangular | VER-SOLPAT-NATIVE-COMPOSED |
+| Boolean intersection | Not a direct feature seed | Original DSD exclusion; no new evidence |
+| Chamfer or fillet | Rejected by neutral eligibility | Three CBPF gates; upstream dependent hole+chamfer and groove+fillet witnesses |
+| Shell / plastic | Shell not eligible; placed plastic may resolve but repeat lowering is restricted | Boss command unsupported in recorded 0.54.1 test; reassess current version, not infer from a cylinder join |
+| Prior feature pattern | Not a direct feature seed | Upstream pattern-of-pattern / mirror source witness; dependency semantics require review |
+| Move / rotate / rename | Traversable, not repeat seed | Coordinate and operation ordering need separate evidence |
+| Copy / mirror / body pattern / component | Independent history boundary | No cross-owner or private tool history search |
+| Sheet-metal applications | Existing pre-fold cut subset only; separate rules | Do not generalize ordinary-solid support to folded sheets |
+
+### SolidCraft 0.57.0 source review
+
+Pinned release source `7e2995b7b28dc8bde00ff9159c191839a95634f6`,
+[patterns_tests.rs](https://github.com/tangency-labs/solidcraft/blob/7e2995b7b28dc8bde00ff9159c191839a95634f6/crates/engine/src/cmd/patterns_tests.rs):
+
+| Upstream test | What its assertions establish in source |
+| --- | --- |
+| circular_pattern_of_a_hole_and_its_chamfers_copies_all_of_them | Six copies of a hole plus top/bottom chamfers, analytic volume |
+| pattern_of_features_picked_in_any_order_copies_them_in_timeline_order | Reordering input feature names retains the reference volume |
+| circular_pattern_of_a_groove_and_its_fillet_rounds_every_copy_alike | Ten copies of a revolved cut plus fillet; face-type counts and volume |
+| a_pattern_of_a_join_and_a_later_cut_keeps_the_original_cut | Dependent join/cut, analytic volume and original cut face names |
+| circular_pattern_of_a_combine_cuts_a_slot_round_the_axis | Six slots from a Combine operation, analytic volume and retained tool body |
+| patterns_and_mirrors_of_patterns_and_mirrors | Pattern/mirror composition, one body, material/void stations and volume |
+| rectangular_pattern_skips_slots_without_moving_remaining_holes | Selected pattern instances omitted, exact remaining centers and reopen |
+
+Do not extrapolate these tests to arbitrary shapes, modes or saved edits.
+In S137 reproduce bounded SolidCraft 0.57.0 witnesses with the installed
+runtime. In particular, establish whether a chamfer-only repeat onto
+already existing holes and a repeat of hole+chamfer together are both
+supported for the rectangular MFT use case. The latter is not proof of
+the former. A user-approved MFT chamfer dimension and slot interaction
+are still separate catalog design decisions.
+
+## Ordered acceptance checkpoints
+
+| Step | Required result before proceeding |
+| --- | --- |
+| S135 | Review current architecture and proposed functional responsibilities, reconcile SPEC/API/BKS wording and capability exclusions, agree the scope and verification of each subsequent change |
+| S136 | Exact operation identity and use-specific eligibility verified at frontend/IR; cut suppression and legacy indices remain unchanged; no backend-specific state or unproved feature support |
+| S137 | One applied modifier, then explicit dependent operation set if approved; exact ordered CAD features, independent geometry, station count, retained receiver and saved edit/reopen; fail closed for unsupported combinations |
+| S138 | Exact operation-derived boundary selection, independent edge-set oracle, owner and receiver-face scope, invalid/ambiguous references; existing selectors unchanged |
+| S139 | Connected modifier grouping where required; observed feature span and validated transitions, saved regeneration, no hidden retries; compare command/query count and elapsed time with S134 |
+| S140 | Actual Simple MFT, Flex Bench Dog Free/Installed, Coupler, additive annulus and Hole Plate; independent geometry/fit, saved edits and performance; catalog acceptance separate |
+
+Source-only verification is the first gate, not evidence of geometry.
+Use existing TEST/VER ownership and the actual independent checks in
+the relevant integration layer. The accepted full and permanent gates
+remain mandatory for each software milestone. No new step is allocated
+for this draft or purely editorial architecture cleanup.
+
+## Review decisions still open
+
+- Which operations need identifiable results versus actual repeat,
+  suppression or generated-reference support, including prior patterns,
+  shell and sheet-metal boundaries?
+- How should multiple explicitly selected dependent operations be
+  expressed using the existing source interface? Preserve exact legacy
+  wire semantics; do not introduce a second operation identity model.
+- Can the existing reference syntax express cut-side/receiver-side
+  scope without ambiguity? Do not decide new arguments before S138.
+- When a logical modifier needs several CAD features, how are these
+  observed, named and addressed without changing configuration and
+  pattern identity semantics?
+
+No product code, public API, executable SPEC/BKS/VER files, tests,
+qualification policy or historical snapshots are changed by this
+design preparation. The draft current architecture is separate from
+the proposed requirements above. It must not be accepted as proof of
+a feature that remains unimplemented.
