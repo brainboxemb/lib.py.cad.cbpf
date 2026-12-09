@@ -163,8 +163,13 @@ def test_pages_prs_keep_current_checks_without_history():
     assert not (WORKFLOWS / "agent-docs.yml").exists()
     template_steps = jobs["verify-current-templates"]["steps"]
     commands = "\n".join(step.get("run", "") for step in template_steps)
-    assert commands.count("python -m forge_dev_tools.pages.preview_workflow templates") == 1
-    assert commands.count("python -m forge_dev_tools.pages.preview_workflow family") == 1
+    assert (
+        commands.count("python -m forge_dev_tools.pages.preview_workflow templates")
+        == 1
+    )
+    assert (
+        commands.count("python -m forge_dev_tools.pages.preview_workflow family") == 1
+    )
     assert any(
         step.get("with", {}).get("name") == "agent-documentation"
         for step in template_steps

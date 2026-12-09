@@ -31,7 +31,9 @@ def test_markdown_preserves_selected_history_scope(tmp_path, monkeypatch, curren
     )
 
 
-@pytest.mark.parametrize("outcome", ["exact", "lookup", "missing", "download", "oserror"])
+@pytest.mark.parametrize(
+    "outcome", ["exact", "lookup", "missing", "download", "oserror"]
+)
 def test_candidate_lookup_falls_back_without_inventing_evidence(
     tmp_path, monkeypatch, outcome
 ):
@@ -128,7 +130,9 @@ def test_template_proof_retains_agent_bundle_and_reader_markers(tmp_path, monkey
 def test_family_comparison_uses_same_source_and_all_keys(tmp_path, monkeypatch):
     build = tmp_path / "build/site"
     reference = tmp_path / "build/family-reference"
-    _write(tmp_path / "modules/pages/tests/fixtures/current-content/_index.md", "Fixture")
+    _write(
+        tmp_path / "modules/pages/tests/fixtures/current-content/_index.md", "Fixture"
+    )
     _write(
         build / "data/forge/modeling/candidate.json",
         json.dumps({"specifications": {"families": [{"key": "primitives3d/box"}]}}),
@@ -138,9 +142,7 @@ def test_family_comparison_uses_same_source_and_all_keys(tmp_path, monkeypatch):
     monkeypatch.setattr(workflow, "render", render)
     monkeypatch.setattr(workflow, "compare_families", compare)
     workflow.verify_family_compatibility(tmp_path, REPO)
-    preview.assert_called_once_with(
-        tmp_path, REPO, reference / "content" / CANDIDATE
-    )
+    preview.assert_called_once_with(tmp_path, REPO, reference / "content" / CANDIDATE)
     render.assert_called_once_with(tmp_path / "site", reference, current_only=True)
     compare.assert_called_once_with(
         reference / "public" / CANDIDATE / "specifications",
@@ -212,7 +214,9 @@ def test_lane_proof_keeps_each_lane_separate_and_retains_browser_assets(
 
     monkeypatch.setattr(workflow, "render_lane", render)
     workflow.verify_lanes(tmp_path)
-    assert observed == [(tmp_path / "site", lane, True) for lane in ("main", "dev", "test")]
+    assert observed == [
+        (tmp_path / "site", lane, True) for lane in ("main", "dev", "test")
+    ]
     for lane in ("main", "dev", "test"):
         review = tmp_path / "build/homepage-review" / lane
         assert (review / "index.html").read_text() == lane
