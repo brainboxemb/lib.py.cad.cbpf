@@ -17,8 +17,10 @@ def test_split_stem_mouth_fillet(native_case, forge_session, native_query):
     Then: The fourfold blend retains independent volume and chamfer geometry.
     """
     filename = "split_stem_mirrored.py.txt"
-    source = (FIXTURES / filename).read_text().replace(
-        "model = stem - slot", 'slot = slot.rename("Slot")'
+    source = (
+        (FIXTURES / filename)
+        .read_text()
+        .replace("model = stem - slot", 'slot = slot.rename("Slot")')
     )
     output, command = native_case("split_stem_mouth_fillet")
     path = output / "model.sc"

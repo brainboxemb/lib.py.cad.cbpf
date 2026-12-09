@@ -167,3 +167,25 @@ Keep the failing two-cut assertion in the draft; do not keep
 rerunning it while independently investigating the mouth. Isolate
 the mouth in its own primary file and select it alone. Capture exact
 pre-cut operand face records and post-cut adjacency for the design.
+
+Run 48288505604 stopped at formatting (2.0 s), before SolidCraft;
+apply the exact formatter diff.
+
+Downloaded and audited actual traces from run 48288054335. The
+mirrored initial session contains 38 request records, including
+five parameter additions, one sketch, one extrusion, two copy
+operations implemented through solid.move, two mirrors, two source
+removals, two joins, one lower chamfer, one upper fillet with 16
+references, one cut and measurement/save. The two-cut initial
+session contains 29 request records, two sketches, two extrusions,
+two cuts, one chamfer. Counts include queries and session setup;
+not a controlled time comparison. The four mirrored edits reported
+12, 5, 11 and 5 recomputations with no errors and measured geometry
+passed. The two-cut edit reported six recomputations and no error.
+Both original two-cut sketch inspections report one degree of
+freedom, with the three-point arc not fully constrained (line
+entities fully constrained). CBPF sent symbolic endpoint expressions
+and the fixed through point (0,-4), correctly. A likely replay cause
+is the unconstrained arc center; inspect the edited sketch/arc
+before attributing the volume discrepancy to either system. Do not
+change the expected volume or declare ArcTo generally broken.
