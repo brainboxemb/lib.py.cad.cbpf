@@ -16,9 +16,8 @@ from cbpf import Box, Cylinder plate = Box(60, 40, 10) pin = Cylinder(d=8, h=20)
 No named model parameters declared.
 Expected model setup (IR) { &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;left&#34;: { &#34;geometry&#34;: { &#34;height&#34;: 10, &#34;length&#34;: 60, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: 40 }, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;operation&#34;: &#34;join&#34;, &#34;right&#34;: { &#34;geometry&#34;: { &#34;child&#34;: { &#34;name&#34;: &#34;bottom&#34;, &#34;owner&#34;: { &#34;geometry&#34;: { &#34;axis&#34;: &#34;Z&#34;, &#34;diameter&#34;: 8, &#34;height&#34;: 20, &#34;type&#34;: &#34;cylinder&#34; }, &#34;position&#34;: [ 0, 0, 0 ] } }, &#34;surface_offset&#34;: [ 0, 0 ], &#34;target&#34;: { &#34;name&#34;: &#34;top&#34;, &#34;owner&#34;: { &#34;geometry&#34;: { &#34;height&#34;: 10, &#34;length&#34;: 60, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: 40 }, &#34;position&#34;: [ 0, 0, 0 ] } }, &#34;type&#34;: &#34;attachment&#34; }, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;type&#34;: &#34;boolean&#34; }, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 Body Closed Volume (mm³) Bounds (mm) Box true 25005.30964914873 Min: [-30,-20,-5]
-Max: [30,20,25] Complete published geometry report { &#34;checks&#34;: { &#34;body_count&#34;: true, &#34;closed&#34;: true, &#34;created_identity&#34;: true, &#34;maximum&#34;: true, &#34;minimum&#34;: true, &#34;volume_mm3&#34;: true }, &#34;execution_id&#34;: &#34;f727d1a1-7869-47dd-bf46-8fc00b9c4b96&#34;, &#34;expected&#34;: { &#34;body_count&#34;: 1, &#34;closed&#34;: true, &#34;maximum&#34;: [ 30, 20, 25 ], &#34;minimum&#34;: [ -30, -20, -5 ], &#34;volume_mm3&#34;: 25005.309649148734 }, &#34;observed&#34;: { &#34;body_count&#34;: 1, &#34;closed&#34;: true, &#34;maximum&#34;: [ 30, 20, 25 ], &#34;minimum&#34;: [ -30, -20, -5 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 25005.30964914873 }, &#34;result&#34;: &#34;passed&#34;, &#34;tolerances&#34;: { &#34;coordinates_mm&#34;: 0.000001, &#34;volume_mm3&#34;: 0.00001 } } Published files Execution evidence Geometry verification IR Native session trace Qualification context step0133 · passed (adopted)
-Source revision: f1c83c335fe7d3f2e31bf70162081aba893b7661
-Original execution: 02878f6a306c937a76451ebd8998b1265cdcdba3 · Adoption evidence.
+Max: [30,20,25] Complete published geometry report { &#34;checks&#34;: { &#34;body_count&#34;: true, &#34;closed&#34;: true, &#34;created_identity&#34;: true, &#34;maximum&#34;: true, &#34;minimum&#34;: true, &#34;volume_mm3&#34;: true }, &#34;execution_id&#34;: &#34;329544e0-c490-426e-96c9-b0297882673b&#34;, &#34;expected&#34;: { &#34;body_count&#34;: 1, &#34;closed&#34;: true, &#34;maximum&#34;: [ 30, 20, 25 ], &#34;minimum&#34;: [ -30, -20, -5 ], &#34;volume_mm3&#34;: 25005.309649148734 }, &#34;observed&#34;: { &#34;body_count&#34;: 1, &#34;closed&#34;: true, &#34;maximum&#34;: [ 30, 20, 25 ], &#34;minimum&#34;: [ -30, -20, -5 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 25005.30964914873 }, &#34;result&#34;: &#34;passed&#34;, &#34;tolerances&#34;: { &#34;coordinates_mm&#34;: 0.000001, &#34;volume_mm3&#34;: 0.00001 } } Published files Execution evidence Geometry verification IR Native session trace Qualification context step0133 · passed
+Source revision: 802ba1f1da2064ceed63849a966ed9aaecc71112
 Related record Overview API Reference on Place the local bottom on a target datum.
 shape.on(target, *, x=0, y=0)
 Place the child&#39;s local bottom on the target reference, with opposing outward normals. The x and y offsets follow the target&#39;s tangent axes. Placement does not perform a Boolean operation. Origin and center targets are unsupported. For a composite TOP, SolidCraft resolves the actual top face when evaluating the model. The supported child is a Box or Cylinder aligned with the Cartesian axes; its target must be the same receiving shape in the same model or component. Other composite references are not supported by this placement method. SolidCraft supports symbolic dimensions and offsets for Box placement on TOP or BOTTOM when the target is an earlier, separate shape in the same model or component. Supported composite TOP placement also retains symbolic dimensions and offsets. Other relative placement paths require numeric coordinates and report a backend limitation otherwise. Parameters target · Reference Cardinal reference on the target body. x · Scalar (mm) Local X offset. y · Scalar (mm) Local Y offset. Full API Reference
@@ -4967,7 +4966,7 @@ model = plate &#43; pin.on(plate.top)
     &#34;minimum&#34;: true,
     &#34;volume_mm3&#34;: true
   },
-  &#34;execution_id&#34;: &#34;f727d1a1-7869-47dd-bf46-8fc00b9c4b96&#34;,
+  &#34;execution_id&#34;: &#34;329544e0-c490-426e-96c9-b0297882673b&#34;,
   &#34;expected&#34;: {
     &#34;body_count&#34;: 1,
     &#34;closed&#34;: true,
@@ -5012,9 +5011,9 @@ model = plate &#43; pin.on(plate.top)
     Execution evidenceGeometry verificationIRNative session trace
   
   Qualification context
-  step0133 · passed (adopted)
-  Source revision: f1c83c335fe7d3f2e31bf70162081aba893b7661
-  Original execution: 02878f6a306c937a76451ebd8998b1265cdcdba3 · Adoption evidence.
+  step0133 · passed
+  Source revision: 802ba1f1da2064ceed63849a966ed9aaecc71112
+  
   
 
 
@@ -5089,15 +5088,14 @@ from cbpf import Box, Cylinder plate = Box(60, 40, 10) pin = Cylinder(d=8, h=20)
 No named model parameters declared.
 Expected model setup (IR) { &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;left&#34;: { &#34;geometry&#34;: { &#34;height&#34;: 10, &#34;length&#34;: 60, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: 40 }, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;operation&#34;: &#34;join&#34;, &#34;right&#34;: { &#34;geometry&#34;: { &#34;child&#34;: { &#34;name&#34;: &#34;bottom&#34;, &#34;owner&#34;: { &#34;geometry&#34;: { &#34;axis&#34;: &#34;Z&#34;, &#34;diameter&#34;: 8, &#34;height&#34;: 20, &#34;type&#34;: &#34;cylinder&#34; }, &#34;position&#34;: [ 0, 0, 0 ] } }, &#34;surface_offset&#34;: [ 0, 0 ], &#34;target&#34;: { &#34;name&#34;: &#34;top&#34;, &#34;owner&#34;: { &#34;geometry&#34;: { &#34;height&#34;: 10, &#34;length&#34;: 60, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: 40 }, &#34;position&#34;: [ 0, 0, 0 ] } }, &#34;type&#34;: &#34;attachment&#34; }, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;type&#34;: &#34;boolean&#34; }, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 Body Closed Volume (mm³) Bounds (mm) Box true 25005.30964914873 Min: [-30,-20,-5]
-Max: [30,20,25] Complete published geometry report { &#34;checks&#34;: { &#34;body_count&#34;: true, &#34;closed&#34;: true, &#34;created_identity&#34;: true, &#34;maximum&#34;: true, &#34;minimum&#34;: true, &#34;volume_mm3&#34;: true }, &#34;execution_id&#34;: &#34;f727d1a1-7869-47dd-bf46-8fc00b9c4b96&#34;, &#34;expected&#34;: { &#34;body_count&#34;: 1, &#34;closed&#34;: true, &#34;maximum&#34;: [ 30, 20, 25 ], &#34;minimum&#34;: [ -30, -20, -5 ], &#34;volume_mm3&#34;: 25005.309649148734 }, &#34;observed&#34;: { &#34;body_count&#34;: 1, &#34;closed&#34;: true, &#34;maximum&#34;: [ 30, 20, 25 ], &#34;minimum&#34;: [ -30, -20, -5 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 25005.30964914873 }, &#34;result&#34;: &#34;passed&#34;, &#34;tolerances&#34;: { &#34;coordinates_mm&#34;: 0.000001, &#34;volume_mm3&#34;: 0.00001 } } Published files Execution evidence Geometry verification IR Native session trace Qualification context step0133 · passed (adopted)
-Source revision: f1c83c335fe7d3f2e31bf70162081aba893b7661
-Original execution: 02878f6a306c937a76451ebd8998b1265cdcdba3 · Adoption evidence.
+Max: [30,20,25] Complete published geometry report { &#34;checks&#34;: { &#34;body_count&#34;: true, &#34;closed&#34;: true, &#34;created_identity&#34;: true, &#34;maximum&#34;: true, &#34;minimum&#34;: true, &#34;volume_mm3&#34;: true }, &#34;execution_id&#34;: &#34;329544e0-c490-426e-96c9-b0297882673b&#34;, &#34;expected&#34;: { &#34;body_count&#34;: 1, &#34;closed&#34;: true, &#34;maximum&#34;: [ 30, 20, 25 ], &#34;minimum&#34;: [ -30, -20, -5 ], &#34;volume_mm3&#34;: 25005.309649148734 }, &#34;observed&#34;: { &#34;body_count&#34;: 1, &#34;closed&#34;: true, &#34;maximum&#34;: [ 30, 20, 25 ], &#34;minimum&#34;: [ -30, -20, -5 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 25005.30964914873 }, &#34;result&#34;: &#34;passed&#34;, &#34;tolerances&#34;: { &#34;coordinates_mm&#34;: 0.000001, &#34;volume_mm3&#34;: 0.00001 } } Published files Execution evidence Geometry verification IR Native session trace Qualification context step0133 · passed
+Source revision: 802ba1f1da2064ceed63849a966ed9aaecc71112
 Related record Overview API Reference on Place the local bottom on a target datum.
 shape.on(target, *, x=0, y=0)
 Place the child&#39;s local bottom on the target reference, with opposing outward normals. The x and y offsets follow the target&#39;s tangent axes. Placement does not perform a Boolean operation. Origin and center targets are unsupported. For a composite TOP, SolidCraft resolves the actual top face when evaluating the model. The supported child is a Box or Cylinder aligned with the Cartesian axes; its target must be the same receiving shape in the same model or component. Other composite references are not supported by this placement method. SolidCraft supports symbolic dimensions and offsets for Box placement on TOP or BOTTOM when the target is an earlier, separate shape in the same model or component. Supported composite TOP placement also retains symbolic dimensions and offsets. Other relative placement paths require numeric coordinates and report a backend limitation otherwise. Parameters target · Reference Cardinal reference on the target body. x · Scalar (mm) Local X offset. y · Scalar (mm) Local Y offset. Full API Reference
 Verification items Only exact shared published artifact links connect an example to an observed test case. API references alone do not prove verification.
 No explicit example-to-verification evidence link in this projection.">
-	<meta itemprop="wordCount" content="986">
+	<meta itemprop="wordCount" content="979">
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="Centered on the top face">
 	<meta name="twitter:description" content="Workspace index · Open normal example page
@@ -5107,9 +5105,8 @@ from cbpf import Box, Cylinder plate = Box(60, 40, 10) pin = Cylinder(d=8, h=20)
 No named model parameters declared.
 Expected model setup (IR) { &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;left&#34;: { &#34;geometry&#34;: { &#34;height&#34;: 10, &#34;length&#34;: 60, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: 40 }, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;operation&#34;: &#34;join&#34;, &#34;right&#34;: { &#34;geometry&#34;: { &#34;child&#34;: { &#34;name&#34;: &#34;bottom&#34;, &#34;owner&#34;: { &#34;geometry&#34;: { &#34;axis&#34;: &#34;Z&#34;, &#34;diameter&#34;: 8, &#34;height&#34;: 20, &#34;type&#34;: &#34;cylinder&#34; }, &#34;position&#34;: [ 0, 0, 0 ] } }, &#34;surface_offset&#34;: [ 0, 0 ], &#34;target&#34;: { &#34;name&#34;: &#34;top&#34;, &#34;owner&#34;: { &#34;geometry&#34;: { &#34;height&#34;: 10, &#34;length&#34;: 60, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: 40 }, &#34;position&#34;: [ 0, 0, 0 ] } }, &#34;type&#34;: &#34;attachment&#34; }, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;type&#34;: &#34;boolean&#34; }, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 Body Closed Volume (mm³) Bounds (mm) Box true 25005.30964914873 Min: [-30,-20,-5]
-Max: [30,20,25] Complete published geometry report { &#34;checks&#34;: { &#34;body_count&#34;: true, &#34;closed&#34;: true, &#34;created_identity&#34;: true, &#34;maximum&#34;: true, &#34;minimum&#34;: true, &#34;volume_mm3&#34;: true }, &#34;execution_id&#34;: &#34;f727d1a1-7869-47dd-bf46-8fc00b9c4b96&#34;, &#34;expected&#34;: { &#34;body_count&#34;: 1, &#34;closed&#34;: true, &#34;maximum&#34;: [ 30, 20, 25 ], &#34;minimum&#34;: [ -30, -20, -5 ], &#34;volume_mm3&#34;: 25005.309649148734 }, &#34;observed&#34;: { &#34;body_count&#34;: 1, &#34;closed&#34;: true, &#34;maximum&#34;: [ 30, 20, 25 ], &#34;minimum&#34;: [ -30, -20, -5 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 25005.30964914873 }, &#34;result&#34;: &#34;passed&#34;, &#34;tolerances&#34;: { &#34;coordinates_mm&#34;: 0.000001, &#34;volume_mm3&#34;: 0.00001 } } Published files Execution evidence Geometry verification IR Native session trace Qualification context step0133 · passed (adopted)
-Source revision: f1c83c335fe7d3f2e31bf70162081aba893b7661
-Original execution: 02878f6a306c937a76451ebd8998b1265cdcdba3 · Adoption evidence.
+Max: [30,20,25] Complete published geometry report { &#34;checks&#34;: { &#34;body_count&#34;: true, &#34;closed&#34;: true, &#34;created_identity&#34;: true, &#34;maximum&#34;: true, &#34;minimum&#34;: true, &#34;volume_mm3&#34;: true }, &#34;execution_id&#34;: &#34;329544e0-c490-426e-96c9-b0297882673b&#34;, &#34;expected&#34;: { &#34;body_count&#34;: 1, &#34;closed&#34;: true, &#34;maximum&#34;: [ 30, 20, 25 ], &#34;minimum&#34;: [ -30, -20, -5 ], &#34;volume_mm3&#34;: 25005.309649148734 }, &#34;observed&#34;: { &#34;body_count&#34;: 1, &#34;closed&#34;: true, &#34;maximum&#34;: [ 30, 20, 25 ], &#34;minimum&#34;: [ -30, -20, -5 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 25005.30964914873 }, &#34;result&#34;: &#34;passed&#34;, &#34;tolerances&#34;: { &#34;coordinates_mm&#34;: 0.000001, &#34;volume_mm3&#34;: 0.00001 } } Published files Execution evidence Geometry verification IR Native session trace Qualification context step0133 · passed
+Source revision: 802ba1f1da2064ceed63849a966ed9aaecc71112
 Related record Overview API Reference on Place the local bottom on a target datum.
 shape.on(target, *, x=0, y=0)
 Place the child&#39;s local bottom on the target reference, with opposing outward normals. The x and y offsets follow the target&#39;s tangent axes. Placement does not perform a Boolean operation. Origin and center targets are unsupported. For a composite TOP, SolidCraft resolves the actual top face when evaluating the model. The supported child is a Box or Cylinder aligned with the Cartesian axes; its target must be the same receiving shape in the same model or component. Other composite references are not supported by this placement method. SolidCraft supports symbolic dimensions and offsets for Box placement on TOP or BOTTOM when the target is an earlier, separate shape in the same model or component. Supported composite TOP placement also retains symbolic dimensions and offsets. Other relative placement paths require numeric coordinates and report a backend limitation otherwise. Parameters target · Reference Cardinal reference on the target body. x · Scalar (mm) Local X offset. y · Scalar (mm) Local Y offset. Full API Reference
@@ -9992,7 +9989,7 @@ No explicit example-to-verification evidence link in this projection.">
   <h2>Model</h2>
   
     <figure class="forge-example-preview">
-      <a href="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/1b7425d09d0cfdf43d0153c8fa0ecb0e85a5756d/current/step0133/examples/on_center/preview.png"><img src="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/1b7425d09d0cfdf43d0153c8fa0ecb0e85a5756d/current/step0133/examples/on_center/preview.png" alt="Native preview of Centered on the top face" loading="lazy"></a>
+      <a href="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/de8f8fff55c5ac6b090ba8b208cac30cd25836da/current/step0133/examples/on_center/preview.png"><img src="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/de8f8fff55c5ac6b090ba8b208cac30cd25836da/current/step0133/examples/on_center/preview.png" alt="Native preview of Centered on the top face" loading="lazy"></a>
       <figcaption>Published native model preview</figcaption>
     </figure>
   
@@ -10434,7 +10431,7 @@ No explicit example-to-verification evidence link in this projection.">
     
   
   <h2>Model source</h2>
-  <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f1c83c335fe7d3f2e31bf70162081aba893b7661/examples/on_center/model.py"><code>examples/on_center/model.py</code></a></p>
+  <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/802ba1f1da2064ceed63849a966ed9aaecc71112/examples/on_center/model.py"><code>examples/on_center/model.py</code></a></p>
   <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">cbpf</span> <span class="kn">import</span> <span class="n">Box</span><span class="p">,</span> <span class="n">Cylinder</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="n">plate</span> <span class="o">=</span> <span class="n">Box</span><span class="p">(</span><span class="mi">60</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="mi">10</span><span class="p">)</span>
@@ -10571,7 +10568,7 @@ No explicit example-to-verification evidence link in this projection.">
     "minimum": true,
     "volume_mm3": true
   },
-  "execution_id": "f727d1a1-7869-47dd-bf46-8fc00b9c4b96",
+  "execution_id": "329544e0-c490-426e-96c9-b0297882673b",
   "expected": {
     "body_count": 1,
     "closed": true,
@@ -10613,12 +10610,12 @@ No explicit example-to-verification evidence link in this projection.">
   
   <h2>Published files</h2>
   
-    <ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1b7425d09d0cfdf43d0153c8fa0ecb0e85a5756d/current/step0133/examples/on_center/execution.json">Execution evidence</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1b7425d09d0cfdf43d0153c8fa0ecb0e85a5756d/current/step0133/examples/on_center/verification.json">Geometry verification</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1b7425d09d0cfdf43d0153c8fa0ecb0e85a5756d/current/step0133/examples/on_center/ir.json">IR</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1b7425d09d0cfdf43d0153c8fa0ecb0e85a5756d/current/step0133/examples/on_center/session.json">Native session trace</a></li></ul>
+    <ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/de8f8fff55c5ac6b090ba8b208cac30cd25836da/current/step0133/examples/on_center/execution.json">Execution evidence</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/de8f8fff55c5ac6b090ba8b208cac30cd25836da/current/step0133/examples/on_center/verification.json">Geometry verification</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/de8f8fff55c5ac6b090ba8b208cac30cd25836da/current/step0133/examples/on_center/ir.json">IR</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/de8f8fff55c5ac6b090ba8b208cac30cd25836da/current/step0133/examples/on_center/session.json">Native session trace</a></li></ul>
   
   <h2>Qualification context</h2>
-  <p>step0133 · passed (adopted)</p>
-  <p>Source revision: <code>f1c83c335fe7d3f2e31bf70162081aba893b7661</code></p>
-  <p>Original execution: <code>02878f6a306c937a76451ebd8998b1265cdcdba3</code> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1b7425d09d0cfdf43d0153c8fa0ecb0e85a5756d/current/step0133/adoption.json">Adoption evidence</a>.</p>
+  <p>step0133 · passed</p>
+  <p>Source revision: <code>802ba1f1da2064ceed63849a966ed9aaecc71112</code></p>
+  
   
 </section>
 </div>
@@ -10792,7 +10789,7 @@ SolidCraft supports symbolic dimensions and offsets for Box placement on TOP or 
     </div>
   </dialog>
     <script defer src="/lib.py.cad.cbpf/dev/js/main.min.6f37622a40baf1aea45e427d480317d57c6dffc9eba99e6fe42c4fb361e8c894.js" integrity="sha256-bzdiKkC68a6kXkJ9SAMX1Xxt/8nrqZ5v5CxPs2HoyJQ="></script>
-<script defer src="/lib.py.cad.cbpf/dev/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/dev/en.search.min.8195b299f172ddaff147515fc975b04062e70e1efea0c3c880e73e9f15cbfd8c.js" integrity="sha256-gZWymfFy3a/xR1FfyXWwQGLnDh7&#43;oMPIgOc&#43;nxXL/Yw="></script>
+<script defer src="/lib.py.cad.cbpf/dev/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/dev/en.search.min.b5aa27e40f09023faea71795675568ef37624bb545a70bfc33a07e6a28c196f7.js" integrity="sha256-taon5A8JAj&#43;upxeVZ1Vo7zdiS7VFpwv8M6B&#43;aijBlvc="></script>
     <script defer src="/lib.py.cad.cbpf/dev/en.search-dialog.min.fda123910557b5b3a328696105af51f85abc3cfc6784387c49b11b5b857b256f.js" integrity="sha256-/aEjkQVXtbOjKGlhBa9R&#43;Fq8PPxnhDh8SbEbW4V7JW8="></script>
   </body>
 </html>
