@@ -15,9 +15,10 @@ FIXTURE = (
 )
 
 
-def test_mft_chamfer_pattern_probe(native_case, forge_session, native_query):
+@pytest.mark.parametrize("method", ["pattern", "direct"])
+def test_mft_chamfer_pattern_probe(method, native_case, forge_session, native_query):
     """Given: The pinned MFT with 51 surviving dog holes and eight slots.
-    When: Repeat one top-hole chamfer with twelve omitted grid stations.
+    When: Repeat one chamfer with twelve omissions or chamfer all top hole edges.
     Then: All dog holes are beveled, slots remain sharp and saved edits agree.
     """
     raw = FIXTURE.read_bytes()
@@ -25,7 +26,7 @@ def test_mft_chamfer_pattern_probe(native_case, forge_session, native_query):
         "da8f0de9b5413107197d27e167bf87f85b044ce9"
     )
     source = raw.decode().replace("from forge import (", "from cbpf import (", 1)
-    output, command = native_case("mft_chamfer_pattern")
+    output, command = native_case(f"mft_chamfer_{method}")
     design = output / "model.sc"
     with forge_session(output, command) as (forge, backend):
         result = forge.execute(forge.load_model(source, filename="mft_probe.py"))
@@ -39,60 +40,69 @@ def test_mft_chamfer_pattern_probe(native_case, forge_session, native_query):
             "parameters.add",
             {"name": "dog_chamfer_mm", "expression": 0.5, "unit": "mm"},
         )
-        seed = _seed_edge(backend, native_query, name)
+        edges = _hole_edges(backend, native_query, name)
+        selected = [edges[(-304, -228)]] if method == "pattern" else edges.values()
+        started = time.monotonic()
         response = native_query(
             backend,
             "solid.chamfer",
             {
                 "body": name,
-                "edges": [{"body": name, "index": seed}],
+                "edges": [{"body": name, "index": index} for index in selected],
                 "distance": "dog_chamfer_mm",
                 "name": "DogHoleChamfer",
                 "tangent_chain": False,
             },
         )
+        chamfer_seconds = time.monotonic() - started
         identity = response["feature"]
         observed = native_query(backend, "timeline.inspect", {"feature": identity})
         feature = observed["name"]
         assert isinstance(feature, str) and feature
-        # SolidCraft slots are original-inclusive, second direction varying first.
-        skips = [
-            1 + (i + 4) * 7 + (j + 3)
-            for i in range(-4, 5)
-            for j in range(-3, 4)
-            if abs(i) == abs(j) and 1 <= abs(i) <= 3
-        ]
-        assert len(skips) == 12 and 1 not in skips
-        backend.save(output / "before-pattern.sc")
-        started = time.monotonic()
-        pattern = native_query(
-            backend,
-            "solid.pattern.rectangular",
-            {
-                "features": [feature],
-                "dir1": [1, 0, 0],
-                "dir2": [0, 1, 0],
-                "count1": 9,
-                "count2": 7,
-                "spacing1": "hole_pitch_mm",
-                "spacing2": "hole_pitch_mm",
-                "skip": skips,
-                "name": "DogHoleChamfers",
-            },
-        )
-        elapsed = time.monotonic() - started
-        (output / "pattern.json").write_text(
+        pattern_seconds = 0.0
+        skips = []
+        pattern_identity = None
+        if method == "pattern":
+            # SolidCraft slots are original-inclusive, second direction varying first.
+            skips = [
+                1 + (i + 4) * 7 + (j + 3)
+                for i in range(-4, 5)
+                for j in range(-3, 4)
+                if abs(i) == abs(j) and 1 <= abs(i) <= 3
+            ]
+            assert len(skips) == 12 and 1 not in skips
+            backend.save(output / "before-pattern.sc")
+            started = time.monotonic()
+            pattern = native_query(
+                backend,
+                "solid.pattern.rectangular",
+                {
+                    "features": [feature],
+                    "dir1": [1, 0, 0],
+                    "dir2": [0, 1, 0],
+                    "count1": 9,
+                    "count2": 7,
+                    "spacing1": "hole_pitch_mm",
+                    "spacing2": "hole_pitch_mm",
+                    "skip": skips,
+                    "name": "DogHoleChamfers",
+                },
+            )
+            pattern_seconds = time.monotonic() - started
+            pattern_identity = pattern["feature"]
+        (output / "modifier.json").write_text(
             json.dumps(
                 {
-                    "feature": feature,
-                    "identity": pattern["feature"],
+                    "method": method,
+                    "chamfer_feature": feature,
+                    "pattern_identity": pattern_identity,
                     "skip": skips,
-                    "seconds": elapsed,
+                    "chamfer_seconds": chamfer_seconds,
+                    "pattern_seconds": pattern_seconds,
                 },
                 indent=2,
             )
         )
-        print(f"MFT pattern command: {elapsed:.3f} s")
         native_query(backend, "component.activate", {"component": "root"})
         _verify(forge, backend, native_query, 76, 0.5)
         forge.save(design)
@@ -115,23 +125,30 @@ def test_mft_chamfer_pattern_probe(native_case, forge_session, native_query):
         forge.save(output / "restored.sc")
 
 
-def _seed_edge(backend, query, name):
+def _hole_edges(backend, query, name):
+    """Observe the 51 exact hole-top adjacencies for this research witness."""
     faces = query(backend, "model.faces", {"body": name})["faces"]
     (top,) = [
         f["name"]
         for f in faces
         if f.get("plane_normal") == pytest.approx([0, 0, 1], abs=1e-9)
     ]
-    (bore,) = [
-        f["name"]
+    bores = {
+        f["name"]: tuple(round(v, 5) for v in f["cylinder"]["origin"][:2])
         for f in faces
-        if f.get("cylinder")
-        and f["cylinder"]["origin"][:2] == pytest.approx([-304, -228])
-    ]
+        if f.get("cylinder") and f["cylinder"]["radius"] == pytest.approx(10)
+    }
+    assert len(bores) == 51
     names = {f["name"] for f in faces}
     edges = query(backend, "model.edges", {"body": name})["edges"]
-    (edge,) = [e for e in edges if adjacent_faces(e["name"], names) == {top, bore}]
-    return edge["index"]
+    rings = [(adjacent_faces(e["name"], names), e["index"]) for e in edges]
+    result = {}
+    for bore, center in bores.items():
+        (edge,) = [index for pair, index in rings if pair == {top, bore}]
+        assert center not in result
+        result[center] = edge
+    assert len(set(result.values())) == 51
+    return result
 
 
 def _verify(forge, backend, query, pitch, bevel):
