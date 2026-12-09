@@ -156,9 +156,7 @@ def test_imported_user_function_retains_parameter_binding(tmp_path):
     )
     forge = Forge()
     forge.set_import_paths([tmp_path])
-    model = forge.load_model(
-        "from a02_root_fixture import plate\nmodel = plate(35)\n"
-    )
+    model = forge.load_model("from a02_root_fixture import plate\nmodel = plate(35)\n")
     assert {p.name: p.evaluate() for p in model.parameters} == {"width_mm": 35}
     assert model.objects[0].geometry.length.evaluate() == 35
 
