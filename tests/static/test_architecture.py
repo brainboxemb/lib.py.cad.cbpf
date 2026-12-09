@@ -1013,7 +1013,7 @@ def test_layer_dependencies() -> None:
             "cbpf.shared.geometry.vector",
         },
         "shared/geometry/anchor.py": {"__future__", "enum", "cbpf.shared.diagnostics"},
-        "shared/geometry/axis.py": {"enum"},
+        "shared/geometry/axis.py": {"enum", "cbpf.shared.geometry.vector"},
         "shared/geometry/direction.py": {"enum"},
         "ir/profile_selection.py": {
             "math",

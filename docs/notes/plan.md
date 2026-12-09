@@ -61,6 +61,7 @@ Inspect live GitHub issues, PRs and accepted evidence before acting.
 | S130 | Independent component configuration suppression (#700); direct creation-feature route | Accepted #712 at `f8c6121c`; permanent 48244667195 and current evidence `335a3b7f` verified. Rejected snapshot unchanged. [Review](../dhf/history/reviews/step0130-component-configuration.md). |
 | S131 | Modeling fundamentals, specifications, verification and Hugo traceability (#702) | Accepted #719 at `a1b8b6ce`; permanent 48257268631 and exact snapshot `69989ce0` verified. [Review](../dhf/history/reviews/step0131-functional-specifications.md). Test selection accepted in S132; further family reviews in #562. |
 | S132 | Direct test selection and retirement of the active model group registry (#734, #201) | Accepted #737 at `9bb23bdba`; permanent 48264754441 and exact snapshot `b4814567` verified. [Review](../dhf/history/reviews/step0132-direct-test-selection.md). |
+| S133 | Signed principal axis directions (#741) | Approved Change 0344; source-only draft feedback before complete qualification. |
 | Deferred | Associative in-plane plastic feature placement (#210) | Maintainer decision 15:34 UTC: extra capability, not missing production parity; no reserved step. |
 | Later | Sheet-metal manufacturing/export and unfold/refold (#413) | Existing verification evidence retained; new public API deferred for separate review. |
 | Later joint phase | Native rigid/as-built/revolute relationships (#412) | Separate delivery after static assemblies; exact milestone position remains for review. |
