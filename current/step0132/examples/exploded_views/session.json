@@ -1,0 +1,1409 @@
+[
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "method": "initialize",
+      "params": {
+        "protocolVersion": "2025-06-18",
+        "capabilities": {},
+        "clientInfo": {
+          "name": "forge-dev",
+          "version": "0.1.0"
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 1,
+      "jsonrpc": "2.0",
+      "result": {
+        "capabilities": {
+          "completions": {},
+          "prompts": {
+            "listChanged": false
+          },
+          "resources": {
+            "listChanged": true,
+            "subscribe": true
+          },
+          "tools": {
+            "listChanged": false
+          }
+        },
+        "instructions": "SolidCraft is an independent parametric 3D CAD app, and these tools drive it: when its window is open the user watches the model appear, otherwise a headless session builds it. When asked to design or build a part, do it with these tools straight away. Units are millimetres and degrees in expressions, Z is up.\n\nStart: for anything beyond one primitive, call `skill_reference {\"skill\":\"solidcraft-modeling\"}` first (command shapes, ids, plane axes, worked examples and the known traps of this version; `file: \"SKILL.md\"` has the workflow). Then `inspect_design {\"measure\":false,\"sketches\":false}` to see what is already there.\n\nPlan: work the numbers out first (the parameters, the expected volume and bounding box after each stage, the world point you will use for each edge or face pick). Then build in a few `batch` calls (all-or-nothing; the reply names the failing step; `save`, `measure` and `set_parameter` can be steps). Use `verbose: false`. Name every feature. `find_commands {\"query\": words}` gives the matching command ids with their parameters; `call_command {\"id\", \"params\"}` runs one, checked against its schema first.\n\nRoutes: a plate, block, boss, standoff or hole is cheapest as a primitive with expression fields (`solid.box`, `solid.cylinder`, `solid.hole`, `solid.fillet`, `solid.shell`, patterns and mirror), no sketch. Sketch when the profile is not a box or a circle. Fillet outside edges before shelling, build inside features after the shell, then the holes and cuts through walls. Give a blind hole or a hole through one wall of a hollow part its depth.\n\nParametric: a size or position that must follow a parameter is an expression in a feature field (`\"L/2 - 10\"`), a sketch dimension to `\"origin\"` or an edge, or a pattern spacing; a plain number never follows a parameter. Every sketch must end at dof 0 (`sketch.solve` reports it). A pick (`edges: [[x,y,z]]`, `faces: [[x,y,z]]`) is a number that snaps to the nearest edge or face and follows it when parameters change.\n\nVerify: `measure {}` after each stage and compare volume and bbox with your numbers; `ok: true` alone proves nothing: a cut that leaves the volume unchanged has missed, a join that adds a body did not touch. Positions of holes and bosses come from `body_topology` (cylinder origin, axis and radius), not from the volume or the centre of mass of a symmetric part. To check that the design follows its parameters, change them in one `batch` with `coalesce_parameters: true` (one rebuild), `measure`, then set them back the same way before saving.\n\nFix, don't rebuild: a wrong number in a feature is changed with `timeline.edit` or `parameters.change` on its input (`parameters.list {\"filter\":\"feature\"}` names them); `edit.checkpoint` and `edit.restore_checkpoint` go back exactly.\n\nThe user's current selection comes with every reply; when they say 'this', 'these' or 'the selected', use it.\n\nA call whose error starts `still running:` was not cancelled: don't send it again; `pending` waits for its result.\n\nThese are the core tools: every other SolidCraft action is a command, found with `find_commands` and run with `call_command` or as a `batch` step. Backend: headless in-process SolidCraft session.",
+        "protocolVersion": "2025-06-18",
+        "serverInfo": {
+          "name": "solidcraft",
+          "title": "SolidCraft",
+          "version": "0.57.0"
+        }
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "method": "notifications/initialized"
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 2,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "component.create",
+          "params": {
+            "name": "Cube",
+            "parent": 0,
+            "activate": true
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 2,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"component\": 1,\n  \"grounded\": true,\n  \"name\": \"Cube\",\n  \"occurrence\": 2,\n  \"parent\": 0\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 3,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "solid.box",
+          "params": {
+            "length": 10.0,
+            "width": 10.0,
+            "height": 10.0,
+            "operation": "new",
+            "corner": [
+              -5.0,
+              -5.0,
+              -5.0
+            ],
+            "body_name": "Box"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 3,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    \"Box\"\n  ],\n  \"changed_bodies\": [],\n  \"created_bodies\": [\n    \"Box\"\n  ],\n  \"feature\": 3,\n  \"ms\": 4.459833,\n  \"name\": \"Box1\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 4,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "component.activate",
+          "params": {
+            "component": 0
+          }
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 4,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"active\": 0\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 5,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "occurrence.copy",
+          "params": {
+            "occurrence": 2
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 5,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"component\": 1,\n  \"occurrence\": 4\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 6,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "occurrence.copy",
+          "params": {
+            "occurrence": 2
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 6,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"component\": 1,\n  \"occurrence\": 5\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 7,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "component.list",
+          "params": {}
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 7,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"active\": 0,\n  \"active_path\": [],\n  \"components\": [\n    {\n      \"bodies\": [],\n      \"children\": [\n        {\n          \"component\": 1,\n          \"grounded\": true,\n          \"id\": 2,\n          \"name\": \"Cube:1\",\n          \"parent\": 0,\n          \"transform\": [\n            [\n              1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              1.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              0.0,\n              1.0\n            ]\n          ]\n        },\n        {\n          \"component\": 1,\n          \"grounded\": false,\n          \"id\": 4,\n          \"name\": \"Cube:2\",\n          \"parent\": 0,\n          \"transform\": [\n            [\n              1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              1.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              0.0,\n              1.0\n            ]\n          ]\n        },\n        {\n          \"component\": 1,\n          \"grounded\": false,\n          \"id\": 5,\n          \"name\": \"Cube:3\",\n          \"parent\": 0,\n          \"transform\": [\n            [\n              1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              1.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              0.0,\n              1.0\n            ]\n          ]\n        }\n      ],\n      \"construction\": [],\n      \"features\": [],\n      \"id\": 0,\n      \"name\": \"Untitled\",\n      \"occurrences\": [],\n      \"parent\": null,\n      \"sketches\": []\n    },\n    {\n      \"bodies\": [\n        \"Box\"\n      ],\n      \"children\": [],\n      \"construction\": [],\n      \"features\": [\n        \"Box1\"\n      ],\n      \"id\": 1,\n      \"name\": \"Cube\",\n      \"occurrences\": [\n        {\n          \"component\": 1,\n          \"grounded\": true,\n          \"id\": 2,\n          \"name\": \"Cube:1\",\n          \"parent\": 0,\n          \"transform\": [\n            [\n              1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              1.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              0.0,\n              1.0\n            ]\n          ]\n        },\n        {\n          \"component\": 1,\n          \"grounded\": false,\n          \"id\": 4,\n          \"name\": \"Cube:2\",\n          \"parent\": 0,\n          \"transform\": [\n            [\n              1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              1.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              0.0,\n              1.0\n            ]\n          ]\n        },\n        {\n          \"component\": 1,\n          \"grounded\": false,\n          \"id\": 5,\n          \"name\": \"Cube:3\",\n          \"parent\": 0,\n          \"transform\": [\n            [\n              1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              1.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              0.0,\n              1.0\n            ]\n          ]\n        }\n      ],\n      \"parent\": 0,\n      \"sketches\": []\n    }\n  ],\n  \"pending_moves\": []\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 8,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "occurrence.move",
+          "params": {
+            "occurrence": 4,
+            "capture": true,
+            "move_grounded": true,
+            "to_matrix": [
+              [
+                1,
+                0,
+                0,
+                30
+              ],
+              [
+                0,
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                1,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                1
+              ]
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 8,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"occurrence\": 4,\n  \"pending\": false,\n  \"transform\": [\n    [\n      1.0,\n      0.0,\n      0.0,\n      0.0\n    ],\n    [\n      0.0,\n      1.0,\n      0.0,\n      0.0\n    ],\n    [\n      0.0,\n      0.0,\n      1.0,\n      0.0\n    ],\n    [\n      30.0,\n      0.0,\n      0.0,\n      1.0\n    ]\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 9,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "occurrence.move",
+          "params": {
+            "occurrence": 5,
+            "capture": true,
+            "move_grounded": true,
+            "to_matrix": [
+              [
+                1,
+                0,
+                0,
+                60
+              ],
+              [
+                0,
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                1,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                1
+              ]
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 9,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"occurrence\": 5,\n  \"pending\": false,\n  \"transform\": [\n    [\n      1.0,\n      0.0,\n      0.0,\n      0.0\n    ],\n    [\n      0.0,\n      1.0,\n      0.0,\n      0.0\n    ],\n    [\n      0.0,\n      0.0,\n      1.0,\n      0.0\n    ],\n    [\n      60.0,\n      0.0,\n      0.0,\n      1.0\n    ]\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 10,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "component.list",
+          "params": {}
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 10,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"active\": 0,\n  \"active_path\": [],\n  \"components\": [\n    {\n      \"bodies\": [],\n      \"children\": [\n        {\n          \"component\": 1,\n          \"grounded\": true,\n          \"id\": 2,\n          \"name\": \"Cube:1\",\n          \"parent\": 0,\n          \"transform\": [\n            [\n              1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              1.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              0.0,\n              1.0\n            ]\n          ]\n        },\n        {\n          \"component\": 1,\n          \"grounded\": false,\n          \"id\": 4,\n          \"name\": \"Cube:2\",\n          \"parent\": 0,\n          \"transform\": [\n            [\n              1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              1.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              30.0,\n              0.0,\n              0.0,\n              1.0\n            ]\n          ]\n        },\n        {\n          \"component\": 1,\n          \"grounded\": false,\n          \"id\": 5,\n          \"name\": \"Cube:3\",\n          \"parent\": 0,\n          \"transform\": [\n            [\n              1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              1.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              60.0,\n              0.0,\n              0.0,\n              1.0\n            ]\n          ]\n        }\n      ],\n      \"construction\": [],\n      \"features\": [],\n      \"id\": 0,\n      \"name\": \"Untitled\",\n      \"occurrences\": [],\n      \"parent\": null,\n      \"sketches\": []\n    },\n    {\n      \"bodies\": [\n        \"Box\"\n      ],\n      \"children\": [],\n      \"construction\": [],\n      \"features\": [\n        \"Box1\"\n      ],\n      \"id\": 1,\n      \"name\": \"Cube\",\n      \"occurrences\": [\n        {\n          \"component\": 1,\n          \"grounded\": true,\n          \"id\": 2,\n          \"name\": \"Cube:1\",\n          \"parent\": 0,\n          \"transform\": [\n            [\n              1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              1.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              0.0,\n              1.0\n            ]\n          ]\n        },\n        {\n          \"component\": 1,\n          \"grounded\": false,\n          \"id\": 4,\n          \"name\": \"Cube:2\",\n          \"parent\": 0,\n          \"transform\": [\n            [\n              1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              1.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              30.0,\n              0.0,\n              0.0,\n              1.0\n            ]\n          ]\n        },\n        {\n          \"component\": 1,\n          \"grounded\": false,\n          \"id\": 5,\n          \"name\": \"Cube:3\",\n          \"parent\": 0,\n          \"transform\": [\n            [\n              1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              1.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              60.0,\n              0.0,\n              0.0,\n              1.0\n            ]\n          ]\n        }\n      ],\n      \"parent\": 0,\n      \"sketches\": []\n    }\n  ],\n  \"pending_moves\": []\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 11,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "explode.create",
+          "params": {
+            "name": "Automatic",
+            "scale": 1.5
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 11,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"moves\": [\n    {\n      \"occurrence\": 2,\n      \"translate\": [\n        -45.0,\n        0.0,\n        0.0\n      ]\n    },\n    {\n      \"occurrence\": 4,\n      \"translate\": [\n        0.0,\n        0.0,\n        0.0\n      ]\n    },\n    {\n      \"occurrence\": 5,\n      \"translate\": [\n        45.0,\n        0.0,\n        0.0\n      ]\n    }\n  ],\n  \"name\": \"Automatic\",\n  \"view\": 6\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 12,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "explode.create",
+          "params": {
+            "name": "Manual",
+            "moves": [
+              {
+                "occurrence": 4,
+                "translate": [
+                  0,
+                  25,
+                  0
+                ]
+              },
+              {
+                "occurrence": 5,
+                "translate": [
+                  0,
+                  50,
+                  10
+                ]
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 12,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"moves\": [\n    {\n      \"occurrence\": 4,\n      \"translate\": [\n        0.0,\n        25.0,\n        0.0\n      ]\n    },\n    {\n      \"occurrence\": 5,\n      \"translate\": [\n        0.0,\n        50.0,\n        10.0\n      ]\n    }\n  ],\n  \"name\": \"Manual\",\n  \"view\": 7\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 13,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "explode.show",
+          "params": {
+            "view": 7
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 13,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"name\": \"Manual\",\n  \"view\": 7\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 14,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "explode.list",
+          "params": {}
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 14,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"views\": [\n    {\n      \"id\": 6,\n      \"moves\": [\n        [\n          2,\n          [\n            -45.0,\n            0.0,\n            0.0\n          ]\n        ],\n        [\n          4,\n          [\n            0.0,\n            0.0,\n            0.0\n          ]\n        ],\n        [\n          5,\n          [\n            45.0,\n            0.0,\n            0.0\n          ]\n        ]\n      ],\n      \"name\": \"Automatic\"\n    },\n    {\n      \"id\": 7,\n      \"moves\": [\n        [\n          4,\n          [\n            0.0,\n            25.0,\n            0.0\n          ]\n        ],\n        [\n          5,\n          [\n            0.0,\n            50.0,\n            10.0\n          ]\n        ]\n      ],\n      \"name\": \"Manual\"\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 15,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "component.list",
+          "params": {}
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 15,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"active\": 0,\n  \"active_path\": [],\n  \"components\": [\n    {\n      \"bodies\": [],\n      \"children\": [\n        {\n          \"component\": 1,\n          \"grounded\": true,\n          \"id\": 2,\n          \"name\": \"Cube:1\",\n          \"parent\": 0,\n          \"transform\": [\n            [\n              1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              1.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              0.0,\n              1.0\n            ]\n          ]\n        },\n        {\n          \"component\": 1,\n          \"grounded\": false,\n          \"id\": 4,\n          \"name\": \"Cube:2\",\n          \"parent\": 0,\n          \"transform\": [\n            [\n              1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              1.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              30.0,\n              0.0,\n              0.0,\n              1.0\n            ]\n          ]\n        },\n        {\n          \"component\": 1,\n          \"grounded\": false,\n          \"id\": 5,\n          \"name\": \"Cube:3\",\n          \"parent\": 0,\n          \"transform\": [\n            [\n              1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              1.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              60.0,\n              0.0,\n              0.0,\n              1.0\n            ]\n          ]\n        }\n      ],\n      \"construction\": [],\n      \"features\": [],\n      \"id\": 0,\n      \"name\": \"Untitled\",\n      \"occurrences\": [],\n      \"parent\": null,\n      \"sketches\": []\n    },\n    {\n      \"bodies\": [\n        \"Box\"\n      ],\n      \"children\": [],\n      \"construction\": [],\n      \"features\": [\n        \"Box1\"\n      ],\n      \"id\": 1,\n      \"name\": \"Cube\",\n      \"occurrences\": [\n        {\n          \"component\": 1,\n          \"grounded\": true,\n          \"id\": 2,\n          \"name\": \"Cube:1\",\n          \"parent\": 0,\n          \"transform\": [\n            [\n              1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              1.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              0.0,\n              1.0\n            ]\n          ]\n        },\n        {\n          \"component\": 1,\n          \"grounded\": false,\n          \"id\": 4,\n          \"name\": \"Cube:2\",\n          \"parent\": 0,\n          \"transform\": [\n            [\n              1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              1.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              30.0,\n              0.0,\n              0.0,\n              1.0\n            ]\n          ]\n        },\n        {\n          \"component\": 1,\n          \"grounded\": false,\n          \"id\": 5,\n          \"name\": \"Cube:3\",\n          \"parent\": 0,\n          \"transform\": [\n            [\n              1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              1.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              60.0,\n              0.0,\n              0.0,\n              1.0\n            ]\n          ]\n        }\n      ],\n      \"parent\": 0,\n      \"sketches\": []\n    }\n  ],\n  \"pending_moves\": [\n    4,\n    5\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 16,
+      "method": "tools/call",
+      "params": {
+        "name": "measure",
+        "arguments": {
+          "summary": true
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 16,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    {\n      \"bbox\": {\n        \"max\": [\n          5.0,\n          5.0,\n          5.0\n        ],\n        \"min\": [\n          -5.0,\n          -5.0,\n          -5.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Box\",\n      \"volume_mm3\": 1000.0\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          35.0,\n          30.0,\n          5.0\n        ],\n        \"min\": [\n          25.0,\n          20.0,\n          -5.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Box (Cube:2)\",\n      \"volume_mm3\": 1000.0\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          65.0,\n          55.0,\n          15.0\n        ],\n        \"min\": [\n          55.0,\n          45.0,\n          5.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Box (Cube:3)\",\n      \"volume_mm3\": 1000.0\n    }\n  ],\n  \"body_count\": 3,\n  \"total\": {\n    \"volume_mm3\": 3000.0\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 17,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "inspect.silhouette",
+          "params": {
+            "view": "top",
+            "rows": 600
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 17,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": 3,\n  \"box_mm\": [\n    [\n      -5.0,\n      -5.0\n    ],\n    [\n      65.0,\n      55.0\n    ]\n  ],\n  \"height\": 600,\n  \"mask\": [\n    [\n      [\n        600,\n        700\n      ]\n    ],\n    [\n      [\n        600,\n        700\n      ]\n    ],\n    [\n      [\n        600,\n        700\n      ]\n    ],\n    [\n      [\n        600,\n        700\n      ]\n    ],\n    [\n      [\n        600,\n        700\n      ]\n    ],\n    [\n      [\n        600,\n        700\n      ]\n    ],\n    [\n      [\n        600,\n        700\n      ]\n    ],\n    [\n      [\n        600,\n        700\n      ]\n    ],\n    [\n      [\n        600,\n        700\n      ]\n    ],\n    [\n      [\n        600,\n        700\n      ]\n    ],\n    [\n      [\n        600,\n        700\n      ]\n    ],\n    [\n      [\n        600,\n        700\n      ]\n    ],\n    [\n      [\n        600,\n        700\n      ]\n    ],\n    [\n      [\n        600,\n        700\n      ]\n    ],\n    [\n      [\n        600,\n        700\n      ]\n    ],\n    [\n      [\n        600,\n        700\n      ]\n    ],\n    [\n      [\n        600,\n        700\n      ]\n    ],\n    [\n      [\n        600,\n        700\n      ]\n    ],\n    [\n      [\n        600,\n        700\n      ]\n    ],\n    [\n      [\n        600,\n        700\n      ]\n    ],\n    [\n      [\n        600,\n        700\n      ]\n    ],\n    [\n      [\n        600,\n        700\n      ]\n    ],\n    [\n      [\n        600,\n        700\n      ]\n    ],\n    [\n      [\n        600,\n        700\n      ]\n    ],\n    [\n      [\n        600,\n        700\n      ]\n    ],\n    [\n      [\n        600,\n        700\n      ]\n    ],\n    [\n      [\n        600,\n        700\n      ]\n    ],\n    [\n      [\n        600,\n        700\n      ]\n    ],\n    [\n      [\n        600,\n        700\n      ]\n    ],\n    [\n      [\n        600,\n        700\n      ]\n    ],\n    [\n      [\n        600,\n        700\n      ]\n    ],\n    [\n      [\n        600,\n        700\n      ]\n    ],\n    [\n      [\n        600,\n        700\n      ]\n    ],\n    [\n      [\n        600,\n        700\n      ]\n    ],\n    [\n      [\n        600,\n        700\n      ]\n    ],\n    [\n      [\n        600,\n        700\n      ]\n    ],\n    [\n      [\n        600,\n        700\n      ]\n    ],\n    [\n      [\n        600,\n        700\n      ]\n    ],\n    [\n      [\n        600,\n        700\n      ]\n    ],\n    [\n      [\n        600,\n        700\n      ]\n    ],\n    [\n      [\n        600,\n        700\n      ]\n    ],\n    [\n      [\n        600,\n        700\n      ]\n    ],\n    [\n      [\n        600,\n        700\n      ]\n    ],\n    [\n      [\n        600,\n        700\n      ]\n    ],\n    [\n      [\n        600,\n        700\n      ]\n    ],\n    [\n      [\n        600,\n        700\n      ]\n    ],\n    [\n      [\n        600,\n        700\n      ]\n    ],\n    [\n      [\n        600,\n        700\n      ]\n    ],\n    [\n      [\n        600,\n        700\n      ]\n    ],\n    [\n      [\n        600,\n        700\n      ]\n    ],\n    [\n      [\n        600,\n        700\n      ]\n    ],\n    [\n      [\n        600,\n        700\n      ]\n    ],\n    [\n      [\n        600,\n        700\n      ]\n    ],\n    [\n      [\n        600,\n        700\n      ]\n    ],\n    [\n      [\n        600,\n        700\n      ]\n    ],\n    [\n      [\n        600,\n        700\n      ]\n    ],\n    [\n      [\n        600,\n        700\n      ]\n    ],\n    [\n      [\n        600,\n        700\n      ]\n    ],\n    [\n      [\n        600,\n        700\n      ]\n    ],\n    [\n      [\n        600,\n        700\n      ]\n    ],\n    [\n      [\n        600,\n        700\n      ]\n    ],\n    [\n      [\n        600,\n        700\n      ]\n    ],\n    [\n      [\n        600,\n        700\n      ]\n    ],\n    [\n      [\n        600,\n        700\n      ]\n    ],\n    [\n      [\n        600,\n        700\n      ]\n    ],\n    [\n      [\n        600,\n        700\n      ]\n    ],\n    [\n      [\n        600,\n        700\n      ]\n    ],\n    [\n      [\n        600,\n        700\n      ]\n    ],\n    [\n      [\n        600,\n        700\n      ]\n    ],\n    [\n      [\n        600,\n        700\n      ]\n    ],\n    [\n      [\n        600,\n        700\n      ]\n    ],\n    [\n      [\n        600,\n        700\n      ]\n    ],\n    [\n      [\n        600,\n        700\n      ]\n    ],\n    [\n      [\n        600,\n        700\n      ]\n    ],\n    [\n      [\n        600,\n        700\n      ]\n    ],\n    [\n      [\n        600,\n        700\n      ]\n    ],\n    [\n      [\n        600,\n        700\n      ]\n    ],\n    [\n      [\n        600,\n        700\n      ]\n    ],\n    [\n      [\n        600,\n        700\n      ]\n    ],\n    [\n      [\n        600,\n        700\n      ]\n    ],\n    [\n      [\n        600,\n        700\n      ]\n    ],\n    [\n      [\n        600,\n        700\n      ]\n    ],\n    [\n      [\n        600,\n        700\n      ]\n    ],\n    [\n      [\n        600,\n        700\n      ]\n    ],\n    [\n      [\n        600,\n        700\n      ]\n    ],\n    [\n      [\n        600,\n        700\n      ]\n    ],\n    [\n      [\n        600,\n        700\n      ]\n    ],\n    [\n      [\n        600,\n        700\n      ]\n    ],\n    [\n      [\n        600,\n        700\n      ]\n    ],\n    [\n      [\n        600,\n        700\n      ]\n    ],\n    [\n      [\n        600,\n        700\n      ]\n    ],\n    [\n      [\n        600,\n        700\n      ]\n    ],\n    [\n      [\n        600,\n        700\n      ]\n    ],\n    [\n      [\n        600,\n        700\n      ]\n    ],\n    [\n      [\n        600,\n        700\n      ]\n    ],\n    [\n      [\n        600,\n        700\n      ]\n    ],\n    [\n      [\n        600,\n        700\n      ]\n    ],\n    [\n      [\n        600,\n        700\n      ]\n    ],\n    [\n      [\n        600,\n        700\n      ]\n    ],\n    [\n      [\n        600,\n        700\n      ]\n    ],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [\n      [\n        300,\n        400\n      ]\n    ],\n    [\n      [\n        300,\n        400\n      ]\n    ],\n    [\n      [\n        300,\n        400\n      ]\n    ],\n    [\n      [\n        300,\n        400\n      ]\n    ],\n    [\n      [\n        300,\n        400\n      ]\n    ],\n    [\n      [\n        300,\n        400\n      ]\n    ],\n    [\n      [\n        300,\n        400\n      ]\n    ],\n    [\n      [\n        300,\n        400\n      ]\n    ],\n    [\n      [\n        300,\n        400\n      ]\n    ],\n    [\n      [\n        300,\n        400\n      ]\n    ],\n    [\n      [\n        300,\n        400\n      ]\n    ],\n    [\n      [\n        300,\n        400\n      ]\n    ],\n    [\n      [\n        300,\n        400\n      ]\n    ],\n    [\n      [\n        300,\n        400\n      ]\n    ],\n    [\n      [\n        300,\n        400\n      ]\n    ],\n    [\n      [\n        300,\n        400\n      ]\n    ],\n    [\n      [\n        300,\n        400\n      ]\n    ],\n    [\n      [\n        300,\n        400\n      ]\n    ],\n    [\n      [\n        300,\n        400\n      ]\n    ],\n    [\n      [\n        300,\n        400\n      ]\n    ],\n    [\n      [\n        300,\n        400\n      ]\n    ],\n    [\n      [\n        300,\n        400\n      ]\n    ],\n    [\n      [\n        300,\n        400\n      ]\n    ],\n    [\n      [\n        300,\n        400\n      ]\n    ],\n    [\n      [\n        300,\n        400\n      ]\n    ],\n    [\n      [\n        300,\n        400\n      ]\n    ],\n    [\n      [\n        300,\n        400\n      ]\n    ],\n    [\n      [\n        300,\n        400\n      ]\n    ],\n    [\n      [\n        300,\n        400\n      ]\n    ],\n    [\n      [\n        300,\n        400\n      ]\n    ],\n    [\n      [\n        300,\n        400\n      ]\n    ],\n    [\n      [\n        300,\n        400\n      ]\n    ],\n    [\n      [\n        300,\n        400\n      ]\n    ],\n    [\n      [\n        300,\n        400\n      ]\n    ],\n    [\n      [\n        300,\n        400\n      ]\n    ],\n    [\n      [\n        300,\n        400\n      ]\n    ],\n    [\n      [\n        300,\n        400\n      ]\n    ],\n    [\n      [\n        300,\n        400\n      ]\n    ],\n    [\n      [\n        300,\n        400\n      ]\n    ],\n    [\n      [\n        300,\n        400\n      ]\n    ],\n    [\n      [\n        300,\n        400\n      ]\n    ],\n    [\n      [\n        300,\n        400\n      ]\n    ],\n    [\n      [\n        300,\n        400\n      ]\n    ],\n    [\n      [\n        300,\n        400\n      ]\n    ],\n    [\n      [\n        300,\n        400\n      ]\n    ],\n    [\n      [\n        300,\n        400\n      ]\n    ],\n    [\n      [\n        300,\n        400\n      ]\n    ],\n    [\n      [\n        300,\n        400\n      ]\n    ],\n    [\n      [\n        300,\n        400\n      ]\n    ],\n    [\n      [\n        300,\n        400\n      ]\n    ],\n    [\n      [\n        300,\n        400\n      ]\n    ],\n    [\n      [\n        300,\n        400\n      ]\n    ],\n    [\n      [\n        300,\n        400\n      ]\n    ],\n    [\n      [\n        300,\n        400\n      ]\n    ],\n    [\n      [\n        300,\n        400\n      ]\n    ],\n    [\n      [\n        300,\n        400\n      ]\n    ],\n    [\n      [\n        300,\n        400\n      ]\n    ],\n    [\n      [\n        300,\n        400\n      ]\n    ],\n    [\n      [\n        300,\n        400\n      ]\n    ],\n    [\n      [\n        300,\n        400\n      ]\n    ],\n    [\n      [\n        300,\n        400\n      ]\n    ],\n    [\n      [\n        300,\n        400\n      ]\n    ],\n    [\n      [\n        300,\n        400\n      ]\n    ],\n    [\n      [\n        300,\n        400\n      ]\n    ],\n    [\n      [\n        300,\n        400\n      ]\n    ],\n    [\n      [\n        300,\n        400\n      ]\n    ],\n    [\n      [\n        300,\n        400\n      ]\n    ],\n    [\n      [\n        300,\n        400\n      ]\n    ],\n    [\n      [\n        300,\n        400\n      ]\n    ],\n    [\n      [\n        300,\n        400\n      ]\n    ],\n    [\n      [\n        300,\n        400\n      ]\n    ],\n    [\n      [\n        300,\n        400\n      ]\n    ],\n    [\n      [\n        300,\n        400\n      ]\n    ],\n    [\n      [\n        300,\n        400\n      ]\n    ],\n    [\n      [\n        300,\n        400\n      ]\n    ],\n    [\n      [\n        300,\n        400\n      ]\n    ],\n    [\n      [\n        300,\n        400\n      ]\n    ],\n    [\n      [\n        300,\n        400\n      ]\n    ],\n    [\n      [\n        300,\n        400\n      ]\n    ],\n    [\n      [\n        300,\n        400\n      ]\n    ],\n    [\n      [\n        300,\n        400\n      ]\n    ],\n    [\n      [\n        300,\n        400\n      ]\n    ],\n    [\n      [\n        300,\n        400\n      ]\n    ],\n    [\n      [\n        300,\n        400\n      ]\n    ],\n    [\n      [\n        300,\n        400\n      ]\n    ],\n    [\n      [\n        300,\n        400\n      ]\n    ],\n    [\n      [\n        300,\n        400\n      ]\n    ],\n    [\n      [\n        300,\n        400\n      ]\n    ],\n    [\n      [\n        300,\n        400\n      ]\n    ],\n    [\n      [\n        300,\n        400\n      ]\n    ],\n    [\n      [\n        300,\n        400\n      ]\n    ],\n    [\n      [\n        300,\n        400\n      ]\n    ],\n    [\n      [\n        300,\n        400\n      ]\n    ],\n    [\n      [\n        300,\n        400\n      ]\n    ],\n    [\n      [\n        300,\n        400\n      ]\n    ],\n    [\n      [\n        300,\n        400\n      ]\n    ],\n    [\n      [\n        300,\n        400\n      ]\n    ],\n    [\n      [\n        300,\n        400\n      ]\n    ],\n    [\n      [\n        300,\n        400\n      ]\n    ],\n    [\n      [\n        300,\n        400\n      ]\n    ],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [\n      [\n        0,\n        100\n      ]\n    ],\n    [\n      [\n        0,\n        100\n      ]\n    ],\n    [\n      [\n        0,\n        100\n      ]\n    ],\n    [\n      [\n        0,\n        100\n      ]\n    ],\n    [\n      [\n        0,\n        100\n      ]\n    ],\n    [\n      [\n        0,\n        100\n      ]\n    ],\n    [\n      [\n        0,\n        100\n      ]\n    ],\n    [\n      [\n        0,\n        100\n      ]\n    ],\n    [\n      [\n        0,\n        100\n      ]\n    ],\n    [\n      [\n        0,\n        100\n      ]\n    ],\n    [\n      [\n        0,\n        100\n      ]\n    ],\n    [\n      [\n        0,\n        100\n      ]\n    ],\n    [\n      [\n        0,\n        100\n      ]\n    ],\n    [\n      [\n        0,\n        100\n      ]\n    ],\n    [\n      [\n        0,\n        100\n      ]\n    ],\n    [\n      [\n        0,\n        100\n      ]\n    ],\n    [\n      [\n        0,\n        100\n      ]\n    ],\n    [\n      [\n        0,\n        100\n      ]\n    ],\n    [\n      [\n        0,\n        100\n      ]\n    ],\n    [\n      [\n        0,\n        100\n      ]\n    ],\n    [\n      [\n        0,\n        100\n      ]\n    ],\n    [\n      [\n        0,\n        100\n      ]\n    ],\n    [\n      [\n        0,\n        100\n      ]\n    ],\n    [\n      [\n        0,\n        100\n      ]\n    ],\n    [\n      [\n        0,\n        100\n      ]\n    ],\n    [\n      [\n        0,\n        100\n      ]\n    ],\n    [\n      [\n        0,\n        100\n      ]\n    ],\n    [\n      [\n        0,\n        100\n      ]\n    ],\n    [\n      [\n        0,\n        100\n      ]\n    ],\n    [\n      [\n        0,\n        100\n      ]\n    ],\n    [\n      [\n        0,\n        100\n      ]\n    ],\n    [\n      [\n        0,\n        100\n      ]\n    ],\n    [\n      [\n        0,\n        100\n      ]\n    ],\n    [\n      [\n        0,\n        100\n      ]\n    ],\n    [\n      [\n        0,\n        100\n      ]\n    ],\n    [\n      [\n        0,\n        100\n      ]\n    ],\n    [\n      [\n        0,\n        100\n      ]\n    ],\n    [\n      [\n        0,\n        100\n      ]\n    ],\n    [\n      [\n        0,\n        100\n      ]\n    ],\n    [\n      [\n        0,\n        100\n      ]\n    ],\n    [\n      [\n        0,\n        100\n      ]\n    ],\n    [\n      [\n        0,\n        100\n      ]\n    ],\n    [\n      [\n        0,\n        100\n      ]\n    ],\n    [\n      [\n        0,\n        100\n      ]\n    ],\n    [\n      [\n        0,\n        100\n      ]\n    ],\n    [\n      [\n        0,\n        100\n      ]\n    ],\n    [\n      [\n        0,\n        100\n      ]\n    ],\n    [\n      [\n        0,\n        100\n      ]\n    ],\n    [\n      [\n        0,\n        100\n      ]\n    ],\n    [\n      [\n        0,\n        100\n      ]\n    ],\n    [\n      [\n        0,\n        100\n      ]\n    ],\n    [\n      [\n        0,\n        100\n      ]\n    ],\n    [\n      [\n        0,\n        100\n      ]\n    ],\n    [\n      [\n        0,\n        100\n      ]\n    ],\n    [\n      [\n        0,\n        100\n      ]\n    ],\n    [\n      [\n        0,\n        100\n      ]\n    ],\n    [\n      [\n        0,\n        100\n      ]\n    ],\n    [\n      [\n        0,\n        100\n      ]\n    ],\n    [\n      [\n        0,\n        100\n      ]\n    ],\n    [\n      [\n        0,\n        100\n      ]\n    ],\n    [\n      [\n        0,\n        100\n      ]\n    ],\n    [\n      [\n        0,\n        100\n      ]\n    ],\n    [\n      [\n        0,\n        100\n      ]\n    ],\n    [\n      [\n        0,\n        100\n      ]\n    ],\n    [\n      [\n        0,\n        100\n      ]\n    ],\n    [\n      [\n        0,\n        100\n      ]\n    ],\n    [\n      [\n        0,\n        100\n      ]\n    ],\n    [\n      [\n        0,\n        100\n      ]\n    ],\n    [\n      [\n        0,\n        100\n      ]\n    ],\n    [\n      [\n        0,\n        100\n      ]\n    ],\n    [\n      [\n        0,\n        100\n      ]\n    ],\n    [\n      [\n        0,\n        100\n      ]\n    ],\n    [\n      [\n        0,\n        100\n      ]\n    ],\n    [\n      [\n        0,\n        100\n      ]\n    ],\n    [\n      [\n        0,\n        100\n      ]\n    ],\n    [\n      [\n        0,\n        100\n      ]\n    ],\n    [\n      [\n        0,\n        100\n      ]\n    ],\n    [\n      [\n        0,\n        100\n      ]\n    ],\n    [\n      [\n        0,\n        100\n      ]\n    ],\n    [\n      [\n        0,\n        100\n      ]\n    ],\n    [\n      [\n        0,\n        100\n      ]\n    ],\n    [\n      [\n        0,\n        100\n      ]\n    ],\n    [\n      [\n        0,\n        100\n      ]\n    ],\n    [\n      [\n        0,\n        100\n      ]\n    ],\n    [\n      [\n        0,\n        100\n      ]\n    ],\n    [\n      [\n        0,\n        100\n      ]\n    ],\n    [\n      [\n        0,\n        100\n      ]\n    ],\n    [\n      [\n        0,\n        100\n      ]\n    ],\n    [\n      [\n        0,\n        100\n      ]\n    ],\n    [\n      [\n        0,\n        100\n      ]\n    ],\n    [\n      [\n        0,\n        100\n      ]\n    ],\n    [\n      [\n        0,\n        100\n      ]\n    ],\n    [\n      [\n        0,\n        100\n      ]\n    ],\n    [\n      [\n        0,\n        100\n      ]\n    ],\n    [\n      [\n        0,\n        100\n      ]\n    ],\n    [\n      [\n        0,\n        100\n      ]\n    ],\n    [\n      [\n        0,\n        100\n      ]\n    ],\n    [\n      [\n        0,\n        100\n      ]\n    ],\n    [\n      [\n        0,\n        100\n      ]\n    ],\n    [\n      [\n        0,\n        100\n      ]\n    ]\n  ],\n  \"mm_per_px\": 0.1,\n  \"projection\": \"parallel\",\n  \"right\": [\n    1.0,\n    0.0,\n    0.0\n  ],\n  \"triangles\": 36,\n  \"up\": [\n    0.0,\n    1.0,\n    0.0\n  ],\n  \"width\": 700\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 18,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "occurrence.properties",
+          "params": {
+            "occurrence": 5
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 18,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    {\n      \"area_mm2\": 600.0,\n      \"bbox\": {\n        \"max\": [\n          65.0,\n          5.0,\n          5.0\n        ],\n        \"min\": [\n          55.0,\n          -5.0,\n          -5.0\n        ]\n      },\n      \"center_of_mass\": [\n        60.0,\n        6.075140390748857e-16,\n        0.0\n      ],\n      \"closed\": true,\n      \"component\": 1,\n      \"density_g_cm3\": 1.29,\n      \"inertia_g_mm2\": [\n        [\n          21.499999999999996,\n          0.0,\n          0.0\n        ],\n        [\n          0.0,\n          21.499999999999996,\n          0.0\n        ],\n        [\n          0.0,\n          0.0,\n          21.499999999999996\n        ]\n      ],\n      \"mass_g\": 1.29,\n      \"material\": \"Default\",\n      \"name\": \"Box\",\n      \"path\": [\n        5\n      ],\n      \"volume_mm3\": 1000.0\n    }\n  ],\n  \"body_count\": 1,\n  \"coordinate_frame\": \"world\",\n  \"descendants\": true,\n  \"name\": \"Cube:3\",\n  \"occurrence\": 5,\n  \"path\": [\n    5\n  ],\n  \"placement\": {\n    \"in_parent\": {\n      \"angle_deg\": 0.0,\n      \"axis\": [\n        0.0,\n        0.0,\n        1.0\n      ],\n      \"matrix\": [\n        [\n          1.0,\n          0.0,\n          0.0,\n          60.0\n        ],\n        [\n          0.0,\n          1.0,\n          0.0,\n          0.0\n        ],\n        [\n          0.0,\n          0.0,\n          1.0,\n          0.0\n        ]\n      ],\n      \"position\": [\n        60.0,\n        0.0,\n        0.0\n      ]\n    },\n    \"world\": {\n      \"angle_deg\": 0.0,\n      \"axis\": [\n        0.0,\n        0.0,\n        1.0\n      ],\n      \"matrix\": [\n        [\n          1.0,\n          0.0,\n          0.0,\n          60.0\n        ],\n        [\n          0.0,\n          1.0,\n          0.0,\n          0.0\n        ],\n        [\n          0.0,\n          0.0,\n          1.0,\n          0.0\n        ]\n      ],\n      \"position\": [\n        60.0,\n        0.0,\n        0.0\n      ]\n    }\n  },\n  \"placement_count\": 1,\n  \"total\": {\n    \"area_mm2\": 600.0,\n    \"bbox\": {\n      \"max\": [\n        65.0,\n        5.0,\n        5.0\n      ],\n      \"min\": [\n        55.0,\n        -5.0,\n        -5.0\n      ]\n    },\n    \"center_of_mass\": [\n      60.0,\n      6.075140390748857e-16,\n      0.0\n    ],\n    \"edges\": 12,\n    \"faces\": 6,\n    \"first_moment_g_mm\": [\n      77.4,\n      7.836931104066026e-16,\n      0.0\n    ],\n    \"inertia_g_mm2\": [\n      [\n        21.499999999999996,\n        0.0,\n        0.0\n      ],\n      [\n        0.0,\n        21.499999999999996,\n        0.0\n      ],\n      [\n        0.0,\n        0.0,\n        21.499999999999996\n      ]\n    ],\n    \"mass_g\": 1.29,\n    \"open_bodies_skipped\": 0,\n    \"principal_axes\": [\n      [\n        1.0,\n        0.0,\n        0.0\n      ],\n      [\n        0.0,\n        1.0,\n        0.0\n      ],\n      [\n        0.0,\n        0.0,\n        1.0\n      ]\n    ],\n    \"principal_moments_g_mm2\": [\n      21.499999999999996,\n      21.499999999999996,\n      21.499999999999996\n    ],\n    \"vertices\": 8,\n    \"volume_mm3\": 1000.0\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 19,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "assembly.bom",
+          "params": {}
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 19,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"component\": 0,\n  \"group_by\": [\n    \"part_number\"\n  ],\n  \"group_children\": false,\n  \"levels\": \"flat\",\n  \"mass\": false,\n  \"numbered\": false,\n  \"rows\": [\n    {\n      \"bom_type\": \"normal\",\n      \"components\": [\n        1\n      ],\n      \"count\": 3,\n      \"definition\": \"Cube\",\n      \"description\": \"\",\n      \"finish\": \"\",\n      \"item\": 1,\n      \"material\": \"Default\",\n      \"part_number\": \"\",\n      \"properties\": {},\n      \"revision\": \"\"\n    }\n  ],\n  \"show_purchased_contents\": false,\n  \"show_suppressed_parts\": false,\n  \"total_occurrences\": 3\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 20,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "file.export",
+          "params": {
+            "path": "/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0132/native-workers/worker-3/examples/exploded_views/assembled.step",
+            "format": "step"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 20,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bytes\": 10988,\n  \"format\": \"Step\",\n  \"path\": \"/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0132/native-workers/worker-3/examples/exploded_views/assembled.step\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 21,
+      "method": "tools/call",
+      "params": {
+        "name": "screenshot",
+        "arguments": {
+          "view": "iso",
+          "width": 800,
+          "height": 600,
+          "grid": false,
+          "axes": false
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 21,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "data": "iVBORw0KGgoAAAANSUhEUgAAAyAAAAJYCAYAAACadoJwAABa2klEQVR4Ae3AA6AkWZbG8f937o3IzKdyS2Oubdu2bdu2bdu2bWmMnpZKr54yMyLu+Xa3anqmhztr1a/u7i/NVVddddVVV1111VVXXXXVfz6Cq6666qqrrrrqqquuuuqq/xoEV1111VVXXXXVVVddddVV/zUIrrrqqquuuuqqq6666qqr/msQXHXVVVddddVVV1111VVX/dcguOqqq6666qqrrrrqqquu+q9BcNVVV1111VVXXXXVVVdd9V+D4Kqrrrrqqquuuuqqq6666r8G1Vx11VVXXXXVVVddddVVV/2XoGKuuuqqq6666qqrrrrqqqv+KxBcddVVV1111VVXXXXVVVf91yC46qqrrrrqqquuuuqqq676r0EFc9VVV1111VVXXXXVVVdd9V+A4Kqrrrrqqquuuuqqq6666r8GwVVXXXXVVVddddVVV1111X8Ngquuuuqqq6666qqrrrrqqv8aBFddddVVV1111VVXXXXVVf81CK666qqrrrrqqquuuuqqq/5rEFx11VVXXXXVVVddddVVV/3XILjqqquuuuqqq6666qqrrvqvQXDVVVddddVVV1111VVXXfVfg+Cqq6666qqrrrrqqquuuuq/BsFVV1111VVXXXXVVVddddV/DYKrrrrqqquuuuqqq6666qr/GlRz1VVXXXXVVVddddVVV131X4Lgqquuuuqqq6666qqrrrrqvwbBVVddddVVV1111VVXXXXVfw0q5qqrrrrqqquuuuqqq6666r8CwVVXXXXVVVddddVVV1111X8Ngquuuuqqq6666qqrrrrqqv8aBFddddVVV1111VVXXXXVVf81CK666qqrrrrqqquuuuqqq/5rEFx11VVXXXXVVVddddVVV/3XILjqqquuuuqqq6666qqrrvqvQXDVVVddddVVV1111VVXXfVfgwrmqquuuuqqq6666qqrrrrqvwDBVVddddVVV1111VVXXXXVfw2Cq6666qqrrrrqqquuuuqq/xoEV1111VVXXXXVVVddddVV/zUIrrrqqquuuuqqq6666qqr/msQXHXVVVddddVVV1111VVX/degmquuuuqqq6666qqrrrrqqv8SBFddddVVV1111VVXXXXVVf81CK666qqrrrrqqquuuuqqq/5rEFx11VVXXXXVVVddddVVV/3XoGKuuuqqq6666qqrrrrqqqv+KxBcddVVV1111VVXXXXVVVf91yC46qqrrrrqqquuuuqqq676r0Fw1VVXXXXVVVddddVVV131X4Pgqquuuuqqq6666qqrrrrqvwbBVVddddVVV1111VVXXXXVfw2Cq6666qqrrrrqqquuuuqq/xoEV1111VVXXXXVVVddddVV/zUIrrrqqquuuuqqq6666qqr/msQXHXVVVddddVVV1111VVX/dcguOqqq6666qqrrrrqqquu+q9BcNVVV1111VVXXXXVVVdd9V+Daq666qqrrrrqqquuuuqqq/5LUMFcddVVV1111VVXXXXVVVf9FyC46qqrrrrqqquuuuqqq676r0Fw1VVXXXXVVVddddVVV131X4Pgqquuuuqqq6666qqrrrrqvwbBVVddddVVV1111VVXXXXVfw2Cq6666qqrrrrqqquuuuqq/xpUzFVXXXXVVVddddVVV1111X8Fgquuuuqqq6666qqrrrrqqv8aBFddddVVV1111VVXXXXVVf81CK666qqrrrrqqquuuuqqq/5rEFx11VVXXXXVVVddddVVV/3XILjqqquuuuqqq6666qqrrvqvQXDVVVddddVVV1111VVXXfVfg+Cqq6666qqrrrrqqquuuuq/BsFVV1111VVXXXXVVVddddV/Daq56qqrrrrqqquuuuqqq676L0Fw1VVXXXXVVVddddVVV131X4Pgqquuuuqqq6666qqrrrrqvwbBVVddddVVV1111VVXXXXVfw2Cq6666qqrrrrqqquuuuqq/xoEV1111VVXXXXVVVddddVV/zUIrrrqqquuuuqqq6666qqr/msQXHXVVVddddVVV1111VVX/deggrnqqquuuuqqq6666qqrrvovQMVcddVVV1111VVXXXXVVVf9VyC46qqrrrrqqquuuuqqq676r0Fw1VVXXXXVVVddddVVV131X4Pgqquuuuqqq6666qqrrrrqvwbBVVddddVVV1111VVXXXXVfw2Cq6666qqrrrrqqquuuuqq/xoEV1111VVXXXXVVVddddVV/zWo5qqrrrrqqquuuuqqq6666r8EwVVXXXXVVVddddVVV1111X8Ngquuuuqqq6666qqrrrrqqv8aBFddddVVV1111VVXXXXVVf81CK666qqrrrrqqquuuuqqq/5rEFx11VVXXXXVVVddddVVV/3XILjqqquuuuqqq6666qqrrvqvQXDVVVddddVVV1111VVXXfVfg+Cqq6666qqrrrrqqquuuuq/BsFVV1111VVXXXXVVVddddV/DYKrrrrqqquuuuqqq6666qr/GlTMVVddddVVV1111VVXXXXVfwWCq6666qqrrrrqqquuuuqq/xoEV1111VVXXXXVVVddddVV/zUIrrrqqquuuuqqq6666qqr/mtQwVx11VVXXXXVVVddddVVV/0XoJqrrrrqqquuuuqqq6666qr/EgRXXXXVVVddddVVV1111VX/NQiuuuqqq6666qqrrrrqqqv+axBcddVVV1111VVXXXXVVVf91yC46qqrrrrqqquuuuqqq676r0Fw1VVXXXXVVVddddVVV131X4Pgqquuuuqqq6666qqrrrrqvwbBVVddddVVV1111VVXXXXVfw2Cq6666qqrrrrqqquuuuqq/xoEV1111VVXXXXVVVddddVV/zUIrrrqqquuuuqqq6666qqr/msQXHXVVVddddVVV1111VVX/dcguOqqq6666qqrrrrqqquu+q9BxVx11VVXXXXVVVddddVVV/1XILjqqquuuuqqq6666qqrrvqvQXDVVVddddVVV1111VVXXfVfg+Cqq6666qqrrrrqqquuuuq/BtVcddVVV1111VVXXXXVVVf9lyC46qqrrrrqqquuuuqqq676r0Fw1VVXXXXVVVddddVVV131X4Pgqquuuuqqq6666qqrrrrqvwbBVVddddVVV1111VVXXXXVfw0qmKuuuuqqq6666qqrrrrqqv8CBFddddVVV1111VVXXXXVVf81CK666qqrrrrqqquuuuqqq/5rEFx11VVXXXXVVVddddVVV/3XILjqqquuuuqqq6666qqrrvqvQXDVVVddddVVV1111VVXXfVfg+Cqq6666qqrrrrqqquuuuq/BsFVV1111VVXXXXVVVddddV/DYKrrrrqqquuuuqqq6666qr/GlTMVVddddVVV1111VVXXXXVfwWCq6666qqrrrrqqquuuuqq/xpUc9VVV1111VVXXXXVVVdd9V+C4Kqrrrrqqquuuuqqq6666r8GwVVXXXXVVVddddVVV1111X8Ngquuuuqqq6666qqrrrrqqv8aBFddddVVV1111VVXXXXVVf81CK666qqrrrrqqquuuuqqq/5rEFx11VVXXXXVVVddddVVV/3XILjqqquuuuqqq6666qqrrvqvQXDVVVddddVVV1111VVXXfVfg+Cqq6666qqrrrrqqquuuuq/BsFVV1111VVXXXXVVVddddV/DYKrrrrqqquuuuqqq6666qr/GlQwV1111VVXXXXVVVddddVV/wUIrrrqqquuuuqqq6666qqr/msQXHXVVVddddVVV1111VVX/dcguOqqq6666qqrrrrqqquu+q9BNVddddVVV1111VVXXXXVVf8lqJirrrrqqquuuuqqq6666qr/CgRXXXXVVVddddVVV1111VX/NQiuuuqqq6666qqrrrrqqqv+axBcddVVV1111VVXXXXVVVf91yC46qqrrrrqqquuuuqqq676r0Fw1VVXXXXVVVddddVVV131X4Pgqquuuuqqq6666qqrrrrqvwbBVVddddVVV1111VVXXXXVfw2Cq6666qqrrrrqqquuuuqq/xoEV1111VVXXXXVVVddddVV/zUIrrrqqquuuuqqq6666qqr/msQXHXVVVddddVVV1111VVX/dcguOqqq6666qqrrrrqqquu+q9BcNVVV1111VVXXXXVVVdd9V+D4Kqrrrrqqquuuuqqq6666r8G1Vx11VVXXXXVVVddddVVV/2XILjqqquuuuqqq6666qqrrvqvQXDVVVddddVVV1111VVXXfVfg4rNVVddddVVV1111VVXXXXVfwGCq6666qqrrrrqqquuuuqq/xoEV1111VVXXXXVVVddddVV/zUIrrrqqquuuuqqq6666qqr/msQXHXVVVddddVVV1111VVX/dcguOqqq6666qqrrrrqqquu+q9BcNVVV1111VVXXXXVVVdd9V+D4Kqrrrrqqquuuuqqq6666r8GwVVXXXXVVVddddVVV1111X8Ngquuuuqqq6666qqrrrrqqv8aBFddddVVV1111VVXXXXVVf81CK666qqrrrrqqquuuuqqq/5rEFx11VVXXXXVVVddddVVV/3XoJqrrrrqqquuuuqqq6666qr/EgRXXXXVVVddddVVV1111VX/NQiuuuqqq6666qqrrrrqqqv+axBcddVVV1111VVXXXXVVVf91yC46qqrrrrqqquuuuqqq676r0HFXHXVVVddddVVV1111VVX/VcguOqqq6666qqrrrrqqquu+q9BcNVVV1111VVXXXXVVVdd9V+D4Kqrrrrqqquuuuqqq6666r8GwVVXXXXVVVddddVVV1111X8NKpirrrrqqquuuuqqq6666qr/AgRXXXXVVVddddVVV1111VX/NQiuuuqqq6666qqrrrrqqqv+axBcddVVV1111VVXXXXVVVf91yC46qqrrrrqqquuuuqqq676r0Fw1VVXXXXVVVddddVVV131X4Pgqquuuuqqq6666qqrrrrqvwbVXHXVVVddddVVV1111VVX/ZcguOqqq6666qqrrrrqqquu+q9BcNVVV1111VVXXXXVVVdd9V+D4Kqrrrrqqquuuuqqq6666r8GwVVXXXXVVVddddVVV1111X8Ngquuuuqqq6666qqrrrrqqv8aVMxVV1111VVXXXXVVVddddV/BYKrrrrqqquuuuqqq6666qr/GgRXXXXVVVddddVVV1111VX/NQiuuuqqq6666qqrrrrqqqv+axBcddVVV1111VVXXXXVVVf91yC46qqrrrrqqquuuuqqq676r0Fw1VVXXXXVVVddddVVV131X4Pgqquuuuqqq6666qqrrrrqvwbBVVddddVVV1111VVXXXXVfw2Cq6666qqrrrrqqquuuuqq/xpUY6666qqrrrrqqquuuuqqq/4LEFx11VVXXXXVVVddddVVV/3XILjqqquuuuqqq6666qqrrvqvQXDVVVddddVVV1111VVXXfVfg+Cqq6666qqrrrrqqquuuuq/BsFVV1111VVXXXXVVVddddV/DYKrrrrqqquuuuqqq6666qr/GgRXXXXVVVddddVVV1111VX/NaiYq6666qqrrrrqqquuuuqq/woEV1111VVXXXXVVVddddVV/zUIrrrqqquuuuqqq6666qqr/msQXHXVVVddddVVV1111VVX/dcguOqqq6666qqrrrrqqquu+q9BcNVVV1111VVXXXXVVVdd9V+D4Kqrrrrqqquuuuqqq6666r8GwVVXXXXVVVddddVVV1111X8Nqrnqqquuuuqqq6666qqrrvovQXDVVVddddVVV1111VVXXfVfg+Cqq6666qqrrrrqqquuuuq/BsFVV1111VVXXXXVVVddddV/DYKrrrrqqquuuuqqq6666qr/GgRXXXXVVVddddVVV1111VX/NQiuuuqqq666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mMc+ltue8Qye+pSncM011/B+H/ABvMIrvAJXXXXVVVdd9QKgJz79bnPVVVddddVVL4Rtfuanf5of+qEfIiKY9T1pMw4Dtnnnd3kX3uqt3xpJXHXVVVddddULgZ749LvNVVddddVVV70Idi9e5Ad+4Af4tV/9VQDe4A3fkHd7t3fj+IkTXHXVVVddddWLAD3x6Xebq6666qqrrvpX+Ie//3sAXuzFX5yrrrrqqquu+ldAT3z63eaqq6666qqrrrrqqquuuuo/H8FVV1111VVXXXXVVVddddV/DYKrrrrqqquuuuqqq6666qr/GgRXXXXVVVddddVVV1111VX/NaiYq6666qqrrrrqqquuuuqq/woEV1111VVXXXXVVVddddVV/zUIrrrqqquuuuqqq6666qqr/msQXHXVVVddddVVV1111VVX/dcguOqqq6666qqrrrrqqquu+q9BcNVVV1111VVXXXXVVVdd9V+D4Kqrrrrqqquuuuqqq6666r8GwVVXXXXVVVddddVVV1111X8NqjFXXXXVVVddddVVV1111VX/BQiuuuqqq6666qqrrrrqqqv+axBcddVVV1111VVXXXXVVVf91yC46qqrrrrqqquuuuqqq676r0Fw1VVXXXXVVVddddVVV131X4Pgqquuuuqqq6666qqrrrrqvwbBVVddddVVV1111VVXXXXVfw2Cq6666qqrrrrqqquuuuqq/xoEV1111VVXXXXVVVddddVV/zUIrrrqqquuuuqqq6666qqr/mtQMVddddVVV1111VVXXXXVVf8VCK666qqrrrrqqquuuuqqq/5rEFx11VVXXXXVVVddddVVV/3XILjqqquuuuqqq6666qqrrvqvQXDVVVddddVVV1111VVXXfVfg+Cqq6666qqrrrrqqquuuuq/BtVcddVVV1111VVXXXXVVVf9lyC46qqrrrrqqquuuuqqq676r0Fw1VVXXXXVVVddddVVV131X4Pgqquuuuqqq6666qqrrrrqvwbBVVddddVVV1111VVXXXXVfw2Cq6666qqrrrrqqquuuuqq/xoEV1111VVXXXXVVVddddVV/zWoYK666qqrrrrqqquuuuqqq/4LEFx11VVXXXXVVVddddVVV/3XILjqqquuuuqqq6666qqrrvqvQXDVVVddddVVV1111VVXXfVfg+Cqq6666qqrrrrqqquuuuq/BhVz1VVXXXXVVVddddVVV131X4Hgqquuuuqqq6666qqrrrrqvwbBVVddddVVV1111VVXXXXVfw2Cq6666qqrrrrqqquuuuqq/xoEV1111VVXXXXVVVddddVV/zWo5qqrrrrqqquuuuqqq6666r8EwVVXXXXVVVddddVVV1111X8Ngquuuuqqq6666qqrrrrqqv8aBFddddVVV1111VVXXXXVVf81CK666qqrrrrqqquuuuqqq/5rEFx11VVXXXXVVVddddVVV/3XILjqqquuuuqqq6666qqrrvqvQXDVVVddddVVV1111VVXXfVfg+Cqq6666qqrrrrqqquuuuq/BsFVV1111VVXXXXVVVddddV/DYKrrrrqqquuuuqqq6666qr/GgRXXXXVVVddddVVV1111VX/NQiuuuqqq6666qqrrrrqqqv+a1Cxueqqq6666qqrrrrqqquu+i9AcNVVV1111VVXXXXVVVdd9V+D4Kqrrrrqqquuuuqqq6666r8G1Vx11VVXXXXVVVddddVVV/2XILjqqquuuuqqq6666qqrrvqvQXDVVVddddVVV1111VVXXfVfg+Cqq6666qqrrrrqqquuuuq/BsFVV1111VVXXXXVVVddddV/DYKrrrrqqquuuuqqq6666qr/GgRXXXXVVVddddVVV1111VX/NQiuuuqqq6666qqrrrrqqqv+axBcddVVV1111VVXXXXVVVf91yC46qqrrrrqqquuuuqqq676r0Fw1VVXXXXVVVddddVVV131X4Pgqquuuuqqq6666qqrrrrqvwbBVVddddVVV1111VVXXXXVfw2Cq6666qqrrrrqqquuuuqq/xoEV1111VVXXXXVVVddddVV/zWomKuuuuqqq6666qqrrrrqqv8KVHPVVVddddVVV1111VVXXfVfguCqq6666qqrrrrqqquuuuq/BsFVV1111VVXXXXVVVddddV/DYKrrrrqqquuuuqqq6666qr/GlQwV1111VVXXXXVVVddddVV/wUIrrrqqquuuuqqq6666qqr/msQXHXVVVddddVVV1111VVX/dcguOqqq6666qqrrrrqqquu+q9BcNVVV1111VVXXXXVVVdd9V+D4Kqrrrrqqquuuuqqq6666r8GwVVXXXXVVVddddVVV1111X8Ngquuuuqqq6666qqrrrrqqv8aBFddddVVV1111VVXXXXVVf81CK666qqrrrrqqquuuuqqq/5rEFx11VVXXXXVVVddddVVV/3XILjqqquuuuqqq6666qqrrvqvQTVXXXXVVVddddVVV1111VX/JQiuuuqqq6666qqrrrrqqqv+a1AxV1111VVXXXXVVVddddVV/xUIrrrqqquuuuqqq6666qqr/msQXHXVVVddddVVV1111VVX/dcguOqqq6666qqrrrrqqquu+q9BcNVVV1111VVXXXXVVVdd9V+D4Kqrrrrqqquuuuqqq6666r8GwVVXXXXVVVddddVVV1111X8Ngquuuuqqq6666qqrrrrqqv8aBFddddVVV1111VVXXXXVVf81qGCuuuqqq6666qqrrrrqqqv+CxBcddVVV1111VVXXXXVVVf91yC46qqrrrrqqquuuuqqq676r0Fw1VVXXXXVVVddddVVV131X4Pgqquuuuqqq6666qqrrrrqvwbVXHXVVVddddVVV1111VVX/ZcguOqqq6666qqrrrrqqquu+q9BcNVVV1111VVXXXXVVVdd9V+D4Kqrrrrqqquuuuqqq6666r8GFXPVVVddddVVV1111VVXXfVfgeCqq6666qqrrrrqqquuuuq/BsFVV1111VVXXXXVVVddddV/DYKrrrrqqquuuuqqq6666qr/GgRXXXXVVVddddVVV1111VX/NQiuuuqqq6666qqrrrrqqqv+axBcddVVV1111VVXXXXVVVf91yC46qqrrrrqqquuuuqqq676r0Fw1VVXXXXVVVddddVVV131X4Pgqquuuuqqq6666qqrrrrqvwbBVVddddVVV1111VVXXXXVfw2Cq6666qqrrrrqqquuuuqq/xoEV1111VVXXXXVVVddddVV/zWo5qqrrrrqqquuuuqqq6666r8EFcxVV1111VVXXXXVVVddddV/AYKrrrrqqquuuuqqq6666qr/GgRXXXXVVVddddVVV1111VX/NQiuuuqqq6666qqrrrrqqqv+a1AxV1111VVXXXXVVVddddVV/xUIrrrqqquuuuqqq6666qqr/msQXHXVVVddddVVV1111VVX/dcguOqqq6666qqrrrrqqquu+q9BcNVVV1111VVXXXXVVVdd9V+D4Kqrrrrqqquuuuqqq6666r8GwVVXXXXVVVddddVVV1111X8Ngquuuuqqq6666qqrrrrqqv8aBFddddVVV1111VVXXXXVVf81CK666qqrrrrqqquuuuqqq/5rEFx11VVXXXXVVVddddVVV/3XoJqrrrrqqquuuuqqq6666qr/EgRXXXXVVVddddVVV1111VX/NQiuuuqqq6666qqrrrrqqqv+axBcddVVV1111VVXXXXVVVf91yC46qqrrrrqqquuuuqqq676r0Fw1VVXXXXVVVddddVVV131X4Pgqquuuuqqq6666qqrrrrqvwYVc9VVV1111VVXXXXVVVdd9V+BCuaqq6666qqrrrrqqquuuuq/AMFVV1111VVXXXXVVVddddV/DYKrrrrqqquuuuqqq6666qr/GgRXXXXVVVddddVVV1111VX/NQiuuuqqq6666qqrrrrqqqv+axBcddVVV1111VVXXXXVVVf91yC46qqrrrrqqquuuuqqq676r0Fw1VVXXXXVVVddddVVV131X4Nqrrrqqquuuuqqq6666qqr/ksQXHXVVVddddVVV1111VVX/dcguOqqq6666qqrrrrqqquu+q9BcNVVV1111VVXXXXVVVdd9V+D4Kqrrrrqqquuuuqqq6666r8GwVVXXXXVVVddddVVV1111X8Ngquuuuqqq6666qqrrrrqqv8aBFddddVVV1111VVXXXXVVf81CK666qqrrrrqqquuuuqqq/5rUDFXXXXVVVddddVVV1111VX/FQiuuuqqq6666qqrrrrqqqv+axBcddVVV1111VVXXXXVVVf91yC46qqrrrrqqquuuuqqq676r0Fw1VVXXXXVVVddddVVV131X4Pgqquuuuqqq6666qqrrrrqvwYVzFVXXXXVVVddddVVV1111X8Bqrnqqquuuuqqq6666qqrrvovQXDVVVddddVVV1111VVXXfVfg+Cqq6666qqrrrrqqquuuuq/BsFVV1111VVXXXXVVVddddV/DYKrrrrqqquuuuqqq6666qr/GgRXXXXVVVddddVVV1111VX/NQiuuuqqq6666qqrrrrqqqv+axBcddVVV1111VVXXXXVVVf91yC46qqrrrrqqquuuuqqq676r0Fw1VVXXXXVVVddddVVV131X4Pgqquuuuqqq6666qqrrrrqvwbBVVddddVVV1111VVXXXXVfw0q5qqrrrrqqquuuuqqq6666r8CwVVXXXXVVVddddVVV1111X8Ngquuuuqqq6666qqrrrrqqv8aBFddddVVV1111VVXXXXVVf81qOaqq6666qqrrrrqqquuuuq/BMFVV1111VVXXXXVVVddddV/DYKrrrrqqquuuuqqq6666qr/GgRXXXXVVVddddVVV1111VX/NQiuuuqqq6666qqrrrrqqqv+axBcddVVV1111VVXXXXVVVf916CCueqqq6666qqrrrrqqquu+i9AcNVVV1111VVXXXXVVVdd9V+D4Kqrrrrqqquuuuqqq6666r8GwVVXXXXVVVddddVVV1111X8Ngquuuuqqq6666qqrrrrqqv8aBFddddVVV1111VVXXXXVVf81CK666qqrrrrqqquuuuqqq/5rEFx11VVXXXXVVVddddVVV/3XoGKuuuqqq6666qqrrrrqqqv+KxBcddVVV1111VVXXXXVVVf91yC46qqrrrrqqquuuuqqq676r0E1V1111VVXXXXVVVddddVV/yUIrrrqqquuuuqqq6666qqr/msQXHXVVVddddVVV1111VVX/dcguOqqq6666qqrrrrqqquu+q9BcNVVV1111VVXXXXVVVdd9V+D4Kqrrrrqqquuuuqqq6666r8GwVVXXXXVVVddddVVV1111X8Ngquuuuqqq6666qqrrrrqqv8aBFddddVVV1111VVXXXXVVf81CK666qqrrrrqqquuuuqqq/5rEFx11VVXXXXVVVddddVVV/3XILjqqquuuuqqq6666qqrrvqvQQVz1VVXXXXVVVddddVVV131X4Dgqquuuuqqq6666qqrrrrqvwbBVVddddVVV1111VVXXXXVfw0q5qqrrrrqqquuuuqqq6666r8C1Vx11VVXXXXVVVddddVVV/2XILjqqquuuuqqq6666qqrrvqvQXDVVVddddVVV1111VVXXfVfg+Cqq6666qqrrrrqqquuuuq/BsFVV1111VVXXXXVVVddddV/DYKrrrrqqquuuuqqq6666qr/GgRXXXXVVVddddVVV1111VX/NQiuuuqqq6666qqrrrrqqqv+a/CPb5liDyEa498AAAAASUVORK5CYII=",
+            "mimeType": "image/png",
+            "type": "image"
+          },
+          {
+            "text": "{\"bytes\":23315,\"height\":600,\"path\":null,\"renderer\":\"cpu\",\"source\":\"model\",\"warning\":\"drawn by the CPU rasterizer (no GPU adapter qualified, or SOLIDCRAFT_GPU=cpu): surface analysis colours, highlights and legends are not drawn; `solidcraft-cli gpu` lists the adapters\",\"width\":800}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 22,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "component.list",
+          "params": {}
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 22,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"active\": 0,\n  \"active_path\": [],\n  \"components\": [\n    {\n      \"bodies\": [],\n      \"children\": [\n        {\n          \"component\": 1,\n          \"grounded\": true,\n          \"id\": 2,\n          \"name\": \"Cube:1\",\n          \"parent\": 0,\n          \"transform\": [\n            [\n              1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              1.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              0.0,\n              1.0\n            ]\n          ]\n        },\n        {\n          \"component\": 1,\n          \"grounded\": false,\n          \"id\": 4,\n          \"name\": \"Cube:2\",\n          \"parent\": 0,\n          \"transform\": [\n            [\n              1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              1.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              30.0,\n              0.0,\n              0.0,\n              1.0\n            ]\n          ]\n        },\n        {\n          \"component\": 1,\n          \"grounded\": false,\n          \"id\": 5,\n          \"name\": \"Cube:3\",\n          \"parent\": 0,\n          \"transform\": [\n            [\n              1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              1.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              60.0,\n              0.0,\n              0.0,\n              1.0\n            ]\n          ]\n        }\n      ],\n      \"construction\": [],\n      \"features\": [],\n      \"id\": 0,\n      \"name\": \"Untitled\",\n      \"occurrences\": [],\n      \"parent\": null,\n      \"sketches\": []\n    },\n    {\n      \"bodies\": [\n        \"Box\"\n      ],\n      \"children\": [],\n      \"construction\": [],\n      \"features\": [\n        \"Box1\"\n      ],\n      \"id\": 1,\n      \"name\": \"Cube\",\n      \"occurrences\": [\n        {\n          \"component\": 1,\n          \"grounded\": true,\n          \"id\": 2,\n          \"name\": \"Cube:1\",\n          \"parent\": 0,\n          \"transform\": [\n            [\n              1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              1.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              0.0,\n              1.0\n            ]\n          ]\n        },\n        {\n          \"component\": 1,\n          \"grounded\": false,\n          \"id\": 4,\n          \"name\": \"Cube:2\",\n          \"parent\": 0,\n          \"transform\": [\n            [\n              1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              1.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              30.0,\n              0.0,\n              0.0,\n              1.0\n            ]\n          ]\n        },\n        {\n          \"component\": 1,\n          \"grounded\": false,\n          \"id\": 5,\n          \"name\": \"Cube:3\",\n          \"parent\": 0,\n          \"transform\": [\n            [\n              1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              1.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              60.0,\n              0.0,\n              0.0,\n              1.0\n            ]\n          ]\n        }\n      ],\n      \"parent\": 0,\n      \"sketches\": []\n    }\n  ],\n  \"pending_moves\": [\n    4,\n    5\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 23,
+      "method": "tools/call",
+      "params": {
+        "name": "measure",
+        "arguments": {
+          "summary": true
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 23,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    {\n      \"bbox\": {\n        \"max\": [\n          5.0,\n          5.0,\n          5.0\n        ],\n        \"min\": [\n          -5.0,\n          -5.0,\n          -5.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Box\",\n      \"volume_mm3\": 1000.0\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          35.0,\n          30.0,\n          5.0\n        ],\n        \"min\": [\n          25.0,\n          20.0,\n          -5.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Box (Cube:2)\",\n      \"volume_mm3\": 1000.0\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          65.0,\n          55.0,\n          15.0\n        ],\n        \"min\": [\n          55.0,\n          45.0,\n          5.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Box (Cube:3)\",\n      \"volume_mm3\": 1000.0\n    }\n  ],\n  \"body_count\": 3,\n  \"total\": {\n    \"volume_mm3\": 3000.0\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 24,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "explode.show",
+          "params": {
+            "view": 6
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 24,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"name\": \"Automatic\",\n  \"view\": 6\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 25,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "component.list",
+          "params": {}
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 25,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"active\": 0,\n  \"active_path\": [],\n  \"components\": [\n    {\n      \"bodies\": [],\n      \"children\": [\n        {\n          \"component\": 1,\n          \"grounded\": true,\n          \"id\": 2,\n          \"name\": \"Cube:1\",\n          \"parent\": 0,\n          \"transform\": [\n            [\n              1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              1.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              0.0,\n              1.0\n            ]\n          ]\n        },\n        {\n          \"component\": 1,\n          \"grounded\": false,\n          \"id\": 4,\n          \"name\": \"Cube:2\",\n          \"parent\": 0,\n          \"transform\": [\n            [\n              1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              1.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              30.0,\n              0.0,\n              0.0,\n              1.0\n            ]\n          ]\n        },\n        {\n          \"component\": 1,\n          \"grounded\": false,\n          \"id\": 5,\n          \"name\": \"Cube:3\",\n          \"parent\": 0,\n          \"transform\": [\n            [\n              1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              1.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              60.0,\n              0.0,\n              0.0,\n              1.0\n            ]\n          ]\n        }\n      ],\n      \"construction\": [],\n      \"features\": [],\n      \"id\": 0,\n      \"name\": \"Untitled\",\n      \"occurrences\": [],\n      \"parent\": null,\n      \"sketches\": []\n    },\n    {\n      \"bodies\": [\n        \"Box\"\n      ],\n      \"children\": [],\n      \"construction\": [],\n      \"features\": [\n        \"Box1\"\n      ],\n      \"id\": 1,\n      \"name\": \"Cube\",\n      \"occurrences\": [\n        {\n          \"component\": 1,\n          \"grounded\": true,\n          \"id\": 2,\n          \"name\": \"Cube:1\",\n          \"parent\": 0,\n          \"transform\": [\n            [\n              1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              1.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              0.0,\n              1.0\n            ]\n          ]\n        },\n        {\n          \"component\": 1,\n          \"grounded\": false,\n          \"id\": 4,\n          \"name\": \"Cube:2\",\n          \"parent\": 0,\n          \"transform\": [\n            [\n              1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              1.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              30.0,\n              0.0,\n              0.0,\n              1.0\n            ]\n          ]\n        },\n        {\n          \"component\": 1,\n          \"grounded\": false,\n          \"id\": 5,\n          \"name\": \"Cube:3\",\n          \"parent\": 0,\n          \"transform\": [\n            [\n              1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              1.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              60.0,\n              0.0,\n              0.0,\n              1.0\n            ]\n          ]\n        }\n      ],\n      \"parent\": 0,\n      \"sketches\": []\n    }\n  ],\n  \"pending_moves\": [\n    2,\n    4,\n    5\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 26,
+      "method": "tools/call",
+      "params": {
+        "name": "measure",
+        "arguments": {
+          "summary": true
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 26,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    {\n      \"bbox\": {\n        \"max\": [\n          -40.0,\n          5.0,\n          5.0\n        ],\n        \"min\": [\n          -50.0,\n          -5.0,\n          -5.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Box\",\n      \"volume_mm3\": 1000.0\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          35.0,\n          5.0,\n          5.0\n        ],\n        \"min\": [\n          25.0,\n          -5.0,\n          -5.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Box (Cube:2)\",\n      \"volume_mm3\": 1000.0\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          110.0,\n          5.0,\n          5.0\n        ],\n        \"min\": [\n          100.0,\n          -5.0,\n          -5.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Box (Cube:3)\",\n      \"volume_mm3\": 1000.0\n    }\n  ],\n  \"body_count\": 3,\n  \"total\": {\n    \"volume_mm3\": 3000.0\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 27,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "explode.show",
+          "params": {
+            "view": null
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 27,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"view\": null\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 28,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "component.list",
+          "params": {}
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 28,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"active\": 0,\n  \"active_path\": [],\n  \"components\": [\n    {\n      \"bodies\": [],\n      \"children\": [\n        {\n          \"component\": 1,\n          \"grounded\": true,\n          \"id\": 2,\n          \"name\": \"Cube:1\",\n          \"parent\": 0,\n          \"transform\": [\n            [\n              1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              1.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              0.0,\n              1.0\n            ]\n          ]\n        },\n        {\n          \"component\": 1,\n          \"grounded\": false,\n          \"id\": 4,\n          \"name\": \"Cube:2\",\n          \"parent\": 0,\n          \"transform\": [\n            [\n              1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              1.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              30.0,\n              0.0,\n              0.0,\n              1.0\n            ]\n          ]\n        },\n        {\n          \"component\": 1,\n          \"grounded\": false,\n          \"id\": 5,\n          \"name\": \"Cube:3\",\n          \"parent\": 0,\n          \"transform\": [\n            [\n              1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              1.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              60.0,\n              0.0,\n              0.0,\n              1.0\n            ]\n          ]\n        }\n      ],\n      \"construction\": [],\n      \"features\": [],\n      \"id\": 0,\n      \"name\": \"Untitled\",\n      \"occurrences\": [],\n      \"parent\": null,\n      \"sketches\": []\n    },\n    {\n      \"bodies\": [\n        \"Box\"\n      ],\n      \"children\": [],\n      \"construction\": [],\n      \"features\": [\n        \"Box1\"\n      ],\n      \"id\": 1,\n      \"name\": \"Cube\",\n      \"occurrences\": [\n        {\n          \"component\": 1,\n          \"grounded\": true,\n          \"id\": 2,\n          \"name\": \"Cube:1\",\n          \"parent\": 0,\n          \"transform\": [\n            [\n              1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              1.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              0.0,\n              1.0\n            ]\n          ]\n        },\n        {\n          \"component\": 1,\n          \"grounded\": false,\n          \"id\": 4,\n          \"name\": \"Cube:2\",\n          \"parent\": 0,\n          \"transform\": [\n            [\n              1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              1.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              30.0,\n              0.0,\n              0.0,\n              1.0\n            ]\n          ]\n        },\n        {\n          \"component\": 1,\n          \"grounded\": false,\n          \"id\": 5,\n          \"name\": \"Cube:3\",\n          \"parent\": 0,\n          \"transform\": [\n            [\n              1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              1.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              60.0,\n              0.0,\n              0.0,\n              1.0\n            ]\n          ]\n        }\n      ],\n      \"parent\": 0,\n      \"sketches\": []\n    }\n  ],\n  \"pending_moves\": []\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 29,
+      "method": "tools/call",
+      "params": {
+        "name": "measure",
+        "arguments": {
+          "summary": true
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 29,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    {\n      \"bbox\": {\n        \"max\": [\n          5.0,\n          5.0,\n          5.0\n        ],\n        \"min\": [\n          -5.0,\n          -5.0,\n          -5.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Box\",\n      \"volume_mm3\": 1000.0\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          35.0,\n          5.0,\n          5.0\n        ],\n        \"min\": [\n          25.0,\n          -5.0,\n          -5.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Box (Cube:2)\",\n      \"volume_mm3\": 1000.0\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          65.0,\n          5.0,\n          5.0\n        ],\n        \"min\": [\n          55.0,\n          -5.0,\n          -5.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Box (Cube:3)\",\n      \"volume_mm3\": 1000.0\n    }\n  ],\n  \"body_count\": 3,\n  \"total\": {\n    \"volume_mm3\": 3000.0\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 30,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "assembly.bom",
+          "params": {}
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 30,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"component\": 0,\n  \"group_by\": [\n    \"part_number\"\n  ],\n  \"group_children\": false,\n  \"levels\": \"flat\",\n  \"mass\": false,\n  \"numbered\": false,\n  \"rows\": [\n    {\n      \"bom_type\": \"normal\",\n      \"components\": [\n        1\n      ],\n      \"count\": 3,\n      \"definition\": \"Cube\",\n      \"description\": \"\",\n      \"finish\": \"\",\n      \"item\": 1,\n      \"material\": \"Default\",\n      \"part_number\": \"\",\n      \"properties\": {},\n      \"revision\": \"\"\n    }\n  ],\n  \"show_purchased_contents\": false,\n  \"show_suppressed_parts\": false,\n  \"total_occurrences\": 3\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 31,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "occurrence.properties",
+          "params": {
+            "occurrence": 5
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 31,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    {\n      \"area_mm2\": 600.0,\n      \"bbox\": {\n        \"max\": [\n          65.0,\n          5.0,\n          5.0\n        ],\n        \"min\": [\n          55.0,\n          -5.0,\n          -5.0\n        ]\n      },\n      \"center_of_mass\": [\n        60.0,\n        6.075140390748857e-16,\n        0.0\n      ],\n      \"closed\": true,\n      \"component\": 1,\n      \"density_g_cm3\": 1.29,\n      \"inertia_g_mm2\": [\n        [\n          21.499999999999996,\n          0.0,\n          0.0\n        ],\n        [\n          0.0,\n          21.499999999999996,\n          0.0\n        ],\n        [\n          0.0,\n          0.0,\n          21.499999999999996\n        ]\n      ],\n      \"mass_g\": 1.29,\n      \"material\": \"Default\",\n      \"name\": \"Box\",\n      \"path\": [\n        5\n      ],\n      \"volume_mm3\": 1000.0\n    }\n  ],\n  \"body_count\": 1,\n  \"coordinate_frame\": \"world\",\n  \"descendants\": true,\n  \"name\": \"Cube:3\",\n  \"occurrence\": 5,\n  \"path\": [\n    5\n  ],\n  \"placement\": {\n    \"in_parent\": {\n      \"angle_deg\": 0.0,\n      \"axis\": [\n        0.0,\n        0.0,\n        1.0\n      ],\n      \"matrix\": [\n        [\n          1.0,\n          0.0,\n          0.0,\n          60.0\n        ],\n        [\n          0.0,\n          1.0,\n          0.0,\n          0.0\n        ],\n        [\n          0.0,\n          0.0,\n          1.0,\n          0.0\n        ]\n      ],\n      \"position\": [\n        60.0,\n        0.0,\n        0.0\n      ]\n    },\n    \"world\": {\n      \"angle_deg\": 0.0,\n      \"axis\": [\n        0.0,\n        0.0,\n        1.0\n      ],\n      \"matrix\": [\n        [\n          1.0,\n          0.0,\n          0.0,\n          60.0\n        ],\n        [\n          0.0,\n          1.0,\n          0.0,\n          0.0\n        ],\n        [\n          0.0,\n          0.0,\n          1.0,\n          0.0\n        ]\n      ],\n      \"position\": [\n        60.0,\n        0.0,\n        0.0\n      ]\n    }\n  },\n  \"placement_count\": 1,\n  \"total\": {\n    \"area_mm2\": 600.0,\n    \"bbox\": {\n      \"max\": [\n        65.0,\n        5.0,\n        5.0\n      ],\n      \"min\": [\n        55.0,\n        -5.0,\n        -5.0\n      ]\n    },\n    \"center_of_mass\": [\n      60.0,\n      6.075140390748857e-16,\n      0.0\n    ],\n    \"edges\": 12,\n    \"faces\": 6,\n    \"first_moment_g_mm\": [\n      77.4,\n      7.836931104066026e-16,\n      0.0\n    ],\n    \"inertia_g_mm2\": [\n      [\n        21.499999999999996,\n        0.0,\n        0.0\n      ],\n      [\n        0.0,\n        21.499999999999996,\n        0.0\n      ],\n      [\n        0.0,\n        0.0,\n        21.499999999999996\n      ]\n    ],\n    \"mass_g\": 1.29,\n    \"open_bodies_skipped\": 0,\n    \"principal_axes\": [\n      [\n        1.0,\n        0.0,\n        0.0\n      ],\n      [\n        0.0,\n        1.0,\n        0.0\n      ],\n      [\n        0.0,\n        0.0,\n        1.0\n      ]\n    ],\n    \"principal_moments_g_mm2\": [\n      21.499999999999996,\n      21.499999999999996,\n      21.499999999999996\n    ],\n    \"vertices\": 8,\n    \"volume_mm3\": 1000.0\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 32,
+      "method": "tools/call",
+      "params": {
+        "name": "screenshot",
+        "arguments": {
+          "view": "iso",
+          "width": 800,
+          "height": 600,
+          "grid": false,
+          "axes": false
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 32,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "data": "iVBORw0KGgoAAAANSUhEUgAAAyAAAAJYCAYAAACadoJwAABpG0lEQVR4Ae3AA6AkWZbG8f937o3IzKdyS2Oubdu2bdu2bdu2bWmMnpZKr54yMyLu+Xa3anqmhztr1a/u7i/NVVddddVVV1111VVXXXXVfz6Cq6666qqrrrrqqquuuuqq/xoEV1111VVXXXXVVVddddVV/zUIrrrqqquuuuqqq6666qqr/msQXHXVVVddddVVV1111VVX/dcguOqqq6666qqrrrrqqquu+q9BcNVVV1111VVXXXXVVVdd9V+D4Kqrrrrqqquuuuqqq6666r8G1Vx11VVXXXXVVVddddVVV/2XoGKuuuqqq6666qqrrrrqqqv+KxBcddVVV1111VVXXXXVVVf91yC46qqrrrrqqquuuuqqq676r0EFc9VVV1111VVXXXXVVVdd9V+A4Kqrrrrqqquuuuqqq6666r8GwVVXXXXVVVddddVVV1111X8Ngquuuuqqq6666qqrrrrqqv8aBFddddVVV1111VVXXXXVVf81CK666qqrrrrqqquuuuqqq/5rEFx11VVXXXXVVVddddVVV/3XILjqqquuuuqqq6666qqrrvqvQXDVVVddddVVV1111VVXXfVfg+Cqq6666qqrrrrqqquuuuq/BsFVV1111VVXXXXVVVddddV/DYKrrrrqqquuuuqqq6666qr/GlRz1VVXXXXVVVddddVVV131X4Lgqquuuuqqq6666qqrrrrqvwbBVVddddVVV1111VVXXXXVfw0q5qqrrrrqqquuuuqqq6666r8CwVVXXXXVVVddddVVV1111X8Ngquuuuqqq6666qqrrrrqqv8aBFddddVVV1111VVXXXXVVf81CK666qqrrrrqqquuuuqqq/5rEFx11VVXXXXVVVddddVVV/3XILjqqquuuuqqq6666qqrrvqvQXDVVVddddVVV1111VVXXfVfgwrmqquuuuqqq6666qqrrrrqvwDBVVddddVVV1111VVXXXXVfw2Cq6666qqrrrrqqquuuuqq/xoEV1111VVXXXXVVVddddVV/zUIrrrqqquuuuqqq6666qqr/msQXHXVVVddddVVV1111VVX/degmquuuuqqq6666qqrrrrqqv8SBFddddVVV1111VVXXXXVVf81CK666qqrrrrqqquuuuqqq/5rEFx11VVXXXXVVVddddVVV/3XoGKuuuqqq6666qqrrrrqqqv+KxBcddVVV1111VVXXXXVVVf91yC46qqrrrrqqquuuuqqq676r0Fw1VVXXXXVVVddddVVV131X4Pgqquuuuqqq6666qqrrrrqvwbBVVddddVVV1111VVXXXXVfw2Cq6666qqrrrrqqquuuuqq/xoEV1111VVXXXXVVVddddVV/zUIrrrqqquuuuqqq6666qqr/msQXHXVVVddddVVV1111VVX/dcguOqqq6666qqrrrrqqquu+q9BcNVVV1111VVXXXXVVVdd9V+Daq666qqrrrrqqquuuuqqq/5LUMFcddVVV1111VVXXXXVVVf9FyC46qqrrrrqqquuuuqqq676r0Fw1VVXXXXVVVddddVVV131X4Pgqquuuuqqq6666qqrrrrqvwbBVVddddVVV1111VVXXXXVfw2Cq6666qqrrrrqqquuuuqq/xpUzFVXXXXVVVddddVVV1111X8Fgquuuuqqq6666qqrrrrqqv8aBFddddVVV1111VVXXXXVVf81CK666qqrrrrqqquuuuqqq/5rEFx11VVXXXXVVVddddVVV/3XILjqqquuuuqqq6666qqrrvqvQXDVVVddddVVV1111VVXXfVfg+Cqq6666qqrrrrqqquuuuq/BsFVV1111VVXXXXVVVddddV/Daq56qqrrrrqqquuuuqqq676L0Fw1VVXXXXVVVddddVVV131X4Pgqquuuuqqq6666qqrrrrqvwbBVVddddVVV1111VVXXXXVfw2Cq6666qqrrrrqqquuuuqq/xoEV1111VVXXXXVVVddddVV/zUIrrrqqquuuuqqq6666qqr/msQXHXVVVddddVVV1111VVX/deggrnqqquuuuqqq6666qqrrvovQMVcddVVV1111VVXXXXVVVf9VyC46qqrrrrqqquuuuqqq676r0Fw1VVXXXXVVVddddVVV131X4Pgqquuuuqqq6666qqrrrrqvwbBVVddddVVV1111VVXXXXVfw2Cq6666qqrrrrqqquuuuqq/xoEV1111VVXXXXVVVddddVV/zWo5qqrrrrqqquuuuqqq6666r8EwVVXXXXVVVddddVVV1111X8Ngquuuuqqq6666qqrrrrqqv8aBFddddVVV1111VVXXXXVVf81CK666qqrrrrqqquuuuqqq/5rEFx11VVXXXXVVVddddVVV/3XILjqqquuuuqqq6666qqrrvqvQXDVVVddddVVV1111VVXXfVfg+Cqq6666qqrrrrqqquuuuq/BsFVV1111VVXXXXVVVddddV/DYKrrrrqqquuuuqqq6666qr/GlTMVVddddVVV1111VVXXXXVfwWCq6666qqrrrrqqquuuuqq/xoEV1111VVXXXXVVVddddVV/zUIrrrqqquuuuqqq6666qqr/mtQwVx11VVXXXXVVVddddVVV/0XoJqrrrrqqquuuuqqq6666qr/EgRXXXXVVVddddVVV1111VX/NQiuuuqqq6666qqrrrrqqqv+axBcddVVV1111VVXXXXVVVf91yC46qqrrrrqqquuuuqqq676r0Fw1VVXXXXVVVddddVVV131X4Pgqquuuuqqq6666qqrrrrqvwbBVVddddVVV1111VVXXXXVfw2Cq6666qqrrrrqqquuuuqq/xoEV1111VVXXXXVVVddddVV/zUIrrrqqquuuuqqq6666qqr/msQXHXVVVddddVVV1111VVX/dcguOqqq6666qqrrrrqqquu+q9BxVx11VVXXXXVVVddddVVV/1XILjqqquuuuqqq6666qqrrvqvQXDVVVddddVVV1111VVXXfVfg+Cqq6666qqrrrrqqquuuuq/BtVcddVVV1111VVXXXXVVVf9lyC46qqrrrrqqquuuuqqq676r0Fw1VVXXXXVVVddddVVV131X4Pgqquuuuqqq6666qqrrrrqvwbBVVddddVVV1111VVXXXXVfw0qmKuuuuqqq6666qqrrrrqqv8CBFddddVVV1111VVXXXXVVf81CK666qqrrrrqqquuuuqqq/5rEFx11VVXXXXVVVddddVVV/3XILjqqquuuuqqq6666qqrrvqvQXDVVVddddVVV1111VVXXfVfg+Cqq6666qqrrrrqqquuuuq/BsFVV1111VVXXXXVVVddddV/DYKrrrrqqquuuuqqq6666qr/GlTMVVddddVVV1111VVXXXXVfwWCq6666qqrrrrqqquuuuqq/xpUc9VVV1111VVXXXXVVVdd9V+C4Kqrrrrqqquuuuqqq6666r8GwVVXXXXVVVddddVVV1111X8Ngquuuuqqq6666qqrrrrqqv8aBFddddVVV1111VVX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g3jcP/wD3/Et38hLvvTL8Lpv8IZsbm5x1b/earnkN37tV/nrv/xzTp48yau+2quxubXFv8RcddVVV1111VX/R1C56qr/z8S/aHNri1d4pVfi7H338Q9///c8/h/+ntd47dflVV7t1bnqRfenf/xH/M5v/joRwUu99Etz5ppruOqqq6666qqr/t+hctVVV71IzlxzDa/9uq/L05/6VH7nN3+dv/izP+GN3+wtePgjHslVL9jTnvoUfuUXf57dixd56MMexoMf8hCuuuqqq6666qr/t6hcddX/Z+Zf7SEPexg33XwzT3j84/nh7/9eHvbwR/AGb/ymnD5zhque7cL5c/z6r/wyT3riE7jhhht49dd8Tfq+519NXHXVVVddddVV/3dQueqqq/7Vur7nJV7qpXjwQx7CP/z93/Mt3/C1vNwrvBKv83qvz2w+5/+zYRj43d/6Df70j/+InZ0dXulVXoWdnR2uuuqqq6666qqrACrmqqv+37L5d9ne2eGVX/VVuefuu/n7v/sb/v7v/obXeb034OVe4RX5/+hv/uov+fVf/WVaa7zYS7wE1113Hf9uBsxVV1111VVXXfV/A5Wrrrrq3+2666/n2uuu4ylPfjK/8os/z1/82Z/whm/yZjz4IQ/l/4Pbb3sGv/pLv8C999zDgx/yEB7y0IcSEfzHEFddddVVV1111f8ZVK666v818x9FEo945CO5+ZZbeMLjHsf3f/d38ujHvhiv94ZvxIkTJ/m/6NKlS/zmr/4K//D3f8u1113Hq776q7NYLLjqqquuuuqqq656AahcddVV/6Hm8zkv/bIvy4Mf8hD+4e//nm/6uq/hVV/t1Xm113xtuq7j/4LWGn/wu7/DH/7+77LY2ODlX/EVOXHiBFddddVVV1111VX/AipXXXXVf4rjJ07waq/xGtx5xx386Z/8MX/5F3/OG77xm/LiL/lS/G/2+H/4e37ll36B9WrFIx/1KG686Sauuuqqq6666qqrXkRUMFddddV/nhtvuonrrr+eJz/pSfzMT/44f/Ynf8wbvembccONN/G/yb333M0v/8LPc8ftt3HzLbfwsIc/nFor//kMmKuuuuqqq6666v8EKldd9f+a+a9QSuHRj3kMN99yC0943OP4zm/9Zl7ipV6a13vDN2Jra5v/yY6ODvmNX/0V/uav/pIzZ87wKq/2amxubnLVVVddddVVV131b0Dlqquu+i+zubnJy73CK3Du3Dke93d/xzd89Vfyaq/xWrzaa74Wkvif5o9+//f4vd/5LWqtvOzLvRynTp/mqquuuuqqq6666t+BylVX/T9m89/i9OnTvObrvA7PuPVW/uD3foe//Is/443e5M141GMey/8ET37iE/nVX/oF9vf3eNjDH84tD3oQV1111VVXXXXVVf8BqFx11VX/bR704Adz44038oTHP54f/5Ef4pYHPZg3frM358w11/Lf4dzZs/zqL/8CT3vKU7jxppt4qZd5abqu46qrrrrqqquuuuo/CJWrrrrqv1XtOl78JV+SBz/kITzuH/6Bb/3Gr+dlXu7lee3Xe302Njb5r7BaLvmd3/5N/vxP/pgTJ07wKq/2amxtbXHVVVddddVVV131H4zKVVdd9T/C1vY2r/jKr8x9997LP/zd3/H3f/e3vNbrvB6v9Cqvyn+mv/yzP+U3f/1XAXjJl3oprrn2Wq666qqrrrrqqqv+k1DNVVf9/2X+57nm2ms5c801PP1pT+M3f+1X+Ms//1Pe8I3flIc94pH8R3r6057Kr/7SL3L+3Fke+rCH8eCHPARJ/E9jjLnqqquuuuqqq/6PoHLVVf/PSeJ/Gkk89GEP48abbuKJj388P/T938sjHvVoXv+N3phTp07z73Hx4gV+41d+hSc8/h+4/oYbeLXXeA3m8zn/E0niqquuuuqqq676P4XKVVdd9T/WbDbjJV/6pXnQQx7C4/7+7/mWr/9aXuGVXpnXeO3XZT6f868xDAO/99u/xZ/+8R+yubXFK77yK3Ps2DGuuuqqq6666qqr/gtRueqq/9fM/wbHjh3jVV7t1bjrzjv5m7/6S/7mr/+K13/DN+alX/bleFH83d/8Nb/2y7/ENI085rGP5fobbuCqq6666qqrrrrqvwGVq6666n+NG268keuuv56nPOlJ/OLP/Qx/9sd/xBu+6ZvzoAc/mOfnzjtu55d/4ee49557uOVBD+KhD3sYpRSuuuqqq6666qqr/ptQueqqq/5XiQge+ehHc/Mtt/DEJzyB7/uub+exL/YSvN4bvhHHjh8HYG/vEr/5a7/K3//t33Dttdfyqq/2aiw2NvhfyVx11VVXXXXVVf93UDFXXfX/l/lfa7GxwUu/7MvyoAc/mL//u7/jm77uq3nFV34VIgp//Ed/wGw24+Vf4RU4cfIk/+uZq6666qqrrrrq/wYqV1111f9qJ06e5DVe67W4/bbb+NM//iPS5lGPehQ33XwzV1111VVXXXXVVf/DULnqqqv+T7j5llvYu3SJ1WrFTTffzFVXXXXVVVddddX/QFSuuuqq/zPMVVddddVVV1111f9oBFddddVVV1111VVXXXXVVf81CK666qqrrrrqqquuuuqqq/5rULnqqqv+z5DNVVddddVVV1111f9gVK666qr/Myxx1VVXXXXVVVdd9T8Ylauu+n/OXHXVVVddddVVV131X4Tgqquuuuqqq6666qqrrrrqvwbVmKuu+v/K/N8i/u8xYMxVV1111VVXXfV/ApWrrvr/zub/CnPVVVddddVVV131PxqVq676/07iqv+ZzFVXXXXVVVdd9X8Mlauu+v/O5v8KcdVVV1111VVXXfU/GpWrrrrqqv+hxFVXXXXVVVdd9X8Mlauu+n9M/N9i/m8xV1111VVXXXXV/zFUrrrqqqv+p7K56qqrrrrqqqv+T6Fy1VVX/Z8h/o+REFddddVVV1111f8hVMxVV1111f9MNpeZq6666qqrrrrq/wYqV1111f8p4qqrrrrqqquuuup/LIKrrrrqqquuuuqqq6666qr/GgRXXXXVVVddddVVV1111VX/NahcddX/a+Kqq6666qqrrrrqqv8yVK666qr/OySQuOqqq6666qqrrvofispVV131f4fNVVddddVVV1111f9gVK666v8xiauuuuqqq6666qqr/utQzVVX/f9l/g+y+b/GXHXVVVddddVV/0dQueqqq/5vkfi/xFx11VVXXXXVVf+HEFx11VVXXXXVVVddddVVV/3XoHLVVf+PCXHVVVddddVVV1111X8ZKldd9f+cba76nyszuep/nic/+ckAPOIRj+Cqq6666qqr/hWoXHXV/2MHhwcA/Okf/RGPffEXZ2t7m6v++x0dHvKkJz6RzGS9WnPV/xzDMPCDP/CD/OiP/igA7/iO78i7vtu70vc9V1111VVXXfUiQM+467y56qr/x2699Va+6Ru/ib/+m7/hwQ9+MI989KPpuo7/jf7h7/6O9XrNi7/ES/C/0TRNPO2pT+W2ZzyDF3uxF+NDPvRDePjDH85V/zP81m/9Ft/8Td/MOI68/hu9CQZ+41d+ia7r+OAP+WBe53Veh6uuuuqqq676F6Bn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vOzLvRxd1/E/ksRVV/0/R+Wqq6666qqrrrrqv0jf97zES70UD37IQ3jc3/893/aNX8/LvNzL89qv+/osNjb41zg8OOC3f/PX+eu//AtOnjrFq7zaq7G5ucn/aDZXXfX/HJWrrrrqqquuuuqq/2LbOzu80qu+KvfcfTeP+4e/5+//9m94ndd/Q17+FV+Jf4lt/vSP/5Df+c3foNTKS73My3DmzBn+V5C46qr/56hcddVVV1111VVX/Te57vrrufa663jKk5/Mr/3yL/Lnf/rHvOGbvBkPfdjDeX6e/KQn8mu/9ItcurTLwx7+cG550IOQxP8aNldd9f8clauuuuqqq6666qr/RpJ4xCMfyc233MITH/94fvB7v5tHPvoxvMEbvTEnTp4C4Pz5c/zqL/0iT33yk7jxppt48Zd8CWazGVddddX/OlSuuuqqq6666qqr/geYz+e81Mu8DA96yEP4h7/7O77567+Wl335VySz8Vd/8efsHDvGK7/qq7K9vc1VV131vxaVq6666qqrrrrqqv9Bjh8/zqu9xmtw15138ld/8Wcoghd/iZfg2uuu46qrrvpfj8pVV1111VVXXXXV/0A33Hgj995zD6UUrr3uOq666qr/E6iYq6666qqrrrrq/wrzf4r4P8iAueqq/6+oXHXVVVddddVVV/0PZYn/a8RVV/2/RuWqq6666qqrrrrqfyqb/2vMVVf9v0blqquuuuqqq6666qr/MuKqq/5fo3LVVVddddVVV/3fIf5PkcRVV131fwqVq6666qqrrrrqqv+hzFVXXfV/DNVcddVVV1111VX/V5ir/qczYK666v8tKlddddVVV1111VX/Q8nm/xxx1VX/n1G56qqrrrrqqquu+p9K4qqrrvo/hcpVV1111VVXXfV/hgBz1VVXXfU/FpWrrrrqqquuuur/ECGu+p9NXHXV/2NUrrrqqquuuuqq/1PMVVddddX/WFSuuuqqq6666qqr/geTxP8l4qqr/l+jgrnqqquuuuqqq/6vMNj8n2Lzf4sBc9VV/09Rueqqq6666qqr/m+RuOqqq676H4rKVVddddVVV1111f9g5qqrrvo/hMpVV1111VVXXfV/i81V/4NJXHXV/2NUrrrqqquuuuqqq/6nkrjqqqv+T6Firrrqqquuuuqq/yvM/y02SPxfIgPmqqv+v6Jy1VVXXXXVVVf9n2Guuuqqq/5Ho3LVVVddddVVV131P5Qkrrrqqv9TqFx11VVXXXXVVf+HmKv+hxNXXfX/GZWrrrrqqquuuur/EHHVVVdd9T8Y1Vx11VVXXXXVVf9XGHPV/2w2mKuu+n+L4Kqrrrrqqquuuuqqq6666r8GwVVXXXXVVVddddVVV1111X8NKlddddVVV1111VX/U0lcddVV/6dQueqqq6666qqr/s9orWGu+p/KNpnJVVf9P0Zw1VVXXXXVVVf9n+E0zuSP/uAP2N/b4389m/8L9vb2+NM/+RMAxnHkqqv+H6Ny1VVXXXXVVVf9n/G6r/d6POpRj+I7vuPb+d3f/m1uedCDeOSjH81sNuOq/3rr9ZqnPPnJ3HXnnbzCK7wi7/U+78MNN9zAVVf9P4Ye95Q7zVVXXXXVVVdd9X/On//Zn/Ed3/HtnD93jkc86lE89GEP43+bv/mrv0ISj37MY/jfxDa3Pv3pPP1pT+O6667j/T7gA3jpl34ZrrrqKtDjnnKnueqqq6666qqr/k+yk5/72Z/lh3/ohyi18tgXezGuufZa/rf4m7/6KyTx6Mc8hv8tzt53H098whMAeLd3f3fe9M3enKuuuupZqFx11VVXXXXVVf9nScFbvtVb8xqv+Vr84A98P7/1m7/J6TNneMyLvRhbW1tc9R/n4OCAJz7hCexevMjrv8Eb8K7v9u7s7Oxw1VVXPQf0uKfcaa666qqrrrrqqv8Xnva0p/Id3/7tPOHxj+fBD3kIj3jUo+i6jv+p/uav/gpJPPoxj+F/qnEYeOpTnsIdd9zBS7zES/C+7/8B3HLLLVx11VXPF3rcU+40V1111VVXXXXV/yt/8Ae/z3d/53ext3eJxzz2sdz8oAfxP9Hf/NVfIYlHP+Yx/E90+2238ZQnP5mTJ0/yPu/7frzSK78yV1111QuFHveUO81VV1111VVXXfX/zjRN/NiP/Sg/81M/xWw+58Ve4iU4deoU/5P8zV/9FZJ49GMew/8k58+f54mPfzzTNPH27/AOvPXbvC2lFK666qp/EXrck+8wV1111VVXXXXV/1tnz53lB7//+/md3/kdrr/hBh792MeysbHB/wR/81d/hSQe/ZjH8D/B0dERT3riEzl39iyv8zqvy7u827ty6uQprrrqqhcZetyT7zBXXXXVVVddddX/e098whP4tm/7Vm699VYe8tCH8shHPYoohf9Of/NXf4UkHv2Yx/DfqbXGU5/8ZG677TYe8YhH8P7v/wE8/BGP4KqrrvpXQ4978h3mqquuuuqqq6666pl+67d+k+/57u9mvV7z2Bd7MW646Sb+u/zNX/0Vknj0Yx7Df5e77ryTJz3xiWxubvI+7/t+vMZrvAZXXXXVvxn6hyffYa666qqrrrrqqqseYLVa8SM//EP84i/8Alvb27zYi784x0+c4L/a3/zVXyGJRz/mMfxX2714kSc8/vGsVive/C3fknd6p3em6zquuuqqfxf0D0++w1x11VVXXXXVVVc9H/fccw/f813fxZ/+6Z9w080386hHP5r5YsF/lb/5q79CEo9+zGP4r7JcLnnqk5/M3Xffzau+2qvxHu/5XlxzzTVcddVV/yHQPzz5DnPVVVddddVVV131Qvzt3/w13/Ht38Hdd9/Fwx/xCB728IejCP6z/c1f/RWSePRjHsN/tszk6U99Krfeeis333IL7//+H8BjX+zFuOqqq/5DoX948h3mqquuuuqqq6666kXwy7/0S/zA938ftnnsi784111/Pf+Z/uav/gpJPPoxj+E/0z333MOTnvAEuq7jPd/rvXm91399rrrqqv8UVK666qqrrrrqqqteRG/8Jm/Cq736q/MjP/xD/Mov/zInTp7kxV78xdne2eF/o729PZ74hCewv7fHm7zpm/JO7/wubGxscNVVV/2nQf/w5DvMVVddddVVV1111b/SHbffznd+x3fwt3/7N9x8yy086jGPoe97/iP9zV/9FZJ49GMew3+k9XrNU578ZO66805e/hVegfd67/fhhhtu4KqrrvpPh/7hyXeYq6666qqrrrrqqn+jP/uzP+W7vuM7OH/+PI989KN5yEMfyn+Uv/mrv0ISj37MY/iPYJvbnvEMnvqUp3DdddfxPu/7frzMy74sV1111X8Z9A9PvsNcddVVV1111VVX/TvY5qd/6if58R/7MUopvNhLvARnrrmGf6+/+au/QhKPfsxj+Pc6e999PPEJTwDEO7/Lu/Dmb/EWXHXVVf/l0D88+Q5z1VVXXXXVVVdd9R9g9+JFfuAHvp/f/I3f4Nprr+UxL/ZibG5t8W/1N3/91wh49GMew7/V4eEhT3zCE7hw/jxv8IZvxLu867uys7PDVVdd9d8C/cOT7zBXXXXVVVddddVV/4FuffrT+bZv/Rae+MQn8uCHPIRHPvrR1Fr51/qbv/5rBDz6MY/hX2uaJp78pCdx5x138GIv9mK83wd8ILfccgtXXXXVfyv0D0++w1x11VVXXXXVVVf9J/jDP/gDvvM7vp3Dw0Me/ZjHcPODHsS/xt/81V8hiUc/5jH8a9x+22085clP5vjxE7zv+70fr/TKr8xVV131PwL6hyffYa666qqrrrrqqqv+k0zTxI//2I/y0z/1UywWC17sJV6Ck6dO8aL4m7/6KyTx6Mc8hhfFhQsXeMLjHsc0Tbzt270db/f274Akrrrqqv8x0D88+Q5z1VVXXXXVVVdd9Z/s3LlzfN/3fA+///u/xw033sijHvMYNjY2eGH+5q/+Ckk8+jGP4YU5OjriyU96Evfdey+v9dqvzXu853tx4sQJrrrqqv9x0D88+Q5z1VVXXXXVVVdd9V/kCY9/PN/x7d/GrbfeysMe8Qge/ohHEBE8P3/zV3+FJB79mMfw/LTWeNpTn8ozbr2Vhz/iEbz/B3wAD3/4I7jqqqv+x0L/8OQ7zFVXXXXVVVddddV/sd/6rd/ke77ruxjGkce+2Itxw4038tz+5q/+Ckk8+jGP4bndfdddPOmJT2SxWPA+7/d+vMZrvCZXXXXV/3joH550h7nqqquuuuqqq676b7BarfixH/0Rfu7nfpadY8d4sRd/cY4dP879/uav/gpJPPoxj+F+l3Z3eeITnsDh4SFv9dZvw9u/wzvQdz1XXXXV/wro7590h7nqqquuuuqqq676b3T33Xfxvd/93fzZn/0pN918M49+7GOZzWb8zV/9FZJ49GMew2q14slPehL33H03r/Kqr8p7vMd7cc2113LVVVf9r4L+/kl3mKuuuuqqq6666qr/Af7mb/6a7/z2b+eee+7mEY96FPt7e0hiNpvx9Kc9jZtvuYX3fb/358Ve7MW56qqr/ldCf/+kO8xVV1111VVXXXXV/yC/+As/zw//0A9ydHQEwObWFu/27u/BG77hG3HVVVf9r4b+/kl3mKuuuuqqq6666qr/YQ4ODvjmb/oGSql80Ad/CBsbG1x11VX/66G/f9Lt5qqrrrrqqquuuuqqq6666j8fwVVXXXXVVVddddVVV1111X8Ngquuuuqqq6666qqrrrrqqv8aBFddddVVV1111VVXXXXVVf81CK666qqrrrrqqquuuuqqq/5rEFx11VVXXXXVVVddddVVV/3XILjqqquuuuqqq6666qqrrvqvQXDVVVddddVVV1111VVXXfVfg+Cqq6666qqrrrrqqquuuuq/BsFVV1111VVXXXXVVVddddV/DYKrrrrqqquuuuqqq6666qr/GgRXXXXVVVddddVVV1111VX/Najmqquuuuqqq6666qqrrrrqvwTBVVddddVVV1111VVXXXXVfw0q5qqrrrrqqquuuuqqq6666r8CwVVXXXXVVVddddVVV1111X8Ngquuuuqqq6666qqrrrrqqv8aBFddddVVV1111VVXXXXVVf81CK666qqrrrrqqquuuuqqq/5rEFx11VVXXXXVVVddddVVV/3XILjqqquuuuqqq6666qqrrvqvQXDVVVddddVVV1111VVXXfVfg+Cqq6666qqrrrrqqquuuuq/BhXMVVddddVVV1111VVXXXXVfwGCq6666qqrrrrqqquuuuqq/xoEV1111VVXXXXVVVddddVV/zUIrrrqqquuuuqqq6666qqr/msQXHXVVVddddVVV1111VVX/degmquuuuqqq6666qqrrrrqqv8SBFddddVVV1111VVXXXXVVf81CK666qqrrrrqqquuuuqqq/5rEFx11VVXXXXVVVddddVVV/3XoGKuuuqqq6666qqrrrrqqqv+KxBcddVVV1111VVXXXXVVVf91yC46qqrrrrqqquuuuqqq676r0Fw1VVXXXXVVVddddVVV131X4Pgqquuuuqqq6666qqrrrrqvwbBVVddddVVV1111VVXXXXVfw2Cq6666qqrrrrqqquuuuqq/xoEV1111VVXXXXVVVddddVV/zUIrrrqqquuuuqqq6666qqr/msQXHXVVVddddVVV1111VVX/dcguOqqq6666qqrrrrqqquu+q9BcNVVV1111VVXXXXVVVdd9V+D4Kqrrrrqqquuuuqqq6666r8G1Vx11VVXXXXVVVddddVVV/2XoIK56qqrrrrqqquuuuqqq676L0Bw1VVXXXXVVVddddVVV131X4Pgqquuuuqqq6666qqrrrrqvwbBVVddddVVV1111VVXXXXVfw0q5qqrrrrqqquuuuqqq6666r8CwVVXXXXVVVddddVVV1111X8Ngquuuuqqq6666qqrrrrqqv8aBFddddVVV1111VVXXXXVVf81CK666qqrrrrqqquuuuqqq/5rEFx11VVXXXXVVVddddVVV/3XILjqqquuuuqqq6666qqrrvqvQXDVVVddddVVV1111VVXXfVfg+Cqq6666qqrrrrqqquuuuq/BsFVV1111VVXXXXVVVddddV/DYKrrrrqqquuuuqqq6666qr/GlRz1VVXXXXVVVddddVVV131X4Lgqquuuuqqq6666qqrrrrqvwbBVVddddVVV1111VVXXXXVfw2Cq6666qqrrrrqqquuuuqq/xoEV1111VVXXXXVVVddddVV/zUIrrrqqquuuuqqq6666qqr/msQXHXVVVddddVVV1111VVX/degYq666qqrrrrqqquuuuqqq/4rUMFcddVVV1111VVXXXXVVVf9FyC46qqrrrrqqquuuuqqq676r0Fw1VVXXXXVVVddddVVV131X4Pgqquuuuqqq6666qqrrrrqvwbBVVddddVVV1111VVXXXXVfw2Cq6666qqrrrrqqquuuuqq/xoEV1111VVXXXXVVVddddVV/zUIrrrqqquuuuqqq6666qqr/mtQzVVXXXXVVVddddVVV1111X8Jgquuuuqqq6666qqrrrrqqv8aBFddddVVV1111VVXXXXVVf81CK666qqrrrrqqquuuuqqq/5rEFx11VVXXXXVVVddddVVV/3XILjqqquuuuqqq6666qqrrvqvQXDVVVddddVVV1111VVXXfVfg+Cqq6666qqrrrrqqquuuuq/BsFVV1111VVXXXXVVVddddV/DSrmqquuuuqqq6666qqrrrrqvwLBVVddddVVV1111VVXXXXVfw2Cq6666qqrrrrqqquuuuqq/xoEV1111VVXXXXVVVddddVV/zUIrrrqqquuuuqqq6666qqr/msQXHXVVVddddVVV1111VVX/deggrnqqquuuuqqq6666qqrrvovQDVXXXXVVVddddVVV1111VX/JQiuuuqqq6666qqrrrrqqqv+axBcddVVV1111VVXXXXVVVf91yC46qqrrrrqqquuuuqqq676r0Fw1VVXXXXVVVddddVVV131X4Pgqquuuuqqq6666qqrrrrqvwbBVVddddVVV1111VVXXXXVfw2Cq6666qqrrrrqqquuuuqq/xoEV1111VVXXXXVVVddddVV/zUIrrrqqquuuuqqq6666qqr/msQXHXVVVddddVVV1111VVX/dcguOqqq6666qqrrrrqqquu+q9BxVx11VVXXXXVVVddddVVV/1XILjqqquuuuqqq6666qqrrvqvQXDVVVddddVVV1111VVXXfVfg+Cqq6666qqrrrrqqquuuuq/BtVcddVVV1111VVXXXXVVVf9lyC46qqrrrrqqquuuuqqq676r0Fw1VVXXXXVVVddddVVV131X4Pgqquuuuqqq6666qqrrrrqvwbBVVddddVVV1111VVXXXXVfw2Cq6666qqrrrrqqquuuuqq/xpUMFddddVVV1111VVXXXXVVf8FCK666qqrrrrqqquuuuqqq/5rEFx11VVXXXXVVVddddVVV/3XILjqqquuuuqqq6666qqrrvqvQXDVVVddddVVV1111VVXXfVfg+Cqq6666qqrrrrqqquuuuq/BsFVV1111VVXXXXVVVddddV/DYKrrrrqqquuuuqqq6666qr/GlTMVVddddVVV1111VVXXXXVfwWCq6666qqrrrrqqquuuuqq/xoEV1111VVXXXXVVVddddVV/zWo5qqrrrrqqquuuuqqq6666r8EwVVXXXXVVVddddVVV1111X8Ngquuuuqqq6666qqrrrrqqv8aBFddddVVV1111VVXXXXVVf81CK666qqrrrrqqquuuuqqq/5rEFx11VVXXXXVVVddddVVV/3XILjqqquuuuqqq6666qqrrvqvQXDVVVddddVVV1111VVXXfVfg+Cqq6666qqrrrrqqquuuuq/BsFVV1111VVXXXXVVVddddV/DYKrrrrqqquuuuqqq6666qr/GgRXXXXVVVddddVVV1111VX/Nahgrrrqqquuuuqqq6666qqr/gsQXHXVVVddddVVV1111VVX/dcguOqqq6666qqrrrrqqquu+q9BxVx11VVXXXXVVVddddVVV/1XoJqrrrrqqquuuuqqq6666qr/EgRXXXXVVVddddVVV1111VX/NQiuuuqqq6666qqrrrrqqqv+axBcddVVV1111VVXXXXVVVf91yC46qqrrrrqqquuuuqqq676r0Fw1VVXXXXVVVddddVVV131X4Pgqquuuuqqq6666qqrrrrqvwbBVVddddVVV1111VVXXXXVfw3+EaIS+bvKcXmlAAAAAElFTkSuQmCC",
+            "mimeType": "image/png",
+            "type": "image"
+          },
+          {
+            "text": "{\"bytes\":26964,\"height\":600,\"path\":null,\"renderer\":\"cpu\",\"source\":\"model\",\"warning\":\"drawn by the CPU rasterizer (no GPU adapter qualified, or SOLIDCRAFT_GPU=cpu): surface analysis colours, highlights and legends are not drawn; `solidcraft-cli gpu` lists the adapters\",\"width\":800}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 33,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "explode.show",
+          "params": {
+            "view": 7
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 33,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"name\": \"Manual\",\n  \"view\": 7\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 34,
+      "method": "tools/call",
+      "params": {
+        "name": "save",
+        "arguments": {
+          "path": "/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0132/native-workers/worker-3/examples/exploded_views/model.sc",
+          "overwrite": true
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 34,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bytes\": 864,\n  \"cache_not_saved\": \"Model cache not saved: temporary component placements are active (for example an exploded view); opening this design will rebuild its model.\",\n  \"name\": \"model\",\n  \"path\": \"/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0132/native-workers/worker-3/examples/exploded_views/model.sc\",\n  \"warnings\": [\n    \"Model cache not saved: temporary component placements are active (for example an exploded view); opening this design will rebuild its model.\"\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 35,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "doc.open",
+          "params": {
+            "path": "/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0132/native-workers/worker-3/examples/exploded_views/model.sc"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 35,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"errors\": 0,\n  \"features\": 1,\n  \"name\": \"model\",\n  \"path\": \"/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0132/native-workers/worker-3/examples/exploded_views/model.sc\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 36,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "explode.list",
+          "params": {}
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 36,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"views\": [\n    {\n      \"id\": 6,\n      \"moves\": [\n        [\n          2,\n          [\n            -45.0,\n            0.0,\n            0.0\n          ]\n        ],\n        [\n          4,\n          [\n            0.0,\n            0.0,\n            0.0\n          ]\n        ],\n        [\n          5,\n          [\n            45.0,\n            0.0,\n            0.0\n          ]\n        ]\n      ],\n      \"name\": \"Automatic\"\n    },\n    {\n      \"id\": 7,\n      \"moves\": [\n        [\n          4,\n          [\n            0.0,\n            25.0,\n            0.0\n          ]\n        ],\n        [\n          5,\n          [\n            0.0,\n            50.0,\n            10.0\n          ]\n        ]\n      ],\n      \"name\": \"Manual\"\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 37,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "component.list",
+          "params": {}
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 37,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"active\": 0,\n  \"active_path\": [],\n  \"components\": [\n    {\n      \"bodies\": [],\n      \"children\": [\n        {\n          \"component\": 1,\n          \"grounded\": true,\n          \"id\": 2,\n          \"name\": \"Cube:1\",\n          \"parent\": 0,\n          \"transform\": [\n            [\n              1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              1.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              0.0,\n              1.0\n            ]\n          ]\n        },\n        {\n          \"component\": 1,\n          \"grounded\": false,\n          \"id\": 4,\n          \"name\": \"Cube:2\",\n          \"parent\": 0,\n          \"transform\": [\n            [\n              1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              1.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              30.0,\n              0.0,\n              0.0,\n              1.0\n            ]\n          ]\n        },\n        {\n          \"component\": 1,\n          \"grounded\": false,\n          \"id\": 5,\n          \"name\": \"Cube:3\",\n          \"parent\": 0,\n          \"transform\": [\n            [\n              1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              1.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              60.0,\n              0.0,\n              0.0,\n              1.0\n            ]\n          ]\n        }\n      ],\n      \"construction\": [],\n      \"features\": [],\n      \"id\": 0,\n      \"name\": \"model\",\n      \"occurrences\": [],\n      \"parent\": null,\n      \"sketches\": []\n    },\n    {\n      \"bodies\": [\n        \"Box\"\n      ],\n      \"children\": [],\n      \"construction\": [],\n      \"features\": [\n        \"Box1\"\n      ],\n      \"id\": 1,\n      \"name\": \"Cube\",\n      \"occurrences\": [\n        {\n          \"component\": 1,\n          \"grounded\": true,\n          \"id\": 2,\n          \"name\": \"Cube:1\",\n          \"parent\": 0,\n          \"transform\": [\n            [\n              1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              1.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              0.0,\n              1.0\n            ]\n          ]\n        },\n        {\n          \"component\": 1,\n          \"grounded\": false,\n          \"id\": 4,\n          \"name\": \"Cube:2\",\n          \"parent\": 0,\n          \"transform\": [\n            [\n              1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              1.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              30.0,\n              0.0,\n              0.0,\n              1.0\n            ]\n          ]\n        },\n        {\n          \"component\": 1,\n          \"grounded\": false,\n          \"id\": 5,\n          \"name\": \"Cube:3\",\n          \"parent\": 0,\n          \"transform\": [\n            [\n              1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              1.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              60.0,\n              0.0,\n              0.0,\n              1.0\n            ]\n          ]\n        }\n      ],\n      \"parent\": 0,\n      \"sketches\": []\n    }\n  ],\n  \"pending_moves\": []\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 38,
+      "method": "tools/call",
+      "params": {
+        "name": "measure",
+        "arguments": {
+          "summary": true
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 38,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    {\n      \"bbox\": {\n        \"max\": [\n          5.0,\n          5.0,\n          5.0\n        ],\n        \"min\": [\n          -5.0,\n          -5.0,\n          -5.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Box\",\n      \"volume_mm3\": 1000.0\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          35.0,\n          5.0,\n          5.0\n        ],\n        \"min\": [\n          25.0,\n          -5.0,\n          -5.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Box (Cube:2)\",\n      \"volume_mm3\": 1000.0\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          65.0,\n          5.0,\n          5.0\n        ],\n        \"min\": [\n          55.0,\n          -5.0,\n          -5.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Box (Cube:3)\",\n      \"volume_mm3\": 1000.0\n    }\n  ],\n  \"body_count\": 3,\n  \"total\": {\n    \"volume_mm3\": 3000.0\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 39,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "explode.show",
+          "params": {
+            "view": 7
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 39,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"name\": \"Manual\",\n  \"view\": 7\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 40,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "component.list",
+          "params": {}
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 40,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"active\": 0,\n  \"active_path\": [],\n  \"components\": [\n    {\n      \"bodies\": [],\n      \"children\": [\n        {\n          \"component\": 1,\n          \"grounded\": true,\n          \"id\": 2,\n          \"name\": \"Cube:1\",\n          \"parent\": 0,\n          \"transform\": [\n            [\n              1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              1.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              0.0,\n              1.0\n            ]\n          ]\n        },\n        {\n          \"component\": 1,\n          \"grounded\": false,\n          \"id\": 4,\n          \"name\": \"Cube:2\",\n          \"parent\": 0,\n          \"transform\": [\n            [\n              1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              1.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              30.0,\n              0.0,\n              0.0,\n              1.0\n            ]\n          ]\n        },\n        {\n          \"component\": 1,\n          \"grounded\": false,\n          \"id\": 5,\n          \"name\": \"Cube:3\",\n          \"parent\": 0,\n          \"transform\": [\n            [\n              1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              1.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              60.0,\n              0.0,\n              0.0,\n              1.0\n            ]\n          ]\n        }\n      ],\n      \"construction\": [],\n      \"features\": [],\n      \"id\": 0,\n      \"name\": \"model\",\n      \"occurrences\": [],\n      \"parent\": null,\n      \"sketches\": []\n    },\n    {\n      \"bodies\": [\n        \"Box\"\n      ],\n      \"children\": [],\n      \"construction\": [],\n      \"features\": [\n        \"Box1\"\n      ],\n      \"id\": 1,\n      \"name\": \"Cube\",\n      \"occurrences\": [\n        {\n          \"component\": 1,\n          \"grounded\": true,\n          \"id\": 2,\n          \"name\": \"Cube:1\",\n          \"parent\": 0,\n          \"transform\": [\n            [\n              1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              1.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              0.0,\n              1.0\n            ]\n          ]\n        },\n        {\n          \"component\": 1,\n          \"grounded\": false,\n          \"id\": 4,\n          \"name\": \"Cube:2\",\n          \"parent\": 0,\n          \"transform\": [\n            [\n              1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              1.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              30.0,\n              0.0,\n              0.0,\n              1.0\n            ]\n          ]\n        },\n        {\n          \"component\": 1,\n          \"grounded\": false,\n          \"id\": 5,\n          \"name\": \"Cube:3\",\n          \"parent\": 0,\n          \"transform\": [\n            [\n              1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              1.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              60.0,\n              0.0,\n              0.0,\n              1.0\n            ]\n          ]\n        }\n      ],\n      \"parent\": 0,\n      \"sketches\": []\n    }\n  ],\n  \"pending_moves\": [\n    4,\n    5\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 41,
+      "method": "tools/call",
+      "params": {
+        "name": "measure",
+        "arguments": {
+          "summary": true
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 41,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    {\n      \"bbox\": {\n        \"max\": [\n          5.0,\n          5.0,\n          5.0\n        ],\n        \"min\": [\n          -5.0,\n          -5.0,\n          -5.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Box\",\n      \"volume_mm3\": 1000.0\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          35.0,\n          30.0,\n          5.0\n        ],\n        \"min\": [\n          25.0,\n          20.0,\n          -5.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Box (Cube:2)\",\n      \"volume_mm3\": 1000.0\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          65.0,\n          55.0,\n          15.0\n        ],\n        \"min\": [\n          55.0,\n          45.0,\n          5.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Box (Cube:3)\",\n      \"volume_mm3\": 1000.0\n    }\n  ],\n  \"body_count\": 3,\n  \"total\": {\n    \"volume_mm3\": 3000.0\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 42,
+      "method": "tools/call",
+      "params": {
+        "name": "measure",
+        "arguments": {
+          "summary": true
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 42,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    {\n      \"bbox\": {\n        \"max\": [\n          5.0,\n          5.0,\n          5.0\n        ],\n        \"min\": [\n          -5.0,\n          -5.0,\n          -5.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Box\",\n      \"volume_mm3\": 1000.0\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          35.0,\n          30.0,\n          5.0\n        ],\n        \"min\": [\n          25.0,\n          20.0,\n          -5.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Box (Cube:2)\",\n      \"volume_mm3\": 1000.0\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          65.0,\n          55.0,\n          15.0\n        ],\n        \"min\": [\n          55.0,\n          45.0,\n          5.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Box (Cube:3)\",\n      \"volume_mm3\": 1000.0\n    }\n  ],\n  \"body_count\": 3,\n  \"total\": {\n    \"volume_mm3\": 3000.0\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 43,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "doc.open",
+          "params": {
+            "path": "/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0132/native-workers/worker-3/examples/exploded_views/assembled.step"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 43,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    \"Box\"\n  ],\n  \"component\": 1,\n  \"component_name\": \"assembled\",\n  \"content_sha256\": \"28e0cdf8d26bf86df2a94099553ba03b283c9cbf589acec4113ab680483f89e3\",\n  \"errors\": 0,\n  \"exporter\": \"SolidCraft\",\n  \"exporter_up\": \"z\",\n  \"features\": 1,\n  \"import_reused\": false,\n  \"occurrence\": 2,\n  \"path\": \"/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0132/native-workers/worker-3/examples/exploded_views/assembled.step\",\n  \"rigid_members\": 3,\n  \"subcomponents\": 1,\n  \"system\": \"SolidCraft\",\n  \"warnings\": []\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 44,
+      "method": "tools/call",
+      "params": {
+        "name": "measure",
+        "arguments": {
+          "summary": true
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 44,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    {\n      \"bbox\": {\n        \"max\": [\n          5.0,\n          5.0,\n          5.0\n        ],\n        \"min\": [\n          -5.0,\n          -5.0,\n          -5.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Box\",\n      \"volume_mm3\": 1000.0\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          35.0,\n          5.0,\n          5.0\n        ],\n        \"min\": [\n          25.0,\n          -5.0,\n          -5.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Box (assembled:1/Cube:2)\",\n      \"volume_mm3\": 1000.0\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          65.0,\n          5.0,\n          5.0\n        ],\n        \"min\": [\n          55.0,\n          -5.0,\n          -5.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Box (assembled:1/Cube:3)\",\n      \"volume_mm3\": 1000.0\n    }\n  ],\n  \"body_count\": 3,\n  \"total\": {\n    \"volume_mm3\": 3000.0\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  }
+]
