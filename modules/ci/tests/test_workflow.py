@@ -39,6 +39,31 @@ class WorkflowTests(unittest.TestCase):
                         self.assertNotIn("python3 -c ", step["run"])
                         self.assertNotIn("python -c ", step["run"])
 
+    def test_ordinary_ci_tools_use_source_roots_not_local_wheels(self):
+        root = Path(__file__).resolve().parents[3]
+        jobs = yaml.safe_load(
+            (root / ".github/workflows/ci.yml").read_text(encoding="utf-8")
+        )["jobs"]
+        prefix = (
+            'python -I modules/common/src/forge_dev_tools/source_setup.py '
+            '--github-env "$GITHUB_ENV" '
+        )
+        for name, closure in (
+            ("module-select", "modules/ci"),
+            ("publish-agent", "modules/{common,documentation,verification}"),
+        ):
+            with self.subTest(job=name):
+                commands = [s["run"] for s in jobs[name]["steps"] if "run" in s]
+                self.assertIn(prefix + closure, commands)
+                self.assertFalse(any("pip install ./modules" in cmd for cmd in commands))
+        # The separate module gate still installs and verifies the distribution.
+        self.assertIn(
+            "module-test",
+            next(
+                step["run"] for step in jobs["module-tests"]["steps"] if "run" in step
+            ),
+        )
+
     def test_history_dispatch_uses_exact_lane_and_step(self):
         for lane in ("main", "dev"):
             with self.subTest(lane=lane):
