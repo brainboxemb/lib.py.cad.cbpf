@@ -20,9 +20,7 @@ def test_page_front_matter_and_body_are_exact(tmp_path: Path) -> None:
         "Body\n\n## Heading\n"
     )
     write_page(path, "Replacement", "Body")
-    assert path.read_text(encoding="utf-8") == (
-        '---\ntitle: "Replacement"\n---\n\nBody\n'
-    )
+    assert path.read_text(encoding="utf-8") == '---\ntitle: "Replacement"\n---\n\nBody\n'
 
 
 def test_table_cell_escapes_markup_and_shortcodes() -> None:
