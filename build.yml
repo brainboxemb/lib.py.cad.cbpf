@@ -1,6 +1,7 @@
 schema: 1
-branch: issue/804-i037-sheet-session-reuse
-steps: [step0133]
-layers: [static, backend]
+branch: issue/734-step0132-test-paths
+steps: [step0132]
+layers: [static, unit, docs, integration, backend]
 library_tests:
-  - integration/backend/solidcraft/test_adapter_sheet_continuation.py
+  - integration/forge/test_composite_reference_native.py
+  - native_legacy/test_parametric_placement_native.py
