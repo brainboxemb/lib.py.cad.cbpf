@@ -258,14 +258,36 @@ def collect_results(
 def _junit_results(path: Path, wanted: set[str]) -> dict[str, str]:
     if not path.is_file():
         return {}
+    document = ET.parse(path)
+    suites = {
+        case: suite
+        for suite in document.iter("testsuite")
+        for case in suite.findall("testcase")
+    }
     outcomes: dict[str, str] = {}
-    for case in ET.parse(path).iter("testcase"):
+    failed_in: dict[str, ET.Element] = {}
+    for case in document.iter("testcase"):
         if "classname" not in case.attrib or "name" not in case.attrib:
             continue
         identity = f"{case.attrib['classname']}::{case.attrib['name']}"
         if identity not in wanted:
             continue
         if identity in outcomes:
+            # Pytest writes a second xunit2 record if a failed call is followed
+            # by a teardown error. Keep both causes in the original XML.
+            error = case.find("error")
+            if (
+                outcomes[identity] == "failed"
+                and identity in failed_in
+                and failed_in[identity] is suites.get(case)
+                and error is not None
+                and error.get("message", "").startswith("failed on teardown with ")
+                and len(case.findall("error")) == 1
+                and case.find("failure") is None
+                and case.find("skipped") is None
+            ):
+                outcomes[identity] = "error"
+                continue
             raise ValueError(f"Ambiguous JUnit outcome: {identity}")
         status = "passed"
         for tag, outcome in (
@@ -277,6 +299,13 @@ def _junit_results(path: Path, wanted: set[str]) -> dict[str, str]:
                 status = outcome
                 break
         outcomes[identity] = status
+        if (
+            status == "failed"
+            and case in suites
+            and len(case.findall("failure")) == 1
+            and case.find("skipped") is None
+        ):
+            failed_in[identity] = suites[case]
     return outcomes
 
 

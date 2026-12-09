@@ -68,22 +68,18 @@ def test_independent_native_bodies(case, x) -> None:
     )
 
 
-@pytest.mark.parametrize("case", ["empty_intersection", "split_cut"])
+@pytest.mark.parametrize("case", ["empty_intersection"])
 def test_native_boolean_cardinality(case) -> None:
+    """Given: Two disjoint rectangular solids.
+    When: Execute their intersection.
+    Then: Retain the observed empty-result diagnostic or check an empty result.
+    """
     evidence = Path(os.environ["FORGE_EVIDENCE"])
     output = evidence / "examples" / case
     output.mkdir(parents=True, exist_ok=True)
     command = native_command(output)
     base = Box(60, 40, 10)
-    if case == "empty_intersection":
-        shape = base & Box(10, 10, 20).move(x=100)
-        expected = []
-    else:
-        shape = base - Box(10, 60, 20)
-        expected = [
-            ((-30, -20, -5), (-5, 20, 5)),
-            ((5, -20, -5), (30, 20, 5)),
-        ]
+    shape = base & Box(10, 10, 20).move(x=100)
     ir = ModelIR((shape.to_ir(),))
     backend = SolidCraftBackend(command, workspace=output)
     forge = Forge()
@@ -115,6 +111,58 @@ def test_native_boolean_cardinality(case) -> None:
             )
             assert (native / "stderr.log").is_file()
             return
+        raise
+    finally:
+        (output / "session.json").write_text(json.dumps(backend.trace, indent=2))
+    assert not bodies
+    assert set(result.created_bodies) == {body.name for body in bodies}
+    _check_log(forge, backend)
+    reopened = SolidCraftBackend(command, workspace=output)
+    fresh = Forge()
+    fresh.configure_backend(reopened)
+    with fresh:
+        _reopen(reopened, output / "model.sc")
+        assert sorted(fresh.measure(), key=lambda body: body.minimum) == bodies
+    (output / "reopen-session.json").write_text(json.dumps(reopened.trace, indent=2))
+    (output / "execution.json").write_text(
+        json.dumps({**asdict(result), "status": "passed"}, indent=2)
+    )
+    (output / "verification.json").write_text(
+        json.dumps(
+            {"result": "passed", "observed": [asdict(body) for body in bodies]},
+            indent=2,
+        )
+    )
+
+
+@pytest.mark.verifies("VER-SHAPE-SPLIT-CUT", id="TEST-SHAPE-SPLIT-CUT")
+def test_split_cut(native_case) -> None:
+    """Given: A centered 60 by 40 by 10 mm Box and a separating cutter.
+    When: Subtract the centered 10 by 60 by 20 mm Box, save and reopen.
+    Then: Two closed solids retain the exact bounds, volumes and identities.
+    """
+    output, command = native_case("split_cut")
+    base = Box(60, 40, 10)
+    shape = base - Box(10, 60, 20)
+    expected = [
+        ((-30, -20, -5), (-5, 20, 5)),
+        ((5, -20, -5), (30, 20, 5)),
+    ]
+    ir = ModelIR((shape.to_ir(),))
+    backend = SolidCraftBackend(command, workspace=output)
+    forge = Forge()
+    forge.configure_logging(output / "logs")
+    forge.configure_backend(backend)
+    (output / "ir.json").write_text(json.dumps(ir.to_dict(), indent=2))
+    try:
+        with forge:
+            result = forge.execute(ir)
+            bodies = sorted(forge.measure(), key=lambda body: body.minimum)
+            forge.save(output / "model.sc")
+    except ForgeError as error:
+        (output / "verification.json").write_text(
+            json.dumps({"result": "not_qualified", "diagnostic": str(error)}, indent=2)
+        )
         raise
     finally:
         (output / "session.json").write_text(json.dumps(backend.trace, indent=2))
