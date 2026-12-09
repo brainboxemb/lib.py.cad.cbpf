@@ -1,8 +1,8 @@
 # Develop, test and verify Forge
 
 Use this route for an approved change or bug fix. Read
-[fundamentals](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a48d0972041815067a7c74eb86c1f1f93982b43f/docs/dhf/architecture/fundamentals.md), [architecture orientation](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a48d0972041815067a7c74eb86c1f1f93982b43f/docs/dhf/architecture/orientation.md) and the
-applicable [development policy](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a48d0972041815067a7c74eb86c1f1f93982b43f/docs/dhf/architecture/development-policy.md) once per relevant
+[fundamentals](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/eabcc3e4be7e76bc291e2410a993100cb4edb098/docs/dhf/architecture/fundamentals.md), [architecture orientation](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/eabcc3e4be7e76bc291e2410a993100cb4edb098/docs/dhf/architecture/orientation.md) and the
+applicable [development policy](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/eabcc3e4be7e76bc291e2410a993100cb4edb098/docs/dhf/architecture/development-policy.md) once per relevant
 context, not every file for every task. Confirm branch, source SHA,
 current issue, approved delta and test owner before editing.
 
@@ -11,7 +11,7 @@ current issue, approved delta and test owner before editing.
 Prerequisites: a clean active-root checkout, Git, Python 3.12 and a fresh
 activated virtual environment (create it with python -m venv .venv, then
 activate it for your shell). Docker and the pinned runtime in
-[runtime.yml](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a48d0972041815067a7c74eb86c1f1f93982b43f/runtime.yml) are needed only for native execution.
+[runtime.yml](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/eabcc3e4be7e76bc291e2410a993100cb4edb098/runtime.yml) are needed only for native execution.
 For local development, the explicit installed-tooling route remains available
 in one command:
 
@@ -22,7 +22,7 @@ python -m pip install -e . ./modules/common ./modules/verification ./modules/doc
 Current CI instead executes the four qualification module source roots and
 installs only their declared external dependencies. The installed route above
 remains useful for local feedback and historical checkouts. See the [module
-instructions](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a48d0972041815067a7c74eb86c1f1f93982b43f/modules/README.md) for ownership and installation. No CAD
+instructions](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/eabcc3e4be7e76bc291e2410a993100cb4edb098/modules/README.md) for ownership and installation. No CAD
 runtime is started. An install error means setup is not complete.
 
 ## Modify or fix a feature — first executable route
@@ -43,14 +43,14 @@ runtime is started. An install error means setup is not complete.
 
 Box rejects non-finite, zero, negative and otherwise unsupported input
 at both public construction and direct neutral BoxIR construction.
-Read the [functional specification](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a48d0972041815067a7c74eb86c1f1f93982b43f/docs/dhf/specifications/primitives3d/box.yml),
-[verification criteria](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a48d0972041815067a7c74eb86c1f1f93982b43f/docs/dhf/verification/primitives3d/box.yml),
-[public constructor](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a48d0972041815067a7c74eb86c1f1f93982b43f/src/cbpf/frontend/primitives3d/box.py),
-[BoxIR](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a48d0972041815067a7c74eb86c1f1f93982b43f/src/cbpf/ir/primitives3d/box.py) and
-[shared dimension validation](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a48d0972041815067a7c74eb86c1f1f93982b43f/src/cbpf/ir/dimensions.py).
+Read the [functional specification](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/eabcc3e4be7e76bc291e2410a993100cb4edb098/docs/dhf/specifications/primitives3d/box.yml),
+[verification criteria](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/eabcc3e4be7e76bc291e2410a993100cb4edb098/docs/dhf/verification/primitives3d/box.yml),
+[public constructor](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/eabcc3e4be7e76bc291e2410a993100cb4edb098/src/cbpf/frontend/primitives3d/box.py),
+[BoxIR](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/eabcc3e4be7e76bc291e2410a993100cb4edb098/src/cbpf/ir/primitives3d/box.py) and
+[shared dimension validation](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/eabcc3e4be7e76bc291e2410a993100cb4edb098/src/cbpf/ir/dimensions.py).
 The validator is shared, so the Box test is not a complete impact proof.
-The [frontend test](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a48d0972041815067a7c74eb86c1f1f93982b43f/tests/unit/frontend/test_box.py) and
-[direct IR test](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a48d0972041815067a7c74eb86c1f1f93982b43f/tests/unit/ir/test_box_dimensions.py) check all
+The [frontend test](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/eabcc3e4be7e76bc291e2410a993100cb4edb098/tests/unit/frontend/test_box.py) and
+[direct IR test](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/eabcc3e4be7e76bc291e2410a993100cb4edb098/tests/unit/ir/test_box_dimensions.py) check all
 three axes independently. Measured SolidCraft geometry is a different obligation.
 
 ### Targeted feedback
@@ -103,18 +103,19 @@ configured layer. The merge policy requires a successful
 merge tree. Only the owner may request integration. Historical maintenance,
 Pages, and Extended qualification are not substitutes for this required
 check. Independent module checks must still be reviewed for the affected
-scope. Read the [merge policy](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a48d0972041815067a7c74eb86c1f1f93982b43f/docs/dhf/architecture/development-policy.md#merge-policy--maintainer-directed-2026-12-05)
+scope. Read the [merge policy](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/eabcc3e4be7e76bc291e2410a993100cb4edb098/docs/dhf/architecture/development-policy.md#merge-policy--maintainer-directed-2026-12-05)
 for exact authorization and freshness rules.
 
 | Workflow | Purpose | Writes |
 | --- | --- | --- |
-| [ci.yml](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a48d0972041815067a7c74eb86c1f1f93982b43f/.github/workflows/ci.yml) | Candidate checks, affected-module tests, permanent qualification, archive request | Permanent evidence and accepted archive only on trusted routes |
-| [merge-policy.yml](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a48d0972041815067a7c74eb86c1f1f93982b43f/.github/workflows/merge-policy.yml) | Owner commands, exact qualification validation, integration and temporary branch retirement | Reviewed source refs and explicit workflow requests |
-| [extended-models.yml](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a48d0972041815067a7c74eb86c1f1f93982b43f/.github/workflows/extended-models.yml) | Separately selected expensive regression tests | Extended evidence, not primary acceptance |
-| [pages.yml](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a48d0972041815067a7c74eb86c1f1f93982b43f/.github/workflows/pages.yml) | Render qualified current documentation and isolated PR previews | Documentation/site refs; no CAD execution |
-| [history.yml](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a48d0972041815067a7c74eb86c1f1f93982b43f/.github/workflows/history.yml) | Append one archived milestone to the published history | History pages only |
-| [maintenance.yml](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a48d0972041815067a7c74eb86c1f1f93982b43f/.github/workflows/maintenance.yml) | Explicit historical verification, requalification or publication; developer diagnostics | Only the requested maintenance scope |
-| [pr-claim-change.yml](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a48d0972041815067a7c74eb86c1f1f93982b43f/.github/workflows/pr-claim-change.yml) | Control the shared PR preview slot | Preview claim administration |
+| [ci.yml](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/eabcc3e4be7e76bc291e2410a993100cb4edb098/.github/workflows/ci.yml) | Candidate checks, affected-module tests, permanent qualification, archive request | Permanent evidence and accepted archive only on trusted routes |
+| [merge-policy.yml](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/eabcc3e4be7e76bc291e2410a993100cb4edb098/.github/workflows/merge-policy.yml) | Owner commands, exact qualification validation, integration and temporary branch retirement | Reviewed source refs and explicit workflow requests |
+| [extended-models.yml](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/eabcc3e4be7e76bc291e2410a993100cb4edb098/.github/workflows/extended-models.yml) | Separately selected expensive regression tests | Extended evidence, not primary acceptance |
+| [pages.yml](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/eabcc3e4be7e76bc291e2410a993100cb4edb098/.github/workflows/pages.yml) | Render qualified current documentation and isolated PR previews | Documentation/site refs; no CAD execution |
+| [history.yml](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/eabcc3e4be7e76bc291e2410a993100cb4edb098/.github/workflows/history.yml) | Append one archived milestone to the published history | History pages only |
+| [maintenance.yml](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/eabcc3e4be7e76bc291e2410a993100cb4edb098/.github/workflows/maintenance.yml) | Explicit historical verification, requalification or publication; developer diagnostics | Only the requested maintenance scope |
+| [branch-cleanup.yml](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/eabcc3e4be7e76bc291e2410a993100cb4edb098/.github/workflows/branch-cleanup.yml) | Owner requests conservative retirement of integrated temporary branches | Eligible branch refs only; preserves active, permanent and unique work |
+| [pr-claim-change.yml](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/eabcc3e4be7e76bc291e2410a993100cb4edb098/.github/workflows/pr-claim-change.yml) | Control the shared PR preview slot | Preview claim administration |
 
 ### Qualification execution
 
@@ -140,7 +141,7 @@ flowchart TD
 ```
 
 This diagram groups checks by dependency, not by a rigid serial schedule.
-The [qualification plan](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a48d0972041815067a7c74eb86c1f1f93982b43f/modules/build/src/forge_dev_tools/qualification_plan.py)
+The [qualification plan](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/eabcc3e4be7e76bc291e2410a993100cb4edb098/modules/build/src/forge_dev_tools/qualification_plan.py)
 defines the exact prerequisites and overlap. The runner records that plan
 and every actual check result. Source-only runs do not initialize SolidCraft.
 Full hosted primary runs normally use four workers; focused path requests
@@ -152,19 +153,19 @@ parallel with primary feedback, not in place of it.
 
 | Input | Meaning |
 | --- | --- |
-| [ci.yml](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a48d0972041815067a7c74eb86c1f1f93982b43f/ci.yml) | Active milestone, required layers and execution priority |
-| [build.yml](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a48d0972041815067a7c74eb86c1f1f93982b43f/build.yml) | Explicit temporary-branch feedback request; ignored for Ready/permanent acceptance |
-| [qualification.yml](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a48d0972041815067a7c74eb86c1f1f93982b43f/qualification.yml) | Complete, disjoint SolidCraft integration module scopes |
-| [runtime.yml](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a48d0972041815067a7c74eb86c1f1f93982b43f/runtime.yml) | Pinned CAD runtime |
-| [composition.yml](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a48d0972041815067a7c74eb86c1f1f93982b43f/composition.yml) | Required operation-composition observations |
-| [Test architecture](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a48d0972041815067a7c74eb86c1f1f93982b43f/docs/dhf/architecture/testing.md) | Test ownership and acceptance expectations |
-| [Traceability](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a48d0972041815067a7c74eb86c1f1f93982b43f/docs/dhf/architecture/traceability.md) | How specification, test and observed result are connected |
+| [ci.yml](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/eabcc3e4be7e76bc291e2410a993100cb4edb098/ci.yml) | Active milestone, required layers and execution priority |
+| [build.yml](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/eabcc3e4be7e76bc291e2410a993100cb4edb098/build.yml) | Explicit temporary-branch feedback request; ignored for Ready/permanent acceptance |
+| [qualification.yml](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/eabcc3e4be7e76bc291e2410a993100cb4edb098/qualification.yml) | Complete, disjoint SolidCraft integration module scopes |
+| [runtime.yml](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/eabcc3e4be7e76bc291e2410a993100cb4edb098/runtime.yml) | Pinned CAD runtime |
+| [composition.yml](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/eabcc3e4be7e76bc291e2410a993100cb4edb098/composition.yml) | Required operation-composition observations |
+| [Test architecture](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/eabcc3e4be7e76bc291e2410a993100cb4edb098/docs/dhf/architecture/testing.md) | Test ownership and acceptance expectations |
+| [Traceability](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/eabcc3e4be7e76bc291e2410a993100cb4edb098/docs/dhf/architecture/traceability.md) | How specification, test and observed result are connected |
 
 **Publication is downstream of qualification.** Current evidence identifies
 the source, runtime and case outcomes. Archive acceptance only occurs for
 a deliberate milestone transition or explicit recovery, not every ordinary
 merge. Pages reads qualified evidence; historical maintenance is explicit.
-Neither repeats model execution just to render a page.
+Neither repeats model execution just to render a page. Completed archive recovery is historical evidence; ordinary archiving does not reconstruct past research steps or chain history dispatches.
 
 **Evidence reuse.** On an unchanged draft-to-ready transition, existing
 complete trusted qualification may be reused after verifying the exact
@@ -304,7 +305,7 @@ relevant existing tests and any new independent regression pass, required
 documentation agrees, applicable cheap and full gates pass, and the
 evidence identifies the source, runtime and execution scope. Report
 unknown impacts and unexecuted checks. Do not merge until the applicable
-[development policy](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a48d0972041815067a7c74eb86c1f1f93982b43f/docs/dhf/architecture/development-policy.md) permits it.
+[development policy](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/eabcc3e4be7e76bc291e2410a993100cb4edb098/docs/dhf/architecture/development-policy.md) permits it.
 
 ## Experiment and inspect a model without CAD
 
@@ -397,7 +398,7 @@ the operational pilot. The others are not yet independently demonstrated.
 | Add feature | Modeling guide, architecture, approved change and public contract | Design approval, independent test and qualification |
 | Internal refactor | Architecture owner, current callers and affected tests | Preserve public behavior; no new contract IDs by default |
 | Experiment / probe | Trusted model and model-probe command above | Inspect intent, commands and measurement; not acceptance |
-| Add or modify test | [Test architecture](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a48d0972041815067a7c74eb86c1f1f93982b43f/docs/dhf/architecture/testing.md) and existing test source | Independent expectation, correct owner, targeted proof |
+| Add or modify test | [Test architecture](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/eabcc3e4be7e76bc291e2410a993100cb4edb098/docs/dhf/architecture/testing.md) and existing test source | Independent expectation, correct owner, targeted proof |
 | Debug SolidCraft failure | Exact test node, matching report and available trace | Use the exact SolidCraft reproduction route above; inspect report and trace |
 | Verify or review | Approved delta, exact diff and evidence | Apply completion rules above; distinguish historical evidence |
 
