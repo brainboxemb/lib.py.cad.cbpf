@@ -105,3 +105,9 @@ copying the deleted file and two broken documentation-map links. Update
 those consumers and retain the existing checks for reverse navigation,
 source authority, relative links and historical requirement validation.
 No CAD tests were requested or executed.
+
+Run 48248490927: all eight affected tooling modules passed, including
+the corrected verification and Pages tests. The selected unit (1656),
+integration (164) and documentation checks passed. The root format
+check rejected one long generator expression in the revised historical
+layout test. Apply the exact formatter output; no assertion change.

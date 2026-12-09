@@ -65,7 +65,9 @@ def test_dhf_is_the_single_current_authority(tmp_path: Path) -> None:
     historic_with_link = load_specifications(legacy, ids)
     assert historic_with_link is not None
     family = next(
-        row for row in historic_with_link["families"] if row["key"] == "primitives3d/box"
+        row
+        for row in historic_with_link["families"]
+        if row["key"] == "primitives3d/box"
     )
     clause = next(
         row for row in family["specifications"] if row["id"] == "SPEC-BOX-GEOMETRY"
