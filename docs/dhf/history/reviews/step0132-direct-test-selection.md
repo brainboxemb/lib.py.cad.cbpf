@@ -38,6 +38,52 @@ The requested 14 case identities were verified against the earlier run. Both foc
 
 The first source qualification failed formatting in three files; the exact formatter output was applied and the repeat passed. A first direct SolidCraft run (48262620809, three cases, 5.1 s backend) demonstrated direct execution but used the wrong witness files for the comparison. The intended comparison was corrected after reconciling I014; all fourteen I014 scope regression cases were retained. No full backend run was requested before the corrected focused result passed. The full Ready and permanent executions remain separate under the current milestone policy; #623 tracks that potential duplication.
 
+### Closeout incident — agent compliance and avoidable qualification cost
+
+The agent created `review/step0132-direct-test-selection` for #738,
+contrary to the existing AGENTS.md instruction to use issue branches
+and the owner-authorized merge policy. This was an avoidable agent
+process error, not a defect in the allowed branch roles. The merge
+policy correctly refused the branch, but only after qualification.
+The agent must validate branch naming before creating a branch or PR.
+
+The exact tested merge `cab15b7e` differed from current DEV
+`acd3d10e` in only two Markdown files. Nevertheless, run
+[48267790481](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/48267790481)
+(job 148177534142) classified the change as requiring software
+qualification. Its measured cost was:
+
+| Avoidable work | Observed |
+| --- | ---: |
+| Qualification runner | 195.6 s |
+| SolidCraft phase (included in runner) | 120.7 s |
+| SolidCraft session wall time | 120.5 s |
+| Batch containers | 4 |
+| Observed CLI launches (not test cases) | 819 |
+| Additional infrastructure module jobs | 8 |
+| Replacement PR | 1 |
+
+The times overlap and must not be added. Module execution and agent
+coordination add further overhead not included in the runner duration;
+total resource cost and productive/idle time were not measured.
+The specific reason for the classifier's conservative fallback has
+not been proved from the available evidence. It is separate from the
+confirmed branch-naming error.
+
+The agent recreated the same Markdown-only tree on a valid issue
+branch in #743. Run 48268648359 skipped software qualification and
+the module matrix; the governed merge succeeded at `8f691d1b`.
+Issue #734 was closed at 09:15:11 UTC (10:15:11 CET).
+No accepted software, qualification evidence or snapshot was changed.
+
+Maintainer correction: #745 requires the existing branch-role check
+(`merge_method`) to run before PR software qualification and module
+selection, without changing allowed roles, adding a second allowlist
+or weakening merge gates. This is a supplementary safeguard, not a
+substitute for the agent following AGENTS.md. Keep the incident cost
+in S132's retrospective, separate from S133's feature development.
+The corrective CI change is not yet implemented or qualified.
+
 Design decisions: the direct list narrows only the backend layer, not unit/integration/static/docs; implicit smoke additions are removed only from exploratory requests. The historical field names are deliberately retained to avoid changing downstream evidence contracts.
 
-Further work: #562 Hole and Shell specification quality; #623 qualification reuse. I015 remains a separate infrastructure workstream.
+Further work: #562 Hole and Shell specification quality; #623 qualification reuse; #745 early branch-role validation. Infrastructure ownership remains a separate workstream.

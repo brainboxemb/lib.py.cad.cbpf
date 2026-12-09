@@ -76,16 +76,19 @@ def test_signed_primitive_and_pattern_directions(axis, expected):
     vector = Vector(*expected)
     assert AxisLine(-axis) == AxisLine(vector)
     for constructor in (Cylinder, Cone):
-        assert constructor(d=10, h=20, axis=-axis).to_ir() == constructor(
-            d=10, h=20, axis=vector
-        ).to_ir()
+        assert (
+            constructor(d=10, h=20, axis=-axis).to_ir()
+            == constructor(d=10, h=20, axis=vector).to_ir()
+        )
     body = Box(10, 6, 4)
-    assert body.linear_pattern(
-        count=3, spacing=20, direction=-axis
-    ).to_ir() == body.linear_pattern(count=3, spacing=20, direction=vector).to_ir()
-    assert body.circular_pattern(
-        count=3, angle=90, axis=-axis
-    ).to_ir() == body.circular_pattern(count=3, angle=90, axis=vector).to_ir()
+    assert (
+        body.linear_pattern(count=3, spacing=20, direction=-axis).to_ir()
+        == body.linear_pattern(count=3, spacing=20, direction=vector).to_ir()
+    )
+    assert (
+        body.circular_pattern(count=3, angle=90, axis=-axis).to_ir()
+        == body.circular_pattern(count=3, angle=90, axis=vector).to_ir()
+    )
 
 
 @pytest.mark.parametrize(

@@ -89,3 +89,18 @@ not negative zero. Reuse the canonical hole composition example and retain
 its expected IR. Add one explicit drilling specification/verification and
 focused source tests for the generic public boundaries. No new CAD test or
 backend change. No source qualification has yet been observed.
+
+## First draft feedback and base reconciliation
+
+Run 48269417241 rejected two formatting differences in the changed
+example and new unit module; lint passed and the runner stopped after
+0.9 s. No SolidCraft execution, no unit results. Four independent module
+jobs passed. This was an avoidable agent formatting failure. Apply the
+exact reported formatter diff and keep the API example aligned with the
+canonical file. The I016 qualification and Extended are green at
+57159194; S132's corrected retrospective merged at 441ffcf3. Refresh
+against that current DEV tree and preserve I016's test relocations and
+qualification inventory without changes. No milestone advance before
+successful source feedback. The first draft was opened at 09:18:38 UTC;
+continuation resumed at 09:31:41 UTC. The interval is not measured
+productive work or CI wait.
