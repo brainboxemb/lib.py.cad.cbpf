@@ -111,3 +111,28 @@ the corrected verification and Pages tests. The selected unit (1656),
 integration (164) and documentation checks passed. The root format
 check rejected one long generator expression in the revised historical
 layout test. Apply the exact formatter output; no assertion change.
+
+## A01 acceptance checkpoint and A02 Box pilot
+
+Focused run 48248769424 on 9e720082 passed all selected source layers
+(1656 unit and 164 integration) and all eight tooling modules. Verified
+the PR diff: exactly 94 removed refines lines in 22 family files, no
+other specification line changed. Prior accepted evidence contains
+136 SPEC, 75 BKS and 305 VER records across 25 families. The active
+requirements file is absent; the archived original and historical
+reader tests are retained. The standalone Pages preview is independent.
+No CAD tests were executed in A01.
+
+Review #567 against current sources rather than copy its 11-clause
+candidate verbatim. Start with the existing three Box clauses, add one
+distinct anchor-selection clause, and separate literal corner placement
+from symbolic center placement. Retain the four existing VER and TEST
+identities; add two VER and TEST links to existing anchor matrix and
+literal translation assertions. No assertion or public behavior changes.
+Use the existing family guide to explain the modeling task. The current
+Box proof is bounded: measured bounds and volume do not establish all
+six face planes and normals; invalid literal inputs do not establish
+all symbolic rejection paths; the saved bottom-anchor edits do not
+prove all 27 anchors after CAD parameter edits. Record those gaps
+explicitly for A03 rather than claim them verified or add broad tests
+without review. Continue the shape/placement/composition pilot next.

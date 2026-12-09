@@ -1,29 +1,52 @@
 verifications:
   - id: VER-BOX-NATIVE-GEOMETRY
+    title: Closed solid, bounds and volume
     verifies: [SPEC-BOX-GEOMETRY]
     owner: integration.backend.solidcraft
-    method: Execute neutral BoxIR and independently measure the native body.
+    method: Evaluate neutral BoxIR(60, 40, 10) and measure the SolidCraft model.
     criteria:
-      - Exactly one closed body.
-      - Volume equals length * width * height.
-      - Bounds equal half extents around the default origin.
+      - Exactly one closed body is created and measured without simulation.
+      - Minimum bounds are (-30, -20, -5) mm and maximum bounds are (30, 20, 5) mm.
+      - Volume is 24000 mm³.
   - id: VER-BOX-API-DIMENSIONS
+    title: Reject invalid literal dimensions
     verifies: [primitives3d.box, SPEC-BOX-DIMENSIONS]
     owner: unit.legacy
-    method: Exercise both public Box construction and direct neutral BoxIR construction.
+    method: Construct Box and BoxIR with one invalid literal at a time in each dimension.
     criteria:
-      - INVALID_DIMENSION for each unsupported dimension input in each axis at both boundaries.
+      - Reject True, the string "10", None, zero, -1, NaN, infinity and 10 raised to the power of 1000.
+      - Each of the 48 cases raises ForgeError with code INVALID_DIMENSION.
+  - id: VER-BOX-ANCHOR-SELECTION
+    title: All 27 origin positions
+    verifies: [SPEC-BOX-ANCHOR-SELECTION]
+    owner: unit.frontend
+    method: Resolve the constructor anchors of an unplaced 60 by 40 by 10 mm Box.
+    criteria:
+      - The anchor vectors cover every combination of -1, 0 and 1 along X, Y and Z.
+      - For vector (a, b, c), the Box center equals (-30a, -20b, -5c) mm.
+  - id: VER-SC-BOX-LITERAL-PLACEMENT
+    title: Centered Box command
+    verifies: [BKS-SC-BOX-LITERAL-PLACEMENT]
+    owner: unit.backend
+    method: Translate centered BoxIR with dimensions (60, 40, 10) and (7, 3, 5) mm.
+    criteria:
+      - Exactly one BoxCommand is produced with the respective dimensions and corners (-30, -20, -5) and (-3.5, -1.5, -2.5) mm.
+      - Model and standalone shape translation produce the same command plan.
   - id: VER-SC-BOX-ANCHOR-EDIT
-    verifies: [BKS-SC-BOX-PLACEMENT]
+    title: Resize a saved bottom-anchored Box
+    verifies: [BKS-SC-BOX-PLACEMENT, SPEC-BOX-ANCHOR]
     owner: native.legacy
-    method: Inspect the native bottom-anchored Box command and measure after independent saved dimension edits.
+    method: Create, save and reopen the parameterized 40 by 30 by 10 mm bottom-anchored Box; then edit length, width and height in order.
     criteria:
-      - The selected datum remains fixed under independently varied dimensions.
-      - The three native dimensions retain their parameter names and the center Z expression depends on height.
+      - The three dimension names are retained in the SolidCraft command; center X and Y are zero and center Z depends on height_mm.
+      - Initially the bounds are (-20, -15, 0) to (20, 15, 10) mm and volume is 12000 mm³.
+      - After edits to 50, 36 and 14 mm respectively, the measured volumes are 15000, 18000 and 25200 mm³, and the respective bounds are (-25, -15, 0) to (25, 15, 10), (-25, -18, 0) to (25, 18, 10), and (-25, -18, 0) to (25, 18, 14) mm.
+      - Each edit reports no errors and at least one recomputation; the three parameter names remain available.
   - id: VER-BOX-API-INTENT
+    title: Literal model intent
     verifies: [primitives3d.box]
     owner: unit.legacy
-    method: Construct a literal Box and inspect its neutral geometry intent.
+    method: Construct Box(60, 40, 10) and inspect the resulting BoxIR.
     criteria:
-      - The three dimensions are represented as normalized floats.
-      - The resulting BoxIR is immutable.
+      - The three dimensions equal 60.0, 40.0 and 10.0 and are floats.
+      - The BoxIR cannot be modified.

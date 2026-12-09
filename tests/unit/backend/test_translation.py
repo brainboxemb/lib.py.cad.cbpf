@@ -11,6 +11,9 @@ from cbpf.ir import BodyMoveIR, BooleanIR, BoxIR, ModelIR, ShapeIR
     ("dimensions", "corner"),
     [((60, 40, 10), (-30, -20, -5)), ((7, 3, 5), (-3.5, -1.5, -2.5))],
 )
+@pytest.mark.verifies(
+    "VER-SC-BOX-LITERAL-PLACEMENT", id="TEST-SC-BOX-LITERAL-PLACEMENT"
+)
 def test_box_translation(dimensions, corner) -> None:
     """Translate a centered primitive independently of public authoring.
 
