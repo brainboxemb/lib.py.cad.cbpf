@@ -26,7 +26,7 @@ verifications:
       - Retain the example source, IR, execution ID, measured verification and preview evidence.
   - id: VER-SC-SHEET-FOLD-EDIT
     verifies: [SPEC-SHEET-FOLD, BKS-SC-SHEET-CONTINUATION]
-    owner: integration.backend
+    owner: integration.backend.solidcraft
     method: Native fixed and associative fold with independent saved edits.
     criteria:
       - One exact receiver and one rule, no synthetic solid.
@@ -34,7 +34,7 @@ verifications:
       - Saved angle and sketch-line edits remain associative.
   - id: VER-SC-SHEET-EDGE-EDIT
     verifies: [SPEC-SHEET-EDGE-FLANGE, BKS-SC-SHEET-CONTINUATION]
-    owner: integration.backend
+    owner: integration.backend.solidcraft
     method: Native full-width edge flange with saved height and angle edits.
     criteria:
       - Preserve the receiver and explicit original rule.
@@ -49,7 +49,7 @@ verifications:
       - Retain model, execution, verification, saved design and preview.
   - id: VER-SC-SHEET-HEM-EDIT
     verifies: [SPEC-SHEET-HEM, BKS-SC-SHEET-ADDITIONAL-CONTINUATION]
-    owner: integration.backend
+    owner: integration.backend.solidcraft
     method: Native hem with saved length and gap edits.
     criteria:
       - Preserve receiver, one rule and closed geometry.
@@ -57,14 +57,14 @@ verifications:
       - Gap changes inner radius and developed length independently.
   - id: VER-SC-SHEET-PATH-EDIT
     verifies: [SPEC-SHEET-PATH-FLANGE, BKS-SC-SHEET-ADDITIONAL-CONTINUATION]
-    owner: integration.backend
+    owner: integration.backend.solidcraft
     method: Native path flange with saved endpoint and radius edits.
     criteria:
       - Exact observed sketch and curve IDs bind to the existing receiver.
       - Formed bounds, volume, flat size, radius and bend allowance agree.
   - id: VER-SC-SHEET-PERFORATE-EDIT
     verifies: [SPEC-SHEET-PERFORATE, BKS-SC-SHEET-PERFORATION]
-    owner: integration.backend
+    owner: integration.backend.solidcraft
     method: Native manufacturing annotation with saved hole-field edits.
     criteria:
       - Physical body identity, bounds and six B-rep faces are retained.
@@ -80,7 +80,7 @@ verifications:
       - Retain model, execution, verification, saved design and preview.
   - id: VER-SC-SHEET-CUT-PATTERN-EDIT
     verifies: [SPEC-SHEET-CUT-PATTERN, BKS-SC-SHEET-CUT-PATTERN]
-    owner: integration.backend
+    owner: integration.backend.solidcraft
     method: Native physical mixed openings, rectangular feature pattern, fold and saved count/pitch edits.
     criteria:
       - One exact sheet receiver, one direct cut and one observed feature source; no annotation or tool bodies.
@@ -88,7 +88,7 @@ verifications:
       - Native thickness, rule, bend and developed dimensions remain valid through saved edits.
   - id: VER-SC-SHEET-COMPONENT-EDIT
     verifies: [SPEC-SHEET-COMPONENT, BKS-SC-SHEET-COMPONENT]
-    owner: integration.backend
+    owner: integration.backend.solidcraft
     method: Native assembly with two independent sheet definitions, a linked copy, cut/pattern/fold and saved count edits.
     criteria:
       - Exact component membership, linked definition and independent physical rules.
@@ -96,7 +96,7 @@ verifications:
       - Native thickness, developed dimensions and bend remain valid through edit and reopen.
   - id: VER-SC-SHEET-PHYSICAL-CUT-EDIT
     verifies: [SPEC-SHEET-PHYSICAL-CUT, BKS-SC-SHEET-PHYSICAL-CUT]
-    owner: integration.backend
+    owner: integration.backend.solidcraft
     method: Native ordinary underside counterbore before fold, then direct single-profile cut and cylinder cut of formed wall; saved edits.
     criteria:
       - Exact receiver remains closed and retains native sheet history in standalone and component-owned forms.
@@ -104,7 +104,7 @@ verifications:
       - Parameter edit and restore, native save and reopen preserve the exact rule and bend.
   - id: VER-SC-SHEET-CONTOUR-HOLE-EDIT
     verifies: [SPEC-SHEET-PHYSICAL-CUT, BKS-SC-SHEET-PHYSICAL-CUT]
-    owner: integration.backend
+    owner: integration.backend.solidcraft
     method: Native contour with two rolls, ordinary physical through-hole, saved diameter edits and reopen.
     criteria:
       - Standalone and component-owned native sheet retains exact rule and two roll dimensions.
@@ -126,7 +126,7 @@ verifications:
       - Both flat patterns and analytic volumes persist through saved thickness edits.
   - id: VER-SC-SHEET-BRACKET-EDGE-NAMES
     verifies: [SPEC-SHEET-EDGE-FLANGE, SPEC-SHEET-HEM, BKS-SC-SHEET-CONTINUATION]
-    owner: integration.backend
+    owner: integration.backend.solidcraft
     method: Form the retained catalog bracket with original fixed picks, observe each receiver topology and save native JSON.
     criteria:
       - Original blank side and top edge identities are visible before each continuation.
@@ -144,7 +144,7 @@ verifications:
 
   - id: VER-SC-SHEET-BRACKET-SEMANTIC
     verifies: [SPEC-SHEET-EDGE-FLANGE, SPEC-SHEET-HEM, BKS-SC-SHEET-CONTINUATION]
-    owner: integration.backend
+    owner: integration.backend.solidcraft
     method: Native cardinal and mixed named/cardinal bracket with saved large blank extensions and thickness edit.
     criteria:
       - Exact native continuation commands and four persistent source-edge identities agree with the retained fixed-pick control.
@@ -153,7 +153,7 @@ verifications:
 
   - id: VER-SC-SHEET-EDGE-OWNER
     verifies: [SPEC-SHEET-EDGE-FLANGE, SPEC-SHEET-COMPONENT, BKS-SC-SHEET-CONTINUATION]
-    owner: integration.backend
+    owner: integration.backend.solidcraft
     method: Overlapping local sheet definitions, opposite cardinal or named flange picks and linked occurrence.
     criteria:
       - Native commands, component membership and persisted edge maker identities remain owner-local.
@@ -171,7 +171,7 @@ verifications:
 
   - id: VER-SC-SHEET-NAMED-SKIN
     verifies: [SPEC-SHEET-EDGE-FLANGE, SPEC-SHEET-HEM, BKS-SC-SHEET-CONTINUATION]
-    owner: integration.backend
+    owner: integration.backend.solidcraft
     method: Form the same original named rim from each explicit source skin.
     criteria:
       - Native feature records the exact requested source-skin edge identity.
