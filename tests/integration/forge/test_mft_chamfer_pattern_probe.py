@@ -130,9 +130,7 @@ def _seed_edge(backend, query, name):
     ]
     names = {f["name"] for f in faces}
     edges = query(backend, "model.edges", {"body": name})["edges"]
-    (edge,) = [
-        e for e in edges if adjacent_faces(e["name"], names) == {top, bore}
-    ]
+    (edge,) = [e for e in edges if adjacent_faces(e["name"], names) == {top, bore}]
     return edge["index"]
 
 
@@ -142,10 +140,8 @@ def _verify(forge, backend, query, pitch, bevel):
     assert body.minimum == pytest.approx((-402.5, -277.5, 0), abs=1e-4)
     assert body.maximum == pytest.approx((402.5, 277.5, 18), abs=1e-4)
     expected = (
-        (805 * 555 - 2 * 20**2 - 51 * math.pi * 10**2
-         - 8 * (80 * 24 + math.pi * 12**2)) * 18
-        - 51 * math.pi * bevel**2 * (10 + bevel / 3)
-    )
+        805 * 555 - 2 * 20**2 - 51 * math.pi * 10**2 - 8 * (80 * 24 + math.pi * 12**2)
+    ) * 18 - 51 * math.pi * bevel**2 * (10 + bevel / 3)
     assert body.volume_mm3 == pytest.approx(expected, abs=0.05, rel=0)
     faces = query(backend, "model.faces", {"body": body.name})["faces"]
     cylinders = [f for f in faces if f.get("cylinder")]
@@ -169,7 +165,7 @@ def _verify(forge, backend, query, pitch, bevel):
         assert face["area"] == pytest.approx(math.pi * 12 * 18, abs=0.05, rel=0)
     cones = [f for f in faces if f.get("cone")]
     assert len(cones) == (51 if bevel else 0)
-    assert {
-        tuple(round(v, 5) for v in f["cone"]["apex"][:2]) for f in cones
-    } == (stations if bevel else set())
+    assert {tuple(round(v, 5) for v in f["cone"]["apex"][:2]) for f in cones} == (
+        stations if bevel else set()
+    )
     print(f"MFT pitch={pitch}, bevel={bevel}, volume={body.volume_mm3:.6f}")
