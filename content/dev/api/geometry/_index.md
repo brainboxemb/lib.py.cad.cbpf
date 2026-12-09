@@ -4,11 +4,11 @@ title: "Geometry"
 
 ## Reference {#modeling-api}
 
-Snapshot: **step0132**
+Snapshot: **step0133**
 
-Qualified source: `53cd6b814ff175502c0eef64117025acab0606ea`
+Qualified source: `3555e92d0377154c0b580289580f858210fa4173`
 
-Qualification: **passed (adopted)**
+Qualification: **passed**
 
 ### Geometry
 
@@ -110,7 +110,7 @@ hinge_axis = AnchorFrame(origin=(0, 33, 4), z=(1, 0, 0), x=(0, 0, -1))
 
 **Type:** Enum
 
-Select the positive Cartesian direction in the applicable frame.
+Select a positive Cartesian direction in the applicable frame. Unary minus returns the opposite unit Vector for operations accepting Vector. Operations requiring Axis alone retain their existing contract.
 
 | Member | Value | Meaning |
 | --- | --- | --- |
@@ -130,6 +130,18 @@ Orient a cylinder along X.
 from cbpf import Axis, Cylinder
 
 model = Cylinder(d=10, h=20, axis=Axis.X)
+```
+
+Compose blind holes drilling from opposite sides of a plate.
+
+```python
+from cbpf import Axis, Box, Hole
+
+seat = (
+    Hole(d=8, depth=2, direction=-Axis.Z).at(0, 0, 5)
+    + Hole(d=5, depth=2, direction=Axis.Z).at(0, 0, -5)
+)
+model = Box(60, 40, 10) + seat
 ```
 
 #### AxisLine {#geometry-axisline}
