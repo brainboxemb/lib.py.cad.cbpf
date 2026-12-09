@@ -82,7 +82,6 @@ jobs:
     permissions:
       contents: write
       pages: write
-      actions: write
     steps:
       - uses: actions/checkout@v4
         with:
@@ -107,12 +106,6 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: python -m forge_dev_tools.pages.hosting
-      - name: Request next recovered history step
-        if: inputs.lane == 'dev' && (inputs.step == 'step0134' || inputs.step == 'step0135')
-        env:
-          GH_TOKEN: ${{ github.token }}
-          STEP: ${{ inputs.step == 'step0134' && 'step0135' || 'step0136' }}
-        run: gh workflow run history.yml --repo "$GITHUB_REPOSITORY" --ref main -f mode=append -f lane=dev -f step="$STEP"
 
   bootstrap:
     if: github.event_name == 'workflow_dispatch' && github.ref_name == 'main' && inputs.mode == 'bootstrap'

@@ -84,3 +84,10 @@ reported Ruff formatting without changing the algorithm or assertions.
 A02 run 48378524715 had successful primary qualification and Pages
 request, but its independent agent publication stopped because DEV
 moved. The workflow's overall failure was not a primary test failure.
+
+Draft 48387719517 was rejected before qualification because the PR
+checkout did not match its event parents after the independent DEV
+advance. Synchronize with eabcc3e4; the intervening infrastructure
+changes have no overlapping paths with this slice. Extend the existing
+architecture reading guide and distinguish the actual candidate tree
+from remaining work. No new documentation system or public contract.

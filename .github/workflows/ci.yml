@@ -219,7 +219,6 @@ jobs:
       - name: Append verified snapshot and tags
         id: archive
         env:
-          GH_TOKEN: ${{ github.token }}
           SOURCE: ${{ steps.identity.outputs.source }}
           EVIDENCE: ${{ steps.identity.outputs.evidence }}
           MODE: ${{ inputs.mode }}
