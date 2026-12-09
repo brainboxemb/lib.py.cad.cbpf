@@ -573,7 +573,7 @@ def test_archive_keeps_published_investigations_and_rejects_missing_history(
     # Construct them in the disposable Git remote and exercise the reader.
     parent = previous
     for step, record in investigations.items():
-        def snapshot_for(corrupt: bool) -> str:
+        for corrupt in (True, False):
             files = {"identity.json": archive._identity(record).encode()}
             files.update(
                 {
@@ -585,10 +585,14 @@ def test_archive_keeps_published_investigations_and_rejects_missing_history(
             )
             entries = []
             for name, payload in sorted(files.items()):
-                blob = subprocess.check_output(
-                    ["git", "-C", str(repo), "hash-object", "-w", "--stdin"],
-                    input=payload,
-                ).decode().strip()
+                blob = (
+                    subprocess.check_output(
+                        ["git", "-C", str(repo), "hash-object", "-w", "--stdin"],
+                        input=payload,
+                    )
+                    .decode()
+                    .strip()
+                )
                 entries.append(f"100644 blob {blob}\t{name}\n")
             tree = subprocess.check_output(
                 ["git", "-C", str(repo), "mktree"],
@@ -601,7 +605,7 @@ def test_archive_keeps_published_investigations_and_rejects_missing_history(
                 for argument in ("-p", item.checkout)
             ]
             proof = git("commit-tree", tree, *parents, "-m", "Retained evidence")
-            return git(
+            snapshot = git(
                 "commit-tree",
                 record.tree,
                 "-p",
@@ -613,11 +617,11 @@ def test_archive_keeps_published_investigations_and_rejects_missing_history(
                 "-m",
                 archive._investigation_message(step, record, proof),
             )
-
-        with pytest.raises(ValueError, match="evidence digest differs"):
-            archive.validate_investigation(repo, step, snapshot_for(corrupt=True))
-        snapshot = snapshot_for(corrupt=False)
-        archive.validate_investigation(repo, step, snapshot)
+            if corrupt:
+                with pytest.raises(ValueError, match="evidence digest differs"):
+                    archive.validate_investigation(repo, step, snapshot)
+            else:
+                archive.validate_investigation(repo, step, snapshot)
         git(
             "push",
             "--atomic",
