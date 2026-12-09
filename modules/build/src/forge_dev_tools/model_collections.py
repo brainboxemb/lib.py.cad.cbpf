@@ -164,7 +164,29 @@ def pytest_collection_modifyitems(
             raise pytest.UsageError(
                 f"Incomplete native collection: {actual ^ declared}"
             )
-    if plan["requested"]:
+    if plan.get("selection_kind") == "paths":
+        if scope != "primary" or inventory is None or not plan["feedback_only"]:
+            raise pytest.UsageError(
+                "Library test paths require primary exploratory scope"
+            )
+        root = (step / "tests").resolve()
+        allowed = set(plan["effective"])
+        selected = [
+            item
+            for item in items
+            if item.path.resolve().relative_to(root).as_posix() in allowed
+        ]
+        actual = {item.path.resolve().relative_to(root).as_posix() for item in selected}
+        if (
+            not allowed
+            or actual != allowed
+            or any(item.path.name not in inventory["primary"] for item in selected)
+        ):
+            raise pytest.UsageError(
+                f"Incomplete library test selection: {allowed ^ actual}"
+            )
+        stages = {"targeted": selected}
+    elif plan["requested"]:
         groups, _ = load_config(step)
         if plan["effective"]:
             members = {file for files in groups.values() for file in files}
@@ -178,6 +200,20 @@ def pytest_collection_modifyitems(
             omitted = [item for item in items if item.path.name not in enabled]
             if not selected:
                 raise pytest.UsageError("Empty model collection selection")
+        if inventory is not None and scope != "legacy" and plan["effective"]:
+            eligible = {item.path.name for item in selected} & scoped_modules(
+                inventory, scope
+            )
+            unavailable = sorted(
+                name
+                for name in plan["requested"]
+                if not eligible.intersection(groups[name])
+            )
+            if unavailable:
+                raise pytest.UsageError(
+                    f"Requested model collections have no tests in {scope} scope: "
+                    f"{unavailable}"
+                )
         stages = _ordered_stages(selected, groups, plan)
     else:
         stages = {"full": selected}

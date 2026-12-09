@@ -1,5 +1,7 @@
 schema: 1
-branch: issue/702-step0131-specifications
-steps: [step0131]
-layers: [static, unit, docs, integration]
-run_strategy: continue-on-error
+branch: issue/734-step0132-test-paths
+steps: [step0132]
+layers: [static, unit, docs, integration, backend]
+library_tests:
+  - integration/forge/test_composite_reference_native.py
+  - native_legacy/test_parametric_placement_native.py

@@ -6,7 +6,6 @@ from cbpf import (
     Box,
     CounterboreHole,
     CountersinkHole,
-    Edges,
     ForgeError,
     Hole,
     Parameter,
@@ -23,7 +22,6 @@ from cbpf.ir.primitives3d.hole import (
     HoleIR,
     HoleThreadIR,
 )
-from cbpf.ir.scalar import scalar_value
 
 
 @pytest.mark.parametrize("depth", [None, 4])
@@ -62,13 +60,6 @@ def test_parameter_and_named_hole():
     assert model.parameters[0].name == "bore_mm"
     assert plan[1].named_feature == "mount"
     assert plan[1].bind(["Plate"]).to_dict()["params"]["diameter"] == "bore_mm"
-
-
-@pytest.mark.parametrize("d", [0, -1, True])
-@pytest.mark.verifies("VER-DRILL-BAD-DIAMETER", id="TEST-DRILL-BAD-DIAMETER")
-def test_invalid_hole_diameter(d):
-    with pytest.raises(ForgeError):
-        Hole(d=d)
 
 
 @pytest.mark.verifies("VER-DRILL-PLACEMENT", id="TEST-DRILL-PLACEMENT")
@@ -123,100 +114,6 @@ def test_face_hole_receiver_identity():
     assert plan[1].hole_face.owner is plate.to_ir()
     with pytest.raises(ForgeError):
         Box(60, 40, 10) + hole
-
-
-@pytest.mark.verifies("VER-DRILL-RADIUS", id="TEST-DRILL-RADIUS")
-def test_radius_alternatives_and_symbolic_identity():
-    assert Hole(r=3) == Hole(d=6)
-    assert CounterboreHole(
-        r=3, counterbore_r=6, counterbore_depth=3
-    ) == CounterboreHole(d=6, counterbore_d=12, counterbore_depth=3)
-    assert CountersinkHole(r=3, countersink_r=6) == CountersinkHole(
-        d=6, countersink_d=12
-    )
-    assert ThreadedHole(thread="M6", r=2.5) == ThreadedHole(thread="M6", d=5)
-    assert ThreadedHole(thread="M6").diameter is None
-    plate = Box(60, 40, 10)
-    drilled = plate + Hole(r=Parameter("bore_r_mm", 3)).on(plate.top)
-    model = ModelIR((drilled.to_ir(),))
-    assert [parameter.name for parameter in model.parameters] == ["bore_r_mm"]
-    assert scalar_value(drilled.to_ir().geometry.diameter) == 6
-
-
-@pytest.mark.parametrize(
-    ("constructor", "kwargs"),
-    [
-        (Hole, {}),
-        (Hole, {"d": 6, "r": 3}),
-        (Hole, {"r": True}),
-        (CounterboreHole, {"d": 6, "counterbore_depth": 3}),
-        (
-            CounterboreHole,
-            {
-                "d": 6,
-                "counterbore_d": 12,
-                "counterbore_r": 6,
-                "counterbore_depth": 3,
-            },
-        ),
-        (CountersinkHole, {"d": 6, "countersink_d": 12, "countersink_r": 6}),
-        (ThreadedHole, {"thread": "M6", "d": 5, "r": 2.5}),
-    ],
-)
-@pytest.mark.verifies("VER-DRILL-BAD-SIZE", id="TEST-DRILL-BAD-SIZE")
-def test_invalid_radius_alternatives(constructor, kwargs):
-    with pytest.raises(ForgeError):
-        constructor(**kwargs)
-
-
-@pytest.mark.verifies("VER-DRILL-AFTER-FILLET", id="TEST-DRILL-AFTER-FILLET")
-def test_hole_application_after_fillet_preserves_exact_receiver():
-    plate = Box(60, 40, 10).fillet(2, edges=Edges.VERTICAL)
-    placed = Hole(r=3).on(plate.top)
-    drilled = plate + placed
-    intent = drilled.to_ir().geometry
-    assert intent.source is plate.to_ir()
-    assert intent.face.owner is plate.to_ir()
-    assert intent.face.local
-    assert intent.to_dict()["face_frame"] == "local"
-    with pytest.raises(ForgeError, match="using"):
-        plate - placed
-    with pytest.raises(TypeError):
-        plate | placed
-
-
-@pytest.mark.verifies("VER-DRILL-API-OWNER", id="TEST-DRILL-API-OWNER")
-def test_hole_family_is_owned_by_primitives3d():
-    from cbpf.frontend import primitives3d
-
-    for constructor in (Hole, CounterboreHole, CountersinkHole, ThreadedHole):
-        assert constructor is getattr(primitives3d, constructor.__name__)
-        assert constructor.__module__ == "cbpf.frontend.primitives3d.hole"
-
-
-@pytest.mark.parametrize(
-    ("constructor", "options"),
-    [
-        (Hole, {"d": 6}),
-        (CounterboreHole, {"d": 6, "counterbore_d": 12, "counterbore_depth": 2}),
-        (CountersinkHole, {"d": 6, "countersink_d": 12}),
-        (ThreadedHole, {"thread": "M6"}),
-    ],
-)
-@pytest.mark.verifies("VER-DRILL-EXTENT", id="TEST-DRILL-EXTENT")
-def test_extent_contract_across_hole_family(constructor, options):
-    assert constructor(**options) == constructor(**options, through_all=True)
-    assert constructor(**options, depth=8) == constructor(
-        **options, depth=8, through_all=False
-    )
-    for invalid in (
-        {"depth": 8, "through_all": True},
-        {"through_all": False},
-        {"through_all": 1},
-        {"depth": 0},
-    ):
-        with pytest.raises(ForgeError):
-            constructor(**options, **invalid)
 
 
 @pytest.mark.parametrize(

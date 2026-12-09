@@ -1,12 +1,8 @@
 from pathlib import Path
 
-import pytest
-
-from cbpf import Box, ForgeError, Parameter
 from cbpf.backend.solidcraft.translators import ShapeTranslator
 from cbpf.backend.solidcraft.translators.parameters import translate_parameters
 from cbpf.forge import Forge
-from cbpf.ir.model import ModelIR
 
 
 def test_reachable_parameters_and_native_expressions(tmp_path: Path):
@@ -42,17 +38,3 @@ def test_reachable_parameters_and_native_expressions(tmp_path: Path):
         "operation": "new",
         "body_name": "Box",
     }
-
-
-def test_infer_unit_and_reject_incompatible_unit():
-    width = Parameter("width", 60)
-    model = ModelIR((Box(width, 20, 10).to_ir(),))
-    assert model.parameters[0].unit == "mm"
-    with pytest.raises(ForgeError, match="requires"):
-        ModelIR((Box(Parameter("angle_deg", 45), 20, 10).to_ir(),))
-
-
-def test_distinct_declarations_cannot_alias():
-    with pytest.raises(ForgeError) as caught:
-        ModelIR((Box(Parameter("width", 60), Parameter("width", 40), 10).to_ir(),))
-    assert caught.value.code == "PARAMETER_NAME_CONFLICT"

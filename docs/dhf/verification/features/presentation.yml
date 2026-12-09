@@ -7,13 +7,13 @@ verifications:
       - "Both IR values agree, geometry identity is unchanged, the original remains unannotated, normalized RGB and final plan material/appearance agree."
   - id: VER-PRES-DENSITY
     verifies: [SPEC-PRES-VALUE]
-    owner: unit.legacy
+    owner: unit.frontend
     method: "Try five invalid body material densities."
     criteria:
       - "Zero, negative, greater than 1000, NaN and Boolean densities raise ForgeError."
   - id: VER-PRES-RGB
     verifies: [SPEC-PRES-VALUE]
-    owner: unit.legacy
+    owner: unit.frontend
     method: "Try four invalid explicit body colors."
     criteria:
       - "Named, short, eight-digit and None colors raise ForgeError."
@@ -31,31 +31,31 @@ verifications:
       - "Source plan retains material, the bound move requests a native copy and final plan retains the copy color."
   - id: VER-PRES-REPLACE
     verifies: [SPEC-PRES-BODY]
-    owner: unit.legacy
+    owner: unit.frontend
     method: "Replace the material twice on an appearance-annotated body."
     criteria:
       - "Last material wins, appearance is retained and the original has no material."
   - id: VER-PRES-CONTEXT
     verifies: [SPEC-PRES-COMPONENT, SPEC-PRES-VALUE]
-    owner: unit.legacy
+    owner: unit.frontend
     method: "Compare context defaults and fluent defaults."
     criteria:
       - "Fluent calls return the same component, both IR values agree, material identity is retained and no CAD parameter is published."
   - id: VER-PRES-FACTORY
     verifies: [SPEC-PRES-FACTORY]
-    owner: unit.legacy
+    owner: unit.frontend
     method: "Pass material and appearance arguments to a decorated class factory."
     criteria:
       - "Body receives the explicit annotations; component material remains unset."
   - id: VER-PRES-EXPOSURE
     verifies: [SPEC-PRES-SEAL]
-    owner: unit.legacy
+    owner: unit.frontend
     method: "Expose a completed component by copy, move, to_ir, child or feature access."
     criteria:
       - "Each subsequent appearance assignment raises the expected diagnostic and retains the original IR identity."
   - id: VER-PRES-LINK-INTENT
     verifies: [SPEC-PRES-SEAL, SPEC-PRES-OWNERSHIP]
-    owner: unit.legacy
+    owner: unit.frontend
     method: "Annotate a nested child then create a linked copy."
     criteria:
       - "Linked source is the exact child definition; material identity is retained and subsequent assignment fails."
@@ -67,13 +67,13 @@ verifications:
       - "Ordered effective material names and appearance colors exactly match the independent expected lists."
   - id: VER-PRES-INVALID-COMPONENT
     verifies: [SPEC-PRES-VALUE, SPEC-PRES-COMPONENT]
-    owner: unit.legacy
+    owner: unit.frontend
     method: "Try invalid typed component material, named appearance and zero material density."
     criteria:
       - "All three requests raise ForgeError."
   - id: VER-PRES-CONFIG-SEAL
     verifies: [SPEC-PRES-SEAL]
-    owner: unit.legacy
+    owner: unit.frontend
     method: "Configure a material-annotated component and attempt later appearance assignment."
     criteria:
       - "Assignment fails with the before-exposing diagnostic."
