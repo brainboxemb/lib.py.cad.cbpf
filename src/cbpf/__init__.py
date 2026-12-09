@@ -42,7 +42,6 @@ from cbpf.frontend import (
     Up,
 )
 from cbpf.frontend.axis_line import AxisLine
-from cbpf.frontend.parameters.compensation import Compensation, grow, shrink
 from cbpf.frontend.components.component import (
     ChildReference,
     Occurrence,
@@ -53,6 +52,7 @@ from cbpf.frontend.components.properties import ComponentProperties
 from cbpf.frontend.features.feature import Feature, feature
 from cbpf.frontend.loft import Loft
 from cbpf.frontend.parameters import Parameter, cadmath, half, midpoint, num
+from cbpf.frontend.parameters.compensation import Compensation, grow, shrink
 from cbpf.frontend.presentation import Material
 from cbpf.frontend.primitives3d import (
     CounterboreHole,
