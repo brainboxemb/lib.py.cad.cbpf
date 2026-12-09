@@ -2,7 +2,7 @@ id: booleans.union
 name: Union
 form: binary
 operators: ["|"]
-summary: Combine shapes into a single geometry.
+summary: Join two solid shapes.
 description: |
   Use | between two Shapes to form a Boolean union. The result is a new
   composite Shape; neither original operand is changed. The + operator
@@ -12,15 +12,14 @@ description: |
   Chain multiple unions to build one part. Parentheses specify
   the composition order. The result can be moved like a primitive.
 
-  Composite operands retain their Boolean relationships in the native plan.
+  Composite operands retain their Boolean relationships in the SolidCraft command plan.
   For a + b + c, create a, then join b, then c. For a + (b + c),
-  create b, join c, then join a. The completed right union is the native
+  create b, join c, then join a. The completed right union is the SolidCraft
   target in the latter case; the IR retains the authored operand order.
 
-  Current implementation limitation: the S8 Forge SolidCraft backend
-  supports connected unions with one surviving native body. Review of
-  empty and multi-body results is tracked in design issue #44. This is not a group
-  of independent objects or an assembly.
+  Connected unions producing one solid are supported. A union is not a
+  group of independent objects or an assembly. Do not assume arbitrary
+  disconnected unions are supported.
 usage:
   - description: Combine two overlapping boxes.
     code: |
@@ -57,7 +56,7 @@ examples:
   - name: Chain three boxes
     file: examples/triple_join/model.py
     expected_file: examples/triple_join/expected-ir.yml
-  - name: Right-nested union followed by a native body move
+  - name: Right-nested union followed by a body move
     file: examples/moved_join/model.py
     expected_file: examples/moved_join/expected-ir.yml
   - name: round boss

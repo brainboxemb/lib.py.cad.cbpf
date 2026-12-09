@@ -2,7 +2,7 @@
 title: "Architecture"
 ---
 
-[Controlled source](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/42867ccc9423ea34e79ca8b856c7d289fe04bb5a/docs/dhf/architecture/README.md)
+[Controlled source](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a1b8b6ceb2f2e55eb16f3e5e99b5f439a2d87e1d/docs/dhf/architecture/README.md)
 
 # Architecture
 
@@ -53,7 +53,7 @@ S1 introduces frontend and IR plus a minimal backend-free engine model-file load
 
 ## Design review per step
 
-Explain the change in responsibilities, API, dependency graph, requirement impact, alternatives and test evidence. Review source from public entry points down to implementation. Add abstractions only for observed needs; prefer direct functions/classes to pass-through wrappers.
+Explain the change in responsibilities, API, dependency graph, affected functional specifications, alternatives and test evidence. Review source from public entry points down to implementation. Add abstractions only for observed needs; prefer direct functions/classes to pass-through wrappers.
 
 ## Object-oriented design
 
@@ -99,8 +99,8 @@ Backend choice is made by the client, not the model or the IR. Execution
 returns backend-scoped identities; stub identities are simulated, not
 geometry handles. Measure, save and screenshot are explicitly unsupported
 by the stub. There is no capability registry or second engine.
-Documentation distinguishes successful simulated execution from verified
-native geometry. REQ-015 still requires a second real CAD adapter.
+Documentation distinguishes successful simulated execution from measured
+CAD geometry. Support for another CAD system needs independent evidence.
 
 
 ## S4 Boolean intent
@@ -129,8 +129,8 @@ concrete use case. No frontend geometry evaluation is required.
 
 ## S5 Shape composition (approved direction)
 
-See [three end-to-end use cases](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/42867ccc9423ea34e79ca8b856c7d289fe04bb5a/docs/dhf/history/design/shape-ir-backend.md) and
-[change 0016](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/42867ccc9423ea34e79ca8b856c7d289fe04bb5a/docs/dhf/changes/0016-shape-composition.md). The latest snapshot
+See [three end-to-end use cases](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a1b8b6ceb2f2e55eb16f3e5e99b5f439a2d87e1d/docs/dhf/history/design/shape-ir-backend.md) and
+[change 0016](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a1b8b6ceb2f2e55eb16f3e5e99b5f439a2d87e1d/docs/dhf/changes/0016-shape-composition.md). The latest snapshot
 will use common immutable ShapeIR with geometry and position, with
 Boolean payloads retaining the operand tree. The S4 section above
 records the earlier snapshot, not the S5 architecture.
@@ -139,12 +139,12 @@ records the earlier snapshot, not the S5 architecture.
 
 The SolidCraft backend and its protocol session run unchanged in both
 native and scripted tests. Only the line-oriented Connector is injected.
-See [change 0018](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/42867ccc9423ea34e79ca8b856c7d289fe04bb5a/docs/dhf/changes/0018-connector-substitution.md). S3's separate
+See [change 0018](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a1b8b6ceb2f2e55eb16f3e5e99b5f439a2d87e1d/docs/dhf/changes/0018-connector-substitution.md). S3's separate
 StubBackend is historical, not the current testing architecture.
 
 ## S6 ordered Boolean execution
 
-See [change 0020](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/42867ccc9423ea34e79ca8b856c7d289fe04bb5a/docs/dhf/changes/0020-ordered-booleans.md). Extend BooleanIR
+See [change 0020](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a1b8b6ceb2f2e55eb16f3e5e99b5f439a2d87e1d/docs/dhf/changes/0020-ordered-booleans.md). Extend BooleanIR
 with cut/intersect, preserve the dependency tree, and bind typed native
 commands to earlier observed results. Composite tools can be realized
 before native combine; no new public geometry layer.
@@ -159,7 +159,7 @@ must not silently become a permanent API or IR invariant.
 
 ## Next modeling cases and catalog-scale decision
 
-See [next modeling use cases and implementation strategy](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/42867ccc9423ea34e79ca8b856c7d289fe04bb5a/docs/notes/proposals/modeling-next-use-cases.md).
+See [next modeling use cases and implementation strategy](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a1b8b6ceb2f2e55eb16f3e5e99b5f439a2d87e1d/docs/notes/proposals/modeling-next-use-cases.md).
 Keep the current typed path while proving heterogeneous primitives,
 anchors, topology-dependent faces and component ownership/reuse.
 Code generation and interpreted mappings remain deferred alternatives,
@@ -168,7 +168,7 @@ not current implementation tasks.
 
 ## Proposed S7 heterogeneous primitives
 
-See [change 0023](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/42867ccc9423ea34e79ca8b856c7d289fe04bb5a/docs/dhf/changes/0023-heterogeneous-primitives.md) for the next
+See [change 0023](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a1b8b6ceb2f2e55eb16f3e5e99b5f439a2d87e1d/docs/dhf/changes/0023-heterogeneous-primitives.md) for the next
 use-case design. Common ShapeIR and ordered Boolean execution remain;
 primitive-specific typed payloads and native commands are extended only.
 This section records a proposal, not accepted API signatures.
@@ -183,17 +183,17 @@ The adapter plans observed feature spans and binds actual runtime identities;
 capability checks remain backend-owned. Generic backend contracts and services
 live in backend/core; stable compatibility imports re-export the same objects.
 No adapter-specific state enters frontend or IR, and no new public feature class
-or CAD command framework is introduced. See [Change 0198](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/42867ccc9423ea34e79ca8b856c7d289fe04bb5a/docs/dhf/changes/0198-generic-operations-and-backend-core.md).
+or CAD command framework is introduced. See [Change 0198](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a1b8b6ceb2f2e55eb16f3e5e99b5f439a2d87e1d/docs/dhf/changes/0198-generic-operations-and-backend-core.md).
 
 ## S99 assembly realization order
 
-The backend-neutral assembly planner folds authored owner-local poses and copy dependencies without native handles. SolidCraft realizes the full document in three phases: definitions (including geometry), linked occurrences in source-dependency order, then captured placements. Logical copy-time placement survives the reordered realization. Observed component tree membership is checked before and after placement when linked occurrences exist. The existing public construction/copy API and IR serialization are unchanged; explicit definition instancing is a separate change (#489). See [Change 0202](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/42867ccc9423ea34e79ca8b856c7d289fe04bb5a/docs/dhf/changes/0202-assembly-execution-planning.md).
+The backend-neutral assembly planner folds authored owner-local poses and copy dependencies without native handles. SolidCraft realizes the full document in three phases: definitions (including geometry), linked occurrences in source-dependency order, then captured placements. Logical copy-time placement survives the reordered realization. Observed component tree membership is checked before and after placement when linked occurrences exist. The existing public construction/copy API and IR serialization are unchanged; explicit definition instancing is a separate change (#489). See [Change 0202](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a1b8b6ceb2f2e55eb16f3e5e99b5f439a2d87e1d/docs/dhf/changes/0202-assembly-execution-planning.md).
 
 ## S101 backend operation ownership (M2)
 
 Change 0210 separates native planning families (patterns, modifiers, rigid transforms, Booleans and standalone sketch features) from ShapeTranslator's one dependency and copy coordinator. The immutable plan DTOs retain their original aliases and metadata. One narrow per-plan context exposes the exact dependencies, prior indices and native emission; no global registry, duplicate history state or runtime query in a translator. The positive direct-primitive eligibility is equivalent over the validated neutral ShapeIR union; the registered primitive translator remains the capability owner. S99/S100 assembly planning and instance semantics are not changed.
 
-SolidCraft results.py owns standard immutable BodyResponse normalization and pure ValidatedTransition checks. The executor alone performs native commands and demanded independent owner/topology/feature observations. Exact body effects and feature identity are validated before the neutral BodyExecution ledger records them together; rejected local transitions do not partially record a feature. Existing native name, owner and mirror-removal policies remain. The native document is not a transaction and a failed native reply is not a rollback guarantee. Feature-ID domains are preserved, including the legacy pattern exception; no new native capability is asserted. See Change 0210 and compact unit contracts in tests/unit/backend/test_native_result_contracts.py and test_atomic_operation_commit.py. REQ-002/008/012/014/024/027 remain the governing requirements.
+SolidCraft results.py owns standard immutable BodyResponse normalization and pure ValidatedTransition checks. The executor alone performs native commands and demanded independent owner/topology/feature observations. Exact body effects and feature identity are validated before the neutral BodyExecution ledger records them together; rejected local transitions do not partially record a feature. Existing native name, owner and mirror-removal policies remain. The native document is not a transaction and a failed native reply is not a rollback guarantee. Feature-ID domains are preserved, including the legacy pattern exception; no new native capability is asserted. See Change 0210 and compact unit contracts in tests/unit/backend/test_native_result_contracts.py and test_atomic_operation_commit.py. The ownership, diagnostic and measured-result boundaries described above remain in force.
 
 
 ## S102 neutral geometry and parameter ownership (M3)
@@ -202,13 +202,13 @@ Change 0212 consolidates the symbolic occurrence Pose used by both the authored 
 
 Qualified primitive support is separate from world-axis bounds and from native observed topology. Anchor owns cardinal directions, Frame owns cardinal orientation, and Box/Cylinder/Sphere own local support extents. Extrude owns signed authored interval and exact profile-side extent; Loft owns section-axis support. Reference retains closed history eligibility/resolution and the literal-only direct primitive inspection boundary. Scalar coordinate arithmetic is shared but preserves the two existing near-cardinal coefficient policies. Backend observed-face and through-cut capability checks remain explicit and independent.
 
-Existing dataclass fields declare exceptional dimension roles; generic parameter traversal uses object identity and role with cycle checks, preserving declaration identity, order and unit conflict rules. No new public modeling API, IR fields or adapter capability. REQ-001/002/003/010/011/013/017; exact source and native qualification required.
+Existing dataclass fields declare exceptional dimension roles; generic parameter traversal uses object identity and role with cycle checks, preserving declaration identity, order and unit conflict rules. No new public modeling API, IR fields or adapter capability. Qualification must cover the exact source revision and the affected CAD behavior.
 
 ## S103 residual family and component ownership (M4 candidate)
 
 Change 0213 keeps existing Path elements responsible for their segment intent, with one internal normalized record and unchanged contour/native batching. Symbolic coincident closure now uses the same exact declaration-identity comparison as relative snapshots. The backend shares text-sketch capability checks while retaining caller diagnostics and extrusion-specific restrictions.
 
-Plastic spec fields own dimension/vector role and optionality; the adapter owns explicit native kind mapping. Existing Hole options own receiver applicability without a new public feature class. Component placement and selected-root compilation share ordered occurrence conversion, and function/component root binding shares the existing parameter-publication rule. No new public modeling API, serialized field, native capability or global state. See [Change 0213](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/42867ccc9423ea34e79ca8b856c7d289fe04bb5a/docs/dhf/changes/0213-residual-family-and-component-ownership.md); qualification pending.
+Plastic spec fields own dimension/vector role and optionality; the adapter owns explicit native kind mapping. Existing Hole options own receiver applicability without a new public feature class. Component placement and selected-root compilation share ordered occurrence conversion, and function/component root binding shares the existing parameter-publication rule. No new public modeling API, serialized field, native capability or global state. See [Change 0213](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a1b8b6ceb2f2e55eb16f3e5e99b5f439a2d87e1d/docs/dhf/changes/0213-residual-family-and-component-ownership.md); qualification pending.
 
 ## S118 SolidCraft execution owners (Change 0280, #618)
 

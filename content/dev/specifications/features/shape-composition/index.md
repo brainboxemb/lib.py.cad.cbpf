@@ -1,0 +1,943 @@
+---
+title: "Shape placement and composition"
+sidebar:
+  exclude: true
+excludeSearch: true
+---
+
+Build a part from separate shapes. Place the upper shape on the lower shape, join them, and use the top of the combined solid for the next operation.
+
+Snapshot **step0131** · passed
+
+[Modeling Guide](../../../modeling-guide/) · [API reference](../../../api/) · [Expected behavior](#expected-behavior) · [Verification evidence](#verification-evidence)
+
+## Create a stepped block with a through hole
+
+Start with a 60 by 40 by 10 mm Box with its bottom at Z zero. Place a 20 by 20 by 8 mm Box on its top, then join the boxes.
+
+```python
+from cbpf import Box, Cylinder
+
+plate = Box(60, 40, 10)
+pin = Cylinder(d=8, h=20)
+model = plate + pin.on(plate.top, x=10, y=5)
+```
+
+The joined solid is 18 mm high and has volume 27200 mm³ before drilling. The highest top face is at Z 18 mm. A centered 4 mm diameter through hole removes material through the full 18 mm height.
+
+[Geometry verification](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/703af3a31ff616ec1edd18710f612d0060ca995f/step0131/examples/on_top/verification.json) · [Native session trace](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/703af3a31ff616ec1edd18710f612d0060ca995f/step0131/examples/on_top/session.json) · [IR](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/703af3a31ff616ec1edd18710f612d0060ca995f/step0131/examples/on_top/ir.json) · [Execution evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/703af3a31ff616ec1edd18710f612d0060ca995f/step0131/examples/on_top/execution.json)
+
+![Native model preview](https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/703af3a31ff616ec1edd18710f612d0060ca995f/step0131/examples/on_top/preview.png)
+
+## Expected behavior
+
+| Behavior | What Forge must do |
+| --- | --- |
+| {{< forge-anchor "spec-shape-independent" "Separate shapes remain separate" >}} | Declaring independent shapes without a Boolean operation does not join them. Each standalone Box retains its own solid and position, including when the two solids overlap. |
+| {{< forge-anchor "spec-shape-join" "Join shapes explicitly" >}} | Joining two solid shapes with + or &#124; returns a new Shape and does not modify the operands. Preserve the authored operand order and grouping. A join of two connected rectangular solids produces their geometric union. |
+| {{< forge-anchor "spec-shape-cut-intersect" "Remove or retain shared material" >}} | Subtraction removes the right shape from the left shape. Intersection retains their shared material. The result is a new Shape. Preserve operand order and grouping in the model definition. Do not assume that one Shape always produces exactly one solid. |
+| {{< forge-anchor "spec-shape-place-on" "Place a shape on another shape" >}} | The on method returns a positioned child with its local bottom at the target reference, and opposing outward normals. The x and y offsets follow the target reference's tangent axes. The original child is unchanged. Placement alone does not join the shapes. |
+| {{< forge-anchor "spec-shape-reference-owner" "References identify their owning shape" >}} | A named reference belongs to the exact shape from which it was obtained. A reference to an earlier shape does not change when a new moved shape is created. A reference is not a bounds anchor. |
+| {{< forge-anchor "spec-shape-composite-top" "Continue modeling on the top of a joined solid" >}} | For a supported joined solid, a local top reference selects the outward-facing planar surface at the greatest position along the local top direction. If multiple distinct faces share that greatest position, the reference is ambiguous and must not select one arbitrarily. An explicit directional face selector is not a request to choose the highest of several faces. |
+| {{< forge-anchor "spec-shape-top-offset-edit" "Change an attached child's offset" >}} | For a supported Box joined to the top of a stepped rectangular solid, an editable tangential offset changes the child position without changing its size or detaching it from the support. This does not establish general persistent constraints or associativity for arbitrary references or topology changes. |
+
+{{< forge-details "API definition — signatures, parameters and examples" >}}
+
+[Standalone API Reference](../../../api/)
+
+## API definition
+
+Snapshot: **step0131**
+
+Qualified source: `a1b8b6ceb2f2e55eb16f3e5e99b5f439a2d87e1d`
+
+Qualification: **passed**
+
+### Transformations
+
+#### on {#transformations-on}
+
+Place the child's local bottom on the target reference, with opposing outward normals. The x and y offsets follow the target's tangent axes. Placement does not perform a Boolean operation. Origin and center targets are unsupported. For a composite TOP, SolidCraft resolves the actual top face when evaluating the model. The supported child is a Box or Cylinder aligned with the Cartesian axes; its target must be the same receiving shape in the same model or component. Other composite references are not supported by this placement method. SolidCraft supports symbolic dimensions and offsets for Box placement on TOP or BOTTOM when the target is an earlier, separate shape in the same model or component. Supported composite TOP placement also retains symbolic dimensions and offsets. Other relative placement paths require numeric coordinates and report a backend limitation otherwise.
+
+
+```python
+shape.on(target, *, x=0, y=0)
+```
+
+**Usage**
+
+Place, join and drill a stepped block.
+
+```python
+from cbpf import Anchor, Box, Hole
+
+base = Box(60, 40, 10, anchor=Anchor.BOTTOM)
+upper = Box(20, 20, 8).on(base.top)
+joined = base + upper
+model = joined + Hole(d=4).on(joined.top)
+```
+
+Place the local bottom on a target datum.
+
+```python
+from cbpf import Box, Cylinder
+
+plate = Box(60, 40, 10)
+pin = Cylinder(d=8, h=20)
+model = plate + pin.on(plate.top, x=10, y=5)
+```
+
+| Parameter | Type | Unit | Default | Description |
+| --- | --- | --- | --- | --- |
+| target | [Reference](../../../api/geometry/#geometry-reference) | — | Required | Cardinal reference on the target body.  |
+| x | Scalar | mm | 0 | Local X offset.  |
+| y | Scalar | mm | 0 | Local Y offset.  |
+
+**Returns:** Shape. A newly positioned child, without an implicit Boolean.
+
+**Complete examples**
+
+**on top**
+
+```python
+from cbpf import Box, Cylinder
+
+plate = Box(60, 40, 10)
+pin = Cylinder(d=8, h=20)
+model = plate + pin.on(plate.top, x=10, y=5)
+```
+
+**on side**
+
+```python
+from cbpf import Box, Cylinder
+
+plate = Box(60, 40, 10)
+pin = Cylinder(d=8, h=20)
+model = plate + pin.on(plate.right, x=4, y=1)
+```
+
+**Centered on the top face**
+
+```python
+from cbpf import Box, Cylinder
+
+plate = Box(60, 40, 10)
+pin = Cylinder(d=8, h=20)
+model = plate + pin.on(plate.top)
+```
+
+**Support**
+
+| Layer | Status |
+| --- | --- |
+| Frontend | available |
+| SolidCraft | observed |
+| Stub | simulated |
+
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/703af3a31ff616ec1edd18710f612d0060ca995f/step0131/examples/on_top/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/703af3a31ff616ec1edd18710f612d0060ca995f/step0131/examples/on_top/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/703af3a31ff616ec1edd18710f612d0060ca995f/step0131/examples/on_top/verification.json)
+- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/703af3a31ff616ec1edd18710f612d0060ca995f/step0131/examples/stub_on_top/execution.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/703af3a31ff616ec1edd18710f612d0060ca995f/step0131/api-examples/transformations.on/1.json)
+- [Example 2 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/703af3a31ff616ec1edd18710f612d0060ca995f/step0131/api-examples/transformations.on/2.json)
+- [Example 3 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/703af3a31ff616ec1edd18710f612d0060ca995f/step0131/api-examples/transformations.on/3.json)
+
+#### attach {#transformations-attach}
+
+A primitive supplies named local references: origin, center, top, bottom, left, right, front and back. They follow the object's authored orientation and position. Unlike Anchor.BOTTOM, cylinder.bottom remains the original cylinder end when its axis changes.
+
+Attach returns the child with its selected point coincident with the target point, outward normals opposed and X tangents aligned. The inputs are unchanged. Use Boolean operators separately to join or cut. A cutter can use its center to straddle the target surface.
+
+Verified cases cover primitives and Box rotations aligned with the X, Y or Z axes. Each reference keeps the original shape's geometry and frame. SolidCraft resolves placement when it prepares the commands. General symbolic relative coordinates, composite attachment with attach, custom references and persistent constraints in saved CAD models are not established.
+
+
+```python
+shape.attach(target, child)
+```
+
+**Usage**
+
+Automatically orient a cylinder against a box side.
+
+```python
+from cbpf import Box, Cylinder
+
+box = Box(60, 40, 10)
+cyl = Cylinder(d=8, h=20)
+model = box + cyl.attach(box.right, cyl.bottom)
+```
+
+Use an attached cylinder as a cutter.
+
+```python
+from cbpf import Box, Cylinder
+
+box = Box(60, 40, 10)
+cutter = Cylinder(d=8, h=30)
+model = box - cutter.attach(box.top, cutter.center)
+```
+
+| Parameter | Type | Unit | Default | Description |
+| --- | --- | --- | --- | --- |
+| target | [Reference](../../../api/geometry/#geometry-reference) | — | Required | Named reference on the target primitive.  |
+| child | [Reference](../../../api/geometry/#geometry-reference) | — | Required | Named reference on this exact child shape.  |
+
+**Returns:** Shape. A new oriented and positioned child. No Boolean operation is performed.
+
+**Complete examples**
+
+**Side attachment**
+
+```python
+from cbpf import Box, Cylinder
+
+box = Box(60, 40, 10)
+cyl = Cylinder(d=8, h=20)
+model = box + cyl.attach(box.right, cyl.bottom)
+```
+
+**Top attachment of an oriented cylinder**
+
+```python
+from cbpf import Anchor, Axis, Box, Cylinder
+
+box = Box(60, 40, 10, anchor=Anchor.BOTTOM).at(x=3, y=4)
+cyl = Cylinder(d=10, h=20, axis=Axis.X)
+model = box + cyl.attach(box.top, cyl.bottom)
+```
+
+**Attached cutter**
+
+```python
+from cbpf import Box, Cylinder
+
+box = Box(60, 40, 10)
+cutter = Cylinder(d=8, h=30)
+model = box - cutter.attach(box.top, cutter.center)
+```
+
+**Support**
+
+| Layer | Status |
+| --- | --- |
+| Frontend | available |
+| SolidCraft | observed |
+| Stub | simulated |
+
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/703af3a31ff616ec1edd18710f612d0060ca995f/step0131/examples/attach_side/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/703af3a31ff616ec1edd18710f612d0060ca995f/step0131/examples/attach_side/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/703af3a31ff616ec1edd18710f612d0060ca995f/step0131/examples/attach_side/verification.json)
+- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/703af3a31ff616ec1edd18710f612d0060ca995f/step0131/examples/stub_attach_side/execution.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/703af3a31ff616ec1edd18710f612d0060ca995f/step0131/api-examples/transformations.attach/1.json)
+- [Example 2 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/703af3a31ff616ec1edd18710f612d0060ca995f/step0131/api-examples/transformations.attach/2.json)
+- [Example 3 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/703af3a31ff616ec1edd18710f612d0060ca995f/step0131/api-examples/transformations.attach/3.json)
+
+### Booleans
+
+#### Union {#booleans-union}
+
+Use &#124; between two Shapes to form a Boolean union. The result is a new composite Shape; neither original operand is changed. The + operator also joins two Shapes, and additionally applies placed hole primitives. The &#124; operator accepts solid operands only.
+
+Chain multiple unions to build one part. Parentheses specify the composition order. The result can be moved like a primitive.
+
+Composite operands retain their Boolean relationships in the SolidCraft command plan. For a + b + c, create a, then join b, then c. For a + (b + c), create b, join c, then join a. The completed right union is the SolidCraft target in the latter case; the IR retains the authored operand order.
+
+Connected unions producing one solid are supported. A union is not a group of independent objects or an assembly. Do not assume arbitrary disconnected unions are supported.
+
+
+```python
+a | b
+```
+
+**Usage**
+
+Combine two overlapping boxes.
+
+```python
+from cbpf import Box
+
+model = Box(20, 20, 10) + Box(10, 10, 20)
+```
+
+Stack two boxes using a relative placement.
+
+```python
+from cbpf import Box
+
+lower = Box(10, 10, 5)
+upper = Box(20, 20, 8).move(z=6.5)
+model = lower + upper
+```
+
+Chain three shapes.
+
+```python
+from cbpf import Box
+
+a = Box(30, 30, 5)
+b = Box(20, 20, 8).move(z=6.5)
+c = Box(10, 10, 5).move(z=13)
+model = a + b + c
+```
+
+| Parameter | Type | Unit | Default | Description |
+| --- | --- | --- | --- | --- |
+| a | Shape | — | Required | Left geometry operand.  |
+| b | Shape | — | Required | Right geometry operand.  |
+
+**Returns:** Shape. A new joined shape preserving operand order and nesting.
+
+**Complete examples**
+
+**Stack two boxes**
+
+```python
+from cbpf import Box
+
+lower = Box(10, 10, 5)
+upper = Box(20, 20, 8).move(z=6.5)
+model = lower | upper
+```
+
+**Overlapping boxes**
+
+```python
+from cbpf import Box
+
+model = Box(60, 40, 10) + Box(20, 10, 15)
+```
+
+**Chain three boxes**
+
+```python
+from cbpf import Box
+
+a = Box(30, 30, 5)
+b = Box(20, 20, 8).move(z=6.5)
+c = Box(10, 10, 5).move(z=13)
+model = a + b + c
+```
+
+**Right-nested union followed by a body move**
+
+```python
+from cbpf import Box
+
+a = Box(30, 30, 5)
+b = Box(20, 20, 8).move(z=6.5)
+c = Box(10, 10, 5).move(z=13)
+model = (a + (b + c)).move(x=2)
+```
+
+**round boss**
+
+```python
+from cbpf import Box, Cylinder
+
+model = Box(60, 40, 10) + Cylinder(d=10, h=20).move(z=10)
+```
+
+**Support**
+
+| Layer | Status |
+| --- | --- |
+| Frontend | available |
+| SolidCraft | observed |
+| Stub | simulated |
+
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/703af3a31ff616ec1edd18710f612d0060ca995f/step0131/examples/join/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/703af3a31ff616ec1edd18710f612d0060ca995f/step0131/examples/join/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/703af3a31ff616ec1edd18710f612d0060ca995f/step0131/examples/join/verification.json)
+- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/703af3a31ff616ec1edd18710f612d0060ca995f/step0131/examples/stub_join/execution.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/703af3a31ff616ec1edd18710f612d0060ca995f/step0131/api-examples/booleans.union/1.json)
+- [Example 2 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/703af3a31ff616ec1edd18710f612d0060ca995f/step0131/api-examples/booleans.union/2.json)
+- [Example 3 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/703af3a31ff616ec1edd18710f612d0060ca995f/step0131/api-examples/booleans.union/3.json)
+- [Example 4 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/703af3a31ff616ec1edd18710f612d0060ca995f/step0131/api-examples/booleans.union/4.json)
+- [Example 5 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/703af3a31ff616ec1edd18710f612d0060ca995f/step0131/api-examples/booleans.union/5.json)
+
+#### Cut {#booleans-cut}
+
+Subtract the right shape from the left shape. The operands remain unchanged; the result is a composite Shape. Use parentheses to control the order of mixed Boolean operations.
+
+SolidCraft supports cuts that leave one solid and a rectangular through-cut that splits a Box into two solids. Arbitrary subsequent operations on split solids and successful empty results are not established.
+
+
+```python
+a - b
+```
+
+**Usage**
+
+Cut a rectangular through-hole.
+
+```python
+from cbpf import Box
+
+a = Box(60, 40, 10)
+b = Box(20, 10, 20)
+model = a - b
+```
+
+Cut a previously joined shape.
+
+```python
+from cbpf import Box
+
+a = Box(60, 40, 10)
+b = Box(20, 20, 5).move(z=7.5)
+c = Box(10, 10, 30)
+model = (a + b) - c
+```
+
+| Parameter | Type | Unit | Default | Description |
+| --- | --- | --- | --- | --- |
+| a | Shape | — | Required | Left geometry operand.  |
+| b | Shape | — | Required | Right solid shape.  |
+
+**Returns:** Shape. A new composite shape preserving operand order and nesting.
+
+**Complete examples**
+
+**cut**
+
+```python
+from cbpf import Box
+
+a = Box(60, 40, 10)
+b = Box(20, 10, 20)
+model = a - b
+```
+
+**moved cut**
+
+```python
+from cbpf import Box
+
+a = Box(60, 40, 10)
+b = Box(20, 10, 20).move(x=15)
+model = a - b
+```
+
+**nested cut**
+
+```python
+from cbpf import Box
+
+a = Box(60, 40, 10)
+b = Box(20, 20, 5).move(z=7.5)
+c = Box(10, 10, 30)
+model = (a + b) - c
+```
+
+**unchanged cut**
+
+```python
+from cbpf import Box
+
+a = Box(60, 40, 10)
+b = Box(20, 10, 20).move(x=100)
+model = a - b
+```
+
+**round through hole**
+
+```python
+from cbpf import Box, Cylinder
+
+model = Box(60, 40, 10) - Cylinder(d=10, h=20)
+```
+
+**Support**
+
+| Layer | Status |
+| --- | --- |
+| Frontend | available |
+| SolidCraft | observed |
+| Stub | simulated |
+
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/703af3a31ff616ec1edd18710f612d0060ca995f/step0131/examples/cut/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/703af3a31ff616ec1edd18710f612d0060ca995f/step0131/examples/cut/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/703af3a31ff616ec1edd18710f612d0060ca995f/step0131/examples/cut/verification.json)
+- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/703af3a31ff616ec1edd18710f612d0060ca995f/step0131/examples/stub_cut/execution.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/703af3a31ff616ec1edd18710f612d0060ca995f/step0131/api-examples/booleans.cut/1.json)
+- [Example 2 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/703af3a31ff616ec1edd18710f612d0060ca995f/step0131/api-examples/booleans.cut/2.json)
+- [Example 3 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/703af3a31ff616ec1edd18710f612d0060ca995f/step0131/api-examples/booleans.cut/3.json)
+- [Example 4 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/703af3a31ff616ec1edd18710f612d0060ca995f/step0131/api-examples/booleans.cut/4.json)
+- [Example 5 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/703af3a31ff616ec1edd18710f612d0060ca995f/step0131/api-examples/booleans.cut/5.json)
+
+#### Intersect {#booleans-intersect}
+
+Keep only the geometry shared by both shapes. The operands remain unchanged; the result is a composite Shape. Use parentheses to control the order of mixed Boolean operations.
+
+SolidCraft supports intersections producing one closed solid. A successful empty result or arbitrary multi-solid intersection is not established. The tested disjoint intersection reports an error.
+
+
+```python
+a & b
+```
+
+**Usage**
+
+Keep the overlap of two boxes.
+
+```python
+from cbpf import Box
+
+a = Box(60, 40, 10)
+b = Box(20, 10, 20)
+model = a & b
+```
+
+Intersect with a composite tool.
+
+```python
+from cbpf import Box
+
+a = Box(60, 40, 10)
+b = Box(20, 20, 20).move(x=-5)
+c = Box(20, 20, 20).move(x=5)
+model = a & (b + c)
+```
+
+| Parameter | Type | Unit | Default | Description |
+| --- | --- | --- | --- | --- |
+| a | Shape | — | Required | Left geometry operand.  |
+| b | Shape | — | Required | Right geometry operand.  |
+
+**Returns:** Shape. A new composite shape preserving operand order and nesting.
+
+**Complete examples**
+
+**intersect**
+
+```python
+from cbpf import Box
+
+a = Box(60, 40, 10)
+b = Box(20, 10, 20)
+model = a & b
+```
+
+**composite intersect**
+
+```python
+from cbpf import Box
+
+a = Box(60, 40, 10)
+b = Box(20, 20, 20).move(x=-5)
+c = Box(20, 20, 20).move(x=5)
+model = a & (b + c)
+```
+
+**containing intersect**
+
+```python
+from cbpf import Box
+
+a = Box(60, 40, 10)
+b = Box(100, 100, 100)
+model = a & b
+```
+
+**curved intersect**
+
+```python
+from cbpf import Cylinder, Sphere
+
+model = Cylinder(d=30, h=10) & Sphere(10)
+```
+
+**Support**
+
+| Layer | Status |
+| --- | --- |
+| Frontend | available |
+| SolidCraft | observed |
+| Stub | simulated |
+
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/703af3a31ff616ec1edd18710f612d0060ca995f/step0131/examples/intersect/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/703af3a31ff616ec1edd18710f612d0060ca995f/step0131/examples/intersect/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/703af3a31ff616ec1edd18710f612d0060ca995f/step0131/examples/intersect/verification.json)
+- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/703af3a31ff616ec1edd18710f612d0060ca995f/step0131/examples/stub_intersect/execution.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/703af3a31ff616ec1edd18710f612d0060ca995f/step0131/api-examples/booleans.intersect/1.json)
+- [Example 2 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/703af3a31ff616ec1edd18710f612d0060ca995f/step0131/api-examples/booleans.intersect/2.json)
+- [Example 3 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/703af3a31ff616ec1edd18710f612d0060ca995f/step0131/api-examples/booleans.intersect/3.json)
+- [Example 4 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/703af3a31ff616ec1edd18710f612d0060ca995f/step0131/api-examples/booleans.intersect/4.json)
+
+### Geometry
+
+#### Reference {#geometry-reference}
+
+**Type:** Value object
+
+An object-owned named datum; its frame follows the owner snapshot.
+
+```python
+Reference(owner: ShapeIR, name: Literal['origin', 'center', 'top', 'bottom', 'left', 'right', 'front', 'back'], is_extrusion_datum: bool)
+```
+
+| Field | Type |
+| --- | --- |
+| `owner` | ShapeIR |
+| `name` | Literal&#91;'origin', 'center', 'top', 'bottom', 'left', 'right', 'front', 'back'&#93; |
+| `is_extrusion_datum` | bool |
+
+```python
+Reference.extrusion_datum() -> tuple[ScalarXYZ, Frame]
+```
+
+Resolve an authored extrusion datum with its scalar dependencies.
+
+```python
+Reference.orientation_frame() -> Frame
+```
+
+Resolve only the orientation of a named datum.
+
+```python
+Reference.primitive_datum() -> tuple[ScalarXYZ, Frame] | None
+```
+
+Resolve a qualified bare primitive's symbolic cardinal support.
+
+```python
+Reference.frame() -> Frame
+```
+
+Resolve the point and outward-facing frame from the owner.
+
+```python
+Reference.to_dict() -> dict[str, object]
+```
+
+Serialize the semantic reference and its immutable owner.
+
+Use object-owned named references without manually constructing them.
+
+```python
+from cbpf import Box, Cylinder
+
+box = Box(60, 40, 10)
+cyl = Cylinder(d=8, h=20)
+model = box + cyl.attach(box.right, cyl.bottom)
+```
+
+Keep a historical base cap for a finite cut after a later join.
+
+```python
+from cbpf import Circle2D, Direction, Plane, Rectangle2D, Sketch
+
+depth_mm = 10
+with Sketch("Base", plane=Plane.XZ) as sketch:
+    Rectangle2D(60, 40)
+base = sketch.extrude(depth_mm)
+with Sketch("Guide", plane=base.back) as sketch:
+    Rectangle2D(20, 10)
+body = base + sketch.extrude(3)
+with Sketch("Marks", plane=base.front) as sketch:
+    Circle2D(d=4).move(x=15)
+model = body - sketch.extrude(2, dir=Direction.NEGATIVE)
+```
+
+Use the current axial cap of a box joined to a two-section loft.
+
+```python
+from cbpf import Box, Circle2D, Direction, Loft, Rectangle2D, Sketch
+
+body = Box(60, 40, 5, anchor="bottom")
+with Sketch("Lower section", offset=5) as lower:
+    Rectangle2D(60, 40)
+with Sketch("Upper section", offset=15) as upper:
+    Rectangle2D(40, 20)
+body = body + Loft([lower, upper])
+with Sketch("Current top", plane=body.top) as cut:
+    Circle2D(d=4)
+model = body - cut.extrude(2, dir=Direction.NEGATIVE)
+```
+
+
+{{< /forge-details >}}
+
+{{< forge-details "Backend specification — how the contract is realized" >}}
+
+#### solidcraft · Cut a rectangular solid into two solids {#bks-sc-shape-split-cut}
+
+SolidCraft supports a rectangular through-cut that separates one Box into two closed solids. Return both measured solids. This does not establish support for arbitrary subsequent operations on multi-solid results. A disjoint intersection is not a qualified successful empty result.
+
+Realizes: [`SPEC-SHAPE-CUT-INTERSECT`](#spec-shape-cut-intersect)
+
+#### solidcraft · Resolve the selected planar support {#bks-sc-shape-top-selection}
+
+Select from observed planar faces of the exact receiving solid. Match the outward normal in the authored local frame and compare the projected plane positions for a local top reference. Reject missing observations or tied highest faces. Do not infer the support plane from the authored bounding box.
+
+Realizes: [`SPEC-SHAPE-COMPOSITE-TOP`](#spec-shape-composite-top), [`SPEC-SHAPE-REFERENCE-OWNER`](#spec-shape-reference-owner)
+
+#### solidcraft · Attach to the exact joined receiver {#bks-sc-shape-top-attachment}
+
+For supported composite top placement, resolve the existing receiving solid in the same model or component. Join the placed child to that solid. Preserve supported symbolic tangent offsets in the saved SolidCraft model. Do not substitute an unrelated solid or fall back to a numeric frame when the required support is unavailable.
+
+Realizes: [`SPEC-SHAPE-PLACE-ON`](#spec-shape-place-on), [`SPEC-SHAPE-TOP-OFFSET-EDIT`](#spec-shape-top-offset-edit)
+
+{{< /forge-details >}}
+
+## Verification evidence
+
+**10 verification obligations** · 7 functional specifications · 3 backend specifications
+
+Snapshot: **step0131** · Qualification: **passed**
+
+Qualified source: `a1b8b6ceb2f2e55eb16f3e5e99b5f439a2d87e1d`
+
+Expand a check to see its acceptance criteria, test implementation and observed cases. A declared test is not evidence that it passed or that its assertions are sufficient.
+
+Native runtime: solidcraft-cli 0.57.0.
+
+[Full verification matrix](../../verification-matrix/)
+
+{{< forge-record "ver-shape-independent" "Measure separate rectangular solids" "Legacy native" "ok" "2 passed" >}}
+
+Evaluate two independent Boxes, once separated and once overlapping, then reopen each saved model.
+
+**Acceptance criteria**
+
+- Exactly two closed solids with volumes 3000 and 24000 mm³.
+- Both sets of bounds and identities agree with their individual dimensions and placements after reopening.
+
+Verification ID: `VER-SHAPE-INDEPENDENT`
+
+Verifies: [`SPEC-SHAPE-INDEPENDENT`](#spec-shape-independent)
+
+Owner: native.legacy
+
+Test: **[TEST-SHAPE-INDEPENDENT](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a1b8b6ceb2f2e55eb16f3e5e99b5f439a2d87e1d/tests/native_legacy/test_independent_bodies.py#L22)**
+
+| Exact pytest case | Outcome |
+| --- | --- |
+| tests/native_legacy/test_independent_bodies.py::test_independent_native_bodies&#91;independent_bodies-40&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/703af3a31ff616ec1edd18710f612d0060ca995f/step0131/native-workers/worker-3/tests/backend.xml) |
+| tests/native_legacy/test_independent_bodies.py::test_independent_native_bodies&#91;overlapping_bodies-0&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/703af3a31ff616ec1edd18710f612d0060ca995f/step0131/native-workers/worker-3/tests/backend.xml) |
+
+{{< /forge-record >}}
+
+{{< forge-record "ver-shape-join-intent" "Preserve operands and authored join grouping" "Legacy unit" "ok" "1 passed" >}}
+
+Compose three Boxes with both join operators and two grouping orders.
+
+**Acceptance criteria**
+
+- The original first operand is unchanged.
+- The new Shape retains the exact authored order and grouping; the two join operators produce equivalent intent.
+
+Verification ID: `VER-SHAPE-JOIN-INTENT`
+
+Verifies: [`SPEC-SHAPE-JOIN`](#spec-shape-join)
+
+Owner: unit.legacy
+
+Test: **[TEST-SHAPE-JOIN-INTENT](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a1b8b6ceb2f2e55eb16f3e5e99b5f439a2d87e1d/tests/unit/test_boolean.py#L9)**
+
+| Exact pytest case | Outcome |
+| --- | --- |
+| tests/unit/test_boolean.py::test_composite_preserves_order | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/703af3a31ff616ec1edd18710f612d0060ca995f/step0131/tests/unit.xml) |
+
+{{< /forge-record >}}
+
+{{< forge-record "ver-shape-cut-intersect-intent" "Preserve cut and intersection order" "Legacy unit" "ok" "1 passed" >}}
+
+Construct ordered cut and intersection expressions with three Boxes.
+
+**Acceptance criteria**
+
+- The IR records the respective operators, exact operand order and grouping.
+- Non-shape operands are rejected.
+
+Verification ID: `VER-SHAPE-CUT-INTERSECT-INTENT`
+
+Verifies: [`SPEC-SHAPE-CUT-INTERSECT`](#spec-shape-cut-intersect)
+
+Owner: unit.legacy
+
+Test: **[TEST-SHAPE-CUT-INTERSECT-INTENT](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a1b8b6ceb2f2e55eb16f3e5e99b5f439a2d87e1d/tests/unit/test_boolean.py#L42)**
+
+| Exact pytest case | Outcome |
+| --- | --- |
+| tests/unit/test_boolean.py::test_ordered_cut_and_intersection | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/703af3a31ff616ec1edd18710f612d0060ca995f/step0131/tests/unit.xml) |
+
+{{< /forge-record >}}
+
+{{< forge-record "ver-shape-place-on" "Place the child in the target frame" "Frontend unit" "ok" "1 passed" >}}
+
+Place an 8 mm diameter, 20 mm long cylinder on the right reference of a 60 by 40 by 10 mm plate at offsets 4 and 1 mm.
+
+**Acceptance criteria**
+
+- The exact target owner and offsets are retained in the attachment.
+- Child bottom and top points are (30, 4, 1) and (50, 4, 1) mm.
+- The original child's bottom remains at the origin.
+
+Verification ID: `VER-SHAPE-PLACE-ON`
+
+Verifies: [`SPEC-SHAPE-PLACE-ON`](#spec-shape-place-on)
+
+Owner: unit.frontend
+
+Test: **[TEST-SHAPE-PLACE-ON](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a1b8b6ceb2f2e55eb16f3e5e99b5f439a2d87e1d/tests/unit/frontend/test_surface_placement.py#L10)**
+
+| Exact pytest case | Outcome |
+| --- | --- |
+| tests/unit/frontend/test_surface_placement.py::test_on_uses_local_bottom_and_surface_offsets | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/703af3a31ff616ec1edd18710f612d0060ca995f/step0131/tests/unit.xml) |
+
+{{< /forge-record >}}
+
+{{< forge-record "ver-shape-reference-owner" "Reject unrelated or stale references" "Frontend unit" "ok" "1 passed" >}}
+
+Try foreign, stale, self and repeated attachment references on equal independent Boxes and compare the earlier reference with a moved shape.
+
+**Acceptance criteria**
+
+- Invalid attachments are rejected; the composite top belongs to the exact composite.
+- Earlier and moved top reference points remain (0, 0, 5) and (0, 0, 25) mm.
+
+Verification ID: `VER-SHAPE-REFERENCE-OWNER`
+
+Verifies: [`SPEC-SHAPE-REFERENCE-OWNER`](#spec-shape-reference-owner)
+
+Owner: unit.frontend
+
+Test: **[TEST-SHAPE-REFERENCE-OWNER](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a1b8b6ceb2f2e55eb16f3e5e99b5f439a2d87e1d/tests/unit/frontend/test_attachment_intent.py#L105)**
+
+| Exact pytest case | Outcome |
+| --- | --- |
+| tests/unit/frontend/test_attachment_intent.py::test_reference_ownership_and_explicit_scope | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/703af3a31ff616ec1edd18710f612d0060ca995f/step0131/tests/unit.xml) |
+
+{{< /forge-record >}}
+
+{{< forge-record "ver-shape-top-projection" "Distinguish local top and explicit directional face" "Legacy unit" "ok" "1 passed" >}}
+
+Supply a rotated owner's local top with observed matching planes at X 5 and X 12 mm.
+
+**Acceptance criteria**
+
+- Select the plane at X 12, irrespective of its Z coordinate.
+- An explicit right-face selector with two matching planes reports AMBIGUOUS_FACE.
+
+Verification ID: `VER-SHAPE-TOP-PROJECTION`
+
+Verifies: [`SPEC-SHAPE-COMPOSITE-TOP`](#spec-shape-composite-top), [`BKS-SC-SHAPE-TOP-SELECTION`](#bks-sc-shape-top-selection)
+
+Owner: unit.legacy
+
+Test: **[TEST-SHAPE-TOP-PROJECTION](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a1b8b6ceb2f2e55eb16f3e5e99b5f439a2d87e1d/tests/unit/test_composite_reference.py#L51)**
+
+| Exact pytest case | Outcome |
+| --- | --- |
+| tests/unit/test_composite_reference.py::test_local_top_projects_actual_plane_points_and_explicit_face_stays_strict | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/703af3a31ff616ec1edd18710f612d0060ca995f/step0131/tests/unit.xml) |
+
+{{< /forge-record >}}
+
+{{< forge-record "ver-shape-top-ambiguity" "Reject a tied highest top" "Forge native" "ok" "1 passed" >}}
+
+Join two raised regions at equal height to a rectangular plate and request a hole on the composite top.
+
+**Acceptance criteria**
+
+- SolidCraft execution reports AMBIGUOUS_FACE rather than placing the hole on an arbitrary region.
+
+Verification ID: `VER-SHAPE-TOP-AMBIGUITY`
+
+Verifies: [`SPEC-SHAPE-COMPOSITE-TOP`](#spec-shape-composite-top), [`BKS-SC-SHAPE-TOP-SELECTION`](#bks-sc-shape-top-selection)
+
+Owner: integration.forge
+
+Test: **[TEST-SHAPE-TOP-AMBIGUITY](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a1b8b6ceb2f2e55eb16f3e5e99b5f439a2d87e1d/tests/integration/forge/test_composite_reference_native.py#L109)**
+
+| Exact pytest case | Outcome |
+| --- | --- |
+| tests/integration/forge/test_composite_reference_native.py::test_composite_top_equal_height_is_ambiguous | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/703af3a31ff616ec1edd18710f612d0060ca995f/step0131/native-workers/worker-3/tests/backend.xml) |
+
+{{< /forge-record >}}
+
+{{< forge-record "ver-shape-top-step" "Place, join and drill a stepped block" "Forge native" "ok" "1 passed" >}}
+
+Place a 20 by 20 by 8 mm Box on a bottom-anchored 60 by 40 by 10 mm Box using on, join, and drill a centered 4 mm through hole on the resulting top.
+
+**Acceptance criteria**
+
+- The placed upper Box has bottom and top points (0, 0, 10) and (0, 0, 18) mm before evaluation.
+- The drilled result is one closed solid with bounds (-30, -20, 0) to (30, 20, 18) mm and volume 27200 minus 72 times pi mm³.
+- The observed highest planar top is at Z 18 mm with area 400 minus 4 times pi mm².
+- The centered cylindrical hole has radius 2 mm and cylindrical wall area 72 times pi mm².
+
+Verification ID: `VER-SHAPE-TOP-STEP`
+
+Verifies: [`SPEC-SHAPE-JOIN`](#spec-shape-join), [`SPEC-SHAPE-PLACE-ON`](#spec-shape-place-on), [`SPEC-SHAPE-COMPOSITE-TOP`](#spec-shape-composite-top)
+
+Owner: integration.forge
+
+Test: **[TEST-SHAPE-TOP-STEP](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a1b8b6ceb2f2e55eb16f3e5e99b5f439a2d87e1d/tests/integration/forge/test_composite_reference_native.py#L160)**
+
+| Exact pytest case | Outcome |
+| --- | --- |
+| tests/integration/forge/test_composite_reference_native.py::test_relative_stepped_box_with_through_hole | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/703af3a31ff616ec1edd18710f612d0060ca995f/step0131/native-workers/worker-3/tests/backend.xml) |
+
+{{< /forge-record >}}
+
+{{< forge-record "ver-shape-top-offset-edit" "Move the attached Box in a saved model" "Forge native" "ok" "1 passed" >}}
+
+Join an 8 by 6 by 4 mm Box to the top of an 18 mm high stepped solid, save, reopen and change its X offset from 2 to -2 mm.
+
+**Acceptance criteria**
+
+- One closed solid retains volume 27392 mm³ and maximum bounds (30, 20, 22) mm.
+- The sole upward planar face at Z 22 has area 48 mm² and centroid (offset, 0, 22) mm before and after the edit.
+
+Verification ID: `VER-SHAPE-TOP-OFFSET-EDIT`
+
+Verifies: [`SPEC-SHAPE-TOP-OFFSET-EDIT`](#spec-shape-top-offset-edit), [`BKS-SC-SHAPE-TOP-ATTACHMENT`](#bks-sc-shape-top-attachment)
+
+Owner: integration.forge
+
+Test: **[TEST-SHAPE-TOP-OFFSET-EDIT](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a1b8b6ceb2f2e55eb16f3e5e99b5f439a2d87e1d/tests/integration/forge/test_composite_reference_native.py#L129)**
+
+| Exact pytest case | Outcome |
+| --- | --- |
+| tests/integration/forge/test_composite_reference_native.py::test_composite_top_symbolic_offset_after_join | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/703af3a31ff616ec1edd18710f612d0060ca995f/step0131/native-workers/worker-3/tests/backend.xml) |
+
+{{< /forge-record >}}
+
+{{< forge-record "ver-shape-split-cut" "Measure both solids after a separating cut" "Legacy native" "unknown" "Unmapped" >}}
+
+Subtract a centered 10 by 60 by 20 mm Box from a centered 60 by 40 by 10 mm Box.
+
+**Acceptance criteria**
+
+- Two closed solids each have volume 10000 mm³.
+- Bounds are (-30, -20, -5) to (-5, 20, 5) and (5, -20, -5) to (30, 20, 5) mm and persist after reopening.
+
+Verification ID: `VER-SHAPE-SPLIT-CUT`
+
+Verifies: [`BKS-SC-SHAPE-SPLIT-CUT`](#bks-sc-shape-split-cut)
+
+Owner: native.legacy
+
+Evidence: **Unmapped**.
+
+{{< /forge-record >}}
+
+{{< forge-details "Controlled specification references" >}}
+
+| Identity | Contract | Refines / realizes |
+| --- | --- | --- |
+| [`SPEC-SHAPE-INDEPENDENT`](#spec-shape-independent) | Separate shapes remain separate | — |
+| [`SPEC-SHAPE-JOIN`](#spec-shape-join) | Join shapes explicitly | — |
+| [`SPEC-SHAPE-CUT-INTERSECT`](#spec-shape-cut-intersect) | Remove or retain shared material | — |
+| [`SPEC-SHAPE-PLACE-ON`](#spec-shape-place-on) | Place a shape on another shape | — |
+| [`SPEC-SHAPE-REFERENCE-OWNER`](#spec-shape-reference-owner) | References identify their owning shape | — |
+| [`SPEC-SHAPE-COMPOSITE-TOP`](#spec-shape-composite-top) | Continue modeling on the top of a joined solid | — |
+| [`SPEC-SHAPE-TOP-OFFSET-EDIT`](#spec-shape-top-offset-edit) | Change an attached child's offset | — |
+| [`BKS-SC-SHAPE-SPLIT-CUT`](#bks-sc-shape-split-cut) | Cut a rectangular solid into two solids | [`SPEC-SHAPE-CUT-INTERSECT`](#spec-shape-cut-intersect) |
+| [`BKS-SC-SHAPE-TOP-SELECTION`](#bks-sc-shape-top-selection) | Resolve the selected planar support | [`SPEC-SHAPE-COMPOSITE-TOP`](#spec-shape-composite-top), [`SPEC-SHAPE-REFERENCE-OWNER`](#spec-shape-reference-owner) |
+| [`BKS-SC-SHAPE-TOP-ATTACHMENT`](#bks-sc-shape-top-attachment) | Attach to the exact joined receiver | [`SPEC-SHAPE-PLACE-ON`](#spec-shape-place-on), [`SPEC-SHAPE-TOP-OFFSET-EDIT`](#spec-shape-top-offset-edit) |
+
+{{< /forge-details >}}
+

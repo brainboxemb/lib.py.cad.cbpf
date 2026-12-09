@@ -9,8 +9,8 @@ in verification files. See [the architecture](../architecture/traceability.md).
 
 1. Read the accepted change and existing public contract; choose or refine a
    functional SPEC ID in docs/dhf/specifications/<category>/<family>.yml.
-   Link canonical API IDs in the family api list, optionally existing REQ IDs
-   in each clause refines list.
+   Link canonical API IDs in the family api list. Start from the modeling
+   problem; do not introduce repository requirement IDs.
 2. Describe backend-specific implementation behavior in
    docs/dhf/specifications/backends/<backend>/<family>.yml. A BKS realizes one or
    more SPEC clauses; keep backend-dependent behavior out of common clauses.
@@ -30,7 +30,7 @@ in verification files. See [the architecture](../architecture/traceability.md).
    ~~~
 
    Keep the existing Given/When/Then descriptions, independent numerical
-   expectations and explicit native lifecycle fixtures. For unproven criteria
+   expectations and explicit CAD session fixtures. For unproven criteria
    leave the VER unmapped; don't attach a marker merely to improve a count.
 5. Run the existing qualification entrypoint. For a focused branch, use its
    build.yml and the normal selected layers; then full active-step qualification

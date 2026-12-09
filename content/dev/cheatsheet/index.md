@@ -4,11 +4,11 @@ title: "Cheatsheet"
 
 ## Syntax {#modeling-cheatsheet}
 
-Snapshot: **step0130**
+Snapshot: **step0131**
 
-Qualified source: `42867ccc9423ea34e79ca8b856c7d289fe04bb5a`
+Qualified source: `a1b8b6ceb2f2e55eb16f3e5e99b5f439a2d87e1d`
 
-Qualification: **passed (adopted)**
+Qualification: **passed**
 
 {{< forge-anchor "forge-api-cheatsheet-marker" "" >}}
 
@@ -254,7 +254,7 @@ Qualification: **passed (adopted)**
 | [Cut 2D](../api/booleans/#booleans-cut2d) | Operator | `a - b` | Remove the right planar material from the left. |
 | [Intersect](../api/booleans/#booleans-intersect) | Operator | `a & b` | Keep only the geometry shared by both shapes. |
 | [Intersect 2D](../api/booleans/#booleans-intersect2d) | Operator | `a & b` | Retain the planar material shared by both operands. |
-| [Union](../api/booleans/#booleans-union) | Operator | `a \| b` | Combine shapes into a single geometry. |
+| [Union](../api/booleans/#booleans-union) | Operator | `a \| b` | Join two solid shapes. |
 | [Union 2D](../api/booleans/#booleans-union2d) | Operator | `a + b / a \| b` | Combine both planar material areas. A contained circle does not create a hole. |
 
 ## Parameters

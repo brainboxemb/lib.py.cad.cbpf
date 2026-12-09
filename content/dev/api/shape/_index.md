@@ -45,4 +45,4 @@ See [primitives](../primitives3d/) for constructors.
 | [Addition](../booleans/#booleans-add) | `a + b` | Join solid shapes or apply a placed native feature. |
 | [Cut](../booleans/#booleans-cut) | `a - b` | Subtract the right solid shape from the left shape. |
 | [Intersect](../booleans/#booleans-intersect) | `a &amp; b` | Keep only the geometry shared by both shapes. |
-| [Union](../booleans/#booleans-union) | `a &#124; b` | Combine shapes into a single geometry. |
+| [Union](../booleans/#booleans-union) | `a &#124; b` | Join two solid shapes. |

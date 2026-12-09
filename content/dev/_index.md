@@ -30,19 +30,17 @@ title: "Development"
 
 Lane: **Development**
 
-Source revision: `42867ccc9423ea34e79ca8b856c7d289fe04bb5a`
+Source revision: `a1b8b6ceb2f2e55eb16f3e5e99b5f439a2d87e1d`
 
-Evidence revision: `428563e517caabdeeb0c65aa6bd3b55eadde96d0`
+Evidence revision: `703af3a31ff616ec1edd18710f612d0060ca995f`
 
 Only published qualification evidence is shown here. Failed candidate runs remain in GitHub Actions.
 
-Latest source step: **step0130**
+Latest source step: **step0131**
 
-Original execution: `6878d7af0d080b5e9a362c3bb399304d9f04f72b` (adopted evidence; no tests re-executed).
+Latest published qualification: **[step0131](history/step0131/)**
 
-Latest published qualification: **step0130 (current revision)**
-
-Qualified source: `42867ccc9423ea34e79ca8b856c7d289fe04bb5a`
+Qualified source: `a1b8b6ceb2f2e55eb16f3e5e99b5f439a2d87e1d`
 
 History is published independently.
 
@@ -53,7 +51,6 @@ History is published independently.
 
 ## Project documentation
 
-- [Requirements](guide/requirements/)
 - [Architecture](guide/architecture/)
 - [Design Impact](guide/design-impact/)
 - [Development plan](guide/plan/)
