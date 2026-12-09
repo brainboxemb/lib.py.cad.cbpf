@@ -61,4 +61,19 @@ consumer need. The compiler and IR are unchanged in this slice.
 - Full Ready and permanent qualification. No new milestone or historical
   snapshot change.
 
-No software implementation or test result is claimed by this record.
+## Implemented candidate
+
+The four implementation modules were moved; expressions.py is byte-identical
+to the former parameters.py. The other three differ only by their scalar
+import path. Five callers were updated, one export-identity case added,
+and the existing exact file/import allowlist adjusted. No runtime logic,
+IR, backend commands, API contract or active milestone changed.
+
+Draft run 48364464992 at bcd1a223 passed lint, format, types, six
+architecture tests, all 1,701 unit tests, test contracts and API checks
+(32.8 seconds). Earlier attempts stopped at four import-order findings
+and one formatter difference; neither reached unit execution. The current
+architecture document now includes six Mermaid dependency, flow and
+sequence diagrams. The final exact-head/base Ready qualification and
+permanent qualification remain mandatory. No geometry equivalence claim
+from source-only evidence.
