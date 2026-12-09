@@ -200,6 +200,20 @@ def pytest_collection_modifyitems(
             omitted = [item for item in items if item.path.name not in enabled]
             if not selected:
                 raise pytest.UsageError("Empty model collection selection")
+        if inventory is not None and scope != "legacy" and plan["effective"]:
+            eligible = {item.path.name for item in selected} & scoped_modules(
+                inventory, scope
+            )
+            unavailable = sorted(
+                name
+                for name in plan["requested"]
+                if not eligible.intersection(groups[name])
+            )
+            if unavailable:
+                raise pytest.UsageError(
+                    f"Requested model collections have no tests in {scope} scope: "
+                    f"{unavailable}"
+                )
         stages = _ordered_stages(selected, groups, plan)
     else:
         stages = {"full": selected}

@@ -115,3 +115,32 @@ backend run at the current milestone before changing the milestone
 number. Compare against S131 A04's 13 requested cases and 79 additional
 automatic core/smoke cases; do not treat summed case durations as wall
 time or infer an unmeasured speedup.
+
+
+## Direct execution and I014 reconciliation
+
+Draft bb317f6c, run 48262620809, passed all eight affected infrastructure
+modules and static, unit, source documentation and selected SolidCraft
+checks after the active group file was removed. Actual request:
+test_native_placement_probe.py and
+test_solidcraft_plate_composition_native.py. Three cases passed, 558
+deselected, backend elapsed 5.1 s. No implicit smoke cases ran. This
+was a valid functional test of direct selection, but those were the
+wrong files for the intended comparison with S131 A04.
+
+Read the original S131 run 48251969276 instead of relying on the
+group descriptions. It selected 93 passing cases, 468 deselected,
+43.1 s backend. The two requested groups map to
+test_composite_reference_native.py (five cases, including the new
+stepped-box proof) and test_parametric_placement_native.py (nine cases).
+The other 79 cases were automatic core/smoke coverage. Correct the
+request to these two exact files. Compare actual case identities and
+wall time, not an estimate based on JUnit sums.
+
+I014 #732 is merged at 96dbd956. Preserve its 14 regression cases
+and the exact group rejection condition. Apply that condition only
+inside the historical group branch, where group membership exists;
+the direct path branch already checks eligible collected paths. Both
+branches share the existing full scope filter. Do not request Ready
+acceptance until I014 permanent evidence is green and the integration
+boundary with I015 is clear.

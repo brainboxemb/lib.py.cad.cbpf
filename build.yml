@@ -1,7 +1,7 @@
 schema: 1
 branch: issue/734-step0132-test-paths
-steps: [step0131]
-layers: [static, unit, docs, backend]
+steps: [step0132]
+layers: [static, unit, docs, integration, backend]
 library_tests:
-  - native_legacy/test_solidcraft_plate_composition_native.py
-  - native_legacy/test_native_placement_probe.py
+  - integration/forge/test_composite_reference_native.py
+  - native_legacy/test_parametric_placement_native.py
