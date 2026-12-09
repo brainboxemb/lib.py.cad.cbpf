@@ -35,14 +35,20 @@ live issues/PRs; resume only the assigned workstream.
   Routine parity and internal implementation within approved scope follow
   the detailed policy without repeated approval.
 - Keep frontend and IR backend-independent. Use independent expected
-  behavior and the cheapest reliable test layer; native backend tests
+  behavior and the cheapest reliable test layer; backend integration tests
   consume neutral IR, not public frontend constructors.
 - Preserve one active root package, immutable accepted snapshots, test
   assertions and exact qualification gates. Never change production Forge.
 - Use issue branches/PRs and the owner-authorized merge policy; no direct
   API merge. Do not race another track's accepted step publication.
-- Engineering text is English; report verified results, gaps and evidence
-  to the user in their language. Do not claim unattended work.
+- Write clear, ordinary engineering English in all new and revised prose.
+  Do not use the word `native` as a descriptive term. Name the actual
+  system or operation: SolidCraft command, saved SolidCraft document,
+  measured solid, or backend integration test. Preserve exact existing
+  code identifiers, paths, protocol fields and historical quotations.
+  Do not invent jargon or rename identifiers merely for wording cleanup.
+  Report verified results, gaps and evidence to the user in their language.
+  Do not claim unattended work.
 
 Read the applicable detailed policy sections before editing or accepting changes. It owns
 all existing approvals, completion, history, merge and parallel-track
