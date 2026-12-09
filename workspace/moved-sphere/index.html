@@ -16,8 +16,8 @@ from cbpf import Sphere model = Sphere(10).move(x=3, y=-2, z=6) Model parameters
 No named model parameters declared.
 Expected model setup (IR) { &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;radius&#34;: 10, &#34;type&#34;: &#34;sphere&#34; }, &#34;position&#34;: [ 3, -2, 6 ] } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 Body Closed Volume (mm³) Bounds (mm) Sphere true 4188.790204786391 Min: [-7.000000000000005,-12.000000000000004,-4]
-Max: [13.000000000000002,8.000000000000004,16] Complete published geometry report { &#34;checks&#34;: { &#34;body_count&#34;: true, &#34;closed&#34;: true, &#34;created_identity&#34;: true, &#34;maximum&#34;: true, &#34;minimum&#34;: true, &#34;volume_mm3&#34;: true }, &#34;execution_id&#34;: &#34;326f2e29-4544-47c6-89a0-b959aaaad5f9&#34;, &#34;expected&#34;: { &#34;body_count&#34;: 1, &#34;closed&#34;: true, &#34;maximum&#34;: [ 13, 8, 16 ], &#34;minimum&#34;: [ -7, -12, -4 ], &#34;volume_mm3&#34;: 4188.790204786391 }, &#34;observed&#34;: { &#34;body_count&#34;: 1, &#34;closed&#34;: true, &#34;maximum&#34;: [ 13.000000000000002, 8.000000000000004, 16 ], &#34;minimum&#34;: [ -7.000000000000005, -12.000000000000004, -4 ], &#34;name&#34;: &#34;Sphere&#34;, &#34;volume_mm3&#34;: 4188.790204786391 }, &#34;result&#34;: &#34;passed&#34;, &#34;tolerances&#34;: { &#34;coordinates_mm&#34;: 0.000001, &#34;volume_mm3&#34;: 0.00001 } } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0125 · passed
-Source revision: 1c91243805caa6aa73c0ac0fa922b3a1c00809fc
+Max: [13.000000000000002,8.000000000000004,16] Complete published geometry report { &#34;checks&#34;: { &#34;body_count&#34;: true, &#34;closed&#34;: true, &#34;created_identity&#34;: true, &#34;maximum&#34;: true, &#34;minimum&#34;: true, &#34;volume_mm3&#34;: true }, &#34;execution_id&#34;: &#34;bd022bd0-d47d-4193-9612-0c5cbf89595e&#34;, &#34;expected&#34;: { &#34;body_count&#34;: 1, &#34;closed&#34;: true, &#34;maximum&#34;: [ 13, 8, 16 ], &#34;minimum&#34;: [ -7, -12, -4 ], &#34;volume_mm3&#34;: 4188.790204786391 }, &#34;observed&#34;: { &#34;body_count&#34;: 1, &#34;closed&#34;: true, &#34;maximum&#34;: [ 13.000000000000002, 8.000000000000004, 16 ], &#34;minimum&#34;: [ -7.000000000000005, -12.000000000000004, -4 ], &#34;name&#34;: &#34;Sphere&#34;, &#34;volume_mm3&#34;: 4188.790204786391 }, &#34;result&#34;: &#34;passed&#34;, &#34;tolerances&#34;: { &#34;coordinates_mm&#34;: 0.000001, &#34;volume_mm3&#34;: 0.00001 } } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0125 · passed
+Source revision: d2ac25e2ada3055da86906f218031c41a7b1aa94
 Related record Overview API Reference Sphere Create a spherical solid with a selectable origin.
 Sphere(radius=None, *, r=None, d=None, anchor=Anchor.CENTER, name=None)
 Create a sphere centered on the local XYZ origin with a finite positive radius in millimeters. Supply exactly one of legacy radius (positional or keyword), r or d. Sphere(10), Sphere(radius=10), Sphere(r=10) and Sphere(d=20) are equivalent. No change to positional semantics. Anchor selects a bounds datum, which may be outside the curved surface. The sphere has no orientation axis. Dimensions may be literal or symbolic with any constructor anchor. The selected bounds datum remains invariant when editable dimensions change; native coordinates preserve the dimension dependencies. Parameters radius · Scalar | None (mm) Legacy positional or keyword radius, finite and positive. r · Scalar | None (mm) Positive radius; alternative to radius and d. d · Scalar | None (mm) Positive diameter; alternative to radius and r. anchor · Anchor | str Bounds datum placed at the local origin. name · str | None Optional authored body name. Full API Reference
@@ -4429,7 +4429,7 @@ model = Sphere(10).move(x=3, y=-2, z=6)
     &#34;minimum&#34;: true,
     &#34;volume_mm3&#34;: true
   },
-  &#34;execution_id&#34;: &#34;326f2e29-4544-47c6-89a0-b959aaaad5f9&#34;,
+  &#34;execution_id&#34;: &#34;bd022bd0-d47d-4193-9612-0c5cbf89595e&#34;,
   &#34;expected&#34;: {
     &#34;body_count&#34;: 1,
     &#34;closed&#34;: true,
@@ -4475,7 +4475,7 @@ model = Sphere(10).move(x=3, y=-2, z=6)
   
   Qualification context
   step0125 · passed
-  Source revision: 1c91243805caa6aa73c0ac0fa922b3a1c00809fc
+  Source revision: d2ac25e2ada3055da86906f218031c41a7b1aa94
   
   
 
@@ -4550,8 +4550,8 @@ from cbpf import Sphere model = Sphere(10).move(x=3, y=-2, z=6) Model parameters
 No named model parameters declared.
 Expected model setup (IR) { &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;radius&#34;: 10, &#34;type&#34;: &#34;sphere&#34; }, &#34;position&#34;: [ 3, -2, 6 ] } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 Body Closed Volume (mm³) Bounds (mm) Sphere true 4188.790204786391 Min: [-7.000000000000005,-12.000000000000004,-4]
-Max: [13.000000000000002,8.000000000000004,16] Complete published geometry report { &#34;checks&#34;: { &#34;body_count&#34;: true, &#34;closed&#34;: true, &#34;created_identity&#34;: true, &#34;maximum&#34;: true, &#34;minimum&#34;: true, &#34;volume_mm3&#34;: true }, &#34;execution_id&#34;: &#34;326f2e29-4544-47c6-89a0-b959aaaad5f9&#34;, &#34;expected&#34;: { &#34;body_count&#34;: 1, &#34;closed&#34;: true, &#34;maximum&#34;: [ 13, 8, 16 ], &#34;minimum&#34;: [ -7, -12, -4 ], &#34;volume_mm3&#34;: 4188.790204786391 }, &#34;observed&#34;: { &#34;body_count&#34;: 1, &#34;closed&#34;: true, &#34;maximum&#34;: [ 13.000000000000002, 8.000000000000004, 16 ], &#34;minimum&#34;: [ -7.000000000000005, -12.000000000000004, -4 ], &#34;name&#34;: &#34;Sphere&#34;, &#34;volume_mm3&#34;: 4188.790204786391 }, &#34;result&#34;: &#34;passed&#34;, &#34;tolerances&#34;: { &#34;coordinates_mm&#34;: 0.000001, &#34;volume_mm3&#34;: 0.00001 } } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0125 · passed
-Source revision: 1c91243805caa6aa73c0ac0fa922b3a1c00809fc
+Max: [13.000000000000002,8.000000000000004,16] Complete published geometry report { &#34;checks&#34;: { &#34;body_count&#34;: true, &#34;closed&#34;: true, &#34;created_identity&#34;: true, &#34;maximum&#34;: true, &#34;minimum&#34;: true, &#34;volume_mm3&#34;: true }, &#34;execution_id&#34;: &#34;bd022bd0-d47d-4193-9612-0c5cbf89595e&#34;, &#34;expected&#34;: { &#34;body_count&#34;: 1, &#34;closed&#34;: true, &#34;maximum&#34;: [ 13, 8, 16 ], &#34;minimum&#34;: [ -7, -12, -4 ], &#34;volume_mm3&#34;: 4188.790204786391 }, &#34;observed&#34;: { &#34;body_count&#34;: 1, &#34;closed&#34;: true, &#34;maximum&#34;: [ 13.000000000000002, 8.000000000000004, 16 ], &#34;minimum&#34;: [ -7.000000000000005, -12.000000000000004, -4 ], &#34;name&#34;: &#34;Sphere&#34;, &#34;volume_mm3&#34;: 4188.790204786391 }, &#34;result&#34;: &#34;passed&#34;, &#34;tolerances&#34;: { &#34;coordinates_mm&#34;: 0.000001, &#34;volume_mm3&#34;: 0.00001 } } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0125 · passed
+Source revision: d2ac25e2ada3055da86906f218031c41a7b1aa94
 Related record Overview API Reference Sphere Create a spherical solid with a selectable origin.
 Sphere(radius=None, *, r=None, d=None, anchor=Anchor.CENTER, name=None)
 Create a sphere centered on the local XYZ origin with a finite positive radius in millimeters. Supply exactly one of legacy radius (positional or keyword), r or d. Sphere(10), Sphere(radius=10), Sphere(r=10) and Sphere(d=20) are equivalent. No change to positional semantics. Anchor selects a bounds datum, which may be outside the curved surface. The sphere has no orientation axis. Dimensions may be literal or symbolic with any constructor anchor. The selected bounds datum remains invariant when editable dimensions change; native coordinates preserve the dimension dependencies. Parameters radius · Scalar | None (mm) Legacy positional or keyword radius, finite and positive. r · Scalar | None (mm) Positive radius; alternative to radius and d. d · Scalar | None (mm) Positive diameter; alternative to radius and r. anchor · Anchor | str Bounds datum placed at the local origin. name · str | None Optional authored body name. Full API Reference
@@ -4567,8 +4567,8 @@ from cbpf import Sphere model = Sphere(10).move(x=3, y=-2, z=6) Model parameters
 No named model parameters declared.
 Expected model setup (IR) { &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;radius&#34;: 10, &#34;type&#34;: &#34;sphere&#34; }, &#34;position&#34;: [ 3, -2, 6 ] } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 Body Closed Volume (mm³) Bounds (mm) Sphere true 4188.790204786391 Min: [-7.000000000000005,-12.000000000000004,-4]
-Max: [13.000000000000002,8.000000000000004,16] Complete published geometry report { &#34;checks&#34;: { &#34;body_count&#34;: true, &#34;closed&#34;: true, &#34;created_identity&#34;: true, &#34;maximum&#34;: true, &#34;minimum&#34;: true, &#34;volume_mm3&#34;: true }, &#34;execution_id&#34;: &#34;326f2e29-4544-47c6-89a0-b959aaaad5f9&#34;, &#34;expected&#34;: { &#34;body_count&#34;: 1, &#34;closed&#34;: true, &#34;maximum&#34;: [ 13, 8, 16 ], &#34;minimum&#34;: [ -7, -12, -4 ], &#34;volume_mm3&#34;: 4188.790204786391 }, &#34;observed&#34;: { &#34;body_count&#34;: 1, &#34;closed&#34;: true, &#34;maximum&#34;: [ 13.000000000000002, 8.000000000000004, 16 ], &#34;minimum&#34;: [ -7.000000000000005, -12.000000000000004, -4 ], &#34;name&#34;: &#34;Sphere&#34;, &#34;volume_mm3&#34;: 4188.790204786391 }, &#34;result&#34;: &#34;passed&#34;, &#34;tolerances&#34;: { &#34;coordinates_mm&#34;: 0.000001, &#34;volume_mm3&#34;: 0.00001 } } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0125 · passed
-Source revision: 1c91243805caa6aa73c0ac0fa922b3a1c00809fc
+Max: [13.000000000000002,8.000000000000004,16] Complete published geometry report { &#34;checks&#34;: { &#34;body_count&#34;: true, &#34;closed&#34;: true, &#34;created_identity&#34;: true, &#34;maximum&#34;: true, &#34;minimum&#34;: true, &#34;volume_mm3&#34;: true }, &#34;execution_id&#34;: &#34;bd022bd0-d47d-4193-9612-0c5cbf89595e&#34;, &#34;expected&#34;: { &#34;body_count&#34;: 1, &#34;closed&#34;: true, &#34;maximum&#34;: [ 13, 8, 16 ], &#34;minimum&#34;: [ -7, -12, -4 ], &#34;volume_mm3&#34;: 4188.790204786391 }, &#34;observed&#34;: { &#34;body_count&#34;: 1, &#34;closed&#34;: true, &#34;maximum&#34;: [ 13.000000000000002, 8.000000000000004, 16 ], &#34;minimum&#34;: [ -7.000000000000005, -12.000000000000004, -4 ], &#34;name&#34;: &#34;Sphere&#34;, &#34;volume_mm3&#34;: 4188.790204786391 }, &#34;result&#34;: &#34;passed&#34;, &#34;tolerances&#34;: { &#34;coordinates_mm&#34;: 0.000001, &#34;volume_mm3&#34;: 0.00001 } } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0125 · passed
+Source revision: d2ac25e2ada3055da86906f218031c41a7b1aa94
 Related record Overview API Reference Sphere Create a spherical solid with a selectable origin.
 Sphere(radius=None, *, r=None, d=None, anchor=Anchor.CENTER, name=None)
 Create a sphere centered on the local XYZ origin with a finite positive radius in millimeters. Supply exactly one of legacy radius (positional or keyword), r or d. Sphere(10), Sphere(radius=10), Sphere(r=10) and Sphere(d=20) are equivalent. No change to positional semantics. Anchor selects a bounds datum, which may be outside the curved surface. The sphere has no orientation axis. Dimensions may be literal or symbolic with any constructor anchor. The selected bounds datum remains invariant when editable dimensions change; native coordinates preserve the dimension dependencies. Parameters radius · Scalar | None (mm) Legacy positional or keyword radius, finite and positive. r · Scalar | None (mm) Positive radius; alternative to radius and d. d · Scalar | None (mm) Positive diameter; alternative to radius and r. anchor · Anchor | str Bounds datum placed at the local origin. name · str | None Optional authored body name. Full API Reference
@@ -9001,7 +9001,7 @@ No explicit example-to-verification evidence link in this projection.">
   <h2>Model</h2>
   
     <figure class="forge-example-preview">
-      <a href="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/04d8551403022249d1c524ac31dfc7990cd165b9/current/step0125/examples/moved_sphere/preview.png"><img src="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/04d8551403022249d1c524ac31dfc7990cd165b9/current/step0125/examples/moved_sphere/preview.png" alt="Native preview of Moved sphere" loading="lazy"></a>
+      <a href="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/94b388a3f6f1310faef3c941a3c9e0730b73afd9/current/step0125/examples/moved_sphere/preview.png"><img src="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/94b388a3f6f1310faef3c941a3c9e0730b73afd9/current/step0125/examples/moved_sphere/preview.png" alt="Native preview of Moved sphere" loading="lazy"></a>
       <figcaption>Published native model preview</figcaption>
     </figure>
   
@@ -9407,7 +9407,7 @@ No explicit example-to-verification evidence link in this projection.">
     
   
   <h2>Model source</h2>
-  <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1c91243805caa6aa73c0ac0fa922b3a1c00809fc/examples/moved_sphere/model.py"><code>examples/moved_sphere/model.py</code></a></p>
+  <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d2ac25e2ada3055da86906f218031c41a7b1aa94/examples/moved_sphere/model.py"><code>examples/moved_sphere/model.py</code></a></p>
   <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">cbpf</span> <span class="kn">import</span> <span class="n">Sphere</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="n">model</span> <span class="o">=</span> <span class="n">Sphere</span><span class="p">(</span><span class="mi">10</span><span class="p">)</span><span class="o">.</span><span class="n">move</span><span class="p">(</span><span class="n">x</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">y</span><span class="o">=-</span><span class="mi">2</span><span class="p">,</span> <span class="n">z</span><span class="o">=</span><span class="mi">6</span><span class="p">)</span>
@@ -9483,7 +9483,7 @@ No explicit example-to-verification evidence link in this projection.">
     "minimum": true,
     "volume_mm3": true
   },
-  "execution_id": "326f2e29-4544-47c6-89a0-b959aaaad5f9",
+  "execution_id": "bd022bd0-d47d-4193-9612-0c5cbf89595e",
   "expected": {
     "body_count": 1,
     "closed": true,
@@ -9525,11 +9525,11 @@ No explicit example-to-verification evidence link in this projection.">
   
   <h2>Published files</h2>
   
-    <ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/04d8551403022249d1c524ac31dfc7990cd165b9/current/step0125/examples/moved_sphere/execution.json">Execution evidence</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/04d8551403022249d1c524ac31dfc7990cd165b9/current/step0125/examples/moved_sphere/verification.json">Geometry verification</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/04d8551403022249d1c524ac31dfc7990cd165b9/current/step0125/examples/moved_sphere/ir.json">IR</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/04d8551403022249d1c524ac31dfc7990cd165b9/current/step0125/examples/moved_sphere/model.sc">Native model</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/04d8551403022249d1c524ac31dfc7990cd165b9/current/step0125/examples/moved_sphere/session.json">Native session trace</a></li></ul>
+    <ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/94b388a3f6f1310faef3c941a3c9e0730b73afd9/current/step0125/examples/moved_sphere/execution.json">Execution evidence</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/94b388a3f6f1310faef3c941a3c9e0730b73afd9/current/step0125/examples/moved_sphere/verification.json">Geometry verification</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/94b388a3f6f1310faef3c941a3c9e0730b73afd9/current/step0125/examples/moved_sphere/ir.json">IR</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/94b388a3f6f1310faef3c941a3c9e0730b73afd9/current/step0125/examples/moved_sphere/model.sc">Native model</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/94b388a3f6f1310faef3c941a3c9e0730b73afd9/current/step0125/examples/moved_sphere/session.json">Native session trace</a></li></ul>
   
   <h2>Qualification context</h2>
   <p>step0125 · passed</p>
-  <p>Source revision: <code>1c91243805caa6aa73c0ac0fa922b3a1c00809fc</code></p>
+  <p>Source revision: <code>d2ac25e2ada3055da86906f218031c41a7b1aa94</code></p>
   
   
 </section>
@@ -9703,7 +9703,7 @@ change; native coordinates preserve the dimension dependencies.
     </div>
   </dialog>
     <script defer src="/lib.py.cad.cbpf/js/main.min.40434b07eab5db30ae4e4949dcb5d12798407999e73cb86ef67c2f4ce4849a2e.js" integrity="sha256-QENLB&#43;q12zCuTklJ3LXRJ5hAeZnnPLhu9nwvTOSEmi4="></script>
-<script defer src="/lib.py.cad.cbpf/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/en.search.min.d343da85f0f12853b08ba923e49a25d25ed11a95ff6b7309ae739e23dab8b126.js" integrity="sha256-00PahfDxKFOwi6kj5Jol0l7RGpX/a3MJrnOeI9q4sSY="></script>
+<script defer src="/lib.py.cad.cbpf/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/en.search.min.075b5f61702d74e5b1cb738141a933017caa028417c478004a7a7349bd8de2d5.js" integrity="sha256-B1tfYXAtdOWxy3OBQakzAXyqAoQXxHgASnpzSb2N4tU="></script>
     <script defer src="/lib.py.cad.cbpf/en.search-dialog.min.fda123910557b5b3a328696105af51f85abc3cfc6784387c49b11b5b857b256f.js" integrity="sha256-/aEjkQVXtbOjKGlhBa9R&#43;Fq8PPxnhDh8SbEbW4V7JW8="></script>
   </body>
 </html>
