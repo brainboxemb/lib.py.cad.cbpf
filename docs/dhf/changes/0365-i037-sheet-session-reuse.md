@@ -48,3 +48,39 @@ test assertion, marker, inventory or evidence-path changes.
 If a selected case fails with reuse, diagnose and retain cold execution
 unless the existing reset contract is proven adequate. Do not weaken
 the test to obtain a pass.
+
+
+## Focused proof
+
+Run 48339531410, artifact 16301048904, passed static and all 28
+selected module cases. Compare with full I033 Ready artifact
+16301751527: both downloaded archives matched their recorded SHA-256,
+and the exact 28 node identities and passing outcomes match. The
+six changed workspaces contain zero case-local CLI launches rather
+than 12; the two existing role processes are retained. The complete
+focused run recorded 29 completed launches, all zero exit codes, no
+incomplete process or cleanup errors.
+
+All twelve phase traces contain a successful seven-command reset,
+including empty geometry, parameters, sketch/timeline and component
+checks. Request/response IDs match; all 237 non-reset tool calls
+retain their original arguments and sequence after workspace path
+normalization. All 74 compared measurement/flat-pattern/sheet-body
+payloads match at absolute tolerance 1e-8 and relative tolerance
+1e-10. All twelve saved model files remain. The six cases' summed
+JUnit durations were 14.951 s before and 9.354 s after; the complete
+module was 45.215 s before and 32.246 s after. This is a different
+runner and full-parallel versus focused-single-worker comparison,
+not a causal wall-clock benchmark. Focused runner duration 82.780 s;
+backend 35.211 s. The temporary build request was restored exactly
+in bdce278b; source-only draft 48340724357 passed. Full Ready evidence
+is still required.
+
+The broader 232 double-launch saved-model workspaces are distributed
+63/51/61/57 across the four baseline workers. Applying the I036
+box-cycle median difference (160.18 ms) mechanically would correspond
+to 10.09/8.17/9.77/9.13 s of each worker's elapsed time. This is only
+a scale illustration, not a forecast or an eligibility decision:
+public Forge lifecycle, runtime migration and explicit cold-start
+contracts need separate review. Reuse alone has not demonstrated the
+120-second full qualification target.
