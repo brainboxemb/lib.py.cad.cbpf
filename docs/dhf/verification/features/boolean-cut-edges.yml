@@ -13,13 +13,13 @@ verifications:
       - "Named observation points to the exact consumed extrusion; ordinary modifier adds no observation."
   - id: VER-CUTEDGE-IDENTITY
     verifies: [SPEC-CUTEDGE-EDIT]
-    owner: integration.backend
+    owner: integration.backend.solidcraft
     method: "Compare four exact cut corner edge names and face pairs before and after the Boolean cut at zero and nonzero taper."
     criteria:
       - "All exact identities survive; measured closed volumes match independent values."
   - id: VER-CUTEDGE-EDIT
     verifies: [SPEC-CUTEDGE-EDIT]
-    owner: integration.backend
+    owner: integration.backend.solidcraft
     method: "Fillet the four named cross corners at zero and nonzero taper, reopen and edit/restore slot width."
     criteria:
       - "Closed volume and four radius 0.5 vertical cylinders match independent geometry throughout."
