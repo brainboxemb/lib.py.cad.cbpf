@@ -129,7 +129,13 @@ def test_invalid_and_ambiguous_named_selectors():
 
 
 def test_mixed_union_preserves_order_identity_and_registration():
-    """Resolve each named member without changing other selector members."""
+    """Resolve each named member without changing other selector members.
+
+    Given: Two independent equal contours and a body extruded from one.
+    When: Apply mixed union selectors with foreign or repeated names.
+    Then: Reject the foreign reference without changing roots; preserve
+    valid member order, deduplicated names and the unrelated root.
+    """
     with collect_roots() as roots:
         profile = Polygon2D([("a", (0, 0)), ("b", (60, 0)), ("c", (0, 40))])
         body = profile.extrude(15)
@@ -158,7 +164,12 @@ def test_mixed_union_preserves_order_identity_and_registration():
 
 
 def test_unused_ambiguous_segment_collection_is_not_resolved():
-    """Vertex selection must not construct an unused segment collection."""
+    """Vertex selection must not construct an unused segment collection.
+
+    Given: Two contours with unique vertices but a duplicate segment name.
+    When: Inspect segments and apply a mixed selector using only vertices.
+    Then: Segment inspection fails but the vertex selection succeeds.
+    """
     with Sketch() as sketch:
         Polygon2D([("a", (0, 0, 3)), ("b", (60, 0)), ("c", (0, 40))])
         Polygon2D([("fillet_a", (80, 0)), ("d", (100, 0)), ("e", (80, 20))])

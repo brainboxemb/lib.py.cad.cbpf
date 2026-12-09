@@ -101,5 +101,10 @@ def test_legacy_revolve_history_indices_follow_cuts_before_joins():
 
 
 def test_public_axis_line_is_the_reference_owner():
-    """The public facade exports the actual implementation class."""
+    """The public facade exports the actual implementation class.
+
+    Given: The public AxisLine and its relocated implementation.
+    When: Compare the two class objects.
+    Then: Both imports refer to the same class.
+    """
     assert AxisLine is OwnedAxisLine

@@ -91,3 +91,9 @@ advance. Synchronize with eabcc3e4; the intervening infrastructure
 changes have no overlapping paths with this slice. Extend the existing
 architecture reading guide and distinguish the actual candidate tree
 from remaining work. No new documentation system or public contract.
+
+Draft 48388058616 passed lint, format, typing (321 files), eight
+architecture tests, the public API check and composition contract.
+The test-description contract rejected a missing Given/When/Then in
+new regression docstrings. Add the independently stated scenario and
+expected result to each new test; no assertion changes.
