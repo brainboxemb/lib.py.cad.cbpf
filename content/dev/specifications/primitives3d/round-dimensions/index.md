@@ -7,7 +7,7 @@ excludeSearch: true
 
 Create a centered circle independently or in the active sketch.
 
-Snapshot **step0136** · passed (adopted)
+Snapshot **step0136** · passed
 
 [API reference](../../../api/) · [Expected behavior](#expected-behavior) · [Verification evidence](#verification-evidence)
 
@@ -24,9 +24,9 @@ with Sketch(name="Plate", plane=Plane.XY) as sketch:
 model = sketch
 ```
 
-[Native model](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c70c3f9eb9a760d5222b2ffd2e31e425bd36b1a4/current/step0136/examples/sketch_plate/model.sc) · [Geometry verification](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c70c3f9eb9a760d5222b2ffd2e31e425bd36b1a4/current/step0136/examples/sketch_plate/verification.json) · [Saved-edit trace](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c70c3f9eb9a760d5222b2ffd2e31e425bd36b1a4/current/step0136/examples/sketch_plate/reopen-session.json) · [Native session trace](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c70c3f9eb9a760d5222b2ffd2e31e425bd36b1a4/current/step0136/examples/sketch_plate/session.json) · [IR](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c70c3f9eb9a760d5222b2ffd2e31e425bd36b1a4/current/step0136/examples/sketch_plate/ir.json) · [Execution evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c70c3f9eb9a760d5222b2ffd2e31e425bd36b1a4/current/step0136/examples/sketch_plate/execution.json)
+[Native model](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/aa4fd1103e799b9016b71e22542be644755674f7/current/step0136/examples/sketch_plate/model.sc) · [Geometry verification](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/aa4fd1103e799b9016b71e22542be644755674f7/current/step0136/examples/sketch_plate/verification.json) · [Saved-edit trace](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/aa4fd1103e799b9016b71e22542be644755674f7/current/step0136/examples/sketch_plate/reopen-session.json) · [Native session trace](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/aa4fd1103e799b9016b71e22542be644755674f7/current/step0136/examples/sketch_plate/session.json) · [IR](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/aa4fd1103e799b9016b71e22542be644755674f7/current/step0136/examples/sketch_plate/ir.json) · [Execution evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/aa4fd1103e799b9016b71e22542be644755674f7/current/step0136/examples/sketch_plate/execution.json)
 
-![Native model preview](https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/c70c3f9eb9a760d5222b2ffd2e31e425bd36b1a4/current/step0136/examples/sketch_plate/preview.png)
+![Native model preview](https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/aa4fd1103e799b9016b71e22542be644755674f7/current/step0136/examples/sketch_plate/preview.png)
 
 ## Expected behavior
 
@@ -45,9 +45,9 @@ model = sketch
 
 Snapshot: **step0136**
 
-Qualified source: `2ed01411aa50ae18e21a200828a7fd893809403e`
+Qualified source: `a7354e12509a93dac34646040364dac50a404d69`
 
-Qualification: **passed (adopted)**
+Qualification: **passed**
 
 ### Primitives 2D
 
@@ -136,13 +136,13 @@ model = sketch
 | SolidCraft | observed |
 | Stub | simulated |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c70c3f9eb9a760d5222b2ffd2e31e425bd36b1a4/current/step0136/examples/sketch_plate/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c70c3f9eb9a760d5222b2ffd2e31e425bd36b1a4/current/step0136/examples/sketch_plate/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c70c3f9eb9a760d5222b2ffd2e31e425bd36b1a4/current/step0136/examples/sketch_plate/verification.json)
-- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c70c3f9eb9a760d5222b2ffd2e31e425bd36b1a4/current/step0136/examples/stub_sketch_plate/execution.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c70c3f9eb9a760d5222b2ffd2e31e425bd36b1a4/current/step0136/api-examples/primitives2d.circle/1.json)
-- [Example 2 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c70c3f9eb9a760d5222b2ffd2e31e425bd36b1a4/current/step0136/api-examples/primitives2d.circle/2.json)
-- [Example 3 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c70c3f9eb9a760d5222b2ffd2e31e425bd36b1a4/current/step0136/api-examples/primitives2d.circle/3.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/aa4fd1103e799b9016b71e22542be644755674f7/current/step0136/examples/sketch_plate/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/aa4fd1103e799b9016b71e22542be644755674f7/current/step0136/examples/sketch_plate/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/aa4fd1103e799b9016b71e22542be644755674f7/current/step0136/examples/sketch_plate/verification.json)
+- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/aa4fd1103e799b9016b71e22542be644755674f7/current/step0136/examples/stub_sketch_plate/execution.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/aa4fd1103e799b9016b71e22542be644755674f7/current/step0136/api-examples/primitives2d.circle/1.json)
+- [Example 2 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/aa4fd1103e799b9016b71e22542be644755674f7/current/step0136/api-examples/primitives2d.circle/2.json)
+- [Example 3 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/aa4fd1103e799b9016b71e22542be644755674f7/current/step0136/api-examples/primitives2d.circle/3.json)
 
 ### Primitives 3D
 
@@ -268,19 +268,19 @@ Cylinder(r=5, h=20)
 | SolidCraft | observed |
 | Stub | simulated |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c70c3f9eb9a760d5222b2ffd2e31e425bd36b1a4/current/step0136/examples/cylinder_diagonal/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c70c3f9eb9a760d5222b2ffd2e31e425bd36b1a4/current/step0136/examples/cylinder_diagonal/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c70c3f9eb9a760d5222b2ffd2e31e425bd36b1a4/current/step0136/examples/cylinder_diagonal/verification.json)
-- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c70c3f9eb9a760d5222b2ffd2e31e425bd36b1a4/current/step0136/examples/stub_cylinder_diagonal/execution.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c70c3f9eb9a760d5222b2ffd2e31e425bd36b1a4/current/step0136/api-examples/primitives3d.cylinder/1.json)
-- [Example 2 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c70c3f9eb9a760d5222b2ffd2e31e425bd36b1a4/current/step0136/api-examples/primitives3d.cylinder/2.json)
-- [Example 3 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c70c3f9eb9a760d5222b2ffd2e31e425bd36b1a4/current/step0136/api-examples/primitives3d.cylinder/3.json)
-- [Example 4 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c70c3f9eb9a760d5222b2ffd2e31e425bd36b1a4/current/step0136/api-examples/primitives3d.cylinder/4.json)
-- [Example 5 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c70c3f9eb9a760d5222b2ffd2e31e425bd36b1a4/current/step0136/api-examples/primitives3d.cylinder/5.json)
-- [Example 6 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c70c3f9eb9a760d5222b2ffd2e31e425bd36b1a4/current/step0136/api-examples/primitives3d.cylinder/6.json)
-- [Example 7 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c70c3f9eb9a760d5222b2ffd2e31e425bd36b1a4/current/step0136/api-examples/primitives3d.cylinder/7.json)
-- [Example 8 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c70c3f9eb9a760d5222b2ffd2e31e425bd36b1a4/current/step0136/api-examples/primitives3d.cylinder/8.json)
-- [Example 9 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c70c3f9eb9a760d5222b2ffd2e31e425bd36b1a4/current/step0136/api-examples/primitives3d.cylinder/9.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/aa4fd1103e799b9016b71e22542be644755674f7/current/step0136/examples/cylinder_diagonal/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/aa4fd1103e799b9016b71e22542be644755674f7/current/step0136/examples/cylinder_diagonal/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/aa4fd1103e799b9016b71e22542be644755674f7/current/step0136/examples/cylinder_diagonal/verification.json)
+- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/aa4fd1103e799b9016b71e22542be644755674f7/current/step0136/examples/stub_cylinder_diagonal/execution.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/aa4fd1103e799b9016b71e22542be644755674f7/current/step0136/api-examples/primitives3d.cylinder/1.json)
+- [Example 2 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/aa4fd1103e799b9016b71e22542be644755674f7/current/step0136/api-examples/primitives3d.cylinder/2.json)
+- [Example 3 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/aa4fd1103e799b9016b71e22542be644755674f7/current/step0136/api-examples/primitives3d.cylinder/3.json)
+- [Example 4 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/aa4fd1103e799b9016b71e22542be644755674f7/current/step0136/api-examples/primitives3d.cylinder/4.json)
+- [Example 5 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/aa4fd1103e799b9016b71e22542be644755674f7/current/step0136/api-examples/primitives3d.cylinder/5.json)
+- [Example 6 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/aa4fd1103e799b9016b71e22542be644755674f7/current/step0136/api-examples/primitives3d.cylinder/6.json)
+- [Example 7 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/aa4fd1103e799b9016b71e22542be644755674f7/current/step0136/api-examples/primitives3d.cylinder/7.json)
+- [Example 8 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/aa4fd1103e799b9016b71e22542be644755674f7/current/step0136/api-examples/primitives3d.cylinder/8.json)
+- [Example 9 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/aa4fd1103e799b9016b71e22542be644755674f7/current/step0136/api-examples/primitives3d.cylinder/9.json)
 
 #### Sphere {#primitives3d-sphere}
 
@@ -353,14 +353,14 @@ Sphere(d=20)
 | SolidCraft | observed |
 | Stub | simulated |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c70c3f9eb9a760d5222b2ffd2e31e425bd36b1a4/current/step0136/examples/sphere/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c70c3f9eb9a760d5222b2ffd2e31e425bd36b1a4/current/step0136/examples/sphere/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c70c3f9eb9a760d5222b2ffd2e31e425bd36b1a4/current/step0136/examples/sphere/verification.json)
-- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c70c3f9eb9a760d5222b2ffd2e31e425bd36b1a4/current/step0136/examples/stub_sphere/execution.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c70c3f9eb9a760d5222b2ffd2e31e425bd36b1a4/current/step0136/api-examples/primitives3d.sphere/1.json)
-- [Example 2 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c70c3f9eb9a760d5222b2ffd2e31e425bd36b1a4/current/step0136/api-examples/primitives3d.sphere/2.json)
-- [Example 3 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c70c3f9eb9a760d5222b2ffd2e31e425bd36b1a4/current/step0136/api-examples/primitives3d.sphere/3.json)
-- [Example 4 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c70c3f9eb9a760d5222b2ffd2e31e425bd36b1a4/current/step0136/api-examples/primitives3d.sphere/4.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/aa4fd1103e799b9016b71e22542be644755674f7/current/step0136/examples/sphere/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/aa4fd1103e799b9016b71e22542be644755674f7/current/step0136/examples/sphere/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/aa4fd1103e799b9016b71e22542be644755674f7/current/step0136/examples/sphere/verification.json)
+- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/aa4fd1103e799b9016b71e22542be644755674f7/current/step0136/examples/stub_sphere/execution.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/aa4fd1103e799b9016b71e22542be644755674f7/current/step0136/api-examples/primitives3d.sphere/1.json)
+- [Example 2 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/aa4fd1103e799b9016b71e22542be644755674f7/current/step0136/api-examples/primitives3d.sphere/2.json)
+- [Example 3 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/aa4fd1103e799b9016b71e22542be644755674f7/current/step0136/api-examples/primitives3d.sphere/3.json)
+- [Example 4 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/aa4fd1103e799b9016b71e22542be644755674f7/current/step0136/api-examples/primitives3d.sphere/4.json)
 
 #### Cone {#primitives3d-cone}
 
@@ -428,11 +428,11 @@ Cone(d=40, top_r=10, h=30)
 | SolidCraft | observed |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c70c3f9eb9a760d5222b2ffd2e31e425bd36b1a4/current/step0136/examples/cone/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c70c3f9eb9a760d5222b2ffd2e31e425bd36b1a4/current/step0136/examples/cone/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c70c3f9eb9a760d5222b2ffd2e31e425bd36b1a4/current/step0136/examples/cone/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c70c3f9eb9a760d5222b2ffd2e31e425bd36b1a4/current/step0136/api-examples/primitives3d.cone/1.json)
-- [Example 2 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c70c3f9eb9a760d5222b2ffd2e31e425bd36b1a4/current/step0136/api-examples/primitives3d.cone/2.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/aa4fd1103e799b9016b71e22542be644755674f7/current/step0136/examples/cone/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/aa4fd1103e799b9016b71e22542be644755674f7/current/step0136/examples/cone/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/aa4fd1103e799b9016b71e22542be644755674f7/current/step0136/examples/cone/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/aa4fd1103e799b9016b71e22542be644755674f7/current/step0136/api-examples/primitives3d.cone/1.json)
+- [Example 2 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/aa4fd1103e799b9016b71e22542be644755674f7/current/step0136/api-examples/primitives3d.cone/2.json)
 
 
 {{< /forge-details >}}
@@ -451,9 +451,9 @@ Realizes: [`SPEC-ROUND-ALIASES`](#spec-round-aliases), [`SPEC-ROUND-SYMBOLIC`](#
 
 **5 verification obligations** · 4 functional specifications · 1 backend specifications
 
-Snapshot: **step0136** · Qualification: **passed (adopted)**
+Snapshot: **step0136** · Qualification: **passed**
 
-Qualified source: `2ed01411aa50ae18e21a200828a7fd893809403e`
+Qualified source: `a7354e12509a93dac34646040364dac50a404d69`
 
 Expand a check to see its acceptance criteria, test implementation and observed cases. A declared test is not evidence that it passed or that its assertions are sufficient.
 
@@ -476,11 +476,11 @@ Verifies: [`SPEC-ROUND-ALIASES`](#spec-round-aliases), `primitives3d.sphere`
 
 Owner: unit.frontend
 
-Test: **[TEST-ROUND-SPHERE-ALIAS](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2ed01411aa50ae18e21a200828a7fd893809403e/tests/unit/frontend/test_round_dimensions.py#L11)**
+Test: **[TEST-ROUND-SPHERE-ALIAS](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a7354e12509a93dac34646040364dac50a404d69/tests/unit/frontend/test_round_dimensions.py#L11)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/frontend/test_round_dimensions.py::test_sphere_retains_legacy_positional_radius | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c70c3f9eb9a760d5222b2ffd2e31e425bd36b1a4/current/step0136/tests/unit.xml) |
+| tests/unit/frontend/test_round_dimensions.py::test_sphere_retains_legacy_positional_radius | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/aa4fd1103e799b9016b71e22542be644755674f7/current/step0136/tests/unit.xml) |
 
 {{< /forge-record >}}
 
@@ -500,11 +500,11 @@ Verifies: [`SPEC-ROUND-ALIASES`](#spec-round-aliases), [`SPEC-ROUND-CONE-TIP`](#
 
 Owner: unit.frontend
 
-Test: **[TEST-ROUND-EQUIVALENT](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2ed01411aa50ae18e21a200828a7fd893809403e/tests/unit/frontend/test_round_dimensions.py#L26)**
+Test: **[TEST-ROUND-EQUIVALENT](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a7354e12509a93dac34646040364dac50a404d69/tests/unit/frontend/test_round_dimensions.py#L26)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/frontend/test_round_dimensions.py::test_radius_diameter_equivalent_intent | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c70c3f9eb9a760d5222b2ffd2e31e425bd36b1a4/current/step0136/tests/unit.xml) |
+| tests/unit/frontend/test_round_dimensions.py::test_radius_diameter_equivalent_intent | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/aa4fd1103e799b9016b71e22542be644755674f7/current/step0136/tests/unit.xml) |
 
 {{< /forge-record >}}
 
@@ -522,28 +522,28 @@ Verifies: [`SPEC-ROUND-VALIDATION`](#spec-round-validation), [`SPEC-ROUND-CONE-T
 
 Owner: unit.frontend
 
-Test: **[TEST-ROUND-INVALID](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2ed01411aa50ae18e21a200828a7fd893809403e/tests/unit/frontend/test_round_dimensions.py#L67)**
+Test: **[TEST-ROUND-INVALID](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a7354e12509a93dac34646040364dac50a404d69/tests/unit/frontend/test_round_dimensions.py#L67)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/frontend/test_round_dimensions.py::test_invalid_round_size_selection&#91;Circle2D-kwargs6&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c70c3f9eb9a760d5222b2ffd2e31e425bd36b1a4/current/step0136/tests/unit.xml) |
-| tests/unit/frontend/test_round_dimensions.py::test_invalid_round_size_selection&#91;Circle2D-kwargs7&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c70c3f9eb9a760d5222b2ffd2e31e425bd36b1a4/current/step0136/tests/unit.xml) |
-| tests/unit/frontend/test_round_dimensions.py::test_invalid_round_size_selection&#91;Circle2D-kwargs8&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c70c3f9eb9a760d5222b2ffd2e31e425bd36b1a4/current/step0136/tests/unit.xml) |
-| tests/unit/frontend/test_round_dimensions.py::test_invalid_round_size_selection&#91;Circle2D-kwargs9&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c70c3f9eb9a760d5222b2ffd2e31e425bd36b1a4/current/step0136/tests/unit.xml) |
-| tests/unit/frontend/test_round_dimensions.py::test_invalid_round_size_selection&#91;Cone-kwargs13&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c70c3f9eb9a760d5222b2ffd2e31e425bd36b1a4/current/step0136/tests/unit.xml) |
-| tests/unit/frontend/test_round_dimensions.py::test_invalid_round_size_selection&#91;Cone-kwargs14&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c70c3f9eb9a760d5222b2ffd2e31e425bd36b1a4/current/step0136/tests/unit.xml) |
-| tests/unit/frontend/test_round_dimensions.py::test_invalid_round_size_selection&#91;Cone-kwargs15&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c70c3f9eb9a760d5222b2ffd2e31e425bd36b1a4/current/step0136/tests/unit.xml) |
-| tests/unit/frontend/test_round_dimensions.py::test_invalid_round_size_selection&#91;Cone-kwargs16&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c70c3f9eb9a760d5222b2ffd2e31e425bd36b1a4/current/step0136/tests/unit.xml) |
-| tests/unit/frontend/test_round_dimensions.py::test_invalid_round_size_selection&#91;Cone-kwargs17&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c70c3f9eb9a760d5222b2ffd2e31e425bd36b1a4/current/step0136/tests/unit.xml) |
-| tests/unit/frontend/test_round_dimensions.py::test_invalid_round_size_selection&#91;Cylinder-kwargs10&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c70c3f9eb9a760d5222b2ffd2e31e425bd36b1a4/current/step0136/tests/unit.xml) |
-| tests/unit/frontend/test_round_dimensions.py::test_invalid_round_size_selection&#91;Cylinder-kwargs11&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c70c3f9eb9a760d5222b2ffd2e31e425bd36b1a4/current/step0136/tests/unit.xml) |
-| tests/unit/frontend/test_round_dimensions.py::test_invalid_round_size_selection&#91;Cylinder-kwargs12&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c70c3f9eb9a760d5222b2ffd2e31e425bd36b1a4/current/step0136/tests/unit.xml) |
-| tests/unit/frontend/test_round_dimensions.py::test_invalid_round_size_selection&#91;Sphere-kwargs0&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c70c3f9eb9a760d5222b2ffd2e31e425bd36b1a4/current/step0136/tests/unit.xml) |
-| tests/unit/frontend/test_round_dimensions.py::test_invalid_round_size_selection&#91;Sphere-kwargs1&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c70c3f9eb9a760d5222b2ffd2e31e425bd36b1a4/current/step0136/tests/unit.xml) |
-| tests/unit/frontend/test_round_dimensions.py::test_invalid_round_size_selection&#91;Sphere-kwargs2&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c70c3f9eb9a760d5222b2ffd2e31e425bd36b1a4/current/step0136/tests/unit.xml) |
-| tests/unit/frontend/test_round_dimensions.py::test_invalid_round_size_selection&#91;Sphere-kwargs3&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c70c3f9eb9a760d5222b2ffd2e31e425bd36b1a4/current/step0136/tests/unit.xml) |
-| tests/unit/frontend/test_round_dimensions.py::test_invalid_round_size_selection&#91;Sphere-kwargs4&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c70c3f9eb9a760d5222b2ffd2e31e425bd36b1a4/current/step0136/tests/unit.xml) |
-| tests/unit/frontend/test_round_dimensions.py::test_invalid_round_size_selection&#91;Sphere-kwargs5&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c70c3f9eb9a760d5222b2ffd2e31e425bd36b1a4/current/step0136/tests/unit.xml) |
+| tests/unit/frontend/test_round_dimensions.py::test_invalid_round_size_selection&#91;Circle2D-kwargs6&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/aa4fd1103e799b9016b71e22542be644755674f7/current/step0136/tests/unit.xml) |
+| tests/unit/frontend/test_round_dimensions.py::test_invalid_round_size_selection&#91;Circle2D-kwargs7&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/aa4fd1103e799b9016b71e22542be644755674f7/current/step0136/tests/unit.xml) |
+| tests/unit/frontend/test_round_dimensions.py::test_invalid_round_size_selection&#91;Circle2D-kwargs8&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/aa4fd1103e799b9016b71e22542be644755674f7/current/step0136/tests/unit.xml) |
+| tests/unit/frontend/test_round_dimensions.py::test_invalid_round_size_selection&#91;Circle2D-kwargs9&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/aa4fd1103e799b9016b71e22542be644755674f7/current/step0136/tests/unit.xml) |
+| tests/unit/frontend/test_round_dimensions.py::test_invalid_round_size_selection&#91;Cone-kwargs13&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/aa4fd1103e799b9016b71e22542be644755674f7/current/step0136/tests/unit.xml) |
+| tests/unit/frontend/test_round_dimensions.py::test_invalid_round_size_selection&#91;Cone-kwargs14&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/aa4fd1103e799b9016b71e22542be644755674f7/current/step0136/tests/unit.xml) |
+| tests/unit/frontend/test_round_dimensions.py::test_invalid_round_size_selection&#91;Cone-kwargs15&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/aa4fd1103e799b9016b71e22542be644755674f7/current/step0136/tests/unit.xml) |
+| tests/unit/frontend/test_round_dimensions.py::test_invalid_round_size_selection&#91;Cone-kwargs16&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/aa4fd1103e799b9016b71e22542be644755674f7/current/step0136/tests/unit.xml) |
+| tests/unit/frontend/test_round_dimensions.py::test_invalid_round_size_selection&#91;Cone-kwargs17&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/aa4fd1103e799b9016b71e22542be644755674f7/current/step0136/tests/unit.xml) |
+| tests/unit/frontend/test_round_dimensions.py::test_invalid_round_size_selection&#91;Cylinder-kwargs10&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/aa4fd1103e799b9016b71e22542be644755674f7/current/step0136/tests/unit.xml) |
+| tests/unit/frontend/test_round_dimensions.py::test_invalid_round_size_selection&#91;Cylinder-kwargs11&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/aa4fd1103e799b9016b71e22542be644755674f7/current/step0136/tests/unit.xml) |
+| tests/unit/frontend/test_round_dimensions.py::test_invalid_round_size_selection&#91;Cylinder-kwargs12&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/aa4fd1103e799b9016b71e22542be644755674f7/current/step0136/tests/unit.xml) |
+| tests/unit/frontend/test_round_dimensions.py::test_invalid_round_size_selection&#91;Sphere-kwargs0&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/aa4fd1103e799b9016b71e22542be644755674f7/current/step0136/tests/unit.xml) |
+| tests/unit/frontend/test_round_dimensions.py::test_invalid_round_size_selection&#91;Sphere-kwargs1&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/aa4fd1103e799b9016b71e22542be644755674f7/current/step0136/tests/unit.xml) |
+| tests/unit/frontend/test_round_dimensions.py::test_invalid_round_size_selection&#91;Sphere-kwargs2&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/aa4fd1103e799b9016b71e22542be644755674f7/current/step0136/tests/unit.xml) |
+| tests/unit/frontend/test_round_dimensions.py::test_invalid_round_size_selection&#91;Sphere-kwargs3&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/aa4fd1103e799b9016b71e22542be644755674f7/current/step0136/tests/unit.xml) |
+| tests/unit/frontend/test_round_dimensions.py::test_invalid_round_size_selection&#91;Sphere-kwargs4&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/aa4fd1103e799b9016b71e22542be644755674f7/current/step0136/tests/unit.xml) |
+| tests/unit/frontend/test_round_dimensions.py::test_invalid_round_size_selection&#91;Sphere-kwargs5&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/aa4fd1103e799b9016b71e22542be644755674f7/current/step0136/tests/unit.xml) |
 
 {{< /forge-record >}}
 
@@ -563,11 +563,11 @@ Verifies: [`SPEC-ROUND-SYMBOLIC`](#spec-round-symbolic)
 
 Owner: unit.frontend
 
-Test: **[TEST-ROUND-SYMBOLIC](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2ed01411aa50ae18e21a200828a7fd893809403e/tests/unit/frontend/test_round_dimensions.py#L81)**
+Test: **[TEST-ROUND-SYMBOLIC](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a7354e12509a93dac34646040364dac50a404d69/tests/unit/frontend/test_round_dimensions.py#L81)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/frontend/test_round_dimensions.py::test_symbolic_size_conversion_retains_parameter_identity | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c70c3f9eb9a760d5222b2ffd2e31e425bd36b1a4/current/step0136/tests/unit.xml) |
+| tests/unit/frontend/test_round_dimensions.py::test_symbolic_size_conversion_retains_parameter_identity | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/aa4fd1103e799b9016b71e22542be644755674f7/current/step0136/tests/unit.xml) |
 
 {{< /forge-record >}}
 
@@ -588,15 +588,15 @@ Verifies: [`BKS-SC-ROUND-SAVED-EDIT`](#bks-sc-round-saved-edit)
 
 Owner: integration.forge
 
-Test: **[TEST-SC-ROUND-SAVED-EDIT](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2ed01411aa50ae18e21a200828a7fd893809403e/tests/integration/forge/test_round_dimensions_native.py#L15)**
+Test: **[TEST-SC-ROUND-SAVED-EDIT](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a7354e12509a93dac34646040364dac50a404d69/tests/integration/forge/test_round_dimensions_native.py#L15)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/integration/forge/test_round_dimensions_native.py::test_round_size_saved_parameter_edit&#91;circle_r&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c70c3f9eb9a760d5222b2ffd2e31e425bd36b1a4/current/step0136/native-workers/worker-3/tests/backend.xml) |
-| tests/integration/forge/test_round_dimensions_native.py::test_round_size_saved_parameter_edit&#91;cone_r&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c70c3f9eb9a760d5222b2ffd2e31e425bd36b1a4/current/step0136/native-workers/worker-3/tests/backend.xml) |
-| tests/integration/forge/test_round_dimensions_native.py::test_round_size_saved_parameter_edit&#91;cone_top_r&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c70c3f9eb9a760d5222b2ffd2e31e425bd36b1a4/current/step0136/native-workers/worker-3/tests/backend.xml) |
-| tests/integration/forge/test_round_dimensions_native.py::test_round_size_saved_parameter_edit&#91;cylinder_r&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c70c3f9eb9a760d5222b2ffd2e31e425bd36b1a4/current/step0136/native-workers/worker-3/tests/backend.xml) |
-| tests/integration/forge/test_round_dimensions_native.py::test_round_size_saved_parameter_edit&#91;sphere_d&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c70c3f9eb9a760d5222b2ffd2e31e425bd36b1a4/current/step0136/native-workers/worker-3/tests/backend.xml) |
+| tests/integration/forge/test_round_dimensions_native.py::test_round_size_saved_parameter_edit&#91;circle_r&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/aa4fd1103e799b9016b71e22542be644755674f7/current/step0136/native-workers/worker-3/tests/backend.xml) |
+| tests/integration/forge/test_round_dimensions_native.py::test_round_size_saved_parameter_edit&#91;cone_r&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/aa4fd1103e799b9016b71e22542be644755674f7/current/step0136/native-workers/worker-3/tests/backend.xml) |
+| tests/integration/forge/test_round_dimensions_native.py::test_round_size_saved_parameter_edit&#91;cone_top_r&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/aa4fd1103e799b9016b71e22542be644755674f7/current/step0136/native-workers/worker-3/tests/backend.xml) |
+| tests/integration/forge/test_round_dimensions_native.py::test_round_size_saved_parameter_edit&#91;cylinder_r&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/aa4fd1103e799b9016b71e22542be644755674f7/current/step0136/native-workers/worker-3/tests/backend.xml) |
+| tests/integration/forge/test_round_dimensions_native.py::test_round_size_saved_parameter_edit&#91;sphere_d&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/aa4fd1103e799b9016b71e22542be644755674f7/current/step0136/native-workers/worker-3/tests/backend.xml) |
 
 {{< /forge-record >}}
 

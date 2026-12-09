@@ -1,7 +1,7 @@
 # Software architecture
 
-**S135 architecture description, updated by Change 0366.** The baseline
-is product source `9a0900da24c7ba1a045ec890f1c3857aa93a5851` (S133).
+**S135 architecture description, updated by Changes 0366 and 0368.**
+The original review baseline is product source `9a0900da24c7ba1a045ec890f1c3857aa93a5851` (S133).
 The S136 change below concerns neutral source identification, not new
 SolidCraft pattern support. See the [S135 design proposal](../../notes/proposals/s135-operation-composition.md)
 for changes still requiring review. The previous architecture text is
@@ -39,9 +39,38 @@ substitute for the communication boundary, not a second geometry engine.
 
 ## 2. Package boundaries
 
+The following dependency view shows allowed directions between functional
+owners, not a call sequence. An arrow means that the caller may depend
+on the target's interface. It does not grant blanket permission for
+every individual import.
+
+```mermaid
+flowchart TD
+    Facade["Public facade: cbpf/__init__.py"] --> Frontend["Frontend: authored model and parameter expressions"]
+    App["Application: Forge"] --> Compiler["Model compilation"]
+    App --> Contract["Backend contract"]
+    Compiler --> Frontend
+    Compiler --> IR["Neutral IR"]
+    Frontend --> IR
+    Frontend --> Shared["Shared values and diagnostics"]
+    IR --> Shared
+    Contract --> IR
+    Contract --> Shared
+    Adapter["SolidCraft adapter"] --> Contract
+    Adapter --> IR
+    Adapter --> Shared
+    Adapter --> Runtime["SolidCraft runtime protocol"]
+```
+
+The backend implementation supplies the contract; the application invokes
+the configured implementation through that contract. Frontend and IR
+never depend on a concrete backend. The root facade has no CAD math
+implementation: it exports the frontend module itself.
+
 | Owner | Actual source | Responsibility |
 | --- | --- | --- |
 | Public modeling | [frontend/](../../../src/cbpf/frontend/) | Public objects, operation authoring, exact ownership and root registration |
+| Scalar authoring | [frontend/parameters/](../../../src/cbpf/frontend/parameters/) | Public symbolic expressions, declaration tracking, CAD math, compensation and conversion of authored edits |
 | Neutral model | [ir/](../../../src/cbpf/ir/) | Immutable geometry and operation descriptions, parameters, references and component relations |
 | Shared values | [shared/](../../../src/cbpf/shared/) | Geometry vocabulary, frames and diagnostics |
 | Model loading | [model_loader.py](../../../src/cbpf/model_loader.py), [model_compiler.py](../../../src/cbpf/model_compiler.py) | Execute trusted Python in scoped authoring, bind parameters and collect model roots |
@@ -62,6 +91,80 @@ execute a CAD design.
 The active package is `src/cbpf`, not the historical `forge/forge.py`.
 Historical snapshots are independent source trees; they are not imported
 by the active product.
+
+### 2.1 Scalar authoring (Change 0368)
+
+```text
+frontend/parameters/
+  __init__.py       exports the existing scalar authoring interface
+  expressions.py   Parameter, Expression, scalar conversion and tracking
+  cadmath.py       seven symbolic math functions
+  compensation.py  per-side manufacturing compensation
+  edits.py         ordered set() intent, with final-root ownership check
+```
+
+`from cbpf import cadmath` exposes the actual frontend module; the
+root package contains no separate cadmath.py. Component constructor and
+instance parameter binding stays in
+[components/parameters.py](../../../src/cbpf/frontend/components/parameters.py).
+These responsibilities are not the same as neutral expression evaluation
+or SolidCraft parameter commands.
+
+```mermaid
+flowchart LR
+    API["Public Parameter / cadmath / grow / shrink"] --> Expr["expressions.py"]
+    Math["cadmath.py"] --> Expr
+    Comp["compensation.py"] --> Expr
+    Edits["edits.py"] --> Expr
+    Edits --> Scope["authoring: final-root check"]
+    Expr --> Scalar["IR: ScalarIR / ParameterIR"]
+    Edits --> EditIR["IR: ParameterEditIR"]
+    Scalar --> Model["ModelIR validation"]
+    EditIR --> Model
+```
+
+The public interface must reference the same class and function objects,
+not parallel implementations or forwarding functions. The static
+architecture inventory enforces actual file paths and allowed imports;
+the export identity test in
+[tests/unit/test_cadmath.py](../../../tests/unit/test_cadmath.py)
+checks the facade against the owning implementation.
+
+### 2.2 Compilation flow
+
+The file and memory loading routes share the same compiler.
+[Forge.load_file_model](../../../src/cbpf/forge.py) reads source bytes,
+then delegates to load_model. Model compilation executes trusted Python;
+it is not a security sandbox and does not start a CAD session.
+
+```mermaid
+flowchart TD
+    File["Python file"] --> Read["Forge.load_file_model: read bytes"]
+    Read --> Load["Forge.load_model: scoped imports"]
+    Memory["Source text or bytes"] --> Load
+    Load --> Compile["model_compiler: collect_roots context"]
+    Compile --> Parse["model_loader / model_parser: parse and find root calls"]
+    Parse --> Preprocess["model_preprocessor: insert parameter bindings"]
+    Preprocess --> Exec["Execute trusted Python with declaration and num tracking"]
+    Exec --> Verify{"Declarations and final-root rules valid?"}
+    Verify -->|No| Error["ForgeError: model load or definition"]
+    Verify -->|Yes| Root{"Explicit model?"}
+    Root -->|No| Implicit["Collect surviving roots; reject missing model"]
+    Root -->|Yes| Explicit["Validate selected root or assembly members"]
+    Implicit --> Validate["Construct ModelIR: owners, parameters, configurations, edits, drawings"]
+    Explicit --> Validate
+    Validate -->|Invalid| Error
+    Validate -->|Valid| Intent["Return neutral ModelIR"]
+```
+
+Source owners:
+[model_loader](../../../src/cbpf/model_loader.py),
+[model_compiler](../../../src/cbpf/model_compiler.py),
+[model_preprocessor](../../../src/cbpf/model_preprocessor.py),
+[root_parameter_binding](../../../src/cbpf/root_parameter_binding.py)
+and [ModelIR](../../../src/cbpf/ir/model.py).
+The parameter and ownership tracking contexts are scoped to model authoring.
+The return value retains declared dependencies, not runtime body handles.
 
 ## 3. Model intent, identity and history
 
@@ -110,6 +213,35 @@ rules. SolidCraft still rejects modifier repetition until separately
 qualified. See
 [solid patterns](../specifications/features/solid-patterns.yml) and
 [the S135 review](../../notes/proposals/s135-operation-composition.md).
+
+### 3.1 Applied-source selection
+
+The frontend selection path in
+[Shape._pattern_source](../../../src/cbpf/frontend/primitives3d/shape.py)
+and the neutral history owner are separate from backend realization.
+
+```mermaid
+flowchart TD
+    Start["Feature pattern request"] --> Source{"Exact source operand supplied?"}
+    Source -->|No| Legacy["Resolve optional named Feature or body-pattern mode"]
+    Source -->|Yes| Owner["Validate owner and reject simultaneous named selector"]
+    Owner --> Match["Walk exact receiver history: operation_matches"]
+    Match --> Policy["Filter by pattern eligibility"]
+    Policy --> One{"Exactly one eligible application?"}
+    One -->|No| Invalid["Reject missing or ambiguous application"]
+    One -->|Yes| Encode["Encode legacy source index or exact operation_ref offset"]
+    Legacy --> IR["BodyPatternIR"]
+    Encode --> IR
+    IR --> Decode["Decode with same requesting-use policy"]
+    Decode --> Backend{"Qualified adapter lowering for selected source?"}
+    Backend -->|No| Unsupported["Backend translation diagnostic"]
+    Backend -->|Yes| Plan["Typed plan with demanded feature span"]
+```
+
+The distinct material-only default used by suppression is not replaced
+by pattern eligibility. S136 identifies a modifier result, but the
+SolidCraft planner still rejects its repetition. This is a deliberate
+limit, not a fully implemented feature-pattern extension.
 
 ## 4. Geometry and references
 
@@ -179,6 +311,52 @@ The session and connector translate typed commands to the runtime
 protocol. Scripted connector tests exercise the same adapter boundary.
 Backend-specific data never enters the public model IR.
 
+### 5.1 Backend execution flow
+
+The application chooses when to execute. The SolidCraft coordinator
+validates model scope and declares parameters before dispatching to
+the appropriate executor. A single sketch has a separate result path;
+an independent planar profile is rejected until extruded or represented
+as a named sketch.
+
+```mermaid
+flowchart TD
+    Execute["Forge.execute(ModelIR)"] --> Context["SolidCraftBackend: create execution context and executors"]
+    Context --> Validate["Validate sheet scope, materials, parameter plan"]
+    Validate --> Declare["Declare and verify model parameters"]
+    Declare --> Kind{"Root kind?"}
+    Kind -->|Single SketchIR| Sketch["Sketch execution"]
+    Kind -->|Independent ProfileIR| Reject["Unsupported operation"]
+    Kind -->|Components or placements| Assembly["AssemblyExecutor: definitions, occurrences, local plans"]
+    Kind -->|Solids| Solid["SolidExecutor: ShapeTranslator.plan_model"]
+    Assembly --> Local["Local solid execution where required"]
+    Solid --> Step["Bind target/tool and demanded references"]
+    Local --> Step
+    Step --> Call["Record and execute typed command"]
+    Call --> Check["Observe topology and validate response / transition"]
+    Check -->|Invalid| Failure["ForgeError: do not claim a committed transition"]
+    Check -->|Valid| Commit["Commit validated BodyExecution and topology bindings"]
+    Commit --> More{"More local plan steps?"}
+    More -->|Yes| Step
+    More -->|No| Finish["Complete local or assembly result"]
+    Finish --> Config["Apply requested configuration"]
+    Config --> Edits["Apply ordered parameter edits"]
+    Edits --> Views["Apply exploded view for assembly if requested"]
+    Views --> Result["Remember execution and return Design"]
+    Sketch --> Result
+```
+
+This diagram condenses operation-specific branches; it is not a claim
+that every typed command has the same response shape or that all CAD
+mutations can roll back. The actual owners are
+[SolidCraftBackend.execute](../../../src/cbpf/backend/solidcraft/backend.py),
+[SolidExecutor.execute](../../../src/cbpf/backend/solidcraft/executors/solid.py),
+[ExecutionContext](../../../src/cbpf/backend/solidcraft/executors/context.py),
+[TopologyExecutor](../../../src/cbpf/backend/solidcraft/executors/topology.py)
+and [BodyExecution](../../../src/cbpf/backend/core/execution.py).
+Parameter-edit failure invalidates the execution context; a failed CAD
+mutation is not safe to retry on the same body.
+
 ## 6. Components, sheet geometry and saved models
 
 The neutral assembly planner owns authored owner-local poses and
@@ -200,6 +378,45 @@ was associative. The specific supported edits are defined and measured
 by the relevant functional and backend contracts. Drawings, presentation
 and export have separate result responsibilities and do not change the
 authored geometry contract.
+
+### 6.1 Ordered parameter edits
+
+A model author supplies valid initial geometry, including the original
+instance required by a pattern. A sequence of set() calls records edits
+to the final model, rather than rerunning its constructor or Python
+script. Automatic suppression is available only within its qualified
+scope and does not permit arbitrary invalid initial counts.
+
+```mermaid
+sequenceDiagram
+    participant M as Model author
+    participant F as Frontend parameters
+    participant I as ModelIR
+    participant E as SolidCraft executors
+    participant C as CAD runtime
+    M->>F: Construct valid initial model
+    M->>F: model.set(length_mm=...)
+    F->>F: Check final root and append edit intent
+    F->>I: Final roots and ordered edit batches
+    I->>I: Resolve parameters and expected edit values
+    E->>C: Declare parameters and realize original geometry
+    loop Ordered edit batches
+        E->>C: Apply parameter edit and regenerate
+        C-->>E: Changed values and errors
+        E->>E: Validate against expected values
+    end
+    E-->>M: Design result only after successful execution
+```
+
+The edit conversion is owned by
+[frontend/parameters/edits.py](../../../src/cbpf/frontend/parameters/edits.py);
+neutral validation by
+[ir/parameter_edits.py](../../../src/cbpf/ir/parameter_edits.py);
+execution by
+[ParameterExecutor](../../../src/cbpf/backend/solidcraft/executors/parameters.py).
+The native expression translator retains symbolic dependencies in typed
+command fields; numeric snapshots obtained through num() are explicitly
+different from editable geometry expressions.
 
 ## 7. Verification and design changes
 
@@ -224,3 +441,31 @@ Design changes need an approved scope and impact assessment before
 implementation. Do not add a class or another registry merely for a
 directory structure or to work around an unqualified case. Keep
 historical decisions in Changes and immutable accepted records.
+
+
+## 8. Source organization improvement program
+
+The current architecture separates the major layers, but physical
+module ownership is not yet consistent within them. S136's product tree
+contains 233 Python files, including 15 directly in the frontend root
+and 25 directly in the IR root. The general frontend Shape class is
+currently under primitives3d, and ir/shape.py still combines body,
+operation, placement and reference responsibilities. These are known
+structural debts, not evidence that the desired decomposition is already
+implemented.
+
+The approved program in [issue #809](https://github.com/brainboxemb/lib.py.cad.cbpf/issues/809)
+first reorganizes scalar authoring (A01), then examines compilation,
+frontend body/feature/sketch/component ownership, matching neutral IR
+domains and backend responsibilities. The implementation and the
+architecture diagrams must be updated together. The target directory
+map must be derived from actual dependencies before each migration;
+avoid generic mixins, duplicate registries, compatibility modules
+without a real consumer, and directories without an identifiable owner.
+
+Each slice must retain the existing public authored API, serialized
+intent, diagnostics, test IDs, CAD command sequences and qualified
+geometry. Establish a source-level proof of moved definitions and
+object identity before final exact-head qualification. Do not mix new
+modeling behavior with the organization work. Existing snapshots are
+not changed.
