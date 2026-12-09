@@ -95,7 +95,7 @@ Complete payloads: session.json.
   "result": {
     "content": [
       {
-        "text": "{\n  \"bodies\": [\n    \"Sphere\"\n  ],\n  \"changed_bodies\": [],\n  \"created_bodies\": [\n    \"Sphere\"\n  ],\n  \"feature\": 1,\n  \"ms\": 6.012467,\n  \"name\": \"Sphere1\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
+        "text": "{\n  \"bodies\": [\n    \"Sphere\"\n  ],\n  \"changed_bodies\": [],\n  \"created_bodies\": [\n    \"Sphere\"\n  ],\n  \"feature\": 1,\n  \"ms\": 5.362775,\n  \"name\": \"Sphere1\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
         "type": "text"
       }
     ]
@@ -171,7 +171,7 @@ Complete payloads: session.json.
   "result": {
     "content": [
       {
-        "text": "{\n  \"bytes\": 97392,\n  \"name\": \"model\",\n  \"path\": \"/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0125/native-workers/worker-3/examples/moved_sphere/model.sc\"\n}",
+        "text": "{\n  \"bytes\": 97391,\n  \"name\": \"model\",\n  \"path\": \"/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0125/native-workers/worker-3/examples/moved_sphere/model.sc\"\n}",
         "type": "text"
       }
     ]
