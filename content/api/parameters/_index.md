@@ -7,7 +7,7 @@ title: "Parameters"
 
 Snapshot: **step0125**
 
-Qualified source: `33d2667656c3085e1ab69216c385e9b27f75246b`
+Qualified source: `1c91243805caa6aa73c0ac0fa922b3a1c00809fc`
 
 Qualification: **passed**
 
@@ -72,11 +72,11 @@ Box(inner_mm, midpoint(width_mm, inner_mm), half(height_mm) * scale_ratio)
 | SolidCraft | observed |
 | Stub | simulated |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/643bca83fdb5c87b3be971570d7ea6c61b7e74e5/current/step0125/examples/parameter_box/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/643bca83fdb5c87b3be971570d7ea6c61b7e74e5/current/step0125/examples/parameter_box/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/643bca83fdb5c87b3be971570d7ea6c61b7e74e5/current/step0125/examples/parameter_box/verification.json)
-- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/643bca83fdb5c87b3be971570d7ea6c61b7e74e5/current/step0125/examples/stub_parameter_box/execution.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/643bca83fdb5c87b3be971570d7ea6c61b7e74e5/current/step0125/api-examples/parameters.half/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/04d8551403022249d1c524ac31dfc7990cd165b9/current/step0125/examples/parameter_box/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/04d8551403022249d1c524ac31dfc7990cd165b9/current/step0125/examples/parameter_box/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/04d8551403022249d1c524ac31dfc7990cd165b9/current/step0125/examples/parameter_box/verification.json)
+- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/04d8551403022249d1c524ac31dfc7990cd165b9/current/step0125/examples/stub_parameter_box/execution.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/04d8551403022249d1c524ac31dfc7990cd165b9/current/step0125/api-examples/parameters.half/1.json)
 
 #### midpoint {#parameters-midpoint}
 
@@ -136,11 +136,11 @@ Box(inner_mm, midpoint(width_mm, inner_mm), half(height_mm) * scale_ratio)
 | SolidCraft | observed |
 | Stub | simulated |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/643bca83fdb5c87b3be971570d7ea6c61b7e74e5/current/step0125/examples/parameter_box/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/643bca83fdb5c87b3be971570d7ea6c61b7e74e5/current/step0125/examples/parameter_box/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/643bca83fdb5c87b3be971570d7ea6c61b7e74e5/current/step0125/examples/parameter_box/verification.json)
-- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/643bca83fdb5c87b3be971570d7ea6c61b7e74e5/current/step0125/examples/stub_parameter_box/execution.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/643bca83fdb5c87b3be971570d7ea6c61b7e74e5/current/step0125/api-examples/parameters.midpoint/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/04d8551403022249d1c524ac31dfc7990cd165b9/current/step0125/examples/parameter_box/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/04d8551403022249d1c524ac31dfc7990cd165b9/current/step0125/examples/parameter_box/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/04d8551403022249d1c524ac31dfc7990cd165b9/current/step0125/examples/parameter_box/verification.json)
+- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/04d8551403022249d1c524ac31dfc7990cd165b9/current/step0125/examples/stub_parameter_box/execution.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/04d8551403022249d1c524ac31dfc7990cd165b9/current/step0125/api-examples/parameters.midpoint/1.json)
 
 #### num {#parameters-num}
 
@@ -200,11 +200,11 @@ Box(inner_mm, midpoint(width_mm, inner_mm), half(height_mm) * scale_ratio)
 | SolidCraft | observed |
 | Stub | simulated |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/643bca83fdb5c87b3be971570d7ea6c61b7e74e5/current/step0125/examples/parameter_box/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/643bca83fdb5c87b3be971570d7ea6c61b7e74e5/current/step0125/examples/parameter_box/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/643bca83fdb5c87b3be971570d7ea6c61b7e74e5/current/step0125/examples/parameter_box/verification.json)
-- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/643bca83fdb5c87b3be971570d7ea6c61b7e74e5/current/step0125/examples/stub_parameter_box/execution.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/643bca83fdb5c87b3be971570d7ea6c61b7e74e5/current/step0125/api-examples/parameters.num/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/04d8551403022249d1c524ac31dfc7990cd165b9/current/step0125/examples/parameter_box/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/04d8551403022249d1c524ac31dfc7990cd165b9/current/step0125/examples/parameter_box/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/04d8551403022249d1c524ac31dfc7990cd165b9/current/step0125/examples/parameter_box/verification.json)
+- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/04d8551403022249d1c524ac31dfc7990cd165b9/current/step0125/examples/stub_parameter_box/execution.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/04d8551403022249d1c524ac31dfc7990cd165b9/current/step0125/api-examples/parameters.num/1.json)
 
 #### Parameter {#parameters-parameter}
 
@@ -299,11 +299,11 @@ model = Box(10, 6, 4).linear_pattern(count=count, spacing=PITCH_MM, direction=Ax
 | SolidCraft | observed |
 | Stub | simulated |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/643bca83fdb5c87b3be971570d7ea6c61b7e74e5/current/step0125/examples/parameter_box/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/643bca83fdb5c87b3be971570d7ea6c61b7e74e5/current/step0125/examples/parameter_box/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/643bca83fdb5c87b3be971570d7ea6c61b7e74e5/current/step0125/examples/parameter_box/verification.json)
-- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/643bca83fdb5c87b3be971570d7ea6c61b7e74e5/current/step0125/examples/stub_parameter_box/execution.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/643bca83fdb5c87b3be971570d7ea6c61b7e74e5/current/step0125/api-examples/parameters.parameter/1.json)
-- [Example 2 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/643bca83fdb5c87b3be971570d7ea6c61b7e74e5/current/step0125/api-examples/parameters.parameter/2.json)
-- [Example 3 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/643bca83fdb5c87b3be971570d7ea6c61b7e74e5/current/step0125/api-examples/parameters.parameter/3.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/04d8551403022249d1c524ac31dfc7990cd165b9/current/step0125/examples/parameter_box/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/04d8551403022249d1c524ac31dfc7990cd165b9/current/step0125/examples/parameter_box/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/04d8551403022249d1c524ac31dfc7990cd165b9/current/step0125/examples/parameter_box/verification.json)
+- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/04d8551403022249d1c524ac31dfc7990cd165b9/current/step0125/examples/stub_parameter_box/execution.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/04d8551403022249d1c524ac31dfc7990cd165b9/current/step0125/api-examples/parameters.parameter/1.json)
+- [Example 2 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/04d8551403022249d1c524ac31dfc7990cd165b9/current/step0125/api-examples/parameters.parameter/2.json)
+- [Example 3 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/04d8551403022249d1c524ac31dfc7990cd165b9/current/step0125/api-examples/parameters.parameter/3.json)
 
