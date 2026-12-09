@@ -1,8 +1,7 @@
-"""Native geometry and saved edits for the public reusable hole API."""
+"""Measure reusable hole seats and saved parameter edits through Forge."""
 
 import json
 import math
-from dataclasses import asdict
 
 import pytest
 
@@ -23,9 +22,10 @@ from cbpf.ir.model import ModelIR
 
 @pytest.mark.verifies("VER-SC-HOLE-NATIVE-SEATS", id="TEST-SC-HOLE-NATIVE-SEATS")
 def test_native_composed_seat_on_orthogonal_arms(native_case, native_query):
-    """Given: A reusable four-hole seat on two perpendicular support arms.
-    When: Apply four seats, reopen the model and edit eight inputs in turn.
-    Then: Receiver, directions, bounds, volume and seat surfaces agree.
+    """Given: An L-shaped support and four seats, each made of four holes.
+    When: Save, reopen and edit eight dimensions and positions in turn.
+    Then: Sixteen hole commands target Support; measured bounds, volume,
+          cylindrical surfaces and countersink cones match independent values.
     """
     output, command = native_case("hole_composition_seats")
     wall = Parameter("wall_mm", 12)
@@ -101,7 +101,10 @@ def test_native_composed_seat_on_orthogonal_arms(native_case, native_query):
                 ("bolt_y_mm", 2),
             )
             for index, (name, value) in enumerate(edits):
-                _edit(reopened, native_query, name, value)
+                changed = native_query(
+                    reopened, "parameters.change", {"name": name, "expression": value}
+                )
+                assert changed["errors"] == []
                 values[index] = value
                 _verify_seats(fresh, reopened, native_query, *values)
             fresh.save(output / "edited.sc")
@@ -110,7 +113,9 @@ def test_native_composed_seat_on_orthogonal_arms(native_case, native_query):
 
 
 @pytest.mark.verifies("VER-SC-HOLE-PUBLIC-EXAMPLE", id="TEST-SC-HOLE-PUBLIC-EXAMPLE")
-def test_native_hole_composition_documented_example(native_case, snapshot_examples):
+def test_native_hole_composition_documented_example(
+    native_case, snapshot_examples, write_model_evidence
+):
     """Given: The executable public example and its expected neutral model.
     When: Load and execute the example through Forge and save its evidence.
     Then: Exact IR, two hole positions and analytic plate volume agree.
@@ -135,18 +140,7 @@ def test_native_hole_composition_documented_example(native_case, snapshot_exampl
         assert [h["position"] for h in holes] == [[5, -5, 5], [5, 5, 5]]
         forge.save(output / "model.sc")
         forge.screenshot(output / "preview.png")
-    _write(output, "ir", model.to_dict())
-    _write(output, "execution", {**asdict(result), "status": "passed"})
-    _write(
-        output,
-        "verification",
-        {
-            "result": "passed",
-            "execution_id": result.execution_id,
-            "bodies": [asdict(body)],
-        },
-    )
-    _write(output, "session", backend.trace)
+    write_model_evidence(output, model, result, body, backend)
 
 
 def _verify_seats(
@@ -212,11 +206,6 @@ def _verify_seat_centers(surfaces, point_key, first, spacing, y):
             z_axis.append(point[0])
     assert sorted(x_axis) == pytest.approx([-first - spacing, -first], abs=1e-6, rel=0)
     assert sorted(z_axis) == pytest.approx([first, first + spacing], abs=1e-6, rel=0)
-
-
-def _edit(backend, query, name, value):
-    changed = query(backend, "parameters.change", {"name": name, "expression": value})
-    assert changed["errors"] == []
 
 
 def _write(output, label, value):

@@ -62,6 +62,56 @@ Sources: `tests/unit.xml`, `tests/backend.xml`, `tests/model-selection.json`, `t
 
 Legacy proportions: 945/1078 unit nodes (87.7%) and 375/391 primary native nodes (95.9%). Prior module-count inventory is not equivalent to node counts. Fixture closure and cross-test imports remain to be collected reproducibly; no claims about full semantic coverage or all code having been audited.
 
+## Current completion work — maintainer direction, 2026-12-09
+
+The accepted scope is test clarity and architecture, not another sequence of
+micro-optimizations. Issue #374 owns this completion work. S136 is archived;
+I038 is integrated. I039 and research-only I040 are not prerequisites for
+this review. Do not start a new performance experiment without evidence of
+a specific redundant obligation or avoidable cost.
+
+Use the current controlled architecture and verification guides as the
+authoritative documents. Update them in place. Historical change records
+remain history; do not create an additional root report or a parallel plan.
+
+| Order | Work | Acceptance |
+| --- | --- | --- |
+| 1 | CI and test architecture | Explain actual trigger, selection, execution, evidence and publication paths using diagrams; link the owning code and exact configuration. |
+| 2 | Test review | Inspect actual setup, action, assertions and VER links. Explain the distinct owner boundaries; simplify only demonstrated duplication. Use ordinary engineering English and explicit Given/When/Then descriptions. |
+| 3 | Repository hygiene | Restore conservative branch cleanup using the existing shared policy; protect permanent refs, active work and unique history. Review root file responsibilities. |
+| 4 | Acceptance | Full active qualification, compare actual case identities and evidence, report remaining unmapped obligations honestly. No new modeling step, no relaxed criteria. |
+
+Initial source audit at S136: the retained review inventory contains 1065
+test function records, of which 584 have the documented owner structure
+and 481 are legacy-pending. 426 have no function description; 171
+documented descriptions still contain the prohibited descriptive term
+"native". These are source-review findings, not counts of failed tests.
+The Box/Shell/Hole family is the first concrete review: its existing
+functional criteria and assertions are the authority. Keep all test IDs,
+case identities and expected behavior unless an explicitly reviewed
+equivalent migration is recorded. Do not rename protocol fields or stable
+IDs merely to improve wording.
+
+### Reviewed case relocation
+
+The Box adapter module previously contained four pattern cases unrelated to
+rectangular-solid geometry. Move the unchanged pattern test and its helper
+to `tests/integration/backend/solidcraft/test_adapter_pattern.py`. The
+logical TEST-SOLPAT-COUNT-ONE-EDIT and its VER identity are unchanged.
+All four original suffixes (False-linear, False-rectangular, True-linear,
+True-rectangular) map to the same function and suffix in the new module.
+The original Box geometry case stays in place. Scope remains primary.
+The two scheduling weights are derived from the exact S136 permanent JUnit
+report (0.506 s Box; 0.751 + 0.522 + 0.862 + 0.860 = 2.995 s Pattern).
+This is an ownership correction, not a performance claim.
+
+The documented Shell example already asserts its IR, body identity,
+closed state and independent 22112 mm³ material volume. Link it to an
+explicit verification criterion instead of leaving it diagnostic-only.
+The Shell lineage criterion must distinguish a unique surviving split
+face from an ambiguous split: the existing test intentionally accepts the
+former and rejects the latter. No product behavior changes.
+
 ## Execution
 
 Both chats resume independently with the agreed autonomous roughly 30-minute productive-work target, subject to session limits. Continue independent approved tasks while CI runs. At batch completion report actual evidence, work done, blockers, decisions, necessary vs avoidable waits and the next package. Do not wait merely because a PR exists or claim unattended work.
