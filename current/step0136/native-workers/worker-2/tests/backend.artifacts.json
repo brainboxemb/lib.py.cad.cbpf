@@ -1,91 +1,21 @@
 {
   "schema": 1,
   "step": "step0136",
-  "source_sha": "a7354e12509a93dac34646040364dac50a404d69",
+  "source_sha": "2d46738d21d952557eaed002d4672b351a8248be",
   "native_scope": "primary",
   "cases": [
-    {
-      "nodeid": "tests/integration/backend/solidcraft/test_adapter_box.py::test_adapter_box_geometry",
-      "artifacts": [
-        {
-          "kind": "jsonrpc-trace",
-          "path": "examples/test_adapter_box_geometry/session.json",
-          "sha256": "b1dc6004c6589b63ef20e644ae6e13c219f77fbb2d0a2ce89e4538e3346c32d9"
-        }
-      ]
-    },
-    {
-      "nodeid": "tests/integration/backend/solidcraft/test_adapter_box.py::test_adapter_pattern_one_original_saved_edits[False-linear]",
-      "artifacts": [
-        {
-          "kind": "jsonrpc-trace",
-          "path": "examples/pattern_one_linear_False/reopen-session.json",
-          "sha256": "2e66486cfe8fe8f50a4fcf77b50ec8e94205db31f284f4b441e758e315c12ad6"
-        },
-        {
-          "kind": "jsonrpc-trace",
-          "path": "examples/pattern_one_linear_False/session.json",
-          "sha256": "82f287631f72800aa04f378e79713b5ee8b99ab9aa8666efa8f63882733b3d81"
-        }
-      ]
-    },
-    {
-      "nodeid": "tests/integration/backend/solidcraft/test_adapter_box.py::test_adapter_pattern_one_original_saved_edits[False-rectangular]",
-      "artifacts": [
-        {
-          "kind": "jsonrpc-trace",
-          "path": "examples/pattern_one_rectangular_False/reopen-session.json",
-          "sha256": "fe376b8e6f341f2898d04b80c96f9361162903666c3847fa1f7097653811aba4"
-        },
-        {
-          "kind": "jsonrpc-trace",
-          "path": "examples/pattern_one_rectangular_False/session.json",
-          "sha256": "57b5317f894bf39dfac2524e175849c5061993f31ef7c83011a19ff43f80b7c2"
-        }
-      ]
-    },
-    {
-      "nodeid": "tests/integration/backend/solidcraft/test_adapter_box.py::test_adapter_pattern_one_original_saved_edits[True-linear]",
-      "artifacts": [
-        {
-          "kind": "jsonrpc-trace",
-          "path": "examples/pattern_one_linear_True/reopen-session.json",
-          "sha256": "f73a06c7f58f02f270b899bef755d90871ec541f4b8a61d95fa12de10d4e7f44"
-        },
-        {
-          "kind": "jsonrpc-trace",
-          "path": "examples/pattern_one_linear_True/session.json",
-          "sha256": "b91ffb076f84b4796328777e39e034e2053ec6d147041789c111bedac0c18e00"
-        }
-      ]
-    },
-    {
-      "nodeid": "tests/integration/backend/solidcraft/test_adapter_box.py::test_adapter_pattern_one_original_saved_edits[True-rectangular]",
-      "artifacts": [
-        {
-          "kind": "jsonrpc-trace",
-          "path": "examples/pattern_one_rectangular_True/reopen-session.json",
-          "sha256": "f0aa24f0c5235f79265a5eaeea297f959df1141b72e147db3ebe6ad231773bea"
-        },
-        {
-          "kind": "jsonrpc-trace",
-          "path": "examples/pattern_one_rectangular_True/session.json",
-          "sha256": "e09cbd85dbd3196aae17abdd74620381224414bcabfd128e38c615a4a9929616"
-        }
-      ]
-    },
     {
       "nodeid": "tests/integration/backend/solidcraft/test_adapter_hinge.py::test_native_hinge_motion[False]",
       "artifacts": [
         {
           "kind": "jsonrpc-trace",
           "path": "examples/hinge/reopen-session.json",
-          "sha256": "b7a1debdcbb219ba832024f26ef0c72b4ce808f43de7ecf4cc96feafe9cdceef"
+          "sha256": "49c4de3a5794959814d390c853ce575bc085a7105c5942e1ed3ca6507af75cdc"
         },
         {
           "kind": "jsonrpc-trace",
           "path": "examples/hinge/session.json",
-          "sha256": "8e99a49c8916f842deb12c050ac46d3250d05c4cf8a25e4a790f55687ef073ac"
+          "sha256": "ef2b8095e036e3632f5c3b18dce9f7146b10a3e4215c145497d0a18ea68bfe24"
         }
       ]
     },
@@ -95,12 +25,67 @@
         {
           "kind": "jsonrpc-trace",
           "path": "examples/hinge_linked/reopen-session.json",
-          "sha256": "37f25e5145caf3af038e838b27d32b0b35d0f7fa870de778b9aba1c1d55a28a7"
+          "sha256": "69ecf73e0a4b49318ded4c583db8784abb749dfd41bfdad5057cdd55fcded60c"
         },
         {
           "kind": "jsonrpc-trace",
           "path": "examples/hinge_linked/session.json",
-          "sha256": "b6666621f4eb0b1fffc7dc43f4f8e952d689767cfdd8514d434728c3498c345b"
+          "sha256": "4ad20a2b132b5aab8251e93e6e6e0b06453614a66b6f2d961455fa24c772dfe1"
+        }
+      ]
+    },
+    {
+      "nodeid": "tests/integration/backend/solidcraft/test_adapter_parameter_edits.py::test_adapter_parameter_edit_save_reopen[literal]",
+      "artifacts": [
+        {
+          "kind": "jsonrpc-trace",
+          "path": "examples/model_set_literal/reopen-session.json",
+          "sha256": "2fb2541bb3b8573751f5e3ee7b261f3b6009759118cdde24a0a0301d92124fb5"
+        },
+        {
+          "kind": "jsonrpc-trace",
+          "path": "examples/model_set_literal/session.json",
+          "sha256": "30710b9c5fb603e2911060e952dfc01b42d92d02be9f1335c4015a1823eb37dc"
+        }
+      ]
+    },
+    {
+      "nodeid": "tests/integration/backend/solidcraft/test_adapter_parameter_edits.py::test_adapter_parameter_edit_save_reopen[symbolic]",
+      "artifacts": [
+        {
+          "kind": "jsonrpc-trace",
+          "path": "examples/model_set_symbolic/reopen-session.json",
+          "sha256": "cd8f5da95dbae5565d0f6c5a99d6b80311f14d88c2d4767aecdbb0d2fb6410fc"
+        },
+        {
+          "kind": "jsonrpc-trace",
+          "path": "examples/model_set_symbolic/session.json",
+          "sha256": "ab7dd9e1e8870055314d1f21e68e34b8e8b9842d620e00534ead51117015a465"
+        }
+      ]
+    },
+    {
+      "nodeid": "tests/integration/backend/solidcraft/test_adapter_parameter_edits.py::test_adapter_parameter_edit_save_reopen[component]",
+      "artifacts": [
+        {
+          "kind": "jsonrpc-trace",
+          "path": "examples/model_set_component/reopen-session.json",
+          "sha256": "d784668239d3c8917ee5cf5b0dd023eb6c3a511dadb75f49e53bc9ddbe9280e0"
+        },
+        {
+          "kind": "jsonrpc-trace",
+          "path": "examples/model_set_component/session.json",
+          "sha256": "15c9c9a74c235d34e97a1ab587c4630190535de0e126258503229fbf7e5c58b5"
+        }
+      ]
+    },
+    {
+      "nodeid": "tests/integration/backend/solidcraft/test_adapter_parameter_edits.py::test_failed_parameter_edit_invalidates_output",
+      "artifacts": [
+        {
+          "kind": "jsonrpc-trace",
+          "path": "examples/model_set_invalid/session.json",
+          "sha256": "0cc9f61db24f1f7f81797d1bf0faac91b33498fafa0871b87a38965149a770f3"
         }
       ]
     },
@@ -110,12 +95,12 @@
         {
           "kind": "jsonrpc-trace",
           "path": "examples/shell_rect/reopen-session.json",
-          "sha256": "8dd85bd7e06c8a90616fbe01a7a71704142a89974739db6730f50636adc0ceea"
+          "sha256": "d2e4f23d9feef4c0dd6a21ef92f8f60a125a1cb88617832ea86290b02ebcfb6e"
         },
         {
           "kind": "jsonrpc-trace",
           "path": "examples/shell_rect/session.json",
-          "sha256": "f32dd7f193c8f422a877a51b65c841af2a5105b6d5745ef14fc1a5bd20ce0fdc"
+          "sha256": "89b54e9c6a7e5bc703e0662976eef895adfccc1c0cb05319df680c47f4cfdbf3"
         }
       ]
     },
@@ -125,12 +110,12 @@
         {
           "kind": "jsonrpc-trace",
           "path": "examples/shell_round/reopen-session.json",
-          "sha256": "89c018ff4aad4f9a4fe86f04787cf14888aedc7a267289b3e95f656e8ff62a1c"
+          "sha256": "93a37664a480e29e53c9d7f54de34e6ed125748e685dc51d31ede0f65bbf640e"
         },
         {
           "kind": "jsonrpc-trace",
           "path": "examples/shell_round/session.json",
-          "sha256": "c28d681f015eb3c8a576d1041eae26ce42d3405996b46145af6601567add64bf"
+          "sha256": "20e9a4fb222bc7c2c9550a11fbf4eea30bc5817df4836eb4940f77de12792483"
         }
       ]
     },
@@ -140,22 +125,37 @@
         {
           "kind": "jsonrpc-trace",
           "path": "examples/shell_impossible/session.json",
-          "sha256": "3d5dc978b510e370588e18e8545af71540899f741d0e039b4d8edb979dab2228"
+          "sha256": "b68bbffde54f414338120ece44b10e87d4e90508d9364725274857b3ade23531"
         }
       ]
     },
     {
-      "nodeid": "tests/integration/backend/solidcraft/test_runtime_migration.py::test_open_and_edit_previous_runtime_design",
+      "nodeid": "tests/integration/backend/solidcraft/test_construction_plane_native.py::test_native_rotated_positioned_sketch",
       "artifacts": [
         {
           "kind": "jsonrpc-trace",
-          "path": "examples/parameter_box_migration/reopen-session.json",
-          "sha256": "5f26b966fa6144da57c04a019fe4f736bc79b3f40559f2c0fabb9ae90338fed1"
+          "path": "examples/construction_plane/reopen-session.json",
+          "sha256": "fb11a845328adb8a7bb4ea7fe0dd50de0f84835d883e1aed7cc9039824fd42a1"
         },
         {
           "kind": "jsonrpc-trace",
-          "path": "examples/parameter_box_migration/session.json",
-          "sha256": "97ffd2a0831eb31af47c64019099e62554abc7b8b3e92cd6c7cd6046e6ada78b"
+          "path": "examples/construction_plane/session.json",
+          "sha256": "0c2e2e92e2712357e4d8cde8f4fac71157603b17b272256b32e84c2d985eeec4"
+        }
+      ]
+    },
+    {
+      "nodeid": "tests/integration/backend/solidcraft/test_construction_plane_native.py::test_native_explicit_diagonal_mirror",
+      "artifacts": [
+        {
+          "kind": "jsonrpc-trace",
+          "path": "examples/explicit_diagonal_mirror/reopen-session.json",
+          "sha256": "c54867e35768cc33e60aec25d5328824100212a005c870e0f949eb93219dfcfd"
+        },
+        {
+          "kind": "jsonrpc-trace",
+          "path": "examples/explicit_diagonal_mirror/session.json",
+          "sha256": "bf301a547f0178d3ae49ad619c655ec2540f8789d7ec16fb53da84223dcf7783"
         }
       ]
     },
@@ -165,117 +165,67 @@
         {
           "kind": "jsonrpc-trace",
           "path": "examples/native_session_notifications/session.json",
-          "sha256": "6ccbd886a4ea9a526cdb50697de50d7b51d1d2f1b40969cf07909b59b261b208"
+          "sha256": "83f99ce1c0f11707acd8cff36c35f846e09541a1f6e3961d544b634968cf5635"
         }
       ]
     },
     {
-      "nodeid": "tests/integration/forge/test_body_copy_native.py::test_native_copy_retains_one_source_history_and_independent_geometry",
+      "nodeid": "tests/integration/forge/test_automatic_pattern_native.py::test_automatic_pattern_saved_native_edits",
       "artifacts": [
         {
           "kind": "jsonrpc-trace",
-          "path": "examples/body_copy/reopen-session.json",
-          "sha256": "3cc0c9109061d90c8d073e0a226de4a1a97b5e4bb570f45556f1b6cea55700bb"
+          "path": "examples/automatic_pattern_cut/reopen-session.json",
+          "sha256": "c743fc44fbcacda8bbd9ee612a16f92a76b31b51cdbb74c6ad391c726ab1fec7"
         },
         {
           "kind": "jsonrpc-trace",
-          "path": "examples/body_copy/session.json",
-          "sha256": "0e0d7ab34592b2402cd3b8c7000a0cf5462e76a22a748ce9cd86edfc884a3fd4"
+          "path": "examples/automatic_pattern_cut/session.json",
+          "sha256": "45def8e8300edb779f71333a9da0798855218cda0f9f999bca530ba190703083"
         }
       ]
     },
     {
-      "nodeid": "tests/integration/forge/test_body_copy_native.py::test_native_body_name_edges[unnamed]",
+      "nodeid": "tests/integration/forge/test_automatic_pattern_native.py::test_automatic_pattern_count_domain[False]",
       "artifacts": [
         {
           "kind": "jsonrpc-trace",
-          "path": "examples/body_name_unnamed/session.json",
-          "sha256": "5b838a16bb23e1ee15df82bad75ad823a3a573af0c95e270668efc788a995cbc"
-        }
-      ]
-    },
-    {
-      "nodeid": "tests/integration/forge/test_body_copy_native.py::test_native_body_name_edges[named_extrusion]",
-      "artifacts": [
-        {
-          "kind": "jsonrpc-trace",
-          "path": "examples/body_name_named_extrusion/session.json",
-          "sha256": "3849a2c4cf618aaf5a2141bc8d841071af4788df850bfef5681c4d4fc93c7edf"
-        }
-      ]
-    },
-    {
-      "nodeid": "tests/integration/forge/test_body_copy_native.py::test_native_body_name_edges[mirror]",
-      "artifacts": [
-        {
-          "kind": "jsonrpc-trace",
-          "path": "examples/body_name_mirror/session.json",
-          "sha256": "524ebd5e3bf85000be2e8a7dba22fc6b0993f453706a08acab687f3d7466b1fe"
-        }
-      ]
-    },
-    {
-      "nodeid": "tests/integration/forge/test_body_copy_native.py::test_native_body_name_edges[same_name]",
-      "artifacts": [
-        {
-          "kind": "jsonrpc-trace",
-          "path": "examples/body_name_same_name/session.json",
-          "sha256": "2b4daa3ac78e5c60f09f88569f8c8f61322c505e0dc365f313c7eb4046fead2f"
-        }
-      ]
-    },
-    {
-      "nodeid": "tests/integration/forge/test_body_copy_native.py::test_native_body_name_edges[named_union]",
-      "artifacts": [
-        {
-          "kind": "jsonrpc-trace",
-          "path": "examples/body_name_named_union/session.json",
-          "sha256": "d88e7a7bb64abd2e16e8f95afa416772615fb44ea55efaf4b027940ab3aab081"
-        }
-      ]
-    },
-    {
-      "nodeid": "tests/integration/forge/test_body_copy_native.py::test_native_body_name_edges[source_cut]",
-      "artifacts": [
-        {
-          "kind": "jsonrpc-trace",
-          "path": "examples/body_name_source_cut/session.json",
-          "sha256": "b71c27595483e74625a699e939d04d8665ae24124256340f4ccc786e8842c67d"
-        }
-      ]
-    },
-    {
-      "nodeid": "tests/integration/forge/test_body_copy_native.py::test_native_body_name_edges[rotation]",
-      "artifacts": [
-        {
-          "kind": "jsonrpc-trace",
-          "path": "examples/body_name_rotation/session.json",
-          "sha256": "4a52bc0b836cab2ca994e2a1d0074e5a9f6b6cc8fe411084ffe64d83de287b2c"
-        }
-      ]
-    },
-    {
-      "nodeid": "tests/integration/forge/test_boolean_join_edges_native.py::test_mirrored_join_roots_survive_later_joins_and_saved_edit",
-      "artifacts": [
-        {
-          "kind": "jsonrpc-trace",
-          "path": "examples/boolean_join_roots/reopen-session.json",
-          "sha256": "f4d542ec32417c0173aa452a7faaee25308ab6c0ec72be967d11ef6446ad2978"
+          "path": "examples/automatic_pattern_domain_False/reopen-session.json",
+          "sha256": "c7cb08de9f30f5e987506c6f8c180862c02b3cf1e96e500b54a4784cfe71c15c"
         },
         {
           "kind": "jsonrpc-trace",
-          "path": "examples/boolean_join_roots/session.json",
-          "sha256": "3c62d5499ca900a42b816d8dad4886d4d5d06fa129b395af26cb2231c178f5bd"
+          "path": "examples/automatic_pattern_domain_False/session.json",
+          "sha256": "534aff2702acf16060c5a5831ef182b5ee491022c7159a46940bed6abad4ca12"
         }
       ]
     },
     {
-      "nodeid": "tests/integration/forge/test_boolean_join_edges_native.py::test_scoped_join_root_chamfer",
+      "nodeid": "tests/integration/forge/test_automatic_pattern_native.py::test_automatic_pattern_count_domain[True]",
       "artifacts": [
         {
           "kind": "jsonrpc-trace",
-          "path": "examples/scoped_join_root_chamfer/session.json",
-          "sha256": "ee807d2a909f4a7e86499ab77242b9dac22ff6483e3c24241e04ecf29ff84b26"
+          "path": "examples/automatic_pattern_domain_True/reopen-session.json",
+          "sha256": "e1803dc2901abbd70bdb589831bb72d813c024432e85cef0b9c2b350235823ef"
+        },
+        {
+          "kind": "jsonrpc-trace",
+          "path": "examples/automatic_pattern_domain_True/session.json",
+          "sha256": "f53cca02d0cd86003ed35a46012825b75a76e5dea301e71e31ece5e658552be8"
+        }
+      ]
+    },
+    {
+      "nodeid": "tests/integration/forge/test_automatic_pattern_native.py::test_automatic_pattern_independent_sheet_definitions",
+      "artifacts": [
+        {
+          "kind": "jsonrpc-trace",
+          "path": "examples/automatic_pattern_sheet/reopen-session.json",
+          "sha256": "26fe88cb0bbf62aa73ee916c67a0744653453bd8a0faa9dcb535a1f040437d7f"
+        },
+        {
+          "kind": "jsonrpc-trace",
+          "path": "examples/automatic_pattern_sheet/session.json",
+          "sha256": "a267c148c514cd65459bd308890dff5bb3ae9ec3bf428680a3faf9b4ddcf67d2"
         }
       ]
     },
@@ -290,7 +240,7 @@
         {
           "kind": "jsonrpc-trace",
           "path": "examples/dimensional_compensation/session.json",
-          "sha256": "75938896a85fffd5a60eb9687fd0f2db0240996471ea4eb58881c301a980cc22"
+          "sha256": "56e106f569261a428f7c9ebe8d3c158d7b977bc4b5fdb7822424bf1d13069bff"
         }
       ]
     },
@@ -300,12 +250,12 @@
         {
           "kind": "jsonrpc-trace",
           "path": "examples/component_properties/reopen-session.json",
-          "sha256": "413ef0f5a389b0d603ca6513a3e1e8989fca0067e1acdbc0b9c4ffc4be959a8c"
+          "sha256": "086b3ff7fe5e3514a28f9ae1d3324b5906ff43d6cef4233fd13d81fbe60d55a3"
         },
         {
           "kind": "jsonrpc-trace",
           "path": "examples/component_properties/session.json",
-          "sha256": "dd425d76414f7b256895a4ebac2e32f36224f27f26d7a3ea2b61d82b20e0eafd"
+          "sha256": "4e498cd14667e0bfdd9a8dc6ea5beac5381b2b8048c1e4ee2d062e474ac920e8"
         }
       ]
     },
@@ -320,7 +270,7 @@
         {
           "kind": "jsonrpc-trace",
           "path": "examples/compensated_pin_socket/session.json",
-          "sha256": "e9f50ee95817243d91917d9dda28d368454afbb0005f6c2e15d6e135e47b429c"
+          "sha256": "7de9fcbd88bb6ae0ddcdc4191138a84e06fe96103f7ab201eb043e14b8fa97f0"
         }
       ]
     },
@@ -335,7 +285,7 @@
         {
           "kind": "jsonrpc-trace",
           "path": "examples/compensated_dovetail/session.json",
-          "sha256": "749423040cb435fe01bf3d0409facc17cc46d135bec0df29ef45decccc980dc1"
+          "sha256": "a25ffc90d4b0a882df9dcfe6f768483caba627467bfc2cc6ae3ea6472ad681e9"
         }
       ]
     },
@@ -345,7 +295,52 @@
         {
           "kind": "jsonrpc-trace",
           "path": "examples/compensation_invalid_edit/session.json",
-          "sha256": "22cfcb930ceff04131482116a7a857ade07bfdf77a6aa72a31506a33df154aff"
+          "sha256": "d8ca9635fe628c7db72fcf3c368bdcc4fdbc78f45a733582349113a3aa4bd2d6"
+        }
+      ]
+    },
+    {
+      "nodeid": "tests/integration/forge/test_detached_multi_profile_cut_native.py::test_detached_multi_profile_cut_saved_edit",
+      "artifacts": [
+        {
+          "kind": "jsonrpc-trace",
+          "path": "examples/detached_multi_profile_cut/reopen-session.json",
+          "sha256": "5cd56bc821c9d4012b14b75096e0eae0ae7b3478be7a23c1b0c2ffc8635c6227"
+        },
+        {
+          "kind": "jsonrpc-trace",
+          "path": "examples/detached_multi_profile_cut/session.json",
+          "sha256": "2119b6644e6c123009a7bc57a9c6c83966e54bd1b9275def5eaf7a9caa73435b"
+        }
+      ]
+    },
+    {
+      "nodeid": "tests/integration/forge/test_direct_hole_pattern_native.py::test_direct_hole_pattern_native[linear]",
+      "artifacts": [
+        {
+          "kind": "jsonrpc-trace",
+          "path": "examples/direct_hole_linear/session.json",
+          "sha256": "0f546c792265541f73435c313d5c14913b9191a1dca0bfb34754ab113dcb3c2f"
+        }
+      ]
+    },
+    {
+      "nodeid": "tests/integration/forge/test_direct_hole_pattern_native.py::test_direct_hole_pattern_native[circular]",
+      "artifacts": [
+        {
+          "kind": "jsonrpc-trace",
+          "path": "examples/direct_hole_circular/session.json",
+          "sha256": "d5bd9edaf2bbcbc32780ea01359ac19b53b9174f8420a72fe4fcab38751ee277"
+        }
+      ]
+    },
+    {
+      "nodeid": "tests/integration/forge/test_direct_hole_pattern_native.py::test_direct_hole_pattern_native[path]",
+      "artifacts": [
+        {
+          "kind": "jsonrpc-trace",
+          "path": "examples/direct_hole_path/session.json",
+          "sha256": "09113172d455ca8920f06719cc0f80318086db9af36ce8f5f3780546fa9f06dd"
         }
       ]
     },
@@ -360,7 +355,7 @@
         {
           "kind": "jsonrpc-trace",
           "path": "examples/extrude_positive/session.json",
-          "sha256": "bce21df750de2fd1b55774cc333446f70dabc637327257a670ada0ae75e3d60f"
+          "sha256": "967f2f653330e7ea06d97519f115078ac254b492109bb5df19faafc77b02a6ae"
         }
       ]
     },
@@ -375,7 +370,7 @@
         {
           "kind": "jsonrpc-trace",
           "path": "examples/extrude_negative/session.json",
-          "sha256": "4abf6b86641c07174f0791d35fc0fb904d43eecdf11a7bdee21007c102ed60a9"
+          "sha256": "8875520665726ef5f92285c149407e1098411652269d5d9db7420f03955ec95b"
         }
       ]
     },
@@ -390,7 +385,7 @@
         {
           "kind": "jsonrpc-trace",
           "path": "examples/extrude_symmetric/session.json",
-          "sha256": "b86a594bd9130d455a29d6ae3c880134f95ed7e12d8bf2b836ccb200a0e3611e"
+          "sha256": "9eab443028d9fbd88160a3c63ecc3bd05bb5976e7245db833edbe9b33d16c0e3"
         }
       ]
     },
@@ -405,7 +400,7 @@
         {
           "kind": "jsonrpc-trace",
           "path": "examples/extrude_interval/session.json",
-          "sha256": "8e234fae85dac6290016d9ef88d703390945c3853c7c600d04caa9fe394ca8f3"
+          "sha256": "750ea376ddc8a65aa4f58de2411b256728601dc4d82bbe1311e5b871e981c4ba"
         }
       ]
     },
@@ -420,7 +415,7 @@
         {
           "kind": "jsonrpc-trace",
           "path": "examples/extrude_xz/session.json",
-          "sha256": "217f832877e1fb0a3c9e537d9bfa7df19807f7ec9d62ae9a7310519f61a4445f"
+          "sha256": "02218f2402fd54b5a9eb72cf48aa9f0b7930c21f849a4e5c62e5083a896e2cb6"
         }
       ]
     },
@@ -435,7 +430,7 @@
         {
           "kind": "jsonrpc-trace",
           "path": "examples/extrude_tube/session.json",
-          "sha256": "48ed72afef264d22035c0ec8a32f48eaefd0f86cdc6ab4089823d2c67cbd8738"
+          "sha256": "da08e79bee6f9a99184fa573c13e97f9c1a79d6cf723f837f84f40db4c1eece1"
         }
       ]
     },
@@ -450,7 +445,7 @@
         {
           "kind": "jsonrpc-trace",
           "path": "examples/extrude_cut/session.json",
-          "sha256": "45ec830e107e6537a99049c544d9a88f61f3746e59fc8c98320af9d9a4f3ddb0"
+          "sha256": "bb36202edbb3ea10a41c9ed7947a144267e0c9562b540f7a912bbe8e75c183a0"
         }
       ]
     },
@@ -465,7 +460,7 @@
         {
           "kind": "jsonrpc-trace",
           "path": "examples/extrude_union/session.json",
-          "sha256": "9d981de7622d3c46c637c7c8ee43e17947e44a942a908f19b69cc00139b16e1e"
+          "sha256": "5ac06e8c549b69a7117d50096fad4c71cc59e963be60385d8062456256e78c23"
         }
       ]
     },
@@ -480,7 +475,52 @@
         {
           "kind": "jsonrpc-trace",
           "path": "examples/extrude_intersection/session.json",
-          "sha256": "269f68128c299d9bc93b8c28b5607597ee3fd862c4f93be817bb9ecf1111ba6f"
+          "sha256": "5673d440b3609bb1daafe21858e94dc8d0496b398dbfdd63d297733fa230d644"
+        }
+      ]
+    },
+    {
+      "nodeid": "tests/integration/forge/test_fillet_native.py::test_fillet[vertical-59948.49555921539-59884.115008234614]",
+      "artifacts": [
+        {
+          "kind": "jsonrpc-trace",
+          "path": "examples/fillet_vertical/reopen-session.json",
+          "sha256": "41edabd4df248c5dde6481f84a9a6de447970012611bb4a8dbd18a534e2115c1"
+        },
+        {
+          "kind": "jsonrpc-trace",
+          "path": "examples/fillet_vertical/session.json",
+          "sha256": "58487bb0b03c0a4da329dc463234afe7a55ffd91bdde2faccfc2155840edd777"
+        }
+      ]
+    },
+    {
+      "nodeid": "tests/integration/forge/test_fillet_native.py::test_fillet[top-59779.88194080924-59508.18569905617]",
+      "artifacts": [
+        {
+          "kind": "jsonrpc-trace",
+          "path": "examples/fillet_top/reopen-session.json",
+          "sha256": "cd146740189b82d50cb52ba9a0f1bd4d71ba94eb95a215e4444f9f2fb68c402c"
+        },
+        {
+          "kind": "jsonrpc-trace",
+          "path": "examples/fillet_top/session.json",
+          "sha256": "2fc2ab39b8570ced667de95344114dc4c2756ec004c7446e27af03808b785d56"
+        }
+      ]
+    },
+    {
+      "nodeid": "tests/integration/forge/test_fillet_native.py::test_fillet[hole-58268.769288058764-58222.59526930639]",
+      "artifacts": [
+        {
+          "kind": "jsonrpc-trace",
+          "path": "examples/fillet_hole/reopen-session.json",
+          "sha256": "d9779ea1936c79a4583cd9cce8a882759248aad9c95c58d04317c4db66044929"
+        },
+        {
+          "kind": "jsonrpc-trace",
+          "path": "examples/fillet_hole/session.json",
+          "sha256": "963c2fac7125235845395e9eaa9af47e9b80329228d19dc1ba1239c934705786"
         }
       ]
     },
@@ -490,12 +530,12 @@
         {
           "kind": "jsonrpc-trace",
           "path": "examples/hole_composition_seats/reopen-session.json",
-          "sha256": "85adfad514918167d6e8870ecb15c8bb449795e5ccddc0a148fa0141e7903684"
+          "sha256": "bdcc4f6361394d392b3d53d1b6f40cf9111aca09d351cdc22fb9aa637e8de5ba"
         },
         {
           "kind": "jsonrpc-trace",
           "path": "examples/hole_composition_seats/session.json",
-          "sha256": "f73d90c5705cf9c8a28f7b499111eb01c7dca539c5385fd056b0a43e0503dd21"
+          "sha256": "2bfb95c6d76fe2cb569567fd25bb0d8a6084017c6a1f7877af9b412d0e5b279a"
         }
       ]
     },
@@ -505,32 +545,107 @@
         {
           "kind": "jsonrpc-trace",
           "path": "examples/hole_composition/session.json",
-          "sha256": "462a1585fe38a898bb00ad4f4cfaecff96233a15f15af27bf49e9ad0872bef6b"
+          "sha256": "49130fea2ae9033ae79d13561bd928fd77f3f57048eab9410b94fdc71b53c9c3"
         }
       ]
     },
     {
-      "nodeid": "tests/integration/forge/test_loft_native.py::test_loft_documented_example",
+      "nodeid": "tests/integration/forge/test_mirror_occurrence_native.py::test_mirror_inside_independently_placed_occurrences",
       "artifacts": [
         {
           "kind": "jsonrpc-trace",
-          "path": "examples/loft_frustum/session.json",
-          "sha256": "86708af5aac5854ebdd7f3af97f8a3bd7fb2979fd019374bfb579d25aaddd6ba"
+          "path": "examples/mirror_occurrence_placement/session.json",
+          "sha256": "2abb30c9d347a2dd3e4d5549bab733a1e4f5c921f957c82e4bd8841e284336d3"
         }
       ]
     },
     {
-      "nodeid": "tests/integration/forge/test_loft_native.py::test_loft_saved_height_and_radius",
+      "nodeid": "tests/integration/forge/test_mirror_occurrence_native.py::test_dependent_mirror_removal_with_appearance",
       "artifacts": [
         {
           "kind": "jsonrpc-trace",
-          "path": "examples/loft_saved_edits/reopen-session.json",
-          "sha256": "81acf08cd692aae1fec426bdddf04568cf6aa000dfdab4cff364a1a9f67894d9"
+          "path": "examples/dependent_mirror_removal/reopen-session.json",
+          "sha256": "a410a2e27a11d61c06aa1e370d0231ca07453b2aa4b18bb49d46a8c8e2925954"
         },
         {
           "kind": "jsonrpc-trace",
-          "path": "examples/loft_saved_edits/session.json",
-          "sha256": "142d21550907faf661d1acf2b09166c5379fde19672c36662420b4f732fd62d9"
+          "path": "examples/dependent_mirror_removal/session.json",
+          "sha256": "50e9fbf824b2ed6dfecb4e9dbbb2370137c2720c7cf3e13492aeef74185c1bdd"
+        }
+      ]
+    },
+    {
+      "nodeid": "tests/integration/forge/test_mirror_occurrence_native.py::test_first_editable_occurrence_placement",
+      "artifacts": [
+        {
+          "kind": "jsonrpc-trace",
+          "path": "examples/editable_occurrence_placement/reopen-session.json",
+          "sha256": "e2726cf796cc34be8ec36b985fb51f1d85db8246b29b2021d119da2453e29c69"
+        },
+        {
+          "kind": "jsonrpc-trace",
+          "path": "examples/editable_occurrence_placement/session.json",
+          "sha256": "7c789359e4f7070a500f9631fbcae84e7160893b910f88b9fa28caea85261935"
+        }
+      ]
+    },
+    {
+      "nodeid": "tests/integration/forge/test_mirror_occurrence_native.py::test_interleaved_nested_mirror_copy",
+      "artifacts": [
+        {
+          "kind": "jsonrpc-trace",
+          "path": "examples/interleaved_nested_mirror_copy/reopen-session.json",
+          "sha256": "9ee0ec63ed81fa38cd736e505231cda21e20e75be1c20d13fd68c6b9ffdaa6e8"
+        },
+        {
+          "kind": "jsonrpc-trace",
+          "path": "examples/interleaved_nested_mirror_copy/session.json",
+          "sha256": "449abc04637e7524fe0a5291ad7a22a0cb1c2f2f0afd6dbdc331a284bcbabad2"
+        }
+      ]
+    },
+    {
+      "nodeid": "tests/integration/forge/test_mirror_occurrence_native.py::test_untouched_linked_copy_keeps_earlier_pose",
+      "artifacts": [
+        {
+          "kind": "jsonrpc-trace",
+          "path": "examples/untouched_linked_copy_pose/reopen-session.json",
+          "sha256": "92f239ab5364e820555c4d8e40d9424724db54374ec31e5698b2530618fe3bd1"
+        },
+        {
+          "kind": "jsonrpc-trace",
+          "path": "examples/untouched_linked_copy_pose/session.json",
+          "sha256": "96cd3d6180d8af6f0fc6253754d3ae134fa0083b381a76d2db7981c9d2485610"
+        }
+      ]
+    },
+    {
+      "nodeid": "tests/integration/forge/test_mirror_occurrence_native.py::test_unrelated_copy_order_preserves_mirrored_definition[before-definition]",
+      "artifacts": [
+        {
+          "kind": "jsonrpc-trace",
+          "path": "examples/unrelated_copy_before-definition/session.json",
+          "sha256": "51d080a5b831b5c6a48e5de89f2d206997643d6fbd38f7dbc4ae3b249a8e45ce"
+        }
+      ]
+    },
+    {
+      "nodeid": "tests/integration/forge/test_mirror_occurrence_native.py::test_unrelated_copy_order_preserves_mirrored_definition[before-copy]",
+      "artifacts": [
+        {
+          "kind": "jsonrpc-trace",
+          "path": "examples/unrelated_copy_before-copy/session.json",
+          "sha256": "3cae81ba72697c4ac6226c7ad3fbcd6ed38d18da012398a55c216899bfa022cb"
+        }
+      ]
+    },
+    {
+      "nodeid": "tests/integration/forge/test_mirror_occurrence_native.py::test_unrelated_copy_order_preserves_mirrored_definition[after-copy]",
+      "artifacts": [
+        {
+          "kind": "jsonrpc-trace",
+          "path": "examples/unrelated_copy_after-copy/session.json",
+          "sha256": "d58e157f452bae0e58493b78f485c3538629451d2142d17430bc4fbdddeefd9c"
         }
       ]
     },
@@ -545,7 +660,7 @@
         {
           "kind": "jsonrpc-trace",
           "path": "examples/rounded_cross_1_radii/session.json",
-          "sha256": "5ba56a492cc1df6ab73887fc1448af08c380fa62a1650b7d0f8f2c9365987381"
+          "sha256": "2c028c4c69b8d1e81fe85c148a8f9ab26798699d023b1c653f789e28de297c12"
         }
       ]
     },
@@ -560,7 +675,7 @@
         {
           "kind": "jsonrpc-trace",
           "path": "examples/rounded_cross_2_radii/session.json",
-          "sha256": "a82c2cdbadf809e33538203f9ae89c83136ae04bd7713e036c11e467dced69f4"
+          "sha256": "8d99aa08edd05985b91cf7d347255a4940d6f898e154697d196a3ee7df76b282"
         }
       ]
     },
@@ -575,7 +690,7 @@
         {
           "kind": "jsonrpc-trace",
           "path": "examples/rounded_cross_4_radii/session.json",
-          "sha256": "cad54d0a7be20ded0d0b82b7bcf242e5309de90b3b8ef4844ca9b91a58bde319"
+          "sha256": "5001e8a30f113ee69f13b65a487cd5ed5bb0b7592b25d82074978f9e22c75051"
         }
       ]
     },
@@ -585,12 +700,12 @@
         {
           "kind": "jsonrpc-trace",
           "path": "examples/rounded_cross_4_arcs/reopen-session.json",
-          "sha256": "60177c1e61c57134ad224330ddbc935a101487fcd2f2cf377d78c34ede62805c"
+          "sha256": "271f34d89acd15d9ab8351304609866c16b1e6b58da9a0df3673f6015e421576"
         },
         {
           "kind": "jsonrpc-trace",
           "path": "examples/rounded_cross_4_arcs/session.json",
-          "sha256": "fce43c843f1ae386e3f0e59a27a1af5136f99636ab9aa42eedc445a63911d378"
+          "sha256": "bf0fe38363e265e4f2ea872694f9233722f61f99564eae0f4e060e6ba5fa63b9"
         }
       ]
     },
@@ -605,7 +720,7 @@
         {
           "kind": "jsonrpc-trace",
           "path": "examples/rounded_cross_4_radii_direct/session.json",
-          "sha256": "70313b901a26622d39019a11faa1519238fd5a1986c4ec729b5edf0b9e55fee9"
+          "sha256": "78ecfa54b811cbe579238ce0f7127b41cab1f2e0d059a4a1c1b7ed5499f7153e"
         }
       ]
     },
@@ -615,12 +730,12 @@
         {
           "kind": "jsonrpc-trace",
           "path": "examples/rounded_cross_1_radii_regular/reopen-session.json",
-          "sha256": "1597f1ecc1c4733af4cc8b4b059d2a195fd15aa9adf7a030e362b740f8e33c3e"
+          "sha256": "5c0c739f8598df0fd8683ec6b3b04910c2924b6847f94b9f46b09e221a3a4ed5"
         },
         {
           "kind": "jsonrpc-trace",
           "path": "examples/rounded_cross_1_radii_regular/session.json",
-          "sha256": "6ae85cd22d646f78ec72e824753978da6fd97f54f7bf6e87ac28a25d3aedf0f5"
+          "sha256": "b31a4d8a4aa18287f0aae578130bdcfd73936e5342f88d70857bbfa65602d218"
         }
       ]
     },
@@ -630,12 +745,12 @@
         {
           "kind": "jsonrpc-trace",
           "path": "examples/rounded_cross_4_radii_regular/reopen-session.json",
-          "sha256": "6f397d38ccacbccfccb2b66af6c22b367e49ee57193f2536d4bd2c48415cb247"
+          "sha256": "1877f808857f2618cd794a55537ad62d7df10a3c2c386096605420a4efa4c286"
         },
         {
           "kind": "jsonrpc-trace",
           "path": "examples/rounded_cross_4_radii_regular/session.json",
-          "sha256": "242d159ed43c3e3483ccbfeb5fc10241f56dc829fc74b87fc660d21376005a43"
+          "sha256": "ad5995fda495edc3bbf6f32ef31ad7929c2aa0a3a231c95226f456839154fc9a"
         }
       ]
     },
@@ -645,12 +760,12 @@
         {
           "kind": "jsonrpc-trace",
           "path": "examples/rounded_cross_4_radii_direct_regular/reopen-session.json",
-          "sha256": "46e3f1088efe1f72768529a89363b9e23d682b7550251ffc0cfb39427076ced2"
+          "sha256": "349961b896afb0960c3ba14757a68d7c65fe1fba02b0f29cc3d040c49dbbf435"
         },
         {
           "kind": "jsonrpc-trace",
           "path": "examples/rounded_cross_4_radii_direct_regular/session.json",
-          "sha256": "da376f90a166bbde8dc4157fcf4593912a59236b2fe7e542c0751735f5e7989a"
+          "sha256": "c1d9c1a562a91247cfa4fa883f3641da78c79a1c2a3be321b5320477289fcc74"
         }
       ]
     },
@@ -665,172 +780,72 @@
         {
           "kind": "jsonrpc-trace",
           "path": "examples/rounded_cross_native_replay/session.json",
-          "sha256": "1646ee858ef9f39157cc66b4397a8d4328566ffb9e3b42e0f86f978b95af2ede"
+          "sha256": "c8b48e43c6bad349d8683ba55fa1ba83db14a32393a99f8081c91d9e6f6ecb7f"
         },
         {
           "kind": "jsonrpc-trace",
           "path": "examples/rounded_cross_replay_source/session.json",
-          "sha256": "f8c4a28f1e0b13acb90c8e9f66102619653cec11a0f67536de7f05cf3c50a1e2"
+          "sha256": "16286b03757f5292e2d46bdce0c799ad8fdba2536fca919dc373f9315f83c737"
         }
       ]
     },
     {
-      "nodeid": "tests/integration/forge/test_owner_local_feature_names_native.py::test_owner_local_feature_names",
+      "nodeid": "tests/integration/forge/test_parameter_units_native.py::test_native_display_length_unit[cm-6-60-8-80]",
       "artifacts": [
         {
           "kind": "jsonrpc-trace",
-          "path": "examples/owner_local_feature_names/reopen-session.json",
-          "sha256": "fa5ebc9154016c6c1ebbd69c3b9f832d153f13362f99f8ac868ad31e4a093165"
-        },
-        {
-          "kind": "jsonrpc-trace",
-          "path": "examples/owner_local_feature_names/session.json",
-          "sha256": "370cb44549dc14017448b4dc0748515c0a26d216c5b4709cc95a042e8cdd1c7b"
+          "path": "examples/parameter_unit_cm/session.json",
+          "sha256": "499baad4251f56aee04f304d53b8d9e3ca2835ca4df0e6fc812c9d67a22b8f4a"
         }
       ]
     },
     {
-      "nodeid": "tests/integration/forge/test_parameter_transforms_native.py::test_edit_parameter_transform[move]",
+      "nodeid": "tests/integration/forge/test_parameter_units_native.py::test_native_display_length_unit[m-0.06-60-0.08-80]",
       "artifacts": [
         {
           "kind": "jsonrpc-trace",
-          "path": "examples/parameter_move/session.json",
-          "sha256": "96d7a016ef7482b21784f6b6f3d7a46854e7b8c889fc64047e4899ace7e9841c"
+          "path": "examples/parameter_unit_m/session.json",
+          "sha256": "0c3535bb413b76aeab620fa370be89a47157ce7f79075a5456e3698a89e37955"
         }
       ]
     },
     {
-      "nodeid": "tests/integration/forge/test_parameter_transforms_native.py::test_edit_parameter_transform[at]",
+      "nodeid": "tests/integration/forge/test_parameter_units_native.py::test_native_display_length_unit[in-2-50.8-3-76.2]",
       "artifacts": [
         {
           "kind": "jsonrpc-trace",
-          "path": "examples/parameter_at/session.json",
-          "sha256": "56e49155c91ad8db1f922c872e1eb6ceb694272f107141915d736b78744761bd"
+          "path": "examples/parameter_unit_in/session.json",
+          "sha256": "727d3841c86ef380725ad321e39e35035794b050278cc1e88bf2e9bd01957af2"
         }
       ]
     },
     {
-      "nodeid": "tests/integration/forge/test_parameter_transforms_native.py::test_edit_parameter_transform[rotate]",
+      "nodeid": "tests/integration/forge/test_parameter_units_native.py::test_native_display_length_unit[ft-1-304.8-2-609.6]",
       "artifacts": [
         {
           "kind": "jsonrpc-trace",
-          "path": "examples/parameter_rotate/session.json",
-          "sha256": "ac8600096484a11d26499c756ffce3707a3fba69273e71fabf33d9be1534ee36"
+          "path": "examples/parameter_unit_ft/session.json",
+          "sha256": "af4fc89ea46d01f15d4f1682f4f9094c6d113fe3ef97d08548923447bb737f7c"
         }
       ]
     },
     {
-      "nodeid": "tests/integration/forge/test_parameter_transforms_native.py::test_edit_parameter_transform[compound_rotate]",
+      "nodeid": "tests/integration/forge/test_parameter_units_native.py::test_native_rad_unit",
       "artifacts": [
         {
           "kind": "jsonrpc-trace",
-          "path": "examples/parameter_compound_rotate/session.json",
-          "sha256": "d70fb7ec3d57b1f061932d575a2714a874678e376977caecfb3bc3ee34c8beeb"
+          "path": "examples/parameter_unit_rad/session.json",
+          "sha256": "b8c31d233c195328b0f3ef46b6998d009dbee7c2031bdef2648f3dcaea1061a3"
         }
       ]
     },
     {
-      "nodeid": "tests/integration/forge/test_public_sheet_continuation.py::test_documented_sheet_continuation[sheet_fold]",
+      "nodeid": "tests/integration/forge/test_presentation_native.py::test_public_presentation_documented_example",
       "artifacts": [
         {
           "kind": "jsonrpc-trace",
-          "path": "examples/sheet_fold/session.json",
-          "sha256": "755c1bbbde50b0634936c45083c7cb15123302d47041d4f7c5b67181688a1662"
-        }
-      ]
-    },
-    {
-      "nodeid": "tests/integration/forge/test_public_sheet_continuation.py::test_documented_sheet_continuation[sheet_edge_flange]",
-      "artifacts": [
-        {
-          "kind": "jsonrpc-trace",
-          "path": "examples/sheet_edge_flange/session.json",
-          "sha256": "da6bc46c07b4531f3f408c65dc96111db5fbe3b28018b309b355d68808e38eee"
-        }
-      ]
-    },
-    {
-      "nodeid": "tests/integration/forge/test_public_sheet_continuation.py::test_documented_additional_sheet_continuation[sheet_hem]",
-      "artifacts": [
-        {
-          "kind": "jsonrpc-trace",
-          "path": "examples/sheet_hem/session.json",
-          "sha256": "4e89419fb26a2b4d5f355f990b8568070fd4341dfb5456f42d342b6f50fd9c6e"
-        }
-      ]
-    },
-    {
-      "nodeid": "tests/integration/forge/test_public_sheet_continuation.py::test_documented_additional_sheet_continuation[sheet_path_flange]",
-      "artifacts": [
-        {
-          "kind": "jsonrpc-trace",
-          "path": "examples/sheet_path_flange/session.json",
-          "sha256": "3e76d81d9afd6924c1cdc5ac53b2e0ad3dcf69359fb0ab1fd9420f56faf51e45"
-        }
-      ]
-    },
-    {
-      "nodeid": "tests/integration/forge/test_public_sheet_continuation.py::test_documented_additional_sheet_continuation[sheet_perforate]",
-      "artifacts": [
-        {
-          "kind": "jsonrpc-trace",
-          "path": "examples/sheet_perforate/session.json",
-          "sha256": "e39c570110257113d44e393914e38e83943ea12460495240e3021bd21cbec3de"
-        }
-      ]
-    },
-    {
-      "nodeid": "tests/integration/forge/test_tapered_extrude_native.py::test_tapered_rectangle_saved_edits",
-      "artifacts": [
-        {
-          "kind": "jsonrpc-trace",
-          "path": "examples/tapered_rectangle/reopen-session.json",
-          "sha256": "6f981038e7947f1bf6519787a596c2e255147f323f0de3245ad3d7024eb10024"
-        },
-        {
-          "kind": "jsonrpc-trace",
-          "path": "examples/tapered_rectangle/session.json",
-          "sha256": "b10f348f4f6f104e80267f15e3d7b3c17a02ff98f9949abf5a0542a64c646a1f"
-        }
-      ]
-    },
-    {
-      "nodeid": "tests/integration/forge/test_tapered_extrude_native.py::test_tapered_box_saved_edits",
-      "artifacts": [
-        {
-          "kind": "jsonrpc-trace",
-          "path": "examples/tapered_box_saved_edits/reopen-session.json",
-          "sha256": "d97c5b791104aef8e03eb4f1434e0b159cbb381cc370b2dbf497e5ebb849d3c1"
-        },
-        {
-          "kind": "jsonrpc-trace",
-          "path": "examples/tapered_box_saved_edits/session.json",
-          "sha256": "13d80ac6e481a7054dc9003ba913d9c6c355d5a710b154c7b2542d829d17e205"
-        }
-      ]
-    },
-    {
-      "nodeid": "tests/integration/forge/test_tapered_extrude_native.py::test_tapered_box_documented_example",
-      "artifacts": [
-        {
-          "kind": "jsonrpc-trace",
-          "path": "examples/tapered_box/session.json",
-          "sha256": "b91e04b5fd99ab8e47b34539a002a1d682c261e567a2b0ffa601ef677fc82d54"
-        }
-      ]
-    },
-    {
-      "nodeid": "tests/integration/forge/test_tapered_extrude_native.py::test_tapered_circle_negative_direction",
-      "artifacts": [
-        {
-          "kind": "jsonrpc-trace",
-          "path": "examples/tapered_circle_negative/reopen-session.json",
-          "sha256": "e9e4d398814450d9d215d19cafcc9c968713ca95b46d4c3455c91e3bb6858959"
-        },
-        {
-          "kind": "jsonrpc-trace",
-          "path": "examples/tapered_circle_negative/session.json",
-          "sha256": "9a86f64390a9a46d97a3f8c3f91ffa7b7266a74e175f5ac031cce6f8805b8ae6"
+          "path": "examples/presentation/session.json",
+          "sha256": "39cd2fc4be07254985de078240db3470e996e4ef009ce71e0435cd8e6cadc7f2"
         }
       ]
     },
@@ -840,7 +855,7 @@
         {
           "kind": "jsonrpc-trace",
           "path": "examples/rounded_rectangle2d/session.json",
-          "sha256": "e5c0e531eacdc285374fd9267740b5ae0d392cab6a602d0e9640f27f8d8d69ee"
+          "sha256": "6c14b8b50cec8380d9b7a3c6f1a96c0d3869acf7ff91ef51889108566e73bd44"
         }
       ]
     },
@@ -850,7 +865,7 @@
         {
           "kind": "jsonrpc-trace",
           "path": "examples/ellipse2d/session.json",
-          "sha256": "af1af04acd94a1d808699a4054c6df87c0d0e4a38f3ceec5577d87386cfd5c84"
+          "sha256": "4b72f9d8fff9daeb049b1f04452bec83327888afee542f8643dcb80b2b3e009d"
         }
       ]
     },
@@ -860,7 +875,7 @@
         {
           "kind": "jsonrpc-trace",
           "path": "examples/regular_polygon2d/session.json",
-          "sha256": "541d09dadffc8c383e4fb0c38a63f2bddf7ed52986bacfe3747657c67ea3280c"
+          "sha256": "94be7653f59559775ba537b27b2c9bca03038617fac15e504ea7135e20b8d1f5"
         }
       ]
     },
@@ -870,7 +885,7 @@
         {
           "kind": "jsonrpc-trace",
           "path": "examples/native_basic_probe_polygon/session.json",
-          "sha256": "d92f412684332c2b3bdab8bafb46394bae08ccbd226388b826e4db38895726aa"
+          "sha256": "f2dd70312588778e1b803af86675213ff9692c2e3d92c43a94daf2f38fb31b98"
         }
       ]
     },
@@ -880,7 +895,7 @@
         {
           "kind": "jsonrpc-trace",
           "path": "examples/native_basic_probe_rounded/session.json",
-          "sha256": "e40527baee279b9c7ae52ca45ee3a471f98906fca8ceddacc95b03a97b585b0a"
+          "sha256": "c1277656d50ce56dae3728be4a69ec535a524b61e0692f662e8f8dad63a3db4c"
         }
       ]
     },
@@ -890,97 +905,22 @@
         {
           "kind": "jsonrpc-trace",
           "path": "examples/native_basic_probe_rounded_expression/session.json",
-          "sha256": "9e579a8c93b8b8faed01b5959da513479f3f9952382276475da7cfc5d58b44da"
+          "sha256": "6507042833f142b8de12a48a610ad7079ba9ce1b5d66549a8f2e9529463a8a4c"
         }
       ]
     },
     {
-      "nodeid": "tests/native_legacy/test_component_enum_native.py::test_native_component_enum[fillet]",
+      "nodeid": "tests/native_legacy/test_consumer_bracket_native.py::test_consumer_bracket_native",
       "artifacts": [
         {
           "kind": "jsonrpc-trace",
-          "path": "examples/component_enum_fillet/reopen-session.json",
-          "sha256": "c59d8fd8d1a89cfd6d2bf0ffa17b68ca6070af55477691cb20f45bfdec558a03"
+          "path": "examples/consumer_bracket/reopen-session.json",
+          "sha256": "4a6f535b11d067452aee19478fe3e5d8ae170effe886dc423cc45e57dcb36c4a"
         },
         {
           "kind": "jsonrpc-trace",
-          "path": "examples/component_enum_fillet/session.json",
-          "sha256": "617db90d38f0365345d068818109dae5e58e48d2bec51e0aab7acf67166f82a6"
-        }
-      ]
-    },
-    {
-      "nodeid": "tests/native_legacy/test_component_enum_native.py::test_native_component_enum[chamfer]",
-      "artifacts": [
-        {
-          "kind": "jsonrpc-trace",
-          "path": "examples/component_enum_chamfer/reopen-session.json",
-          "sha256": "5c93af85ab1e4367313e0a5322e2fb6aeca51bffe0b40c8a8905d2282b572dfc"
-        },
-        {
-          "kind": "jsonrpc-trace",
-          "path": "examples/component_enum_chamfer/session.json",
-          "sha256": "8361cbaddb08437f62e4899ba24a571bc81c70ff4e8ce3a7fb3695a37109b887"
-        }
-      ]
-    },
-    {
-      "nodeid": "tests/native_legacy/test_component_enum_native.py::test_native_component_enum[sharp]",
-      "artifacts": [
-        {
-          "kind": "jsonrpc-trace",
-          "path": "examples/component_enum_sharp/reopen-session.json",
-          "sha256": "27f85a56380f3d0cb005a5e032df3143c108fe4c40bb340fa1e3e1347ee79084"
-        },
-        {
-          "kind": "jsonrpc-trace",
-          "path": "examples/component_enum_sharp/session.json",
-          "sha256": "58d73e1bbff99d2165e501915e19fe1ed70090ec097c937b666129021172f8fb"
-        }
-      ]
-    },
-    {
-      "nodeid": "tests/native_legacy/test_component_parameter_scope.py::test_native_component_parameter_scope",
-      "artifacts": [
-        {
-          "kind": "jsonrpc-trace",
-          "path": "examples/component_parameter_scope_probe/reopen-session.json",
-          "sha256": "66baeb563669f60270c4ad6a0e11325fd34b77ebd3a27a818c54ff47c44f0d2b"
-        },
-        {
-          "kind": "jsonrpc-trace",
-          "path": "examples/component_parameter_scope_probe/session.json",
-          "sha256": "90d054dd0133e2fbf944a2b535788b6653e37a8321451248ea2fa8de367716ad"
-        }
-      ]
-    },
-    {
-      "nodeid": "tests/native_legacy/test_component_parameter_scope.py::test_native_component_class_root[component_parameter_model]",
-      "artifacts": [
-        {
-          "kind": "jsonrpc-trace",
-          "path": "examples/component_parameter_model/reopen-session.json",
-          "sha256": "075d73ae16b690f671e009da812a0f7ab6869e3551cde58d15c87918c96b538a"
-        },
-        {
-          "kind": "jsonrpc-trace",
-          "path": "examples/component_parameter_model/session.json",
-          "sha256": "a4f0d14acc192b762de1bdd9d419a9ad913c89e25b8ca103b5cb777ead0f0784"
-        }
-      ]
-    },
-    {
-      "nodeid": "tests/native_legacy/test_component_parameter_scope.py::test_native_component_class_root[component_constructor_model]",
-      "artifacts": [
-        {
-          "kind": "jsonrpc-trace",
-          "path": "examples/component_constructor_model/reopen-session.json",
-          "sha256": "dc990c348c56df28ecff3863f77630b38ebc31eb3f65ddb820a6ad4915e2cac9"
-        },
-        {
-          "kind": "jsonrpc-trace",
-          "path": "examples/component_constructor_model/session.json",
-          "sha256": "e0ae47c6af655af65d4051a89f37a8746931ae2cd4f64e9efc8b2d5dd6521b4b"
+          "path": "examples/consumer_bracket/session.json",
+          "sha256": "e955dbba45566b8f21b25b8ff30338a10b543a14eb50201d16e926a201b1bfda"
         }
       ]
     },
@@ -990,12 +930,102 @@
         {
           "kind": "jsonrpc-trace",
           "path": "examples/consumer_plate/reopen-session.json",
-          "sha256": "39e84cca57ce48ff29c02b89fcde2ca2de30295bb2ca1c3fe60223dc8e70d571"
+          "sha256": "ba9cabb6dcbc2c5963d65cc3bc9142d89b80639a30e0061226c47a500e3d5fe7"
         },
         {
           "kind": "jsonrpc-trace",
           "path": "examples/consumer_plate/session.json",
-          "sha256": "c424798e38d530ff2a0cd43182792d7d6b3b93552bf2c78fce52bc3137ec39cc"
+          "sha256": "0fdb3bc5cb7e65e1531cceaeae316d6c8a9f513a07021e646a7f27aa18a4cae9"
+        }
+      ]
+    },
+    {
+      "nodeid": "tests/native_legacy/test_contour_native.py::test_contour_native[polygon]",
+      "artifacts": [
+        {
+          "kind": "jsonrpc-trace",
+          "path": "examples/polygon/reopen-session.json",
+          "sha256": "4f8d7c03d026c23f4ebe35d8e5536040d3dc7b04fb0b831ca3e749110bb2a010"
+        },
+        {
+          "kind": "jsonrpc-trace",
+          "path": "examples/polygon/session.json",
+          "sha256": "ccf5f3dab72c9e088fb79917131bb521def2fe2c9c0fcf607f4f8084ed575252"
+        }
+      ]
+    },
+    {
+      "nodeid": "tests/native_legacy/test_contour_native.py::test_contour_native[polygon_moved]",
+      "artifacts": [
+        {
+          "kind": "jsonrpc-trace",
+          "path": "examples/polygon_moved/reopen-session.json",
+          "sha256": "acd4b1e6a66788da1fc6017d1764926076f0c565022f7eae9aae823e0b87da89"
+        },
+        {
+          "kind": "jsonrpc-trace",
+          "path": "examples/polygon_moved/session.json",
+          "sha256": "2f7f615b213f9d2f5da3034359b8ab582f7032eb88a455c02de8e2f824055228"
+        }
+      ]
+    },
+    {
+      "nodeid": "tests/native_legacy/test_contour_native.py::test_contour_native[polygon_face]",
+      "artifacts": [
+        {
+          "kind": "jsonrpc-trace",
+          "path": "examples/polygon_face/reopen-session.json",
+          "sha256": "433307bfb7a58cd6da85ecc17c6a34b00d47642131fde0ba7803c9906f6c6f7e"
+        },
+        {
+          "kind": "jsonrpc-trace",
+          "path": "examples/polygon_face/session.json",
+          "sha256": "5cabf821fcac09b1c2c5d66df2238ed3de6b5a1d08eb6f21e40d45a53db7a481"
+        }
+      ]
+    },
+    {
+      "nodeid": "tests/native_legacy/test_contour_native.py::test_contour_native[polygon_4]",
+      "artifacts": [
+        {
+          "kind": "jsonrpc-trace",
+          "path": "examples/polygon_4/reopen-session.json",
+          "sha256": "db5de1a02da07551b97244352282d049f726d910ff8be1ead8b440906c70d859"
+        },
+        {
+          "kind": "jsonrpc-trace",
+          "path": "examples/polygon_4/session.json",
+          "sha256": "8748e09d4e02ad479021cc29f56e52014199ed945f6c4b784033c635a388d9a9"
+        }
+      ]
+    },
+    {
+      "nodeid": "tests/native_legacy/test_contour_native.py::test_contour_native[polygon_20]",
+      "artifacts": [
+        {
+          "kind": "jsonrpc-trace",
+          "path": "examples/polygon_20/reopen-session.json",
+          "sha256": "0c80304f5e6d0c0cb6b0f2cda9917a8413bb64f6fd284d187fca878e7b2b25d7"
+        },
+        {
+          "kind": "jsonrpc-trace",
+          "path": "examples/polygon_20/session.json",
+          "sha256": "8d5ca7e66237e899d8dc9b6705929d9eed4a7250a6f0486f9e6fcfe406862b27"
+        }
+      ]
+    },
+    {
+      "nodeid": "tests/native_legacy/test_contour_native.py::test_contour_native[polygon_100]",
+      "artifacts": [
+        {
+          "kind": "jsonrpc-trace",
+          "path": "examples/polygon_100/reopen-session.json",
+          "sha256": "68d22a88ed9f15014c07f6aa8a51fba349e40cd3ca8855c5d7d518b48c2ffb9d"
+        },
+        {
+          "kind": "jsonrpc-trace",
+          "path": "examples/polygon_100/session.json",
+          "sha256": "1d59140a15d19d83e7b3932f9353f60c0ce1a2f42cf72fc93038277df6d30376"
         }
       ]
     },
@@ -1005,7 +1035,7 @@
         {
           "kind": "jsonrpc-trace",
           "path": "examples/arc_center_slot/session.json",
-          "sha256": "096384a63a45341df36e00ec0f7078bf7d8a430935b03677bb65858550ed2c21"
+          "sha256": "d5ea38b968dde8798bed42cc3513fc94dc57abb04b41d16898d650b1f1a87b0a"
         }
       ]
     },
@@ -1015,37 +1045,67 @@
         {
           "kind": "jsonrpc-trace",
           "path": "examples/arc_three_point_slot/session.json",
-          "sha256": "847846c9d3e3d95d601e234c811be75a3e7d2c0f5ebe449744aae2be88192d69"
+          "sha256": "aef53b74a6cf3d55962bb21304473032503d6e0a0c520b5e1a7e1f9d3d48a6e8"
         }
       ]
     },
     {
-      "nodeid": "tests/native_legacy/test_hub75_revolve_native.py::test_hub75_exact_stepped_revolve_pattern[mount]",
+      "nodeid": "tests/native_legacy/test_dimensioned_constants_native.py::test_dimensioned_constants_native_pattern",
       "artifacts": [
         {
           "kind": "jsonrpc-trace",
-          "path": "examples/native_hub75_revolve_pattern_mount/reopen-session.json",
-          "sha256": "145c30b0681be96493d9ff90b400359c1e07c77d4ebfa1357605f72c71407d8e"
+          "path": "examples/dimensioned_constants/reopen-session.json",
+          "sha256": "4339a6c37bcd0752800d35bdaaada29863633a160fc6598ae9cff26c43da0dad"
         },
         {
           "kind": "jsonrpc-trace",
-          "path": "examples/native_hub75_revolve_pattern_mount/session.json",
-          "sha256": "3ff352a76cb914198634ef94fb9f93d774a848b5ec134108f8f0119862d27a18"
+          "path": "examples/dimensioned_constants/session.json",
+          "sha256": "cb5206f796b95714e7c51b0f9d5214774d54ad93e759000fb4470823172380bc"
         }
       ]
     },
     {
-      "nodeid": "tests/native_legacy/test_hub75_revolve_native.py::test_hub75_exact_stepped_revolve_pattern[locator]",
+      "nodeid": "tests/native_legacy/test_edge_composition_native.py::test_grouped_endpoints_native_and_saved_edit[fillet]",
       "artifacts": [
         {
           "kind": "jsonrpc-trace",
-          "path": "examples/native_hub75_revolve_pattern_locator/reopen-session.json",
-          "sha256": "1ef6fa2e856b513152d1dbfd166e222e65eadb693ece960488cc1f8d1353ff81"
+          "path": "examples/composed_endpoints_fillet/reopen-session.json",
+          "sha256": "8749bf343c227e1c0aa213c8db3204625e920bcfcd4ae2d86c2eba7446ee73b4"
         },
         {
           "kind": "jsonrpc-trace",
-          "path": "examples/native_hub75_revolve_pattern_locator/session.json",
-          "sha256": "5f996fe71b30185c7c76f10b859b6e99374d5af5edcfc5c5ae01ea41786aa8b6"
+          "path": "examples/composed_endpoints_fillet/session.json",
+          "sha256": "c32cd241facb61ddd6664d072fc64c3194e64de5d6af23b0d86b34ce118e15ff"
+        }
+      ]
+    },
+    {
+      "nodeid": "tests/native_legacy/test_edge_composition_native.py::test_grouped_endpoints_native_and_saved_edit[chamfer]",
+      "artifacts": [
+        {
+          "kind": "jsonrpc-trace",
+          "path": "examples/composed_endpoints_chamfer/reopen-session.json",
+          "sha256": "191a10adb6eabd29eb1ceb208765ff21b41784b3064c8d6466a77ee470b1bf71"
+        },
+        {
+          "kind": "jsonrpc-trace",
+          "path": "examples/composed_endpoints_chamfer/session.json",
+          "sha256": "3dde417ff92ccaf981529102dc51ab6c9bca23daceeb29336f1f341b0cc767a8"
+        }
+      ]
+    },
+    {
+      "nodeid": "tests/native_legacy/test_edge_composition_native.py::test_corner_bracket_grouped_endpoint_sequence",
+      "artifacts": [
+        {
+          "kind": "jsonrpc-trace",
+          "path": "examples/corner_bracket_grouped_endpoints/reopen-session.json",
+          "sha256": "8274c770407766a558fb18c4b49ddf0bd15c4e15aab0784570d8ab541e0a8272"
+        },
+        {
+          "kind": "jsonrpc-trace",
+          "path": "examples/corner_bracket_grouped_endpoints/session.json",
+          "sha256": "23ec3c0067136ca1e219b00d6a1ed5a4956d24280bbe81d26f0b4846b2b99bfa"
         }
       ]
     },
@@ -1055,17 +1115,17 @@
         {
           "kind": "jsonrpc-trace",
           "path": "examples/native_hub75_seam_loft/reopen-session.json",
-          "sha256": "3e6c6fa01be96491a019776f64fb0dd9ebd71c96c0bcd45f1886a75cafc23bc3"
+          "sha256": "226747e550044ffe81c1c6de331e2e5a6beeb17a5c814a2fda498c1fea4bea25"
         },
         {
           "kind": "jsonrpc-trace",
           "path": "examples/native_hub75_seam_loft/session.json",
-          "sha256": "213d4fc5158fbdcdd09ea906df180026e46b068b68c17d5387a1d6de39a32f38"
+          "sha256": "2be39067597ad7b574d2a2822c1563e39df5a23d1b540a4b892b7de933ffc8a7"
         },
         {
           "kind": "jsonrpc-trace",
           "path": "examples/native_hub75_seam_loft/source-session.json",
-          "sha256": "d4a8a94e75d6fec9b72bbc0250bbeb3e6abe62ef8576d205f3315c0187d0fe56"
+          "sha256": "bd0cca8a289d15a07b1f33f1db3d662d05740b792f13b5ced853b36d117e15c2"
         }
       ]
     },
@@ -1075,12 +1135,12 @@
         {
           "kind": "jsonrpc-trace",
           "path": "examples/mounting_rail_m8/reopen-session.json",
-          "sha256": "c4a54c4545e2652c731ae7d9ed55e4bf9656811b4a30ee19ad64b4fc7585134a"
+          "sha256": "694052679958b4c16290757b12da1af4aa2b8c9e4a5ca65dfb3a0ff0c01533f3"
         },
         {
           "kind": "jsonrpc-trace",
           "path": "examples/mounting_rail_m8/session.json",
-          "sha256": "63fbdf9eb076e5b4d28c95ff4bf32afd2da537d5c0b7cb11a97c33281f996079"
+          "sha256": "5c38995ada5b8f360ca822e836e675ca47413a9be048666b09142cd300cb1a6e"
         }
       ]
     },
@@ -1090,12 +1150,12 @@
         {
           "kind": "jsonrpc-trace",
           "path": "examples/mounting_rail_m8_set/reopen-session.json",
-          "sha256": "0ecf991c88a57e71ef2c0749a13423ba63f8151eb77cfe07091a3b2d2fb758b8"
+          "sha256": "39760dbeabb4aac65c7a7eff95da39e61435b612692ae64dded7cabf036e658c"
         },
         {
           "kind": "jsonrpc-trace",
           "path": "examples/mounting_rail_m8_set/session.json",
-          "sha256": "6cdac4aed13ac112d6f23d51824fc90d25f48c90de177cd49800d9ee4a55d544"
+          "sha256": "8ef526bc399a905217c70619988d0a58430295ccaff8a9717bf31fed60637d9a"
         }
       ]
     },
@@ -1105,12 +1165,12 @@
         {
           "kind": "jsonrpc-trace",
           "path": "examples/mounting_rail_m8_optional_set/reopen-session.json",
-          "sha256": "b8115d90da808c3bdfb5f4165ddb2a8c0f827fb3bf4236277be9f71f2f13de3a"
+          "sha256": "2a5aaddb1059adfef6e7ec1652d479e160f14a17ca5844d07413cf5f97c2ec3e"
         },
         {
           "kind": "jsonrpc-trace",
           "path": "examples/mounting_rail_m8_optional_set/session.json",
-          "sha256": "3c13bb8347680f9bc9b9463c6bfe69521f21c563c6dd13b9c5aec047f49ede69"
+          "sha256": "19eac040231d860ab39fb3479c02cdc2a9589730a06e70790036bc3f6d5173c3"
         }
       ]
     },
@@ -1120,157 +1180,102 @@
         {
           "kind": "jsonrpc-trace",
           "path": "examples/mounting_rail_m8_auto_suppress_set/reopen-session.json",
-          "sha256": "7897db7bcf5983d460f3f1a072f5183bd9ac5f95193862292b9bdb3a7031b2a9"
+          "sha256": "cdd8dbdfd366350404c786a3becffc5b34ab76b1cc60c440dd29a2e2e45e01f5"
         },
         {
           "kind": "jsonrpc-trace",
           "path": "examples/mounting_rail_m8_auto_suppress_set/session.json",
-          "sha256": "ae92befaa87a3c2240d38e73fa4508d589802eeb695faf73d989e1ce32104705"
+          "sha256": "7c11a7f9b936fcdbdf0d6762ca15ab82244b22a34fcd2b330f0d76658f275d20"
         }
       ]
     },
     {
-      "nodeid": "tests/native_legacy/test_named_operations_native.py::test_named_operation_cap_native[fillet]",
+      "nodeid": "tests/native_legacy/test_tangent_chain_native.py::test_tangent_chain_corner_bracket[chamfer]",
       "artifacts": [
         {
           "kind": "jsonrpc-trace",
-          "path": "examples/named_operation_fillet/reopen-session.json",
-          "sha256": "57f662c0e964d996a899a9f3576782e72f76754fa1a287b7b45087f0e6241f97"
+          "path": "examples/tangent_chain_chamfer/reopen_False.json",
+          "sha256": "967205c395a5a24ddb02c8d248e4694bea4722bf87ec6c1dca1a752d7de1a627"
         },
         {
           "kind": "jsonrpc-trace",
-          "path": "examples/named_operation_fillet/session.json",
-          "sha256": "eb44dcdb655e32abc2207b0ef11b5d20b139f49793f4936d08018ee57e7d1308"
-        }
-      ]
-    },
-    {
-      "nodeid": "tests/native_legacy/test_named_operations_native.py::test_named_operation_cap_native[chamfer]",
-      "artifacts": [
-        {
-          "kind": "jsonrpc-trace",
-          "path": "examples/named_operation_chamfer/reopen-session.json",
-          "sha256": "c6e2afca473c936204592254a370bdade2fc0aba74c013c4b7c936e68af593b9"
+          "path": "examples/tangent_chain_chamfer/reopen_True.json",
+          "sha256": "6cb5a79c599f61670c4f5e12de5207ddf70c7ec927a5764a688e243f952184e6"
         },
         {
           "kind": "jsonrpc-trace",
-          "path": "examples/named_operation_chamfer/session.json",
-          "sha256": "7c6091c6950d2ed0011c5e820da6b9a40eeda154cc3b876bafcb40aa7be689a3"
-        }
-      ]
-    },
-    {
-      "nodeid": "tests/native_legacy/test_pattern_alignment_native.py::test_sketch_linear_alignment_and_source_identity",
-      "artifacts": [
-        {
-          "kind": "jsonrpc-trace",
-          "path": "examples/sketch_alignment_matrix/session.json",
-          "sha256": "2102b9a74e0d9fab2981830614c4c20f0693d6e418fdf651f9bfa609a95cfe3b"
-        }
-      ]
-    },
-    {
-      "nodeid": "tests/native_legacy/test_pattern_alignment_native.py::test_sketch_circular_and_rectangular_alignment",
-      "artifacts": [
-        {
-          "kind": "jsonrpc-trace",
-          "path": "examples/sketch_circular_grid_alignment/session.json",
-          "sha256": "0f1c0ec7b7cea1c6daaf8c2b91f4024ead3c1dc537c310435083f8c8c9f1bd79"
-        }
-      ]
-    },
-    {
-      "nodeid": "tests/native_legacy/test_pattern_alignment_native.py::test_mixed_patterns_and_double_mirror",
-      "artifacts": [
-        {
-          "kind": "jsonrpc-trace",
-          "path": "examples/mixed_pattern_double_mirror/session.json",
-          "sha256": "085993e3bc419ec01e40c0be4831de024fe6274d07cea2368a8be6793f2e0539"
-        }
-      ]
-    },
-    {
-      "nodeid": "tests/native_legacy/test_pattern_alignment_native.py::test_solid_alignment_matrix",
-      "artifacts": [
-        {
-          "kind": "jsonrpc-trace",
-          "path": "examples/solid_alignment_matrix/session.json",
-          "sha256": "d146c1cfbaef116abce4084efe96a27928408b30f00275446c39ba5f2a1c8213"
-        }
-      ]
-    },
-    {
-      "nodeid": "tests/native_legacy/test_symbolic_diagonal_slots_native.py::test_mft_diagonal_slots_follow_saved_pitch",
-      "artifacts": [
-        {
-          "kind": "jsonrpc-trace",
-          "path": "examples/mft_symbolic_diagonal_slots/reopen-session.json",
-          "sha256": "3d669c0c996c0323c06ec5bfe70c6be30a0ad1026f66009118c9b3523b30a664"
+          "path": "examples/tangent_chain_chamfer/session_False.json",
+          "sha256": "a451f25c7bf497164adc8e022f66ea31e4baef1742294e4988906e1ab190f26a"
         },
         {
           "kind": "jsonrpc-trace",
-          "path": "examples/mft_symbolic_diagonal_slots/session.json",
-          "sha256": "079623734cc1abe13ddbfa24aff8da7c13592423995d86c88b7f01deba43eb76"
+          "path": "examples/tangent_chain_chamfer/session_True.json",
+          "sha256": "61b2ed1847b5f0d207a1a07b1d203603f31a83ce08ebcc8cd3e1c850f5ec1de6"
         }
       ]
     },
     {
-      "nodeid": "tests/native_legacy/test_symbolic_diagonal_slots_native.py::test_rigid_slot_translation_constructor_and_orientation[center_to_center-30-False]",
+      "nodeid": "tests/native_legacy/test_tangent_chain_native.py::test_tangent_chain_corner_bracket[fillet]",
       "artifacts": [
         {
           "kind": "jsonrpc-trace",
-          "path": "examples/rigid_slot_center_to_center_30/reopen-session.json",
-          "sha256": "5755dbe1365cce85ca8ab27d767b9d15af8b80342528d815bbc0c8f21240a584"
+          "path": "examples/tangent_chain_fillet/reopen_False.json",
+          "sha256": "a76648fe93ea9058d0794f41788c54b7fa6af706c37a17a01379ca8633963353"
         },
         {
           "kind": "jsonrpc-trace",
-          "path": "examples/rigid_slot_center_to_center_30/session.json",
-          "sha256": "76cf991187b46b2bc506eb9f88f047eff5a5cd8521a97fb783287ad129f40be9"
+          "path": "examples/tangent_chain_fillet/reopen_True.json",
+          "sha256": "ca9f3749e5370c21e42a4d913a379710e60edf379ca865a44803c34bb04c20f2"
+        },
+        {
+          "kind": "jsonrpc-trace",
+          "path": "examples/tangent_chain_fillet/session_False.json",
+          "sha256": "b7a76a6178dffbbe3b3b3c24f2dbfb360ab918bdeb1e9eaf147caeaaece7d861"
+        },
+        {
+          "kind": "jsonrpc-trace",
+          "path": "examples/tangent_chain_fillet/session_True.json",
+          "sha256": "5d96365b38162f0f569f8a5cad514f59f998adde745db081ad730b0403d7b632"
         }
       ]
     },
     {
-      "nodeid": "tests/native_legacy/test_symbolic_diagonal_slots_native.py::test_rigid_slot_translation_constructor_and_orientation[center_to_center-0-False]",
+      "nodeid": "tests/native_legacy/test_text2d_native.py::test_native_editable_text_and_counters[False]",
       "artifacts": [
         {
           "kind": "jsonrpc-trace",
-          "path": "examples/rigid_slot_center_to_center_0/reopen-session.json",
-          "sha256": "7c5de2fd6df354657c1a3f22b41437b57b7a9e5a3405877859b7d8faaaa38cc7"
+          "path": "examples/text2d_parameterized/reopen-session.json",
+          "sha256": "9636b5f751c6331697e458d2bf2729b898a95eabf94adf966af4e65bb8438b46"
         },
         {
           "kind": "jsonrpc-trace",
-          "path": "examples/rigid_slot_center_to_center_0/session.json",
-          "sha256": "cbf8d788200bf066dacb8a2b444aeac2422d4ddcbaea95611b841b5c43db9f1d"
+          "path": "examples/text2d_parameterized/session.json",
+          "sha256": "729baaa8794997789ee80feda5323f90d1417290218fda6e54a43f7f5ad0f937"
         }
       ]
     },
     {
-      "nodeid": "tests/native_legacy/test_symbolic_diagonal_slots_native.py::test_rigid_slot_translation_constructor_and_orientation[overall--30-True]",
+      "nodeid": "tests/native_legacy/test_text2d_native.py::test_native_editable_text_and_counters[True]",
       "artifacts": [
         {
           "kind": "jsonrpc-trace",
-          "path": "examples/rigid_slot_overall_-30/reopen-session.json",
-          "sha256": "13df291a740c3dc0567a0f4dc89bd1ad2cbaf50b28b3824a19ffef5599f8e284"
+          "path": "examples/text2d_cut/reopen-session.json",
+          "sha256": "5f099912bf0950b42a9e7ac1e9ee0afeb13d456418fb592b8bdca961fe2306da"
         },
         {
           "kind": "jsonrpc-trace",
-          "path": "examples/rigid_slot_overall_-30/session.json",
-          "sha256": "336d96dbd94ef2fa65c2feb14236b2055f553c480c82bf1ebd404c99c9340d35"
+          "path": "examples/text2d_cut/session.json",
+          "sha256": "cbab78cd149dea77b565516f25220ee89cba082b1f6960a941b92124dfd0b7e5"
         }
       ]
     },
     {
-      "nodeid": "tests/native_legacy/test_symbolic_diagonal_slots_native.py::test_rigid_slot_translation_constructor_and_orientation[center_point-135-True]",
+      "nodeid": "tests/native_legacy/test_text2d_native.py::test_documented_text_example",
       "artifacts": [
         {
           "kind": "jsonrpc-trace",
-          "path": "examples/rigid_slot_center_point_135/reopen-session.json",
-          "sha256": "1c10eae55f64272a27e2b0d5c4b77839a39551eb15894b07d5b38786118f9be0"
-        },
-        {
-          "kind": "jsonrpc-trace",
-          "path": "examples/rigid_slot_center_point_135/session.json",
-          "sha256": "7406d854ea7a8edc217227d8af67f8ea5fba5e9ed662b0b68ca8a1d43bfa405c"
+          "path": "examples/text2d/session.json",
+          "sha256": "b618ce211ea10532c64263a19f6aa3240c0d6beb59b75298f1b69640ea5232bb"
         }
       ]
     }

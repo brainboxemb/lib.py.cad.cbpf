@@ -1,42 +1,14 @@
 {
   "schema": 1,
   "step": "step0136",
-  "source_sha": "a7354e12509a93dac34646040364dac50a404d69",
+  "source_sha": "2d46738d21d952557eaed002d4672b351a8248be",
   "native_scope": "primary",
   "nodes": [
     {
-      "nodeid": "tests/integration/backend/solidcraft/test_native_configuration.py::test_native_configuration_combines_all_three_states",
-      "id": "TEST-CONFIG-SC-NATIVE-TABLE",
+      "nodeid": "tests/integration/backend/solidcraft/test_adapter_drawing.py::test_native_drawing_and_export",
+      "id": "TEST-DRAWING-SC-EXPORT",
       "verifies": [
-        "VER-CONFIG-SC-NATIVE-TABLE"
-      ]
-    },
-    {
-      "nodeid": "tests/integration/backend/solidcraft/test_native_configuration.py::test_native_installed_drive_on_actual_clamp_ring",
-      "id": "TEST-CONFIG-SC-NATIVE-CLAMP",
-      "verifies": [
-        "VER-CONFIG-SC-NATIVE-CLAMP"
-      ]
-    },
-    {
-      "nodeid": "tests/integration/backend/solidcraft/test_native_configuration.py::test_native_optional_components",
-      "id": "TEST-CONFIG-SC-OPTIONAL-COMPONENTS",
-      "verifies": [
-        "VER-CONFIG-SC-OPTIONAL-COMPONENTS"
-      ]
-    },
-    {
-      "nodeid": "tests/integration/backend/solidcraft/test_shared_construction_plane_probe.py::test_native_shared_angled_offset_plane",
-      "id": "TEST-SC-FRAME-REUSABLE-RAW",
-      "verifies": [
-        "VER-SC-FRAME-REUSABLE-RAW"
-      ]
-    },
-    {
-      "nodeid": "tests/integration/backend/solidcraft/test_shared_construction_plane_probe.py::test_native_plane_owner_and_noncommuting_angles",
-      "id": "TEST-SC-FRAME-REUSABLE-OWNER",
-      "verifies": [
-        "VER-SC-FRAME-REUSABLE-OWNER"
+        "VER-DRAWING-SC-EXPORT"
       ]
     },
     {
@@ -75,34 +47,6 @@
       ]
     },
     {
-      "nodeid": "tests/integration/forge/test_automatic_pattern_native.py::test_automatic_pattern_saved_native_edits",
-      "id": "TEST-SKPAT-AUTO-SAVED",
-      "verifies": [
-        "VER-SKPAT-AUTO-SAVED"
-      ]
-    },
-    {
-      "nodeid": "tests/integration/forge/test_automatic_pattern_native.py::test_automatic_pattern_count_domain[False]",
-      "id": "TEST-SKPAT-AUTO-EDIT-DOMAIN",
-      "verifies": [
-        "VER-SKPAT-AUTO-EDIT-DOMAIN"
-      ]
-    },
-    {
-      "nodeid": "tests/integration/forge/test_automatic_pattern_native.py::test_automatic_pattern_count_domain[True]",
-      "id": "TEST-SKPAT-AUTO-EDIT-DOMAIN",
-      "verifies": [
-        "VER-SKPAT-AUTO-EDIT-DOMAIN"
-      ]
-    },
-    {
-      "nodeid": "tests/integration/forge/test_automatic_pattern_native.py::test_automatic_pattern_independent_sheet_definitions",
-      "id": "TEST-SKPAT-AUTO-SHEET",
-      "verifies": [
-        "VER-SKPAT-AUTO-SHEET"
-      ]
-    },
-    {
       "nodeid": "tests/integration/forge/test_component_presentation_native.py::test_component_presentation",
       "id": "TEST-PRES-COMPONENT-NATIVE",
       "verifies": [
@@ -135,6 +79,20 @@
       "id": "TEST-SOLPAT-NATIVE-COMPOSED",
       "verifies": [
         "VER-SOLPAT-NATIVE-COMPOSED"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/forge/test_drawing_native.py::test_public_drawing_saved_dimension",
+      "id": "TEST-DRAWING-SC-SAVED-DIMENSION",
+      "verifies": [
+        "VER-DRAWING-SC-SAVED-DIMENSION"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/forge/test_drawing_native.py::test_public_drawing_tangent_edges",
+      "id": "TEST-DRAWING-SC-TANGENT-EDGES",
+      "verifies": [
+        "VER-DRAWING-SC-TANGENT-EDGES"
       ]
     },
     {
@@ -208,24 +166,66 @@
       ]
     },
     {
-      "nodeid": "tests/integration/forge/test_reusable_construction_plane_native.py::test_reusable_plane_public_saved_edits",
-      "id": "TEST-FRAME-REUSABLE-PUBLIC",
+      "nodeid": "tests/integration/forge/test_public_sheet_continuation.py::test_documented_sheet_continuation[sheet_fold]",
+      "id": "TEST-SC-SHEET-CONTINUATION-EXAMPLE",
       "verifies": [
-        "VER-FRAME-REUSABLE-PUBLIC"
+        "VER-SC-SHEET-CONTINUATION-EXAMPLE"
       ]
     },
     {
-      "nodeid": "tests/integration/forge/test_reusable_construction_plane_native.py::test_reusable_translated_plane_independent_owners",
-      "id": "TEST-FRAME-REUSABLE-OWNER-ISOLATION",
+      "nodeid": "tests/integration/forge/test_public_sheet_continuation.py::test_documented_sheet_continuation[sheet_edge_flange]",
+      "id": "TEST-SC-SHEET-CONTINUATION-EXAMPLE",
       "verifies": [
-        "VER-FRAME-REUSABLE-PUBLIC"
+        "VER-SC-SHEET-CONTINUATION-EXAMPLE"
       ]
     },
     {
-      "nodeid": "tests/integration/forge/test_reusable_construction_plane_native.py::test_reusable_diagonal_named_copy_join",
-      "id": "TEST-FRAME-REUSABLE-BOOLEAN",
+      "nodeid": "tests/integration/forge/test_public_sheet_continuation.py::test_documented_additional_sheet_continuation[sheet_hem]",
+      "id": "TEST-SC-SHEET-ADDITIONAL-EXAMPLE",
       "verifies": [
-        "VER-FRAME-REUSABLE-PUBLIC"
+        "VER-SC-SHEET-ADDITIONAL-EXAMPLE"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/forge/test_public_sheet_continuation.py::test_documented_additional_sheet_continuation[sheet_path_flange]",
+      "id": "TEST-SC-SHEET-ADDITIONAL-EXAMPLE",
+      "verifies": [
+        "VER-SC-SHEET-ADDITIONAL-EXAMPLE"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/forge/test_public_sheet_continuation.py::test_documented_additional_sheet_continuation[sheet_perforate]",
+      "id": "TEST-SC-SHEET-ADDITIONAL-EXAMPLE",
+      "verifies": [
+        "VER-SC-SHEET-ADDITIONAL-EXAMPLE"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/forge/test_public_shell.py::test_documented_shell_box",
+      "id": "TEST-SHELL-PUBLIC-EXAMPLE",
+      "verifies": [
+        "VER-SHELL-PUBLIC-EXAMPLE"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/forge/test_revolve_native.py::test_revolve_documented_example",
+      "id": "TEST-SC-REVOLVE-EXAMPLE",
+      "verifies": [
+        "VER-SC-REVOLVE-EXAMPLE"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/forge/test_revolve_native.py::test_shifted_revolve_saved_angle[False]",
+      "id": "TEST-SC-REVOLVE-SAVED-EDIT",
+      "verifies": [
+        "VER-SC-REVOLVE-SAVED-EDIT"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/forge/test_revolve_native.py::test_shifted_revolve_saved_angle[True]",
+      "id": "TEST-SC-REVOLVE-SAVED-EDIT",
+      "verifies": [
+        "VER-SC-REVOLVE-SAVED-EDIT"
       ]
     },
     {
@@ -252,10 +252,31 @@
       ]
     },
     {
-      "nodeid": "tests/native_legacy/test_parametric_placement_native.py::test_unmodified_consumer_bottom_box",
-      "id": "TEST-SC-BOX-ANCHOR-EDIT",
+      "nodeid": "tests/integration/forge/test_tapered_extrude_native.py::test_tapered_rectangle_saved_edits",
+      "id": "TEST-EXTRUDE-TAPER-NATIVE",
       "verifies": [
-        "VER-SC-BOX-ANCHOR-EDIT"
+        "VER-EXTRUDE-TAPER-NATIVE"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/forge/test_tapered_extrude_native.py::test_tapered_box_saved_edits",
+      "id": "TEST-TAPERED-BOX-NATIVE",
+      "verifies": [
+        "VER-TAPERED-BOX-NATIVE"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/forge/test_tapered_extrude_native.py::test_tapered_box_documented_example",
+      "id": "TEST-TAPERED-BOX-EXAMPLE",
+      "verifies": [
+        "VER-TAPERED-BOX-NATIVE"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/forge/test_tapered_extrude_native.py::test_tapered_circle_negative_direction",
+      "id": "TEST-EXTRUDE-TAPER-CIRCLE",
+      "verifies": [
+        "VER-EXTRUDE-TAPER-NATIVE"
       ]
     }
   ]

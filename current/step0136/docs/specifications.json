@@ -4043,7 +4043,7 @@
       "owner": "unit.backend",
       "method": "Serialize the bound shell command.",
       "criteria": [
-        "Exact native command, body and two face names match independently specified values.",
+        "The solid.shell command, target body and two face names match the stated values.",
         "Thickness is the named parameter, direction is inside and tangent chain is false."
       ],
       "source": "docs/dhf/verification/features/shell.yml"
@@ -4067,10 +4067,10 @@
         "SPEC-SHELL-FACE-LINEAGE"
       ],
       "owner": "unit.backend",
-      "method": "Resolve exact source and generated faces in controlled native responses.",
+      "method": "Resolve exact source and generated faces in controlled SolidCraft responses.",
       "criteria": [
         "Inner floor, exterior and rim names match independent expected identities.",
-        "Missing, stale, split or ambiguous lineage is rejected and an unrelated plane is not selected."
+        "A unique split descendant is accepted; missing, stale or ambiguous lineage is rejected and an unrelated plane is not selected."
       ],
       "source": "docs/dhf/verification/features/shell.yml"
     },
@@ -4096,7 +4096,7 @@
       "owner": "integration.backend.solidcraft",
       "method": "Request a 40 mm inward wall on an 80 by 50 by 30 mm box.",
       "criteria": [
-        "ForgeError is raised without an earlier successful native shell command."
+        "ForgeError is raised without an earlier successful solid.shell command."
       ],
       "source": "docs/dhf/verification/features/shell.yml"
     },
@@ -4123,7 +4123,7 @@
       "method": "Inspect cut geometry and sketch origins before save, after reopen and after five saved edits.",
       "criteria": [
         "Closed body bounds and independent volume match expected material.",
-        "Three sketch origins and the native text link remain correct."
+        "The three sketch origins match their supporting faces; the engraving retains its text height and font."
       ],
       "source": "docs/dhf/verification/features/shell.yml"
     },
@@ -4133,7 +4133,7 @@
         "SPEC-SHELL-RIM-EDGE"
       ],
       "owner": "integration.forge",
-      "method": "Inspect the native rear rim edge and independent pick rays across saved edits.",
+      "method": "Inspect the selected rear rim edge and independent pick rays across saved edits.",
       "criteria": [
         "The selected edge endpoints and outer-only rounding match expected geometry.",
         "Reopened and edited bodies retain the intended rounded outer edge."
@@ -4163,6 +4163,22 @@
       "method": "Pattern annular posts on a shelled tray, then cut a port on the exact outer-front face; inspect exterior/rim lineage and reject split inner-floor lineage.",
       "criteria": [
         "Port cut and four posts retain independently calculated material volume, exact shell plane and closed bounds across wall, pitch and height edits and reopen."
+      ],
+      "source": "docs/dhf/verification/features/shell.yml"
+    },
+    {
+      "id": "VER-SHELL-PUBLIC-EXAMPLE",
+      "title": "Open-top tray example",
+      "verifies": [
+        "features.shell",
+        "SPEC-SHELL-INWARD-WALL"
+      ],
+      "owner": "integration.forge",
+      "method": "Execute the documented 80 by 50 by 30 mm box with a 2 mm inward wall and open top.",
+      "criteria": [
+        "The model IR equals the committed expected IR.",
+        "One closed body named Tray has volume 22112 mm\u00b3 (80 \u00d7 50 \u00d7 30 minus 76 \u00d7 46 \u00d7 28).",
+        "The example writes its SolidCraft model, preview and execution evidence."
       ],
       "source": "docs/dhf/verification/features/shell.yml"
     },
@@ -4526,12 +4542,12 @@
         "SPEC-SOLPAT-COUNT-ONE",
         "BKS-SC-SOLPAT-COUNT-ONE"
       ],
-      "owner": "integration.backend",
-      "method": "Native neutral linear and rectangular patterns of a body or direct applied cut, created at count one and edited after reopen.",
+      "owner": "integration.backend.solidcraft",
+      "method": "Execute linear and rectangular patterns of a body or direct applied cut at count one, save, reopen and edit the count.",
       "criteria": [
-        "One real native pattern with original-inclusive expression and exact source.",
+        "One SolidCraft pattern uses the named count expression and the exact body or cut source.",
         "Independent bounds, centers, closed volumes and original identity agree for 1 to 2 to 1.",
-        "Native feature identity persists after saved edits and reopen."
+        "The SolidCraft pattern feature keeps its name after saved edits and reopen."
       ],
       "source": "docs/dhf/verification/features/solid-patterns.yml"
     },

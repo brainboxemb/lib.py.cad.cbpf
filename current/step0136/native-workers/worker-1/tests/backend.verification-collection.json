@@ -1,35 +1,14 @@
 {
   "schema": 1,
   "step": "step0136",
-  "source_sha": "a7354e12509a93dac34646040364dac50a404d69",
+  "source_sha": "2d46738d21d952557eaed002d4672b351a8248be",
   "native_scope": "primary",
   "nodes": [
     {
-      "nodeid": "tests/integration/backend/solidcraft/test_adapter_parameter_edits.py::test_adapter_parameter_edit_save_reopen[literal]",
-      "id": "TEST-PARAM-SET-SC-NATIVE",
+      "nodeid": "tests/integration/backend/solidcraft/test_adapter_box.py::test_adapter_box_geometry",
+      "id": "TEST-BOX-NATIVE-GEOMETRY",
       "verifies": [
-        "VER-PARAM-SET-SC-NATIVE"
-      ]
-    },
-    {
-      "nodeid": "tests/integration/backend/solidcraft/test_adapter_parameter_edits.py::test_adapter_parameter_edit_save_reopen[symbolic]",
-      "id": "TEST-PARAM-SET-SC-NATIVE",
-      "verifies": [
-        "VER-PARAM-SET-SC-NATIVE"
-      ]
-    },
-    {
-      "nodeid": "tests/integration/backend/solidcraft/test_adapter_parameter_edits.py::test_adapter_parameter_edit_save_reopen[component]",
-      "id": "TEST-PARAM-SET-SC-NATIVE",
-      "verifies": [
-        "VER-PARAM-SET-SC-NATIVE"
-      ]
-    },
-    {
-      "nodeid": "tests/integration/backend/solidcraft/test_adapter_parameter_edits.py::test_failed_parameter_edit_invalidates_output",
-      "id": "TEST-PARAM-SET-SC-FAILURE",
-      "verifies": [
-        "VER-PARAM-SET-SC-FAILURE"
+        "VER-BOX-NATIVE-GEOMETRY"
       ]
     },
     {
@@ -229,94 +208,31 @@
       ]
     },
     {
-      "nodeid": "tests/integration/forge/test_drawing_native.py::test_public_drawing_saved_dimension",
-      "id": "TEST-DRAWING-SC-SAVED-DIMENSION",
+      "nodeid": "tests/integration/backend/solidcraft/test_shared_construction_plane_probe.py::test_native_shared_angled_offset_plane",
+      "id": "TEST-SC-FRAME-REUSABLE-RAW",
       "verifies": [
-        "VER-DRAWING-SC-SAVED-DIMENSION"
+        "VER-SC-FRAME-REUSABLE-RAW"
       ]
     },
     {
-      "nodeid": "tests/integration/forge/test_drawing_native.py::test_public_drawing_tangent_edges",
-      "id": "TEST-DRAWING-SC-TANGENT-EDGES",
+      "nodeid": "tests/integration/backend/solidcraft/test_shared_construction_plane_probe.py::test_native_plane_owner_and_noncommuting_angles",
+      "id": "TEST-SC-FRAME-REUSABLE-OWNER",
       "verifies": [
-        "VER-DRAWING-SC-TANGENT-EDGES"
+        "VER-SC-FRAME-REUSABLE-OWNER"
       ]
     },
     {
-      "nodeid": "tests/integration/forge/test_mirror_occurrence_native.py::test_mirror_inside_independently_placed_occurrences",
-      "id": "TEST-BMIRROR-OCCURRENCE-PLACEMENT",
+      "nodeid": "tests/integration/forge/test_boolean_join_edges_native.py::test_mirrored_join_roots_survive_later_joins_and_saved_edit",
+      "id": "TEST-JOINEDGE-NATIVE-FILLET",
       "verifies": [
-        "VER-BMIRROR-OCCURRENCE-PLACEMENT"
+        "VER-JOINEDGE-NATIVE-FILLET"
       ]
     },
     {
-      "nodeid": "tests/integration/forge/test_mirror_occurrence_native.py::test_dependent_mirror_removal_with_appearance",
-      "id": "TEST-BMIRROR-DEPENDENT-NATIVE",
+      "nodeid": "tests/integration/forge/test_boolean_join_edges_native.py::test_scoped_join_root_chamfer",
+      "id": "TEST-JOINEDGE-NATIVE-CHAMFER",
       "verifies": [
-        "VER-BMIRROR-DEPENDENT-NATIVE"
-      ]
-    },
-    {
-      "nodeid": "tests/integration/forge/test_mirror_occurrence_native.py::test_first_editable_occurrence_placement",
-      "id": "TEST-OCCURRENCE-EDITABLE-NATIVE",
-      "verifies": [
-        "VER-OCCURRENCE-EDITABLE-NATIVE"
-      ]
-    },
-    {
-      "nodeid": "tests/integration/forge/test_mirror_occurrence_native.py::test_interleaved_nested_mirror_copy",
-      "id": "TEST-OCCURRENCE-DEFERRED-NATIVE",
-      "verifies": [
-        "VER-OCCURRENCE-DEFERRED-NATIVE"
-      ]
-    },
-    {
-      "nodeid": "tests/integration/forge/test_mirror_occurrence_native.py::test_untouched_linked_copy_keeps_earlier_pose",
-      "id": "TEST-OCCURRENCE-COPY-INHERITED-NATIVE",
-      "verifies": [
-        "VER-OCCURRENCE-COPY-INHERITED-NATIVE"
-      ]
-    },
-    {
-      "nodeid": "tests/integration/forge/test_mirror_occurrence_native.py::test_unrelated_copy_order_preserves_mirrored_definition[before-definition]",
-      "id": "TEST-OCCURRENCE-COPY-ORDER",
-      "verifies": [
-        "VER-OCCURRENCE-COPY-ORDER"
-      ]
-    },
-    {
-      "nodeid": "tests/integration/forge/test_mirror_occurrence_native.py::test_unrelated_copy_order_preserves_mirrored_definition[before-copy]",
-      "id": "TEST-OCCURRENCE-COPY-ORDER",
-      "verifies": [
-        "VER-OCCURRENCE-COPY-ORDER"
-      ]
-    },
-    {
-      "nodeid": "tests/integration/forge/test_mirror_occurrence_native.py::test_unrelated_copy_order_preserves_mirrored_definition[after-copy]",
-      "id": "TEST-OCCURRENCE-COPY-ORDER",
-      "verifies": [
-        "VER-OCCURRENCE-COPY-ORDER"
-      ]
-    },
-    {
-      "nodeid": "tests/integration/forge/test_revolve_native.py::test_revolve_documented_example",
-      "id": "TEST-SC-REVOLVE-EXAMPLE",
-      "verifies": [
-        "VER-SC-REVOLVE-EXAMPLE"
-      ]
-    },
-    {
-      "nodeid": "tests/integration/forge/test_revolve_native.py::test_shifted_revolve_saved_angle[False]",
-      "id": "TEST-SC-REVOLVE-SAVED-EDIT",
-      "verifies": [
-        "VER-SC-REVOLVE-SAVED-EDIT"
-      ]
-    },
-    {
-      "nodeid": "tests/integration/forge/test_revolve_native.py::test_shifted_revolve_saved_angle[True]",
-      "id": "TEST-SC-REVOLVE-SAVED-EDIT",
-      "verifies": [
-        "VER-SC-REVOLVE-SAVED-EDIT"
+        "VER-JOINEDGE-NATIVE-CHAMFER"
       ]
     },
     {
@@ -369,10 +285,31 @@
       ]
     },
     {
-      "nodeid": "tests/native_legacy/test_contour_transformations_native.py::test_documented_independent_rounded_contours",
-      "id": "TEST-SC-CMIRROR-REOPEN",
+      "nodeid": "tests/integration/forge/test_sheet_metal_native.py::test_sheet_blank_saved_edit",
+      "id": "TEST-SC-SHEET-BLANK-EDIT",
       "verifies": [
-        "VER-SC-CMIRROR-REOPEN"
+        "VER-SC-SHEET-BLANK-EDIT"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/forge/test_sheet_metal_native.py::test_sheet_contour_saved_edit",
+      "id": "TEST-SC-SHEET-CONTOUR-EDIT",
+      "verifies": [
+        "VER-SC-SHEET-CONTOUR-EDIT"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/forge/test_sheet_metal_native.py::test_documented_sheet_example[sheet_blank]",
+      "id": "TEST-SC-SHEET-EXAMPLE",
+      "verifies": [
+        "VER-SC-SHEET-EXAMPLE"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/forge/test_sheet_metal_native.py::test_documented_sheet_example[sheet_contour]",
+      "id": "TEST-SC-SHEET-EXAMPLE",
+      "verifies": [
+        "VER-SC-SHEET-EXAMPLE"
       ]
     },
     {

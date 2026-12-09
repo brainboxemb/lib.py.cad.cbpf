@@ -3,18 +3,9 @@
     "owner": "backend",
     "scope": "primary",
     "source": "tests/integration/backend/solidcraft/test_adapter_box.py",
-    "line": 15,
+    "line": 9,
     "test": "test_adapter_box_geometry",
-    "contract": "Realize the centered box without frontend or engine.\n\nGiven: Neutral IR for a centered 60 x 40 x 10 mm box.\nWhen: The open SolidCraft adapter executes that IR.\nThen: One closed solid has the expected volume, bounds and six planar faces.",
-    "documentation_status": "documented"
-  },
-  {
-    "owner": "backend",
-    "scope": "primary",
-    "source": "tests/integration/backend/solidcraft/test_adapter_box.py",
-    "line": 54,
-    "test": "test_adapter_pattern_one_original_saved_edits",
-    "contract": "Given: One original and a real native body or applied feature pattern.\nWhen: Save, reopen, change count 1 to 2 and back to 1.\nThen: Retain the pattern identity and exact geometry in both states.",
+    "contract": "Measure a centered rectangular solid and its six planar faces.\n\nGiven: A centered BoxIR, 60 x 40 x 10 mm.\nWhen: The SolidCraft adapter executes the model.\nThen: One closed body has volume 24000 mm\u00b3, the stated bounds\n      and six planar faces at the corresponding face centers.",
     "documentation_status": "documented"
   },
   {
@@ -69,6 +60,15 @@
     "line": 72,
     "test": "test_failed_parameter_edit_invalidates_output",
     "contract": "Given: A valid initial body and a zero-length edit.\nWhen: Native rebuild fails.\nThen: Do not expose a successful result, save or measure the failed state.",
+    "documentation_status": "documented"
+  },
+  {
+    "owner": "backend",
+    "scope": "primary",
+    "source": "tests/integration/backend/solidcraft/test_adapter_pattern.py",
+    "line": 17,
+    "test": "test_adapter_pattern_one_original_saved_edits",
+    "contract": "Keep a one-instance pattern editable without replacing its source.\n\nGiven: A linear or rectangular pattern of one box or one drilled cut.\nWhen: Save, reopen and change the copy count from one to two and back.\nThen: Body count, cut centers, bounds, volume and pattern identity agree.",
     "documentation_status": "documented"
   },
   {
@@ -246,9 +246,9 @@
     "owner": "backend",
     "scope": "primary",
     "source": "tests/integration/backend/solidcraft/test_adapter_shell.py",
-    "line": 23,
+    "line": 22,
     "test": "test_adapter_shell_saved_edits",
-    "contract": "Verify rectangular and round shell geometry across saved edits.\n\nGiven: A 30 mm tall box (80 x 50) or cylinder (diameter 40), wall 2 mm.\nWhen: The adapter shells both Z ends, saves, reopens and edits height/wall.\nThen: The initial, reopened and edited closed body have the annular volume.",
+    "contract": "Verify rectangular and round shell geometry across saved edits.\n\nGiven: A 30 mm tall box (80 x 50) or cylinder (diameter 40), wall 2 mm.\nWhen: The adapter shells both Z ends, saves, reopens and edits height/wall.\nThen: The closed Tube has the calculated annular volume initially,\n      after reopening and after the height and wall changes.",
     "documentation_status": "documented"
   },
   {
@@ -867,16 +867,16 @@
     "owner": "forge",
     "scope": "primary",
     "source": "tests/integration/forge/test_hole_composition_native.py",
-    "line": 25,
+    "line": 24,
     "test": "test_native_composed_seat_on_orthogonal_arms",
-    "contract": "Given: A reusable four-hole seat on two perpendicular support arms.\nWhen: Apply four seats, reopen the model and edit eight inputs in turn.\nThen: Receiver, directions, bounds, volume and seat surfaces agree.",
+    "contract": "Given: An L-shaped support and four seats, each made of four holes.\nWhen: Save, reopen and edit eight dimensions and positions in turn.\nThen: Sixteen hole commands target Support; measured bounds, volume,\n      cylindrical surfaces and countersink cones match independent values.",
     "documentation_status": "documented"
   },
   {
     "owner": "forge",
     "scope": "primary",
     "source": "tests/integration/forge/test_hole_composition_native.py",
-    "line": 113,
+    "line": 116,
     "test": "test_native_hole_composition_documented_example",
     "contract": "Given: The executable public example and its expected neutral model.\nWhen: Load and execute the example through Forge and save its evidence.\nThen: Exact IR, two hole positions and analytic plate volume agree.",
     "documentation_status": "documented"
@@ -887,32 +887,32 @@
     "source": "tests/integration/forge/test_hole_inferred_direction_native.py",
     "line": 16,
     "test": "test_inward_native_normal",
-    "contract": "Given: A plate and an entry on its actual planar face after rotation.\nWhen: Drill through all with direction omitted.\nThen: The volume and native target are correct without explicit direction.",
+    "contract": "Given: A plate and an entry on its actual planar face after rotation.\nWhen: Drill through all with direction omitted.\nThen: The plate loses one through-hole volume and the command targets Plate\n      without direction or depth fields.",
     "documentation_status": "documented"
   },
   {
     "owner": "forge",
     "scope": "primary",
     "source": "tests/integration/forge/test_hole_inferred_direction_native.py",
-    "line": 39,
+    "line": 40,
     "test": "test_undefined_or_ambiguous_native_normal_fails_closed",
-    "contract": "Given: An entry off the plate, on an edge or at a corner.\nWhen: Request native drilling with no explicit direction.\nThen: Execution rejects the undefined or ambiguous normal.",
+    "contract": "Given: An entry off the plate, on an edge or at a corner.\nWhen: Execute a through-hole without an explicit direction.\nThen: Execution rejects the undefined or ambiguous normal.",
     "documentation_status": "documented"
   },
   {
     "owner": "forge",
     "scope": "primary",
     "source": "tests/integration/forge/test_hole_inferred_direction_native.py",
-    "line": 58,
+    "line": 59,
     "test": "test_symbolic_absolute_entry_keeps_native_expression_after_reopen",
-    "contract": "Given: A through-hole with symbolic absolute entry on an anchored plate.\nWhen: Save, reopen and edit height and entry position.\nThen: Native expressions, volume and the measured hole center agree.",
+    "contract": "Given: A through-hole with symbolic absolute entry on an anchored plate.\nWhen: Save, reopen and edit height and entry position.\nThen: The command retains the position expressions; edited volume and\n      the measured 3 mm radius hole center at (10, 0) agree.",
     "documentation_status": "documented"
   },
   {
     "owner": "forge",
     "scope": "primary",
     "source": "tests/integration/forge/test_hole_native.py",
-    "line": 18,
+    "line": 16,
     "test": "test_native_hole",
     "contract": "Given: A composite plate and a blind or through-all hole.\nWhen: Execute, save, reopen and change the diameter.\nThen: Independent removed volumes agree before and after the edit.",
     "documentation_status": "documented"
@@ -921,16 +921,16 @@
     "owner": "forge",
     "scope": "primary",
     "source": "tests/integration/forge/test_hole_native.py",
-    "line": 58,
+    "line": 56,
     "test": "test_native_hole_variants",
-    "contract": "Given: Five documented single-hole examples.\nWhen: Execute each public model and save its native design.\nThen: Exact IR and analytic closed-body volume agree.",
+    "contract": "Given: Five documented single-hole examples.\nWhen: Execute each public model and save its SolidCraft model.\nThen: IR matches the example; one closed Plate has its calculated volume.",
     "documentation_status": "documented"
   },
   {
     "owner": "forge",
     "scope": "primary",
     "source": "tests/integration/forge/test_hole_native.py",
-    "line": 105,
+    "line": 91,
     "test": "test_face_hole_follows_upstream_height",
     "contract": "Given: A face-attached blind hole in a parameterized plate.\nWhen: Change the upstream height in the active design.\nThen: Independent volume retains the same blind removal.",
     "documentation_status": "documented"
@@ -939,16 +939,16 @@
     "owner": "forge",
     "scope": "primary",
     "source": "tests/integration/forge/test_hole_native.py",
-    "line": 130,
+    "line": 116,
     "test": "test_named_hole_pattern",
-    "contract": "Given: An absolute or face-attached named seed hole.\nWhen: Execute the linear pattern and save the native design.\nThen: Exact three bore centers and analytic plate volume agree.",
+    "contract": "Given: An absolute or face-attached named seed hole.\nWhen: Execute the three-hole linear pattern and save the SolidCraft model.\nThen: Exact three bore centers and analytic plate volume agree.",
     "documentation_status": "documented"
   },
   {
     "owner": "forge",
     "scope": "primary",
     "source": "tests/integration/forge/test_hole_native.py",
-    "line": 165,
+    "line": 151,
     "test": "test_rotated_face_hole_and_independent_target",
     "contract": "Given: A rotated plate and independent neighbor.\nWhen: Drill the plate's explicit right face.\nThen: Only the target loses the expected hole volume.",
     "documentation_status": "documented"
@@ -1227,9 +1227,9 @@
     "owner": "forge",
     "scope": "primary",
     "source": "tests/integration/forge/test_public_shell.py",
-    "line": 11,
+    "line": 12,
     "test": "test_documented_shell_box",
-    "contract": "Prove the published Shell example through the public Forge chain.\n\nGiven: The documented shell_box Python source and independent expected IR.\nWhen: Forge loads, executes, measures, saves and renders the example.\nThen: The closed named Tray has volume 22112 mm\u00b3 and publishes its evidence.",
+    "contract": "Verify the public open-top tray example.\n\nGiven: An 80 x 50 x 30 mm box with a 2 mm wall and open top.\nWhen: Load and execute the documented shell_box example through Forge.\nThen: IR matches the example; the closed Tray has volume 22112 mm\u00b3.",
     "documentation_status": "documented"
   },
   {
@@ -1346,7 +1346,7 @@
     "source": "tests/integration/forge/test_shell_face_references_native.py",
     "line": 49,
     "test": "test_shell_outer_rim_edge",
-    "contract": "Given: The rounded shell's exterior and interior rear rim edges.\nWhen: Select the exact outer rear edge and apply native R1 fillet.\nThen: Only the outer edge is rounded and persists after saved edits.",
+    "contract": "Given: The rounded shell's exterior and interior rear rim edges.\nWhen: Select the exterior rear edge and apply a 1 mm fillet.\nThen: Only the outer edge is rounded and persists after saved edits.",
     "documentation_status": "documented"
   },
   {
@@ -1355,7 +1355,7 @@
     "source": "tests/integration/forge/test_shell_face_references_native.py",
     "line": 99,
     "test": "test_shell_exact_face_attachment",
-    "contract": "Given: A rounded native shell with editable dimensions.\nWhen: Attach exact exterior port, inner engraving and exterior floor vent.\nThen: Persist the native links, one-sided cuts and independent volume.",
+    "contract": "Given: A rounded 95 x 66 x 24 mm tray with 2 mm walls.\nWhen: Attach exact exterior port, inner engraving and exterior floor vent.\nThen: Sketch origins, text link, closed bounds and calculated material\n      volume agree before and after the five saved edits.",
     "documentation_status": "documented"
   },
   {
@@ -3245,7 +3245,7 @@
     "source": "tests/unit/backend/test_shell_binding.py",
     "line": 18,
     "test": "test_shell_binds_symbolic_thickness",
-    "contract": "Preserve native wall expression when binding selected face identities.\n\nGiven: Neutral ShellIR with a named wall parameter and two cardinal openings.\nWhen: The adapter translates and binds the actual body and face names.\nThen: The native command uses the parameter name instead of its literal value.",
+    "contract": "Retain the wall parameter when binding the shell command.\n\nGiven: ShellIR with wall_mm and top and bottom openings.\nWhen: Translate and bind the command to Tray and the two face names.\nThen: The solid.shell command retains wall_mm, both names and inward direction.",
     "documentation_status": "documented"
   },
   {
@@ -3254,7 +3254,7 @@
     "source": "tests/unit/backend/test_shell_binding.py",
     "line": 49,
     "test": "test_shell_rejects_missing_or_duplicate_bound_faces",
-    "contract": "Given: A shell intent with two distinct openings.\nWhen: Bind missing, incomplete or duplicate native face names.\nThen: Reject the invalid binding before native command serialization.",
+    "contract": "Given: A shell intent with two distinct openings.\nWhen: Bind missing, incomplete or duplicate SolidCraft face names.\nThen: ValueError rejects the binding before command serialization.",
     "documentation_status": "documented"
   },
   {
@@ -3263,7 +3263,7 @@
     "source": "tests/unit/backend/test_shell_binding.py",
     "line": 64,
     "test": "test_shell_requires_target_and_exact_face_bindings",
-    "contract": "Given: A shell command with one neutral opening.\nWhen: Serialize without target or without exact face name.\nThen: Reject incomplete native binding.",
+    "contract": "Given: A shell command with one neutral opening.\nWhen: Serialize without target or without exact face name.\nThen: ValueError rejects a missing body or face binding.",
     "documentation_status": "documented"
   },
   {
@@ -3272,16 +3272,16 @@
     "source": "tests/unit/backend/test_shell_binding.py",
     "line": 80,
     "test": "test_shell_lineage_distinguishes_floor_rim_and_stale_faces",
-    "contract": "Given: Exact source and generated planes with a distractor parallel plane.\nWhen: Bind shell-relative selectors using observed feature and plane identity.\nThen: Removed, ambiguous and subsequently missing identities fail closed.",
+    "contract": "Given: Exact source and generated planes with a distractor parallel plane.\nWhen: Bind shell-relative selectors using observed feature and plane identity.\nThen: Floor, exterior and rim names resolve; a unique split descendant\n      survives, while missing or ambiguous identities are rejected.",
     "documentation_status": "documented"
   },
   {
     "owner": "unit.backend",
     "scope": "source",
     "source": "tests/unit/backend/test_shell_binding.py",
-    "line": 138,
+    "line": 139,
     "test": "test_shell_face_provenance_preserves_native_history_boundaries",
-    "contract": "Given: An observed shell and same-receiver and independent transformations.\nWhen: Resolve the shell-relative native face name.\nThen: Follow the move but reject copied or unqualified rotated ancestry.",
+    "contract": "Given: An observed shell and same-receiver and independent transformations.\nWhen: Resolve the shell-relative SolidCraft face name.\nThen: Follow the move but reject copied or unqualified rotated ancestry.",
     "documentation_status": "documented"
   },
   {
@@ -4712,7 +4712,7 @@
     "source": "tests/unit/frontend/test_shell.py",
     "line": 41,
     "test": "test_invalid_shell_thickness",
-    "contract": "Reject nonpositive and boolean wall dimensions.\n\nGiven: Zero, negative or boolean wall thickness.\nWhen: The frontend constructs the shell.\nThen: ForgeError is raised before native execution.",
+    "contract": "Reject nonpositive and boolean wall dimensions.\n\nGiven: Zero, negative or boolean wall thickness.\nWhen: The frontend constructs the shell.\nThen: ForgeError is raised before the model reaches a backend.",
     "documentation_status": "documented"
   },
   {
@@ -4721,7 +4721,7 @@
     "source": "tests/unit/frontend/test_shell.py",
     "line": 53,
     "test": "test_shell_relative_edge_pair_is_explicit",
-    "contract": "Given: Outer back and top opening rim selectors.\nWhen: Author their shared edge without a native index.\nThen: The pair is retained and cannot be used as a cardinal-only group.",
+    "contract": "Given: Outer back and top opening rim selectors.\nWhen: Construct their shared edge without a backend edge index.\nThen: The pair is retained and cannot be used as a cardinal-only group.",
     "documentation_status": "documented"
   },
   {
@@ -6123,18 +6123,18 @@
     "owner": "unit.legacy",
     "scope": "source",
     "source": "tests/unit/test_box.py",
-    "line": 10,
+    "line": 12,
     "test": "test_box_intent",
-    "contract": "",
+    "contract": "Convert literal dimensions to immutable geometry.\n\nGiven: A Box with literal dimensions 60, 40 and 10 mm.\nWhen: Convert the Box to neutral geometry and attempt to change its length.\nThen: Dimensions are floats with the stated values; mutation is rejected.",
     "documentation_status": "legacy-pending"
   },
   {
     "owner": "unit.legacy",
     "scope": "source",
     "source": "tests/unit/test_box.py",
-    "line": 36,
+    "line": 44,
     "test": "test_invalid_dimensions",
-    "contract": "Given: A Box dimension with an invalid literal or parameter value.\nWhen: Construct the public Box or its typed geometry directly.\nThen: The dimension is rejected during model definition.",
+    "contract": "Given: A Box dimension with an invalid literal or parameter value.\nWhen: Construct the public Box or its typed geometry directly.\nThen: ForgeError reports INVALID_DIMENSION during model_definition.",
     "documentation_status": "legacy-pending"
   },
   {
@@ -7070,61 +7070,61 @@
     "source": "tests/unit/test_hole.py",
     "line": 29,
     "test": "test_native_hole_plan",
-    "contract": "",
+    "contract": "Translate blind and through drilling into the correct SolidCraft command.\n\nGiven: A named 60 x 40 x 10 mm plate and a 6 mm blind or through hole.\nWhen: Apply the hole and translate the model to SolidCraft commands.\nThen: Two commands retain the plate, normalize direction and include\n      a 4 mm depth only for the blind hole.",
     "documentation_status": "legacy-pending"
   },
   {
     "owner": "unit.legacy",
     "scope": "source",
     "source": "tests/unit/test_hole.py",
-    "line": 51,
+    "line": 58,
     "test": "test_parameter_and_named_hole",
-    "contract": "",
+    "contract": "Retain the named feature and diameter expression.\n\nGiven: A hole named mount with a 6 mm diameter parameter.\nWhen: Apply it to a box and create a three-copy linear pattern.\nThen: The command retains the feature name and bore_mm expression.",
     "documentation_status": "legacy-pending"
   },
   {
     "owner": "unit.legacy",
     "scope": "source",
     "source": "tests/unit/test_hole.py",
-    "line": 66,
+    "line": 79,
     "test": "test_hole_requires_placement_but_direction_can_be_unresolved",
-    "contract": "",
+    "contract": "Require placement but allow inferred direction.\n\nGiven: A 6 mm hole with no explicit direction.\nWhen: Apply it without placement, then at the top of a plate.\nThen: Unplaced application fails; the placed through-hole retains its\n      target without a direction or depth field.",
     "documentation_status": "legacy-pending"
   },
   {
     "owner": "unit.legacy",
     "scope": "source",
     "source": "tests/unit/test_hole.py",
-    "line": 99,
+    "line": 119,
     "test": "test_native_hole_options",
-    "contract": "",
+    "contract": "Translate each recess and thread option.\n\nGiven: A counterbore, countersink or standard cosmetic M6 hole.\nWhen: Place it on a box and translate the model.\nThen: The command contains the stated recess or thread options;\n      the standard threaded hole omits an explicit diameter.",
     "documentation_status": "legacy-pending"
   },
   {
     "owner": "unit.legacy",
     "scope": "source",
     "source": "tests/unit/test_hole.py",
-    "line": 109,
+    "line": 136,
     "test": "test_face_hole_receiver_identity",
-    "contract": "",
+    "contract": "Reject a hole applied to a different face owner.\n\nGiven: A 6 mm hole attached to the top of one plate.\nWhen: Translate the drilled plate and try applying the same hole elsewhere.\nThen: The plan retains the original plate identity and rejects another plate.",
     "documentation_status": "legacy-pending"
   },
   {
     "owner": "unit.legacy",
     "scope": "source",
     "source": "tests/unit/test_hole.py",
-    "line": 128,
+    "line": 161,
     "test": "test_hole_option_applicability_preserves_diagnostic_order",
-    "contract": "Given: A typed option that is invalid for a particular blind drill.\nWhen: Construct the receiver-dependent hole intent.\nThen: Reject with the same model-definition diagnostic and priority.",
+    "contract": "Given: A typed option that is invalid for a particular blind drill.\nWhen: Construct the receiver-dependent hole intent.\nThen: INVALID_HOLE is reported during model_definition with the stated message.",
     "documentation_status": "legacy-pending"
   },
   {
     "owner": "unit.legacy",
     "scope": "source",
     "source": "tests/unit/test_hole.py",
-    "line": 142,
+    "line": 175,
     "test": "test_hole_option_depth_not_limited_by_through_all",
-    "contract": "Given: A typed option with a depth and an unbounded drill.\nWhen: Construct the through-all operation.\nThen: Retain the original option and through-all extent.",
+    "contract": "Given: A typed option with a depth and an unbounded drill.\nWhen: Construct the through-all operation.\nThen: Retain the original option object and Depth.THROUGH_ALL.",
     "documentation_status": "legacy-pending"
   },
   {
@@ -7133,34 +7133,34 @@
     "source": "tests/unit/test_hole_composition.py",
     "line": 23,
     "test": "test_composed_seat_order_rotation_and_copy",
-    "contract": "",
+    "contract": "Preserve drilling order and independent operation identities.\n\nGiven: Three ordered seat operations using wall and recess parameters.\nWhen: Copy, rotate and apply the seat twice to a box.\nThen: Six distinct operations retain the stated entries and directions;\n      the original seat and both named parameters remain unchanged.",
     "documentation_status": "legacy-pending"
   },
   {
     "owner": "unit.legacy",
     "scope": "source",
     "source": "tests/unit/test_hole_composition.py",
-    "line": 58,
+    "line": 65,
     "test": "test_nonzero_pivot_and_mixed_axis_rotation",
-    "contract": "",
+    "contract": "Rotate and place a hole pair about its original first entry.\n\nGiven: Two holes with different directions and a nonzero first entry.\nWhen: Rotate the pair about X and Z and place its first entry at (1, 2, 3).\nThen: Entries and directions match the stated coordinates; the source\n      pair remains at its original placement.",
     "documentation_status": "legacy-pending"
   },
   {
     "owner": "unit.legacy",
     "scope": "source",
     "source": "tests/unit/test_hole_composition.py",
-    "line": 74,
+    "line": 88,
     "test": "test_all_hole_options_and_duplicate_application",
-    "contract": "",
+    "contract": "Reuse all four hole types without sharing operation identities.\n\nGiven: Four placed hole types, including both recesses and a thread.\nWhen: Apply the same ordered group twice to a box.\nThen: Eight distinct operation identities retain the original option order.",
     "documentation_status": "legacy-pending"
   },
   {
     "owner": "unit.legacy",
     "scope": "source",
     "source": "tests/unit/test_hole_composition.py",
-    "line": 94,
+    "line": 114,
     "test": "test_unsupported_intents_fail_explicitly",
-    "contract": "",
+    "contract": "Reject unsupported hole transformations and operators.\n\nGiven: Face-attached, direction-inferred and explicitly placed holes.\nWhen: Request each of the eleven unsupported transformations or operators.\nThen: Every request raises ForgeError.",
     "documentation_status": "legacy-pending"
   },
   {
