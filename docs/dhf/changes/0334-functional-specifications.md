@@ -313,3 +313,27 @@ about unsupported origin and center targets, without changing its meaning
 or weakening the test. Clarify that supported placement works in a
 standalone model as well as a component. No new CAD run is necessary for
 these wording-only corrections before the full acceptance run.
+
+## A06 engineering review
+
+Final source-only qualification 48252907883 at f64fbddb passed all
+selected source layers and affected modules. Pages 48252907679 passed
+all preview and browser checks. The measured CAD proof remains bound to
+384c8e84 until full qualification of the final head. Reviewed the pilot
+against the original issue acceptance and pinned SCPF main 92a32a8d;
+the design log records preserved concepts and existing API differences.
+No new public behavior, changes to CAD implementation, new selection
+policy or wholesale specification rewrite.
+
+The current handoff and development policy now direct the reader to
+functional specifications rather than the retired repository requirements.
+The old archive is retained for historical context, not a normative
+product layer. The split-cut verification remains explicitly unmapped
+to the mixed test, and the guide's pre-drill volume is an analytic
+expectation. The measured final model and saved offset-edit proof are
+sufficient for the stated pilot; no additional CAD probe is requested.
+
+Continue the approved S131 scope through the ordinary full qualification
+and governed DEV integration. Maintainer approval of the broader
+test-selection change or expansion to other families has not been
+assumed. This is a working checkpoint, not the permanent retrospective.
