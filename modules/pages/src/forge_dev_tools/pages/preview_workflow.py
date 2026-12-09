@@ -24,7 +24,8 @@ def main() -> None:
     """Execute one read-only preview operation."""
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
-        "operation", choices=("templates", "family", "markdown", "candidate", "render", "lanes")
+        "operation",
+        choices=("templates", "family", "markdown", "candidate", "render", "lanes"),
     )
     operation = parser.parse_args().operation
     root = Path.cwd()
@@ -105,7 +106,10 @@ def generate_markdown(root: Path, repository: str, *, current_only: bool) -> Non
 
 def generate_candidate(root: Path, repository: str) -> None:
     """Render the candidate using optional exact run evidence or source alone."""
-    if not any((root / path).is_dir() for path in ("docs/dhf/specifications", "docs/specifications")):
+    if not any(
+        (root / path).is_dir()
+        for path in ("docs/dhf/specifications", "docs/specifications")
+    ):
         return
     build = root / "build/site"
     evidence = Path(os.environ["RUNNER_TEMP"]) / "forge-specification-preview-evidence"
@@ -143,7 +147,12 @@ def render_preview(root: Path, repository: str, *, current_only: bool) -> None:
         _audit_links(build, repository, f"{_CANDIDATE}/modeling-guide")
     box = candidate / "specifications/primitives3d/box/index.html"
     if box.is_file():
-        _require_page(box, "SPEC-BOX-GEOMETRY", "VER-BOX-NATIVE-GEOMETRY", "TEST-BOX-NATIVE-GEOMETRY")
+        _require_page(
+            box,
+            "SPEC-BOX-GEOMETRY",
+            "VER-BOX-NATIVE-GEOMETRY",
+            "TEST-BOX-NATIVE-GEOMETRY",
+        )
 
 
 def verify_lanes(root: Path) -> None:
@@ -153,7 +162,9 @@ def verify_lanes(root: Path) -> None:
         proof = root / "build/lane-proofs" / lane
         projection = proof / "projection"
         _project_lane(build, projection, lane)
-        render_lane(root / "site", projection, proof / "render", lane, current_only=True)
+        render_lane(
+            root / "site", projection, proof / "render", lane, current_only=True
+        )
         public = proof / "render/public"
         review = root / "build/homepage-review" / lane
         review.mkdir(parents=True)
@@ -169,10 +180,25 @@ def _candidate_evidence(root: Path, repository: str, evidence: Path) -> list[str
     try:
         run = subprocess.run(
             [
-                "gh", "run", "list", "--repo", repository, "--workflow", "ci.yml",
-                "--commit", os.environ["PR_HEAD_SHA"], "--event", "pull_request",
-                "--status", "completed", "--json", "databaseId", "--jq",
-                ".[0].databaseId // empty", "--limit", "5",
+                "gh",
+                "run",
+                "list",
+                "--repo",
+                repository,
+                "--workflow",
+                "ci.yml",
+                "--commit",
+                os.environ["PR_HEAD_SHA"],
+                "--event",
+                "pull_request",
+                "--status",
+                "completed",
+                "--json",
+                "databaseId",
+                "--jq",
+                ".[0].databaseId // empty",
+                "--limit",
+                "5",
             ],
             cwd=root,
             stdout=subprocess.PIPE,
@@ -184,8 +210,16 @@ def _candidate_evidence(root: Path, repository: str, evidence: Path) -> list[str
             return []
         downloaded = subprocess.run(
             [
-                "gh", "run", "download", run_id, "--repo", repository,
-                "--name", "step-evidence", "--dir", str(evidence),
+                "gh",
+                "run",
+                "download",
+                run_id,
+                "--repo",
+                repository,
+                "--name",
+                "step-evidence",
+                "--dir",
+                str(evidence),
             ],
             cwd=root,
             check=False,
@@ -201,8 +235,16 @@ def _specification(root: Path, repository: str, output: Path, *args: str) -> Non
     # The specification entry point also owns developer bundle preparation.
     subprocess.run(
         [
-            sys.executable, "-m", "forge_dev_tools.pages.specification_preview",
-            "--root", str(root), "--out", str(output), "--repository", repository, *args,
+            sys.executable,
+            "-m",
+            "forge_dev_tools.pages.specification_preview",
+            "--root",
+            str(root),
+            "--out",
+            str(output),
+            "--repository",
+            repository,
+            *args,
         ],
         cwd=root,
         check=True,
