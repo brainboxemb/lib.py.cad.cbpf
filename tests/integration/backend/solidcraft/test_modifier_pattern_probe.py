@@ -70,8 +70,11 @@ def test_modifier_pattern_probe(kind, native_case, native_session, native_query)
         )
         chamfer = _observed_name(backend, native_query, modifier)
         _verify(
-            backend, native_query, values,
-            holes=4 if kind == "chamfer-only" else 1, chamfers=1,
+            backend,
+            native_query,
+            values,
+            holes=4 if kind == "chamfer-only" else 1,
+            chamfers=1,
         )
         backend.save(output / "before-pattern.sc")
         features = [bore, chamfer] if kind == "hole-and-chamfer" else [chamfer]
@@ -140,9 +143,7 @@ def _pattern(backend, query, features, name):
 
 def _seed_edge(backend, query):
     faces = query(backend, "model.faces", {"body": "Plate"})["faces"]
-    (top,) = [
-        f["name"] for f in faces if f.get("plane_normal") == [0, 0, 1]
-    ]
+    (top,) = [f["name"] for f in faces if f.get("plane_normal") == [0, 0, 1]]
     (bore,) = [
         f["name"]
         for f in faces
@@ -151,9 +152,7 @@ def _seed_edge(backend, query):
     ]
     edges = query(backend, "model.edges", {"body": "Plate"})["edges"]
     names = {f["name"] for f in faces}
-    (edge,) = [
-        e for e in edges if adjacent_faces(e["name"], names) == {top, bore}
-    ]
+    (edge,) = [e for e in edges if adjacent_faces(e["name"], names) == {top, bore}]
     return edge["index"]
 
 
@@ -178,17 +177,17 @@ def _verify(backend, query, values, *, holes=4, chamfers=4):
         for f in faces
         if f.get("cylinder") and f["cylinder"]["radius"] == pytest.approx(radius)
     }
-    stations = {(-20, -15)} if holes == 1 else {
-        (-20 + i * px, -15 + j * py) for i in range(2) for j in range(2)
-    }
+    stations = (
+        {(-20, -15)}
+        if holes == 1
+        else {(-20 + i * px, -15 + j * py) for i in range(2) for j in range(2)}
+    )
     assert centers == stations
     cones = [f for f in faces if f.get("cone")]
     assert len(cones) == chamfers
-    conical_centers = {
-        tuple(round(v, 6) for v in f["cone"]["apex"][:2]) for f in cones
-    }
-    expected_chamfers = stations if holes == chamfers else (
-        {(-20, -15)} if chamfers == 1 else set()
+    conical_centers = {tuple(round(v, 6) for v in f["cone"]["apex"][:2]) for f in cones}
+    expected_chamfers = (
+        stations if holes == chamfers else ({(-20, -15)} if chamfers == 1 else set())
     )
     assert conical_centers == expected_chamfers
     edges = query(backend, "model.edges", {"body": "Plate"})["edges"]
@@ -199,14 +198,16 @@ def _verify(backend, query, values, *, holes=4, chamfers=4):
     ):
         (cap,) = [f["name"] for f in faces if f.get("plane_normal") == normal]
         circular = {
-            f["name"] for f in faces if (
-                f.get("cylinder") if normal[2] == -1 else f.get("cone")
-            )
+            f["name"]
+            for f in faces
+            if (f.get("cylinder") if normal[2] == -1 else f.get("cone"))
         }
         rim = [
-            e for e in edges
+            e
+            for e in edges
             if (pair := adjacent_faces(e["name"], names))
-            and cap in pair and pair & circular
+            and cap in pair
+            and pair & circular
         ]
         assert len(rim) == count
         assert [e["length"] for e in rim] == pytest.approx([circumference] * count)
