@@ -6141,7 +6141,7 @@
     "owner": "unit.legacy",
     "scope": "source",
     "source": "tests/unit/test_cadmath.py",
-    "line": 20,
+    "line": 24,
     "test": "test_literal_and_symbolic_math",
     "contract": "",
     "documentation_status": "legacy-pending"
@@ -6150,7 +6150,7 @@
     "owner": "unit.legacy",
     "scope": "source",
     "source": "tests/unit/test_cadmath.py",
-    "line": 28,
+    "line": 32,
     "test": "test_function_roles_and_native_expressions",
     "contract": "",
     "documentation_status": "legacy-pending"
@@ -6159,7 +6159,7 @@
     "owner": "unit.legacy",
     "scope": "source",
     "source": "tests/unit/test_cadmath.py",
-    "line": 38,
+    "line": 42,
     "test": "test_atan_role_is_angle",
     "contract": "",
     "documentation_status": "legacy-pending"
@@ -6168,7 +6168,7 @@
     "owner": "unit.legacy",
     "scope": "source",
     "source": "tests/unit/test_cadmath.py",
-    "line": 44,
+    "line": 48,
     "test": "test_sqrt_requires_unitless_input",
     "contract": "",
     "documentation_status": "legacy-pending"
@@ -6177,9 +6177,18 @@
     "owner": "unit.legacy",
     "scope": "source",
     "source": "tests/unit/test_cadmath.py",
-    "line": 50,
+    "line": 54,
     "test": "test_round_matches_cad_tie_convention",
     "contract": "",
+    "documentation_status": "legacy-pending"
+  },
+  {
+    "owner": "unit.legacy",
+    "scope": "source",
+    "source": "tests/unit/test_cadmath.py",
+    "line": 59,
+    "test": "test_public_scalar_exports_have_one_frontend_owner",
+    "contract": "Given: The public modeling facade and its scalar authoring package.\nWhen: Access the exported CAD math and parameter objects.\nThen: The public names are the actual frontend objects, not wrappers.",
     "documentation_status": "legacy-pending"
   },
   {
