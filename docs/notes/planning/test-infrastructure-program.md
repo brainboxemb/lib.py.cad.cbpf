@@ -112,6 +112,28 @@ The Shell lineage criterion must distinguish a unique surviving split
 face from an ambiguous split: the existing test intentionally accepts the
 former and rejects the latter. No product behavior changes.
 
+### Parameter edit and sheet verification ownership
+
+The current evidence has thirteen sheet verification records using the
+generic backend-integration label instead of the actual SolidCraft owner.
+Use the concrete owner already used by the remaining sheet criteria; do
+not change test code or acceptance values.
+
+The flat parameter-edit module has two command-translation cases built
+from neutral IR and one direct IR cycle rejection. Move the first two
+to unit/backend/test_parameter_edits.py and the third to
+unit/ir/test_parameter_edit_cycle.py. Keep all three test IDs and
+assertions. The existing VER-PARAM-SET-IR retains the two translation
+cases and their neutral input observations. Give the cycle rejection its
+own VER-PARAM-SET-CYCLE, linked to SPEC-PARAM-SET and owned by unit.ir.
+No change to the modeling contract or runtime; the verification relationship
+now identifies the source boundary that can independently reject a cycle.
+
+Acceptance: identical case outcomes and counts after the three documented
+path changes, unchanged sheet criteria and primary/Extended selection.
+The two explicitly held Tube criteria remain unmapped: retirement is a
+prior maintainer decision and is not changed by this ownership correction.
+
 ## Execution
 
 Both chats resume independently with the agreed autonomous roughly 30-minute productive-work target, subject to session limits. Continue independent approved tasks while CI runs. At batch completion report actual evidence, work done, blockers, decisions, necessary vs avoidable waits and the next package. Do not wait merely because a PR exists or claim unattended work.
