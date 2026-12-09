@@ -162,6 +162,34 @@ path changes, unchanged sheet criteria and primary/Extended selection.
 The two explicitly held Tube criteria remain unmapped: retirement is a
 prior maintainer decision and is not changed by this ownership correction.
 
+### Backend source and attachment ownership
+
+Review the remaining flat tests of command serialization, attachment
+translation, face selection and the execution ledger. These cases do not
+require CAD. Move each function to the boundary it actually exercises:
+
+| Former module in tests/unit | Destination |
+| --- | --- |
+| test_attachment.py; first function of test_native_attachment_plan.py | tests/integration/source/test_attachment_translation.py |
+| second function of test_native_attachment_plan.py | tests/unit/backend/test_commands.py |
+| test_specialized_translators.py | tests/unit/backend/test_translation.py |
+| test_native_edge_adjacency.py | tests/unit/backend/test_native_edge_adjacency.py |
+| test_shared_backend_execution.py | tests/unit/backend/test_shared_backend_execution.py |
+| test_shared_backend_references.py | tests/integration/source/test_shared_backend_references.py |
+| test_backend_core_contracts.py | tests/integration/source/test_backend_core_contracts.py |
+
+Keep the function names and parameter suffixes. The direct backend tests
+import Plane and ForgeError from their shared owners, not the public
+frontend facade. Preserve public authoring and compatibility import
+observations in source integration. Consolidate only the small attachment,
+command and translation modules with the existing relevant owner; do not
+add new helper layers or remove any assertion. Add concrete descriptions
+of the existing behavior, without inventing formal VER relationships.
+
+Acceptance: identical full case identities and outcomes after the stated
+path moves and source-layer changes. No change in CAD scope, product code,
+formal requirements, or archived evidence.
+
 ## Execution
 
 Both chats resume independently with the agreed autonomous roughly 30-minute productive-work target, subject to session limits. Continue independent approved tasks while CI runs. At batch completion report actual evidence, work done, blockers, decisions, necessary vs avoidable waits and the next package. Do not wait merely because a PR exists or claim unattended work.
