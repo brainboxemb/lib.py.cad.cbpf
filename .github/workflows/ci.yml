@@ -192,7 +192,8 @@ jobs:
           path: workflow-source
           persist-credentials: false
           sparse-checkout: |
-            modules/archive/src
+            modules/common
+            modules/archive
             modules/ci/src
       - name: Validate immutable inputs
         id: identity
@@ -220,6 +221,7 @@ jobs:
         env:
           SOURCE: ${{ steps.identity.outputs.source }}
           EVIDENCE: ${{ steps.identity.outputs.evidence }}
+          MODE: ${{ inputs.mode }}
         run: python workflow-source/modules/archive/src/forge_dev_tools/archive_workflow.py archive accepted-source
       - name: Request independent history append for new acceptance
         if: steps.archive.outputs.new_step != ''

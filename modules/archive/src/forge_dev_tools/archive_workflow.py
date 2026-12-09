@@ -1,4 +1,4 @@
-"""GitHub archive entry point; run the exact accepted revision's archive code."""
+"""GitHub archive entry point with explicit current-policy recovery."""
 
 import argparse
 import os
@@ -24,7 +24,12 @@ def main() -> None:
     elif args.command == "fetch":
         fetch_ancestry(args.repo)
     else:
-        archive_checkout(args.repo, os.environ["SOURCE"], os.environ["EVIDENCE"])
+        archive_checkout(
+            args.repo,
+            os.environ["SOURCE"],
+            os.environ["EVIDENCE"],
+            recovery=os.environ.get("MODE") == "archive",
+        )
 
 
 def resolve_identity(env: Mapping[str, str]) -> tuple[str, str]:
@@ -55,19 +60,26 @@ def fetch_ancestry(repo: Path) -> None:
     )
 
 
-def archive_checkout(repo: Path, source: str, evidence: str) -> None:
-    """Use the accepted checkout's unchanged archive and layout implementation."""
+def archive_checkout(
+    repo: Path, source: str, evidence: str, *, recovery: bool = False
+) -> None:
+    """Archive the exact source; explicit modern recovery uses current policy."""
     if not all(re.fullmatch(r"[0-9a-f]{40}", value) for value in (source, evidence)):
         raise ValueError("Archive requires exact source and evidence SHAs")
     repo = repo.resolve()
     if _git(repo, "rev-parse", "HEAD") != source:
         raise ValueError("Archive checkout differs from accepted source")
     modern = (repo / "modules/archive").is_dir()
+    trusted_recovery = modern and recovery
+    modules = (
+        Path(__file__).resolve().parents[3] if trusted_recovery else repo / "modules"
+    )
     roots = (
-        (repo / "modules/common/src", repo / "modules/archive/src")
+        (modules / "common/src", modules / "archive/src")
         if modern
         else (repo / "tools/src",)
     )
+    python_options = ["-P"] if trusted_recovery else []
     env = {**os.environ, "PYTHONPATH": os.pathsep.join(map(str, roots))}
     _git(repo, "config", "user.name", "github-actions[bot]")
     _git(
@@ -76,7 +88,21 @@ def archive_checkout(repo: Path, source: str, evidence: str) -> None:
         "user.email",
         "41898282+github-actions[bot]@users.noreply.github.com",
     )
-    if (repo / "modules/common").is_dir():
+    if trusted_recovery:
+        subprocess.run(
+            [
+                sys.executable,
+                "-I",
+                str(modules / "common/src/forge_dev_tools/source_setup.py"),
+                str(modules / "common"),
+                str(modules / "archive"),
+            ],
+            cwd=modules.parent,
+            env=env,
+            stdout=sys.stderr,
+            check=True,
+        )
+    elif (repo / "modules/common").is_dir():
         subprocess.run(
             [sys.executable, "-m", "pip", "install", "./modules/common"],
             cwd=repo,
@@ -91,6 +117,7 @@ def archive_checkout(repo: Path, source: str, evidence: str) -> None:
         step = subprocess.check_output(
             [
                 sys.executable,
+                *python_options,
                 "-c",
                 "from pathlib import Path; from forge_dev_tools.layout import "
                 "step_name; print(step_name(Path.cwd()))",
@@ -105,6 +132,7 @@ def archive_checkout(repo: Path, source: str, evidence: str) -> None:
     subprocess.run(
         [
             sys.executable,
+            *python_options,
             "-m",
             "forge_dev_tools.archive",
             "archive",
