@@ -271,3 +271,69 @@ independent corner and roof radii against independent values.
 The original ArcTo two-cut case remains in a separate draft
 diagnostic module; its failing assertion is not changed. Do not
 repeat that known failure while comparing the two mirror methods.
+
+## Decision checkpoint: exact cut boundary and grouped execution
+
+Run 48291224098 passed both mirror constructions including saved width,
+taper, corner and roof radius edits. The preceding 48290574054 failure
+was a test error: the edited roof normal differed from (0,0,-1) by
+less than 5e-12; use the explicit 1e-9 normal tolerance, retaining
+the independent volume checks.
+
+An audit of the actual 3D mouth-provenance artifact establishes an
+important API distinction: selecting every edge between the original
+receiver and tool would select 41 edges, not 29. Twelve are on the
+four remaining bottom faces and must not be rounded in this design.
+The split chamfer and bottom face names are exact observations but
+their textual suffix grammar is not an approved source-lineage
+contract. Before product implementation, establish reliable split
+face ancestry or an explicitly supported alternative, not a generic
+prefix parser or implicit cylinder/cone heuristic.
+
+For discussion only, a named cut with an explicit receiver-side
+bottom exclusion could extend the existing operation selector:
+```python
+with feature("slots"):
+    stem = stem - slot
+stem = stem.fillet(
+    slot_edge_radius_mm,
+    edges=Edges.from_operation("slots", exclude_faces=(Faces.BOTTOM,)),
+    grouped=True,
+)
+```
+Neither exclude_faces nor grouped is currently public. An alternative
+is a direct applied cutter reference, as in the existing pattern
+API; this avoids requiring a name and may be preferable. Do not
+change Edges.between's current profile/operation or join semantics.
+The two decisions (selection and execution grouping) are independent.
+
+Candidate design impact, before any implementation:
+- Frontend/IR: bind exactly one applied cut on the receiver, using
+  the existing authored receiver-history relation; preserve all
+  existing selectors and modifier defaults. Explicitly document
+  ownership, exclusions and support boundaries.
+- Planner: demand pre-cut operand faces only for selected cuts.
+  Existing named modifier and single-edge join plans do not cover
+  split cut faces. No extra observations on unrelated models.
+- Topology: establish exact current receiver/tool adjacency, exclude
+  only requested receiver faces, partition selected edges by actual
+  endpoint connections. Endpoint tolerance connects edges only;
+  it is not a coordinate-based edge pick.
+- Executor: grouped execution must explicitly account for multiple
+  native features, re-observe after each mutation, validate remaining
+  topology and body ownership, and never retry a failed modification
+  on an already changed document. Existing one-command/one-feature
+  bookkeeping, operation naming, configuration and suppression
+  contracts must not silently change. Keep scope narrow and require
+  owner approval before deciding public API.
+- Verification: exact chosen edge set, excluded bottom edges,
+  component count and intermediate/final geometry; saved edits;
+  negative/ambiguous lineage cases and existing selector regression.
+
+Next focused probe removes the axis/midpoint grouping heuristic,
+uses live endpoint-connected groups with the existing geometric test
+oracle for receiver-side selection, and runs on the 2D and 3D
+constructions. Recompute groups after each mutation rather than
+assuming initial edge names/indices remain stable. This is feasibility
+evidence, not a new selector or a claim that arbitrary cut lineage
+has been solved.

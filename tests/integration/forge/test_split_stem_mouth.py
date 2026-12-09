@@ -12,18 +12,19 @@ from cbpf.backend.solidcraft.edges import adjacent_faces
 FIXTURES = Path(__file__).parent / "fixtures"
 
 
-def test_split_stem_mouth_fillet(native_case, forge_session, native_query):
+@pytest.mark.parametrize("method", ["sketch_mirror", "mirrored"])
+def test_split_stem_mouth_fillet(method, native_case, forge_session, native_query):
     """Given: A mirrored rounded slot and a previously chamfered stem.
     When: Fillet the exact outer-wall/slot intersections and reopen the model.
     Then: The fourfold blend retains independent volume and chamfer geometry.
     """
-    filename = "split_stem_mirrored.py.txt"
+    filename = f"split_stem_{method}.py.txt"
     source = (
         (FIXTURES / filename)
         .read_text()
         .replace("model = stem - slot", 'slot = slot.rename("Slot")')
     )
-    output, command = native_case("split_stem_mouth_fillet")
+    output, command = native_case(f"split_stem_mouth_{method}")
     path = output / "model.sc"
     with forge_session(output, command) as (forge, backend):
         forge.execute(forge.load_model(source, filename=filename.removesuffix(".txt")))
@@ -54,19 +55,25 @@ def test_split_stem_mouth_fillet(native_case, forge_session, native_query):
         (output / "mouth-provenance.json").write_text(json.dumps(report, indent=2))
         forge.save(output / "before-mouth.sc")
 
-        # Keep each complete opening separate, including the flat roof edge
-        # and both lower chamfer intersections. The +X roof crosses a seam.
+        # Select by observed face adjacency; geometry is an independent
+        # test oracle for the original stem faces, not a proposed API.
+        groups = _mouth_groups(faces, edges, slot_names)
+        assert sorted(map(len, groups)) == [7, 7, 7, 8]
+        remaining = sorted(map(len, groups))
         timings = []
-        for axis, sign, count, volume in (
-            (1, 1, 7, 5332.884237725),
-            (0, -1, 7, 5332.528955565),
-            (1, -1, 7, 5332.173672981),
-            (0, 1, 8, 5331.818391046),
+        for volume in (
+            5332.884237725,
+            5332.528955565,
+            5332.173672981,
+            5331.818391046,
         ):
-            faces = native_query(backend, "model.faces", {"body": "Stem"})["faces"]
-            edges = native_query(backend, "model.edges", {"body": "Stem"})["edges"]
-            references = _opening_edges(faces, edges, slot_names, axis, sign)
-            assert len(references) == count, (axis, sign, references, faces, edges)
+            assert sorted(map(len, groups)) == remaining
+            # Rebind each group to live indices. The names of later edges
+            # can be renumbered when a seam fragment is consumed.
+            group = groups[0]
+            references = [
+                {"body": "Stem", "index": edge["index"]} for edge in group
+            ]
             start = time.monotonic()
             native_query(
                 backend,
@@ -79,12 +86,17 @@ def test_split_stem_mouth_fillet(native_case, forge_session, native_query):
                     "tangent_chain": False,
                 },
             )
-            timings.append({"axis": axis, "sign": sign, "s": time.monotonic() - start})
+            timings.append({"edges": len(group), "s": time.monotonic() - start})
             (output / "mouth-timings.json").write_text(json.dumps(timings, indent=2))
             (body,) = forge.measure()
             assert body.closed
             assert body.volume_mm3 == pytest.approx(volume, abs=0.001, rel=0)
+            remaining.remove(len(group))
+            faces = native_query(backend, "model.faces", {"body": "Stem"})["faces"]
+            edges = native_query(backend, "model.edges", {"body": "Stem"})["edges"]
+            groups = _mouth_groups(faces, edges, slot_names)
             forge.save(output / f"mouth-{len(timings)}.sc")
+        assert not groups
         _verify_mouth(forge, backend, native_query, 5331.818391046, 18.371324294)
         forge.save(path)
     with forge_session(output, command, "reopen-session.json") as (forge, backend):
@@ -104,10 +116,11 @@ def test_split_stem_mouth_fillet(native_case, forge_session, native_query):
         forge.save(output / "restored.sc")
 
 
-def _opening_edges(faces, edges, slot_names, axis, sign):
+def _mouth_groups(faces, edges, slot_names):
     records = {face["name"]: face for face in faces}
+    assert len(records) == len(faces)
     outer = {face["name"] for face in faces if _outer_face(face)}
-    references = []
+    selected = []
     for edge in edges:
         pair = adjacent_faces(edge["name"], set(records))
         assert pair is not None, edge
@@ -116,13 +129,37 @@ def _opening_edges(faces, edges, slot_names, axis, sign):
         (other,) = pair - outer
         if other not in slot_names:
             continue
-        x, y = edge["mid"][:2]
-        point = (x, y)
-        if sign * point[axis] <= abs(point[1 - axis]):
-            continue
         assert all(records[name].get("exact") is True for name in pair)
-        references.append({"body": "Stem", "index": edge["index"]})
-    return references
+        selected.append(edge)
+    return _connected_groups(selected)
+
+
+def _connected_groups(edges):
+    """Partition only already-selected edges by observed endpoint adjacency."""
+    remaining = sorted(edges, key=lambda edge: edge["name"])
+    assert len({edge["index"] for edge in remaining}) == len(remaining)
+    for edge in remaining:
+        for point in (edge["start"], edge["end"]):
+            assert len(point) == 3 and all(math.isfinite(v) for v in point)
+    result = []
+    while remaining:
+        group = [remaining.pop(0)]
+        for edge in group:
+            touching = [
+                candidate
+                for candidate in remaining
+                if any(
+                    math.dist(edge[a], candidate[b]) <= 1e-7
+                    for a in ("start", "end")
+                    for b in ("start", "end")
+                )
+            ]
+            group.extend(touching)
+            remaining = [
+                candidate for candidate in remaining if candidate not in touching
+            ]
+        result.append(group)
+    return result
 
 
 def _outer_face(face):
