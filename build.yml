@@ -1,7 +1,9 @@
 schema: 1
-branch: issue/734-step0132-test-paths
-steps: [step0132]
-layers: [static, unit, docs, integration, backend]
+branch: issue/810-i038-native-verification-reuse
+steps: [step0133]
+layers: [static, backend]
 library_tests:
-  - integration/forge/test_composite_reference_native.py
-  - native_legacy/test_parametric_placement_native.py
+  - integration/backend/solidcraft/test_shared_construction_plane_probe.py
+  - integration/forge/test_composed_cut_pattern_native.py
+  - integration/forge/test_plastic_native.py
+  - integration/forge/test_shell_face_references_native.py
