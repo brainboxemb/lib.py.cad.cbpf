@@ -67,7 +67,18 @@ def test_history_workflow_has_single_commands_and_preserves_trust_boundaries():
     assert workflow["permissions"] == {"contents": "read"}
     assert jobs["prepare"]["permissions"] == {"contents": "read"}
     assert jobs["publish"]["needs"] == "prepare"
-    assert jobs["publish"]["permissions"] == {"contents": "write", "pages": "write"}
+    assert jobs["publish"]["permissions"] == {
+        "contents": "write",
+        "pages": "write",
+        "actions": "write",
+    }
+    followup = jobs["publish"]["steps"][-1]
+    assert followup["if"] == (
+        "inputs.lane == 'dev' && (inputs.step == 'step0134' || inputs.step == 'step0135')"
+    )
+    assert followup["env"]["STEP"] == (
+        "${{ inputs.step == 'step0134' && 'step0135' || 'step0136' }}"
+    )
     assert jobs["bootstrap"]["permissions"] == {"contents": "write"}
     assert jobs["verify-history"]["permissions"] == {"contents": "read"}
     for name, job in jobs.items():

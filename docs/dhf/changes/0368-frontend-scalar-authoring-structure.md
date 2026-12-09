@@ -3,7 +3,10 @@
 Issue #812, part of #809. The maintainer directed the source structure
 review after S136, before further modeling extensions. Ordinary internal
 refactoring; keep the accepted product milestone unchanged.
-Software changes must follow S136 permanent qualification and archive.
+S136 permanent qualification and all three snapshot tags were verified
+on 2026-12-09; archive blocker removed. Maintainer explicitly confirmed
+that cadmath belongs entirely in the frontend and no root wrapper is
+wanted. Continue within this approved bounded migration.
 
 ## Problem and scope
 
@@ -18,7 +21,6 @@ Place the scalar authoring responsibilities in one package:
 
 ```text
 cbpf/
-  cadmath.py                  public module exports only
   frontend/
     parameters/
       __init__.py             existing parameter package interface
@@ -29,10 +31,13 @@ cbpf/
       compensation.py         Compensation, grow, shrink
 ```
 
-Move the existing implementations rather than rewrite them. The public
-`cbpf.cadmath` module, root modeling exports and existing
-`cbpf.frontend.parameters` imports retain their object identities and
-signatures. The internal tapered box imports the owning frontend module.
+Move the existing implementations rather than rewrite them. The root facade exports the actual frontend cadmath module directly. Root
+modeling exports and existing `cbpf.frontend.parameters` imports retain
+object identities and signatures. No root cadmath.py or dynamic alias
+registry; the authored interface is `from cbpf import cadmath` or
+`from cbpf import *`. The API inventory retains `cbpf.cadmath` as a
+public attribute path. Direct importing of the former physical submodule
+is not an additional compatibility contract. The internal tapered box imports the owning frontend module.
 Update internal references to the two relocated implementation modules.
 Do not add another implementation, another scalar representation or
 extra compatibility modules for undocumented paths without demonstrated
