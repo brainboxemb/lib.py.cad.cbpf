@@ -16,9 +16,8 @@ from cbpf import Box a = Box(60, 40, 10) b = Box(20, 10, 20).move(x=15) model = 
 No named model parameters declared.
 Expected model setup (IR) { &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;left&#34;: { &#34;geometry&#34;: { &#34;height&#34;: 10, &#34;length&#34;: 60, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: 40 }, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;operation&#34;: &#34;cut&#34;, &#34;right&#34;: { &#34;geometry&#34;: { &#34;height&#34;: 20, &#34;length&#34;: 20, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: 10 }, &#34;position&#34;: [ 15, 0, 0 ] }, &#34;type&#34;: &#34;boolean&#34; }, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 Body Closed Volume (mm³) Bounds (mm) Box true 22000 Min: [-30,-20,-5.000000000000001]
-Max: [30,20,5] Complete published geometry report { &#34;checks&#34;: { &#34;body_count&#34;: true, &#34;closed&#34;: true, &#34;created_identity&#34;: true, &#34;maximum&#34;: true, &#34;minimum&#34;: true, &#34;volume_mm3&#34;: true }, &#34;execution_id&#34;: &#34;672cbefd-c3d6-44a0-8018-2b82acc9a25a&#34;, &#34;expected&#34;: { &#34;body_count&#34;: 1, &#34;closed&#34;: true, &#34;maximum&#34;: [ 30, 20, 5 ], &#34;minimum&#34;: [ -30, -20, -5 ], &#34;volume_mm3&#34;: 22000 }, &#34;observed&#34;: { &#34;body_count&#34;: 1, &#34;closed&#34;: true, &#34;maximum&#34;: [ 30, 20, 5 ], &#34;minimum&#34;: [ -30, -20, -5.000000000000001 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 22000 }, &#34;result&#34;: &#34;passed&#34;, &#34;tolerances&#34;: { &#34;coordinates_mm&#34;: 0.000001, &#34;volume_mm3&#34;: 0.00001 } } Published files Execution evidence Geometry verification IR Native session trace Qualification context step0136 · passed (adopted)
-Source revision: cea9b90de93b5f270f6884916324d98bcc6117f8
-Original execution: 2d46738d21d952557eaed002d4672b351a8248be · Adoption evidence.
+Max: [30,20,5] Complete published geometry report { &#34;checks&#34;: { &#34;body_count&#34;: true, &#34;closed&#34;: true, &#34;created_identity&#34;: true, &#34;maximum&#34;: true, &#34;minimum&#34;: true, &#34;volume_mm3&#34;: true }, &#34;execution_id&#34;: &#34;b2d83f1b-ecb0-49b1-a9d6-448ad946a38d&#34;, &#34;expected&#34;: { &#34;body_count&#34;: 1, &#34;closed&#34;: true, &#34;maximum&#34;: [ 30, 20, 5 ], &#34;minimum&#34;: [ -30, -20, -5 ], &#34;volume_mm3&#34;: 22000 }, &#34;observed&#34;: { &#34;body_count&#34;: 1, &#34;closed&#34;: true, &#34;maximum&#34;: [ 30, 20, 5 ], &#34;minimum&#34;: [ -30, -20, -5.000000000000001 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 22000 }, &#34;result&#34;: &#34;passed&#34;, &#34;tolerances&#34;: { &#34;coordinates_mm&#34;: 0.000001, &#34;volume_mm3&#34;: 0.00001 } } Published files Execution evidence Geometry verification IR Native session trace Qualification context step0136 · passed
+Source revision: 043ee7f3cbbc734f9ea36ef8d92d8f3d3e067f09
 Related record Overview API Reference Cut Subtract the right solid shape from the left shape.
 a - b
 Subtract the right shape from the left shape. The operands remain unchanged; the result is a composite Shape. Use parentheses to control the order of mixed Boolean operations. SolidCraft supports cuts that leave one solid and a rectangular through-cut that splits a Box into two solids. Arbitrary subsequent operations on split solids and successful empty results are not established. Parameters a · Shape Left geometry operand. b · Shape Right solid shape. Full API Reference
@@ -4934,7 +4933,7 @@ model = a - b
     &#34;minimum&#34;: true,
     &#34;volume_mm3&#34;: true
   },
-  &#34;execution_id&#34;: &#34;672cbefd-c3d6-44a0-8018-2b82acc9a25a&#34;,
+  &#34;execution_id&#34;: &#34;b2d83f1b-ecb0-49b1-a9d6-448ad946a38d&#34;,
   &#34;expected&#34;: {
     &#34;body_count&#34;: 1,
     &#34;closed&#34;: true,
@@ -4979,9 +4978,9 @@ model = a - b
     Execution evidenceGeometry verificationIRNative session trace
   
   Qualification context
-  step0136 · passed (adopted)
-  Source revision: cea9b90de93b5f270f6884916324d98bcc6117f8
-  Original execution: 2d46738d21d952557eaed002d4672b351a8248be · Adoption evidence.
+  step0136 · passed
+  Source revision: 043ee7f3cbbc734f9ea36ef8d92d8f3d3e067f09
+  
   
 
 
@@ -5054,15 +5053,14 @@ from cbpf import Box a = Box(60, 40, 10) b = Box(20, 10, 20).move(x=15) model = 
 No named model parameters declared.
 Expected model setup (IR) { &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;left&#34;: { &#34;geometry&#34;: { &#34;height&#34;: 10, &#34;length&#34;: 60, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: 40 }, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;operation&#34;: &#34;cut&#34;, &#34;right&#34;: { &#34;geometry&#34;: { &#34;height&#34;: 20, &#34;length&#34;: 20, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: 10 }, &#34;position&#34;: [ 15, 0, 0 ] }, &#34;type&#34;: &#34;boolean&#34; }, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 Body Closed Volume (mm³) Bounds (mm) Box true 22000 Min: [-30,-20,-5.000000000000001]
-Max: [30,20,5] Complete published geometry report { &#34;checks&#34;: { &#34;body_count&#34;: true, &#34;closed&#34;: true, &#34;created_identity&#34;: true, &#34;maximum&#34;: true, &#34;minimum&#34;: true, &#34;volume_mm3&#34;: true }, &#34;execution_id&#34;: &#34;672cbefd-c3d6-44a0-8018-2b82acc9a25a&#34;, &#34;expected&#34;: { &#34;body_count&#34;: 1, &#34;closed&#34;: true, &#34;maximum&#34;: [ 30, 20, 5 ], &#34;minimum&#34;: [ -30, -20, -5 ], &#34;volume_mm3&#34;: 22000 }, &#34;observed&#34;: { &#34;body_count&#34;: 1, &#34;closed&#34;: true, &#34;maximum&#34;: [ 30, 20, 5 ], &#34;minimum&#34;: [ -30, -20, -5.000000000000001 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 22000 }, &#34;result&#34;: &#34;passed&#34;, &#34;tolerances&#34;: { &#34;coordinates_mm&#34;: 0.000001, &#34;volume_mm3&#34;: 0.00001 } } Published files Execution evidence Geometry verification IR Native session trace Qualification context step0136 · passed (adopted)
-Source revision: cea9b90de93b5f270f6884916324d98bcc6117f8
-Original execution: 2d46738d21d952557eaed002d4672b351a8248be · Adoption evidence.
+Max: [30,20,5] Complete published geometry report { &#34;checks&#34;: { &#34;body_count&#34;: true, &#34;closed&#34;: true, &#34;created_identity&#34;: true, &#34;maximum&#34;: true, &#34;minimum&#34;: true, &#34;volume_mm3&#34;: true }, &#34;execution_id&#34;: &#34;b2d83f1b-ecb0-49b1-a9d6-448ad946a38d&#34;, &#34;expected&#34;: { &#34;body_count&#34;: 1, &#34;closed&#34;: true, &#34;maximum&#34;: [ 30, 20, 5 ], &#34;minimum&#34;: [ -30, -20, -5 ], &#34;volume_mm3&#34;: 22000 }, &#34;observed&#34;: { &#34;body_count&#34;: 1, &#34;closed&#34;: true, &#34;maximum&#34;: [ 30, 20, 5 ], &#34;minimum&#34;: [ -30, -20, -5.000000000000001 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 22000 }, &#34;result&#34;: &#34;passed&#34;, &#34;tolerances&#34;: { &#34;coordinates_mm&#34;: 0.000001, &#34;volume_mm3&#34;: 0.00001 } } Published files Execution evidence Geometry verification IR Native session trace Qualification context step0136 · passed
+Source revision: 043ee7f3cbbc734f9ea36ef8d92d8f3d3e067f09
 Related record Overview API Reference Cut Subtract the right solid shape from the left shape.
 a - b
 Subtract the right shape from the left shape. The operands remain unchanged; the result is a composite Shape. Use parentheses to control the order of mixed Boolean operations. SolidCraft supports cuts that leave one solid and a rectangular through-cut that splits a Box into two solids. Arbitrary subsequent operations on split solids and successful empty results are not established. Parameters a · Shape Left geometry operand. b · Shape Right solid shape. Full API Reference
 Verification items Only exact shared published artifact links connect an example to an observed test case. API references alone do not prove verification.
 No explicit example-to-verification evidence link in this projection.">
-	<meta itemprop="wordCount" content="848">
+	<meta itemprop="wordCount" content="841">
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="moved cut">
 	<meta name="twitter:description" content="Workspace index · Open normal example page
@@ -5072,9 +5070,8 @@ from cbpf import Box a = Box(60, 40, 10) b = Box(20, 10, 20).move(x=15) model = 
 No named model parameters declared.
 Expected model setup (IR) { &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;left&#34;: { &#34;geometry&#34;: { &#34;height&#34;: 10, &#34;length&#34;: 60, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: 40 }, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;operation&#34;: &#34;cut&#34;, &#34;right&#34;: { &#34;geometry&#34;: { &#34;height&#34;: 20, &#34;length&#34;: 20, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: 10 }, &#34;position&#34;: [ 15, 0, 0 ] }, &#34;type&#34;: &#34;boolean&#34; }, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 Body Closed Volume (mm³) Bounds (mm) Box true 22000 Min: [-30,-20,-5.000000000000001]
-Max: [30,20,5] Complete published geometry report { &#34;checks&#34;: { &#34;body_count&#34;: true, &#34;closed&#34;: true, &#34;created_identity&#34;: true, &#34;maximum&#34;: true, &#34;minimum&#34;: true, &#34;volume_mm3&#34;: true }, &#34;execution_id&#34;: &#34;672cbefd-c3d6-44a0-8018-2b82acc9a25a&#34;, &#34;expected&#34;: { &#34;body_count&#34;: 1, &#34;closed&#34;: true, &#34;maximum&#34;: [ 30, 20, 5 ], &#34;minimum&#34;: [ -30, -20, -5 ], &#34;volume_mm3&#34;: 22000 }, &#34;observed&#34;: { &#34;body_count&#34;: 1, &#34;closed&#34;: true, &#34;maximum&#34;: [ 30, 20, 5 ], &#34;minimum&#34;: [ -30, -20, -5.000000000000001 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 22000 }, &#34;result&#34;: &#34;passed&#34;, &#34;tolerances&#34;: { &#34;coordinates_mm&#34;: 0.000001, &#34;volume_mm3&#34;: 0.00001 } } Published files Execution evidence Geometry verification IR Native session trace Qualification context step0136 · passed (adopted)
-Source revision: cea9b90de93b5f270f6884916324d98bcc6117f8
-Original execution: 2d46738d21d952557eaed002d4672b351a8248be · Adoption evidence.
+Max: [30,20,5] Complete published geometry report { &#34;checks&#34;: { &#34;body_count&#34;: true, &#34;closed&#34;: true, &#34;created_identity&#34;: true, &#34;maximum&#34;: true, &#34;minimum&#34;: true, &#34;volume_mm3&#34;: true }, &#34;execution_id&#34;: &#34;b2d83f1b-ecb0-49b1-a9d6-448ad946a38d&#34;, &#34;expected&#34;: { &#34;body_count&#34;: 1, &#34;closed&#34;: true, &#34;maximum&#34;: [ 30, 20, 5 ], &#34;minimum&#34;: [ -30, -20, -5 ], &#34;volume_mm3&#34;: 22000 }, &#34;observed&#34;: { &#34;body_count&#34;: 1, &#34;closed&#34;: true, &#34;maximum&#34;: [ 30, 20, 5 ], &#34;minimum&#34;: [ -30, -20, -5.000000000000001 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 22000 }, &#34;result&#34;: &#34;passed&#34;, &#34;tolerances&#34;: { &#34;coordinates_mm&#34;: 0.000001, &#34;volume_mm3&#34;: 0.00001 } } Published files Execution evidence Geometry verification IR Native session trace Qualification context step0136 · passed
+Source revision: 043ee7f3cbbc734f9ea36ef8d92d8f3d3e067f09
 Related record Overview API Reference Cut Subtract the right solid shape from the left shape.
 a - b
 Subtract the right shape from the left shape. The operands remain unchanged; the result is a composite Shape. Use parentheses to control the order of mixed Boolean operations. SolidCraft supports cuts that leave one solid and a rectangular through-cut that splits a Box into two solids. Arbitrary subsequent operations on split solids and successful empty results are not established. Parameters a · Shape Left geometry operand. b · Shape Right solid shape. Full API Reference
@@ -9957,7 +9954,7 @@ No explicit example-to-verification evidence link in this projection.">
   <h2>Model</h2>
   
     <figure class="forge-example-preview">
-      <a href="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/692ec1000f2d453218fc47dfc710a37490e1e0e4/current/step0136/examples/moved_cut/preview.png"><img src="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/692ec1000f2d453218fc47dfc710a37490e1e0e4/current/step0136/examples/moved_cut/preview.png" alt="Native preview of moved cut" loading="lazy"></a>
+      <a href="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/efadec4012e3db1375850bde3d87b17cd0729dcc/current/step0136/examples/moved_cut/preview.png"><img src="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/efadec4012e3db1375850bde3d87b17cd0729dcc/current/step0136/examples/moved_cut/preview.png" alt="Native preview of moved cut" loading="lazy"></a>
       <figcaption>Published native model preview</figcaption>
     </figure>
   
@@ -10399,7 +10396,7 @@ No explicit example-to-verification evidence link in this projection.">
     
   
   <h2>Model source</h2>
-  <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cea9b90de93b5f270f6884916324d98bcc6117f8/examples/moved_cut/model.py"><code>examples/moved_cut/model.py</code></a></p>
+  <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/043ee7f3cbbc734f9ea36ef8d92d8f3d3e067f09/examples/moved_cut/model.py"><code>examples/moved_cut/model.py</code></a></p>
   <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">cbpf</span> <span class="kn">import</span> <span class="n">Box</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="n">a</span> <span class="o">=</span> <span class="n">Box</span><span class="p">(</span><span class="mi">60</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="mi">10</span><span class="p">)</span>
@@ -10503,7 +10500,7 @@ No explicit example-to-verification evidence link in this projection.">
     "minimum": true,
     "volume_mm3": true
   },
-  "execution_id": "672cbefd-c3d6-44a0-8018-2b82acc9a25a",
+  "execution_id": "b2d83f1b-ecb0-49b1-a9d6-448ad946a38d",
   "expected": {
     "body_count": 1,
     "closed": true,
@@ -10545,12 +10542,12 @@ No explicit example-to-verification evidence link in this projection.">
   
   <h2>Published files</h2>
   
-    <ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/692ec1000f2d453218fc47dfc710a37490e1e0e4/current/step0136/examples/moved_cut/execution.json">Execution evidence</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/692ec1000f2d453218fc47dfc710a37490e1e0e4/current/step0136/examples/moved_cut/verification.json">Geometry verification</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/692ec1000f2d453218fc47dfc710a37490e1e0e4/current/step0136/examples/moved_cut/ir.json">IR</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/692ec1000f2d453218fc47dfc710a37490e1e0e4/current/step0136/examples/moved_cut/session.json">Native session trace</a></li></ul>
+    <ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/efadec4012e3db1375850bde3d87b17cd0729dcc/current/step0136/examples/moved_cut/execution.json">Execution evidence</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/efadec4012e3db1375850bde3d87b17cd0729dcc/current/step0136/examples/moved_cut/verification.json">Geometry verification</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/efadec4012e3db1375850bde3d87b17cd0729dcc/current/step0136/examples/moved_cut/ir.json">IR</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/efadec4012e3db1375850bde3d87b17cd0729dcc/current/step0136/examples/moved_cut/session.json">Native session trace</a></li></ul>
   
   <h2>Qualification context</h2>
-  <p>step0136 · passed (adopted)</p>
-  <p>Source revision: <code>cea9b90de93b5f270f6884916324d98bcc6117f8</code></p>
-  <p>Original execution: <code>2d46738d21d952557eaed002d4672b351a8248be</code> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/692ec1000f2d453218fc47dfc710a37490e1e0e4/current/step0136/adoption.json">Adoption evidence</a>.</p>
+  <p>step0136 · passed</p>
+  <p>Source revision: <code>043ee7f3cbbc734f9ea36ef8d92d8f3d3e067f09</code></p>
+  
   
 </section>
 </div>
@@ -10722,7 +10719,7 @@ operations on split solids and successful empty results are not established.
     </div>
   </dialog>
     <script defer src="/lib.py.cad.cbpf/dev/js/main.min.6f37622a40baf1aea45e427d480317d57c6dffc9eba99e6fe42c4fb361e8c894.js" integrity="sha256-bzdiKkC68a6kXkJ9SAMX1Xxt/8nrqZ5v5CxPs2HoyJQ="></script>
-<script defer src="/lib.py.cad.cbpf/dev/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/dev/en.search.min.ad9d803b288ba35b0910ce757a5aca44539c02933232317e13b02b8551c97547.js" integrity="sha256-rZ2AOyiLo1sJEM51elrKRFOcApMyMjF&#43;E7ArhVHJdUc="></script>
+<script defer src="/lib.py.cad.cbpf/dev/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/dev/en.search.min.247dc8511d951df9030500a3ce63f21440729f3dbbda2180c02500aff8683205.js" integrity="sha256-JH3IUR2VHfkDBQCjzmPyFEBynz272iGAwCUAr/hoMgU="></script>
     <script defer src="/lib.py.cad.cbpf/dev/en.search-dialog.min.fda123910557b5b3a328696105af51f85abc3cfc6784387c49b11b5b857b256f.js" integrity="sha256-/aEjkQVXtbOjKGlhBa9R&#43;Fq8PPxnhDh8SbEbW4V7JW8="></script>
   </body>
 </html>
