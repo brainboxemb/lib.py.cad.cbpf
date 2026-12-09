@@ -1,4 +1,4 @@
-"""Native pattern source eligibility at the public frontend boundary."""
+"""Validate which applied holes may be selected as pattern sources."""
 
 import pytest
 

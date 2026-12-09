@@ -26,6 +26,8 @@ def test_dhf_is_the_single_current_authority(tmp_path: Path) -> None:
     assert not (docs / "notes/specifications").exists()
     assert not (docs / "dhf/requirements").exists()
     assert (docs / "notes/archive/repository-requirements.md").is_file()
+    assert (docs / "notes/archive/infrastructure/test-migration.md").is_file()
+    assert not (ROOT / "test-migration.md").exists()
 
     operations = load_contract(ROOT)
     ids = specification_api_ids(ROOT, operations)
@@ -134,7 +136,7 @@ def test_active_documentation_map_has_resolvable_relative_links() -> None:
         ROOT / "README.md",
         ROOT / "design-log.md",
         ROOT / "model-authoring.md",
-        ROOT / "test-migration.md",
+        docs / "notes/archive/infrastructure/test-migration.md",
         docs / "README.md",
         dhf / "README.md",
         dhf / "changes/README.md",
