@@ -12,7 +12,7 @@ stem = Cone(d=base_diameter_mm, top_d=20, h=20,
 model = stem.chamfer(1, edges=Edges.from_faces(Faces.BOTTOM))
 
 for plane in (Plane.XZ, Plane.YZ):
-    with Sketch(plane=plane) as slot:
+    with Sketch(f"Slot {plane.value}", plane=plane) as slot:
         Path2D([
             Start(-half_width_mm, -21),
             LineTo(half_width_mm, -21),

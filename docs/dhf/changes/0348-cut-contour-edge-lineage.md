@@ -130,3 +130,27 @@ part of the retrospective. No need to qualify obsolete code.
    I020 track. Retain required Ready, permanent acceptance and archive
    if a software step is accepted. No catalog source change or new
    product design dimension without separate acceptance.
+
+## First SolidCraft evidence and next probe
+
+Run 48287232943 on 5d6ecc32: static gates and three affected module
+jobs passed. Mirrored construction passed the complete save/reopen
+and width/taper edit/restore sequence, including all independent
+volumes and roof plane. Two-cut construction failed at creation
+of the second sketch because both used the default name Sketch.
+Use distinct explicit names; this was an avoidable authoring error,
+not a geometry failure. Runner 48.4 s, backend 5.8 s, one batch
+container, three CLI launches, session wall 3.5 s.
+
+Independent rotated surface sampling addressed the inconsistent
+whole-solid difference. For each of the eight early-chamfer states,
+rotate 1315–1333 boundary samples by 90 degrees and measure their
+distance to the original exact faces. Maximum error 0.000147 mm.
+This is sampled symmetry evidence, not an exact Boolean-equivalence
+proof; the residual chamfer areas agree in all four quadrants.
+
+Next SolidCraft probe uses the successful mirrored construction and
+selects observed exact outer/slot face pairs directly at the
+command boundary. It checks all four width/taper states at r=0.2,
+including residual chamfer areas. This is intentionally a feasibility
+probe, not a public API, and it must not be copied as consumer code.
