@@ -10,8 +10,8 @@
 <link fetchpriority="low" href="/lib.py.cad.cbpf/dev/site.webmanifest" rel="manifest" />
 <title>Architecture – CBPF</title>
   <meta name="description" content="Controlled source
-Architecture Status: accepted baseline. The architecture establishes ownership boundaries, not a prescribed set of classes.
-System context Python user / future MCP adapter | v Forge CAD Library Public frontend --&gt; backend-neutral IR | v Forge Engine (top-level execution subsystem) Orchestrator, processing modules as needed | | request / result / query / error v Backend adapter &lt;--&gt; CAD runtime The engine is the overall execution subsystem, not a compiler between files. An orchestrator coordinates execution only when an actual use case requires it. Additional modules have concrete responsibilities. The single forge package contains the top-level Forge object in forge/forge.py as the application entry point. In S1 it owns model loading directly; a separate orchestrator is introduced only when active execution needs coordination." /><link rel="canonical" href="https://brainboxemb.github.io/lib.py.cad.cbpf/dev/guide/architecture/" itemprop="url" />
+Architecture Start with the software architecture for the current system structure, responsibilities, dependencies, execution and model identity. It describes the implemented system, including limitations; the functional specifications define the required product behavior.
+Need Document Understand the modeling concepts Modeling fundamentals Understand the actual software Software architecture Understand required behavior Functional specifications Verify behavior Verification authoring and test architecture Understand the engineering records and website Traceability and documentation ownership Change the software Development workflow, policy and current plan The other documents in this directory retain their existing paths pending a separate ownership review. They are not additional descriptions of product architecture." /><link rel="canonical" href="https://brainboxemb.github.io/lib.py.cad.cbpf/dev/guide/architecture/" itemprop="url" />
 
 <meta property="og:title" content="Architecture">
 <meta
@@ -19,30 +19,47 @@ System context Python user / future MCP adapter | v Forge CAD Library Public fro
   content="
     
       Controlled source
-ArchitectureStatus: accepted baseline. The architecture establishes ownership boundaries, not a prescribed set of classes.
-System context
-    
+ArchitectureStart with the software architecture for the
+current system structure, responsibilities, dependencies, execution and
+model identity. It describes the implemented system, including limitations;
+the functional specifications define the required product behavior.
 
-Python user / future MCP adapter
-             |
-             v
-Forge CAD Library
-  Public frontend --&gt; backend-neutral IR
-             |
-             v
-Forge Engine (top-level execution subsystem)
-  Orchestrator, processing modules as needed
-             |
-             | request / result / query / error
-             v
-Backend adapter &lt;--&gt; CAD runtime
-  
-    
+	
+			
+					Need
+					Document
+			
+	
+	
+			
+					Understand the modeling concepts
+					Modeling fundamentals
+			
+			
+					Understand the actual software
+					Software architecture
+			
+			
+					Understand required behavior
+					Functional specifications
+			
+			
+					Verify behavior
+					Verification authoring and test architecture
+			
+			
+					Understand the engineering records and website
+					Traceability and documentation ownership
+			
+			
+					Change the software
+					Development workflow, policy and current plan
+			
+	
 
-  
-
-
-The engine is the overall execution subsystem, not a compiler between files. An orchestrator coordinates execution only when an actual use case requires it. Additional modules have concrete responsibilities. The single forge package contains the top-level Forge object in forge/forge.py as the application entry point. In S1 it owns model loading directly; a separate orchestrator is introduced only when active execution needs coordination.
+The other documents in this directory retain their existing paths pending
+a separate ownership review. They are not additional descriptions of
+product architecture.
     
   ">
 <meta
@@ -57,14 +74,14 @@ The engine is the overall execution subsystem, not a compiler between files. An 
 
 	<meta itemprop="name" content="Architecture">
 	<meta itemprop="description" content="Controlled source
-Architecture Status: accepted baseline. The architecture establishes ownership boundaries, not a prescribed set of classes.
-System context Python user / future MCP adapter | v Forge CAD Library Public frontend --&gt; backend-neutral IR | v Forge Engine (top-level execution subsystem) Orchestrator, processing modules as needed | | request / result / query / error v Backend adapter &lt;--&gt; CAD runtime The engine is the overall execution subsystem, not a compiler between files. An orchestrator coordinates execution only when an actual use case requires it. Additional modules have concrete responsibilities. The single forge package contains the top-level Forge object in forge/forge.py as the application entry point. In S1 it owns model loading directly; a separate orchestrator is introduced only when active execution needs coordination.">
-	<meta itemprop="wordCount" content="2317">
+Architecture Start with the software architecture for the current system structure, responsibilities, dependencies, execution and model identity. It describes the implemented system, including limitations; the functional specifications define the required product behavior.
+Need Document Understand the modeling concepts Modeling fundamentals Understand the actual software Software architecture Understand required behavior Functional specifications Verify behavior Verification authoring and test architecture Understand the engineering records and website Traceability and documentation ownership Change the software Development workflow, policy and current plan The other documents in this directory retain their existing paths pending a separate ownership review. They are not additional descriptions of product architecture.">
+	<meta itemprop="wordCount" content="137">
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="Architecture">
 	<meta name="twitter:description" content="Controlled source
-Architecture Status: accepted baseline. The architecture establishes ownership boundaries, not a prescribed set of classes.
-System context Python user / future MCP adapter | v Forge CAD Library Public frontend --&gt; backend-neutral IR | v Forge Engine (top-level execution subsystem) Orchestrator, processing modules as needed | | request / result / query / error v Backend adapter &lt;--&gt; CAD runtime The engine is the overall execution subsystem, not a compiler between files. An orchestrator coordinates execution only when an actual use case requires it. Additional modules have concrete responsibilities. The single forge package contains the top-level Forge object in forge/forge.py as the application entry point. In S1 it owns model loading directly; a separate orchestrator is introduced only when active execution needs coordination.">
+Architecture Start with the software architecture for the current system structure, responsibilities, dependencies, execution and model identity. It describes the implemented system, including limitations; the functional specifications define the required product behavior.
+Need Document Understand the modeling concepts Modeling fundamentals Understand the actual software Software architecture Understand required behavior Functional specifications Verify behavior Verification authoring and test architecture Understand the engineering records and website Traceability and documentation ownership Change the software Development workflow, policy and current plan The other documents in this directory retain their existing paths pending a separate ownership review. They are not additional descriptions of product architecture.">
 
     <link rel="preload" href="/lib.py.cad.cbpf/dev/css/compiled/main.min.9b182cf15584dbbc771ab692f0f4a71485e34e8d1f9ccd15700d45796c1d8dec.css" as="style" integrity="sha256-mxgs8VWE27x3GraS8PSnFIXjTo0fnM0VcA1FeWwdjew=" />
     <link href="/lib.py.cad.cbpf/dev/css/compiled/main.min.9b182cf15584dbbc771ab692f0f4a71485e34e8d1f9ccd15700d45796c1d8dec.css" rel="stylesheet" integrity="sha256-mxgs8VWE27x3GraS8PSnFIXjTo0fnM0VcA1FeWwdjew=" />
@@ -546,107 +563,7 @@ System context Python user / future MCP adapter | v Forge CAD Library Public fro
 </div></div></aside>
     
 <nav class="hextra-toc hx:order-last hx:hidden hx:w-64 hx:shrink-0 hx:xl:block hx:print:hidden hx:px-4" aria-label="Table of contents">
-    <div class="hextra-scrollbar hx:sticky hx:top-[var(--hextra-navbar-height)] hx:overflow-y-auto hx:pr-4 hx:pt-6 hx:text-sm [hyphens:auto] hx:max-h-[calc(100vh-var(--hextra-navbar-height)-env(safe-area-inset-bottom))] hx:ltr:-mr-4 hx:rtl:-ml-4"><p class="hx:mb-4 hx:font-semibold hx:tracking-tight">On this page</p><ul>
-      <li class="hx:my-2 hx:scroll-my-6 hx:scroll-py-6">
-        <a class="hx:font-medium hx:inline-block hx:rounded-sm hx:text-gray-500 hx:hover:text-gray-900 hx:dark:text-gray-400 hx:dark:hover:text-gray-300 hx:contrast-more:text-gray-900 hx:contrast-more:underline hx:contrast-more:dark:text-gray-50 hx:w-full hx:wrap-break-word hx:hextra-focus-visible-inset" href="#system-context">System context
-        </a>
-      </li>
-      <li class="hx:my-2 hx:scroll-my-6 hx:scroll-py-6">
-        <a class="hx:font-medium hx:inline-block hx:rounded-sm hx:text-gray-500 hx:hover:text-gray-900 hx:dark:text-gray-400 hx:dark:hover:text-gray-300 hx:contrast-more:text-gray-900 hx:contrast-more:underline hx:contrast-more:dark:text-gray-50 hx:w-full hx:wrap-break-word hx:hextra-focus-visible-inset" href="#dependency-direction">Dependency direction
-        </a>
-      </li>
-      <li class="hx:my-2 hx:scroll-my-6 hx:scroll-py-6">
-        <a class="hx:font-medium hx:inline-block hx:rounded-sm hx:text-gray-500 hx:hover:text-gray-900 hx:dark:text-gray-400 hx:dark:hover:text-gray-300 hx:contrast-more:text-gray-900 hx:contrast-more:underline hx:contrast-more:dark:text-gray-50 hx:w-full hx:wrap-break-word hx:hextra-focus-visible-inset" href="#runtime-interaction">Runtime interaction
-        </a>
-      </li>
-      <li class="hx:my-2 hx:scroll-my-6 hx:scroll-py-6">
-        <a class="hx:font-medium hx:inline-block hx:rounded-sm hx:text-gray-500 hx:hover:text-gray-900 hx:dark:text-gray-400 hx:dark:hover:text-gray-300 hx:contrast-more:text-gray-900 hx:contrast-more:underline hx:contrast-more:dark:text-gray-50 hx:w-full hx:wrap-break-word hx:hextra-focus-visible-inset" href="#incremental-snapshots">Incremental snapshots
-        </a>
-      </li>
-      <li class="hx:my-2 hx:scroll-my-6 hx:scroll-py-6">
-        <a class="hx:font-medium hx:inline-block hx:rounded-sm hx:text-gray-500 hx:hover:text-gray-900 hx:dark:text-gray-400 hx:dark:hover:text-gray-300 hx:contrast-more:text-gray-900 hx:contrast-more:underline hx:contrast-more:dark:text-gray-50 hx:w-full hx:wrap-break-word hx:hextra-focus-visible-inset" href="#design-review-per-step">Design review per step
-        </a>
-      </li>
-      <li class="hx:my-2 hx:scroll-my-6 hx:scroll-py-6">
-        <a class="hx:font-medium hx:inline-block hx:rounded-sm hx:text-gray-500 hx:hover:text-gray-900 hx:dark:text-gray-400 hx:dark:hover:text-gray-300 hx:contrast-more:text-gray-900 hx:contrast-more:underline hx:contrast-more:dark:text-gray-50 hx:w-full hx:wrap-break-word hx:hextra-focus-visible-inset" href="#object-oriented-design">Object-oriented design
-        </a>
-      </li>
-      <li class="hx:my-2 hx:scroll-my-6 hx:scroll-py-6">
-        <a class="hx:font-medium hx:inline-block hx:rounded-sm hx:text-gray-500 hx:hover:text-gray-900 hx:dark:text-gray-400 hx:dark:hover:text-gray-300 hx:contrast-more:text-gray-900 hx:contrast-more:underline hx:contrast-more:dark:text-gray-50 hx:w-full hx:wrap-break-word hx:hextra-focus-visible-inset" href="#generic-model-loading-and-diagnostics">Generic model loading and diagnostics
-        </a>
-      </li>
-      <li class="hx:my-2 hx:scroll-my-6 hx:scroll-py-6">
-        <a class="hx:font-medium hx:inline-block hx:rounded-sm hx:text-gray-500 hx:hover:text-gray-900 hx:dark:text-gray-400 hx:dark:hover:text-gray-300 hx:contrast-more:text-gray-900 hx:contrast-more:underline hx:contrast-more:dark:text-gray-50 hx:w-full hx:wrap-break-word hx:hextra-focus-visible-inset" href="#s2-object-oriented-backend-translation">S2 object-oriented backend translation
-        </a>
-      </li>
-      <li class="hx:my-2 hx:scroll-my-6 hx:scroll-py-6">
-        <a class="hx:font-medium hx:inline-block hx:rounded-sm hx:text-gray-500 hx:hover:text-gray-900 hx:dark:text-gray-400 hx:dark:hover:text-gray-300 hx:contrast-more:text-gray-900 hx:contrast-more:underline hx:contrast-more:dark:text-gray-50 hx:w-full hx:wrap-break-word hx:hextra-focus-visible-inset" href="#s2-library-lifecycle">S2 library lifecycle
-        </a>
-      </li>
-      <li class="hx:my-2 hx:scroll-my-6 hx:scroll-py-6">
-        <a class="hx:font-medium hx:inline-block hx:rounded-sm hx:text-gray-500 hx:hover:text-gray-900 hx:dark:text-gray-400 hx:dark:hover:text-gray-300 hx:contrast-more:text-gray-900 hx:contrast-more:underline hx:contrast-more:dark:text-gray-50 hx:w-full hx:wrap-break-word hx:hextra-focus-visible-inset" href="#s3-backend-substitution">S3 backend substitution
-        </a>
-      </li>
-      <li class="hx:my-2 hx:scroll-my-6 hx:scroll-py-6">
-        <a class="hx:font-medium hx:inline-block hx:rounded-sm hx:text-gray-500 hx:hover:text-gray-900 hx:dark:text-gray-400 hx:dark:hover:text-gray-300 hx:contrast-more:text-gray-900 hx:contrast-more:underline hx:contrast-more:dark:text-gray-50 hx:w-full hx:wrap-break-word hx:hextra-focus-visible-inset" href="#s4-boolean-intent">S4 Boolean intent
-        </a>
-      </li>
-      <li class="hx:my-2 hx:scroll-my-6 hx:scroll-py-6">
-        <a class="hx:font-medium hx:inline-block hx:rounded-sm hx:text-gray-500 hx:hover:text-gray-900 hx:dark:text-gray-400 hx:dark:hover:text-gray-300 hx:contrast-more:text-gray-900 hx:contrast-more:underline hx:contrast-more:dark:text-gray-50 hx:w-full hx:wrap-break-word hx:hextra-focus-visible-inset" href="#s4-relative-translation">S4 relative translation
-        </a>
-      </li>
-      <li class="hx:my-2 hx:scroll-my-6 hx:scroll-py-6">
-        <a class="hx:font-medium hx:inline-block hx:rounded-sm hx:text-gray-500 hx:hover:text-gray-900 hx:dark:text-gray-400 hx:dark:hover:text-gray-300 hx:contrast-more:text-gray-900 hx:contrast-more:underline hx:contrast-more:dark:text-gray-50 hx:w-full hx:wrap-break-word hx:hextra-focus-visible-inset" href="#default-primitive-origin">Default primitive origin
-        </a>
-      </li>
-      <li class="hx:my-2 hx:scroll-my-6 hx:scroll-py-6">
-        <a class="hx:font-medium hx:inline-block hx:rounded-sm hx:text-gray-500 hx:hover:text-gray-900 hx:dark:text-gray-400 hx:dark:hover:text-gray-300 hx:contrast-more:text-gray-900 hx:contrast-more:underline hx:contrast-more:dark:text-gray-50 hx:w-full hx:wrap-break-word hx:hextra-focus-visible-inset" href="#s5-shape-composition-approved-direction">S5 Shape composition (approved direction)
-        </a>
-      </li>
-      <li class="hx:my-2 hx:scroll-my-6 hx:scroll-py-6">
-        <a class="hx:font-medium hx:inline-block hx:rounded-sm hx:text-gray-500 hx:hover:text-gray-900 hx:dark:text-gray-400 hx:dark:hover:text-gray-300 hx:contrast-more:text-gray-900 hx:contrast-more:underline hx:contrast-more:dark:text-gray-50 hx:w-full hx:wrap-break-word hx:hextra-focus-visible-inset" href="#s5-connector-substitution-change-0018">S5 connector substitution (change 0018)
-        </a>
-      </li>
-      <li class="hx:my-2 hx:scroll-my-6 hx:scroll-py-6">
-        <a class="hx:font-medium hx:inline-block hx:rounded-sm hx:text-gray-500 hx:hover:text-gray-900 hx:dark:text-gray-400 hx:dark:hover:text-gray-300 hx:contrast-more:text-gray-900 hx:contrast-more:underline hx:contrast-more:dark:text-gray-50 hx:w-full hx:wrap-break-word hx:hextra-focus-visible-inset" href="#s6-ordered-boolean-execution">S6 ordered Boolean execution
-        </a>
-      </li>
-      <li class="hx:my-2 hx:scroll-my-6 hx:scroll-py-6">
-        <a class="hx:font-medium hx:inline-block hx:rounded-sm hx:text-gray-500 hx:hover:text-gray-900 hx:dark:text-gray-400 hx:dark:hover:text-gray-300 hx:contrast-more:text-gray-900 hx:contrast-more:underline hx:contrast-more:dark:text-gray-50 hx:w-full hx:wrap-break-word hx:hextra-focus-visible-inset" href="#snapshot-design-logs">Snapshot design logs
-        </a>
-      </li>
-      <li class="hx:my-2 hx:scroll-my-6 hx:scroll-py-6">
-        <a class="hx:font-medium hx:inline-block hx:rounded-sm hx:text-gray-500 hx:hover:text-gray-900 hx:dark:text-gray-400 hx:dark:hover:text-gray-300 hx:contrast-more:text-gray-900 hx:contrast-more:underline hx:contrast-more:dark:text-gray-50 hx:w-full hx:wrap-break-word hx:hextra-focus-visible-inset" href="#next-modeling-cases-and-catalog-scale-decision">Next modeling cases and catalog-scale decision
-        </a>
-      </li>
-      <li class="hx:my-2 hx:scroll-my-6 hx:scroll-py-6">
-        <a class="hx:font-medium hx:inline-block hx:rounded-sm hx:text-gray-500 hx:hover:text-gray-900 hx:dark:text-gray-400 hx:dark:hover:text-gray-300 hx:contrast-more:text-gray-900 hx:contrast-more:underline hx:contrast-more:dark:text-gray-50 hx:w-full hx:wrap-break-word hx:hextra-focus-visible-inset" href="#proposed-s7-heterogeneous-primitives">Proposed S7 heterogeneous primitives
-        </a>
-      </li>
-      <li class="hx:my-2 hx:scroll-my-6 hx:scroll-py-6">
-        <a class="hx:font-medium hx:inline-block hx:rounded-sm hx:text-gray-500 hx:hover:text-gray-900 hx:dark:text-gray-400 hx:dark:hover:text-gray-300 hx:contrast-more:text-gray-900 hx:contrast-more:underline hx:contrast-more:dark:text-gray-50 hx:w-full hx:wrap-break-word hx:hextra-focus-visible-inset" href="#s98-authored-operation-and-realization-ownership">S98 authored operation and realization ownership
-        </a>
-      </li>
-      <li class="hx:my-2 hx:scroll-my-6 hx:scroll-py-6">
-        <a class="hx:font-medium hx:inline-block hx:rounded-sm hx:text-gray-500 hx:hover:text-gray-900 hx:dark:text-gray-400 hx:dark:hover:text-gray-300 hx:contrast-more:text-gray-900 hx:contrast-more:underline hx:contrast-more:dark:text-gray-50 hx:w-full hx:wrap-break-word hx:hextra-focus-visible-inset" href="#s99-assembly-realization-order">S99 assembly realization order
-        </a>
-      </li>
-      <li class="hx:my-2 hx:scroll-my-6 hx:scroll-py-6">
-        <a class="hx:font-medium hx:inline-block hx:rounded-sm hx:text-gray-500 hx:hover:text-gray-900 hx:dark:text-gray-400 hx:dark:hover:text-gray-300 hx:contrast-more:text-gray-900 hx:contrast-more:underline hx:contrast-more:dark:text-gray-50 hx:w-full hx:wrap-break-word hx:hextra-focus-visible-inset" href="#s101-backend-operation-ownership-m2">S101 backend operation ownership (M2)
-        </a>
-      </li>
-      <li class="hx:my-2 hx:scroll-my-6 hx:scroll-py-6">
-        <a class="hx:font-medium hx:inline-block hx:rounded-sm hx:text-gray-500 hx:hover:text-gray-900 hx:dark:text-gray-400 hx:dark:hover:text-gray-300 hx:contrast-more:text-gray-900 hx:contrast-more:underline hx:contrast-more:dark:text-gray-50 hx:w-full hx:wrap-break-word hx:hextra-focus-visible-inset" href="#s102-neutral-geometry-and-parameter-ownership-m3">S102 neutral geometry and parameter ownership (M3)
-        </a>
-      </li>
-      <li class="hx:my-2 hx:scroll-my-6 hx:scroll-py-6">
-        <a class="hx:font-medium hx:inline-block hx:rounded-sm hx:text-gray-500 hx:hover:text-gray-900 hx:dark:text-gray-400 hx:dark:hover:text-gray-300 hx:contrast-more:text-gray-900 hx:contrast-more:underline hx:contrast-more:dark:text-gray-50 hx:w-full hx:wrap-break-word hx:hextra-focus-visible-inset" href="#s103-residual-family-and-component-ownership-m4-candidate">S103 residual family and component ownership (M4 candidate)
-        </a>
-      </li>
-      <li class="hx:my-2 hx:scroll-my-6 hx:scroll-py-6">
-        <a class="hx:font-medium hx:inline-block hx:rounded-sm hx:text-gray-500 hx:hover:text-gray-900 hx:dark:text-gray-400 hx:dark:hover:text-gray-300 hx:contrast-more:text-gray-900 hx:contrast-more:underline hx:contrast-more:dark:text-gray-50 hx:w-full hx:wrap-break-word hx:hextra-focus-visible-inset" href="#s118-solidcraft-execution-owners-change-0280-618">S118 SolidCraft execution owners (Change 0280, #618)
-        </a>
-      </li></ul>
+    <div class="hextra-scrollbar hx:sticky hx:top-[var(--hextra-navbar-height)] hx:overflow-y-auto hx:pr-4 hx:pt-6 hx:text-sm [hyphens:auto] hx:max-h-[calc(100vh-var(--hextra-navbar-height)-env(safe-area-inset-bottom))] hx:ltr:-mr-4 hx:rtl:-ml-4"><p class="hx:mb-4 hx:font-semibold hx:tracking-tight">On this page</p><ul></ul>
       <div class="hx:mt-8 hx:border-t hx:bg-white hx:pt-8 hx:shadow-[0_-12px_16px_white] hx:dark:bg-dark hx:dark:shadow-[0_-12px_16px_#111] hx:sticky hx:bottom-0 hx:flex hx:flex-col hx:items-start hx:gap-2 hx:pb-8 hx:border-gray-200 hx:dark:border-neutral-800 hx:contrast-more:border-t hx:contrast-more:border-neutral-400 hx:contrast-more:shadow-none hx:contrast-more:dark:border-neutral-400">
         <button id="backToTop" tabindex="-1" class="hx:cursor-pointer hx:transition-all hx:duration-75 hx:opacity-0 hx:text-xs hx:font-medium hx:text-gray-500 hx:hover:text-gray-900 hx:dark:text-gray-400 hx:dark:hover:text-gray-100 hx:contrast-more:text-gray-800 hx:contrast-more:dark:text-gray-50">
           <span>Scroll to top</span>
@@ -676,237 +593,53 @@ System context Python user / future MCP adapter | v Forge CAD Library Public fro
         <div class="hx:mb-16"></div>
         <div class="content">
           
-          <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/802ba1f1da2064ceed63849a966ed9aaecc71112/docs/dhf/architecture/README.md" target="_blank" rel="noopener">Controlled source</a></p>
-<h1 data-hextra-search-id="architecture">Architecture</h1><p>Status: accepted baseline. The architecture establishes ownership boundaries, not a prescribed set of classes.</p>
-<h2 data-hextra-search-id="system-context">System context<span class="hx:absolute hx:-mt-20" id="system-context"></span>
-    <a href="#system-context" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
-
-<div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">Python user / future MCP adapter
-</span></span><span class="line"><span class="cl">             |
-</span></span><span class="line"><span class="cl">             v
-</span></span><span class="line"><span class="cl">Forge CAD Library
-</span></span><span class="line"><span class="cl">  Public frontend --&gt; backend-neutral IR
-</span></span><span class="line"><span class="cl">             |
-</span></span><span class="line"><span class="cl">             v
-</span></span><span class="line"><span class="cl">Forge Engine (top-level execution subsystem)
-</span></span><span class="line"><span class="cl">  Orchestrator, processing modules as needed
-</span></span><span class="line"><span class="cl">             |
-</span></span><span class="line"><span class="cl">             | request / result / query / error
-</span></span><span class="line"><span class="cl">             v
-</span></span><span class="line"><span class="cl">Backend adapter &lt;--&gt; CAD runtime</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container  hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
-  <button
-    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
-    title="Copy code"
-    aria-label="Copy code"
-    data-copied-label="Copied!"
-  >
-    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
-<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
-  </button>
-</div>
-</div>
-<p>The engine is the overall execution subsystem, not a compiler between files. An orchestrator coordinates execution only when an actual use case requires it. Additional modules have concrete responsibilities. The single forge package contains the top-level Forge object in forge/forge.py as the application entry point. In S1 it owns model loading directly; a separate orchestrator is introduced only when active execution needs coordination.</p>
+          <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c021681111154cfc7aa55944be8724577c418ca0/docs/dhf/architecture/README.md" target="_blank" rel="noopener">Controlled source</a></p>
+<h1 data-hextra-search-id="architecture">Architecture</h1><p>Start with the <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c021681111154cfc7aa55944be8724577c418ca0/docs/dhf/architecture/software-architecture.md" target="_blank" rel="noopener">software architecture</a> for the
+current system structure, responsibilities, dependencies, execution and
+model identity. It describes the implemented system, including limitations;
+the functional specifications define the required product behavior.</p>
 <table>
 	<thead>
 			<tr>
-					<th>Owner</th>
-					<th>Responsibility</th>
-					<th>Must not own</th>
+					<th>Need</th>
+					<th>Document</th>
 			</tr>
 	</thead>
 	<tbody>
 			<tr>
-					<td>Frontend</td>
-					<td>User-facing CAD API and model intent construction</td>
-					<td>Backend handles, execution or runtime startup</td>
+					<td>Understand the modeling concepts</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c021681111154cfc7aa55944be8724577c418ca0/docs/dhf/architecture/fundamentals.md" target="_blank" rel="noopener">Modeling fundamentals</a></td>
 			</tr>
 			<tr>
-					<td>IR</td>
-					<td>Backend-neutral structured model intent</td>
-					<td>Backend clients, transport, runtime state</td>
+					<td>Understand the actual software</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c021681111154cfc7aa55944be8724577c418ca0/docs/dhf/architecture/software-architecture.md" target="_blank" rel="noopener">Software architecture</a></td>
 			</tr>
 			<tr>
-					<td>Engine</td>
-					<td>Execution lifecycle, orchestration, runtime reference resolution as needed</td>
-					<td>Frontend API syntax or backend transport implementation</td>
+					<td>Understand required behavior</td>
+					<td><a href="../specifications/">Functional specifications</a></td>
 			</tr>
 			<tr>
-					<td>Backend adapter</td>
-					<td>Translate/execute supported operations, return results, errors and query answers</td>
-					<td>Public CAD language design</td>
+					<td>Verify behavior</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c021681111154cfc7aa55944be8724577c418ca0/docs/dhf/verification/authoring.md" target="_blank" rel="noopener">Verification authoring</a> and <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c021681111154cfc7aa55944be8724577c418ca0/docs/dhf/architecture/testing.md" target="_blank" rel="noopener">test architecture</a></td>
 			</tr>
 			<tr>
-					<td>Documentation tooling</td>
-					<td>Extract API, join concepts/examples/evidence</td>
-					<td>Normal modeling or execution path</td>
+					<td>Understand the engineering records and website</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c021681111154cfc7aa55944be8724577c418ca0/docs/dhf/architecture/traceability.md" target="_blank" rel="noopener">Traceability</a> and <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c021681111154cfc7aa55944be8724577c418ca0/docs/dhf/architecture/documentation.md" target="_blank" rel="noopener">documentation ownership</a></td>
 			</tr>
 			<tr>
-					<td>Future MCP adapter</td>
-					<td>Discover capabilities and expose supported Forge operations/skills</td>
-					<td>Duplicate API or CAD implementation</td>
+					<td>Change the software</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c021681111154cfc7aa55944be8724577c418ca0/docs/dhf/architecture/development.md" target="_blank" rel="noopener">Development workflow</a>, <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c021681111154cfc7aa55944be8724577c418ca0/docs/dhf/architecture/development-policy.md" target="_blank" rel="noopener">policy</a> and <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c021681111154cfc7aa55944be8724577c418ca0/docs/notes/plan.md" target="_blank" rel="noopener">current plan</a></td>
 			</tr>
 	</tbody>
 </table>
-<h2 data-hextra-search-id="dependency-direction">Dependency direction<span class="hx:absolute hx:-mt-20" id="dependency-direction"></span>
-    <a href="#dependency-direction" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>Frontend may depend on IR. Engine may depend on IR and an explicit backend communication boundary. A backend implementation may use the agreed boundary and neutral operation types; it must not import frontend internals or orchestrator implementation. IR does not depend on other Forge layers. Composition/startup chooses a backend outside the frontend. Documentation and MCP consume public contracts. The S2/S3 shared Backend contract is in forge/backend/<strong>init</strong>.py.</p>
-<h2 data-hextra-search-id="runtime-interaction">Runtime interaction<span class="hx:absolute hx:-mt-20" id="runtime-interaction"></span>
-    <a href="#runtime-interaction" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>A Python script can create model intent alone. IR is an in-memory representation; JSON is optional evidence, not the execution protocol. When execution is requested, Forge invokes the configured backend and consumes its result. A separate orchestrator is not needed for S2/S3. Later, queries (e.g. faces) may feed subsequent execution. Backend-specific handles stay in execution state; do not leak them into neutral IR. Report failures and unsupported operations explicitly. S2 uses synchronous library calls and a persistent native session; S3 additionally supports in-process simulated execution.</p>
-<h2 data-hextra-search-id="incremental-snapshots">Incremental snapshots<span class="hx:absolute hx:-mt-20" id="incremental-snapshots"></span>
-    <a href="#incremental-snapshots" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>Since Step0083 (Change 0106), the active development checkout contains one root source, tests, examples and package configuration. Stable main adopts that layout only through reviewed promotion. Since I001, <code>ci.yml</code> <code>active_step</code> identifies the milestone; the former <code>step.txt</code> remains only in historical snapshots. Historical snapshots live as immutable commits on <code>archive/steps</code> with tags <code>snapshot/stepXXXX</code>; legacy step trees are indexed in <code>modules/archive/data/legacy-snapshots.json</code>. Use isolated installs/test processes and never import another snapshot. Common development tools must not supply hidden CAD functionality. Freeze accepted snapshots; corrections require a new documented change, not necessarily a new step. Normal qualification runs only the active package; historical maintenance is explicit. The latest accepted step is the evolving implementation, not a set of concurrently maintained releases.</p>
-<p>S1 introduces frontend and IR plus a minimal backend-free engine model-file loader. S2 adds active backend execution with Forge coordinating the session. S3 retains the SolidCraft backend and adds a selectable in-process StubBackend. S4 introduces typed relative translation and Boolean Join intent without runtime execution. S5 executes both, S6 extends the same operation family with Cut and Intersect. Reserve the frontend, ir and backend package directories from S1. Backend-specific packages are added under backend/<!-- raw HTML omitted -->/ only when implemented. Each active checkout has one src/cbpf package and one pyproject.toml; these boundaries are logical, not separately distributed installations.</p>
-<h2 data-hextra-search-id="design-review-per-step">Design review per step<span class="hx:absolute hx:-mt-20" id="design-review-per-step"></span>
-    <a href="#design-review-per-step" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>Explain the change in responsibilities, API, dependency graph, affected functional specifications, alternatives and test evidence. Review source from public entry points down to implementation. Add abstractions only for observed needs; prefer direct functions/classes to pass-through wrappers.</p>
-<h2 data-hextra-search-id="object-oriented-design">Object-oriented design<span class="hx:absolute hx:-mt-20" id="object-oriented-design"></span>
-    <a href="#object-oriented-design" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>Classes own real behavior or data invariants. Use composition first: Box owns a BoxIR value, and Forge consumes the public modeling result. Add inheritance only when a shared substitutable contract is established. Avoid static utility classes, forwarding wrappers, speculative base classes and global registries. Keep the public/high-level methods first. Backend objects will own their respective communication and runtime state when introduced; inject them into execution coordination rather than making frontend objects depend on them.</p>
-<h2 data-hextra-search-id="generic-model-loading-and-diagnostics">Generic model loading and diagnostics<span class="hx:absolute hx:-mt-20" id="generic-model-loading-and-diagnostics"></span>
-    <a href="#generic-model-loading-and-diagnostics" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>All corrected snapshots load a Shape directly and wrap its polymorphic
-ShapeIR in ModelIR. There is no public Model wrapper or compatibility
-path. The loader does not know concrete geometry. ForgeError is a shared diagnostic
-contract with stable codes, source context and exception chaining. The CLI
-renders the same error object consumed by future MCP integrations.</p>
-<h2 data-hextra-search-id="s2-object-oriented-backend-translation">S2 object-oriented backend translation<span class="hx:absolute hx:-mt-20" id="s2-object-oriented-backend-translation"></span>
-    <a href="#s2-object-oriented-backend-translation" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>Forge is an importable library. Examples and the optional CLI are clients.
-The backend adapter owns the concrete translator and command objects.
-For the first primitive, Box -&gt; BoxIR -&gt; BoxCommand is a typed object
-chain. SolidCraftTranslator maps model and shape IR to Command objects;
-the execution coordinator uses their shared contract, and only the
-native transport boundary needs command dictionaries. The IR must not
-import backend commands. Runtime responses remain execution data.</p>
-<h2 data-hextra-search-id="s2-library-lifecycle">S2 library lifecycle<span class="hx:absolute hx:-mt-20" id="s2-library-lifecycle"></span>
-    <a href="#s2-library-lifecycle" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>Forge() starts backend-free. configure_backend(backend) selects an explicit
-backend without opening it; Forge owns the separate open/close lifecycle.
-Reconfiguration is rejected while a backend session is active. Execute returns observed created identities and does not
-implicitly measure, save, render or write evidence. The active backend
-remains available for subsequent operations. Forge exposes independent
-measurement, save and screenshot operations, with caller-configured
-output and view settings. The backend implements native mechanisms.
-Qualification is a client of this library, not a workflow inside it.</p>
-<h2 data-hextra-search-id="s3-backend-substitution">S3 backend substitution<span class="hx:absolute hx:-mt-20" id="s3-backend-substitution"></span>
-    <a href="#s3-backend-substitution" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>StubBackend implements the existing Backend ABC and owns its session state
-and deterministic trace. It consumes ModelIR, without importing frontend
-or native SolidCraft code. Change 0012 removes the public Model wrapper from S1–S4; execution and
-backend contracts remain unchanged.
-Backend choice is made by the client, not the model or the IR. Execution
-returns backend-scoped identities; stub identities are simulated, not
-geometry handles. Measure, save and screenshot are explicitly unsupported
-by the stub. There is no capability registry or second engine.
-Documentation distinguishes successful simulated execution from measured
-CAD geometry. Support for another CAD system needs independent evidence.</p>
-<h2 data-hextra-search-id="s4-boolean-intent">S4 Boolean intent<span class="hx:absolute hx:-mt-20" id="s4-boolean-intent"></span>
-    <a href="#s4-boolean-intent" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>Shape defines the + and | join operators. BooleanShape owns its two
-operands and converts them polymorphically to an immutable BooleanIR.
-The ordered nested IR retains operation and operands without calculating
-geometry. The public example returns a Shape directly. S4 retains the corrected loader, lifecycle, ModelIR and concrete
-adapters unchanged. Join is unsupported on
-both backends until S5. Independent objects and assemblies are separate
-concerns and are not represented by +.</p>
-<h2 data-hextra-search-id="s4-relative-translation">S4 relative translation<span class="hx:absolute hx:-mt-20" id="s4-relative-translation"></span>
-    <a href="#s4-relative-translation" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>Shape.move(x=0, y=0, z=0) constructs TranslationShape with immutable
-TranslationIR. The operand tree preserves relative placement and Boolean
-ordering without runtime work. No rotation or anchoring is introduced. S5 executes translation and Join together.</p>
-<h2 data-hextra-search-id="default-primitive-origin">Default primitive origin<span class="hx:absolute hx:-mt-20" id="default-primitive-origin"></span>
-    <a href="#default-primitive-origin" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>Change 0014 corrects Box in every snapshot to match production Forge:
-centered on the origin in X, Y and Z. BoxIR dimensions retain the same
-schema; the SolidCraft translator maps the centered definition to its
-corner-based command. Explicit anchor selection is deferred until a
-concrete use case. No frontend geometry evaluation is required.</p>
-<h2 data-hextra-search-id="s5-shape-composition-approved-direction">S5 Shape composition (approved direction)<span class="hx:absolute hx:-mt-20" id="s5-shape-composition-approved-direction"></span>
-    <a href="#s5-shape-composition-approved-direction" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>See <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/802ba1f1da2064ceed63849a966ed9aaecc71112/docs/dhf/history/design/shape-ir-backend.md" target="_blank" rel="noopener">three end-to-end use cases</a> and
-<a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/802ba1f1da2064ceed63849a966ed9aaecc71112/docs/dhf/changes/0016-shape-composition.md" target="_blank" rel="noopener">change 0016</a>. The latest snapshot
-will use common immutable ShapeIR with geometry and position, with
-Boolean payloads retaining the operand tree. The S4 section above
-records the earlier snapshot, not the S5 architecture.</p>
-<h2 data-hextra-search-id="s5-connector-substitution-change-0018">S5 connector substitution (change 0018)<span class="hx:absolute hx:-mt-20" id="s5-connector-substitution-change-0018"></span>
-    <a href="#s5-connector-substitution-change-0018" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>The SolidCraft backend and its protocol session run unchanged in both
-native and scripted tests. Only the line-oriented Connector is injected.
-See <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/802ba1f1da2064ceed63849a966ed9aaecc71112/docs/dhf/changes/0018-connector-substitution.md" target="_blank" rel="noopener">change 0018</a>. S3&rsquo;s separate
-StubBackend is historical, not the current testing architecture.</p>
-<h2 data-hextra-search-id="s6-ordered-boolean-execution">S6 ordered Boolean execution<span class="hx:absolute hx:-mt-20" id="s6-ordered-boolean-execution"></span>
-    <a href="#s6-ordered-boolean-execution" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>See <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/802ba1f1da2064ceed63849a966ed9aaecc71112/docs/dhf/changes/0020-ordered-booleans.md" target="_blank" rel="noopener">change 0020</a>. Extend BooleanIR
-with cut/intersect, preserve the dependency tree, and bind typed native
-commands to earlier observed results. Composite tools can be realized
-before native combine; no new public geometry layer.</p>
-<h2 data-hextra-search-id="snapshot-design-logs">Snapshot design logs<span class="hx:absolute hx:-mt-20" id="snapshot-design-logs"></span>
-    <a href="#snapshot-design-logs" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>Each step has a <code>design-log.md</code> recording accepted decisions, limitations,
-open questions and review triggers. Carry unresolved design items into
-subsequent snapshots by issue reference. A temporary qualification boundary
-must not silently become a permanent API or IR invariant.</p>
-<h2 data-hextra-search-id="next-modeling-cases-and-catalog-scale-decision">Next modeling cases and catalog-scale decision<span class="hx:absolute hx:-mt-20" id="next-modeling-cases-and-catalog-scale-decision"></span>
-    <a href="#next-modeling-cases-and-catalog-scale-decision" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>See <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/802ba1f1da2064ceed63849a966ed9aaecc71112/docs/notes/proposals/modeling-next-use-cases.md" target="_blank" rel="noopener">next modeling use cases and implementation strategy</a>.
-Keep the current typed path while proving heterogeneous primitives,
-anchors, topology-dependent faces and component ownership/reuse.
-Code generation and interpreted mappings remain deferred alternatives,
-not current implementation tasks.</p>
-<h2 data-hextra-search-id="proposed-s7-heterogeneous-primitives">Proposed S7 heterogeneous primitives<span class="hx:absolute hx:-mt-20" id="proposed-s7-heterogeneous-primitives"></span>
-    <a href="#proposed-s7-heterogeneous-primitives" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>See <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/802ba1f1da2064ceed63849a966ed9aaecc71112/docs/dhf/changes/0023-heterogeneous-primitives.md" target="_blank" rel="noopener">change 0023</a> for the next
-use-case design. Common ShapeIR and ordered Boolean execution remain;
-primitive-specific typed payloads and native commands are extended only.
-This section records a proposal, not accepted API signatures.</p>
-<h2 data-hextra-search-id="s98-authored-operation-and-realization-ownership">S98 authored operation and realization ownership<span class="hx:absolute hx:-mt-20" id="s98-authored-operation-and-realization-ownership"></span>
-    <a href="#s98-authored-operation-and-realization-ownership" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>Frontend operands prepare immutable operations and validate ownership before
-atomic authoring registration. Neutral IR receiver lineage identifies exact
-applications, distinguishes material dependencies from receiver history and
-stops at independent-body boundaries. Legacy selectors retain their meaning.
-The adapter plans observed feature spans and binds actual runtime identities;
-capability checks remain backend-owned. Generic backend contracts and services
-live in backend/core; stable compatibility imports re-export the same objects.
-No adapter-specific state enters frontend or IR, and no new public feature class
-or CAD command framework is introduced. See <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/802ba1f1da2064ceed63849a966ed9aaecc71112/docs/dhf/changes/0198-generic-operations-and-backend-core.md" target="_blank" rel="noopener">Change 0198</a>.</p>
-<h2 data-hextra-search-id="s99-assembly-realization-order">S99 assembly realization order<span class="hx:absolute hx:-mt-20" id="s99-assembly-realization-order"></span>
-    <a href="#s99-assembly-realization-order" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>The backend-neutral assembly planner folds authored owner-local poses and copy dependencies without native handles. SolidCraft realizes the full document in three phases: definitions (including geometry), linked occurrences in source-dependency order, then captured placements. Logical copy-time placement survives the reordered realization. Observed component tree membership is checked before and after placement when linked occurrences exist. The existing public construction/copy API and IR serialization are unchanged; explicit definition instancing is a separate change (#489). See <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/802ba1f1da2064ceed63849a966ed9aaecc71112/docs/dhf/changes/0202-assembly-execution-planning.md" target="_blank" rel="noopener">Change 0202</a>.</p>
-<h2 data-hextra-search-id="s101-backend-operation-ownership-m2">S101 backend operation ownership (M2)<span class="hx:absolute hx:-mt-20" id="s101-backend-operation-ownership-m2"></span>
-    <a href="#s101-backend-operation-ownership-m2" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>Change 0210 separates native planning families (patterns, modifiers, rigid transforms, Booleans and standalone sketch features) from ShapeTranslator&rsquo;s one dependency and copy coordinator. The immutable plan DTOs retain their original aliases and metadata. One narrow per-plan context exposes the exact dependencies, prior indices and native emission; no global registry, duplicate history state or runtime query in a translator. The positive direct-primitive eligibility is equivalent over the validated neutral ShapeIR union; the registered primitive translator remains the capability owner. S99/S100 assembly planning and instance semantics are not changed.</p>
-<p>SolidCraft results.py owns standard immutable BodyResponse normalization and pure ValidatedTransition checks. The executor alone performs native commands and demanded independent owner/topology/feature observations. Exact body effects and feature identity are validated before the neutral BodyExecution ledger records them together; rejected local transitions do not partially record a feature. Existing native name, owner and mirror-removal policies remain. The native document is not a transaction and a failed native reply is not a rollback guarantee. Feature-ID domains are preserved, including the legacy pattern exception; no new native capability is asserted. See Change 0210 and compact unit contracts in tests/unit/backend/test_native_result_contracts.py and test_atomic_operation_commit.py. The ownership, diagnostic and measured-result boundaries described above remain in force.</p>
-<h2 data-hextra-search-id="s102-neutral-geometry-and-parameter-ownership-m3">S102 neutral geometry and parameter ownership (M3)<span class="hx:absolute hx:-mt-20" id="s102-neutral-geometry-and-parameter-ownership-m3"></span>
-    <a href="#s102-neutral-geometry-and-parameter-ownership-m3" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>Change 0212 consolidates the symbolic occurrence Pose used by both the authored relative resolver and backend-neutral assembly planning; evaluation stays at numeric matrix/inspection boundaries. Copy chronology, fresh identity and native editable guards are preserved. Direct relative snapshots must agree with the prior validated owner prefix, including exact parameter declaration identity and derived rotation. This is validation of existing intent, not a live constraint solver.</p>
-<p>Qualified primitive support is separate from world-axis bounds and from native observed topology. Anchor owns cardinal directions, Frame owns cardinal orientation, and Box/Cylinder/Sphere own local support extents. Extrude owns signed authored interval and exact profile-side extent; Loft owns section-axis support. Reference retains closed history eligibility/resolution and the literal-only direct primitive inspection boundary. Scalar coordinate arithmetic is shared but preserves the two existing near-cardinal coefficient policies. Backend observed-face and through-cut capability checks remain explicit and independent.</p>
-<p>Existing dataclass fields declare exceptional dimension roles; generic parameter traversal uses object identity and role with cycle checks, preserving declaration identity, order and unit conflict rules. No new public modeling API, IR fields or adapter capability. Qualification must cover the exact source revision and the affected CAD behavior.</p>
-<h2 data-hextra-search-id="s103-residual-family-and-component-ownership-m4-candidate">S103 residual family and component ownership (M4 candidate)<span class="hx:absolute hx:-mt-20" id="s103-residual-family-and-component-ownership-m4-candidate"></span>
-    <a href="#s103-residual-family-and-component-ownership-m4-candidate" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>Change 0213 keeps existing Path elements responsible for their segment intent, with one internal normalized record and unchanged contour/native batching. Symbolic coincident closure now uses the same exact declaration-identity comparison as relative snapshots. The backend shares text-sketch capability checks while retaining caller diagnostics and extrusion-specific restrictions.</p>
-<p>Plastic spec fields own dimension/vector role and optionality; the adapter owns explicit native kind mapping. Existing Hole options own receiver applicability without a new public feature class. Component placement and selected-root compilation share ordered occurrence conversion, and function/component root binding shares the existing parameter-publication rule. No new public modeling API, serialized field, native capability or global state. See <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/802ba1f1da2064ceed63849a966ed9aaecc71112/docs/dhf/changes/0213-residual-family-and-component-ownership.md" target="_blank" rel="noopener">Change 0213</a>; qualification pending.</p>
-<h2 data-hextra-search-id="s118-solidcraft-execution-owners-change-0280-618">S118 SolidCraft execution owners (Change 0280, #618)<span class="hx:absolute hx:-mt-20" id="s118-solidcraft-execution-owners-change-0280-618"></span>
-    <a href="#s118-solidcraft-execution-owners-change-0280-618" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>The SolidCraft adapter retains lifecycle, public result handles and export
-coordination. At model execution it constructs one explicit execution context
-and separate sketch, solid, assembly and parameter executors.</p>
-<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
-
-<div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">SolidCraftBackend
-</span></span><span class="line"><span class="cl">  |-- ParameterExecutor
-</span></span><span class="line"><span class="cl">  |-- SketchExecutor
-</span></span><span class="line"><span class="cl">  |-- SolidExecutor
-</span></span><span class="line"><span class="cl">  |     |-- SketchExecutor
-</span></span><span class="line"><span class="cl">  |     |-- SheetMetalExecutor --&gt; SketchExecutor
-</span></span><span class="line"><span class="cl">  |     |-- TopologyExecutor
-</span></span><span class="line"><span class="cl">  |-- AssemblyExecutor -------&gt; SolidExecutor
-</span></span><span class="line"><span class="cl">
-</span></span><span class="line"><span class="cl">All executors --&gt; ExecutionContext --&gt; native session</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container  hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
-  <button
-    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
-    title="Copy code"
-    aria-label="Copy code"
-    data-copied-label="Copied!"
-  >
-    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
-<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
-  </button>
-</div>
-</div>
-<p>The context records attempted typed commands, owner-local naming state and
-parameter-edit invalidation. The solid executor owns the neutral body ledger,
-operation scheduling and transition commit; the assembly executor owns traversal,
-observed native occurrence IDs and placement. Sketch execution validates native
-curve, construction and profile evidence; parameter execution validates
-declarations and edits. The sheet executor binds explicit rule and sketch
-identities and verifies manufacturing evidence. The topology executor collects
-only demanded observations, binds exact face/edge provenance and stages new
-lineage until the corresponding validated body transition commits. The existing
-command, translator, configuration, drawing, presentation and response-validation
-modules retain their contracts.</p>
-<p>The dependency graph is one-way: no executor imports or receives the backend.
-Private native inspection tests address the actual executor that owns the
-observed state; public APIs and native geometry expectations do not change.
-The architecture acceptance criterion is responsibility separation, not a
-net source line-count target. See Change 0280.</p>
+<p>The other documents in this directory retain their existing paths pending
+a separate ownership review. They are not additional descriptions of
+product architecture.</p>
+<p>Historical decisions belong to <a href="../changes/">Changes</a> and <a href="../history/">History</a>.
+The previous mixed historical architecture text remains available at its
+<a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/9a0900da24c7ba1a045ec890f1c3857aa93a5851/docs/dhf/architecture/README.md" target="_blank" rel="noopener">exact pre-review revision</a>.
+The <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c021681111154cfc7aa55944be8724577c418ca0/docs/notes/proposals/s135-operation-composition.md" target="_blank" rel="noopener">S135 proposal</a> is
+a design review, not an accepted extension of the product contract.</p>
 
           
         </div>
@@ -1022,7 +755,7 @@ net source line-count target. See Change 0280.</p>
     </div>
   </dialog>
     <script defer src="/lib.py.cad.cbpf/dev/js/main.min.6f37622a40baf1aea45e427d480317d57c6dffc9eba99e6fe42c4fb361e8c894.js" integrity="sha256-bzdiKkC68a6kXkJ9SAMX1Xxt/8nrqZ5v5CxPs2HoyJQ="></script>
-<script defer src="/lib.py.cad.cbpf/dev/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/dev/en.search.min.b5aa27e40f09023faea71795675568ef37624bb545a70bfc33a07e6a28c196f7.js" integrity="sha256-taon5A8JAj&#43;upxeVZ1Vo7zdiS7VFpwv8M6B&#43;aijBlvc="></script>
+<script defer src="/lib.py.cad.cbpf/dev/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/dev/en.search.min.5497afc07eafbc3a58aeb7d36ea1789cec9f1e18c6d41c06b101fc5223df498e.js" integrity="sha256-VJevwH6vvDpYrrfTbqF4nOyfHhjG1BwGsQH8UiPfSY4="></script>
     <script defer src="/lib.py.cad.cbpf/dev/en.search-dialog.min.fda123910557b5b3a328696105af51f85abc3cfc6784387c49b11b5b857b256f.js" integrity="sha256-/aEjkQVXtbOjKGlhBa9R&#43;Fq8PPxnhDh8SbEbW4V7JW8="></script>
   </body>
 </html>
