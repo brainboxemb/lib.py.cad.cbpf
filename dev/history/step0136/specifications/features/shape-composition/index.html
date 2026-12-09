@@ -1,0 +1,2032 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr"><head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="robots" content="index, follow" />
+  <link rel="icon shortcut" href="/lib.py.cad.cbpf/dev/history/favicon.ico" sizes="32x32" />
+<link rel="icon" href="/lib.py.cad.cbpf/dev/history/favicon.svg" type="image/svg+xml" id="favicon-svg" />
+<link rel="icon" href="/lib.py.cad.cbpf/dev/history/favicon-16x16.png" type="image/png" sizes="16x16" />
+<link rel="icon" href="/lib.py.cad.cbpf/dev/history/favicon-32x32.png" type="image/png" sizes="32x32" />
+<link rel="apple-touch-icon" href="/lib.py.cad.cbpf/dev/history/apple-touch-icon.png" sizes="180x180" />
+<link fetchpriority="low" href="/lib.py.cad.cbpf/dev/history/site.webmanifest" rel="manifest" />
+<title>Shape placement and composition – CBPF history</title>
+  <meta name="description" content="Build a part from separate shapes. Place the upper shape on the lower shape, join them, and use the top of the combined solid for the next operation.
+Snapshot step0136 · passed
+Modeling Guide · API reference · Expected behavior · Verification evidence
+Create a stepped block with a through hole Start with a 60 by 40 by 10 mm Box with its bottom at Z zero. Place a 20 by 20 by 8 mm Box on its top, then join the boxes." /><link rel="canonical" href="https://brainboxemb.github.io/lib.py.cad.cbpf/dev/history/step0136/specifications/features/shape-composition/" itemprop="url" />
+
+<meta property="og:title" content="Shape placement and composition">
+<meta
+  property="og:description"
+  content="
+    
+      Build a part from separate shapes. Place the upper shape on the lower shape, join them, and use the top of the combined solid for the next operation.
+Snapshot step0136 · passed
+Modeling Guide · API reference · Expected behavior · Verification evidence
+Create a stepped block with a through hole
+    Start with a 60 by 40 by 10 mm Box with its bottom at Z zero. Place a 20 by 20 by 8 mm Box on its top, then join the boxes.
+    
+  ">
+<meta
+  property="og:type"
+  content="
+    article
+  ">
+<meta property="og:url" content="https://brainboxemb.github.io/lib.py.cad.cbpf/dev/history/step0136/specifications/features/shape-composition/"><meta property="article:section" content="step0136">
+
+
+
+
+	<meta itemprop="name" content="Shape placement and composition">
+	<meta itemprop="description" content="Build a part from separate shapes. Place the upper shape on the lower shape, join them, and use the top of the combined solid for the next operation.
+Snapshot step0136 · passed
+Modeling Guide · API reference · Expected behavior · Verification evidence
+Create a stepped block with a through hole Start with a 60 by 40 by 10 mm Box with its bottom at Z zero. Place a 20 by 20 by 8 mm Box on its top, then join the boxes.">
+	<meta itemprop="wordCount" content="3469">
+	<meta name="twitter:card" content="summary">
+	<meta name="twitter:title" content="Shape placement and composition">
+	<meta name="twitter:description" content="Build a part from separate shapes. Place the upper shape on the lower shape, join them, and use the top of the combined solid for the next operation.
+Snapshot step0136 · passed
+Modeling Guide · API reference · Expected behavior · Verification evidence
+Create a stepped block with a through hole Start with a 60 by 40 by 10 mm Box with its bottom at Z zero. Place a 20 by 20 by 8 mm Box on its top, then join the boxes.">
+
+    <link rel="preload" href="/lib.py.cad.cbpf/dev/history/css/compiled/main.min.9b182cf15584dbbc771ab692f0f4a71485e34e8d1f9ccd15700d45796c1d8dec.css" as="style" integrity="sha256-mxgs8VWE27x3GraS8PSnFIXjTo0fnM0VcA1FeWwdjew=" />
+    <link href="/lib.py.cad.cbpf/dev/history/css/compiled/main.min.9b182cf15584dbbc771ab692f0f4a71485e34e8d1f9ccd15700d45796c1d8dec.css" rel="stylesheet" integrity="sha256-mxgs8VWE27x3GraS8PSnFIXjTo0fnM0VcA1FeWwdjew=" />
+
+  
+
+
+
+
+
+
+<script src="/lib.py.cad.cbpf/dev/history/js/main-head.min.2af169268bdbd71475da0b4c30f443604e43a5b3abd3fa24691aada97fab46cf.js" integrity="sha256-KvFpJovb1xR12gtMMPRDYE5DpbOr0/okaRqtqX&#43;rRs8="></script>
+
+  
+  
+  </head>
+<body>
+    <a href="#content" class="hx:sr-only hx:focus-visible:not-sr-only hx:focus-visible:fixed hx:focus-visible:z-50 hx:focus-visible:top-2 hx:focus-visible:left-2 hx:focus-visible:bg-primary-500 hx:focus-visible:text-white hx:focus-visible:px-4 hx:focus-visible:py-2 hx:focus-visible:rounded-md hx:focus-visible:text-sm hx:focus-visible:font-medium">Skip to content</a><div class="hextra-nav-container hx:sticky hx:top-0 hx:z-20 hx:w-full hx:bg-transparent hx:print:hidden">
+  <div
+    class="hextra-nav-container-blur hx:pointer-events-none hx:absolute hx:z-[-1] hx:h-full hx:w-full hx:bg-white hx:dark:bg-dark hx:shadow-[0_2px_4px_rgba(0,0,0,.02),0_1px_0_rgba(0,0,0,.06)] hx:contrast-more:shadow-[0_0_0_1px_#000] hx:dark:shadow-[0_-1px_0_rgba(255,255,255,.1)_inset] hx:contrast-more:dark:shadow-[0_0_0_1px_#fff]"
+  ></div>
+
+  <nav class="hextra-max-navbar-width hx:mx-auto hx:flex hx:items-center hx:justify-end hx:gap-1 hx:md:gap-2 hx:h-[var(--hextra-navbar-height)] hx:px-6">
+    <a class="hx:flex hx:items-center hx:hover:opacity-75 hx:ltr:mr-auto hx:rtl:ml-auto" href="/lib.py.cad.cbpf/dev/history/">
+    <span class="hx:mr-2 hx:font-extrabold hx:inline hx:select-none">CBPF history</span>
+</a>
+<a
+  title=""
+  href="/lib.py.cad.cbpf/dev/history/"
+  
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:text-gray-600 hx:hover:text-gray-800 hx:dark:text-gray-400 hx:dark:hover:text-gray-200"
+><span class="hx:text-center">History overview</span>
+</a><a
+  title=""
+  href="https://brainboxemb.github.io/lib.py.cad.cbpf/"
+  target="_blank" rel="noreferrer"
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:text-gray-600 hx:hover:text-gray-800 hx:dark:text-gray-400 hx:dark:hover:text-gray-200"
+><span class="hx:text-center">Current stable documentation</span>
+</a><a
+  title=""
+  href="https://brainboxemb.github.io/lib.py.cad.cbpf/dev/"
+  target="_blank" rel="noreferrer"
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:text-gray-600 hx:hover:text-gray-800 hx:dark:text-gray-400 hx:dark:hover:text-gray-200"
+><span class="hx:text-center">Current development documentation</span>
+</a><button type="button" aria-label="Menu" aria-expanded="false" class="hextra-hamburger-menu hx:cursor-pointer hx:-mr-1 hx:rounded-sm hx:p-1 hx:active:bg-gray-400/20 hx:md:hidden hx:hextra-focus-visible-inset"><svg height=24 fill="none" viewBox="0 0 24 24" stroke="currentColor"><g><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8H20"></path></g><g><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16H20"></path></g></svg></button>
+  </nav>
+</div>
+
+  <div class="hx:mx-auto hx:flex hextra-max-page-width">
+    <aside class="hextra-sidebar-container hx:flex hx:flex-col hx:print:hidden hx:md:top-[var(--hextra-navbar-height)] hx:md:shrink-0 hx:md:w-64 hx:md:self-start hx:max-md:[transform:translate3d(0,-100%,0)] hx:md:hidden hx:xl:block">
+  <div class="hextra-scrollbar hx:overflow-y-auto hx:overflow-x-hidden hx:p-4 hx:grow hx:md:h-[calc(100vh-var(--hextra-navbar-height)-var(--menu-height))]">
+    <ul class="hx:flex hx:flex-col hx:gap-1 hx:md:hidden">
+      
+      
+              <li class="open"><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:ltr:pr-8 hx:rtl:pl-8 hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/lib.py.cad.cbpf/dev/history/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">History overview</span>
+    </a>
+      <button type="button" class="hextra-sidebar-collapsible-button hx:absolute hx:top-1/2 hx:-translate-y-1/2 hx:ltr:right-2 hx:rtl:left-2 hx:shrink-0 hx:cursor-pointer hx:p-0 hx:text-gray-500 hx:dark:text-neutral-400 hx:group-hover:text-gray-900 hx:dark:group-hover:text-gray-50 hx:group-data-[active=true]:text-primary-800 hx:group-data-[active=true]:dark:text-primary-600 hx:hextra-focus-visible-inset" aria-label="Toggle section" aria-expanded="true"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true" focusable="false" class="hx:h-[18px] hx:min-w-[18px] hx:rounded-xs hx:p-0.5 hx:hover:bg-gray-800/5 hx:dark:hover:bg-gray-100/5"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" class="hx:origin-center hx:transition-transform hx:rtl:-rotate-180"></path></svg></button>
+  </div></li><li><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="https://brainboxemb.github.io/lib.py.cad.cbpf/"
+      target="_blank" rel="noreferrer"
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">Current stable documentation</span>
+    </a>
+  </div></li><li><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="https://brainboxemb.github.io/lib.py.cad.cbpf/dev/"
+      target="_blank" rel="noreferrer"
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">Current development documentation</span>
+    </a>
+  </div></li>
+    </ul>
+
+    <div class="hx:max-xl:hidden hx:h-0 hx:w-64 hx:shrink-0"></div></div>
+  
+  
+    <div class="hx:md:hidden  hx:sticky hx:bottom-0 hx:max-h-(--menu-height) hx:bg-white hx:dark:bg-dark hx:mx-4 hx:py-4 hx:shadow-[0_-12px_16px_#fff] hx:flex hx:items-center hx:gap-2 hx:border-gray-200 hx:dark:border-neutral-800 hx:dark:shadow-[0_-12px_16px_#111] hx:contrast-more:border-neutral-400 hx:contrast-more:shadow-none hx:contrast-more:dark:shadow-none hx:border-t" data-toggle-animation="show"><div class="hx:flex hx:grow hx:flex-col"><div class="hx:flex hx:justify-items-start hx:group" data-theme="light">
+  <button
+    title="Change theme"
+    data-state="closed"
+    data-location="bottom"
+    class="hextra-theme-toggle hx:cursor-pointer hx:rounded-md hx:text-left hx:font-medium hx:h-7 hx:px-2 hx:text-xs hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:font-medium hx:text-gray-600 hx:transition-colors hx:dark:text-gray-400 hx:grow"
+    type="button"
+    aria-label="Change theme"
+    aria-expanded="false"
+    aria-haspopup="menu"
+  >
+    <div class="hx:flex hx:items-center hx:gap-2 hx:capitalize"><svg height=12 class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=system]:hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg><span class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=system]:hidden">Light</span><svg height=12 class="hx:group-data-[theme=light]:hidden hx:group-data-[theme=system]:hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg><span class="hx:group-data-[theme=light]:hidden hx:group-data-[theme=system]:hidden">Dark</span><svg height=12 class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=light]:hidden" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"  fill="currentColor">
+  <path d="M 11.996094,2 C 6.4986225,2.0192368 2.03125,6.5024993 2.03125,12 c 0,5.497501 4.4673725,9.980763 9.964844,10 H 12 12.0039 c 5.497471,-0.01924 9.964844,-4.502499 9.964844,-10 0,-5.4975007 -4.467373,-9.9807632 -9.964844,-10 H 12 Z M 12,4 c 4.417218,0.017598 7.96875,3.5822356 7.96875,8 0,4.417764 -3.551532,7.982402 -7.96875,8 z" />
+</svg>
+<span class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=light]:hidden">System</span></div>
+  </button>
+  <ul
+    class="hextra-theme-toggle-options hx:hidden hx:z-20 hx:max-h-64 hx:overflow-auto hx:rounded-lg hx:border hx:border-gray-200 hx:bg-white hx:p-1 hx:text-sm hx:shadow-lg hx:dark:border-neutral-700 hx:dark:bg-neutral-900"
+    style="position: fixed; inset: auto auto 0px 0px; margin: 0px; min-width: 100px;"
+    data-theme="light"
+    role="menu"
+  >
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="true"
+        tabindex="-1"
+        data-item="light"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        Light
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=dark]:hidden hx:group-data-[theme=system]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="false"
+        tabindex="-1"
+        data-item="dark"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        Dark
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=light]:hidden hx:group-data-[theme=system]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="false"
+        tabindex="-1"
+        data-item="system"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        System
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=dark]:hidden hx:group-data-[theme=light]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+  </ul>
+</div>
+</div></div></aside>
+    
+<nav class="hextra-toc hx:order-last hx:hidden hx:w-64 hx:shrink-0 hx:xl:block hx:print:hidden hx:px-4" aria-label="Table of contents">
+    <div class="hextra-scrollbar hx:sticky hx:top-[var(--hextra-navbar-height)] hx:overflow-y-auto hx:pr-4 hx:pt-6 hx:text-sm [hyphens:auto] hx:max-h-[calc(100vh-var(--hextra-navbar-height)-env(safe-area-inset-bottom))] hx:ltr:-mr-4 hx:rtl:-ml-4"><p class="hx:mb-4 hx:font-semibold hx:tracking-tight">On this page</p><ul>
+      <li class="hx:my-2 hx:scroll-my-6 hx:scroll-py-6">
+        <a class="hx:font-medium hx:inline-block hx:rounded-sm hx:text-gray-500 hx:hover:text-gray-900 hx:dark:text-gray-400 hx:dark:hover:text-gray-300 hx:contrast-more:text-gray-900 hx:contrast-more:underline hx:contrast-more:dark:text-gray-50 hx:w-full hx:wrap-break-word hx:hextra-focus-visible-inset" href="#create-a-stepped-block-with-a-through-hole">Create a stepped block with a through hole
+        </a>
+      </li>
+      <li class="hx:my-2 hx:scroll-my-6 hx:scroll-py-6">
+        <a class="hx:font-medium hx:inline-block hx:rounded-sm hx:text-gray-500 hx:hover:text-gray-900 hx:dark:text-gray-400 hx:dark:hover:text-gray-300 hx:contrast-more:text-gray-900 hx:contrast-more:underline hx:contrast-more:dark:text-gray-50 hx:w-full hx:wrap-break-word hx:hextra-focus-visible-inset" href="#expected-behavior">Expected behavior
+        </a>
+      </li>
+      <li class="hx:my-2 hx:scroll-my-6 hx:scroll-py-6">
+        <a class="hx:font-medium hx:inline-block hx:rounded-sm hx:text-gray-500 hx:hover:text-gray-900 hx:dark:text-gray-400 hx:dark:hover:text-gray-300 hx:contrast-more:text-gray-900 hx:contrast-more:underline hx:contrast-more:dark:text-gray-50 hx:w-full hx:wrap-break-word hx:hextra-focus-visible-inset" href="#verification-evidence">Verification evidence
+        </a>
+      </li></ul>
+      <div class="hx:mt-8 hx:border-t hx:bg-white hx:pt-8 hx:shadow-[0_-12px_16px_white] hx:dark:bg-dark hx:dark:shadow-[0_-12px_16px_#111] hx:sticky hx:bottom-0 hx:flex hx:flex-col hx:items-start hx:gap-2 hx:pb-8 hx:border-gray-200 hx:dark:border-neutral-800 hx:contrast-more:border-t hx:contrast-more:border-neutral-400 hx:contrast-more:shadow-none hx:contrast-more:dark:border-neutral-400">
+        <button id="backToTop" tabindex="-1" class="hx:cursor-pointer hx:transition-all hx:duration-75 hx:opacity-0 hx:text-xs hx:font-medium hx:text-gray-500 hx:hover:text-gray-900 hx:dark:text-gray-400 hx:dark:hover:text-gray-100 hx:contrast-more:text-gray-800 hx:contrast-more:dark:text-gray-50">
+          <span>Scroll to top</span>
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" focusable="false" class="hx:inline hx:ltr:ml-1 hx:rtl:mr-1 hx:h-3.5 hx:w-3.5 hx:rounded-full hx:border hx:border-gray-500 hx:hover:border-gray-900 hx:dark:border-gray-400 hx:dark:hover:border-gray-100 hx:contrast-more:border-gray-800 hx:contrast-more:dark:border-gray-50">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 15.75l7.5-7.5 7.5 7.5" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+
+    <article class="hx:w-full hx:break-words hx:flex hx:min-h-[calc(100vh-var(--hextra-navbar-height))] hx:min-w-0 hx:justify-center hx:pb-8 hx:pr-[calc(env(safe-area-inset-right)-1.5rem)]">
+      <main id="content" class="hx:w-full hx:min-w-0 hextra-max-content-width hx:px-6 hx:pt-4 hx:md:px-12">
+        
+        
+        <br class="hx:mt-1.5 hx:text-sm" />
+        <h1 class="hx:text-center hx:mt-2 hx:text-4xl hx:font-bold hx:tracking-tight hx:text-slate-900 hx:dark:text-slate-100">Shape placement and composition</h1>
+        <div class="hx:mb-16"></div>
+        <div class="content">
+          <nav class="forge-history-nav" aria-label="Step documentation">
+      <a href="/lib.py.cad.cbpf/dev/history/">History overview</a>
+      <a href="/lib.py.cad.cbpf/dev/history/step0136/">step0136 overview</a>
+        <a href="/lib.py.cad.cbpf/dev/history/step0136/api/">API Reference</a>
+        <a href="/lib.py.cad.cbpf/dev/history/step0136/cheatsheet/">Cheatsheet</a>
+        <a href="/lib.py.cad.cbpf/dev/history/step0136/concepts/">Developer Concepts</a>
+        <a href="/lib.py.cad.cbpf/dev/history/step0136/reference/">Developer Reference</a>
+        <a href="/lib.py.cad.cbpf/dev/history/step0136/model-authoring/">Model Authoring Guide</a>
+        <a href="/lib.py.cad.cbpf/dev/history/step0136/modeling-guide/">Modeling Guide</a>
+        <a href="/lib.py.cad.cbpf/dev/history/step0136/specifications/">Specifications</a>
+    </nav>
+          <p>Build a part from separate shapes. Place the upper shape on the lower shape, join them, and use the top of the combined solid for the next operation.</p>
+<p>Snapshot <strong>step0136</strong> · passed</p>
+<p><a href="../../../modeling-guide/">Modeling Guide</a> · <a href="../../../api/">API reference</a> · <a href="#expected-behavior">Expected behavior</a> · <a href="#verification-evidence">Verification evidence</a></p>
+<h2 data-hextra-search-id="create-a-stepped-block-with-a-through-hole">Create a stepped block with a through hole<span class="hx:absolute hx:-mt-20" id="create-a-stepped-block-with-a-through-hole"></span>
+    <a href="#create-a-stepped-block-with-a-through-hole" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>Start with a 60 by 40 by 10 mm Box with its bottom at Z zero. Place a 20 by 20 by 8 mm Box on its top, then join the boxes.</p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">cbpf</span> <span class="kn">import</span> <span class="n">Box</span><span class="p">,</span> <span class="n">Cylinder</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">plate</span> <span class="o">=</span> <span class="n">Box</span><span class="p">(</span><span class="mi">60</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="mi">10</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="n">pin</span> <span class="o">=</span> <span class="n">Cylinder</span><span class="p">(</span><span class="n">d</span><span class="o">=</span><span class="mi">8</span><span class="p">,</span> <span class="n">h</span><span class="o">=</span><span class="mi">20</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="n">model</span> <span class="o">=</span> <span class="n">plate</span> <span class="o">+</span> <span class="n">pin</span><span class="o">.</span><span class="n">on</span><span class="p">(</span><span class="n">plate</span><span class="o">.</span><span class="n">top</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="mi">5</span><span class="p">)</span></span></span></code></pre></div></div><div class="hextra-code-copy-btn-container  hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p>The joined solid is 18 mm high and has volume 27200 mm³ before drilling. The highest top face is at Z 18 mm. A centered 4 mm diameter through hole removes material through the full 18 mm height.</p>
+<p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ee89af50624466d03eab3dc40994c0133157d395/step0136/examples/on_top/verification.json" target="_blank" rel="noopener">Geometry verification</a></p>
+<p><img src="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/ee89af50624466d03eab3dc40994c0133157d395/step0136/examples/on_top/preview.png" alt="Native model preview"  loading="lazy" /></p>
+<h2 data-hextra-search-id="expected-behavior">Expected behavior<span class="hx:absolute hx:-mt-20" id="expected-behavior"></span>
+    <a href="#expected-behavior" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><table>
+	<thead>
+			<tr>
+					<th>Behavior</th>
+					<th>What Forge must do</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><span id="spec-shape-independent" class="forge-contract-anchor">Separate shapes remain separate</span></td>
+					<td>Declaring independent shapes without a Boolean operation does not join them. Each standalone Box retains its own solid and position, including when the two solids overlap.</td>
+			</tr>
+			<tr>
+					<td><span id="spec-shape-join" class="forge-contract-anchor">Join shapes explicitly</span></td>
+					<td>Joining two solid shapes with + or | returns a new Shape and does not modify the operands. Preserve the authored operand order and grouping. A join of two connected rectangular solids produces their geometric union.</td>
+			</tr>
+			<tr>
+					<td><span id="spec-shape-cut-intersect" class="forge-contract-anchor">Remove or retain shared material</span></td>
+					<td>Subtraction removes the right shape from the left shape. Intersection retains their shared material. The result is a new Shape. Preserve operand order and grouping in the model definition. Do not assume that one Shape always produces exactly one solid.</td>
+			</tr>
+			<tr>
+					<td><span id="spec-shape-place-on" class="forge-contract-anchor">Place a shape on another shape</span></td>
+					<td>The on method returns a positioned child with its local bottom at the target reference, and opposing outward normals. The x and y offsets follow the target reference&rsquo;s tangent axes. The original child is unchanged. Placement alone does not join the shapes.</td>
+			</tr>
+			<tr>
+					<td><span id="spec-shape-reference-owner" class="forge-contract-anchor">References identify their owning shape</span></td>
+					<td>A named reference belongs to the exact shape from which it was obtained. A reference to an earlier shape does not change when a new moved shape is created. A reference is not a bounds anchor.</td>
+			</tr>
+			<tr>
+					<td><span id="spec-shape-composite-top" class="forge-contract-anchor">Continue modeling on the top of a joined solid</span></td>
+					<td>For a supported joined solid, a local top reference selects the outward-facing planar surface at the greatest position along the local top direction. If multiple distinct faces share that greatest position, the reference is ambiguous and must not select one arbitrarily. An explicit directional face selector is not a request to choose the highest of several faces.</td>
+			</tr>
+			<tr>
+					<td><span id="spec-shape-top-offset-edit" class="forge-contract-anchor">Change an attached child&#39;s offset</span></td>
+					<td>For a supported Box joined to the top of a stepped rectangular solid, an editable tangential offset changes the child position without changing its size or detaching it from the support. This does not establish general persistent constraints or associativity for arbitrary references or topology changes.</td>
+			</tr>
+	</tbody>
+</table>
+<details class="forge-details">
+  <summary>API definition — signatures, parameters and examples</summary>
+  <div class="forge-details-body">
+    <p><a href="../../../api/">Standalone API Reference</a></p>
+<h2 data-hextra-search-id="api-definition">API definition<span class="hx:absolute hx:-mt-20" id="api-definition"></span>
+    <a href="#api-definition" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>Snapshot: <strong>step0136</strong></p>
+<p>Qualified source: <code>154e257e8fbe91a8156857102e8d8748defd9530</code></p>
+<p>Qualification: <strong>passed</strong></p>
+<h3 data-hextra-search-id="transformations">Transformations<span class="hx:absolute hx:-mt-20" id="transformations"></span>
+    <a href="#transformations" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><h4 data-hextra-search-id="transformations-on">on<span class="hx:absolute hx:-mt-20" id="transformations-on"></span>
+    <a href="#transformations-on" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p>Place the child&rsquo;s local bottom on the target reference, with opposing outward normals. The x and y offsets follow the target&rsquo;s tangent axes. Placement does not perform a Boolean operation. Origin and center targets are unsupported. For a composite TOP, SolidCraft resolves the actual top face when evaluating the model. The supported child is a Box or Cylinder aligned with the Cartesian axes; its target must be the same receiving shape in the same model or component. Other composite references are not supported by this placement method. SolidCraft supports symbolic dimensions and offsets for Box placement on TOP or BOTTOM when the target is an earlier, separate shape in the same model or component. Supported composite TOP placement also retains symbolic dimensions and offsets. Other relative placement paths require numeric coordinates and report a backend limitation otherwise.</p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="n">shape</span><span class="o">.</span><span class="n">on</span><span class="p">(</span><span class="n">target</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span></span></span></code></pre></div></div><div class="hextra-code-copy-btn-container  hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p><strong>Usage</strong></p>
+<p>Place, join and drill a stepped block.</p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">cbpf</span> <span class="kn">import</span> <span class="n">Anchor</span><span class="p">,</span> <span class="n">Box</span><span class="p">,</span> <span class="n">Hole</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">base</span> <span class="o">=</span> <span class="n">Box</span><span class="p">(</span><span class="mi">60</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="n">anchor</span><span class="o">=</span><span class="n">Anchor</span><span class="o">.</span><span class="n">BOTTOM</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="n">upper</span> <span class="o">=</span> <span class="n">Box</span><span class="p">(</span><span class="mi">20</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">8</span><span class="p">)</span><span class="o">.</span><span class="n">on</span><span class="p">(</span><span class="n">base</span><span class="o">.</span><span class="n">top</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="n">joined</span> <span class="o">=</span> <span class="n">base</span> <span class="o">+</span> <span class="n">upper</span>
+</span></span><span class="line"><span class="cl"><span class="n">model</span> <span class="o">=</span> <span class="n">joined</span> <span class="o">+</span> <span class="n">Hole</span><span class="p">(</span><span class="n">d</span><span class="o">=</span><span class="mi">4</span><span class="p">)</span><span class="o">.</span><span class="n">on</span><span class="p">(</span><span class="n">joined</span><span class="o">.</span><span class="n">top</span><span class="p">)</span></span></span></code></pre></div></div><div class="hextra-code-copy-btn-container  hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p>Place the local bottom on a target datum.</p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">cbpf</span> <span class="kn">import</span> <span class="n">Box</span><span class="p">,</span> <span class="n">Cylinder</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">plate</span> <span class="o">=</span> <span class="n">Box</span><span class="p">(</span><span class="mi">60</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="mi">10</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="n">pin</span> <span class="o">=</span> <span class="n">Cylinder</span><span class="p">(</span><span class="n">d</span><span class="o">=</span><span class="mi">8</span><span class="p">,</span> <span class="n">h</span><span class="o">=</span><span class="mi">20</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="n">model</span> <span class="o">=</span> <span class="n">plate</span> <span class="o">+</span> <span class="n">pin</span><span class="o">.</span><span class="n">on</span><span class="p">(</span><span class="n">plate</span><span class="o">.</span><span class="n">top</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="mi">5</span><span class="p">)</span></span></span></code></pre></div></div><div class="hextra-code-copy-btn-container  hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<table>
+	<thead>
+			<tr>
+					<th>Parameter</th>
+					<th>Type</th>
+					<th>Unit</th>
+					<th>Default</th>
+					<th>Description</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>target</td>
+					<td><a href="../../../api/geometry/#geometry-reference">Reference</a></td>
+					<td>—</td>
+					<td>Required</td>
+					<td>Cardinal reference on the target body.</td>
+			</tr>
+			<tr>
+					<td>x</td>
+					<td>Scalar</td>
+					<td>mm</td>
+					<td>0</td>
+					<td>Local X offset.</td>
+			</tr>
+			<tr>
+					<td>y</td>
+					<td>Scalar</td>
+					<td>mm</td>
+					<td>0</td>
+					<td>Local Y offset.</td>
+			</tr>
+	</tbody>
+</table>
+<p><strong>Returns:</strong> Shape. A newly positioned child, without an implicit Boolean.</p>
+<p><strong>Complete examples</strong></p>
+<p><strong>on top</strong></p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">cbpf</span> <span class="kn">import</span> <span class="n">Box</span><span class="p">,</span> <span class="n">Cylinder</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">plate</span> <span class="o">=</span> <span class="n">Box</span><span class="p">(</span><span class="mi">60</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="mi">10</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="n">pin</span> <span class="o">=</span> <span class="n">Cylinder</span><span class="p">(</span><span class="n">d</span><span class="o">=</span><span class="mi">8</span><span class="p">,</span> <span class="n">h</span><span class="o">=</span><span class="mi">20</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="n">model</span> <span class="o">=</span> <span class="n">plate</span> <span class="o">+</span> <span class="n">pin</span><span class="o">.</span><span class="n">on</span><span class="p">(</span><span class="n">plate</span><span class="o">.</span><span class="n">top</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="mi">5</span><span class="p">)</span></span></span></code></pre></div></div><div class="hextra-code-copy-btn-container  hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p><strong>on side</strong></p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">cbpf</span> <span class="kn">import</span> <span class="n">Box</span><span class="p">,</span> <span class="n">Cylinder</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">plate</span> <span class="o">=</span> <span class="n">Box</span><span class="p">(</span><span class="mi">60</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="mi">10</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="n">pin</span> <span class="o">=</span> <span class="n">Cylinder</span><span class="p">(</span><span class="n">d</span><span class="o">=</span><span class="mi">8</span><span class="p">,</span> <span class="n">h</span><span class="o">=</span><span class="mi">20</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="n">model</span> <span class="o">=</span> <span class="n">plate</span> <span class="o">+</span> <span class="n">pin</span><span class="o">.</span><span class="n">on</span><span class="p">(</span><span class="n">plate</span><span class="o">.</span><span class="n">right</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span></span></span></code></pre></div></div><div class="hextra-code-copy-btn-container  hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p><strong>Centered on the top face</strong></p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">cbpf</span> <span class="kn">import</span> <span class="n">Box</span><span class="p">,</span> <span class="n">Cylinder</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">plate</span> <span class="o">=</span> <span class="n">Box</span><span class="p">(</span><span class="mi">60</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="mi">10</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="n">pin</span> <span class="o">=</span> <span class="n">Cylinder</span><span class="p">(</span><span class="n">d</span><span class="o">=</span><span class="mi">8</span><span class="p">,</span> <span class="n">h</span><span class="o">=</span><span class="mi">20</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="n">model</span> <span class="o">=</span> <span class="n">plate</span> <span class="o">+</span> <span class="n">pin</span><span class="o">.</span><span class="n">on</span><span class="p">(</span><span class="n">plate</span><span class="o">.</span><span class="n">top</span><span class="p">)</span></span></span></code></pre></div></div><div class="hextra-code-copy-btn-container  hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p><strong>Support</strong></p>
+<table>
+	<thead>
+			<tr>
+					<th>Layer</th>
+					<th>Status</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>Frontend</td>
+					<td>available</td>
+			</tr>
+			<tr>
+					<td>SolidCraft</td>
+					<td>observed</td>
+			</tr>
+			<tr>
+					<td>Stub</td>
+					<td>simulated</td>
+			</tr>
+	</tbody>
+</table>
+<ul>
+<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ee89af50624466d03eab3dc40994c0133157d395/step0136/examples/on_top/ir.json" target="_blank" rel="noopener">Ir Evidence</a></li>
+<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ee89af50624466d03eab3dc40994c0133157d395/step0136/examples/on_top/execution.json" target="_blank" rel="noopener">Execution Evidence</a></li>
+<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ee89af50624466d03eab3dc40994c0133157d395/step0136/examples/on_top/verification.json" target="_blank" rel="noopener">Verification Evidence</a></li>
+<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ee89af50624466d03eab3dc40994c0133157d395/step0136/examples/stub_on_top/execution.json" target="_blank" rel="noopener">Stub Evidence</a></li>
+<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ee89af50624466d03eab3dc40994c0133157d395/step0136/api-examples/transformations.on/1.json" target="_blank" rel="noopener">Example 1 Ir</a></li>
+<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ee89af50624466d03eab3dc40994c0133157d395/step0136/api-examples/transformations.on/2.json" target="_blank" rel="noopener">Example 2 Ir</a></li>
+<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ee89af50624466d03eab3dc40994c0133157d395/step0136/api-examples/transformations.on/3.json" target="_blank" rel="noopener">Example 3 Ir</a></li>
+</ul>
+<h4 data-hextra-search-id="transformations-attach">attach<span class="hx:absolute hx:-mt-20" id="transformations-attach"></span>
+    <a href="#transformations-attach" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p>A primitive supplies named local references: origin, center, top, bottom, left, right, front and back. They follow the object&rsquo;s authored orientation and position. Unlike Anchor.BOTTOM, cylinder.bottom remains the original cylinder end when its axis changes.</p>
+<p>Attach returns the child with its selected point coincident with the target point, outward normals opposed and X tangents aligned. The inputs are unchanged. Use Boolean operators separately to join or cut. A cutter can use its center to straddle the target surface.</p>
+<p>Verified cases cover primitives and Box rotations aligned with the X, Y or Z axes. Each reference keeps the original shape&rsquo;s geometry and frame. SolidCraft resolves placement when it prepares the commands. General symbolic relative coordinates, composite attachment with attach, custom references and persistent constraints in saved CAD models are not established.</p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="n">shape</span><span class="o">.</span><span class="n">attach</span><span class="p">(</span><span class="n">target</span><span class="p">,</span> <span class="n">child</span><span class="p">)</span></span></span></code></pre></div></div><div class="hextra-code-copy-btn-container  hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p><strong>Usage</strong></p>
+<p>Automatically orient a cylinder against a box side.</p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">cbpf</span> <span class="kn">import</span> <span class="n">Box</span><span class="p">,</span> <span class="n">Cylinder</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">box</span> <span class="o">=</span> <span class="n">Box</span><span class="p">(</span><span class="mi">60</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="mi">10</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="n">cyl</span> <span class="o">=</span> <span class="n">Cylinder</span><span class="p">(</span><span class="n">d</span><span class="o">=</span><span class="mi">8</span><span class="p">,</span> <span class="n">h</span><span class="o">=</span><span class="mi">20</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="n">model</span> <span class="o">=</span> <span class="n">box</span> <span class="o">+</span> <span class="n">cyl</span><span class="o">.</span><span class="n">attach</span><span class="p">(</span><span class="n">box</span><span class="o">.</span><span class="n">right</span><span class="p">,</span> <span class="n">cyl</span><span class="o">.</span><span class="n">bottom</span><span class="p">)</span></span></span></code></pre></div></div><div class="hextra-code-copy-btn-container  hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p>Use an attached cylinder as a cutter.</p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">cbpf</span> <span class="kn">import</span> <span class="n">Box</span><span class="p">,</span> <span class="n">Cylinder</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">box</span> <span class="o">=</span> <span class="n">Box</span><span class="p">(</span><span class="mi">60</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="mi">10</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="n">cutter</span> <span class="o">=</span> <span class="n">Cylinder</span><span class="p">(</span><span class="n">d</span><span class="o">=</span><span class="mi">8</span><span class="p">,</span> <span class="n">h</span><span class="o">=</span><span class="mi">30</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="n">model</span> <span class="o">=</span> <span class="n">box</span> <span class="o">-</span> <span class="n">cutter</span><span class="o">.</span><span class="n">attach</span><span class="p">(</span><span class="n">box</span><span class="o">.</span><span class="n">top</span><span class="p">,</span> <span class="n">cutter</span><span class="o">.</span><span class="n">center</span><span class="p">)</span></span></span></code></pre></div></div><div class="hextra-code-copy-btn-container  hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<table>
+	<thead>
+			<tr>
+					<th>Parameter</th>
+					<th>Type</th>
+					<th>Unit</th>
+					<th>Default</th>
+					<th>Description</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>target</td>
+					<td><a href="../../../api/geometry/#geometry-reference">Reference</a></td>
+					<td>—</td>
+					<td>Required</td>
+					<td>Named reference on the target primitive.</td>
+			</tr>
+			<tr>
+					<td>child</td>
+					<td><a href="../../../api/geometry/#geometry-reference">Reference</a></td>
+					<td>—</td>
+					<td>Required</td>
+					<td>Named reference on this exact child shape.</td>
+			</tr>
+	</tbody>
+</table>
+<p><strong>Returns:</strong> Shape. A new oriented and positioned child. No Boolean operation is performed.</p>
+<p><strong>Complete examples</strong></p>
+<p><strong>Side attachment</strong></p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">cbpf</span> <span class="kn">import</span> <span class="n">Box</span><span class="p">,</span> <span class="n">Cylinder</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">box</span> <span class="o">=</span> <span class="n">Box</span><span class="p">(</span><span class="mi">60</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="mi">10</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="n">cyl</span> <span class="o">=</span> <span class="n">Cylinder</span><span class="p">(</span><span class="n">d</span><span class="o">=</span><span class="mi">8</span><span class="p">,</span> <span class="n">h</span><span class="o">=</span><span class="mi">20</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="n">model</span> <span class="o">=</span> <span class="n">box</span> <span class="o">+</span> <span class="n">cyl</span><span class="o">.</span><span class="n">attach</span><span class="p">(</span><span class="n">box</span><span class="o">.</span><span class="n">right</span><span class="p">,</span> <span class="n">cyl</span><span class="o">.</span><span class="n">bottom</span><span class="p">)</span></span></span></code></pre></div></div><div class="hextra-code-copy-btn-container  hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p><strong>Top attachment of an oriented cylinder</strong></p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">cbpf</span> <span class="kn">import</span> <span class="n">Anchor</span><span class="p">,</span> <span class="n">Axis</span><span class="p">,</span> <span class="n">Box</span><span class="p">,</span> <span class="n">Cylinder</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">box</span> <span class="o">=</span> <span class="n">Box</span><span class="p">(</span><span class="mi">60</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="n">anchor</span><span class="o">=</span><span class="n">Anchor</span><span class="o">.</span><span class="n">BOTTOM</span><span class="p">)</span><span class="o">.</span><span class="n">at</span><span class="p">(</span><span class="n">x</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="mi">4</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="n">cyl</span> <span class="o">=</span> <span class="n">Cylinder</span><span class="p">(</span><span class="n">d</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">h</span><span class="o">=</span><span class="mi">20</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="n">Axis</span><span class="o">.</span><span class="n">X</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="n">model</span> <span class="o">=</span> <span class="n">box</span> <span class="o">+</span> <span class="n">cyl</span><span class="o">.</span><span class="n">attach</span><span class="p">(</span><span class="n">box</span><span class="o">.</span><span class="n">top</span><span class="p">,</span> <span class="n">cyl</span><span class="o">.</span><span class="n">bottom</span><span class="p">)</span></span></span></code></pre></div></div><div class="hextra-code-copy-btn-container  hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p><strong>Attached cutter</strong></p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">cbpf</span> <span class="kn">import</span> <span class="n">Box</span><span class="p">,</span> <span class="n">Cylinder</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">box</span> <span class="o">=</span> <span class="n">Box</span><span class="p">(</span><span class="mi">60</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="mi">10</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="n">cutter</span> <span class="o">=</span> <span class="n">Cylinder</span><span class="p">(</span><span class="n">d</span><span class="o">=</span><span class="mi">8</span><span class="p">,</span> <span class="n">h</span><span class="o">=</span><span class="mi">30</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="n">model</span> <span class="o">=</span> <span class="n">box</span> <span class="o">-</span> <span class="n">cutter</span><span class="o">.</span><span class="n">attach</span><span class="p">(</span><span class="n">box</span><span class="o">.</span><span class="n">top</span><span class="p">,</span> <span class="n">cutter</span><span class="o">.</span><span class="n">center</span><span class="p">)</span></span></span></code></pre></div></div><div class="hextra-code-copy-btn-container  hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p><strong>Support</strong></p>
+<table>
+	<thead>
+			<tr>
+					<th>Layer</th>
+					<th>Status</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>Frontend</td>
+					<td>available</td>
+			</tr>
+			<tr>
+					<td>SolidCraft</td>
+					<td>observed</td>
+			</tr>
+			<tr>
+					<td>Stub</td>
+					<td>simulated</td>
+			</tr>
+	</tbody>
+</table>
+<ul>
+<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ee89af50624466d03eab3dc40994c0133157d395/step0136/examples/attach_side/ir.json" target="_blank" rel="noopener">Ir Evidence</a></li>
+<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ee89af50624466d03eab3dc40994c0133157d395/step0136/examples/attach_side/execution.json" target="_blank" rel="noopener">Execution Evidence</a></li>
+<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ee89af50624466d03eab3dc40994c0133157d395/step0136/examples/attach_side/verification.json" target="_blank" rel="noopener">Verification Evidence</a></li>
+<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ee89af50624466d03eab3dc40994c0133157d395/step0136/examples/stub_attach_side/execution.json" target="_blank" rel="noopener">Stub Evidence</a></li>
+<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ee89af50624466d03eab3dc40994c0133157d395/step0136/api-examples/transformations.attach/1.json" target="_blank" rel="noopener">Example 1 Ir</a></li>
+<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ee89af50624466d03eab3dc40994c0133157d395/step0136/api-examples/transformations.attach/2.json" target="_blank" rel="noopener">Example 2 Ir</a></li>
+<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ee89af50624466d03eab3dc40994c0133157d395/step0136/api-examples/transformations.attach/3.json" target="_blank" rel="noopener">Example 3 Ir</a></li>
+</ul>
+<h3 data-hextra-search-id="booleans">Booleans<span class="hx:absolute hx:-mt-20" id="booleans"></span>
+    <a href="#booleans" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><h4 data-hextra-search-id="booleans-union">Union<span class="hx:absolute hx:-mt-20" id="booleans-union"></span>
+    <a href="#booleans-union" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p>Use | between two Shapes to form a Boolean union. The result is a new composite Shape; neither original operand is changed. The + operator also joins two Shapes, and additionally applies placed hole primitives. The | operator accepts solid operands only.</p>
+<p>Chain multiple unions to build one part. Parentheses specify the composition order. The result can be moved like a primitive.</p>
+<p>Composite operands retain their Boolean relationships in the SolidCraft command plan. For a + b + c, create a, then join b, then c. For a + (b + c), create b, join c, then join a. The completed right union is the SolidCraft target in the latter case; the IR retains the authored operand order.</p>
+<p>Connected unions producing one solid are supported. A union is not a group of independent objects or an assembly. Do not assume arbitrary disconnected unions are supported.</p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="n">a</span> <span class="o">|</span> <span class="n">b</span></span></span></code></pre></div></div><div class="hextra-code-copy-btn-container  hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p><strong>Usage</strong></p>
+<p>Combine two overlapping boxes.</p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">cbpf</span> <span class="kn">import</span> <span class="n">Box</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">model</span> <span class="o">=</span> <span class="n">Box</span><span class="p">(</span><span class="mi">20</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">10</span><span class="p">)</span> <span class="o">+</span> <span class="n">Box</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">20</span><span class="p">)</span></span></span></code></pre></div></div><div class="hextra-code-copy-btn-container  hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p>Stack two boxes using a relative placement.</p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">cbpf</span> <span class="kn">import</span> <span class="n">Box</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">lower</span> <span class="o">=</span> <span class="n">Box</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">5</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="n">upper</span> <span class="o">=</span> <span class="n">Box</span><span class="p">(</span><span class="mi">20</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">8</span><span class="p">)</span><span class="o">.</span><span class="n">move</span><span class="p">(</span><span class="n">z</span><span class="o">=</span><span class="mf">6.5</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="n">model</span> <span class="o">=</span> <span class="n">lower</span> <span class="o">+</span> <span class="n">upper</span></span></span></code></pre></div></div><div class="hextra-code-copy-btn-container  hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p>Chain three shapes.</p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">cbpf</span> <span class="kn">import</span> <span class="n">Box</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">a</span> <span class="o">=</span> <span class="n">Box</span><span class="p">(</span><span class="mi">30</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="mi">5</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="n">b</span> <span class="o">=</span> <span class="n">Box</span><span class="p">(</span><span class="mi">20</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">8</span><span class="p">)</span><span class="o">.</span><span class="n">move</span><span class="p">(</span><span class="n">z</span><span class="o">=</span><span class="mf">6.5</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="n">c</span> <span class="o">=</span> <span class="n">Box</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">5</span><span class="p">)</span><span class="o">.</span><span class="n">move</span><span class="p">(</span><span class="n">z</span><span class="o">=</span><span class="mi">13</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="n">model</span> <span class="o">=</span> <span class="n">a</span> <span class="o">+</span> <span class="n">b</span> <span class="o">+</span> <span class="n">c</span></span></span></code></pre></div></div><div class="hextra-code-copy-btn-container  hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<table>
+	<thead>
+			<tr>
+					<th>Parameter</th>
+					<th>Type</th>
+					<th>Unit</th>
+					<th>Default</th>
+					<th>Description</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>a</td>
+					<td>Shape</td>
+					<td>—</td>
+					<td>Required</td>
+					<td>Left geometry operand.</td>
+			</tr>
+			<tr>
+					<td>b</td>
+					<td>Shape</td>
+					<td>—</td>
+					<td>Required</td>
+					<td>Right geometry operand.</td>
+			</tr>
+	</tbody>
+</table>
+<p><strong>Returns:</strong> Shape. A new joined shape preserving operand order and nesting.</p>
+<p><strong>Complete examples</strong></p>
+<p><strong>Stack two boxes</strong></p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">cbpf</span> <span class="kn">import</span> <span class="n">Box</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">lower</span> <span class="o">=</span> <span class="n">Box</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">5</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="n">upper</span> <span class="o">=</span> <span class="n">Box</span><span class="p">(</span><span class="mi">20</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">8</span><span class="p">)</span><span class="o">.</span><span class="n">move</span><span class="p">(</span><span class="n">z</span><span class="o">=</span><span class="mf">6.5</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="n">model</span> <span class="o">=</span> <span class="n">lower</span> <span class="o">|</span> <span class="n">upper</span></span></span></code></pre></div></div><div class="hextra-code-copy-btn-container  hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p><strong>Overlapping boxes</strong></p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">cbpf</span> <span class="kn">import</span> <span class="n">Box</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">model</span> <span class="o">=</span> <span class="n">Box</span><span class="p">(</span><span class="mi">60</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="mi">10</span><span class="p">)</span> <span class="o">+</span> <span class="n">Box</span><span class="p">(</span><span class="mi">20</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">15</span><span class="p">)</span></span></span></code></pre></div></div><div class="hextra-code-copy-btn-container  hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p><strong>Chain three boxes</strong></p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">cbpf</span> <span class="kn">import</span> <span class="n">Box</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">a</span> <span class="o">=</span> <span class="n">Box</span><span class="p">(</span><span class="mi">30</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="mi">5</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="n">b</span> <span class="o">=</span> <span class="n">Box</span><span class="p">(</span><span class="mi">20</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">8</span><span class="p">)</span><span class="o">.</span><span class="n">move</span><span class="p">(</span><span class="n">z</span><span class="o">=</span><span class="mf">6.5</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="n">c</span> <span class="o">=</span> <span class="n">Box</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">5</span><span class="p">)</span><span class="o">.</span><span class="n">move</span><span class="p">(</span><span class="n">z</span><span class="o">=</span><span class="mi">13</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="n">model</span> <span class="o">=</span> <span class="n">a</span> <span class="o">+</span> <span class="n">b</span> <span class="o">+</span> <span class="n">c</span></span></span></code></pre></div></div><div class="hextra-code-copy-btn-container  hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p><strong>Right-nested union followed by a body move</strong></p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">cbpf</span> <span class="kn">import</span> <span class="n">Box</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">a</span> <span class="o">=</span> <span class="n">Box</span><span class="p">(</span><span class="mi">30</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="mi">5</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="n">b</span> <span class="o">=</span> <span class="n">Box</span><span class="p">(</span><span class="mi">20</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">8</span><span class="p">)</span><span class="o">.</span><span class="n">move</span><span class="p">(</span><span class="n">z</span><span class="o">=</span><span class="mf">6.5</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="n">c</span> <span class="o">=</span> <span class="n">Box</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">5</span><span class="p">)</span><span class="o">.</span><span class="n">move</span><span class="p">(</span><span class="n">z</span><span class="o">=</span><span class="mi">13</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="n">model</span> <span class="o">=</span> <span class="p">(</span><span class="n">a</span> <span class="o">+</span> <span class="p">(</span><span class="n">b</span> <span class="o">+</span> <span class="n">c</span><span class="p">))</span><span class="o">.</span><span class="n">move</span><span class="p">(</span><span class="n">x</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span></span></span></code></pre></div></div><div class="hextra-code-copy-btn-container  hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p><strong>round boss</strong></p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">cbpf</span> <span class="kn">import</span> <span class="n">Box</span><span class="p">,</span> <span class="n">Cylinder</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">model</span> <span class="o">=</span> <span class="n">Box</span><span class="p">(</span><span class="mi">60</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="mi">10</span><span class="p">)</span> <span class="o">+</span> <span class="n">Cylinder</span><span class="p">(</span><span class="n">d</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">h</span><span class="o">=</span><span class="mi">20</span><span class="p">)</span><span class="o">.</span><span class="n">move</span><span class="p">(</span><span class="n">z</span><span class="o">=</span><span class="mi">10</span><span class="p">)</span></span></span></code></pre></div></div><div class="hextra-code-copy-btn-container  hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p><strong>Support</strong></p>
+<table>
+	<thead>
+			<tr>
+					<th>Layer</th>
+					<th>Status</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>Frontend</td>
+					<td>available</td>
+			</tr>
+			<tr>
+					<td>SolidCraft</td>
+					<td>observed</td>
+			</tr>
+			<tr>
+					<td>Stub</td>
+					<td>simulated</td>
+			</tr>
+	</tbody>
+</table>
+<ul>
+<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ee89af50624466d03eab3dc40994c0133157d395/step0136/examples/join/ir.json" target="_blank" rel="noopener">Ir Evidence</a></li>
+<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ee89af50624466d03eab3dc40994c0133157d395/step0136/examples/join/execution.json" target="_blank" rel="noopener">Execution Evidence</a></li>
+<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ee89af50624466d03eab3dc40994c0133157d395/step0136/examples/join/verification.json" target="_blank" rel="noopener">Verification Evidence</a></li>
+<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ee89af50624466d03eab3dc40994c0133157d395/step0136/examples/stub_join/execution.json" target="_blank" rel="noopener">Stub Evidence</a></li>
+<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ee89af50624466d03eab3dc40994c0133157d395/step0136/api-examples/booleans.union/1.json" target="_blank" rel="noopener">Example 1 Ir</a></li>
+<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ee89af50624466d03eab3dc40994c0133157d395/step0136/api-examples/booleans.union/2.json" target="_blank" rel="noopener">Example 2 Ir</a></li>
+<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ee89af50624466d03eab3dc40994c0133157d395/step0136/api-examples/booleans.union/3.json" target="_blank" rel="noopener">Example 3 Ir</a></li>
+<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ee89af50624466d03eab3dc40994c0133157d395/step0136/api-examples/booleans.union/4.json" target="_blank" rel="noopener">Example 4 Ir</a></li>
+<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ee89af50624466d03eab3dc40994c0133157d395/step0136/api-examples/booleans.union/5.json" target="_blank" rel="noopener">Example 5 Ir</a></li>
+</ul>
+<h4 data-hextra-search-id="booleans-cut">Cut<span class="hx:absolute hx:-mt-20" id="booleans-cut"></span>
+    <a href="#booleans-cut" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p>Subtract the right shape from the left shape. The operands remain unchanged; the result is a composite Shape. Use parentheses to control the order of mixed Boolean operations.</p>
+<p>SolidCraft supports cuts that leave one solid and a rectangular through-cut that splits a Box into two solids. Arbitrary subsequent operations on split solids and successful empty results are not established.</p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="n">a</span> <span class="o">-</span> <span class="n">b</span></span></span></code></pre></div></div><div class="hextra-code-copy-btn-container  hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p><strong>Usage</strong></p>
+<p>Cut a rectangular through-hole.</p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">cbpf</span> <span class="kn">import</span> <span class="n">Box</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">a</span> <span class="o">=</span> <span class="n">Box</span><span class="p">(</span><span class="mi">60</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="mi">10</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="n">b</span> <span class="o">=</span> <span class="n">Box</span><span class="p">(</span><span class="mi">20</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">20</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="n">model</span> <span class="o">=</span> <span class="n">a</span> <span class="o">-</span> <span class="n">b</span></span></span></code></pre></div></div><div class="hextra-code-copy-btn-container  hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p>Cut a previously joined shape.</p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">cbpf</span> <span class="kn">import</span> <span class="n">Box</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">a</span> <span class="o">=</span> <span class="n">Box</span><span class="p">(</span><span class="mi">60</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="mi">10</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="n">b</span> <span class="o">=</span> <span class="n">Box</span><span class="p">(</span><span class="mi">20</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">5</span><span class="p">)</span><span class="o">.</span><span class="n">move</span><span class="p">(</span><span class="n">z</span><span class="o">=</span><span class="mf">7.5</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="n">c</span> <span class="o">=</span> <span class="n">Box</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">30</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="n">model</span> <span class="o">=</span> <span class="p">(</span><span class="n">a</span> <span class="o">+</span> <span class="n">b</span><span class="p">)</span> <span class="o">-</span> <span class="n">c</span></span></span></code></pre></div></div><div class="hextra-code-copy-btn-container  hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<table>
+	<thead>
+			<tr>
+					<th>Parameter</th>
+					<th>Type</th>
+					<th>Unit</th>
+					<th>Default</th>
+					<th>Description</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>a</td>
+					<td>Shape</td>
+					<td>—</td>
+					<td>Required</td>
+					<td>Left geometry operand.</td>
+			</tr>
+			<tr>
+					<td>b</td>
+					<td>Shape</td>
+					<td>—</td>
+					<td>Required</td>
+					<td>Right solid shape.</td>
+			</tr>
+	</tbody>
+</table>
+<p><strong>Returns:</strong> Shape. A new composite shape preserving operand order and nesting.</p>
+<p><strong>Complete examples</strong></p>
+<p><strong>cut</strong></p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">cbpf</span> <span class="kn">import</span> <span class="n">Box</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">a</span> <span class="o">=</span> <span class="n">Box</span><span class="p">(</span><span class="mi">60</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="mi">10</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="n">b</span> <span class="o">=</span> <span class="n">Box</span><span class="p">(</span><span class="mi">20</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">20</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="n">model</span> <span class="o">=</span> <span class="n">a</span> <span class="o">-</span> <span class="n">b</span></span></span></code></pre></div></div><div class="hextra-code-copy-btn-container  hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p><strong>moved cut</strong></p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">cbpf</span> <span class="kn">import</span> <span class="n">Box</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">a</span> <span class="o">=</span> <span class="n">Box</span><span class="p">(</span><span class="mi">60</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="mi">10</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="n">b</span> <span class="o">=</span> <span class="n">Box</span><span class="p">(</span><span class="mi">20</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">20</span><span class="p">)</span><span class="o">.</span><span class="n">move</span><span class="p">(</span><span class="n">x</span><span class="o">=</span><span class="mi">15</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="n">model</span> <span class="o">=</span> <span class="n">a</span> <span class="o">-</span> <span class="n">b</span></span></span></code></pre></div></div><div class="hextra-code-copy-btn-container  hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p><strong>nested cut</strong></p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">cbpf</span> <span class="kn">import</span> <span class="n">Box</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">a</span> <span class="o">=</span> <span class="n">Box</span><span class="p">(</span><span class="mi">60</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="mi">10</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="n">b</span> <span class="o">=</span> <span class="n">Box</span><span class="p">(</span><span class="mi">20</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">5</span><span class="p">)</span><span class="o">.</span><span class="n">move</span><span class="p">(</span><span class="n">z</span><span class="o">=</span><span class="mf">7.5</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="n">c</span> <span class="o">=</span> <span class="n">Box</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">30</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="n">model</span> <span class="o">=</span> <span class="p">(</span><span class="n">a</span> <span class="o">+</span> <span class="n">b</span><span class="p">)</span> <span class="o">-</span> <span class="n">c</span></span></span></code></pre></div></div><div class="hextra-code-copy-btn-container  hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p><strong>unchanged cut</strong></p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">cbpf</span> <span class="kn">import</span> <span class="n">Box</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">a</span> <span class="o">=</span> <span class="n">Box</span><span class="p">(</span><span class="mi">60</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="mi">10</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="n">b</span> <span class="o">=</span> <span class="n">Box</span><span class="p">(</span><span class="mi">20</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">20</span><span class="p">)</span><span class="o">.</span><span class="n">move</span><span class="p">(</span><span class="n">x</span><span class="o">=</span><span class="mi">100</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="n">model</span> <span class="o">=</span> <span class="n">a</span> <span class="o">-</span> <span class="n">b</span></span></span></code></pre></div></div><div class="hextra-code-copy-btn-container  hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p><strong>round through hole</strong></p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">cbpf</span> <span class="kn">import</span> <span class="n">Box</span><span class="p">,</span> <span class="n">Cylinder</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">model</span> <span class="o">=</span> <span class="n">Box</span><span class="p">(</span><span class="mi">60</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="mi">10</span><span class="p">)</span> <span class="o">-</span> <span class="n">Cylinder</span><span class="p">(</span><span class="n">d</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">h</span><span class="o">=</span><span class="mi">20</span><span class="p">)</span></span></span></code></pre></div></div><div class="hextra-code-copy-btn-container  hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p><strong>Support</strong></p>
+<table>
+	<thead>
+			<tr>
+					<th>Layer</th>
+					<th>Status</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>Frontend</td>
+					<td>available</td>
+			</tr>
+			<tr>
+					<td>SolidCraft</td>
+					<td>observed</td>
+			</tr>
+			<tr>
+					<td>Stub</td>
+					<td>simulated</td>
+			</tr>
+	</tbody>
+</table>
+<ul>
+<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ee89af50624466d03eab3dc40994c0133157d395/step0136/examples/cut/ir.json" target="_blank" rel="noopener">Ir Evidence</a></li>
+<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ee89af50624466d03eab3dc40994c0133157d395/step0136/examples/cut/execution.json" target="_blank" rel="noopener">Execution Evidence</a></li>
+<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ee89af50624466d03eab3dc40994c0133157d395/step0136/examples/cut/verification.json" target="_blank" rel="noopener">Verification Evidence</a></li>
+<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ee89af50624466d03eab3dc40994c0133157d395/step0136/examples/stub_cut/execution.json" target="_blank" rel="noopener">Stub Evidence</a></li>
+<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ee89af50624466d03eab3dc40994c0133157d395/step0136/api-examples/booleans.cut/1.json" target="_blank" rel="noopener">Example 1 Ir</a></li>
+<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ee89af50624466d03eab3dc40994c0133157d395/step0136/api-examples/booleans.cut/2.json" target="_blank" rel="noopener">Example 2 Ir</a></li>
+<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ee89af50624466d03eab3dc40994c0133157d395/step0136/api-examples/booleans.cut/3.json" target="_blank" rel="noopener">Example 3 Ir</a></li>
+<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ee89af50624466d03eab3dc40994c0133157d395/step0136/api-examples/booleans.cut/4.json" target="_blank" rel="noopener">Example 4 Ir</a></li>
+<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ee89af50624466d03eab3dc40994c0133157d395/step0136/api-examples/booleans.cut/5.json" target="_blank" rel="noopener">Example 5 Ir</a></li>
+</ul>
+<h4 data-hextra-search-id="booleans-intersect">Intersect<span class="hx:absolute hx:-mt-20" id="booleans-intersect"></span>
+    <a href="#booleans-intersect" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p>Keep only the geometry shared by both shapes. The operands remain unchanged; the result is a composite Shape. Use parentheses to control the order of mixed Boolean operations.</p>
+<p>SolidCraft supports intersections producing one closed solid. A successful empty result or arbitrary multi-solid intersection is not established. The tested disjoint intersection reports an error.</p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="n">a</span> <span class="o">&amp;</span> <span class="n">b</span></span></span></code></pre></div></div><div class="hextra-code-copy-btn-container  hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p><strong>Usage</strong></p>
+<p>Keep the overlap of two boxes.</p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">cbpf</span> <span class="kn">import</span> <span class="n">Box</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">a</span> <span class="o">=</span> <span class="n">Box</span><span class="p">(</span><span class="mi">60</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="mi">10</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="n">b</span> <span class="o">=</span> <span class="n">Box</span><span class="p">(</span><span class="mi">20</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">20</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="n">model</span> <span class="o">=</span> <span class="n">a</span> <span class="o">&amp;</span> <span class="n">b</span></span></span></code></pre></div></div><div class="hextra-code-copy-btn-container  hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p>Intersect with a composite tool.</p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">cbpf</span> <span class="kn">import</span> <span class="n">Box</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">a</span> <span class="o">=</span> <span class="n">Box</span><span class="p">(</span><span class="mi">60</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="mi">10</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="n">b</span> <span class="o">=</span> <span class="n">Box</span><span class="p">(</span><span class="mi">20</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">20</span><span class="p">)</span><span class="o">.</span><span class="n">move</span><span class="p">(</span><span class="n">x</span><span class="o">=-</span><span class="mi">5</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="n">c</span> <span class="o">=</span> <span class="n">Box</span><span class="p">(</span><span class="mi">20</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">20</span><span class="p">)</span><span class="o">.</span><span class="n">move</span><span class="p">(</span><span class="n">x</span><span class="o">=</span><span class="mi">5</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="n">model</span> <span class="o">=</span> <span class="n">a</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">b</span> <span class="o">+</span> <span class="n">c</span><span class="p">)</span></span></span></code></pre></div></div><div class="hextra-code-copy-btn-container  hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<table>
+	<thead>
+			<tr>
+					<th>Parameter</th>
+					<th>Type</th>
+					<th>Unit</th>
+					<th>Default</th>
+					<th>Description</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>a</td>
+					<td>Shape</td>
+					<td>—</td>
+					<td>Required</td>
+					<td>Left geometry operand.</td>
+			</tr>
+			<tr>
+					<td>b</td>
+					<td>Shape</td>
+					<td>—</td>
+					<td>Required</td>
+					<td>Right geometry operand.</td>
+			</tr>
+	</tbody>
+</table>
+<p><strong>Returns:</strong> Shape. A new composite shape preserving operand order and nesting.</p>
+<p><strong>Complete examples</strong></p>
+<p><strong>intersect</strong></p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">cbpf</span> <span class="kn">import</span> <span class="n">Box</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">a</span> <span class="o">=</span> <span class="n">Box</span><span class="p">(</span><span class="mi">60</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="mi">10</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="n">b</span> <span class="o">=</span> <span class="n">Box</span><span class="p">(</span><span class="mi">20</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">20</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="n">model</span> <span class="o">=</span> <span class="n">a</span> <span class="o">&amp;</span> <span class="n">b</span></span></span></code></pre></div></div><div class="hextra-code-copy-btn-container  hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p><strong>composite intersect</strong></p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">cbpf</span> <span class="kn">import</span> <span class="n">Box</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">a</span> <span class="o">=</span> <span class="n">Box</span><span class="p">(</span><span class="mi">60</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="mi">10</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="n">b</span> <span class="o">=</span> <span class="n">Box</span><span class="p">(</span><span class="mi">20</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">20</span><span class="p">)</span><span class="o">.</span><span class="n">move</span><span class="p">(</span><span class="n">x</span><span class="o">=-</span><span class="mi">5</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="n">c</span> <span class="o">=</span> <span class="n">Box</span><span class="p">(</span><span class="mi">20</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">20</span><span class="p">)</span><span class="o">.</span><span class="n">move</span><span class="p">(</span><span class="n">x</span><span class="o">=</span><span class="mi">5</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="n">model</span> <span class="o">=</span> <span class="n">a</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">b</span> <span class="o">+</span> <span class="n">c</span><span class="p">)</span></span></span></code></pre></div></div><div class="hextra-code-copy-btn-container  hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p><strong>containing intersect</strong></p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">cbpf</span> <span class="kn">import</span> <span class="n">Box</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">a</span> <span class="o">=</span> <span class="n">Box</span><span class="p">(</span><span class="mi">60</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="mi">10</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="n">b</span> <span class="o">=</span> <span class="n">Box</span><span class="p">(</span><span class="mi">100</span><span class="p">,</span> <span class="mi">100</span><span class="p">,</span> <span class="mi">100</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="n">model</span> <span class="o">=</span> <span class="n">a</span> <span class="o">&amp;</span> <span class="n">b</span></span></span></code></pre></div></div><div class="hextra-code-copy-btn-container  hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p><strong>curved intersect</strong></p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">cbpf</span> <span class="kn">import</span> <span class="n">Cylinder</span><span class="p">,</span> <span class="n">Sphere</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">model</span> <span class="o">=</span> <span class="n">Cylinder</span><span class="p">(</span><span class="n">d</span><span class="o">=</span><span class="mi">30</span><span class="p">,</span> <span class="n">h</span><span class="o">=</span><span class="mi">10</span><span class="p">)</span> <span class="o">&amp;</span> <span class="n">Sphere</span><span class="p">(</span><span class="mi">10</span><span class="p">)</span></span></span></code></pre></div></div><div class="hextra-code-copy-btn-container  hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p><strong>Support</strong></p>
+<table>
+	<thead>
+			<tr>
+					<th>Layer</th>
+					<th>Status</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>Frontend</td>
+					<td>available</td>
+			</tr>
+			<tr>
+					<td>SolidCraft</td>
+					<td>observed</td>
+			</tr>
+			<tr>
+					<td>Stub</td>
+					<td>simulated</td>
+			</tr>
+	</tbody>
+</table>
+<ul>
+<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ee89af50624466d03eab3dc40994c0133157d395/step0136/examples/intersect/ir.json" target="_blank" rel="noopener">Ir Evidence</a></li>
+<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ee89af50624466d03eab3dc40994c0133157d395/step0136/examples/intersect/execution.json" target="_blank" rel="noopener">Execution Evidence</a></li>
+<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ee89af50624466d03eab3dc40994c0133157d395/step0136/examples/intersect/verification.json" target="_blank" rel="noopener">Verification Evidence</a></li>
+<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ee89af50624466d03eab3dc40994c0133157d395/step0136/examples/stub_intersect/execution.json" target="_blank" rel="noopener">Stub Evidence</a></li>
+<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ee89af50624466d03eab3dc40994c0133157d395/step0136/api-examples/booleans.intersect/1.json" target="_blank" rel="noopener">Example 1 Ir</a></li>
+<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ee89af50624466d03eab3dc40994c0133157d395/step0136/api-examples/booleans.intersect/2.json" target="_blank" rel="noopener">Example 2 Ir</a></li>
+<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ee89af50624466d03eab3dc40994c0133157d395/step0136/api-examples/booleans.intersect/3.json" target="_blank" rel="noopener">Example 3 Ir</a></li>
+<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ee89af50624466d03eab3dc40994c0133157d395/step0136/api-examples/booleans.intersect/4.json" target="_blank" rel="noopener">Example 4 Ir</a></li>
+</ul>
+<h3 data-hextra-search-id="geometry">Geometry<span class="hx:absolute hx:-mt-20" id="geometry"></span>
+    <a href="#geometry" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><h4 data-hextra-search-id="geometry-reference">Reference<span class="hx:absolute hx:-mt-20" id="geometry-reference"></span>
+    <a href="#geometry-reference" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p><strong>Type:</strong> Value object</p>
+<p>An object-owned named datum; its frame follows the owner snapshot.</p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="n">Reference</span><span class="p">(</span><span class="n">owner</span><span class="p">:</span> <span class="n">ShapeIR</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="n">Literal</span><span class="p">[</span><span class="s1">&#39;origin&#39;</span><span class="p">,</span> <span class="s1">&#39;center&#39;</span><span class="p">,</span> <span class="s1">&#39;top&#39;</span><span class="p">,</span> <span class="s1">&#39;bottom&#39;</span><span class="p">,</span> <span class="s1">&#39;left&#39;</span><span class="p">,</span> <span class="s1">&#39;right&#39;</span><span class="p">,</span> <span class="s1">&#39;front&#39;</span><span class="p">,</span> <span class="s1">&#39;back&#39;</span><span class="p">],</span> <span class="n">is_extrusion_datum</span><span class="p">:</span> <span class="nb">bool</span><span class="p">)</span></span></span></code></pre></div></div><div class="hextra-code-copy-btn-container  hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<table>
+	<thead>
+			<tr>
+					<th>Field</th>
+					<th>Type</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>owner</code></td>
+					<td>ShapeIR</td>
+			</tr>
+			<tr>
+					<td><code>name</code></td>
+					<td>Literal[&lsquo;origin&rsquo;, &lsquo;center&rsquo;, &rsquo;top&rsquo;, &lsquo;bottom&rsquo;, &rsquo;left&rsquo;, &lsquo;right&rsquo;, &lsquo;front&rsquo;, &lsquo;back&rsquo;]</td>
+			</tr>
+			<tr>
+					<td><code>is_extrusion_datum</code></td>
+					<td>bool</td>
+			</tr>
+	</tbody>
+</table>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="n">Reference</span><span class="o">.</span><span class="n">extrusion_datum</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">ScalarXYZ</span><span class="p">,</span> <span class="n">Frame</span><span class="p">]</span></span></span></code></pre></div></div><div class="hextra-code-copy-btn-container  hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p>Resolve an authored extrusion datum with its scalar dependencies.</p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="n">Reference</span><span class="o">.</span><span class="n">orientation_frame</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="n">Frame</span></span></span></code></pre></div></div><div class="hextra-code-copy-btn-container  hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p>Resolve only the orientation of a named datum.</p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="n">Reference</span><span class="o">.</span><span class="n">primitive_datum</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">ScalarXYZ</span><span class="p">,</span> <span class="n">Frame</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span></span></span></code></pre></div></div><div class="hextra-code-copy-btn-container  hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p>Resolve a qualified bare primitive&rsquo;s symbolic cardinal support.</p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="n">Reference</span><span class="o">.</span><span class="n">frame</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="n">Frame</span></span></span></code></pre></div></div><div class="hextra-code-copy-btn-container  hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p>Resolve the point and outward-facing frame from the owner.</p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="n">Reference</span><span class="o">.</span><span class="n">to_dict</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">object</span><span class="p">]</span></span></span></code></pre></div></div><div class="hextra-code-copy-btn-container  hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p>Serialize the semantic reference and its immutable owner.</p>
+<p>Use object-owned named references without manually constructing them.</p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">cbpf</span> <span class="kn">import</span> <span class="n">Box</span><span class="p">,</span> <span class="n">Cylinder</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">box</span> <span class="o">=</span> <span class="n">Box</span><span class="p">(</span><span class="mi">60</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="mi">10</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="n">cyl</span> <span class="o">=</span> <span class="n">Cylinder</span><span class="p">(</span><span class="n">d</span><span class="o">=</span><span class="mi">8</span><span class="p">,</span> <span class="n">h</span><span class="o">=</span><span class="mi">20</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="n">model</span> <span class="o">=</span> <span class="n">box</span> <span class="o">+</span> <span class="n">cyl</span><span class="o">.</span><span class="n">attach</span><span class="p">(</span><span class="n">box</span><span class="o">.</span><span class="n">right</span><span class="p">,</span> <span class="n">cyl</span><span class="o">.</span><span class="n">bottom</span><span class="p">)</span></span></span></code></pre></div></div><div class="hextra-code-copy-btn-container  hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p>Keep a historical base cap for a finite cut after a later join.</p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">cbpf</span> <span class="kn">import</span> <span class="n">Circle2D</span><span class="p">,</span> <span class="n">Direction</span><span class="p">,</span> <span class="n">Plane</span><span class="p">,</span> <span class="n">Rectangle2D</span><span class="p">,</span> <span class="n">Sketch</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">depth_mm</span> <span class="o">=</span> <span class="mi">10</span>
+</span></span><span class="line"><span class="cl"><span class="k">with</span> <span class="n">Sketch</span><span class="p">(</span><span class="s2">&#34;Base&#34;</span><span class="p">,</span> <span class="n">plane</span><span class="o">=</span><span class="n">Plane</span><span class="o">.</span><span class="n">XZ</span><span class="p">)</span> <span class="k">as</span> <span class="n">sketch</span><span class="p">:</span>
+</span></span><span class="line"><span class="cl">    <span class="n">Rectangle2D</span><span class="p">(</span><span class="mi">60</span><span class="p">,</span> <span class="mi">40</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="n">base</span> <span class="o">=</span> <span class="n">sketch</span><span class="o">.</span><span class="n">extrude</span><span class="p">(</span><span class="n">depth_mm</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="k">with</span> <span class="n">Sketch</span><span class="p">(</span><span class="s2">&#34;Guide&#34;</span><span class="p">,</span> <span class="n">plane</span><span class="o">=</span><span class="n">base</span><span class="o">.</span><span class="n">back</span><span class="p">)</span> <span class="k">as</span> <span class="n">sketch</span><span class="p">:</span>
+</span></span><span class="line"><span class="cl">    <span class="n">Rectangle2D</span><span class="p">(</span><span class="mi">20</span><span class="p">,</span> <span class="mi">10</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="n">body</span> <span class="o">=</span> <span class="n">base</span> <span class="o">+</span> <span class="n">sketch</span><span class="o">.</span><span class="n">extrude</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="k">with</span> <span class="n">Sketch</span><span class="p">(</span><span class="s2">&#34;Marks&#34;</span><span class="p">,</span> <span class="n">plane</span><span class="o">=</span><span class="n">base</span><span class="o">.</span><span class="n">front</span><span class="p">)</span> <span class="k">as</span> <span class="n">sketch</span><span class="p">:</span>
+</span></span><span class="line"><span class="cl">    <span class="n">Circle2D</span><span class="p">(</span><span class="n">d</span><span class="o">=</span><span class="mi">4</span><span class="p">)</span><span class="o">.</span><span class="n">move</span><span class="p">(</span><span class="n">x</span><span class="o">=</span><span class="mi">15</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="n">model</span> <span class="o">=</span> <span class="n">body</span> <span class="o">-</span> <span class="n">sketch</span><span class="o">.</span><span class="n">extrude</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="nb">dir</span><span class="o">=</span><span class="n">Direction</span><span class="o">.</span><span class="n">NEGATIVE</span><span class="p">)</span></span></span></code></pre></div></div><div class="hextra-code-copy-btn-container  hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p>Use the current axial cap of a box joined to a two-section loft.</p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">cbpf</span> <span class="kn">import</span> <span class="n">Box</span><span class="p">,</span> <span class="n">Circle2D</span><span class="p">,</span> <span class="n">Direction</span><span class="p">,</span> <span class="n">Loft</span><span class="p">,</span> <span class="n">Rectangle2D</span><span class="p">,</span> <span class="n">Sketch</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">body</span> <span class="o">=</span> <span class="n">Box</span><span class="p">(</span><span class="mi">60</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="n">anchor</span><span class="o">=</span><span class="s2">&#34;bottom&#34;</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="k">with</span> <span class="n">Sketch</span><span class="p">(</span><span class="s2">&#34;Lower section&#34;</span><span class="p">,</span> <span class="n">offset</span><span class="o">=</span><span class="mi">5</span><span class="p">)</span> <span class="k">as</span> <span class="n">lower</span><span class="p">:</span>
+</span></span><span class="line"><span class="cl">    <span class="n">Rectangle2D</span><span class="p">(</span><span class="mi">60</span><span class="p">,</span> <span class="mi">40</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="k">with</span> <span class="n">Sketch</span><span class="p">(</span><span class="s2">&#34;Upper section&#34;</span><span class="p">,</span> <span class="n">offset</span><span class="o">=</span><span class="mi">15</span><span class="p">)</span> <span class="k">as</span> <span class="n">upper</span><span class="p">:</span>
+</span></span><span class="line"><span class="cl">    <span class="n">Rectangle2D</span><span class="p">(</span><span class="mi">40</span><span class="p">,</span> <span class="mi">20</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="n">body</span> <span class="o">=</span> <span class="n">body</span> <span class="o">+</span> <span class="n">Loft</span><span class="p">([</span><span class="n">lower</span><span class="p">,</span> <span class="n">upper</span><span class="p">])</span>
+</span></span><span class="line"><span class="cl"><span class="k">with</span> <span class="n">Sketch</span><span class="p">(</span><span class="s2">&#34;Current top&#34;</span><span class="p">,</span> <span class="n">plane</span><span class="o">=</span><span class="n">body</span><span class="o">.</span><span class="n">top</span><span class="p">)</span> <span class="k">as</span> <span class="n">cut</span><span class="p">:</span>
+</span></span><span class="line"><span class="cl">    <span class="n">Circle2D</span><span class="p">(</span><span class="n">d</span><span class="o">=</span><span class="mi">4</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="n">model</span> <span class="o">=</span> <span class="n">body</span> <span class="o">-</span> <span class="n">cut</span><span class="o">.</span><span class="n">extrude</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="nb">dir</span><span class="o">=</span><span class="n">Direction</span><span class="o">.</span><span class="n">NEGATIVE</span><span class="p">)</span></span></span></code></pre></div></div><div class="hextra-code-copy-btn-container  hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+
+  </div>
+</details>
+
+<details class="forge-details">
+  <summary>Backend specification — how the contract is realized</summary>
+  <div class="forge-details-body">
+    <h4 data-hextra-search-id="bks-sc-shape-split-cut">solidcraft · Cut a rectangular solid into two solids<span class="hx:absolute hx:-mt-20" id="bks-sc-shape-split-cut"></span>
+    <a href="#bks-sc-shape-split-cut" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p>SolidCraft supports a rectangular through-cut that separates one Box into two closed solids. Return both measured solids. This does not establish support for arbitrary subsequent operations on multi-solid results. A disjoint intersection is not a qualified successful empty result.</p>
+<p>Realizes: <a href="#spec-shape-cut-intersect"><code>SPEC-SHAPE-CUT-INTERSECT</code></a></p>
+<h4 data-hextra-search-id="bks-sc-shape-top-selection">solidcraft · Resolve the selected planar support<span class="hx:absolute hx:-mt-20" id="bks-sc-shape-top-selection"></span>
+    <a href="#bks-sc-shape-top-selection" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p>Select from observed planar faces of the exact receiving solid. Match the outward normal in the authored local frame and compare the projected plane positions for a local top reference. Reject missing observations or tied highest faces. Do not infer the support plane from the authored bounding box.</p>
+<p>Realizes: <a href="#spec-shape-composite-top"><code>SPEC-SHAPE-COMPOSITE-TOP</code></a>, <a href="#spec-shape-reference-owner"><code>SPEC-SHAPE-REFERENCE-OWNER</code></a></p>
+<h4 data-hextra-search-id="bks-sc-shape-top-attachment">solidcraft · Attach to the exact joined receiver<span class="hx:absolute hx:-mt-20" id="bks-sc-shape-top-attachment"></span>
+    <a href="#bks-sc-shape-top-attachment" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p>For supported composite top placement, resolve the existing receiving solid in the same model or component. Join the placed child to that solid. Preserve supported symbolic tangent offsets in the saved SolidCraft model. Do not substitute an unrelated solid or fall back to a numeric frame when the required support is unavailable.</p>
+<p>Realizes: <a href="#spec-shape-place-on"><code>SPEC-SHAPE-PLACE-ON</code></a>, <a href="#spec-shape-top-offset-edit"><code>SPEC-SHAPE-TOP-OFFSET-EDIT</code></a></p>
+
+  </div>
+</details>
+
+<h2 data-hextra-search-id="verification-evidence">Verification evidence<span class="hx:absolute hx:-mt-20" id="verification-evidence"></span>
+    <a href="#verification-evidence" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p><strong>10 verification obligations</strong> · 7 functional specifications · 3 backend specifications</p>
+<p>Snapshot: <strong>step0136</strong> · Qualification: <strong>passed</strong></p>
+<p>Qualified source: <code>154e257e8fbe91a8156857102e8d8748defd9530</code></p>
+<p>Expand a check to see its acceptance criteria, test implementation and observed cases. A declared test is not evidence that it passed or that its assertions are sufficient.</p>
+<p>Native runtime: solidcraft-cli 0.57.0.</p>
+<p><a href="../../verification-matrix/">Full verification matrix</a></p>
+<details class="forge-record">
+  <summary>
+    <span class="forge-record-title">Measure separate rectangular solids</span>
+    <span class="forge-record-owner">Legacy native</span>
+    <span class="forge-status forge-status-ok">2 passed</span>
+  </summary>
+  <div class="forge-record-body" id="ver-shape-independent">
+    <p>Evaluate two independent Boxes, once separated and once overlapping, then reopen each saved model.</p>
+<p><strong>Acceptance criteria</strong></p>
+<ul>
+<li>Exactly two closed solids with volumes 3000 and 24000 mm³.</li>
+<li>Both sets of bounds and identities agree with their individual dimensions and placements after reopening.</li>
+</ul>
+<p>Verification ID: <code>VER-SHAPE-INDEPENDENT</code></p>
+<p>Verifies: <a href="#spec-shape-independent"><code>SPEC-SHAPE-INDEPENDENT</code></a></p>
+<p>Owner: native.legacy</p>
+<p>Test: <strong><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/154e257e8fbe91a8156857102e8d8748defd9530/tests/native_legacy/test_independent_bodies.py#L22" target="_blank" rel="noopener">TEST-SHAPE-INDEPENDENT</a></strong></p>
+<table>
+	<thead>
+			<tr>
+					<th>Exact pytest case</th>
+					<th>Outcome</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>tests/native_legacy/test_independent_bodies.py::test_independent_native_bodies[independent_bodies-40]</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ee89af50624466d03eab3dc40994c0133157d395/step0136/native-workers/worker-3/tests/backend.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+			<tr>
+					<td>tests/native_legacy/test_independent_bodies.py::test_independent_native_bodies[overlapping_bodies-0]</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ee89af50624466d03eab3dc40994c0133157d395/step0136/native-workers/worker-3/tests/backend.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+	</tbody>
+</table>
+
+  </div>
+</details>
+
+<details class="forge-record">
+  <summary>
+    <span class="forge-record-title">Preserve operands and authored join grouping</span>
+    <span class="forge-record-owner">Legacy unit</span>
+    <span class="forge-status forge-status-ok">1 passed</span>
+  </summary>
+  <div class="forge-record-body" id="ver-shape-join-intent">
+    <p>Compose three Boxes with both join operators and two grouping orders.</p>
+<p><strong>Acceptance criteria</strong></p>
+<ul>
+<li>The original first operand is unchanged.</li>
+<li>The new Shape retains the exact authored order and grouping; the two join operators produce equivalent intent.</li>
+</ul>
+<p>Verification ID: <code>VER-SHAPE-JOIN-INTENT</code></p>
+<p>Verifies: <a href="#spec-shape-join"><code>SPEC-SHAPE-JOIN</code></a></p>
+<p>Owner: unit.legacy</p>
+<p>Test: <strong><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/154e257e8fbe91a8156857102e8d8748defd9530/tests/unit/test_boolean.py#L9" target="_blank" rel="noopener">TEST-SHAPE-JOIN-INTENT</a></strong></p>
+<table>
+	<thead>
+			<tr>
+					<th>Exact pytest case</th>
+					<th>Outcome</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>tests/unit/test_boolean.py::test_composite_preserves_order</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ee89af50624466d03eab3dc40994c0133157d395/step0136/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+	</tbody>
+</table>
+
+  </div>
+</details>
+
+<details class="forge-record">
+  <summary>
+    <span class="forge-record-title">Preserve cut and intersection order</span>
+    <span class="forge-record-owner">Legacy unit</span>
+    <span class="forge-status forge-status-ok">1 passed</span>
+  </summary>
+  <div class="forge-record-body" id="ver-shape-cut-intersect-intent">
+    <p>Construct ordered cut and intersection expressions with three Boxes.</p>
+<p><strong>Acceptance criteria</strong></p>
+<ul>
+<li>The IR records the respective operators, exact operand order and grouping.</li>
+<li>Non-shape operands are rejected.</li>
+</ul>
+<p>Verification ID: <code>VER-SHAPE-CUT-INTERSECT-INTENT</code></p>
+<p>Verifies: <a href="#spec-shape-cut-intersect"><code>SPEC-SHAPE-CUT-INTERSECT</code></a></p>
+<p>Owner: unit.legacy</p>
+<p>Test: <strong><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/154e257e8fbe91a8156857102e8d8748defd9530/tests/unit/test_boolean.py#L42" target="_blank" rel="noopener">TEST-SHAPE-CUT-INTERSECT-INTENT</a></strong></p>
+<table>
+	<thead>
+			<tr>
+					<th>Exact pytest case</th>
+					<th>Outcome</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>tests/unit/test_boolean.py::test_ordered_cut_and_intersection</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ee89af50624466d03eab3dc40994c0133157d395/step0136/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+	</tbody>
+</table>
+
+  </div>
+</details>
+
+<details class="forge-record">
+  <summary>
+    <span class="forge-record-title">Place the child in the target frame</span>
+    <span class="forge-record-owner">Frontend unit</span>
+    <span class="forge-status forge-status-ok">1 passed</span>
+  </summary>
+  <div class="forge-record-body" id="ver-shape-place-on">
+    <p>Place an 8 mm diameter, 20 mm long cylinder on the right reference of a 60 by 40 by 10 mm plate at offsets 4 and 1 mm.</p>
+<p><strong>Acceptance criteria</strong></p>
+<ul>
+<li>The exact target owner and offsets are retained in the attachment.</li>
+<li>Child bottom and top points are (30, 4, 1) and (50, 4, 1) mm.</li>
+<li>The original child&rsquo;s bottom remains at the origin.</li>
+</ul>
+<p>Verification ID: <code>VER-SHAPE-PLACE-ON</code></p>
+<p>Verifies: <a href="#spec-shape-place-on"><code>SPEC-SHAPE-PLACE-ON</code></a></p>
+<p>Owner: unit.frontend</p>
+<p>Test: <strong><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/154e257e8fbe91a8156857102e8d8748defd9530/tests/unit/frontend/test_surface_placement.py#L10" target="_blank" rel="noopener">TEST-SHAPE-PLACE-ON</a></strong></p>
+<table>
+	<thead>
+			<tr>
+					<th>Exact pytest case</th>
+					<th>Outcome</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>tests/unit/frontend/test_surface_placement.py::test_on_uses_local_bottom_and_surface_offsets</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ee89af50624466d03eab3dc40994c0133157d395/step0136/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+	</tbody>
+</table>
+
+  </div>
+</details>
+
+<details class="forge-record">
+  <summary>
+    <span class="forge-record-title">Reject unrelated or stale references</span>
+    <span class="forge-record-owner">Frontend unit</span>
+    <span class="forge-status forge-status-ok">1 passed</span>
+  </summary>
+  <div class="forge-record-body" id="ver-shape-reference-owner">
+    <p>Try foreign, stale, self and repeated attachment references on equal independent Boxes and compare the earlier reference with a moved shape.</p>
+<p><strong>Acceptance criteria</strong></p>
+<ul>
+<li>Invalid attachments are rejected; the composite top belongs to the exact composite.</li>
+<li>Earlier and moved top reference points remain (0, 0, 5) and (0, 0, 25) mm.</li>
+</ul>
+<p>Verification ID: <code>VER-SHAPE-REFERENCE-OWNER</code></p>
+<p>Verifies: <a href="#spec-shape-reference-owner"><code>SPEC-SHAPE-REFERENCE-OWNER</code></a></p>
+<p>Owner: unit.frontend</p>
+<p>Test: <strong><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/154e257e8fbe91a8156857102e8d8748defd9530/tests/unit/frontend/test_attachment_intent.py#L105" target="_blank" rel="noopener">TEST-SHAPE-REFERENCE-OWNER</a></strong></p>
+<table>
+	<thead>
+			<tr>
+					<th>Exact pytest case</th>
+					<th>Outcome</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>tests/unit/frontend/test_attachment_intent.py::test_reference_ownership_and_explicit_scope</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ee89af50624466d03eab3dc40994c0133157d395/step0136/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+	</tbody>
+</table>
+
+  </div>
+</details>
+
+<details class="forge-record">
+  <summary>
+    <span class="forge-record-title">Distinguish local top and explicit directional face</span>
+    <span class="forge-record-owner">Legacy unit</span>
+    <span class="forge-status forge-status-ok">1 passed</span>
+  </summary>
+  <div class="forge-record-body" id="ver-shape-top-projection">
+    <p>Supply a rotated owner&rsquo;s local top with observed matching planes at X 5 and X 12 mm.</p>
+<p><strong>Acceptance criteria</strong></p>
+<ul>
+<li>Select the plane at X 12, irrespective of its Z coordinate.</li>
+<li>An explicit right-face selector with two matching planes reports AMBIGUOUS_FACE.</li>
+</ul>
+<p>Verification ID: <code>VER-SHAPE-TOP-PROJECTION</code></p>
+<p>Verifies: <a href="#spec-shape-composite-top"><code>SPEC-SHAPE-COMPOSITE-TOP</code></a>, <a href="#bks-sc-shape-top-selection"><code>BKS-SC-SHAPE-TOP-SELECTION</code></a></p>
+<p>Owner: unit.legacy</p>
+<p>Test: <strong><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/154e257e8fbe91a8156857102e8d8748defd9530/tests/unit/test_composite_reference.py#L51" target="_blank" rel="noopener">TEST-SHAPE-TOP-PROJECTION</a></strong></p>
+<table>
+	<thead>
+			<tr>
+					<th>Exact pytest case</th>
+					<th>Outcome</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>tests/unit/test_composite_reference.py::test_local_top_projects_actual_plane_points_and_explicit_face_stays_strict</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ee89af50624466d03eab3dc40994c0133157d395/step0136/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+	</tbody>
+</table>
+
+  </div>
+</details>
+
+<details class="forge-record">
+  <summary>
+    <span class="forge-record-title">Reject a tied highest top</span>
+    <span class="forge-record-owner">Forge native</span>
+    <span class="forge-status forge-status-ok">1 passed</span>
+  </summary>
+  <div class="forge-record-body" id="ver-shape-top-ambiguity">
+    <p>Join two raised regions at equal height to a rectangular plate and request a hole on the composite top.</p>
+<p><strong>Acceptance criteria</strong></p>
+<ul>
+<li>SolidCraft execution reports AMBIGUOUS_FACE rather than placing the hole on an arbitrary region.</li>
+</ul>
+<p>Verification ID: <code>VER-SHAPE-TOP-AMBIGUITY</code></p>
+<p>Verifies: <a href="#spec-shape-composite-top"><code>SPEC-SHAPE-COMPOSITE-TOP</code></a>, <a href="#bks-sc-shape-top-selection"><code>BKS-SC-SHAPE-TOP-SELECTION</code></a></p>
+<p>Owner: integration.forge</p>
+<p>Test: <strong><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/154e257e8fbe91a8156857102e8d8748defd9530/tests/integration/forge/test_composite_reference_native.py#L109" target="_blank" rel="noopener">TEST-SHAPE-TOP-AMBIGUITY</a></strong></p>
+<table>
+	<thead>
+			<tr>
+					<th>Exact pytest case</th>
+					<th>Outcome</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>tests/integration/forge/test_composite_reference_native.py::test_composite_top_equal_height_is_ambiguous</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ee89af50624466d03eab3dc40994c0133157d395/step0136/native-workers/worker-3/tests/backend.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+	</tbody>
+</table>
+
+  </div>
+</details>
+
+<details class="forge-record">
+  <summary>
+    <span class="forge-record-title">Place, join and drill a stepped block</span>
+    <span class="forge-record-owner">Forge native</span>
+    <span class="forge-status forge-status-ok">1 passed</span>
+  </summary>
+  <div class="forge-record-body" id="ver-shape-top-step">
+    <p>Place a 20 by 20 by 8 mm Box on a bottom-anchored 60 by 40 by 10 mm Box using on, join, and drill a centered 4 mm through hole on the resulting top.</p>
+<p><strong>Acceptance criteria</strong></p>
+<ul>
+<li>The placed upper Box has bottom and top points (0, 0, 10) and (0, 0, 18) mm before evaluation.</li>
+<li>The drilled result is one closed solid with bounds (-30, -20, 0) to (30, 20, 18) mm and volume 27200 minus 72 times pi mm³.</li>
+<li>The observed highest planar top is at Z 18 mm with area 400 minus 4 times pi mm².</li>
+<li>The centered cylindrical hole has radius 2 mm and cylindrical wall area 72 times pi mm².</li>
+</ul>
+<p>Verification ID: <code>VER-SHAPE-TOP-STEP</code></p>
+<p>Verifies: <a href="#spec-shape-join"><code>SPEC-SHAPE-JOIN</code></a>, <a href="#spec-shape-place-on"><code>SPEC-SHAPE-PLACE-ON</code></a>, <a href="#spec-shape-composite-top"><code>SPEC-SHAPE-COMPOSITE-TOP</code></a></p>
+<p>Owner: integration.forge</p>
+<p>Test: <strong><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/154e257e8fbe91a8156857102e8d8748defd9530/tests/integration/forge/test_composite_reference_native.py#L160" target="_blank" rel="noopener">TEST-SHAPE-TOP-STEP</a></strong></p>
+<table>
+	<thead>
+			<tr>
+					<th>Exact pytest case</th>
+					<th>Outcome</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>tests/integration/forge/test_composite_reference_native.py::test_relative_stepped_box_with_through_hole</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ee89af50624466d03eab3dc40994c0133157d395/step0136/native-workers/worker-3/tests/backend.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+	</tbody>
+</table>
+
+  </div>
+</details>
+
+<details class="forge-record">
+  <summary>
+    <span class="forge-record-title">Move the attached Box in a saved model</span>
+    <span class="forge-record-owner">Forge native</span>
+    <span class="forge-status forge-status-ok">1 passed</span>
+  </summary>
+  <div class="forge-record-body" id="ver-shape-top-offset-edit">
+    <p>Join an 8 by 6 by 4 mm Box to the top of an 18 mm high stepped solid, save, reopen and change its X offset from 2 to -2 mm.</p>
+<p><strong>Acceptance criteria</strong></p>
+<ul>
+<li>One closed solid retains volume 27392 mm³ and maximum bounds (30, 20, 22) mm.</li>
+<li>The sole upward planar face at Z 22 has area 48 mm² and centroid (offset, 0, 22) mm before and after the edit.</li>
+</ul>
+<p>Verification ID: <code>VER-SHAPE-TOP-OFFSET-EDIT</code></p>
+<p>Verifies: <a href="#spec-shape-top-offset-edit"><code>SPEC-SHAPE-TOP-OFFSET-EDIT</code></a>, <a href="#bks-sc-shape-top-attachment"><code>BKS-SC-SHAPE-TOP-ATTACHMENT</code></a></p>
+<p>Owner: integration.forge</p>
+<p>Test: <strong><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/154e257e8fbe91a8156857102e8d8748defd9530/tests/integration/forge/test_composite_reference_native.py#L129" target="_blank" rel="noopener">TEST-SHAPE-TOP-OFFSET-EDIT</a></strong></p>
+<table>
+	<thead>
+			<tr>
+					<th>Exact pytest case</th>
+					<th>Outcome</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>tests/integration/forge/test_composite_reference_native.py::test_composite_top_symbolic_offset_after_join</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ee89af50624466d03eab3dc40994c0133157d395/step0136/native-workers/worker-3/tests/backend.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+	</tbody>
+</table>
+
+  </div>
+</details>
+
+<details class="forge-record">
+  <summary>
+    <span class="forge-record-title">Measure both solids after a separating cut</span>
+    <span class="forge-record-owner">Legacy native</span>
+    <span class="forge-status forge-status-ok">1 passed</span>
+  </summary>
+  <div class="forge-record-body" id="ver-shape-split-cut">
+    <p>Subtract a centered 10 by 60 by 20 mm Box from a centered 60 by 40 by 10 mm Box.</p>
+<p><strong>Acceptance criteria</strong></p>
+<ul>
+<li>Two closed solids each have volume 10000 mm³.</li>
+<li>Bounds are (-30, -20, -5) to (-5, 20, 5) and (5, -20, -5) to (30, 20, 5) mm and persist after reopening.</li>
+</ul>
+<p>Verification ID: <code>VER-SHAPE-SPLIT-CUT</code></p>
+<p>Verifies: <a href="#bks-sc-shape-split-cut"><code>BKS-SC-SHAPE-SPLIT-CUT</code></a></p>
+<p>Owner: native.legacy</p>
+<p>Test: <strong><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/154e257e8fbe91a8156857102e8d8748defd9530/tests/native_legacy/test_independent_bodies.py#L139" target="_blank" rel="noopener">TEST-SHAPE-SPLIT-CUT</a></strong></p>
+<table>
+	<thead>
+			<tr>
+					<th>Exact pytest case</th>
+					<th>Outcome</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>tests/native_legacy/test_independent_bodies.py::test_split_cut</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ee89af50624466d03eab3dc40994c0133157d395/step0136/native-workers/worker-3/tests/backend.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+	</tbody>
+</table>
+
+  </div>
+</details>
+
+<details class="forge-details">
+  <summary>Controlled specification references</summary>
+  <div class="forge-details-body">
+    <table>
+	<thead>
+			<tr>
+					<th>Identity</th>
+					<th>Contract</th>
+					<th>Refines / realizes</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><a href="#spec-shape-independent"><code>SPEC-SHAPE-INDEPENDENT</code></a></td>
+					<td>Separate shapes remain separate</td>
+					<td>—</td>
+			</tr>
+			<tr>
+					<td><a href="#spec-shape-join"><code>SPEC-SHAPE-JOIN</code></a></td>
+					<td>Join shapes explicitly</td>
+					<td>—</td>
+			</tr>
+			<tr>
+					<td><a href="#spec-shape-cut-intersect"><code>SPEC-SHAPE-CUT-INTERSECT</code></a></td>
+					<td>Remove or retain shared material</td>
+					<td>—</td>
+			</tr>
+			<tr>
+					<td><a href="#spec-shape-place-on"><code>SPEC-SHAPE-PLACE-ON</code></a></td>
+					<td>Place a shape on another shape</td>
+					<td>—</td>
+			</tr>
+			<tr>
+					<td><a href="#spec-shape-reference-owner"><code>SPEC-SHAPE-REFERENCE-OWNER</code></a></td>
+					<td>References identify their owning shape</td>
+					<td>—</td>
+			</tr>
+			<tr>
+					<td><a href="#spec-shape-composite-top"><code>SPEC-SHAPE-COMPOSITE-TOP</code></a></td>
+					<td>Continue modeling on the top of a joined solid</td>
+					<td>—</td>
+			</tr>
+			<tr>
+					<td><a href="#spec-shape-top-offset-edit"><code>SPEC-SHAPE-TOP-OFFSET-EDIT</code></a></td>
+					<td>Change an attached child&rsquo;s offset</td>
+					<td>—</td>
+			</tr>
+			<tr>
+					<td><a href="#bks-sc-shape-split-cut"><code>BKS-SC-SHAPE-SPLIT-CUT</code></a></td>
+					<td>Cut a rectangular solid into two solids</td>
+					<td><a href="#spec-shape-cut-intersect"><code>SPEC-SHAPE-CUT-INTERSECT</code></a></td>
+			</tr>
+			<tr>
+					<td><a href="#bks-sc-shape-top-selection"><code>BKS-SC-SHAPE-TOP-SELECTION</code></a></td>
+					<td>Resolve the selected planar support</td>
+					<td><a href="#spec-shape-composite-top"><code>SPEC-SHAPE-COMPOSITE-TOP</code></a>, <a href="#spec-shape-reference-owner"><code>SPEC-SHAPE-REFERENCE-OWNER</code></a></td>
+			</tr>
+			<tr>
+					<td><a href="#bks-sc-shape-top-attachment"><code>BKS-SC-SHAPE-TOP-ATTACHMENT</code></a></td>
+					<td>Attach to the exact joined receiver</td>
+					<td><a href="#spec-shape-place-on"><code>SPEC-SHAPE-PLACE-ON</code></a>, <a href="#spec-shape-top-offset-edit"><code>SPEC-SHAPE-TOP-OFFSET-EDIT</code></a></td>
+			</tr>
+	</tbody>
+</table>
+
+  </div>
+</details>
+
+
+          
+        </div>
+        <div class="hx:mt-16"></div>
+        
+        
+      </main>
+    </article>
+  </div>
+
+      <footer class="hextra-footer hx:bg-gray-100 hx:pb-[env(safe-area-inset-bottom)] hx:dark:bg-neutral-900 hx:print:bg-transparent"><div class="hx:mx-auto hx:flex hx:gap-2 hx:py-2 hx:px-4 hextra-max-footer-width"><div class="hx:flex hx:justify-items-start hx:group" data-theme="light">
+  <button
+    title="Change theme"
+    data-state="closed"
+    data-location="bottom"
+    class="hextra-theme-toggle hx:cursor-pointer hx:rounded-md hx:text-left hx:font-medium hx:h-7 hx:px-2 hx:text-xs hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:font-medium hx:text-gray-600 hx:transition-colors hx:dark:text-gray-400 hx:grow"
+    type="button"
+    aria-label="Change theme"
+    aria-expanded="false"
+    aria-haspopup="menu"
+  >
+    <div class="hx:flex hx:items-center hx:gap-2 hx:capitalize"><svg height=12 class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=system]:hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg><span class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=system]:hidden">Light</span><svg height=12 class="hx:group-data-[theme=light]:hidden hx:group-data-[theme=system]:hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg><span class="hx:group-data-[theme=light]:hidden hx:group-data-[theme=system]:hidden">Dark</span><svg height=12 class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=light]:hidden" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"  fill="currentColor">
+  <path d="M 11.996094,2 C 6.4986225,2.0192368 2.03125,6.5024993 2.03125,12 c 0,5.497501 4.4673725,9.980763 9.964844,10 H 12 12.0039 c 5.497471,-0.01924 9.964844,-4.502499 9.964844,-10 0,-5.4975007 -4.467373,-9.9807632 -9.964844,-10 H 12 Z M 12,4 c 4.417218,0.017598 7.96875,3.5822356 7.96875,8 0,4.417764 -3.551532,7.982402 -7.96875,8 z" />
+</svg>
+<span class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=light]:hidden">System</span></div>
+  </button>
+  <ul
+    class="hextra-theme-toggle-options hx:hidden hx:z-20 hx:max-h-64 hx:overflow-auto hx:rounded-lg hx:border hx:border-gray-200 hx:bg-white hx:p-1 hx:text-sm hx:shadow-lg hx:dark:border-neutral-700 hx:dark:bg-neutral-900"
+    style="position: fixed; inset: auto auto 0px 0px; margin: 0px; min-width: 100px;"
+    data-theme="light"
+    role="menu"
+  >
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="true"
+        tabindex="-1"
+        data-item="light"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        Light
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=dark]:hidden hx:group-data-[theme=system]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="false"
+        tabindex="-1"
+        data-item="dark"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        Dark
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=light]:hidden hx:group-data-[theme=system]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="false"
+        tabindex="-1"
+        data-item="system"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        System
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=dark]:hidden hx:group-data-[theme=light]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+  </ul>
+</div>
+</div><hr class="hx:border-gray-200 hx:dark:border-neutral-800" /><div class="hextra-custom-footer hextra-max-footer-width hx:mx-auto hx:pl-[max(env(safe-area-inset-left),1.5rem)] hx:pr-[max(env(safe-area-inset-right),1.5rem)] hx:text-gray-600 hx:dark:text-gray-400"></div></footer>
+    
+    
+    <script defer src="/lib.py.cad.cbpf/dev/history/js/main.min.242b7f7c54e85fa407fd319256a2776da69234c4cf27cde3876528992a10e2a9.js" integrity="sha256-JCt/fFToX6QH/TGSVqJ3baaSNMTPJ83jh2UomSoQ4qk="></script>
+
+  </body>
+</html>
