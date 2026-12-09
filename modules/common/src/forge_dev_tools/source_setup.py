@@ -18,7 +18,9 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--product", type=Path)
     parser.add_argument("--github-env", type=Path)
-    parser.add_argument("--test", action="store_true", help="Include declared test extras")
+    parser.add_argument(
+        "--test", action="store_true", help="Include declared test extras"
+    )
     parser.add_argument("packages", nargs="+", type=Path)
     args = parser.parse_args()
     requirements = external_requirements(args.packages, include_tests=args.test)
@@ -61,7 +63,9 @@ def external_requirements(
     for project in projects:
         requirements = list(project.get("dependencies", []))
         if include_tests:
-            requirements.extend(project.get("optional-dependencies", {}).get("test", []))
+            requirements.extend(
+                project.get("optional-dependencies", {}).get("test", [])
+            )
         for requirement in requirements:
             match = re.match(r"[a-zA-Z0-9][a-zA-Z0-9._-]*", requirement)
             if match is None:
