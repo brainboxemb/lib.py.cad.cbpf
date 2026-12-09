@@ -114,6 +114,7 @@ for exact authorization and freshness rules.
 | [pages.yml](../../../.github/workflows/pages.yml) | Render qualified current documentation and isolated PR previews | Documentation/site refs; no CAD execution |
 | [history.yml](../../../.github/workflows/history.yml) | Append one archived milestone to the published history | History pages only |
 | [maintenance.yml](../../../.github/workflows/maintenance.yml) | Explicit historical verification, requalification or publication; developer diagnostics | Only the requested maintenance scope |
+| [branch-cleanup.yml](../../../.github/workflows/branch-cleanup.yml) | Owner requests conservative retirement of integrated temporary branches | Eligible branch refs only; preserves active, permanent and unique work |
 | [pr-claim-change.yml](../../../.github/workflows/pr-claim-change.yml) | Control the shared PR preview slot | Preview claim administration |
 
 ### Qualification execution
@@ -164,7 +165,7 @@ parallel with primary feedback, not in place of it.
 the source, runtime and case outcomes. Archive acceptance only occurs for
 a deliberate milestone transition or explicit recovery, not every ordinary
 merge. Pages reads qualified evidence; historical maintenance is explicit.
-Neither repeats model execution just to render a page.
+Neither repeats model execution just to render a page. Completed archive recovery is historical evidence; ordinary archiving does not reconstruct past research steps or chain history dispatches.
 
 **Evidence reuse.** On an unchanged draft-to-ready transition, existing
 complete trusted qualification may be reused after verifying the exact
