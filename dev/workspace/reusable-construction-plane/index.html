@@ -17,8 +17,9 @@ from cbpf import Plane, Rectangle2D, Sketch plane = Plane.XY.move(z=20).rotate(x
 No named model parameters declared.
 Expected model setup (IR) { &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;direction&#34;: null, &#34;distance&#34;: 4, &#34;source&#34;: { &#34;entities&#34;: [ { &#34;length&#34;: 12, &#34;position&#34;: [ 0, 0 ], &#34;type&#34;: &#34;rectangle2d&#34;, &#34;width&#34;: 6 } ], &#34;name&#34;: &#34;Tilted&#34;, &#34;plane&#34;: { &#34;base&#34;: &#34;XY&#34;, &#34;origin&#34;: [ 0, 0, 20 ], &#34;rotations&#34;: [ [ 30, 0, 0 ] ], &#34;type&#34;: &#34;construction_plane&#34; }, &#34;type&#34;: &#34;sketch&#34; }, &#34;type&#34;: &#34;extrude&#34; }, &#34;name&#34;: &#34;Prism&#34;, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence No native geometry report is available in this projection.
 Published files No native files are linked in this projection.
-Qualification context step0131 · passed
-Source revision: a1b8b6ceb2f2e55eb16f3e5e99b5f439a2d87e1d
+Qualification context step0131 · passed (adopted)
+Source revision: 60572962901f700b1a7559ec618496e09c523464
+Original execution: 46bccf00516fe877c3775dc8cd910cf4dbc206ca · Adoption evidence.
 Related record Overview API Reference move Translate along the owner-local XYZ axes without rotating the plane.
 construction_plane.move(x=0, y=0, z=0)
 Translate along the owner-local XYZ axes without rotating the plane. Return a new immutable construction-plane value. Literal and symbolic inputs are retained; the original plane remains unchanged. Parameters x · PlaneArgument (mm) Owner X component. y · PlaneArgument (mm) Owner Y component. z · PlaneArgument (mm) Owner Z component. Full API Reference
@@ -4922,9 +4923,9 @@ model = sketch.extrude(4, name=&#34;Prism&#34;)
     No native files are linked in this projection.
   
   Qualification context
-  step0131 · passed
-  Source revision: a1b8b6ceb2f2e55eb16f3e5e99b5f439a2d87e1d
-  
+  step0131 · passed (adopted)
+  Source revision: 60572962901f700b1a7559ec618496e09c523464
+  Original execution: 46bccf00516fe877c3775dc8cd910cf4dbc206ca · Adoption evidence.
   
 
 
@@ -5048,8 +5049,9 @@ from cbpf import Plane, Rectangle2D, Sketch plane = Plane.XY.move(z=20).rotate(x
 No named model parameters declared.
 Expected model setup (IR) { &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;direction&#34;: null, &#34;distance&#34;: 4, &#34;source&#34;: { &#34;entities&#34;: [ { &#34;length&#34;: 12, &#34;position&#34;: [ 0, 0 ], &#34;type&#34;: &#34;rectangle2d&#34;, &#34;width&#34;: 6 } ], &#34;name&#34;: &#34;Tilted&#34;, &#34;plane&#34;: { &#34;base&#34;: &#34;XY&#34;, &#34;origin&#34;: [ 0, 0, 20 ], &#34;rotations&#34;: [ [ 30, 0, 0 ] ], &#34;type&#34;: &#34;construction_plane&#34; }, &#34;type&#34;: &#34;sketch&#34; }, &#34;type&#34;: &#34;extrude&#34; }, &#34;name&#34;: &#34;Prism&#34;, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence No native geometry report is available in this projection.
 Published files No native files are linked in this projection.
-Qualification context step0131 · passed
-Source revision: a1b8b6ceb2f2e55eb16f3e5e99b5f439a2d87e1d
+Qualification context step0131 · passed (adopted)
+Source revision: 60572962901f700b1a7559ec618496e09c523464
+Original execution: 46bccf00516fe877c3775dc8cd910cf4dbc206ca · Adoption evidence.
 Related record Overview API Reference move Translate along the owner-local XYZ axes without rotating the plane.
 construction_plane.move(x=0, y=0, z=0)
 Translate along the owner-local XYZ axes without rotating the plane. Return a new immutable construction-plane value. Literal and symbolic inputs are retained; the original plane remains unchanged. Parameters x · PlaneArgument (mm) Owner X component. y · PlaneArgument (mm) Owner Y component. z · PlaneArgument (mm) Owner Z component. Full API Reference
@@ -5064,7 +5066,7 @@ plane.rotate(x=0, y=0, z=0)
 Rotate about the plane&#39;s own origin using owner X, Y, Z axes in that order. Return a new immutable construction-plane value. Literal and symbolic inputs are retained; the original plane remains unchanged. Parameters x · PlaneArgument (deg) Owner X component. y · PlaneArgument (deg) Owner Y component. z · PlaneArgument (deg) Owner Z component. Full API Reference
 Verification items Only exact shared published artifact links connect an example to an observed test case. API references alone do not prove verification.
 No explicit example-to-verification evidence link in this projection.">
-	<meta itemprop="wordCount" content="950">
+	<meta itemprop="wordCount" content="957">
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="Reusable angled sketch support">
 	<meta name="twitter:description" content="Workspace index · Open normal example page
@@ -5075,8 +5077,9 @@ from cbpf import Plane, Rectangle2D, Sketch plane = Plane.XY.move(z=20).rotate(x
 No named model parameters declared.
 Expected model setup (IR) { &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;direction&#34;: null, &#34;distance&#34;: 4, &#34;source&#34;: { &#34;entities&#34;: [ { &#34;length&#34;: 12, &#34;position&#34;: [ 0, 0 ], &#34;type&#34;: &#34;rectangle2d&#34;, &#34;width&#34;: 6 } ], &#34;name&#34;: &#34;Tilted&#34;, &#34;plane&#34;: { &#34;base&#34;: &#34;XY&#34;, &#34;origin&#34;: [ 0, 0, 20 ], &#34;rotations&#34;: [ [ 30, 0, 0 ] ], &#34;type&#34;: &#34;construction_plane&#34; }, &#34;type&#34;: &#34;sketch&#34; }, &#34;type&#34;: &#34;extrude&#34; }, &#34;name&#34;: &#34;Prism&#34;, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence No native geometry report is available in this projection.
 Published files No native files are linked in this projection.
-Qualification context step0131 · passed
-Source revision: a1b8b6ceb2f2e55eb16f3e5e99b5f439a2d87e1d
+Qualification context step0131 · passed (adopted)
+Source revision: 60572962901f700b1a7559ec618496e09c523464
+Original execution: 46bccf00516fe877c3775dc8cd910cf4dbc206ca · Adoption evidence.
 Related record Overview API Reference move Translate along the owner-local XYZ axes without rotating the plane.
 construction_plane.move(x=0, y=0, z=0)
 Translate along the owner-local XYZ axes without rotating the plane. Return a new immutable construction-plane value. Literal and symbolic inputs are retained; the original plane remains unchanged. Parameters x · PlaneArgument (mm) Owner X component. y · PlaneArgument (mm) Owner Y component. z · PlaneArgument (mm) Owner Z component. Full API Reference
@@ -10417,7 +10420,7 @@ No explicit example-to-verification evidence link in this projection.">
     
   
   <h2>Model source</h2>
-  <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a1b8b6ceb2f2e55eb16f3e5e99b5f439a2d87e1d/examples/reusable_construction_plane/model.py"><code>examples/reusable_construction_plane/model.py</code></a></p>
+  <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/60572962901f700b1a7559ec618496e09c523464/examples/reusable_construction_plane/model.py"><code>examples/reusable_construction_plane/model.py</code></a></p>
   <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">cbpf</span> <span class="kn">import</span> <span class="n">Plane</span><span class="p">,</span> <span class="n">Rectangle2D</span><span class="p">,</span> <span class="n">Sketch</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="n">plane</span> <span class="o">=</span> <span class="n">Plane</span><span class="o">.</span><span class="n">XY</span><span class="o">.</span><span class="n">move</span><span class="p">(</span><span class="n">z</span><span class="o">=</span><span class="mi">20</span><span class="p">)</span><span class="o">.</span><span class="n">rotate</span><span class="p">(</span><span class="n">x</span><span class="o">=</span><span class="mi">30</span><span class="p">)</span>
@@ -10493,9 +10496,9 @@ No explicit example-to-verification evidence link in this projection.">
     <p>No native files are linked in this projection.</p>
   
   <h2>Qualification context</h2>
-  <p>step0131 · passed</p>
-  <p>Source revision: <code>a1b8b6ceb2f2e55eb16f3e5e99b5f439a2d87e1d</code></p>
-  
+  <p>step0131 · passed (adopted)</p>
+  <p>Source revision: <code>60572962901f700b1a7559ec618496e09c523464</code></p>
+  <p>Original execution: <code>46bccf00516fe877c3775dc8cd910cf4dbc206ca</code> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5e0bc5f1acf6ef5e7e3eda28d17563a07dadc149/current/step0131/adoption.json">Adoption evidence</a>.</p>
   
 </section>
 </div>
@@ -10717,7 +10720,7 @@ are retained; the original plane remains unchanged.
     </div>
   </dialog>
     <script defer src="/lib.py.cad.cbpf/dev/js/main.min.6f37622a40baf1aea45e427d480317d57c6dffc9eba99e6fe42c4fb361e8c894.js" integrity="sha256-bzdiKkC68a6kXkJ9SAMX1Xxt/8nrqZ5v5CxPs2HoyJQ="></script>
-<script defer src="/lib.py.cad.cbpf/dev/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/dev/en.search.min.a7347045c2676344df4346b06fb93e7545a58c3953513fc33020e2216aa7f331.js" integrity="sha256-pzRwRcJnY0TfQ0awb7k&#43;dUWljDlTUT/DMCDiIWqn8zE="></script>
+<script defer src="/lib.py.cad.cbpf/dev/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/dev/en.search.min.30001911078049ad5a78f183d4f26a6fbe5211b8bd4c09571d07cc8d2997c8ce.js" integrity="sha256-MAAZEQeASa1aePGD1PJqb75SEbi9TAlXHQfMjSmXyM4="></script>
     <script defer src="/lib.py.cad.cbpf/dev/en.search-dialog.min.fda123910557b5b3a328696105af51f85abc3cfc6784387c49b11b5b857b256f.js" integrity="sha256-/aEjkQVXtbOjKGlhBa9R&#43;Fq8PPxnhDh8SbEbW4V7JW8="></script>
   </body>
 </html>
