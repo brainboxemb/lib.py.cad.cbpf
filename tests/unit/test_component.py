@@ -2,6 +2,7 @@ from pathlib import Path
 
 import pytest
 
+from cbpf import ForgeError
 from cbpf.forge import Forge
 from cbpf.ir import ComponentIR
 
