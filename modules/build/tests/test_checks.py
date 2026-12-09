@@ -570,7 +570,11 @@ def test_source_tooling_preserves_product_installations(tmp_path, monkeypatch):
     )
     assert command[5:] == tuple(map(str, packages))
     assert by_name["clean_install"].command[1:] == (
-        "-I", "-m", "pip", "install", str(tmp_path)
+        "-I",
+        "-m",
+        "pip",
+        "install",
+        str(tmp_path),
     )
     assert by_name["clean_install"].needs == ("clean_env", "dev_install")
     assert set(by_name["integration"].needs) == {"dev_install", "clean_install"}

@@ -873,8 +873,7 @@ def _checks(
                         python,
                         "-I",
                         str(
-                            root
-                            / "modules/common/src/forge_dev_tools/source_setup.py"
+                            root / "modules/common/src/forge_dev_tools/source_setup.py"
                         ),
                         "--product",
                         str(step),

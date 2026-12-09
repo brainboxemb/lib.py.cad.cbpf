@@ -163,9 +163,7 @@ def runner_identity() -> dict[str, str]:
     if (
         not all(runner.values())
         or not re.fullmatch(r"[a-f0-9]{40}", runner["GITHUB_WORKFLOW_SHA"])
-        or any(
-            os.environ.get(key) for key in _AMBIENT_KEYS if key != "PYTHONPATH"
-        )
+        or any(os.environ.get(key) for key in _AMBIENT_KEYS if key != "PYTHONPATH")
     ):
         raise ValueError("Unidentified runner or ambient Python/test overrides")
     runner.update(
@@ -180,9 +178,8 @@ def runner_identity() -> dict[str, str]:
         )
 
         packages = qualification_packages(Path.cwd())
-        if (
-            os.environ["PYTHONPATH"] != source_path(packages)
-            or not all((package / "src").is_dir() for package in packages)
+        if os.environ["PYTHONPATH"] != source_path(packages) or not all(
+            (package / "src").is_dir() for package in packages
         ):
             raise ValueError("Unidentified source tooling paths")
         runner["tooling_source"] = SOURCE_TOOLING_ID
@@ -202,9 +199,7 @@ def python_identity() -> dict[str, Any]:
     }
 
 
-def _verify_source_interpreters(
-    dev: str, interpreters: dict[str, Any]
-) -> None:
+def _verify_source_interpreters(dev: str, interpreters: dict[str, Any]) -> None:
     """Verify actual namespace origins, not only the requested import path."""
     _verify_source_distributions(interpreters)
     from forge_dev_tools.source_setup import qualification_packages
@@ -218,9 +213,7 @@ def _verify_source_interpreters(
         "print(json.dumps(list(forge_dev_tools.__path__)))"
     )
     for python in (sys.executable, dev):
-        observed = json.loads(
-            subprocess.check_output([python, "-c", code], text=True)
-        )
+        observed = json.loads(subprocess.check_output([python, "-c", code], text=True))
         if observed != expected:
             raise ValueError("Actual tooling namespace differs from the checkout")
 
