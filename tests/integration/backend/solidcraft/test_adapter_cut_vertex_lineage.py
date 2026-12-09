@@ -7,8 +7,8 @@ import pytest
 from cbpf.backend.solidcraft.edges import adjacent_faces
 from cbpf.ir import ModelIR, ShapeIR
 from cbpf.ir.extrude import ExtrudeIR
-from cbpf.ir.primitives2d.contour import ContourIR, ContourVertexIR, LineSegmentIR
 from cbpf.ir.parameter import ParameterIR
+from cbpf.ir.primitives2d.contour import ContourIR, ContourVertexIR, LineSegmentIR
 from cbpf.ir.primitives3d import ConeIR
 from cbpf.ir.scalar import LiteralIR, scale_scalar
 from cbpf.ir.shape import BooleanIR, EdgeModifierIR
@@ -193,7 +193,10 @@ def _verify_fillet(backend, query, width, expected_volume):
     assert len(cylinders) == 4
     a = width / 2 + 0.5
     expected = sorted((x, y) for x in (-a, a) for y in (-a, a))
-    centers = sorted(tuple(cylinder["origin"][:2]) for cylinder in cylinders)
+    centers = sorted(
+        tuple(round(value, 6) for value in cylinder["origin"][:2])
+        for cylinder in cylinders
+    )
     for actual, corner in zip(centers, expected, strict=True):
         assert actual == pytest.approx(corner, abs=1e-6)
     assert all(abs(cylinder["axis"][2]) == pytest.approx(1) for cylinder in cylinders)
