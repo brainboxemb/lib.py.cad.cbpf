@@ -92,6 +92,19 @@ case identities and expected behavior unless an explicitly reviewed
 equivalent migration is recorded. Do not rename protocol fields or stable
 IDs merely to improve wording.
 
+### Reviewed case relocation
+
+The Box adapter module previously contained four pattern cases unrelated to
+rectangular-solid geometry. Move the unchanged pattern test and its helper
+to `tests/integration/backend/solidcraft/test_adapter_pattern.py`. The
+logical TEST-SOLPAT-COUNT-ONE-EDIT and its VER identity are unchanged.
+All four original suffixes (False-linear, False-rectangular, True-linear,
+True-rectangular) map to the same function and suffix in the new module.
+The original Box geometry case stays in place. Scope remains primary.
+The two scheduling weights are derived from the exact S136 permanent JUnit
+report (0.506 s Box; 0.751 + 0.522 + 0.862 + 0.860 = 2.995 s Pattern).
+This is an ownership correction, not a performance claim.
+
 ## Execution
 
 Both chats resume independently with the agreed autonomous roughly 30-minute productive-work target, subject to session limits. Continue independent approved tasks while CI runs. At batch completion report actual evidence, work done, blockers, decisions, necessary vs avoidable waits and the next package. Do not wait merely because a PR exists or claim unattended work.

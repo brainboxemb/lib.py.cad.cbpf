@@ -1,3 +1,5 @@
+"""Box construction, immutable geometry and dimension validation without CAD."""
+
 from dataclasses import FrozenInstanceError
 
 import pytest
@@ -8,6 +10,10 @@ from cbpf.ir import BoxIR
 
 @pytest.mark.verifies("VER-BOX-API-INTENT", id="TEST-BOX-API-INTENT")
 def test_box_intent() -> None:
+    """Given: A Box with literal dimensions 60, 40 and 10 mm.
+    When: Convert the Box to neutral geometry and attempt to change its length.
+    Then: Dimensions are floats with the stated values; mutation is rejected.
+    """
     ir = Box(60, 40, 10).to_ir().geometry
     assert ir == BoxIR(60.0, 40.0, 10.0)
     assert all(type(value) is float for value in (ir.length, ir.width, ir.height))
@@ -36,7 +42,7 @@ def test_box_intent() -> None:
 def test_invalid_dimensions(owner, index, bad) -> None:
     """Given: A Box dimension with an invalid literal or parameter value.
     When: Construct the public Box or its typed geometry directly.
-    Then: The dimension is rejected during model definition.
+    Then: ForgeError reports INVALID_DIMENSION during model_definition.
     """
     dimensions = [1, 2, 3]
     if owner is BoxIR and isinstance(bad, Parameter):
