@@ -170,6 +170,16 @@ def _check_archive(
     git("add", ".")
     git("commit", "-m", "published qualification")
     evidence = git("rev-parse", "HEAD")
+    valid_manifest = manifest.read_text()
+    stale = json.loads(valid_manifest)
+    stale["source_sha"] = baseline
+    manifest.write_text(json.dumps(stale))
+    git("add", ".")
+    git("commit", "-m", "stale qualification")
+    stale_evidence = git("rev-parse", "HEAD")
+    manifest.write_text(valid_manifest)
+    git("add", ".")
+    git("commit", "-m", "restore qualification")
     git("switch", "dev")
     git("remote", "add", "origin", str(remote))
     git("push", "origin", "dev", "archive/steps", "build/dev")
@@ -223,6 +233,8 @@ def _check_archive(
         git("config", "user.email", "test@example.invalid")
 
     assert verify_legacy(repo) == rows
+    with pytest.raises(ValueError, match="Only fully qualified development evidence"):
+        archive_accepted(repo, source, stale_evidence)
     with pytest.raises(ValueError, match="checkout differs"):
         archive_accepted(repo, baseline, evidence)
     with monkeypatch.context() as patch:

@@ -50,6 +50,14 @@ def test_explicit_recovery_uses_current_archive_only_for_modern_source(
     _check_checkout(tmp_path, monkeypatch, modern, already_archived, recovery=True)
 
 
+def test_explicit_recovery_reads_active_step_from_trusted_layout(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    _check_checkout(
+        tmp_path, monkeypatch, True, False, recovery=True, active_config=True
+    )
+
+
 def test_archive_rejects_wrong_checkout_before_execution(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
@@ -68,6 +76,7 @@ def _check_checkout(
     already_archived: bool,
     *,
     recovery: bool,
+    active_config: bool = False,
 ) -> None:
     trusted = tmp_path.parent / "workflow-source" / "modules"
     monkeypatch.setattr(
@@ -80,13 +89,20 @@ def _check_checkout(
         (tmp_path / "modules/common/src").mkdir(parents=True)
     else:
         (tmp_path / "tools/src").mkdir(parents=True)
-    (tmp_path / "step.txt").write_text("step0133\n")
+    if active_config:
+        (tmp_path / "ci.yml").write_text("active_step: step0133\n")
+        (tmp_path / "pyproject.toml").write_text("")
+    else:
+        (tmp_path / "step.txt").write_text("step0133\n")
     output = tmp_path / "github-output"
     monkeypatch.setenv("GITHUB_OUTPUT", str(output))
     git = Mock(side_effect=[SOURCE, "", "", "existing" if already_archived else ""])
     run = Mock()
     monkeypatch.setattr(archive_workflow, "_git", git)
     monkeypatch.setattr(archive_workflow.subprocess, "run", run)
+
+    layout = Mock(return_value="step0133\n")
+    monkeypatch.setattr(archive_workflow.subprocess, "check_output", layout)
 
     archive_workflow.archive_checkout(tmp_path, SOURCE, EVIDENCE, recovery=recovery)
 
@@ -118,6 +134,16 @@ def _check_checkout(
         else (tmp_path / "tools/src",)
     )
     assert call.kwargs["env"]["PYTHONPATH"] == os.pathsep.join(map(str, roots))
+    if active_config:
+        layout.assert_called_once()
+        assert layout.call_args.args[0][1:3] == ["-P", "-c"]
+        assert layout.call_args.kwargs["cwd"] == tmp_path
+        assert (
+            layout.call_args.kwargs["env"]["PYTHONPATH"]
+            == call.kwargs["env"]["PYTHONPATH"]
+        )
+    else:
+        layout.assert_not_called()
     assert run.call_count == (2 if modern else 1)
     if modern:
         setup = run.call_args_list[0]
