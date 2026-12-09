@@ -6,9 +6,9 @@ title: "Cheatsheet"
 
 Snapshot: **step0130**
 
-Qualified source: `01f99a81078541a8e6ada2319633df8e18f414a5`
+Qualified source: `f8c6121c35adb67c94fc561f1ccd20356825d5fb`
 
-Qualification: **passed (adopted)**
+Qualification: **passed**
 
 {{< forge-anchor "forge-api-cheatsheet-marker" "" >}}
 
@@ -166,7 +166,7 @@ Qualification: **passed (adopted)**
 
 | Operation | Kind | Syntax | Description |
 | --- | --- | --- | --- |
-| [feature](../api/features/#features-feature) | Function | `feature(name, *, suppressed=False)` | Explicitly name one authored cut in the body history. |
+| [feature](../api/features/#features-feature) | Function | `feature(name, *, suppressed=False)` | Explicitly name one supported authored history operation. |
 | [Loft](../api/features/#features-loft) | Function | `Loft(sections, *, name=None)` | Connect two completed closed sketch sections with one native solid loft. |
 
 ## Features — Methods and operators
