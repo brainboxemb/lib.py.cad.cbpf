@@ -182,12 +182,13 @@ def _verify(backend, query, values, modifier, *, holes=4, modified=4):
     else:
         # Revolve the square-minus-quarter-circle cross section. Its area
         # and radial first moment give the volume by Pappus's theorem.
-        removal = 2 * math.pi * (
-            radius * distance**2 * (1 - math.pi / 4)
-            + distance**3 * (5 / 6 - math.pi / 4)
-        )
+        area = distance**2 * (1 - math.pi / 4)
+        moment = distance**3 * (5 / 6 - math.pi / 4)
+        removal = 2 * math.pi * (radius * area + moment)
     expected = (
-        80 * 60 * thickness - holes * math.pi * radius**2 * thickness - modified * removal
+        80 * 60 * thickness
+        - holes * math.pi * radius**2 * thickness
+        - modified * removal
     )
     assert body.volume_mm3 == pytest.approx(expected, abs=1e-4, rel=0)
     faces = query(backend, "model.faces", {"body": "Plate"})["faces"]
