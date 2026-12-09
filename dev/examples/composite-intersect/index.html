@@ -17,9 +17,9 @@ from cbpf import Box a = Box(60, 40, 10) b = Box(20, 20, 20).move(x=-5) c = Box(
 No named model parameters declared.
 Expected model setup (IR) { &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;left&#34;: { &#34;geometry&#34;: { &#34;height&#34;: 10, &#34;length&#34;: 60, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: 40 }, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;operation&#34;: &#34;intersect&#34;, &#34;right&#34;: { &#34;geometry&#34;: { &#34;left&#34;: { &#34;geometry&#34;: { &#34;height&#34;: 20, &#34;length&#34;: 20, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: 20 }, &#34;position&#34;: [ -5, 0, 0 ] }, &#34;operation&#34;: &#34;join&#34;, &#34;right&#34;: { &#34;geometry&#34;: { &#34;height&#34;: 20, &#34;length&#34;: 20, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: 20 }, &#34;position&#34;: [ 5, 0, 0 ] }, &#34;type&#34;: &#34;boolean&#34; }, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;type&#34;: &#34;boolean&#34; }, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 Body Closed Volume (mm³) Bounds (mm) Box true 6000 Min: [-15,-10,-5]
-Max: [15,10,5] Complete published geometry report { &#34;checks&#34;: { &#34;body_count&#34;: true, &#34;closed&#34;: true, &#34;created_identity&#34;: true, &#34;maximum&#34;: true, &#34;minimum&#34;: true, &#34;volume_mm3&#34;: true }, &#34;execution_id&#34;: &#34;e818fab1-7166-4fbe-8f61-65b970e75567&#34;, &#34;expected&#34;: { &#34;body_count&#34;: 1, &#34;closed&#34;: true, &#34;maximum&#34;: [ 15, 10, 5 ], &#34;minimum&#34;: [ -15, -10, -5 ], &#34;volume_mm3&#34;: 6000 }, &#34;observed&#34;: { &#34;body_count&#34;: 1, &#34;closed&#34;: true, &#34;maximum&#34;: [ 15, 10, 5 ], &#34;minimum&#34;: [ -15, -10, -5 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 6000 }, &#34;result&#34;: &#34;passed&#34;, &#34;tolerances&#34;: { &#34;coordinates_mm&#34;: 0.000001, &#34;volume_mm3&#34;: 0.00001 } } Published files Execution evidence Geometry verification IR Native session trace Qualification context step0133 · passed (adopted)
-Source revision: 515244b09ae0b7182f2f402df6cf9190e0b59fa2
-Original execution: c8852b7b1aea95f05a18684c6ccd3174a400ec6a · Adoption evidence." /><link rel="canonical" href="https://brainboxemb.github.io/lib.py.cad.cbpf/dev/examples/composite-intersect/" itemprop="url" />
+Max: [15,10,5] Complete published geometry report { &#34;checks&#34;: { &#34;body_count&#34;: true, &#34;closed&#34;: true, &#34;created_identity&#34;: true, &#34;maximum&#34;: true, &#34;minimum&#34;: true, &#34;volume_mm3&#34;: true }, &#34;execution_id&#34;: &#34;93fe1cf1-bfa3-4c4d-b7b9-8d0d8d4c25d9&#34;, &#34;expected&#34;: { &#34;body_count&#34;: 1, &#34;closed&#34;: true, &#34;maximum&#34;: [ 15, 10, 5 ], &#34;minimum&#34;: [ -15, -10, -5 ], &#34;volume_mm3&#34;: 6000 }, &#34;observed&#34;: { &#34;body_count&#34;: 1, &#34;closed&#34;: true, &#34;maximum&#34;: [ 15, 10, 5 ], &#34;minimum&#34;: [ -15, -10, -5 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 6000 }, &#34;result&#34;: &#34;passed&#34;, &#34;tolerances&#34;: { &#34;coordinates_mm&#34;: 0.000001, &#34;volume_mm3&#34;: 0.00001 } } Published files Execution evidence Geometry verification IR Native session trace Qualification context step0133 · passed (adopted)
+Source revision: d99a63fbf65ca410eba6e59beff8efeb0443ab53
+Original execution: 7a2a2ad2b351a1708378e5b79840bc14e8dab556 · Adoption evidence." /><link rel="canonical" href="https://brainboxemb.github.io/lib.py.cad.cbpf/dev/examples/composite-intersect/" itemprop="url" />
 
 <meta property="og:title" content="composite intersect">
 <meta
@@ -611,7 +611,7 @@ model = a &amp; (b &#43; c)
     &#34;minimum&#34;: true,
     &#34;volume_mm3&#34;: true
   },
-  &#34;execution_id&#34;: &#34;e818fab1-7166-4fbe-8f61-65b970e75567&#34;,
+  &#34;execution_id&#34;: &#34;93fe1cf1-bfa3-4c4d-b7b9-8d0d8d4c25d9&#34;,
   &#34;expected&#34;: {
     &#34;body_count&#34;: 1,
     &#34;closed&#34;: true,
@@ -657,8 +657,8 @@ model = a &amp; (b &#43; c)
   
   Qualification context
   step0133 · passed (adopted)
-  Source revision: 515244b09ae0b7182f2f402df6cf9190e0b59fa2
-  Original execution: c8852b7b1aea95f05a18684c6ccd3174a400ec6a · Adoption evidence.
+  Source revision: d99a63fbf65ca410eba6e59beff8efeb0443ab53
+  Original execution: 7a2a2ad2b351a1708378e5b79840bc14e8dab556 · Adoption evidence.
   
 
     
@@ -682,9 +682,9 @@ from cbpf import Box a = Box(60, 40, 10) b = Box(20, 20, 20).move(x=-5) c = Box(
 No named model parameters declared.
 Expected model setup (IR) { &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;left&#34;: { &#34;geometry&#34;: { &#34;height&#34;: 10, &#34;length&#34;: 60, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: 40 }, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;operation&#34;: &#34;intersect&#34;, &#34;right&#34;: { &#34;geometry&#34;: { &#34;left&#34;: { &#34;geometry&#34;: { &#34;height&#34;: 20, &#34;length&#34;: 20, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: 20 }, &#34;position&#34;: [ -5, 0, 0 ] }, &#34;operation&#34;: &#34;join&#34;, &#34;right&#34;: { &#34;geometry&#34;: { &#34;height&#34;: 20, &#34;length&#34;: 20, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: 20 }, &#34;position&#34;: [ 5, 0, 0 ] }, &#34;type&#34;: &#34;boolean&#34; }, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;type&#34;: &#34;boolean&#34; }, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 Body Closed Volume (mm³) Bounds (mm) Box true 6000 Min: [-15,-10,-5]
-Max: [15,10,5] Complete published geometry report { &#34;checks&#34;: { &#34;body_count&#34;: true, &#34;closed&#34;: true, &#34;created_identity&#34;: true, &#34;maximum&#34;: true, &#34;minimum&#34;: true, &#34;volume_mm3&#34;: true }, &#34;execution_id&#34;: &#34;e818fab1-7166-4fbe-8f61-65b970e75567&#34;, &#34;expected&#34;: { &#34;body_count&#34;: 1, &#34;closed&#34;: true, &#34;maximum&#34;: [ 15, 10, 5 ], &#34;minimum&#34;: [ -15, -10, -5 ], &#34;volume_mm3&#34;: 6000 }, &#34;observed&#34;: { &#34;body_count&#34;: 1, &#34;closed&#34;: true, &#34;maximum&#34;: [ 15, 10, 5 ], &#34;minimum&#34;: [ -15, -10, -5 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 6000 }, &#34;result&#34;: &#34;passed&#34;, &#34;tolerances&#34;: { &#34;coordinates_mm&#34;: 0.000001, &#34;volume_mm3&#34;: 0.00001 } } Published files Execution evidence Geometry verification IR Native session trace Qualification context step0133 · passed (adopted)
-Source revision: 515244b09ae0b7182f2f402df6cf9190e0b59fa2
-Original execution: c8852b7b1aea95f05a18684c6ccd3174a400ec6a · Adoption evidence.">
+Max: [15,10,5] Complete published geometry report { &#34;checks&#34;: { &#34;body_count&#34;: true, &#34;closed&#34;: true, &#34;created_identity&#34;: true, &#34;maximum&#34;: true, &#34;minimum&#34;: true, &#34;volume_mm3&#34;: true }, &#34;execution_id&#34;: &#34;93fe1cf1-bfa3-4c4d-b7b9-8d0d8d4c25d9&#34;, &#34;expected&#34;: { &#34;body_count&#34;: 1, &#34;closed&#34;: true, &#34;maximum&#34;: [ 15, 10, 5 ], &#34;minimum&#34;: [ -15, -10, -5 ], &#34;volume_mm3&#34;: 6000 }, &#34;observed&#34;: { &#34;body_count&#34;: 1, &#34;closed&#34;: true, &#34;maximum&#34;: [ 15, 10, 5 ], &#34;minimum&#34;: [ -15, -10, -5 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 6000 }, &#34;result&#34;: &#34;passed&#34;, &#34;tolerances&#34;: { &#34;coordinates_mm&#34;: 0.000001, &#34;volume_mm3&#34;: 0.00001 } } Published files Execution evidence Geometry verification IR Native session trace Qualification context step0133 · passed (adopted)
+Source revision: d99a63fbf65ca410eba6e59beff8efeb0443ab53
+Original execution: 7a2a2ad2b351a1708378e5b79840bc14e8dab556 · Adoption evidence.">
 	<meta itemprop="wordCount" content="423">
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="composite intersect">
@@ -696,9 +696,9 @@ from cbpf import Box a = Box(60, 40, 10) b = Box(20, 20, 20).move(x=-5) c = Box(
 No named model parameters declared.
 Expected model setup (IR) { &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;left&#34;: { &#34;geometry&#34;: { &#34;height&#34;: 10, &#34;length&#34;: 60, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: 40 }, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;operation&#34;: &#34;intersect&#34;, &#34;right&#34;: { &#34;geometry&#34;: { &#34;left&#34;: { &#34;geometry&#34;: { &#34;height&#34;: 20, &#34;length&#34;: 20, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: 20 }, &#34;position&#34;: [ -5, 0, 0 ] }, &#34;operation&#34;: &#34;join&#34;, &#34;right&#34;: { &#34;geometry&#34;: { &#34;height&#34;: 20, &#34;length&#34;: 20, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: 20 }, &#34;position&#34;: [ 5, 0, 0 ] }, &#34;type&#34;: &#34;boolean&#34; }, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;type&#34;: &#34;boolean&#34; }, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 Body Closed Volume (mm³) Bounds (mm) Box true 6000 Min: [-15,-10,-5]
-Max: [15,10,5] Complete published geometry report { &#34;checks&#34;: { &#34;body_count&#34;: true, &#34;closed&#34;: true, &#34;created_identity&#34;: true, &#34;maximum&#34;: true, &#34;minimum&#34;: true, &#34;volume_mm3&#34;: true }, &#34;execution_id&#34;: &#34;e818fab1-7166-4fbe-8f61-65b970e75567&#34;, &#34;expected&#34;: { &#34;body_count&#34;: 1, &#34;closed&#34;: true, &#34;maximum&#34;: [ 15, 10, 5 ], &#34;minimum&#34;: [ -15, -10, -5 ], &#34;volume_mm3&#34;: 6000 }, &#34;observed&#34;: { &#34;body_count&#34;: 1, &#34;closed&#34;: true, &#34;maximum&#34;: [ 15, 10, 5 ], &#34;minimum&#34;: [ -15, -10, -5 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 6000 }, &#34;result&#34;: &#34;passed&#34;, &#34;tolerances&#34;: { &#34;coordinates_mm&#34;: 0.000001, &#34;volume_mm3&#34;: 0.00001 } } Published files Execution evidence Geometry verification IR Native session trace Qualification context step0133 · passed (adopted)
-Source revision: 515244b09ae0b7182f2f402df6cf9190e0b59fa2
-Original execution: c8852b7b1aea95f05a18684c6ccd3174a400ec6a · Adoption evidence.">
+Max: [15,10,5] Complete published geometry report { &#34;checks&#34;: { &#34;body_count&#34;: true, &#34;closed&#34;: true, &#34;created_identity&#34;: true, &#34;maximum&#34;: true, &#34;minimum&#34;: true, &#34;volume_mm3&#34;: true }, &#34;execution_id&#34;: &#34;93fe1cf1-bfa3-4c4d-b7b9-8d0d8d4c25d9&#34;, &#34;expected&#34;: { &#34;body_count&#34;: 1, &#34;closed&#34;: true, &#34;maximum&#34;: [ 15, 10, 5 ], &#34;minimum&#34;: [ -15, -10, -5 ], &#34;volume_mm3&#34;: 6000 }, &#34;observed&#34;: { &#34;body_count&#34;: 1, &#34;closed&#34;: true, &#34;maximum&#34;: [ 15, 10, 5 ], &#34;minimum&#34;: [ -15, -10, -5 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 6000 }, &#34;result&#34;: &#34;passed&#34;, &#34;tolerances&#34;: { &#34;coordinates_mm&#34;: 0.000001, &#34;volume_mm3&#34;: 0.00001 } } Published files Execution evidence Geometry verification IR Native session trace Qualification context step0133 · passed (adopted)
+Source revision: d99a63fbf65ca410eba6e59beff8efeb0443ab53
+Original execution: 7a2a2ad2b351a1708378e5b79840bc14e8dab556 · Adoption evidence.">
 
     <link rel="preload" href="/lib.py.cad.cbpf/dev/css/compiled/main.min.9b182cf15584dbbc771ab692f0f4a71485e34e8d1f9ccd15700d45796c1d8dec.css" as="style" integrity="sha256-mxgs8VWE27x3GraS8PSnFIXjTo0fnM0VcA1FeWwdjew=" />
     <link href="/lib.py.cad.cbpf/dev/css/compiled/main.min.9b182cf15584dbbc771ab692f0f4a71485e34e8d1f9ccd15700d45796c1d8dec.css" rel="stylesheet" integrity="sha256-mxgs8VWE27x3GraS8PSnFIXjTo0fnM0VcA1FeWwdjew=" />
@@ -1227,7 +1227,7 @@ Original execution: c8852b7b1aea95f05a18684c6ccd3174a400ec6a · Adoption evidenc
   <h2>Model</h2>
   
     <figure class="forge-example-preview">
-      <a href="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/5fc2fbb1a97ca17d6e13af0d5ecae66622205cda/current/step0133/examples/composite_intersect/preview.png"><img src="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/5fc2fbb1a97ca17d6e13af0d5ecae66622205cda/current/step0133/examples/composite_intersect/preview.png" alt="Native preview of composite intersect" loading="lazy"></a>
+      <a href="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/a2b9da1aee93040a4d1751ea0dfeb79833576861/current/step0133/examples/composite_intersect/preview.png"><img src="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/a2b9da1aee93040a4d1751ea0dfeb79833576861/current/step0133/examples/composite_intersect/preview.png" alt="Native preview of composite intersect" loading="lazy"></a>
       <figcaption>Published native model preview</figcaption>
     </figure>
   
@@ -1674,7 +1674,7 @@ Original execution: c8852b7b1aea95f05a18684c6ccd3174a400ec6a · Adoption evidenc
     
   
   <h2>Model source</h2>
-  <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/515244b09ae0b7182f2f402df6cf9190e0b59fa2/examples/composite_intersect/model.py"><code>examples/composite_intersect/model.py</code></a></p>
+  <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d99a63fbf65ca410eba6e59beff8efeb0443ab53/examples/composite_intersect/model.py"><code>examples/composite_intersect/model.py</code></a></p>
   <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">cbpf</span> <span class="kn">import</span> <span class="n">Box</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="n">a</span> <span class="o">=</span> <span class="n">Box</span><span class="p">(</span><span class="mi">60</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="mi">10</span><span class="p">)</span>
@@ -1803,7 +1803,7 @@ Original execution: c8852b7b1aea95f05a18684c6ccd3174a400ec6a · Adoption evidenc
     "minimum": true,
     "volume_mm3": true
   },
-  "execution_id": "e818fab1-7166-4fbe-8f61-65b970e75567",
+  "execution_id": "93fe1cf1-bfa3-4c4d-b7b9-8d0d8d4c25d9",
   "expected": {
     "body_count": 1,
     "closed": true,
@@ -1845,12 +1845,12 @@ Original execution: c8852b7b1aea95f05a18684c6ccd3174a400ec6a · Adoption evidenc
   
   <h2>Published files</h2>
   
-    <ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5fc2fbb1a97ca17d6e13af0d5ecae66622205cda/current/step0133/examples/composite_intersect/execution.json">Execution evidence</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5fc2fbb1a97ca17d6e13af0d5ecae66622205cda/current/step0133/examples/composite_intersect/verification.json">Geometry verification</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5fc2fbb1a97ca17d6e13af0d5ecae66622205cda/current/step0133/examples/composite_intersect/ir.json">IR</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5fc2fbb1a97ca17d6e13af0d5ecae66622205cda/current/step0133/examples/composite_intersect/session.json">Native session trace</a></li></ul>
+    <ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a2b9da1aee93040a4d1751ea0dfeb79833576861/current/step0133/examples/composite_intersect/execution.json">Execution evidence</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a2b9da1aee93040a4d1751ea0dfeb79833576861/current/step0133/examples/composite_intersect/verification.json">Geometry verification</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a2b9da1aee93040a4d1751ea0dfeb79833576861/current/step0133/examples/composite_intersect/ir.json">IR</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a2b9da1aee93040a4d1751ea0dfeb79833576861/current/step0133/examples/composite_intersect/session.json">Native session trace</a></li></ul>
   
   <h2>Qualification context</h2>
   <p>step0133 · passed (adopted)</p>
-  <p>Source revision: <code>515244b09ae0b7182f2f402df6cf9190e0b59fa2</code></p>
-  <p>Original execution: <code>c8852b7b1aea95f05a18684c6ccd3174a400ec6a</code> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5fc2fbb1a97ca17d6e13af0d5ecae66622205cda/current/step0133/adoption.json">Adoption evidence</a>.</p>
+  <p>Source revision: <code>d99a63fbf65ca410eba6e59beff8efeb0443ab53</code></p>
+  <p>Original execution: <code>7a2a2ad2b351a1708378e5b79840bc14e8dab556</code> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a2b9da1aee93040a4d1751ea0dfeb79833576861/current/step0133/adoption.json">Adoption evidence</a>.</p>
   
 </section>
 
@@ -2010,7 +2010,7 @@ not established. The tested disjoint intersection reports an error.
     </div>
   </dialog>
     <script defer src="/lib.py.cad.cbpf/dev/js/main.min.6f37622a40baf1aea45e427d480317d57c6dffc9eba99e6fe42c4fb361e8c894.js" integrity="sha256-bzdiKkC68a6kXkJ9SAMX1Xxt/8nrqZ5v5CxPs2HoyJQ="></script>
-<script defer src="/lib.py.cad.cbpf/dev/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/dev/en.search.min.917d87971c0c5979f20d0454ebba8801b8ac39da18820f9e36955c6c8f662955.js" integrity="sha256-kX2HlxwMWXnyDQRU67qIAbisOdoYgg&#43;eNpVcbI9mKVU="></script>
+<script defer src="/lib.py.cad.cbpf/dev/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/dev/en.search.min.2eb15bfc36a7c04bf1afc82b866c8f7eeaa67540021c25ab60cdf98bd4dddd16.js" integrity="sha256-LrFb/DanwEvxr8grhmyPfuqmdUACHCWrYM35i9Td3RY="></script>
     <script defer src="/lib.py.cad.cbpf/dev/en.search-dialog.min.fda123910557b5b3a328696105af51f85abc3cfc6784387c49b11b5b857b256f.js" integrity="sha256-/aEjkQVXtbOjKGlhBa9R&#43;Fq8PPxnhDh8SbEbW4V7JW8="></script>
   </body>
 </html>
