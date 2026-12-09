@@ -11,7 +11,7 @@ Ten direct frontend functions, representing fifteen collected unit cases, moved 
 | Check | Run | Result |
 | --- | --- | --- |
 | First draft | 48249174804 | Lint failed: retained ForgeError import missing |
-| Second draft | 48249365932 | Format failed: two blank lines required before nested decorators |
+| Second draft | 48249365932 | Format failed: missing blank lines before two nested decorators |
 | Corrected draft | 48249509046 | Source checks passed, 23.61 s |
 | Exact Ready | 48249770407 | All five layers passed, 225.95 s |
 | Permanent DEV and agent | 48250561232 | Evidence adoption passed, 38.29 s validation, no repeated tests |
