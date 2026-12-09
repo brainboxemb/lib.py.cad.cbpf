@@ -97,6 +97,10 @@ def test_hub75_exact_seam_loft_and_saved_edits():
             assert comparison["identical"]
             assert comparison["deviation"]["max_mm"] <= 0.05
             assert abs(comparison["difference"]["volume_mm3"]) <= 0.05
+            # Research only: retain the original independent proof above.
+            # Compare spacing on the same pair and two deliberately altered
+            # seam profiles. No coarser sampling is an acceptance gate.
+            _diagnostic_compare_spacing(backend, output, ref_body.name, comparison)
         finally:
             _write(output, "session", backend.trace)
     fresh = Forge()
@@ -200,3 +204,35 @@ def _verify(forge, backend, sections, size, fit, height):
 
 def _write(output, label, value):
     (output / (label + ".json")).write_text(json.dumps(value, indent=2))
+
+def _diagnostic_compare_spacing(backend, output, ref_name, baseline):
+    results = [{"fit_mm": 0.25, "spacing_mm": 0.25, "comparison": baseline}]
+    for fit_mm in (0.25, 0.31, 0.45, 0.25):
+        changed = _query(
+            backend,
+            "parameters.change",
+            {"name": "mid_fit_mm", "expression": fit_mm},
+        )
+        assert changed["errors"] == []
+        for spacing_mm in (0.25, 0.5, 1.0):
+            comparison = _query(
+                backend,
+                "inspect.compare",
+                {
+                    "a": "Base",
+                    "b": ref_name,
+                    "tolerance": 0.05,
+                    "spacing": spacing_mm,
+                    "measure_regions": False,
+                },
+            )
+            results.append(
+                {
+                    "fit_mm": fit_mm,
+                    "spacing_mm": spacing_mm,
+                    "comparison": comparison,
+                }
+            )
+    _write(output, "diagnostic-compare-spacing", results)
+    assert results[-3]["comparison"]["identical"]
+
