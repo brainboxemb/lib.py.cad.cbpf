@@ -12,13 +12,13 @@ specifications:
   - id: SPEC-JOINEDGE-INTENT
     title: Select an edge by its two source faces
     statement: >
-      Edges.between(receiver, tool, faces=(first, second)) shall select the
-      unique shared edge of the specified source faces after the join.
-      The two distinct names and face directions shall be retained in
-      their given order: first for the original receiver, second for
-      the tool. Directions shall refer to the placed solids before
-      joining, in component coordinates. Combining selectors shall
-      preserve the original receiver identity.
+      With two solid names and the faces argument, Edges.between shall
+      select the unique edge where the specified source faces meet after
+      joining. The first face belongs to the receiver and the second to
+      the tool; directions are interpreted after placement and before joining.
+      Combining selectors shall retain both selections and the original
+      receiver identity. Invalid names or face arguments shall raise
+      ForgeError.
   - id: SPEC-JOINEDGE-COMPAT
     title: Preserve existing selection forms
     statement: >
@@ -29,20 +29,20 @@ specifications:
     title: Identify the original solids
     statement: >
       Names shall identify the original receiver and a specific tool
-      in its ordered join history, not an unrelated solid or an
-      intermediate receiver name. A copied tool shall use its own name.
+      in its ordered join history. Intermediate joins shall not introduce
+      a new receiver identity. A copied tool shall use its own name.
       Missing, repeated or unrelated names shall be rejected.
   - id: SPEC-JOINEDGE-SCOPE
     title: Supported join history
     statement: >
-      Selection shall be supported only on a continuous sequence of joins
-      with independently realized solids. Cuts, intersections and other
-      intervening topology operations are outside this scope. A directly
-      applied primitive or face extrusion shall not be realized as a
-      separate solid merely to support this selection.
+      Selection shall be supported only when separately created solids
+      are joined in a continuous sequence. Cuts, intersections and other
+      intervening topology operations are outside this scope.
+      A primitive or face extrusion applied directly to a solid shall
+      not be created separately just to support this selection.
   - id: SPEC-JOINEDGE-EDIT
     title: Retain the selected edge during model changes
     statement: >
-      A supported fillet or chamfer at a named join edge shall retain
-      the intended material edge after later joins and parameter edits
-      in a saved model.
+      A supported edge modification shall use the intended join edge
+      after later joins and continue to use it when parameters are
+      edited in a saved model.

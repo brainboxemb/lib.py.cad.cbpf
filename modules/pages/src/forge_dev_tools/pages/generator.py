@@ -1692,40 +1692,45 @@ def _family_reading_view(
         elif example.get("preview"):
             url = example["preview"]
             lines.extend([f"![Native model preview]({url})", ""])
-    lines.extend(
-        [
-            "## Expected behavior",
-            "",
-            "| Specification | Required behavior | Verification |",
-            "| --- | --- | --- |",
-        ]
-    )
+    lines.extend(["## Expected behavior", ""])
     for clause in clauses:
+        identifier = clause["id"]
         title = _spec_title(clause)
-        anchor = clause["id"].lower()
+        anchor = identifier.lower()
         label = f'{{{{< forge-anchor "{anchor}" {json.dumps(title, ensure_ascii=False)} >}}}}'
-        label += f"<br>`{clause['id']}`"
         direct = [
-            record for record in verifications if clause["id"] in record["verifies"]
+            record for record in verifications if identifier in record["verifies"]
         ]
         backend_ids = {
-            record["id"] for record in backends if clause["id"] in record["realizes"]
+            record["id"] for record in backends if identifier in record["realizes"]
         }
         indirect = [
             record
             for record in verifications
             if record not in direct and backend_ids.intersection(record["verifies"])
         ]
-        links = ", ".join(
-            f"[{_spec_title(record)}](#{record['id'].lower()})" for record in direct
-        ) or "No direct verification"
+        links = (
+            " · ".join(
+                f"[{_spec_title(record)}](#{record['id'].lower()})" for record in direct
+            )
+            or "No direct verification"
+        )
+        lines.extend(
+            [
+                f"**{label}** — `{identifier}`",
+                "",
+                _cell(clause["statement"]),
+                "",
+                "**Verification:** " + links,
+                "",
+            ]
+        )
         if indirect:
-            links += "<br>Via backend: " + ", ".join(
+            links = " · ".join(
                 f"[{_spec_title(record)}](#{record['id'].lower()})"
                 for record in indirect
             )
-        lines.append(f"| {label} | {_cell(clause['statement'])} | {links} |")
-    lines.append("")
+            lines.extend(["**Backend verification:** " + links, ""])
     if selected or selected_geometry:
         lines.extend(
             [

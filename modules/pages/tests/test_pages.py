@@ -27,12 +27,18 @@ def test_primary_reference_routes_keep_exact_names_and_order() -> None:
         assert cards[1].startswith('{{< forge-route "cheatsheet/" "Cheatsheet" ')
         assert len(cards) == (6 if optional else 2)
         if optional:
-            assert cards[2].startswith('{{< forge-route "modeling-guide/" "Modeling Guide" ')
-            assert cards[3].startswith('{{< forge-route "specifications/" "Specifications" ')
+            assert cards[2].startswith(
+                '{{< forge-route "modeling-guide/" "Modeling Guide" '
+            )
+            assert cards[3].startswith(
+                '{{< forge-route "specifications/" "Specifications" '
+            )
             assert cards[4].startswith(
                 '{{< forge-route "specifications/verification-matrix/" "Verification" '
             )
-            assert cards[5].startswith('{{< forge-route "model-authoring/" "Model Authoring" ')
+            assert cards[5].startswith(
+                '{{< forge-route "model-authoring/" "Model Authoring" '
+            )
 
 
 def test_junit_totals() -> None:

@@ -45,7 +45,6 @@
     {{ with $example.artifacts }}<ul>{{ range $label, $url := . }}<li><a href="{{ $url }}">{{ $label }}</a></li>{{ end }}</ul>{{ end }}
   {{ end }}
   <h3 id="{{ replace $family.key "/" "-" }}-behavior">Expected behavior</h3>
-  <table><thead><tr><th>Specification</th><th>Required behavior</th><th>Verification</th></tr></thead><tbody>
   {{ $local := slice }}
   {{ range $clause := $family.specifications }}
     {{ $local = $local | append $clause.id }}
@@ -59,16 +58,19 @@
       {{ if in .verifies $clause.id }}{{ $direct = $direct | append . }}
       {{ else if intersect .verifies $backendIDs }}{{ $indirect = $indirect | append . }}{{ end }}
     {{ end }}
-    <tr id="{{ lower $clause.id }}">
-      <td><strong>{{ partial "forge/record-title.html" $clause }}</strong><br><code>{{ $clause.id }}</code></td>
-      <td>{{ $clause.statement }}</td>
-      <td>
-        {{ range $i, $record := $direct }}{{ if $i }}, {{ end }}<a href="#{{ lower $record.id }}">{{ partial "forge/record-title.html" $record }}</a>{{ else }}No direct verification{{ end }}
-        {{ with $indirect }}<br>Via backend: {{ range $i, $record := . }}{{ if $i }}, {{ end }}<a href="#{{ lower $record.id }}">{{ partial "forge/record-title.html" $record }}</a>{{ end }}{{ end }}
-      </td>
-    </tr>
+    <div id="{{ lower $clause.id }}" class="forge-contract-anchor">
+      <p><strong>{{ partial "forge/record-title.html" $clause }}</strong> — <code>{{ $clause.id }}</code></p>
+      <p>{{ $clause.statement }}</p>
+      <p><strong>Verification:</strong>
+        {{ range $i, $record := $direct }}{{ if $i }} · {{ end }}<a href="#{{ lower $record.id }}">{{ partial "forge/record-title.html" $record }}</a>{{ else }}No direct verification{{ end }}
+      </p>
+      {{ with $indirect }}
+        <p><strong>Backend verification:</strong>
+          {{ range $i, $record := . }}{{ if $i }} · {{ end }}<a href="#{{ lower $record.id }}">{{ partial "forge/record-title.html" $record }}</a>{{ end }}
+        </p>
+      {{ end }}
+    </div>
   {{ end }}
-  </tbody></table>
   {{ with .backends }}
   <details class="forge-details">
     <summary>Backend specification ({{ len . }})</summary>

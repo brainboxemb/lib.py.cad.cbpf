@@ -83,22 +83,24 @@ def test_join_edge_specifications_link_to_their_verifications(
 ) -> None:
     """Check direct and backend-mediated links against the authored family."""
     _modeling_pages(tmp_path, modeling_data)
-    page = (tmp_path / "specifications/features/boolean-join-edges/index.md").read_text()
+    page = (
+        tmp_path / "specifications/features/boolean-join-edges/index.md"
+    ).read_text()
     assert "A retaining lip is joined to a base." in page
-    assert "| Specification | Required behavior | Verification |" in page
-    intent = next(
-        line for line in page.splitlines() if 'forge-anchor "spec-joinedge-intent"' in line
-    )
-    direct, indirect = intent.split("Via backend: ")
+    assert "## Expected behavior" in page
+    intent = page.split('forge-anchor "spec-joinedge-intent"', 1)[1].split(
+        'forge-anchor "spec-joinedge-compat"', 1
+    )[0]
+    direct, indirect = intent.split("**Backend verification:** ")
     assert "SPEC-JOINEDGE-INTENT" in direct
     for target in ("intent", "invalid", "native-fillet", "native-chamfer"):
         assert f"(#ver-joinedge-{target})" in direct
         assert f"(#ver-joinedge-{target})" not in indirect
     assert "(#ver-joinedge-observe)" in indirect
     assert "(#ver-joinedge-overloads)" not in intent
-    edit = next(
-        line for line in page.splitlines() if 'forge-anchor "spec-joinedge-edit"' in line
-    )
+    edit = page.split('forge-anchor "spec-joinedge-edit"', 1)[1].split(
+        "API definition", 1
+    )[0]
     assert "(#ver-joinedge-native-fillet)" in edit
     assert "[`SPEC-JOINEDGE-EDIT`](#spec-joinedge-edit)" in page
     assert 'forge-record "ver-joinedge-native-fillet"' in page

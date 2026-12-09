@@ -47,3 +47,41 @@ The current architecture folder contains ten Markdown files:
 The DHF already requires one authority per subject. Avoid inventing another requirements layer or duplicating the current SPEC and API sources. Before file moves, inventory incoming links, Hugo publication inputs, automated checks, actual source owners and historical coverage. Maintain redirects or update all consumers. Move in a separate reviewed slice; no broad relocation in this pilot. The current active architecture cannot be reliably reconstructed by merely deleting historic paragraphs.
 
 Review #567 before any general authoring-policy change: it is an older draft with explicit unmapped obligations, not an accepted writing standard. Coordinate with #374 before integrating overlapping work.
+
+## First implementation review (2026-12-09)
+
+Commit a70eafd1, PR #774. All four affected module jobs passed, and
+Pages run 48314340617 passed current-template, publisher, full preview
+and existing workspace browser checks. The independent family
+compatibility check covered 26 family routes. The qualification runner
+48314340554 stopped before product checks at formatting (1.8 s);
+correct the exact formatter output. No CAD was requested.
+
+The first actual rendered artifact 16290087946 exposed another
+readability problem: the three-column specification table compresses
+the requirement and up to nine links into adjacent cells. Raw HTML
+line breaks were omitted by Hugo, joining labels together. Inspection
+in Chromium of the artifact's HTML with its compiled CSS confirmed the
+direct fillet link opens the disclosure and the reverse link returns to
+the specification, on both detailed family and solid-modeling chapter.
+A local HTTP navigation was blocked by the execution environment, so
+the inspection used offline page content; it is not a hosted browser
+qualification.
+
+Replace the dense table with full-width titled clauses, a separate
+direct verification paragraph and, when applicable, a separate backend
+verification paragraph. Keep the existing anchors and avoid adding
+controlled record IDs to the table of contents. Retain the source
+schema and all relations. The test-specific fillet volume formula,
+bounds, radius and axis positions were taken from the existing test,
+not inferred from implementation. The saved-edit evidence is for a
+fillet; the separate chamfer case proves its initial geometry only.
+No claim of a chamfer saved-edit test is made. The tests continue to
+own exact comparison tolerances.
+
+Add a small browser regression to the existing Pages browser job,
+using the already rendered candidate page and existing Playwright
+installation; no extra CAD or Hugo invocation. Check actual
+SPEC-to-VER navigation, opening the verification, link to test source
+and back, on the family and chapter pages. The rendered source-only
+preview must not claim observed success.

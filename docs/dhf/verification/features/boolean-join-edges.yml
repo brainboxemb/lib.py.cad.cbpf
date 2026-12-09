@@ -21,7 +21,7 @@ verifications:
     owner: unit.frontend
     method: "Construct eight invalid scoped names and cardinal combinations."
     criteria:
-      - "Every combination raises the expected ForgeError."
+      - "Each of the eight invalid combinations raises ForgeError: equal or empty names, leading whitespace, one face instead of two, a noncardinal face, plain strings instead of Faces, or a name mixed with a Faces value in either position."
   - id: VER-JOINEDGE-ROLES
     title: Reject incorrect solid names
     verifies: [SPEC-JOINEDGE-ROLES]
@@ -78,7 +78,7 @@ verifications:
     method: "Join two lips and two lugs to Base. Round the two lip roots in one fillet, save, reopen and change height from 20 to 22 mm."
     criteria:
       - "One fillet command has exactly two edge references."
-      - "At creation, reopen and after the edit, one closed body named Base remains."
+      - "At creation, reopen and after the edit, one closed body named Base remains; the parameter edit reports no errors."
       - "For height h in mm, volume is 100*h + 520 + 2*(1 - pi/4)*0.8^2*16 mm³ (absolute tolerance 0.00001 mm³)."
       - "Bounds are (-10, -10, 0) to (5, 5, h) mm."
       - "Exactly two cylindrical faces have radius 0.8 mm, vertical axes and XY axis positions (-4.2, 0.8) and (0.8, -4.2) mm."
