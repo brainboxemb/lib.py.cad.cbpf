@@ -112,6 +112,56 @@ The Shell lineage criterion must distinguish a unique surviving split
 face from an ambiguous split: the existing test intentionally accepts the
 former and rejects the latter. No product behavior changes.
 
+### Source owner migration — Box and Hole
+
+The Box dimension matrix currently mixes public construction and direct IR
+construction. Separate the two boundaries without reducing its 60 cases:
+the existing API test and VER retain 30 public cases; 30 direct IR cases
+receive TEST-BOX-IR-DIMENSIONS and VER-BOX-IR-DIMENSIONS. Each retains the
+same dimension, invalid value, diagnostic code and phase. Direct IR inputs
+use ParameterIR and LiteralIR rather than a frontend Parameter. The literal
+Box intent case stays with the frontend test. Update the developer command
+and direct specification query to reflect both owners.
+
+The existing four Hole composition functions use public authoring and neutral
+IR only: move the complete module to unit/frontend. The first five functions
+of the flat Hole module inspect both authored intent and translated commands:
+move them unchanged to integration/source/test_hole_translation.py. The last
+two functions exercise HoleIR option validation; move them to unit/ir using
+a direct ShapeIR(BoxIR(...)) receiver. Do not mix public construction into
+these IR tests. Keep all existing markers, parameter values and assertions.
+The VER owner fields follow their test source. No modeling behavior or CAD
+scope changes.
+
+Acceptance: compare the full baseline and candidate JUnit sets, allowing
+only the documented file/layer moves and removal of the Box owner suffix
+from each separated matrix. Verify the 30 API and 30 IR cases, four
+composition cases, eight translation cases and six option cases.
+The old Box owner-specific VER coverage is partitioned, not removed.
+All remaining cases and their outcomes must agree.
+
+### Parameter edit and sheet verification ownership
+
+The current evidence has thirteen sheet verification records using the
+generic backend-integration label instead of the actual SolidCraft owner.
+Use the concrete owner already used by the remaining sheet criteria; do
+not change test code or acceptance values.
+
+The flat parameter-edit module has two command-translation cases built
+from neutral IR and one direct IR cycle rejection. Move the first two
+to unit/backend/test_parameter_edits.py and the third to
+unit/ir/test_parameter_edit_cycle.py. Keep all three test IDs and
+assertions. The existing VER-PARAM-SET-IR retains the two translation
+cases and their neutral input observations. Give the cycle rejection its
+own VER-PARAM-SET-CYCLE, linked to SPEC-PARAM-SET and owned by unit.ir.
+No change to the modeling contract or runtime; the verification relationship
+now identifies the source boundary that can independently reject a cycle.
+
+Acceptance: identical case outcomes and counts after the three documented
+path changes, unchanged sheet criteria and primary/Extended selection.
+The two explicitly held Tube criteria remain unmapped: retirement is a
+prior maintainer decision and is not changed by this ownership correction.
+
 ## Execution
 
 Both chats resume independently with the agreed autonomous roughly 30-minute productive-work target, subject to session limits. Continue independent approved tasks while CI runs. At batch completion report actual evidence, work done, blockers, decisions, necessary vs avoidable waits and the next package. Do not wait merely because a PR exists or claim unattended work.

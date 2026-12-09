@@ -11,14 +11,23 @@ verifications:
       - Six planar faces have the opposing X, Y and Z normals; their centroids are at the corresponding bounds face centers.
       - The opposing X, Y and Z face pairs have areas 400, 600 and 2400 mm² per face, respectively.
   - id: VER-BOX-API-DIMENSIONS
-    title: Reject invalid dimensions
+    title: Reject invalid public dimensions
     verifies: [primitives3d.box, SPEC-BOX-DIMENSIONS]
-    owner: unit.legacy
-    method: Construct Box and BoxIR with one invalid literal or initially invalid parameter at a time in each dimension.
+    owner: unit.frontend
+    method: Construct Box with one invalid literal or initially invalid parameter at a time in each dimension.
     criteria:
       - Reject True, the string "10", None, zero, -1, NaN, infinity and 10 raised to the power of 1000.
       - Reject a size parameter initially equal to zero or -1.
-      - Each of the 60 cases raises ForgeError with code INVALID_DIMENSION during model_definition.
+      - Each of the 30 cases raises ForgeError with code INVALID_DIMENSION during model_definition.
+  - id: VER-BOX-IR-DIMENSIONS
+    title: Reject invalid direct IR dimensions
+    verifies: [SPEC-BOX-DIMENSIONS]
+    owner: unit.ir
+    method: Construct BoxIR directly with one invalid literal or initially invalid ParameterIR at a time in each dimension.
+    criteria:
+      - Reject True, the string "10", None, zero, -1, NaN, infinity and 10 raised to the power of 1000.
+      - Reject a size parameter initially equal to zero or -1.
+      - Each of the 30 cases raises ForgeError with code INVALID_DIMENSION during model_definition.
   - id: VER-BOX-ANCHOR-SELECTION
     title: All 27 origin positions
     verifies: [SPEC-BOX-ANCHOR-SELECTION]
@@ -48,7 +57,7 @@ verifications:
   - id: VER-BOX-API-INTENT
     title: Literal model intent
     verifies: [primitives3d.box]
-    owner: unit.legacy
+    owner: unit.frontend
     method: Construct Box(60, 40, 10) and inspect the resulting BoxIR.
     criteria:
       - The three dimensions equal 60.0, 40.0 and 10.0 and are floats.

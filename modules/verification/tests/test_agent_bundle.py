@@ -53,7 +53,8 @@ def test_real_bundle_from_current_source(tmp_path, monkeypatch):
         assert human["guides"][key]["markdown"] == guide
         assert manifest["source_sha"] in guide
     workflow = (out / index["workflow"]).read_text()
-    assert "python -m pytest -q tests/unit/test_box.py" in workflow
+    assert "python -m pytest -q tests/unit/frontend/test_box.py" in workflow
+    assert "tests/unit/ir/test_box_dimensions.py" in workflow
     assert "python -m forge_dev_tools --active-step" in workflow
     category = json.loads((out / index["categories"]["primitives3d"]).read_text())
     path = category["topics"]["primitives3d.box"]["record"]

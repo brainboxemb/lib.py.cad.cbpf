@@ -8,13 +8,13 @@ verifications:
       - The negative axis and explicit Vector constructors produce equal drilling intent.
   - id: VER-DRILL-PLAN
     verifies: [SPEC-DRILL-APPLY, SPEC-DRILL-EXTENT, BKS-SC-DRILL-WIRE]
-    owner: unit.legacy
+    owner: integration.source
     method: "Lower explicit absolute blind and through-all holes on a named plate."
     criteria:
       - "Two plan steps; exact native target, normalized direction, position and diameter; depth only for blind; original receiver identity and name retained."
   - id: VER-DRILL-PARAMETER
     verifies: [SPEC-DRILL-EDIT, BKS-SC-DRILL-PATTERN]
-    owner: unit.legacy
+    owner: integration.source
     method: "Author a parameterized hole inside a named feature and pattern it."
     criteria:
       - "Named diameter parameter and feature label survive; native diameter is the parameter expression."
@@ -26,19 +26,19 @@ verifications:
       - "Each raises ForgeError."
   - id: VER-DRILL-PLACEMENT
     verifies: [SPEC-DRILL-APPLY, SPEC-DRILL-ENTRY, BKS-SC-DRILL-WIRE]
-    owner: unit.legacy
+    owner: integration.source
     method: "Attempt application before placement, then lower a placed through-all hole with omitted direction."
     criteria:
       - "Unplaced operation fails; neutral direction is absent, native depth and direction fields are omitted, and the target is retained."
   - id: VER-DRILL-OPTIONS
     verifies: [SPEC-DRILL-OPTIONS, BKS-SC-DRILL-WIRE]
-    owner: unit.legacy
+    owner: integration.source
     method: "Lower counterbore, countersink and standard cosmetic threaded holes."
     criteria:
       - "Exact expected recess sizes/depth/angle and thread designation, handedness, modeled flag and depth; standard threaded hole omits drill diameter."
   - id: VER-DRILL-FACE-OWNER
     verifies: [SPEC-DRILL-FACE]
-    owner: unit.legacy
+    owner: integration.source
     method: "Attach a hole to a plate datum and try applying it to an equal but distinct plate."
     criteria:
       - "Native plan retains the exact original face owner; distinct receiver fails."
