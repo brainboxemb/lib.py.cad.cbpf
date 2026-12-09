@@ -1,0 +1,59 @@
+# Change 0368 — Frontend scalar authoring structure
+
+Issue #812, part of #809. The maintainer directed the source structure
+review after S136, before further modeling extensions. Ordinary internal
+refactoring; keep the accepted product milestone unchanged.
+Software changes must follow S136 permanent qualification and archive.
+
+## Problem and scope
+
+The package root implements seven CAD math functions in cadmath.py.
+These functions only depend on frontend scalar construction. The
+frontend also separates parameter expressions, parameter edit authoring
+and scalar manufacturing compensation into unrelated root files.
+The existing component-specific parameter binding is a different
+responsibility and stays with components.
+
+Place the scalar authoring responsibilities in one package:
+
+```text
+cbpf/
+  cadmath.py                  public module exports only
+  frontend/
+    parameters/
+      __init__.py             existing parameter package interface
+      expressions.py         Parameter, Expression, scalar conversion,
+                             declaration tracking and binding
+      cadmath.py              seven existing math functions
+      edits.py                authored set conversion
+      compensation.py         Compensation, grow, shrink
+```
+
+Move the existing implementations rather than rewrite them. The public
+`cbpf.cadmath` module, root modeling exports and existing
+`cbpf.frontend.parameters` imports retain their object identities and
+signatures. The internal tapered box imports the owning frontend module.
+Update internal references to the two relocated implementation modules.
+Do not add another implementation, another scalar representation or
+extra compatibility modules for undocumented paths without demonstrated
+consumer need. The compiler and IR are unchanged in this slice.
+
+## Verification
+
+- Compare moved implementations to their previous definitions, excluding
+  intended import changes. Verify public exports refer to the same objects
+  as their owning implementation, not wrappers.
+- Retain all existing symbolic scalar, compensation, parameter edit,
+  source compilation and saved-model edit cases. Preserve declaration
+  tracking contexts, unit inference, expression serialization and diagnostics.
+- The API generator must still enumerate all seven `cbpf.cadmath` members
+  and retain their existing function contracts. Keep public symbols and
+  signatures unchanged. Verify the source and installed package routes.
+- Preserve the no-standalone-import memory compilation case.
+- Update the existing exact static file/import allowlist and verify
+  the internal frontend no longer imports the root CAD math facade.
+  Keep all unrelated rules and the complete qualification inventory.
+- Full Ready and permanent qualification. No new milestone or historical
+  snapshot change.
+
+No software implementation or test result is claimed by this record.
