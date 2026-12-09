@@ -88,20 +88,30 @@ def material_dependencies(node: ShapeIR) -> tuple[ShapeIR, ...]:
     return (lineage.receiver, *lineage.tools)
 
 
-def resolve_applied(receiver: ShapeIR, source_key: object) -> ShapeIR:
-    """Resolve exactly one eligible application by authored object identity."""
+def operation_matches(receiver: ShapeIR, source_key: object) -> tuple[ShapeIR, ...]:
+    """Find exact authored applications, newest first, independently of use.
+
+    A result snapshot identifies itself; an operand key may match several
+    applications. The caller decides which applications are admissible.
+    """
     matches = []
     for node in receiver_history(receiver):
         lineage = lineage_of(node)
-        if (
-            lineage is not None
-            and _eligible(lineage)
-            and (
-                node is source_key
-                or any(key is source_key for key in lineage.source_keys)
-            )
+        if lineage is not None and (
+            node is source_key
+            or any(key is source_key for key in lineage.source_keys)
         ):
             matches.append(node)
+    return tuple(matches)
+
+
+def resolve_applied(receiver: ShapeIR, source_key: object) -> ShapeIR:
+    """Resolve exactly one application under the existing cut/join policy."""
+    matches = [
+        node
+        for node in operation_matches(receiver, source_key)
+        if (lineage := lineage_of(node)) is not None and _eligible(lineage)
+    ]
     if len(matches) != 1:
         raise _invalid("Expected exactly one applied cut or join source.")
     return matches[0]
