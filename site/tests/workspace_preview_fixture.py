@@ -20,9 +20,9 @@ def main(public: Path, output: Path, repository: str) -> None:
         reader = _Example()
         reader.feed(path.read_text(encoding="utf-8"))
         match = allowed.fullmatch(reader.preview)
-        if match and reader.has_ver and reader.has_req:
+        if match and reader.has_ver and reader.has_spec:
             candidates.append((reader.authored_intent, path.stat().st_size, path, match))
-    assert candidates, "No rendered example with a pinned preview and linked REQ"
+    assert candidates, "No rendered example with a pinned preview and linked SPEC and VER"
     _, _, example, match = max(candidates, key=lambda item: (item[0], item[1], item[2]))
     revision, source_path = match.groups()
     assert ".." not in source_path.split("/")
@@ -46,7 +46,7 @@ class _Example(HTMLParser):
         super().__init__()
         self.preview = ""
         self.has_ver = False
-        self.has_req = False
+        self.has_spec = False
         self.authored_intent = False
 
     def handle_starttag(self, tag, attrs) -> None:
@@ -54,7 +54,7 @@ class _Example(HTMLParser):
         if tag == "img" and (values.get("alt") or "").startswith("Native preview of "):
             self.preview = values.get("src") or ""
         self.has_ver |= bool(values.get("data-example-verification"))
-        self.has_req |= (values.get("data-workspace-record") or "").startswith("REQ-")
+        self.has_spec |= (values.get("data-workspace-record") or "").startswith("SPEC-")
         self.authored_intent |= values.get("data-example-intent") == "authored-usage"
 
 
