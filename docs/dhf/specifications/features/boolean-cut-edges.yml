@@ -1,0 +1,7 @@
+title: Named Boolean cut vertex provenance
+api: [geometry.edges]
+specifications:
+  - id: SPEC-CUTEDGE-INTENT
+    statement: "Edges.from_vertices accepts exact names or owned vertex references from the immediate finite straight single-contour sketch cut on a primitive or joined receiver, including prior edge modifiers. Preserve material contour collections and existing selectors. Reject foreign, missing or unsupported references."
+  - id: SPEC-CUTEDGE-EDIT
+    statement: "Resolve only uniquely surviving exact cut-generated corner edges on the actual receiver; retain selected geometry through supported saved parameter edits. No coordinate fallback."

@@ -978,6 +978,10 @@ class Shape:
             collection = (
                 self.vertices if selection.kind == "vertices" else self.segments
             )
+            if selection.kind == "vertices" and not collection:
+                tool = self._intent.cut_vertex_tool()
+                if tool is not None:
+                    collection = vertices(contours(tool))
             names: list[str] = []
             for item in selection.names:
                 if isinstance(item, str):

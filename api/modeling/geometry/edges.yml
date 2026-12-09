@@ -21,6 +21,14 @@ usage:
       body = Polygon2D([("a", (0, 0)), ("b", (60, 0)), ("c", (60, 40)), ("d", (0, 40))]).extrude(15)
       vertex = body.vertices["b"]
       model = body.fillet(2, edges=Edges.from_vertices(vertex))
+  - description: Select sharp cut-generated corner edges from the immediate single straight sketch contour cut on a primitive or joined receiver without material contour provenance. Use the existing vertex selector; material vertex collections are unchanged. Missing or ambiguous surviving edges fail explicitly.
+    code: |
+      from cbpf import Box, Edges, Polygon2D, Sketch
+      with Sketch("Pocket", offset=5) as pocket:
+          Polygon2D([("a", (-2, -2)), ("b", (2, -2)), ("c", (2, 2)), ("d", (-2, 2))])
+      tool = pocket.extrude(-5)
+      body = Box(20, 20, 20) - tool
+      model = body.fillet(0.5, edges=Edges.from_vertices(tool.vertices["b"]))
   - description: Select matching profile boundary edges on both extrusion ends.
     code: |
       from cbpf import Edges, Polygon2D

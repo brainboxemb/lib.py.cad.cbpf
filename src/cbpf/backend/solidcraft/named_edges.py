@@ -109,7 +109,10 @@ def plan_named_edges(
     translate: Callable[[ExtrudeIR], ExtrudePlan],
 ) -> tuple[NamedPick, ...]:
     """Plan a direct contour extrusion and supported downstream history."""
-    contour, geometry = _material_contour(source, position, translate)
+    tool = source.cut_vertex_tool() if selection.kind == "vertices" else None
+    contour, geometry = _material_contour(
+        tool if tool is not None else source, position, translate
+    )
     lower, upper = geometry.bounds()
     result: list[NamedPick] = []
     names = selection.names

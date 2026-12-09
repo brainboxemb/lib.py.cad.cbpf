@@ -65,7 +65,7 @@ from cbpf.ir.sheet_metal import (
     SheetPathFlangeIR,
     SheetPerforateIR,
 )
-from cbpf.ir.sketch import ContourIR, SketchIR
+from cbpf.ir.sketch import ContourIR, LineSegmentIR, SketchIR
 from cbpf.shared.diagnostics import ForgeError
 from cbpf.shared.geometry import Anchor, Edges, Faces, Plane, Vector
 from cbpf.shared.geometry.faces import CARDINAL_FACES
@@ -263,6 +263,52 @@ class ShapeIR:
             "position",
             (coordinate(x, "x"), coordinate(y, "y"), coordinate(z, "z")),
         )
+
+    def cut_vertex_tool(self) -> ShapeIR | None:
+        """Identify the single supported immediate cut contour owner."""
+        cut = self.geometry
+        if (
+            not isinstance(cut, BooleanIR)
+            or cut.operation != "cut"
+            or self.position != (0, 0, 0)
+            or self.feature_name is not None
+        ):
+            return None
+        receiver = cut.left
+        while isinstance(receiver.geometry, EdgeModifierIR):
+            receiver = receiver.geometry.source
+        material = receiver.geometry
+        if not (
+            isinstance(material, PrimitiveIR)
+            or isinstance(material, BooleanIR) and material.operation == "join"
+        ):
+            return None
+        tool = cut.right
+        extrusion = tool.geometry
+        if (
+            tool.position != (0, 0, 0)
+            or not isinstance(extrusion, ExtrudeIR)
+            or extrusion.through_all
+            or extrusion.profiles is not None
+            or extrusion.taper_deg != 0
+            or not isinstance(extrusion.source, SketchIR)
+        ):
+            return None
+        sketch = extrusion.source
+        if (
+            not isinstance(sketch.plane, Plane)
+            or sketch.patterns
+            or len(sketch.entities) != 1
+        ):
+            return None
+        contour = sketch.entities[0]
+        if (
+            not isinstance(contour, ContourIR)
+            or any(vertex.radius is not None for vertex in contour.vertices)
+            or not all(isinstance(seg, LineSegmentIR) for seg in contour.segments)
+        ):
+            return None
+        return tool
 
     def operation_names(self) -> tuple[str, ...]:
         """Return names on the supported ordered material history."""

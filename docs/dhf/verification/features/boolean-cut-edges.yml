@@ -1,0 +1,25 @@
+verifications:
+  - id: VER-CUTEDGE-INTENT
+    verifies: [SPEC-CUTEDGE-INTENT]
+    owner: unit.frontend
+    method: "Select named and typed cut vertices and exercise missing, foreign, profile and existing material selections."
+    criteria:
+      - "Exact authored names retained; invalid requests fail; existing material contour semantics unchanged."
+  - id: VER-CUTEDGE-PLAN
+    verifies: [SPEC-CUTEDGE-INTENT, SPEC-CUTEDGE-EDIT]
+    owner: unit.backend
+    method: "Plan named and ordinary modifiers on an independent contour cut and reject a moved tool."
+    criteria:
+      - "Named observation points to the exact consumed extrusion; ordinary modifier adds no observation."
+  - id: VER-CUTEDGE-IDENTITY
+    verifies: [SPEC-CUTEDGE-EDIT]
+    owner: integration.backend
+    method: "Compare four exact cut corner edge names and face pairs before and after the Boolean cut at zero and nonzero taper."
+    criteria:
+      - "All exact identities survive; measured closed volumes match independent values."
+  - id: VER-CUTEDGE-EDIT
+    verifies: [SPEC-CUTEDGE-EDIT]
+    owner: integration.backend
+    method: "Fillet the four named cross corners at zero and nonzero taper, reopen and edit/restore slot width."
+    criteria:
+      - "Closed volume and four radius 0.5 vertical cylinders match independent geometry throughout."

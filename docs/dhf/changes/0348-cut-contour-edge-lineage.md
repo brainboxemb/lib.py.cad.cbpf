@@ -55,3 +55,24 @@ feature replay must still be checked in the separate catalog change.
 Record actual qualification costs and failure causes in the existing
 issue and final retrospective. No new measurement infrastructure.
 No production SCPF or catalog source changes in this milestone.
+
+## Focused proof and implementation
+
+Run 48280471576 on 8512d86e passed static and both selected adapter
+cases (561 deselected); eight module jobs passed. Runner 49.8 s,
+backend 3.5 s, one batch container, two CLI launches, session wall
+0.7 s. Both taper states preserve all four exact tool edge names and
+adjacent face pairs. Reuse the existing observation and binding, with
+the demanded extrusion source switched to the immediate cut tool.
+The authored selector remains unchanged; no new API spelling or
+IR serialization. Keep material vertex and segment collections
+unchanged; explicitly permit cut vertex names/references only when
+the receiver's history terminates in a primitive or join (possibly
+prior edge modifiers). Multiple cuts, shifted tools, rounded or
+patterned contours and profile/cap selectors are outside this slice.
+
+Reconcile I018/I019 accepted DEV 97b5eeac. Batch product, source
+contracts and both real geometry cases in one draft. Independent
+CadQuery fillet volumes agree with the pre-fillet volume less four
+quarter-square-minus-quarter-circle sections of radius 0.5 and
+length 16. Saved width 1.5 -> 1.6 -> 1.5 remains a mandatory proof.
