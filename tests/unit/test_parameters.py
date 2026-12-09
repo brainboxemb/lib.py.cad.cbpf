@@ -1,6 +1,8 @@
 import ast
 
 import cbpf as forge
+from cbpf.compilation.parser import parameter_candidates
+from cbpf.compilation.preprocessor import BINDING_NAME, preprocess_model
 from cbpf.frontend.parameters import (
     Expression,
     Parameter,
@@ -8,8 +10,6 @@ from cbpf.frontend.parameters import (
     half,
     num,
 )
-from cbpf.model_parser import parameter_candidates
-from cbpf.model_preprocessor import BINDING_NAME, preprocess_model
 
 
 def test_preprocessor_keeps_ordinary_python_scopes():

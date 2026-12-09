@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import re
 
+from cbpf.compilation.loader import LoadedSource, WarningSink, load_source_bytes
 from cbpf.frontend.authoring import collect_roots
 from cbpf.frontend.components.component import (
     Assembly,
@@ -22,7 +23,6 @@ from cbpf.ir.model import ModelIR
 from cbpf.ir.parameter import ParameterIR
 from cbpf.ir.parameter_edits import invalid_edit, parameter_references
 from cbpf.ir.parameter_units import resolve_parameters
-from cbpf.model_loader import LoadedSource, WarningSink, load_source_bytes
 from cbpf.shared.diagnostics import ForgeError
 
 
