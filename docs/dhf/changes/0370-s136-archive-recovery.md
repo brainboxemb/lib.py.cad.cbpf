@@ -29,9 +29,11 @@ The existing explicit archive recovery mode must be able to apply
 the trusted current archive policy to a previously qualified modern
 source. Automatic archival retains the exact accepted revision's
 implementation. Legacy recovery retains its existing implementation.
-For explicit modern recovery, select the current archive module from
-the workflow checkout, using the accepted checkout as the working
-directory and its existing layout and source tree. No source edits,
+For explicit modern recovery, select the trusted workflow checkout's
+common and archive source roots. Install only their declared external
+dependencies through existing source_setup; do not install or import
+accepted-source packages. Use Python safe-path mode and the accepted
+checkout as the working directory and source data. No source edits,
 injected arbitrary skipped numbers, direct tag creation or force push.
 
 Retain exact source/evidence SHA validation, full primary manifest,
@@ -57,3 +59,7 @@ selected, not a caller-provided policy or module path.
   No replacement of qualified evidence is requested.
 
 No recovery execution or archive success is claimed here.
+
+Archive-owner review in #816 agreed with this explicit recovery route,
+trusted common/archive roots and the narrow MAIN policy synchronization.
+The candidate remains draft; no recovery or history publication executed.

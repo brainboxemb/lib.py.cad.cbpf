@@ -192,7 +192,8 @@ jobs:
           path: workflow-source
           persist-credentials: false
           sparse-checkout: |
-            modules/archive/src
+            modules/common
+            modules/archive
             modules/ci/src
       - name: Validate immutable inputs
         id: identity

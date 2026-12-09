@@ -70,16 +70,16 @@ def archive_checkout(
     if _git(repo, "rev-parse", "HEAD") != source:
         raise ValueError("Archive checkout differs from accepted source")
     modern = (repo / "modules/archive").is_dir()
-    archive_root = (
-        Path(__file__).resolve().parents[1]
-        if recovery
-        else repo / "modules/archive/src"
+    trusted_recovery = modern and recovery
+    modules = (
+        Path(__file__).resolve().parents[3] if trusted_recovery else repo / "modules"
     )
     roots = (
-        (repo / "modules/common/src", archive_root)
+        (modules / "common/src", modules / "archive/src")
         if modern
         else (repo / "tools/src",)
     )
+    python_options = ["-P"] if trusted_recovery else []
     env = {**os.environ, "PYTHONPATH": os.pathsep.join(map(str, roots))}
     _git(repo, "config", "user.name", "github-actions[bot]")
     _git(
@@ -88,7 +88,21 @@ def archive_checkout(
         "user.email",
         "41898282+github-actions[bot]@users.noreply.github.com",
     )
-    if (repo / "modules/common").is_dir():
+    if trusted_recovery:
+        subprocess.run(
+            [
+                sys.executable,
+                "-I",
+                str(modules / "common/src/forge_dev_tools/source_setup.py"),
+                str(modules / "common"),
+                str(modules / "archive"),
+            ],
+            cwd=modules.parent,
+            env=env,
+            stdout=sys.stderr,
+            check=True,
+        )
+    elif (repo / "modules/common").is_dir():
         subprocess.run(
             [sys.executable, "-m", "pip", "install", "./modules/common"],
             cwd=repo,
@@ -103,6 +117,7 @@ def archive_checkout(
         step = subprocess.check_output(
             [
                 sys.executable,
+                *python_options,
                 "-c",
                 "from pathlib import Path; from forge_dev_tools.layout import "
                 "step_name; print(step_name(Path.cwd()))",
@@ -117,6 +132,7 @@ def archive_checkout(
     subprocess.run(
         [
             sys.executable,
+            *python_options,
             "-m",
             "forge_dev_tools.archive",
             "archive",

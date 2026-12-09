@@ -69,6 +69,12 @@ def _check_checkout(
     *,
     recovery: bool,
 ) -> None:
+    trusted = tmp_path.parent / "workflow-source" / "modules"
+    monkeypatch.setattr(
+        archive_workflow,
+        "__file__",
+        str(trusted / "archive/src/forge_dev_tools/archive_workflow.py"),
+    )
     if modern:
         (tmp_path / "modules/archive/src").mkdir(parents=True)
         (tmp_path / "modules/common/src").mkdir(parents=True)
@@ -93,7 +99,9 @@ def _check_checkout(
         "refs/tags/snapshot/step0133",
     )
     call = run.call_args
+    options = ["-P"] if modern and recovery else []
     assert call.args[0][1:] == [
+        *options,
         "-m",
         "forge_dev_tools.archive",
         "archive",
@@ -103,18 +111,27 @@ def _check_checkout(
         EVIDENCE,
     ]
     assert call.kwargs["cwd"] == tmp_path
-    archive_root = (
-        Path(archive_workflow.__file__).resolve().parents[1]
-        if recovery
-        else tmp_path / "modules/archive/src"
-    )
+    modules = trusted if recovery else tmp_path / "modules"
     roots = (
-        (tmp_path / "modules/common/src", archive_root)
+        (modules / "common/src", modules / "archive/src")
         if modern
         else (tmp_path / "tools/src",)
     )
     assert call.kwargs["env"]["PYTHONPATH"] == os.pathsep.join(map(str, roots))
     assert run.call_count == (2 if modern else 1)
+    if modern:
+        setup = run.call_args_list[0]
+        if recovery:
+            assert setup.args[0][1:] == [
+                "-I",
+                str(trusted / "common/src/forge_dev_tools/source_setup.py"),
+                str(trusted / "common"),
+                str(trusted / "archive"),
+            ]
+            assert setup.kwargs["cwd"] == trusted.parent
+        else:
+            assert setup.args[0][1:] == ["-m", "pip", "install", "./modules/common"]
+            assert setup.kwargs["cwd"] == tmp_path
     if already_archived:
         assert not output.exists()
     else:
