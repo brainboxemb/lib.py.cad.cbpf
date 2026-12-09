@@ -121,13 +121,7 @@ def plan_modifier(
     groups = tuple(group for group, _ in named_members)
     picks = tuple(dict.fromkeys(pick for group in groups for pick in group))
     source = context.realize(geometry.source, position)
-    provenance, transforms = (
-        _named_origin(
-            context, source, cut_tool=geometry.source.cut_vertex_tool() is not None
-        )
-        if picks
-        else (None, ())
-    )
+    provenance, transforms = _named_origin(context, source) if picks else (None, ())
     return context.emit(
         PlannedCommand(
             EdgeModifierCommand(
@@ -245,22 +239,8 @@ def _face_pair(
     )
 
 
-def _named_origin(
-    context: PlanContext, source: int, *, cut_tool: bool = False
-) -> tuple[int, tuple[Matrix4, ...]]:
-    """Trace exact material history or the immediate consumed contour tool."""
-    if cut_tool:
-        step = context.step(source)
-        if (
-            not isinstance(step.command, CombineCommand)
-            or step.command.operation != "cut"
-            or step.tool is None
-        ):
-            raise _named_history_error("Expected one separately realized cut tool.")
-        tool = context.step(step.tool)
-        if tool.extrusion is None or tool.target is not None:
-            raise _named_history_error("Expected the exact independent extrusion.")
-        return step.tool, ()
+def _named_origin(context: PlanContext, source: int) -> tuple[int, tuple[Matrix4, ...]]:
+    """Trace exact target history and retain only supported rigid transforms."""
     transforms: list[Matrix4] = []
     while True:
         step = context.step(source)

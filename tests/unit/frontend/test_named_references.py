@@ -125,31 +125,3 @@ def test_invalid_and_ambiguous_named_selectors():
         Polygon2D([("a", (40, 0)), ("b", (60, 0)), ("c", (40, 20))])
     with pytest.raises(ForgeError, match="same name"):
         _ = sketch.extrude(10).vertices
-
-
-@pytest.mark.verifies("VER-CUTEDGE-INTENT", id="TEST-CUTEDGE-INTENT")
-def test_immediate_cut_vertex_ownership():
-    """Given: A primitive cut by one named, finite straight sketch contour.
-    When: Select cut corner vertices by exact name or typed cutter reference.
-    Then: Preserve the authored names and reject foreign or unavailable owners.
-    """
-    points = [("a", (-2, -2)), ("b", (2, -2)), ("c", (2, 2)), ("d", (-2, 2))]
-    with Sketch("Cut") as sketch:
-        Polygon2D(points)
-    tool = sketch.extrude(10)
-    body = Box(20, 20, 20) - tool
-    assert not body.vertices and not body.segments
-    selected = body.fillet(1, edges=Edges.from_vertices(tool.vertices["b"], "d"))
-    assert selected.to_ir().geometry.edges.names == ("b", "d")
-    with pytest.raises(ForgeError):
-        body.fillet(1, edges=Edges.from_vertices("missing"))
-    other = Polygon2D(points).extrude(10)
-    with pytest.raises(ForgeError):
-        body.fillet(1, edges=Edges.from_vertices(other.vertices["b"]))
-    with pytest.raises(ForgeError):
-        body.fillet(1, edges=Edges.from_profile("b"))
-    material = Polygon2D(points).extrude(20)
-    existing = (material - tool).fillet(1, edges=Edges.from_vertices("b"))
-    assert existing.to_ir().geometry.edges.names == ("b",)
-    with pytest.raises(ForgeError):
-        (material - tool).fillet(1, edges=Edges.from_vertices(tool.vertices["b"]))

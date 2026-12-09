@@ -1,0 +1,32 @@
+from cbpf import (
+    Anchor, Close, Cone, Edges, Faces, Left, Parameter,
+    Path2D, Plane, Right, Sketch, Start, Up,
+)
+
+base_diameter_mm = Parameter("base_diameter_mm", 20)
+slot_width_mm = Parameter("slot_width_mm", 1.5)
+half_width_mm = slot_width_mm / 2
+half_span_mm = 11.2
+corner_radius_mm = 0.5
+root_radius_mm = 0.5
+
+stem = Cone(d=base_diameter_mm, top_d=20, h=20,
+            anchor=Anchor.BOTTOM, name="Stem").at(z=-20)
+stem = stem.chamfer(1, edges=Edges.from_faces(Faces.BOTTOM))
+
+with Sketch("Quarter slot", plane=Plane.XY, offset=-21) as profile:
+    Path2D([
+        Start(0, 0),
+        Right(half_span_mm),
+        Up(half_width_mm),
+        Left(half_span_mm - half_width_mm),
+        Up(half_span_mm - half_width_mm, radius=corner_radius_mm),
+        Left(half_width_mm),
+        Close(),
+    ])
+
+quarter = profile.extrude(17)
+half = quarter + quarter.copy().mirror(Plane.XZ)
+cross = half + half.copy().mirror(Plane.YZ)
+slot = cross.fillet(root_radius_mm, edges=Edges.from_faces(Faces.TOP))
+model = stem - slot
