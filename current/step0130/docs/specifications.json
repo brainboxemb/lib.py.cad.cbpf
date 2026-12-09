@@ -92,6 +92,16 @@
           "statement": "Name one supported authored history cut; True means suppressed. An initially suppressed cut retains its history and can be restored. This contract does not cover arbitrary feature groups.\n"
         },
         {
+          "id": "SPEC-CONFIG-COMPONENT-BOX",
+          "title": "Configure independent single-Box components",
+          "refines": [
+            "REQ-014",
+            "REQ-016",
+            "REQ-017"
+          ],
+          "statement": "A named Box that is the sole direct body of a component may be an explicit configuration suppression column. True suppresses its native creation feature; False restores it. Independent definitions retain independent states even with identical local labels. Linked occurrences share their definition. The initially selected row is applied after ordinary creation. This does not suppress arbitrary occurrences, feature groups or automatic cut switches."
+        },
+        {
           "id": "SPEC-CONFIG-DEFINITION",
           "title": "Configure reusable components",
           "refines": [
@@ -1338,6 +1348,16 @@
       "source": "docs/dhf/specifications/backends/solidcraft/configuration.yml"
     },
     {
+      "id": "BKS-SC-CONFIG-COMPONENT-BOX",
+      "title": "Bind component creation features",
+      "realizes": [
+        "SPEC-CONFIG-COMPONENT-BOX"
+      ],
+      "statement": "Bind the named Box creation feature in its exact independent native component definition. Saved rows remove or restore its physical body; empty definitions and occurrence records can persist. Default BOM, physical mass and closed-body geometry reflect the selected row.",
+      "backend": "solidcraft",
+      "source": "docs/dhf/specifications/backends/solidcraft/configuration.yml"
+    },
+    {
       "id": "BKS-SC-CONFIG-SHEET-PRE-FOLD-SWITCH",
       "realizes": [
         "SPEC-CONFIG-SHEET-PRE-FOLD-SWITCH"
@@ -2537,19 +2557,52 @@
       "source": "docs/dhf/verification/features/configuration.yml"
     },
     {
-      "id": "VER-CONFIG-SC-PATTERN-PLACEMENT",
-      "title": "Characterize saved component-pattern suppression",
+      "id": "VER-CONFIG-SC-OPTIONAL-COMPONENTS",
+      "title": "Configure two independently created plate components",
       "verifies": [
-        "BKS-SC-CONFIG-TABLE"
+        "BKS-SC-CONFIG-TABLE",
+        "BKS-SC-CONFIG-SUPPRESSION"
       ],
       "owner": "integration.backend.solidcraft",
-      "method": "Activate Front and Both rows for a plate seed and its pattern-owned rear copy, including save and reopen of Front.",
+      "method": "Suppress each component's named Box feature using four saved rows and reopen the saved design.",
       "criteria": [
-        "Exactly two or three closed physical bodies match independent bounds and volume; the front seed remains in both rows.",
-        "The same pattern feature and rear occurrence identity return after restoration.",
-        "Physical mass membership and BOM quantities agree with the active placements.",
-        "STEP exports of both rows reimport as the exact active closed geometry.",
-        "The result characterizes the two supported states only; independent seed suppression is not asserted."
+        "Front, Rear, Both and None contain 2, 2, 3 and 1 closed bodies with exact independent bounds and volumes.",
+        "Physical mass membership and default BOM include only the active bodies.",
+        "Saved row activation persists after reopen; the same component and occurrence IDs retain only active definition bodies."
+      ],
+      "source": "docs/dhf/verification/features/configuration.yml"
+    },
+    {
+      "id": "VER-CONFIG-SOURCE-COMPONENT-BOX",
+      "title": "Preserve independent creation feature handles",
+      "verifies": [
+        "SPEC-CONFIG-COMPONENT-BOX",
+        "features.feature",
+        "components.configure"
+      ],
+      "owner": "integration.source",
+      "method": "Compile the display model and compare exact owner paths and four rows.",
+      "criteria": [
+        "Both distinct named Box targets retain their exact component owner paths.",
+        "The four boolean rows and active row match the authored intent.",
+        "Reject root Box and dependent Box creation targets and initially suppressed Boxes."
+      ],
+      "source": "docs/dhf/verification/features/configuration.yml"
+    },
+    {
+      "id": "VER-CONFIG-PUBLIC-COMPONENT-BOX",
+      "title": "Switch independently authored display plates",
+      "verifies": [
+        "SPEC-CONFIG-COMPONENT-BOX",
+        "BKS-SC-CONFIG-COMPONENT-BOX"
+      ],
+      "owner": "integration.forge",
+      "method": "Execute the public display model once, reopen, activate all four saved rows and restore Front.",
+      "criteria": [
+        "Front, Rear, Both and None contain 2, 2, 3 and 1 closed bodies with exact positions and volumes.",
+        "Both creation feature identities and all component and occurrence records survive row activation.",
+        "The default BOM includes only active parts with their expected mass.",
+        "The saved native document retains all four rows; Front is restored and measured."
       ],
       "source": "docs/dhf/verification/features/configuration.yml"
     },

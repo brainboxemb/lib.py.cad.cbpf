@@ -152,7 +152,7 @@ Read-only semantic occurrence path; no native handles or mutation.
 
 ### `feature(name: str) -> Feature`
 
-Resolve one named cut in this child's shared definition.
+Resolve one named feature in this child's shared definition.
 
 ### `datum(anchor: Anchor, body: str | None) -> OccurrenceDatum`
 
@@ -281,7 +281,7 @@ definition or native geometry is modified.
 
 ### `feature(name: str) -> Feature`
 
-Resolve one exact local named cut in this component definition.
+Resolve one exact local named feature in this component definition.
 
 ### `copy(name: str | None) -> Occurrence`
 
@@ -619,7 +619,7 @@ Select a planar cardinal surface or an explicit source-face lineage after native
 
 ## cbpf.Feature
 
-Context handle referring to one authored cut, not its body result.
+Context handle referring to one authored operation, not its body result.
 
 ### `__init__(name: str, suppressed: bool) -> None`
 
@@ -812,7 +812,7 @@ Create a linked occurrence with an optional new semantic name.
 
 ### `feature(name: str) -> Feature`
 
-Resolve a named cut in the shared component definition.
+Resolve a named feature in the shared component definition.
 
 ### `child(name: str) -> ChildReference`
 
@@ -1794,7 +1794,7 @@ Returns:
 
 ## cbpf.feature
 
-Name one cut and optionally suppress its native history feature.
+Name one supported operation; initial suppression is available for cuts.
 
 Args:
     name: Owner-local semantic feature label.
@@ -1802,7 +1802,7 @@ Args:
 
 ### `feature(name: str, suppressed: bool) -> Feature`
 
-Name one cut and optionally suppress its native history feature.
+Name one supported operation; initial suppression is available for cuts.
 
 Args:
     name: Owner-local semantic feature label.

@@ -676,7 +676,7 @@ Backend execution: not present.
 
 ## Features: `cbpf.Feature`
 
-Context handle referring to one authored cut, not its body result.
+Context handle referring to one authored operation, not its body result.
 
 Backend execution: observed.
 
@@ -2025,7 +2025,7 @@ Stub execution: simulated.
 
 ## Features: `cbpf.feature`
 
-Name one cut and optionally suppress its native history feature.
+Name one supported operation; initial suppression is available for cuts.
 
 Args:
     name: Owner-local semantic feature label.

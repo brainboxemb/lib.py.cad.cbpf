@@ -474,7 +474,7 @@
         {
           "name": "feature",
           "signature": "feature(name: str) -> Feature",
-          "description": "Resolve one named cut in this child's shared definition."
+          "description": "Resolve one named feature in this child's shared definition."
         },
         {
           "name": "datum",
@@ -632,7 +632,7 @@
         {
           "name": "feature",
           "signature": "feature(name: str) -> Feature",
-          "description": "Resolve one exact local named cut in this component definition."
+          "description": "Resolve one exact local named feature in this component definition."
         },
         {
           "name": "copy",
@@ -1511,7 +1511,7 @@
       "canonical_symbol": "cbpf.frontend.features.feature.Feature",
       "source": "src/cbpf/frontend/features/feature.py",
       "line": 15,
-      "description": "Context handle referring to one authored cut, not its body result.",
+      "description": "Context handle referring to one authored operation, not its body result.",
       "concept": "features.feature",
       "group": "Features",
       "backend_execution": "observed",
@@ -1782,7 +1782,7 @@
         {
           "name": "feature",
           "signature": "feature(name: str) -> Feature",
-          "description": "Resolve a named cut in the shared component definition."
+          "description": "Resolve a named feature in the shared component definition."
         },
         {
           "name": "child",
@@ -3353,7 +3353,7 @@
       "canonical_symbol": "cbpf.frontend.features.feature.feature",
       "source": "src/cbpf/frontend/features/feature.py",
       "line": 69,
-      "description": "Name one cut and optionally suppress its native history feature.\n\nArgs:\n    name: Owner-local semantic feature label.\n    suppressed: Initial native suppression state (for cuts).",
+      "description": "Name one supported operation; initial suppression is available for cuts.\n\nArgs:\n    name: Owner-local semantic feature label.\n    suppressed: Initial native suppression state (for cuts).",
       "concept": "features.feature",
       "group": "Features",
       "backend_execution": "observed",
@@ -3361,7 +3361,7 @@
         {
           "name": "feature",
           "signature": "feature(name: str, suppressed: bool) -> Feature",
-          "description": "Name one cut and optionally suppress its native history feature.\n\nArgs:\n    name: Owner-local semantic feature label.\n    suppressed: Initial native suppression state (for cuts)."
+          "description": "Name one supported operation; initial suppression is available for cuts.\n\nArgs:\n    name: Owner-local semantic feature label.\n    suppressed: Initial native suppression state (for cuts)."
         }
       ],
       "example": "examples/shape_pattern_feature/model.py",

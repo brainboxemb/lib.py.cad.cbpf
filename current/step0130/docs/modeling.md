@@ -5052,7 +5052,7 @@ model = Frame()
 
 ### configure {#components-configure}
 
-Configure editable parameters and named history features on a completed final component. Parameter columns can change occurrence positions. Linked occurrences share definition history; independent occurrence suppression is not supported.
+Configure editable parameters and named history features on a completed final component. Parameter columns can change occurrence positions. Linked occurrences share definition history; independent occurrence suppression is not supported. An independent single-Box component may be switched off and on through its named creation feature. This changes its physical geometry, not the occurrence record.
 
 
 ```python
@@ -5146,6 +5146,47 @@ model.configure(
 )
 ```
 
+**Optional front and rear display plates**
+
+```python
+from cbpf import Assembly, Box, Component, Material, feature
+
+steel = Material("DisplaySteel", density_g_cm3=7.85)
+
+
+def plate_geometry():
+    with feature("PlateBox"):
+        return Box(80, 2, 50)
+
+
+with Assembly("Display") as model:
+    with Component("Screen") as screen:
+        Box(80, 10, 50)
+    screen.with_material(steel)
+
+    with Component("FrontPlate") as front:
+        plate_geometry()
+    front.with_material(steel)
+
+    with Component("RearPlate") as rear:
+        plate_geometry()
+    rear.with_material(steel)
+
+    front.at(y=8)
+    rear.at(y=-8)
+
+model.configure(
+    active="Front",
+    columns=(front.feature("PlateBox"), rear.feature("PlateBox")),
+    rows={
+        "Front": (False, True),
+        "Rear": (True, False),
+        "Both": (False, False),
+        "None": (True, True),
+    },
+)
+```
+
 **Support**
 
 | Layer | Status |
@@ -5159,6 +5200,7 @@ model.configure(
 - [Verification Evidence](../examples/configured_component/verification.json)
 - [Example 1 Ir](../api-examples/components.configure/1.json)
 - [Example 2 Ir](../api-examples/components.configure/2.json)
+- [Example 3 Ir](../api-examples/components.configure/3.json)
 
 ### copy {#components-copy}
 
@@ -7884,7 +7926,7 @@ model = sketch.extrude(10, profiles=[(-20, 0), (0, 0)])
 
 ### feature {#features-feature}
 
-A Feature is an optional semantic history label, not a body or a requirement for patterns. Prefer direct applied Hole/cutter references for patterns. This context retains explicit naming for configuration columns. A cut may start suppressed via suppressed=True; native history remains available to restore it. Completed component definitions expose exact named cuts with feature(name). Exactly one cut is permitted.
+A Feature is an optional semantic history label, not a body or a requirement for patterns. Prefer direct applied Hole/cutter references for patterns. This context retains explicit naming for configuration columns. A cut may start suppressed via suppressed=True; native history remains available to restore it. Completed component definitions expose exact named features with feature(name). A named Box can be an explicit configuration column when it is the sole direct body of a component. Initial suppression remains cut-only. Exactly one supported operation is permitted.
 
 
 ```python

@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "step": "step0130",
-  "source_sha": "df678f89533d93f2a4525a28ea6be1b179d05aca",
+  "source_sha": "f8c6121c35adb67c94fc561f1ccd20356825d5fb",
   "native_scope": "primary",
   "nodes": [
     {
@@ -107,6 +107,13 @@
       "id": "TEST-CONFIG-PUBLIC-POSITION",
       "verifies": [
         "VER-CONFIG-PUBLIC-POSITION"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/forge/test_configuration_native.py::test_public_optional_display_components",
+      "id": "TEST-CONFIG-PUBLIC-COMPONENT-BOX",
+      "verifies": [
+        "VER-CONFIG-PUBLIC-COMPONENT-BOX"
       ]
     },
     {

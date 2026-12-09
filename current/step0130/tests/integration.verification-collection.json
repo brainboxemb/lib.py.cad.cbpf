@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "step": "step0130",
-  "source_sha": "df678f89533d93f2a4525a28ea6be1b179d05aca",
+  "source_sha": "f8c6121c35adb67c94fc561f1ccd20356825d5fb",
   "native_scope": "primary",
   "nodes": [
     {
@@ -317,6 +317,34 @@
       "id": "TEST-CONFIG-SOURCE-INVALID-EXPRESSION-SHEET-SWITCH",
       "verifies": [
         "VER-CONFIG-SOURCE-INVALID-SHEET-SWITCH"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/source/test_configuration_source.py::test_independent_box_creation_columns",
+      "id": "TEST-CONFIG-SOURCE-COMPONENT-BOX",
+      "verifies": [
+        "VER-CONFIG-SOURCE-COMPONENT-BOX"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/source/test_configuration_source.py::test_creation_feature_rejects_unqualified_targets[with feature(\"Body\") as box:\\n    model = Box(80, 2, 50)\\nmodel.configure(active=\"Off\", columns=(box,), rows={\"Off\": (True,)})-INVALID_CONFIGURATION]",
+      "id": "TEST-CONFIG-SOURCE-INVALID-COMPONENT-BOX",
+      "verifies": [
+        "VER-CONFIG-SOURCE-COMPONENT-BOX"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/source/test_configuration_source.py::test_creation_feature_rejects_unqualified_targets[with Component(\"Part\") as model:\\n    with feature(\"Body\") as box:\\n        body = Box(80, 2, 50)\\n    body - Box(4, 4, 4)\\nmodel.configure(active=\"Off\", columns=(box,), rows={\"Off\": (True,)})-INVALID_CONFIGURATION]",
+      "id": "TEST-CONFIG-SOURCE-INVALID-COMPONENT-BOX",
+      "verifies": [
+        "VER-CONFIG-SOURCE-COMPONENT-BOX"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/source/test_configuration_source.py::test_creation_feature_rejects_unqualified_targets[with feature(\"Body\", suppressed=True):\\n    model = Box(80, 2, 50)-INVALID_FEATURE]",
+      "id": "TEST-CONFIG-SOURCE-INVALID-COMPONENT-BOX",
+      "verifies": [
+        "VER-CONFIG-SOURCE-COMPONENT-BOX"
       ]
     },
     {

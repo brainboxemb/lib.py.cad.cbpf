@@ -310,8 +310,8 @@
     "scope": "primary",
     "source": "tests/integration/backend/solidcraft/test_native_configuration.py",
     "line": 263,
-    "test": "test_native_component_pattern_configuration",
-    "contract": "Given: A screen, one plate definition and one pattern-owned placement.\nWhen: Switch the pattern feature in saved Front and Both rows.\nThen: The rear copy disappears physically, returns with the same ID,\nand only active geometry survives STEP export.",
+    "test": "test_native_optional_components",
+    "contract": "Given: A screen and two independent plate components with named boxes.\nWhen: Suppress either or both box features using saved configuration rows.\nThen: The active physical geometry and default BOM match each row.",
     "documentation_status": "documented"
   },
   {
@@ -645,6 +645,15 @@
     "line": 464,
     "test": "test_display_plate_configuration",
     "contract": "Given: A display and one plate with four configured positions.\nWhen: Build once, reopen and activate each native row, then restore Front.\nThen: Both physical bodies retain identity and match the expected bounds.",
+    "documentation_status": "documented"
+  },
+  {
+    "owner": "forge",
+    "scope": "primary",
+    "source": "tests/integration/forge/test_configuration_native.py",
+    "line": 549,
+    "test": "test_public_optional_display_components",
+    "contract": "Given: The display and independent optional front and rear plates.\nWhen: Build once, reopen and switch all four saved rows.\nThen: Physical geometry, BOM, mass and exact feature bindings agree.",
     "documentation_status": "documented"
   },
   {
@@ -8814,7 +8823,7 @@
     "owner": "integration.source",
     "scope": "source",
     "source": "tests/integration/source/test_configuration_source.py",
-    "line": 25,
+    "line": 28,
     "test": "test_configuration_preserves_exact_model_intent",
     "contract": "Given: A body with editable parameters and one named native cut.\nWhen: Compile its final-model configuration without any backend.\nThen: Retain ordered typed rows, feature identity and an independent drive.",
     "documentation_status": "documented"
@@ -8823,7 +8832,7 @@
     "owner": "integration.source",
     "scope": "source",
     "source": "tests/integration/source/test_configuration_source.py",
-    "line": 56,
+    "line": 59,
     "test": "test_configuration_rejects_invalid_intent",
     "contract": "Given: A configuration with one invalid row, column or drive reference.\nWhen: Compile the model without native execution.\nThen: Reject the invalid configuration explicitly.",
     "documentation_status": "documented"
@@ -8832,7 +8841,7 @@
     "owner": "integration.source",
     "scope": "source",
     "source": "tests/integration/source/test_configuration_source.py",
-    "line": 70,
+    "line": 73,
     "test": "test_component_configuration_references_definition_not_occurrence",
     "contract": "Given: A child definition and a linked occurrence of that definition.\nWhen: Configure the child feature through its semantic occurrence path.\nThen: Serialize its exact definition path, not a native ID or name guess.",
     "documentation_status": "documented"
@@ -8841,7 +8850,7 @@
     "owner": "integration.source",
     "scope": "source",
     "source": "tests/integration/source/test_configuration_source.py",
-    "line": 109,
+    "line": 112,
     "test": "test_configuration_cannot_be_silently_discarded_by_later_geometry",
     "contract": "Given: A completed configured final body.\nWhen: Author additional geometry consuming that configured body.\nThen: Reject the operation rather than dropping the configuration.",
     "documentation_status": "documented"
@@ -8850,7 +8859,7 @@
     "owner": "integration.source",
     "scope": "source",
     "source": "tests/integration/source/test_configuration_source.py",
-    "line": 124,
+    "line": 127,
     "test": "test_sheet_switch_propagates_through_linked_component",
     "contract": "Given: A finished sheet with a pre-fold optional cut inside a component.\nWhen: Compile the linked component assembly with an automatic switch.\nThen: Preserve the exact cut path and one editable input on the document.",
     "documentation_status": "documented"
@@ -8859,7 +8868,7 @@
     "owner": "integration.source",
     "scope": "source",
     "source": "tests/integration/source/test_configuration_source.py",
-    "line": 200,
+    "line": 203,
     "test": "test_independent_sheet_switches_from_reusable_arguments",
     "contract": "Given: Two editable rail definitions, a linked copy and one fixed rail.\nWhen: Compile one reusable sheet component for all argument bindings.\nThen: Preserve unique targets and exact drivers without adding parameters.",
     "documentation_status": "documented"
@@ -8868,7 +8877,7 @@
     "owner": "integration.source",
     "scope": "source",
     "source": "tests/integration/source/test_configuration_source.py",
-    "line": 240,
+    "line": 243,
     "test": "test_fixed_sheet_switches_have_no_editable_configuration_columns",
     "contract": "Given: Reusable sheet definitions driven by literal arguments only.\nWhen: Compile short, threshold-equal and long definitions.\nThen: Keep exact feature intents without any artificial input columns.",
     "documentation_status": "documented"
@@ -8877,7 +8886,7 @@
     "owner": "integration.source",
     "scope": "source",
     "source": "tests/integration/source/test_configuration_source.py",
-    "line": 267,
+    "line": 270,
     "test": "test_invalid_fixed_sheet_switch_driver",
     "contract": "Given: Valid sheet geometry but an invalid conditional driver.\nWhen: Author the automatic cut switch.\nThen: Reject bool and nonfinite values instead of adding a rule.",
     "documentation_status": "documented"
@@ -8886,7 +8895,7 @@
     "owner": "integration.source",
     "scope": "source",
     "source": "tests/integration/source/test_configuration_source.py",
-    "line": 284,
+    "line": 287,
     "test": "test_independent_sheet_definitions_can_share_one_editable_driver",
     "contract": "Given: Two independent definitions using the same editable declaration.\nWhen: Compile one nominal automatic configuration.\nThen: Keep two target columns but only one exact parameter column.",
     "documentation_status": "documented"
@@ -8895,7 +8904,7 @@
     "owner": "integration.source",
     "scope": "source",
     "source": "tests/integration/source/test_configuration_source.py",
-    "line": 308,
+    "line": 311,
     "test": "test_duplicate_automatic_sheet_target_is_rejected",
     "contract": "Given: A compiled sheet target already has an automatic driver.\nWhen: Try to add the same exact target twice.\nThen: Reject the conflict before native execution.",
     "documentation_status": "documented"
@@ -8904,7 +8913,7 @@
     "owner": "integration.source",
     "scope": "source",
     "source": "tests/integration/source/test_configuration_source.py",
-    "line": 338,
+    "line": 341,
     "test": "test_fixed_expression_arguments_preserve_switch_intent",
     "contract": "Given: Reusable sheet geometry with mixed fixed and editable arguments.\nWhen: Compile length constants and arithmetic at the actual entrypoint.\nThen: Preserve canonical length, exact target identity and editable inputs.",
     "documentation_status": "documented"
@@ -8913,7 +8922,7 @@
     "owner": "integration.source",
     "scope": "source",
     "source": "tests/integration/source/test_configuration_source.py",
-    "line": 381,
+    "line": 384,
     "test": "test_invalid_expression_sheet_switch_driver",
     "contract": "Given: A valid sheet cut with an incompatible or dependent driver.\nWhen: Author the automatic cut switch.\nThen: Reject it rather than freeze a dependency or create a native rule.",
     "documentation_status": "documented"
@@ -8922,9 +8931,27 @@
     "owner": "integration.source",
     "scope": "source",
     "source": "tests/integration/source/test_configuration_source.py",
-    "line": 398,
+    "line": 401,
     "test": "test_editable_sheet_switch_threshold_retains_display_unit",
     "contract": "Given: An editable cm input and equivalent canonical length.\nWhen: Compile its automatic switch at a 10 cm threshold.\nThen: Preserve the exact declaration and display-unit comparison.",
+    "documentation_status": "documented"
+  },
+  {
+    "owner": "integration.source",
+    "scope": "source",
+    "source": "tests/integration/source/test_configuration_source.py",
+    "line": 428,
+    "test": "test_independent_box_creation_columns",
+    "contract": "Given: Independent Box definitions sharing a local feature label.\nWhen: Compile the display configuration.\nThen: Preserve distinct targets and exact saved rows.",
+    "documentation_status": "documented"
+  },
+  {
+    "owner": "integration.source",
+    "scope": "source",
+    "source": "tests/integration/source/test_configuration_source.py",
+    "line": 467,
+    "test": "test_creation_feature_rejects_unqualified_targets",
+    "contract": "Given: A Box outside the qualified direct component scope.\nWhen: Configure it or request initial suppression.\nThen: Reject unsupported behavior before native execution.",
     "documentation_status": "documented"
   },
   {

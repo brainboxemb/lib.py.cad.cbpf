@@ -146,7 +146,7 @@ Snapshot: **step0130**
 | [contour_flange](modeling.md#features-contour-flange) | `contour.contour_flange(*, distance, thickness, bend_radius, k_factor=0.5, rule_name='Forge Sheet', flip=False, reverse=False)` | Create a native sheet contour flange. |
 | [extrude](modeling.md#features-extrude) | `profile.extrude(distance, *, dir=None, name=None, taper_deg=0)` | Extrude an authored planar source into a solid. |
 | [extrude](modeling.md#features-extrude-sketch) | `sketch.extrude(distance=None, *, through_all=False, dir=None, name=None, profiles=None, taper_deg=0)` | Extrude an authored planar source into a solid. |
-| [feature](modeling.md#features-feature) | `feature(name, *, suppressed=False)` | Explicitly name one authored cut in the body history. |
+| [feature](modeling.md#features-feature) | `feature(name, *, suppressed=False)` | Explicitly name one supported authored history operation. |
 | [fillet](modeling.md#features-fillet) | `shape.fillet(radius, *, edges=Edges.VERTICAL, tangent_chain=False, name=None)` | Round selected edges with a native exact constant radius. |
 | [flange](modeling.md#features-flange) | `shape.flange(*, edges, height, angle=90, height_from=None, position=None, flip=False)` | Add native edge flanges to existing sheet material. |
 | [fold](modeling.md#features-fold) | `shape.fold(*, line, angle=90, fixed=None, position='centerline', flip=False)` | Fold existing sheet material along a straight line. |

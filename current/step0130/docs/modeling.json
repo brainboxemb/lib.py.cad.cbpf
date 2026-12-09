@@ -12820,7 +12820,7 @@
       "form": "method",
       "receiver": "component",
       "summary": "Attach native configurations to the completed final component.",
-      "description": "Configure editable parameters and named history features on a completed final component. Parameter columns can change occurrence positions. Linked occurrences share definition history; independent occurrence suppression is not supported.",
+      "description": "Configure editable parameters and named history features on a completed final component. Parameter columns can change occurrence positions. Linked occurrences share definition history; independent occurrence suppression is not supported. An independent single-Box component may be switched off and on through its named creation feature. This changes its physical geometry, not the occurrence record.",
       "usage": [
         {
           "description": "Configure a reusable child feature from the final component.",
@@ -13102,6 +13102,144 @@
               "drives": []
             }
           }
+        },
+        {
+          "name": "Optional front and rear display plates",
+          "file": "examples/configuration_optional_components/model.py",
+          "expected_file": "examples/configuration_optional_components/expected-ir.yml",
+          "code": "from cbpf import Assembly, Box, Component, Material, feature\n\nsteel = Material(\"DisplaySteel\", density_g_cm3=7.85)\n\n\ndef plate_geometry():\n    with feature(\"PlateBox\"):\n        return Box(80, 2, 50)\n\n\nwith Assembly(\"Display\") as model:\n    with Component(\"Screen\") as screen:\n        Box(80, 10, 50)\n    screen.with_material(steel)\n\n    with Component(\"FrontPlate\") as front:\n        plate_geometry()\n    front.with_material(steel)\n\n    with Component(\"RearPlate\") as rear:\n        plate_geometry()\n    rear.with_material(steel)\n\n    front.at(y=8)\n    rear.at(y=-8)\n\nmodel.configure(\n    active=\"Front\",\n    columns=(front.feature(\"PlateBox\"), rear.feature(\"PlateBox\")),\n    rows={\n        \"Front\": (False, True),\n        \"Rear\": (True, False),\n        \"Both\": (False, False),\n        \"None\": (True, True),\n    },\n)\n",
+          "expected": {
+            "type": "model",
+            "objects": [
+              {
+                "type": "component",
+                "name": "Display",
+                "objects": [
+                  {
+                    "type": "component",
+                    "name": "Screen",
+                    "objects": [
+                      {
+                        "geometry": {
+                          "type": "box",
+                          "length": 80,
+                          "width": 10,
+                          "height": 50
+                        },
+                        "position": [
+                          0,
+                          0,
+                          0
+                        ]
+                      }
+                    ],
+                    "material": {
+                      "name": "DisplaySteel",
+                      "density_g_cm3": 7.85,
+                      "color": null
+                    }
+                  },
+                  {
+                    "type": "component",
+                    "name": "FrontPlate",
+                    "objects": [
+                      {
+                        "geometry": {
+                          "type": "box",
+                          "length": 80,
+                          "width": 2,
+                          "height": 50
+                        },
+                        "position": [
+                          0,
+                          0,
+                          0
+                        ],
+                        "feature": "PlateBox"
+                      }
+                    ],
+                    "material": {
+                      "name": "DisplaySteel",
+                      "density_g_cm3": 7.85,
+                      "color": null
+                    }
+                  },
+                  {
+                    "type": "component",
+                    "name": "RearPlate",
+                    "objects": [
+                      {
+                        "geometry": {
+                          "type": "box",
+                          "length": 80,
+                          "width": 2,
+                          "height": 50
+                        },
+                        "position": [
+                          0,
+                          0,
+                          0
+                        ],
+                        "feature": "PlateBox"
+                      }
+                    ],
+                    "material": {
+                      "name": "DisplaySteel",
+                      "density_g_cm3": 7.85,
+                      "color": null
+                    }
+                  },
+                  {
+                    "type": "placement",
+                    "target": 1,
+                    "operation": "at",
+                    "xyz": [
+                      0,
+                      8,
+                      0
+                    ]
+                  },
+                  {
+                    "type": "placement",
+                    "target": 2,
+                    "operation": "at",
+                    "xyz": [
+                      0,
+                      -8,
+                      0
+                    ]
+                  }
+                ],
+                "assembly": true
+              }
+            ],
+            "configuration": {
+              "active": "Front",
+              "columns": [
+                "feature:0/1:PlateBox",
+                "feature:0/2:PlateBox"
+              ],
+              "rows": {
+                "Front": [
+                  false,
+                  true
+                ],
+                "Rear": [
+                  true,
+                  false
+                ],
+                "Both": [
+                  false,
+                  false
+                ],
+                "None": [
+                  true,
+                  true
+                ]
+              },
+              "drives": []
+            }
+          }
         }
       ],
       "categories": [
@@ -13123,7 +13261,8 @@
         "execution_evidence": "../examples/configured_component/execution.json",
         "verification_evidence": "../examples/configured_component/verification.json",
         "example_1_ir": "../api-examples/components.configure/1.json",
-        "example_2_ir": "../api-examples/components.configure/2.json"
+        "example_2_ir": "../api-examples/components.configure/2.json",
+        "example_3_ir": "../api-examples/components.configure/3.json"
       },
       "implementation": [
         {
@@ -20645,8 +20784,8 @@
       "id": "features.feature",
       "name": "feature",
       "form": "function",
-      "summary": "Explicitly name one authored cut in the body history.",
-      "description": "A Feature is an optional semantic history label, not a body or a requirement for patterns.\nPrefer direct applied Hole/cutter references for patterns. This context retains\nexplicit naming for configuration columns. A cut may start suppressed via\nsuppressed=True; native history remains available to restore it. Completed\ncomponent definitions expose exact named cuts with feature(name). Exactly\none cut is permitted.\n",
+      "summary": "Explicitly name one supported authored history operation.",
+      "description": "A Feature is an optional semantic history label, not a body or a requirement for patterns.\nPrefer direct applied Hole/cutter references for patterns. This context retains\nexplicit naming for configuration columns. A cut may start suppressed via\nsuppressed=True; native history remains available to restore it. Completed\ncomponent definitions expose exact named features with feature(name). A named\nBox can be an explicit configuration column when it is the sole direct body\nof a component. Initial suppression remains cut-only. Exactly one supported\noperation is permitted.\n",
       "usage": [
         {
           "description": "Give one applied cut a stable authored history label.",
