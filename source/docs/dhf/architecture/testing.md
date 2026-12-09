@@ -1,166 +1,209 @@
-# Test architecture and review guidance
+# Test architecture
 
-A test belongs to the owner of the behavior it proves, not to the runtime it
-uses. Start with the narrowest observable contract. The user-facing modeling
-language is not the input of an isolated backend test.
+The purpose of a test is to establish a specific engineering fact, not to
+exercise as much code as possible. Use the smallest boundary that can prove
+the required behavior. A test is useful only when its input, action,
+independent expectation and result can be understood.
 
-## Responsibilities
+For CI execution, selection and publication, see the
+[development workflow](development.md#continuous-integration-ci).
+For the relationship between specifications, tests and observed results,
+see [traceability](traceability.md).
 
-| Owner | Input | Observable result | Real CAD |
+## 1. Test boundaries
+
+```mermaid
+flowchart LR
+    A["Public Python model"] --> B["Frontend: validate and build IR"]
+    B --> C["Neutral IR"]
+    C --> D["Engine: plan and coordinate execution"]
+    D --> E["SolidCraft adapter: translate and bind"]
+    E --> F["SolidCraft: execute and measure"]
+    U["Frontend and IR unit tests"] -.-> B
+    V["IR unit tests"] -.-> C
+    W["Engine unit tests with controlled backend"] -.-> D
+    X["Adapter unit tests: commands and responses"] -.-> E
+    Y["Adapter integration: neutral IR and real CAD"] -.-> F
+    Z["Forge integration: complete public chain"] -.-> A
+    Z -.-> F
+```
+
+| Owner | Input | Independent expected result | CAD required? |
 | --- | --- | --- | --- |
-| Frontend unit | Public Python modeling call | Typed IR and errors | No |
-| IR unit | IR data | Validated neutral model, dependencies | No |
-| Engine unit | IR and controlled backend | Lifecycle, orchestration, errors | No |
-| Backend unit | IR or SolidCraft command | Translation, identity, protocol handling | No |
-| Backend integration | Typed IR or SolidCraft command | Actual runtime response and geometry | Yes |
-| Forge integration | Public Python model | Complete chain, geometry and persistence | Yes |
-| Extended integration | Complex consumer patterns, exhaustive edit matrices | Regression behavior | Yes |
+| Frontend unit | Public Python modeling call | Exact IR, parameter, identity or diagnostic | No |
+| IR unit | Direct neutral data | Validation, expression or dependency result | No |
+| Engine unit | IR and controlled backend | Order, ownership, lifecycle or diagnostic | No |
+| Backend unit | Neutral IR or controlled command/response | Exact translated command, binding or response handling | No |
+| Source integration | Installed package, CLI or collaborating source owners | Public loading, execution and package contract | No |
+| Backend integration | Neutral IR and a running SolidCraft adapter | Measured geometry, topology, persistence or actual runtime response | Yes |
+| Forge integration | Public Python model and Forge | Collaboration across the whole chain, including geometry when necessary | Yes |
+| Extended integration | Declared expensive or consumer-like regression | Independent expected behavior not required in the primary gate | Yes |
 
-Keep ordinary source integration (clean-package, CLI, simulated collaboration)
-separate from integration that executes SolidCraft. Consumer product acceptance remains owned by
-the CAD catalog. A representative Forge composition regression can still be
-necessary when it proves a unique library contract.
+Backend integration does not import public frontend constructors or instantiate
+the Forge engine. A full-chain test does not repeat every adapter check
+unless that check is necessary to distinguish a collaboration failure.
+Consumer product acceptance belongs to the CAD catalog; a representative
+consumer-like model remains here only when it proves a library contract.
 
-## Active test layout
+## 2. Choose the simplest test
+
+```mermaid
+flowchart TD
+    A["Read specification and verification criterion"] --> B{"Can a unit test prove it?"}
+    B -- Yes --> C["Test the owning source boundary"]
+    B -- No --> D{"Can source integration prove it without CAD?"}
+    D -- Yes --> E["Test the installed or collaborating source"]
+    D -- No --> F{"Does it require the public model chain?"}
+    F -- No --> G["Adapter integration with neutral IR"]
+    F -- Yes --> H["Forge integration with a public model"]
+    C --> I["Assert independent expected result"]
+    E --> I
+    G --> I
+    H --> I
+    I --> J["Link the actual VER obligation"]
+    J --> K["Run the smallest reliable check; qualify before merge"]
+```
+
+For example, the Box frontend rejects invalid dimensions without running CAD.
+Its adapter translates a centered Box into a command using a unit test.
+The independent geometry test executes neutral BoxIR and measures the
+actual solid. A bottom-anchored saved model is a different obligation:
+it must retain the origin when its dimensions change. These are separate
+facts, not three interchangeable tests of the same volume.
+
+## 3. Test layout and scope
 
 ```text
 tests/
-  static/
+  static/                       Source architecture checks
   unit/
-    frontend/
-    ir/
-    engine/
-    backend/
-    shared/
+    frontend/                   Public modeling behavior
+    ir/                         Neutral data and validation
+    engine/                     Execution coordination
+    backend/                    Command translation and response handling
+    shared/                     Geometry and diagnostics
+    test_*.py                   Legacy source tests awaiting owner review
   integration/
-    test_*.py                 # legacy source tests, pending migration
-    source/                   # source-only / CLI / simulated
-    backend/
-      solidcraft/             # adapter + real runtime, no frontend or engine
-    forge/                    # full public chain
-    extended/                 # independent extended qualification
-    retired/                  # preserved, explicitly excluded old probes
+    source/                     Installed package, CLI and source collaboration
+    backend/solidcraft/         Real adapter and neutral IR
+    forge/                      Complete public model chain
+    extended/                   Additional regression scope
+    retired/                    Preserved but excluded tests
+    test_*.py                   Legacy source integration
+  native_legacy/                Older CAD tests awaiting owner review
+  support/                      Shared test inputs and helpers
 ```
 
-Qualification schema 2 defines the CAD integration directories. The
-primary, Extended and retired module inventories in `qualification.yml`
-are complete and disjoint. Backend and Forge integration directories belong
-to primary qualification. Module basenames must be unique. The existing
-layer selector `backend` and report `tests/backend.xml` cover both
-CAD integration owners; these compatibility names do not describe
-architectural ownership. Accepted snapshots retain their own layout and
-assertions.
+The [qualification inventory](../../../qualification.yml) assigns every
+CAD module to exactly one scope: primary, Extended or retired. The legacy
+list identifies modules whose ownership has not yet been reviewed. Legacy
+does not mean disabled; primary legacy cases still execute. Module
+basenames are unique. The compatibility selector `backend` and report
+`tests/backend.xml` cover both primary CAD integration owners.
 
-## What runs and why
-
-| Question | Authority |
+| Authority | Question it answers |
 | --- | --- |
-| Which cases exist? | Test source and pytest collection |
-| Which SolidCraft tests are primary, Extended or retired? | `qualification.yml` |
-| Which active milestone and layers are required for acceptance? | Root `ci.yml` |
-| Which tests are requested for focused developer feedback? | Branch-owned `build.yml`, including optional `library_tests` paths |
-| Which functional criteria does a test claim to verify? | Explicit `pytest.mark.verifies` TEST and VER identities |
-| Which tests actually ran and passed? | Exact collection, JUnit and qualification manifest |
+| Test source and pytest collection | Which concrete cases exist? |
+| [ci.yml](../../../ci.yml) | Which layers must pass? |
+| [qualification.yml](../../../qualification.yml) | Which CAD cases belong to each scope? |
+| [build.yml](../../../build.yml) | Which cases are requested for temporary feedback? |
+| [Verification criteria](../verification/authoring.md) and `pytest.mark.verifies` | What does this test claim to prove? |
+| Qualification manifest and JUnit | What actually ran and what happened? |
 
-Ordinary drafts run the source checks selected by the developer workflow.
-Focused CAD feedback may select exact primary test paths; it is not acceptance.
-Complete hosted primary qualification uses four independent workers with
-the configured runtime image. A targeted path request or Extended run uses
-one worker. The worker count is an execution setting, not a test scope.
-Ready and permanent qualification retain the complete active acceptance
-plan. See [the developer workflow](development.md#pr-integration-lifecycle)
-for the commands, selection and integration rules.
+## 4. Write a readable test
 
-## Test code is the review source
+The module docstring states its responsibility. The test name names the
+behavior. Start the function docstring with a concise purpose for the
+published test index, followed by three concrete parts: Given the
+input and initial state; When the action is performed; Then the independent
+expected result. Use ordinary engineering English. Name the system,
+model, command, dimension, error or measured quantity; avoid vague phrases
+such as "correct result", "exact intent" or "preserves behavior" without
+saying what is correct or preserved.
 
-- Module docstring: explain the responsibility and boundary.
-- Test name: identify the contract, not the implementation method.
-- Function docstring: describe Given / When / Then in three short lines.
-  Include independent expected values or explain how they are derived if
-  nonobvious. Optional Regression: issue or feature that motivated the case.
-- Arrange, act and assert should be readable without traversing several helpers.
-  Do not hide the important assertions or CAD intent inside generic helpers.
-- Parameterized inputs need readable IDs when the raw values are ambiguous.
-- One main behavior per test; combine related observations on the same SolidCraft
-  model where it avoids rebuilding, without losing failure diagnostics.
-- Save/reopen, edit matrices, rendering and consumer scenarios require a reason
-  to be in the primary gate. Move coverage only after identifying its owner
-  and proving that unique assertions and documentation evidence remain.
-- Do not use the generated IR, translator or the system under test as its own
-  independent expected result.
+Keep arrange, act and assert in the function when possible. A helper may
+construct common input, measure the same invariant across an edit matrix,
+or serialize evidence. It must not hide an unrelated assertion or become
+a second implementation of the operation under test. Prefer direct
+expressions over generic test frameworks. Parameterize genuinely identical
+behavior with distinct inputs; give ambiguous cases readable IDs.
 
-### Illustrative direct backend contract
+The actual [Box geometry test](../../../tests/integration/backend/solidcraft/test_adapter_box.py)
+demonstrates the adapter boundary. Its criterion is
+[VER-BOX-NATIVE-GEOMETRY](../verification/primitives3d/box.yml).
 
 ```python
-"""SolidCraft adapter: primitive execution and measured geometry."""
+@pytest.mark.verifies("VER-BOX-NATIVE-GEOMETRY", id="TEST-BOX-NATIVE-GEOMETRY")
+def test_adapter_box_geometry(native_backend, native_query):
+    """Measure a centered rectangular solid and its six planar faces.
 
-import pytest
-
-from cbpf.backend.solidcraft import SolidCraftBackend
-from cbpf.ir import BoxIR, ModelIR, ShapeIR
-
-
-def test_box_adapter_realizes_expected_geometry(native_backend):
-    """Build and measure a box through the adapter boundary.
-
-    Given: Neutral IR for a centered 60 x 40 x 10 mm box.
-    When: The open SolidCraft adapter executes that IR.
-    Then: One closed body has volume 24000 mm³ and the expected bounds.
+    Given: A centered BoxIR, 60 x 40 x 10 mm.
+    When: The SolidCraft adapter executes the model.
+    Then: One closed body has volume 24000 mm³, the stated bounds
+          and six planar faces at the corresponding face centers.
     """
     model = ModelIR((ShapeIR(BoxIR(60, 40, 10)),))
     result = native_backend.execute(model)
-
     (body,) = native_backend.measure()
+
     assert not result.simulated
-    assert len(result.created_bodies) == 1
+    assert result.created_bodies == (body.name,)
     assert body.closed
-    assert body.volume_mm3 == pytest.approx(60 * 40 * 10)
+    assert body.volume_mm3 == pytest.approx(24000)
     assert body.minimum == pytest.approx((-30, -20, -5))
     assert body.maximum == pytest.approx((30, 20, 5))
+    # The actual test also checks all six face normals, centers and areas.
 ```
 
-This example uses the existing direct-adapter fixture boundary. It deliberately
-does not instantiate Forge or call the public Box frontend. A full Forge integration test instead authors a real
-model and uses Forge to execute it; that test should focus on the collaboration
-contract rather than repeating every adapter geometry assertion.
+A test must not use the generated IR, translator, or implementation under
+test as its own expected result. The Box volume and bounds above follow
+from independent arithmetic. Save/reopen, edit matrices, rendering and
+consumer-sized models need an explicit reason: persistence, dependency
+behavior, topology, documented example output or another observable
+contract. A repeat of the same observation at the same state is not a
+new obligation.
 
-## Automated review
+## 5. Review and remove unnecessary complexity
 
-For schema 2, the static gate validates every active CAD integration module and every
-source test in an owned directory. It requires nonempty ordered Given/When/Then
-contracts and checks direct imports against the tested owner. Engine units
-may use the abstract Backend boundary, not a concrete adapter; shared units
-own common geometry and diagnostics. Existing flat source tests continue to
-run normally and are explicitly marked legacy-pending in the review report.
-New source tests belong in the owned directories; flat files are transitional,
-not an alternative for bypassing documentation. The report emits
-`tests/review-inventory.json` with owner, scope, source path, line, test name,
-contract and documentation status. Documented does not mean reviewed.
+Start from the VER criteria and inspect the actual assertions. Identify
+the owner, model input, expected result and failure mode. If two tests
+look similar, first check whether they prove different boundaries,
+states, errors or persisted behavior. Keep only the cheapest adequate
+proof of each obligation, but preserve distinct assertions and evidence.
 
-This check cannot prove the prose is true, the assertions sufficient, or
-indirect helper dependencies correct. Review those explicitly. The source
-layout, review inventory and actual JUnit results provide distinct evidence.
-Start migration with representative adapter/Forge pairs and preserve the
-previous CAD test inventory until unique coverage is reviewed. Do not edit
-accepted snapshots to force adoption.
+For Box, Hole and Shell, the following distinctions explain why the test
+families exist. They are examples of the existing relationships, not a
+second test registry.
 
-## Transitional test inventory
+| Family | Source proof | CAD proof |
+| --- | --- | --- |
+| Box | Invalid dimensions, anchor selection and command placement | Measured closed body, six faces and fixed anchor across saved edits |
+| Hole | Size, options, entry validation, exact receiver and serialized command | Blind/through removal, actual face entry, named patterns, receiver isolation and persisted edits |
+| Shell | Opening/thickness validation, command binding and face identity | Annular volume, impossible wall rejection, saved wall/height edits and actual shell-relative attachment/rim geometry |
 
-Step0081 introduced the reviewed test families. Unmigrated CAD integration
-modules live in `tests/native_legacy/` at their original depth
-so their independent fixtures, source references and test imports retain
-meaning. Every such module must be explicitly listed in `qualification.yml`
-under `legacy` and still belong to exactly one primary/extended/retired
-scope. They execute normally and active functions are marked `legacy-pending`
-in the review inventory. No new modeling tests belong there. Remove this
-transitional root as ownership and assertions are reviewed; never mistake
-legacy-pending for waived coverage or reviewed documentation.
+The [verification sources](../verification/) own detailed methods and
+acceptance values. A test without a declared relationship is not proof of
+an identified VER merely because it passed. A test with a relationship
+still needs review of its assertions. Never add links just to increase
+coverage statistics.
 
-## Step0084 review policy
+For a migration, retain the original independent expected results and
+stable TEST IDs. If a node moves, record the old-to-new identity and verify
+collection and outcomes. Compare the complete case inventory; test counts
+alone cannot reveal a removed assertion or a replaced case. Keep accepted
+historical source and evidence unchanged. Do not waive primary checks or
+move them to Extended solely to shorten CI.
 
-Keep reviewed test bodies and independent expected results unchanged when
-moving legacy source tests. Move modules into their actual owner, add
-Given/When/Then descriptions, adjust only import-relative fixture paths if
-needed, and prove identical collected test count. Do not count unreviewed
-legacy CAD cases as migrated. Review coverage from the generated
-review inventory, not merely the folder names.
+## 6. Automated evidence
+
+The static review validates module responsibility, ordered Given/When/Then
+descriptions and direct import boundaries in owned test directories.
+The [test layout implementation](../../../modules/verification/src/forge_dev_tools/test_layout.py)
+writes `tests/review-inventory.json` with source location, owner, scope,
+function description and documentation status. Legacy files remain visible.
+
+This check cannot establish whether the description is meaningful, the
+assertion is independent, or a test is redundant. Those are engineering
+review questions. The relationship validator checks explicit IDs and
+joins the actual collection and JUnit records to the exact source SHA.
+See [traceability](traceability.md) for what the published evidence means.
