@@ -71,28 +71,33 @@ optimization iterations. The product workstream remains independent.
 | Priority | Work | Current evidence and remaining acceptance |
 | --- | --- | --- |
 | P0 | Maintain the central development plan | This table is the current scope and order; update it in place. |
-| P0 | Restore and execute existing branch cleanup | Shared cleanup restored in #828/#829 and executed; conservative policy deleted no unique tips. 83 branches inspected. Three duplicate archive-recovery staging refs were removed atomically by [cleanup run 48385732273](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/48385732273) after exact source, evidence-tree and parent comparison. The immutable tags and published history remain intact. The temporary cleanup command was removed in MAIN #839. Do not delete unrelated unique or active work. |
+| P0 | Restore and execute existing branch cleanup | Original shared cleanup #828/#829: three verified duplicate archive staging refs removed by run 48385732273. Conservative rerun 48389075867 removed none because remaining tips were open or unique. MAIN #844 exposes the already released exact-SHA retirement command in the same workflow. Run [48392102593](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/48392102593) retired 24 independently reviewed superseded branches; count 80 to 56 at readback. A second reviewed batch retired four additional superseded refs (run [48393375848](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/48393375848)); 28 retirements in total across these two batches. Readback: 53 refs including the open synchronization PR. Keep permanent refs, active work and unique unreviewed source; remaining diagnostic/owner-specific tips require explicit disposition. DEV wrapper synchronization is in #847 and requires normal qualification. |
 | P1 | Review architecture and directory structure | CI, test and traceability diagrams are in the existing DHF architecture documents (#827); module ownership and dependency closure belong in modules/README.md. Historical test migration inventory is no longer in the root. #831/#835 corrected test owners and all mapped VER owners. |
 | P1 | Identify and remove unnecessary infrastructure | Retired the completed S134–136 reconstruction route and two S83/S84 skip-only tests in #838/#839. Retain the actual archived source, evidence, validation and ordinary archive/maintenance paths. Do not introduce new frameworks or remove current test obligations. |
-| P2 | Integrate outstanding test improvements | I038 integrated. I039 (#815) refreshed after #838; its test file was byte-identical to the original S136 base before applying the existing 13 role arguments. Preserve lifecycle and geometry observations. Research-only I036/I040 are not integration candidates. |
-| P2 | Measure performance again | Compare full primary qualification and unchanged scope using pinned manifests. Do not count focused runs as full runs. |
+| P2 | Integrate outstanding test improvements | I038 and I039 integrated. I039 #815 accepted at b6ee7a25; permanent 48389590716 and Extended 48390544264 passed. All 2,934 JUnit identities and outcomes match the exact pre-I039 build. I036/I040 remain research only. |
+| P2 | Measure performance again | Complete: compare exact pre-I039 and post-I039 full-primary manifests below. 24 fewer SolidCraft CLI launches; no controlled wall-time improvement established. Do not start another optimization until P0/P1 closeout is complete. |
 | P3 | Further optimization only from measurements | No new experiment unless a measured cost and a concrete unnecessary operation are identified. The 120 s target is not an excuse to weaken coverage. |
 
 ### Measured current baseline
 
-| Full primary manifest | S136 accepted | Current DEV at a48d0972 |
-| --- | ---: | ---: |
-| Runner wall time | 224.685 s | 236.508 s |
-| SolidCraft backend check | 149.798 s | 155.912 s |
-| CLI launches | 807 | 794 |
-| Workers | 4 | 4 |
-| All five gates | Passed | Passed |
+| Full primary manifest | S136 accepted | DEV a48d0972 | Before I039 eabcc3e4 | After I039 b6ee7a25 |
+| --- | ---: | ---: | ---: | ---: |
+| Runner wall time | 224.685 s | 236.508 s | 185.713 s | 210.755 s |
+| SolidCraft backend check | 149.798 s | 155.912 s | 118.082 s | 137.634 s |
+| CLI launches | 807 | 794 | 794 | 770 |
+| Workers | 4 | 4 | 4 | 4 |
+| All five gates | Passed | Passed | Passed | Passed |
 
 Exact evidence: [S136](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ee89af50624466d03eab3dc40994c0133157d395/step0136/manifest.json);
-[current DEV](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e3109287ca1fd9c4ca8e8a3cf7916e0d4654c64c/current/step0136/manifest.json).
-These are separate hosted runs on different source revisions, not a paired
-benchmark. Fewer launches have not yet produced a demonstrated improvement
-in total wall time. Do not claim a speedup from them.
+[DEV a48d0972](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e3109287ca1fd9c4ca8e8a3cf7916e0d4654c64c/current/step0136/manifest.json);
+[before I039](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1bf52f7de878ee575d81f45cec31034af8669950/current/step0136/manifest.json);
+[after I039](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a8c35841a4d18343a36f4822af78a6e99331e362/current/step0136/manifest.json).
+All eight before/after JUnit sets have identical case identities and outcomes:
+1,679 unit, 189 integration, 544 SolidCraft, 512 tooling, 7 static,
+3 API/docs; 2,934 passed. The hosted runs have the same full primary scope
+and four workers, but are not a paired benchmark. I039 reduces the observed
+launch count by 24; its wall time is higher than the immediate baseline.
+Do not claim a qualification speedup.
 
 ### Completion criteria
 
