@@ -2963,6 +2963,24 @@
   {
     "owner": "unit.backend",
     "scope": "source",
+    "source": "tests/unit/backend/test_parameter_edits.py",
+    "line": 13,
+    "test": "test_parameter_edits_keep_units_and_batch_expressions",
+    "contract": "Translate a dependent edit and its driver as one batch.\n\nGiven: Two inputs, including a noncanonical display unit.\nWhen: Set one from the other and change the driver in the same batch.\nThen: Resolve the final values atomically and retain both expressions in\n      the parameters.change command.",
+    "documentation_status": "documented"
+  },
+  {
+    "owner": "unit.backend",
+    "scope": "source",
+    "source": "tests/unit/backend/test_parameter_edits.py",
+    "line": 39,
+    "test": "test_numeric_edit_uses_declared_display_unit",
+    "contract": "Keep the declared unit of a literal edit.\n\nGiven: An existing centimeter input.\nWhen: Set a literal value of five.\nThen: The command contains 5 cm and the canonical value is 50 mm.",
+    "documentation_status": "documented"
+  },
+  {
+    "owner": "unit.backend",
+    "scope": "source",
     "source": "tests/unit/backend/test_plastic_binding.py",
     "line": 20,
     "test": "test_plastic_point_selects_exact_coplanar_descendant",
@@ -3728,6 +3746,24 @@
   {
     "owner": "unit.frontend",
     "scope": "source",
+    "source": "tests/unit/frontend/test_box.py",
+    "line": 12,
+    "test": "test_box_intent",
+    "contract": "Convert literal dimensions to immutable geometry.\n\nGiven: A Box with literal dimensions 60, 40 and 10 mm.\nWhen: Convert the Box to neutral geometry and attempt to change its length.\nThen: Dimensions are floats with the stated values; mutation is rejected.",
+    "documentation_status": "documented"
+  },
+  {
+    "owner": "unit.frontend",
+    "scope": "source",
+    "source": "tests/unit/frontend/test_box.py",
+    "line": 43,
+    "test": "test_invalid_dimensions",
+    "contract": "Reject invalid dimensions at public construction.\n\nGiven: A Box dimension with an invalid literal or parameter value.\nWhen: Construct the public Box.\nThen: ForgeError reports INVALID_DIMENSION during model_definition.",
+    "documentation_status": "documented"
+  },
+  {
+    "owner": "unit.frontend",
+    "scope": "source",
     "source": "tests/unit/frontend/test_compensation.py",
     "line": 32,
     "test": "test_compensation_arithmetic",
@@ -4191,6 +4227,42 @@
     "line": 157,
     "test": "test_modifier_source_rejects_foreign_component",
     "contract": "Given: An applied modifier in another component.\nWhen: Select it in the current component.\nThen: Reject ownership and preserve the current root.",
+    "documentation_status": "documented"
+  },
+  {
+    "owner": "unit.frontend",
+    "scope": "source",
+    "source": "tests/unit/frontend/test_hole_composition.py",
+    "line": 23,
+    "test": "test_composed_seat_order_rotation_and_copy",
+    "contract": "Preserve drilling order and independent operation identities.\n\nGiven: Three ordered seat operations using wall and recess parameters.\nWhen: Copy, rotate and apply the seat twice to a box.\nThen: Six distinct operations retain the stated entries and directions;\n      the original seat and both named parameters remain unchanged.",
+    "documentation_status": "documented"
+  },
+  {
+    "owner": "unit.frontend",
+    "scope": "source",
+    "source": "tests/unit/frontend/test_hole_composition.py",
+    "line": 65,
+    "test": "test_nonzero_pivot_and_mixed_axis_rotation",
+    "contract": "Rotate and place a hole pair about its original first entry.\n\nGiven: Two holes with different directions and a nonzero first entry.\nWhen: Rotate the pair about X and Z and place its first entry at (1, 2, 3).\nThen: Entries and directions match the stated coordinates; the source\n      pair remains at its original placement.",
+    "documentation_status": "documented"
+  },
+  {
+    "owner": "unit.frontend",
+    "scope": "source",
+    "source": "tests/unit/frontend/test_hole_composition.py",
+    "line": 88,
+    "test": "test_all_hole_options_and_duplicate_application",
+    "contract": "Reuse all four hole types without sharing operation identities.\n\nGiven: Four placed hole types, including both recesses and a thread.\nWhen: Apply the same ordered group twice to a box.\nThen: Eight distinct operation identities retain the original option order.",
+    "documentation_status": "documented"
+  },
+  {
+    "owner": "unit.frontend",
+    "scope": "source",
+    "source": "tests/unit/frontend/test_hole_composition.py",
+    "line": 114,
+    "test": "test_unsupported_intents_fail_explicitly",
+    "contract": "Reject unsupported hole transformations and operators.\n\nGiven: Face-attached, direction-inferred and explicitly placed holes.\nWhen: Request each of the eleven unsupported transformations or operators.\nThen: Every request raises ForgeError.",
     "documentation_status": "documented"
   },
   {
@@ -5060,6 +5132,15 @@
   {
     "owner": "unit.ir",
     "scope": "source",
+    "source": "tests/unit/ir/test_box_dimensions.py",
+    "line": 30,
+    "test": "test_invalid_dimensions",
+    "contract": "Reject invalid dimensions in direct neutral geometry.\n\nGiven: A BoxIR dimension with an invalid literal or parameter value.\nWhen: Construct BoxIR directly without public authoring.\nThen: ForgeError reports INVALID_DIMENSION during model_definition.",
+    "documentation_status": "documented"
+  },
+  {
+    "owner": "unit.ir",
+    "scope": "source",
     "source": "tests/unit/ir/test_contextual_literal_units.py",
     "line": 11,
     "test": "test_plain_divisor_uses_required_result_role",
@@ -5285,6 +5366,24 @@
   {
     "owner": "unit.ir",
     "scope": "source",
+    "source": "tests/unit/ir/test_hole_options.py",
+    "line": 25,
+    "test": "test_hole_option_applicability_preserves_diagnostic_order",
+    "contract": "Given: A typed option that is invalid for a particular blind drill.\nWhen: Construct the receiver-dependent hole intent.\nThen: INVALID_HOLE is reported during model_definition with the stated message.",
+    "documentation_status": "documented"
+  },
+  {
+    "owner": "unit.ir",
+    "scope": "source",
+    "source": "tests/unit/ir/test_hole_options.py",
+    "line": 39,
+    "test": "test_hole_option_depth_not_limited_by_through_all",
+    "contract": "Given: A typed option with a depth and an unbounded drill.\nWhen: Construct the through-all operation.\nThen: Retain the original option object and Depth.THROUGH_ALL.",
+    "documentation_status": "documented"
+  },
+  {
+    "owner": "unit.ir",
+    "scope": "source",
     "source": "tests/unit/ir/test_ir_ownership.py",
     "line": 33,
     "test": "test_primitive_owns_neutral_support",
@@ -5307,6 +5406,15 @@
     "line": 64,
     "test": "test_boolean_and_source_operations_own_authored_origins",
     "contract": "Retain the first operand's origin and relative symbolic displacement.\n\nGiven: Two explicitly positioned box intents and a named X offset of 7 mm.\nWhen: The IR represents their union and then the relative move.\nThen: The union origin is (3, 4, 5); the moved origin is (10, 4, 5),\n      with its X coordinate still symbolic.",
+    "documentation_status": "documented"
+  },
+  {
+    "owner": "unit.ir",
+    "scope": "source",
+    "source": "tests/unit/ir/test_parameter_edit_cycle.py",
+    "line": 13,
+    "test": "test_cyclic_batch_rejected_before_backend",
+    "contract": "Reject a mutually dependent final parameter graph.\n\nGiven: Two independent parameters.\nWhen: A batch makes each depend on the other.\nThen: Reject the final expression graph, not its intermediate values.",
     "documentation_status": "documented"
   },
   {
@@ -6117,24 +6225,6 @@
     "line": 42,
     "test": "test_ordered_cut_and_intersection",
     "contract": "Given: Three independent Boxes.\nWhen: Construct ordered cut and intersection expressions.\nThen: The operators, grouping and operand order are retained.",
-    "documentation_status": "legacy-pending"
-  },
-  {
-    "owner": "unit.legacy",
-    "scope": "source",
-    "source": "tests/unit/test_box.py",
-    "line": 12,
-    "test": "test_box_intent",
-    "contract": "Convert literal dimensions to immutable geometry.\n\nGiven: A Box with literal dimensions 60, 40 and 10 mm.\nWhen: Convert the Box to neutral geometry and attempt to change its length.\nThen: Dimensions are floats with the stated values; mutation is rejected.",
-    "documentation_status": "legacy-pending"
-  },
-  {
-    "owner": "unit.legacy",
-    "scope": "source",
-    "source": "tests/unit/test_box.py",
-    "line": 44,
-    "test": "test_invalid_dimensions",
-    "contract": "Given: A Box dimension with an invalid literal or parameter value.\nWhen: Construct the public Box or its typed geometry directly.\nThen: ForgeError reports INVALID_DIMENSION during model_definition.",
     "documentation_status": "legacy-pending"
   },
   {
@@ -7067,105 +7157,6 @@
   {
     "owner": "unit.legacy",
     "scope": "source",
-    "source": "tests/unit/test_hole.py",
-    "line": 29,
-    "test": "test_native_hole_plan",
-    "contract": "Translate blind and through drilling into the correct SolidCraft command.\n\nGiven: A named 60 x 40 x 10 mm plate and a 6 mm blind or through hole.\nWhen: Apply the hole and translate the model to SolidCraft commands.\nThen: Two commands retain the plate, normalize direction and include\n      a 4 mm depth only for the blind hole.",
-    "documentation_status": "legacy-pending"
-  },
-  {
-    "owner": "unit.legacy",
-    "scope": "source",
-    "source": "tests/unit/test_hole.py",
-    "line": 58,
-    "test": "test_parameter_and_named_hole",
-    "contract": "Retain the named feature and diameter expression.\n\nGiven: A hole named mount with a 6 mm diameter parameter.\nWhen: Apply it to a box and create a three-copy linear pattern.\nThen: The command retains the feature name and bore_mm expression.",
-    "documentation_status": "legacy-pending"
-  },
-  {
-    "owner": "unit.legacy",
-    "scope": "source",
-    "source": "tests/unit/test_hole.py",
-    "line": 79,
-    "test": "test_hole_requires_placement_but_direction_can_be_unresolved",
-    "contract": "Require placement but allow inferred direction.\n\nGiven: A 6 mm hole with no explicit direction.\nWhen: Apply it without placement, then at the top of a plate.\nThen: Unplaced application fails; the placed through-hole retains its\n      target without a direction or depth field.",
-    "documentation_status": "legacy-pending"
-  },
-  {
-    "owner": "unit.legacy",
-    "scope": "source",
-    "source": "tests/unit/test_hole.py",
-    "line": 119,
-    "test": "test_native_hole_options",
-    "contract": "Translate each recess and thread option.\n\nGiven: A counterbore, countersink or standard cosmetic M6 hole.\nWhen: Place it on a box and translate the model.\nThen: The command contains the stated recess or thread options;\n      the standard threaded hole omits an explicit diameter.",
-    "documentation_status": "legacy-pending"
-  },
-  {
-    "owner": "unit.legacy",
-    "scope": "source",
-    "source": "tests/unit/test_hole.py",
-    "line": 136,
-    "test": "test_face_hole_receiver_identity",
-    "contract": "Reject a hole applied to a different face owner.\n\nGiven: A 6 mm hole attached to the top of one plate.\nWhen: Translate the drilled plate and try applying the same hole elsewhere.\nThen: The plan retains the original plate identity and rejects another plate.",
-    "documentation_status": "legacy-pending"
-  },
-  {
-    "owner": "unit.legacy",
-    "scope": "source",
-    "source": "tests/unit/test_hole.py",
-    "line": 161,
-    "test": "test_hole_option_applicability_preserves_diagnostic_order",
-    "contract": "Given: A typed option that is invalid for a particular blind drill.\nWhen: Construct the receiver-dependent hole intent.\nThen: INVALID_HOLE is reported during model_definition with the stated message.",
-    "documentation_status": "legacy-pending"
-  },
-  {
-    "owner": "unit.legacy",
-    "scope": "source",
-    "source": "tests/unit/test_hole.py",
-    "line": 175,
-    "test": "test_hole_option_depth_not_limited_by_through_all",
-    "contract": "Given: A typed option with a depth and an unbounded drill.\nWhen: Construct the through-all operation.\nThen: Retain the original option object and Depth.THROUGH_ALL.",
-    "documentation_status": "legacy-pending"
-  },
-  {
-    "owner": "unit.legacy",
-    "scope": "source",
-    "source": "tests/unit/test_hole_composition.py",
-    "line": 23,
-    "test": "test_composed_seat_order_rotation_and_copy",
-    "contract": "Preserve drilling order and independent operation identities.\n\nGiven: Three ordered seat operations using wall and recess parameters.\nWhen: Copy, rotate and apply the seat twice to a box.\nThen: Six distinct operations retain the stated entries and directions;\n      the original seat and both named parameters remain unchanged.",
-    "documentation_status": "legacy-pending"
-  },
-  {
-    "owner": "unit.legacy",
-    "scope": "source",
-    "source": "tests/unit/test_hole_composition.py",
-    "line": 65,
-    "test": "test_nonzero_pivot_and_mixed_axis_rotation",
-    "contract": "Rotate and place a hole pair about its original first entry.\n\nGiven: Two holes with different directions and a nonzero first entry.\nWhen: Rotate the pair about X and Z and place its first entry at (1, 2, 3).\nThen: Entries and directions match the stated coordinates; the source\n      pair remains at its original placement.",
-    "documentation_status": "legacy-pending"
-  },
-  {
-    "owner": "unit.legacy",
-    "scope": "source",
-    "source": "tests/unit/test_hole_composition.py",
-    "line": 88,
-    "test": "test_all_hole_options_and_duplicate_application",
-    "contract": "Reuse all four hole types without sharing operation identities.\n\nGiven: Four placed hole types, including both recesses and a thread.\nWhen: Apply the same ordered group twice to a box.\nThen: Eight distinct operation identities retain the original option order.",
-    "documentation_status": "legacy-pending"
-  },
-  {
-    "owner": "unit.legacy",
-    "scope": "source",
-    "source": "tests/unit/test_hole_composition.py",
-    "line": 114,
-    "test": "test_unsupported_intents_fail_explicitly",
-    "contract": "Reject unsupported hole transformations and operators.\n\nGiven: Face-attached, direction-inferred and explicitly placed holes.\nWhen: Request each of the eleven unsupported transformations or operators.\nThen: Every request raises ForgeError.",
-    "documentation_status": "legacy-pending"
-  },
-  {
-    "owner": "unit.legacy",
-    "scope": "source",
     "source": "tests/unit/test_imported_component_root.py",
     "line": 25,
     "test": "test_imported_component_root_parameters",
@@ -7863,33 +7854,6 @@
     "line": 58,
     "test": "test_invalid_copy_context",
     "contract": "",
-    "documentation_status": "legacy-pending"
-  },
-  {
-    "owner": "unit.legacy",
-    "scope": "source",
-    "source": "tests/unit/test_parameter_edits.py",
-    "line": 14,
-    "test": "test_parameter_edits_keep_units_and_batch_expressions",
-    "contract": "Given: Two inputs, including a noncanonical display unit.\nWhen: Set one from the other and change the driver in the same batch.\nThen: Validate final values atomically and lower native expressions.",
-    "documentation_status": "legacy-pending"
-  },
-  {
-    "owner": "unit.legacy",
-    "scope": "source",
-    "source": "tests/unit/test_parameter_edits.py",
-    "line": 37,
-    "test": "test_numeric_edit_uses_declared_display_unit",
-    "contract": "Given: An existing centimeter input.\nWhen: Set a literal value of five.\nThen: Native receives 5 cm, with an expected canonical 50 mm.",
-    "documentation_status": "legacy-pending"
-  },
-  {
-    "owner": "unit.legacy",
-    "scope": "source",
-    "source": "tests/unit/test_parameter_edits.py",
-    "line": 52,
-    "test": "test_cyclic_batch_rejected_before_backend",
-    "contract": "Given: Two independent parameters.\nWhen: A batch makes each depend on the other.\nThen: Reject the final expression graph, not its intermediate values.",
     "documentation_status": "legacy-pending"
   },
   {
@@ -9231,6 +9195,51 @@
     "line": 19,
     "test": "test_hinge_source_to_stub",
     "contract": "Given: The original leaf geometry and independent wire expectations.\nWhen: Load and execute the public model with the real scripted transport.\nThen: Bind the exact native endpoints, grounding and persistent relationship.",
+    "documentation_status": "documented"
+  },
+  {
+    "owner": "integration.source",
+    "scope": "source",
+    "source": "tests/integration/source/test_hole_translation.py",
+    "line": 22,
+    "test": "test_native_hole_plan",
+    "contract": "Translate blind and through drilling into the correct SolidCraft command.\n\nGiven: A named 60 x 40 x 10 mm plate and a 6 mm blind or through hole.\nWhen: Apply the hole and translate the model to SolidCraft commands.\nThen: Two commands retain the plate, normalize direction and include\n      a 4 mm depth only for the blind hole.",
+    "documentation_status": "documented"
+  },
+  {
+    "owner": "integration.source",
+    "scope": "source",
+    "source": "tests/integration/source/test_hole_translation.py",
+    "line": 51,
+    "test": "test_parameter_and_named_hole",
+    "contract": "Retain the named feature and diameter expression.\n\nGiven: A hole named mount with a 6 mm diameter parameter.\nWhen: Apply it to a box and create a three-copy linear pattern.\nThen: The command retains the feature name and bore_mm expression.",
+    "documentation_status": "documented"
+  },
+  {
+    "owner": "integration.source",
+    "scope": "source",
+    "source": "tests/integration/source/test_hole_translation.py",
+    "line": 72,
+    "test": "test_hole_requires_placement_but_direction_can_be_unresolved",
+    "contract": "Require placement but allow inferred direction.\n\nGiven: A 6 mm hole with no explicit direction.\nWhen: Apply it without placement, then at the top of a plate.\nThen: Unplaced application fails; the placed through-hole retains its\n      target without a direction or depth field.",
+    "documentation_status": "documented"
+  },
+  {
+    "owner": "integration.source",
+    "scope": "source",
+    "source": "tests/integration/source/test_hole_translation.py",
+    "line": 112,
+    "test": "test_native_hole_options",
+    "contract": "Translate each recess and thread option.\n\nGiven: A counterbore, countersink or standard cosmetic M6 hole.\nWhen: Place it on a box and translate the model.\nThen: The command contains the stated recess or thread options;\n      the standard threaded hole omits an explicit diameter.",
+    "documentation_status": "documented"
+  },
+  {
+    "owner": "integration.source",
+    "scope": "source",
+    "source": "tests/integration/source/test_hole_translation.py",
+    "line": 129,
+    "test": "test_face_hole_receiver_identity",
+    "contract": "Reject a hole applied to a different face owner.\n\nGiven: A 6 mm hole attached to the top of one plate.\nWhen: Translate the drilled plate and try applying the same hole elsewhere.\nThen: The plan retains the original plate identity and rejects another plate.",
     "documentation_status": "documented"
   },
   {

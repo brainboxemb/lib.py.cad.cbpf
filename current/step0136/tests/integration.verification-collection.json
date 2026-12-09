@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "step": "step0136",
-  "source_sha": "5e503e35a3a2c3590abf2a9eaacd660d77d436f7",
+  "source_sha": "b9b3faf322eea66553c2a7a8d8064d3d951e2e76",
   "native_scope": "primary",
   "nodes": [
     {
@@ -541,6 +541,62 @@
       "id": "TEST-HINGE-STUB",
       "verifies": [
         "VER-OCCURRENCE-REVOLUTE-STUB"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/source/test_hole_translation.py::test_native_hole_plan[None]",
+      "id": "TEST-DRILL-PLAN",
+      "verifies": [
+        "VER-DRILL-PLAN"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/source/test_hole_translation.py::test_native_hole_plan[4]",
+      "id": "TEST-DRILL-PLAN",
+      "verifies": [
+        "VER-DRILL-PLAN"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/source/test_hole_translation.py::test_parameter_and_named_hole",
+      "id": "TEST-DRILL-PARAMETER",
+      "verifies": [
+        "VER-DRILL-PARAMETER"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/source/test_hole_translation.py::test_hole_requires_placement_but_direction_can_be_unresolved",
+      "id": "TEST-DRILL-PLACEMENT",
+      "verifies": [
+        "VER-DRILL-PLACEMENT"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/source/test_hole_translation.py::test_native_hole_options[hole0-expected0]",
+      "id": "TEST-DRILL-OPTIONS",
+      "verifies": [
+        "VER-DRILL-OPTIONS"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/source/test_hole_translation.py::test_native_hole_options[hole1-expected1]",
+      "id": "TEST-DRILL-OPTIONS",
+      "verifies": [
+        "VER-DRILL-OPTIONS"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/source/test_hole_translation.py::test_native_hole_options[hole2-expected2]",
+      "id": "TEST-DRILL-OPTIONS",
+      "verifies": [
+        "VER-DRILL-OPTIONS"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/source/test_hole_translation.py::test_face_hole_receiver_identity",
+      "id": "TEST-DRILL-FACE-OWNER",
+      "verifies": [
+        "VER-DRILL-FACE-OWNER"
       ]
     },
     {

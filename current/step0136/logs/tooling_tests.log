@@ -9,7 +9,7 @@ collected 514 items
 modules/common/tests/test_common_layout.py .....                         [  0%]
 modules/common/tests/test_source_setup.py .....                          [  1%]
 modules/verification/tests/test_agent_bundle.py ....                     [  2%]
-modules/verification/tests/test_developer_context.py Context pilot primitives3d.box: (4, 2, 6, 6), context projection 0.020s, MD=9849 JSON=11103 compact JSON=8928 YAML=8911 bytes; grouped MD=9222; index MD=5603 index grouped MD=4880 index compact JSON=4901 bytes
+modules/verification/tests/test_developer_context.py Context pilot primitives3d.box: (4, 2, 7, 7), context projection 0.018s, MD=10684 JSON=12057 compact JSON=9692 YAML=9678 bytes; grouped MD=9985; index MD=5983 index grouped MD=5176 index compact JSON=5235 bytes
 Example grouped index for review:
 # Developer context
 
@@ -18,7 +18,7 @@ Query: `primitives3d.box`
 ## Revision
 
 - **step:** step0136
-- **source sha:** 5e503e35a3a2c3590abf2a9eaacd660d77d436f7
+- **source sha:** b9b3faf322eea66553c2a7a8d8064d3d951e2e76
 - **dirty:** False
 - **repository url:** https://github.com/brainboxemb/lib.py.cad.cbpf
 
@@ -89,19 +89,22 @@ family
     - **owner:** integration.backend.solidcraft
     - **verifies:** SPEC-BOX-GEOMETRY
   - **VER-BOX-API-DIMENSIONS** (line 13)
-    - **owner:** unit.legacy
+    - **owner:** unit.frontend
     - **verifies:** primitives3d.box, SPEC-BOX-DIMENSIONS
-  - **VER-BOX-ANCHOR-SELECTION** (line 22)
+  - **VER-BOX-IR-DIMENSIONS** (line 22)
+    - **owner:** unit.ir
+    - **verifies:** SPEC-BOX-DIMENSIONS
+  - **VER-BOX-ANCHOR-SELECTION** (line 31)
     - **owner:** unit.frontend
     - **verifies:** SPEC-BOX-ANCHOR-SELECTION
-  - **VER-SC-BOX-LITERAL-PLACEMENT** (line 30)
+  - **VER-SC-BOX-LITERAL-PLACEMENT** (line 39)
     - **owner:** unit.backend
     - **verifies:** BKS-SC-BOX-LITERAL-PLACEMENT
-  - **VER-SC-BOX-ANCHOR-EDIT** (line 38)
+  - **VER-SC-BOX-ANCHOR-EDIT** (line 47)
     - **owner:** native.legacy
     - **verifies:** BKS-SC-BOX-PLACEMENT, SPEC-BOX-ANCHOR
-  - **VER-BOX-API-INTENT** (line 48)
-    - **owner:** unit.legacy
+  - **VER-BOX-API-INTENT** (line 57)
+    - **owner:** unit.frontend
     - **verifies:** primitives3d.box
 
 ## Tests
@@ -122,13 +125,17 @@ family
   - **TEST-BOX-ANCHOR-SELECTION** (line 12)
     - **function:** test_all_named_anchors_and_compositions
     - **verifies:** VER-BOX-ANCHOR-SELECTION
-- **Source:** tests/unit/test_box.py
+- **Source:** tests/unit/frontend/test_box.py
   - **TEST-BOX-API-INTENT** (line 12)
     - **function:** test_box_intent
     - **verifies:** VER-BOX-API-INTENT
-  - **TEST-BOX-API-DIMENSIONS** (line 44)
+  - **TEST-BOX-API-DIMENSIONS** (line 43)
     - **function:** test_invalid_dimensions
     - **verifies:** VER-BOX-API-DIMENSIONS
+- **Source:** tests/unit/ir/test_box_dimensions.py
+  - **TEST-BOX-IR-DIMENSIONS** (line 30)
+    - **function:** test_invalid_dimensions
+    - **verifies:** VER-BOX-IR-DIMENSIONS
 
 ## Warnings
 
@@ -164,9 +171,9 @@ family
 - **state:** unavailable
 - **reason:** Source-only query; no observed results
 
-.Context pilot features.shell: (6, 3, 14, 14), context projection 0.038s, MD=15420 JSON=17828 compact JSON=13836 YAML=13772 bytes; grouped MD=13549; index MD=10784 index grouped MD=8793 index compact JSON=9477 bytes
-.Context pilot components.at-occurrence: (5, 5, 15, 18), context projection 0.059s, MD=23209 JSON=26212 compact JSON=21230 YAML=21321 bytes; grouped MD=20752; index MD=15051 index grouped MD=12464 index compact JSON=13373 bytes
-...Direct scope SPEC-BOX-DIMENSIONS: family=9228, direct=3622 bytes
+.Context pilot features.shell: (6, 3, 14, 14), context projection 0.034s, MD=15420 JSON=17828 compact JSON=13836 YAML=13772 bytes; grouped MD=13549; index MD=10784 index grouped MD=8793 index compact JSON=9477 bytes
+.Context pilot components.at-occurrence: (5, 5, 15, 18), context projection 0.051s, MD=23209 JSON=26212 compact JSON=21230 YAML=21321 bytes; grouped MD=20752; index MD=15051 index grouped MD=12464 index compact JSON=13373 bytes
+...Direct scope SPEC-BOX-DIMENSIONS: family=9991, direct=4383 bytes
 ......         [  4%]
 modules/verification/tests/test_junit_outcomes.py .........              [  6%]
 modules/verification/tests/test_publish_agent.py .....                   [  7%]
@@ -207,4 +214,4 @@ modules/build/tests/test_test_layout.py ..........................       [ 96%]
 modules/build/tests/test_workflow.py .................                   [100%]
 
 - generated xml file: /home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0136/tests/tooling.xml -
-======================= 512 passed, 2 skipped in 33.83s ========================
+======================= 512 passed, 2 skipped in 29.21s ========================

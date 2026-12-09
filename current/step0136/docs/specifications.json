@@ -2903,10 +2903,22 @@
         "BKS-SC-PARAM-SET"
       ],
       "owner": "unit.backend",
-      "method": "Validate neutral edit batches and lower exact native command payloads.",
+      "method": "Resolve neutral edit batches and translate the exact SolidCraft command payloads.",
       "criteria": [
         "Numeric edits use the declared display unit.",
-        "Simultaneous changes are evaluated as one final graph and preserve symbolic references.",
+        "Simultaneous changes are evaluated as one final graph and preserve symbolic references."
+      ],
+      "source": "docs/dhf/verification/features/parameter-edits.yml"
+    },
+    {
+      "id": "VER-PARAM-SET-CYCLE",
+      "title": "Reject a cyclic final parameter graph",
+      "verifies": [
+        "SPEC-PARAM-SET"
+      ],
+      "owner": "unit.ir",
+      "method": "Construct a ModelIR containing two edits that make independent parameters depend on each other.",
+      "criteria": [
         "A mutually dependent final batch is rejected as cyclic before execution."
       ],
       "source": "docs/dhf/verification/features/parameter-edits.yml"
@@ -3710,7 +3722,7 @@
         "SPEC-SHEET-FOLD",
         "BKS-SC-SHEET-CONTINUATION"
       ],
-      "owner": "integration.backend",
+      "owner": "integration.backend.solidcraft",
       "method": "Native fixed and associative fold with independent saved edits.",
       "criteria": [
         "One exact receiver and one rule, no synthetic solid.",
@@ -3725,7 +3737,7 @@
         "SPEC-SHEET-EDGE-FLANGE",
         "BKS-SC-SHEET-CONTINUATION"
       ],
-      "owner": "integration.backend",
+      "owner": "integration.backend.solidcraft",
       "method": "Native full-width edge flange with saved height and angle edits.",
       "criteria": [
         "Preserve the receiver and explicit original rule.",
@@ -3757,7 +3769,7 @@
         "SPEC-SHEET-HEM",
         "BKS-SC-SHEET-ADDITIONAL-CONTINUATION"
       ],
-      "owner": "integration.backend",
+      "owner": "integration.backend.solidcraft",
       "method": "Native hem with saved length and gap edits.",
       "criteria": [
         "Preserve receiver, one rule and closed geometry.",
@@ -3772,7 +3784,7 @@
         "SPEC-SHEET-PATH-FLANGE",
         "BKS-SC-SHEET-ADDITIONAL-CONTINUATION"
       ],
-      "owner": "integration.backend",
+      "owner": "integration.backend.solidcraft",
       "method": "Native path flange with saved endpoint and radius edits.",
       "criteria": [
         "Exact observed sketch and curve IDs bind to the existing receiver.",
@@ -3786,7 +3798,7 @@
         "SPEC-SHEET-PERFORATE",
         "BKS-SC-SHEET-PERFORATION"
       ],
-      "owner": "integration.backend",
+      "owner": "integration.backend.solidcraft",
       "method": "Native manufacturing annotation with saved hole-field edits.",
       "criteria": [
         "Physical body identity, bounds and six B-rep faces are retained.",
@@ -3820,7 +3832,7 @@
         "SPEC-SHEET-CUT-PATTERN",
         "BKS-SC-SHEET-CUT-PATTERN"
       ],
-      "owner": "integration.backend",
+      "owner": "integration.backend.solidcraft",
       "method": "Native physical mixed openings, rectangular feature pattern, fold and saved count/pitch edits.",
       "criteria": [
         "One exact sheet receiver, one direct cut and one observed feature source; no annotation or tool bodies.",
@@ -3835,7 +3847,7 @@
         "SPEC-SHEET-COMPONENT",
         "BKS-SC-SHEET-COMPONENT"
       ],
-      "owner": "integration.backend",
+      "owner": "integration.backend.solidcraft",
       "method": "Native assembly with two independent sheet definitions, a linked copy, cut/pattern/fold and saved count edits.",
       "criteria": [
         "Exact component membership, linked definition and independent physical rules.",
@@ -3850,7 +3862,7 @@
         "SPEC-SHEET-PHYSICAL-CUT",
         "BKS-SC-SHEET-PHYSICAL-CUT"
       ],
-      "owner": "integration.backend",
+      "owner": "integration.backend.solidcraft",
       "method": "Native ordinary underside counterbore before fold, then direct single-profile cut and cylinder cut of formed wall; saved edits.",
       "criteria": [
         "Exact receiver remains closed and retains native sheet history in standalone and component-owned forms.",
@@ -3865,7 +3877,7 @@
         "SPEC-SHEET-PHYSICAL-CUT",
         "BKS-SC-SHEET-PHYSICAL-CUT"
       ],
-      "owner": "integration.backend",
+      "owner": "integration.backend.solidcraft",
       "method": "Native contour with two rolls, ordinary physical through-hole, saved diameter edits and reopen.",
       "criteria": [
         "Standalone and component-owned native sheet retains exact rule and two roll dimensions.",
@@ -3909,7 +3921,7 @@
         "SPEC-SHEET-HEM",
         "BKS-SC-SHEET-CONTINUATION"
       ],
-      "owner": "integration.backend",
+      "owner": "integration.backend.solidcraft",
       "method": "Form the retained catalog bracket with original fixed picks, observe each receiver topology and save native JSON.",
       "criteria": [
         "Original blank side and top edge identities are visible before each continuation.",
@@ -3941,7 +3953,7 @@
         "SPEC-SHEET-HEM",
         "BKS-SC-SHEET-CONTINUATION"
       ],
-      "owner": "integration.backend",
+      "owner": "integration.backend.solidcraft",
       "method": "Native cardinal and mixed named/cardinal bracket with saved large blank extensions and thickness edit.",
       "criteria": [
         "Exact native continuation commands and four persistent source-edge identities agree with the retained fixed-pick control.",
@@ -3957,7 +3969,7 @@
         "SPEC-SHEET-COMPONENT",
         "BKS-SC-SHEET-CONTINUATION"
       ],
-      "owner": "integration.backend",
+      "owner": "integration.backend.solidcraft",
       "method": "Overlapping local sheet definitions, opposite cardinal or named flange picks and linked occurrence.",
       "criteria": [
         "Native commands, component membership and persisted edge maker identities remain owner-local.",
@@ -3990,7 +4002,7 @@
         "SPEC-SHEET-HEM",
         "BKS-SC-SHEET-CONTINUATION"
       ],
-      "owner": "integration.backend",
+      "owner": "integration.backend.solidcraft",
       "method": "Form the same original named rim from each explicit source skin.",
       "criteria": [
         "Native feature records the exact requested source-skin edge identity.",
@@ -4570,17 +4582,32 @@
     },
     {
       "id": "VER-BOX-API-DIMENSIONS",
-      "title": "Reject invalid dimensions",
+      "title": "Reject invalid public dimensions",
       "verifies": [
         "primitives3d.box",
         "SPEC-BOX-DIMENSIONS"
       ],
-      "owner": "unit.legacy",
-      "method": "Construct Box and BoxIR with one invalid literal or initially invalid parameter at a time in each dimension.",
+      "owner": "unit.frontend",
+      "method": "Construct Box with one invalid literal or initially invalid parameter at a time in each dimension.",
       "criteria": [
         "Reject True, the string \"10\", None, zero, -1, NaN, infinity and 10 raised to the power of 1000.",
         "Reject a size parameter initially equal to zero or -1.",
-        "Each of the 60 cases raises ForgeError with code INVALID_DIMENSION during model_definition."
+        "Each of the 30 cases raises ForgeError with code INVALID_DIMENSION during model_definition."
+      ],
+      "source": "docs/dhf/verification/primitives3d/box.yml"
+    },
+    {
+      "id": "VER-BOX-IR-DIMENSIONS",
+      "title": "Reject invalid direct IR dimensions",
+      "verifies": [
+        "SPEC-BOX-DIMENSIONS"
+      ],
+      "owner": "unit.ir",
+      "method": "Construct BoxIR directly with one invalid literal or initially invalid ParameterIR at a time in each dimension.",
+      "criteria": [
+        "Reject True, the string \"10\", None, zero, -1, NaN, infinity and 10 raised to the power of 1000.",
+        "Reject a size parameter initially equal to zero or -1.",
+        "Each of the 30 cases raises ForgeError with code INVALID_DIMENSION during model_definition."
       ],
       "source": "docs/dhf/verification/primitives3d/box.yml"
     },
@@ -4635,7 +4662,7 @@
       "verifies": [
         "primitives3d.box"
       ],
-      "owner": "unit.legacy",
+      "owner": "unit.frontend",
       "method": "Construct Box(60, 40, 10) and inspect the resulting BoxIR.",
       "criteria": [
         "The three dimensions equal 60.0, 40.0 and 10.0 and are floats.",
@@ -4650,7 +4677,7 @@
         "SPEC-HOLE-ROTATION",
         "SPEC-HOLE-PARAMETERS"
       ],
-      "owner": "unit.legacy",
+      "owner": "unit.frontend",
       "method": "Inspect composed and repeatedly applied neutral hole history.",
       "criteria": [
         "Ordered positions and directions match the explicit orthogonal rotation and translation.",
@@ -4664,7 +4691,7 @@
       "verifies": [
         "SPEC-HOLE-ROTATION"
       ],
-      "owner": "unit.legacy",
+      "owner": "unit.frontend",
       "method": "Rotate a two-entry intent around a nonzero pivot.",
       "criteria": [
         "Both resulting entries and directions match independent expected coordinates.",
@@ -4678,7 +4705,7 @@
         "SPEC-HOLE-COMPOSITION-ORDER",
         "SPEC-HOLE-PARAMETERS"
       ],
-      "owner": "unit.legacy",
+      "owner": "unit.frontend",
       "method": "Apply all four hole option kinds twice.",
       "criteria": [
         "Eight authored identities are distinct.",
@@ -4705,7 +4732,7 @@
       "verifies": [
         "SPEC-HOLE-UNSUPPORTED"
       ],
-      "owner": "unit.legacy",
+      "owner": "unit.frontend",
       "method": "Exercise unsupported placed-hole operations.",
       "criteria": [
         "Each of the eleven currently enumerated operations raises ForgeError."
@@ -4844,7 +4871,7 @@
         "SPEC-DRILL-EXTENT",
         "BKS-SC-DRILL-WIRE"
       ],
-      "owner": "unit.legacy",
+      "owner": "integration.source",
       "method": "Lower explicit absolute blind and through-all holes on a named plate.",
       "criteria": [
         "Two plan steps; exact native target, normalized direction, position and diameter; depth only for blind; original receiver identity and name retained."
@@ -4857,7 +4884,7 @@
         "SPEC-DRILL-EDIT",
         "BKS-SC-DRILL-PATTERN"
       ],
-      "owner": "unit.legacy",
+      "owner": "integration.source",
       "method": "Author a parameterized hole inside a named feature and pattern it.",
       "criteria": [
         "Named diameter parameter and feature label survive; native diameter is the parameter expression."
@@ -4883,7 +4910,7 @@
         "SPEC-DRILL-ENTRY",
         "BKS-SC-DRILL-WIRE"
       ],
-      "owner": "unit.legacy",
+      "owner": "integration.source",
       "method": "Attempt application before placement, then lower a placed through-all hole with omitted direction.",
       "criteria": [
         "Unplaced operation fails; neutral direction is absent, native depth and direction fields are omitted, and the target is retained."
@@ -4896,7 +4923,7 @@
         "SPEC-DRILL-OPTIONS",
         "BKS-SC-DRILL-WIRE"
       ],
-      "owner": "unit.legacy",
+      "owner": "integration.source",
       "method": "Lower counterbore, countersink and standard cosmetic threaded holes.",
       "criteria": [
         "Exact expected recess sizes/depth/angle and thread designation, handedness, modeled flag and depth; standard threaded hole omits drill diameter."
@@ -4908,7 +4935,7 @@
       "verifies": [
         "SPEC-DRILL-FACE"
       ],
-      "owner": "unit.legacy",
+      "owner": "integration.source",
       "method": "Attach a hole to a plate datum and try applying it to an equal but distinct plate.",
       "criteria": [
         "Native plan retains the exact original face owner; distinct receiver fails."

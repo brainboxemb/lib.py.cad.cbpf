@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "step": "step0136",
-  "source_sha": "5e503e35a3a2c3590abf2a9eaacd660d77d436f7",
+  "source_sha": "b9b3faf322eea66553c2a7a8d8064d3d951e2e76",
   "native_scope": "primary",
   "nodes": [
     {
@@ -397,6 +397,20 @@
       ]
     },
     {
+      "nodeid": "tests/unit/backend/test_parameter_edits.py::test_parameter_edits_keep_units_and_batch_expressions",
+      "id": "TEST-PARAM-SET-IR",
+      "verifies": [
+        "VER-PARAM-SET-IR"
+      ]
+    },
+    {
+      "nodeid": "tests/unit/backend/test_parameter_edits.py::test_numeric_edit_uses_declared_display_unit",
+      "id": "TEST-PARAM-SET-UNIT",
+      "verifies": [
+        "VER-PARAM-SET-IR"
+      ]
+    },
+    {
       "nodeid": "tests/unit/backend/test_plastic_binding.py::test_plastic_point_selects_exact_coplanar_descendant",
       "id": "TEST-SC-PLASTIC-POINT-LINEAGE",
       "verifies": [
@@ -709,6 +723,223 @@
       "id": "TEST-PRES-REPLACE",
       "verifies": [
         "VER-PRES-REPLACE"
+      ]
+    },
+    {
+      "nodeid": "tests/unit/frontend/test_box.py::test_box_intent",
+      "id": "TEST-BOX-API-INTENT",
+      "verifies": [
+        "VER-BOX-API-INTENT"
+      ]
+    },
+    {
+      "nodeid": "tests/unit/frontend/test_box.py::test_invalid_dimensions[True-0]",
+      "id": "TEST-BOX-API-DIMENSIONS",
+      "verifies": [
+        "VER-BOX-API-DIMENSIONS"
+      ]
+    },
+    {
+      "nodeid": "tests/unit/frontend/test_box.py::test_invalid_dimensions[True-1]",
+      "id": "TEST-BOX-API-DIMENSIONS",
+      "verifies": [
+        "VER-BOX-API-DIMENSIONS"
+      ]
+    },
+    {
+      "nodeid": "tests/unit/frontend/test_box.py::test_invalid_dimensions[True-2]",
+      "id": "TEST-BOX-API-DIMENSIONS",
+      "verifies": [
+        "VER-BOX-API-DIMENSIONS"
+      ]
+    },
+    {
+      "nodeid": "tests/unit/frontend/test_box.py::test_invalid_dimensions[10-0]",
+      "id": "TEST-BOX-API-DIMENSIONS",
+      "verifies": [
+        "VER-BOX-API-DIMENSIONS"
+      ]
+    },
+    {
+      "nodeid": "tests/unit/frontend/test_box.py::test_invalid_dimensions[10-1]",
+      "id": "TEST-BOX-API-DIMENSIONS",
+      "verifies": [
+        "VER-BOX-API-DIMENSIONS"
+      ]
+    },
+    {
+      "nodeid": "tests/unit/frontend/test_box.py::test_invalid_dimensions[10-2]",
+      "id": "TEST-BOX-API-DIMENSIONS",
+      "verifies": [
+        "VER-BOX-API-DIMENSIONS"
+      ]
+    },
+    {
+      "nodeid": "tests/unit/frontend/test_box.py::test_invalid_dimensions[None-0]",
+      "id": "TEST-BOX-API-DIMENSIONS",
+      "verifies": [
+        "VER-BOX-API-DIMENSIONS"
+      ]
+    },
+    {
+      "nodeid": "tests/unit/frontend/test_box.py::test_invalid_dimensions[None-1]",
+      "id": "TEST-BOX-API-DIMENSIONS",
+      "verifies": [
+        "VER-BOX-API-DIMENSIONS"
+      ]
+    },
+    {
+      "nodeid": "tests/unit/frontend/test_box.py::test_invalid_dimensions[None-2]",
+      "id": "TEST-BOX-API-DIMENSIONS",
+      "verifies": [
+        "VER-BOX-API-DIMENSIONS"
+      ]
+    },
+    {
+      "nodeid": "tests/unit/frontend/test_box.py::test_invalid_dimensions[0-0]",
+      "id": "TEST-BOX-API-DIMENSIONS",
+      "verifies": [
+        "VER-BOX-API-DIMENSIONS"
+      ]
+    },
+    {
+      "nodeid": "tests/unit/frontend/test_box.py::test_invalid_dimensions[0-1]",
+      "id": "TEST-BOX-API-DIMENSIONS",
+      "verifies": [
+        "VER-BOX-API-DIMENSIONS"
+      ]
+    },
+    {
+      "nodeid": "tests/unit/frontend/test_box.py::test_invalid_dimensions[0-2]",
+      "id": "TEST-BOX-API-DIMENSIONS",
+      "verifies": [
+        "VER-BOX-API-DIMENSIONS"
+      ]
+    },
+    {
+      "nodeid": "tests/unit/frontend/test_box.py::test_invalid_dimensions[-1-0]",
+      "id": "TEST-BOX-API-DIMENSIONS",
+      "verifies": [
+        "VER-BOX-API-DIMENSIONS"
+      ]
+    },
+    {
+      "nodeid": "tests/unit/frontend/test_box.py::test_invalid_dimensions[-1-1]",
+      "id": "TEST-BOX-API-DIMENSIONS",
+      "verifies": [
+        "VER-BOX-API-DIMENSIONS"
+      ]
+    },
+    {
+      "nodeid": "tests/unit/frontend/test_box.py::test_invalid_dimensions[-1-2]",
+      "id": "TEST-BOX-API-DIMENSIONS",
+      "verifies": [
+        "VER-BOX-API-DIMENSIONS"
+      ]
+    },
+    {
+      "nodeid": "tests/unit/frontend/test_box.py::test_invalid_dimensions[nan-0]",
+      "id": "TEST-BOX-API-DIMENSIONS",
+      "verifies": [
+        "VER-BOX-API-DIMENSIONS"
+      ]
+    },
+    {
+      "nodeid": "tests/unit/frontend/test_box.py::test_invalid_dimensions[nan-1]",
+      "id": "TEST-BOX-API-DIMENSIONS",
+      "verifies": [
+        "VER-BOX-API-DIMENSIONS"
+      ]
+    },
+    {
+      "nodeid": "tests/unit/frontend/test_box.py::test_invalid_dimensions[nan-2]",
+      "id": "TEST-BOX-API-DIMENSIONS",
+      "verifies": [
+        "VER-BOX-API-DIMENSIONS"
+      ]
+    },
+    {
+      "nodeid": "tests/unit/frontend/test_box.py::test_invalid_dimensions[inf-0]",
+      "id": "TEST-BOX-API-DIMENSIONS",
+      "verifies": [
+        "VER-BOX-API-DIMENSIONS"
+      ]
+    },
+    {
+      "nodeid": "tests/unit/frontend/test_box.py::test_invalid_dimensions[inf-1]",
+      "id": "TEST-BOX-API-DIMENSIONS",
+      "verifies": [
+        "VER-BOX-API-DIMENSIONS"
+      ]
+    },
+    {
+      "nodeid": "tests/unit/frontend/test_box.py::test_invalid_dimensions[inf-2]",
+      "id": "TEST-BOX-API-DIMENSIONS",
+      "verifies": [
+        "VER-BOX-API-DIMENSIONS"
+      ]
+    },
+    {
+      "nodeid": "tests/unit/frontend/test_box.py::test_invalid_dimensions[10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000-0]",
+      "id": "TEST-BOX-API-DIMENSIONS",
+      "verifies": [
+        "VER-BOX-API-DIMENSIONS"
+      ]
+    },
+    {
+      "nodeid": "tests/unit/frontend/test_box.py::test_invalid_dimensions[10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000-1]",
+      "id": "TEST-BOX-API-DIMENSIONS",
+      "verifies": [
+        "VER-BOX-API-DIMENSIONS"
+      ]
+    },
+    {
+      "nodeid": "tests/unit/frontend/test_box.py::test_invalid_dimensions[10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000-2]",
+      "id": "TEST-BOX-API-DIMENSIONS",
+      "verifies": [
+        "VER-BOX-API-DIMENSIONS"
+      ]
+    },
+    {
+      "nodeid": "tests/unit/frontend/test_box.py::test_invalid_dimensions[symbolic-zero-0]",
+      "id": "TEST-BOX-API-DIMENSIONS",
+      "verifies": [
+        "VER-BOX-API-DIMENSIONS"
+      ]
+    },
+    {
+      "nodeid": "tests/unit/frontend/test_box.py::test_invalid_dimensions[symbolic-zero-1]",
+      "id": "TEST-BOX-API-DIMENSIONS",
+      "verifies": [
+        "VER-BOX-API-DIMENSIONS"
+      ]
+    },
+    {
+      "nodeid": "tests/unit/frontend/test_box.py::test_invalid_dimensions[symbolic-zero-2]",
+      "id": "TEST-BOX-API-DIMENSIONS",
+      "verifies": [
+        "VER-BOX-API-DIMENSIONS"
+      ]
+    },
+    {
+      "nodeid": "tests/unit/frontend/test_box.py::test_invalid_dimensions[symbolic-negative-0]",
+      "id": "TEST-BOX-API-DIMENSIONS",
+      "verifies": [
+        "VER-BOX-API-DIMENSIONS"
+      ]
+    },
+    {
+      "nodeid": "tests/unit/frontend/test_box.py::test_invalid_dimensions[symbolic-negative-1]",
+      "id": "TEST-BOX-API-DIMENSIONS",
+      "verifies": [
+        "VER-BOX-API-DIMENSIONS"
+      ]
+    },
+    {
+      "nodeid": "tests/unit/frontend/test_box.py::test_invalid_dimensions[symbolic-negative-2]",
+      "id": "TEST-BOX-API-DIMENSIONS",
+      "verifies": [
+        "VER-BOX-API-DIMENSIONS"
       ]
     },
     {
@@ -1374,6 +1605,34 @@
       "id": "TEST-SOLPAT-GENERIC-SOURCE",
       "verifies": [
         "VER-SOLPAT-GENERIC-SOURCE"
+      ]
+    },
+    {
+      "nodeid": "tests/unit/frontend/test_hole_composition.py::test_composed_seat_order_rotation_and_copy",
+      "id": "TEST-HOLE-ORDER-POSE",
+      "verifies": [
+        "VER-HOLE-ORDER-POSE"
+      ]
+    },
+    {
+      "nodeid": "tests/unit/frontend/test_hole_composition.py::test_nonzero_pivot_and_mixed_axis_rotation",
+      "id": "TEST-HOLE-MIXED-ROTATION",
+      "verifies": [
+        "VER-HOLE-MIXED-ROTATION"
+      ]
+    },
+    {
+      "nodeid": "tests/unit/frontend/test_hole_composition.py::test_all_hole_options_and_duplicate_application",
+      "id": "TEST-HOLE-OPTIONS-APPLICATION",
+      "verifies": [
+        "VER-HOLE-OPTIONS-APPLICATION"
+      ]
+    },
+    {
+      "nodeid": "tests/unit/frontend/test_hole_composition.py::test_unsupported_intents_fail_explicitly",
+      "id": "TEST-HOLE-INVALID-INTENT",
+      "verifies": [
+        "VER-HOLE-INVALID-INTENT"
       ]
     },
     {
@@ -2490,6 +2749,223 @@
       ]
     },
     {
+      "nodeid": "tests/unit/ir/test_box_dimensions.py::test_invalid_dimensions[True-0]",
+      "id": "TEST-BOX-IR-DIMENSIONS",
+      "verifies": [
+        "VER-BOX-IR-DIMENSIONS"
+      ]
+    },
+    {
+      "nodeid": "tests/unit/ir/test_box_dimensions.py::test_invalid_dimensions[True-1]",
+      "id": "TEST-BOX-IR-DIMENSIONS",
+      "verifies": [
+        "VER-BOX-IR-DIMENSIONS"
+      ]
+    },
+    {
+      "nodeid": "tests/unit/ir/test_box_dimensions.py::test_invalid_dimensions[True-2]",
+      "id": "TEST-BOX-IR-DIMENSIONS",
+      "verifies": [
+        "VER-BOX-IR-DIMENSIONS"
+      ]
+    },
+    {
+      "nodeid": "tests/unit/ir/test_box_dimensions.py::test_invalid_dimensions[10-0]",
+      "id": "TEST-BOX-IR-DIMENSIONS",
+      "verifies": [
+        "VER-BOX-IR-DIMENSIONS"
+      ]
+    },
+    {
+      "nodeid": "tests/unit/ir/test_box_dimensions.py::test_invalid_dimensions[10-1]",
+      "id": "TEST-BOX-IR-DIMENSIONS",
+      "verifies": [
+        "VER-BOX-IR-DIMENSIONS"
+      ]
+    },
+    {
+      "nodeid": "tests/unit/ir/test_box_dimensions.py::test_invalid_dimensions[10-2]",
+      "id": "TEST-BOX-IR-DIMENSIONS",
+      "verifies": [
+        "VER-BOX-IR-DIMENSIONS"
+      ]
+    },
+    {
+      "nodeid": "tests/unit/ir/test_box_dimensions.py::test_invalid_dimensions[None-0]",
+      "id": "TEST-BOX-IR-DIMENSIONS",
+      "verifies": [
+        "VER-BOX-IR-DIMENSIONS"
+      ]
+    },
+    {
+      "nodeid": "tests/unit/ir/test_box_dimensions.py::test_invalid_dimensions[None-1]",
+      "id": "TEST-BOX-IR-DIMENSIONS",
+      "verifies": [
+        "VER-BOX-IR-DIMENSIONS"
+      ]
+    },
+    {
+      "nodeid": "tests/unit/ir/test_box_dimensions.py::test_invalid_dimensions[None-2]",
+      "id": "TEST-BOX-IR-DIMENSIONS",
+      "verifies": [
+        "VER-BOX-IR-DIMENSIONS"
+      ]
+    },
+    {
+      "nodeid": "tests/unit/ir/test_box_dimensions.py::test_invalid_dimensions[0-0]",
+      "id": "TEST-BOX-IR-DIMENSIONS",
+      "verifies": [
+        "VER-BOX-IR-DIMENSIONS"
+      ]
+    },
+    {
+      "nodeid": "tests/unit/ir/test_box_dimensions.py::test_invalid_dimensions[0-1]",
+      "id": "TEST-BOX-IR-DIMENSIONS",
+      "verifies": [
+        "VER-BOX-IR-DIMENSIONS"
+      ]
+    },
+    {
+      "nodeid": "tests/unit/ir/test_box_dimensions.py::test_invalid_dimensions[0-2]",
+      "id": "TEST-BOX-IR-DIMENSIONS",
+      "verifies": [
+        "VER-BOX-IR-DIMENSIONS"
+      ]
+    },
+    {
+      "nodeid": "tests/unit/ir/test_box_dimensions.py::test_invalid_dimensions[-1-0]",
+      "id": "TEST-BOX-IR-DIMENSIONS",
+      "verifies": [
+        "VER-BOX-IR-DIMENSIONS"
+      ]
+    },
+    {
+      "nodeid": "tests/unit/ir/test_box_dimensions.py::test_invalid_dimensions[-1-1]",
+      "id": "TEST-BOX-IR-DIMENSIONS",
+      "verifies": [
+        "VER-BOX-IR-DIMENSIONS"
+      ]
+    },
+    {
+      "nodeid": "tests/unit/ir/test_box_dimensions.py::test_invalid_dimensions[-1-2]",
+      "id": "TEST-BOX-IR-DIMENSIONS",
+      "verifies": [
+        "VER-BOX-IR-DIMENSIONS"
+      ]
+    },
+    {
+      "nodeid": "tests/unit/ir/test_box_dimensions.py::test_invalid_dimensions[nan-0]",
+      "id": "TEST-BOX-IR-DIMENSIONS",
+      "verifies": [
+        "VER-BOX-IR-DIMENSIONS"
+      ]
+    },
+    {
+      "nodeid": "tests/unit/ir/test_box_dimensions.py::test_invalid_dimensions[nan-1]",
+      "id": "TEST-BOX-IR-DIMENSIONS",
+      "verifies": [
+        "VER-BOX-IR-DIMENSIONS"
+      ]
+    },
+    {
+      "nodeid": "tests/unit/ir/test_box_dimensions.py::test_invalid_dimensions[nan-2]",
+      "id": "TEST-BOX-IR-DIMENSIONS",
+      "verifies": [
+        "VER-BOX-IR-DIMENSIONS"
+      ]
+    },
+    {
+      "nodeid": "tests/unit/ir/test_box_dimensions.py::test_invalid_dimensions[inf-0]",
+      "id": "TEST-BOX-IR-DIMENSIONS",
+      "verifies": [
+        "VER-BOX-IR-DIMENSIONS"
+      ]
+    },
+    {
+      "nodeid": "tests/unit/ir/test_box_dimensions.py::test_invalid_dimensions[inf-1]",
+      "id": "TEST-BOX-IR-DIMENSIONS",
+      "verifies": [
+        "VER-BOX-IR-DIMENSIONS"
+      ]
+    },
+    {
+      "nodeid": "tests/unit/ir/test_box_dimensions.py::test_invalid_dimensions[inf-2]",
+      "id": "TEST-BOX-IR-DIMENSIONS",
+      "verifies": [
+        "VER-BOX-IR-DIMENSIONS"
+      ]
+    },
+    {
+      "nodeid": "tests/unit/ir/test_box_dimensions.py::test_invalid_dimensions[10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000-0]",
+      "id": "TEST-BOX-IR-DIMENSIONS",
+      "verifies": [
+        "VER-BOX-IR-DIMENSIONS"
+      ]
+    },
+    {
+      "nodeid": "tests/unit/ir/test_box_dimensions.py::test_invalid_dimensions[10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000-1]",
+      "id": "TEST-BOX-IR-DIMENSIONS",
+      "verifies": [
+        "VER-BOX-IR-DIMENSIONS"
+      ]
+    },
+    {
+      "nodeid": "tests/unit/ir/test_box_dimensions.py::test_invalid_dimensions[10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000-2]",
+      "id": "TEST-BOX-IR-DIMENSIONS",
+      "verifies": [
+        "VER-BOX-IR-DIMENSIONS"
+      ]
+    },
+    {
+      "nodeid": "tests/unit/ir/test_box_dimensions.py::test_invalid_dimensions[symbolic-zero-0]",
+      "id": "TEST-BOX-IR-DIMENSIONS",
+      "verifies": [
+        "VER-BOX-IR-DIMENSIONS"
+      ]
+    },
+    {
+      "nodeid": "tests/unit/ir/test_box_dimensions.py::test_invalid_dimensions[symbolic-zero-1]",
+      "id": "TEST-BOX-IR-DIMENSIONS",
+      "verifies": [
+        "VER-BOX-IR-DIMENSIONS"
+      ]
+    },
+    {
+      "nodeid": "tests/unit/ir/test_box_dimensions.py::test_invalid_dimensions[symbolic-zero-2]",
+      "id": "TEST-BOX-IR-DIMENSIONS",
+      "verifies": [
+        "VER-BOX-IR-DIMENSIONS"
+      ]
+    },
+    {
+      "nodeid": "tests/unit/ir/test_box_dimensions.py::test_invalid_dimensions[symbolic-negative-0]",
+      "id": "TEST-BOX-IR-DIMENSIONS",
+      "verifies": [
+        "VER-BOX-IR-DIMENSIONS"
+      ]
+    },
+    {
+      "nodeid": "tests/unit/ir/test_box_dimensions.py::test_invalid_dimensions[symbolic-negative-1]",
+      "id": "TEST-BOX-IR-DIMENSIONS",
+      "verifies": [
+        "VER-BOX-IR-DIMENSIONS"
+      ]
+    },
+    {
+      "nodeid": "tests/unit/ir/test_box_dimensions.py::test_invalid_dimensions[symbolic-negative-2]",
+      "id": "TEST-BOX-IR-DIMENSIONS",
+      "verifies": [
+        "VER-BOX-IR-DIMENSIONS"
+      ]
+    },
+    {
+      "nodeid": "tests/unit/ir/test_parameter_edit_cycle.py::test_cyclic_batch_rejected_before_backend",
+      "id": "TEST-PARAM-SET-CYCLE",
+      "verifies": [
+        "VER-PARAM-SET-CYCLE"
+      ]
+    },
+    {
       "nodeid": "tests/unit/ir/test_sketch_explicit_frame.py::test_explicit_frame_euler_order[xy]",
       "id": "TEST-FRAME-EULER-ORDER",
       "verifies": [
@@ -2529,433 +3005,6 @@
       "id": "TEST-SHAPE-CUT-INTERSECT-INTENT",
       "verifies": [
         "VER-SHAPE-CUT-INTERSECT-INTENT"
-      ]
-    },
-    {
-      "nodeid": "tests/unit/test_box.py::test_box_intent",
-      "id": "TEST-BOX-API-INTENT",
-      "verifies": [
-        "VER-BOX-API-INTENT"
-      ]
-    },
-    {
-      "nodeid": "tests/unit/test_box.py::test_invalid_dimensions[True-0-Box]",
-      "id": "TEST-BOX-API-DIMENSIONS",
-      "verifies": [
-        "VER-BOX-API-DIMENSIONS"
-      ]
-    },
-    {
-      "nodeid": "tests/unit/test_box.py::test_invalid_dimensions[True-0-BoxIR]",
-      "id": "TEST-BOX-API-DIMENSIONS",
-      "verifies": [
-        "VER-BOX-API-DIMENSIONS"
-      ]
-    },
-    {
-      "nodeid": "tests/unit/test_box.py::test_invalid_dimensions[True-1-Box]",
-      "id": "TEST-BOX-API-DIMENSIONS",
-      "verifies": [
-        "VER-BOX-API-DIMENSIONS"
-      ]
-    },
-    {
-      "nodeid": "tests/unit/test_box.py::test_invalid_dimensions[True-1-BoxIR]",
-      "id": "TEST-BOX-API-DIMENSIONS",
-      "verifies": [
-        "VER-BOX-API-DIMENSIONS"
-      ]
-    },
-    {
-      "nodeid": "tests/unit/test_box.py::test_invalid_dimensions[True-2-Box]",
-      "id": "TEST-BOX-API-DIMENSIONS",
-      "verifies": [
-        "VER-BOX-API-DIMENSIONS"
-      ]
-    },
-    {
-      "nodeid": "tests/unit/test_box.py::test_invalid_dimensions[True-2-BoxIR]",
-      "id": "TEST-BOX-API-DIMENSIONS",
-      "verifies": [
-        "VER-BOX-API-DIMENSIONS"
-      ]
-    },
-    {
-      "nodeid": "tests/unit/test_box.py::test_invalid_dimensions[10-0-Box]",
-      "id": "TEST-BOX-API-DIMENSIONS",
-      "verifies": [
-        "VER-BOX-API-DIMENSIONS"
-      ]
-    },
-    {
-      "nodeid": "tests/unit/test_box.py::test_invalid_dimensions[10-0-BoxIR]",
-      "id": "TEST-BOX-API-DIMENSIONS",
-      "verifies": [
-        "VER-BOX-API-DIMENSIONS"
-      ]
-    },
-    {
-      "nodeid": "tests/unit/test_box.py::test_invalid_dimensions[10-1-Box]",
-      "id": "TEST-BOX-API-DIMENSIONS",
-      "verifies": [
-        "VER-BOX-API-DIMENSIONS"
-      ]
-    },
-    {
-      "nodeid": "tests/unit/test_box.py::test_invalid_dimensions[10-1-BoxIR]",
-      "id": "TEST-BOX-API-DIMENSIONS",
-      "verifies": [
-        "VER-BOX-API-DIMENSIONS"
-      ]
-    },
-    {
-      "nodeid": "tests/unit/test_box.py::test_invalid_dimensions[10-2-Box]",
-      "id": "TEST-BOX-API-DIMENSIONS",
-      "verifies": [
-        "VER-BOX-API-DIMENSIONS"
-      ]
-    },
-    {
-      "nodeid": "tests/unit/test_box.py::test_invalid_dimensions[10-2-BoxIR]",
-      "id": "TEST-BOX-API-DIMENSIONS",
-      "verifies": [
-        "VER-BOX-API-DIMENSIONS"
-      ]
-    },
-    {
-      "nodeid": "tests/unit/test_box.py::test_invalid_dimensions[None-0-Box]",
-      "id": "TEST-BOX-API-DIMENSIONS",
-      "verifies": [
-        "VER-BOX-API-DIMENSIONS"
-      ]
-    },
-    {
-      "nodeid": "tests/unit/test_box.py::test_invalid_dimensions[None-0-BoxIR]",
-      "id": "TEST-BOX-API-DIMENSIONS",
-      "verifies": [
-        "VER-BOX-API-DIMENSIONS"
-      ]
-    },
-    {
-      "nodeid": "tests/unit/test_box.py::test_invalid_dimensions[None-1-Box]",
-      "id": "TEST-BOX-API-DIMENSIONS",
-      "verifies": [
-        "VER-BOX-API-DIMENSIONS"
-      ]
-    },
-    {
-      "nodeid": "tests/unit/test_box.py::test_invalid_dimensions[None-1-BoxIR]",
-      "id": "TEST-BOX-API-DIMENSIONS",
-      "verifies": [
-        "VER-BOX-API-DIMENSIONS"
-      ]
-    },
-    {
-      "nodeid": "tests/unit/test_box.py::test_invalid_dimensions[None-2-Box]",
-      "id": "TEST-BOX-API-DIMENSIONS",
-      "verifies": [
-        "VER-BOX-API-DIMENSIONS"
-      ]
-    },
-    {
-      "nodeid": "tests/unit/test_box.py::test_invalid_dimensions[None-2-BoxIR]",
-      "id": "TEST-BOX-API-DIMENSIONS",
-      "verifies": [
-        "VER-BOX-API-DIMENSIONS"
-      ]
-    },
-    {
-      "nodeid": "tests/unit/test_box.py::test_invalid_dimensions[0-0-Box]",
-      "id": "TEST-BOX-API-DIMENSIONS",
-      "verifies": [
-        "VER-BOX-API-DIMENSIONS"
-      ]
-    },
-    {
-      "nodeid": "tests/unit/test_box.py::test_invalid_dimensions[0-0-BoxIR]",
-      "id": "TEST-BOX-API-DIMENSIONS",
-      "verifies": [
-        "VER-BOX-API-DIMENSIONS"
-      ]
-    },
-    {
-      "nodeid": "tests/unit/test_box.py::test_invalid_dimensions[0-1-Box]",
-      "id": "TEST-BOX-API-DIMENSIONS",
-      "verifies": [
-        "VER-BOX-API-DIMENSIONS"
-      ]
-    },
-    {
-      "nodeid": "tests/unit/test_box.py::test_invalid_dimensions[0-1-BoxIR]",
-      "id": "TEST-BOX-API-DIMENSIONS",
-      "verifies": [
-        "VER-BOX-API-DIMENSIONS"
-      ]
-    },
-    {
-      "nodeid": "tests/unit/test_box.py::test_invalid_dimensions[0-2-Box]",
-      "id": "TEST-BOX-API-DIMENSIONS",
-      "verifies": [
-        "VER-BOX-API-DIMENSIONS"
-      ]
-    },
-    {
-      "nodeid": "tests/unit/test_box.py::test_invalid_dimensions[0-2-BoxIR]",
-      "id": "TEST-BOX-API-DIMENSIONS",
-      "verifies": [
-        "VER-BOX-API-DIMENSIONS"
-      ]
-    },
-    {
-      "nodeid": "tests/unit/test_box.py::test_invalid_dimensions[-1-0-Box]",
-      "id": "TEST-BOX-API-DIMENSIONS",
-      "verifies": [
-        "VER-BOX-API-DIMENSIONS"
-      ]
-    },
-    {
-      "nodeid": "tests/unit/test_box.py::test_invalid_dimensions[-1-0-BoxIR]",
-      "id": "TEST-BOX-API-DIMENSIONS",
-      "verifies": [
-        "VER-BOX-API-DIMENSIONS"
-      ]
-    },
-    {
-      "nodeid": "tests/unit/test_box.py::test_invalid_dimensions[-1-1-Box]",
-      "id": "TEST-BOX-API-DIMENSIONS",
-      "verifies": [
-        "VER-BOX-API-DIMENSIONS"
-      ]
-    },
-    {
-      "nodeid": "tests/unit/test_box.py::test_invalid_dimensions[-1-1-BoxIR]",
-      "id": "TEST-BOX-API-DIMENSIONS",
-      "verifies": [
-        "VER-BOX-API-DIMENSIONS"
-      ]
-    },
-    {
-      "nodeid": "tests/unit/test_box.py::test_invalid_dimensions[-1-2-Box]",
-      "id": "TEST-BOX-API-DIMENSIONS",
-      "verifies": [
-        "VER-BOX-API-DIMENSIONS"
-      ]
-    },
-    {
-      "nodeid": "tests/unit/test_box.py::test_invalid_dimensions[-1-2-BoxIR]",
-      "id": "TEST-BOX-API-DIMENSIONS",
-      "verifies": [
-        "VER-BOX-API-DIMENSIONS"
-      ]
-    },
-    {
-      "nodeid": "tests/unit/test_box.py::test_invalid_dimensions[nan-0-Box]",
-      "id": "TEST-BOX-API-DIMENSIONS",
-      "verifies": [
-        "VER-BOX-API-DIMENSIONS"
-      ]
-    },
-    {
-      "nodeid": "tests/unit/test_box.py::test_invalid_dimensions[nan-0-BoxIR]",
-      "id": "TEST-BOX-API-DIMENSIONS",
-      "verifies": [
-        "VER-BOX-API-DIMENSIONS"
-      ]
-    },
-    {
-      "nodeid": "tests/unit/test_box.py::test_invalid_dimensions[nan-1-Box]",
-      "id": "TEST-BOX-API-DIMENSIONS",
-      "verifies": [
-        "VER-BOX-API-DIMENSIONS"
-      ]
-    },
-    {
-      "nodeid": "tests/unit/test_box.py::test_invalid_dimensions[nan-1-BoxIR]",
-      "id": "TEST-BOX-API-DIMENSIONS",
-      "verifies": [
-        "VER-BOX-API-DIMENSIONS"
-      ]
-    },
-    {
-      "nodeid": "tests/unit/test_box.py::test_invalid_dimensions[nan-2-Box]",
-      "id": "TEST-BOX-API-DIMENSIONS",
-      "verifies": [
-        "VER-BOX-API-DIMENSIONS"
-      ]
-    },
-    {
-      "nodeid": "tests/unit/test_box.py::test_invalid_dimensions[nan-2-BoxIR]",
-      "id": "TEST-BOX-API-DIMENSIONS",
-      "verifies": [
-        "VER-BOX-API-DIMENSIONS"
-      ]
-    },
-    {
-      "nodeid": "tests/unit/test_box.py::test_invalid_dimensions[inf-0-Box]",
-      "id": "TEST-BOX-API-DIMENSIONS",
-      "verifies": [
-        "VER-BOX-API-DIMENSIONS"
-      ]
-    },
-    {
-      "nodeid": "tests/unit/test_box.py::test_invalid_dimensions[inf-0-BoxIR]",
-      "id": "TEST-BOX-API-DIMENSIONS",
-      "verifies": [
-        "VER-BOX-API-DIMENSIONS"
-      ]
-    },
-    {
-      "nodeid": "tests/unit/test_box.py::test_invalid_dimensions[inf-1-Box]",
-      "id": "TEST-BOX-API-DIMENSIONS",
-      "verifies": [
-        "VER-BOX-API-DIMENSIONS"
-      ]
-    },
-    {
-      "nodeid": "tests/unit/test_box.py::test_invalid_dimensions[inf-1-BoxIR]",
-      "id": "TEST-BOX-API-DIMENSIONS",
-      "verifies": [
-        "VER-BOX-API-DIMENSIONS"
-      ]
-    },
-    {
-      "nodeid": "tests/unit/test_box.py::test_invalid_dimensions[inf-2-Box]",
-      "id": "TEST-BOX-API-DIMENSIONS",
-      "verifies": [
-        "VER-BOX-API-DIMENSIONS"
-      ]
-    },
-    {
-      "nodeid": "tests/unit/test_box.py::test_invalid_dimensions[inf-2-BoxIR]",
-      "id": "TEST-BOX-API-DIMENSIONS",
-      "verifies": [
-        "VER-BOX-API-DIMENSIONS"
-      ]
-    },
-    {
-      "nodeid": "tests/unit/test_box.py::test_invalid_dimensions[10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000-0-Box]",
-      "id": "TEST-BOX-API-DIMENSIONS",
-      "verifies": [
-        "VER-BOX-API-DIMENSIONS"
-      ]
-    },
-    {
-      "nodeid": "tests/unit/test_box.py::test_invalid_dimensions[10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000-0-BoxIR]",
-      "id": "TEST-BOX-API-DIMENSIONS",
-      "verifies": [
-        "VER-BOX-API-DIMENSIONS"
-      ]
-    },
-    {
-      "nodeid": "tests/unit/test_box.py::test_invalid_dimensions[10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000-1-Box]",
-      "id": "TEST-BOX-API-DIMENSIONS",
-      "verifies": [
-        "VER-BOX-API-DIMENSIONS"
-      ]
-    },
-    {
-      "nodeid": "tests/unit/test_box.py::test_invalid_dimensions[10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000-1-BoxIR]",
-      "id": "TEST-BOX-API-DIMENSIONS",
-      "verifies": [
-        "VER-BOX-API-DIMENSIONS"
-      ]
-    },
-    {
-      "nodeid": "tests/unit/test_box.py::test_invalid_dimensions[10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000-2-Box]",
-      "id": "TEST-BOX-API-DIMENSIONS",
-      "verifies": [
-        "VER-BOX-API-DIMENSIONS"
-      ]
-    },
-    {
-      "nodeid": "tests/unit/test_box.py::test_invalid_dimensions[10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000-2-BoxIR]",
-      "id": "TEST-BOX-API-DIMENSIONS",
-      "verifies": [
-        "VER-BOX-API-DIMENSIONS"
-      ]
-    },
-    {
-      "nodeid": "tests/unit/test_box.py::test_invalid_dimensions[symbolic-zero-0-Box]",
-      "id": "TEST-BOX-API-DIMENSIONS",
-      "verifies": [
-        "VER-BOX-API-DIMENSIONS"
-      ]
-    },
-    {
-      "nodeid": "tests/unit/test_box.py::test_invalid_dimensions[symbolic-zero-0-BoxIR]",
-      "id": "TEST-BOX-API-DIMENSIONS",
-      "verifies": [
-        "VER-BOX-API-DIMENSIONS"
-      ]
-    },
-    {
-      "nodeid": "tests/unit/test_box.py::test_invalid_dimensions[symbolic-zero-1-Box]",
-      "id": "TEST-BOX-API-DIMENSIONS",
-      "verifies": [
-        "VER-BOX-API-DIMENSIONS"
-      ]
-    },
-    {
-      "nodeid": "tests/unit/test_box.py::test_invalid_dimensions[symbolic-zero-1-BoxIR]",
-      "id": "TEST-BOX-API-DIMENSIONS",
-      "verifies": [
-        "VER-BOX-API-DIMENSIONS"
-      ]
-    },
-    {
-      "nodeid": "tests/unit/test_box.py::test_invalid_dimensions[symbolic-zero-2-Box]",
-      "id": "TEST-BOX-API-DIMENSIONS",
-      "verifies": [
-        "VER-BOX-API-DIMENSIONS"
-      ]
-    },
-    {
-      "nodeid": "tests/unit/test_box.py::test_invalid_dimensions[symbolic-zero-2-BoxIR]",
-      "id": "TEST-BOX-API-DIMENSIONS",
-      "verifies": [
-        "VER-BOX-API-DIMENSIONS"
-      ]
-    },
-    {
-      "nodeid": "tests/unit/test_box.py::test_invalid_dimensions[symbolic-negative-0-Box]",
-      "id": "TEST-BOX-API-DIMENSIONS",
-      "verifies": [
-        "VER-BOX-API-DIMENSIONS"
-      ]
-    },
-    {
-      "nodeid": "tests/unit/test_box.py::test_invalid_dimensions[symbolic-negative-0-BoxIR]",
-      "id": "TEST-BOX-API-DIMENSIONS",
-      "verifies": [
-        "VER-BOX-API-DIMENSIONS"
-      ]
-    },
-    {
-      "nodeid": "tests/unit/test_box.py::test_invalid_dimensions[symbolic-negative-1-Box]",
-      "id": "TEST-BOX-API-DIMENSIONS",
-      "verifies": [
-        "VER-BOX-API-DIMENSIONS"
-      ]
-    },
-    {
-      "nodeid": "tests/unit/test_box.py::test_invalid_dimensions[symbolic-negative-1-BoxIR]",
-      "id": "TEST-BOX-API-DIMENSIONS",
-      "verifies": [
-        "VER-BOX-API-DIMENSIONS"
-      ]
-    },
-    {
-      "nodeid": "tests/unit/test_box.py::test_invalid_dimensions[symbolic-negative-2-Box]",
-      "id": "TEST-BOX-API-DIMENSIONS",
-      "verifies": [
-        "VER-BOX-API-DIMENSIONS"
-      ]
-    },
-    {
-      "nodeid": "tests/unit/test_box.py::test_invalid_dimensions[symbolic-negative-2-BoxIR]",
-      "id": "TEST-BOX-API-DIMENSIONS",
-      "verifies": [
-        "VER-BOX-API-DIMENSIONS"
       ]
     },
     {
@@ -3099,90 +3148,6 @@
       ]
     },
     {
-      "nodeid": "tests/unit/test_hole.py::test_native_hole_plan[None]",
-      "id": "TEST-DRILL-PLAN",
-      "verifies": [
-        "VER-DRILL-PLAN"
-      ]
-    },
-    {
-      "nodeid": "tests/unit/test_hole.py::test_native_hole_plan[4]",
-      "id": "TEST-DRILL-PLAN",
-      "verifies": [
-        "VER-DRILL-PLAN"
-      ]
-    },
-    {
-      "nodeid": "tests/unit/test_hole.py::test_parameter_and_named_hole",
-      "id": "TEST-DRILL-PARAMETER",
-      "verifies": [
-        "VER-DRILL-PARAMETER"
-      ]
-    },
-    {
-      "nodeid": "tests/unit/test_hole.py::test_hole_requires_placement_but_direction_can_be_unresolved",
-      "id": "TEST-DRILL-PLACEMENT",
-      "verifies": [
-        "VER-DRILL-PLACEMENT"
-      ]
-    },
-    {
-      "nodeid": "tests/unit/test_hole.py::test_native_hole_options[hole0-expected0]",
-      "id": "TEST-DRILL-OPTIONS",
-      "verifies": [
-        "VER-DRILL-OPTIONS"
-      ]
-    },
-    {
-      "nodeid": "tests/unit/test_hole.py::test_native_hole_options[hole1-expected1]",
-      "id": "TEST-DRILL-OPTIONS",
-      "verifies": [
-        "VER-DRILL-OPTIONS"
-      ]
-    },
-    {
-      "nodeid": "tests/unit/test_hole.py::test_native_hole_options[hole2-expected2]",
-      "id": "TEST-DRILL-OPTIONS",
-      "verifies": [
-        "VER-DRILL-OPTIONS"
-      ]
-    },
-    {
-      "nodeid": "tests/unit/test_hole.py::test_face_hole_receiver_identity",
-      "id": "TEST-DRILL-FACE-OWNER",
-      "verifies": [
-        "VER-DRILL-FACE-OWNER"
-      ]
-    },
-    {
-      "nodeid": "tests/unit/test_hole_composition.py::test_composed_seat_order_rotation_and_copy",
-      "id": "TEST-HOLE-ORDER-POSE",
-      "verifies": [
-        "VER-HOLE-ORDER-POSE"
-      ]
-    },
-    {
-      "nodeid": "tests/unit/test_hole_composition.py::test_nonzero_pivot_and_mixed_axis_rotation",
-      "id": "TEST-HOLE-MIXED-ROTATION",
-      "verifies": [
-        "VER-HOLE-MIXED-ROTATION"
-      ]
-    },
-    {
-      "nodeid": "tests/unit/test_hole_composition.py::test_all_hole_options_and_duplicate_application",
-      "id": "TEST-HOLE-OPTIONS-APPLICATION",
-      "verifies": [
-        "VER-HOLE-OPTIONS-APPLICATION"
-      ]
-    },
-    {
-      "nodeid": "tests/unit/test_hole_composition.py::test_unsupported_intents_fail_explicitly",
-      "id": "TEST-HOLE-INVALID-INTENT",
-      "verifies": [
-        "VER-HOLE-INVALID-INTENT"
-      ]
-    },
-    {
       "nodeid": "tests/unit/test_loft.py::test_loft_consumes_both_roots_and_preserves_symbolic_sections",
       "id": "TEST-LOFT-INTENT",
       "verifies": [
@@ -3278,27 +3243,6 @@
       "id": "TEST-SC-BMIRROR-INVALID-RESULT",
       "verifies": [
         "VER-SC-BMIRROR-INVALID-RESULT"
-      ]
-    },
-    {
-      "nodeid": "tests/unit/test_parameter_edits.py::test_parameter_edits_keep_units_and_batch_expressions",
-      "id": "TEST-PARAM-SET-IR",
-      "verifies": [
-        "VER-PARAM-SET-IR"
-      ]
-    },
-    {
-      "nodeid": "tests/unit/test_parameter_edits.py::test_numeric_edit_uses_declared_display_unit",
-      "id": "TEST-PARAM-SET-UNIT",
-      "verifies": [
-        "VER-PARAM-SET-IR"
-      ]
-    },
-    {
-      "nodeid": "tests/unit/test_parameter_edits.py::test_cyclic_batch_rejected_before_backend",
-      "id": "TEST-PARAM-SET-CYCLE",
-      "verifies": [
-        "VER-PARAM-SET-IR"
       ]
     },
     {
