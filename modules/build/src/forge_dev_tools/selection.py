@@ -134,7 +134,9 @@ def select(
                     or data["steps"] != [active]
                     or "backend" not in data["layers"]
                 ):
-                    raise ValueError("library_tests paths require the active backend layer")
+                    raise ValueError(
+                        "library_tests paths require the active backend layer"
+                    )
                 library_tests = _library_paths(value)
                 resolve_library_tests(root, library_tests)
         if "model_collections" in data or "risk_reason" in data:
@@ -230,7 +232,7 @@ def select(
         scope,
         models,
         risk_reason,
-        targeted_feedback and bool(models),
+        bool(library_tests) or (targeted_feedback and bool(models)),
         auto_focus,
         library_tests,
     )

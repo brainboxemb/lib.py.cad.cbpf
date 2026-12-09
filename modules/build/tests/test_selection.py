@@ -1,9 +1,10 @@
+import json
 import subprocess
 from pathlib import Path
 
 import pytest
 
-from forge_dev_tools.selection import select
+from forge_dev_tools.selection import resolve_library_tests, select
 
 
 def test_selection(tmp_path: Path) -> None:
@@ -355,6 +356,7 @@ def test_modern_complete_draft_uses_canonical_ready_scope(tmp_path, strategy):
     assert not draft.model_collections and not draft.targeted_feedback
     assert select(tmp_path, "issue/623", True).mode == "focused"
 
+    (tmp_path / "model-collections.yml").touch()
     request.write_text(
         request.read_text() + "model_collections: [core]\nrisk_reason: targeted\n"
     )
@@ -462,3 +464,130 @@ def test_active_root_priority_from_ci_and_owned_build(tmp_path):
         "step0128": ["backend"]
     }
     assert select(tmp_path, "dev", False, active_step=True).steps == ready.steps
+
+
+@pytest.fixture
+def direct_root(tmp_path):
+    """Provide one active source with two primary and two excluded modules."""
+    (tmp_path / "pyproject.toml").touch()
+    (tmp_path / "modules/build").mkdir(parents=True)
+    (tmp_path / "ci.yml").write_text(
+        "schema: 1\nactive_step: step0131\n"
+        "steps: {step0131: [static, unit, docs, integration, backend]}\n"
+    )
+    tests = tmp_path / "tests/backend"
+    tests.mkdir(parents=True)
+    for name in ("box", "hole", "consumer", "retired"):
+        (tests / f"test_{name}.py").touch()
+    (tests / "helper.py").touch()
+    (tmp_path / "tests/unit").mkdir()
+    (tmp_path / "qualification.yml").write_text(
+        json.dumps(
+            {
+                "schema": 1,
+                "primary": ["test_box.py", "test_hole.py"],
+                "extended": ["test_consumer.py"],
+                "retired": ["test_retired.py"],
+            }
+        )
+    )
+    return tmp_path
+
+
+def _direct_request(root, paths, *, layers=None, extra=None):
+    data = {
+        "schema": 1,
+        "branch": "issue/734",
+        "steps": ["step0131"],
+        "layers": layers or ["static", "unit", "docs", "integration", "backend"],
+        "library_tests": paths,
+        **(extra or {}),
+    }
+    (root / "build.yml").write_text(json.dumps(data))
+
+
+def test_direct_path_selection_is_exploratory(direct_root):
+    _direct_request(direct_root, ["backend/test_box.py"])
+    draft = select(direct_root, "issue/734", False, auto_focus=True)
+    assert draft.mode == "focused" and draft.scope == "selected"
+    assert draft.library_tests == ("backend/test_box.py",)
+    assert resolve_library_tests(direct_root, draft.library_tests) == (
+        "backend/test_box.py",
+    )
+    manual = select(direct_root, "issue/734", True)
+    assert manual.library_tests == draft.library_tests
+    for branch in ("issue/734", "dev", "main"):
+        ready = select(direct_root, branch, False, active_step=True)
+        assert ready.mode == "qualification" and not ready.library_tests
+        assert ready.steps == draft.steps
+
+
+def test_direct_paths_expand_directory_without_duplicate_modules(direct_root):
+    _direct_request(direct_root, ["backend/", "backend\\test_box.py"])
+    draft = select(direct_root, "issue/734", False, auto_focus=True)
+    assert draft.library_tests == ("backend", "backend/test_box.py")
+    assert resolve_library_tests(direct_root, draft.library_tests) == (
+        "backend/test_box.py",
+        "backend/test_hole.py",
+    )
+
+
+def test_all_library_tests_keeps_complete_draft(direct_root):
+    _direct_request(direct_root, "all")
+    result = select(direct_root, "issue/734", False, auto_focus=True)
+    assert result.mode == "qualification" and result.scope == "active-step"
+    assert not result.library_tests
+
+
+@pytest.mark.parametrize(
+    "paths",
+    [
+        [],
+        None,
+        "backend/test_box.py",
+        [""],
+        [True],
+        ["."],
+        ["../tests/backend/test_box.py"],
+        ["/backend/test_box.py"],
+        ["C:/backend/test_box.py"],
+        ["backend/test_box.py", "backend\\test_box.py"],
+        ["backend/test_box.py", "backend/test_missing.py"],
+        ["backend/test_consumer.py"],
+        ["backend/test_box.py", "backend/test_retired.py"],
+        ["backend/helper.py"],
+        ["unit"],
+        ["backend/test_box.py::test_box"],
+        ["backend/test_*.py"],
+    ],
+)
+def test_direct_paths_fail_closed(direct_root, paths):
+    _direct_request(direct_root, paths)
+    with pytest.raises(ValueError):
+        select(direct_root, "issue/734", False, auto_focus=True)
+
+
+def test_direct_paths_require_backend_and_reject_groups(direct_root):
+    _direct_request(direct_root, ["backend/test_box.py"], layers=["unit"])
+    with pytest.raises(ValueError, match="backend layer"):
+        select(direct_root, "issue/734", False, auto_focus=True)
+    _direct_request(
+        direct_root,
+        "all",
+        extra={"model_collections": ["core"], "risk_reason": "old request"},
+    )
+    with pytest.raises(ValueError, match="instead of model collections"):
+        select(direct_root, "issue/734", False, auto_focus=True)
+    data = json.loads((direct_root / "build.yml").read_text())
+    del data["library_tests"]
+    (direct_root / "build.yml").write_text(json.dumps(data))
+    with pytest.raises(ValueError, match="Use library_tests"):
+        select(direct_root, "issue/734", False, auto_focus=True)
+
+
+def test_direct_path_rejects_symlink_alias(direct_root):
+    alias = direct_root / "tests/alias"
+    alias.symlink_to(direct_root / "tests/backend", target_is_directory=True)
+    _direct_request(direct_root, ["alias/test_box.py"])
+    with pytest.raises(ValueError, match="Unsafe library test path"):
+        select(direct_root, "issue/734", False, auto_focus=True)

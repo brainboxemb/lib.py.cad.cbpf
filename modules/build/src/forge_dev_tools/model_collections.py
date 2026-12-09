@@ -166,7 +166,9 @@ def pytest_collection_modifyitems(
             )
     if plan.get("selection_kind") == "paths":
         if scope != "primary" or inventory is None or not plan["feedback_only"]:
-            raise pytest.UsageError("Library test paths require primary exploratory scope")
+            raise pytest.UsageError(
+                "Library test paths require primary exploratory scope"
+            )
         root = (step / "tests").resolve()
         allowed = set(plan["effective"])
         selected = [
@@ -178,7 +180,9 @@ def pytest_collection_modifyitems(
         if not allowed or actual != allowed or any(
             item.path.name not in inventory["primary"] for item in selected
         ):
-            raise pytest.UsageError(f"Incomplete library test selection: {allowed ^ actual}")
+            raise pytest.UsageError(
+                f"Incomplete library test selection: {allowed ^ actual}"
+            )
         stages = {"targeted": selected}
     elif plan["requested"]:
         groups, _ = load_config(step)
