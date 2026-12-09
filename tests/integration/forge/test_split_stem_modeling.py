@@ -141,9 +141,7 @@ def _verify_mouth(forge, backend, query, volume, chamfer_area):
     _verify(forge, backend, query, volume, "mirrored")
     faces = query(backend, "model.faces", {"body": "Stem"})["faces"]
     chamfers = [
-        face
-        for face in faces
-        if _outer_face(face) and face["centroid"][2] < -19
+        face for face in faces if _outer_face(face) and face["centroid"][2] < -19
     ]
     assert len(chamfers) == 4
     for face in chamfers:
