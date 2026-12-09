@@ -7,7 +7,7 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-from forge_dev_ci.classify import needs_build
+from forge_dev_ci.classify import changed_paths, needs_build
 
 
 class ChangeGuardTests(unittest.TestCase):
@@ -63,14 +63,71 @@ class ChangeGuardTests(unittest.TestCase):
         self.git("checkout", "-qb", "feature")
         code = self.commit("main.py", "x = 2")
         head = self.commit("docs/plan.md", "plan")
+        self.git("checkout", "-q", self.branch)
+        self.git("merge", "--no-ff", "-qm", "merge feature", "feature")
         self.assertFalse(needs_build("pull_request", self.pr(
             self.base, head, draft=True, action="synchronize", before=code
         )))
-        self.git("checkout", "-q", self.branch)
-        self.git("merge", "--no-ff", "-qm", "merge feature", "feature")
+        self.assertEqual(
+            set(changed_paths(Path.cwd(), self.pr(
+                self.base, head, draft=True, action="synchronize", before=code
+            ))),
+            {"main.py", "docs/plan.md"},
+        )
         self.assertTrue(needs_build("pull_request", self.pr(
             self.base, head, action="ready_for_review"
         )))
+
+    def test_stale_pr_metadata_rejects_both_comparisons(self):
+        self.git("checkout", "-qb", "docs")
+        head = self.commit("docs/plan.md", "report")
+        self.git("checkout", "-q", self.branch)
+        base = self.commit("main.py", "x = 2")
+        self.git("merge", "--no-ff", "-qm", "merge docs", "docs")
+        self.assertFalse(needs_build("pull_request", self.pr(base, head)))
+        for left, right in ((self.base, head), (base, self.base)):
+            for draft in (False, True):
+                event = self.pr(left, right, draft=draft, action="synchronize", before=head)
+                with self.subTest(left=left, right=right, draft=draft):
+                    with self.assertRaisesRegex(ValueError, "checkout parents differ"):
+                        needs_build("pull_request", event)
+                    with self.assertRaisesRegex(ValueError, "checkout parents differ"):
+                        changed_paths(Path.cwd(), event)
+
+    def test_missing_or_unproven_pr_comparison_is_not_a_qualification(self):
+        for event in ({}, self.pr("0" * 40, self.base), self.pr(self.base, self.base)):
+            with self.assertRaises(ValueError):
+                needs_build("pull_request", event)
+            with self.assertRaises(ValueError):
+                changed_paths(Path.cwd(), event)
+        self.git("checkout", "-qb", "docs")
+        head = self.commit("docs/plan.md", "report")
+        self.git("checkout", "-q", self.branch)
+        self.git("merge", "--no-ff", "-qm", "merge docs", "docs")
+        with patch("forge_dev_ci.classify._diff_paths", side_effect=OSError):
+            with self.assertRaisesRegex(ValueError, "Cannot compare verified PR revisions"):
+                needs_build("pull_request", self.pr(self.base, head))
+            with self.assertRaisesRegex(ValueError, "Cannot compare verified PR revisions"):
+                changed_paths(Path.cwd(), self.pr(self.base, head))
+
+    def test_unavailable_previous_draft_uses_verified_complete_diff(self):
+        self.git("checkout", "-qb", "docs")
+        doc = self.commit("docs/plan.md", "report")
+        self.git("checkout", "-q", self.branch)
+        self.git("merge", "--no-ff", "-qm", "merge docs", "docs")
+        for before in (None, "0" * 40, "f" * 40):
+            self.assertFalse(needs_build("pull_request", self.pr(
+                self.base, doc, draft=True, action="synchronize", before=before
+            )))
+        base = self.git("rev-parse", "HEAD")
+        self.git("checkout", "-qb", "software")
+        code = self.commit("main.py", "x = 2")
+        self.git("checkout", "-q", self.branch)
+        self.git("merge", "--no-ff", "-qm", "merge code", "software")
+        for before in (None, "0" * 40, "f" * 40):
+            self.assertTrue(needs_build("pull_request", self.pr(
+                base, code, draft=True, action="synchronize", before=before
+            )))
 
     def test_rename_to_code_builds(self):
         doc = self.commit("guide.md", "x = 1")

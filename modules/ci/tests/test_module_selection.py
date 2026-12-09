@@ -101,6 +101,37 @@ class ModuleSelectionTests(unittest.TestCase):
             tuple(sorted(modules)),
         )
 
+    def test_actual_root_contract_watches_and_i016_delta(self):
+        modules = load_modules(Path(__file__).resolve().parents[3])
+        self.assertEqual(
+            select_modules(modules, ("qualification.yml",)),
+            ("build", "pages", "verification"),
+        )
+        self.assertEqual(
+            select_modules(modules, ("composition.yml",)), ("build", "pages")
+        )
+        paths = (
+            "qualification.yml", "composition.yml",
+            "docs/dhf/changes/0343-infra0016-copy-parameter-edit-test-ownership.md",
+            "tests/native_legacy/test_body_copy_native.py",
+            "tests/integration/forge/test_body_copy_native.py",
+            "tests/native_legacy/test_parameter_transforms_native.py",
+            "tests/integration/forge/test_parameter_transforms_native.py",
+            "tests/native_legacy/test_parameter_sketch_move_native.py",
+            "tests/integration/forge/test_parameter_sketch_move_native.py",
+        )
+        self.assertEqual(
+            select_modules(modules, paths), ("build", "pages", "verification")
+        )
+        self.assertEqual(
+            select_modules(modules, paths + ("unknown-root.yml",)),
+            tuple(sorted(modules)),
+        )
+        self.assertEqual(
+            select_modules(modules, paths + (".github/workflows/ci.yml",)),
+            tuple(sorted(modules)),
+        )
+
     def test_manual_install_closure_does_not_run_dependencies(self):
         modules = load_modules(self.root)
         selection = manual_selection(modules, "pages")
@@ -140,8 +171,10 @@ class ModuleSelectionTests(unittest.TestCase):
         self.assertEqual(set(paths), {"guide.md", "modules/pages/source.py"})
         self.assertEqual(select_modules(load_modules(self.root), paths), ("pages",))
         event["pull_request"]["head"]["sha"] = "0" * 40
-        self.assertIsNone(changed_paths(self.root, event))
-        self.assertIsNone(changed_paths(self.root, {}))
+        with self.assertRaisesRegex(ValueError, "Invalid PR base/head"):
+            changed_paths(self.root, event)
+        with self.assertRaisesRegex(ValueError, "Missing PR base/head"):
+            changed_paths(self.root, {})
 
     def test_actual_repository_module_dependencies(self):
         root = Path(__file__).resolve().parents[3]
