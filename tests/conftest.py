@@ -223,3 +223,93 @@ def _reset_native_document(backend, query):
         )
     ):
         raise RuntimeError("New SolidCraft document contains residual component state")
+
+
+@pytest.fixture(autouse=True)
+def _research_native_command_profile(request, monkeypatch):
+    """I040 research only: measure existing calls without changing their results."""
+    modules = {
+        "test_hole_composition_native.py",
+        "test_composed_cut_pattern_native.py",
+        "test_shell_face_references_native.py",
+        "test_mounting_rail_native.py",
+        "test_hub75_seam_loft_native.py",
+    }
+    if request.node.path.name not in modules or "FORGE_EVIDENCE" not in os.environ:
+        yield
+        return
+
+    from time import perf_counter_ns
+
+    from cbpf.backend.solidcraft.session import SolidCraftSession
+
+    original_call = SolidCraftSession.call
+    original_open = SolidCraftSession.open
+    original_close = SolidCraftSession.close
+    rows = []
+    sessions = {}
+
+    def record(session, operation, started, ok):
+        rows.append(
+            {
+                "session": sessions.setdefault(session, len(sessions) + 1),
+                "operation": operation,
+                "request_id": session._id,
+                "duration_ns": perf_counter_ns() - started,
+                "ok": ok,
+            }
+        )
+
+    def timed_call(session, name, arguments):
+        started = perf_counter_ns()
+        ok = False
+        try:
+            result = original_call(session, name, arguments)
+            ok = True
+            return result
+        finally:
+            record(session, arguments.get("command", name), started, ok)
+
+    def timed_open(session):
+        started = perf_counter_ns()
+        ok = False
+        try:
+            original_open(session)
+            ok = True
+        finally:
+            record(session, "<session.open>", started, ok)
+
+    def timed_close(session):
+        started = perf_counter_ns()
+        ok = False
+        try:
+            original_close(session)
+            ok = True
+        finally:
+            record(session, "<session.close>", started, ok)
+
+    monkeypatch.setattr(SolidCraftSession, "call", timed_call)
+    monkeypatch.setattr(SolidCraftSession, "open", timed_open)
+    monkeypatch.setattr(SolidCraftSession, "close", timed_close)
+    started = perf_counter_ns()
+    try:
+        yield
+    finally:
+        elapsed = perf_counter_ns() - started
+        output = (
+            Path(os.environ["FORGE_EVIDENCE"])
+            / "profiles"
+            / request.node.path.stem
+        )
+        output.mkdir(parents=True, exist_ok=True)
+        (output / (request.node.name + ".json")).write_text(
+            json.dumps(
+                {
+                    "nodeid": request.node.nodeid,
+                    "elapsed_ns": elapsed,
+                    "calls": rows,
+                },
+                indent=2,
+            ),
+            encoding="utf-8",
+        )
