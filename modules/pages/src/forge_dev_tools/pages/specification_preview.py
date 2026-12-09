@@ -13,7 +13,8 @@ from forge_dev_tools.agent_bundle import build_bundle, render_bundle
 from forge_dev_tools.developer_context import checkout_identity, load_context_inventory
 from forge_dev_tools.documentation import generate
 from forge_dev_tools.layout import step_name
-from forge_dev_tools.pages.generator import _modeling_pages, _page, _reader_routes
+from forge_dev_tools.pages.api_pages import reader_routes, write_modeling_pages
+from forge_dev_tools.pages.markdown import write_page
 from forge_dev_tools.pages.site_data import write_developer_data, write_modeling_data
 from forge_dev_tools.verification_links import declarations
 
@@ -68,7 +69,7 @@ def render_preview(
             _copy_size_previews(op, evidence, output)
     if data_root is not None:
         write_modeling_data(data_root, "candidate", data)
-    walkthroughs = _modeling_pages(
+    walkthroughs = write_modeling_pages(
         output,
         data,
         native_specifications=data_root is not None,
@@ -80,7 +81,7 @@ def render_preview(
         "",
         f"Source revision: `{source_sha}`",
         "",
-        *_reader_routes(
+        *reader_routes(
             walkthroughs=walkthroughs,
             authoring=False,
             specifications=True,
@@ -91,7 +92,7 @@ def render_preview(
         lines.extend(["[Developer workflow preview](developer/)", ""])
     if observed is not None and run_id is not None:
         lines.append(f"[Exact qualification run]({base}/actions/runs/{run_id})")
-    _page(output / "_index.md", "Candidate specification preview", "\n".join(lines))
+    write_page(output / "_index.md", "Candidate specification preview", "\n".join(lines))
 
 
 def _copy_size_previews(
