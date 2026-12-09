@@ -164,9 +164,11 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Install only the launcher's external dependency
+        run: python -I modules/common/src/forge_dev_tools/source_setup.py modules/common
       - name: Execute the documented source-only change route
         env:
-          PYTHONPATH: modules/build/src
+          PYTHONPATH: modules/common/src:modules/build/src
         run: python -m forge_dev_tools.developer_smoke --out build/developer-pilot
       - uses: actions/upload-artifact@v4
         if: always()
