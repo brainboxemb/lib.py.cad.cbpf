@@ -56,6 +56,214 @@
       "params": {
         "name": "execute",
         "arguments": {
+          "command": "document.revision",
+          "params": {}
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 2,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"document_id\": \"0c32c29d5b4fdf4b1afd606e14a1bad1-1\",\n  \"revision\": 3266137961853806\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 3,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "file.new",
+          "params": {}
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 3,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"name\": \"Untitled\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 4,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "document.revision",
+          "params": {}
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 4,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"document_id\": \"0c32c29d5b4fdf4b1afd606e14a1bad1-2\",\n  \"revision\": 3266137961853808\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 5,
+      "method": "tools/call",
+      "params": {
+        "name": "measure",
+        "arguments": {
+          "summary": true
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 5,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [],\n  \"body_count\": 0,\n  \"total\": {\n    \"volume_mm3\": -0.0\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 6,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.list",
+          "params": {
+            "filter": "all"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 6,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"count\": 0,\n  \"cycles\": [],\n  \"parameters\": []\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 7,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "document.inspect",
+          "params": {
+            "bodies": "names",
+            "timeline": "summary"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 7,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"active_sketch\": null,\n  \"bodies\": [],\n  \"dirty\": false,\n  \"hidden_origin\": [],\n  \"marker\": 0,\n  \"metadata\": {},\n  \"name\": \"Untitled\",\n  \"params\": [],\n  \"path\": null,\n  \"redo\": 0,\n  \"revision\": 2,\n  \"selection\": [],\n  \"sketches\": [],\n  \"timeline\": [],\n  \"timeline_folders\": [],\n  \"undo\": 0,\n  \"units\": \"mm\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 8,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "component.list",
+          "params": {
+            "compact": true
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 8,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"active\": 0,\n  \"active_path\": [],\n  \"components\": [\n    {\n      \"bodies\": 0,\n      \"children\": [],\n      \"construction\": 0,\n      \"features\": 0,\n      \"id\": 0,\n      \"name\": \"Untitled\",\n      \"occurrences\": [],\n      \"parent\": null,\n      \"sketches\": 0\n    }\n  ],\n  \"pending_moves\": []\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 9,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
           "command": "doc.open",
           "params": {
             "path": "/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0136/native-workers/worker-4/examples/shared_angled_offset_plane/model.sc"
@@ -66,7 +274,7 @@
   },
   {
     "response": {
-      "id": 2,
+      "id": 9,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -81,7 +289,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 3,
+      "id": 10,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -102,7 +310,7 @@
   },
   {
     "response": {
-      "id": 3,
+      "id": 10,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -117,7 +325,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 4,
+      "id": 11,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -132,7 +340,7 @@
   },
   {
     "response": {
-      "id": 4,
+      "id": 11,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -147,7 +355,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 5,
+      "id": 12,
       "method": "tools/call",
       "params": {
         "name": "measure",
@@ -159,7 +367,7 @@
   },
   {
     "response": {
-      "id": 5,
+      "id": 12,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -174,7 +382,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 6,
+      "id": 13,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -190,7 +398,7 @@
   },
   {
     "response": {
-      "id": 6,
+      "id": 13,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -205,7 +413,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 7,
+      "id": 14,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -221,7 +429,7 @@
   },
   {
     "response": {
-      "id": 7,
+      "id": 14,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -236,7 +444,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 8,
+      "id": 15,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -251,7 +459,7 @@
   },
   {
     "response": {
-      "id": 8,
+      "id": 15,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -266,7 +474,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 9,
+      "id": 16,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -281,7 +489,7 @@
   },
   {
     "response": {
-      "id": 9,
+      "id": 16,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -296,7 +504,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 10,
+      "id": 17,
       "method": "tools/call",
       "params": {
         "name": "measure",
@@ -308,7 +516,7 @@
   },
   {
     "response": {
-      "id": 10,
+      "id": 17,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -323,7 +531,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 11,
+      "id": 18,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -339,7 +547,7 @@
   },
   {
     "response": {
-      "id": 11,
+      "id": 18,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -354,7 +562,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 12,
+      "id": 19,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -370,7 +578,7 @@
   },
   {
     "response": {
-      "id": 12,
+      "id": 19,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -385,7 +593,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 13,
+      "id": 20,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -400,7 +608,7 @@
   },
   {
     "response": {
-      "id": 13,
+      "id": 20,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -415,7 +623,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 14,
+      "id": 21,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -430,7 +638,7 @@
   },
   {
     "response": {
-      "id": 14,
+      "id": 21,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -445,7 +653,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 15,
+      "id": 22,
       "method": "tools/call",
       "params": {
         "name": "measure",
@@ -457,7 +665,7 @@
   },
   {
     "response": {
-      "id": 15,
+      "id": 22,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -472,7 +680,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 16,
+      "id": 23,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -488,7 +696,7 @@
   },
   {
     "response": {
-      "id": 16,
+      "id": 23,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -503,7 +711,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 17,
+      "id": 24,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -519,7 +727,7 @@
   },
   {
     "response": {
-      "id": 17,
+      "id": 24,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -534,7 +742,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 18,
+      "id": 25,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -549,7 +757,7 @@
   },
   {
     "response": {
-      "id": 18,
+      "id": 25,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -564,7 +772,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 19,
+      "id": 26,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -579,7 +787,7 @@
   },
   {
     "response": {
-      "id": 19,
+      "id": 26,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -594,7 +802,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 20,
+      "id": 27,
       "method": "tools/call",
       "params": {
         "name": "measure",
@@ -606,7 +814,7 @@
   },
   {
     "response": {
-      "id": 20,
+      "id": 27,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -621,7 +829,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 21,
+      "id": 28,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -637,7 +845,7 @@
   },
   {
     "response": {
-      "id": 21,
+      "id": 28,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -652,7 +860,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 22,
+      "id": 29,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -668,7 +876,7 @@
   },
   {
     "response": {
-      "id": 22,
+      "id": 29,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -683,7 +891,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 23,
+      "id": 30,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -698,7 +906,7 @@
   },
   {
     "response": {
-      "id": 23,
+      "id": 30,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -713,7 +921,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 24,
+      "id": 31,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -728,7 +936,7 @@
   },
   {
     "response": {
-      "id": 24,
+      "id": 31,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -743,7 +951,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 25,
+      "id": 32,
       "method": "tools/call",
       "params": {
         "name": "measure",
@@ -755,7 +963,7 @@
   },
   {
     "response": {
-      "id": 25,
+      "id": 32,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -770,7 +978,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 26,
+      "id": 33,
       "method": "tools/call",
       "params": {
         "name": "save",
@@ -783,12 +991,12 @@
   },
   {
     "response": {
-      "id": 26,
+      "id": 33,
       "jsonrpc": "2.0",
       "result": {
         "content": [
           {
-            "text": "{\n  \"bytes\": 19314,\n  \"name\": \"edited\",\n  \"path\": \"/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0136/native-workers/worker-4/examples/shared_angled_offset_plane/edited.sc\"\n}",
+            "text": "{\n  \"bytes\": 19310,\n  \"name\": \"edited\",\n  \"path\": \"/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0136/native-workers/worker-4/examples/shared_angled_offset_plane/edited.sc\"\n}",
             "type": "text"
           }
         ]
