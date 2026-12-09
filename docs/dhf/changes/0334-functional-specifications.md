@@ -1,0 +1,84 @@
+# Change 0334 — S131: Functional specifications and verification (#702)
+
+Status: active design, 2026-12-09. Base DEV a7371284. Corrected S130
+is accepted and its review is merged. Maintainer approval in #702
+retires the historical repository requirements and requires plain
+engineering English. No new public modeling behavior is authorized.
+
+## Objective
+
+Describe what the library does in functional specifications that a
+model author can understand. Use existing API definitions, SolidCraft
+implementation specifications, verification criteria and observed test
+results. Do not add a requirements register, metadata format, test
+runner or documentation framework.
+
+## Work plan
+
+A01 — Remove the obsolete repository requirements from current product
+traceability. Archive their original text and retain historical context
+in existing design history. Remove only REQ/refines links from current
+functional specifications; retain all SPEC IDs, statements, API links,
+BKS realization links, VER criteria and TEST mappings. Review the
+documentation loader, developer context, impact analysis and Pages
+readers. Historical input containing valid REQ links must still load;
+current input must not need a repository requirements file. Keep all
+qualification gates. Compare generated contracts before and after the
+removal, ignoring only the deliberately removed fields. Use focused
+source checks before any CAD tests. Do not change published history.
+
+A02 — Review the existing Box pilot (#567) against current behavior.
+Write a small coherent specification for shape creation, placement,
+Boolean composition and reference resolution. Distinguish authored
+shape from measured solid, independent objects from Boolean results,
+bounds anchors from object-owned references and selected faces.
+A split cut already has measured proof; a successful empty result
+does not. No claim of support for arbitrary operations on split solids.
+Use exact supported conditions and independent numerical examples.
+
+A03 — Audit existing assertions and map only sufficient tests. I009
+already moved composite reference tests; use their current location,
+not a stale duplicate. Add only missing proof for the agreed pilot.
+Keep test identity and coverage. Missing proof is not a failed test
+and a passing test is not evidence for unasserted behavior.
+
+A04 — Compare actual selection inputs. The previous active-root
+inventory has 47 model groups, 144 memberships and 114 unique module
+names; I007 removed obsolete path dependency entries. Focused
+configuration selection also includes core and primary-smoke.
+Existing primary/extended/retired policy and explicit smoke coverage
+must remain intact. Evaluate a simpler selection through existing
+verification metadata and identify tests without markers; no competing
+CI change without approval.
+
+A05 — Use the existing Hugo family guide, API links and verification
+records to show the modeling problem, precise behavior, limitations and
+revision-bound observations. Review the rendered pilot. Do not add a
+separate requirements view or overlay new contracts on old results.
+
+A06 — Review the pilot and remaining gaps with the maintainer, then
+complete the normal full qualification, governed merge, permanent
+publication, immutable archive and retrospective. Review is required
+before expanding the pilot into a bulk rewrite.
+
+## Acceptance checkpoints
+
+1. Original requirements retained as historical repository context;
+   no current SPEC depends on REQ IDs. No loss of functional content
+   or verification links. Historical loading and current source checks
+   pass. No change to product behavior.
+2. The pilot explains the stepped-box model: a 60 x 40 x 10 mm base,
+   a 20 x 20 x 8 mm upper solid placed on top, a connected union of
+   27200 mm3, a supported top reference at z=18 mm and a subsequent
+   through hole. Existing absolute placement proof is not proof of
+   the complete relative placement example. Explicitly record missing
+   proof and unsupported cases.
+3. All published claims have matching evidence or an explicit limit.
+   The reader can navigate SPEC, API, BKS, VER and TEST. No duplicate
+   manually maintained test classification is added.
+4. Full acceptance on exact head/base, permanent evidence and archive.
+   Report actual test durations, repeated runs, decisions and limits.
+
+Writing: apply AGENTS.md. Refer to a SolidCraft model, drawing, assembly,
+command or measured result as appropriate. Do not use vague qualifiers
+or mechanically rename machine-readable identifiers.
