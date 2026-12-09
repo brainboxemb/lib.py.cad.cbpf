@@ -82,8 +82,8 @@ remain history; do not create an additional root report or a parallel plan.
 | 4 | Acceptance | Full active qualification, compare actual case identities and evidence, report remaining unmapped obligations honestly. No new modeling step, no relaxed criteria. |
 
 Initial source audit at S136: the retained review inventory contains 1065
-test function records, of which 579 have the documented owner structure
-and 486 are legacy-pending. 426 have no function description; 171
+test function records, of which 584 have the documented owner structure
+and 481 are legacy-pending. 426 have no function description; 171
 documented descriptions still contain the prohibited descriptive term
 "native". These are source-review findings, not counts of failed tests.
 The Box/Shell/Hole family is the first concrete review: its existing
