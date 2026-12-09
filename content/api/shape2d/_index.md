@@ -24,7 +24,7 @@ See [primitives](../primitives2d/) for constructors.
 
 Snapshot: **step0125**
 
-Qualified source: `4b6779ae5f51ab952d2162aa5ef40095ead7f5fc`
+Qualified source: `c1968a4b47a54b82f5958aef9e833c27863e1b60`
 
 Qualification: **passed**
 
@@ -91,10 +91,10 @@ model = sketch
 | SolidCraft | observed |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3e602e1baf79c9ec1ddd9d5e3017d6367bef6681/current/step0125/examples/contour_copy_mirror/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3e602e1baf79c9ec1ddd9d5e3017d6367bef6681/current/step0125/examples/contour_copy_mirror/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3e602e1baf79c9ec1ddd9d5e3017d6367bef6681/current/step0125/examples/contour_copy_mirror/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3e602e1baf79c9ec1ddd9d5e3017d6367bef6681/current/step0125/api-examples/shape2d.copy/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d60b6d8e2f13e903be3e0c41cd7ae3c387c55481/current/step0125/examples/contour_copy_mirror/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d60b6d8e2f13e903be3e0c41cd7ae3c387c55481/current/step0125/examples/contour_copy_mirror/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d60b6d8e2f13e903be3e0c41cd7ae3c387c55481/current/step0125/examples/contour_copy_mirror/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d60b6d8e2f13e903be3e0c41cd7ae3c387c55481/current/step0125/api-examples/shape2d.copy/1.json)
 
 #### Contour2D.mirror {#shape2d-mirror}
 
@@ -156,10 +156,10 @@ model = sketch
 | SolidCraft | observed |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3e602e1baf79c9ec1ddd9d5e3017d6367bef6681/current/step0125/examples/contour_copy_mirror/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3e602e1baf79c9ec1ddd9d5e3017d6367bef6681/current/step0125/examples/contour_copy_mirror/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3e602e1baf79c9ec1ddd9d5e3017d6367bef6681/current/step0125/examples/contour_copy_mirror/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3e602e1baf79c9ec1ddd9d5e3017d6367bef6681/current/step0125/api-examples/shape2d.mirror/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d60b6d8e2f13e903be3e0c41cd7ae3c387c55481/current/step0125/examples/contour_copy_mirror/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d60b6d8e2f13e903be3e0c41cd7ae3c387c55481/current/step0125/examples/contour_copy_mirror/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d60b6d8e2f13e903be3e0c41cd7ae3c387c55481/current/step0125/examples/contour_copy_mirror/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d60b6d8e2f13e903be3e0c41cd7ae3c387c55481/current/step0125/api-examples/shape2d.mirror/1.json)
 
 ### Shape 2D / Named Geometry
 
@@ -227,11 +227,11 @@ model = sketch
 | SolidCraft | not verified |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3e602e1baf79c9ec1ddd9d5e3017d6367bef6681/current/step0125/examples/polygon/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3e602e1baf79c9ec1ddd9d5e3017d6367bef6681/current/step0125/examples/polygon/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3e602e1baf79c9ec1ddd9d5e3017d6367bef6681/current/step0125/examples/polygon/verification.json)
-- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3e602e1baf79c9ec1ddd9d5e3017d6367bef6681/current/step0125/examples/stub_polygon/execution.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3e602e1baf79c9ec1ddd9d5e3017d6367bef6681/current/step0125/api-examples/shape2d.named-geometry.segments/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d60b6d8e2f13e903be3e0c41cd7ae3c387c55481/current/step0125/examples/polygon/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d60b6d8e2f13e903be3e0c41cd7ae3c387c55481/current/step0125/examples/polygon/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d60b6d8e2f13e903be3e0c41cd7ae3c387c55481/current/step0125/examples/polygon/verification.json)
+- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d60b6d8e2f13e903be3e0c41cd7ae3c387c55481/current/step0125/examples/stub_polygon/execution.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d60b6d8e2f13e903be3e0c41cd7ae3c387c55481/current/step0125/api-examples/shape2d.named-geometry.segments/1.json)
 
 #### Contour2D.vertices {#shape2d-named-geometry-vertices}
 
@@ -297,9 +297,9 @@ model = sketch
 | SolidCraft | not verified |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3e602e1baf79c9ec1ddd9d5e3017d6367bef6681/current/step0125/examples/polygon/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3e602e1baf79c9ec1ddd9d5e3017d6367bef6681/current/step0125/examples/polygon/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3e602e1baf79c9ec1ddd9d5e3017d6367bef6681/current/step0125/examples/polygon/verification.json)
-- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3e602e1baf79c9ec1ddd9d5e3017d6367bef6681/current/step0125/examples/stub_polygon/execution.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3e602e1baf79c9ec1ddd9d5e3017d6367bef6681/current/step0125/api-examples/shape2d.named-geometry.vertices/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d60b6d8e2f13e903be3e0c41cd7ae3c387c55481/current/step0125/examples/polygon/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d60b6d8e2f13e903be3e0c41cd7ae3c387c55481/current/step0125/examples/polygon/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d60b6d8e2f13e903be3e0c41cd7ae3c387c55481/current/step0125/examples/polygon/verification.json)
+- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d60b6d8e2f13e903be3e0c41cd7ae3c387c55481/current/step0125/examples/stub_polygon/execution.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d60b6d8e2f13e903be3e0c41cd7ae3c387c55481/current/step0125/api-examples/shape2d.named-geometry.vertices/1.json)
 
