@@ -2,6 +2,7 @@
 
 import argparse
 import json
+import os
 import re
 import shlex
 import shutil
@@ -164,10 +165,15 @@ def _execute(
     expected: int = 0,
 ) -> None:
     started = time.monotonic()
+    # The disposable environment must resolve the installed guide route.
+    env = os.environ.copy()
+    env.pop("PYTHONPATH", None)
+    env.pop("PYTHONHOME", None)
     with (output / f"{name}.log").open("w", encoding="utf-8") as log:
         process = subprocess.run(
             [str(python), *command[1:]],
             cwd=checkout,
+            env=env,
             stdout=log,
             stderr=subprocess.STDOUT,
             check=False,
