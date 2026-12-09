@@ -247,8 +247,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Install source-only dependencies
-        run: python -m pip install ./modules/{common,documentation,verification}
+      - name: Prepare agent source tooling
+        run: python -I modules/common/src/forge_dev_tools/source_setup.py --github-env "$GITHUB_ENV" modules/{common,documentation,verification}
       - name: Publish agent reading surface
         run: python -m forge_dev_tools.publish_agent
 
@@ -299,8 +299,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Install selection owner
-        run: python -m pip install ./modules/ci
+      - name: Prepare CI selection source tooling
+        run: python -I modules/common/src/forge_dev_tools/source_setup.py --github-env "$GITHUB_ENV" modules/ci
       - id: selection
         run: python -m forge_dev_ci.module_selection
 

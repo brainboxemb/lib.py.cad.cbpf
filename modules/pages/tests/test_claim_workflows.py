@@ -101,7 +101,9 @@ def test_claim_notification_wakes_only_the_existing_trusted_publisher() -> None:
         for step in steps[2:]
     )
     assert [step["run"] for step in steps[2:] if "run" in step] == [
-        "python -m pip install ./modules/{common,verification,documentation,archive,pages}",
+        "python -I modules/common/src/forge_dev_tools/source_setup.py "
+        '--github-env "$GITHUB_ENV" '
+        "modules/{common,verification,documentation,archive,pages}",
         "python -m forge_dev_tools.pr_output",
         'gh workflow run pages.yml --ref main --repo "$GITHUB_REPOSITORY" -f lane=test',
     ]
@@ -265,6 +267,37 @@ def test_permanent_current_scope_is_consistent_and_independent():
         for step in job["steps"]
         if "run" in step
     )
+
+
+def test_pages_source_tools_preserve_explicit_dependency_boundaries() -> None:
+    jobs = _workflow("pages.yml")["jobs"]
+    prefix = "python -I modules/common/src/forge_dev_tools/source_setup.py"
+    full = (
+        f'{prefix} --github-env "$GITHUB_ENV" '
+        "modules/{common,verification,documentation,archive,pages}"
+    )
+    for name in (
+        "verify-current-templates",
+        "render-preview",
+        "generate-documents",
+        "publish-documents",
+        "render-lane",
+        "reconcile-test-claim",
+    ):
+        commands = [s["run"] for s in jobs[name]["steps"] if "run" in s]
+        assert commands.count(full) == 1
+        assert not any("pip install ./modules" in command for command in commands)
+    for name, test_extra in (("verify-publisher", " --test"), ("publish-lane", "")):
+        steps = jobs[name]["steps"]
+        commands = [s["run"] for s in steps if "run" in s]
+        assert commands.count(f"{prefix}{test_extra} modules/common") == 1
+        assert not any("pip install ./modules" in command for command in commands)
+        roots = [
+            step["env"]["PYTHONPATH"]
+            for step in steps
+            if "PYTHONPATH" in step.get("env", {})
+        ]
+        assert roots == ["modules/common/src:modules/pages/src"]
 
 
 def test_history_is_independently_dispatched_from_new_acceptance():
