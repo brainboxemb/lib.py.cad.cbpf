@@ -1,6 +1,6 @@
 """Symbolic CAD mathematics over ordinary numbers or editable parameters."""
 
-from cbpf.frontend.parameters import Scalar, scalar_function
+from cbpf.frontend.parameters.expressions import Scalar, scalar_function
 
 
 def min(*values: Scalar) -> Scalar:

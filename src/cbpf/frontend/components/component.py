@@ -23,7 +23,7 @@ from cbpf.frontend.authoring import (
     require_final_drawing,
     require_final_exploded,
 )
-from cbpf.frontend.compensation import Compensation
+from cbpf.frontend.parameters.compensation import Compensation
 from cbpf.frontend.components.parameters import (
     Declaration,
     instance_arguments,
@@ -34,7 +34,7 @@ from cbpf.frontend.components.parameters import (
 from cbpf.frontend.components.properties import ComponentProperties
 from cbpf.frontend.configuration import configuration
 from cbpf.frontend.features.feature import Feature, feature_reference
-from cbpf.frontend.parameter_edits import parameter_edit
+from cbpf.frontend.parameters.edits import parameter_edit
 from cbpf.frontend.parameters import Parameter, Scalar, dimension_value
 from cbpf.frontend.primitives3d.shape import Shape
 from cbpf.frontend.sketch import active_sketch

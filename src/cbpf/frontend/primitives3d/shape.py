@@ -26,7 +26,7 @@ from cbpf.frontend.named_references import (
     vertices,
 )
 from cbpf.frontend.operations import Application, Operand
-from cbpf.frontend.parameter_edits import parameter_edit
+from cbpf.frontend.parameters.edits import parameter_edit
 from cbpf.frontend.parameters import Parameter, Scalar, dimension_value
 from cbpf.frontend.primitives3d.hole import Hole, PlacedHole
 from cbpf.frontend.primitives3d.plastic import PlacedPlasticFeature, PlasticFeature

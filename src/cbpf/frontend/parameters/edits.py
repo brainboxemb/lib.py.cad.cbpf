@@ -1,7 +1,7 @@
 """Convert authored set calls to neutral, ordered parameter edit batches."""
 
 from cbpf.frontend.authoring import require_final_parameter_edit
-from cbpf.frontend.parameters import Expression, Scalar
+from cbpf.frontend.parameters.expressions import Expression, Scalar
 from cbpf.ir.parameter_edits import ParameterEditIR
 from cbpf.ir.scalar import LiteralIR
 
