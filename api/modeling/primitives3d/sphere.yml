@@ -1,16 +1,22 @@
 id: primitives3d.sphere
 name: Sphere
 form: constructor
-summary: Create a spherical solid with a selectable origin.
+summary: Create a sphere with a selectable origin.
 description: |
-  Create a sphere centered on the local XYZ origin with a finite positive
-  radius in millimeters. Supply exactly one of legacy radius (positional or
-  keyword), r or d. Sphere(10), Sphere(radius=10), Sphere(r=10) and
-  Sphere(d=20) are equivalent. No change to positional semantics.
-  Anchor selects a bounds datum, which may be outside the curved surface. The sphere has no orientation axis.
-  Dimensions may be literal or symbolic with any constructor anchor.
-  The selected bounds datum remains invariant when editable dimensions
-  change; native coordinates preserve the dimension dependencies.
+  Create a sphere. Specify exactly one of radius, r or d. The radius or
+  diameter must be finite and greater than zero, in millimeters.
+
+  Sphere(10), Sphere(radius=10), Sphere(r=10) and Sphere(d=20) all
+  describe a sphere with a radius of 10 mm.
+
+  **Origin.** By default, the origin is at the center of the sphere.
+  Anchor selects a point on the XYZ bounding box, which may lie outside
+  the spherical surface. A sphere does not have a preferred axis.
+
+  **Resizing.** Dimensions can be numbers or parameter expressions.
+  The selected bounding-box point remains fixed when dimensions change
+  and placement remains unchanged. The position retains its dependency
+  on the dimension parameters.
 usage:
   - description: Create a sphere with radius 10 mm.
     code: |
@@ -22,7 +28,7 @@ parameters:
     type: Scalar | None
     default: null
     unit: mm
-    description: Legacy positional or keyword radius, finite and positive.
+    description: Radius, supplied positionally or by keyword; finite and positive.
   - {name: r, type: "Scalar | None", kind: keyword-only, default: null, unit: mm, description: Positive radius; alternative to radius and d.}
   - {name: d, type: "Scalar | None", kind: keyword-only, default: null, unit: mm, description: Positive diameter; alternative to radius and r.}
   - name: anchor
@@ -30,14 +36,14 @@ parameters:
     kind: keyword-only
     default: Anchor.CENTER
     default_kind: symbol
-    description: Bounds datum placed at the local origin.
+    description: Point on the bounding box placed at the local origin.
   - name: name
     type: str | None
     kind: keyword-only
     default: null
-    description: Optional authored body name.
+    description: Optional name of the body.
 returns: Shape
-return_description: A new solid shape without backend execution.
+return_description: A solid Shape. Geometry is generated when the model is evaluated.
 examples:
   - name: Sphere
     file: examples/sphere/model.py

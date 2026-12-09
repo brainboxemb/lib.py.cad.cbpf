@@ -2,8 +2,8 @@
   "id": "primitives3d.cone",
   "name": "Cone",
   "form": "constructor",
-  "summary": "Create a native cone with a selectable origin.",
-  "description": "A native cone or frustum. Equal base and top diameters are allowed; either may be wider. The anchor selects the oriented Cartesian bounds, not the axial midpoint. The base diameter and height must be positive. Parameter edits that change an apex into a planar face are not yet qualified. Literal and symbolic dimensions retain the anchor during parameter edits. Relative datum attachment is not yet qualified for this primitive. Supply exactly one of d and r for the base; supply at most one of top_d and top_r for the top. Either top measure may be mixed with either base measure. Omission of both top measures gives an apex. Explicit zero is valid, including top_r=0. Radius-to-diameter conversion retains symbolic dependencies.",
+  "summary": "Create a cone or truncated cone with a selectable origin.",
+  "description": "Create a cone with a circular base, or a truncated cone with a circular\ntop face. Either end may be wider, and equal end diameters produce a\ncylinder.\n\n**Dimensions.** Specify exactly one of d and r for the base and at most\none of top_d and top_r for the top. Base diameter and height must be\ngreater than zero. Omitting both top dimensions, or specifying zero,\ncreates a pointed end. Radius and diameter can be mixed between the\ntwo ends.\n\n**Axis and origin.** The axis points from the base toward the top.\nAnchor selects a point on the oriented XYZ bounding box, not the\nmidpoint of the cone axis.\n\n**Resizing.** Dimensions can be numbers or parameter expressions.\nThe selected anchor remains fixed during dimension changes. A\nradius-to-diameter conversion retains its parameter dependencies.\n\n**Limitations.** Parameter changes that turn a pointed end into a\nplanar top face have not yet been verified. Attachment to another\nbody using a relative datum has not yet been verified for this shape.",
   "usage": [
     {
       "description": "Create a cone.",
@@ -67,19 +67,19 @@
       "type": "Anchor | str",
       "default": "Anchor.CENTER",
       "default_kind": "symbol",
-      "description": "Bounds datum.",
+      "description": "Point on the bounding box placed at the local origin.",
       "kind": "keyword-only"
     },
     {
       "name": "name",
       "type": "str | None",
       "default": null,
-      "description": "Optional authored body name.",
+      "description": "Optional name of the body.",
       "kind": "keyword-only"
     }
   ],
   "returns": "Shape",
-  "return_description": "A new solid shape without backend execution.",
+  "return_description": "A solid Shape. Geometry is generated when the model is evaluated.",
   "examples": [
     {
       "name": "Cone",

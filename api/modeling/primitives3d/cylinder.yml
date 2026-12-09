@@ -1,20 +1,28 @@
 id: primitives3d.cylinder
 name: Cylinder
 form: constructor
-summary: Create an oriented cylindrical solid with a selectable origin.
+summary: Create a circular cylinder with a selectable axis and origin.
 description: |
-  Create a cylinder centered on its local XYZ origin. The height is along
-  its axis, not necessarily Z. Supply exactly one of d (diameter) or r
-  (radius); both are equivalent size specifications. Axis.X, Axis.Y and
-  Axis.Z select principal directions; Vector(x, y, z) selects an arbitrary direction.
+  Create a circular cylinder. Specify its height h and either its
+  diameter d or radius r, but not both. All dimensions are in millimeters.
 
-  A Vector contains Cartesian components, not angles. Its magnitude does
-  not affect the cylinder height; a zero vector is not a valid axis.
-  Uppercase string tokens X, Y and Z retain production Forge compatibility.
-  Anchor selects the oriented XYZ bounds datum. Angle constructors are deferred.
-  Dimensions may be literal or symbolic with any constructor anchor.
-  The selected bounds datum remains invariant when editable dimensions
-  change; native coordinates preserve the dimension dependencies.
+  **Axis.** The height is measured along the cylinder axis. The default
+  axis is Axis.Z. Use Axis.X, Axis.Y or Axis.Z for a principal direction,
+  or Vector(x, y, z) for another direction. The uppercase strings X, Y
+  and Z are also accepted.
+
+  A Vector specifies Cartesian direction components, not angles. Its
+  length does not affect the cylinder height, and it must not be zero.
+  An axis specified by angles is not supported by this constructor.
+
+  **Origin.** By default, the origin is the center of the cylinder.
+  Anchor selects a point on the XYZ bounding box after the axis direction
+  has been applied.
+
+  **Resizing.** Dimensions can be numbers or parameter expressions.
+  The selected bounding-box point remains fixed when dimensions change
+  and placement remains unchanged. The position retains its dependency
+  on the dimension parameters.
 usage:
   - description: Create a 10 mm diameter, 20 mm high cylinder along Z.
     code: |
@@ -45,14 +53,14 @@ parameters:
     kind: keyword-only
     default: Anchor.CENTER
     default_kind: symbol
-    description: Bounds datum after applying the axis direction.
+    description: Point on the bounding box after applying the axis direction.
   - name: name
     type: str | None
     kind: keyword-only
     default: null
-    description: Optional authored body name.
+    description: Optional name of the body.
 returns: Shape
-return_description: A new solid shape without backend execution.
+return_description: A solid Shape. Geometry is generated when the model is evaluated.
 examples:
   - name: Cylinder Z
     file: examples/cylinder_z/model.py

@@ -1,16 +1,21 @@
 id: primitives3d.box
 name: Box
 form: constructor
-summary: Create a rectangular solid with a selectable local origin.
+summary: Create a rectangular solid with a selectable origin.
 description: |
-  Create a rectangular solid with length along X, width along Y
-  and height along Z. All dimensions are in millimeters.
+  Create a rectangular solid with length along the local X axis, width
+  along Y and height along Z. All three dimensions must be finite and
+  greater than zero. Dimensions are specified in millimeters.
 
-  The default origin is the center; Anchor selects min/mid/max on each axis. Dimensions must
-  be finite and strictly positive.
-  Dimensions may be literal or symbolic with any constructor anchor.
-  When valid dimension parameters change, an unchanged placement using
-  the constructor anchor keeps the selected bounds point fixed.
+  **Origin.** The default origin is the center of the solid. Use Anchor
+  to place the origin at a face center, edge midpoint or corner instead.
+  For example, Anchor.BOTTOM places the origin at the center of the
+  bottom face.
+
+  **Resizing.** Each dimension can be a number or a parameter expression.
+  When dimensions change and the placement remains unchanged, the
+  selected point on the bounding box stays at the same position in the
+  owning coordinate system.
 usage:
   - description: Create a 60 by 40 mm plate, 10 mm thick.
     code: |
@@ -38,14 +43,14 @@ parameters:
     kind: keyword-only
     default: Anchor.CENTER
     default_kind: symbol
-    description: Bounds datum placed at the local origin.
+    description: Point on the bounding box placed at the local origin.
   - name: name
     type: str | None
     kind: keyword-only
     default: null
-    description: Optional authored body name.
+    description: Optional name of the body.
 returns: Shape
-return_description: A new solid shape; no backend is executed during construction.
+return_description: A solid Shape. Geometry is generated when the model is evaluated.
 examples:
   - name: Simple box
     file: examples/model.py
@@ -53,6 +58,6 @@ examples:
   - name: Box with corner origin
     file: examples/anchor_corner/model.py
     expected_file: examples/anchor_corner/expected-ir.yml
-  - name: Parametric bottom anchor (consumer regression)
+  - name: Resize a box from its bottom face
     file: examples/parametric_bottom_box/model.py
     expected_file: examples/parametric_bottom_box/expected-ir.yml

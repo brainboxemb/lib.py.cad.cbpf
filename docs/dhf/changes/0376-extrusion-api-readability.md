@@ -52,3 +52,23 @@ defaults and evidence. Define the API writing/review standard in the
 existing documentation guide and update the current plan. Inventory
 197 YAML files across twelve API categories (includes category and
 value-type definitions; not an operation count). Full review pending.
+
+## First constructor review
+
+The expanded maintainer scope includes five basic solid constructors:
+Box, Cylinder, Sphere, Cone and Torus. Read their original API contracts
+and public implementations; additionally read the Box functional
+specification. Rewrite the explanations by dimension, axis, origin,
+resizing and limitations as applicable. Preserve each constructor
+signature, type, default, example code and evidence file reference.
+The Box example title is changed to describe its purpose rather than
+its regression-test origin. The wording distinguishes unsupported
+features from behavior not yet verified. No product implementation is
+changed. Source review is complete for this first draft; final review
+against verification records, generated output and browser is pending.
+
+The initial inventory contains 197 YAML files, including 13 category
+metadata files; 184 remaining files describe operations or geometry
+value types. Seven of those files now have rewritten text in this
+candidate. The other 177 require review; none is declared accepted
+solely on the basis of this inventory.

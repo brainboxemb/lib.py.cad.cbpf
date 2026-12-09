@@ -2,8 +2,8 @@
   "id": "primitives3d.torus",
   "name": "Torus",
   "form": "constructor",
-  "summary": "Create a native torus with a selectable origin.",
-  "description": "A native ring torus around Z. Both dimensions are radii, with 0 < minor < major. Use rotate to change orientation. The anchor selects the Cartesian bounds. Literal and symbolic dimensions retain the anchor during parameter edits. Relative datum attachment is not yet qualified for this primitive.",
+  "summary": "Create a ring-shaped solid with a circular cross-section.",
+  "description": "Create a ring-shaped solid with a circular cross-section around the\nZ axis.\n\n**Dimensions.** The major radius is the distance from the axis to\nthe center of the circular cross-section. The minor radius is the\nradius of that cross-section. Both are in millimeters, and the minor\nradius must be greater than zero and smaller than the major radius.\n\n**Orientation and origin.** Use rotate to change the orientation.\nAnchor selects the origin from the XYZ bounding box.\n\n**Resizing.** Dimensions can be numbers or parameter expressions.\nThe selected anchor remains fixed during dimension changes.\n\n**Limitations.** Attachment to another body using a relative datum\nhas not yet been verified for this shape.",
   "usage": [
     {
       "description": "Create a torus.",
@@ -30,19 +30,19 @@
       "type": "Anchor | str",
       "default": "Anchor.CENTER",
       "default_kind": "symbol",
-      "description": "Bounds datum.",
+      "description": "Point on the bounding box placed at the local origin.",
       "kind": "keyword-only"
     },
     {
       "name": "name",
       "type": "str | None",
       "default": null,
-      "description": "Optional authored body name.",
+      "description": "Optional name of the body.",
       "kind": "keyword-only"
     }
   ],
   "returns": "Shape",
-  "return_description": "A new solid shape without backend execution.",
+  "return_description": "A solid Shape. Geometry is generated when the model is evaluated.",
   "examples": [
     {
       "name": "Torus",
