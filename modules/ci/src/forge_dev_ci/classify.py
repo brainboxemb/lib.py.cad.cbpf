@@ -5,7 +5,7 @@ import os
 import re
 import subprocess
 from pathlib import Path
-from typing import Any
+from typing import Any, TypeGuard
 
 
 def main() -> None:
@@ -73,10 +73,12 @@ def changed_paths(
     try:
         return _diff_paths(root, base, parents[0])
     except (OSError, subprocess.CalledProcessError) as error:
-        raise ValueError("Cannot compare verified PR revisions; synchronize and retry") from error
+        raise ValueError(
+            "Cannot compare verified PR revisions; synchronize and retry"
+        ) from error
 
 
-def _valid_sha(value: object) -> bool:
+def _valid_sha(value: object) -> TypeGuard[str]:
     return (
         isinstance(value, str)
         and re.fullmatch(r"[0-9a-f]{40}", value) is not None

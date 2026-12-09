@@ -1,5 +1,6 @@
 """Exercise the change guard with real commits, not invented file lists."""
 
+import json
 import os
 import subprocess
 import tempfile
@@ -7,7 +8,7 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-from forge_dev_ci.classify import changed_paths, needs_build
+from forge_dev_ci.classify import changed_paths, main, needs_build
 
 
 class ChangeGuardTests(unittest.TestCase):
@@ -87,7 +88,9 @@ class ChangeGuardTests(unittest.TestCase):
         self.assertFalse(needs_build("pull_request", self.pr(base, head)))
         for left, right in ((self.base, head), (base, self.base)):
             for draft in (False, True):
-                event = self.pr(left, right, draft=draft, action="synchronize", before=head)
+                event = self.pr(
+                    left, right, draft=draft, action="synchronize", before=head
+                )
                 with self.subTest(left=left, right=right, draft=draft):
                     with self.assertRaisesRegex(ValueError, "checkout parents differ"):
                         needs_build("pull_request", event)
@@ -105,10 +108,32 @@ class ChangeGuardTests(unittest.TestCase):
         self.git("checkout", "-q", self.branch)
         self.git("merge", "--no-ff", "-qm", "merge docs", "docs")
         with patch("forge_dev_ci.classify._diff_paths", side_effect=OSError):
-            with self.assertRaisesRegex(ValueError, "Cannot compare verified PR revisions"):
+            with self.assertRaisesRegex(
+                ValueError, "Cannot compare verified PR revisions"
+            ):
                 needs_build("pull_request", self.pr(self.base, head))
-            with self.assertRaisesRegex(ValueError, "Cannot compare verified PR revisions"):
+            with self.assertRaisesRegex(
+                ValueError, "Cannot compare verified PR revisions"
+            ):
                 changed_paths(Path.cwd(), self.pr(self.base, head))
+
+    def test_stale_pr_cli_never_emits_a_software_decision(self):
+        self.git("checkout", "-qb", "docs")
+        head = self.commit("docs/plan.md", "report")
+        self.git("checkout", "-q", self.branch)
+        self.commit("main.py", "x = 2")
+        self.git("merge", "--no-ff", "-qm", "merge docs", "docs")
+        event = Path("event.json")
+        event.write_text(json.dumps(self.pr(self.base, head)))
+        output = Path("github-output")
+        with patch.dict(os.environ, {
+            "GITHUB_EVENT_NAME": "pull_request",
+            "GITHUB_EVENT_PATH": str(event),
+            "GITHUB_OUTPUT": str(output),
+        }):
+            with self.assertRaisesRegex(ValueError, "checkout parents differ"):
+                main()
+        self.assertFalse(output.exists())
 
     def test_unavailable_previous_draft_uses_verified_complete_diff(self):
         self.git("checkout", "-qb", "docs")
