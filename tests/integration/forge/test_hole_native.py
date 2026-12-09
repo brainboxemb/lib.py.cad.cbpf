@@ -1,9 +1,7 @@
-"""Qualify actual receiver-local native hole geometry."""
+"""Measure hole geometry, target isolation and saved edits through Forge."""
 
 import json
 import math
-from dataclasses import asdict
-from pathlib import Path
 
 import pytest
 
@@ -55,14 +53,14 @@ def test_native_hole(depth, native_case, native_query):
     "kind", ["simple", "counterbore", "countersink", "threaded", "face"]
 )
 @pytest.mark.verifies("VER-DRILL-VARIANTS", id="TEST-DRILL-VARIANTS")
-def test_native_hole_variants(kind, native_case):
+def test_native_hole_variants(kind, native_case, snapshot_examples, write_model_evidence):
     """Given: Five documented single-hole examples.
-    When: Execute each public model and save its native design.
-    Then: Exact IR and analytic closed-body volume agree.
+    When: Execute each public model and save its SolidCraft model.
+    Then: IR matches the example; one closed Plate has its calculated volume.
     """
     case = "hole_" + kind
     output, command = native_case(case)
-    folder = Path(__file__).resolve().parents[3] / "examples" / case
+    folder = snapshot_examples / case
     if kind in {"simple", "face"}:
         expected_removed = math.pi * 9 * 10
     elif kind == "counterbore":
@@ -84,21 +82,7 @@ def test_native_hole_variants(kind, native_case):
         assert body.volume_mm3 == pytest.approx(24000 - expected_removed)
         forge.save(output / "model.sc")
         forge.screenshot(output / "preview.png")
-    (output / "ir.json").write_text(json.dumps(model.to_dict(), indent=2))
-    (output / "execution.json").write_text(
-        json.dumps({**asdict(result), "status": "passed"}, indent=2)
-    )
-    (output / "verification.json").write_text(
-        json.dumps(
-            {
-                "result": "passed",
-                "execution_id": result.execution_id,
-                "bodies": [asdict(body)],
-            },
-            indent=2,
-        )
-    )
-    (output / "session.json").write_text(json.dumps(backend.trace, indent=2))
+    write_model_evidence(output, model, result, body, backend)
 
 
 @pytest.mark.verifies("VER-DRILL-FACE-EDIT", id="TEST-DRILL-FACE-EDIT")
@@ -129,7 +113,7 @@ def test_face_hole_follows_upstream_height(native_case, native_query):
 @pytest.mark.verifies("VER-DRILL-PATTERN", id="TEST-DRILL-PATTERN")
 def test_named_hole_pattern(placement, native_case, native_query):
     """Given: An absolute or face-attached named seed hole.
-    When: Execute the linear pattern and save the native design.
+    When: Execute the three-hole linear pattern and save the SolidCraft model.
     Then: Exact three bore centers and analytic plate volume agree.
     """
     output, command = native_case("native_hole_pattern_" + placement)

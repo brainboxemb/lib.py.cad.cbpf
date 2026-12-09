@@ -1,4 +1,4 @@
-"""Offline receiver, depth and native command binding contracts."""
+"""Hole placement, receiver identity, options and SolidCraft command translation."""
 
 import pytest
 
@@ -27,6 +27,11 @@ from cbpf.ir.primitives3d.hole import (
 @pytest.mark.parametrize("depth", [None, 4])
 @pytest.mark.verifies("VER-DRILL-PLAN", id="TEST-DRILL-PLAN")
 def test_native_hole_plan(depth):
+    """Given: A named 60 x 40 x 10 mm plate and a 6 mm blind or through hole.
+    When: Apply the hole and translate the model to SolidCraft commands.
+    Then: Two commands retain the plate, normalize direction and include
+          a 4 mm depth only for the blind hole.
+    """
     body = Box(60, 40, 10, name="Plate")
     drilled = body + Hole(d=6, depth=depth, direction=Vector(0, 0, -2)).at(0, 0, 5)
     plan = ShapeTranslator().translate(ModelIR((drilled.to_ir(),)))
@@ -49,6 +54,10 @@ def test_native_hole_plan(depth):
 
 @pytest.mark.verifies("VER-DRILL-PARAMETER", id="TEST-DRILL-PARAMETER")
 def test_parameter_and_named_hole():
+    """Given: A hole named mount with a 6 mm diameter parameter.
+    When: Apply it to a box and create a three-copy linear pattern.
+    Then: The command retains the feature name and bore_mm expression.
+    """
     body = Box(60, 40, 10)
     with feature("mount") as mount:
         drilled = body + Hole(d=Parameter("bore_mm", 6), direction=Vector(0, 0, -1)).at(
@@ -64,6 +73,11 @@ def test_parameter_and_named_hole():
 
 @pytest.mark.verifies("VER-DRILL-PLACEMENT", id="TEST-DRILL-PLACEMENT")
 def test_hole_requires_placement_but_direction_can_be_unresolved():
+    """Given: A 6 mm hole with no explicit direction.
+    When: Apply it without placement, then at the top of a plate.
+    Then: Unplaced application fails; the placed through-hole retains its
+          target without a direction or depth field.
+    """
     with pytest.raises(ForgeError):
         Box(60, 40, 10) + Hole(d=6)
     plate = Box(60, 40, 10)
@@ -97,6 +111,11 @@ def test_hole_requires_placement_but_direction_can_be_unresolved():
 )
 @pytest.mark.verifies("VER-DRILL-OPTIONS", id="TEST-DRILL-OPTIONS")
 def test_native_hole_options(hole, expected):
+    """Given: A counterbore, countersink or standard cosmetic M6 hole.
+    When: Place it on a box and translate the model.
+    Then: The command contains the stated recess or thread options;
+          the standard threaded hole omits an explicit diameter.
+    """
     model = Box(60, 40, 10) + hole.at(0, 0, 5)
     plan = ShapeTranslator().translate(ModelIR((model.to_ir(),)))
     params = plan[1].bind(["Plate"]).to_dict()["params"]
@@ -107,6 +126,10 @@ def test_native_hole_options(hole, expected):
 
 @pytest.mark.verifies("VER-DRILL-FACE-OWNER", id="TEST-DRILL-FACE-OWNER")
 def test_face_hole_receiver_identity():
+    """Given: A 6 mm hole attached to the top of one plate.
+    When: Translate the drilled plate and try applying the same hole elsewhere.
+    Then: The plan retains the original plate identity and rejects another plate.
+    """
     plate = Box(60, 40, 10)
     hole = Hole(d=6).on(plate.top, x=10, y=5)
     plan = ShapeTranslator().translate(ModelIR(((plate + hole).to_ir(),)))
@@ -128,7 +151,7 @@ def test_face_hole_receiver_identity():
 def test_hole_option_applicability_preserves_diagnostic_order(option, message):
     """Given: A typed option that is invalid for a particular blind drill.
     When: Construct the receiver-dependent hole intent.
-    Then: Reject with the same model-definition diagnostic and priority.
+    Then: INVALID_HOLE is reported during model_definition with the stated message.
     """
     receiver = Box(60, 40, 10).to_ir()
     with pytest.raises(ForgeError) as caught:
@@ -142,7 +165,7 @@ def test_hole_option_applicability_preserves_diagnostic_order(option, message):
 def test_hole_option_depth_not_limited_by_through_all(option):
     """Given: A typed option with a depth and an unbounded drill.
     When: Construct the through-all operation.
-    Then: Retain the original option and through-all extent.
+    Then: Retain the original option object and Depth.THROUGH_ALL.
     """
     receiver = Box(60, 40, 10).to_ir()
     intent = HoleIR(
