@@ -1,0 +1,39 @@
+# Change 0376 — Extrusion API readability
+
+Issue #845. Maintainer feedback: the rendered Sketch.extrude entry on
+Hugo is a dense wall of text. Baseline DEV b6ee7a25. This change is
+documentation-only; no new modeling behavior, schema, public signatures,
+test identity or active milestone.
+
+## Cause and design
+
+The source description in api/modeling/features/extrude-sketch.yml
+contains no blank lines and mixes user instructions, constraints and
+implementation history. The existing modeling_render._paragraphs
+already preserves separate paragraphs while joining soft-wrapped
+lines. The standalone reader API and embedded family API share that
+renderer. Do not patch generated HTML or introduce a second format.
+
+Rewrite both extrusion descriptions by modeling task: basic extrusion,
+extent and direction, region selection, through cuts, supported datum
+placement, repeated cuts, and taper as applicable to each overload.
+Use short paragraphs with recognizable labels. Keep the existing
+numeric region-selection example and all limits. The Step0073 design
+log reference belongs in this change record, not in the reader's
+instructions; retain its actual datum behavior in the API description.
+Preserve existing usage, examples, signatures, parameter and return
+contracts, stable IDs and support evidence.
+
+## Acceptance
+
+1. Compare every original behavior and limitation against revised text;
+   preserve all non-description fields exactly.
+2. Check normalized API data and actual generated Markdown for both
+   operations, including the shared family rendering path. Blank lines
+   must survive the existing renderer.
+3. Review the rendered standalone API and family API in Hugo; ensure
+   short labeled paragraphs, correct anchors and unchanged evidence.
+   Source inspection is not a browser review.
+4. Qualify through existing gates; no new CAD step or historical
+   snapshot changes. Audit other dense descriptions separately using
+   their existing source and verification contracts.
