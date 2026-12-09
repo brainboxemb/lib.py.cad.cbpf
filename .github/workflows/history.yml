@@ -112,7 +112,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           STEP: ${{ inputs.step == 'step0134' && 'step0135' || 'step0136' }}
-        run: python modules/ci/src/forge_dev_ci/workflow.py history dev
+        run: gh workflow run history.yml --repo "$GITHUB_REPOSITORY" --ref main -f mode=append -f lane=dev -f step="$STEP"
 
   bootstrap:
     if: github.event_name == 'workflow_dispatch' && github.ref_name == 'main' && inputs.mode == 'bootstrap'

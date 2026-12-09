@@ -503,7 +503,13 @@ def test_recovery_archives_investigations_and_accepted_step_atomically(
             identifier = number * 10 + ordinal
             head = git("commit-tree", tree, "-p", source, "-m", f"Probe {identifier}")
             checkout = git(
-                "commit-tree", tree, "-p", source, "-p", head, "-m",
+                "commit-tree",
+                tree,
+                "-p",
+                source,
+                "-p",
+                head,
+                "-m",
                 f"Tested merge {identifier}",
             )
             git("branch", f"research/{identifier}", checkout)
@@ -577,7 +583,10 @@ def test_recovery_archives_investigations_and_accepted_step_atomically(
     final = archive_accepted(repo, source, evidence)
     rows = maintenance_entries(repo, "all")
     assert [row["step"] for row in rows] == [
-        "step0133", "step0134", "step0135", "step0136",
+        "step0133",
+        "step0134",
+        "step0135",
+        "step0136",
     ]
     assert [row.get("status") for row in rows] == [None, "research", "design", None]
     parent = previous
@@ -607,7 +616,8 @@ def test_recovery_archives_investigations_and_accepted_step_atomically(
         "rev-parse", f"{source}^{{tree}}"
     )
     assert [row["step"] for row in maintenance_entries(repo, "all", qualify=True)] == [
-        "step0133", "step0136",
+        "step0133",
+        "step0136",
     ]
     published = git("ls-remote", "--refs", "origin")
     downloads.clear()

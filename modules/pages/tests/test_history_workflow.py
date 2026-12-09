@@ -68,7 +68,9 @@ def test_history_workflow_has_single_commands_and_preserves_trust_boundaries():
     assert jobs["prepare"]["permissions"] == {"contents": "read"}
     assert jobs["publish"]["needs"] == "prepare"
     assert jobs["publish"]["permissions"] == {
-        "contents": "write", "pages": "write", "actions": "write"
+        "contents": "write",
+        "pages": "write",
+        "actions": "write",
     }
     followup = jobs["publish"]["steps"][-1]
     assert followup["if"] == (
