@@ -96,10 +96,10 @@ exists in a mixed test covering a successful split and an empty
 intersection diagnostic; do not attach a marker to unrelated cases.
 These declaration counts are not a percentage of proven product behavior.
 
-Permanent primary qualification and archive are verified. Agent and
-DEV Pages publication are independently requested by the existing
-workflow; their final outcomes were not needed to write this review.
-Extended qualification and MAIN promotion are independent.
+Permanent primary qualification, archive, agent publication and the
+DEV Pages request all passed in 48257268631. Actual Pages deployment
+and Extended qualification are independent; MAIN promotion was not
+performed.
 
 ## Iteration account
 
@@ -129,9 +129,11 @@ Permanent qualification declined reuse with
 trusted candidate being located and the merge tree matching. The
 ordinary fallback ran the complete qualification (188.84 s measured
 runner duration, 116.94 s CAD checks, four batch containers, 819 CLI
-launches and 986.27 cumulative CLI seconds). Do not weaken the
-reuse gate. Review the specific refusal in #623 before assuming that
-matching Git trees alone suffice. Ready and permanent CAD checks
+launches and 986.27 cumulative CLI seconds). This refusal is expected under the current policy: runner.py's
+_reuse_permanent explicitly requires the first-parent active step to
+match the accepted step (S130 to S131 is a milestone transition).
+Keep this gate; any proposed reuse for milestone transitions belongs
+in #623 and needs separate review. Ready and permanent CAD checks
 total 233.4 seconds of elapsed check time. Earlier formatting and
 reader-text mistakes should have been caught by cheap checks before
 requesting CAD; combine compatible source changes and validate the
