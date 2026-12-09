@@ -310,10 +310,7 @@ jobs:
       - name: Request Pages hosting refresh if enabled
         env:
           GH_TOKEN: ${{ github.token }}
-        run: |
-          if ! gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"; then
-            echo "::warning::Hosting refresh unavailable. The static lane is published."
-          fi
+        run: python modules/pages/src/forge_dev_tools/pages/hosting.py
 
   reconcile-test-claim:
     # A claim notification is a wake-up only; all authority comes from live
@@ -340,6 +337,17 @@ jobs:
     steps:
       # An all-skipped notifier workflow can itself report success. Verify
       # the actual notification job before installing the publisher.
+      - name: Checkout the exact trusted notifier entry point
+        if: github.event_name == 'workflow_run' && github.event.workflow_run.name == 'PR claim change'
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          path: notification-source
+          fetch-depth: 1
+          fetch-tags: false
+          persist-credentials: false
+          sparse-checkout: modules/pages/src/forge_dev_tools/pages/claim_notification.py
+          sparse-checkout-cone-mode: false
       - name: Confirm the notifier actually ran
         id: notification
         if: github.event_name == 'workflow_run' && github.event.workflow_run.name == 'PR claim change'
@@ -347,19 +355,12 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           RUN_ID: ${{ github.event.workflow_run.id }}
           ATTEMPT: ${{ github.event.workflow_run.run_attempt }}
-        shell: bash
-        run: |
-          set -euo pipefail
-          [[ "$RUN_ID" =~ ^[0-9]+$ && "$ATTEMPT" =~ ^[0-9]+$ ]]
-          jobs="$(gh api --paginate "repos/$GITHUB_REPOSITORY/actions/runs/$RUN_ID/attempts/$ATTEMPT/jobs" \
-            --jq '.jobs[] | select(.name == "notify" and .conclusion == "success") | .id')"
-          if [[ -z "$jobs" ]]; then
-            echo "reconcile=false" >> "$GITHUB_OUTPUT"
-          fi
+        run: python3 notification-source/modules/pages/src/forge_dev_tools/pages/claim_notification.py
       - uses: actions/checkout@v4
         if: steps.notification.outputs.reconcile != 'false'
         with:
           ref: main
+          path: publisher-source
           fetch-depth: 1
       - uses: actions/setup-python@v5
         if: steps.notification.outputs.reconcile != 'false'
@@ -367,16 +368,19 @@ jobs:
           python-version: "3.12"
       - name: Install trusted projection dependencies
         if: steps.notification.outputs.reconcile != 'false'
+        working-directory: publisher-source
         run: python -m pip install ./modules/{common,verification,documentation,archive,pages}
       - name: Publish current claim
         id: claim
         if: steps.notification.outputs.reconcile != 'false'
         env:
           GH_TOKEN: ${{ github.token }}
+        working-directory: publisher-source
         run: python -m forge_dev_tools.pr_output
       - name: Request independent Pages refresh
         # A manual dispatch or rerun can recover a previously failed dispatch.
         if: steps.notification.outputs.reconcile != 'false' && (steps.claim.outputs.changed == 'true' || github.event_name == 'workflow_dispatch' || github.run_attempt != '1')
         env:
           GH_TOKEN: ${{ github.token }}
+        working-directory: publisher-source
         run: gh workflow run pages.yml --ref main --repo "$GITHUB_REPOSITORY" -f lane=test
