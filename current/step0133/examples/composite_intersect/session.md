@@ -97,7 +97,7 @@ Complete payloads: session.json.
   "result": {
     "content": [
       {
-        "text": "{\n  \"bodies\": [\n    \"Box\"\n  ],\n  \"changed_bodies\": [],\n  \"created_bodies\": [\n    \"Box\"\n  ],\n  \"feature\": 1,\n  \"ms\": 8.165845999999998,\n  \"name\": \"Box1\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
+        "text": "{\n  \"bodies\": [\n    \"Box\"\n  ],\n  \"changed_bodies\": [],\n  \"created_bodies\": [\n    \"Box\"\n  ],\n  \"feature\": 1,\n  \"ms\": 3.601323,\n  \"name\": \"Box1\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
         "type": "text"
       }
     ]
@@ -151,7 +151,7 @@ Complete payloads: session.json.
   "result": {
     "content": [
       {
-        "text": "{\n  \"bodies\": [\n    \"Box\",\n    \"Box2\"\n  ],\n  \"changed_bodies\": [],\n  \"created_bodies\": [\n    \"Box2\"\n  ],\n  \"feature\": 2,\n  \"ms\": 3.5505150000000003,\n  \"name\": \"Box2\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
+        "text": "{\n  \"bodies\": [\n    \"Box\",\n    \"Box2\"\n  ],\n  \"changed_bodies\": [],\n  \"created_bodies\": [\n    \"Box2\"\n  ],\n  \"feature\": 2,\n  \"ms\": 1.8210380000000002,\n  \"name\": \"Box2\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
         "type": "text"
       }
     ]
@@ -207,7 +207,7 @@ Complete payloads: session.json.
   "result": {
     "content": [
       {
-        "text": "{\n  \"bodies\": [\n    \"Box\",\n    \"Box2\"\n  ],\n  \"changed_bodies\": [\n    \"Box2\"\n  ],\n  \"created_bodies\": [],\n  \"feature\": 3,\n  \"ms\": 12.007475,\n  \"name\": \"Box3\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
+        "text": "{\n  \"bodies\": [\n    \"Box\",\n    \"Box2\"\n  ],\n  \"changed_bodies\": [\n    \"Box2\"\n  ],\n  \"created_bodies\": [],\n  \"feature\": 3,\n  \"ms\": 8.247404,\n  \"name\": \"Box3\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
         "type": "text"
       }
     ]
@@ -257,7 +257,7 @@ Complete payloads: session.json.
   "result": {
     "content": [
       {
-        "text": "{\n  \"bodies\": [\n    \"Box\"\n  ],\n  \"changed_bodies\": [\n    \"Box\"\n  ],\n  \"created_bodies\": [],\n  \"feature\": 4,\n  \"ms\": 7.349564,\n  \"name\": \"Combine1\",\n  \"removed_bodies\": [\n    \"Box2\"\n  ],\n  \"warning\": null\n}",
+        "text": "{\n  \"bodies\": [\n    \"Box\"\n  ],\n  \"changed_bodies\": [\n    \"Box\"\n  ],\n  \"created_bodies\": [],\n  \"feature\": 4,\n  \"ms\": 5.382822,\n  \"name\": \"Combine1\",\n  \"removed_bodies\": [\n    \"Box2\"\n  ],\n  \"warning\": null\n}",
         "type": "text"
       }
     ]

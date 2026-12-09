@@ -1,14 +1,15 @@
 {
-  "schema": 1,
+  "schema": 2,
   "available": true,
   "runner": {
     "ImageOS": "ubuntu26",
-    "ImageVersion": "20261207.23.1",
+    "ImageVersion": "20261129.15.1",
     "RUNNER_OS": "Linux",
     "RUNNER_ARCH": "X64",
-    "GITHUB_WORKFLOW_SHA": "0f4c163a018e9a40813ea685824d7f186974ccfe",
-    "kernel": "7.0.0-1024-azure",
-    "native_workers": "4"
+    "GITHUB_WORKFLOW_SHA": "c8852b7b1aea95f05a18684c6ccd3174a400ec6a",
+    "kernel": "7.0.0-1020-azure",
+    "native_workers": "4",
+    "tooling_source": "common:verification:documentation:build"
   },
   "interpreters": {
     "host": {
@@ -23,29 +24,9 @@
           "sha256": "67c13ccdd1aad3f036391593582e42c5727697a815399109d82ee6e5f5646535",
           "version": "7.18.0"
         },
-        "forge-dev-build": {
-          "files": 22,
-          "sha256": "8539073cb1c9286ced88d9ca3ef280e520cddb0c47642b45b0931b000493b817",
-          "version": "0.1.0"
-        },
-        "forge-dev-common": {
-          "files": 9,
-          "sha256": "8b9db94c0c62d04e0e9b57f764c76e2247ebfe4ff4f53510584f6b0036a5773e",
-          "version": "0.1.0"
-        },
-        "forge-dev-documentation": {
-          "files": 12,
-          "sha256": "ac0d4cfb3d5f15629861cfacaa2b71d9485ada0b26b16488db938144b5c7ed3b",
-          "version": "0.1.0"
-        },
-        "forge-dev-verification": {
-          "files": 18,
-          "sha256": "3d38fd20950f6f1faf9258352a1a6cb7fb7837f9ab2d8209d22b7ddd1d0efb59",
-          "version": "0.1.0"
-        },
         "griffe": {
-          "files": 52,
-          "sha256": "e0b1d4837c6ff4371f473ead69abad26eb9589bbb6267fc4a568742e6c2e866b",
+          "files": 53,
+          "sha256": "79027cec39ed165721cf546c6345f8a20a1891963551d896f86905ef6a75778f",
           "version": "1.7.3"
         },
         "iniconfig": {
@@ -54,8 +35,8 @@
           "version": "2.3.1"
         },
         "mypy": {
-          "files": 1266,
-          "sha256": "109e0e59f9c9d07edce71a2eef87b181a0715bc411378c074f97f078705ea021",
+          "files": 1267,
+          "sha256": "2ee11eb288d7331164fb64ba381a950384e55036da005809049b74ce552a8deb",
           "version": "1.15.0"
         },
         "mypy-extensions": {
@@ -79,28 +60,28 @@
           "version": "1.7.0"
         },
         "pytest": {
-          "files": 82,
-          "sha256": "98d697773c506328cb913c63e02e2252799b6868290f62b4c35f374d0bd3162b",
+          "files": 83,
+          "sha256": "f188a6de7e79c67c0545662344902b9282c967e8770803bdeee205544380b14d",
           "version": "8.3.5"
         },
         "pytest-cov": {
-          "files": 13,
-          "sha256": "1c13c32877d63ab7c3b16239af100a28e5debdb269c71ea53f49b2224d281b77",
+          "files": 14,
+          "sha256": "1c00a576ff6c71f4bab43d5ab72a4ac0bf05c19bd788e041b0b90b87cc2f7461",
           "version": "6.1.1"
         },
         "pyyaml": {
-          "files": 24,
-          "sha256": "851005e209997a738077b2e459c88aee535b7daaa62b41dc48efc5b44c3317ce",
+          "files": 25,
+          "sha256": "7a3f3eac5af2fdec98111a7dd064b4051320a1fb08d07fb7c556727d5ae57c9a",
           "version": "6.0.2"
         },
         "ruff": {
-          "files": 7,
-          "sha256": "d056dc5d806a6ad7507315db374fac759a5819307c5315229c8026e4ac9519b1",
+          "files": 8,
+          "sha256": "fa1e1f16d29c40e9710ef252268b2c8819f15d3ab55bdf0c93ee77a529ffecad",
           "version": "0.11.13"
         },
         "types-pyyaml": {
-          "files": 25,
-          "sha256": "e0cb7a9b922f4b79da336773605c88a5e699437b1a315157117100f14b794729",
+          "files": 26,
+          "sha256": "24ec4f32f7587c2344b19cac0ffa2faadcf1037221de2e9a0e003795c387c484",
           "version": "6.0.12.20250516"
         },
         "typing-extensions": {
@@ -131,29 +112,9 @@
           "sha256": "ef0c0f9e1c66398ba8bf8090f8074c447fa8428944f6651abf534bf62a54881b",
           "version": "7.18.0"
         },
-        "forge-dev-build": {
-          "files": 22,
-          "sha256": "8539073cb1c9286ced88d9ca3ef280e520cddb0c47642b45b0931b000493b817",
-          "version": "0.1.0"
-        },
-        "forge-dev-common": {
-          "files": 9,
-          "sha256": "8b9db94c0c62d04e0e9b57f764c76e2247ebfe4ff4f53510584f6b0036a5773e",
-          "version": "0.1.0"
-        },
-        "forge-dev-documentation": {
-          "files": 12,
-          "sha256": "ac0d4cfb3d5f15629861cfacaa2b71d9485ada0b26b16488db938144b5c7ed3b",
-          "version": "0.1.0"
-        },
-        "forge-dev-verification": {
-          "files": 18,
-          "sha256": "3d38fd20950f6f1faf9258352a1a6cb7fb7837f9ab2d8209d22b7ddd1d0efb59",
-          "version": "0.1.0"
-        },
         "griffe": {
-          "files": 52,
-          "sha256": "2556370ccea142d7434fd37e93b1008d1970c6bd14d57c0acdbef61eda345abd",
+          "files": 53,
+          "sha256": "0e8909d37357f8c253dfd7f40f4490f508f3e52202344971bb119b2c31d106f2",
           "version": "1.7.3"
         },
         "iniconfig": {
@@ -162,8 +123,8 @@
           "version": "2.3.1"
         },
         "mypy": {
-          "files": 1266,
-          "sha256": "17a3517b46607d094526a02e612d319a5b6b2fa7b07bcc1cf380d6dedc5fc5e8",
+          "files": 1267,
+          "sha256": "da7af1ebb78e0809c7490d8f684762dee357eb96aa7ded2d8891d5e14da8ab93",
           "version": "1.15.0"
         },
         "mypy-extensions": {
@@ -187,28 +148,28 @@
           "version": "1.7.0"
         },
         "pytest": {
-          "files": 82,
-          "sha256": "0f872ff719517dbcca9118371c1dccc0c5f7490be427dd0eeefd6fa0afe42f9f",
+          "files": 83,
+          "sha256": "7ba0b52f8ad2622eed58e65659170309236f8a34f70377675132ec3c78b19db8",
           "version": "8.3.5"
         },
         "pytest-cov": {
-          "files": 13,
-          "sha256": "1c13c32877d63ab7c3b16239af100a28e5debdb269c71ea53f49b2224d281b77",
+          "files": 14,
+          "sha256": "1c00a576ff6c71f4bab43d5ab72a4ac0bf05c19bd788e041b0b90b87cc2f7461",
           "version": "6.1.1"
         },
         "pyyaml": {
-          "files": 24,
-          "sha256": "851005e209997a738077b2e459c88aee535b7daaa62b41dc48efc5b44c3317ce",
+          "files": 25,
+          "sha256": "7a3f3eac5af2fdec98111a7dd064b4051320a1fb08d07fb7c556727d5ae57c9a",
           "version": "6.0.2"
         },
         "ruff": {
-          "files": 7,
-          "sha256": "d056dc5d806a6ad7507315db374fac759a5819307c5315229c8026e4ac9519b1",
+          "files": 8,
+          "sha256": "fa1e1f16d29c40e9710ef252268b2c8819f15d3ab55bdf0c93ee77a529ffecad",
           "version": "0.11.13"
         },
         "types-pyyaml": {
-          "files": 25,
-          "sha256": "e0cb7a9b922f4b79da336773605c88a5e699437b1a315157117100f14b794729",
+          "files": 26,
+          "sha256": "24ec4f32f7587c2344b19cac0ffa2faadcf1037221de2e9a0e003795c387c484",
           "version": "6.0.12.20250516"
         },
         "typing-extensions": {

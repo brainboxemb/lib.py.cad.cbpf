@@ -1958,7 +1958,16 @@
     "source": "tests/native_legacy/test_independent_bodies.py",
     "line": 72,
     "test": "test_native_boolean_cardinality",
-    "contract": "",
+    "contract": "Given: Two disjoint rectangular solids.\nWhen: Execute their intersection.\nThen: Retain the observed empty-result diagnostic or check an empty result.",
+    "documentation_status": "legacy-pending"
+  },
+  {
+    "owner": "native.legacy",
+    "scope": "primary",
+    "source": "tests/native_legacy/test_independent_bodies.py",
+    "line": 139,
+    "test": "test_split_cut",
+    "contract": "Given: A centered 60 by 40 by 10 mm Box and a separating cutter.\nWhen: Subtract the centered 10 by 60 by 20 mm Box, save and reopen.\nThen: Two closed solids retain the exact bounds, volumes and identities.",
     "documentation_status": "legacy-pending"
   },
   {

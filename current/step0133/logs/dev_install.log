@@ -1,4 +1,4 @@
-('/tmp/forge-step-ukvlcs9h/dev/bin/python', '-m', 'pip', 'install', '/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf', '/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/modules/common', '/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/modules/verification', '/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/modules/documentation', '/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/modules/build')
+('/tmp/forge-step-i5wako2j/dev/bin/python', '-I', '/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/modules/common/src/forge_dev_tools/source_setup.py', '--product', '/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf', '/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/modules/common', '/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/modules/verification', '/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/modules/documentation', '/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/modules/build')
 Processing /home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf
   Installing build dependencies: started
   Installing build dependencies: finished with status 'done'
@@ -6,67 +6,39 @@ Processing /home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf
   Getting requirements to build wheel: finished with status 'done'
   Preparing metadata (pyproject.toml): started
   Preparing metadata (pyproject.toml): finished with status 'done'
-Processing ./modules/common
-  Installing build dependencies: started
-  Installing build dependencies: finished with status 'done'
-  Getting requirements to build wheel: started
-  Getting requirements to build wheel: finished with status 'done'
-  Preparing metadata (pyproject.toml): started
-  Preparing metadata (pyproject.toml): finished with status 'done'
-Processing ./modules/verification
-  Installing build dependencies: started
-  Installing build dependencies: finished with status 'done'
-  Getting requirements to build wheel: started
-  Getting requirements to build wheel: finished with status 'done'
-  Preparing metadata (pyproject.toml): started
-  Preparing metadata (pyproject.toml): finished with status 'done'
-Processing ./modules/documentation
-  Installing build dependencies: started
-  Installing build dependencies: finished with status 'done'
-  Getting requirements to build wheel: started
-  Getting requirements to build wheel: finished with status 'done'
-  Preparing metadata (pyproject.toml): started
-  Preparing metadata (pyproject.toml): finished with status 'done'
-Processing ./modules/build
-  Installing build dependencies: started
-  Installing build dependencies: finished with status 'done'
-  Getting requirements to build wheel: started
-  Getting requirements to build wheel: finished with status 'done'
-  Preparing metadata (pyproject.toml): started
-  Preparing metadata (pyproject.toml): finished with status 'done'
-Collecting PyYAML==6.0.2 (from forge-dev-common==0.1.0)
+Collecting PyYAML==6.0.2
   Using cached PyYAML-6.0.2-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (2.1 kB)
-Collecting pytest==8.3.5 (from forge-dev-verification==0.1.0)
-  Using cached pytest-8.3.5-py3-none-any.whl.metadata (7.6 kB)
-Collecting griffe==1.7.3 (from forge-dev-documentation==0.1.0)
+Collecting griffe==1.7.3
   Using cached griffe-1.7.3-py3-none-any.whl.metadata (5.0 kB)
-Collecting colorama>=0.4 (from griffe==1.7.3->forge-dev-documentation==0.1.0)
-  Using cached colorama-0.4.6-py2.py3-none-any.whl.metadata (17 kB)
-Collecting iniconfig (from pytest==8.3.5->forge-dev-verification==0.1.0)
-  Using cached iniconfig-2.3.1-py3-none-any.whl.metadata (2.8 kB)
-Collecting packaging (from pytest==8.3.5->forge-dev-verification==0.1.0)
-  Using cached packaging-26.4-py3-none-any.whl.metadata (3.5 kB)
-Collecting pluggy<2,>=1.5 (from pytest==8.3.5->forge-dev-verification==0.1.0)
-  Using cached pluggy-1.7.0-py3-none-any.whl.metadata (5.0 kB)
-Collecting ruff==0.11.13 (from forge-dev-build==0.1.0)
-  Using cached ruff-0.11.13-py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (25 kB)
-Collecting mypy==1.15.0 (from forge-dev-build==0.1.0)
+Collecting mypy==1.15.0
   Using cached mypy-1.15.0-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.manylinux_2_28_x86_64.whl.metadata (2.1 kB)
-Collecting pytest-cov==6.1.1 (from forge-dev-build==0.1.0)
+Collecting pytest-cov==6.1.1
   Using cached pytest_cov-6.1.1-py3-none-any.whl.metadata (28 kB)
-Collecting types-PyYAML==6.0.12.20250516 (from forge-dev-build==0.1.0)
+Collecting pytest==8.3.5
+  Using cached pytest-8.3.5-py3-none-any.whl.metadata (7.6 kB)
+Collecting ruff==0.11.13
+  Using cached ruff-0.11.13-py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (25 kB)
+Collecting types-PyYAML==6.0.12.20250516
   Using cached types_pyyaml-6.0.12.20250516-py3-none-any.whl.metadata (1.8 kB)
-Collecting typing_extensions>=4.6.0 (from mypy==1.15.0->forge-dev-build==0.1.0)
+Collecting colorama>=0.4 (from griffe==1.7.3)
+  Using cached colorama-0.4.6-py2.py3-none-any.whl.metadata (17 kB)
+Collecting typing_extensions>=4.6.0 (from mypy==1.15.0)
   Using cached typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
-Collecting mypy_extensions>=1.0.0 (from mypy==1.15.0->forge-dev-build==0.1.0)
+Collecting mypy_extensions>=1.0.0 (from mypy==1.15.0)
   Using cached mypy_extensions-1.2.0-py3-none-any.whl.metadata (1.1 kB)
-Collecting coverage>=7.5 (from coverage[toml]>=7.5->pytest-cov==6.1.1->forge-dev-build==0.1.0)
+Collecting coverage>=7.5 (from coverage[toml]>=7.5->pytest-cov==6.1.1)
   Using cached coverage-7.18.0-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (8.3 kB)
+Collecting iniconfig (from pytest==8.3.5)
+  Using cached iniconfig-2.3.1-py3-none-any.whl.metadata (2.8 kB)
+Collecting packaging (from pytest==8.3.5)
+  Using cached packaging-26.4-py3-none-any.whl.metadata (3.5 kB)
+Collecting pluggy<2,>=1.5 (from pytest==8.3.5)
+  Using cached pluggy-1.7.0-py3-none-any.whl.metadata (5.0 kB)
 Using cached PyYAML-6.0.2-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (767 kB)
 Using cached griffe-1.7.3-py3-none-any.whl (129 kB)
-Using cached pytest-8.3.5-py3-none-any.whl (343 kB)
 Using cached mypy-1.15.0-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.manylinux_2_28_x86_64.whl (12.4 MB)
 Using cached pytest_cov-6.1.1-py3-none-any.whl (23 kB)
+Using cached pytest-8.3.5-py3-none-any.whl (343 kB)
 Using cached ruff-0.11.13-py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (11.6 MB)
 Using cached types_pyyaml-6.0.12.20250516-py3-none-any.whl (20 kB)
 Using cached colorama-0.4.6-py2.py3-none-any.whl (25 kB)
@@ -76,30 +48,14 @@ Using cached pluggy-1.7.0-py3-none-any.whl (27 kB)
 Using cached typing_extensions-4.16.0-py3-none-any.whl (45 kB)
 Using cached iniconfig-2.3.1-py3-none-any.whl (7.6 kB)
 Using cached packaging-26.4-py3-none-any.whl (140 kB)
-Building wheels for collected packages: cbpf, forge-dev-common, forge-dev-verification, forge-dev-documentation, forge-dev-build
+Building wheels for collected packages: cbpf
   Building wheel for cbpf (pyproject.toml): started
   Building wheel for cbpf (pyproject.toml): finished with status 'done'
-  Created wheel for cbpf: filename=cbpf-0.1.0-py3-none-any.whl size=353763 sha256=52ee30605fcf2d277746fd19414fb9fc9126674a5557cca23fe9738d1a47a35d
-  Stored in directory: /tmp/pip-ephem-wheel-cache-k_8vn2a8/wheels/d3/71/ed/dcb4ae93492d8a3d613ab9b10056b855a4d95c40f9c3f15903
-  Building wheel for forge-dev-common (pyproject.toml): started
-  Building wheel for forge-dev-common (pyproject.toml): finished with status 'done'
-  Created wheel for forge-dev-common: filename=forge_dev_common-0.1.0-py3-none-any.whl size=6138 sha256=3319a369e293da11fd681207b474ea71f3e78fc60c42f0ba92214c4ce3890719
-  Stored in directory: /tmp/pip-ephem-wheel-cache-k_8vn2a8/wheels/13/c0/f1/cb23e94beaf3636ef633de5b87f48608c5a7e33d2f4f8524a0
-  Building wheel for forge-dev-verification (pyproject.toml): started
-  Building wheel for forge-dev-verification (pyproject.toml): finished with status 'done'
-  Created wheel for forge-dev-verification: filename=forge_dev_verification-0.1.0-py3-none-any.whl size=41018 sha256=ec3e8f02a844ebe2cbf12bfd73804c299aa14e058437d60e8a5bde19e3af7f57
-  Stored in directory: /tmp/pip-ephem-wheel-cache-k_8vn2a8/wheels/d8/21/84/fbb6df485096f61eaa6ed6c524692ad1c194388a86c2c05ff7
-  Building wheel for forge-dev-documentation (pyproject.toml): started
-  Building wheel for forge-dev-documentation (pyproject.toml): finished with status 'done'
-  Created wheel for forge-dev-documentation: filename=forge_dev_documentation-0.1.0-py3-none-any.whl size=18988 sha256=a6a6447b1017f62243d9d907b3a5f284a4acd7956263a5f71fde952902379c51
-  Stored in directory: /tmp/pip-ephem-wheel-cache-k_8vn2a8/wheels/30/5e/bf/507ad33fda6c19bd82137baac11652497dc90298e37720cac0
-  Building wheel for forge-dev-build (pyproject.toml): started
-  Building wheel for forge-dev-build (pyproject.toml): finished with status 'done'
-  Created wheel for forge-dev-build: filename=forge_dev_build-0.1.0-py3-none-any.whl size=60828 sha256=df891981fae6c2e444357e7d02848fea08ba29bccfed698c3ef0d9e6ea17d588
-  Stored in directory: /tmp/pip-ephem-wheel-cache-k_8vn2a8/wheels/3a/0e/1e/86850e09fa049b3d79e56b6cd0d83121503a748460a459ff68
-Successfully built cbpf forge-dev-common forge-dev-verification forge-dev-documentation forge-dev-build
-Installing collected packages: typing_extensions, types-PyYAML, ruff, PyYAML, pluggy, packaging, mypy_extensions, iniconfig, coverage, colorama, cbpf, pytest, mypy, griffe, forge-dev-common, pytest-cov, forge-dev-documentation, forge-dev-verification, forge-dev-build
-Successfully installed PyYAML-6.0.2 cbpf-0.1.0 colorama-0.4.6 coverage-7.18.0 forge-dev-build-0.1.0 forge-dev-common-0.1.0 forge-dev-documentation-0.1.0 forge-dev-verification-0.1.0 griffe-1.7.3 iniconfig-2.3.1 mypy-1.15.0 mypy_extensions-1.2.0 packaging-26.4 pluggy-1.7.0 pytest-8.3.5 pytest-cov-6.1.1 ruff-0.11.13 types-PyYAML-6.0.12.20250516 typing_extensions-4.16.0
+  Created wheel for cbpf: filename=cbpf-0.1.0-py3-none-any.whl size=353763 sha256=519b8a9ecb7e1c376c7909066e11214aea7e480bbfd142c134fe95a95ebeb5a8
+  Stored in directory: /tmp/pip-ephem-wheel-cache-1lvr9_vf/wheels/d3/71/ed/dcb4ae93492d8a3d613ab9b10056b855a4d95c40f9c3f15903
+Successfully built cbpf
+Installing collected packages: typing_extensions, types-PyYAML, ruff, PyYAML, pluggy, packaging, mypy_extensions, iniconfig, coverage, colorama, cbpf, pytest, mypy, griffe, pytest-cov
+Successfully installed PyYAML-6.0.2 cbpf-0.1.0 colorama-0.4.6 coverage-7.18.0 griffe-1.7.3 iniconfig-2.3.1 mypy-1.15.0 mypy_extensions-1.2.0 packaging-26.4 pluggy-1.7.0 pytest-8.3.5 pytest-cov-6.1.1 ruff-0.11.13 types-PyYAML-6.0.12.20250516 typing_extensions-4.16.0
 
 [notice] A new release of pip is available: 25.0.1 -> 26.3
 [notice] To update, run: python -m pip install --upgrade pip
