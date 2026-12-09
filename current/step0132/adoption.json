@@ -2,38 +2,38 @@
   "schema": 1,
   "kind": "qualification-adoption",
   "binding": {
-    "accepted_sha": "57159194aee570ea6f36e6012c84c253dca4a8fb",
-    "artifact_id": 16267226219,
+    "accepted_sha": "53cd6b814ff175502c0eef64117025acab0606ea",
+    "artifact_id": 16269730403,
     "base_ref": "dev",
-    "base_sha": "dc6edf4e9ded8021e3e61ae4bea78ef34ccc99e4",
-    "digest": "sha256:f9b9bc2487469e8ace14fbe7499445a5d6bba9e109805e92d8a776126c2e41e3",
-    "head_ref": "issue/739-i016-copy-parameter-edits",
-    "head_sha": "120a46feb58176dced3e20ef7dacb0dd676c0fa2",
-    "job_id": 148183234601,
+    "base_sha": "38626ebaeb5d9ac1be281a5e4e239b514dd26b45",
+    "digest": "sha256:b2c2e1316bbe435a58a71759a385292ea088186d357071546dbbca45b53f9f03",
+    "head_ref": "issue/745-early-branch-validation",
+    "head_sha": "a1f1733542cf4facc30fa4f9341c3d9f0c77dac9",
+    "job_id": 148199942502,
     "policy_run_attempt": 1,
-    "policy_run_id": 48270169609,
+    "policy_run_id": 48275143821,
     "policy_sha": "33d2667656c3085e1ab69216c385e9b27f75246b",
-    "pr": 740,
-    "ready_at": "2026-12-09T09:18:49Z",
+    "pr": 748,
+    "ready_at": "2026-12-09T09:46:59Z",
     "repository": "brainboxemb/lib.py.cad.cbpf",
     "run_attempt": 1,
-    "run_id": 48269445415,
+    "run_id": 48274309355,
     "schema": 1,
-    "size_in_bytes": 42934394,
-    "source_sha": "1a4d4ef0858b4a772b5b69fc0ed038c578006b3a",
-    "tree": "a7ec383c21231be4f9c3ea2f3e2722dfe8994c93",
+    "size_in_bytes": 42935120,
+    "source_sha": "11eb2d5afdd702fa338700be8624294dc40e263d",
+    "tree": "12a6244035db9c8b3fa3e404c5234977443d5b63",
     "workflow_id": 435374412
   },
   "validation": {
-    "execution_source_sha": "1a4d4ef0858b4a772b5b69fc0ed038c578006b3a",
-    "accepted_source_sha": "57159194aee570ea6f36e6012c84c253dca4a8fb",
-    "tree": "a7ec383c21231be4f9c3ea2f3e2722dfe8994c93",
-    "run_id": 48269445415,
-    "artifact_id": 16267226219,
-    "digest": "sha256:f9b9bc2487469e8ace14fbe7499445a5d6bba9e109805e92d8a776126c2e41e3",
+    "execution_source_sha": "11eb2d5afdd702fa338700be8624294dc40e263d",
+    "accepted_source_sha": "53cd6b814ff175502c0eef64117025acab0606ea",
+    "tree": "12a6244035db9c8b3fa3e404c5234977443d5b63",
+    "run_id": 48274309355,
+    "artifact_id": 16269730403,
+    "digest": "sha256:b2c2e1316bbe435a58a71759a385292ea088186d357071546dbbca45b53f9f03",
     "validated": {
       "step": "step0132",
-      "source_sha": "1a4d4ef0858b4a772b5b69fc0ed038c578006b3a",
+      "source_sha": "11eb2d5afdd702fa338700be8624294dc40e263d",
       "checks": 23,
       "test_counts": {
         "api-active.xml": 1,
@@ -57,11 +57,11 @@
       }
     }
   },
-  "validation_run_id": 48270269161,
-  "binding_artifact_id": 16267492096,
-  "binding_digest": "sha256:46fbd92f3170fc965a0a0e33acf9a059c116a1b070a6d7c1b443f811238238d1",
-  "manifest_digest": "sha256:3ac3f87df1431746f6bdf24f16dba3a87edced12f3ac387bc94d34c2adc855a0",
-  "verification_digest": "sha256:10f5cb6f31f2f2044965d1e0cbf77d5a270884dd6109e1587f2a8fde41b76f48",
+  "validation_run_id": 48275247660,
+  "binding_artifact_id": 16268457460,
+  "binding_digest": "sha256:c584042db6e97b6bf2dec956163683a04e5f659180047f72551960df4bed84ed",
+  "manifest_digest": "sha256:216150fc4bf8f504a3f4c0a7f5ae6ce7f4e05f221be39746322b7665e6e7996e",
+  "verification_digest": "sha256:1b768f03e829b09eef2f247e2ff78903492c10687405817195519963f2aa2811",
   "environment": {
     "schema": 1,
     "available": true,
@@ -70,7 +70,7 @@
       "ImageVersion": "20261129.15.1",
       "RUNNER_OS": "Linux",
       "RUNNER_ARCH": "X64",
-      "GITHUB_WORKFLOW_SHA": "57159194aee570ea6f36e6012c84c253dca4a8fb",
+      "GITHUB_WORKFLOW_SHA": "53cd6b814ff175502c0eef64117025acab0606ea",
       "kernel": "7.0.0-1020-azure",
       "native_workers": "4"
     },
@@ -310,29 +310,29 @@
     "dev_env": {
       "status": "passed",
       "reason": "",
-      "duration_seconds": 1.5558495719999996
+      "duration_seconds": 2.4390286470000007
     },
     "clean_env": {
       "status": "passed",
       "reason": "",
-      "duration_seconds": 1.6098728269999754
+      "duration_seconds": 2.521953250000003
     },
     "dev_install": {
       "status": "passed",
       "reason": "",
-      "duration_seconds": 8.920848471
+      "duration_seconds": 14.084932787
     },
     "versions": {
       "status": "passed",
       "reason": "",
-      "duration_seconds": 0.1540773790000003
+      "duration_seconds": 0.26942110400000274
     },
     "clean_install": {
       "status": "passed",
       "reason": "",
-      "duration_seconds": 1.8094696640000052
+      "duration_seconds": 2.8951162769999996
     }
   },
   "test_executions": 0,
-  "validation_seconds": 29.015997999000007
+  "validation_seconds": 33.734323391000004
 }
