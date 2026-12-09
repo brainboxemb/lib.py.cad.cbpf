@@ -1,0 +1,184 @@
+"""Exercise trusted workflow routing without any GitHub mutations."""
+
+import tempfile
+import unittest
+from pathlib import Path
+from unittest.mock import Mock, call, patch
+
+from forge_dev_merge_policy import workflow
+
+REPO = "owner/repo"
+SHA = "a" * 40
+
+
+class DispatchGrammarTests(unittest.TestCase):
+    def test_exact_allowed_commands(self) -> None:
+        cases = {
+            "/history bootstrap main": ("history.yml", {"mode": "bootstrap", "lane": "main"}),
+            "/history bootstrap dev": ("history.yml", {"mode": "bootstrap", "lane": "dev"}),
+            "/history append dev step0133": (
+                "history.yml", {"mode": "append", "lane": "dev", "step": "step0133"}
+            ),
+            "/history current main": ("pages.yml", {"lane": "main"}),
+            "/history current dev": ("pages.yml", {"lane": "dev"}),
+            "/maintenance contracts all": ("maintenance.yml", {"operation": "contracts"}),
+            "/maintenance verify all": (
+                "maintenance.yml", {"operation": "verify", "step": "all"}
+            ),
+            "/maintenance qualify step0001": (
+                "maintenance.yml", {"operation": "qualify", "step": "step0001"}
+            ),
+            "/maintenance publish step0133": (
+                "maintenance.yml", {"operation": "publish", "step": "step0133"}
+            ),
+            "/build main qualification": ("ci.yml", {"mode": "qualification"}),
+            "/build dev all-steps": ("maintenance.yml", {"operation": "qualify", "step": "all"}),
+            "/build main all-steps": ("maintenance.yml", {"operation": "qualify", "step": "all"}),
+        }
+        for body, (name, inputs) in cases.items():
+            with self.subTest(body=body):
+                command = workflow.parse_owner_request(body)
+                self.assertEqual((command.workflow, command.ref), (name, "main"))
+                self.assertEqual(command.inputs, inputs)
+
+    def test_rejects_malformed_or_extended_commands(self) -> None:
+        for body in (
+            "/history append dev step133",
+            "/history bootstrap exp",
+            "/history current dev\n",
+            "/maintenance verify all ",
+            "/maintenance contracts step0001",
+            "/build dev qualification",
+            "/build main all-steps; echo injected",
+            "/merge",
+        ):
+            with self.subTest(body=body), self.assertRaises(ValueError):
+                workflow.parse_owner_request(body)
+
+    def test_event_requires_owner_and_non_pr_created_comment(self) -> None:
+        event = {
+            "action": "created",
+            "issue": {"number": 7},
+            "comment": {"user": {"login": "owner"}, "body": "/history current dev"},
+        }
+        self.assertEqual(
+            workflow.parse_dispatch_event(REPO, "owner", "issue_comment", event).inputs,
+            {"lane": "dev"},
+        )
+        for actor, name, changed in (
+            ("other", "issue_comment", event),
+            ("owner", "pull_request", event),
+            ("owner", "issue_comment", {**event, "action": "edited"}),
+            ("owner", "issue_comment", {**event, "issue": {"pull_request": {"url": "pr"}}}),
+            ("owner", "issue_comment", {
+                **event, "comment": {**event["comment"], "user": {"login": "other"}}
+            }),
+        ):
+            with self.subTest(actor=actor, name=name), self.assertRaises(ValueError):
+                workflow.parse_dispatch_event(REPO, actor, name, changed)
+
+
+class QualificationWorkflowTests(unittest.TestCase):
+    def test_merged_revision_requires_exact_current_permanent_tip(self) -> None:
+        pr = {"merged": True, "base": {"ref": "dev"}, "merge_commit_sha": SHA}
+        with patch.object(workflow, "request", return_value=pr), patch.object(
+            workflow, "require_ref"
+        ) as fresh:
+            self.assertEqual(workflow.merged_revision(REPO, 7), ("dev", SHA))
+            fresh.assert_called_once_with(REPO, "dev", SHA)
+            pr["base"]["ref"] = "exp"
+            self.assertIsNone(workflow.merged_revision(REPO, 7))
+            self.assertEqual(fresh.call_count, 1)
+            pr["merged"] = False
+            with self.assertRaises(ValueError):
+                workflow.merged_revision(REPO, 7)
+
+    def test_markdown_only_merge_does_not_dispatch(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            source = Path(directory)
+            with patch.object(
+                workflow.subprocess, "check_output", side_effect=[SHA + "\n", b"docs/a.md\0"]
+            ), patch.object(workflow, "require_ref") as fresh, patch.object(
+                workflow.subprocess, "run"
+            ) as dispatch:
+                workflow.dispatch_qualification(REPO, source, "dev", SHA, "99")
+                fresh.assert_not_called()
+                dispatch.assert_not_called()
+
+    def test_wrong_source_rejected_before_dispatch(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            with patch.object(
+                workflow.subprocess, "check_output", return_value="b" * 40
+            ), patch.object(workflow.subprocess, "run") as dispatch:
+                with self.assertRaises(ValueError):
+                    workflow.dispatch_qualification(REPO, Path(directory), "dev", SHA, "")
+                dispatch.assert_not_called()
+
+    def test_adoption_dispatch_and_fallback_preserve_exact_inputs(self) -> None:
+        base = [
+            "gh", "workflow", "run", "ci.yml", "--repo", REPO,
+            "--ref", "dev", "-f", "mode=qualification",
+        ]
+        for adoption_success in (True, False):
+            with self.subTest(adoption_success=adoption_success), tempfile.TemporaryDirectory() as directory:
+                source = Path(directory)
+                ci = source / ".github/workflows/ci.yml"
+                ci.parent.mkdir(parents=True)
+                ci.write_text("      adoption_artifact_id:\n")
+                with patch.object(
+                    workflow.subprocess, "check_output",
+                    side_effect=[SHA + "\n", b"src/file.py\0"],
+                ), patch.object(workflow, "require_ref") as fresh, patch.object(
+                    workflow.subprocess, "run",
+                    return_value=Mock(returncode=0 if adoption_success else 1),
+                ) as dispatch:
+                    workflow.dispatch_qualification(REPO, source, "dev", SHA, "99")
+                    fresh.assert_called_once_with(REPO, "dev", SHA)
+                    expected = [call([*base, "-f", "adoption_artifact_id=99"], check=False)]
+                    if not adoption_success:
+                        expected.append(call(base, check=True))
+                    self.assertEqual(dispatch.call_args_list, expected)
+
+    def test_invalid_or_unsupported_adoption_falls_back_to_fresh(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            with patch.object(
+                workflow.subprocess, "check_output", side_effect=[SHA, b"ci.yml\0"]
+            ), patch.object(workflow, "require_ref"), patch.object(
+                workflow.subprocess, "run"
+            ) as dispatch:
+                workflow.dispatch_qualification(REPO, Path(directory), "dev", SHA, "99")
+                dispatch.assert_called_once()
+                self.assertNotIn("adoption_artifact_id=99", dispatch.call_args.args[0])
+                self.assertTrue(dispatch.call_args.kwargs["check"])
+
+
+class TrustedWorkflowBoundaryTests(unittest.TestCase):
+    def test_workflow_never_executes_accepted_source_or_checks_out_in_dispatch(self) -> None:
+        path = Path(__file__).resolve().parents[3] / ".github/workflows/merge-policy.yml"
+        text = path.read_text()
+        qualification = text.split("\n  qualification:\n", 1)[1].split(
+            "\n  parse-dispatch:\n", 1
+        )[0]
+        parser, dispatch = text.split("\n  parse-dispatch:\n", 1)[1].split(
+            "\n  dispatch:\n", 1
+        )
+        self.assertIn("ref: ${{ github.sha }}", qualification)
+        self.assertIn("path: workflow-source", qualification)
+        self.assertIn("path: accepted-source", qualification)
+        self.assertIn("ACCEPTED_SOURCE: accepted-source", qualification)
+        self.assertEqual(
+            qualification.count("PYTHONPATH: workflow-source/modules/merge-policy/src"), 2
+        )
+        self.assertNotIn("PYTHONPATH: accepted-source", qualification)
+        self.assertIn("permissions:\n      contents: read\n", parser)
+        self.assertNotIn("actions: write", parser)
+        self.assertIn("ref: ${{ github.sha }}", parser)
+        self.assertIn("needs: parse-dispatch", dispatch)
+        self.assertIn("permissions:\n      actions: write\n", dispatch)
+        self.assertNotIn("checkout@", dispatch)
+        self.assertIn("needs.parse-dispatch.outputs.inputs", dispatch)
+        self.assertNotIn("run: |", text)
+
+
+if __name__ == "__main__":
+    unittest.main()
