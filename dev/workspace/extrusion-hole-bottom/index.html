@@ -16,8 +16,8 @@ from cbpf import CountersinkHole, Plane, Rectangle2D, Sketch with Sketch(&#34;Pr
 No named model parameters declared.
 Expected model setup (IR) { &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;depth&#34;: &#34;through_all&#34;, &#34;diameter&#34;: 5.5, &#34;direction&#34;: null, &#34;entry&#34;: [ 10, -5, 0 ], &#34;face&#34;: &#34;bottom&#34;, &#34;face_frame&#34;: &#34;local&#34;, &#34;options&#34;: { &#34;angle&#34;: 90, &#34;diameter&#34;: 10.5, &#34;type&#34;: &#34;countersink&#34; }, &#34;source&#34;: { &#34;geometry&#34;: { &#34;direction&#34;: null, &#34;distance&#34;: -5, &#34;source&#34;: { &#34;entities&#34;: [ { &#34;length&#34;: 60, &#34;position&#34;: [ 0, 0 ], &#34;type&#34;: &#34;rectangle2d&#34;, &#34;width&#34;: 40 } ], &#34;name&#34;: &#34;Profile&#34;, &#34;plane&#34;: &#34;XY&#34;, &#34;type&#34;: &#34;sketch&#34; }, &#34;type&#34;: &#34;extrude&#34; }, &#34;name&#34;: &#34;Plate&#34;, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;type&#34;: &#34;hole&#34; }, &#34;name&#34;: &#34;Plate&#34;, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 Body Closed Volume (mm³) Bounds (mm) Plate true 11810.849942315115 Min: [-30,-20,-5.0000000000000036]
-Max: [30,20,0] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 30, 20, 0 ], &#34;minimum&#34;: [ -30, -20, -5.0000000000000036 ], &#34;name&#34;: &#34;Plate&#34;, &#34;volume_mm3&#34;: 11810.849942315115 } ], &#34;execution_id&#34;: &#34;98e215de-9522-4157-88d9-da87f20debd9&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0136 · passed
-Source revision: a48d0972041815067a7c74eb86c1f1f93982b43f
+Max: [30,20,0] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 30, 20, 0 ], &#34;minimum&#34;: [ -30, -20, -5.0000000000000036 ], &#34;name&#34;: &#34;Plate&#34;, &#34;volume_mm3&#34;: 11810.849942315115 } ], &#34;execution_id&#34;: &#34;8b654fcb-106d-4143-bfbb-b303b2f8968e&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0136 · passed
+Source revision: eabcc3e4be7e76bc291e2410a993100cb4edb098
 Related record Overview API Reference on Place a native hole on an actual planar face.
 hole.on(target, *, x=0, y=0)
 Select the exact receiver&#39;s Face, or its unambiguous cardinal datum. Offsets x and y are local to the attached native face sketch. By default drill into the face; an explicit direction is passed to the native single hole. The sketch point follows upstream face and parameter changes. A local TOP datum on a composed receiver selects the unique highest outward planar support in its authored local direction, as observed by the backend. Explicit Face selection still requires a unique normal match. Equal-height highest faces, missing support and different receiver snapshots are rejected. Independent sketches on Plane.XY support local top and bottom after positive or negative extrusion. The selected outward cap determines the inward drilling direction, not the sign of the extrusion. A bottom face has reversed local Y relative to XY; use y=-world_y for a matching point on an unshifted XY extrusion. Other extrusion planes and general rotated local references remain unqualified. Keep the placed Hole in a variable to use it directly as a pattern source. Parameters target · Face | Reference Exact receiver face or cardinal datum. x · Scalar Face-local X offset in mm. y · Scalar Face-local Y offset in mm. Full API Reference
@@ -4958,7 +4958,7 @@ model = plate &#43; CountersinkHole(
       &#34;volume_mm3&#34;: 11810.849942315115
     }
   ],
-  &#34;execution_id&#34;: &#34;98e215de-9522-4157-88d9-da87f20debd9&#34;,
+  &#34;execution_id&#34;: &#34;8b654fcb-106d-4143-bfbb-b303b2f8968e&#34;,
   &#34;result&#34;: &#34;passed&#34;
 }
     
@@ -4969,7 +4969,7 @@ model = plate &#43; CountersinkHole(
   
   Qualification context
   step0136 · passed
-  Source revision: a48d0972041815067a7c74eb86c1f1f93982b43f
+  Source revision: eabcc3e4be7e76bc291e2410a993100cb4edb098
   
   
 
@@ -5052,8 +5052,8 @@ from cbpf import CountersinkHole, Plane, Rectangle2D, Sketch with Sketch(&#34;Pr
 No named model parameters declared.
 Expected model setup (IR) { &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;depth&#34;: &#34;through_all&#34;, &#34;diameter&#34;: 5.5, &#34;direction&#34;: null, &#34;entry&#34;: [ 10, -5, 0 ], &#34;face&#34;: &#34;bottom&#34;, &#34;face_frame&#34;: &#34;local&#34;, &#34;options&#34;: { &#34;angle&#34;: 90, &#34;diameter&#34;: 10.5, &#34;type&#34;: &#34;countersink&#34; }, &#34;source&#34;: { &#34;geometry&#34;: { &#34;direction&#34;: null, &#34;distance&#34;: -5, &#34;source&#34;: { &#34;entities&#34;: [ { &#34;length&#34;: 60, &#34;position&#34;: [ 0, 0 ], &#34;type&#34;: &#34;rectangle2d&#34;, &#34;width&#34;: 40 } ], &#34;name&#34;: &#34;Profile&#34;, &#34;plane&#34;: &#34;XY&#34;, &#34;type&#34;: &#34;sketch&#34; }, &#34;type&#34;: &#34;extrude&#34; }, &#34;name&#34;: &#34;Plate&#34;, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;type&#34;: &#34;hole&#34; }, &#34;name&#34;: &#34;Plate&#34;, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 Body Closed Volume (mm³) Bounds (mm) Plate true 11810.849942315115 Min: [-30,-20,-5.0000000000000036]
-Max: [30,20,0] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 30, 20, 0 ], &#34;minimum&#34;: [ -30, -20, -5.0000000000000036 ], &#34;name&#34;: &#34;Plate&#34;, &#34;volume_mm3&#34;: 11810.849942315115 } ], &#34;execution_id&#34;: &#34;98e215de-9522-4157-88d9-da87f20debd9&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0136 · passed
-Source revision: a48d0972041815067a7c74eb86c1f1f93982b43f
+Max: [30,20,0] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 30, 20, 0 ], &#34;minimum&#34;: [ -30, -20, -5.0000000000000036 ], &#34;name&#34;: &#34;Plate&#34;, &#34;volume_mm3&#34;: 11810.849942315115 } ], &#34;execution_id&#34;: &#34;8b654fcb-106d-4143-bfbb-b303b2f8968e&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0136 · passed
+Source revision: eabcc3e4be7e76bc291e2410a993100cb4edb098
 Related record Overview API Reference on Place a native hole on an actual planar face.
 hole.on(target, *, x=0, y=0)
 Select the exact receiver&#39;s Face, or its unambiguous cardinal datum. Offsets x and y are local to the attached native face sketch. By default drill into the face; an explicit direction is passed to the native single hole. The sketch point follows upstream face and parameter changes. A local TOP datum on a composed receiver selects the unique highest outward planar support in its authored local direction, as observed by the backend. Explicit Face selection still requires a unique normal match. Equal-height highest faces, missing support and different receiver snapshots are rejected. Independent sketches on Plane.XY support local top and bottom after positive or negative extrusion. The selected outward cap determines the inward drilling direction, not the sign of the extrusion. A bottom face has reversed local Y relative to XY; use y=-world_y for a matching point on an unshifted XY extrusion. Other extrusion planes and general rotated local references remain unqualified. Keep the placed Hole in a variable to use it directly as a pattern source. Parameters target · Face | Reference Exact receiver face or cardinal datum. x · Scalar Face-local X offset in mm. y · Scalar Face-local Y offset in mm. Full API Reference
@@ -5069,8 +5069,8 @@ from cbpf import CountersinkHole, Plane, Rectangle2D, Sketch with Sketch(&#34;Pr
 No named model parameters declared.
 Expected model setup (IR) { &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;depth&#34;: &#34;through_all&#34;, &#34;diameter&#34;: 5.5, &#34;direction&#34;: null, &#34;entry&#34;: [ 10, -5, 0 ], &#34;face&#34;: &#34;bottom&#34;, &#34;face_frame&#34;: &#34;local&#34;, &#34;options&#34;: { &#34;angle&#34;: 90, &#34;diameter&#34;: 10.5, &#34;type&#34;: &#34;countersink&#34; }, &#34;source&#34;: { &#34;geometry&#34;: { &#34;direction&#34;: null, &#34;distance&#34;: -5, &#34;source&#34;: { &#34;entities&#34;: [ { &#34;length&#34;: 60, &#34;position&#34;: [ 0, 0 ], &#34;type&#34;: &#34;rectangle2d&#34;, &#34;width&#34;: 40 } ], &#34;name&#34;: &#34;Profile&#34;, &#34;plane&#34;: &#34;XY&#34;, &#34;type&#34;: &#34;sketch&#34; }, &#34;type&#34;: &#34;extrude&#34; }, &#34;name&#34;: &#34;Plate&#34;, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;type&#34;: &#34;hole&#34; }, &#34;name&#34;: &#34;Plate&#34;, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 Body Closed Volume (mm³) Bounds (mm) Plate true 11810.849942315115 Min: [-30,-20,-5.0000000000000036]
-Max: [30,20,0] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 30, 20, 0 ], &#34;minimum&#34;: [ -30, -20, -5.0000000000000036 ], &#34;name&#34;: &#34;Plate&#34;, &#34;volume_mm3&#34;: 11810.849942315115 } ], &#34;execution_id&#34;: &#34;98e215de-9522-4157-88d9-da87f20debd9&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0136 · passed
-Source revision: a48d0972041815067a7c74eb86c1f1f93982b43f
+Max: [30,20,0] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 30, 20, 0 ], &#34;minimum&#34;: [ -30, -20, -5.0000000000000036 ], &#34;name&#34;: &#34;Plate&#34;, &#34;volume_mm3&#34;: 11810.849942315115 } ], &#34;execution_id&#34;: &#34;8b654fcb-106d-4143-bfbb-b303b2f8968e&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0136 · passed
+Source revision: eabcc3e4be7e76bc291e2410a993100cb4edb098
 Related record Overview API Reference on Place a native hole on an actual planar face.
 hole.on(target, *, x=0, y=0)
 Select the exact receiver&#39;s Face, or its unambiguous cardinal datum. Offsets x and y are local to the attached native face sketch. By default drill into the face; an explicit direction is passed to the native single hole. The sketch point follows upstream face and parameter changes. A local TOP datum on a composed receiver selects the unique highest outward planar support in its authored local direction, as observed by the backend. Explicit Face selection still requires a unique normal match. Equal-height highest faces, missing support and different receiver snapshots are rejected. Independent sketches on Plane.XY support local top and bottom after positive or negative extrusion. The selected outward cap determines the inward drilling direction, not the sign of the extrusion. A bottom face has reversed local Y relative to XY; use y=-world_y for a matching point on an unshifted XY extrusion. Other extrusion planes and general rotated local references remain unqualified. Keep the placed Hole in a variable to use it directly as a pattern source. Parameters target · Face | Reference Exact receiver face or cardinal datum. x · Scalar Face-local X offset in mm. y · Scalar Face-local Y offset in mm. Full API Reference
@@ -9953,7 +9953,7 @@ No explicit example-to-verification evidence link in this projection.">
   <h2>Model</h2>
   
     <figure class="forge-example-preview">
-      <a href="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/1f5ccdc943c0baca52aff6c719660fe514403084/current/step0136/examples/extrusion_hole_bottom/preview.png"><img src="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/1f5ccdc943c0baca52aff6c719660fe514403084/current/step0136/examples/extrusion_hole_bottom/preview.png" alt="Native preview of Countersink on negative extrusion bottom" loading="lazy"></a>
+      <a href="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/1bf52f7de878ee575d81f45cec31034af8669950/current/step0136/examples/extrusion_hole_bottom/preview.png"><img src="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/1bf52f7de878ee575d81f45cec31034af8669950/current/step0136/examples/extrusion_hole_bottom/preview.png" alt="Native preview of Countersink on negative extrusion bottom" loading="lazy"></a>
       <figcaption>Published native model preview</figcaption>
     </figure>
   
@@ -10395,7 +10395,7 @@ No explicit example-to-verification evidence link in this projection.">
     
   
   <h2>Model source</h2>
-  <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a48d0972041815067a7c74eb86c1f1f93982b43f/examples/extrusion_hole_bottom/model.py"><code>examples/extrusion_hole_bottom/model.py</code></a></p>
+  <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/eabcc3e4be7e76bc291e2410a993100cb4edb098/examples/extrusion_hole_bottom/model.py"><code>examples/extrusion_hole_bottom/model.py</code></a></p>
   <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">cbpf</span> <span class="kn">import</span> <span class="n">CountersinkHole</span><span class="p">,</span> <span class="n">Plane</span><span class="p">,</span> <span class="n">Rectangle2D</span><span class="p">,</span> <span class="n">Sketch</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="k">with</span> <span class="n">Sketch</span><span class="p">(</span><span class="s2">&#34;Profile&#34;</span><span class="p">,</span> <span class="n">plane</span><span class="o">=</span><span class="n">Plane</span><span class="o">.</span><span class="n">XY</span><span class="p">)</span> <span class="k">as</span> <span class="n">sketch</span><span class="p">:</span>
@@ -10524,18 +10524,18 @@ No explicit example-to-verification evidence link in this projection.">
       "volume_mm3": 11810.849942315115
     }
   ],
-  "execution_id": "98e215de-9522-4157-88d9-da87f20debd9",
+  "execution_id": "8b654fcb-106d-4143-bfbb-b303b2f8968e",
   "result": "passed"
 }</pre>
     </details>
   
   <h2>Published files</h2>
   
-    <ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1f5ccdc943c0baca52aff6c719660fe514403084/current/step0136/examples/extrusion_hole_bottom/execution.json">Execution evidence</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1f5ccdc943c0baca52aff6c719660fe514403084/current/step0136/examples/extrusion_hole_bottom/verification.json">Geometry verification</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1f5ccdc943c0baca52aff6c719660fe514403084/current/step0136/examples/extrusion_hole_bottom/ir.json">IR</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1f5ccdc943c0baca52aff6c719660fe514403084/current/step0136/examples/extrusion_hole_bottom/model.sc">Native model</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1f5ccdc943c0baca52aff6c719660fe514403084/current/step0136/examples/extrusion_hole_bottom/session.json">Native session trace</a></li></ul>
+    <ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1bf52f7de878ee575d81f45cec31034af8669950/current/step0136/examples/extrusion_hole_bottom/execution.json">Execution evidence</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1bf52f7de878ee575d81f45cec31034af8669950/current/step0136/examples/extrusion_hole_bottom/verification.json">Geometry verification</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1bf52f7de878ee575d81f45cec31034af8669950/current/step0136/examples/extrusion_hole_bottom/ir.json">IR</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1bf52f7de878ee575d81f45cec31034af8669950/current/step0136/examples/extrusion_hole_bottom/model.sc">Native model</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1bf52f7de878ee575d81f45cec31034af8669950/current/step0136/examples/extrusion_hole_bottom/session.json">Native session trace</a></li></ul>
   
   <h2>Qualification context</h2>
   <p>step0136 · passed</p>
-  <p>Source revision: <code>a48d0972041815067a7c74eb86c1f1f93982b43f</code></p>
+  <p>Source revision: <code>eabcc3e4be7e76bc291e2410a993100cb4edb098</code></p>
   
   
 </section>
@@ -10717,7 +10717,7 @@ Keep the placed Hole in a variable to use it directly as a pattern source.
     </div>
   </dialog>
     <script defer src="/lib.py.cad.cbpf/dev/js/main.min.6f37622a40baf1aea45e427d480317d57c6dffc9eba99e6fe42c4fb361e8c894.js" integrity="sha256-bzdiKkC68a6kXkJ9SAMX1Xxt/8nrqZ5v5CxPs2HoyJQ="></script>
-<script defer src="/lib.py.cad.cbpf/dev/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/dev/en.search.min.72cf4b24daa61de19e64179f61b66a55c39d18e9a2202ca2a34ea0a13d3fd1e4.js" integrity="sha256-cs9LJNqmHeGeZBefYbZqVcOdGOmiICyio06goT0/0eQ="></script>
+<script defer src="/lib.py.cad.cbpf/dev/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/dev/en.search.min.9b37e17a112774d20efffa328466b6dee25bf1190ac87b19b296be0ba20fed92.js" integrity="sha256-mzfhehEndNIO//oyhGa23uJb8RkKyHsZspa&#43;C6IP7ZI="></script>
     <script defer src="/lib.py.cad.cbpf/dev/en.search-dialog.min.fda123910557b5b3a328696105af51f85abc3cfc6784387c49b11b5b857b256f.js" integrity="sha256-/aEjkQVXtbOjKGlhBa9R&#43;Fq8PPxnhDh8SbEbW4V7JW8="></script>
   </body>
 </html>
