@@ -218,3 +218,17 @@ retire model-collections.yml from the active root while keeping
 historical readers. Do not silently drop unmarked tests or introduce
 another list of functional categories. No CI implementation change
 is made by this audit.
+
+Run 48250902151: all eight tooling modules passed, including the new
+composition reader regression. The selected unit, integration and
+documentation checks passed. The root formatter rejected the new
+reader test's line wrapping, so CAD checks were again blocked. Apply
+only the exact formatter output before the next CAD run. No functional
+claim has been accepted from the blocked run.
+
+SCPF comparison for A04: production Forge main 92a32a8d already
+supports `library_tests` in build.yml, with exact paths inside
+cadlib/tests or all, validated by modules/ci/src/cad_library_ci/config.py
+and test_selection.py. Reuse this naming and approach in a reviewed
+CBPF simplification rather than inventing a new selection vocabulary.
+No SCPF files were changed.

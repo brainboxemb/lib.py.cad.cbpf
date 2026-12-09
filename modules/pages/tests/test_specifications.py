@@ -114,9 +114,9 @@ def test_shape_composition_reader_shows_modeling_sequence(
     tmp_path: Path, modeling_data: dict[str, Any]
 ) -> None:
     assert _modeling_pages(tmp_path, modeling_data)
-    page = (
-        tmp_path / "specifications/features/shape-composition/index.md"
-    ).read_text(encoding="utf-8")
+    page = (tmp_path / "specifications/features/shape-composition/index.md").read_text(
+        encoding="utf-8"
+    )
     assert page.index("Create a stepped block with a through hole") < page.index(
         "## Expected behavior"
     )
