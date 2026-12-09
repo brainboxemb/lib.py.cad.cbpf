@@ -32,7 +32,7 @@ def TaperedBox(
     Returns:
         One solid composed of two native extrusions.
     """
-    from cbpf.cadmath import atan
+    from cbpf.frontend.parameters.cadmath import atan
     from cbpf.frontend.primitives2d.rectangle import Rectangle2D
     from cbpf.frontend.sketch import Sketch
 

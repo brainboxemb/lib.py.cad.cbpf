@@ -1,7 +1,11 @@
 import pytest
 
+import cbpf
 from cbpf import Box, ForgeError, Parameter, cadmath, num
 from cbpf.backend.solidcraft.translators.parameters import native_scalar
+from cbpf.frontend import parameters
+from cbpf.frontend.parameters import expressions
+from cbpf.frontend.parameters.compensation import Compensation, grow, shrink
 from cbpf.ir.model import ModelIR
 
 
@@ -50,3 +54,28 @@ def test_sqrt_requires_unitless_input():
 def test_round_matches_cad_tie_convention(value, expected):
     assert cadmath.round(value) == expected
     assert num(cadmath.round(Parameter("value", value))) == expected
+
+
+def test_public_scalar_exports_have_one_frontend_owner():
+    """Given: The public modeling facade and its scalar authoring package.
+    When: Access the exported CAD math and parameter objects.
+    Then: The public names are the actual frontend objects, not wrappers.
+    """
+    assert cadmath is parameters.cadmath
+    assert cadmath.__name__ == "cbpf.frontend.parameters.cadmath"
+    assert Parameter is expressions.Parameter
+    assert num is expressions.num
+    assert cbpf.half is expressions.half
+    assert cbpf.midpoint is expressions.midpoint
+    assert cbpf.Compensation is Compensation
+    assert cbpf.grow is grow
+    assert cbpf.shrink is shrink
+    assert set(cadmath.__all__) == {
+        "min",
+        "max",
+        "sqrt",
+        "abs",
+        "round",
+        "floor",
+        "atan",
+    }
