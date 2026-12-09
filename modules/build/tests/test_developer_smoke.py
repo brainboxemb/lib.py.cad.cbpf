@@ -48,3 +48,11 @@ def test_disposable_route_does_not_inherit_launcher_import_paths(
     assert "PYTHONHOME" not in env
     assert env["KEEP_ME"] == "yes"
     assert stages["setup"]["returncode"] == 0
+
+
+def test_expected_regression_cases_cover_literal_and_symbolic_zero():
+    cases = developer_smoke._expected_zero_failures()
+    assert len(cases) == 12
+    assert "test_invalid_dimensions[0-0-Box]" in cases
+    assert "test_invalid_dimensions[symbolic-zero-2-BoxIR]" in cases
+    assert not any("negative" in case for case in cases)
